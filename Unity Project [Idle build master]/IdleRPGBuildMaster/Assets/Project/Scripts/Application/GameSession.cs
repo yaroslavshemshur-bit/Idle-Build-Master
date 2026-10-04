@@ -450,13 +450,14 @@ namespace IBM.Application
         public CombatTimelineResult AdvanceCombat(SimTime target, int maxEvents, ICombatStatsProvider stats,
             ICombatTargetPolicy targets, BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
-            EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null)
+            EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
+            ICombatReactionPolicy reactions = null)
         {
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
-                bossCycle, effects, attackModifiers);
+                bossCycle, effects, attackModifiers, reactions);
             draft.Combat = result.Combat;
             draft.Random = result.Random;
             _state = draft;

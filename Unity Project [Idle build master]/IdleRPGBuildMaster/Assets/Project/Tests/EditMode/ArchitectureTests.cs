@@ -888,6 +888,70 @@ namespace IBM.Tests.EditMode
             Assert.That(result.Combat.Actors[0].Hp.ToBoundedDouble(), Is.EqualTo(100d));
         }
 
+        [Test]
+        public void AuthoredHitTakenReflectionCanClearWhileHeroRecoversAcrossSave()
+        {
+            var balance = UnityEditor.AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(
+                "Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
+            var powerId = new ContentId("test.power.reflect");
+            var effectId = new ContentId("test.effect.reflect");
+            var catalog = new ContentCatalog(
+                new[] { new LocationDefinition(Location, new[] { Stage }) },
+                new[] { new StageDefinition(Stage, Location, new[] { Encounter }, 1, false) },
+                new[] { new EncounterDefinition(Encounter, new[] { Enemy }, GameNumber.One, default) },
+                new[] { new EnemyDefinition(Enemy, GameNumber.FromInt64(100), GameNumber.One,
+                    GameNumber.One, SimDuration.FromSeconds(1), Array.Empty<string>(), default) },
+                new[] { new EffectDefinition(effectId, EffectTrigger.OnHitTaken, EffectOperation.DealDamage,
+                    GameNumber.One, 1d, Array.Empty<ContentId>()) },
+                new[] { new PowerDefinition(powerId, new[] { effectId }) },
+                Array.Empty<ItemDefinition>(), Array.Empty<LootTableDefinition>(), Stage, balance);
+            var run = new RunState("run", Stage);
+            run.OwnedPowers.Add(powerId);
+            var heroStats = new DerivedStats(GameNumber.Zero, GameNumber.Zero, GameNumber.FromInt64(100),
+                GameNumber.Zero, GameNumber.FromInt64(100), GameNumber.FromInt64(100),
+                GameNumber.FromInt64(10), 0d);
+            var enemyStats = new DerivedStats(GameNumber.FromInt64(200), GameNumber.FromInt64(200),
+                GameNumber.FromInt64(100), GameNumber.Zero, GameNumber.FromInt64(100),
+                GameNumber.FromInt64(100), GameNumber.Zero, 1d);
+            var stats = new PerActorStatsProvider(heroStats, enemyStats);
+            var source = new CombatState(Encounter, new SimTime(0), new[]
+            {
+                new ActorState { InstanceId = 1, DefinitionId = new ContentId("hero"), IsHero = true,
+                    Hp = GameNumber.FromInt64(100), MaxHp = GameNumber.FromInt64(100), Life = ActorLifeState.Alive },
+                new ActorState { InstanceId = 2, DefinitionId = Enemy,
+                    Hp = GameNumber.FromInt64(100), MaxHp = GameNumber.FromInt64(100), Life = ActorLifeState.Alive }
+            });
+            var reactions = new CatalogReactiveDamagePolicy(catalog, run);
+            var started = CombatTimeline.StartOrdinaryAttacks(source, stats, 0);
+            SessionRandomState hitSeed;
+            ulong seed = 1;
+            do
+            {
+                hitSeed = SessionRandomState.Create(seed++);
+            } while (Pcg32.Restore(hitSeed.Combat.State, hitSeed.Combat.Increment).NextUnitDouble() >= 0.95d);
+            var first = CombatTimeline.Advance(started, hitSeed,
+                new SimTime(1000000), 100, stats, new FirstOpposingTargetPolicy(), balance,
+                0, 1, HeroDownedAttackClockPolicy.PauseRemaining, reactions: reactions);
+            Assert.That(first.Reactions.Count, Is.EqualTo(1));
+            Assert.That(first.Reactions[0].Damage.ToBoundedDouble(), Is.EqualTo(200d));
+            Assert.That(first.Combat.Active, Is.False);
+            Assert.That(first.Combat.Actors[0].Life, Is.EqualTo(ActorLifeState.Downed));
+            Assert.That(first.Combat.Actors[1].Life, Is.EqualTo(ActorLifeState.Dead));
+            var versions = new VersionStamp(1, 1, 1, Pcg32.AlgorithmVersion, "test-content");
+            var account = new AccountState("profile");
+            account.UnlockedPowers.Add(powerId);
+            var state = new GameState(account, run, first.Combat,
+                versions, first.Random, new OfflineAccountingState());
+            var codec = new UnityJsonSaveCodec();
+            var restored = codec.Decode(codec.Encode(state, catalog), catalog, versions);
+            Assert.That(restored.Combat.Actors[0].Life, Is.EqualTo(ActorLifeState.Downed));
+            var finished = CombatTimeline.Advance(restored.Combat, restored.Random,
+                new SimTime(10000000), 100, stats, new FirstOpposingTargetPolicy(), balance,
+                0, 1, HeroDownedAttackClockPolicy.PauseRemaining, reactions: reactions);
+            Assert.That(finished.Combat.Actors[0].Life, Is.EqualTo(ActorLifeState.Alive));
+            Assert.That(finished.Combat.Active, Is.False);
+        }
+
         private static CombatState ClearedEncounter(ContentId id) => new CombatState(id, new SimTime(0), new[]
         {
             new ActorState { InstanceId = 1, DefinitionId = new ContentId("hero"), IsHero = true,

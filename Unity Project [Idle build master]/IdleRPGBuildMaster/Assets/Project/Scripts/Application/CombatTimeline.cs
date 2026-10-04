@@ -32,9 +32,10 @@ namespace IBM.Application
         public SessionRandomState Random { get; }
         public AdvanceResult Advance { get; }
         public IReadOnlyList<CombatAttackRecord> Attacks { get; }
+        public IReadOnlyList<ReactiveDamageRecord> Reactions { get; }
         public CombatTimelineResult(CombatState combat, SessionRandomState random, AdvanceResult advance,
-            IReadOnlyList<CombatAttackRecord> attacks)
-        { Combat = combat; Random = random; Advance = advance; Attacks = attacks; }
+            IReadOnlyList<CombatAttackRecord> attacks, IReadOnlyList<ReactiveDamageRecord> reactions)
+        { Combat = combat; Random = random; Advance = advance; Attacks = attacks; Reactions = reactions; }
     }
 
     // Exact ordinary-attack slice. It commits only complete attacks to a copied state.
@@ -72,11 +73,16 @@ namespace IBM.Application
             SimTime targetTime, int maxEvents, ICombatStatsProvider stats, ICombatTargetPolicy targets,
             BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
-            EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null)
+            EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
+            ICombatReactionPolicy reactions = null)
         {
             if (source == null || randomState == null || stats == null || targets == null || balance == null)
                 throw new ArgumentNullException("A combat state, RNG, stats, target policy and balance are required.");
-            if (!source.Active) throw new InvalidOperationException("No active encounter to advance.");
+            bool downedHero = false;
+            foreach (var actor in source.Actors)
+                if (actor.IsHero && actor.Life == ActorLifeState.Downed) downedHero = true;
+            if (!source.Active && !downedHero)
+                throw new InvalidOperationException("No active encounter or downed hero to advance.");
             if ((source.Effects.Count != 0 && effects == null) ||
                 (!string.IsNullOrEmpty(source.Boss.PhaseId.Value) && bossCycle == null))
                 throw new NotSupportedException("Effect and Boss handlers must be installed before this encounter can advance.");
@@ -90,14 +96,22 @@ namespace IBM.Application
             var random = Pcg32.Restore(randomDraft.Combat.State, randomDraft.Combat.Increment);
             var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence, draft.PendingEvents);
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
-                attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers);
+                attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers, reactions);
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
             draft.PendingEvents.Clear();
-            if (draft.Active) draft.PendingEvents.AddRange(scheduler.CapturePending());
+            if (draft.Active || HasDownedHero(draft)) draft.PendingEvents.AddRange(scheduler.CapturePending());
             randomDraft.Combat.State = random.State;
-            return new CombatTimelineResult(draft, randomDraft, advance, handler.Attacks.ToArray());
+            return new CombatTimelineResult(draft, randomDraft, advance,
+                handler.Attacks.ToArray(), handler.Reactions.ToArray());
+        }
+
+        private static bool HasDownedHero(CombatState combat)
+        {
+            foreach (var actor in combat.Actors)
+                if (actor.IsHero && actor.Life == ActorLifeState.Downed) return true;
+            return false;
         }
 
         private sealed class OrdinaryAttackHandler : IScheduledEventHandler
@@ -114,13 +128,15 @@ namespace IBM.Application
             private readonly BossCycleController _bossCycle;
             private readonly EffectLifetimeController _effects;
             private readonly ICombatAttackModifierPolicy _attackModifiers;
+            private readonly ICombatReactionPolicy _reactions;
             public readonly List<CombatAttackRecord> Attacks = new List<CombatAttackRecord>();
+            public readonly List<ReactiveDamageRecord> Reactions = new List<ReactiveDamageRecord>();
 
             public OrdinaryAttackHandler(CombatState combat, SimulationScheduler scheduler, Pcg32 random,
                 ICombatStatsProvider stats, ICombatTargetPolicy targets, BalanceCatalog balance,
                 int attackPriority, int revivePriority, HeroDownedAttackClockPolicy heroAttackPolicy,
                 BossCycleController bossCycle, EffectLifetimeController effects,
-                ICombatAttackModifierPolicy attackModifiers)
+                ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions)
             {
                 _combat = combat; _scheduler = scheduler; _random = random; _stats = stats;
                 _targets = targets; _balance = balance; _attackPriority = attackPriority;
@@ -128,11 +144,12 @@ namespace IBM.Application
                 _bossCycle = bossCycle;
                 _effects = effects;
                 _attackModifiers = attackModifiers;
+                _reactions = reactions;
             }
 
             public void AdvanceContinuous(SimTime from, SimTime to)
             {
-                if (!_combat.Active) return;
+                if (!_combat.Active && !HasDownedHero(_combat)) return;
                 bool heroDowned = false;
                 foreach (var actor in _combat.Actors)
                     if (actor.IsHero && actor.Life == ActorLifeState.Downed) heroDowned = true;
@@ -153,12 +170,12 @@ namespace IBM.Application
 
             public void Handle(ScheduledEvent scheduled, SimulationScheduler scheduler)
             {
-                if (!_combat.Active) return;
                 if (scheduled.Kind == ScheduledEventKind.Revive)
                 {
                     Revive(scheduled, scheduler);
                     return;
                 }
+                if (!_combat.Active) return;
                 if (scheduled.Kind == ScheduledEventKind.BossTransition)
                 {
                     if (_bossCycle == null) throw new NotSupportedException("Boss transition has no handler.");
@@ -216,6 +233,26 @@ namespace IBM.Application
                     }
                     if (attacker.IsHero && _bossCycle != null)
                         _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, target.InstanceId);
+                    if (_reactions != null && !attacker.IsHero && target.IsHero)
+                        foreach (var reaction in _reactions.ResolveHitTaken(attacker, target, attack.Damage, _random))
+                        {
+                            if (reaction.SourceActorId != target.InstanceId ||
+                                reaction.TargetActorId != attacker.InstanceId ||
+                                reaction.Damage.CompareTo(GameNumber.Zero) < 0)
+                                throw new InvalidOperationException("Reactive damage policy returned an invalid action.");
+                            Reactions.Add(reaction);
+                            attacker.Hp = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(reaction.Damage));
+                            attacker.RegenAnchorAt = scheduler.Now;
+                            attacker.RegenAnchorHp = attacker.Hp;
+                            if (attacker.Hp.IsZero)
+                            {
+                                attacker.Life = ActorLifeState.Dead;
+                                bool enemyAlive = false;
+                                foreach (var actor in _combat.Actors)
+                                    if (!actor.IsHero && actor.Life == ActorLifeState.Alive) enemyAlive = true;
+                                if (!enemyAlive) _combat.Active = false;
+                            }
+                        }
                 }
                 if (_combat.Active && attacker.Life == ActorLifeState.Alive && attackerStats.AttacksPerSecond > 0d)
                 {
@@ -254,6 +291,15 @@ namespace IBM.Application
                 var hero = Find(scheduled.Owner.Value);
                 if (!hero.IsHero || hero.Life != ActorLifeState.Downed || hero.Hp.CompareTo(hero.MaxHp) < 0)
                     throw new InvalidOperationException("Revive event is not at the full-HP threshold.");
+                if (!_combat.Active)
+                {
+                    _combat.PausedEvents.Clear();
+                    _combat.DownedStartedAt = new SimTime(0);
+                    hero.Life = ActorLifeState.Alive;
+                    hero.RegenAnchorAt = scheduler.Now;
+                    hero.RegenAnchorHp = hero.Hp;
+                    return;
+                }
                 var delay = new SimDuration(checked(scheduler.Now.Microseconds - _combat.DownedStartedAt.Microseconds));
                 var resume = new List<ScheduledEvent>();
                 foreach (var entry in _combat.PausedEvents)
