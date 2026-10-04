@@ -11,6 +11,11 @@ namespace IBM.Application
         DerivedStats Resolve(ActorState actor);
     }
 
+    public interface ICombatStateStatsProvider
+    {
+        DerivedStats Resolve(ActorState actor, CombatState combat);
+    }
+
     public interface ICombatTargetPolicy
     {
         ulong ChooseTarget(ActorState attacker, IReadOnlyList<ActorState> actors);
@@ -57,7 +62,7 @@ namespace IBM.Application
                 actor.RegenAnchorAt = draft.Time;
                 actor.RegenAnchorHp = actor.Hp;
                 if (actor.Life != ActorLifeState.Alive) continue;
-                var derived = stats.Resolve(actor);
+                var derived = ResolveStats(stats, actor, draft);
                 if (derived.AttacksPerSecond <= 0d) continue;
                 actor.AttackClockRevision = checked(actor.AttackClockRevision + 1);
                 actor.NextAttackAt = draft.Time.Add(CombatMath.AttackInterval(derived));
@@ -74,7 +79,7 @@ namespace IBM.Application
             BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
-            ICombatReactionPolicy reactions = null)
+            ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null)
         {
             if (source == null || randomState == null || stats == null || targets == null || balance == null)
                 throw new ArgumentNullException("A combat state, RNG, stats, target policy and balance are required.");
@@ -86,6 +91,10 @@ namespace IBM.Application
             if ((source.Effects.Count != 0 && effects == null) ||
                 (!string.IsNullOrEmpty(source.Boss.PhaseId.Value) && bossCycle == null))
                 throw new NotSupportedException("Effect and Boss handlers must be installed before this encounter can advance.");
+            if (timedHitEffects != null && (effects == null || !(stats is ICombatStateStatsProvider)))
+                throw new NotSupportedException("Triggered timed effects need effect lifetime and live combat stats.");
+            if (timedHitEffects != null && reactions != null)
+                throw new NotSupportedException("Combined hit reactions await a shared action-order dispatcher.");
             if (!Enum.IsDefined(typeof(HeroDownedAttackClockPolicy), heroAttackPolicy))
                 throw new ArgumentOutOfRangeException(nameof(heroAttackPolicy));
             foreach (var actor in source.Actors)
@@ -96,7 +105,8 @@ namespace IBM.Application
             var random = Pcg32.Restore(randomDraft.Combat.State, randomDraft.Combat.Increment);
             var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence, draft.PendingEvents);
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
-                attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers, reactions);
+                attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
+                reactions, timedHitEffects);
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
@@ -114,6 +124,10 @@ namespace IBM.Application
             return false;
         }
 
+        private static DerivedStats ResolveStats(ICombatStatsProvider provider, ActorState actor,
+            CombatState combat) => provider is ICombatStateStatsProvider live
+                ? live.Resolve(actor, combat) : provider.Resolve(actor);
+
         private sealed class OrdinaryAttackHandler : IScheduledEventHandler
         {
             private readonly CombatState _combat;
@@ -129,6 +143,7 @@ namespace IBM.Application
             private readonly EffectLifetimeController _effects;
             private readonly ICombatAttackModifierPolicy _attackModifiers;
             private readonly ICombatReactionPolicy _reactions;
+            private readonly ITimedHitEffectPolicy _timedHitEffects;
             public readonly List<CombatAttackRecord> Attacks = new List<CombatAttackRecord>();
             public readonly List<ReactiveDamageRecord> Reactions = new List<ReactiveDamageRecord>();
 
@@ -136,7 +151,8 @@ namespace IBM.Application
                 ICombatStatsProvider stats, ICombatTargetPolicy targets, BalanceCatalog balance,
                 int attackPriority, int revivePriority, HeroDownedAttackClockPolicy heroAttackPolicy,
                 BossCycleController bossCycle, EffectLifetimeController effects,
-                ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions)
+                ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions,
+                ITimedHitEffectPolicy timedHitEffects)
             {
                 _combat = combat; _scheduler = scheduler; _random = random; _stats = stats;
                 _targets = targets; _balance = balance; _attackPriority = attackPriority;
@@ -145,6 +161,7 @@ namespace IBM.Application
                 _effects = effects;
                 _attackModifiers = attackModifiers;
                 _reactions = reactions;
+                _timedHitEffects = timedHitEffects;
             }
 
             public void AdvanceContinuous(SimTime from, SimTime to)
@@ -161,8 +178,8 @@ namespace IBM.Application
                     long elapsed = checked(to.Microseconds - actor.RegenAnchorAt.Microseconds);
                     var duration = GameNumber.FromInt64(elapsed).Divide(GameNumber.FromInt64(1000000));
                     var rate = actor.Life == ActorLifeState.Downed
-                        ? CombatMath.DeathRegenerationPerSecond(_stats.Resolve(actor), _balance)
-                        : _stats.Resolve(actor).RegenPerSecond;
+                        ? CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, actor, _combat), _balance)
+                        : ResolveStats(_stats, actor, _combat).RegenPerSecond;
                     var gain = rate.Multiply(duration);
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
                 }
@@ -185,7 +202,24 @@ namespace IBM.Application
                 if (scheduled.Kind == ScheduledEventKind.EffectExpire)
                 {
                     if (_effects == null) throw new NotSupportedException("Effect expiry has no handler.");
+                    ulong owner = 0;
+                    foreach (var effect in _combat.Effects)
+                        if (effect.InstanceId == scheduled.Owner.Value) { owner = effect.OwnerActorId; break; }
+                    DerivedStats before = default;
+                    ActorState effectOwner = null;
+                    if (owner != 0)
+                    {
+                        effectOwner = Find(owner);
+                        before = ResolveStats(_stats, effectOwner, _combat);
+                    }
                     _effects.HandleExpire(_combat, scheduled);
+                    if (effectOwner != null)
+                    {
+                        var after = ResolveStats(_stats, effectOwner, _combat);
+                        RequireStableClocksAndHp(before, after);
+                        effectOwner.RegenAnchorAt = scheduler.Now;
+                        effectOwner.RegenAnchorHp = effectOwner.Hp;
+                    }
                     return;
                 }
                 if (scheduled.Kind != ScheduledEventKind.Attack)
@@ -200,8 +234,8 @@ namespace IBM.Application
                 if (target.Life != ActorLifeState.Alive ||
                     (target.IsHero == attacker.IsHero && !selfRedirect))
                     throw new InvalidOperationException("Target policy returned a dead or friendly actor.");
-                var attackerStats = _stats.Resolve(attacker);
-                var targetStats = _stats.Resolve(target);
+                var attackerStats = ResolveStats(_stats, attacker, _combat);
+                var targetStats = ResolveStats(_stats, target, _combat);
                 var block = _bossCycle == null ? targetStats.Block :
                     _bossCycle.EffectiveBlock(_combat, target, targetStats.Block);
                 if (_attackModifiers != null)
@@ -253,6 +287,19 @@ namespace IBM.Application
                                 if (!enemyAlive) _combat.Active = false;
                             }
                         }
+                    if (_timedHitEffects != null && !attacker.IsHero && target.IsHero)
+                    {
+                        var selected = _timedHitEffects.SelectHitTaken(attacker, target, _random);
+                        if (selected.Count != 0)
+                        {
+                            var before = ResolveStats(_stats, target, _combat);
+                            foreach (var effectId in selected)
+                                _effects.ApplyInPlace(_combat, scheduler, effectId,
+                                    target.InstanceId, target.InstanceId);
+                            var after = ResolveStats(_stats, target, _combat);
+                            RequireStableClocksAndHp(before, after);
+                        }
+                    }
                 }
                 if (_combat.Active && attacker.Life == ActorLifeState.Alive && attackerStats.AttacksPerSecond > 0d)
                 {
@@ -279,7 +326,17 @@ namespace IBM.Application
                     throw new InvalidOperationException("Timed event has no effect owner.");
                 });
                 _combat.PausedEvents.AddRange(paused);
-                var rate = CombatMath.DeathRegenerationPerSecond(_stats.Resolve(hero), _balance);
+                var cleared = new HashSet<ulong>();
+                foreach (var effect in _combat.Effects)
+                    if (effect.OwnerActorId == hero.InstanceId) cleared.Add(effect.InstanceId);
+                if (cleared.Count != 0)
+                {
+                    scheduler.SuspendPending(entry =>
+                        (entry.Kind == ScheduledEventKind.EffectExpire ||
+                         entry.Kind == ScheduledEventKind.PeriodicTick) && cleared.Contains(entry.Owner.Value));
+                    _combat.Effects.RemoveAll(effect => cleared.Contains(effect.InstanceId));
+                }
+                var rate = CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, hero, _combat), _balance);
                 long recoveryMicroseconds = RecoveryTimeMicroseconds(hero.MaxHp, rate, scheduler.Now);
                 scheduler.Schedule(new SimTime(checked(scheduler.Now.Microseconds + recoveryMicroseconds)),
                     _revivePriority, ScheduledEventKind.Revive, new InstanceId(hero.InstanceId),
@@ -332,7 +389,7 @@ namespace IBM.Application
                 hero.RegenAnchorHp = hero.Hp;
                 if (_heroAttackPolicy == HeroDownedAttackClockPolicy.RestartOnRevive)
                 {
-                    var stats = _stats.Resolve(hero);
+                    var stats = ResolveStats(_stats, hero, _combat);
                     if (stats.AttacksPerSecond > 0d)
                     {
                         hero.AttackClockRevision = checked(hero.AttackClockRevision + 1);
@@ -341,6 +398,13 @@ namespace IBM.Application
                             new InstanceId(hero.InstanceId), hero.AttackClockRevision, hero.DefinitionId);
                     }
                 }
+            }
+
+            private static void RequireStableClocksAndHp(DerivedStats before, DerivedStats after)
+            {
+                if (before.MaxHp.CompareTo(after.MaxHp) != 0 ||
+                    before.AttacksPerSecond != after.AttacksPerSecond)
+                    throw new NotSupportedException("Timed MaxHP or Attack Speed changes require an explicit live transition policy.");
             }
 
             private static long RecoveryTimeMicroseconds(GameNumber maxHp, GameNumber rate, SimTime now)

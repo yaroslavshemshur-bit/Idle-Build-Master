@@ -847,6 +847,88 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void HitTakenStatBuffChangesLiveStatsAndExpiresAfterSave()
+        {
+            var balance = UnityEditor.AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(
+                "Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
+            var buffPower = new ContentId("test.power.hit-buff");
+            var speedPower = new ContentId("test.power.zero-speed");
+            var buffId = new ContentId("test.effect.hit-buff");
+            var speedId = new ContentId("test.effect.zero-speed");
+            var catalog = new ContentCatalog(
+                new[] { new LocationDefinition(Location, new[] { Stage }) },
+                new[] { new StageDefinition(Stage, Location, new[] { Encounter }, 1, false) },
+                new[] { new EncounterDefinition(Encounter, new[] { Enemy }, GameNumber.One, default) },
+                new[] { new EnemyDefinition(Enemy, GameNumber.FromInt64(100000), GameNumber.One,
+                    GameNumber.One, SimDuration.FromSeconds(1), Array.Empty<string>(), default) },
+                new[]
+                {
+                    new EffectDefinition(buffId, EffectTrigger.OnHitTaken, EffectOperation.ModifyStat,
+                        GameNumber.Parse("11", "-1"), 1d, Array.Empty<ContentId>(),
+                        CombatStat.Strength, StatModifierKind.Multiplier, default, SimDuration.FromSeconds(5)),
+                    new EffectDefinition(speedId, EffectTrigger.Passive, EffectOperation.ModifyStat,
+                        GameNumber.Zero, 1d, Array.Empty<ContentId>(), CombatStat.AttackSpeedRating,
+                        StatModifierKind.Multiplier)
+                },
+                new[] { new PowerDefinition(buffPower, new[] { buffId }),
+                    new PowerDefinition(speedPower, new[] { speedId }) },
+                Array.Empty<ItemDefinition>(), Array.Empty<LootTableDefinition>(), Stage, balance);
+            var run = new RunState("run", Stage);
+            run.OwnedPowers.Add(buffPower);
+            run.OwnedPowers.Add(speedPower);
+            var enemyStats = new DerivedStats(GameNumber.One, GameNumber.One,
+                GameNumber.FromInt64(100000), GameNumber.Zero, GameNumber.FromInt64(100),
+                GameNumber.FromInt64(100), GameNumber.Zero, 1d);
+            var stats = new CatalogCombatStatsProvider(run, catalog, balance,
+                new ConstantStatsProvider(enemyStats));
+            var source = new CombatState(Encounter, new SimTime(0), new[]
+            {
+                new ActorState { InstanceId = 1, DefinitionId = new ContentId("hero"), IsHero = true,
+                    Hp = GameNumber.One, MaxHp = GameNumber.One, Life = ActorLifeState.Alive },
+                new ActorState { InstanceId = 2, DefinitionId = Enemy,
+                    Hp = GameNumber.FromInt64(100000), MaxHp = GameNumber.FromInt64(100000),
+                    Life = ActorLifeState.Alive }
+            });
+            var hero = source.Actors[0];
+            var baseStats = stats.Resolve(hero, source);
+            hero.MaxHp = baseStats.MaxHp;
+            hero.Hp = baseStats.MaxHp;
+            Assert.That(baseStats.AttacksPerSecond, Is.Zero);
+            var chance = CombatMath.HitChance(enemyStats, baseStats, balance);
+            SessionRandomState hitSeed;
+            ulong seed = 1;
+            do
+            {
+                hitSeed = SessionRandomState.Create(seed++);
+            } while (Pcg32.Restore(hitSeed.Combat.State, hitSeed.Combat.Increment).NextUnitDouble() >= chance);
+            var started = CombatTimeline.StartOrdinaryAttacks(source, stats, 0);
+            var lifetime = new EffectLifetimeController(catalog, 2);
+            var policy = new CatalogTimedHitEffectPolicy(catalog, run);
+            var hit = CombatTimeline.Advance(started, hitSeed, new SimTime(1000000), 20,
+                stats, new FirstOpposingTargetPolicy(), balance, 0, 1,
+                HeroDownedAttackClockPolicy.PauseRemaining, effects: lifetime,
+                timedHitEffects: policy);
+            Assert.That(hit.Combat.Effects.Count, Is.EqualTo(1));
+            Assert.That(stats.Resolve(hit.Combat.Actors[0], hit.Combat).MaxDamage.CompareTo(baseStats.MaxDamage),
+                Is.GreaterThan(0));
+            var firstEffectId = hit.Combat.Effects[0].InstanceId;
+            var account = new AccountState("profile");
+            account.UnlockedPowers.Add(buffPower);
+            account.UnlockedPowers.Add(speedPower);
+            var versions = new VersionStamp(1, 1, 1, Pcg32.AlgorithmVersion, "test-content");
+            var state = new GameState(account, run, hit.Combat, versions, hit.Random,
+                new OfflineAccountingState());
+            var codec = new UnityJsonSaveCodec();
+            var restored = codec.Decode(codec.Encode(state, catalog), catalog, versions);
+            Assert.That(restored.Combat.Effects[0].InstanceId, Is.EqualTo(firstEffectId));
+            var later = CombatTimeline.Advance(restored.Combat, restored.Random,
+                new SimTime(6000000), 100, stats, new FirstOpposingTargetPolicy(), balance,
+                0, 1, HeroDownedAttackClockPolicy.PauseRemaining, effects: lifetime,
+                timedHitEffects: policy);
+            Assert.That(later.Combat.Effects.Any(x => x.InstanceId == firstEffectId), Is.False);
+        }
+
+        [Test]
         public void AuthoredIncomingReplacementCanMakeAnEnemyHitItself()
         {
             var balance = UnityEditor.AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(

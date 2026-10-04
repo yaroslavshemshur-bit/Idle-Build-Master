@@ -20,8 +20,14 @@ namespace IBM.Application
         public DerivedStats Resolve(GameState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
+            return Resolve(state.Run, state.Combat);
+        }
+
+        public DerivedStats Resolve(RunState run, CombatState combat)
+        {
+            if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = new List<StatModifier>();
-            var powers = new List<ContentId>(state.Run.OwnedPowers);
+            var powers = new List<ContentId>(run.OwnedPowers);
             powers.Sort();
             foreach (var powerId in powers)
             {
@@ -29,13 +35,13 @@ namespace IBM.Application
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 AddPassive(power.EffectIds, modifiers);
             }
-            var itemIds = new List<ulong>(state.Run.EquippedItems.Values);
+            var itemIds = new List<ulong>(run.EquippedItems.Values);
             itemIds.Sort();
             ProceduralGearGenerator gear = null;
             foreach (var id in itemIds)
             {
                 ItemInstanceState item = null;
-                foreach (var candidate in state.Run.Inventory)
+                foreach (var candidate in run.Inventory)
                     if (candidate.InstanceId == id) { item = candidate; break; }
                 if (item == null || !_catalog.Items.TryGetValue(item.DefinitionId, out var definition))
                     throw new InvalidOperationException("Equipped item is absent from inventory or catalog.");
@@ -47,8 +53,8 @@ namespace IBM.Application
                         modifiers.Add(gear.ResolveAffix(affixId, item.ItemLevel));
                 }
             }
-            foreach (var active in state.Combat.Effects)
-                if (IsHeroOwned(state.Combat, active.OwnerActorId))
+            foreach (var active in combat.Effects)
+                if (IsHeroOwned(combat, active.OwnerActorId))
                 {
                     var effect = _catalog.Effects[active.DefinitionId];
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
@@ -57,7 +63,7 @@ namespace IBM.Application
                         modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                             effect.Magnitude, effect.SourceStat));
                 }
-            return new CombatStatResolver(PrimaryStatProgression.Resolve(state.Run, _balance),
+            return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance),
                 _balance, modifiers).ResolveDerived();
         }
 
