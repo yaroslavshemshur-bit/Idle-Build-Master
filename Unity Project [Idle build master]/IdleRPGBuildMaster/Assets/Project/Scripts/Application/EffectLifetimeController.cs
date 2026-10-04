@@ -48,6 +48,51 @@ namespace IBM.Application
             return effect;
         }
 
+        public CombatState CarryHeroEffects(CombatState previous, CombatState prepared)
+        {
+            if (previous == null || prepared == null || previous.Active || !prepared.Active ||
+                prepared.Time.CompareTo(previous.Time) < 0 || prepared.Effects.Count != 0)
+                throw new InvalidOperationException("Effect transfer needs a completed encounter and a fresh combat draft.");
+            ActorState oldHero = null, newHero = null;
+            foreach (var actor in previous.Actors)
+                if (actor.IsHero)
+                {
+                    if (oldHero != null) throw new InvalidOperationException("Previous encounter has multiple heroes.");
+                    oldHero = actor;
+                }
+            foreach (var actor in prepared.Actors)
+                if (actor.IsHero)
+                {
+                    if (newHero != null) throw new InvalidOperationException("Prepared encounter has multiple heroes.");
+                    newHero = actor;
+                }
+            if (oldHero == null || newHero == null || oldHero.Life != ActorLifeState.Alive)
+                throw new InvalidOperationException("Hero must be alive before carrying timed effects.");
+            var draft = prepared.Copy();
+            var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence,
+                draft.PendingEvents);
+            foreach (var effect in previous.Effects)
+            {
+                if (effect.OwnerActorId != oldHero.InstanceId ||
+                    effect.ExpiresAt.CompareTo(draft.Time) <= 0) continue;
+                if (effect.SourceActorId != oldHero.InstanceId ||
+                    !_catalog.Effects.TryGetValue(effect.DefinitionId, out var definition) ||
+                    definition.Duration.Microseconds <= 0 || draft.NextEffectSequence == ulong.MaxValue)
+                    throw new NotSupportedException("Hero effect cannot be carried into the next encounter: " + effect.DefinitionId);
+                var carried = effect.Copy();
+                carried.InstanceId = draft.NextEffectSequence++;
+                carried.SourceActorId = newHero.InstanceId;
+                carried.OwnerActorId = newHero.InstanceId;
+                draft.Effects.Add(carried);
+                scheduler.Schedule(carried.ExpiresAt, _expiryPriority, ScheduledEventKind.EffectExpire,
+                    new InstanceId(carried.InstanceId), carried.Revision, carried.DefinitionId);
+            }
+            draft.NextScheduleSequence = scheduler.NextSequence;
+            draft.PendingEvents.Clear();
+            draft.PendingEvents.AddRange(scheduler.CapturePending());
+            return draft;
+        }
+
         public void HandleExpire(CombatState combat, ScheduledEvent entry)
         {
             if (entry.Kind != ScheduledEventKind.EffectExpire)

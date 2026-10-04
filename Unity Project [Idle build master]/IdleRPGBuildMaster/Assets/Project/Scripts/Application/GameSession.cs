@@ -451,13 +451,14 @@ namespace IBM.Application
             ICombatTargetPolicy targets, BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
-            ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null)
+            ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
+            IHitTakenActionPolicy hitTakenActions = null)
         {
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
-                bossCycle, effects, attackModifiers, reactions, timedHitEffects);
+                bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions);
             draft.Combat = result.Combat;
             draft.Random = result.Random;
             _state = draft;
@@ -570,7 +571,7 @@ namespace IBM.Application
                 grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId);
         }
 
-        public void BeginEncounter(CombatState prepared)
+        public void BeginEncounter(CombatState prepared, EffectLifetimeController effects = null)
         {
             if (prepared == null || !prepared.Active || prepared.EncounterRewardClaimed)
                 throw new ArgumentException("A fresh active encounter is required.", nameof(prepared));
@@ -579,6 +580,9 @@ namespace IBM.Application
                 throw new InvalidOperationException("Previous encounter is still active or has an unclaimed reward.");
             if (prepared.Time.CompareTo(_state.Combat.Time) < 0)
                 throw new InvalidOperationException("Encounter cannot rewind simulation time.");
+            foreach (var actor in _state.Combat.Actors)
+                if (actor.IsHero && actor.Life != ActorLifeState.Alive)
+                    throw new InvalidOperationException("The hero must revive before the next encounter.");
             var stage = _catalog.Stages[_state.Run.SelectedStageId];
             if (stage.IsBossStage && _state.Run.CompletedStages.Contains(stage.Id))
                 throw new InvalidOperationException("Required Boss cannot be farmed again in this run.");
@@ -618,7 +622,15 @@ namespace IBM.Application
                 if (expectedEnemies[i] != actualEnemies[i])
                     throw new InvalidOperationException("Prepared encounter enemy differs from content.");
             var draft = _state.Copy();
-            draft.Combat = prepared.Copy();
+            bool carry = false;
+            foreach (var effect in _state.Combat.Effects)
+                foreach (var actor in _state.Combat.Actors)
+                    if (actor.IsHero && effect.OwnerActorId == actor.InstanceId &&
+                        effect.ExpiresAt.CompareTo(prepared.Time) > 0)
+                        carry = true;
+            if (carry && effects == null)
+                throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
+            draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
         }
