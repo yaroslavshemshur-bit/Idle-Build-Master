@@ -1,5 +1,10 @@
 # Engineering baseline and chat handoff
 
+## Powers browser clarification — 2026-10-29
+
+- Owner clarified that the supplied Current Run mockup represents the full **Powers browser**, not the pending-choice window. UI brief screens 07/08 are Current Run and PowerDex; both always use vertical ScrollRect with a data-sized list, no fixed four-card limit. PowerDex is the permanent library of all 25 initial Powers, including locked entries, with All/Unlocked/Locked filters, unlock progress, new markers and separate current-run ownership. Card taps open screen 11 details; Current Run also shows provenance/carryover and relevant live effects. No implementation of this new browser is claimed.
+- Reuse the sliced skins/card component with a compact presentation profile and a list controller; do not reuse the three-slot preview panel or selection event as browser behavior. GameDesign/04 and the UI spec explicitly exclude in-run Power levels and a standard rarity ladder; Lv./Tier/colored samples in the earlier fixture are artwork placeholders. Production choice screen 16 separately requires 1–7 candidates, information actions and explicit acceptance; its current 1–3 fixture remains incomplete for that contract. These distinctions are recorded in the UI brief and the existing Power choice integration handoff.
+
 ## Power choice layout and isolated preview — 2026-10-29
 
 - Follow-up handoff for scripting is explicit in [Before connecting gameplay](../UI/06_Power_Choice_Implementation.md#перед-подключением-игровой-логики): API/data mapping, the preview method's deliberate rejection of real pending offers, the existing old-modal route, selection vs acceptance, bind/refresh ownership, missing production content projection, and required command/lifecycle checks. No new gameplay behavior is approved by this documentation update. Layout implementation `9f6fb82` is already merged into `dev` as `1a707d8`.
