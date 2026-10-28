@@ -9,6 +9,7 @@ namespace IBM.Presentation.UI
         public EquipmentSwapPresenter equipmentSwap;
         public PowerChoicePanelPresenter powerChoice;
         public PowersBrowserPanelPresenter powersBrowser;
+        public ResetPanelPresenter reset;
         public Button swapResume;
         public TMP_Text location,stage,battles,exp,multiplier,panelExp,crystals,powerCount,autoPush,feedback;
         public Button autoPushButton,powersButton,settingsButton,locationButton,stageButton;

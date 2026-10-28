@@ -1,0 +1,128 @@
+{
+    "scope": "Reset screen layout with immutable test data; no gameplay, purchases, saves or reset execution",
+    "unityVersion": "6000.6.5f1",
+    "layouts": [
+        {
+            "label": "RU-1206x2622",
+            "language": "ru",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 1122.2159423828125,
+            "content": 1959.469970703125,
+            "viewport": 758.2159423828125,
+            "rowHeight": 112.0,
+            "problems": []
+        },
+        {
+            "label": "EN-1206x2622",
+            "language": "en",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 1122.2159423828125,
+            "content": 1898.449951171875,
+            "viewport": 758.2159423828125,
+            "rowHeight": 112.0,
+            "problems": []
+        },
+        {
+            "label": "EN-long-text-large-values",
+            "language": "en",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 1122.2159423828125,
+            "content": 2034.429931640625,
+            "viewport": 758.2159423828125,
+            "rowHeight": 247.98001098632813,
+            "problems": []
+        },
+        {
+            "label": "RU-long-text-large-values",
+            "language": "ru",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 1122.2159423828125,
+            "content": 2128.27001953125,
+            "viewport": 758.2159423828125,
+            "rowHeight": 280.79998779296875,
+            "problems": []
+        },
+        {
+            "label": "RU-1080x1920-safe",
+            "language": "ru",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 853.3976440429688,
+            "content": 1959.469970703125,
+            "viewport": 489.39764404296875,
+            "rowHeight": 112.0,
+            "problems": []
+        },
+        {
+            "label": "EN-1080x1920-safe",
+            "language": "en",
+            "success": true,
+            "rows": 16,
+            "width": 1206.0,
+            "height": 853.3976440429688,
+            "content": 1898.449951171875,
+            "viewport": 489.39764404296875,
+            "rowHeight": 112.0,
+            "problems": []
+        },
+        {
+            "label": "RU-narrow-680",
+            "language": "ru",
+            "success": true,
+            "rows": 16,
+            "width": 680.0,
+            "height": 1122.2159423828125,
+            "content": 3699.4599609375,
+            "viewport": 558.2159423828125,
+            "rowHeight": 221.489990234375,
+            "problems": []
+        },
+        {
+            "label": "RU-empty",
+            "language": "ru",
+            "success": true,
+            "rows": 0,
+            "width": 1206.0,
+            "height": 1122.2159423828125,
+            "content": 0.0,
+            "viewport": 758.2159423828125,
+            "rowHeight": 0.0,
+            "problems": []
+        }
+    ],
+    "interactions": {
+        "success": true,
+        "modes": true,
+        "stableIds": true,
+        "lockedSuppressed": true,
+        "maxSuppressed": true,
+        "unaffordableSuppressed": true,
+        "info": true,
+        "prepare": true,
+        "unchangedBalance": true,
+        "tabReopen": true,
+        "positionsRemembered": true,
+        "powersReturn": true,
+        "sourceCopied": true,
+        "heroEquipment": true,
+        "gameplayCommands": 0
+    },
+    "scrollInput": {
+        "success": true,
+        "titleSwipe": true,
+        "iconSwipe": true,
+        "wideHandleDrag": true,
+        "wheelToEnd": true,
+        "lastRowVisible": true,
+        "gameplayCommands": 0
+    }
+}
