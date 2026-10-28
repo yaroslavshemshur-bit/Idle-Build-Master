@@ -1,5 +1,11 @@
 # Engineering baseline and chat handoff
 
+## New-candidate sale design — later clarification, 2026-10-28
+
+- Owner replaced discard with **sale for EXP** on the upcoming replacement screen. The player accepts the new item or sells that new candidate; current equipment is unchanged by selling it. No inventory/storage was added. Price depends on the Location where the item was found, so a stable provenance Location ID is required; the player's current Location is not a substitute. Exact formula/base prices/rounding/other factors and legacy unknown-source handling remain unresolved. Mockup `400 EXP` is not approved balance.
+- Gear, current UI briefs/specification, architecture decision/requirements and retention summaries now use replace/sell. Earlier dated implementation notes below retain their historical wording. Documentation only: runtime commands, old UI help text, item provenance and saves have not been migrated; these belong to the replacement-screen implementation.
+- Work branch `docs/equipment-sale` from `dev` at `2d8b284`; documentation commit/merge are recorded in Git. Owner's pre-existing reference-image moves and new Swap artwork remain separate working-tree changes.
+
 ## Equipment panel implemented — 2026-10-28
 
 - Owner requested an audit of the sliced art, then implementation if suitable. Art passed RGBA/source-hash/9-slice checks; native cards are approximately 300 px wide, hidden backgrounds remain approximations. Built editable EquipmentCard/EquipmentPanel nested prefabs and catalog from 36 imported skins; wired the existing Equipment/Hero tabs without rebuilding the other Hero art/layout. See the [implementation summary](../UI/04_Equipment_Screen_Preparation.md).

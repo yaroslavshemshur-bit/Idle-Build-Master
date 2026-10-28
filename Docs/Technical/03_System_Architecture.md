@@ -140,7 +140,7 @@ A reward transaction can affect several lifetimes. One application coordinator c
 | Boss phases and adds | Serializable behavior state, transitions, spawn intents | New boss content |
 | Portable Powers, reroll, banish | Offer state independent from ownership; reward and selection policies | Costs, timing and allowed pool rules |
 | Collections, mastery, challenges | Persistent counters, generic conditions and rewards | Acquisition conditions and progression curves |
-| Retained gear | Stable equipped item instances, retention separate from UI state | Six-slot replace/discard policy; no inventory/loadouts. Pending drop delivery and legacy migration require separate specification (2026-10-28) |
+| Retained gear | Stable equipped item instances, retention separate from UI state | Six-slot replace/sell-for-EXP policy; no inventory/loadouts. Price uses the item's source Location. Formula, pending drop delivery and legacy migration require separate specification (2026-10-28, later sale clarification) |
 | Stage Compression, Overkill | Effective stage rules; completion distinct from kills | New advancement algorithms and proof of equivalent rewards |
 | Remote content / events | Catalog manifest, validation, versioned loader and activation boundary | Backend, admin UI, rollout operations |
 | Async PvP | Build snapshot and separate match context | Arena rules, matchmaking, ranking and economy |

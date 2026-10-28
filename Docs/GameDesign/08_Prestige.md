@@ -160,7 +160,7 @@ Approved: gear retention unlocks through progression, is purchased with reset po
 
 Direct reference evidence: S15 describes a chance to carry equipment through Time Travel and displays 74.58%. Owner clarification now selects this probability-based model for run items. Protected/guaranteed slots are superseded, not a second retention system.
 
-Selected rule: independently roll the up to six equipped run items with `p(n)=1-0.9^n`, reaching exact 100% at level 94. Named drops I001–I004 use the same rule. There is no unequipped inventory under the 2026-10-28 revision: new gear is manually accepted into its slot (old instance removed) or discarded. Collection discovery never guarantees item retention.
+Selected rule: independently roll the up to six equipped run items with `p(n)=1-0.9^n`, reaching exact 100% at level 94. Named drops I001–I004 use the same rule. There is no unequipped inventory under the 2026-10-28 revision: new gear is manually accepted into its slot (old instance removed) or sold for EXP based on its source Location (later sale clarification, formula pending). Collection discovery never guarantees item retention.
 
 The owner separately requests a later item system: items obtained from other mechanics with distinct unique buffs. Keep that category separate from run equipment, with its own acquisition and lifetime policy. No slots, sources, upgrade recipe, guaranteed persistence or buff stacking rules are invented here; they are deferred. A Collection discovery record and future special-buff ownership must not be treated as the same state; the current run-equipment model has no Lock.
 

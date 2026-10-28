@@ -833,7 +833,7 @@ Avoid building one isolated modifier system for Powers and an incompatible secon
 
 # 30. Equipment ownership and item lifecycle
 
-Owner revision, 2026-10-28: there are six equipped slots and no inventory/storage. A newly received item is accepted into its matching slot (removing the old instance), or the new instance is discarded. Auto Equip, item locking, unequip-to-storage, inventory capacity/overflow, filters and sorting are excluded. Ordinary affix counts are 1 / 1 / 2 / 2 / 3 / 3 by Common–Godlike, with special effects separate; see [Gear](../GameDesign/05_Gear.md).
+Owner revision, 2026-10-28, including later sale clarification: there are six equipped slots and no inventory/storage. A newly received item is accepted into its matching slot (removing the old instance), or sold for EXP. Sale price is calculated relative to the item's source Location; retain a stable provenance Location ID. Formula, legacy-source migration and sale transaction implementation are pending. Auto Equip, item locking, unequip-to-storage, inventory capacity/overflow, filters and sorting are excluded. Ordinary affix counts are 1 / 1 / 2 / 2 / 3 / 3 by Common–Godlike, with special effects separate; see [Gear](../GameDesign/05_Gear.md).
 
 Keep this policy data-driven without exposing a bag or spare loadouts. Multiple-drop/offline delivery, unfinished replacement-choice persistence and old-save migration require their own specification before implementation; do not silently dispose of legacy items. This documentation revision does not claim a migration of existing runtime inventory code.
 
