@@ -1,0 +1,61 @@
+{
+  "source": "Glossy Red Gold and Green Buttons.png",
+  "sha256": "37f51bae938226bb404950ef1eeeac0f2c4f9f237f73ba1482d9e17dd1eedb1e",
+  "canvas": [
+    720,
+    304
+  ],
+  "unityBorderLBRTop": [
+    94,
+    88,
+    94,
+    88
+  ],
+  "sprites": [
+    {
+      "file": "swap_button_sell.png",
+      "crop": [
+        8,
+        206,
+        728,
+        510
+      ],
+      "alphaBounds": [
+        14,
+        11,
+        716,
+        294
+      ]
+    },
+    {
+      "file": "swap_button_equipment.png",
+      "crop": [
+        728,
+        206,
+        1448,
+        510
+      ],
+      "alphaBounds": [
+        9,
+        11,
+        709,
+        294
+      ]
+    },
+    {
+      "file": "swap_button_equip.png",
+      "crop": [
+        1448,
+        206,
+        2168,
+        510
+      ],
+      "alphaBounds": [
+        3,
+        11,
+        700,
+        294
+      ]
+    }
+  ]
+}

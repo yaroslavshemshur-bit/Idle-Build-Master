@@ -1443,6 +1443,14 @@
     { "key": "equipment.stat.Evasion", "text": "Evasion" },
     { "key": "equipment.stat.AttackSpeedRating", "text": "Atk Speed Rating" },
     { "key": "hobgoblin-bulwark", "text": "Hobgoblin Bulwark" },
-    { "key": "equipment.effect.item.hobgoblin-bulwark", "text": "Max Damage +50% of current Block" }
+    { "key": "equipment.effect.item.hobgoblin-bulwark", "text": "Max Damage +50% of current Block" },
+    { "key": "swap.title", "text": "New item" },
+    { "key": "swap.current", "text": "Currently equipped" },
+    { "key": "swap.new", "text": "New" },
+    { "key": "swap.sell", "text": "Sell" },
+    { "key": "swap.equipment", "text": "My equipment" },
+    { "key": "swap.equip", "text": "Equip" },
+    { "key": "swap.resume", "text": "Compare" },
+    { "key": "swap.price.pending", "text": "Price unavailable" }
   ]
 }

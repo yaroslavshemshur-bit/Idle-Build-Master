@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5728d28ead52e4f459cbb945fa9a2504, type: 3}
+  m_Name: EquipmentSwapCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.EquipmentSwapCatalog
+  equipment: {fileID: 11400000, guid: 06a2df09f30b65446b0e0e6f6dbd304b, type: 2}
+  sellButton: {fileID: 21300000, guid: f190ca4f40830dd47b98285652a3f0b6, type: 3}
+  equipmentButton: {fileID: 21300000, guid: 948046133357ebf4da013b09d314d469, type: 3}
+  equipButton: {fileID: 21300000, guid: ce3c4202df9a86a469fa3775dacbf329, type: 3}
+  headerHeight: 112
+  actionHeight: 142
+  padding: 24
+  spacing: 20
+  minimumColumnWidth: 300
+  labelHeight: 48
+  baseCardWidth: 370
+  maximumCardScale: 1.35

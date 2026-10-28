@@ -40,6 +40,12 @@ namespace IBM.Presentation.UI
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>Show(catalog.Text("stat."+index),catalog.Text("stat.info."+index)));}
             for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
             if(view.equipment!=null)view.equipment.Inspect+=Show;
+            if(view.equipmentSwap!=null)
+            {
+                view.equipmentSwap.Inspect+=Show;
+                view.equipmentSwap.EquipmentRequested+=()=>SelectTab(1);
+                view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
+            }
             view.expButton.onClick.AddListener(()=>Show(catalog.Text("exp"),catalog.Text("exp.info")));
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>Show(catalog.Text("derived."+index),catalog.Text("derived.info."+index)));}
             view.settingsButton.onClick.AddListener(ShowSettings);
@@ -84,6 +90,8 @@ namespace IBM.Presentation.UI
             if(tab>1||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
             SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
             if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
+            if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
+            if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
             for(int i=0;i<view.tabs.Length;i++)
             {
                 var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite(i==tab?"owner.nav.selected":"owner.nav");
@@ -91,6 +99,22 @@ namespace IBM.Presentation.UI
                 {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
                 image.sprite=sprite;image.color=Color.white;
             }
+        }
+        public bool ShowEquipmentSwap(EquipmentSwapData data)
+        {
+            if(view.equipmentSwap==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            view.equipmentSwap.Bind(data);ResumeEquipmentSwap();return true;
+        }
+        public void ResumeEquipmentSwap()
+        {
+            if(view.equipmentSwap==null||view.equipmentSwap.Data==null||model!=null&&model.PowerOffer.Count>0)return;
+            SelectTab(1);view.equipment.gameObject.SetActive(false);view.swapResume.gameObject.SetActive(false);
+            view.equipmentSwap.gameObject.SetActive(true);
+        }
+        public void ClearEquipmentSwap()
+        {
+            if(view.equipmentSwap==null)return;
+            view.equipmentSwap.Bind(null);SelectTab(1);
         }
         private void Buy(int index) { if(port==null)return;var fresh=port.Read(mode);var p=fresh.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count)); }
         private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text("error");Refresh();}
@@ -180,6 +204,7 @@ namespace IBM.Presentation.UI
         {
             view.panel.anchorMax=new Vector2(1,catalog.panelTop);view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
+            if(view.equipmentSwap!=null)((RectTransform)view.equipmentSwap.transform).anchorMax=new Vector2(1,catalog.panelTop);
             var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
             var rect=new Rect(corners[0],corners[2]-corners[0]);
             foreach(var pair in actors)

@@ -6,6 +6,8 @@ namespace IBM.Presentation.UI
     public sealed class HeroScreenView : MonoBehaviour
     {
         public EquipmentScreenPresenter equipment;
+        public EquipmentSwapPresenter equipmentSwap;
+        public Button swapResume;
         public TMP_Text location,stage,battles,exp,multiplier,panelExp,crystals,powerCount,autoPush,feedback;
         public Button autoPushButton,powersButton,settingsButton,locationButton,stageButton;
         public Button[] tabs,modes;
