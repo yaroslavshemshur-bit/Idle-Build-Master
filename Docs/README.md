@@ -58,6 +58,8 @@ Planned next:
 - [03 — Сборка экрана «Герой»](UI/03_Hero_Screen_Implementation.md) — scene, prefabs, dynamic bindings, tool versions, verification and current limits.
 - [04 — Подготовка экрана «Экипировка»](UI/04_Equipment_Screen_Preparation.md) — implemented six-slot panel, up to three ordinary stats and a separate special effect. Next replacement screen uses manual equip or sale for EXP based on the item's source Location; formula pending (later owner clarification 2026-10-28).
 - [05 — Экран «Новый предмет»](UI/05_Equipment_Swap_Implementation.md) — implemented comparison layout and isolated test preview; shared cards, sliced buttons, adaptive layout and verification. Production drops/sale remain a separate step.
+- [06 — Выбор силы](UI/06_Power_Choice_Implementation.md) — implemented three-card test layout, six skins, isolated preview and explicit production-integration handoff.
+- [07 — Просмотр сил](UI/07_Powers_Browser_Implementation.md) — Current Run / PowerDex list layout, persistent scrolling, retained level badges and deferred details/gameplay binding.
 
 ### Reference evidence
 
