@@ -1,0 +1,52 @@
+{
+  "method": "Built-in image_gen reconstruction, followed by deterministic silhouette crop and output normalization. Hidden backgrounds are reconstructed, not original source pixels.",
+  "output_size": [
+    1608,
+    408
+  ],
+  "variants": [
+    {
+      "file": "power_slot_tier_1_grey.png",
+      "source": "../1-3 tires.png",
+      "source_row": 1,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: the TOP SILVER GREY row ONLY in the reference sheet. Extract that single complete horizontal card, approximately 4:1 width to height, isolated with transparent pixels outside its rounded outline and a small even transparent margin. Remove EVERY letter, number, text shadow, and the entire green whirlwind illustration. Reconstruct smooth empty backgrounds where those elements were: an empty silver-grey themed square socket on the left, the original dark grey blank nameplate at upper middle, a small empty outlined level badge at upper right, and the original pale blank description panel below. Preserve the card's exact reference style, grey palette, bevels, frame thickness, round corners, relative positions, and layout. Flat front view, no perspective. No other cards, no icons, no text, no logos, no checkerboard pattern, no new decorations. This is a faithful cleaned reusable background, not a redesign.",
+      "cleanup_prompt": "Use case: precise-object-edit. Clean this silver UI sprite's transparency. Remove all detached white speckles, dots, scraps and dirt outside the rounded card silhouette. All canvas above, below and beside the complete card must be fully transparent. Make the outer alpha edge smooth and clean. Preserve every internal panel, empty square, blank nameplate, level badge, gradients, bevel, layout and color exactly. Do not add text or icons. Complete clean isolated single card, no redesign. Genuine transparency.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-fce6ba77-cf66-4425-80c7-60cc6fe07a12.png"
+    },
+    {
+      "file": "power_slot_tier_2_green.png",
+      "source": "../1-3 tires.png",
+      "source_row": 2,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: the MIDDLE BRIGHT GREEN Battle Vigor row ONLY in the attached reference sheet. Extract that single complete horizontal card at its original approximately 4:1 card aspect, isolated on genuinely transparent canvas. Remove EVERY letter, number and text shadow. Remove the entire heart and all green arrows within the left socket and reconstruct a smooth empty dark blue gradient inside that socket. Keep the GREEN frame around the socket. Preserve the green card silhouette, vivid green and mint palette, bevels, frame thickness, round corners, relative element positions and all original gradients. Keep an empty green dark nameplate at upper middle (its original width), small empty green outlined level badge at upper right, pale mint blank description panel below. Full card visible, small transparent margin all around. No other cards, no icons, no text, no logos, no checkerboard pattern, no shadows or stray pixels outside the card. Faithful cleaned source, not redesign.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-e6b482a1-05cf-4f20-aa4e-e3715f579d15.png"
+    },
+    {
+      "file": "power_slot_tier_3_blue.png",
+      "source": "../1-3 tires.png",
+      "source_row": 3,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: BOTTOM SKY BLUE Blazing Blades row ONLY in the reference sheet. Extract one complete horizontal card at the source approximately 4:1 aspect, with small transparent margin. Remove EVERY letter, number and text shadow. Remove the three fiery swords, flames, and glow from the left socket; reconstruct an empty smooth dark plum gradient socket. Preserve its original BLUE socket frame, the card's sky blue palette, silhouette, subtle bevels, frame thickness, round corners and layout. Keep original-width dark cyan blank nameplate upper middle, small empty cyan outlined level badge upper right, pale blue blank description panel below. Faithfully preserve source geometry and relative positions. Full card visible. Genuine transparent background; no checkerboard, stray marks, outside shadows, other cards, icons, text, logos or new decorations. Cleaned original style, no redesign.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-e09f133e-0ce1-4a99-aa79-098dff8e2493.png"
+    },
+    {
+      "file": "power_slot_tier_4_purple.png",
+      "source": "../4-6tier.png",
+      "source_row": 1,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: TOP PURPLE Whirlwind Strike row ONLY in the reference sheet. Extract one complete horizontal card at the source approximately 4:1 aspect, small transparent margin. Remove EVERY letter, number and text shadow. Remove the green whirlwind illustration and its glow from left socket; reconstruct smooth empty dark neutral plum gradient inside that socket. Preserve PURPLE socket frame, lilac card palette, silhouette, bevels, frame thickness, rounded corners, original relative positions and layout. Keep original-width dark purple blank nameplate upper middle, small empty outlined lilac level badge upper right, pale lavender blank description panel below. Faithfully preserve reference geometry and gradients. Full card visible. Genuine transparent background, smooth clean alpha edge, absolutely no stray pixels or marks outside card. No checkerboard, other cards, icons, text, logos or new decoration. Cleaned original style, no redesign.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-348e1c98-d15c-4f6e-a1b1-808332de29f0.png"
+    },
+    {
+      "file": "power_slot_tier_5_gold.png",
+      "source": "../4-6tier.png",
+      "source_row": 2,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: MIDDLE GOLD YELLOW Battle Vigor row ONLY in the reference sheet. Extract one complete horizontal card at source approximately 4:1 aspect, small transparent margin. Remove EVERY letter, number and text shadow. Remove the entire heart and arrows within left socket; reconstruct an empty smooth dark blue gradient inside that socket. Preserve original GOLD socket frame, yellow and cream card palette, silhouette, bevels, frame thickness, round corners and original layout proportions. Keep original-width ochre blank nameplate upper middle, small empty gold outlined level badge upper right, pale cream blank description panel below. Faithful source geometry and gradients. Full card visible. Genuine transparent background, clean smooth alpha silhouette with no stray marks or pixels outside card. No checkerboard, shadows, other cards, icons, text, logos or new decoration. Cleaned original style, no redesign.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-6f44e5bd-8780-4ed7-a4d4-0df653513190.png"
+    },
+    {
+      "file": "power_slot_tier_6_red.png",
+      "source": "../4-6tier.png",
+      "source_row": 3,
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game UI slot background sprite. Edit target: BOTTOM RED Blazing Blades row ONLY in the reference sheet. Extract one complete horizontal card at source approximately 4:1 aspect, small transparent margin. Remove EVERY letter, number and text shadow. Remove all swords, flames and their glow inside left socket, reconstruct an empty smooth dark plum gradient in that socket. Preserve original RED socket frame, red/coral/pale pink card palette, silhouette, bevels, frame thickness, rounded corners and exact original relative layout. Keep original-width dark red blank nameplate upper middle, small empty red outlined level badge upper right, pale pink blank description panel below. Faithful source geometry and gradients. Full card visible. Genuine transparent background, smooth alpha edge, no stray marks or pixels outside card. No checkerboard, outside shadows, other cards, icons, text, logos or new decorations. Cleaned original style, no redesign.",
+      "generated_path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1841c-47b8-7042-a5a7-bd84b28c6f1c\\exec-fa7e995b-dff8-4655-8ff9-b58a2a3a0b09.png"
+    }
+  ]
+}

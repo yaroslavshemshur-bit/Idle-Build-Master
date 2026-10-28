@@ -1,5 +1,12 @@
 # Engineering baseline and chat handoff
 
+## Power choice slot artwork only — 2026-10-28
+
+- Owner narrowed this increment to **six blank PNG backgrounds only**. Supplied `MAterials/UI Screens/Powers/Slots/1-3 tires.png` and `4-6tier.png` are preserved. Outputs: sibling `Cleaned_v1/`, six 1608×408 RGBA whole-card sprites, preview, prompt provenance, packaging script and verification; sibling ZIP contains just the six PNGs.
+- Built-in image_gen removed text and illustrations and reconstructed covered backgrounds. Results preserve the reference style and empty frame/name/description/level regions but are approximations rather than pixel-identical slices. Deterministic packaging crops generator scraps outside the rounded silhouette and normalizes dimensions. These sprites are not decomposed layers or 9-slice skins.
+- Verified all six images visually in the final contact sheet, identical dimensions, usable alpha and completely clear exterior margins. `git diff --check` passed. No Unity import, UI code, gameplay, Editor run or compilation applies to this art-only increment. Existing shell and test-data screen implementation remain the next task.
+- Feature branch `feature/power-choice-screen` starts from `dev` at `5687ef0`; artwork is committed and merged with `--no-ff` after verification (exact revisions in Git). Pre-existing Equipment reference moves/new helmet and other Power mockups remain outside this commit.
+
 ## Equipment swap layout and isolated preview — 2026-10-28
 
 - Owner explicitly chose **screen on a test item first**. Built a nested `EquipmentSwapPanel` in the existing shell using two original EquipmentCard prefab instances, short RU/EN heading, three mechanically sliced RGBA button bases and a presentation catalog. Source artwork is unchanged; script/manifest/preview live under `MAterials/UI Screens/Equipment/Swap/`.
