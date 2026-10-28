@@ -1451,6 +1451,16 @@
     { "key": "swap.equipment", "text": "My equipment" },
     { "key": "swap.equip", "text": "Equip" },
     { "key": "swap.resume", "text": "Compare" },
-    { "key": "swap.price.pending", "text": "Price unavailable" }
+    { "key": "swap.price.pending", "text": "Price unavailable" },
+    { "key": "power.choice.title", "text": "Choose a New Power!" },
+    { "key": "power.choice.level", "text": "Lv." },
+    { "key": "power.preview.whirlwind.name", "text": "Whirlwind Strike" },
+    { "key": "power.preview.whirlwind.description", "text": "Every 4 attacks, deal 150% damage to all enemies." },
+    { "key": "power.preview.vigor.name", "text": "Battle Vigor" },
+    { "key": "power.preview.vigor.description", "text": "Increase your Max HP by 20% and heal 10% of Max HP on stage start." },
+    { "key": "power.preview.blades.name", "text": "Blazing Blades" },
+    { "key": "power.preview.blades.description", "text": "Your attacks have a 25% chance to launch 2 extra blades, each dealing 100% damage." },
+    { "key": "power.preview.stress.name", "text": "A very long name for a legendary whirlwind power" },
+    { "key": "power.preview.stress.description", "text": "This deliberately long sample description checks wrapping and scrolling. Every fourth attack releases a whirlwind that strikes all enemies. Further lines verify that the description grows without covering the name, level or navigation. These values are UI fixtures." }
   ]
 }

@@ -91,6 +91,7 @@ namespace IBM.Presentation.UI
             SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
             if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
             if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
+            if(view.powerChoice!=null)view.powerChoice.gameObject.SetActive(false);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
             for(int i=0;i<view.tabs.Length;i++)
             {
@@ -99,6 +100,12 @@ namespace IBM.Presentation.UI
                 {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
                 image.sprite=sprite;image.color=Color.white;
             }
+        }
+        public bool ShowPowerChoicePreview(IReadOnlyList<PowerChoiceCardData> data)
+        {
+            if(view.powerChoice==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            view.powerChoice.Bind(data);SelectTab(0);view.panel.gameObject.SetActive(false);
+            view.dialog.SetActive(false);view.powerChoice.gameObject.SetActive(true);return true;
         }
         public bool ShowEquipmentSwap(EquipmentSwapData data)
         {
@@ -205,6 +212,7 @@ namespace IBM.Presentation.UI
             view.panel.anchorMax=new Vector2(1,catalog.panelTop);view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
             if(view.equipmentSwap!=null)((RectTransform)view.equipmentSwap.transform).anchorMax=new Vector2(1,catalog.panelTop);
+            if(view.powerChoice!=null)((RectTransform)view.powerChoice.transform).anchorMax=new Vector2(1,catalog.panelTop);
             var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
             var rect=new Rect(corners[0],corners[2]-corners[0]);
             foreach(var pair in actors)

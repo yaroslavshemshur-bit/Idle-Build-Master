@@ -1451,6 +1451,16 @@
     { "key": "swap.equipment", "text": "Моя экипировка" },
     { "key": "swap.equip", "text": "Надеть" },
     { "key": "swap.resume", "text": "К сравнению" },
-    { "key": "swap.price.pending", "text": "Цена не задана" }
+    { "key": "swap.price.pending", "text": "Цена не задана" },
+    { "key": "power.choice.title", "text": "Выберите новую силу!" },
+    { "key": "power.choice.level", "text": "Ур." },
+    { "key": "power.preview.whirlwind.name", "text": "Вихревой удар" },
+    { "key": "power.preview.whirlwind.description", "text": "Каждая 4-я атака наносит 150% урона всем врагам." },
+    { "key": "power.preview.vigor.name", "text": "Боевая бодрость" },
+    { "key": "power.preview.vigor.description", "text": "Максимальное HP увеличено на 20%. В начале этапа восстанавливается 10% от максимального HP." },
+    { "key": "power.preview.blades.name", "text": "Пылающие клинки" },
+    { "key": "power.preview.blades.description", "text": "Атаки с шансом 25% выпускают 2 дополнительных клинка. Каждый наносит 100% урона." },
+    { "key": "power.preview.stress.name", "text": "Очень длинное название легендарной силы вихревого удара" },
+    { "key": "power.preview.stress.description", "text": "Это намеренно длинное описание для проверки переноса строк и прокрутки. Каждая четвёртая атака выпускает вихрь, поражающий всех врагов. Дополнительные строки проверяют, что описание растёт, не перекрывая название, уровень и нижнюю навигацию. Эти значения служат только образцом для вёрстки." }
   ]
 }
