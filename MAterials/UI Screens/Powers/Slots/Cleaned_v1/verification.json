@@ -1,0 +1,26 @@
+﻿[
+    {
+        "file":  "power_slot_tier_1_grey.png",
+        "result":  "1608x408 RGBA; transparent=17591; antialiased=635543; opaque=2930; exterior clear"
+    },
+    {
+        "file":  "power_slot_tier_2_green.png",
+        "result":  "1608x408 RGBA; transparent=17637; antialiased=636485; opaque=1942; exterior clear"
+    },
+    {
+        "file":  "power_slot_tier_3_blue.png",
+        "result":  "1608x408 RGBA; transparent=17536; antialiased=636210; opaque=2318; exterior clear"
+    },
+    {
+        "file":  "power_slot_tier_4_purple.png",
+        "result":  "1608x408 RGBA; transparent=17610; antialiased=635276; opaque=3178; exterior clear"
+    },
+    {
+        "file":  "power_slot_tier_5_gold.png",
+        "result":  "1608x408 RGBA; transparent=17558; antialiased=636180; opaque=2326; exterior clear"
+    },
+    {
+        "file":  "power_slot_tier_6_red.png",
+        "result":  "1608x408 RGBA; transparent=17577; antialiased=635605; opaque=2882; exterior clear"
+    }
+]
