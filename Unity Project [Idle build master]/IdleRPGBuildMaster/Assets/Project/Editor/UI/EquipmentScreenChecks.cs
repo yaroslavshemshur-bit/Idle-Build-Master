@@ -100,7 +100,12 @@ namespace IBM.Editor.UI
                     if(value.textBounds.size.x>value.rectTransform.rect.width+2)problems.Add(card.SlotId+": stat value overflow");
                 }
                 foreach(var label in card.statNames)
-                {if(label.transform.parent.gameObject.activeSelf&&label.preferredHeight>label.rectTransform.rect.height+2)problems.Add(card.SlotId+": stat label clipped");}
+                {
+                    if(!label.transform.parent.gameObject.activeSelf)continue;
+                    label.ForceMeshUpdate();
+                    if(label.textBounds.size.y>label.rectTransform.rect.height+2||label.textBounds.size.x>label.rectTransform.rect.width+2)
+                        problems.Add(card.SlotId+": stat label clipped");
+                }
                 if(card.rarity.gameObject.activeInHierarchy&&card.rarity.preferredHeight>card.rarity.rectTransform.rect.height+2)problems.Add(card.SlotId+": rarity clipped");
             }
             var grid=screen.grid.GetComponent<UnityEngine.UI.GridLayoutGroup>();
@@ -135,6 +140,28 @@ namespace IBM.Editor.UI
             session.ReadEquipmentScreen(balance);
             if(session.ReadView().Revision!=revision)throw new InvalidOperationException("Reading equipment mutated state.");
             return new { success=true,equippedOnly=true,statValue=14,readOnly=true };
+        }
+        public static object LegacyCard()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Check saved prefab outside Play.");
+            var root=PrefabUtility.LoadPrefabContents("Assets/Project/Prefabs/UI/EquipmentScreen/EquipmentCard.prefab");
+            try
+            {
+                var card=root.GetComponent<EquipmentCardView>();
+                var catalog=AssetDatabase.LoadAssetAtPath<EquipmentScreenCatalog>("Assets/Project/Content/Authoring/Presentation/EquipmentScreenCatalog.asset");
+                var stats=new List<EquipmentStatData>();
+                for(int i=0;i<6;i++)stats.Add(new EquipmentStatData(CombatStat.Strength,GameNumber.FromInt64(i+1)));
+                card.Bind(catalog,catalog.slots[0],new EquippedItemData("Weapon","procedural-weapon",100,70,ItemRarity.Godlike,true,stats,Array.Empty<string>()));
+                float height=card.MeasureHeight(370);((RectTransform)card.transform).sizeDelta=new Vector2(370,height);card.Arrange(370,height);
+                float statsBottom=-card.statsRect.anchoredPosition.y+card.statsRect.rect.height;
+                float moreTop=-card.overflow.rectTransform.anchoredPosition.y;
+                float moreBottom=moreTop+card.overflow.rectTransform.rect.height;
+                float specialTop=-card.specialRect.anchoredPosition.y;
+                if(!card.overflow.gameObject.activeSelf||moreTop<statsBottom||moreBottom>specialTop||card.InspectionBody().Split('\n').Length<8)
+                    throw new InvalidOperationException("Legacy affixes lost or overlap the normal stat/effect areas.");
+                return new { success=true,legacyAffixes=6,cardHeight=height,statsBottom,moreTop,moreBottom,specialTop };
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
         }
         public static void Restore()
         {

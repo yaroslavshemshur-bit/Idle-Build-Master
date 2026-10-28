@@ -117,6 +117,8 @@ namespace IBM.Editor.UI
                 var row=Node("Stat"+i,card.statsRect,.02f,1-(i+1)/3f,.98f,1-i/3f);
                 card.statIcons[i]=Icon("Icon",row,catalog.shared.Sprite("str"),.01f,.12f,.12f,.88f);
                 card.statNames[i]=Text("Name",row,.15f,.01f,.68f,.99f,21,Ink);
+                card.statNames[i].enableAutoSizing=true;card.statNames[i].fontSizeMin=18;card.statNames[i].fontSizeMax=21;
+                card.statNames[i].textWrappingMode=TextWrappingModes.NoWrap;
                 card.statValues[i]=Text("Value",row,.68f,.01f,.98f,.99f,24,Ink,TextAlignmentOptions.MidlineRight);
                 card.statValues[i].enableAutoSizing=true;card.statValues[i].fontSizeMin=18;card.statValues[i].fontSizeMax=24;
                 card.statValues[i].textWrappingMode=TextWrappingModes.NoWrap;

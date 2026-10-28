@@ -7552,7 +7552,7 @@ RectTransform:
   - {fileID: 3286539371227155266}
   - {fileID: 6795368459491468043}
   - {fileID: 9030437002132321546}
-  - {fileID: 3256444926387976328}
+  - {fileID: 1423443134099460974}
   m_Father: {fileID: 4941140530554820201}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7572,7 +7572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184c53b056bc8644480daf2a3ba9a571, type: 3}
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HeroScreenView
-  equipment: {fileID: 2586242244586330872}
+  equipment: {fileID: 2095316267989774622}
   location: {fileID: 5015872195811562076}
   stage: {fileID: 9083956916915630523}
   battles: {fileID: 8120726616862926621}
@@ -16399,7 +16399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc230786c219dd4b8515a4fd48c762c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HoldPurchaseButton
---- !u!1001 &1300136909911182784
+--- !u!1001 &3241220867076433446
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -16500,10 +16500,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c39e895cc3a3b2143807d3f820ed1371, type: 3}
---- !u!114 &2586242244586330872 stripped
+--- !u!224 &1423443134099460974 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4556012013773075784, guid: c39e895cc3a3b2143807d3f820ed1371, type: 3}
+  m_PrefabInstance: {fileID: 3241220867076433446}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2095316267989774622 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3598145479185798968, guid: c39e895cc3a3b2143807d3f820ed1371, type: 3}
-  m_PrefabInstance: {fileID: 1300136909911182784}
+  m_PrefabInstance: {fileID: 3241220867076433446}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -16511,11 +16516,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb547c212585114989c81ea5a9f69da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.EquipmentScreenPresenter
---- !u!224 &3256444926387976328 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4556012013773075784, guid: c39e895cc3a3b2143807d3f820ed1371, type: 3}
-  m_PrefabInstance: {fileID: 1300136909911182784}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3718011241431701943
 PrefabInstance:
   m_ObjectHideFlags: 0

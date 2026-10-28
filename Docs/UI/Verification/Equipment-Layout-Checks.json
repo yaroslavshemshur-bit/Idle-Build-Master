@@ -1,0 +1,44 @@
+{
+  "0": {
+    "success": true,
+    "problems": "",
+    "frame": 26796,
+    "language": "ru",
+    "columns": 3,
+    "cellWidth": 376.58667,
+    "cellHeight": 573.4447,
+    "content": 1160.8894,
+    "viewport": 878.7624
+  },
+  "0.18": {
+    "success": true,
+    "problems": "",
+    "frame": 26796,
+    "language": "ru",
+    "columns": 2,
+    "cellWidth": 363.483215,
+    "cellHeight": 573.4447,
+    "content": 1748.33411,
+    "viewport": 878.7624
+  },
+  "0.36": {
+    "success": true,
+    "problems": "",
+    "frame": 26796,
+    "language": "ru",
+    "columns": 1,
+    "cellWidth": 324.17276,
+    "cellHeight": 635.32196,
+    "content": 3881.93164,
+    "viewport": 878.7624
+  },
+  "legacy": {
+    "success": true,
+    "legacyAffixes": 6,
+    "cardHeight": 468,
+    "statsBottom": 344,
+    "moreTop": 346,
+    "moreBottom": 368,
+    "specialTop": 392
+  }
+}

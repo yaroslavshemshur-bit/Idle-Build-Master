@@ -84,7 +84,8 @@ namespace IBM.Presentation.UI
         }
         public float MeasureHeight(float width)
         {
-            return Mathf.Max(catalog==null?444:catalog.minimumCardHeight,HeadingHeight(width)+150+132+FooterHeight(width)+30);
+            float legacy=item!=null&&item.Stats.Count>3?24:0;
+            return Mathf.Max(catalog==null?444:catalog.minimumCardHeight,HeadingHeight(width)+150+132+FooterHeight(width)+30)+legacy;
         }
         // Use the actual child text width and height fractions, including panel padding.
         private float HeadingHeight(float width)=>Mathf.Max(54,(itemName.GetPreferredValues(itemName.text,Mathf.Max(40,(width-20)*.81f),10000).y+8)/.90f);
@@ -96,6 +97,7 @@ namespace IBM.Presentation.UI
             Top(headerRect,10,10,width-20,heading);
             Top(bodyRect,12,heading+18,width-24,140);
             Top(statsRect,12,heading+164,width-24,126);
+            Top(overflow.rectTransform,12,heading+292,width-24,22);
             Top(specialRect,12,height-footer-12,width-24,footer);
         }
         private static void Top(RectTransform rect,float left,float top,float width,float height)
