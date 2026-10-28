@@ -1,0 +1,44 @@
+# Opt-in command permissions for the owner's trusted Unity project.
+# Install manually in C:\Users\Ya\.codex\rules\ and restart Codex.
+# This repository copy is NOT active permission configuration.
+# Reference: https://learn.chatgpt.com/docs/agent-configuration/rules
+#
+# IMPORTANT: `unity command ... eval` executes arbitrary C# in the Editor.
+# --project-path selects the Editor; it does not sandbox C# filesystem access.
+# No permissions for a general PowerShell/Python shell, installers or other projects.
+
+UNITY = ["unity", "C:\\Users\\Ya\\AppData\\Local\\Unity\\bin\\unity.exe"]
+PROJECT = [
+    "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster",
+    "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster",
+]
+
+prefix_rule(
+    pattern = [UNITY, "status", "--project-path", PROJECT],
+    decision = "allow",
+    justification = "Inspect this Unity Editor connection.",
+)
+
+prefix_rule(
+    pattern = [UNITY, "command", "--project-path", PROJECT],
+    decision = "allow",
+    justification = "Trusted Unity editing and QA, including C# eval, Play Mode, prefabs, screenshots and Console.",
+)
+
+prefix_rule(
+    pattern = [UNITY, "recompile", "--project-path", PROJECT],
+    decision = "allow",
+    justification = "Compile scripts in this Unity project.",
+)
+
+prefix_rule(
+    pattern = [UNITY, "test", PROJECT],
+    decision = "allow",
+    justification = "Run Unity tests in this project.",
+)
+
+prefix_rule(
+    pattern = [UNITY, "build", PROJECT],
+    decision = "allow",
+    justification = "Build this Unity project.",
+)

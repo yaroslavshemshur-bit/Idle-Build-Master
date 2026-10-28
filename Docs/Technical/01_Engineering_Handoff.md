@@ -1,5 +1,10 @@
 # Engineering baseline and chat handoff
 
+## Opt-in Unity command rules — 2026-10-28
+
+- Owner requested reusable Unity permissions. Prepared `Tools/Codex/unity-idle-build-master.rules` plus a short install guide and ten real `codex execpolicy check` results in `validation.json`. Project-specific Editor calls (including trusted C# eval), status, compilation, tests and builds match; other projects, missing selectors, installers and general PowerShell wrappers receive no allow from this file. Existing policies may independently allow or restrict those commands.
+- The file is a reviewable inactive draft. The owner can copy it into `C:\Users\Ya\.codex\rules\` and restart Codex; no active rules, sandbox configuration or approval settings were edited. C# eval keeps the Editor's file access: the project selector identifies the Editor, not a C# filesystem sandbox. AGENTS.md records the argument order needed for matching.
+
 ## New-candidate sale design — later clarification, 2026-10-28
 
 - Owner replaced discard with **sale for EXP** on the upcoming replacement screen. The player accepts the new item or sells that new candidate; current equipment is unchanged by selling it. No inventory/storage was added. Price depends on the Location where the item was found, so a stable provenance Location ID is required; the player's current Location is not a substitute. Exact formula/base prices/rounding/other factors and legacy unknown-source handling remain unresolved. Mockup `400 EXP` is not approved balance.
