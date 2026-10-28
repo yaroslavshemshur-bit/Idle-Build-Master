@@ -54,6 +54,7 @@ namespace IBM.Presentation.UI
             view.stageButton.onClick.AddListener(()=>Show(view.stage.text,catalog.Text("world.info")));
             view.powersButton.onClick.AddListener(OpenPowersBrowser);
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
+            if(view.reset!=null)view.reset.Inspect+=Show;
             view.dialogClose.onClick.AddListener(()=>{settingsOpen=false;view.dialog.SetActive(false);});
             view.dialogConfirm.onClick.AddListener(()=>{if(!string.IsNullOrEmpty(selectedPower)){Result(port.Choose(selectedPower));selectedPower=null;view.dialog.SetActive(false);Refresh();}});
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
@@ -89,12 +90,14 @@ namespace IBM.Presentation.UI
         public void SelectTab(int tab)
         {
             if(model!=null&&model.PowerOffer.Count>0)return;
-            if(tab>1||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
+            bool resetTab=tab==3&&view.reset!=null&&view.reset.Data!=null;
+            if((tab>1&&!resetTab)||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
             SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
             if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
             if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
             if(view.powerChoice!=null)view.powerChoice.gameObject.SetActive(false);
             if(view.powersBrowser!=null)view.powersBrowser.gameObject.SetActive(false);
+            if(view.reset!=null)view.reset.gameObject.SetActive(resetTab);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
             for(int i=0;i<view.tabs.Length;i++)
             {
@@ -109,6 +112,11 @@ namespace IBM.Presentation.UI
             if(view.powersBrowser==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
             view.powersBrowser.Bind(data);OpenPowersBrowser();return true;
         }
+        public bool ShowResetPreview(ResetPanelData data)
+        {
+            if(view.reset==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            view.reset.Bind(data);SelectTab(3);view.dialog.SetActive(false);return true;
+        }
         public void OpenPowersBrowser()
         {
             if(model!=null&&model.PowerOffer.Count>0)return;
@@ -117,6 +125,7 @@ namespace IBM.Presentation.UI
             if(view.powersBrowser.gameObject.activeSelf)return;
             powersReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
             view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
+            view.reset?.gameObject.SetActive(false);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
             view.powerChoice?.gameObject.SetActive(false);view.dialog.SetActive(false);view.powersBrowser.gameObject.SetActive(true);
         }

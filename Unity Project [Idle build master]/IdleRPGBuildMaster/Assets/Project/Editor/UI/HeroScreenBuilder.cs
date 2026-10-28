@@ -118,6 +118,7 @@ namespace IBM.Editor.UI
             EquipmentScreenBuilder.Attach(view);
             PowerChoiceBuilder.Attach(view);
             PowersBrowserBuilder.Attach(view);
+            ResetScreenBuilder.Attach(view);
             var actor=BuildActor();var hud=BuildActorHud();
             var presenter=shell.gameObject.AddComponent<HeroScreenPresenter>();presenter.catalog=c;presenter.view=view;presenter.actorPrefab=actor;presenter.hudPrefab=hud;
             PrefabUtility.SaveAsPrefabAsset(ui.gameObject,Prefabs+"UiRoot.prefab");UnityEngine.Object.DestroyImmediate(ui.gameObject);

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be00daffba97cb84b854c7f68e685701, type: 3}
+  m_Name: ResetScreenCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.ResetScreenCatalog
+  shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  points: {fileID: 21300000, guid: 2c9c4bdaa4b2d15468b911f0c31f1fc4, type: 3}
+  locked: {fileID: 21300000, guid: 25ae03277baf4e649bd4125c90c8f135, type: 3}
+  rowBackground: {fileID: 21300000, guid: 45ebd571a575d5b4aa66314db642d2f0, type: 3}
+  rewardBackground: {fileID: 21300000, guid: cc3e042f0ba04ad4aa2d2a8eb1e4f6a6, type: 3}
+  rowPrefab: {fileID: 5680618952125303538, guid: 188078d35a10e3d4c82285253f651090, type: 3}
+  icons:
+  - id: exp
+    sprite: {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+  - id: str
+    sprite: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: vit
+    sprite: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: agi
+    sprite: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: dex
+    sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: powers
+    sprite: {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+  - id: lock
+    sprite: {fileID: 21300000, guid: 25ae03277baf4e649bd4125c90c8f135, type: 3}
+  - id: stage
+    sprite: {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+  - id: equipment
+    sprite: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+  - id: regen
+    sprite: {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+  - id: overkill
+    sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+  - id: limit
+    sprite: {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+  ink: {r: 0.025, g: 0.12, b: 0.24, a: 1}
+  padding: 24
+  spacing: 6
+  headerHeight: 112
+  modeHeight: 62
+  rowHeight: 112
+  footerHeight: 130
