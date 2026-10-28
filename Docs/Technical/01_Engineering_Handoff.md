@@ -1,5 +1,12 @@
 # Engineering baseline and chat handoff
 
+## Power slot element separation — 2026-10-28
+
+- Owner requested separation of the six existing blank card backgrounds. `MAterials/UI Screens/Powers/Slots/Sliced_v1/` contains **30 RGBA PNGs**: six colors × card base / icon socket (frame and gradient backing together) / nameplate / description / level badge. ZIP, all-elements preview, an independent-layout 9-slice preview, six native recompositions and `slicing.json` are included. The manifest records source SHA256 hashes, top-left offsets, sizes and suggested Unity borders in L/B/R/T order.
+- Deterministic source-pixel cutting; no additional generation. One-pixel contour inset and inward edge color sampling remove flattened matte fringes. Plain card interiors are reconstructed from exposed gradients and smoothed; the original outer bevel remains. This is approximate background recovery from flattened PNGs, not recovery of an original layered file. Opaque interiors fix the prior 251–254 source alpha; original `Cleaned_v1` assets are unchanged.
+- Repeatable script: `Slots/Tools/slice_power_slots.py` (Pillow + NumPy). Verified 30 RGBA sprites with transparent outside rows/columns and opaque cores, unchanged source hashes, six native recompositions on dark/light backgrounds (mean RGB error approximately 0.9–2.2/255), and visually reviewed separate elements and independent 9-slice composition. Borders are recommendations demonstrated by the script; no Unity import, compilation or rendered Canvas check is claimed. UI implementation remains pending.
+- Branch `feature/power-choice-sliced-art` from `dev` at `6da42f8`; scoped artwork/script/handoff commit is merged with `--no-ff` after checks (exact revisions in Git). Existing Equipment reference moves/new helmet and unrelated Power mockups remain outside this increment.
+
 ## Power choice slot artwork only — 2026-10-28
 
 - Owner narrowed this increment to **six blank PNG backgrounds only**. Supplied `MAterials/UI Screens/Powers/Slots/1-3 tires.png` and `4-6tier.png` are preserved. Outputs: sibling `Cleaned_v1/`, six 1608×408 RGBA whole-card sprites, preview, prompt provenance, packaging script and verification; sibling ZIP contains just the six PNGs.

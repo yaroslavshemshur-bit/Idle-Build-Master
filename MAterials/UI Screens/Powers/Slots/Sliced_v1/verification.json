@@ -1,0 +1,56 @@
+{
+  "sprite_count": 30,
+  "rgba": true,
+  "transparent_exterior_edges": true,
+  "opaque_interior_present": true,
+  "cards": [
+    {
+      "tier": 1,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        1.7986,
+        1.0117
+      ]
+    },
+    {
+      "tier": 2,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        2.1537,
+        1.4019
+      ]
+    },
+    {
+      "tier": 3,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        1.5818,
+        1.0549
+      ]
+    },
+    {
+      "tier": 4,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        1.8438,
+        1.418
+      ]
+    },
+    {
+      "tier": 5,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        1.3125,
+        0.9268
+      ]
+    },
+    {
+      "tier": 6,
+      "source_unchanged": true,
+      "reassembly_rgb_mae_dark_light": [
+        1.6453,
+        1.3761
+      ]
+    }
+  ]
+}

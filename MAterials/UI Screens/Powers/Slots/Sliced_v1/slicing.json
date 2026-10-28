@@ -1,0 +1,582 @@
+{
+  "method": "Deterministic source-pixel cuts with clean AA silhouettes; plain card interiors reconstructed from exposed colors, outside bevel preserved.",
+  "coordinates": "Top-left image origin. Unity 9-slice borders are LEFT/BOTTOM/RIGHT/TOP.",
+  "cards": [
+    {
+      "tier": 1,
+      "color": "grey",
+      "source": "Cleaned_v1/power_slot_tier_1_grey.png",
+      "source_sha256": "ae3dfed7d6dac7faf944f1ef946be5dc230c57fa69fd9bd315c5355f0e66a9c9",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_1_grey_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 1.0198,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_1_grey_icon_socket.png",
+          "offset_top_left": [
+            36,
+            34
+          ],
+          "size": [
+            350,
+            345
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_1_grey_nameplate.png",
+          "offset_top_left": [
+            390,
+            30
+          ],
+          "size": [
+            587,
+            138
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_1_grey_description.png",
+          "offset_top_left": [
+            390,
+            175
+          ],
+          "size": [
+            1198,
+            205
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_1_grey_level_badge.png",
+          "offset_top_left": [
+            1343,
+            40
+          ],
+          "size": [
+            231,
+            113
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        1.7986,
+        1.0117
+      ]
+    },
+    {
+      "tier": 2,
+      "color": "green",
+      "source": "Cleaned_v1/power_slot_tier_2_green.png",
+      "source_sha256": "0c1af16eb1aa43e6011f19ad3ff54635a5d1f57996684ae97d4be351eae02838",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_2_green_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 1.4826,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_2_green_icon_socket.png",
+          "offset_top_left": [
+            33,
+            35
+          ],
+          "size": [
+            339,
+            342
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_2_green_nameplate.png",
+          "offset_top_left": [
+            381,
+            35
+          ],
+          "size": [
+            503,
+            133
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_2_green_description.png",
+          "offset_top_left": [
+            380,
+            180
+          ],
+          "size": [
+            1204,
+            195
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_2_green_level_badge.png",
+          "offset_top_left": [
+            1352,
+            43
+          ],
+          "size": [
+            218,
+            113
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        2.1537,
+        1.4019
+      ]
+    },
+    {
+      "tier": 3,
+      "color": "blue",
+      "source": "Cleaned_v1/power_slot_tier_3_blue.png",
+      "source_sha256": "384013265c1d3ad5d10accc0ea631bb05f24bcf87e3eb4499967d697a2d78eeb",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_3_blue_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 1.3364,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_3_blue_icon_socket.png",
+          "offset_top_left": [
+            33,
+            35
+          ],
+          "size": [
+            344,
+            341
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_3_blue_nameplate.png",
+          "offset_top_left": [
+            384,
+            31
+          ],
+          "size": [
+            567,
+            137
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_3_blue_description.png",
+          "offset_top_left": [
+            383,
+            177
+          ],
+          "size": [
+            1202,
+            204
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_3_blue_level_badge.png",
+          "offset_top_left": [
+            1339,
+            43
+          ],
+          "size": [
+            231,
+            111
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        1.5818,
+        1.0549
+      ]
+    },
+    {
+      "tier": 4,
+      "color": "purple",
+      "source": "Cleaned_v1/power_slot_tier_4_purple.png",
+      "source_sha256": "88ec3659ef3e4c2f88feae464bd2ce8f6ad58b668aa8f8835005419e915105db",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_4_purple_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 1.3316,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_4_purple_icon_socket.png",
+          "offset_top_left": [
+            32,
+            34
+          ],
+          "size": [
+            350,
+            343
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_4_purple_nameplate.png",
+          "offset_top_left": [
+            390,
+            31
+          ],
+          "size": [
+            586,
+            130
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_4_purple_description.png",
+          "offset_top_left": [
+            389,
+            171
+          ],
+          "size": [
+            1197,
+            208
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_4_purple_level_badge.png",
+          "offset_top_left": [
+            1346,
+            39
+          ],
+          "size": [
+            229,
+            112
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        1.8438,
+        1.418
+      ]
+    },
+    {
+      "tier": 5,
+      "color": "gold",
+      "source": "Cleaned_v1/power_slot_tier_5_gold.png",
+      "source_sha256": "86c10139ca07447e96cd7336d7b14be906954e857a19d090a2a40ee072d12f5b",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_5_gold_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 0.9687,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_5_gold_icon_socket.png",
+          "offset_top_left": [
+            36,
+            38
+          ],
+          "size": [
+            349,
+            339
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_5_gold_nameplate.png",
+          "offset_top_left": [
+            392,
+            32
+          ],
+          "size": [
+            474,
+            134
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_5_gold_description.png",
+          "offset_top_left": [
+            388,
+            178
+          ],
+          "size": [
+            1198,
+            203
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_5_gold_level_badge.png",
+          "offset_top_left": [
+            1343,
+            44
+          ],
+          "size": [
+            226,
+            111
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        1.3125,
+        0.9268
+      ]
+    },
+    {
+      "tier": 6,
+      "color": "red",
+      "source": "Cleaned_v1/power_slot_tier_6_red.png",
+      "source_sha256": "1aa93552bb385ee05b7234a87d86158bd2eb9e9b2341454b5839f778da7e195a",
+      "source_size": [
+        1608,
+        408
+      ],
+      "base_file": "power_6_red_card_base.png",
+      "base_border_lbrt": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "hidden_background_fit_rmse": 1.5664,
+      "objects": [
+        {
+          "part": "icon_socket",
+          "file": "power_6_red_icon_socket.png",
+          "offset_top_left": [
+            35,
+            35
+          ],
+          "size": [
+            343,
+            341
+          ],
+          "suggested_border_lbrt": [
+            56,
+            56,
+            56,
+            56
+          ]
+        },
+        {
+          "part": "nameplate",
+          "file": "power_6_red_nameplate.png",
+          "offset_top_left": [
+            387,
+            32
+          ],
+          "size": [
+            566,
+            137
+          ],
+          "suggested_border_lbrt": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "part": "description",
+          "file": "power_6_red_description.png",
+          "offset_top_left": [
+            382,
+            177
+          ],
+          "size": [
+            1202,
+            203
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "part": "level_badge",
+          "file": "power_6_red_level_badge.png",
+          "offset_top_left": [
+            1338,
+            43
+          ],
+          "size": [
+            228,
+            112
+          ],
+          "suggested_border_lbrt": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      ],
+      "reassembly_rgb_mae_dark_light": [
+        1.6453,
+        1.3761
+      ]
+    }
+  ]
+}
