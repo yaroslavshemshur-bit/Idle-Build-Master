@@ -11,11 +11,12 @@ namespace IBM.Presentation.UI
         CommandResult Choose(string id);
     }
     // Only this adapter knows the composition root; Views never receive GameSession.
-    internal sealed class HeroScreenPort : IHeroScreenPort
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
+        public System.Collections.Generic.IReadOnlyList<EquippedItemData> ReadEquipment()=>root.Session.ReadEquipmentScreen(root.Balance);
         public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,stat,count));
         public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
         public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));

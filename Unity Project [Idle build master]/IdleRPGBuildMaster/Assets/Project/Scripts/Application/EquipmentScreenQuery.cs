@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public readonly struct EquipmentStatData
+    {
+        public readonly CombatStat Stat;
+        public readonly GameNumber Value;
+        public EquipmentStatData(CombatStat stat, GameNumber value) { Stat=stat; Value=value; }
+    }
+
+    // Read-only projection of equipped instances; never exposes spare inventory or mutable state.
+    public sealed class EquippedItemData
+    {
+        public readonly string Slot, DefinitionId;
+        public readonly ulong InstanceId;
+        public readonly int Level;
+        public readonly ItemRarity Rarity;
+        public readonly bool Procedural;
+        public readonly IReadOnlyList<EquipmentStatData> Stats;
+        public readonly IReadOnlyList<string> EffectIds;
+        public EquippedItemData(string slot, string definitionId, ulong instanceId, int level,
+            ItemRarity rarity, bool procedural, IReadOnlyList<EquipmentStatData> stats,
+            IReadOnlyList<string> effectIds)
+        {
+            Slot=slot; DefinitionId=definitionId; InstanceId=instanceId; Level=level;
+            Rarity=rarity; Procedural=procedural;
+            Stats=new List<EquipmentStatData>(stats).AsReadOnly();
+            EffectIds=new List<string>(effectIds).AsReadOnly();
+        }
+    }
+
+    public sealed partial class GameSession
+    {
+        public IReadOnlyList<EquippedItemData> ReadEquipmentScreen(BalanceCatalog balance)
+        {
+            if(balance==null)throw new ArgumentNullException(nameof(balance));
+            var result=new List<EquippedItemData>();
+            ProceduralGearGenerator generator=null;
+            foreach(var equipped in _state.Run.EquippedItems)
+            {
+                ItemInstanceState item=null;
+                foreach(var candidate in _state.Run.Inventory)
+                    if(candidate.InstanceId==equipped.Value){item=candidate;break;}
+                if(item==null||!_catalog.Items.TryGetValue(item.DefinitionId,out var definition))
+                    throw new InvalidOperationException("Equipped item is absent from the authoritative item set.");
+                var stats=new List<EquipmentStatData>();
+                if(item.Procedural)
+                {
+                    generator=generator??new ProceduralGearGenerator(_catalog,balance);
+                    foreach(var affix in item.AffixIds)
+                    {
+                        var modifier=generator.ResolveAffix(affix,item.ItemLevel);
+                        stats.Add(new EquipmentStatData(modifier.Target,modifier.Amount));
+                    }
+                }
+                var effects=new List<string>();
+                foreach(var id in definition.EffectIds)effects.Add(id.Value);
+                result.Add(new EquippedItemData(equipped.Key,item.DefinitionId.Value,item.InstanceId,
+                    item.ItemLevel,item.Rarity,item.Procedural,stats,effects));
+            }
+            result.Sort((a,b)=>StringComparer.Ordinal.Compare(a.Slot,b.Slot));
+            return result.AsReadOnly();
+        }
+    }
+}

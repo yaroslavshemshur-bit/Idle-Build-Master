@@ -25,19 +25,21 @@ namespace IBM.Presentation.UI
         private string selectedPower;
         private bool settingsOpen;
         private bool languageChanged;
+        public int SelectedTab { get; private set; }
         private readonly List<Button> choices=new List<Button>();
         private readonly Dictionary<ulong,ActorBinding> actors=new Dictionary<ulong,ActorBinding>();
         private readonly Stack<ActorBinding> pool=new Stack<ActorBinding>();
         private readonly List<ulong> removals=new List<ulong>();
         private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot; }
 
-        public void Bind(IHeroScreenPort value) { port=value;Refresh(); }
+        public void Bind(IHeroScreenPort value) { port=value;view.equipment?.Bind(value as IEquipmentScreenPort);Refresh(); }
         private void Awake()
         {
             view.autoPushButton.onClick.AddListener(()=> { if(model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{mode=m;Refresh();});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>Show(catalog.Text("stat."+index),catalog.Text("stat.info."+index)));}
-            for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>{if(tab!=0)Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));});}
+            for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
+            if(view.equipment!=null)view.equipment.Inspect+=Show;
             view.expButton.onClick.AddListener(()=>Show(catalog.Text("exp"),catalog.Text("exp.info")));
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>Show(catalog.Text("derived."+index),catalog.Text("derived.info."+index)));}
             view.settingsButton.onClick.AddListener(ShowSettings);
@@ -76,6 +78,20 @@ namespace IBM.Presentation.UI
             }
         }
         private IEnumerable<string> Names(IReadOnlyList<string> ids) { foreach(var id in ids)yield return catalog.Text(id); }
+        public void SelectTab(int tab)
+        {
+            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(tab>1||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
+            SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
+            if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
+            for(int i=0;i<view.tabs.Length;i++)
+            {
+                var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite(i==tab?"owner.nav.selected":"owner.nav");
+                if(image is UiRoundedPanel skin)
+                {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
+                image.sprite=sprite;image.color=Color.white;
+            }
+        }
         private void Buy(int index) { if(port==null)return;var fresh=port.Read(mode);var p=fresh.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count)); }
         private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text("error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
@@ -163,6 +179,7 @@ namespace IBM.Presentation.UI
         private void LateUpdate()
         {
             view.panel.anchorMax=new Vector2(1,catalog.panelTop);view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
+            if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
             var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
             var rect=new Rect(corners[0],corners[2]-corners[0]);
             foreach(var pair in actors)
