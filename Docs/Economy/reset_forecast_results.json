@@ -1,0 +1,4039 @@
+{
+  "date": "2026-10-09",
+  "seed": 20261009,
+  "checks": 2113,
+  "retained": [
+    {
+      "level": 0,
+      "p": 0,
+      "mean": 0,
+      "expected": 0,
+      "any": 0,
+      "allSix": 0,
+      "sameItemFiveResets": 0,
+      "anyOf100Duplicates": 0
+    },
+    {
+      "level": 1,
+      "p": 0.1,
+      "mean": 0.5949,
+      "expected": 0.6,
+      "any": 0.4658,
+      "allSix": 0,
+      "sameItemFiveResets": 0,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 3,
+      "p": 0.271,
+      "mean": 1.6238,
+      "expected": 1.626,
+      "any": 0.8502,
+      "allSix": 0.0004,
+      "sameItemFiveResets": 0.0015,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 5,
+      "p": 0.40951,
+      "mean": 2.45,
+      "expected": 2.4571,
+      "any": 0.957,
+      "allSix": 0.0051,
+      "sameItemFiveResets": 0.0115,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 10,
+      "p": 0.651322,
+      "mean": 3.9026,
+      "expected": 3.9079,
+      "any": 0.9985,
+      "allSix": 0.0754,
+      "sameItemFiveResets": 0.1172,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 13,
+      "p": 0.745813,
+      "mean": 4.4784,
+      "expected": 4.4749,
+      "any": 0.9995,
+      "allSix": 0.1723,
+      "sameItemFiveResets": 0.2308,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 20,
+      "p": 0.878423,
+      "mean": 5.2773,
+      "expected": 5.2705,
+      "any": 1,
+      "allSix": 0.4616,
+      "sameItemFiveResets": 0.523,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 30,
+      "p": 0.957609,
+      "mean": 5.7435,
+      "expected": 5.7457,
+      "any": 1,
+      "allSix": 0.7694,
+      "sameItemFiveResets": 0.8053,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 50,
+      "p": 0.994846,
+      "mean": 5.9695,
+      "expected": 5.9691,
+      "any": 1,
+      "allSix": 0.9698,
+      "sameItemFiveResets": 0.9745,
+      "anyOf100Duplicates": 1
+    },
+    {
+      "level": 94,
+      "p": 1,
+      "mean": 6,
+      "expected": 6,
+      "any": 1,
+      "allSix": 1,
+      "sameItemFiveResets": 1,
+      "anyOf100Duplicates": 1
+    }
+  ],
+  "feedback": [
+    {
+      "rewardPeriod": 35,
+      "amplifierExponent": 0,
+      "oneRunFeedback": 0.4762,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 35,
+      "amplifierExponent": 0.25,
+      "oneRunFeedback": 0.5952,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 35,
+      "amplifierExponent": 0.5,
+      "oneRunFeedback": 0.7143,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 35,
+      "amplifierExponent": 2,
+      "oneRunFeedback": 1.4286,
+      "stableInLocalApproximation": false
+    },
+    {
+      "rewardPeriod": 35,
+      "amplifierExponent": 3,
+      "oneRunFeedback": 1.9048,
+      "stableInLocalApproximation": false
+    },
+    {
+      "rewardPeriod": 50,
+      "amplifierExponent": 0,
+      "oneRunFeedback": 0.3333,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 50,
+      "amplifierExponent": 0.25,
+      "oneRunFeedback": 0.4167,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 50,
+      "amplifierExponent": 0.5,
+      "oneRunFeedback": 0.5,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 50,
+      "amplifierExponent": 2,
+      "oneRunFeedback": 1,
+      "stableInLocalApproximation": false
+    },
+    {
+      "rewardPeriod": 50,
+      "amplifierExponent": 3,
+      "oneRunFeedback": 1.3333,
+      "stableInLocalApproximation": false
+    },
+    {
+      "rewardPeriod": 75,
+      "amplifierExponent": 0,
+      "oneRunFeedback": 0.2222,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 75,
+      "amplifierExponent": 0.25,
+      "oneRunFeedback": 0.2778,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 75,
+      "amplifierExponent": 0.5,
+      "oneRunFeedback": 0.3333,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 75,
+      "amplifierExponent": 2,
+      "oneRunFeedback": 0.6667,
+      "stableInLocalApproximation": true
+    },
+    {
+      "rewardPeriod": 75,
+      "amplifierExponent": 3,
+      "oneRunFeedback": 0.8889,
+      "stableInLocalApproximation": true
+    }
+  ],
+  "trajectories": [
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 51,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 23,
+          "farm": 100,
+          "cashBeforeSpend": 23,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 30,
+          "farm": 100,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 82,
+          "payout": 82,
+          "farm": 100,
+          "cashBeforeSpend": 120,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 97,
+          "payout": 220,
+          "farm": 100,
+          "cashBeforeSpend": 304,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 115,
+          "payout": 719,
+          "farm": 100,
+          "cashBeforeSpend": 1960,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 128,
+          "payout": 1692,
+          "farm": 100,
+          "cashBeforeSpend": 8464,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 141,
+          "payout": 3981,
+          "farm": 100,
+          "cashBeforeSpend": 29576,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 13,
+      "firstDepth200": 29,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 23,
+          "farm": 100,
+          "cashBeforeSpend": 23,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 30,
+          "farm": 100,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 82,
+          "payout": 82,
+          "farm": 100,
+          "cashBeforeSpend": 120,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 135,
+          "payout": 2682,
+          "farm": 100,
+          "cashBeforeSpend": 3065,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 195,
+          "payout": 138949,
+          "farm": 100,
+          "cashBeforeSpend": 229671,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 224,
+          "payout": 936329,
+          "farm": 100,
+          "cashBeforeSpend": 2253946,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 246,
+          "payout": 3981071,
+          "farm": 100,
+          "cashBeforeSpend": 24493642,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 18,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 82,
+          "farm": 1000,
+          "cashBeforeSpend": 82,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 95,
+          "payout": 193,
+          "farm": 1000,
+          "cashBeforeSpend": 193,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 113,
+          "payout": 630,
+          "farm": 1000,
+          "cashBeforeSpend": 964,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 130,
+          "payout": 1930,
+          "farm": 1000,
+          "cashBeforeSpend": 2677,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 146,
+          "payout": 5531,
+          "farm": 1000,
+          "cashBeforeSpend": 23464,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 159,
+          "payout": 13010,
+          "farm": 1000,
+          "cashBeforeSpend": 95466,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 172,
+          "payout": 30599,
+          "farm": 1000,
+          "cashBeforeSpend": 339683,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 1,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 6,
+      "firstDepth200": 11,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 82,
+          "farm": 1000,
+          "cashBeforeSpend": 82,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 95,
+          "payout": 193,
+          "farm": 1000,
+          "cashBeforeSpend": 193,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 150,
+          "payout": 7196,
+          "farm": 1000,
+          "cashBeforeSpend": 8172,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 198,
+          "payout": 169266,
+          "farm": 1000,
+          "cashBeforeSpend": 188528,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 240,
+          "payout": 2682695,
+          "farm": 1000,
+          "cashBeforeSpend": 4042253,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 261,
+          "payout": 10680004,
+          "farm": 1000,
+          "cashBeforeSpend": 40369913,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 279,
+          "payout": 34902548,
+          "farm": 1000,
+          "cashBeforeSpend": 363761617,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": 14,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 87,
+          "farm": 0,
+          "cashBeforeSpend": 87,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 98,
+          "payout": 235,
+          "farm": 0,
+          "cashBeforeSpend": 240,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 120,
+          "payout": 1000,
+          "farm": 0,
+          "cashBeforeSpend": 1214,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 138,
+          "payout": 3268,
+          "farm": 0,
+          "cashBeforeSpend": 4503,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 158,
+          "payout": 12181,
+          "farm": 0,
+          "cashBeforeSpend": 31526,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 172,
+          "payout": 30599,
+          "farm": 0,
+          "cashBeforeSpend": 174517,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 185,
+          "payout": 71968,
+          "farm": 0,
+          "cashBeforeSpend": 763513,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 5,
+      "firstDepth200": 8,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 87,
+          "farm": 0,
+          "cashBeforeSpend": 87,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 98,
+          "payout": 235,
+          "farm": 0,
+          "cashBeforeSpend": 240,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 163,
+          "payout": 16926,
+          "farm": 0,
+          "cashBeforeSpend": 18050,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 219,
+          "payout": 673862,
+          "farm": 0,
+          "cashBeforeSpend": 717106,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 261,
+          "payout": 10680004,
+          "farm": 0,
+          "cashBeforeSpend": 26228124,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 287,
+          "payout": 59078379,
+          "farm": 0,
+          "cashBeforeSpend": 140090127,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 312,
+          "payout": 305994968,
+          "farm": 0,
+          "cashBeforeSpend": 2886939426,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 8,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 180,
+          "farm": 100,
+          "cashBeforeSpend": 180,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 111,
+          "payout": 553,
+          "farm": 100,
+          "cashBeforeSpend": 600,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 139,
+          "payout": 3490,
+          "farm": 100,
+          "cashBeforeSpend": 3689,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 155,
+          "payout": 10000,
+          "farm": 100,
+          "cashBeforeSpend": 12397,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 172,
+          "payout": 30599,
+          "farm": 100,
+          "cashBeforeSpend": 139224,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 188,
+          "payout": 87671,
+          "farm": 100,
+          "cashBeforeSpend": 98659,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 198,
+          "payout": 169266,
+          "farm": 100,
+          "cashBeforeSpend": 2584821,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 4,
+      "firstDepth200": 6,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 180,
+          "farm": 100,
+          "cashBeforeSpend": 180,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 122,
+          "payout": 1140,
+          "farm": 100,
+          "cashBeforeSpend": 1172,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 191,
+          "payout": 106800,
+          "farm": 100,
+          "cashBeforeSpend": 112247,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 237,
+          "payout": 2202201,
+          "farm": 100,
+          "cashBeforeSpend": 2591912,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 275,
+          "payout": 26826957,
+          "farm": 100,
+          "cashBeforeSpend": 57510022,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 304,
+          "payout": 180776867,
+          "farm": 100,
+          "cashBeforeSpend": 421600703,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 324,
+          "payout": 673862716,
+          "farm": 100,
+          "cashBeforeSpend": 4544046664,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 4,
+      "firstDepth200": 22,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 517,
+          "farm": 1000,
+          "cashBeforeSpend": 517,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 137,
+          "payout": 3059,
+          "farm": 1000,
+          "cashBeforeSpend": 3082,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 166,
+          "payout": 20619,
+          "farm": 1000,
+          "cashBeforeSpend": 25594,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 185,
+          "payout": 71968,
+          "farm": 1000,
+          "cashBeforeSpend": 76891,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 201,
+          "payout": 206198,
+          "farm": 1000,
+          "cashBeforeSpend": 833682,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 214,
+          "payout": 484969,
+          "farm": 1000,
+          "cashBeforeSpend": 3114255,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 227,
+          "payout": 1140624,
+          "farm": 1000,
+          "cashBeforeSpend": 8118175,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 3,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 3,
+      "firstDepth200": 4,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 517,
+          "farm": 1000,
+          "cashBeforeSpend": 517,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 150,
+          "payout": 7196,
+          "farm": 1000,
+          "cashBeforeSpend": 7290,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 231,
+          "payout": 1483981,
+          "farm": 1000,
+          "cashBeforeSpend": 1638754,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 275,
+          "payout": 26826957,
+          "farm": 1000,
+          "cashBeforeSpend": 28125438,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 313,
+          "payout": 326802758,
+          "farm": 1000,
+          "cashBeforeSpend": 863634866,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 335,
+          "payout": 1389495494,
+          "farm": 1000,
+          "cashBeforeSpend": 6311110666,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 359,
+          "payout": 6738627168,
+          "farm": 1000,
+          "cashBeforeSpend": 24978446851,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": 3,
+      "firstDepth200": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 768,
+          "farm": 0,
+          "cashBeforeSpend": 768,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 148,
+          "payout": 6309,
+          "farm": 0,
+          "cashBeforeSpend": 6326,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 182,
+          "payout": 59078,
+          "farm": 0,
+          "cashBeforeSpend": 78413,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 202,
+          "payout": 220220,
+          "farm": 0,
+          "cashBeforeSpend": 347891,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 221,
+          "payout": 768624,
+          "farm": 0,
+          "cashBeforeSpend": 3161302,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 234,
+          "payout": 1807768,
+          "farm": 0,
+          "cashBeforeSpend": 15414231,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 247,
+          "payout": 4251786,
+          "farm": 0,
+          "cashBeforeSpend": 61897332,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 2,
+      "firstDepth200": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 768,
+          "farm": 0,
+          "cashBeforeSpend": 768,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 162,
+          "payout": 15848,
+          "farm": 0,
+          "cashBeforeSpend": 16022,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 258,
+          "payout": 8767123,
+          "farm": 0,
+          "cashBeforeSpend": 9327158,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 307,
+          "payout": 220220194,
+          "farm": 0,
+          "cashBeforeSpend": 276593791,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 350,
+          "payout": 3727593720,
+          "farm": 0,
+          "cashBeforeSpend": 4770061681,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 372,
+          "payout": 15848931924,
+          "farm": 0,
+          "cashBeforeSpend": 72300024991,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 393,
+          "payout": 63095734448,
+          "farm": 0,
+          "cashBeforeSpend": 316834637089,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 2,
+      "firstDepth200": 6,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 1389,
+          "farm": 100,
+          "cashBeforeSpend": 1389,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 158,
+          "payout": 12181,
+          "farm": 100,
+          "cashBeforeSpend": 12434,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 194,
+          "payout": 130102,
+          "farm": 100,
+          "cashBeforeSpend": 177007,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 213,
+          "payout": 454090,
+          "farm": 100,
+          "cashBeforeSpend": 730688,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 233,
+          "payout": 1692666,
+          "farm": 100,
+          "cashBeforeSpend": 5748635,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 246,
+          "payout": 3981071,
+          "farm": 100,
+          "cashBeforeSpend": 25546877,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 258,
+          "payout": 8767123,
+          "farm": 100,
+          "cashBeforeSpend": 80922806,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 2,
+      "firstDepth200": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 1389,
+          "farm": 100,
+          "cashBeforeSpend": 1389,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 182,
+          "payout": 59078,
+          "farm": 100,
+          "cashBeforeSpend": 59116,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 272,
+          "payout": 22022019,
+          "farm": 100,
+          "cashBeforeSpend": 23671946,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 321,
+          "payout": 553168119,
+          "farm": 100,
+          "cashBeforeSpend": 556831797,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 358,
+          "payout": 6309573444,
+          "farm": 100,
+          "cashBeforeSpend": 16164106817,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 382,
+          "payout": 30599496872,
+          "farm": 100,
+          "cashBeforeSpend": 141839715158,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 400,
+          "payout": 100000000000,
+          "farm": 100,
+          "cashBeforeSpend": 914220676290,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 2,
+      "firstDepth200": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 3727,
+          "farm": 1000,
+          "cashBeforeSpend": 3727,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 179,
+          "payout": 48496,
+          "farm": 1000,
+          "cashBeforeSpend": 49645,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 220,
+          "payout": 719685,
+          "farm": 1000,
+          "cashBeforeSpend": 958062,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 239,
+          "payout": 2511886,
+          "farm": 1000,
+          "cashBeforeSpend": 5253804,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 258,
+          "payout": 8767123,
+          "farm": 1000,
+          "cashBeforeSpend": 39967880,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 271,
+          "payout": 20619860,
+          "farm": 1000,
+          "cashBeforeSpend": 170455765,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 283,
+          "payout": 45409096,
+          "farm": 1000,
+          "cashBeforeSpend": 552800332,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 35,
+      "build": 10,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 2,
+      "firstDepth200": 2,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 3727,
+          "farm": 1000,
+          "cashBeforeSpend": 3727,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 205,
+          "payout": 268269,
+          "farm": 1000,
+          "cashBeforeSpend": 268818,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 305,
+          "payout": 193069772,
+          "farm": 1000,
+          "cashBeforeSpend": 205260489,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 351,
+          "payout": 3981071705,
+          "farm": 1000,
+          "cashBeforeSpend": 5407784996,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 389,
+          "payout": 48496934285,
+          "farm": 1000,
+          "cashBeforeSpend": 130302340771,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 411,
+          "payout": 206198600950,
+          "farm": 1000,
+          "cashBeforeSpend": 586085221161,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 432,
+          "payout": 820891415963,
+          "farm": 1000,
+          "cashBeforeSpend": 5107429742491,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 18,
+          "farm": 100,
+          "cashBeforeSpend": 18,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 21,
+          "farm": 100,
+          "cashBeforeSpend": 29,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 79,
+          "payout": 38,
+          "farm": 100,
+          "cashBeforeSpend": 52,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 90,
+          "payout": 63,
+          "farm": 100,
+          "cashBeforeSpend": 64,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 100,
+          "payout": 100,
+          "farm": 100,
+          "cashBeforeSpend": 513,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 111,
+          "payout": 165,
+          "farm": 100,
+          "cashBeforeSpend": 1248,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 122,
+          "payout": 275,
+          "farm": 100,
+          "cashBeforeSpend": 3188,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 50,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 18,
+          "farm": 100,
+          "cashBeforeSpend": 18,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 21,
+          "farm": 100,
+          "cashBeforeSpend": 29,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 79,
+          "payout": 38,
+          "farm": 100,
+          "cashBeforeSpend": 52,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 104,
+          "payout": 120,
+          "farm": 100,
+          "cashBeforeSpend": 135,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 139,
+          "payout": 602,
+          "farm": 100,
+          "cashBeforeSpend": 980,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 159,
+          "payout": 1513,
+          "farm": 100,
+          "cashBeforeSpend": 11060,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 181,
+          "payout": 4168,
+          "farm": 100,
+          "cashBeforeSpend": 14242,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 73,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 43,
+          "farm": 1000,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 88,
+          "payout": 57,
+          "farm": 1000,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 103,
+          "payout": 114,
+          "farm": 1000,
+          "cashBeforeSpend": 179,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 113,
+          "payout": 181,
+          "farm": 1000,
+          "cashBeforeSpend": 432,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 126,
+          "payout": 331,
+          "farm": 1000,
+          "cashBeforeSpend": 1363,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 136,
+          "payout": 524,
+          "farm": 1000,
+          "cashBeforeSpend": 3220,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 146,
+          "payout": 831,
+          "farm": 1000,
+          "cashBeforeSpend": 6064,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 1,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 25,
+      "firstDepth200": 68,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 43,
+          "farm": 1000,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 88,
+          "payout": 57,
+          "farm": 1000,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 117,
+          "payout": 218,
+          "farm": 1000,
+          "cashBeforeSpend": 259,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 147,
+          "payout": 870,
+          "farm": 1000,
+          "cashBeforeSpend": 875,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 173,
+          "payout": 2884,
+          "farm": 1000,
+          "cashBeforeSpend": 10474,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 192,
+          "payout": 6918,
+          "farm": 1000,
+          "cashBeforeSpend": 51618,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 208,
+          "payout": 14454,
+          "farm": 1000,
+          "cashBeforeSpend": 141047,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": 59,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 45,
+          "farm": 0,
+          "cashBeforeSpend": 45,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 91,
+          "payout": 66,
+          "farm": 0,
+          "cashBeforeSpend": 86,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 106,
+          "payout": 131,
+          "farm": 0,
+          "cashBeforeSpend": 233,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 120,
+          "payout": 251,
+          "farm": 0,
+          "cashBeforeSpend": 325,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 135,
+          "payout": 501,
+          "farm": 0,
+          "cashBeforeSpend": 1163,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 145,
+          "payout": 794,
+          "farm": 0,
+          "cashBeforeSpend": 2881,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 155,
+          "payout": 1258,
+          "farm": 0,
+          "cashBeforeSpend": 5682,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 20,
+      "firstDepth200": 40,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 45,
+          "farm": 0,
+          "cashBeforeSpend": 45,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 91,
+          "payout": 66,
+          "farm": 0,
+          "cashBeforeSpend": 86,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 124,
+          "payout": 301,
+          "farm": 0,
+          "cashBeforeSpend": 412,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 156,
+          "payout": 1318,
+          "farm": 0,
+          "cashBeforeSpend": 2018,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 188,
+          "payout": 5754,
+          "farm": 0,
+          "cashBeforeSpend": 13171,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 206,
+          "payout": 13182,
+          "farm": 0,
+          "cashBeforeSpend": 75285,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 223,
+          "payout": 28840,
+          "farm": 0,
+          "cashBeforeSpend": 238709,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 42,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 75,
+          "farm": 100,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 104,
+          "payout": 120,
+          "farm": 100,
+          "cashBeforeSpend": 147,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 122,
+          "payout": 275,
+          "farm": 100,
+          "cashBeforeSpend": 370,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 132,
+          "payout": 436,
+          "farm": 100,
+          "cashBeforeSpend": 1065,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 145,
+          "payout": 794,
+          "farm": 100,
+          "cashBeforeSpend": 4078,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 155,
+          "payout": 1258,
+          "farm": 100,
+          "cashBeforeSpend": 10677,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 165,
+          "payout": 1995,
+          "farm": 100,
+          "cashBeforeSpend": 24126,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 15,
+      "firstDepth200": 23,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 75,
+          "farm": 100,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 104,
+          "payout": 120,
+          "farm": 100,
+          "cashBeforeSpend": 147,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 145,
+          "payout": 794,
+          "farm": 100,
+          "cashBeforeSpend": 898,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 176,
+          "payout": 3311,
+          "farm": 100,
+          "cashBeforeSpend": 3433,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 201,
+          "payout": 10471,
+          "farm": 100,
+          "cashBeforeSpend": 38451,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 218,
+          "payout": 22908,
+          "farm": 100,
+          "cashBeforeSpend": 146415,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 235,
+          "payout": 50118,
+          "farm": 100,
+          "cashBeforeSpend": 237512,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 27,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 158,
+          "farm": 1000,
+          "cashBeforeSpend": 158,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 127,
+          "payout": 346,
+          "farm": 1000,
+          "cashBeforeSpend": 371,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 143,
+          "payout": 724,
+          "farm": 1000,
+          "cashBeforeSpend": 1271,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 156,
+          "payout": 1318,
+          "farm": 1000,
+          "cashBeforeSpend": 2068,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 169,
+          "payout": 2398,
+          "farm": 1000,
+          "cashBeforeSpend": 7243,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 179,
+          "payout": 3801,
+          "farm": 1000,
+          "cashBeforeSpend": 14646,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 189,
+          "payout": 6025,
+          "farm": 1000,
+          "cashBeforeSpend": 10128,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 3,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 8,
+      "firstDepth200": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 158,
+          "farm": 1000,
+          "cashBeforeSpend": 158,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 137,
+          "payout": 549,
+          "farm": 1000,
+          "cashBeforeSpend": 559,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 176,
+          "payout": 3311,
+          "farm": 1000,
+          "cashBeforeSpend": 4553,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 205,
+          "payout": 12589,
+          "farm": 1000,
+          "cashBeforeSpend": 15387,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 228,
+          "payout": 36307,
+          "farm": 1000,
+          "cashBeforeSpend": 130098,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 244,
+          "payout": 75857,
+          "farm": 1000,
+          "cashBeforeSpend": 341373,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 256,
+          "payout": 131825,
+          "farm": 1000,
+          "cashBeforeSpend": 1404344,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": 16,
+      "firstDepth200": 85,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 208,
+          "farm": 0,
+          "cashBeforeSpend": 208,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 134,
+          "payout": 478,
+          "farm": 0,
+          "cashBeforeSpend": 553,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 155,
+          "payout": 1258,
+          "farm": 0,
+          "cashBeforeSpend": 2121,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 168,
+          "payout": 2290,
+          "farm": 0,
+          "cashBeforeSpend": 4770,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 182,
+          "payout": 4365,
+          "farm": 0,
+          "cashBeforeSpend": 23283,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 192,
+          "payout": 6918,
+          "farm": 0,
+          "cashBeforeSpend": 67107,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 202,
+          "payout": 10964,
+          "farm": 0,
+          "cashBeforeSpend": 176340,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 5,
+      "firstDepth200": 6,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 208,
+          "farm": 0,
+          "cashBeforeSpend": 208,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 148,
+          "payout": 912,
+          "farm": 0,
+          "cashBeforeSpend": 938,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 196,
+          "payout": 8317,
+          "farm": 0,
+          "cashBeforeSpend": 10226,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 224,
+          "payout": 30199,
+          "farm": 0,
+          "cashBeforeSpend": 41805,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 248,
+          "payout": 91201,
+          "farm": 0,
+          "cashBeforeSpend": 255087,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 264,
+          "payout": 190546,
+          "farm": 0,
+          "cashBeforeSpend": 537046,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 277,
+          "payout": 346736,
+          "farm": 0,
+          "cashBeforeSpend": 3732905,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 12,
+      "firstDepth200": 40,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 316,
+          "farm": 100,
+          "cashBeforeSpend": 316,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 145,
+          "payout": 794,
+          "farm": 100,
+          "cashBeforeSpend": 901,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 168,
+          "payout": 2290,
+          "farm": 100,
+          "cashBeforeSpend": 2519,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 178,
+          "payout": 3630,
+          "farm": 100,
+          "cashBeforeSpend": 9611,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 194,
+          "payout": 7585,
+          "farm": 100,
+          "cashBeforeSpend": 9988,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 201,
+          "payout": 10471,
+          "farm": 100,
+          "cashBeforeSpend": 118941,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 210,
+          "payout": 15848,
+          "farm": 100,
+          "cashBeforeSpend": 287885,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 4,
+      "firstDepth200": 4,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 316,
+          "farm": 100,
+          "cashBeforeSpend": 316,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 162,
+          "payout": 1737,
+          "farm": 100,
+          "cashBeforeSpend": 1744,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 211,
+          "payout": 16595,
+          "farm": 100,
+          "cashBeforeSpend": 17908,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 235,
+          "payout": 50118,
+          "farm": 100,
+          "cashBeforeSpend": 53467,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 259,
+          "payout": 151356,
+          "farm": 100,
+          "cashBeforeSpend": 207525,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 272,
+          "payout": 275422,
+          "farm": 100,
+          "cashBeforeSpend": 1380205,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 287,
+          "payout": 549540,
+          "farm": 100,
+          "cashBeforeSpend": 1971741,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 6,
+      "firstDepth200": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 630,
+          "farm": 1000,
+          "cashBeforeSpend": 630,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 166,
+          "payout": 2089,
+          "farm": 1000,
+          "cashBeforeSpend": 2225,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 188,
+          "payout": 5754,
+          "farm": 1000,
+          "cashBeforeSpend": 8542,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 201,
+          "payout": 10471,
+          "farm": 1000,
+          "cashBeforeSpend": 16534,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 214,
+          "payout": 19054,
+          "farm": 1000,
+          "cashBeforeSpend": 62463,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 224,
+          "payout": 30199,
+          "farm": 1000,
+          "cashBeforeSpend": 133535,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 233,
+          "payout": 45708,
+          "farm": 1000,
+          "cashBeforeSpend": 142234,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 50,
+      "build": 10,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 3,
+      "firstDepth200": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 630,
+          "farm": 1000,
+          "cashBeforeSpend": 630,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 183,
+          "payout": 4570,
+          "farm": 1000,
+          "cashBeforeSpend": 4606,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 235,
+          "payout": 50118,
+          "farm": 1000,
+          "cashBeforeSpend": 54827,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 259,
+          "payout": 151356,
+          "farm": 1000,
+          "cashBeforeSpend": 237647,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 281,
+          "payout": 416869,
+          "farm": 1000,
+          "cashBeforeSpend": 854560,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 296,
+          "payout": 831763,
+          "farm": 1000,
+          "cashBeforeSpend": 1398349,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 308,
+          "payout": 1445439,
+          "farm": 1000,
+          "cashBeforeSpend": 21706094,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 49,
+          "payout": 0,
+          "farm": 0,
+          "cashBeforeSpend": 0,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 14,
+          "farm": 100,
+          "cashBeforeSpend": 14,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 16,
+          "farm": 100,
+          "cashBeforeSpend": 20,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 75,
+          "payout": 21,
+          "farm": 100,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 82,
+          "payout": 26,
+          "farm": 100,
+          "cashBeforeSpend": 84,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 93,
+          "payout": 37,
+          "farm": 100,
+          "cashBeforeSpend": 235,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 104,
+          "payout": 52,
+          "farm": 100,
+          "cashBeforeSpend": 133,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 111,
+          "payout": 65,
+          "farm": 100,
+          "cashBeforeSpend": 849,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "payout": 14,
+          "farm": 100,
+          "cashBeforeSpend": 14,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 67,
+          "payout": 16,
+          "farm": 100,
+          "cashBeforeSpend": 20,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 75,
+          "payout": 21,
+          "farm": 100,
+          "cashBeforeSpend": 43,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 82,
+          "payout": 26,
+          "farm": 100,
+          "cashBeforeSpend": 84,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 115,
+          "payout": 73,
+          "farm": 100,
+          "cashBeforeSpend": 173,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 135,
+          "payout": 135,
+          "farm": 100,
+          "cashBeforeSpend": 436,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 152,
+          "payout": 229,
+          "farm": 100,
+          "cashBeforeSpend": 366,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 26,
+          "farm": 1000,
+          "cashBeforeSpend": 26,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 88,
+          "payout": 32,
+          "farm": 1000,
+          "cashBeforeSpend": 33,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 99,
+          "payout": 45,
+          "farm": 1000,
+          "cashBeforeSpend": 45,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 106,
+          "payout": 55,
+          "farm": 1000,
+          "cashBeforeSpend": 110,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 116,
+          "payout": 75,
+          "farm": 1000,
+          "cashBeforeSpend": 290,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 123,
+          "payout": 94,
+          "farm": 1000,
+          "cashBeforeSpend": 1001,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 133,
+          "payout": 127,
+          "farm": 1000,
+          "cashBeforeSpend": 323,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 1,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 82,
+          "payout": 26,
+          "farm": 1000,
+          "cashBeforeSpend": 26,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 88,
+          "payout": 32,
+          "farm": 1000,
+          "cashBeforeSpend": 33,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 99,
+          "payout": 45,
+          "farm": 1000,
+          "cashBeforeSpend": 45,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 120,
+          "payout": 85,
+          "farm": 1000,
+          "cashBeforeSpend": 184,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 143,
+          "payout": 173,
+          "farm": 1000,
+          "cashBeforeSpend": 709,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 156,
+          "payout": 259,
+          "farm": 1000,
+          "cashBeforeSpend": 1774,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 173,
+          "payout": 436,
+          "farm": 1000,
+          "cashBeforeSpend": 4083,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 27,
+          "farm": 0,
+          "cashBeforeSpend": 27,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 91,
+          "payout": 35,
+          "farm": 0,
+          "cashBeforeSpend": 37,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 102,
+          "payout": 49,
+          "farm": 0,
+          "cashBeforeSpend": 59,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 109,
+          "payout": 61,
+          "farm": 0,
+          "cashBeforeSpend": 150,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 120,
+          "payout": 85,
+          "farm": 0,
+          "cashBeforeSpend": 489,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 131,
+          "payout": 120,
+          "farm": 0,
+          "cashBeforeSpend": 295,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 138,
+          "payout": 149,
+          "farm": 0,
+          "cashBeforeSpend": 2164,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 95,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 83,
+          "payout": 27,
+          "farm": 0,
+          "cashBeforeSpend": 27,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 91,
+          "payout": 35,
+          "farm": 0,
+          "cashBeforeSpend": 37,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 102,
+          "payout": 49,
+          "farm": 0,
+          "cashBeforeSpend": 59,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 128,
+          "payout": 109,
+          "farm": 0,
+          "cashBeforeSpend": 220,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 152,
+          "payout": 229,
+          "farm": 0,
+          "cashBeforeSpend": 882,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 169,
+          "payout": 386,
+          "farm": 0,
+          "cashBeforeSpend": 2053,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 183,
+          "payout": 593,
+          "farm": 0,
+          "cashBeforeSpend": 3245,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 38,
+          "farm": 100,
+          "cashBeforeSpend": 38,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 101,
+          "payout": 47,
+          "farm": 100,
+          "cashBeforeSpend": 60,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 115,
+          "payout": 73,
+          "farm": 100,
+          "cashBeforeSpend": 73,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 122,
+          "payout": 91,
+          "farm": 100,
+          "cashBeforeSpend": 203,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 132,
+          "payout": 123,
+          "farm": 100,
+          "cashBeforeSpend": 635,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 139,
+          "payout": 153,
+          "farm": 100,
+          "cashBeforeSpend": 2057,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 149,
+          "payout": 208,
+          "farm": 100,
+          "cashBeforeSpend": 1955,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 78,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "payout": 38,
+          "farm": 100,
+          "cashBeforeSpend": 38,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 101,
+          "payout": 47,
+          "farm": 100,
+          "cashBeforeSpend": 60,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 115,
+          "payout": 73,
+          "farm": 100,
+          "cashBeforeSpend": 73,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 139,
+          "payout": 153,
+          "farm": 100,
+          "cashBeforeSpend": 329,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 163,
+          "payout": 321,
+          "farm": 100,
+          "cashBeforeSpend": 1618,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 179,
+          "payout": 524,
+          "farm": 100,
+          "cashBeforeSpend": 3896,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 194,
+          "payout": 831,
+          "farm": 100,
+          "cashBeforeSpend": 3843,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": null,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 63,
+          "farm": 1000,
+          "cashBeforeSpend": 63,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 120,
+          "payout": 85,
+          "farm": 1000,
+          "cashBeforeSpend": 100,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 133,
+          "payout": 127,
+          "farm": 1000,
+          "cashBeforeSpend": 174,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 140,
+          "payout": 158,
+          "farm": 1000,
+          "cashBeforeSpend": 508,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 153,
+          "payout": 236,
+          "farm": 1000,
+          "cashBeforeSpend": 408,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 160,
+          "payout": 292,
+          "farm": 1000,
+          "cashBeforeSpend": 2086,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 166,
+          "payout": 352,
+          "farm": 1000,
+          "cashBeforeSpend": 7607,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 3,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 51,
+      "firstDepth200": 52,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 110,
+          "payout": 63,
+          "farm": 1000,
+          "cashBeforeSpend": 63,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 120,
+          "payout": 85,
+          "farm": 1000,
+          "cashBeforeSpend": 100,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 150,
+          "payout": 215,
+          "farm": 1000,
+          "cashBeforeSpend": 263,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 170,
+          "payout": 398,
+          "farm": 1000,
+          "cashBeforeSpend": 488,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 189,
+          "payout": 713,
+          "farm": 1000,
+          "cashBeforeSpend": 1426,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 199,
+          "payout": 969,
+          "farm": 1000,
+          "cashBeforeSpend": 9520,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 214,
+          "payout": 1536,
+          "farm": 1000,
+          "cashBeforeSpend": 15039,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 0,
+      "policy": "expOnly",
+      "firstPortableBudget": 83,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 75,
+          "farm": 0,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 127,
+          "payout": 106,
+          "farm": 0,
+          "cashBeforeSpend": 133,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 140,
+          "payout": 158,
+          "farm": 0,
+          "cashBeforeSpend": 291,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 152,
+          "payout": 229,
+          "farm": 0,
+          "cashBeforeSpend": 524,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 161,
+          "payout": 301,
+          "farm": 0,
+          "cashBeforeSpend": 1947,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 172,
+          "payout": 423,
+          "farm": 0,
+          "cashBeforeSpend": 1950,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 178,
+          "payout": 508,
+          "farm": 0,
+          "cashBeforeSpend": 9025,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 0,
+      "policy": "balanced",
+      "firstPortableBudget": 39,
+      "firstDepth200": 23,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 116,
+          "payout": 75,
+          "farm": 0,
+          "cashBeforeSpend": 75,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 127,
+          "payout": 106,
+          "farm": 0,
+          "cashBeforeSpend": 133,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 162,
+          "payout": 311,
+          "farm": 0,
+          "cashBeforeSpend": 333,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 182,
+          "payout": 575,
+          "farm": 0,
+          "cashBeforeSpend": 810,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 203,
+          "payout": 1096,
+          "farm": 0,
+          "cashBeforeSpend": 4101,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 217,
+          "payout": 1685,
+          "farm": 0,
+          "cashBeforeSpend": 5065,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 227,
+          "payout": 2290,
+          "farm": 0,
+          "cashBeforeSpend": 37898,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 100,
+      "policy": "expOnly",
+      "firstPortableBudget": 68,
+      "firstDepth200": null,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 100,
+          "farm": 100,
+          "cashBeforeSpend": 100,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 138,
+          "payout": 149,
+          "farm": 100,
+          "cashBeforeSpend": 167,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 152,
+          "payout": 229,
+          "farm": 100,
+          "cashBeforeSpend": 370,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 162,
+          "payout": 311,
+          "farm": 100,
+          "cashBeforeSpend": 514,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 172,
+          "payout": 423,
+          "farm": 100,
+          "cashBeforeSpend": 1952,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 178,
+          "payout": 508,
+          "farm": 100,
+          "cashBeforeSpend": 6702,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 188,
+          "payout": 691,
+          "farm": 100,
+          "cashBeforeSpend": 6254,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 100,
+      "policy": "balanced",
+      "firstPortableBudget": 32,
+      "firstDepth200": 14,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "payout": 100,
+          "farm": 100,
+          "cashBeforeSpend": 100,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 138,
+          "payout": 149,
+          "farm": 100,
+          "cashBeforeSpend": 167,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 172,
+          "payout": 423,
+          "farm": 100,
+          "cashBeforeSpend": 437,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 192,
+          "payout": 782,
+          "farm": 100,
+          "cashBeforeSpend": 1368,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 211,
+          "payout": 1401,
+          "farm": 100,
+          "cashBeforeSpend": 5890,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 226,
+          "payout": 2221,
+          "farm": 100,
+          "cashBeforeSpend": 7419,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 235,
+          "payout": 2928,
+          "farm": 100,
+          "cashBeforeSpend": 33535,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 1000,
+      "policy": "expOnly",
+      "firstPortableBudget": 45,
+      "firstDepth200": 62,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 158,
+          "farm": 1000,
+          "cashBeforeSpend": 158,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 156,
+          "payout": 259,
+          "farm": 1000,
+          "cashBeforeSpend": 284,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 169,
+          "payout": 386,
+          "farm": 1000,
+          "cashBeforeSpend": 725,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 179,
+          "payout": 524,
+          "farm": 1000,
+          "cashBeforeSpend": 1325,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 188,
+          "payout": 691,
+          "farm": 1000,
+          "cashBeforeSpend": 4756,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 198,
+          "payout": 940,
+          "farm": 1000,
+          "cashBeforeSpend": 5195,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 205,
+          "payout": 1165,
+          "farm": 1000,
+          "cashBeforeSpend": 21208,
+          "censored": false
+        }
+      ]
+    },
+    {
+      "period": 75,
+      "build": 10,
+      "farm": 1000,
+      "policy": "balanced",
+      "firstPortableBudget": 22,
+      "firstDepth200": 6,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 140,
+          "payout": 158,
+          "farm": 1000,
+          "cashBeforeSpend": 158,
+          "censored": false
+        },
+        {
+          "run": 2,
+          "depth": 166,
+          "payout": 352,
+          "farm": 1000,
+          "cashBeforeSpend": 362,
+          "censored": false
+        },
+        {
+          "run": 5,
+          "depth": 198,
+          "payout": 940,
+          "farm": 1000,
+          "cashBeforeSpend": 951,
+          "censored": false
+        },
+        {
+          "run": 10,
+          "depth": 215,
+          "payout": 1584,
+          "farm": 1000,
+          "cashBeforeSpend": 2079,
+          "censored": false
+        },
+        {
+          "run": 25,
+          "depth": 231,
+          "payout": 2590,
+          "farm": 1000,
+          "cashBeforeSpend": 8981,
+          "censored": false
+        },
+        {
+          "run": 50,
+          "depth": 245,
+          "payout": 3981,
+          "farm": 1000,
+          "cashBeforeSpend": 9909,
+          "censored": false
+        },
+        {
+          "run": 100,
+          "depth": 255,
+          "payout": 5411,
+          "farm": 1000,
+          "cashBeforeSpend": 58057,
+          "censored": false
+        }
+      ]
+    }
+  ],
+  "difficultySensitivity": [
+    {
+      "enemyPeriod": 40,
+      "build": 1,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "cashBeforeSpend": 18
+        },
+        {
+          "run": 10,
+          "depth": 93,
+          "cashBeforeSpend": 147
+        },
+        {
+          "run": 100,
+          "depth": 142,
+          "cashBeforeSpend": 5565
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 40,
+      "build": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 88,
+          "cashBeforeSpend": 57
+        },
+        {
+          "run": 10,
+          "depth": 137,
+          "cashBeforeSpend": 882
+        },
+        {
+          "run": 100,
+          "depth": 177,
+          "cashBeforeSpend": 49644
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 40,
+      "build": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 113,
+          "cashBeforeSpend": 181
+        },
+        {
+          "run": 10,
+          "depth": 181,
+          "cashBeforeSpend": 4313
+        },
+        {
+          "run": 100,
+          "depth": 216,
+          "cashBeforeSpend": 73501
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 50,
+      "build": 1,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "cashBeforeSpend": 18
+        },
+        {
+          "run": 10,
+          "depth": 104,
+          "cashBeforeSpend": 135
+        },
+        {
+          "run": 100,
+          "depth": 181,
+          "cashBeforeSpend": 14242
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 50,
+      "build": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 94,
+          "cashBeforeSpend": 75
+        },
+        {
+          "run": 10,
+          "depth": 176,
+          "cashBeforeSpend": 3433
+        },
+        {
+          "run": 100,
+          "depth": 235,
+          "cashBeforeSpend": 237512
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 50,
+      "build": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 125,
+          "cashBeforeSpend": 316
+        },
+        {
+          "run": 10,
+          "depth": 235,
+          "cashBeforeSpend": 53467
+        },
+        {
+          "run": 100,
+          "depth": 287,
+          "cashBeforeSpend": 1971741
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 60,
+      "build": 1,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 63,
+          "cashBeforeSpend": 18
+        },
+        {
+          "run": 10,
+          "depth": 117,
+          "cashBeforeSpend": 364
+        },
+        {
+          "run": 100,
+          "depth": 235,
+          "cashBeforeSpend": 361624
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 60,
+      "build": 3,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 100,
+          "cashBeforeSpend": 100
+        },
+        {
+          "run": 10,
+          "depth": 226,
+          "cashBeforeSpend": 48826
+        },
+        {
+          "run": 100,
+          "depth": 311,
+          "cashBeforeSpend": 9225103
+        }
+      ]
+    },
+    {
+      "enemyPeriod": 60,
+      "build": 10,
+      "samples": [
+        {
+          "run": 1,
+          "depth": 138,
+          "cashBeforeSpend": 575
+        },
+        {
+          "run": 10,
+          "depth": 308,
+          "cashBeforeSpend": 2032127
+        },
+        {
+          "run": 100,
+          "depth": 388,
+          "cashBeforeSpend": 90333189
+        }
+      ]
+    }
+  ],
+  "compression": [
+    {
+      "reduction": 0,
+      "farm": 0,
+      "depth": 156,
+      "clears": 222,
+      "farmSpent": 0,
+      "xp": 136087022.42929295
+    },
+    {
+      "reduction": 0,
+      "farm": 100,
+      "depth": 163,
+      "clears": 232,
+      "farmSpent": 100,
+      "xp": 350216713.56578994
+    },
+    {
+      "reduction": 0,
+      "farm": 1000,
+      "depth": 176,
+      "clears": 252,
+      "farmSpent": 1000,
+      "xp": 2417722891.3629503
+    },
+    {
+      "reduction": 1,
+      "farm": 0,
+      "depth": 154,
+      "clears": 198,
+      "farmSpent": 0,
+      "xp": 119953374.22084297
+    },
+    {
+      "reduction": 1,
+      "farm": 100,
+      "depth": 163,
+      "clears": 208,
+      "farmSpent": 100,
+      "xp": 332246365.5303072
+    },
+    {
+      "reduction": 1,
+      "farm": 1000,
+      "depth": 176,
+      "clears": 226,
+      "farmSpent": 1000,
+      "xp": 2389537950.402526
+    },
+    {
+      "reduction": 5,
+      "farm": 0,
+      "depth": 150,
+      "clears": 107,
+      "farmSpent": 0,
+      "xp": 61282910.6348225
+    },
+    {
+      "reduction": 5,
+      "farm": 100,
+      "depth": 160,
+      "clears": 114,
+      "farmSpent": 100,
+      "xp": 260130291.1847023
+    },
+    {
+      "reduction": 5,
+      "farm": 1000,
+      "depth": 176,
+      "clears": 126,
+      "farmSpent": 1000,
+      "xp": 2282701312.1594887
+    },
+    {
+      "reduction": 9,
+      "farm": 0,
+      "depth": 133,
+      "clears": 19,
+      "farmSpent": 0,
+      "xp": 9053920.773189723
+    },
+    {
+      "reduction": 9,
+      "farm": 100,
+      "depth": 154,
+      "clears": 22,
+      "farmSpent": 100,
+      "xp": 182087304.790363
+    },
+    {
+      "reduction": 9,
+      "farm": 1000,
+      "depth": 175,
+      "clears": 25,
+      "farmSpent": 1000,
+      "xp": 2094213786.7923522
+    }
+  ],
+  "death": [
+    {
+      "level": 0,
+      "multiplier": 1,
+      "highVitalityReviveSeconds": 100,
+      "nextPrice": 100
+    },
+    {
+      "level": 1,
+      "multiplier": 2,
+      "highVitalityReviveSeconds": 50,
+      "nextPrice": 1000
+    },
+    {
+      "level": 3,
+      "multiplier": 8,
+      "highVitalityReviveSeconds": 12.5,
+      "nextPrice": 100000
+    },
+    {
+      "level": 5,
+      "multiplier": 32,
+      "highVitalityReviveSeconds": 3.125,
+      "nextPrice": 10000000
+    },
+    {
+      "level": 7,
+      "multiplier": 128,
+      "highVitalityReviveSeconds": 0.78125,
+      "nextPrice": 1000000000
+    },
+    {
+      "level": 10,
+      "multiplier": 1024,
+      "highVitalityReviveSeconds": 0.09765625,
+      "nextPrice": 1000000000000
+    },
+    {
+      "level": 20,
+      "multiplier": 1048576,
+      "highVitalityReviveSeconds": 0.000095367431640625,
+      "nextPrice": 1e+22
+    }
+  ],
+  "transfer": [
+    {
+      "level": 1,
+      "alpha": 0.01,
+      "hitOverTargetHp": 10,
+      "kills": 1,
+      "clears": 0
+    },
+    {
+      "level": 1,
+      "alpha": 0.01,
+      "hitOverTargetHp": 100,
+      "kills": 1,
+      "clears": 0
+    },
+    {
+      "level": 1,
+      "alpha": 0.01,
+      "hitOverTargetHp": 10000,
+      "kills": 2,
+      "clears": 0
+    },
+    {
+      "level": 5,
+      "alpha": 0.049,
+      "hitOverTargetHp": 10,
+      "kills": 1,
+      "clears": 0
+    },
+    {
+      "level": 5,
+      "alpha": 0.049,
+      "hitOverTargetHp": 100,
+      "kills": 2,
+      "clears": 0
+    },
+    {
+      "level": 5,
+      "alpha": 0.049,
+      "hitOverTargetHp": 10000,
+      "kills": 4,
+      "clears": 1
+    },
+    {
+      "level": 10,
+      "alpha": 0.0956,
+      "hitOverTargetHp": 10,
+      "kills": 1,
+      "clears": 0
+    },
+    {
+      "level": 10,
+      "alpha": 0.0956,
+      "hitOverTargetHp": 100,
+      "kills": 2,
+      "clears": 0
+    },
+    {
+      "level": 10,
+      "alpha": 0.0956,
+      "hitOverTargetHp": 10000,
+      "kills": 4,
+      "clears": 1
+    },
+    {
+      "level": 25,
+      "alpha": 0.2222,
+      "hitOverTargetHp": 10,
+      "kills": 2,
+      "clears": 0
+    },
+    {
+      "level": 25,
+      "alpha": 0.2222,
+      "hitOverTargetHp": 100,
+      "kills": 3,
+      "clears": 1
+    },
+    {
+      "level": 25,
+      "alpha": 0.2222,
+      "hitOverTargetHp": 10000,
+      "kills": 6,
+      "clears": 2
+    },
+    {
+      "level": 50,
+      "alpha": 0.395,
+      "hitOverTargetHp": 10,
+      "kills": 3,
+      "clears": 1
+    },
+    {
+      "level": 50,
+      "alpha": 0.395,
+      "hitOverTargetHp": 100,
+      "kills": 5,
+      "clears": 1
+    },
+    {
+      "level": 50,
+      "alpha": 0.395,
+      "hitOverTargetHp": 10000,
+      "kills": 10,
+      "clears": 3
+    },
+    {
+      "level": 100,
+      "alpha": 0.634,
+      "hitOverTargetHp": 10,
+      "kills": 4,
+      "clears": 1
+    },
+    {
+      "level": 100,
+      "alpha": 0.634,
+      "hitOverTargetHp": 100,
+      "kills": 8,
+      "clears": 2
+    },
+    {
+      "level": 100,
+      "alpha": 0.634,
+      "hitOverTargetHp": 10000,
+      "kills": 15,
+      "clears": 5
+    },
+    {
+      "level": 299,
+      "alpha": 0.95,
+      "hitOverTargetHp": 10,
+      "kills": 8,
+      "clears": 2
+    },
+    {
+      "level": 299,
+      "alpha": 0.95,
+      "hitOverTargetHp": 100,
+      "kills": 15,
+      "clears": 5
+    },
+    {
+      "level": 299,
+      "alpha": 0.95,
+      "hitOverTargetHp": 10000,
+      "kills": 15,
+      "clears": 5
+    }
+  ],
+  "offers": [
+    {
+      "pool": 10,
+      "useful": 2,
+      "options": 3,
+      "probability": 0.5333
+    },
+    {
+      "pool": 10,
+      "useful": 2,
+      "options": 4,
+      "probability": 0.6667
+    },
+    {
+      "pool": 10,
+      "useful": 2,
+      "options": 5,
+      "probability": 0.7778
+    },
+    {
+      "pool": 10,
+      "useful": 2,
+      "options": 7,
+      "probability": 0.9333
+    },
+    {
+      "pool": 25,
+      "useful": 2,
+      "options": 3,
+      "probability": 0.23
+    },
+    {
+      "pool": 25,
+      "useful": 2,
+      "options": 4,
+      "probability": 0.3
+    },
+    {
+      "pool": 25,
+      "useful": 2,
+      "options": 5,
+      "probability": 0.3667
+    },
+    {
+      "pool": 25,
+      "useful": 2,
+      "options": 7,
+      "probability": 0.49
+    },
+    {
+      "pool": 50,
+      "useful": 2,
+      "options": 3,
+      "probability": 0.1176
+    },
+    {
+      "pool": 50,
+      "useful": 2,
+      "options": 4,
+      "probability": 0.1551
+    },
+    {
+      "pool": 50,
+      "useful": 2,
+      "options": 5,
+      "probability": 0.1918
+    },
+    {
+      "pool": 50,
+      "useful": 2,
+      "options": 7,
+      "probability": 0.2629
+    }
+  ],
+  "limits": [
+    "Not Unity gameplay or player-time forecast",
+    "Proxy has no boss gates, gear, real Power selection, combat or offline; not a rigorous bound on real depth",
+    "First portable budget is affordability before spending, not an owned portable or a predicted unlock time",
+    "Current reference-equivalent growth extrapolated above first Location for sensitivity only"
+  ]
+}

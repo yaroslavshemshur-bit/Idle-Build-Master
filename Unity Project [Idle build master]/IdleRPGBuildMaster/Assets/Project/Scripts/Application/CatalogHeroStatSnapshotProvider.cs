@@ -23,7 +23,12 @@ namespace IBM.Application
             return Resolve(state.Run, state.Combat);
         }
 
-        public DerivedStats Resolve(RunState run, CombatState combat)
+        public DerivedStats Resolve(RunState run, CombatState combat) => Resolver(run, combat).ResolveDerived();
+
+        public GameNumber ResolvePrimary(RunState run, CombatState combat, PrimaryStatKind stat) =>
+            Resolver(run, combat).Resolve((CombatStat)(int)stat);
+
+        private CombatStatResolver Resolver(RunState run, CombatState combat)
         {
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = new List<StatModifier>();
@@ -64,7 +69,7 @@ namespace IBM.Application
                             effect.Magnitude, effect.SourceStat));
                 }
             return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance),
-                _balance, modifiers).ResolveDerived();
+                _balance, modifiers);
         }
 
         private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers)

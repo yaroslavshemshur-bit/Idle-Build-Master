@@ -1,0 +1,252 @@
+fileFormatVersion: 2
+guid: 95f765d8aca06cc4a8890b00f42bda09
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2523899056093639881
+    second: HudSymbols_0
+  - first:
+      213: -4920930084755260536
+    second: HudSymbols_1
+  - first:
+      213: 7465623018248537570
+    second: HudSymbols_2
+  - first:
+      213: 3385327947634455513
+    second: HudSymbols_3
+  - first:
+      213: 8112352019163825411
+    second: HudSymbols_4
+  - first:
+      213: -687901288487592879
+    second: HudSymbols_5
+  - first:
+      213: 5056607573951523518
+    second: HudSymbols_6
+  - first:
+      213: -2880358567450639803
+    second: HudSymbols_7
+  - first:
+      213: -3742622234211285010
+    second: HudSymbols_8
+  - first:
+      213: 2780305906301225327
+    second: HudSymbols_9
+  - first:
+      213: -5989649230889656438
+    second: HudSymbols_10
+  - first:
+      213: 4100950309930665523
+    second: HudSymbols_11
+  - first:
+      213: 5132440475333526624
+    second: HudSymbols_12
+  - first:
+      213: 5850945241362996675
+    second: HudSymbols_13
+  - first:
+      213: -5411510486884838881
+    second: HudSymbols_14
+  - first:
+      213: -853371804953654493
+    second: HudSymbols_15
+  - first:
+      213: -3794561202768938071
+    second: HudSymbols_16
+  - first:
+      213: 1838253962663646855
+    second: HudSymbols_17
+  - first:
+      213: 52357102235641815
+    second: HudSymbols_18
+  - first:
+      213: -1722711555740727902
+    second: HudSymbols_19
+  - first:
+      213: -3926465601124134933
+    second: HudSymbols_20
+  - first:
+      213: -3509478546804275361
+    second: HudSymbols_21
+  - first:
+      213: -147401656520947124
+    second: HudSymbols_22
+  - first:
+      213: -5579475207033002773
+    second: HudSymbols_23
+  - first:
+      213: 845758148710785084
+    second: HudSymbols_24
+  - first:
+      213: -6955453593327923916
+    second: HudSymbols_25
+  - first:
+      213: 4105872471756075941
+    second: HudSymbols_26
+  - first:
+      213: -4171750911850197230
+    second: HudSymbols_27
+  - first:
+      213: 3451837220264928730
+    second: HudSymbols_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hud.lightning
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 137
+        width: 472
+        height: 596
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0517baa46461d44cbbc6a790b585418
+      internalID: -13865429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hud.boss
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 178
+        width: 606
+        height: 526
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918b6334f44112540afbc85daefc9914
+      internalID: 1189648848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1001cb8f802262148a0d9960ee5b5021
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hud.boss: 1189648848
+      hud.lightning: -13865429
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

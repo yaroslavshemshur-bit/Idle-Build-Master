@@ -1,0 +1,82 @@
+using System.Linq;
+using IBM.Presentation.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace IBM.Tests.EditMode
+{
+    public sealed class LocalizationAndDisplayTests
+    {
+        [Test]
+        public void TablesCoverBothLanguagesAndEveryAuthoredScreenLabel()
+        {
+            var ru = GameLocalization.ReadTable("ru");
+            var en = GameLocalization.ReadTable("en");
+            CollectionAssert.AreEquivalent(ru.Keys, en.Keys);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            foreach (var label in prefab.GetComponentsInChildren<UiCatalogLabel>(true))
+                Assert.That(ru.ContainsKey(label.key), Is.True, "Untranslated UI label: " + label.key);
+            var catalog = AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
+            foreach (var entry in catalog.entries.Where(e => e.id.StartsWith("location-") || e.id.StartsWith("P00") || e.id.StartsWith("P010")))
+                Assert.That(ru.ContainsKey(entry.id), Is.True, "Untranslated content: " + entry.id);
+        }
+
+        [Test]
+        public void LanguageChangePersistsNotifiesAndFallsBackWithoutChangingContentIds()
+        {
+            bool hadPreference = PlayerPrefs.HasKey(GameLocalization.PreferenceKey);
+            string preference = PlayerPrefs.GetString(GameLocalization.PreferenceKey);
+            string previous = GameLocalization.Language;
+            int changes = 0;
+            System.Action changed = () => changes++;
+            try
+            {
+                GameLocalization.SetLanguage("ru");
+                GameLocalization.Changed += changed;
+                Assert.That(GameLocalization.Text("hero"), Is.EqualTo("Герой"));
+                GameLocalization.SetLanguage("en");
+                Assert.That(GameLocalization.Text("hero"), Is.EqualTo("Hero"));
+                Assert.That(PlayerPrefs.GetString(GameLocalization.PreferenceKey), Is.EqualTo("en"));
+                Assert.That(changes, Is.EqualTo(1));
+                Assert.That(GameLocalization.Text("future.id", "Authored name"), Is.EqualTo("Authored name"));
+                Assert.That(GameLocalization.Text("future.id"), Is.EqualTo("future.id"));
+                Assert.That(GameLocalization.Normalize("unknown"), Is.EqualTo("ru"));
+            }
+            finally
+            {
+                GameLocalization.Changed -= changed;
+                GameLocalization.SetLanguage(previous);
+                if (hadPreference) PlayerPrefs.SetString(GameLocalization.PreferenceKey, preference);
+                else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [TestCase(1366, 768)]
+        [TestCase(800, 600)]
+        [TestCase(1920, 1080)]
+        [TestCase(3840, 2160)]
+        public void StartupWindowFitsSmallAndLargeWorkAreas(int width, int height)
+        {
+            var size = DesktopPortraitWindow.FitWindow(width - 48, height - 96);
+            Assert.That(size.x, Is.LessThanOrEqualTo(width - 48));
+            Assert.That(size.y, Is.LessThanOrEqualTo(height - 96));
+            Assert.That((float)size.x / size.y, Is.EqualTo(DesktopPortraitWindow.Aspect).Within(.002f));
+        }
+
+        [TestCase(1600, 900)]
+        [TestCase(400, 1000)]
+        [TestCase(450, 975)]
+        [TestCase(800, 600)]
+        public void ResizingKeepsCenteredPortraitAreaInsideWindow(int width, int height)
+        {
+            var viewport = DesktopPortraitWindow.FitViewport(width, height);
+            Assert.That(viewport.width * width / (viewport.height * height), Is.EqualTo(DesktopPortraitWindow.Aspect).Within(.0001f));
+            Assert.That(viewport.center.x, Is.EqualTo(.5f).Within(.0001f));
+            Assert.That(viewport.center.y, Is.EqualTo(.5f).Within(.0001f));
+            Assert.That(viewport.xMin >= 0 && viewport.yMin >= 0 && viewport.xMax <= 1 && viewport.yMax <= 1, Is.True);
+        }
+    }
+}

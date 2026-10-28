@@ -569,6 +569,30 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void BatchPurchaseIsAtomicAndDeduplicated()
+        {
+            var balance = UnityEditor.AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(
+                "Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
+            var catalog = Catalog(balance);
+            var state = new GameState(new AccountState("batch-profile"), new RunState("batch-run", Stage),
+                ClearedEncounter(Encounter), new VersionStamp(1, 1, 1, Pcg32.AlgorithmVersion, "test-content"),
+                SessionRandomState.Create(19), new OfflineAccountingState());
+            var session = new GameSession(state, catalog);
+            session.ResolveEncounterClear();
+            long revision = session.ReadView().Revision;
+            var rejected = session.Execute(new BuyStatUpgradeCommand("too-many", revision, PrimaryStatKind.Strength, 10), purchaseBalance: balance);
+            Assert.That(rejected.Status, Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(session.ReadView().Exp, Is.EqualTo(GameNumber.FromInt64(10)));
+            Assert.That(session.ReadView().Revision, Is.EqualTo(revision));
+            var command = new BuyStatUpgradeCommand("two", revision, PrimaryStatKind.Strength, 2);
+            Assert.That(session.Execute(command, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadView().Exp, Is.EqualTo(GameNumber.FromInt64(5)));
+            Assert.That(session.CaptureAtSafePoint().Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Strength)], Is.EqualTo(2));
+            Assert.That(session.Execute(command, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
+            Assert.That(session.ReadView().Exp, Is.EqualTo(GameNumber.FromInt64(5)));
+        }
+
+        [Test]
         public void PrimaryStatPurchasesUseAuthoredQuadraticCostAndRemainRevisioned()
         {
             var balance = UnityEditor.AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(

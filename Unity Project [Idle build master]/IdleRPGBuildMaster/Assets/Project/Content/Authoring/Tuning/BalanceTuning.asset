@@ -14,6 +14,70 @@ MonoBehaviour:
   m_EditorClassIdentifier: IBM.Authoring::IBM.Authoring.BalanceTuningAsset
   revision: balance-v1
   parameters:
+  - id: power.offer.option_count
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.offer.weight.P001
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P002
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P003
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P004
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P005
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P006
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P007
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P008
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P009
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.P010
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: gameplay.priority.attack
+    kind: 1
+    coefficient: 100
+    exponent: 0
+  - id: gameplay.priority.revive
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: gameplay.priority.boss
+    kind: 1
+    coefficient: 50
+    exponent: 0
+  - id: gameplay.priority.effect_expiry
+    kind: 1
+    coefficient: 25
+    exponent: 0
+  - id: gameplay.max_events_per_frame
+    kind: 1
+    coefficient: 256
+    exponent: 0
   - id: gear.affix.level_divisor
     kind: 1
     coefficient: 5

@@ -79,7 +79,7 @@ Examples:
 - current EXP;
 - purchased STR / VIT / AGI / DEX;
 - current Powers;
-- current inventory;
+- equipped item instances (no inventory/storage under the 2026-10-28 owner revision);
 - equipped gear;
 - current run world progress;
 - current-run Boss clears;
@@ -831,24 +831,17 @@ Avoid building one isolated modifier system for Powers and an incompatible secon
 
 ---
 
-# 30. Inventory and equipment must not assume current UX limits
+# 30. Equipment ownership and item lifecycle
 
-Open design questions remain:
+Owner revision, 2026-10-28: there are six equipped slots and no inventory/storage. A newly received item is accepted into its matching slot (removing the old instance), or the new instance is discarded. Auto Equip, item locking, unequip-to-storage, inventory capacity/overflow, filters and sorting are excluded. Ordinary affix counts are 1 / 1 / 2 / 2 / 3 / 3 by Common–Godlike, with special effects separate; see [Gear](../GameDesign/05_Gear.md).
 
-- inventory capacity;
-- overflow;
-- auto-sell;
-- salvage;
-- filters;
-- gear retention;
-- multiple loadouts.
+Keep this policy data-driven without exposing a bag or spare loadouts. Multiple-drop/offline delivery, unfinished replacement-choice persistence and old-save migration require their own specification before implementation; do not silently dispose of legacy items. This documentation revision does not claim a migration of existing runtime inventory code.
 
 At minimum distinguish:
 
 - item definition;
 - rolled item instance;
 - equipped state;
-- lock/favorite state;
 - ownership;
 - retention/protection state.
 
@@ -1055,6 +1048,12 @@ Strength ×10 → ×8
 
 without changing implementation structure.
 
+## Owner clarification, 2026-10-04: reversible design decisions
+
+When a mechanic is approved but its long-term balance or use is still uncertain, implement its reusable behavior with values authored in balance or content ScriptableObjects. Game design must be able to change the values without a code edit. Where `0` or a neutral value has a clear meaning, support it as an intentional way to disable that contribution; if zero would be invalid (for example, a divisor), use an explicit authored enable/disable field instead. Validate combinations that cannot produce a valid outcome and report them clearly. Do not silently invent a missing gameplay rule, and do not build a universal settings framework for speculative systems.
+
+Example: normal Power offers already use per-Power weights, all currently `1`. A future balance pass can vary those weights; `0` excludes one Power from a normal offer without removing the weighted-selection mechanic.
+
 ---
 
 # 40. Do not assume numeric values stay small
@@ -1189,7 +1188,7 @@ UI will eventually include:
 - combat;
 - stats;
 - Power choice;
-- inventory;
+- six-slot equipment and new-drop replacement;
 - gear comparison;
 - world map;
 - farming target;
@@ -1285,7 +1284,7 @@ These are **not MVP requirements**, but they are established design directions.
 - triggered effects;
 - build conversions;
 - gear retention;
-- item locking;
+- alternative future item-handling policies only if separately approved (current version has no Lock);
 - auto-sell/salvage;
 - source discovery;
 - target farming;
@@ -1379,6 +1378,8 @@ If several answers are “no,” the architecture is probably becoming too tight
 ---
 
 ## Final principle
+
+**Presentation requirements added 2026-10-11:** the owner requires editable uGUI prefabs made of real Unity components, a separate 2D combat scene with UI above it, arbitrary normalized anchors, one Safe Area parent, dynamic code/SO-driven text and icons, and standard ScrollRect/layout groups where appropriate. Every mockup must pass a functional completeness review before layout implementation. See [UI and visual architecture](07_UI_and_Visual_Architecture.md) for the contracts and tooling audit. This documentation task does not implement those components.
 
 The project should optimize for:
 

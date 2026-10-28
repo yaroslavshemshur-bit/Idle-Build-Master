@@ -12,5 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f02ab21136642ed9e2780ea7c6cc7e8, type: 3}
   m_Name: InterfaceTuning
   m_EditorClassIdentifier: IBM.Authoring::IBM.Authoring.InterfaceTuningAsset
-  measures: []
-  colors: []
+  measures:
+  - id: hud.margin
+    kind: 0
+    value: 16
+  - id: hud.row_height
+    kind: 0
+    value: 40
+  - id: hud.tab_height
+    kind: 0
+    value: 48
+  - id: hud.gap
+    kind: 0
+    value: 8
+  - id: hud.font_size
+    kind: 0
+    value: 20
+  - id: hud.scrollbar_width
+    kind: 0
+    value: 16
+  colors:
+  - id: hud.text
+    value: {r: 1, g: 1, b: 1, a: 1}
+  - id: hud.button_text
+    value: {r: 0.05, g: 0.05, b: 0.05, a: 1}

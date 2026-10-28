@@ -1,0 +1,392 @@
+fileFormatVersion: 2
+guid: 4d1a982f576d99649a5f617682ffc459
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1480329555135576771
+    second: PaintedPanels_0
+  - first:
+      213: -2777178861784150477
+    second: PaintedPanels_1
+  - first:
+      213: 8526941696448526530
+    second: PaintedPanels_2
+  - first:
+      213: -6084840528101149432
+    second: PaintedPanels_3
+  - first:
+      213: -3479465346392407239
+    second: PaintedPanels_4
+  - first:
+      213: -2177116071967295439
+    second: PaintedPanels_5
+  - first:
+      213: -562167897728097932
+    second: PaintedPanels_6
+  - first:
+      213: 415060010919022235
+    second: PaintedPanels_7
+  - first:
+      213: 8496465836512522118
+    second: PaintedPanels_8
+  - first:
+      213: 4724883096221848451
+    second: PaintedPanels_9
+  - first:
+      213: 3175308748836135951
+    second: PaintedPanels_10
+  - first:
+      213: -4868064263121081719
+    second: PaintedPanels_11
+  - first:
+      213: 6315846641083075094
+    second: PaintedPanels_12
+  - first:
+      213: 434618342673270962
+    second: PaintedPanels_13
+  - first:
+      213: 7787428035346565712
+    second: PaintedPanels_14
+  - first:
+      213: 297212751088397208
+    second: PaintedPanels_15
+  - first:
+      213: 9126972970798240407
+    second: PaintedPanels_16
+  - first:
+      213: -1609668061976106339
+    second: PaintedPanels_17
+  - first:
+      213: -2872702331079960060
+    second: PaintedPanels_18
+  - first:
+      213: -6708529153616165852
+    second: PaintedPanels_19
+  - first:
+      213: -3590512121289446935
+    second: PaintedPanels_20
+  - first:
+      213: -6180187790639202428
+    second: PaintedPanels_21
+  - first:
+      213: -7141241035043415835
+    second: PaintedPanels_22
+  - first:
+      213: -1893956791617776327
+    second: PaintedPanels_23
+  - first:
+      213: -4352725416485252714
+    second: PaintedPanels_24
+  - first:
+      213: -5829461882055019645
+    second: PaintedPanels_25
+  - first:
+      213: -6737215171746582690
+    second: PaintedPanels_26
+  - first:
+      213: -7785409654427160134
+    second: PaintedPanels_27
+  - first:
+      213: -6178591716575039774
+    second: PaintedPanels_28
+  - first:
+      213: 7342819851672984534
+    second: PaintedPanels_29
+  - first:
+      213: 6063068380144559895
+    second: PaintedPanels_30
+  - first:
+      213: -2426530644896809473
+    second: PaintedPanels_31
+  - first:
+      213: -471149621115388682
+    second: PaintedPanels_32
+  - first:
+      213: -1930093127513597782
+    second: PaintedPanels_33
+  - first:
+      213: -1964461769113346062
+    second: PaintedPanels_34
+  - first:
+      213: -2516285198113939001
+    second: PaintedPanels_35
+  - first:
+      213: -5538771962926565994
+    second: PaintedPanels_36
+  - first:
+      213: -488522828984240445
+    second: PaintedPanels_37
+  - first:
+      213: -8447622145644832248
+    second: PaintedPanels_38
+  - first:
+      213: -4464198714208754386
+    second: PaintedPanels_39
+  - first:
+      213: -8919609913741394012
+    second: PaintedPanels_40
+  - first:
+      213: 5546065029263911477
+    second: PaintedPanels_41
+  - first:
+      213: -8454003844801842087
+    second: PaintedPanels_42
+  - first:
+      213: 7847127933034701515
+    second: PaintedPanels_43
+  - first:
+      213: 4775115864443091813
+    second: PaintedPanels_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: paint.cream
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 533
+        width: 480
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d485cee1424ce3b40806c827cdd0974e
+      internalID: 1638660745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paint.inset
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 557
+        width: 432
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ac0e35a2f0a63b4a9cde3eaac70a046
+      internalID: 922647738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paint.gold
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 533
+        width: 480
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da450867d983b2e40ac670ca479e22f6
+      internalID: 368217696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paint.blue
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 278
+        width: 480
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b060b590442aba448e78f7e202dd5ae
+      internalID: -1792316788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paint.navy
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 278
+        width: 480
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61193abb3152cf843aa45aa9b1c74a07
+      internalID: 566767129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paint.mode
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 302
+        width: 432
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 36, z: 50, w: 36}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2623b1f03ca613944904afb70a51fb3c
+      internalID: 503751965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e0ea093be22b90d44a28452d839e7850
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      paint.blue: -1792316788
+      paint.cream: 1638660745
+      paint.gold: 368217696
+      paint.inset: 922647738
+      paint.mode: 503751965
+      paint.navy: 566767129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

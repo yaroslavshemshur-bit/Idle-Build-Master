@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public sealed class HeroScreenData
+    {
+        public long Revision { get; internal set; }
+        public string LocationId { get; internal set; }
+        public int Stage { get; internal set; }
+        public int StageCount { get; internal set; }
+        public long Clears { get; internal set; }
+        public int Required { get; internal set; }
+        public double Progress { get; internal set; }
+        public bool AutoPush { get; internal set; }
+        public GameNumber Exp { get; internal set; }
+        public GameNumber ExpMultiplier { get; internal set; }
+        public DerivedStats Derived { get; internal set; }
+        public IReadOnlyList<PurchaseData> Purchases { get; internal set; }
+        public IReadOnlyList<ActorData> Actors { get; internal set; }
+        public IReadOnlyList<string> OwnedPowers { get; internal set; }
+        public IReadOnlyList<string> PowerOffer { get; internal set; }
+        public string BossPhase { get; internal set; }
+        public long BossBreak { get; internal set; }
+        public bool IsBoss { get; internal set; }
+        public long BossBreakRequired { get; internal set; }
+        public double BossSeconds { get; internal set; }
+    }
+    public readonly struct PurchaseData
+    {
+        public readonly PrimaryStatKind Stat;
+        public readonly GameNumber Value, Gain, Cost;
+        public readonly long Count;
+        public readonly bool Affordable;
+        public PurchaseData(PrimaryStatKind stat, GameNumber value, GameNumber gain, GameNumber cost, long count, bool affordable)
+        { Stat=stat; Value=value; Gain=gain; Cost=cost; Count=count; Affordable=affordable; }
+    }
+    public readonly struct EffectData
+    {
+        public readonly string Id;
+        public readonly int Stacks;
+        public readonly double Seconds;
+        public EffectData(string id, int stacks, double seconds) { Id=id; Stacks=stacks; Seconds=seconds; }
+    }
+    public readonly struct ActorData
+    {
+        public readonly ulong Id;
+        public readonly string DefinitionId;
+        public readonly bool Hero, Target;
+        public readonly GameNumber Hp, MaxHp;
+        public readonly ActorLifeState Life;
+        public readonly float Readiness;
+        public readonly IReadOnlyList<EffectData> Effects;
+        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects)
+        { Id=actor.InstanceId; DefinitionId=actor.DefinitionId.Value; Hero=actor.IsHero; Target=target;
+          Hp=actor.Hp; MaxHp=actor.MaxHp; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); }
+    }
+    public sealed partial class GameSession
+    {
+        public long CombatMicroseconds => _state.Combat.Time.Microseconds;
+
+        // Copies only presentation values: no save graph, mutable state, or RNG is exposed.
+        public HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode)
+        {
+            if (buyMode != 1 && buyMode != 10 && buyMode != 0) throw new ArgumentOutOfRangeException(nameof(buyMode));
+            var run=_state.Run; var combat=_state.Combat;
+            var stage=_catalog.Stages[run.SelectedStageId]; var location=_catalog.Locations[stage.LocationId];
+            int index=0; for(int i=0;i<location.StageIds.Count;i++) if(location.StageIds[i]==stage.Id) index=i;
+            run.StageRequiredClears.TryGetValue(stage.Id,out long clears);
+            var heroStats=new CatalogHeroStatSnapshotProvider(_catalog,balance);
+            var purchases=new List<PurchaseData>();
+            for(int i=0;i<4;i++)
+            {
+                var stat=(PrimaryStatKind)i; var id=PrimaryStatProgression.Id(stat);
+                run.PurchasedStats.TryGetValue(id,out long owned);
+                long count=buyMode==0?StatPurchaseQuote.Affordable(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
+                var cost=StatPurchaseQuote.TotalCost(stat,owned,count,balance);
+                var value=heroStats.ResolvePrimary(run,combat,stat);
+                var future=run.Copy(); future.PurchasedStats[id]=owned+count;
+                var gain=heroStats.ResolvePrimary(future,combat,stat).Subtract(value);
+                purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(cost)>=0));
+            }
+            ActorState target=null;
+            foreach(var actor in combat.Actors)
+                if(!actor.IsHero && actor.Life==ActorLifeState.Alive &&
+                   (target==null||actor.DistanceFromHero<target.DistanceFromHero||
+                    (actor.DistanceFromHero==target.DistanceFromHero&&actor.InstanceId<target.InstanceId))) target=actor;
+            var actors=new List<ActorData>(); var enemyStats=new CatalogEnemyStatsProvider(_catalog,balance);
+            var derived=heroStats.Resolve(run,combat);
+            foreach(var actor in combat.Actors)
+            {
+                var effects=new List<EffectData>();
+                foreach(var effect in combat.Effects) if(effect.OwnerActorId==actor.InstanceId)
+                    effects.Add(new EffectData(effect.DefinitionId.Value,effect.Stacks,Math.Max(0,(effect.ExpiresAt.Microseconds-combat.Time.Microseconds)/1000000d)));
+                double rate=actor.IsHero?derived.AttacksPerSecond:enemyStats.Resolve(actor).AttacksPerSecond;
+                double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-combat.Time.Microseconds)/1000000d);
+                float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
+                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects));
+            }
+            var powers=new List<string>(); var offers=new List<string>(); var multiplier=GameNumber.One;
+            foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
+            powers.Sort(StringComparer.Ordinal);
+            foreach(var id in run.PendingPowerOffer) offers.Add(id.Value);
+            string phase="";long breakRequired=0;double bossSeconds=0;
+            foreach(var actor in combat.Actors)
+            {
+                if(actor.IsHero||!_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy)||string.IsNullOrEmpty(enemy.BehaviorId.Value)||!_catalog.BossCycles.TryGetValue(enemy.BehaviorId,out var cycle))continue;
+                phase=combat.Boss.PhaseId==cycle.FortifyPhaseId?"fortify":combat.Boss.PhaseId==cycle.ExposedPhaseId?"exposed":"normal";
+                breakRequired=cycle.FortifyBreakHits;
+                long duration=phase=="exposed"?cycle.ExposedDuration.Microseconds:cycle.NormalDuration.Microseconds;
+                bossSeconds=phase=="fortify"?0:Math.Max(0,(duration-(combat.Time.Microseconds-combat.Boss.EnteredAt.Microseconds))/1000000d);
+                break;
+            }
+            return new HeroScreenData { Revision=_state.Revision, LocationId=stage.LocationId.Value,
+                Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=stage.BaseRequiredEncounters,
+                Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/stage.BaseRequiredEncounters))/location.ProgressStageCount),
+                AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
+                Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
+                IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };
+        }
+    }
+}

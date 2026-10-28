@@ -1,0 +1,1235 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df712385246eaa14db0d5298f0726886, type: 3}
+  m_Name: HeroScreenCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HeroScreenCatalog
+  entries:
+  - id: str
+    text: str
+    sprite: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: agi
+    text: agi
+    sprite: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: vit
+    text: vit
+    sprite: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: dex
+    text: dex
+    sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: archer
+    text: archer
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: goblin
+    text: goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: guard
+    text: guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: hero
+    text: Hero
+    sprite: {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: skin.wood
+    text: skin.wood
+    sprite: {fileID: 550023655, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: skin.gold
+    text: skin.gold
+    sprite: {fileID: 1168294190, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: skin.inset
+    text: skin.inset
+    sprite: {fileID: 207097335, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: skin.navy
+    text: skin.navy
+    sprite: {fileID: -1086561412, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: skin.blue
+    text: skin.blue
+    sprite: {fileID: -1720791957, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: skin.cream
+    text: skin.cream
+    sprite: {fileID: 904745492, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+  - id: paint.cream
+    text: paint.cream
+    sprite: {fileID: 1638660745, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: paint.inset
+    text: paint.inset
+    sprite: {fileID: 922647738, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: paint.navy
+    text: paint.navy
+    sprite: {fileID: 566767129, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: paint.blue
+    text: paint.blue
+    sprite: {fileID: -1792316788, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: paint.gold
+    text: paint.gold
+    sprite: {fileID: 368217696, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: paint.mode
+    text: paint.mode
+    sprite: {fileID: 503751965, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+  - id: hero.portrait
+    text: Hero portrait
+    sprite: {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
+  - id: hud.boss
+    text: hud.boss
+    sprite: {fileID: 1189648848, guid: 95f765d8aca06cc4a8890b00f42bda09, type: 3}
+  - id: P001.strength
+    text: Strength
+    sprite: {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+  - id: P002.agility
+    text: Agility
+    sprite: {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+  - id: P003.dexterity
+    text: Dexterity
+    sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: P004.vitality
+    text: Vitality
+    sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+  - id: P005.stun
+    text: Stun
+    sprite: {fileID: -3938203369652739983, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: owner.cream
+    text: owner.cream
+    sprite: {fileID: 21300000, guid: 295f66b6f470cf5418f2845029f9d752, type: 3}
+  - id: owner.inset
+    text: owner.inset
+    sprite: {fileID: 21300000, guid: 3a9013356e7dc6f44aeac58eccfc7784, type: 3}
+  - id: owner.header
+    text: owner.header
+    sprite: {fileID: 21300000, guid: 17d4efc98aaa03b49ab3fe2148b96c64, type: 3}
+  - id: owner.gold
+    text: owner.gold
+    sprite: {fileID: 21300000, guid: 166b146448f59ef49bc93b16613e3f33, type: 3}
+  - id: owner.mode
+    text: owner.mode
+    sprite: {fileID: 21300000, guid: 45e6e20655bb5e64f8312af86aa32e2a, type: 3}
+  - id: owner.selected
+    text: owner.selected
+    sprite: {fileID: 21300000, guid: 78e2f08a1f0af25459656f27c7e3b00c, type: 3}
+  - id: owner.nav
+    text: owner.nav
+    sprite: {fileID: 21300000, guid: 2b6869dda21a74b44839d913e304403c, type: 3}
+  - id: owner.nav.selected
+    text: owner.nav.selected
+    sprite: {fileID: 21300000, guid: 42115353f1d0a0d459c9c59a009bf37a, type: 3}
+  - id: owner.nav.back
+    text: owner.nav.back
+    sprite: {fileID: 21300000, guid: 31a9e7489f8c2ae46a78d0df149f5c75, type: 3}
+  - id: owner.wallet
+    text: owner.wallet
+    sprite: {fileID: 21300000, guid: 736cb822d636b054aa0acb5df2acc86f, type: 3}
+  - id: owner.gain
+    text: owner.gain
+    sprite: {fileID: 21300000, guid: 3eb0f937802c13443aac676ff6cb9f37, type: 3}
+  - id: owner.portrait
+    text: owner.portrait
+    sprite: {fileID: 21300000, guid: 65381409e865fb84a870f8070549a822, type: 3}
+  - id: owner.effect
+    text: owner.effect
+    sprite: {fileID: 21300000, guid: 9ac95ff458a61e24ba9577cd0694eb8b, type: 3}
+  - id: owner.hud
+    text: owner.hud
+    sprite: {fileID: 21300000, guid: cdcd616dba5915b44b0a6c5b2381ec01, type: 3}
+  - id: owner.auto
+    text: owner.auto
+    sprite: {fileID: 21300000, guid: 3c7cd4a7ab73c824eac77e80488b362c, type: 3}
+  - id: owner.red
+    text: owner.red
+    sprite: {fileID: 21300000, guid: 1aeba59218887264f8e9b2f2cf4ecf68, type: 3}
+  - id: owner.new
+    text: owner.new
+    sprite: {fileID: 21300000, guid: 8740b8bd8f3c84047bd69cbf7661d626, type: 3}
+  - id: owner.stage
+    text: owner.stage
+    sprite: {fileID: 21300000, guid: 33ffd57f3a4367642955bc6fa134145e, type: 3}
+  - id: owner.expback
+    text: owner.expback
+    sprite: {fileID: 21300000, guid: 65851c4733f458448ac1b748799183e8, type: 3}
+  - id: helmet
+    text: helmet
+    sprite: {fileID: 21300000, guid: 3db1df6766ad8794c9933d798864b0be, type: 3}
+  - id: armor
+    text: armor
+    sprite: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+  - id: map
+    text: map
+    sprite: {fileID: 21300000, guid: d8ca4a525de55d645bf184ed821f8c31, type: 3}
+  - id: reset
+    text: reset
+    sprite: {fileID: 21300000, guid: 67275b50ee203af4f8e36a79211691c4, type: 3}
+  - id: collection
+    text: collection
+    sprite: {fileID: 21300000, guid: 6d4ff68165a803e47a042204fc4e1fdb, type: 3}
+  - id: settings
+    text: Settings
+    sprite: {fileID: 21300000, guid: 5af77465e6551f64e96c756212a72aad, type: 3}
+  - id: hud.lightning
+    text: hud.lightning
+    sprite: {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+  - id: owner.play
+    text: owner.play
+    sprite: {fileID: 21300000, guid: 034cd8bb305387a479c6d336341b2189, type: 3}
+  - id: exp
+    text: EXP
+    sprite: {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+  - id: owner.exp
+    text: owner.exp
+    sprite: {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+  - id: crystal
+    text: crystal
+    sprite: {fileID: 21300000, guid: 5850b448b3dc2ad46a89670c94be9aee, type: 3}
+  - id: combat.back
+    text: combat.back
+    sprite: {fileID: 21300000, guid: 0aeb2f10b9709074b95a91368487cfa0, type: 3}
+  - id: combat.hp
+    text: combat.hp
+    sprite: {fileID: 21300000, guid: b80a08a81ad587b44836166745c53ec3, type: 3}
+  - id: combat.ready
+    text: combat.ready
+    sprite: {fileID: 21300000, guid: ff00ccb06f2e3c949bda075605298823, type: 3}
+  - id: combat.target
+    text: combat.target
+    sprite: {fileID: 21300000, guid: 3ad668f510e39ba44953ca0670c4a992, type: 3}
+  - id: derived.icon.Chart
+    text: derived.icon.Chart
+    sprite: {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+  - id: derived.icon.Sword
+    text: derived.icon.Sword
+    sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+  - id: derived.icon.Heart
+    text: derived.icon.Heart
+    sprite: {fileID: 21300000, guid: 17fcbcfc9d567d447b044dd6264a86e2, type: 3}
+  - id: derived.icon.Regen
+    text: derived.icon.Regen
+    sprite: {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+  - id: derived.icon.Shield
+    text: derived.icon.Shield
+    sprite: {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+  - id: derived.icon.Accuracy
+    text: derived.icon.Accuracy
+    sprite: {fileID: 21300000, guid: 65a8a2d2a4e66e44d889d3671a175774, type: 3}
+  - id: derived.icon.Evasion
+    text: derived.icon.Evasion
+    sprite: {fileID: 21300000, guid: 1eb8875d0e59dad4395af177a29cab38, type: 3}
+  - id: derived.icon.AttackSpeed
+    text: derived.icon.AttackSpeed
+    sprite: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+  - id: effect.Sword
+    text: effect.Sword
+    sprite: {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+  - id: effect.Heart
+    text: effect.Heart
+    sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+  - id: effect.Shield
+    text: effect.Shield
+    sprite: {fileID: 21300000, guid: 00e12568d40776440ac558c508ec0bcf, type: 3}
+  - id: effect.Fire
+    text: effect.Fire
+    sprite: {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
+  - id: effect.Boot
+    text: effect.Boot
+    sprite: {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+  - id: exp.symbol
+    text: EXP
+    sprite: {fileID: 0}
+  - id: auto.title
+    text: 'Auto
+
+      Push'
+    sprite: {fileID: 0}
+  - id: location-01
+    text: 1. Green Fields
+    sprite: {fileID: 0}
+  - id: stage
+    text: Stage
+    sprite: {fileID: 0}
+  - id: boss
+    text: Boss
+    sprite: {fileID: 0}
+  - id: boss.normal
+    text: Normal
+    sprite: {fileID: 0}
+  - id: boss.fortify
+    text: Fortify
+    sprite: {fileID: 0}
+  - id: boss.exposed
+    text: Exposed
+    sprite: {fileID: 0}
+  - id: boss.
+    text: Complete
+    sprite: {fileID: 0}
+  - id: battles
+    text: Battles
+    sprite: {fileID: 0}
+  - id: exp.multiplier
+    text: 'EXP Multiplier:'
+    sprite: {fileID: 0}
+  - id: powers
+    text: Powers
+    sprite: {fileID: 0}
+  - id: power.symbol
+    text: "\u03DF"
+    sprite: {fileID: 0}
+  - id: auto.push
+    text: Auto Push
+    sprite: {fileID: 0}
+  - id: on
+    text: ON
+    sprite: {fileID: 0}
+  - id: off
+    text: OFF
+    sprite: {fileID: 0}
+  - id: zero
+    text: 0
+    sprite: {fileID: 0}
+  - id: empty
+    text: 
+    sprite: {fileID: 0}
+  - id: new
+    text: NEW
+    sprite: {fileID: 0}
+  - id: currency.pending
+    text: "\u2014"
+    sprite: {fileID: 0}
+  - id: target
+    text: "\u25BC"
+    sprite: {fileID: 0}
+  - id: recovering
+    text: Recovering
+    sprite: {fileID: 0}
+  - id: derived
+    text: Derived Stats
+    sprite: {fileID: 0}
+  - id: tab.0
+    text: Hero
+    sprite: {fileID: 0}
+  - id: tab.1
+    text: Equipment
+    sprite: {fileID: 0}
+  - id: tab.2
+    text: World
+    sprite: {fileID: 0}
+  - id: tab.3
+    text: Reset
+    sprite: {fileID: 0}
+  - id: tab.4
+    text: Collection
+    sprite: {fileID: 0}
+  - id: stat.0
+    text: STR
+    sprite: {fileID: 0}
+  - id: stat.1
+    text: VIT
+    sprite: {fileID: 0}
+  - id: stat.2
+    text: AGI
+    sprite: {fileID: 0}
+  - id: stat.3
+    text: DEX
+    sprite: {fileID: 0}
+  - id: stat.info.0
+    text: Strength increases damage and Block.
+    sprite: {fileID: 0}
+  - id: stat.info.1
+    text: Vitality increases maximum HP and regeneration.
+    sprite: {fileID: 0}
+  - id: stat.info.2
+    text: Agility increases attack speed and Evasion.
+    sprite: {fileID: 0}
+  - id: stat.info.3
+    text: Dexterity increases minimum damage and Accuracy.
+    sprite: {fileID: 0}
+  - id: derived.0
+    text: Min Damage
+    sprite: {fileID: 0}
+  - id: derived.1
+    text: Max Damage
+    sprite: {fileID: 0}
+  - id: derived.2
+    text: Max HP
+    sprite: {fileID: 0}
+  - id: derived.3
+    text: Regen
+    sprite: {fileID: 0}
+  - id: derived.4
+    text: Block
+    sprite: {fileID: 0}
+  - id: derived.5
+    text: Accuracy
+    sprite: {fileID: 0}
+  - id: derived.6
+    text: Evasion
+    sprite: {fileID: 0}
+  - id: derived.7
+    text: Attack Speed
+    sprite: {fileID: 0}
+  - id: derived.info.0
+    text: Minimum direct-hit damage before target mitigation.
+    sprite: {fileID: 0}
+  - id: derived.info.1
+    text: Maximum direct-hit damage before target mitigation.
+    sprite: {fileID: 0}
+  - id: derived.info.2
+    text: Maximum hero health.
+    sprite: {fileID: 0}
+  - id: derived.info.3
+    text: Health restored per second.
+    sprite: {fileID: 0}
+  - id: derived.info.4
+    text: Block rating reduces incoming damage with diminishing returns.
+    sprite: {fileID: 0}
+  - id: derived.info.5
+    text: Accuracy rating is compared to the target Evasion.
+    sprite: {fileID: 0}
+  - id: derived.info.6
+    text: Evasion rating is compared to the attacker Accuracy.
+    sprite: {fileID: 0}
+  - id: derived.info.7
+    text: Attacks per second, derived from Attack Speed rating.
+    sprite: {fileID: 0}
+  - id: exp.info
+    text: EXP is spent on primary stats. The multiplier affects earned EXP, not World Progress.
+    sprite: {fileID: 0}
+  - id: need
+    text: Need
+    sprite: {fileID: 0}
+  - id: no.purchases
+    text: 0 purchases
+    sprite: {fileID: 0}
+  - id: mode.0
+    text: 1
+    sprite: {fileID: 0}
+  - id: mode.1
+    text: 10
+    sprite: {fileID: 0}
+  - id: mode.2
+    text: Max
+    sprite: {fileID: 0}
+  - id: close
+    text: Close
+    sprite: {fileID: 0}
+  - id: confirm
+    text: Confirm
+    sprite: {fileID: 0}
+  - id: choose.power
+    text: Choose a Power
+    sprite: {fileID: 0}
+  - id: choose.info
+    text: Select one Power, then confirm.
+    sprite: {fileID: 0}
+  - id: error
+    text: 'Action unavailable: '
+    sprite: {fileID: 0}
+  - id: next.phase
+    text: This panel will be connected in the next interface phase.
+    sprite: {fileID: 0}
+  - id: world.info
+    text: World navigation will be connected in the next interface phase.
+    sprite: {fileID: 0}
+  - id: settings.info
+    text: "Interface preview \u2022 Gameplay continues while this window is open."
+    sprite: {fileID: 0}
+  - id: P001
+    text: Giant's Might
+    sprite: {fileID: 0}
+  - id: P001.description
+    text: "Strength \xD710."
+    sprite: {fileID: 0}
+  - id: P002
+    text: Windstep
+    sprite: {fileID: 0}
+  - id: P002.description
+    text: "Agility \xD710."
+    sprite: {fileID: 0}
+  - id: P003
+    text: Precision Training
+    sprite: {fileID: 0}
+  - id: P003.description
+    text: "Dexterity \xD710."
+    sprite: {fileID: 0}
+  - id: P004
+    text: Iron Constitution
+    sprite: {fileID: 0}
+  - id: P004.description
+    text: "Vitality \xD710."
+    sprite: {fileID: 0}
+  - id: P005
+    text: Stormbrand
+    sprite: {fileID: 0}
+  - id: P005.description
+    text: 50% chance to ignore half of Block. 20% chance to stun for 1s; 1s cooldown.
+    sprite: {fileID: 0}
+  - id: P006
+    text: Ghost Step
+    sprite: {fileID: 0}
+  - id: P006.description
+    text: 20% chance to counterattack after being hit. Attack first.
+    sprite: {fileID: 0}
+  - id: P007
+    text: Flame Ward
+    sprite: {fileID: 0}
+  - id: P007.description
+    text: Return 20% damage to the attacker. Ignore 20% Block.
+    sprite: {fileID: 0}
+  - id: P008
+    text: Force Grip
+    sprite: {fileID: 0}
+  - id: P008.description
+    text: "Maximum damage \xD710."
+    sprite: {fileID: 0}
+  - id: P009
+    text: Battle Insight
+    sprite: {fileID: 0}
+  - id: P009.description
+    text: "Accuracy \xD75. EXP income \xD75."
+    sprite: {fileID: 0}
+  - id: P010
+    text: Trickster Form
+    sprite: {fileID: 0}
+  - id: P010.description
+    text: 10% chance an attacker hits itself. Attack first.
+    sprite: {fileID: 0}
+  - id: location-01.slot-001.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-002.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-003.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-004.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-005.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-006.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-007.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-008.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-009.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-010.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-011.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-012.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-013.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-014.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-015.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-016.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-017.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-018.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-019.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-020.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-021.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-021.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-022.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-022.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-023.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-023.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-024.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-024.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-025.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-025.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-026.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-026.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-027.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-027.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-028.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-028.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-029.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-029.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-030.grunt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-030.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-031.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-031.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-032.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-032.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-033.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-033.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-034.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-034.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-035.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-035.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-036.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-036.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-037.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-037.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-038.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-038.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-039.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-039.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-040.scout-1
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-040.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-041.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-042.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-043.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-044.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-045.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-046.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-047.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-048.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-049.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-050.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-051.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-051.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-051.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-052.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-052.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-052.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-053.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-053.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-053.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-054.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-054.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-054.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-055.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-055.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-055.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-056.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-056.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-056.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-057.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-057.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-057.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-058.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-058.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-058.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-059.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-059.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-059.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-060.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-060.grunt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-060.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-061.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-061.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-061.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-061.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-062.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-062.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-062.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-062.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-063.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-063.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-063.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-063.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-064.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-064.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-064.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-064.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-065.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-065.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-065.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-065.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-066.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-066.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-066.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-066.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-067.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-067.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-067.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-067.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-068.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-068.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-068.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-068.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-069.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-069.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-069.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-069.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-070.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-070.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-070.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-070.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-071.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-072.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-073.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-074.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-075.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-076.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-077.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-078.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-079.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-080.hobgoblin-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-081.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-082.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-083.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-084.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-085.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-086.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-087.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-088.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-089.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-1
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-2
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-3
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-4
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-5
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-090.runt-6
+    text: Goblin
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-091.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-091.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-091.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-092.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-092.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-092.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-093.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-093.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-093.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-094.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-094.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-094.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-095.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-095.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-095.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-096.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-096.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-096.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-097.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-097.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-097.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-098.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-098.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-098.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-099.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-099.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-099.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-100.guard-1
+    text: Goblin Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-100.scout-2
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.slot-100.scout-3
+    text: Goblin Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-01.chieftain
+    text: Goblin Chieftain
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  font: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
+  bodyFont: {fileID: 11400000, guid: cbeded4bc028e1943b34ea9efbcdff48, type: 2}
+  panel: {fileID: 5001757994501424965, guid: 0ce11f5431e98024389436400c84154f, type: 3}
+  button: {fileID: -5136904655973528643, guid: 2bad54cd154f8024ea2ff88676e8771e, type: 3}
+  backdrop: {fileID: 1530649402597560207, guid: 29b14fb4e8865b242a961079fed872a8, type: 3}
+  ink: {r: 0.17, g: 0.12, b: 0.23, a: 1}
+  blue: {r: 0.16, g: 0.34, b: 0.67, a: 1}
+  cream: {r: 0.91, g: 0.83, b: 0.7, a: 1}
+  referenceResolution: {x: 1206, y: 2622}
+  panelTop: 0.525
+  navigationHeight: 0.095
+  enemyJitter: 0
+  refreshSeconds: 0.1
+  holdDelay: 0.45
+  holdInterval: 0.12

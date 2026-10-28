@@ -1,7 +1,9 @@
 # Initial Implementation Powers
 
-**Status:** Draft v0.2  
-**Date:** 2026-09-28  
+**Status:** selected v1 content; all 25 effect definitions authored, gameplay tuning pending
+
+**Date:** 2026-10-09
+
 **Target:** First 25-Power reference-first implementation pool
 
 ## Purpose
@@ -374,6 +376,41 @@ These thresholds use **total / fully resolved combat stats**, matching the refer
 | Evasion Achievement III | 100,000 total Evasion | P024 Mirror Veil |
 | Damage Taken Achievement II | 10,000 cumulative damage taken | P025 Radiation Curse |
 
+## Effects for P014–P025
+
+These definitions complete the existing unlock table; they do not change its thresholds. Coefficients follow the community [Power list](https://idle-superpowers.fandom.com/wiki/Powers), checked 2026-10-09. Notation: AS = Attack Speed Rating, Acc = Accuracy, Ev = Evasion, Regen = Regeneration, hit = successful outgoing hit, taken = successful incoming hit. The compact table states base pre-Mastery effects.
+
+| ID / project name | Reference | Effect |
+|---|---|---|
+| P014 Executioner's Instinct | Fear Strength | STR ×(1+20m), m=target's missing-HP fraction |
+| P015 Feline Grace | Cat Power | AGI ×5; MaxDamage ×5 |
+| P016 Spider Instinct | Spider Power | AGI ×3; hit: independent 10% AS ×0.5/1s and 10% Ev ×0.5/1s on target |
+| P017 Eagle Eye | [Eagle Eyes](https://idle-superpowers.fandom.com/wiki/Eagle_Eyes) | Acc ×5; MinDamage += 0.2×Acc |
+| P018 Stone Form | Stone Body | STR ×2; Block ×5; AS ×0.5; Ev ×0.5; Regen ×0.25 |
+| P019 Spiked Armor | Spike Skin | taken: 50% reflect 0.5×damage |
+| P020 Crippling Presence | Cockroach Power | Acc ×3; VIT ×0.5; hit: 50% target VIT ×0.75/3s |
+| P021 Calm Guard | Calming | VIT ×2; taken: 50% source AS ×0.5/1s |
+| P022 Healing Focus | Healing | VIT ×5; Regen ×10; MinDamage ×0.5; MaxDamage ×0.5 |
+| P023 Blood Drinker | [Matter Ingestion](https://idle-superpowers.fandom.com/wiki/Matter_Ingestion) | VIT ×5; Regen ×2; hit: 25% heal 0.1×damage |
+| P024 Mirror Veil | Illusion Creation | Ev ×5; 10% incoming self-attack redirect |
+| P025 Radiation Curse | [Radiation Body](https://idle-superpowers.fandom.com/wiki/Radiation_Body) | Regen ×0.2; reflect 0.5×damage; ignore 50% Block; death: 2×MaxDamage burst |
+
+### Project event and stat semantics
+
+The following are explicit project adaptations, not claims about hidden reference implementation:
+
+- All passive effects apply only while owned in the current run. Unlocking a Power alone supplies no effect. Carrying it through reset restores ordinary ownership.
+- P014 observes the current primary living target's committed `clamp(1-HP/MaxHP,0,1)`. Recompute on primary-target changes and that target's HP/MaxHP changes, before the next action snapshot. No living target means factor 1. A full-health target gives ×1, half health ×11; the factor approaches ×21 as its HP approaches zero. The damage that changed HP is not recalculated retroactively.
+- AS multipliers affect the rating before the existing logarithmic attacks-per-second conversion. Existing positive stat floors and clock rescaling apply; a debuff never creates negative attack intervals.
+- P017 uses fully resolved Accuracy as a one-way conversion into MinDamage before the receiving stat's multipliers. P014's primary-stat multiplier and all other passives use the existing stat-dependency graph. No circular dependency is introduced.
+- Timed debuffs create independent multiplicative instances, with separately saved expiries. P016 makes two independent rolls in table order; neither success requires the other. P020 recomputes the enemy's derived stats and preserves its current HP percentage, as with other live MaxHP changes; the stat change is not a damage/heal event.
+- OnHit/OnHitTaken use the existing committed action's eligible event, including a connected hit that is fatal. Misses do not proc them. Reactive-origin actions remain excluded from generic recursive reactions. Counterattacks and redirected hits keep their existing origin/eligibility policy; these definitions add no exception that starts another reflect/counter chain.
+- The damage basis is `ResolvedDamage`, before HP clamping, under the existing combat contract. P019/P025 reflect to the incoming source actor. Reflected packets go through that recipient's normal mitigation once and use Reactive origin. P025's reflect and Block bypass have 100% proc chance; compose bypass/redirect with other Powers by existing ascending-ID rules.
+- P023 restores `0.1*ResolvedDamage` only on its successful proc, capped at missing HP; it cannot revive a downed hero. It is the Matter Ingestion analogue matching the existing DEX threshold, not a switch to the differently unlocked Vampiristic Power.
+- P025 fires only if death remains after prevention. Capture resolved MaxDamage before death clears temporary hero buffs. Deal one `2*MaxDamage` packet to the current primary living enemy, subject to ordinary mitigation and the hero's applicable bypass effects. No attack hit/crit reroll, OnHit proc, AoE, recursive reflection or Overkill chain starts from this death packet. Normal enemy death/reward handling still applies.
+
+Runtime activation must include these definitions for the complete 25-Power version. This documentation change does not claim that all required effect handlers or content assets already exist.
+
 ### Measurement semantics
 
 Stat achievements observe the highest **fully resolved value actually reached** by the player.
@@ -390,6 +427,12 @@ The unlock check runs after the action/stat transition that produced the value i
 Unlocks are permanent account progress.
 
 A newly unlocked Power does not mutate an already-generated Power offer; it enters eligibility for future offers or unresolved pending credits.
+
+### Power-choice offer rule
+
+Each Power-choice event grants exactly one Power. A normal offer presents three distinct eligible, unowned Powers sampled without replacement using their authored weights. Current first-Location calibration assigns equal weight `1` to every Power, so the draw is uniform. Balance can change each weight without changing the selection algorithm; weight `0` excludes that Power from normal offers. If only one or two positive-weight eligible Powers remain, show all remaining candidates. A fixed offer, including the first choice among P001–P003, shows its authored options after excluding owned Powers. An offer is saved once generated and does not reroll when the UI reopens or balance changes during that run.
+
+Selected v1, 2026-10-09: carried Powers follow ordinary ownership rules and are excluded from the pool; milestone grants otherwise remain unchanged. An empty credit remains non-blocking. The [reset formula specification](../Economy/03_Reset_Formulas_and_Forecast.md) selects earliest-actionable queue handling so an exhausted fixed credit cannot block later eligible choices, and normal offer expansion up to seven through Choosable Powers. The current three-option runtime baseline is unchanged by this documentation edit.
 
 For cumulative Damage Taken achievements, count `ResolvedDamage` from successful incoming damage actions, consistent with the project-wide generic “damage” basis. Fatal prevention may change the final HP state without erasing the resolved hit amount.
 
@@ -549,7 +592,7 @@ The following are intentionally excluded from this first reference-first pool:
 - Poison
 - AoE / Chain / Explosion
 - Gold/resource scaling
-- Portable Powers
+- Powers that themselves manipulate carryover (the separate Portable Powers reset upgrade is included in v1)
 - Power-manipulation Powers
 - advanced Death/Revive chains
 - Rotation-style weird Powers

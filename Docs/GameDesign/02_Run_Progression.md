@@ -5,6 +5,38 @@
 
 ## Purpose of a run
 
+### First complete-loop scope clarification — 2026-10-08
+
+Owner direction narrows the first complete loop beyond the earlier all-systems audit:
+
+- Repeated-run acceleration, starting-build control / Portable Powers, and gear retention belong to permanent reset upgrades. Use Idle Superpowers reset upgrades as the reference; their exact prices, unlocks and adaptation to our Location structure still require specification.
+- Collections remain a parallel permanent progression track. Their milestone/reward pattern follows achievements in Idle Superpowers; [five starter tracks](../Content/Collections.md) now define initial counters, thresholds and rewards under owner delegation. This does not add crafting or bring back a separate full achievement system into the current scope.
+- Slayer and Hunting/enemy shards are deferred, not removed from the longer-term direction.
+- Mastery, Challenges and a separate full achievement system are deferred for this iteration. The narrow existing early Progress unlocks/multipliers remain unchanged.
+- Broader resource economy is deferred. Persistent equipment progression is an owner-suggested direction to revisit, not an approved slot-upgrade, crafting or item-level system.
+- Determine the overall system-unlock sequence once the included mechanics are understood.
+- Crit / DoT / control alternatives are under discussion; no new combat formula is approved by this clarification.
+
+Reference research (2026-10-08; community descriptions, not verified against current 1.3.2):
+
+- [Portable Powers](https://idle-superpowers.fandom.com/wiki/Portable_Powers) carries selected Powers into the next run; [Choosable Powers](https://idle-superpowers.fandom.com/wiki/Choosable_Powers) expands the offered selection. These are different upgrades.
+- [Portable Equip discussion](https://steamcommunity.com/app/1831980/discussions/0/3187986750492504704/) describes a per-item retention chance. Owner screenshots show 74.58%; the owner subsequently selected probability-based run-gear retention. Roll independence and inventory coverage still need specification. Protected slots are superseded.
+- [Unpopular](https://idle-superpowers.fandom.com/wiki/Unpopular) unlocks Portable Equip at level 601; [Overkill](https://idle-superpowers.fandom.com/wiki/Overkill) is described as unlocking through Dice at level 501. As Challenges are deferred here, equivalent upgrades need an explicit alternative unlock route if included in the first loop. No substitute route is approved yet.
+- [Equip Level](https://idle-superpowers.fandom.com/wiki/Equip_Level) improves the level of purchasable equipment in the reference. Adapting it to our combat-drop equipment is a separate design decision.
+- The full reset-reward formula and current price curves remain unverified. Do not treat forum estimates as locked balance.
+
+Direct evidence is catalogued in [the 2026-10-08 screenshot audit](../References/IdleSuperpowers_Screenshots_2026-10-08.md), including current upgrade values/prices, five selected Portable Powers, Sublevels at 1 and separate Overkill percentage/limit upgrades. These account values are not starting balance or complete upgrade curves.
+
+Detailed rules and remaining decisions are consolidated in [Reset & Permanent Upgrades](08_Prestige.md) and [Collections](07_Collections.md). Portable Powers capacity is purchased reset progression; five is the supplied account's current capacity, not a project default or cap.
+
+Latest owner clarifications: the first portable comes well after the first reset, while PowerDex expands faster; a separate later item system will provide unique buffs through other mechanics; fixed Boss encounters always remain mandatory and only ordinary battle counts between stages are compressed. [Reset Calibration](../Economy/02_Reset_Calibration.md) proposes initial numbers and a remaining ordinary-profile mapping. Gameplay bot tests wait for a meaningful playable version.
+
+2026-10-09: the owner confirmed Overkill routes to the next target in ordinary targeting order, then into the next battle after the last enemy; carried Powers simply leave the eligible pool as owned. [Reset Formulas and Forecast](../Economy/03_Reset_Formulas_and_Forecast.md) is now the complete numerical proposal, superseding the initial calibration. It includes reset-upgrade prices/effects/gates/timing, gear-retention rules, D15 sampling and Overkill boundaries. Fixed Bosses still cannot be bypassed.
+
+Selected v1 update, 2026-10-09: under the owner's delegated completion task, [World and First Version](06_World_and_First_Version.md) adopts those formulas and rules, including equipped-only retention, earliest-actionable choices, exact compression sampling and start at Location 1 / Stage 1. It defines four Locations/four mandatory Bosses and the post-Boss-4 farming/reset loop. This supersedes older open/proposed labels for these decisions; bot validation and the screen-content iteration remain separate work.
+
+A run is not a play session. The overall progression/farming/reset loop continues across sessions, and the player decides when to leave. The first Location is an implementation slice, not the intended end of the game (owner clarification, 2026-10-04).
+
 A run is a temporary build and progression attempt through a world the account has already discovered.
 
 Resetting should matter. The player is pushed back and must again clear location bosses to return to the frontier, but permanent progression increasingly shortens this repeated climb.
@@ -239,11 +271,15 @@ This follows the Idle Superpowers model rather than using a separate XP-driven E
 
 ## Reset start point
 
-The reset start point should improve as permanent reset progression increases.
+**Selected first-version rule:** every reset starts at Location 1, Stage 1. Compression, permanent upgrades, carried Powers/gear and Overkill accelerate repeat traversal. Required Bosses must still be defeated. No reward is granted for stages that were not fought.
+
+The following historical concepts are **future-only**, outside the first complete version. They do not override that selected start point.
+
+The reset start point may improve in a future extension as permanent reset progression increases.
 
 Core rule:
 
-**A stronger / later reset should allow the next run to begin farther into the world.**
+**Future direction: stronger reset progression may allow a later start, once Boss and skipped-reward rules are authored.**
 
 The exact implementation is intentionally not locked yet.
 
@@ -317,7 +353,7 @@ Immediately after reset:
 - Current EXP has reset.
 - STR / VIT / AGI / DEX upgrades purchased with EXP have reset.
 - Current Powers are mostly gone.
-- Most gear has been lost unless protected by the gear-retention system.
+- Run gear is lost unless it survives the chance-based gear-retention system.
 - The player begins from the current reset start point.
 - A small deterministic starting-build foundation may already exist.
 
@@ -369,6 +405,8 @@ Reset can be used whenever the player wants to:
 - try a better route.
 
 Reset is voluntary.
+
+For the first playable Location, defeating its Boss completes that Location but does not reset the run. The player may keep farming completed normal Stages. A separate voluntary new-run action discards the temporary run state and retains the account state. Until gear-retention and prestige rewards are designed, no items or temporary bonuses carry into the new run.
 
 There is no hard run timer.
 
@@ -595,21 +633,9 @@ Gear is **not fully persistent by default**.
 
 Early in progression, gear is expected to reset with the run.
 
-Permanent progression later unlocks the ability to preserve increasing amounts of gear across resets.
+Permanent progression unlocks chance-based retention, purchased using reset points. The owner selected the reference probability model on 2026-10-08, superseding the protected-slot candidate. Early gear is temporary; increasing the retention chance reduces losses in later runs.
 
-Working concept:
-
-**Gear Retention / Protected Gear Slots**
-
-- Early game: little or no gear survives reset.
-- Later progression: the player can protect a limited number of items.
-- Further progression: more items can be retained.
-
-This creates another strategic reset decision:
-
-**Which pieces are important enough to carry into the next run?**
-
-The exact system name, number of retained items and unlock curve are TBD.
+The selected numerical specification supplies equipped-only eligibility, independent rolls and chance/cost progression; see [Reset & Permanent Upgrades](08_Prestige.md). Named drops still belong to run gear. A separate later system for special-buff items from other mechanics is reserved in [Gear](05_Gear.md), without specifying its content now.
 
 ## Why gear retention matters
 
@@ -641,7 +667,14 @@ Even when a run resets:
 
 This means repeated farming never completely disappears into a reset.
 
-Collections will be designed after the combat/build mechanics are defined, so their unlocks can support real gameplay interactions rather than arbitrary stat bonuses.
+Owner decisions, 2026-10-04:
+
+- Use Hypixel SkyBlock Collection mechanics as the reference.
+- Include a permanent collection for unique items; this record is separate from retaining the actual item instance through a reset.
+- Design Collection rewards separately. Do not infer crafting or a specific reward list from the reference.
+- Integrate Slayer and enemy shards based on Hypixel SkyBlock Hunting into long-term progression. Hunting shards are not a replacement name for Bestiary kill counts.
+
+Exact Collection counting rules, repeat-unique behavior, Slayer encounter rules, shard acquisition/use, unlock milestones and rewards remain pending design. These approved directions do not silently change the existing required Location Boss reward or encounter rules.
 
 ## World map and access
 
@@ -760,7 +793,7 @@ The player should immediately understand:
 - EXP-purchased primary-stat upgrades
 - Current Powers
 - Temporary run progression
-- Most unprotected gear
+- Run gear that fails retention
 - Current-run boss clears
 
 ### Kept
@@ -771,7 +804,7 @@ The player should immediately understand:
 - Discovered world
 - Achievements / Mastery
 - Reset progression
-- Protected gear, if any
+- Run gear that survives retention, if any
 - Starting-build options
 
 Then the player begins from the current reset start point and must again move through the required location bosses.
@@ -846,7 +879,7 @@ The following are currently considered design decisions rather than hypotheses:
 5. Most gear initially resets.
 6. Permanent progression can increase how much gear survives reset.
 7. Location bosses must be re-cleared after reset from the run's current start point onward.
-8. Higher reset progression allows later start points and/or progression skipping.
+8. Higher reset progression accelerates ordinary fights through compression and Overkill. First-version runs start at Location 1 / Stage 1; later start points are deferred.
 9. Power choices are tied to World Progress milestones; EXP is spent on STR / VIT / AGI / DEX.
 10. Key progression events also grant meaningful rewards and can sometimes grant Powers.
 11. A player may remain in one run indefinitely.
@@ -867,12 +900,15 @@ The following are currently considered design decisions rather than hypotheses:
 
 ## Open questions for later sections
 
-1. Exact reset reward structure.
-2. Exact rule for advancing the reset start point.
-3. Whether the progression skip is a quest, perk, milestone or combination.
-4. Exact protected-gear progression after reset.
-5. Exact EXP income and primary-stat upgrade cost curves.
+The reset-specific entries below are the historical question register. As of 2026-10-09 the first-version decisions are selected in [Reset Formulas and Forecast](../Economy/03_Reset_Formulas_and_Forecast.md) and [World and First Version](06_World_and_First_Version.md); actual-game validation and future content remain. Later start points are deferred, and carryover ownership / Overkill target order are confirmed by the owner.
+
+1. Reset unlock, reward curve and permanent upgrade calibration; see R01–R03 in [Reset & Permanent Upgrades](08_Prestige.md).
+2. Exact rule for advancing the reset start point and handling skipped milestones.
+3. Whether a later-start progression skip is a quest, perk, milestone or combination; this is separate from Stage Compression.
+4. Eligible run items, roll granularity and progression of the selected chance-based retention model.
+5. Final EXP income and primary-stat purchase curves beyond the existing reference/prototype calibration.
 6. Final Power-choice cadence beyond the reference-first early-game baseline.
-7. Starting-foundation implementation.
-9. Exact source / cost of Stage Compression progression.
-10. Whether Overkill-style progression is a Power, permanent upgrade, or both.
+7. Portable Powers interaction with starter and milestone choices; its source as a permanent reset upgrade is resolved.
+8. Unlock and cost of Stage Compression; its source as a permanent reset upgrade is resolved.
+9. Overkill adaptation to groups, encounter progression and rewards. The reference has separate permanent Overkill and Overkill Limit upgrades; this does not approve adding a second Power version.
+10. Validate the authored starter Collection counters, tiers and rewards through later bot runs; see [Starter Collections](../Content/Collections.md).

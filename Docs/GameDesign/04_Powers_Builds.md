@@ -3,6 +3,8 @@
 **Status:** Draft v0.4  
 **Date:** 2026-09-28
 
+**Complete-version update, 2026-10-09:** all 25 initial Power effects and unlocks are now authored in [Powers](../Content/Powers.md), including explicit event/stat semantics for P014–P025. [World and First Version](06_World_and_First_Version.md) fixes the four-Location choice cadence and carryover queue. Future build examples below involving Crit/DoT/AoE remain outside that selected set.
+
 ## Power-system philosophy
 
 Powers are the main source of temporary build identity inside a run.
@@ -380,7 +382,7 @@ The exact acquisition condition will be revisited after our world progression an
 
 A reset should provide some deterministic control over the next build.
 
-The player may eventually be able to bring or select a limited number of starting Powers or equivalent build seeds.
+Portable Powers is a permanent reset upgrade that lets the player carry a limited selection of current-run Powers into the next run. Purchased progression determines carryover capacity.
 
 This system should:
 
@@ -389,9 +391,13 @@ This system should:
 - reward reset progress;
 - never guarantee the entire desired combo.
 
-Reference-style permanent progression that increases portable / starting Power control is a strong candidate.
+Owner clarification, 2026-10-08: the five Portable Powers in the screenshots are the supplied account's purchased capacity, not the starting value or maximum.
 
-Exact implementation belongs in the Prestige document.
+The first portable becomes affordable well after the first reset, while the eligible PowerDex expands faster than portable capacity. Initial reset runs are therefore designed without carryover. Do not force early portable access merely to demonstrate it in the small first-Location slice; validate eventual timing with bots when playable content is ready.
+
+Rules, evidence and remaining parameters are recorded in [Reset & Permanent Upgrades](08_Prestige.md). Portable capacity and offered-choice count are separate upgrades.
+
+Owner clarification, 2026-10-09: a carried Power is already owned, so remove it from eligible normal and fixed offer pools. Otherwise ordinary-run milestone grants and one-copy ownership work unchanged. Selected numerical progression and earliest-actionable empty-credit handling are in the [current formula specification](../Economy/03_Reset_Formulas_and_Forecast.md).
 
 ## Reference-balance reuse policy
 
@@ -688,11 +694,11 @@ Exact maximum is deferred to balance testing.
 
 ### Portable Powers
 
-Portable Powers are a strong reference mechanic for our reset system.
+Portable Powers are a confirmed permanent reset upgrade for our reset system; see [Reset & Permanent Upgrades](08_Prestige.md).
 
 They allow the player to carry selected build pieces into a new run.
 
-This creates a natural progression:
+Illustrative pacing direction, not authored unlock milestones:
 
 - Early game: small PowerDex, little RNG control required.
 - Mid game: larger PowerDex, first Portable Power.

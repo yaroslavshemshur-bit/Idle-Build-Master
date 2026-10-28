@@ -1,0 +1,9 @@
+Derived_Accuracy.png: opaque-core violations=0
+Derived_AttackSpeed.png: opaque-core violations=0
+Derived_Chart.png: opaque-core violations=0
+Derived_Evasion.png: opaque-core violations=0
+Derived_Heart.png: opaque-core violations=0
+Derived_Regen.png: opaque-core violations=0
+Derived_Shield.png: opaque-core violations=0
+Derived_Sword.png: opaque-core violations=0
+Chevron.png: opaque-core violations=0

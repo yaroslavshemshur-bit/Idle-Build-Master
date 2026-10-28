@@ -7,6 +7,7 @@ namespace IBM.Application
 {
     [Serializable] public sealed class NumberDto { public string coefficient; public string exponent; }
     [Serializable] public sealed class CountDto { public string id; public string value; }
+    [Serializable] public sealed class CooldownDto { public string effectId; public string readyAt; }
     [Serializable] public sealed class SlotDto { public string slot; public string instanceId; }
     [Serializable] public sealed class ItemDto
     { public string instanceId; public string definitionId; public int itemLevel; public string[] affixIds;
@@ -15,6 +16,8 @@ namespace IBM.Application
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
         public bool isHero;
+        public double distanceFromHero;
+        public string stunnedUntil;
         public int life;
         public string attackClockRevision, nextAttackAt;
         public string regenAnchorAt, regenAnchorHpCoefficient, regenAnchorHpExponent;
@@ -51,6 +54,7 @@ namespace IBM.Application
         public bool combatActive, encounterRewardClaimed;
         public ActorDto[] actors;
         public EffectInstanceDto[] effects;
+        public CooldownDto[] powerCooldowns;
         public ScheduledEventDto[] pendingEvents;
         public ScheduledEventDto[] pausedEvents;
         public string downedStartedAt;
@@ -60,6 +64,7 @@ namespace IBM.Application
         public string rootSeed;
         public RngDto combatRng, lootRng, offersRng, offlineRng;
         public string offlineAccountedThroughUtc, offlineResidual, offlineLastOperationId;
+        public bool offlineSuspended;
 
         public static GameSnapshotDto FromState(GameState state, string mechanicalHash)
         {
@@ -90,6 +95,7 @@ namespace IBM.Application
                 nextScheduleSequence = S(state.Combat.NextScheduleSequence), nextActorSequence = S(state.Combat.NextActorSequence),
                 nextEffectSequence = S(state.Combat.NextEffectSequence),
                 actors = new ActorDto[state.Combat.Actors.Count], effects = new EffectInstanceDto[state.Combat.Effects.Count],
+                powerCooldowns = new CooldownDto[state.Combat.PowerCooldowns.Count],
                 pendingEvents = new ScheduledEventDto[state.Combat.PendingEvents.Count],
                 pausedEvents = new ScheduledEventDto[state.Combat.PausedEvents.Count],
                 downedStartedAt = S(state.Combat.DownedStartedAt.Microseconds),
@@ -100,7 +106,8 @@ namespace IBM.Application
                 combatRng = R(state.Random.Combat), lootRng = R(state.Random.Loot),
                 offersRng = R(state.Random.Offers), offlineRng = R(state.Random.Offline),
                 offlineAccountedThroughUtc = state.Offline.AccountedThroughUtc,
-                offlineResidual = state.Offline.Residual, offlineLastOperationId = state.Offline.LastOperationId
+                offlineResidual = state.Offline.Residual, offlineLastOperationId = state.Offline.LastOperationId,
+                offlineSuspended = state.Offline.Suspended
             };
             int i = 0;
             foreach (var item in state.Run.Inventory) dto.inventory[i++] = new ItemDto { instanceId = S(item.InstanceId),
@@ -114,12 +121,18 @@ namespace IBM.Application
                 dto.actors[i] = new ActorDto { instanceId = S(actor.InstanceId), definitionId = actor.DefinitionId.Value,
                     hpCoefficient = S(actor.Hp.Coefficient), hpExponent = S(actor.Hp.Exponent),
                     maxHpCoefficient = S(actor.MaxHp.Coefficient), maxHpExponent = S(actor.MaxHp.Exponent),
-                    isHero = actor.IsHero, life = (int)actor.Life,
+                    isHero = actor.IsHero, distanceFromHero = actor.DistanceFromHero,
+                    stunnedUntil = S(actor.StunnedUntil.Microseconds), life = (int)actor.Life,
                     attackClockRevision = S(actor.AttackClockRevision), nextAttackAt = S(actor.NextAttackAt.Microseconds),
                     regenAnchorAt = S(actor.RegenAnchorAt.Microseconds),
                     regenAnchorHpCoefficient = S(actor.RegenAnchorHp.Coefficient),
                     regenAnchorHpExponent = S(actor.RegenAnchorHp.Exponent) };
             }
+            var cooldownIds = new List<ContentId>(state.Combat.PowerCooldowns.Keys);
+            cooldownIds.Sort();
+            for (i = 0; i < cooldownIds.Count; i++)
+                dto.powerCooldowns[i] = new CooldownDto { effectId = cooldownIds[i].Value,
+                    readyAt = S(state.Combat.PowerCooldowns[cooldownIds[i]].Microseconds) };
             for (i = 0; i < dto.effects.Length; i++)
             {
                 var effect = state.Combat.Effects[i];
@@ -178,7 +191,9 @@ namespace IBM.Application
             foreach (var actor in actors)
                 combat.Actors.Add(new ActorState { InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
                     Hp = GameNumber.Parse(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.Parse(actor.maxHpCoefficient, actor.maxHpExponent),
-                    IsHero = actor.isHero, Life = (ActorLifeState)actor.life,
+                    IsHero = actor.isHero, DistanceFromHero = actor.distanceFromHero,
+                    StunnedUntil = string.IsNullOrEmpty(actor.stunnedUntil) ? new SimTime(0) : new SimTime(L(actor.stunnedUntil)),
+                    Life = (ActorLifeState)actor.life,
                     AttackClockRevision = L(actor.attackClockRevision), NextAttackAt = new SimTime(L(actor.nextAttackAt)),
                     RegenAnchorAt = string.IsNullOrEmpty(actor.regenAnchorAt) ? new SimTime(L(combatTime)) : new SimTime(L(actor.regenAnchorAt)),
                     RegenAnchorHp = string.IsNullOrEmpty(actor.regenAnchorHpCoefficient) ?
@@ -189,6 +204,9 @@ namespace IBM.Application
                     SourceActorId = U(effect.sourceActorId), OwnerActorId = U(effect.ownerActorId),
                     CreatedAt = new SimTime(L(effect.createdAt)), ExpiresAt = new SimTime(L(effect.expiresAt)),
                     Stacks = effect.stacks, Revision = L(effect.revision) });
+            if (powerCooldowns != null)
+                foreach (var cooldown in powerCooldowns)
+                    combat.PowerCooldowns.Add(new ContentId(cooldown.effectId), new SimTime(L(cooldown.readyAt)));
             foreach (var entry in pendingEvents)
                 combat.PendingEvents.Add(ParseEvent(entry));
             if (pausedEvents != null)
@@ -196,7 +214,8 @@ namespace IBM.Application
             var random = new SessionRandomState { RootSeed = U(rootSeed), Combat = Parse(combatRng),
                 Loot = Parse(lootRng), Offers = Parse(offersRng), Offline = Parse(offlineRng) };
             var offline = new OfflineAccountingState { AccountedThroughUtc = offlineAccountedThroughUtc,
-                Residual = offlineResidual, LastOperationId = offlineLastOperationId };
+                Residual = offlineResidual, LastOperationId = offlineLastOperationId,
+                Suspended = offlineSuspended };
             var state = new GameState(account, run, combat, expected, random, offline) { Revision = L(stateRevision) };
             if (recentOperationIds != null) state.RecentOperationIds.AddRange(recentOperationIds);
             Validate(state, catalog);
@@ -300,7 +319,13 @@ namespace IBM.Application
                     actor.RegenAnchorHp.CompareTo(actor.MaxHp) > 0)
                     throw new InvalidOperationException("Invalid regeneration anchor in save.");
                 if (!actor.IsHero && !catalog.Enemies.ContainsKey(actor.DefinitionId)) throw new InvalidOperationException("Unknown enemy in save: " + actor.DefinitionId);
+                if (double.IsNaN(actor.DistanceFromHero) || double.IsInfinity(actor.DistanceFromHero) ||
+                    actor.DistanceFromHero < 0d || actor.StunnedUntil.Microseconds < 0)
+                    throw new InvalidOperationException("Invalid saved combat formation or stun state.");
             }
+            foreach (var cooldown in state.Combat.PowerCooldowns)
+                if (!catalog.Effects.ContainsKey(cooldown.Key) || cooldown.Value.Microseconds < 0)
+                    throw new InvalidOperationException("Invalid saved Power cooldown.");
             foreach (var effect in state.Combat.Effects)
                 if (!catalog.Effects.ContainsKey(effect.DefinitionId) || !actorIds.Contains(effect.OwnerActorId) || effect.Stacks <= 0)
                     throw new InvalidOperationException("Unknown or invalid effect in save.");

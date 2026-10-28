@@ -1,0 +1,24 @@
+using System;
+using IBM.Application;
+using IBM.Domain;
+namespace IBM.Presentation.UI
+{
+    public interface IHeroScreenPort
+    {
+        HeroScreenData Read(int mode);
+        CommandResult Buy(PrimaryStatKind stat,long count);
+        CommandResult AutoPush(bool value);
+        CommandResult Choose(string id);
+    }
+    // Only this adapter knows the composition root; Views never receive GameSession.
+    internal sealed class HeroScreenPort : IHeroScreenPort
+    {
+        private readonly GameRoot root;
+        public HeroScreenPort(GameRoot value) { root=value; }
+        public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
+        public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,stat,count));
+        public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
+        public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));
+        private CommandResult Execute(GameCommand command) { var result=root.Execute(command);if(result.Status==CommandStatus.Applied)root.Save();return result; }
+    }
+}

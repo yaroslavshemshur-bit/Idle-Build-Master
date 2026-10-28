@@ -13,12 +13,4956 @@ MonoBehaviour:
   m_Name: GameContent
   m_EditorClassIdentifier: IBM.Authoring::IBM.Authoring.GameContentAsset
   schemaVersion: 1
-  contentVersion: content-v1
-  locations: []
-  stages: []
-  encounters: []
-  enemies: []
-  effects: []
-  powers: []
-  items: []
-  lootTables: []
+  contentVersion: first-location-v1
+  startingStageId: location-01.stage-01
+  locations:
+  - id: location-01
+    stageIds: [location-01.stage-01, location-01.stage-02, location-01.stage-03, location-01.stage-04, location-01.stage-05, location-01.stage-06, location-01.stage-07, location-01.stage-08, location-01.stage-09, location-01.stage-10, location-01.boss]
+    progressUnits: 100
+    progressStageCount: 10
+    milestones:
+    - id: location-01.starter-choice
+      point: 2
+      kind: 1
+      rewardId: 
+      firstRunOnly: 0
+      fixedOfferOptionIds: [P001, P002, P003]
+    - id: location-01.gear-unlock
+      point: 14
+      kind: 2
+      rewardId: 
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.stormbrand-unlock
+      point: 28
+      kind: 0
+      rewardId: P005
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.ghost-step-unlock
+      point: 43
+      kind: 0
+      rewardId: P006
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.special-choice
+      point: 44
+      kind: 1
+      rewardId: 
+      firstRunOnly: 1
+      fixedOfferOptionIds: []
+    - id: location-01.flame-ward-unlock
+      point: 57
+      kind: 0
+      rewardId: P007
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.force-grip-unlock
+      point: 72
+      kind: 0
+      rewardId: P008
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.normal-choice
+      point: 73
+      kind: 1
+      rewardId: 
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.battle-insight-unlock
+      point: 86
+      kind: 0
+      rewardId: P009
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.trickster-unlock
+      point: 100
+      kind: 0
+      rewardId: P010
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+    - id: location-01.boss-access
+      point: 100
+      kind: 3
+      rewardId: 
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
+  stages:
+  - id: location-01.stage-01
+    locationId: location-01
+    encounterIds: [location-01.encounter-001, location-01.encounter-002, location-01.encounter-003, location-01.encounter-004, location-01.encounter-005, location-01.encounter-006, location-01.encounter-007, location-01.encounter-008, location-01.encounter-009, location-01.encounter-010]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-02
+    locationId: location-01
+    encounterIds: [location-01.encounter-011, location-01.encounter-012, location-01.encounter-013, location-01.encounter-014, location-01.encounter-015, location-01.encounter-016, location-01.encounter-017, location-01.encounter-018, location-01.encounter-019, location-01.encounter-020]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-03
+    locationId: location-01
+    encounterIds: [location-01.encounter-021, location-01.encounter-022, location-01.encounter-023, location-01.encounter-024, location-01.encounter-025, location-01.encounter-026, location-01.encounter-027, location-01.encounter-028, location-01.encounter-029, location-01.encounter-030]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-04
+    locationId: location-01
+    encounterIds: [location-01.encounter-031, location-01.encounter-032, location-01.encounter-033, location-01.encounter-034, location-01.encounter-035, location-01.encounter-036, location-01.encounter-037, location-01.encounter-038, location-01.encounter-039, location-01.encounter-040]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-05
+    locationId: location-01
+    encounterIds: [location-01.encounter-041, location-01.encounter-042, location-01.encounter-043, location-01.encounter-044, location-01.encounter-045, location-01.encounter-046, location-01.encounter-047, location-01.encounter-048, location-01.encounter-049, location-01.encounter-050]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-06
+    locationId: location-01
+    encounterIds: [location-01.encounter-051, location-01.encounter-052, location-01.encounter-053, location-01.encounter-054, location-01.encounter-055, location-01.encounter-056, location-01.encounter-057, location-01.encounter-058, location-01.encounter-059, location-01.encounter-060]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-07
+    locationId: location-01
+    encounterIds: [location-01.encounter-061, location-01.encounter-062, location-01.encounter-063, location-01.encounter-064, location-01.encounter-065, location-01.encounter-066, location-01.encounter-067, location-01.encounter-068, location-01.encounter-069, location-01.encounter-070]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-08
+    locationId: location-01
+    encounterIds: [location-01.encounter-071, location-01.encounter-072, location-01.encounter-073, location-01.encounter-074, location-01.encounter-075, location-01.encounter-076, location-01.encounter-077, location-01.encounter-078, location-01.encounter-079, location-01.encounter-080]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-09
+    locationId: location-01
+    encounterIds: [location-01.encounter-081, location-01.encounter-082, location-01.encounter-083, location-01.encounter-084, location-01.encounter-085, location-01.encounter-086, location-01.encounter-087, location-01.encounter-088, location-01.encounter-089, location-01.encounter-090]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.stage-10
+    locationId: location-01
+    encounterIds: [location-01.encounter-091, location-01.encounter-092, location-01.encounter-093, location-01.encounter-094, location-01.encounter-095, location-01.encounter-096, location-01.encounter-097, location-01.encounter-098, location-01.encounter-099, location-01.encounter-100]
+    baseRequiredEncounters: 10
+    isBossStage: 0
+  - id: location-01.boss
+    locationId: location-01
+    encounterIds: [location-01.boss-encounter]
+    baseRequiredEncounters: 1
+    isBossStage: 1
+  encounters:
+  - id: location-01.encounter-001
+    enemyIds: [location-01.slot-001.grunt-1]
+    expBudget: {coefficient: 2856100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-002
+    enemyIds: [location-01.slot-002.grunt-1]
+    expBudget: {coefficient: 5664400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-003
+    enemyIds: [location-01.slot-003.grunt-1]
+    expBudget: {coefficient: 9424900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-004
+    enemyIds: [location-01.slot-004.grunt-1]
+    expBudget: {coefficient: 14137600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-005
+    enemyIds: [location-01.slot-005.grunt-1]
+    expBudget: {coefficient: 19802500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-006
+    enemyIds: [location-01.slot-006.grunt-1]
+    expBudget: {coefficient: 26419600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-007
+    enemyIds: [location-01.slot-007.grunt-1]
+    expBudget: {coefficient: 33988900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-008
+    enemyIds: [location-01.slot-008.grunt-1]
+    expBudget: {coefficient: 42510400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-009
+    enemyIds: [location-01.slot-009.grunt-1]
+    expBudget: {coefficient: 51984100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-010
+    enemyIds: [location-01.slot-010.grunt-1]
+    expBudget: {coefficient: 62410000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-011
+    enemyIds: [location-01.slot-011.grunt-1]
+    expBudget: {coefficient: 73788100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-012
+    enemyIds: [location-01.slot-012.grunt-1]
+    expBudget: {coefficient: 86118400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-013
+    enemyIds: [location-01.slot-013.grunt-1]
+    expBudget: {coefficient: 99400900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-014
+    enemyIds: [location-01.slot-014.grunt-1]
+    expBudget: {coefficient: 113635600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-015
+    enemyIds: [location-01.slot-015.grunt-1]
+    expBudget: {coefficient: 128822500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-016
+    enemyIds: [location-01.slot-016.grunt-1]
+    expBudget: {coefficient: 144961600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-017
+    enemyIds: [location-01.slot-017.grunt-1]
+    expBudget: {coefficient: 162052900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-018
+    enemyIds: [location-01.slot-018.grunt-1]
+    expBudget: {coefficient: 180096400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-019
+    enemyIds: [location-01.slot-019.grunt-1]
+    expBudget: {coefficient: 199092100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-020
+    enemyIds: [location-01.slot-020.grunt-1]
+    expBudget: {coefficient: 219040000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-021
+    enemyIds: [location-01.slot-021.grunt-1, location-01.slot-021.grunt-2]
+    expBudget: {coefficient: 239940100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-022
+    enemyIds: [location-01.slot-022.grunt-1, location-01.slot-022.grunt-2]
+    expBudget: {coefficient: 261792400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-023
+    enemyIds: [location-01.slot-023.grunt-1, location-01.slot-023.grunt-2]
+    expBudget: {coefficient: 284596900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-024
+    enemyIds: [location-01.slot-024.grunt-1, location-01.slot-024.grunt-2]
+    expBudget: {coefficient: 308353600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-025
+    enemyIds: [location-01.slot-025.grunt-1, location-01.slot-025.grunt-2]
+    expBudget: {coefficient: 333062500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-026
+    enemyIds: [location-01.slot-026.grunt-1, location-01.slot-026.grunt-2]
+    expBudget: {coefficient: 358723600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-027
+    enemyIds: [location-01.slot-027.grunt-1, location-01.slot-027.grunt-2]
+    expBudget: {coefficient: 385336900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-028
+    enemyIds: [location-01.slot-028.grunt-1, location-01.slot-028.grunt-2]
+    expBudget: {coefficient: 412902400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-029
+    enemyIds: [location-01.slot-029.grunt-1, location-01.slot-029.grunt-2]
+    expBudget: {coefficient: 441420100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-030
+    enemyIds: [location-01.slot-030.grunt-1, location-01.slot-030.grunt-2]
+    expBudget: {coefficient: 470890000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-031
+    enemyIds: [location-01.slot-031.scout-1, location-01.slot-031.scout-2]
+    expBudget: {coefficient: 501312100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-032
+    enemyIds: [location-01.slot-032.scout-1, location-01.slot-032.scout-2]
+    expBudget: {coefficient: 532686400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-033
+    enemyIds: [location-01.slot-033.scout-1, location-01.slot-033.scout-2]
+    expBudget: {coefficient: 565012900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-034
+    enemyIds: [location-01.slot-034.scout-1, location-01.slot-034.scout-2]
+    expBudget: {coefficient: 598291600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-035
+    enemyIds: [location-01.slot-035.scout-1, location-01.slot-035.scout-2]
+    expBudget: {coefficient: 632522500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-036
+    enemyIds: [location-01.slot-036.scout-1, location-01.slot-036.scout-2]
+    expBudget: {coefficient: 667705600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-037
+    enemyIds: [location-01.slot-037.scout-1, location-01.slot-037.scout-2]
+    expBudget: {coefficient: 703840900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-038
+    enemyIds: [location-01.slot-038.scout-1, location-01.slot-038.scout-2]
+    expBudget: {coefficient: 740928400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-039
+    enemyIds: [location-01.slot-039.scout-1, location-01.slot-039.scout-2]
+    expBudget: {coefficient: 778968100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-040
+    enemyIds: [location-01.slot-040.scout-1, location-01.slot-040.scout-2]
+    expBudget: {coefficient: 817960000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-041
+    enemyIds: [location-01.slot-041.guard-1]
+    expBudget: {coefficient: 857904100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-042
+    enemyIds: [location-01.slot-042.guard-1]
+    expBudget: {coefficient: 898800400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-043
+    enemyIds: [location-01.slot-043.guard-1]
+    expBudget: {coefficient: 940648900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-044
+    enemyIds: [location-01.slot-044.guard-1]
+    expBudget: {coefficient: 983449600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-045
+    enemyIds: [location-01.slot-045.guard-1]
+    expBudget: {coefficient: 1027202500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-046
+    enemyIds: [location-01.slot-046.guard-1]
+    expBudget: {coefficient: 1071907600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-047
+    enemyIds: [location-01.slot-047.guard-1]
+    expBudget: {coefficient: 1117564900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-048
+    enemyIds: [location-01.slot-048.guard-1]
+    expBudget: {coefficient: 1164174400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-049
+    enemyIds: [location-01.slot-049.guard-1]
+    expBudget: {coefficient: 1211736100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-050
+    enemyIds: [location-01.slot-050.guard-1]
+    expBudget: {coefficient: 1260250000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-051
+    enemyIds: [location-01.slot-051.guard-1, location-01.slot-051.grunt-2, location-01.slot-051.scout-3]
+    expBudget: {coefficient: 1309716100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-052
+    enemyIds: [location-01.slot-052.guard-1, location-01.slot-052.grunt-2, location-01.slot-052.scout-3]
+    expBudget: {coefficient: 1360134400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-053
+    enemyIds: [location-01.slot-053.guard-1, location-01.slot-053.grunt-2, location-01.slot-053.scout-3]
+    expBudget: {coefficient: 1411504900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-054
+    enemyIds: [location-01.slot-054.guard-1, location-01.slot-054.grunt-2, location-01.slot-054.scout-3]
+    expBudget: {coefficient: 1463827600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-055
+    enemyIds: [location-01.slot-055.guard-1, location-01.slot-055.grunt-2, location-01.slot-055.scout-3]
+    expBudget: {coefficient: 1517102500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-056
+    enemyIds: [location-01.slot-056.guard-1, location-01.slot-056.grunt-2, location-01.slot-056.scout-3]
+    expBudget: {coefficient: 1571329600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-057
+    enemyIds: [location-01.slot-057.guard-1, location-01.slot-057.grunt-2, location-01.slot-057.scout-3]
+    expBudget: {coefficient: 1626508900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-058
+    enemyIds: [location-01.slot-058.guard-1, location-01.slot-058.grunt-2, location-01.slot-058.scout-3]
+    expBudget: {coefficient: 1682640400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-059
+    enemyIds: [location-01.slot-059.guard-1, location-01.slot-059.grunt-2, location-01.slot-059.scout-3]
+    expBudget: {coefficient: 1739724100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-060
+    enemyIds: [location-01.slot-060.guard-1, location-01.slot-060.grunt-2, location-01.slot-060.scout-3]
+    expBudget: {coefficient: 1797760000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-061
+    enemyIds: [location-01.slot-061.runt-1, location-01.slot-061.runt-2, location-01.slot-061.runt-3, location-01.slot-061.runt-4]
+    expBudget: {coefficient: 1856748100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-062
+    enemyIds: [location-01.slot-062.runt-1, location-01.slot-062.runt-2, location-01.slot-062.runt-3, location-01.slot-062.runt-4]
+    expBudget: {coefficient: 1916688400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-063
+    enemyIds: [location-01.slot-063.runt-1, location-01.slot-063.runt-2, location-01.slot-063.runt-3, location-01.slot-063.runt-4]
+    expBudget: {coefficient: 1977580900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-064
+    enemyIds: [location-01.slot-064.runt-1, location-01.slot-064.runt-2, location-01.slot-064.runt-3, location-01.slot-064.runt-4]
+    expBudget: {coefficient: 2039425600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-065
+    enemyIds: [location-01.slot-065.runt-1, location-01.slot-065.runt-2, location-01.slot-065.runt-3, location-01.slot-065.runt-4]
+    expBudget: {coefficient: 2102222500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-066
+    enemyIds: [location-01.slot-066.runt-1, location-01.slot-066.runt-2, location-01.slot-066.runt-3, location-01.slot-066.runt-4]
+    expBudget: {coefficient: 2165971600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-067
+    enemyIds: [location-01.slot-067.runt-1, location-01.slot-067.runt-2, location-01.slot-067.runt-3, location-01.slot-067.runt-4]
+    expBudget: {coefficient: 2230672900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-068
+    enemyIds: [location-01.slot-068.runt-1, location-01.slot-068.runt-2, location-01.slot-068.runt-3, location-01.slot-068.runt-4]
+    expBudget: {coefficient: 2296326400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-069
+    enemyIds: [location-01.slot-069.runt-1, location-01.slot-069.runt-2, location-01.slot-069.runt-3, location-01.slot-069.runt-4]
+    expBudget: {coefficient: 2362932100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-070
+    enemyIds: [location-01.slot-070.runt-1, location-01.slot-070.runt-2, location-01.slot-070.runt-3, location-01.slot-070.runt-4]
+    expBudget: {coefficient: 2430490000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-071
+    enemyIds: [location-01.slot-071.hobgoblin-1]
+    expBudget: {coefficient: 2499000100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-072
+    enemyIds: [location-01.slot-072.hobgoblin-1]
+    expBudget: {coefficient: 2568462400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-073
+    enemyIds: [location-01.slot-073.hobgoblin-1]
+    expBudget: {coefficient: 2638876900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-074
+    enemyIds: [location-01.slot-074.hobgoblin-1]
+    expBudget: {coefficient: 2710243600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-075
+    enemyIds: [location-01.slot-075.hobgoblin-1]
+    expBudget: {coefficient: 2782562500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-076
+    enemyIds: [location-01.slot-076.hobgoblin-1]
+    expBudget: {coefficient: 2855833600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-077
+    enemyIds: [location-01.slot-077.hobgoblin-1]
+    expBudget: {coefficient: 2930056900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-078
+    enemyIds: [location-01.slot-078.hobgoblin-1]
+    expBudget: {coefficient: 3005232400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-079
+    enemyIds: [location-01.slot-079.hobgoblin-1]
+    expBudget: {coefficient: 3081360100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-080
+    enemyIds: [location-01.slot-080.hobgoblin-1]
+    expBudget: {coefficient: 3158440000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-081
+    enemyIds: [location-01.slot-081.runt-1, location-01.slot-081.runt-2, location-01.slot-081.runt-3, location-01.slot-081.runt-4, location-01.slot-081.runt-5, location-01.slot-081.runt-6]
+    expBudget: {coefficient: 3236472100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-082
+    enemyIds: [location-01.slot-082.runt-1, location-01.slot-082.runt-2, location-01.slot-082.runt-3, location-01.slot-082.runt-4, location-01.slot-082.runt-5, location-01.slot-082.runt-6]
+    expBudget: {coefficient: 3315456400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-083
+    enemyIds: [location-01.slot-083.runt-1, location-01.slot-083.runt-2, location-01.slot-083.runt-3, location-01.slot-083.runt-4, location-01.slot-083.runt-5, location-01.slot-083.runt-6]
+    expBudget: {coefficient: 3395392900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-084
+    enemyIds: [location-01.slot-084.runt-1, location-01.slot-084.runt-2, location-01.slot-084.runt-3, location-01.slot-084.runt-4, location-01.slot-084.runt-5, location-01.slot-084.runt-6]
+    expBudget: {coefficient: 3476281600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-085
+    enemyIds: [location-01.slot-085.runt-1, location-01.slot-085.runt-2, location-01.slot-085.runt-3, location-01.slot-085.runt-4, location-01.slot-085.runt-5, location-01.slot-085.runt-6]
+    expBudget: {coefficient: 3558122500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-086
+    enemyIds: [location-01.slot-086.runt-1, location-01.slot-086.runt-2, location-01.slot-086.runt-3, location-01.slot-086.runt-4, location-01.slot-086.runt-5, location-01.slot-086.runt-6]
+    expBudget: {coefficient: 3640915600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-087
+    enemyIds: [location-01.slot-087.runt-1, location-01.slot-087.runt-2, location-01.slot-087.runt-3, location-01.slot-087.runt-4, location-01.slot-087.runt-5, location-01.slot-087.runt-6]
+    expBudget: {coefficient: 3724660900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-088
+    enemyIds: [location-01.slot-088.runt-1, location-01.slot-088.runt-2, location-01.slot-088.runt-3, location-01.slot-088.runt-4, location-01.slot-088.runt-5, location-01.slot-088.runt-6]
+    expBudget: {coefficient: 3809358400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-089
+    enemyIds: [location-01.slot-089.runt-1, location-01.slot-089.runt-2, location-01.slot-089.runt-3, location-01.slot-089.runt-4, location-01.slot-089.runt-5, location-01.slot-089.runt-6]
+    expBudget: {coefficient: 3895008100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-090
+    enemyIds: [location-01.slot-090.runt-1, location-01.slot-090.runt-2, location-01.slot-090.runt-3, location-01.slot-090.runt-4, location-01.slot-090.runt-5, location-01.slot-090.runt-6]
+    expBudget: {coefficient: 3981610000, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-091
+    enemyIds: [location-01.slot-091.guard-1, location-01.slot-091.scout-2, location-01.slot-091.scout-3]
+    expBudget: {coefficient: 4069164100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-092
+    enemyIds: [location-01.slot-092.guard-1, location-01.slot-092.scout-2, location-01.slot-092.scout-3]
+    expBudget: {coefficient: 4157670400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-093
+    enemyIds: [location-01.slot-093.guard-1, location-01.slot-093.scout-2, location-01.slot-093.scout-3]
+    expBudget: {coefficient: 4247128900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-094
+    enemyIds: [location-01.slot-094.guard-1, location-01.slot-094.scout-2, location-01.slot-094.scout-3]
+    expBudget: {coefficient: 4337539600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-095
+    enemyIds: [location-01.slot-095.guard-1, location-01.slot-095.scout-2, location-01.slot-095.scout-3]
+    expBudget: {coefficient: 4428902500, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-096
+    enemyIds: [location-01.slot-096.guard-1, location-01.slot-096.scout-2, location-01.slot-096.scout-3]
+    expBudget: {coefficient: 4521217600, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-097
+    enemyIds: [location-01.slot-097.guard-1, location-01.slot-097.scout-2, location-01.slot-097.scout-3]
+    expBudget: {coefficient: 4614484900, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-098
+    enemyIds: [location-01.slot-098.guard-1, location-01.slot-098.scout-2, location-01.slot-098.scout-3]
+    expBudget: {coefficient: 4708704400, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-099
+    enemyIds: [location-01.slot-099.guard-1, location-01.slot-099.scout-2, location-01.slot-099.scout-3]
+    expBudget: {coefficient: 4803876100, exponent: -6}
+    lootTableId: 
+  - id: location-01.encounter-100
+    enemyIds: [location-01.slot-100.guard-1, location-01.slot-100.scout-2, location-01.slot-100.scout-3]
+    expBudget: {coefficient: 4900000000, exponent: -6}
+    lootTableId: 
+  - id: location-01.boss-encounter
+    enemyIds: [location-01.chieftain]
+    expBudget: {coefficient: 4900000000, exponent: -6}
+    lootTableId: 
+  enemies:
+  - id: location-01.slot-001.grunt-1
+    maxHp: {coefficient: 33904034, exponent: -6}
+    minDamage: {coefficient: 5069520, exponent: -6}
+    maxDamage: {coefficient: 5347601, exponent: -6}
+    attackIntervalSeconds: 0.997999
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 139040, exponent: -6}
+    vitality: {coefficient: 139040, exponent: -6}
+    agility: {coefficient: 139040, exponent: -6}
+    dexterity: {coefficient: 139040, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-002.grunt-1
+    maxHp: {coefficient: 48256973, exponent: -6}
+    minDamage: {coefficient: 5141285, exponent: -6}
+    maxDamage: {coefficient: 5706424, exponent: -6}
+    attackIntervalSeconds: 0.995946
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 282570, exponent: -6}
+    vitality: {coefficient: 282570, exponent: -6}
+    agility: {coefficient: 282570, exponent: -6}
+    dexterity: {coefficient: 282570, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-003.grunt-1
+    maxHp: {coefficient: 63073310, exponent: -6}
+    minDamage: {coefficient: 5215367, exponent: -6}
+    maxDamage: {coefficient: 6076833, exponent: -6}
+    attackIntervalSeconds: 0.993837
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 430733, exponent: -6}
+    vitality: {coefficient: 430733, exponent: -6}
+    agility: {coefficient: 430733, exponent: -6}
+    dexterity: {coefficient: 430733, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-004.grunt-1
+    maxHp: {coefficient: 78368005, exponent: -6}
+    minDamage: {coefficient: 5291840, exponent: -6}
+    maxDamage: {coefficient: 6459200, exponent: -6}
+    attackIntervalSeconds: 0.991674
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 583680, exponent: -6}
+    vitality: {coefficient: 583680, exponent: -6}
+    agility: {coefficient: 583680, exponent: -6}
+    dexterity: {coefficient: 583680, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-005.grunt-1
+    maxHp: {coefficient: 94156504, exponent: -6}
+    minDamage: {coefficient: 5370783, exponent: -6}
+    maxDamage: {coefficient: 6853913, exponent: -6}
+    attackIntervalSeconds: 0.989453
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 741565, exponent: -6}
+    vitality: {coefficient: 741565, exponent: -6}
+    agility: {coefficient: 741565, exponent: -6}
+    dexterity: {coefficient: 741565, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-006.grunt-1
+    maxHp: {coefficient: 110454748, exponent: -6}
+    minDamage: {coefficient: 5452274, exponent: -6}
+    maxDamage: {coefficient: 7261369, exponent: -6}
+    attackIntervalSeconds: 0.987175
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 904547, exponent: -6}
+    vitality: {coefficient: 904547, exponent: -6}
+    agility: {coefficient: 904547, exponent: -6}
+    dexterity: {coefficient: 904547, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-007.grunt-1
+    maxHp: {coefficient: 127279197, exponent: -6}
+    minDamage: {coefficient: 5536396, exponent: -6}
+    maxDamage: {coefficient: 7681980, exponent: -6}
+    attackIntervalSeconds: 0.984839
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1072792, exponent: -6}
+    vitality: {coefficient: 1072792, exponent: -6}
+    agility: {coefficient: 1072792, exponent: -6}
+    dexterity: {coefficient: 1072792, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-008.grunt-1
+    maxHp: {coefficient: 144646838, exponent: -6}
+    minDamage: {coefficient: 5623234, exponent: -6}
+    maxDamage: {coefficient: 8116171, exponent: -6}
+    attackIntervalSeconds: 0.982442
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1246468, exponent: -6}
+    vitality: {coefficient: 1246468, exponent: -6}
+    agility: {coefficient: 1246468, exponent: -6}
+    dexterity: {coefficient: 1246468, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-009.grunt-1
+    maxHp: {coefficient: 162575209, exponent: -6}
+    minDamage: {coefficient: 5712876, exponent: -6}
+    maxDamage: {coefficient: 8564380, exponent: -6}
+    attackIntervalSeconds: 0.979985
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1425752, exponent: -6}
+    vitality: {coefficient: 1425752, exponent: -6}
+    agility: {coefficient: 1425752, exponent: -6}
+    dexterity: {coefficient: 1425752, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-010.grunt-1
+    maxHp: {coefficient: 181082414, exponent: -6}
+    minDamage: {coefficient: 5805412, exponent: -6}
+    maxDamage: {coefficient: 9027060, exponent: -6}
+    attackIntervalSeconds: 0.977465
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1610824, exponent: -6}
+    vitality: {coefficient: 1610824, exponent: -6}
+    agility: {coefficient: 1610824, exponent: -6}
+    dexterity: {coefficient: 1610824, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-011.grunt-1
+    maxHp: {coefficient: 200187141, exponent: -6}
+    minDamage: {coefficient: 5900936, exponent: -6}
+    maxDamage: {coefficient: 9504679, exponent: -6}
+    attackIntervalSeconds: 0.974883
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1801871, exponent: -6}
+    vitality: {coefficient: 1801871, exponent: -6}
+    agility: {coefficient: 1801871, exponent: -6}
+    dexterity: {coefficient: 1801871, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-012.grunt-1
+    maxHp: {coefficient: 219908681, exponent: -6}
+    minDamage: {coefficient: 5999543, exponent: -6}
+    maxDamage: {coefficient: 9997717, exponent: -6}
+    attackIntervalSeconds: 0.972237
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 1999087, exponent: -6}
+    vitality: {coefficient: 1999087, exponent: -6}
+    agility: {coefficient: 1999087, exponent: -6}
+    dexterity: {coefficient: 1999087, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-013.grunt-1
+    maxHp: {coefficient: 240266949, exponent: -6}
+    minDamage: {coefficient: 6101335, exponent: -6}
+    maxDamage: {coefficient: 10506674, exponent: -6}
+    attackIntervalSeconds: 0.969525
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2202669, exponent: -6}
+    vitality: {coefficient: 2202669, exponent: -6}
+    agility: {coefficient: 2202669, exponent: -6}
+    dexterity: {coefficient: 2202669, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-014.grunt-1
+    maxHp: {coefficient: 261282503, exponent: -6}
+    minDamage: {coefficient: 6206413, exponent: -6}
+    maxDamage: {coefficient: 11032063, exponent: -6}
+    attackIntervalSeconds: 0.966747
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2412825, exponent: -6}
+    vitality: {coefficient: 2412825, exponent: -6}
+    agility: {coefficient: 2412825, exponent: -6}
+    dexterity: {coefficient: 2412825, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-015.grunt-1
+    maxHp: {coefficient: 282976562, exponent: -6}
+    minDamage: {coefficient: 6314883, exponent: -6}
+    maxDamage: {coefficient: 11574414, exponent: -6}
+    attackIntervalSeconds: 0.963903
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2629766, exponent: -6}
+    vitality: {coefficient: 2629766, exponent: -6}
+    agility: {coefficient: 2629766, exponent: -6}
+    dexterity: {coefficient: 2629766, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-016.grunt-1
+    maxHp: {coefficient: 305371035, exponent: -6}
+    minDamage: {coefficient: 6426855, exponent: -6}
+    maxDamage: {coefficient: 12134276, exponent: -6}
+    attackIntervalSeconds: 0.960990
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2853710, exponent: -6}
+    vitality: {coefficient: 2853710, exponent: -6}
+    agility: {coefficient: 2853710, exponent: -6}
+    dexterity: {coefficient: 2853710, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-017.grunt-1
+    maxHp: {coefficient: 328488533, exponent: -6}
+    minDamage: {coefficient: 6542443, exponent: -6}
+    maxDamage: {coefficient: 12712213, exponent: -6}
+    attackIntervalSeconds: 0.958008
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3084885, exponent: -6}
+    vitality: {coefficient: 3084885, exponent: -6}
+    agility: {coefficient: 3084885, exponent: -6}
+    dexterity: {coefficient: 3084885, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-018.grunt-1
+    maxHp: {coefficient: 352352401, exponent: -6}
+    minDamage: {coefficient: 6661762, exponent: -6}
+    maxDamage: {coefficient: 13308810, exponent: -6}
+    attackIntervalSeconds: 0.954956
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3323524, exponent: -6}
+    vitality: {coefficient: 3323524, exponent: -6}
+    agility: {coefficient: 3323524, exponent: -6}
+    dexterity: {coefficient: 3323524, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-019.grunt-1
+    maxHp: {coefficient: 376986735, exponent: -6}
+    minDamage: {coefficient: 6784934, exponent: -6}
+    maxDamage: {coefficient: 13924668, exponent: -6}
+    attackIntervalSeconds: 0.951833
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3569867, exponent: -6}
+    vitality: {coefficient: 3569867, exponent: -6}
+    agility: {coefficient: 3569867, exponent: -6}
+    dexterity: {coefficient: 3569867, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-020.grunt-1
+    maxHp: {coefficient: 402416412, exponent: -6}
+    minDamage: {coefficient: 6912082, exponent: -6}
+    maxDamage: {coefficient: 14560410, exponent: -6}
+    attackIntervalSeconds: 0.948639
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3824164, exponent: -6}
+    vitality: {coefficient: 3824164, exponent: -6}
+    agility: {coefficient: 3824164, exponent: -6}
+    dexterity: {coefficient: 3824164, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-021.grunt-1
+    maxHp: {coefficient: 308971283, exponent: -6}
+    minDamage: {coefficient: 6444856, exponent: -6}
+    maxDamage: {coefficient: 12224282, exponent: -6}
+    attackIntervalSeconds: 0.960524
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2889713, exponent: -6}
+    vitality: {coefficient: 2889713, exponent: -6}
+    agility: {coefficient: 2889713, exponent: -6}
+    dexterity: {coefficient: 2889713, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-021.grunt-2
+    maxHp: {coefficient: 308971283, exponent: -6}
+    minDamage: {coefficient: 6444856, exponent: -6}
+    maxDamage: {coefficient: 12224282, exponent: -6}
+    attackIntervalSeconds: 0.960524
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2889713, exponent: -6}
+    vitality: {coefficient: 2889713, exponent: -6}
+    agility: {coefficient: 2889713, exponent: -6}
+    dexterity: {coefficient: 2889713, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-022.grunt-1
+    maxHp: {coefficient: 328132622, exponent: -6}
+    minDamage: {coefficient: 6540663, exponent: -6}
+    maxDamage: {coefficient: 12703316, exponent: -6}
+    attackIntervalSeconds: 0.958054
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3081326, exponent: -6}
+    vitality: {coefficient: 3081326, exponent: -6}
+    agility: {coefficient: 3081326, exponent: -6}
+    dexterity: {coefficient: 3081326, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-022.grunt-2
+    maxHp: {coefficient: 328132622, exponent: -6}
+    minDamage: {coefficient: 6540663, exponent: -6}
+    maxDamage: {coefficient: 12703316, exponent: -6}
+    attackIntervalSeconds: 0.958054
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3081326, exponent: -6}
+    vitality: {coefficient: 3081326, exponent: -6}
+    agility: {coefficient: 3081326, exponent: -6}
+    dexterity: {coefficient: 3081326, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-023.grunt-1
+    maxHp: {coefficient: 347912601, exponent: -6}
+    minDamage: {coefficient: 6639563, exponent: -6}
+    maxDamage: {coefficient: 13197815, exponent: -6}
+    attackIntervalSeconds: 0.955522
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3279126, exponent: -6}
+    vitality: {coefficient: 3279126, exponent: -6}
+    agility: {coefficient: 3279126, exponent: -6}
+    dexterity: {coefficient: 3279126, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-023.grunt-2
+    maxHp: {coefficient: 347912601, exponent: -6}
+    minDamage: {coefficient: 6639563, exponent: -6}
+    maxDamage: {coefficient: 13197815, exponent: -6}
+    attackIntervalSeconds: 0.955522
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3279126, exponent: -6}
+    vitality: {coefficient: 3279126, exponent: -6}
+    agility: {coefficient: 3279126, exponent: -6}
+    dexterity: {coefficient: 3279126, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-024.grunt-1
+    maxHp: {coefficient: 368331195, exponent: -6}
+    minDamage: {coefficient: 6741656, exponent: -6}
+    maxDamage: {coefficient: 13708280, exponent: -6}
+    attackIntervalSeconds: 0.952927
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3483312, exponent: -6}
+    vitality: {coefficient: 3483312, exponent: -6}
+    agility: {coefficient: 3483312, exponent: -6}
+    dexterity: {coefficient: 3483312, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-024.grunt-2
+    maxHp: {coefficient: 368331195, exponent: -6}
+    minDamage: {coefficient: 6741656, exponent: -6}
+    maxDamage: {coefficient: 13708280, exponent: -6}
+    attackIntervalSeconds: 0.952927
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3483312, exponent: -6}
+    vitality: {coefficient: 3483312, exponent: -6}
+    agility: {coefficient: 3483312, exponent: -6}
+    dexterity: {coefficient: 3483312, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-025.grunt-1
+    maxHp: {coefficient: 389409022, exponent: -6}
+    minDamage: {coefficient: 6847045, exponent: -6}
+    maxDamage: {coefficient: 14235226, exponent: -6}
+    attackIntervalSeconds: 0.950269
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3694090, exponent: -6}
+    vitality: {coefficient: 3694090, exponent: -6}
+    agility: {coefficient: 3694090, exponent: -6}
+    dexterity: {coefficient: 3694090, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-025.grunt-2
+    maxHp: {coefficient: 389409022, exponent: -6}
+    minDamage: {coefficient: 6847045, exponent: -6}
+    maxDamage: {coefficient: 14235226, exponent: -6}
+    attackIntervalSeconds: 0.950269
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3694090, exponent: -6}
+    vitality: {coefficient: 3694090, exponent: -6}
+    agility: {coefficient: 3694090, exponent: -6}
+    dexterity: {coefficient: 3694090, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-026.grunt-1
+    maxHp: {coefficient: 411167366, exponent: -6}
+    minDamage: {coefficient: 6955837, exponent: -6}
+    maxDamage: {coefficient: 14779184, exponent: -6}
+    attackIntervalSeconds: 0.947546
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3911674, exponent: -6}
+    vitality: {coefficient: 3911674, exponent: -6}
+    agility: {coefficient: 3911674, exponent: -6}
+    dexterity: {coefficient: 3911674, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-026.grunt-2
+    maxHp: {coefficient: 411167366, exponent: -6}
+    minDamage: {coefficient: 6955837, exponent: -6}
+    maxDamage: {coefficient: 14779184, exponent: -6}
+    attackIntervalSeconds: 0.947546
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3911674, exponent: -6}
+    vitality: {coefficient: 3911674, exponent: -6}
+    agility: {coefficient: 3911674, exponent: -6}
+    dexterity: {coefficient: 3911674, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-027.grunt-1
+    maxHp: {coefficient: 433628198, exponent: -6}
+    minDamage: {coefficient: 7068141, exponent: -6}
+    maxDamage: {coefficient: 15340705, exponent: -6}
+    attackIntervalSeconds: 0.944757
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4136282, exponent: -6}
+    vitality: {coefficient: 4136282, exponent: -6}
+    agility: {coefficient: 4136282, exponent: -6}
+    dexterity: {coefficient: 4136282, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-027.grunt-2
+    maxHp: {coefficient: 433628198, exponent: -6}
+    minDamage: {coefficient: 7068141, exponent: -6}
+    maxDamage: {coefficient: 15340705, exponent: -6}
+    attackIntervalSeconds: 0.944757
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4136282, exponent: -6}
+    vitality: {coefficient: 4136282, exponent: -6}
+    agility: {coefficient: 4136282, exponent: -6}
+    dexterity: {coefficient: 4136282, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-028.grunt-1
+    maxHp: {coefficient: 456814198, exponent: -6}
+    minDamage: {coefficient: 7184071, exponent: -6}
+    maxDamage: {coefficient: 15920355, exponent: -6}
+    attackIntervalSeconds: 0.941902
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4368142, exponent: -6}
+    vitality: {coefficient: 4368142, exponent: -6}
+    agility: {coefficient: 4368142, exponent: -6}
+    dexterity: {coefficient: 4368142, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-028.grunt-2
+    maxHp: {coefficient: 456814198, exponent: -6}
+    minDamage: {coefficient: 7184071, exponent: -6}
+    maxDamage: {coefficient: 15920355, exponent: -6}
+    attackIntervalSeconds: 0.941902
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4368142, exponent: -6}
+    vitality: {coefficient: 4368142, exponent: -6}
+    agility: {coefficient: 4368142, exponent: -6}
+    dexterity: {coefficient: 4368142, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-029.grunt-1
+    maxHp: {coefficient: 480748779, exponent: -6}
+    minDamage: {coefficient: 7303744, exponent: -6}
+    maxDamage: {coefficient: 16518719, exponent: -6}
+    attackIntervalSeconds: 0.938979
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4607488, exponent: -6}
+    vitality: {coefficient: 4607488, exponent: -6}
+    agility: {coefficient: 4607488, exponent: -6}
+    dexterity: {coefficient: 4607488, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-029.grunt-2
+    maxHp: {coefficient: 480748779, exponent: -6}
+    minDamage: {coefficient: 7303744, exponent: -6}
+    maxDamage: {coefficient: 16518719, exponent: -6}
+    attackIntervalSeconds: 0.938979
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4607488, exponent: -6}
+    vitality: {coefficient: 4607488, exponent: -6}
+    agility: {coefficient: 4607488, exponent: -6}
+    dexterity: {coefficient: 4607488, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-030.grunt-1
+    maxHp: {coefficient: 505456110, exponent: -6}
+    minDamage: {coefficient: 7427281, exponent: -6}
+    maxDamage: {coefficient: 17136403, exponent: -6}
+    attackIntervalSeconds: 0.935988
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4854561, exponent: -6}
+    vitality: {coefficient: 4854561, exponent: -6}
+    agility: {coefficient: 4854561, exponent: -6}
+    dexterity: {coefficient: 4854561, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-030.grunt-2
+    maxHp: {coefficient: 505456110, exponent: -6}
+    minDamage: {coefficient: 7427281, exponent: -6}
+    maxDamage: {coefficient: 17136403, exponent: -6}
+    attackIntervalSeconds: 0.935988
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4854561, exponent: -6}
+    vitality: {coefficient: 4854561, exponent: -6}
+    agility: {coefficient: 4854561, exponent: -6}
+    dexterity: {coefficient: 4854561, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-031.scout-1
+    maxHp: {coefficient: 352124741, exponent: -6}
+    minDamage: {coefficient: 7554806, exponent: -6}
+    maxDamage: {coefficient: 13175378, exponent: -6}
+    attackIntervalSeconds: 0.887361
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2810286, exponent: -6}
+    vitality: {coefficient: 3321247, exponent: -6}
+    agility: {coefficient: 9197301, exponent: -6}
+    dexterity: {coefficient: 5109611, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-031.scout-2
+    maxHp: {coefficient: 352124741, exponent: -6}
+    minDamage: {coefficient: 7554806, exponent: -6}
+    maxDamage: {coefficient: 13175378, exponent: -6}
+    attackIntervalSeconds: 0.887361
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2810286, exponent: -6}
+    vitality: {coefficient: 3321247, exponent: -6}
+    agility: {coefficient: 9197301, exponent: -6}
+    dexterity: {coefficient: 5109611, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-032.scout-1
+    maxHp: {coefficient: 369238255, exponent: -6}
+    minDamage: {coefficient: 7686448, exponent: -6}
+    maxDamage: {coefficient: 13596634, exponent: -6}
+    attackIntervalSeconds: 0.882469
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2955093, exponent: -6}
+    vitality: {coefficient: 3492383, exponent: -6}
+    agility: {coefficient: 9671213, exponent: -6}
+    dexterity: {coefficient: 5372896, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-032.scout-2
+    maxHp: {coefficient: 369238255, exponent: -6}
+    minDamage: {coefficient: 7686448, exponent: -6}
+    maxDamage: {coefficient: 13596634, exponent: -6}
+    attackIntervalSeconds: 0.882469
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 2955093, exponent: -6}
+    vitality: {coefficient: 3492383, exponent: -6}
+    agility: {coefficient: 9671213, exponent: -6}
+    dexterity: {coefficient: 5372896, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-033.scout-1
+    maxHp: {coefficient: 386904294, exponent: -6}
+    minDamage: {coefficient: 7822341, exponent: -6}
+    maxDamage: {coefficient: 14031490, exponent: -6}
+    attackIntervalSeconds: 0.877496
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3104575, exponent: -6}
+    vitality: {coefficient: 3669043, exponent: -6}
+    agility: {coefficient: 10160427, exponent: -6}
+    dexterity: {coefficient: 5644681, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-033.scout-2
+    maxHp: {coefficient: 386904294, exponent: -6}
+    minDamage: {coefficient: 7822341, exponent: -6}
+    maxDamage: {coefficient: 14031490, exponent: -6}
+    attackIntervalSeconds: 0.877496
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3104575, exponent: -6}
+    vitality: {coefficient: 3669043, exponent: -6}
+    agility: {coefficient: 10160427, exponent: -6}
+    dexterity: {coefficient: 5644681, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-034.scout-1
+    maxHp: {coefficient: 405140698, exponent: -6}
+    minDamage: {coefficient: 7962621, exponent: -6}
+    maxDamage: {coefficient: 14480386, exponent: -6}
+    attackIntervalSeconds: 0.872445
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3258883, exponent: -6}
+    vitality: {coefficient: 3851407, exponent: -6}
+    agility: {coefficient: 10665435, exponent: -6}
+    dexterity: {coefficient: 5925242, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-034.scout-2
+    maxHp: {coefficient: 405140698, exponent: -6}
+    minDamage: {coefficient: 7962621, exponent: -6}
+    maxDamage: {coefficient: 14480386, exponent: -6}
+    attackIntervalSeconds: 0.872445
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3258883, exponent: -6}
+    vitality: {coefficient: 3851407, exponent: -6}
+    agility: {coefficient: 10665435, exponent: -6}
+    dexterity: {coefficient: 5925242, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-035.scout-1
+    maxHp: {coefficient: 423965880, exponent: -6}
+    minDamage: {coefficient: 8107430, exponent: -6}
+    maxDamage: {coefficient: 14943776, exponent: -6}
+    attackIntervalSeconds: 0.867314
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3418173, exponent: -6}
+    vitality: {coefficient: 4039659, exponent: -6}
+    agility: {coefficient: 11186747, exponent: -6}
+    dexterity: {coefficient: 6214860, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-035.scout-2
+    maxHp: {coefficient: 423965880, exponent: -6}
+    minDamage: {coefficient: 8107430, exponent: -6}
+    maxDamage: {coefficient: 14943776, exponent: -6}
+    attackIntervalSeconds: 0.867314
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3418173, exponent: -6}
+    vitality: {coefficient: 4039659, exponent: -6}
+    agility: {coefficient: 11186747, exponent: -6}
+    dexterity: {coefficient: 6214860, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-036.scout-1
+    maxHp: {coefficient: 443398851, exponent: -6}
+    minDamage: {coefficient: 8256914, exponent: -6}
+    maxDamage: {coefficient: 15422126, exponent: -6}
+    attackIntervalSeconds: 0.862106
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3582606, exponent: -6}
+    vitality: {coefficient: 4233989, exponent: -6}
+    agility: {coefficient: 11724891, exponent: -6}
+    dexterity: {coefficient: 6513828, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-036.scout-2
+    maxHp: {coefficient: 443398851, exponent: -6}
+    minDamage: {coefficient: 8256914, exponent: -6}
+    maxDamage: {coefficient: 15422126, exponent: -6}
+    attackIntervalSeconds: 0.862106
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3582606, exponent: -6}
+    vitality: {coefficient: 4233989, exponent: -6}
+    agility: {coefficient: 11724891, exponent: -6}
+    dexterity: {coefficient: 6513828, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-037.scout-1
+    maxHp: {coefficient: 463459232, exponent: -6}
+    minDamage: {coefficient: 8411225, exponent: -6}
+    maxDamage: {coefficient: 15915920, exponent: -6}
+    attackIntervalSeconds: 0.856820
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3752347, exponent: -6}
+    vitality: {coefficient: 4434592, exponent: -6}
+    agility: {coefficient: 12280410, exponent: -6}
+    dexterity: {coefficient: 6822450, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-037.scout-2
+    maxHp: {coefficient: 463459232, exponent: -6}
+    minDamage: {coefficient: 8411225, exponent: -6}
+    maxDamage: {coefficient: 15915920, exponent: -6}
+    attackIntervalSeconds: 0.856820
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3752347, exponent: -6}
+    vitality: {coefficient: 4434592, exponent: -6}
+    agility: {coefficient: 12280410, exponent: -6}
+    dexterity: {coefficient: 6822450, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-038.scout-1
+    maxHp: {coefficient: 484167282, exponent: -6}
+    minDamage: {coefficient: 8570518, exponent: -6}
+    maxDamage: {coefficient: 16425656, exponent: -6}
+    attackIntervalSeconds: 0.851458
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3927569, exponent: -6}
+    vitality: {coefficient: 4641673, exponent: -6}
+    agility: {coefficient: 12853863, exponent: -6}
+    dexterity: {coefficient: 7141035, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-038.scout-2
+    maxHp: {coefficient: 484167282, exponent: -6}
+    minDamage: {coefficient: 8570518, exponent: -6}
+    maxDamage: {coefficient: 16425656, exponent: -6}
+    attackIntervalSeconds: 0.851458
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 3927569, exponent: -6}
+    vitality: {coefficient: 4641673, exponent: -6}
+    agility: {coefficient: 12853863, exponent: -6}
+    dexterity: {coefficient: 7141035, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-039.scout-1
+    maxHp: {coefficient: 505543909, exponent: -6}
+    minDamage: {coefficient: 8734953, exponent: -6}
+    maxDamage: {coefficient: 16951850, exponent: -6}
+    attackIntervalSeconds: 0.846021
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4108448, exponent: -6}
+    vitality: {coefficient: 4855439, exponent: -6}
+    agility: {coefficient: 13445831, exponent: -6}
+    dexterity: {coefficient: 7469906, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-039.scout-2
+    maxHp: {coefficient: 505543909, exponent: -6}
+    minDamage: {coefficient: 8734953, exponent: -6}
+    maxDamage: {coefficient: 16951850, exponent: -6}
+    attackIntervalSeconds: 0.846021
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4108448, exponent: -6}
+    vitality: {coefficient: 4855439, exponent: -6}
+    agility: {coefficient: 13445831, exponent: -6}
+    dexterity: {coefficient: 7469906, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-040.scout-1
+    maxHp: {coefficient: 527610701, exponent: -6}
+    minDamage: {coefficient: 8904698, exponent: -6}
+    maxDamage: {coefficient: 17495033, exponent: -6}
+    attackIntervalSeconds: 0.840510
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4295167, exponent: -6}
+    vitality: {coefficient: 5076107, exponent: -6}
+    agility: {coefficient: 14056912, exponent: -6}
+    dexterity: {coefficient: 7809395, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-040.scout-2
+    maxHp: {coefficient: 527610701, exponent: -6}
+    minDamage: {coefficient: 8904698, exponent: -6}
+    maxDamage: {coefficient: 17495033, exponent: -6}
+    attackIntervalSeconds: 0.840510
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 4295167, exponent: -6}
+    vitality: {coefficient: 5076107, exponent: -6}
+    agility: {coefficient: 14056912, exponent: -6}
+    dexterity: {coefficient: 7809395, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-041.guard-1
+    maxHp: {coefficient: 2039458659, exponent: -6}
+    minDamage: {coefficient: 8750423, exponent: -6}
+    maxDamage: {coefficient: 37599833, exponent: -6}
+    attackIntervalSeconds: 0.945963
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14424705, exponent: -6}
+    vitality: {coefficient: 20194587, exponent: -6}
+    agility: {coefficient: 4038917, exponent: -6}
+    dexterity: {coefficient: 7500846, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-042.guard-1
+    maxHp: {coefficient: 2128990781, exponent: -6}
+    minDamage: {coefficient: 8916697, exponent: -6}
+    maxDamage: {coefficient: 39045137, exponent: -6}
+    attackIntervalSeconds: 0.943749
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15064220, exponent: -6}
+    vitality: {coefficient: 21089908, exponent: -6}
+    agility: {coefficient: 4217982, exponent: -6}
+    dexterity: {coefficient: 7833394, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-043.guard-1
+    maxHp: {coefficient: 2221413530, exponent: -6}
+    minDamage: {coefficient: 9088339, exponent: -6}
+    maxDamage: {coefficient: 40537104, exponent: -6}
+    attackIntervalSeconds: 0.941477
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15724382, exponent: -6}
+    vitality: {coefficient: 22014135, exponent: -6}
+    agility: {coefficient: 4402827, exponent: -6}
+    dexterity: {coefficient: 8176679, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-044.guard-1
+    maxHp: {coefficient: 2316820232, exponent: -6}
+    minDamage: {coefficient: 9265523, exponent: -6}
+    maxDamage: {coefficient: 42077241, exponent: -6}
+    attackIntervalSeconds: 0.939148
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16405859, exponent: -6}
+    vitality: {coefficient: 22968202, exponent: -6}
+    agility: {coefficient: 4593640, exponent: -6}
+    dexterity: {coefficient: 8531047, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-045.guard-1
+    maxHp: {coefficient: 2415307226, exponent: -6}
+    minDamage: {coefficient: 9448428, exponent: -6}
+    maxDamage: {coefficient: 43667102, exponent: -6}
+    attackIntervalSeconds: 0.936760
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17109337, exponent: -6}
+    vitality: {coefficient: 23953072, exponent: -6}
+    agility: {coefficient: 4790614, exponent: -6}
+    dexterity: {coefficient: 8896855, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-046.guard-1
+    maxHp: {coefficient: 2516973962, exponent: -6}
+    minDamage: {coefficient: 9637237, exponent: -6}
+    maxDamage: {coefficient: 45308294, exponent: -6}
+    attackIntervalSeconds: 0.934312
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17835528, exponent: -6}
+    vitality: {coefficient: 24969740, exponent: -6}
+    agility: {coefficient: 4993948, exponent: -6}
+    dexterity: {coefficient: 9274475, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-047.guard-1
+    maxHp: {coefficient: 2621923101, exponent: -6}
+    minDamage: {coefficient: 9832143, exponent: -6}
+    maxDamage: {coefficient: 47002473, exponent: -6}
+    attackIntervalSeconds: 0.931804
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18585165, exponent: -6}
+    vitality: {coefficient: 26019231, exponent: -6}
+    agility: {coefficient: 5203846, exponent: -6}
+    dexterity: {coefficient: 9664286, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-048.guard-1
+    maxHp: {coefficient: 2730260619, exponent: -6}
+    minDamage: {coefficient: 10033341, exponent: -6}
+    maxDamage: {coefficient: 48751350, exponent: -6}
+    attackIntervalSeconds: 0.929234
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 19359004, exponent: -6}
+    vitality: {coefficient: 27102606, exponent: -6}
+    agility: {coefficient: 5420521, exponent: -6}
+    dexterity: {coefficient: 10066682, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-049.guard-1
+    maxHp: {coefficient: 2842095913, exponent: -6}
+    minDamage: {coefficient: 10241035, exponent: -6}
+    maxDamage: {coefficient: 50556691, exponent: -6}
+    attackIntervalSeconds: 0.926601
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 20157828, exponent: -6}
+    vitality: {coefficient: 28220959, exponent: -6}
+    agility: {coefficient: 5644192, exponent: -6}
+    dexterity: {coefficient: 10482071, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-050.guard-1
+    maxHp: {coefficient: 2957541911, exponent: -6}
+    minDamage: {coefficient: 10455435, exponent: -6}
+    maxDamage: {coefficient: 52420319, exponent: -6}
+    attackIntervalSeconds: 0.923904
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 20982442, exponent: -6}
+    vitality: {coefficient: 29375419, exponent: -6}
+    agility: {coefficient: 5875084, exponent: -6}
+    dexterity: {coefficient: 10910870, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-051.guard-1
+    maxHp: {coefficient: 1784795336, exponent: -6}
+    minDamage: {coefficient: 8277477, exponent: -6}
+    maxDamage: {coefficient: 33488839, exponent: -6}
+    attackIntervalSeconds: 0.952342
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 12605681, exponent: -6}
+    vitality: {coefficient: 17647953, exponent: -6}
+    agility: {coefficient: 3529591, exponent: -6}
+    dexterity: {coefficient: 6554954, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-051.grunt-2
+    maxHp: {coefficient: 1028454478, exponent: -6}
+    minDamage: {coefficient: 10042272, exponent: -6}
+    maxDamage: {coefficient: 30211362, exponent: -6}
+    attackIntervalSeconds: 0.878262
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10084545, exponent: -6}
+    vitality: {coefficient: 10084545, exponent: -6}
+    agility: {coefficient: 10084545, exponent: -6}
+    dexterity: {coefficient: 10084545, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-051.scout-3
+    maxHp: {coefficient: 675495411, exponent: -6}
+    minDamage: {coefficient: 10042272, exponent: -6}
+    maxDamage: {coefficient: 21135272, exponent: -6}
+    attackIntervalSeconds: 0.806032
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 5546500, exponent: -6}
+    vitality: {coefficient: 6554954, exponent: -6}
+    agility: {coefficient: 18152181, exponent: -6}
+    dexterity: {coefficient: 10084545, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-052.guard-1
+    maxHp: {coefficient: 1855821483, exponent: -6}
+    minDamage: {coefficient: 8409383, exponent: -6}
+    maxDamage: {coefficient: 34635404, exponent: -6}
+    attackIntervalSeconds: 0.950551
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13113011, exponent: -6}
+    vitality: {coefficient: 18358215, exponent: -6}
+    agility: {coefficient: 3671643, exponent: -6}
+    dexterity: {coefficient: 6818766, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-052.grunt-2
+    maxHp: {coefficient: 1069040848, exponent: -6}
+    minDamage: {coefficient: 10245204, exponent: -6}
+    maxDamage: {coefficient: 31226021, exponent: -6}
+    attackIntervalSeconds: 0.874186
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10490408, exponent: -6}
+    vitality: {coefficient: 10490408, exponent: -6}
+    agility: {coefficient: 10490408, exponent: -6}
+    dexterity: {coefficient: 10490408, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-052.scout-3
+    maxHp: {coefficient: 701876551, exponent: -6}
+    minDamage: {coefficient: 10245204, exponent: -6}
+    maxDamage: {coefficient: 21784654, exponent: -6}
+    attackIntervalSeconds: 0.800295
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 5769725, exponent: -6}
+    vitality: {coefficient: 6818766, exponent: -6}
+    agility: {coefficient: 18882735, exponent: -6}
+    dexterity: {coefficient: 10490408, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-053.guard-1
+    maxHp: {coefficient: 1929140774, exponent: -6}
+    minDamage: {coefficient: 8545547, exponent: -6}
+    maxDamage: {coefficient: 35818987, exponent: -6}
+    attackIntervalSeconds: 0.948712
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13636720, exponent: -6}
+    vitality: {coefficient: 19091408, exponent: -6}
+    agility: {coefficient: 3818282, exponent: -6}
+    dexterity: {coefficient: 7091094, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-053.grunt-2
+    maxHp: {coefficient: 1110937585, exponent: -6}
+    minDamage: {coefficient: 10454688, exponent: -6}
+    maxDamage: {coefficient: 32273440, exponent: -6}
+    attackIntervalSeconds: 0.870033
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10909376, exponent: -6}
+    vitality: {coefficient: 10909376, exponent: -6}
+    agility: {coefficient: 10909376, exponent: -6}
+    dexterity: {coefficient: 10909376, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-053.scout-3
+    maxHp: {coefficient: 729109430, exponent: -6}
+    minDamage: {coefficient: 10454688, exponent: -6}
+    maxDamage: {coefficient: 22455001, exponent: -6}
+    attackIntervalSeconds: 0.794494
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 6000157, exponent: -6}
+    vitality: {coefficient: 7091094, exponent: -6}
+    agility: {coefficient: 19636877, exponent: -6}
+    dexterity: {coefficient: 10909376, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-054.guard-1
+    maxHp: {coefficient: 2004827245, exponent: -6}
+    minDamage: {coefficient: 8686108, exponent: -6}
+    maxDamage: {coefficient: 37040783, exponent: -6}
+    attackIntervalSeconds: 0.946824
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14177337, exponent: -6}
+    vitality: {coefficient: 19848272, exponent: -6}
+    agility: {coefficient: 3969654, exponent: -6}
+    dexterity: {coefficient: 7372215, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-054.grunt-2
+    maxHp: {coefficient: 1154186997, exponent: -6}
+    minDamage: {coefficient: 10670935, exponent: -6}
+    maxDamage: {coefficient: 33354675, exponent: -6}
+    attackIntervalSeconds: 0.865804
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11341870, exponent: -6}
+    vitality: {coefficient: 11341870, exponent: -6}
+    agility: {coefficient: 11341870, exponent: -6}
+    dexterity: {coefficient: 11341870, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-054.scout-3
+    maxHp: {coefficient: 757221548, exponent: -6}
+    minDamage: {coefficient: 10670935, exponent: -6}
+    maxDamage: {coefficient: 23146992, exponent: -6}
+    attackIntervalSeconds: 0.788631
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 6238028, exponent: -6}
+    vitality: {coefficient: 7372215, exponent: -6}
+    agility: {coefficient: 20415366, exponent: -6}
+    dexterity: {coefficient: 11341870, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-055.guard-1
+    maxHp: {coefficient: 2082957322, exponent: -6}
+    minDamage: {coefficient: 8831206, exponent: -6}
+    maxDamage: {coefficient: 38302025, exponent: -6}
+    attackIntervalSeconds: 0.944886
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14735409, exponent: -6}
+    vitality: {coefficient: 20629573, exponent: -6}
+    agility: {coefficient: 4125915, exponent: -6}
+    dexterity: {coefficient: 7662413, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-055.grunt-2
+    maxHp: {coefficient: 1198832755, exponent: -6}
+    minDamage: {coefficient: 10894164, exponent: -6}
+    maxDamage: {coefficient: 34470819, exponent: -6}
+    attackIntervalSeconds: 0.861497
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11788328, exponent: -6}
+    vitality: {coefficient: 11788328, exponent: -6}
+    agility: {coefficient: 11788328, exponent: -6}
+    dexterity: {coefficient: 11788328, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-055.scout-3
+    maxHp: {coefficient: 786241291, exponent: -6}
+    minDamage: {coefficient: 10894164, exponent: -6}
+    maxDamage: {coefficient: 23861324, exponent: -6}
+    attackIntervalSeconds: 0.782708
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 6483580, exponent: -6}
+    vitality: {coefficient: 7662413, exponent: -6}
+    agility: {coefficient: 21218990, exponent: -6}
+    dexterity: {coefficient: 11788328, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-056.guard-1
+    maxHp: {coefficient: 2163609900, exponent: -6}
+    minDamage: {coefficient: 8980990, exponent: -6}
+    maxDamage: {coefficient: 39603988, exponent: -6}
+    attackIntervalSeconds: 0.942896
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15311499, exponent: -6}
+    vitality: {coefficient: 21436099, exponent: -6}
+    agility: {coefficient: 4287220, exponent: -6}
+    dexterity: {coefficient: 7961980, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-056.grunt-2
+    maxHp: {coefficient: 1244919943, exponent: -6}
+    minDamage: {coefficient: 11124600, exponent: -6}
+    maxDamage: {coefficient: 35622999, exponent: -6}
+    attackIntervalSeconds: 0.857115
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 12249199, exponent: -6}
+    vitality: {coefficient: 12249199, exponent: -6}
+    agility: {coefficient: 12249199, exponent: -6}
+    dexterity: {coefficient: 12249199, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-056.scout-3
+    maxHp: {coefficient: 816197963, exponent: -6}
+    minDamage: {coefficient: 11124600, exponent: -6}
+    maxDamage: {coefficient: 24598719, exponent: -6}
+    attackIntervalSeconds: 0.776726
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 6737060, exponent: -6}
+    vitality: {coefficient: 7961980, exponent: -6}
+    agility: {coefficient: 22048559, exponent: -6}
+    dexterity: {coefficient: 12249199, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-057.guard-1
+    maxHp: {coefficient: 2246866420, exponent: -6}
+    minDamage: {coefficient: 9135609, exponent: -6}
+    maxDamage: {coefficient: 40947986, exponent: -6}
+    attackIntervalSeconds: 0.940854
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15906189, exponent: -6}
+    vitality: {coefficient: 22268664, exponent: -6}
+    agility: {coefficient: 4453733, exponent: -6}
+    dexterity: {coefficient: 8271218, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-057.grunt-2
+    maxHp: {coefficient: 1292495097, exponent: -6}
+    minDamage: {coefficient: 11362475, exponent: -6}
+    maxDamage: {coefficient: 36812377, exponent: -6}
+    attackIntervalSeconds: 0.852655
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 12724951, exponent: -6}
+    vitality: {coefficient: 12724951, exponent: -6}
+    agility: {coefficient: 12724951, exponent: -6}
+    dexterity: {coefficient: 12724951, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-057.scout-3
+    maxHp: {coefficient: 847121813, exponent: -6}
+    minDamage: {coefficient: 11362475, exponent: -6}
+    maxDamage: {coefficient: 25359922, exponent: -6}
+    attackIntervalSeconds: 0.770688
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 6998723, exponent: -6}
+    vitality: {coefficient: 8271218, exponent: -6}
+    agility: {coefficient: 22904912, exponent: -6}
+    dexterity: {coefficient: 12724951, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-058.guard-1
+    maxHp: {coefficient: 2332810953, exponent: -6}
+    minDamage: {coefficient: 9295220, exponent: -6}
+    maxDamage: {coefficient: 42335377, exponent: -6}
+    attackIntervalSeconds: 0.938759
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16520078, exponent: -6}
+    vitality: {coefficient: 23128110, exponent: -6}
+    agility: {coefficient: 4625622, exponent: -6}
+    dexterity: {coefficient: 8590441, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-058.grunt-2
+    maxHp: {coefficient: 1341606259, exponent: -6}
+    minDamage: {coefficient: 11608031, exponent: -6}
+    maxDamage: {coefficient: 38040156, exponent: -6}
+    attackIntervalSeconds: 0.848120
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13216063, exponent: -6}
+    vitality: {coefficient: 13216063, exponent: -6}
+    agility: {coefficient: 13216063, exponent: -6}
+    dexterity: {coefficient: 13216063, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-058.scout-3
+    maxHp: {coefficient: 879044068, exponent: -6}
+    minDamage: {coefficient: 11608031, exponent: -6}
+    maxDamage: {coefficient: 26145700, exponent: -6}
+    attackIntervalSeconds: 0.764595
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 7268834, exponent: -6}
+    vitality: {coefficient: 8590441, exponent: -6}
+    agility: {coefficient: 23788913, exponent: -6}
+    dexterity: {coefficient: 13216063, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-059.guard-1
+    maxHp: {coefficient: 2421530283, exponent: -6}
+    minDamage: {coefficient: 9459985, exponent: -6}
+    maxDamage: {coefficient: 43767560, exponent: -6}
+    attackIntervalSeconds: 0.936609
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17153788, exponent: -6}
+    vitality: {coefficient: 24015303, exponent: -6}
+    agility: {coefficient: 4803061, exponent: -6}
+    dexterity: {coefficient: 8919970, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-059.grunt-2
+    maxHp: {coefficient: 1392303019, exponent: -6}
+    minDamage: {coefficient: 11861515, exponent: -6}
+    maxDamage: {coefficient: 39307575, exponent: -6}
+    attackIntervalSeconds: 0.843509
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13723030, exponent: -6}
+    vitality: {coefficient: 13723030, exponent: -6}
+    agility: {coefficient: 13723030, exponent: -6}
+    dexterity: {coefficient: 13723030, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-059.scout-3
+    maxHp: {coefficient: 911996962, exponent: -6}
+    minDamage: {coefficient: 11861515, exponent: -6}
+    maxDamage: {coefficient: 26956848, exponent: -6}
+    attackIntervalSeconds: 0.758450
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 7547667, exponent: -6}
+    vitality: {coefficient: 8919970, exponent: -6}
+    agility: {coefficient: 24701454, exponent: -6}
+    dexterity: {coefficient: 13723030, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-060.guard-1
+    maxHp: {coefficient: 2513113997, exponent: -6}
+    minDamage: {coefficient: 9630069, exponent: -6}
+    maxDamage: {coefficient: 45245983, exponent: -6}
+    attackIntervalSeconds: 0.934405
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17807957, exponent: -6}
+    vitality: {coefficient: 24931140, exponent: -6}
+    agility: {coefficient: 4986228, exponent: -6}
+    dexterity: {coefficient: 9260138, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-060.grunt-2
+    maxHp: {coefficient: 1444636570, exponent: -6}
+    minDamage: {coefficient: 12123183, exponent: -6}
+    maxDamage: {coefficient: 40615914, exponent: -6}
+    attackIntervalSeconds: 0.838822
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14246366, exponent: -6}
+    vitality: {coefficient: 14246366, exponent: -6}
+    agility: {coefficient: 14246366, exponent: -6}
+    dexterity: {coefficient: 14246366, exponent: -6}
+    tags: [grunt]
+    behaviorId: 
+  - id: location-01.slot-060.scout-3
+    maxHp: {coefficient: 946013770, exponent: -6}
+    minDamage: {coefficient: 12123183, exponent: -6}
+    maxDamage: {coefficient: 27794185, exponent: -6}
+    attackIntervalSeconds: 0.752256
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 7835501, exponent: -6}
+    vitality: {coefficient: 9260138, exponent: -6}
+    agility: {coefficient: 25643458, exponent: -6}
+    dexterity: {coefficient: 14246366, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-061.runt-1
+    maxHp: {coefficient: 852361994, exponent: -6}
+    minDamage: {coefficient: 12363202, exponent: -6}
+    maxDamage: {coefficient: 29010442, exponent: -6}
+    attackIntervalSeconds: 0.792887
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8323620, exponent: -6}
+    vitality: {coefficient: 8323620, exponent: -6}
+    agility: {coefficient: 19848632, exponent: -6}
+    dexterity: {coefficient: 14726405, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-061.runt-2
+    maxHp: {coefficient: 852361994, exponent: -6}
+    minDamage: {coefficient: 12363202, exponent: -6}
+    maxDamage: {coefficient: 29010442, exponent: -6}
+    attackIntervalSeconds: 0.792887
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8323620, exponent: -6}
+    vitality: {coefficient: 8323620, exponent: -6}
+    agility: {coefficient: 19848632, exponent: -6}
+    dexterity: {coefficient: 14726405, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-061.runt-3
+    maxHp: {coefficient: 852361994, exponent: -6}
+    minDamage: {coefficient: 12363202, exponent: -6}
+    maxDamage: {coefficient: 29010442, exponent: -6}
+    attackIntervalSeconds: 0.792887
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8323620, exponent: -6}
+    vitality: {coefficient: 8323620, exponent: -6}
+    agility: {coefficient: 19848632, exponent: -6}
+    dexterity: {coefficient: 14726405, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-061.runt-4
+    maxHp: {coefficient: 852361994, exponent: -6}
+    minDamage: {coefficient: 12363202, exponent: -6}
+    maxDamage: {coefficient: 29010442, exponent: -6}
+    attackIntervalSeconds: 0.792887
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8323620, exponent: -6}
+    vitality: {coefficient: 8323620, exponent: -6}
+    agility: {coefficient: 19848632, exponent: -6}
+    dexterity: {coefficient: 14726405, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-062.runt-1
+    maxHp: {coefficient: 883754370, exponent: -6}
+    minDamage: {coefficient: 12640904, exponent: -6}
+    maxDamage: {coefficient: 29915991, exponent: -6}
+    attackIntervalSeconds: 0.787280
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8637544, exponent: -6}
+    vitality: {coefficient: 8637544, exponent: -6}
+    agility: {coefficient: 20597220, exponent: -6}
+    dexterity: {coefficient: 15281808, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-062.runt-2
+    maxHp: {coefficient: 883754370, exponent: -6}
+    minDamage: {coefficient: 12640904, exponent: -6}
+    maxDamage: {coefficient: 29915991, exponent: -6}
+    attackIntervalSeconds: 0.787280
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8637544, exponent: -6}
+    vitality: {coefficient: 8637544, exponent: -6}
+    agility: {coefficient: 20597220, exponent: -6}
+    dexterity: {coefficient: 15281808, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-062.runt-3
+    maxHp: {coefficient: 883754370, exponent: -6}
+    minDamage: {coefficient: 12640904, exponent: -6}
+    maxDamage: {coefficient: 29915991, exponent: -6}
+    attackIntervalSeconds: 0.787280
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8637544, exponent: -6}
+    vitality: {coefficient: 8637544, exponent: -6}
+    agility: {coefficient: 20597220, exponent: -6}
+    dexterity: {coefficient: 15281808, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-062.runt-4
+    maxHp: {coefficient: 883754370, exponent: -6}
+    minDamage: {coefficient: 12640904, exponent: -6}
+    maxDamage: {coefficient: 29915991, exponent: -6}
+    attackIntervalSeconds: 0.787280
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8637544, exponent: -6}
+    vitality: {coefficient: 8637544, exponent: -6}
+    agility: {coefficient: 20597220, exponent: -6}
+    dexterity: {coefficient: 15281808, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-063.runt-1
+    maxHp: {coefficient: 916160278, exponent: -6}
+    minDamage: {coefficient: 12927572, exponent: -6}
+    maxDamage: {coefficient: 30850777, exponent: -6}
+    attackIntervalSeconds: 0.781609
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8961603, exponent: -6}
+    vitality: {coefficient: 8961603, exponent: -6}
+    agility: {coefficient: 21369976, exponent: -6}
+    dexterity: {coefficient: 15855143, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-063.runt-2
+    maxHp: {coefficient: 916160278, exponent: -6}
+    minDamage: {coefficient: 12927572, exponent: -6}
+    maxDamage: {coefficient: 30850777, exponent: -6}
+    attackIntervalSeconds: 0.781609
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8961603, exponent: -6}
+    vitality: {coefficient: 8961603, exponent: -6}
+    agility: {coefficient: 21369976, exponent: -6}
+    dexterity: {coefficient: 15855143, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-063.runt-3
+    maxHp: {coefficient: 916160278, exponent: -6}
+    minDamage: {coefficient: 12927572, exponent: -6}
+    maxDamage: {coefficient: 30850777, exponent: -6}
+    attackIntervalSeconds: 0.781609
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8961603, exponent: -6}
+    vitality: {coefficient: 8961603, exponent: -6}
+    agility: {coefficient: 21369976, exponent: -6}
+    dexterity: {coefficient: 15855143, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-063.runt-4
+    maxHp: {coefficient: 916160278, exponent: -6}
+    minDamage: {coefficient: 12927572, exponent: -6}
+    maxDamage: {coefficient: 30850777, exponent: -6}
+    attackIntervalSeconds: 0.781609
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 8961603, exponent: -6}
+    vitality: {coefficient: 8961603, exponent: -6}
+    agility: {coefficient: 21369976, exponent: -6}
+    dexterity: {coefficient: 15855143, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-064.runt-1
+    maxHp: {coefficient: 949612440, exponent: -6}
+    minDamage: {coefficient: 13223495, exponent: -6}
+    maxDamage: {coefficient: 31815743, exponent: -6}
+    attackIntervalSeconds: 0.775878
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9296124, exponent: -6}
+    vitality: {coefficient: 9296124, exponent: -6}
+    agility: {coefficient: 22167681, exponent: -6}
+    dexterity: {coefficient: 16446989, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-064.runt-2
+    maxHp: {coefficient: 949612440, exponent: -6}
+    minDamage: {coefficient: 13223495, exponent: -6}
+    maxDamage: {coefficient: 31815743, exponent: -6}
+    attackIntervalSeconds: 0.775878
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9296124, exponent: -6}
+    vitality: {coefficient: 9296124, exponent: -6}
+    agility: {coefficient: 22167681, exponent: -6}
+    dexterity: {coefficient: 16446989, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-064.runt-3
+    maxHp: {coefficient: 949612440, exponent: -6}
+    minDamage: {coefficient: 13223495, exponent: -6}
+    maxDamage: {coefficient: 31815743, exponent: -6}
+    attackIntervalSeconds: 0.775878
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9296124, exponent: -6}
+    vitality: {coefficient: 9296124, exponent: -6}
+    agility: {coefficient: 22167681, exponent: -6}
+    dexterity: {coefficient: 16446989, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-064.runt-4
+    maxHp: {coefficient: 949612440, exponent: -6}
+    minDamage: {coefficient: 13223495, exponent: -6}
+    maxDamage: {coefficient: 31815743, exponent: -6}
+    attackIntervalSeconds: 0.775878
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9296124, exponent: -6}
+    vitality: {coefficient: 9296124, exponent: -6}
+    agility: {coefficient: 22167681, exponent: -6}
+    dexterity: {coefficient: 16446989, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-065.runt-1
+    maxHp: {coefficient: 984144636, exponent: -6}
+    minDamage: {coefficient: 13528972, exponent: -6}
+    maxDamage: {coefficient: 32811865, exponent: -6}
+    attackIntervalSeconds: 0.770087
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9641446, exponent: -6}
+    vitality: {coefficient: 9641446, exponent: -6}
+    agility: {coefficient: 22991141, exponent: -6}
+    dexterity: {coefficient: 17057944, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-065.runt-2
+    maxHp: {coefficient: 984144636, exponent: -6}
+    minDamage: {coefficient: 13528972, exponent: -6}
+    maxDamage: {coefficient: 32811865, exponent: -6}
+    attackIntervalSeconds: 0.770087
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9641446, exponent: -6}
+    vitality: {coefficient: 9641446, exponent: -6}
+    agility: {coefficient: 22991141, exponent: -6}
+    dexterity: {coefficient: 17057944, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-065.runt-3
+    maxHp: {coefficient: 984144636, exponent: -6}
+    minDamage: {coefficient: 13528972, exponent: -6}
+    maxDamage: {coefficient: 32811865, exponent: -6}
+    attackIntervalSeconds: 0.770087
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9641446, exponent: -6}
+    vitality: {coefficient: 9641446, exponent: -6}
+    agility: {coefficient: 22991141, exponent: -6}
+    dexterity: {coefficient: 17057944, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-065.runt-4
+    maxHp: {coefficient: 984144636, exponent: -6}
+    minDamage: {coefficient: 13528972, exponent: -6}
+    maxDamage: {coefficient: 32811865, exponent: -6}
+    attackIntervalSeconds: 0.770087
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9641446, exponent: -6}
+    vitality: {coefficient: 9641446, exponent: -6}
+    agility: {coefficient: 22991141, exponent: -6}
+    dexterity: {coefficient: 17057944, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-066.runt-1
+    maxHp: {coefficient: 1019791735, exponent: -6}
+    minDamage: {coefficient: 13844312, exponent: -6}
+    maxDamage: {coefficient: 33840146, exponent: -6}
+    attackIntervalSeconds: 0.764239
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9997917, exponent: -6}
+    vitality: {coefficient: 9997917, exponent: -6}
+    agility: {coefficient: 23841188, exponent: -6}
+    dexterity: {coefficient: 17688623, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-066.runt-2
+    maxHp: {coefficient: 1019791735, exponent: -6}
+    minDamage: {coefficient: 13844312, exponent: -6}
+    maxDamage: {coefficient: 33840146, exponent: -6}
+    attackIntervalSeconds: 0.764239
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9997917, exponent: -6}
+    vitality: {coefficient: 9997917, exponent: -6}
+    agility: {coefficient: 23841188, exponent: -6}
+    dexterity: {coefficient: 17688623, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-066.runt-3
+    maxHp: {coefficient: 1019791735, exponent: -6}
+    minDamage: {coefficient: 13844312, exponent: -6}
+    maxDamage: {coefficient: 33840146, exponent: -6}
+    attackIntervalSeconds: 0.764239
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9997917, exponent: -6}
+    vitality: {coefficient: 9997917, exponent: -6}
+    agility: {coefficient: 23841188, exponent: -6}
+    dexterity: {coefficient: 17688623, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-066.runt-4
+    maxHp: {coefficient: 1019791735, exponent: -6}
+    minDamage: {coefficient: 13844312, exponent: -6}
+    maxDamage: {coefficient: 33840146, exponent: -6}
+    attackIntervalSeconds: 0.764239
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 9997917, exponent: -6}
+    vitality: {coefficient: 9997917, exponent: -6}
+    agility: {coefficient: 23841188, exponent: -6}
+    dexterity: {coefficient: 17688623, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-067.runt-1
+    maxHp: {coefficient: 1056589734, exponent: -6}
+    minDamage: {coefficient: 14169832, exponent: -6}
+    maxDamage: {coefficient: 34901627, exponent: -6}
+    attackIntervalSeconds: 0.758336
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10365897, exponent: -6}
+    vitality: {coefficient: 10365897, exponent: -6}
+    agility: {coefficient: 24718678, exponent: -6}
+    dexterity: {coefficient: 18339665, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-067.runt-2
+    maxHp: {coefficient: 1056589734, exponent: -6}
+    minDamage: {coefficient: 14169832, exponent: -6}
+    maxDamage: {coefficient: 34901627, exponent: -6}
+    attackIntervalSeconds: 0.758336
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10365897, exponent: -6}
+    vitality: {coefficient: 10365897, exponent: -6}
+    agility: {coefficient: 24718678, exponent: -6}
+    dexterity: {coefficient: 18339665, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-067.runt-3
+    maxHp: {coefficient: 1056589734, exponent: -6}
+    minDamage: {coefficient: 14169832, exponent: -6}
+    maxDamage: {coefficient: 34901627, exponent: -6}
+    attackIntervalSeconds: 0.758336
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10365897, exponent: -6}
+    vitality: {coefficient: 10365897, exponent: -6}
+    agility: {coefficient: 24718678, exponent: -6}
+    dexterity: {coefficient: 18339665, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-067.runt-4
+    maxHp: {coefficient: 1056589734, exponent: -6}
+    minDamage: {coefficient: 14169832, exponent: -6}
+    maxDamage: {coefficient: 34901627, exponent: -6}
+    attackIntervalSeconds: 0.758336
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10365897, exponent: -6}
+    vitality: {coefficient: 10365897, exponent: -6}
+    agility: {coefficient: 24718678, exponent: -6}
+    dexterity: {coefficient: 18339665, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-068.runt-1
+    maxHp: {coefficient: 1094575789, exponent: -6}
+    minDamage: {coefficient: 14505863, exponent: -6}
+    maxDamage: {coefficient: 35997379, exponent: -6}
+    attackIntervalSeconds: 0.752379
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10745758, exponent: -6}
+    vitality: {coefficient: 10745758, exponent: -6}
+    agility: {coefficient: 25624500, exponent: -6}
+    dexterity: {coefficient: 19011725, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-068.runt-2
+    maxHp: {coefficient: 1094575789, exponent: -6}
+    minDamage: {coefficient: 14505863, exponent: -6}
+    maxDamage: {coefficient: 35997379, exponent: -6}
+    attackIntervalSeconds: 0.752379
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10745758, exponent: -6}
+    vitality: {coefficient: 10745758, exponent: -6}
+    agility: {coefficient: 25624500, exponent: -6}
+    dexterity: {coefficient: 19011725, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-068.runt-3
+    maxHp: {coefficient: 1094575789, exponent: -6}
+    minDamage: {coefficient: 14505863, exponent: -6}
+    maxDamage: {coefficient: 35997379, exponent: -6}
+    attackIntervalSeconds: 0.752379
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10745758, exponent: -6}
+    vitality: {coefficient: 10745758, exponent: -6}
+    agility: {coefficient: 25624500, exponent: -6}
+    dexterity: {coefficient: 19011725, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-068.runt-4
+    maxHp: {coefficient: 1094575789, exponent: -6}
+    minDamage: {coefficient: 14505863, exponent: -6}
+    maxDamage: {coefficient: 35997379, exponent: -6}
+    attackIntervalSeconds: 0.752379
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 10745758, exponent: -6}
+    vitality: {coefficient: 10745758, exponent: -6}
+    agility: {coefficient: 25624500, exponent: -6}
+    dexterity: {coefficient: 19011725, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-069.runt-1
+    maxHp: {coefficient: 1133788258, exponent: -6}
+    minDamage: {coefficient: 14852742, exponent: -6}
+    maxDamage: {coefficient: 37128507, exponent: -6}
+    attackIntervalSeconds: 0.746371
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11137883, exponent: -6}
+    vitality: {coefficient: 11137883, exponent: -6}
+    agility: {coefficient: 26559566, exponent: -6}
+    dexterity: {coefficient: 19705485, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-069.runt-2
+    maxHp: {coefficient: 1133788258, exponent: -6}
+    minDamage: {coefficient: 14852742, exponent: -6}
+    maxDamage: {coefficient: 37128507, exponent: -6}
+    attackIntervalSeconds: 0.746371
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11137883, exponent: -6}
+    vitality: {coefficient: 11137883, exponent: -6}
+    agility: {coefficient: 26559566, exponent: -6}
+    dexterity: {coefficient: 19705485, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-069.runt-3
+    maxHp: {coefficient: 1133788258, exponent: -6}
+    minDamage: {coefficient: 14852742, exponent: -6}
+    maxDamage: {coefficient: 37128507, exponent: -6}
+    attackIntervalSeconds: 0.746371
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11137883, exponent: -6}
+    vitality: {coefficient: 11137883, exponent: -6}
+    agility: {coefficient: 26559566, exponent: -6}
+    dexterity: {coefficient: 19705485, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-069.runt-4
+    maxHp: {coefficient: 1133788258, exponent: -6}
+    minDamage: {coefficient: 14852742, exponent: -6}
+    maxDamage: {coefficient: 37128507, exponent: -6}
+    attackIntervalSeconds: 0.746371
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11137883, exponent: -6}
+    vitality: {coefficient: 11137883, exponent: -6}
+    agility: {coefficient: 26559566, exponent: -6}
+    dexterity: {coefficient: 19705485, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-070.runt-1
+    maxHp: {coefficient: 1174266738, exponent: -6}
+    minDamage: {coefficient: 15210821, exponent: -6}
+    maxDamage: {coefficient: 38296156, exponent: -6}
+    attackIntervalSeconds: 0.740314
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11542667, exponent: -6}
+    vitality: {coefficient: 11542667, exponent: -6}
+    agility: {coefficient: 27524822, exponent: -6}
+    dexterity: {coefficient: 20421642, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-070.runt-2
+    maxHp: {coefficient: 1174266738, exponent: -6}
+    minDamage: {coefficient: 15210821, exponent: -6}
+    maxDamage: {coefficient: 38296156, exponent: -6}
+    attackIntervalSeconds: 0.740314
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11542667, exponent: -6}
+    vitality: {coefficient: 11542667, exponent: -6}
+    agility: {coefficient: 27524822, exponent: -6}
+    dexterity: {coefficient: 20421642, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-070.runt-3
+    maxHp: {coefficient: 1174266738, exponent: -6}
+    minDamage: {coefficient: 15210821, exponent: -6}
+    maxDamage: {coefficient: 38296156, exponent: -6}
+    attackIntervalSeconds: 0.740314
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11542667, exponent: -6}
+    vitality: {coefficient: 11542667, exponent: -6}
+    agility: {coefficient: 27524822, exponent: -6}
+    dexterity: {coefficient: 20421642, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-070.runt-4
+    maxHp: {coefficient: 1174266738, exponent: -6}
+    minDamage: {coefficient: 15210821, exponent: -6}
+    maxDamage: {coefficient: 38296156, exponent: -6}
+    attackIntervalSeconds: 0.740314
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 11542667, exponent: -6}
+    vitality: {coefficient: 11542667, exponent: -6}
+    agility: {coefficient: 27524822, exponent: -6}
+    dexterity: {coefficient: 20421642, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-071.hobgoblin-1
+    maxHp: {coefficient: 8714378744, exponent: -6}
+    minDamage: {coefficient: 21146703, exponent: -6}
+    maxDamage: {coefficient: 145352114, exponent: -6}
+    attackIntervalSeconds: 0.812154
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 62102705, exponent: -6}
+    vitality: {coefficient: 86943787, exponent: -6}
+    agility: {coefficient: 17388757, exponent: -6}
+    dexterity: {coefficient: 32293407, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-072.hobgoblin-1
+    maxHp: {coefficient: 9027932964, exponent: -6}
+    minDamage: {coefficient: 21729018, exponent: -6}
+    maxDamage: {coefficient: 150413775, exponent: -6}
+    attackIntervalSeconds: 0.807115
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 64342378, exponent: -6}
+    vitality: {coefficient: 90079330, exponent: -6}
+    agility: {coefficient: 18015866, exponent: -6}
+    dexterity: {coefficient: 33458037, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-073.hobgoblin-1
+    maxHp: {coefficient: 9351610568, exponent: -6}
+    minDamage: {coefficient: 22330134, exponent: -6}
+    maxDamage: {coefficient: 155638856, exponent: -6}
+    attackIntervalSeconds: 0.802006
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 66654361, exponent: -6}
+    vitality: {coefficient: 93316106, exponent: -6}
+    agility: {coefficient: 18663221, exponent: -6}
+    dexterity: {coefficient: 34660268, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-074.hobgoblin-1
+    maxHp: {coefficient: 9685738398, exponent: -6}
+    minDamage: {coefficient: 22950657, exponent: -6}
+    maxDamage: {coefficient: 161032634, exponent: -6}
+    attackIntervalSeconds: 0.796829
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 69040989, exponent: -6}
+    vitality: {coefficient: 96657384, exponent: -6}
+    agility: {coefficient: 19331477, exponent: -6}
+    dexterity: {coefficient: 35901314, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-075.hobgoblin-1
+    maxHp: {coefficient: 10030653849, exponent: -6}
+    minDamage: {coefficient: 23591214, exponent: -6}
+    maxDamage: {coefficient: 166600555, exponent: -6}
+    attackIntervalSeconds: 0.791584
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 71504670, exponent: -6}
+    vitality: {coefficient: 100106538, exponent: -6}
+    agility: {coefficient: 20021308, exponent: -6}
+    dexterity: {coefficient: 37182429, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-076.hobgoblin-1
+    maxHp: {coefficient: 10386705210, exponent: -6}
+    minDamage: {coefficient: 24252453, exponent: -6}
+    maxDamage: {coefficient: 172348241, exponent: -6}
+    attackIntervalSeconds: 0.786272
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 74047894, exponent: -6}
+    vitality: {coefficient: 103667052, exponent: -6}
+    agility: {coefficient: 20733410, exponent: -6}
+    dexterity: {coefficient: 38504905, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-077.hobgoblin-1
+    maxHp: {coefficient: 10754252014, exponent: -6}
+    minDamage: {coefficient: 24935039, exponent: -6}
+    maxDamage: {coefficient: 178281497, exponent: -6}
+    attackIntervalSeconds: 0.780895
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 76673229, exponent: -6}
+    vitality: {coefficient: 107342520, exponent: -6}
+    agility: {coefficient: 21468504, exponent: -6}
+    dexterity: {coefficient: 39870079, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-078.hobgoblin-1
+    maxHp: {coefficient: 11133665401, exponent: -6}
+    minDamage: {coefficient: 25639664, exponent: -6}
+    maxDamage: {coefficient: 184406313, exponent: -6}
+    attackIntervalSeconds: 0.775454
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 79383324, exponent: -6}
+    vitality: {coefficient: 111136654, exponent: -6}
+    agility: {coefficient: 22227331, exponent: -6}
+    dexterity: {coefficient: 41279329, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-079.hobgoblin-1
+    maxHp: {coefficient: 11525328495, exponent: -6}
+    minDamage: {coefficient: 26367039, exponent: -6}
+    maxDamage: {coefficient: 190728874, exponent: -6}
+    attackIntervalSeconds: 0.769951
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 82180918, exponent: -6}
+    vitality: {coefficient: 115053285, exponent: -6}
+    agility: {coefficient: 23010657, exponent: -6}
+    dexterity: {coefficient: 42734077, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-080.hobgoblin-1
+    maxHp: {coefficient: 11929636788, exponent: -6}
+    minDamage: {coefficient: 27117897, exponent: -6}
+    maxDamage: {coefficient: 197255565, exponent: -6}
+    attackIntervalSeconds: 0.764388
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 85068834, exponent: -6}
+    vitality: {coefficient: 119096368, exponent: -6}
+    agility: {coefficient: 23819274, exponent: -6}
+    dexterity: {coefficient: 44235794, exponent: -6}
+    tags: [hobgoblin]
+    behaviorId: 
+  - id: location-01.slot-081.runt-1
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-081.runt-2
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-081.runt-3
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-081.runt-4
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-081.runt-5
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-081.runt-6
+    maxHp: {coefficient: 1404596594, exponent: -6}
+    minDamage: {coefficient: 17248354, exponent: -6}
+    maxDamage: {coefficient: 44940286, exponent: -6}
+    attackIntervalSeconds: 0.708409
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 13845966, exponent: -6}
+    vitality: {coefficient: 13845966, exponent: -6}
+    agility: {coefficient: 33017303, exponent: -6}
+    dexterity: {coefficient: 24496709, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-1
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-2
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-3
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-4
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-5
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-082.runt-6
+    maxHp: {coefficient: 1452989150, exponent: -6}
+    minDamage: {coefficient: 17676442, exponent: -6}
+    maxDamage: {coefficient: 46336225, exponent: -6}
+    attackIntervalSeconds: 0.702210
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14329892, exponent: -6}
+    vitality: {coefficient: 14329892, exponent: -6}
+    agility: {coefficient: 34171280, exponent: -6}
+    dexterity: {coefficient: 25352885, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-1
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-2
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-3
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-4
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-5
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-083.runt-6
+    maxHp: {coefficient: 1502944104, exponent: -6}
+    minDamage: {coefficient: 18118352, exponent: -6}
+    maxDamage: {coefficient: 47777234, exponent: -6}
+    attackIntervalSeconds: 0.695977
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 14829441, exponent: -6}
+    vitality: {coefficient: 14829441, exponent: -6}
+    agility: {coefficient: 35362513, exponent: -6}
+    dexterity: {coefficient: 26236703, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-1
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-2
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-3
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-4
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-5
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-084.runt-6
+    maxHp: {coefficient: 1554511900, exponent: -6}
+    minDamage: {coefficient: 18574528, exponent: -6}
+    maxDamage: {coefficient: 49264766, exponent: -6}
+    attackIntervalSeconds: 0.689715
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15345119, exponent: -6}
+    vitality: {coefficient: 15345119, exponent: -6}
+    agility: {coefficient: 36592207, exponent: -6}
+    dexterity: {coefficient: 27149057, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-1
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-2
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-3
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-4
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-5
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-085.runt-6
+    maxHp: {coefficient: 1607744608, exponent: -6}
+    minDamage: {coefficient: 19045433, exponent: -6}
+    maxDamage: {coefficient: 50800325, exponent: -6}
+    attackIntervalSeconds: 0.683424
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 15877446, exponent: -6}
+    vitality: {coefficient: 15877446, exponent: -6}
+    agility: {coefficient: 37861602, exponent: -6}
+    dexterity: {coefficient: 28090866, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-1
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-2
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-3
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-4
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-5
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-086.runt-6
+    maxHp: {coefficient: 1662695983, exponent: -6}
+    minDamage: {coefficient: 19531541, exponent: -6}
+    maxDamage: {coefficient: 52385461, exponent: -6}
+    attackIntervalSeconds: 0.677108
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16426960, exponent: -6}
+    vitality: {coefficient: 16426960, exponent: -6}
+    agility: {coefficient: 39171981, exponent: -6}
+    dexterity: {coefficient: 29063083, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-1
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-2
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-3
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-4
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-5
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-087.runt-6
+    maxHp: {coefficient: 1719421514, exponent: -6}
+    minDamage: {coefficient: 20033344, exponent: -6}
+    maxDamage: {coefficient: 54021774, exponent: -6}
+    attackIntervalSeconds: 0.670770
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 16994215, exponent: -6}
+    vitality: {coefficient: 16994215, exponent: -6}
+    agility: {coefficient: 40524667, exponent: -6}
+    dexterity: {coefficient: 30066688, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-1
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-2
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-3
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-4
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-5
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-088.runt-6
+    maxHp: {coefficient: 1777978479, exponent: -6}
+    minDamage: {coefficient: 20551348, exponent: -6}
+    maxDamage: {coefficient: 55710918, exponent: -6}
+    attackIntervalSeconds: 0.664413
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 17579785, exponent: -6}
+    vitality: {coefficient: 17579785, exponent: -6}
+    agility: {coefficient: 41921025, exponent: -6}
+    dexterity: {coefficient: 31102696, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-1
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-2
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-3
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-4
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-5
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-089.runt-6
+    maxHp: {coefficient: 1838426010, exponent: -6}
+    minDamage: {coefficient: 21086076, exponent: -6}
+    maxDamage: {coefficient: 57454596, exponent: -6}
+    attackIntervalSeconds: 0.658039
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18184260, exponent: -6}
+    vitality: {coefficient: 18184260, exponent: -6}
+    agility: {coefficient: 43362466, exponent: -6}
+    dexterity: {coefficient: 32172152, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-1
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-2
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-3
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-4
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 4
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-5
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 5
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-090.runt-6
+    maxHp: {coefficient: 1900825144, exponent: -6}
+    minDamage: {coefficient: 21638069, exponent: -6}
+    maxDamage: {coefficient: 59254571, exponent: -6}
+    attackIntervalSeconds: 0.651651
+    distanceFromHero: 6
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 18808251, exponent: -6}
+    vitality: {coefficient: 18808251, exponent: -6}
+    agility: {coefficient: 44850446, exponent: -6}
+    dexterity: {coefficient: 33276137, exponent: -6}
+    tags: [runt]
+    behaviorId: 
+  - id: location-01.slot-091.guard-1
+    maxHp: {coefficient: 7426493291, exponent: -6}
+    minDamage: {coefficient: 18754916, exponent: -6}
+    maxDamage: {coefficient: 124561963, exponent: -6}
+    attackIntervalSeconds: 0.833830
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 52903524, exponent: -6}
+    vitality: {coefficient: 74064933, exponent: -6}
+    agility: {coefficient: 14812987, exponent: -6}
+    dexterity: {coefficient: 27509832, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-091.scout-2
+    maxHp: {coefficient: 2770983223, exponent: -6}
+    minDamage: {coefficient: 26161409, exponent: -6}
+    maxDamage: {coefficient: 72716510, exponent: -6}
+    attackIntervalSeconds: 0.550340
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 23277550, exponent: -6}
+    vitality: {coefficient: 27509832, exponent: -6}
+    agility: {coefficient: 76181074, exponent: -6}
+    dexterity: {coefficient: 42322819, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-091.scout-3
+    maxHp: {coefficient: 2770983223, exponent: -6}
+    minDamage: {coefficient: 26161409, exponent: -6}
+    maxDamage: {coefficient: 72716510, exponent: -6}
+    attackIntervalSeconds: 0.550340
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 23277550, exponent: -6}
+    vitality: {coefficient: 27509832, exponent: -6}
+    agility: {coefficient: 76181074, exponent: -6}
+    dexterity: {coefficient: 42322819, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-092.guard-1
+    maxHp: {coefficient: 7679666796, exponent: -6}
+    minDamage: {coefficient: 19225095, exponent: -6}
+    maxDamage: {coefficient: 128648907, exponent: -6}
+    attackIntervalSeconds: 0.829439
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 54711906, exponent: -6}
+    vitality: {coefficient: 76596668, exponent: -6}
+    agility: {coefficient: 15319334, exponent: -6}
+    dexterity: {coefficient: 28450191, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-092.scout-2
+    maxHp: {coefficient: 2865019096, exponent: -6}
+    minDamage: {coefficient: 26884762, exponent: -6}
+    maxDamage: {coefficient: 75031239, exponent: -6}
+    attackIntervalSeconds: 0.544002
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 24073239, exponent: -6}
+    vitality: {coefficient: 28450191, exponent: -6}
+    agility: {coefficient: 78785144, exponent: -6}
+    dexterity: {coefficient: 43769525, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-092.scout-3
+    maxHp: {coefficient: 2865019096, exponent: -6}
+    minDamage: {coefficient: 26884762, exponent: -6}
+    maxDamage: {coefficient: 75031239, exponent: -6}
+    attackIntervalSeconds: 0.544002
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 24073239, exponent: -6}
+    vitality: {coefficient: 28450191, exponent: -6}
+    agility: {coefficient: 78785144, exponent: -6}
+    dexterity: {coefficient: 43769525, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-093.guard-1
+    maxHp: {coefficient: 7941014239, exponent: -6}
+    minDamage: {coefficient: 19710455, exponent: -6}
+    maxDamage: {coefficient: 132867801, exponent: -6}
+    attackIntervalSeconds: 0.824974
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 56578673, exponent: -6}
+    vitality: {coefficient: 79210142, exponent: -6}
+    agility: {coefficient: 15842028, exponent: -6}
+    dexterity: {coefficient: 29420910, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-093.scout-2
+    maxHp: {coefficient: 2962091003, exponent: -6}
+    minDamage: {coefficient: 27631469, exponent: -6}
+    maxDamage: {coefficient: 77420702, exponent: -6}
+    attackIntervalSeconds: 0.537705
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 24894616, exponent: -6}
+    vitality: {coefficient: 29420910, exponent: -6}
+    agility: {coefficient: 81473289, exponent: -6}
+    dexterity: {coefficient: 45262939, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-093.scout-3
+    maxHp: {coefficient: 2962091003, exponent: -6}
+    minDamage: {coefficient: 27631469, exponent: -6}
+    maxDamage: {coefficient: 77420702, exponent: -6}
+    attackIntervalSeconds: 0.537705
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 24894616, exponent: -6}
+    vitality: {coefficient: 29420910, exponent: -6}
+    agility: {coefficient: 81473289, exponent: -6}
+    dexterity: {coefficient: 45262939, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-094.guard-1
+    maxHp: {coefficient: 8210799522, exponent: -6}
+    minDamage: {coefficient: 20211485, exponent: -6}
+    maxDamage: {coefficient: 137222907, exponent: -6}
+    attackIntervalSeconds: 0.820437
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 58505711, exponent: -6}
+    vitality: {coefficient: 81907995, exponent: -6}
+    agility: {coefficient: 16381599, exponent: -6}
+    dexterity: {coefficient: 30422970, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-094.scout-2
+    maxHp: {coefficient: 3062296965, exponent: -6}
+    minDamage: {coefficient: 28402284, exponent: -6}
+    maxDamage: {coefficient: 79887310, exponent: -6}
+    attackIntervalSeconds: 0.531448
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 25742513, exponent: -6}
+    vitality: {coefficient: 30422970, exponent: -6}
+    agility: {coefficient: 84248224, exponent: -6}
+    dexterity: {coefficient: 46804569, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-094.scout-3
+    maxHp: {coefficient: 3062296965, exponent: -6}
+    minDamage: {coefficient: 28402284, exponent: -6}
+    maxDamage: {coefficient: 79887310, exponent: -6}
+    attackIntervalSeconds: 0.531448
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 25742513, exponent: -6}
+    vitality: {coefficient: 30422970, exponent: -6}
+    agility: {coefficient: 84248224, exponent: -6}
+    dexterity: {coefficient: 46804569, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-095.guard-1
+    maxHp: {coefficient: 8489295068, exponent: -6}
+    minDamage: {coefficient: 20728691, exponent: -6}
+    maxDamage: {coefficient: 141718620, exponent: -6}
+    attackIntervalSeconds: 0.815826
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 60494965, exponent: -6}
+    vitality: {coefficient: 84692951, exponent: -6}
+    agility: {coefficient: 16938590, exponent: -6}
+    dexterity: {coefficient: 31457382, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-095.scout-2
+    maxHp: {coefficient: 3165738168, exponent: -6}
+    minDamage: {coefficient: 29197986, exponent: -6}
+    maxDamage: {coefficient: 82433555, exponent: -6}
+    attackIntervalSeconds: 0.525236
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 26617784, exponent: -6}
+    vitality: {coefficient: 31457382, exponent: -6}
+    agility: {coefficient: 87112749, exponent: -6}
+    dexterity: {coefficient: 48395972, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-095.scout-3
+    maxHp: {coefficient: 3165738168, exponent: -6}
+    minDamage: {coefficient: 29197986, exponent: -6}
+    maxDamage: {coefficient: 82433555, exponent: -6}
+    attackIntervalSeconds: 0.525236
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 26617784, exponent: -6}
+    vitality: {coefficient: 31457382, exponent: -6}
+    agility: {coefficient: 87112749, exponent: -6}
+    dexterity: {coefficient: 48395972, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-096.guard-1
+    maxHp: {coefficient: 8776782097, exponent: -6}
+    minDamage: {coefficient: 21262595, exponent: -6}
+    maxDamage: {coefficient: 146359482, exponent: -6}
+    attackIntervalSeconds: 0.811144
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 62548444, exponent: -6}
+    vitality: {coefficient: 87567821, exponent: -6}
+    agility: {coefficient: 17513564, exponent: -6}
+    dexterity: {coefficient: 32525191, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-096.scout-2
+    maxHp: {coefficient: 3272519064, exponent: -6}
+    minDamage: {coefficient: 30019377, exponent: -6}
+    maxDamage: {coefficient: 85062008, exponent: -6}
+    attackIntervalSeconds: 0.519068
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 27521315, exponent: -6}
+    vitality: {coefficient: 32525191, exponent: -6}
+    agility: {coefficient: 90069759, exponent: -6}
+    dexterity: {coefficient: 50038755, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-096.scout-3
+    maxHp: {coefficient: 3272519064, exponent: -6}
+    minDamage: {coefficient: 30019377, exponent: -6}
+    maxDamage: {coefficient: 85062008, exponent: -6}
+    attackIntervalSeconds: 0.519068
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 27521315, exponent: -6}
+    vitality: {coefficient: 32525191, exponent: -6}
+    agility: {coefficient: 90069759, exponent: -6}
+    dexterity: {coefficient: 50038755, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-097.guard-1
+    maxHp: {coefficient: 9073550906, exponent: -6}
+    minDamage: {coefficient: 21813737, exponent: -6}
+    maxDamage: {coefficient: 151150179, exponent: -6}
+    attackIntervalSeconds: 0.806389
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 64668221, exponent: -6}
+    vitality: {coefficient: 90535509, exponent: -6}
+    agility: {coefficient: 18107102, exponent: -6}
+    dexterity: {coefficient: 33627475, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-097.scout-2
+    maxHp: {coefficient: 3382747479, exponent: -6}
+    minDamage: {coefficient: 30867288, exponent: -6}
+    maxDamage: {coefficient: 87775323, exponent: -6}
+    attackIntervalSeconds: 0.512948
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 28454017, exponent: -6}
+    vitality: {coefficient: 33627475, exponent: -6}
+    agility: {coefficient: 93122238, exponent: -6}
+    dexterity: {coefficient: 51734577, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-097.scout-3
+    maxHp: {coefficient: 3382747479, exponent: -6}
+    minDamage: {coefficient: 30867288, exponent: -6}
+    maxDamage: {coefficient: 87775323, exponent: -6}
+    attackIntervalSeconds: 0.512948
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 28454017, exponent: -6}
+    vitality: {coefficient: 33627475, exponent: -6}
+    agility: {coefficient: 93122238, exponent: -6}
+    dexterity: {coefficient: 51734577, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-098.guard-1
+    maxHp: {coefficient: 9379901167, exponent: -6}
+    minDamage: {coefficient: 22382674, exponent: -6}
+    maxDamage: {coefficient: 156095547, exponent: -6}
+    attackIntervalSeconds: 0.801564
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 66856437, exponent: -6}
+    vitality: {coefficient: 93599012, exponent: -6}
+    agility: {coefficient: 18719802, exponent: -6}
+    dexterity: {coefficient: 34765347, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-098.scout-2
+    maxHp: {coefficient: 3496534719, exponent: -6}
+    minDamage: {coefficient: 31742575, exponent: -6}
+    maxDamage: {coefficient: 90576239, exponent: -6}
+    attackIntervalSeconds: 0.506877
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 29416832, exponent: -6}
+    vitality: {coefficient: 34765347, exponent: -6}
+    agility: {coefficient: 96273269, exponent: -6}
+    dexterity: {coefficient: 53485150, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-098.scout-3
+    maxHp: {coefficient: 3496534719, exponent: -6}
+    minDamage: {coefficient: 31742575, exponent: -6}
+    maxDamage: {coefficient: 90576239, exponent: -6}
+    attackIntervalSeconds: 0.506877
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 29416832, exponent: -6}
+    vitality: {coefficient: 34765347, exponent: -6}
+    agility: {coefficient: 96273269, exponent: -6}
+    dexterity: {coefficient: 53485150, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-099.guard-1
+    maxHp: {coefficient: 9696142225, exponent: -6}
+    minDamage: {coefficient: 22969978, exponent: -6}
+    maxDamage: {coefficient: 161200582, exponent: -6}
+    attackIntervalSeconds: 0.796669
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 69115302, exponent: -6}
+    vitality: {coefficient: 96761422, exponent: -6}
+    agility: {coefficient: 19352284, exponent: -6}
+    dexterity: {coefficient: 35939957, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-099.scout-2
+    maxHp: {coefficient: 3613995683, exponent: -6}
+    minDamage: {coefficient: 32646121, exponent: -6}
+    maxDamage: {coefficient: 93467586, exponent: -6}
+    attackIntervalSeconds: 0.500857
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 30410733, exponent: -6}
+    vitality: {coefficient: 35939957, exponent: -6}
+    agility: {coefficient: 99526034, exponent: -6}
+    dexterity: {coefficient: 55292241, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-099.scout-3
+    maxHp: {coefficient: 3613995683, exponent: -6}
+    minDamage: {coefficient: 32646121, exponent: -6}
+    maxDamage: {coefficient: 93467586, exponent: -6}
+    attackIntervalSeconds: 0.500857
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 30410733, exponent: -6}
+    vitality: {coefficient: 35939957, exponent: -6}
+    agility: {coefficient: 99526034, exponent: -6}
+    dexterity: {coefficient: 55292241, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-100.guard-1
+    maxHp: {coefficient: 10022593413, exponent: -6}
+    minDamage: {coefficient: 23576245, exponent: -6}
+    maxDamage: {coefficient: 166470437, exponent: -6}
+    attackIntervalSeconds: 0.791705
+    distanceFromHero: 1
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 71447096, exponent: -6}
+    vitality: {coefficient: 100025934, exponent: -6}
+    agility: {coefficient: 20005187, exponent: -6}
+    dexterity: {coefficient: 37152490, exponent: -6}
+    tags: [guard]
+    behaviorId: 
+  - id: location-01.slot-100.scout-2
+    maxHp: {coefficient: 3735248982, exponent: -6}
+    minDamage: {coefficient: 33578838, exponent: -6}
+    maxDamage: {coefficient: 96452283, exponent: -6}
+    attackIntervalSeconds: 0.494889
+    distanceFromHero: 2
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 31436722, exponent: -6}
+    vitality: {coefficient: 37152490, exponent: -6}
+    agility: {coefficient: 102883818, exponent: -6}
+    dexterity: {coefficient: 57157677, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.slot-100.scout-3
+    maxHp: {coefficient: 3735248982, exponent: -6}
+    minDamage: {coefficient: 33578838, exponent: -6}
+    maxDamage: {coefficient: 96452283, exponent: -6}
+    attackIntervalSeconds: 0.494889
+    distanceFromHero: 3
+    stunDurationMultiplier: 1
+    usePrimaryAttributes: 1
+    strength: {coefficient: 31436722, exponent: -6}
+    vitality: {coefficient: 37152490, exponent: -6}
+    agility: {coefficient: 102883818, exponent: -6}
+    dexterity: {coefficient: 57157677, exponent: -6}
+    tags: [scout]
+    behaviorId: 
+  - id: location-01.chieftain
+    maxHp: {coefficient: 23820000000, exponent: -6}
+    minDamage: {coefficient: 49500000, exponent: -6}
+    maxDamage: {coefficient: 267500000, exponent: -6}
+    attackIntervalSeconds: 0.583534
+    distanceFromHero: 1
+    stunDurationMultiplier: 0.2
+    usePrimaryAttributes: 1
+    strength: {coefficient: 109000000, exponent: -6}
+    vitality: {coefficient: 238000000, exponent: -6}
+    agility: {coefficient: 64000000, exponent: -6}
+    dexterity: {coefficient: 89000000, exponent: -6}
+    tags: [boss]
+    behaviorId: location-01.chieftain-cycle
+  effects:
+  - id: P001.strength
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 10000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P002.agility
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 10000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P003.dexterity
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 10000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P004.vitality
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 10000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P005.block-bypass
+    trigger: 1
+    operation: 7
+    magnitude: {coefficient: 500000, exponent: -6}
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P005.stun
+    trigger: 2
+    operation: 3
+    magnitude: {coefficient: 1000000, exponent: -6}
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P006.counter
+    trigger: 8
+    operation: 5
+    magnitude: {coefficient: 1000000, exponent: -6}
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P006.initiative
+    trigger: 14
+    operation: 5
+    magnitude: {coefficient: 1000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P007.reflect
+    trigger: 8
+    operation: 1
+    magnitude: {coefficient: 200000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P007.block-bypass
+    trigger: 1
+    operation: 7
+    magnitude: {coefficient: 200000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P008.max-damage
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 10000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 5
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P009.accuracy
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 5000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P010.self-attack
+    trigger: 7
+    operation: 10
+    magnitude: {coefficient: 1000000, exponent: -6}
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: P010.initiative
+    trigger: 14
+    operation: 5
+    magnitude: {coefficient: 1000000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+  - id: item.hobgoblin-bulwark
+    trigger: 0
+    operation: 0
+    magnitude: {coefficient: 500000, exponent: -6}
+    probability: 1
+    childEffectIds: []
+    statTarget: 5
+    statKind: 2
+    sourceStat: 7
+    durationSeconds: 0
+  powers:
+  - id: P001
+    effectIds: [P001.strength]
+  - id: P002
+    effectIds: [P002.agility]
+  - id: P003
+    effectIds: [P003.dexterity]
+  - id: P004
+    effectIds: [P004.vitality]
+  - id: P005
+    effectIds: [P005.block-bypass, P005.stun]
+  - id: P006
+    effectIds: [P006.counter, P006.initiative]
+  - id: P007
+    effectIds: [P007.reflect, P007.block-bypass]
+  - id: P008
+    effectIds: [P008.max-damage]
+  - id: P009
+    effectIds: [P009.accuracy]
+  - id: P010
+    effectIds: [P010.self-attack, P010.initiative]
+  items:
+  - id: hobgoblin-bulwark
+    slot: Accessory
+    effectIds: [item.hobgoblin-bulwark]
+  - id: procedural-weapon
+    slot: Weapon
+    effectIds: []
+  - id: procedural-head
+    slot: Head
+    effectIds: []
+  - id: procedural-chest
+    slot: Chest
+    effectIds: []
+  - id: procedural-gloves
+    slot: Gloves
+    effectIds: []
+  - id: procedural-boots
+    slot: Boots
+    effectIds: []
+  - id: procedural-accessory
+    slot: Accessory
+    effectIds: []
+  lootTables:
+  - id: location-01.named-elite
+    entries:
+    - itemId: hobgoblin-bulwark
+      weight: 1
+  - id: location-01.procedural
+    entries:
+    - itemId: procedural-weapon
+      weight: 1
+    - itemId: procedural-head
+      weight: 1
+    - itemId: procedural-chest
+      weight: 1
+    - itemId: procedural-gloves
+      weight: 1
+    - itemId: procedural-boots
+      weight: 1
+    - itemId: procedural-accessory
+      weight: 1
+  bossCycles:
+  - id: location-01.chieftain-cycle
+    normalPhaseId: location-01.boss.normal
+    fortifyPhaseId: location-01.boss.fortify
+    exposedPhaseId: location-01.boss.exposed
+    normalDurationSeconds: 6
+    exposedDurationSeconds: 6
+    fortifyBreakHits: 16
+    normalBlockMultiplier: {coefficient: 1000000, exponent: -6}
+    fortifyBlockMultiplier: {coefficient: 5000000, exponent: -6}
+    exposedBlockMultiplier: {coefficient: 250000, exponent: -6}
+  rewardProfiles:
+  - encounterId: location-01.encounter-014
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 10
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-015
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 11
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-016
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 12
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-017
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 12
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-018
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 13
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-019
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 14
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-020
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 14
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-021
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 15
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-022
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 16
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-023
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 16
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-024
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 17
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-025
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 18
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-026
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 18
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-027
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 19
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-028
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 20
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-029
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 21
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-030
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 21
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-031
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 22
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-032
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 23
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-033
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 23
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-034
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 24
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-035
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 25
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-036
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 25
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-037
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 26
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-038
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 27
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-039
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 27
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-040
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 28
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-041
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 29
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-042
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 29
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-043
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 30
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-044
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 31
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-045
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 32
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-046
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 32
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-047
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 33
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-048
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 34
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-049
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 34
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-050
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 35
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-051
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 36
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-052
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 36
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-053
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 37
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-054
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 38
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-055
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 38
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-056
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 39
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-057
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 40
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-058
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 41
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-059
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 41
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-060
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 42
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-061
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 43
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-062
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 43
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-063
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 44
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-064
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 45
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-065
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 45
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-066
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 46
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-067
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 47
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-068
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 47
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-069
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 48
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-070
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 49
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-071
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 49
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 49
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-072
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 50
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 50
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-073
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 51
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 51
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-074
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 52
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 52
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-075
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 52
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 52
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-076
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 53
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 53
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-077
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 54
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 54
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-078
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 54
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 54
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-079
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 55
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 55
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-080
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.35
+      rollCount: 1
+      itemLevel: 56
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+    - lootTableId: location-01.named-elite
+      chance: 0.05
+      rollCount: 1
+      itemLevel: 56
+      procedural: 0
+      rarityWeights: []
+  - encounterId: location-01.encounter-081
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 56
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-082
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 57
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-083
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 58
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-084
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 58
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-085
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 59
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-086
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 60
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-087
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 61
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-088
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 61
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-089
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 62
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-090
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 63
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-091
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 63
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-092
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 64
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-093
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 65
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-094
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 65
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-095
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 66
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-096
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 67
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-097
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 67
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-098
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 68
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-099
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 69
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.encounter-100
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 0.2
+      rollCount: 1
+      itemLevel: 70
+      procedural: 1
+      rarityWeights: [0.6, 0.25, 0.1, 0.04, 0.009, 0.001]
+  - encounterId: location-01.boss-encounter
+    rolls:
+    - lootTableId: location-01.procedural
+      chance: 1
+      rollCount: 1
+      itemLevel: 70
+      procedural: 1
+      rarityWeights: [0, 0, 0.6, 0.3, 0.09, 0.01]
+  powerExpModifiers:
+  - powerId: P009
+    multiplier: {coefficient: 5000000, exponent: -6}
+  affixes:
+  - id: affix.strength
+    target: 0
+    magnitudePerPower: {coefficient: 1000000, exponent: -6}
+    primary: 1
+  - id: affix.vitality
+    target: 1
+    magnitudePerPower: {coefficient: 1000000, exponent: -6}
+    primary: 1
+  - id: affix.agility
+    target: 2
+    magnitudePerPower: {coefficient: 1000000, exponent: -6}
+    primary: 1
+  - id: affix.dexterity
+    target: 3
+    magnitudePerPower: {coefficient: 1000000, exponent: -6}
+    primary: 1
+  - id: affix.min-damage
+    target: 4
+    magnitudePerPower: {coefficient: 750000, exponent: -6}
+    primary: 0
+  - id: affix.max-damage
+    target: 5
+    magnitudePerPower: {coefficient: 3000000, exponent: -6}
+    primary: 0
+  - id: affix.max-hp
+    target: 6
+    magnitudePerPower: {coefficient: 150000000, exponent: -6}
+    primary: 0
+  - id: affix.regen
+    target: 11
+    magnitudePerPower: {coefficient: 150000, exponent: -6}
+    primary: 0
+  - id: affix.accuracy
+    target: 8
+    magnitudePerPower: {coefficient: 1500000, exponent: -6}
+    primary: 0
+  - id: affix.evasion
+    target: 9
+    magnitudePerPower: {coefficient: 1500000, exponent: -6}
+    primary: 0
+  - id: affix.block
+    target: 7
+    magnitudePerPower: {coefficient: 750000, exponent: -6}
+    primary: 0
+  - id: affix.attack-speed
+    target: 10
+    magnitudePerPower: {coefficient: 15000, exponent: -6}
+    primary: 0
+  affixRepeatPolicy: 2

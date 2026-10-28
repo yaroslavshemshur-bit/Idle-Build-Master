@@ -1,7 +1,15 @@
 # 05 — Gear
 
-**Status:** Draft v0.4  
-**Date:** 2026-09-28
+**Status:** v0.5 — equipment lifecycle and affix-count revision approved by owner
+**Date:** 2026-10-28
+
+## Owner revision — 2026-10-28
+
+The player has six equipped slots and **no inventory or item storage**. A newly received item offers only two outcomes: replace the item in its matching slot, or discard the new item. Replacing removes the old instance; it does not move to a bag. An empty slot uses the same acceptance action to equip the new item. There is no unequip-to-storage action, deferred stash, Auto Equip, item lock, inventory filter or inventory sorting in this version.
+
+Ordinary items have **at most three stat affixes**, with counts **1 / 1 / 2 / 2 / 3 / 3** for Common / Uncommon / Rare / Epic / Legendary / Godlike. A special effect is separate from that limit; this does not grant a new special effect to any item that lacks one in its definition. Named items retain their authored rules, including no ordinary procedural affixes unless explicitly opted in.
+
+These rules supersede the earlier unlimited inventory, Lock, conservative Auto Equip and 1–6 affix requirements. They are documentation decisions; the existing runtime inventory/commands have not been migrated in this task. The current delivery prepares the Equipment panel and its art brief. The replacement screen is a separate next task. Its pause policy, handling of simultaneous/offline drops and compatibility with existing saves must be specified before implementing that flow; none may be implemented as a hidden player inventory or silent strategic choice.
 
 ## Purpose
 
@@ -19,6 +27,12 @@ The game uses a **hybrid gear model**:
 
 1. procedural ordinary gear;
 2. rarer named build-defining items.
+
+### Two item systems — owner clarification, 2026-10-08
+
+The hybrid model above is entirely **run equipment**. Its items, including named I001, are subject to chance-based reset retention.
+
+A separate later system will contain items earned through other mechanics that give distinct unique buffs. Reserve a separate item category and ownership/effect lifecycle for it; do not infer that every named run drop belongs to that system. Its acquisition, activation, slots, persistence and stacking will be specified later. No content or implementation for that later system is required now. A permanent Collection record is separate from both physical-item systems.
 
 ## Gear acquisition
 
@@ -187,11 +201,13 @@ For the first implementation, rarity determines **affix count**:
 | Rarity | Affix count |
 |---|---:|
 | Common | 1 |
-| Uncommon | 2 |
-| Rare | 3 |
-| Epic | 4 |
-| Legendary | 5 |
-| Godlike | 6 |
+| Uncommon | 1 |
+| Rare | 2 |
+| Epic | 2 |
+| Legendary | 3 |
+| Godlike | 3 |
+
+The limit is three ordinary stat affixes. An authored special effect is displayed separately and does not consume one of those lines. Rarity does not itself promise a special effect.
 
 Rarity does **not** multiply the numerical strength of an affix.
 
@@ -239,7 +255,7 @@ The UI can show stat differences, but should not claim one item is universally b
 
 ## Manual equipment
 
-The player can always manually equip gear.
+The player decides whether to equip each newly received item in its matching slot or discard that new item. A replacement destroys the previous equipped instance; it cannot be stored or recovered from an inventory. Discarding the new item leaves the currently equipped item unchanged. A newly accepted item fills an empty matching slot without displacing another item.
 
 The item comparison UI should show:
 
@@ -250,80 +266,9 @@ The item comparison UI should show:
 
 Manual choice is the authoritative behavior.
 
-## Auto Equip
+## Manual choice only
 
-Auto Equip exists as optional convenience.
-
-It must be conservative.
-
-### Safe auto-equip
-
-Automatically equip an item only when it is a strict, context-free dominance upgrade.
-
-First implementation comparison:
-
-1. resolve the hero's neutral baseline stat snapshot with the currently equipped item;
-2. resolve the same snapshot with the candidate item;
-3. compare:
-   - Min Damage;
-   - Max Damage;
-   - Max Health;
-   - Regeneration;
-   - Accuracy;
-   - Evasion;
-   - Block;
-   - attacks per second;
-4. candidate must be **not lower in every compared output** and **strictly higher in at least one**.
-
-Auto Equip does not replace an item if either side contains:
-
-- a named/unique effect;
-- an event trigger;
-- a conditional effect;
-- another mechanic whose value depends on encounter/build context.
-
-Those items require manual review.
-
-This is intentionally conservative rather than attempting to score build value.
-
-### Ambiguous trade-off
-
-If an item gains some stats and loses others:
-
-- do not automatically replace the equipped item;
-- mark it for player review.
-
-### Locked items
-
-The player can lock an item.
-
-A locked item:
-
-- is not auto-sold;
-- is not auto-destroyed;
-- is not replaced by Auto Equip without explicit permission.
-
-**Lock is not reset retention.**
-
-Reset protection/retention is a separate future permanent-progression flag/system.
-
-## Future Auto Equip profiles
-
-Later QoL may allow profiles such as:
-
-- Damage;
-- Survival;
-- Speed;
-- custom stat weights.
-
-These are not required for the first Location.
-
-The first version only needs:
-
-- manual equip;
-- item comparison;
-- Lock;
-- conservative Auto Equip.
+Auto Equip and Lock are removed from the current scope. Even a numerically stronger drop is resolved through the player's replace/discard choice. Inspection of equipped gear does not offer a way to move it to storage. Reset retention is governed separately below.
 
 ## Gear and buildcraft
 
@@ -354,20 +299,11 @@ Named items can create rule-breaking effects normally unavailable from basic sta
 
 This is the most valuable long-term gear design space.
 
-## Inventory capacity
+## No inventory or storage
 
-First implementation has **no hard inventory capacity**.
+Only the six equipped slots are player item storage. A new drop is a candidate for an immediate replace/discard decision, not a stored spare. The Equipment panel displays these six slots; it has no bag, item count/capacity, filters, sorting, sell or salvage controls. Discard is not a sale or salvage action and does not introduce a currency or resource reward.
 
-Therefore:
-
-- normal drops are never rejected because a bag is full;
-- offline reward batches do not lose items to overflow;
-- no overflow mailbox is required for MVP;
-- inventory performance must still be tested with large item counts.
-
-A future inventory cap may be introduced only together with explicit overflow/disposal rules.
-
-Sell / salvage / auto-disposal are **Later** systems and are not required for the first playable Location.
+Multiple-drop and offline candidate delivery rules remain to be specified with the replacement flow. A transient/durable pending decision must not become an inventory where the player saves items for later builds.
 
 ## Gear and reset
 
@@ -375,19 +311,18 @@ Early progression:
 
 **most gear resets with the run.**
 
-Permanent progression later allows the player to retain more selected gear.
+Owner clarification, 2026-10-08: run equipment carries over **with a chance**, following the reference. The earlier protected-slot proposal is superseded. Permanent reset upgrades improve retention; the six equipment slots do not define a guaranteed retention capacity.
 
-Working direction:
+The supplied screenshot displays 74.58% on that account. The [selected v1 formula specification](../Economy/03_Reset_Formulas_and_Forecast.md) supplies `p(n)=1-0.9^n`, exact 100% at level 94, and independent rolls for the six equipped items only. There is no unequipped inventory under the 2026-10-28 revision. These eligibility/curve rules were selected under the owner's delegated completion task on 2026-10-09. Named I001–I004 follow the same rule, and survivors are not new Collection acquisitions.
 
-**Protected / Retained Gear**
+Owner decisions, 2026-10-04:
 
-- early reset: little or no gear retained;
-- later reset progression: protect selected items;
-- higher progression: retain more pieces.
+- Gear retention is unlocked through progression and purchased using reset points.
+- Unique items also contribute to a permanent Collection.
+- Permanent Collection progress and retention of an actual item instance are separate. A unique-item Collection does not itself grant automatic item retention.
+- Starter Collection rewards and duplicate handling are now authored in [Starter Collections](../Content/Collections.md); retention progression and eligibility are separately specified in the formula proposal.
 
-The six equipped slots do not imply six retained slots.
-
-Retention is a separate permanent progression system.
+See [Collections](07_Collections.md) for the permanent record, tier/reward structure and remaining unique-item decisions.
 
 Important design constraint:
 
@@ -473,11 +408,10 @@ The first Location includes:
 - procedural affixes;
 - item comparison;
 - manual equip;
-- item locking;
-- conservative Auto Equip;
+- manual replace/discard choice without inventory;
 - one explicit targeted named-item farm source.
 
-Exact slot weighting and later-location loot tables remain open.
+All six slots have equal weight under D19. [Locations 2–4](../Content/Locations_02_04.md) specify the complete first-version continuation loot tables and named drops; later content beyond that set is deferred.
 
 ## Locked decisions from v0.3
 
@@ -487,13 +421,13 @@ Exact slot weighting and later-location loot tables remain open.
 4. Rarity does not override build-specific item value.
 5. There is no authoritative universal Gear Score.
 6. Manual equipment is always available.
-7. Auto Equip exists but is conservative.
-8. Ambiguous trade-off items require player review rather than automatic replacement.
-9. Items can be locked from automatic handling.
+7. Auto Equip is excluded; accepting or discarding a new item is a manual choice (2026-10-28).
+8. All replacement trade-offs are reviewed by the player.
+9. Lock is excluded together with automatic item handling (2026-10-28).
 10. Most gear initially resets with the run.
 11. Permanent progression later increases gear retention.
 12. Specific content can have targetable item drop tables.
-13. Common through Godlike use 1 through 6 affixes respectively.
+13. Common through Godlike use 1 / 1 / 2 / 2 / 3 / 3 ordinary stat affixes; special effects are separate (2026-10-28).
 14. The first affix on an ordinary item is always a primary stat; later affixes use the 12-stat first-implementation pool.
 15. Rarity does not increase affix magnitude; Item Level controls affix magnitude.
 16. First-Location Item Level equals source reference-equivalent level.
@@ -503,10 +437,10 @@ Exact slot weighting and later-location loot tables remain open.
 20. Normal/Elite rarity chances are 60/25/10/4/0.9/0.1% from Common through Godlike.
 21. First Boss guarantees one procedural item with Rare/Epic/Legendary/Godlike chances of 60/30/9/1%.
 22. Stage 8 Hobgoblin Guard has a separate 5% named-item roll for Hobgoblin Bulwark.
-23. First implementation has no hard inventory capacity and therefore no item-overflow loss.
+23. No inventory or storage: keep only the six equipped items; accept a drop into its matching slot or discard it (2026-10-28).
 24. Named items do not roll ordinary procedural affixes unless the item definition explicitly opts in.
-25. Lock protects against automatic handling but is separate from reset retention.
-26. Auto Equip only performs strict context-free dominance upgrades and never evaluates named/triggered/conditional effects automatically.
+25. Replacing an equipped item removes the old instance rather than storing it (2026-10-28).
+26. Discarding the new item leaves the equipped item unchanged; an empty slot may receive the new item through acceptance (2026-10-28).
 27. Location Boss guaranteed gear is a first-clear-per-run reward under Run Progression rules.
 
 ## Later / not required for the first playable Location
@@ -517,5 +451,5 @@ The following do not block current implementation:
 2. Exact retained-gear progression.
 3. Exact slot weighting / slot biases.
 4. Later-location rarity and Item Level progression.
-5. Possible future inventory capacity and overflow rules.
+5. Multiple-drop/offline delivery and pending-choice/save compatibility rules for the separate replacement-screen task; no inventory is authorized.
 6. Named items that explicitly opt into hybrid fixed + procedural affixes.

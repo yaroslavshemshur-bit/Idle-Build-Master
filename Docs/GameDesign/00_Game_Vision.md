@@ -76,6 +76,8 @@ Enemy themes can naturally connect to mechanics and progression. Examples:
 
 ### Idle Superpowers
 
+Owner direction, 2026-10-04: use a clone baseline for the first version, except for explicitly approved extensions. Preserve its interface logic while adapting the presentation to this project's casual fantasy style.
+
 Primary reference for:
 
 - Buildcraft
@@ -87,6 +89,8 @@ Primary reference for:
 
 ### Hypixel SkyBlock
 
+Confirmed extension directions: Collections, including unique-item collections; Slayer; and enemy shards based on Hunting. Hunting shards are a distinct direction from a Bestiary kill counter. Collection rewards and the concrete adaptation of these systems remain to be designed; crafting is not included merely because the reference uses recipe rewards.
+
 Primary reference for:
 
 - Multiple long-term goals
@@ -97,13 +101,15 @@ Primary reference for:
 - Turning grind into purposeful progression
 - Gradual transition from linear onboarding to a network of player-chosen goals
 
-### Gear Defenders
+### Gear Defenders and Lucky Defense
 
 Production and visual reference:
 
 - Readable simple characters
 - Minimal animation complexity
-- Scale / transform based animation where possible
+- Casual mobile visual style, using Gear Defenders and Lucky Defense as references
+- Animation limited to sprite deformation / simple transforms, such as squash, stretch, scale, rotation and small offsets
+- No complex character animation requirement
 - Limited VFX
 - Strong readability over visual complexity
 - Content depth should come primarily from game systems, not expensive animation production
@@ -280,6 +286,8 @@ Avoid early feature creep such as simultaneously adding:
 New systems should only be introduced when the existing loop demonstrates that they create meaningful decisions.
 
 ## Current core thesis
+
+The progression, farming and reset loop is continuous. Players decide when to end a play session; reaching the end of a current implementation slice does not define an intended game ending.
 
 > The player does not control combat moment-to-moment. The player controls the development plan that determines whether combat succeeds.
 

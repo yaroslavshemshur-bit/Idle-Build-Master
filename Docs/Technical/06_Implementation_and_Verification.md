@@ -21,7 +21,7 @@
 | T04 Simulation mechanics | Scheduler, stat graph, action/effect pipeline, actor lifecycle and serializable boss behavior | Partition invariance and same-time ordering tests; reaction continuations yield safely; synthetic effects exercise dependencies and stacks |
 | T05 Persistence foundation | Full snapshot DTO/codec/store, generations, migrations, current-balance rebase and safe-point capture | Crash/corruption/restore fixtures; identical continuation on unchanged rules/content; atomic validated transformation after updates |
 | T06 Initial content integration | Approved first-location rules, 25-Power primitives as needed, rewards, gear and progression | Architecture Requirements §47 scenarios, with traceable approved rules and no Location-specific combat controller |
-| T07 Unity presentation | Bootstrap, combat scene, stat purchases, Power choice, inventory/comparison, map/farm views | Views may close/reopen without state changes; commands and errors round-trip; no animation determines outcomes |
+| T07 Unity presentation | Bootstrap, combat scene, stat purchases, Power choice, six-slot equipment/inspection, separately specified replacement flow, map/farm views | Views may close/reopen without state changes; commands and errors round-trip; no animation determines outcomes; no inventory/storage (owner revision 2026-10-28) |
 | T08 Offline/mobile | Analytical formula evaluator supplied by game design, idempotent reward application, lifecycle handling and profiling | No combat simulations for offline efficiency; no advancement of frozen fight during absence; retry cannot duplicate grants; device pause/resume and save recovery verified |
 | T09 Permanent progression/extensions | Collections, achievements, mastery, reset, retained gear, future combat families in separate feature increments | Approved feature-specific rules; each extension uses existing contracts and migration tests |
 | T10 Server/account/content | Authentication/linking, validated authority, cloud saves, remote content and administration tools | Trusted reward operations, revision conflicts, old-client/content handling, staging/rollback and migration policy verified |
@@ -44,7 +44,7 @@ Additional regression cases:
 - A stored Power offer remains identical through reopen/reload.
 - Named-item conversion reacts to source-stat changes according to its approved dependency semantics.
 - Changing visible frame rate and disabling VFX does not change the simulated result.
-- Closing inventory or switching views does not reset gameplay.
+- Closing equipment inspection or switching views does not reset gameplay.
 - A repeated completion/claim/reset command does not duplicate reward or reset effects.
 
 Use approved gameplay examples as golden expectations. Use synthetic rules only for structural tests and clearly label them as fixtures, never as production design.
@@ -73,7 +73,7 @@ Required benchmark scenarios:
 - Many timed effects with independent expirations.
 - High-rate synthetic load, distinguishing exact supported simulation from an unsupported aggregation regime.
 - Save/restore in an active boss fight.
-- Large inventory and offline reward batch.
+- Six equipment slots, 1/2/3 ordinary affixes, separate special effects; replacement/offline batch checks follow their separately specified delivery policy. No large player inventory.
 - Long sustained farming session to detect unbounded history/heap growth.
 
 Budget settings are technical configuration: work per frame, trace ring size, autosave interval, presentation event sampling. None may silently alter damage, duration, rewards or proc count.
@@ -86,7 +86,7 @@ The PvE questions D01–D14 in document 02 are now resolved for the current impl
 
 Implementation should use the approved rules and their owning design documents rather than synthetic production defaults.
 
-Future Arena/PvP rules, advanced permanent progression, later combat families and future inventory caps are explicitly **Later** and do not block T01–T09 work that does not implement those features.
+Future Arena/PvP rules, advanced permanent progression and later combat families are explicitly **Later** and do not block T01–T09 work that does not implement those features. Inventory/storage is excluded by the 2026-10-28 owner revision; replacement delivery and legacy-save migration are separate follow-up scope.
 
 If a new ambiguity affects current approved content, add it to document 02 with:
 

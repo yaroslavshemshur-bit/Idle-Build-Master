@@ -53,7 +53,7 @@ They must not block implementation of the current PvE game, first Location, save
 2. **Arena / PvP ending and stalemate rules.**
 3. **Arena snapshot replacement / history policy.**
 4. **Competitive transition to server validation and treatment of legacy local saves.**
-5. **Future inventory caps / overflow**, if a hard cap is introduced later. MVP has no hard inventory capacity.
+5. **Replacement delivery and legacy-save compatibility**, to specify with the replacement screen. Owner revision 2026-10-28 removes inventory/storage rather than setting its capacity; no inventory-cap/overflow feature is required.
 
 Implement only the already-defined extension boundaries needed to avoid architectural lock-in. Do not build Arena gameplay now.
 
@@ -87,7 +87,7 @@ The following rules are now approved for current PvE implementation.
 | D08 | MaxHP changes preserve current HP percentage. The rebase does not itself emit Damage/Heal/Death events. |
 | D09 | Generated Power offers are stored durably, never rerolled by UI/save-load, and queue in order. A choice with eligible options blocks simulation; an empty-pool choice remains a non-blocking pending credit until something unlocks. |
 | D10 | EXP uses encounter-owned rewards. Stage Compression skips rewards for skipped baseline encounters; no compensation is granted. Repeat farming uses the final/end-of-Stage reward profile. |
-| D11 | MVP inventory has no hard capacity/overflow. Lock and reset retention are separate. Auto Equip only performs strict context-free dominance swaps; unique/triggered/conditional items require manual review. Named items do not roll procedural affixes unless explicitly authored to. |
+| D11 | Superseded by owner revision 2026-10-28: six equipped slots, no inventory/storage, Lock or Auto Equip. Each new item is manually accepted into its slot (old instance removed) or discarded. Common–Godlike have 1 / 1 / 2 / 2 / 3 / 3 ordinary affixes; a special effect is separate. Named items do not roll procedural affixes unless explicitly authored to. Reset retention remains equipped-only and independent. Runtime migration is not implemented by this documentation change. |
 | D12 | Required Location Boss reward is once per run. Deliberately navigating away from an unfinished encounter abandons it without rewards; returning starts a fresh encounter. Death/save-load/offline absence do not count as abandonment. |
 | D13 | Reference-based achievement thresholds are copied for the current Power set; stat achievements observe fully resolved reached values and unlock permanently. Cumulative Damage Taken uses the project's resolved-damage basis. |
 | D14 | Future Crit/DoT/AoE/Summon/Collections/Prestige/Mastery/Challenges are Later unless already required by current content. Each future mechanic must define event eligibility, targeting, stat/damage basis, stacking/lifetime, save state, offline policy and UI before production content uses it. |
@@ -98,21 +98,37 @@ New ambiguities found during implementation should be added here only when they 
 
 ## New implementation question for game design
 
+2026-10-09 selected complete-version design: [World and First Version](../GameDesign/06_World_and_First_Version.md) finalizes the delegated rules and [Reset Formulas and Forecast](../Economy/03_Reset_Formulas_and_Forecast.md). Use equipped-only independent retention, earliest-actionable handling of dormant empty choice credits, start at Location 1 / Stage 1, and the specified Overkill packets/boundaries. [Locations 2–4](../Content/Locations_02_04.md) completes the four-Boss gate chain; all 25 Power effects and four named items are authored. This settles design scope for that complete version, without claiming runtime implementation or retroactively expanding an unrelated active implementation task.
+
+2026-10-09 resolution for D15: fixed Boss encounters are always mandatory; compression reduces only ordinary battles between stages. Select `ceil(10*i/R)` for ordinary source slots. Save R on first Stage entry in the run and retain it when revisiting an unfinished Stage; purchases apply to subsequent Stage snapshots. [Starter Collections](../Content/Collections.md) now contains eight authored tracks. Older "Later" labels remain applicable to the narrower existing first-Location implementation scope, not to the selected complete-version design.
+
 | ID | Source / issue | Decision needed |
 |---|---|---|
-| D15 | `Docs/Economy/00_Reference_Economy_Baseline.md` says compressed encounters sample the Stage's ten baseline reward slots in order and end at its final profile, but does not specify which slots are selected when only `R < 10` physical encounters remain. Different round-up/round-nearest/explicit tables yield different EXP and loot. | Specify the exact slot mapping for each compressed `R` (1–10), or approve a formula. The normalized milestone crossing implementation does not depend on this choice; compressed reward selection remains pending. |
-| D16 | Combat defines paused enemy clocks and hero recovery while downed, but does not state whether the hero's own pending attack resumes with its remaining readiness or starts a fresh interval after revival. | Choose `PauseRemaining` or `RestartOnRevive`. The timeline requires this policy as an explicit input and stores the selected policy in downed saves; no production default is active. |
-| D17 | Combat says targets are chosen automatically but does not define the ordinary multi-enemy target order or tie-break. | Define the baseline target-selection rule. The timeline accepts an injected target policy; the test-only first-opponent selector is not production behavior. |
-| D18 | The owner approved buying primary-stat upgrades during active combat. A purchase can change MaxHP or Attack Speed while the next attack or downed-hero revive is already scheduled. D08 defines HP rebasing, but no rule defines how pending clock times change. | Specify whether a live Attack Speed change preserves the scheduled attack due time, rescales remaining readiness, or restarts the interval; also specify how a Vitality purchase while downed adjusts the full-HP revive time. Until then the purchase command requires an explicit combat-transition policy; it does not silently choose clock rules. |
-| D19 | `Docs/GameDesign/05_Gear.md` fixes first-Location drop chances, rarity distributions and affix counts, but leaves exact slot weighting open and does not state whether the same affix may be rolled twice on one procedural item. | Provide six-slot weights and the duplicate-affix rule. The generator can use an authored profile while production values await the answer. |
-| D20 | The first Power choice has a fixed three-option offer, but later normal offers lack an exact option count and sampling/weighting rule in the current design. | Specify normal-offer size, weighted or uniform sampling, and behavior when fewer eligible Powers remain. Durable offers and the injected selection policy are already implemented. |
-| D21 | Several Powers can independently ignore a fraction of Block or redirect the same incoming attack. Applying all procs sequentially, selecting one, or combining probabilities produces different results. | Specify composition and RNG order when two or more owned effects of the same replacement/bypass family are eligible on one attack. The current attack modifier supports one authored effect per family and rejects ambiguous combinations. |
+| D15 | Resolved 2026-10-09 under delegated design completion: choose source slot `ceil(10*i/R)`, i=1..R. | Save the Stage's R, preserve normalized milestone crossings, award only actual profiles, and never skip Bosses. |
+| D16 | Resolved 2026-10-04: the hero attacks immediately after revival, then follows normal autoattack timing. | `AttackImmediatelyOnRevive` is the production policy. |
+| D17 | Resolved 2026-10-04: automatically attack the nearest living opponent unless an effect overrides targeting. | Encounter formation distance is authored and saved; equal distances use lower stable actor ID. |
+| D18 | Resolved 2026-10-04: recompute pending clocks at the stat-change event in relative terms. | Rescale remaining attack readiness by old/new attack rate; recalculate downed revive from current HP and new regeneration. |
+| D19 | Resolved 2026-10-04: all six equipment slots have equal drop weight and affixes may repeat on one procedural item. | First-Location content SO authors one equal-weight entry per slot and `WithReplacement`. |
+| D20 | Resolved 2026-10-04: a choice grants one Power from up to three distinct candidates. Normal offers use authored per-Power weights, initially all equal; if only one or two candidates remain, show them all. | Balance SO owns the offer count and each Power's weight. Weight `0` removes a Power from normal draws. Sample without replacement and persist the generated offer. The first choice remains a fixed authored offer. |
+| D21 | Resolved 2026-10-04: owner delegated the composition rule. | Independent bypass procs multiply remaining Block; first successful redirect wins. Evaluate in ascending Power ID and authored effect order. |
+
+Owner answers received 2026-10-04 for the first-Location slice:
+
+- D16: the hero attacks immediately on revival; later autoattacks use the normal interval. The scheduler now has `AttackImmediatelyOnRevive` and stores that policy in downed saves.
+- D17: ordinary attacks choose the nearest living opponent unless a Power or other effect replaces the target. Combat actors carry an authored distance from the hero. Equal distances use the lower stable actor instance ID so saves and replays are deterministic.
+- D18: a live stat change recalculates pending clocks proportionally at the change event. For an attack, the fraction of the old interval still pending is applied to the new interval. Downed recovery is recalculated from current HP, new MaxHP and new death-regeneration rate.
+- D19: the six procedural equipment slots have equal drop weight; duplicate affixes on one item are allowed. Production profiles must author these values in the content SO.
+- D20: normal offers sample up to three distinct positive-weight eligible Powers, without replacement. Current weights are all `1`; with one or two candidates, show those remaining. The first fixed P001–P003 offer is unaffected by weights.
+- D21: owner delegated the composition choice. Effects are considered by ascending Power ID, then authored effect order. Each Block-bypass effect makes its independent proc roll and successful bypasses multiply the remaining Block by `(1 - fraction)`. Incoming attack redirects roll in the same order; the first successful redirect wins, and later redirects consume no RNG for that attack. This is the production rule implemented by `CatalogAttackModifierPolicy`.
+- P005 Stormbrand Stun: any stun cancels the current enemy autoattack countdown; after the stun ends, a full ordinary attack interval starts. Its 1-second cooldown is shared across targets. Bosses own a stun-duration coefficient in their authored enemy data; the first Goblin Chieftain uses `0.2`, approved 2026-10-04.
 
 The owner approved the `CostOfNthUpgrade(n) = n²` calibration hypothesis for STR/VIT/AGI/DEX and approved purchases during active combat. The starting primary-stat values and cost-curve parameters are authored in Balance SO; this is now an active current-project rule rather than only a reference hypothesis.
 
-### Current implementation-scope question
+### Complete-version design scope
 
-For the requested combat, reward/gear and live-stat work, confirm whether completion means only the Powers and encounters used by the first playable Location or the complete initial set of 25 Powers. The implementation can proceed with reusable handlers and synthetic fixtures before this scope answer; production content activation should follow the selected boundary.
+The selected complete-version design covers all 25 Powers, four Locations/four mandatory Bosses, four named run items, eight Collections and the reset-upgrade catalog. The existing first-Location runtime slice remains a narrower delivery milestone. Follow the scope of each implementation task; authoring the complete design does not establish that its handlers/assets have shipped.
+
+The 2026-10-09 completion task edits documentation and a design-ledger generator only. Unity code is unchanged by this task. Work is left uncommitted in the existing dirty working tree; do not attribute unrelated pre-existing changes to this design handoff.
 
 ## Editorial cleanup status
 

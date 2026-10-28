@@ -11,12 +11,12 @@ namespace IBM.Application
             GameNumber effectiveBlock, IRandomStream random);
     }
 
-    // Executes the authored single-source attack replacement and block-bypass operations.
-    // Multiple effects of one kind need an explicit composition rule before activation.
+    // Power ID, then effect order. Independent bypass successes multiply remaining Block;
+    // the first successful redirect wins. RNG draws stop after a successful redirect.
     public sealed class CatalogAttackModifierPolicy : ICombatAttackModifierPolicy
     {
-        private readonly EffectDefinition _redirect;
-        private readonly EffectDefinition _ignoreBlock;
+        private readonly List<EffectDefinition> _redirect = new List<EffectDefinition>();
+        private readonly List<EffectDefinition> _ignoreBlock = new List<EffectDefinition>();
 
         public CatalogAttackModifierPolicy(ContentCatalog catalog, RunState run)
         {
@@ -32,17 +32,17 @@ namespace IBM.Application
                     var effect = catalog.Effects[effectId];
                     if (effect.Operation == EffectOperation.RedirectAttack)
                     {
-                        if (effect.Trigger != EffectTrigger.OnIncomingAttack || _redirect != null)
-                            throw new NotSupportedException("Incoming-attack replacement needs one authored effect.");
-                        _redirect = effect;
+                        if (effect.Trigger != EffectTrigger.OnIncomingAttack)
+                            throw new NotSupportedException("Incoming-attack replacement has the wrong trigger.");
+                        _redirect.Add(effect);
                     }
                     if (effect.Operation == EffectOperation.IgnoreBlock)
                     {
-                        if (effect.Trigger != EffectTrigger.OnAttack || _ignoreBlock != null ||
+                        if (effect.Trigger != EffectTrigger.OnAttack ||
                             effect.Magnitude.CompareTo(GameNumber.Zero) < 0 ||
                             effect.Magnitude.CompareTo(GameNumber.One) > 0)
-                            throw new NotSupportedException("Block bypass needs one authored OnAttack ratio effect.");
-                        _ignoreBlock = effect;
+                            throw new NotSupportedException("Block bypass needs an authored OnAttack ratio effect.");
+                        _ignoreBlock.Add(effect);
                     }
                 }
             }
@@ -51,17 +51,21 @@ namespace IBM.Application
         public ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random)
         {
             if (attacker == null || random == null) throw new ArgumentNullException();
-            return !attacker.IsHero && _redirect != null && Proc(_redirect, random)
-                ? attacker.InstanceId : selectedTargetId;
+            if (!attacker.IsHero)
+                foreach (var effect in _redirect)
+                    if (Proc(effect, random)) return attacker.InstanceId;
+            return selectedTargetId;
         }
 
         public GameNumber ModifyBlock(ActorState attacker, ActorState target,
             GameNumber effectiveBlock, IRandomStream random)
         {
             if (attacker == null || target == null || random == null) throw new ArgumentNullException();
-            if (!attacker.IsHero || target.IsHero || _ignoreBlock == null || !Proc(_ignoreBlock, random))
-                return effectiveBlock;
-            return effectiveBlock.Multiply(GameNumber.One.Subtract(_ignoreBlock.Magnitude));
+            if (!attacker.IsHero || target.IsHero) return effectiveBlock;
+            foreach (var effect in _ignoreBlock)
+                if (Proc(effect, random))
+                    effectiveBlock = effectiveBlock.Multiply(GameNumber.One.Subtract(effect.Magnitude));
+            return effectiveBlock;
         }
 
         private static bool Proc(EffectDefinition effect, IRandomStream random) =>

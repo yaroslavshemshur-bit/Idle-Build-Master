@@ -1,0 +1,677 @@
+{
+  "source": "6 equipment slots.png",
+  "source_size": [
+    907,
+    626
+  ],
+  "source_sha256": "250c909b4caff1997ca12dde5cb8b11754864077465157ba1210c740e369f997",
+  "note": "Flattened source: hidden card backgrounds estimated; visible object pixels extracted with alpha unmatting.",
+  "cards": [
+    {
+      "rarity": "common",
+      "source_card_box": [
+        7,
+        2,
+        304,
+        310
+      ],
+      "base_file": "equipment_card_common.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 2.0127,
+      "objects": [
+        {
+          "file": "equipment_header_common.png",
+          "size": [
+            280,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            7
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.9875
+        },
+        {
+          "file": "equipment_icon_back_common.png",
+          "size": [
+            108,
+            93
+          ],
+          "offset_in_card": [
+            18,
+            54
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7073
+        },
+        {
+          "file": "equipment_rarity_common.png",
+          "size": [
+            136,
+            45
+          ],
+          "offset_in_card": [
+            144,
+            89
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6396
+        },
+        {
+          "file": "equipment_stats_back_common.png",
+          "size": [
+            273,
+            88
+          ],
+          "offset_in_card": [
+            12,
+            151
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.5629
+        },
+        {
+          "file": "equipment_special_back_common.png",
+          "size": [
+            275,
+            55
+          ],
+          "offset_in_card": [
+            11,
+            243
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6694
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 0.9936,
+      "reassembly_rgb_max_abs_error": 64
+    },
+    {
+      "rarity": "uncommon",
+      "source_card_box": [
+        312,
+        1,
+        598,
+        310
+      ],
+      "base_file": "equipment_card_uncommon.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 1.6901,
+      "objects": [
+        {
+          "file": "equipment_header_uncommon.png",
+          "size": [
+            269,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            8
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 1.0748
+        },
+        {
+          "file": "equipment_icon_back_uncommon.png",
+          "size": [
+            105,
+            93
+          ],
+          "offset_in_card": [
+            16,
+            55
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.8209
+        },
+        {
+          "file": "equipment_rarity_uncommon.png",
+          "size": [
+            132,
+            45
+          ],
+          "offset_in_card": [
+            139,
+            90
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7579
+        },
+        {
+          "file": "equipment_stats_back_uncommon.png",
+          "size": [
+            263,
+            88
+          ],
+          "offset_in_card": [
+            12,
+            152
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.5868
+        },
+        {
+          "file": "equipment_special_back_uncommon.png",
+          "size": [
+            264,
+            55
+          ],
+          "offset_in_card": [
+            12,
+            244
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7074
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 0.9584,
+      "reassembly_rgb_max_abs_error": 109
+    },
+    {
+      "rarity": "rare",
+      "source_card_box": [
+        606,
+        1,
+        905,
+        310
+      ],
+      "base_file": "equipment_card_rare.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 1.4024,
+      "objects": [
+        {
+          "file": "equipment_header_rare.png",
+          "size": [
+            282,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            8
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.9507
+        },
+        {
+          "file": "equipment_icon_back_rare.png",
+          "size": [
+            108,
+            93
+          ],
+          "offset_in_card": [
+            19,
+            55
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7253
+        },
+        {
+          "file": "equipment_rarity_rare.png",
+          "size": [
+            139,
+            45
+          ],
+          "offset_in_card": [
+            144,
+            90
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6685
+        },
+        {
+          "file": "equipment_stats_back_rare.png",
+          "size": [
+            276,
+            88
+          ],
+          "offset_in_card": [
+            12,
+            152
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.5886
+        },
+        {
+          "file": "equipment_special_back_rare.png",
+          "size": [
+            277,
+            55
+          ],
+          "offset_in_card": [
+            12,
+            244
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7419
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 0.9861,
+      "reassembly_rgb_max_abs_error": 159
+    },
+    {
+      "rarity": "epic",
+      "source_card_box": [
+        7,
+        315,
+        304,
+        625
+      ],
+      "base_file": "equipment_card_epic.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 1.8388,
+      "objects": [
+        {
+          "file": "equipment_header_epic.png",
+          "size": [
+            280,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            7
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.9642
+        },
+        {
+          "file": "equipment_icon_back_epic.png",
+          "size": [
+            108,
+            92
+          ],
+          "offset_in_card": [
+            18,
+            55
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6956
+        },
+        {
+          "file": "equipment_rarity_epic.png",
+          "size": [
+            136,
+            46
+          ],
+          "offset_in_card": [
+            144,
+            86
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7442
+        },
+        {
+          "file": "equipment_stats_back_epic.png",
+          "size": [
+            273,
+            86
+          ],
+          "offset_in_card": [
+            12,
+            153
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.5799
+        },
+        {
+          "file": "equipment_special_back_epic.png",
+          "size": [
+            275,
+            55
+          ],
+          "offset_in_card": [
+            11,
+            244
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7392
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 1.2002,
+      "reassembly_rgb_max_abs_error": 120
+    },
+    {
+      "rarity": "legendary",
+      "source_card_box": [
+        312,
+        315,
+        598,
+        625
+      ],
+      "base_file": "equipment_card_legendary.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 1.5687,
+      "objects": [
+        {
+          "file": "equipment_header_legendary.png",
+          "size": [
+            269,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            7
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 1.2267
+        },
+        {
+          "file": "equipment_icon_back_legendary.png",
+          "size": [
+            105,
+            92
+          ],
+          "offset_in_card": [
+            16,
+            55
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7829
+        },
+        {
+          "file": "equipment_rarity_legendary.png",
+          "size": [
+            132,
+            46
+          ],
+          "offset_in_card": [
+            139,
+            86
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6377
+        },
+        {
+          "file": "equipment_stats_back_legendary.png",
+          "size": [
+            263,
+            86
+          ],
+          "offset_in_card": [
+            12,
+            153
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6351
+        },
+        {
+          "file": "equipment_special_back_legendary.png",
+          "size": [
+            264,
+            55
+          ],
+          "offset_in_card": [
+            12,
+            244
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7688
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 1.0001,
+      "reassembly_rgb_max_abs_error": 142
+    },
+    {
+      "rarity": "godlike",
+      "source_card_box": [
+        606,
+        315,
+        905,
+        625
+      ],
+      "base_file": "equipment_card_godlike.png",
+      "base_suggested_border_lbrt": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "background_reconstruction_rmse": 1.5672,
+      "objects": [
+        {
+          "file": "equipment_header_godlike.png",
+          "size": [
+            282,
+            41
+          ],
+          "offset_in_card": [
+            9,
+            7
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.8625
+        },
+        {
+          "file": "equipment_icon_back_godlike.png",
+          "size": [
+            108,
+            92
+          ],
+          "offset_in_card": [
+            19,
+            55
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.8716
+        },
+        {
+          "file": "equipment_rarity_godlike.png",
+          "size": [
+            139,
+            46
+          ],
+          "offset_in_card": [
+            144,
+            86
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.7131
+        },
+        {
+          "file": "equipment_stats_back_godlike.png",
+          "size": [
+            276,
+            86
+          ],
+          "offset_in_card": [
+            12,
+            153
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.6204
+        },
+        {
+          "file": "equipment_special_back_godlike.png",
+          "size": [
+            277,
+            55
+          ],
+          "offset_in_card": [
+            12,
+            244
+          ],
+          "suggested_border_lbrt": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "foreground_fit_rmse": 0.8072
+        }
+      ],
+      "reassembly_rgb_mean_abs_error": 1.2195,
+      "reassembly_rgb_max_abs_error": 165
+    }
+  ]
+}

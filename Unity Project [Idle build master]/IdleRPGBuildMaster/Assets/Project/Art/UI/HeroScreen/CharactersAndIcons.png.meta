@@ -1,0 +1,608 @@
+fileFormatVersion: 2
+guid: ce79fde9dde262246a00113a9954b2a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6797754883656575698
+    second: CharactersAndIcons_0
+  - first:
+      213: 7691176448697504108
+    second: CharactersAndIcons_1
+  - first:
+      213: -3219513396044767169
+    second: CharactersAndIcons_2
+  - first:
+      213: 342204718797949421
+    second: CharactersAndIcons_3
+  - first:
+      213: 948133574575195397
+    second: CharactersAndIcons_4
+  - first:
+      213: -2024126791901710366
+    second: CharactersAndIcons_5
+  - first:
+      213: -3928417145987161918
+    second: CharactersAndIcons_6
+  - first:
+      213: -4528954216529697346
+    second: CharactersAndIcons_7
+  - first:
+      213: 6920600744312925631
+    second: CharactersAndIcons_8
+  - first:
+      213: -5686882188999850922
+    second: CharactersAndIcons_9
+  - first:
+      213: 113040067338523142
+    second: CharactersAndIcons_10
+  - first:
+      213: 2712279575103197289
+    second: CharactersAndIcons_11
+  - first:
+      213: -7310643113927530901
+    second: CharactersAndIcons_12
+  - first:
+      213: -1580650173612850904
+    second: CharactersAndIcons_13
+  - first:
+      213: 7037824615027573304
+    second: CharactersAndIcons_14
+  - first:
+      213: -5216844301189427459
+    second: hero
+  - first:
+      213: -8982900427344810465
+    second: goblin
+  - first:
+      213: 3615205035942294181
+    second: guard
+  - first:
+      213: 6088510051373389730
+    second: archer
+  - first:
+      213: 9204230801544717642
+    second: str
+  - first:
+      213: -3291377056357040535
+    second: vit
+  - first:
+      213: -7897601467819091056
+    second: agi
+  - first:
+      213: -5747993312841894129
+    second: dex
+  - first:
+      213: -3938203369652739983
+    second: exp
+  - first:
+      213: -5198950269643109451
+    second: crystal
+  - first:
+      213: -49359494349544369
+    second: helmet
+  - first:
+      213: -5556603633244325958
+    second: armor
+  - first:
+      213: -399840562033327265
+    second: map
+  - first:
+      213: 9131789694457686031
+    second: reset
+  - first:
+      213: 3173569952718865968
+    second: collection
+  - first:
+      213: 4230216764240656230
+    second: settings
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hero
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 881.71875
+        width: 367.3828
+        height: 335.05313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe45138fbb0a97b0800000000000000
+      internalID: -5216844301189427459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin
+      rect:
+        serializedVersion: 2
+        x: 367.3828
+        y: 881.71875
+        width: 267.45468
+        height: 335.05313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e686f97a3565380800000000000000
+      internalID: -8982900427344810465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard
+      rect:
+        serializedVersion: 2
+        x: 634.8375
+        y: 881.71875
+        width: 320.35782
+        height: 335.05313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a23b8573d9cb2230800000000000000
+      internalID: 3615205035942294181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer
+      rect:
+        serializedVersion: 2
+        x: 955.1953
+        y: 881.71875
+        width: 298.8047
+        height: 335.05313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7918722abbe7450800000000000000
+      internalID: 6088510051373389730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: str
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 602.5078
+        width: 313.5
+        height: 264.51562
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4528ccd52ffbbf70800000000000000
+      internalID: 9204230801544717642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vit
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 602.5078
+        width: 313.5
+        height: 264.51562
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96eb7f5710ea252d0800000000000000
+      internalID: -3291377056357040535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: agi
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 602.5078
+        width: 313.5
+        height: 264.51562
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b1a0dee45166290800000000000000
+      internalID: -7897601467819091056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dex
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 602.5078
+        width: 313.5
+        height: 264.51562
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07fcb049860b30b0800000000000000
+      internalID: -5747993312841894129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exp
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 339.95157
+        width: 313.5
+        height: 254.71875
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1702a9a96e0b859c0800000000000000
+      internalID: -3938203369652739983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 339.95157
+        width: 313.5
+        height: 254.71875
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb4005664e99d7b0800000000000000
+      internalID: -5198950269643109451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: helmet
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 339.95157
+        width: 313.5
+        height: 254.71875
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44a0092dc3a05ff0800000000000000
+      internalID: -49359494349544369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armor
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 339.95157
+        width: 313.5
+        height: 254.71875
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7b3da8f6af2e2b0800000000000000
+      internalID: -5556603633244325958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49.96406
+        width: 313.5
+        height: 267.45468
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f530635902b737af0800000000000000
+      internalID: -399840562033327265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reset
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 49.96406
+        width: 313.5
+        height: 267.45468
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0829b54852aabe70800000000000000
+      internalID: 9131789694457686031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: collection
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 49.96406
+        width: 313.5
+        height: 267.45468
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03649a5ce09ca0c20800000000000000
+      internalID: 3173569952718865968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: settings
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 49.96406
+        width: 313.5
+        height: 267.45468
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66777730cbfb4ba30800000000000000
+      internalID: 4230216764240656230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CharactersAndIcons_0: -6797754883656575698
+      CharactersAndIcons_1: 7691176448697504108
+      CharactersAndIcons_10: 113040067338523142
+      CharactersAndIcons_11: 2712279575103197289
+      CharactersAndIcons_12: -7310643113927530901
+      CharactersAndIcons_13: -1580650173612850904
+      CharactersAndIcons_14: 7037824615027573304
+      CharactersAndIcons_2: -3219513396044767169
+      CharactersAndIcons_3: 342204718797949421
+      CharactersAndIcons_4: 948133574575195397
+      CharactersAndIcons_5: -2024126791901710366
+      CharactersAndIcons_6: -3928417145987161918
+      CharactersAndIcons_7: -4528954216529697346
+      CharactersAndIcons_8: 6920600744312925631
+      CharactersAndIcons_9: -5686882188999850922
+      agi: -7897601467819091056
+      archer: 6088510051373389730
+      armor: -5556603633244325958
+      collection: 3173569952718865968
+      crystal: -5198950269643109451
+      dex: -5747993312841894129
+      exp: -3938203369652739983
+      goblin: -8982900427344810465
+      guard: 3615205035942294181
+      helmet: -49359494349544369
+      hero: -5216844301189427459
+      map: -399840562033327265
+      reset: 9131789694457686031
+      settings: 4230216764240656230
+      str: 9204230801544717642
+      vit: -3291377056357040535
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

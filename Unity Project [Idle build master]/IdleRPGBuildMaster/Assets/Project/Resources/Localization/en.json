@@ -1,0 +1,1408 @@
+{
+  "entries": [
+    {
+      "key": "exp",
+      "text": "EXP"
+    },
+    {
+      "key": "exp.symbol",
+      "text": "EXP"
+    },
+    {
+      "key": "auto.title",
+      "text": "Auto\nPush"
+    },
+    {
+      "key": "auto.push",
+      "text": "Auto Push"
+    },
+    {
+      "key": "location-01",
+      "text": "1. Green Fields"
+    },
+    {
+      "key": "hero",
+      "text": "Hero"
+    },
+    {
+      "key": "goblin",
+      "text": "Goblin"
+    },
+    {
+      "key": "guard",
+      "text": "Guard"
+    },
+    {
+      "key": "archer",
+      "text": "Archer"
+    },
+    {
+      "key": "stage",
+      "text": "Stage"
+    },
+    {
+      "key": "boss",
+      "text": "Boss"
+    },
+    {
+      "key": "boss.normal",
+      "text": "Normal"
+    },
+    {
+      "key": "boss.fortify",
+      "text": "Fortify"
+    },
+    {
+      "key": "boss.exposed",
+      "text": "Exposed"
+    },
+    {
+      "key": "boss.",
+      "text": "Complete"
+    },
+    {
+      "key": "battles",
+      "text": "Battles"
+    },
+    {
+      "key": "exp.multiplier",
+      "text": "EXP Multiplier:"
+    },
+    {
+      "key": "settings",
+      "text": "Settings"
+    },
+    {
+      "key": "powers",
+      "text": "Powers"
+    },
+    {
+      "key": "on",
+      "text": "ON"
+    },
+    {
+      "key": "off",
+      "text": "OFF"
+    },
+    {
+      "key": "zero",
+      "text": "0"
+    },
+    {
+      "key": "empty",
+      "text": ""
+    },
+    {
+      "key": "new",
+      "text": "NEW"
+    },
+    {
+      "key": "currency.pending",
+      "text": "—"
+    },
+    {
+      "key": "target",
+      "text": "▼"
+    },
+    {
+      "key": "power.symbol",
+      "text": "ϟ"
+    },
+    {
+      "key": "recovering",
+      "text": "Recovering"
+    },
+    {
+      "key": "derived",
+      "text": "Derived Stats"
+    },
+    {
+      "key": "tab.0",
+      "text": "Hero"
+    },
+    {
+      "key": "tab.1",
+      "text": "Equipment"
+    },
+    {
+      "key": "tab.2",
+      "text": "World"
+    },
+    {
+      "key": "tab.3",
+      "text": "Reset"
+    },
+    {
+      "key": "tab.4",
+      "text": "Collection"
+    },
+    {
+      "key": "stat.0",
+      "text": "STR"
+    },
+    {
+      "key": "stat.1",
+      "text": "VIT"
+    },
+    {
+      "key": "stat.2",
+      "text": "AGI"
+    },
+    {
+      "key": "stat.3",
+      "text": "DEX"
+    },
+    {
+      "key": "stat.info.0",
+      "text": "Strength increases damage and Block."
+    },
+    {
+      "key": "stat.info.1",
+      "text": "Vitality increases maximum HP and regeneration."
+    },
+    {
+      "key": "stat.info.2",
+      "text": "Agility increases attack speed and Evasion."
+    },
+    {
+      "key": "stat.info.3",
+      "text": "Dexterity increases minimum damage and Accuracy."
+    },
+    {
+      "key": "derived.0",
+      "text": "Min Damage"
+    },
+    {
+      "key": "derived.1",
+      "text": "Max Damage"
+    },
+    {
+      "key": "derived.2",
+      "text": "Max HP"
+    },
+    {
+      "key": "derived.3",
+      "text": "Regen"
+    },
+    {
+      "key": "derived.4",
+      "text": "Block"
+    },
+    {
+      "key": "derived.5",
+      "text": "Accuracy"
+    },
+    {
+      "key": "derived.6",
+      "text": "Evasion"
+    },
+    {
+      "key": "derived.7",
+      "text": "Attack Speed"
+    },
+    {
+      "key": "derived.info.0",
+      "text": "Minimum direct-hit damage before target mitigation."
+    },
+    {
+      "key": "derived.info.1",
+      "text": "Maximum direct-hit damage before target mitigation."
+    },
+    {
+      "key": "derived.info.2",
+      "text": "Maximum hero health."
+    },
+    {
+      "key": "derived.info.3",
+      "text": "Health restored per second."
+    },
+    {
+      "key": "derived.info.4",
+      "text": "Block rating reduces incoming damage with diminishing returns."
+    },
+    {
+      "key": "derived.info.5",
+      "text": "Accuracy rating is compared to the target Evasion."
+    },
+    {
+      "key": "derived.info.6",
+      "text": "Evasion rating is compared to the attacker Accuracy."
+    },
+    {
+      "key": "derived.info.7",
+      "text": "Attacks per second, derived from Attack Speed rating."
+    },
+    {
+      "key": "exp.info",
+      "text": "EXP is spent on primary stats. The multiplier affects earned EXP, not World Progress."
+    },
+    {
+      "key": "need",
+      "text": "Need"
+    },
+    {
+      "key": "no.purchases",
+      "text": "0 purchases"
+    },
+    {
+      "key": "mode.0",
+      "text": "1"
+    },
+    {
+      "key": "mode.1",
+      "text": "10"
+    },
+    {
+      "key": "mode.2",
+      "text": "Max"
+    },
+    {
+      "key": "close",
+      "text": "Close"
+    },
+    {
+      "key": "confirm",
+      "text": "Confirm"
+    },
+    {
+      "key": "choose.power",
+      "text": "Choose a Power"
+    },
+    {
+      "key": "choose.info",
+      "text": "Select one Power, then confirm."
+    },
+    {
+      "key": "error",
+      "text": "Action unavailable."
+    },
+    {
+      "key": "next.phase",
+      "text": "This panel will be connected in the next interface phase."
+    },
+    {
+      "key": "world.info",
+      "text": "World navigation will be connected in the next interface phase."
+    },
+    {
+      "key": "settings.info",
+      "text": "Gameplay continues while this window is open."
+    },
+    {
+      "key": "language.choose",
+      "text": "Interface language"
+    },
+    {
+      "key": "seconds.short",
+      "text": "s"
+    },
+    {
+      "key": "per.second",
+      "text": "/s"
+    },
+    {
+      "key": "P001",
+      "text": "Giant's Might"
+    },
+    {
+      "key": "P002",
+      "text": "Windstep"
+    },
+    {
+      "key": "P003",
+      "text": "Precision Training"
+    },
+    {
+      "key": "P004",
+      "text": "Iron Constitution"
+    },
+    {
+      "key": "P005",
+      "text": "Stormbrand"
+    },
+    {
+      "key": "P006",
+      "text": "Ghost Step"
+    },
+    {
+      "key": "P007",
+      "text": "Flame Ward"
+    },
+    {
+      "key": "P008",
+      "text": "Force Grip"
+    },
+    {
+      "key": "P009",
+      "text": "Battle Insight"
+    },
+    {
+      "key": "P010",
+      "text": "Trickster Form"
+    },
+    {
+      "key": "P001.description",
+      "text": "Strength ×10."
+    },
+    {
+      "key": "P002.description",
+      "text": "Agility ×10."
+    },
+    {
+      "key": "P003.description",
+      "text": "Dexterity ×10."
+    },
+    {
+      "key": "P004.description",
+      "text": "Vitality ×10."
+    },
+    {
+      "key": "P005.description",
+      "text": "50% chance to ignore half of Block. 20% chance to stun for 1s; 1s cooldown."
+    },
+    {
+      "key": "P006.description",
+      "text": "20% chance to counterattack after being hit. Attack first."
+    },
+    {
+      "key": "P007.description",
+      "text": "Return 20% damage to the attacker. Ignore 20% Block."
+    },
+    {
+      "key": "P008.description",
+      "text": "Maximum damage ×10."
+    },
+    {
+      "key": "P009.description",
+      "text": "Accuracy ×5. EXP income ×5."
+    },
+    {
+      "key": "P010.description",
+      "text": "10% chance an attacker hits itself. Attack first."
+    },
+    {
+      "key": "P001.strength",
+      "text": "Strength"
+    },
+    {
+      "key": "P002.agility",
+      "text": "Agility"
+    },
+    {
+      "key": "P003.dexterity",
+      "text": "Dexterity"
+    },
+    {
+      "key": "P004.vitality",
+      "text": "Vitality"
+    },
+    {
+      "key": "P005.stun",
+      "text": "Stun"
+    },
+    {
+      "key": "P005.block-bypass",
+      "text": "Block bypass"
+    },
+    {
+      "key": "P006.counter",
+      "text": "Counterattack"
+    },
+    {
+      "key": "P006.initiative",
+      "text": "Initiative"
+    },
+    {
+      "key": "P007.reflect",
+      "text": "Reflect"
+    },
+    {
+      "key": "P007.block-bypass",
+      "text": "Block bypass"
+    },
+    {
+      "key": "P008.max-damage",
+      "text": "Max Damage"
+    },
+    {
+      "key": "P009.accuracy",
+      "text": "Accuracy"
+    },
+    {
+      "key": "P010.self-attack",
+      "text": "Self attack"
+    },
+    {
+      "key": "P010.initiative",
+      "text": "Initiative"
+    },
+    {
+      "key": "item.hobgoblin-bulwark",
+      "text": "Hobgoblin Bulwark"
+    },
+    {
+      "key": "location-01.slot-001.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-002.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-003.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-004.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-005.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-006.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-007.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-008.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-009.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-010.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-011.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-012.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-013.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-014.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-015.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-016.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-017.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-018.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-019.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-020.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-021.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-021.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-022.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-022.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-023.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-023.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-024.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-024.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-025.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-025.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-026.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-026.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-027.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-027.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-028.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-028.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-029.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-029.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-030.grunt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-030.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-031.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-031.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-032.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-032.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-033.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-033.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-034.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-034.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-035.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-035.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-036.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-036.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-037.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-037.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-038.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-038.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-039.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-039.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-040.scout-1",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-040.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-041.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-042.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-043.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-044.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-045.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-046.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-047.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-048.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-049.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-050.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-051.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-051.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-051.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-052.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-052.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-052.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-053.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-053.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-053.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-054.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-054.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-054.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-055.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-055.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-055.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-056.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-056.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-056.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-057.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-057.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-057.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-058.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-058.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-058.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-059.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-059.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-059.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-060.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-060.grunt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-060.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-061.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-061.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-061.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-061.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-062.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-062.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-062.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-062.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-063.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-063.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-063.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-063.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-064.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-064.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-064.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-064.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-065.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-065.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-065.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-065.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-066.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-066.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-066.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-066.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-067.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-067.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-067.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-067.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-068.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-068.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-068.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-068.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-069.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-069.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-069.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-069.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-070.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-070.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-070.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-070.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-071.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-072.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-073.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-074.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-075.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-076.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-077.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-078.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-079.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-080.hobgoblin-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-081.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-082.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-083.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-084.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-085.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-086.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-087.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-088.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-089.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-1",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-2",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-3",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-4",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-5",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-090.runt-6",
+      "text": "Goblin"
+    },
+    {
+      "key": "location-01.slot-091.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-091.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-091.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-092.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-092.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-092.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-093.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-093.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-093.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-094.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-094.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-094.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-095.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-095.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-095.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-096.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-096.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-096.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-097.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-097.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-097.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-098.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-098.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-098.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-099.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-099.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-099.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-100.guard-1",
+      "text": "Goblin Guard"
+    },
+    {
+      "key": "location-01.slot-100.scout-2",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.slot-100.scout-3",
+      "text": "Goblin Scout"
+    },
+    {
+      "key": "location-01.chieftain",
+      "text": "Goblin Chieftain"
+    }
+  ]
+}

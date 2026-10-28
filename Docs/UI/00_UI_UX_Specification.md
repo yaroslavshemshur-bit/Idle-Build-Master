@@ -1,9 +1,13 @@
 # 00 — UI / UX Specification
 
-**Status:** Draft v0.3  
-**Date:** 2026-09-28  
+**Status:** Draft v0.4 — complete-version screen iteration started
+
+**Date:** 2026-10-09
+
 **Platform:** Mobile  
 **Orientation:** Portrait
+
+**Design and generation brief, 2026-10-09:** [Бриф экранов и генерации](01_Screens_Elements_and_Layout.md) defines the required elements, information and actions for all 26 surfaces. Per the owner's latest direction, composition, sizes, shapes and appearance belong to the designer; old geometric prescriptions are not binding. It includes shared visual direction and generation conditions. This file remains the supporting functional checklist; future labels for Reset/Collections do not defer their complete-version screens.
 
 ## Purpose
 
@@ -24,6 +28,41 @@ Define the complete first-implementation UI structure for Idle Build Master:
 This document is a **product/UI specification**, not a visual style guide.
 
 Exact colors, fonts, iconography, spacing and animation timings will be defined later in the visual UI system.
+
+## Approved direction for the next UI iteration — 2026-10-04
+
+- Preserve Idle Superpowers' interface logic. Use its visible combat area above development panels as the starting layout reference.
+- Use casual mobile visuals inspired by Gear Defenders and Lucky Defense. The reference's UI logic does not require copying its visual skin.
+- Animation is limited to sprite deformation and simple transforms; do not require complex character animation.
+- The loop is continuous across player-chosen sessions. Location completion is a progression event, not an end-of-session screen.
+- Account progression must accommodate resource and unique-item Collections, Slayer, and enemy shards based on Hunting. Collection rewards will be specified separately; do not assume crafting.
+- Collection ownership/progress must be distinguished from ownership of a live equipment instance and reset retention. Retention unlocks through progression and is purchased with reset points.
+
+This direction takes precedence over the older recommendation for five separate primary screens, including a standalone Combat tab. The existing screen inventory below remains a functional checklist; its final grouping, panel layout and navigation will be revised in the screen-by-screen iteration. Existing gameplay pause/choice rules are unchanged by this layout direction.
+
+Reference evidence added 2026-10-08: [34 owner-supplied screenshots and screen inventory](../References/IdleSuperpowers_Screenshots_2026-10-08.md). They show the shared combat shell, scrolling development panels, stat breakdown dialogs, Time Travel upgrades/carryover selection, and achievement overview/detail pattern for Collections. They do not establish modal pause behavior or approve importing Blood, Challenges, a gear shop or monetization. Current complete-loop scope defers Slayer/Hunting, Mastery/Challenges and the broader economy; future-screen entries below are not all requirements for that iteration.
+
+## Complete-version screen iteration — 2026-10-09
+
+Gameplay coverage comes from [World and First Version](../GameDesign/06_World_and_First_Version.md). Balance validation is still pending, but screen design can proceed from its selected rules. This iteration starts with the working screen map below; navigation placement is a UI draft for review, not a claim of owner approval of final layouts or runtime implementation.
+
+Use one portrait shell with combat above the development panel. There is no separate Combat tab in this working map. Five lower-panel tabs are **Stats / Gear / World / Reset / Collections**. Powers is a labelled shortcut in the combat shell opening Current Powers / PowerDex; Settings uses the header gear icon. Selecting tabs does not move the hero or change the farm target.
+
+| Surface | Required content and player action | States to describe in its detailed pass |
+|---|---|---|
+| Shared combat shell | Location, Stage and actual fight progress; hero/enemies and HP; target, attack readiness and key effects; EXP; Auto Push; Powers and Settings access | Ordinary group, Elite, Boss phases/break counter, downed recovery, pending choice, final authored Boss completed |
+| Stats panel | Spendable EXP; four primary-stat purchase rows with total value, purchase amount, cost and action; derived stats and contribution breakdowns | Affordable/unaffordable, live value changes, selected purchase quantity |
+| Gear panel | Six equipped slots only; item inspection. New drops use manual replace/discard in the separate replacement flow; no inventory, sort/filter, unequip-to-storage, Lock or Auto Equip (owner revision 2026-10-28) | Empty slots, 1/2/3 stats by rarity, separate special effect, named items and equipped retention eligibility |
+| World panel | Four Locations, Stage/Boss list, current frontier, selected online/offline farm targets, milestone and known-drop information | Undiscovered, permanently discovered but inaccessible this run, available, completed, Boss required, no fifth Location |
+| Reset panel | Owned points separately from projected reward; upgrade catalog with current/next effect, cost and unlock condition; carryover selection; reset summary and confirmation | Before reset unlock, locked upgrade families, insufficient points, maxed upgrade, zero reward, zero/positive portable capacity, unused capacity, retention chance |
+| Collections panel | Eight tracks; lifetime counter, tier, next threshold/reward; detail with earned/future tiers and farming source | In progress/completed, unique discovered/undiscovered, item discovered but physical copy lost; rewards are automatic |
+| Powers / PowerDex surface | Owned run Powers and full effect details; permanent unlocked/locked entries with conditions; distinction between unlock and ownership | No owned Powers, carried Power, new unlock, locked entry, dormant empty choice credit |
+| Power Choice modal | One selection from the saved eligible offer, full effects, current build context | Fixed starter, normal 3–7 candidates, only 1–2 eligible options; empty credits do not display a blocking empty modal |
+| Supporting sheets/dialogs | Enemy/hero stats, stat breakdown, item comparison, Location detail, Collection detail, reset confirmation, offline summary, Settings | Back/close behavior, preserved scroll/selection, critical save errors; pause follows gameplay/UI contracts rather than appearance alone |
+
+Each detailed screen specification will list entry/exit, visual regions, elements in display order, shown values, actions, enabled/locked/empty states, feedback and simulation behavior. Describe the main shell and Stats first, then Gear/Powers, World, Reset, Collections and supporting dialogs. Detailed styling follows content and hierarchy: casual mobile art, readable icons/numbers and sprite deformation/simple transform animation.
+
+Sections below retain the older functional inventory. Where they refer to a standalone Combat screen, read it as the shared combat shell. The navigation model in section 2 is replaced by this iteration. Collections and Reset are now required for the complete version; their older "Future" headings and the narrower first-Location acceptance list do not defer them. Screen descriptions are not yet all updated to the new map.
 
 ---
 
@@ -75,7 +114,7 @@ Do not place every derived stat and formula on the Combat screen.
 
 There is no authoritative Gear Score.
 
-The UI may mark an item as an **obvious upgrade** only when it is strictly non-worse under the conservative Auto Equip rules.
+The UI may show individual stat gains/losses, but it must not resolve a replacement automatically. The player accepts or discards the new item; Auto Equip is excluded by the owner revision of 2026-10-28.
 
 Items with trade-offs must show:
 
@@ -106,57 +145,50 @@ Non-blocking examples:
 
 ## 2.1 Persistent bottom navigation
 
-First implementation recommendation:
+Working navigation for the complete-version UI iteration:
 
-1. **Combat**
-2. **Stats**
-3. **Powers**
-4. **Gear**
-5. **World**
+1. **Stats**
+2. **Gear**
+3. **World**
+4. **Reset**
+5. **Collections**
 
-This navigation remains visible on all primary screens unless a blocking modal is open.
-
-### Combat
-
-Current fight and progression status.
+The selected tab changes the lower panel; the upper combat shell remains. This navigation remains visible while browsing these panels unless covered by a modal or expanded detail surface. Use labels as well as icons. Powers / PowerDex is reached from a labelled shortcut in the shared shell, and Settings from the header gear icon.
 
 ### Stats
 
 EXP spending and primary / derived stat inspection.
 
-### Powers
-
-Current-run Powers and permanent PowerDex.
-
 ### Gear
 
-Equipped items, inventory and comparison.
+Six equipped items and inspection; a new drop leads to a separate manual replace/discard flow. No inventory.
 
 ### World
 
 Locations, Stages, farming target and progression route.
 
+### Reset
+
+Permanent upgrades, reset-point balance/reward, carryover selection and reset confirmation. Before access, show the unlock condition; do not allow the reset action.
+
+### Collections
+
+Permanent farming and unique-discovery tracks, tier rewards and source details. No manual reward-claim step is introduced.
+
 ## 2.2 Secondary systems
 
-Systems not required in the first playable version should not consume permanent bottom-nav slots yet.
+Deferred systems do not consume navigation slots in this iteration.
 
 Future examples:
 
-- Collections;
 - Achievements;
 - Mastery;
-- Prestige;
 - Challenges;
 - Shop;
-- Settings / account services.
+- Slayer / Hunting;
+- account services beyond the existing Settings requirements.
 
-These can initially be reached from:
-
-- contextual unlock buttons;
-- World / account header;
-- a future More / Menu entry.
-
-The bottom navigation may be revisited once these systems are actually implemented.
+Do not display inactive placeholder tabs for these systems. Their eventual entry points will be designed when their gameplay is authored.
 
 ## 2.3 Global settings access
 
@@ -179,6 +211,8 @@ Combat continues while the player views:
 - Location details;
 - Settings.
 
+The complete-version UI also permits continued combat while browsing Collections, reset upgrades and reset preparation. The final reset-confirmation dialog is blocking, as specified in [screen 18](01_Screens_Elements_and_Layout.md); cancelling it removes its own pause without committing the reset.
+
 The player should be able to inspect and modify the build without losing farming time.
 
 ## 3.2 Blocking decisions pause progression
@@ -189,11 +223,13 @@ First required example:
 
 - Power Choice.
 
-Potential future examples:
+The complete-version screen pass also includes:
 
-- reset confirmation after final confirmation;
+- final reset confirmation, before committing the operation;
 - mandatory tutorial choice;
 - save conflict resolution.
+
+Ordinary contextual coach marks in the complete-version screen specification are dismissible and non-blocking; only an underlying mandatory gameplay choice keeps its own pause.
 
 ## 3.3 Opening World does not move the player
 
@@ -1076,13 +1112,12 @@ If several unlock simultaneously:
 
 ## Purpose
 
-Manage equipped gear and inventory.
+Inspect the six equipped slots. Owner revision, 2026-10-28: no inventory or storage; a new item can only replace the item in its matching slot or be discarded. Replaced gear is removed rather than stored. See the [Equipment preparation/art brief](04_Equipment_Screen_Preparation.md).
 
 ## Header
 
 - Gear title;
-- Auto Equip action;
-- optional filter/sort.
+- info action explaining the six-slot replace/discard model.
 
 No universal Gear Score.
 
@@ -1103,67 +1138,21 @@ Each slot shows:
 - rarity frame;
 - Item Level;
 - empty state if none.
+- item name and slot label;
+- up to three ordinary stat affixes: Common / Uncommon / Rare / Epic / Legendary / Godlike use 1 / 1 / 2 / 2 / 3 / 3;
+- a separate special-effect area, or “No special effect”. This does not grant effects to unauthored items; named-item affix rules are unchanged.
 
 Tapping equipped item opens Item Detail.
 
-## Inventory area
+## Layout and excluded controls
 
-Scrollable list/grid.
-
-Item card displays:
-
-- item name;
-- slot icon;
-- rarity;
-- Item Level;
-- 1–2 most relevant affixes;
-- New marker;
-- lock icon if locked;
-- named-item marker if authored unique.
-
-Do not show “+15% better” universal recommendation.
-
-## Sort options
-
-First implementation recommendation:
-
-- Newest;
-- Rarity;
-- Item Level;
-- Slot.
-
-Future:
-
-- stat;
-- source;
-- custom filters.
-
-## Filters
-
-- All;
-- by slot.
-
-Advanced filters can wait.
-
-## Auto Equip
-
-Button opens Auto Equip explanation / performs conservative pass.
-
-Rule:
-
-Auto Equip only replaces when the new item is an obvious non-tradeoff upgrade and no unique mechanic is lost.
-
-If no safe replacement exists:
-
-> No obvious upgrades found.
-
-Do not force equipment changes.
+The supplied references show a 3-column × 2-row arrangement in slot order. Reuse the implemented Hero combat shell, HUD, panel skin and navigation. Rarity chooses the skin independently of the slot. The panel scrolls/reflows when space or localized text requires it. No inventory list, item capacity, filter, sort, Auto Equip, Lock or unequip-to-storage controls. Do not show a universal “+15% better” recommendation.
 
 ---
 
 # 17. Item Detail / Comparison sheet
 
-Opened from inventory or equipped slot.
+Opened from an equipped slot for inspection, or from a new-drop replacement offer. The replacement screen is the next separate task; only its two outcomes are fixed here. Pause, simultaneous/offline delivery and pending-choice recovery require a separate specification before implementation.
 
 ## Elements
 
@@ -1174,7 +1163,7 @@ Opened from inventory or equipped slot.
 - all affixes;
 - unique effect if named item;
 - source if discovered;
-- lock toggle.
+- no Lock toggle or storage action.
 
 ## Comparison section
 
@@ -1197,15 +1186,12 @@ Avoid green/red coloring as the only signal; use +/- text and icons.
 
 ## Actions
 
-For inventory item:
+For a new drop:
 
-- Equip;
-- Lock / Unlock.
+- Replace (Equip when the matching slot is empty): accept the new instance and remove the previous equipped instance;
+- Discard new item: keep current equipment unchanged.
 
-For equipped item:
-
-- Unequip only if empty slots are allowed by final UX;
-- Lock / Unlock.
+An equipped item can be inspected; it cannot be moved into storage. There is no inventory or Lock / Unlock action.
 
 Sell/Salvage is not shown until that system is designed.
 
@@ -1220,6 +1206,8 @@ Tooltip on “current Block” clarifies it updates dynamically.
 ---
 
 # 18. Item drop presentation
+
+**Owner revision, 2026-10-28:** the rarity-specific visuals below describe acquisition feedback only. They do not automatically equip, discard or place an item in a bag. A pending new item requires the explicit replace/discard decision defined in Gear. The older default combat-pause statements in this section are provisional for the future replacement flow; specify its pause and delivery rules separately before implementation.
 
 ## Common / Uncommon
 
@@ -1830,15 +1818,9 @@ Non-blocking inline feedback.
 
 Tooltip / inline explanation.
 
-## Equip locked item
+## Equipment replacement
 
-Allowed.
-
-Locking means protection from automatic handling, not inability to equip.
-
-## Auto Equip
-
-No destructive confirmation needed because it only performs conservative safe replacements.
+The player explicitly accepts a new item into its matching slot or discards that new item. Acceptance removes the old instance; there is no inventory, Lock or Auto Equip. Detailed replacement-screen interaction is deferred to its own task.
 
 ## Leaving blocking Power Choice
 
@@ -1863,7 +1845,7 @@ Not required for first playable implementation.
 UI architecture should reserve a future screen capable of:
 
 - Collection categories;
-- enemy/resource progress;
+- resource and unique-item collection progress;
 - milestone track;
 - claimed/unlocked rewards;
 - source navigation;
@@ -1872,6 +1854,8 @@ UI architecture should reserve a future screen capable of:
 Collections should be reachable from relevant enemies/Locations later.
 
 No detailed layout is locked yet.
+
+Slayer and Hunting shards also need dedicated views or panels in the upcoming interface design. Their concrete grouping and actions depend on the pending mechanic specifications. Do not substitute a Bestiary counter for Hunting shards or present unapproved rewards as final.
 
 ---
 
@@ -1990,16 +1974,11 @@ Avoid layout that assumes values remain 2–4 digits.
 
 # 41. Safe-area / portrait requirements
 
-All primary screens must support:
+Owner clarification, 2026-10-09: every screen uses adaptive portrait layout across aspect ratios. iPhone 17 is only a visual reference. For generated screen concepts, 1206 × 2622 pixels is a recommended full-frame portrait target; other suitable high-resolution portraits are acceptable. Element sizes and placement are the designer's decisions. Do not reserve model-specific notch/status/gesture strips in mockups or bake them into art.
 
-- phone safe areas;
-- tall portrait aspect ratios;
-- bottom gesture areas;
-- notches / camera cutouts.
+Unity applies the device's current Safe Area to the meaningful UI parent at runtime; backgrounds and decorative backdrops fill the full screen. Children reflow within their available parent bounds using anchors, flexible widths, wrapping and scrolling. Safe Area is applied once, without hardcoded per-device offsets or uniformly shrinking a finished screen image. Recalculate when the available area changes.
 
-Critical controls should not be placed directly against unsafe edges.
-
-Minimum tap targets should follow mobile readability standards.
+The [current brief](01_Screens_Elements_and_Layout.md) defines required screen content and adaptation checks for short, tall, narrow and wide portrait formats. These are validation cases, not a device whitelist or mandatory pixel grid. Keep tap targets readable and usable as layout changes.
 
 ---
 
@@ -2122,7 +2101,7 @@ If any step requires a hidden debug action or unexplained state change, the UI f
 
 The following are intentionally not required for the first playable implementation:
 
-1. Final visual style, colors and fonts.
+1. Exact colors, fonts and component styling within the approved casual mobile direction (Gear Defenders / Lucky Defense).
 2. Exact bottom-navigation iconography.
 3. Whether Stats eventually gets Buy ×10 / Buy Max.
 4. Sell / salvage / auto-disposal UI.
@@ -2133,12 +2112,12 @@ The following are intentionally not required for the first playable implementati
 9. Cloud-save/account UI.
 10. Advanced PowerDex search/filter UI.
 11. Future loadouts / gear profiles.
-12. Future inventory-cap / overflow UI if a hard capacity is introduced later.
+12. Multiple-drop/offline delivery and pending replacement-choice recovery; no player inventory or overflow UI is authorized.
 13. Future repeat-Boss farming UI if later content explicitly adds repeatable Boss rewards.
 
 Current baseline:
 
-- inventory has no hard capacity;
+- inventory and storage do not exist (owner revision 2026-10-28);
 - no overflow UI is required;
 - defeated required Location Bosses are not repeat-farmed in the same run.
 

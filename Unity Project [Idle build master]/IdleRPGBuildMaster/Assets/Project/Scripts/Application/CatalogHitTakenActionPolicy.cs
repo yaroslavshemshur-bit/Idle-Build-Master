@@ -35,6 +35,7 @@ namespace IBM.Application
     {
         private readonly List<EffectDefinition> _damage = new List<EffectDefinition>();
         private readonly List<EffectDefinition> _stat = new List<EffectDefinition>();
+        private readonly List<EffectDefinition> _counter = new List<EffectDefinition>();
 
         public CatalogHitTakenActionPolicy(ContentCatalog catalog, RunState run)
         {
@@ -61,6 +62,11 @@ namespace IBM.Application
                             if (effect.Duration.Microseconds <= 0 || effect.ChildEffectIds.Count != 0)
                                 throw new NotSupportedException("Invalid timed stat reaction: " + effectId);
                             _stat.Add(effect);
+                            break;
+                        case EffectOperation.RepeatAttack:
+                            if (effect.Duration.Microseconds != 0 || effect.ChildEffectIds.Count != 0)
+                                throw new NotSupportedException("Counterattack must be an instant action: " + effectId);
+                            _counter.Add(effect);
                             break;
                         default:
                             throw new NotSupportedException("OnHitTaken operation needs an action handler: " + effectId);
@@ -90,6 +96,11 @@ namespace IBM.Application
                     result.Add(new HitTakenAction(effect.Id, EffectOperation.ModifyStat,
                         CombatEventPriority.Reaction, CombatEventOrigin.StateTransition,
                         defender.InstanceId, defender.InstanceId, GameNumber.Zero));
+            foreach (var effect in _counter)
+                if (Proc(effect, random))
+                    result.Add(new HitTakenAction(effect.Id, EffectOperation.RepeatAttack,
+                        CombatEventPriority.Reaction, CombatEventOrigin.Reactive,
+                        defender.InstanceId, attacker.InstanceId, GameNumber.Zero));
             return result;
         }
 

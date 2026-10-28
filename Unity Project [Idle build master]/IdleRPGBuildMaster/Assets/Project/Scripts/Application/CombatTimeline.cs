@@ -4,7 +4,7 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum HeroDownedAttackClockPolicy { PauseRemaining, RestartOnRevive }
+    public enum HeroDownedAttackClockPolicy { PauseRemaining, RestartOnRevive, AttackImmediatelyOnRevive }
 
     public interface ICombatStatsProvider
     {
@@ -88,7 +88,7 @@ namespace IBM.Application
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
             ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
-            IHitTakenActionPolicy hitTakenActions = null)
+            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null)
         {
             if (source == null || randomState == null || stats == null || targets == null || balance == null)
                 throw new ArgumentNullException("A combat state, RNG, stats, target policy and balance are required.");
@@ -118,7 +118,7 @@ namespace IBM.Application
             var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence, draft.PendingEvents);
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
-                reactions, timedHitEffects, hitTakenActions);
+                reactions, timedHitEffects, hitTakenActions, onHitControl);
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
@@ -157,6 +157,7 @@ namespace IBM.Application
             private readonly ICombatReactionPolicy _reactions;
             private readonly ITimedHitEffectPolicy _timedHitEffects;
             private readonly IHitTakenActionPolicy _hitTakenActions;
+            private readonly IOnHitControlPolicy _onHitControl;
             public readonly List<CombatAttackRecord> Attacks = new List<CombatAttackRecord>();
             public readonly List<ReactiveDamageRecord> Reactions = new List<ReactiveDamageRecord>();
             public readonly List<HitTakenAction> HitTakenActions = new List<HitTakenAction>();
@@ -166,7 +167,8 @@ namespace IBM.Application
                 int attackPriority, int revivePriority, HeroDownedAttackClockPolicy heroAttackPolicy,
                 BossCycleController bossCycle, EffectLifetimeController effects,
                 ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions,
-                ITimedHitEffectPolicy timedHitEffects, IHitTakenActionPolicy hitTakenActions)
+                ITimedHitEffectPolicy timedHitEffects, IHitTakenActionPolicy hitTakenActions,
+                IOnHitControlPolicy onHitControl)
             {
                 _combat = combat; _scheduler = scheduler; _random = random; _stats = stats;
                 _targets = targets; _balance = balance; _attackPriority = attackPriority;
@@ -177,6 +179,7 @@ namespace IBM.Application
                 _reactions = reactions;
                 _timedHitEffects = timedHitEffects;
                 _hitTakenActions = hitTakenActions;
+                _onHitControl = onHitControl;
             }
 
             public void AdvanceContinuous(SimTime from, SimTime to)
@@ -283,6 +286,8 @@ namespace IBM.Application
                     }
                     if (attacker.IsHero && _bossCycle != null)
                         _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, target.InstanceId);
+                    if (attacker.IsHero && _onHitControl != null && target.Life == ActorLifeState.Alive)
+                        _onHitControl.OnHeroHit(_combat, scheduler, target, targetStats, _random, _attackPriority);
                     if (_reactions != null && !attacker.IsHero && target.IsHero)
                         foreach (var reaction in _reactions.ResolveHitTaken(attacker, target, attack.Damage, _random))
                             ApplyReactiveDamage(reaction, attacker, target, scheduler);
@@ -330,6 +335,14 @@ namespace IBM.Application
                                         target.InstanceId, target.InstanceId);
                                     RequireStableClocksAndHp(before, ResolveStats(_stats, target, _combat));
                                     break;
+                                case EffectOperation.RepeatAttack:
+                                    if (action.Priority != CombatEventPriority.Reaction ||
+                                        action.Origin != CombatEventOrigin.Reactive ||
+                                        action.SourceActorId != target.InstanceId ||
+                                        action.TargetActorId != attacker.InstanceId || !action.Damage.IsZero)
+                                        throw new InvalidOperationException("Counterattack has an invalid action context.");
+                                    ApplyCounterAttack(target, attacker, scheduler);
+                                    break;
                                 default:
                                     throw new NotSupportedException("Unsupported hit-taken action operation.");
                             }
@@ -345,7 +358,9 @@ namespace IBM.Application
                         if (!enemyAlive) _combat.Active = false;
                     }
                 }
-                if (_combat.Active && attacker.Life == ActorLifeState.Alive && attackerStats.AttacksPerSecond > 0d)
+                if (_combat.Active && attacker.Life == ActorLifeState.Alive &&
+                    attacker.StunnedUntil.CompareTo(scheduler.Now) <= 0 &&
+                    attackerStats.AttacksPerSecond > 0d)
                 {
                     attacker.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(attackerStats));
                     _scheduler.Schedule(attacker.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
@@ -365,6 +380,36 @@ namespace IBM.Application
                 attacker.Hp = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(reaction.Damage));
                 attacker.RegenAnchorAt = scheduler.Now;
                 attacker.RegenAnchorHp = attacker.Hp;
+            }
+
+            private void ApplyCounterAttack(ActorState hero, ActorState enemy, SimulationScheduler scheduler)
+            {
+                if (hero.Life != ActorLifeState.Alive || enemy.Life != ActorLifeState.Alive || enemy.Hp.IsZero)
+                    return;
+                var heroStats = ResolveStats(_stats, hero, _combat);
+                var enemyStats = ResolveStats(_stats, enemy, _combat);
+                var block = _bossCycle == null ? enemyStats.Block :
+                    _bossCycle.EffectiveBlock(_combat, enemy, enemyStats.Block);
+                if (_attackModifiers != null)
+                    block = _attackModifiers.ModifyBlock(hero, enemy, block, _random);
+                var result = BasicAttackResolver.Resolve(heroStats, enemyStats, enemy.Hp,
+                    block, _random, _balance);
+                Attacks.Add(new CombatAttackRecord(scheduler.Now, hero.InstanceId, enemy.InstanceId, result));
+                if (!result.Hit) return;
+                enemy.Hp = result.Damage.FinalHp;
+                enemy.RegenAnchorAt = scheduler.Now;
+                enemy.RegenAnchorHp = enemy.Hp;
+                if (_bossCycle != null) _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, enemy.InstanceId);
+                if (enemy.Hp.IsZero)
+                {
+                    enemy.Life = ActorLifeState.Dead;
+                    bool alive = false;
+                    foreach (var actor in _combat.Actors)
+                        if (!actor.IsHero && actor.Life == ActorLifeState.Alive) alive = true;
+                    if (!alive) _combat.Active = false;
+                }
+                else if (_onHitControl != null)
+                    _onHitControl.OnHeroHit(_combat, scheduler, enemy, enemyStats, _random, _attackPriority);
             }
 
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
@@ -417,7 +462,7 @@ namespace IBM.Application
                 var delay = new SimDuration(checked(scheduler.Now.Microseconds - _combat.DownedStartedAt.Microseconds));
                 var resume = new List<ScheduledEvent>();
                 foreach (var entry in _combat.PausedEvents)
-                    if (_heroAttackPolicy != HeroDownedAttackClockPolicy.RestartOnRevive ||
+                    if (_heroAttackPolicy == HeroDownedAttackClockPolicy.PauseRemaining ||
                         entry.Kind != ScheduledEventKind.Attack || entry.Owner.Value != hero.InstanceId)
                         resume.Add(entry);
                 scheduler.ResumePending(resume, delay);
@@ -434,6 +479,8 @@ namespace IBM.Application
                         actor.RegenAnchorAt = actor.RegenAnchorAt.Add(delay);
                         if (actor.Life == ActorLifeState.Alive && actor.NextAttackAt.CompareTo(_combat.DownedStartedAt) >= 0)
                             actor.NextAttackAt = actor.NextAttackAt.Add(delay);
+                        if (actor.StunnedUntil.CompareTo(_combat.DownedStartedAt) >= 0)
+                            actor.StunnedUntil = actor.StunnedUntil.Add(delay);
                     }
                 }
                 foreach (var effect in _combat.Effects)
@@ -444,13 +491,14 @@ namespace IBM.Application
                 hero.Life = ActorLifeState.Alive;
                 hero.RegenAnchorAt = scheduler.Now;
                 hero.RegenAnchorHp = hero.Hp;
-                if (_heroAttackPolicy == HeroDownedAttackClockPolicy.RestartOnRevive)
+                if (_heroAttackPolicy != HeroDownedAttackClockPolicy.PauseRemaining)
                 {
                     var stats = ResolveStats(_stats, hero, _combat);
                     if (stats.AttacksPerSecond > 0d)
                     {
                         hero.AttackClockRevision = checked(hero.AttackClockRevision + 1);
-                        hero.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(stats));
+                        hero.NextAttackAt = _heroAttackPolicy == HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive
+                            ? scheduler.Now : scheduler.Now.Add(CombatMath.AttackInterval(stats));
                         scheduler.Schedule(hero.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
                             new InstanceId(hero.InstanceId), hero.AttackClockRevision, hero.DefinitionId);
                     }

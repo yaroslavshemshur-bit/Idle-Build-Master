@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -111,6 +112,7 @@ namespace IBM.Application
         public bool IsResolving { get; internal set; }
         public List<ActorState> Actors { get; } = new List<ActorState>();
         public List<EffectInstanceState> Effects { get; } = new List<EffectInstanceState>();
+        public Dictionary<ContentId, SimTime> PowerCooldowns { get; } = new Dictionary<ContentId, SimTime>();
         public List<ScheduledEvent> PendingEvents { get; } = new List<ScheduledEvent>();
         public List<ScheduledEvent> PausedEvents { get; } = new List<ScheduledEvent>();
         public SimTime DownedStartedAt { get; internal set; }
@@ -129,6 +131,7 @@ namespace IBM.Application
             copy.DownedAttackPolicy = DownedAttackPolicy;
             foreach (var actor in Actors) copy.Actors.Add(actor.Copy());
             foreach (var effect in Effects) copy.Effects.Add(effect.Copy());
+            foreach (var cooldown in PowerCooldowns) copy.PowerCooldowns.Add(cooldown.Key, cooldown.Value);
             copy.PendingEvents.AddRange(PendingEvents);
             copy.PausedEvents.AddRange(PausedEvents);
             return copy;
@@ -141,6 +144,8 @@ namespace IBM.Application
         public ulong InstanceId { get; set; }
         public ContentId DefinitionId { get; set; }
         public bool IsHero { get; set; }
+        public double DistanceFromHero { get; set; }
+        public SimTime StunnedUntil { get; set; }
         public GameNumber Hp { get; set; }
         public GameNumber MaxHp { get; set; }
         public ActorLifeState Life { get; set; }
@@ -217,18 +222,19 @@ namespace IBM.Application
         public string AccountedThroughUtc { get; set; }
         public string Residual { get; set; } = "0";
         public string LastOperationId { get; set; }
+        public bool Suspended { get; set; }
         public OfflineAccountingState Copy() => (OfflineAccountingState)MemberwiseClone();
     }
 
     public sealed class GameState
     {
         public AccountState Account { get; }
-        public RunState Run { get; }
+        public RunState Run { get; internal set; }
         public CombatState Combat { get; internal set; }
         public long Revision { get; internal set; }
         public VersionStamp Versions { get; }
         public SessionRandomState Random { get; internal set; }
-        public OfflineAccountingState Offline { get; }
+        public OfflineAccountingState Offline { get; internal set; }
         public List<string> RecentOperationIds { get; } = new List<string>();
         public GameState(AccountState account, RunState run, CombatState combat, VersionStamp versions,
             SessionRandomState random, OfflineAccountingState offline)
@@ -302,8 +308,21 @@ namespace IBM.Application
     public sealed class BuyStatUpgradeCommand : GameCommand
     {
         public PrimaryStatKind Stat { get; }
-        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat)
-            : base(operationId, expectedRevision) => Stat = stat;
+        public long Count { get; }
+        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat, long count = 1)
+            : base(operationId, expectedRevision) { Stat = stat; Count = count; }
+    }
+    public sealed class StartNewRunCommand : GameCommand
+    {
+        public string NewRunId { get; }
+        public ulong RootSeed { get; }
+        public DateTime StartedAtUtc { get; }
+        public StartNewRunCommand(string operationId, long expectedRevision, string newRunId,
+            ulong rootSeed, DateTime startedAtUtc) : base(operationId, expectedRevision)
+        {
+            if (string.IsNullOrWhiteSpace(newRunId)) throw new ArgumentException("New run ID is required.", nameof(newRunId));
+            NewRunId = newRunId; RootSeed = rootSeed; StartedAtUtc = startedAtUtc.ToUniversalTime();
+        }
     }
 
     // Live gear changes can alter HP and attack speed. Their combat transition is supplied explicitly.
@@ -362,14 +381,33 @@ namespace IBM.Application
         public IReadOnlyList<ItemInstanceState> ItemsGranted { get; }
         public IReadOnlyList<ProgressMilestone> Milestones { get; }
         public bool StageCompleted { get; }
+        public bool LocationCompleted { get; }
         public ContentId SelectedStageId { get; }
         public EncounterClearResult(bool applied, long revision, GameNumber expGranted,
             IReadOnlyList<ItemInstanceState> itemsGranted, IReadOnlyList<ProgressMilestone> milestones,
-            bool stageCompleted, ContentId selectedStageId)
+            bool stageCompleted, ContentId selectedStageId, bool locationCompleted = false)
         {
             Applied = applied; Revision = revision; ExpGranted = expGranted;
             ItemsGranted = itemsGranted; Milestones = milestones;
             StageCompleted = stageCompleted; SelectedStageId = selectedStageId;
+            LocationCompleted = locationCompleted;
+        }
+    }
+
+    public readonly struct OfflineSettlementResult
+    {
+        public bool Applied { get; }
+        public long Revision { get; }
+        public ContentId StageId { get; }
+        public long VirtualClears { get; }
+        public GameNumber ExpGranted { get; }
+        public int ItemsGranted { get; }
+        public bool CapReached { get; }
+        public OfflineSettlementResult(bool applied, long revision, ContentId stageId, long virtualClears,
+            GameNumber expGranted, int itemsGranted, bool capReached)
+        {
+            Applied = applied; Revision = revision; StageId = stageId; VirtualClears = virtualClears;
+            ExpGranted = expGranted; ItemsGranted = itemsGranted; CapReached = capReached;
         }
     }
 
@@ -396,7 +434,7 @@ namespace IBM.Application
     }
 
     // One writer. A rejected command never swaps in its draft or advances RNG.
-    public sealed class GameSession
+    public sealed partial class GameSession
     {
         private GameState _state;
         private readonly ContentCatalog _catalog;
@@ -410,6 +448,120 @@ namespace IBM.Application
         }
 
         public SessionView ReadView() => new SessionView(_state);
+
+        public bool IsLocationCompleted(ContentId locationId)
+        {
+            if (!_catalog.Locations.TryGetValue(locationId, out var location)) return false;
+            bool hasBoss = false;
+            foreach (var stageId in location.StageIds)
+                if (_catalog.Stages[stageId].IsBossStage)
+                {
+                    hasBoss = true;
+                    if (!_state.Run.CompletedStages.Contains(stageId)) return false;
+                }
+            return hasBoss;
+        }
+
+        public bool IsAuthoredWorldCompleted()
+        {
+            if (_catalog.Locations.Count == 0) return false;
+            foreach (var location in _catalog.Locations.Values)
+                if (!IsLocationCompleted(location.Id)) return false;
+            return true;
+        }
+
+        // The timestamp is committed with the save when play is suspended. Repeated pause/quit
+        // callbacks must use the original departure time, not restart the absence window.
+        public void MarkOfflineDeparture(DateTime utcNow)
+        {
+            if (_state.Combat.IsResolving) throw new InvalidOperationException("Cannot suspend mid-action.");
+            if (_state.Offline.Suspended) return;
+            var draft = _state.Copy();
+            draft.Offline.AccountedThroughUtc = utcNow.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture);
+            draft.Offline.Suspended = true;
+            draft.Revision = checked(draft.Revision + 1);
+            _state = draft;
+        }
+
+        // All virtual clears use the build frozen at departure. The separate Offline RNG and
+        // accounting timestamp advance in the same draft as EXP and item grants.
+        public OfflineSettlementResult SettleOfflineReturn(DateTime utcNow, BalanceCatalog balance,
+            IEncounterRewardPolicy rewardPolicy, decimal efficiencyModifier = 1m)
+        {
+            if (balance == null) throw new ArgumentNullException(nameof(balance));
+            if (rewardPolicy == null) throw new ArgumentNullException(nameof(rewardPolicy));
+            if (_state.Combat.IsResolving) throw new InvalidOperationException("Cannot settle offline rewards mid-action.");
+            if (!_state.Offline.Suspended)
+                return new OfflineSettlementResult(false, _state.Revision, default, 0, GameNumber.Zero, 0, false);
+            DateTime now = utcNow.ToUniversalTime();
+            if (string.IsNullOrEmpty(_state.Offline.AccountedThroughUtc))
+            {
+                var empty = _state.Copy();
+                empty.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                empty.Offline.Suspended = false;
+                empty.Revision = checked(empty.Revision + 1);
+                _state = empty;
+                return new OfflineSettlementResult(true, _state.Revision, default, 0, GameNumber.Zero, 0, false);
+            }
+            if (!DateTime.TryParse(_state.Offline.AccountedThroughUtc, CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind, out var through))
+                throw new InvalidOperationException("Offline accounting timestamp is invalid.");
+            through = through.ToUniversalTime();
+            if (now <= through)
+            {
+                var empty = _state.Copy();
+                empty.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                empty.Offline.Suspended = false;
+                empty.Revision = checked(empty.Revision + 1);
+                _state = empty;
+                return new OfflineSettlementResult(true, empty.Revision, default, 0, GameNumber.Zero, 0, false);
+            }
+            var draft = _state.Copy();
+            var frozen = draft.Copy();
+            var stageId = OfflineCalculator.ChooseTarget(frozen.Run, _catalog);
+            long clears = 0;
+            bool capped = false;
+            GameNumber exp = GameNumber.Zero;
+            int itemCount = 0;
+            if (!string.IsNullOrEmpty(stageId.Value))
+            {
+                decimal residual = decimal.Parse(draft.Offline.Residual, NumberStyles.Float,
+                    CultureInfo.InvariantCulture);
+                var calculation = OfflineCalculator.Calculate(now - through, residual, efficiencyModifier, balance);
+                clears = calculation.VirtualClears;
+                capped = calculation.CapReached;
+                var stage = _catalog.Stages[stageId];
+                var encounter = _catalog.Encounters[stage.EncounterIds[stage.EncounterIds.Count - 1]];
+                var random = Pcg32.Restore(draft.Random.Offline.State, draft.Random.Offline.Increment);
+                for (long i = 0; i < clears; i++)
+                {
+                    var reward = rewardPolicy.Resolve(encounter, frozen, random);
+                    if (reward == null) throw new InvalidOperationException("Offline reward policy returned no plan.");
+                    exp = exp.Add(reward.ExpGranted);
+                    foreach (var item in reward.Items)
+                    {
+                        if (item.InstanceId != 0 || item.ItemLevel < 1 || !_catalog.Items.ContainsKey(item.DefinitionId) ||
+                            item.AffixIds == null || draft.Run.NextItemSequence == ulong.MaxValue)
+                            throw new InvalidOperationException("Offline reward policy returned an invalid item.");
+                        ValidateItemAffixes(item, _catalog);
+                        var granted = item.Copy();
+                        granted.InstanceId = draft.Run.NextItemSequence++;
+                        draft.Run.Inventory.Add(granted);
+                        itemCount = checked(itemCount + 1);
+                    }
+                }
+                draft.Random.Offline.State = random.State;
+                draft.Offline.Residual = calculation.Residual.ToString(CultureInfo.InvariantCulture);
+                draft.Run.Exp = draft.Run.Exp.Add(exp);
+            }
+            draft.Offline.LastOperationId = "offline:" + through.Ticks.ToString(CultureInfo.InvariantCulture) +
+                ":" + now.Ticks.ToString(CultureInfo.InvariantCulture);
+            draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+            draft.Offline.Suspended = false;
+            draft.Revision = checked(draft.Revision + 1);
+            _state = draft;
+            return new OfflineSettlementResult(true, draft.Revision, stageId, clears, exp, itemCount, capped);
+        }
 
         public PowerOfferResult GenerateNextPowerOffer(IPowerOfferPolicy policy = null)
         {
@@ -452,13 +604,14 @@ namespace IBM.Application
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
             ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
-            IHitTakenActionPolicy hitTakenActions = null)
+            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null)
         {
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
-                bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions);
+                bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
+                onHitControl);
             draft.Combat = result.Combat;
             draft.Random = result.Random;
             _state = draft;
@@ -568,7 +721,8 @@ namespace IBM.Application
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
             return new EncounterClearResult(true, draft.Revision, reward.ExpGranted,
-                grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId);
+                grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId,
+                stage.IsBossStage && stageCompleted);
         }
 
         public void BeginEncounter(CombatState prepared, EffectLifetimeController effects = null)
@@ -631,6 +785,9 @@ namespace IBM.Application
             if (carry && effects == null)
                 throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
             draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
+            foreach (var cooldown in _state.Combat.PowerCooldowns)
+                if (cooldown.Value.CompareTo(prepared.Time) > 0)
+                    draft.Combat.PowerCooldowns[cooldown.Key] = cooldown.Value;
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
         }
@@ -659,6 +816,21 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if (command is StartNewRunCommand reset)
+            {
+                if (reset.NewRunId == draft.Run.RunId) return "RunIdNotNew";
+                if (draft.Account.CompletedRunCount == long.MaxValue) return "RunCountLimit";
+                draft.Account.CompletedRunCount++;
+                draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
+                draft.Run = new RunState(reset.NewRunId, _catalog.StartingStageId);
+                draft.Combat = new CombatState();
+                draft.Random = SessionRandomState.Create(reset.RootSeed);
+                draft.Offline = new OfflineAccountingState
+                {
+                    AccountedThroughUtc = reset.StartedAtUtc.ToString("O", CultureInfo.InvariantCulture)
+                };
+                return null;
+            }
             if (command is SetAutoPushCommand autoPush)
             {
                 draft.Run.AutoPush = autoPush.Enabled;
@@ -706,9 +878,9 @@ namespace IBM.Application
                 if (draft.Combat.Active && primaryStatTransition == null) return "LiveStatPolicyRequired";
                 var id = PrimaryStatProgression.Id(buy.Stat);
                 draft.Run.PurchasedStats.TryGetValue(id, out long previous);
-                if (previous < 0 || previous == long.MaxValue) return "StatPurchaseLimit";
-                long next = previous + 1;
-                var cost = PrimaryStatProgression.Cost(buy.Stat, next, purchaseBalance);
+                if (previous < 0 || buy.Count <= 0 || buy.Count > long.MaxValue - previous) return "StatPurchaseLimit";
+                long next = previous + buy.Count;
+                var cost = StatPurchaseQuote.TotalCost(buy.Stat, previous, buy.Count, purchaseBalance);
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;

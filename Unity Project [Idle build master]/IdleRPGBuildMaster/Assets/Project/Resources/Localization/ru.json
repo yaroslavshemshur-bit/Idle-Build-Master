@@ -1,0 +1,1408 @@
+{
+  "entries": [
+    {
+      "key": "exp",
+      "text": "EXP"
+    },
+    {
+      "key": "exp.symbol",
+      "text": "EXP"
+    },
+    {
+      "key": "auto.title",
+      "text": "Авто\nбой"
+    },
+    {
+      "key": "auto.push",
+      "text": "Автобой"
+    },
+    {
+      "key": "location-01",
+      "text": "1. Зелёные поля"
+    },
+    {
+      "key": "hero",
+      "text": "Герой"
+    },
+    {
+      "key": "goblin",
+      "text": "Гоблин"
+    },
+    {
+      "key": "guard",
+      "text": "Страж"
+    },
+    {
+      "key": "archer",
+      "text": "Лучник"
+    },
+    {
+      "key": "stage",
+      "text": "Этап"
+    },
+    {
+      "key": "boss",
+      "text": "Босс"
+    },
+    {
+      "key": "boss.normal",
+      "text": "Обычная фаза"
+    },
+    {
+      "key": "boss.fortify",
+      "text": "Укрепление"
+    },
+    {
+      "key": "boss.exposed",
+      "text": "Уязвимость"
+    },
+    {
+      "key": "boss.",
+      "text": "Завершено"
+    },
+    {
+      "key": "battles",
+      "text": "Боёв"
+    },
+    {
+      "key": "exp.multiplier",
+      "text": "Множитель EXP:"
+    },
+    {
+      "key": "settings",
+      "text": "Настройки"
+    },
+    {
+      "key": "powers",
+      "text": "Силы"
+    },
+    {
+      "key": "on",
+      "text": "ВКЛ"
+    },
+    {
+      "key": "off",
+      "text": "ВЫКЛ"
+    },
+    {
+      "key": "zero",
+      "text": "0"
+    },
+    {
+      "key": "empty",
+      "text": ""
+    },
+    {
+      "key": "new",
+      "text": "НОВОЕ"
+    },
+    {
+      "key": "currency.pending",
+      "text": "—"
+    },
+    {
+      "key": "target",
+      "text": "▼"
+    },
+    {
+      "key": "power.symbol",
+      "text": "ϟ"
+    },
+    {
+      "key": "recovering",
+      "text": "Восстановление"
+    },
+    {
+      "key": "derived",
+      "text": "Боевые параметры"
+    },
+    {
+      "key": "tab.0",
+      "text": "Герой"
+    },
+    {
+      "key": "tab.1",
+      "text": "Снаряжение"
+    },
+    {
+      "key": "tab.2",
+      "text": "Мир"
+    },
+    {
+      "key": "tab.3",
+      "text": "Сброс"
+    },
+    {
+      "key": "tab.4",
+      "text": "Коллекция"
+    },
+    {
+      "key": "stat.0",
+      "text": "СИЛ"
+    },
+    {
+      "key": "stat.1",
+      "text": "ЖИВ"
+    },
+    {
+      "key": "stat.2",
+      "text": "ЛОВ"
+    },
+    {
+      "key": "stat.3",
+      "text": "СНР"
+    },
+    {
+      "key": "stat.info.0",
+      "text": "Сила увеличивает урон и блок."
+    },
+    {
+      "key": "stat.info.1",
+      "text": "Живучесть увеличивает максимальное здоровье и регенерацию."
+    },
+    {
+      "key": "stat.info.2",
+      "text": "Ловкость увеличивает скорость атаки и уклонение."
+    },
+    {
+      "key": "stat.info.3",
+      "text": "Сноровка увеличивает минимальный урон и точность."
+    },
+    {
+      "key": "derived.0",
+      "text": "Мин. урон"
+    },
+    {
+      "key": "derived.1",
+      "text": "Макс. урон"
+    },
+    {
+      "key": "derived.2",
+      "text": "Макс. HP"
+    },
+    {
+      "key": "derived.3",
+      "text": "Регенерация"
+    },
+    {
+      "key": "derived.4",
+      "text": "Блок"
+    },
+    {
+      "key": "derived.5",
+      "text": "Точность"
+    },
+    {
+      "key": "derived.6",
+      "text": "Уклонение"
+    },
+    {
+      "key": "derived.7",
+      "text": "Скорость атак"
+    },
+    {
+      "key": "derived.info.0",
+      "text": "Минимальный урон прямого попадания до защиты цели."
+    },
+    {
+      "key": "derived.info.1",
+      "text": "Максимальный урон прямого попадания до защиты цели."
+    },
+    {
+      "key": "derived.info.2",
+      "text": "Максимальное здоровье героя."
+    },
+    {
+      "key": "derived.info.3",
+      "text": "Количество здоровья, восстанавливаемое за секунду."
+    },
+    {
+      "key": "derived.info.4",
+      "text": "Блок снижает входящий урон с убывающей эффективностью."
+    },
+    {
+      "key": "derived.info.5",
+      "text": "Точность сравнивается с уклонением цели."
+    },
+    {
+      "key": "derived.info.6",
+      "text": "Уклонение сравнивается с точностью атакующего."
+    },
+    {
+      "key": "derived.info.7",
+      "text": "Число атак в секунду, рассчитанное из рейтинга скорости атаки."
+    },
+    {
+      "key": "exp.info",
+      "text": "EXP расходуется на основные характеристики. Множитель влияет на получаемый EXP, а не на прогресс мира."
+    },
+    {
+      "key": "need",
+      "text": "Нужно"
+    },
+    {
+      "key": "no.purchases",
+      "text": "Нет покупок"
+    },
+    {
+      "key": "mode.0",
+      "text": "1"
+    },
+    {
+      "key": "mode.1",
+      "text": "10"
+    },
+    {
+      "key": "mode.2",
+      "text": "Макс"
+    },
+    {
+      "key": "close",
+      "text": "Закрыть"
+    },
+    {
+      "key": "confirm",
+      "text": "Подтвердить"
+    },
+    {
+      "key": "choose.power",
+      "text": "Выбери силу"
+    },
+    {
+      "key": "choose.info",
+      "text": "Выбери одну силу и подтверди выбор."
+    },
+    {
+      "key": "error",
+      "text": "Действие недоступно."
+    },
+    {
+      "key": "next.phase",
+      "text": "Эта вкладка будет подключена на следующем этапе интерфейса."
+    },
+    {
+      "key": "world.info",
+      "text": "Навигация по миру будет подключена на следующем этапе интерфейса."
+    },
+    {
+      "key": "settings.info",
+      "text": "Бой продолжается, пока открыто это окно."
+    },
+    {
+      "key": "language.choose",
+      "text": "Язык интерфейса"
+    },
+    {
+      "key": "seconds.short",
+      "text": "с"
+    },
+    {
+      "key": "per.second",
+      "text": "/с"
+    },
+    {
+      "key": "P001",
+      "text": "Мощь великана"
+    },
+    {
+      "key": "P002",
+      "text": "Шаг ветра"
+    },
+    {
+      "key": "P003",
+      "text": "Тренировка точности"
+    },
+    {
+      "key": "P004",
+      "text": "Железное тело"
+    },
+    {
+      "key": "P005",
+      "text": "Клеймо бури"
+    },
+    {
+      "key": "P006",
+      "text": "Призрачный шаг"
+    },
+    {
+      "key": "P007",
+      "text": "Огненный оберег"
+    },
+    {
+      "key": "P008",
+      "text": "Силовая хватка"
+    },
+    {
+      "key": "P009",
+      "text": "Боевое чутьё"
+    },
+    {
+      "key": "P010",
+      "text": "Облик трикстера"
+    },
+    {
+      "key": "P001.description",
+      "text": "Сила ×10."
+    },
+    {
+      "key": "P002.description",
+      "text": "Ловкость ×10."
+    },
+    {
+      "key": "P003.description",
+      "text": "Сноровка ×10."
+    },
+    {
+      "key": "P004.description",
+      "text": "Живучесть ×10."
+    },
+    {
+      "key": "P005.description",
+      "text": "Шанс 50% игнорировать половину блока. Шанс 20% оглушить на 1 с; перезарядка 1 с."
+    },
+    {
+      "key": "P006.description",
+      "text": "Шанс 20% контратаковать после попадания по герою. Первая атака за героем."
+    },
+    {
+      "key": "P007.description",
+      "text": "Возвращает 20% урона атакующему. Игнорирует 20% блока."
+    },
+    {
+      "key": "P008.description",
+      "text": "Максимальный урон ×10."
+    },
+    {
+      "key": "P009.description",
+      "text": "Точность ×5. Получаемый EXP ×5."
+    },
+    {
+      "key": "P010.description",
+      "text": "Шанс 10%, что атакующий ударит себя. Первая атака за героем."
+    },
+    {
+      "key": "P001.strength",
+      "text": "Сила"
+    },
+    {
+      "key": "P002.agility",
+      "text": "Ловкость"
+    },
+    {
+      "key": "P003.dexterity",
+      "text": "Сноровка"
+    },
+    {
+      "key": "P004.vitality",
+      "text": "Живучесть"
+    },
+    {
+      "key": "P005.stun",
+      "text": "Оглушение"
+    },
+    {
+      "key": "P005.block-bypass",
+      "text": "Пробивание блока"
+    },
+    {
+      "key": "P006.counter",
+      "text": "Контратака"
+    },
+    {
+      "key": "P006.initiative",
+      "text": "Инициатива"
+    },
+    {
+      "key": "P007.reflect",
+      "text": "Отражение"
+    },
+    {
+      "key": "P007.block-bypass",
+      "text": "Пробивание блока"
+    },
+    {
+      "key": "P008.max-damage",
+      "text": "Макс. урон"
+    },
+    {
+      "key": "P009.accuracy",
+      "text": "Точность"
+    },
+    {
+      "key": "P010.self-attack",
+      "text": "Самоатака"
+    },
+    {
+      "key": "P010.initiative",
+      "text": "Инициатива"
+    },
+    {
+      "key": "item.hobgoblin-bulwark",
+      "text": "Оплот хобгоблина"
+    },
+    {
+      "key": "location-01.slot-001.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-002.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-003.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-004.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-005.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-006.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-007.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-008.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-009.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-010.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-011.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-012.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-013.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-014.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-015.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-016.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-017.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-018.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-019.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-020.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-021.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-021.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-022.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-022.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-023.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-023.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-024.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-024.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-025.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-025.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-026.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-026.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-027.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-027.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-028.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-028.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-029.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-029.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-030.grunt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-030.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-031.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-031.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-032.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-032.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-033.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-033.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-034.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-034.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-035.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-035.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-036.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-036.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-037.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-037.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-038.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-038.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-039.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-039.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-040.scout-1",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-040.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-041.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-042.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-043.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-044.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-045.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-046.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-047.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-048.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-049.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-050.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-051.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-051.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-051.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-052.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-052.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-052.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-053.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-053.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-053.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-054.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-054.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-054.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-055.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-055.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-055.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-056.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-056.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-056.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-057.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-057.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-057.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-058.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-058.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-058.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-059.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-059.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-059.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-060.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-060.grunt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-060.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-061.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-061.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-061.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-061.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-062.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-062.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-062.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-062.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-063.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-063.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-063.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-063.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-064.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-064.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-064.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-064.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-065.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-065.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-065.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-065.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-066.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-066.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-066.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-066.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-067.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-067.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-067.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-067.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-068.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-068.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-068.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-068.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-069.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-069.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-069.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-069.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-070.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-070.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-070.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-070.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-071.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-072.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-073.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-074.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-075.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-076.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-077.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-078.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-079.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-080.hobgoblin-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-081.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-082.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-083.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-084.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-085.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-086.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-087.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-088.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-089.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-1",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-2",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-3",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-4",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-5",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-090.runt-6",
+      "text": "Гоблин"
+    },
+    {
+      "key": "location-01.slot-091.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-091.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-091.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-092.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-092.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-092.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-093.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-093.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-093.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-094.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-094.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-094.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-095.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-095.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-095.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-096.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-096.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-096.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-097.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-097.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-097.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-098.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-098.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-098.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-099.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-099.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-099.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-100.guard-1",
+      "text": "Гоблин-страж"
+    },
+    {
+      "key": "location-01.slot-100.scout-2",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.slot-100.scout-3",
+      "text": "Гоблин-разведчик"
+    },
+    {
+      "key": "location-01.chieftain",
+      "text": "Вождь гоблинов"
+    }
+  ]
+}

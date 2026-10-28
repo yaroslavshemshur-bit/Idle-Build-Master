@@ -239,11 +239,11 @@ There is no separate Item Level RNG in the first Location.
 
 ```
 Common = 1
-Uncommon = 2
-Rare = 3
-Epic = 4
-Legendary = 5
-Godlike = 6
+Uncommon = 1
+Rare = 2
+Epic = 2
+Legendary = 3
+Godlike = 3
 ```
 
 First affix is always one of:
@@ -449,7 +449,7 @@ A player should already feel that Powers and stat allocation matter, but the fir
 13. First Boss is the Goblin Chieftain.
 14. Goblin Chieftain visually communicates Fortify through a large shield and a 16-hit break indicator.
 15. First Location art should primarily reuse two base bodies plus equipment/scale/pose variation.
-16. Common through Godlike use 1 through 6 affixes respectively.
+16. Owner revision 2026-10-28: Common through Godlike use 1 / 1 / 2 / 2 / 3 / 3 ordinary stat affixes, maximum three. An authored special effect is separate from this limit; named-item affix rules remain unchanged.
 17. Item Level equals source reference-equivalent level in this Location.
 18. AffixPower uses max(1, round(ItemLevel / 5)).
 19. Normal encounters have a 20% procedural gear chance after unlock.

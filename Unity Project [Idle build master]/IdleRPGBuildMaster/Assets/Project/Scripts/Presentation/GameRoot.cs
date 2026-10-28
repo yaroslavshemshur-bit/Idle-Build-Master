@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Security.Cryptography;
+using System.Collections.Generic;
 using IBM.Application;
 using IBM.Authoring;
 using IBM.Domain;
@@ -17,10 +18,18 @@ namespace IBM.Presentation
         [SerializeField] private InterfaceTuningAsset interfaceAsset;
 
         private SaveCoordinator _saves;
+        private CatalogGameplayLoop _gameplay;
+        private ICombatClockAdjustment _clockAdjustment;
+        private RealTimeResidue _frameResidue = new RealTimeResidue();
+        private long _pendingMicroseconds;
+        private bool _away;
+        private bool _paused;
+        private bool _focused = true;
         public GameSession Session { get; private set; }
         public ContentCatalog Content { get; private set; }
         public BalanceCatalog Balance { get; private set; }
         public InterfaceTuningAsset Interface => interfaceAsset;
+        public OfflineSettlementResult LastOfflineSettlement { get; private set; }
         public event Action<SessionView> ViewChanged;
 
         private void Awake()
@@ -29,16 +38,23 @@ namespace IBM.Presentation
                 throw new InvalidOperationException("GameRoot requires content, balance and interface ScriptableObjects.");
             Balance = balanceAsset.Compile();
             interfaceAsset.Validate();
-            Content = contentAsset.Compile(balance: Balance);
-            var firstStage = Content.StartingStageId;
+            // The catalog includes future-trigger definitions. The gameplay loop rejects an
+            // owned effect until its execution handler is installed.
+            var authoredOperations = new HashSet<EffectOperation>();
+            foreach (EffectOperation operation in Enum.GetValues(typeof(EffectOperation)))
+                authoredOperations.Add(operation);
+            Content = contentAsset.Compile(authoredOperations, Balance);
             var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, 1, Pcg32.AlgorithmVersion,
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
-            var state = store.ReadCandidatesNewestFirst().Count == 0
-                ? NewGame(firstStage, versions)
+            bool restoring = store.ReadCandidatesNewestFirst().Count != 0;
+            var state = !restoring
+                ? NewGame(Content, versions)
                 : _saves.RestoreOrThrow();
             Session = new GameSession(state, Content);
+            ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
+            if (restoring) ResumeOffline();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -46,30 +62,122 @@ namespace IBM.Presentation
         public CommandResult Execute(GameCommand command)
         {
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");
-            var result = Session.Execute(command);
+            CombatBuildTransition transition = _clockAdjustment == null ? null :
+                new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content, Balance), _clockAdjustment);
+            var result = Session.Execute(command, transition, Balance, transition);
             if (result.Status == CommandStatus.Applied) ViewChanged?.Invoke(Session.ReadView());
             return result;
+        }
+
+        // A voluntary reset is an application command; presentation can expose it later.
+        public CommandResult StartNewRun()
+        {
+            if (_away) throw new InvalidOperationException("Cannot reset while the game is suspended.");
+            var bytes = new byte[8];
+            using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
+            var result = Execute(new StartNewRunCommand(Guid.NewGuid().ToString("N"),
+                Session.ReadView().Revision, Guid.NewGuid().ToString("N"),
+                BitConverter.ToUInt64(bytes, 0), DateTime.UtcNow));
+            if (result.Status == CommandStatus.Applied)
+            {
+                _pendingMicroseconds = 0;
+                _frameResidue = new RealTimeResidue();
+                Save();
+            }
+            return result;
+        }
+
+        public void ConfigureGameplay(IPowerOfferPolicy offers)
+        {
+            if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");
+            int attackPriority = SchedulerPriority("gameplay.priority.attack");
+            int revivePriority = SchedulerPriority("gameplay.priority.revive");
+            _clockAdjustment = new RelativeCombatClockAdjustment(Balance, attackPriority, revivePriority);
+            _gameplay = new CatalogGameplayLoop(Session, Content, Balance, new NearestCombatTargetPolicy(), offers,
+                new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)),
+                HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,
+                attackPriority, revivePriority,
+                SchedulerPriority("gameplay.priority.boss"),
+                SchedulerPriority("gameplay.priority.effect_expiry"),
+                SchedulerPriority("gameplay.max_events_per_frame"));
+        }
+
+        private int SchedulerPriority(string key) => checked((int)Balance.Require(new ContentId(key),
+            BalanceValueKind.Integer).Number.ToBoundedDouble());
+
+        private void Update()
+        {
+            if (_gameplay == null || _away) return;
+            _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
+            long before = Session.CombatMicroseconds;
+            var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
+            _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
+                (result.Combat.Time.Microseconds - before));
+            ViewChanged?.Invoke(Session.ReadView());
         }
 
         public void Save() => _saves?.Save(Session);
 
         private void OnApplicationPause(bool paused)
         {
-            if (paused && Session != null) Save();
+            _paused = paused;
+            SynchronizeOfflineLifecycle();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            _focused = focused;
+            SynchronizeOfflineLifecycle();
         }
 
         private void OnApplicationQuit()
         {
-            if (Session != null) Save();
+            if (!_away) SuspendOffline();
         }
 
-        private static GameState NewGame(ContentId firstStage, VersionStamp versions)
+        private void SynchronizeOfflineLifecycle()
+        {
+            if (_paused || !_focused) SuspendOffline();
+            else if (_away) ResumeOffline();
+        }
+
+        private void SuspendOffline()
+        {
+            if (Session == null || _away) return;
+            Session.MarkOfflineDeparture(DateTime.UtcNow);
+            Save();
+            _away = true;
+        }
+
+        private void ResumeOffline()
+        {
+            if (Session == null) return;
+            LastOfflineSettlement = Session.SettleOfflineReturn(DateTime.UtcNow, Balance,
+                new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)));
+            if (LastOfflineSettlement.Applied) Save();
+            _away = false;
+            ViewChanged?.Invoke(Session.ReadView());
+        }
+
+        private static GameState NewGame(ContentCatalog content, VersionStamp versions)
         {
             var bytes = new byte[8];
             using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
             ulong seed = BitConverter.ToUInt64(bytes, 0);
-            return new GameState(new AccountState(Guid.NewGuid().ToString("N")),
-                new RunState(Guid.NewGuid().ToString("N"), firstStage), new CombatState(), versions,
+            var account = new AccountState(Guid.NewGuid().ToString("N"));
+            account.DiscoveredStages.Add(content.StartingStageId);
+            int firstOfferPoint = int.MaxValue;
+            ProgressMilestone? firstOffer = null;
+            foreach (var location in content.Locations.Values)
+                foreach (var milestone in location.Milestones)
+                    if (milestone.Kind == ProgressMilestoneKind.PowerChoice &&
+                        milestone.FixedOfferOptions.Count != 0 && milestone.Point < firstOfferPoint)
+                    { firstOfferPoint = milestone.Point; firstOffer = milestone; }
+            if (firstOffer.HasValue)
+                foreach (var power in firstOffer.Value.FixedOfferOptions)
+                    account.UnlockedPowers.Add(power);
+            return new GameState(account,
+                new RunState(Guid.NewGuid().ToString("N"), content.StartingStageId), new CombatState(), versions,
                 SessionRandomState.Create(seed), new OfflineAccountingState
                 {
                     AccountedThroughUtc = DateTime.UtcNow.ToString("O")

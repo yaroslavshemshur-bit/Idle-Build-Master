@@ -1,7 +1,8 @@
 # Items
 
-**Status:** Draft v0.2  
-**Date:** 2026-09-28
+**Status:** selected v1 named run-item content; initial balance
+
+**Date:** 2026-10-09
 
 ## Purpose
 
@@ -79,3 +80,19 @@ Hobgoblin Bulwark does **not** roll ordinary procedural affixes in the first imp
 It is a predictable targeted named drop whose identity is its unique Block → Max Damage conversion.
 
 Future named items may explicitly opt into hybrid fixed + procedural affixes if authored that way.
+
+# Locations 02–04 — additional named run items
+
+These are project-authored additions under the delegated small-world task. The [Location specification](Locations_02_04.md) defines their source profiles. All three have an independent 5% roll per completed Stage-8 Elite battle, alongside that battle's procedural roll. ItemLevel is `floor(source depth)`, without RNG. No procedural affixes are rolled. ItemLevel is descriptive for these fixed scaling effects; it does not multiply them.
+
+| ID / name | Slot | Source | Fixed effects |
+|---|---|---|---|
+| I002 — Quarry Sigil / Печать карьера | Accessory | Location 2 Stage 8, Quarry Enforcer | MaxDamage += 2 × fully resolved DEX |
+| I003 — Scout Charm / Талисман разведчика | Accessory | Location 3 Stage 8, Veteran Raider | Accuracy ×2; Evasion ×2 |
+| I004 — Warden Heart / Сердце хранителя | Chest | Location 4 Stage 8, Inner Guard | MaxHealth ×1.5; Regeneration ×2 |
+
+I002's conversion updates dynamically and adds before receiving MaxDamage multipliers, like I001's Block conversion. It gives a Dexterity build an alternative to I001; both occupy the same slot. I003 supports reliable hits, avoidance and Accuracy-to-MinDamage synergies. I004 trades the Chest slot's procedural affixes for scaling survival. I003/I004 use the existing derived-stat multiplier layer; changing MaxHealth preserves current HP percentage and never grants a free heal. Unequipping removes the corresponding contribution immediately.
+
+First discoveries unlock C006/C007/C008 respectively; see [Collections](Collections.md). Physical copies are ordinary run gear: only equipped instances receive the selected reset-retention roll, and a Collection record does not protect them. Duplicates can drop and count as new finds, but discovery rewards grant once. These are not items from the deferred special-buff system.
+
+No named drop is a required key for a Boss or upgrade. At 5%, expected clears per copy are 20; compression means fewer mandatory attempts, not a compensating drop-rate increase. Players can deliberately farm the eligible Stage if they want a specific item.

@@ -38,6 +38,13 @@ namespace IBM.Authoring
         public AuthoredNumber minDamage = new AuthoredNumber();
         public AuthoredNumber maxDamage = new AuthoredNumber();
         public double attackIntervalSeconds;
+        public double distanceFromHero = 1d;
+        [Range(0f, 1f)] public double stunDurationMultiplier = 1d;
+        public bool usePrimaryAttributes;
+        public AuthoredNumber strength = new AuthoredNumber();
+        public AuthoredNumber vitality = new AuthoredNumber();
+        public AuthoredNumber agility = new AuthoredNumber();
+        public AuthoredNumber dexterity = new AuthoredNumber();
         public string[] tags = Array.Empty<string>();
         public string behaviorId;
     }
@@ -60,6 +67,7 @@ namespace IBM.Authoring
         public StatModifierKind statKind;
         public CombatStat sourceStat;
         public double durationSeconds;
+        public double cooldownSeconds;
     }
     [Serializable] public sealed class PowerRecord { public string id; public string[] effectIds = Array.Empty<string>(); }
     [Serializable] public sealed class ItemRecord { public string id; public string slot; public string[] effectIds = Array.Empty<string>(); }
@@ -137,10 +145,13 @@ namespace IBM.Authoring
                     m.kind, OptionalId(m.rewardId), m.firstRunOnly, Ids(m.fixedOfferOptionIds))), x.progressStageCount));
             var stageDefs = Convert(stages, "stage", x => new StageDefinition(Id(x.id), Id(x.locationId), Ids(x.encounterIds), x.baseRequiredEncounters, x.isBossStage));
             var encounterDefs = Convert(encounters, "encounter", x => new EncounterDefinition(Id(x.id), Ids(x.enemyIds), x.expBudget.Compile(), OptionalId(x.lootTableId)));
-            var enemyDefs = Convert(enemies, "enemy", x => new EnemyDefinition(Id(x.id), x.maxHp.Compile(), x.minDamage.Compile(), x.maxDamage.Compile(), SimDuration.FromSeconds(x.attackIntervalSeconds), x.tags, OptionalId(x.behaviorId)));
+            var enemyDefs = Convert(enemies, "enemy", x => new EnemyDefinition(Id(x.id), x.maxHp.Compile(), x.minDamage.Compile(), x.maxDamage.Compile(), SimDuration.FromSeconds(x.attackIntervalSeconds), x.tags, OptionalId(x.behaviorId),
+                x.usePrimaryAttributes ? new PrimaryAttributes(x.strength.Compile(), x.vitality.Compile(), x.agility.Compile(), x.dexterity.Compile()) : (PrimaryAttributes?)null,
+                x.distanceFromHero, x.stunDurationMultiplier));
             var effectDefs = Convert(effects, "effect", x => new EffectDefinition(Id(x.id), x.trigger,
                 x.operation, x.magnitude.Compile(), x.probability, Ids(x.childEffectIds),
-                x.statTarget, x.statKind, x.sourceStat, SimDuration.FromSeconds(x.durationSeconds)));
+                x.statTarget, x.statKind, x.sourceStat, SimDuration.FromSeconds(x.durationSeconds),
+                SimDuration.FromSeconds(x.cooldownSeconds)));
             var powerDefs = Convert(powers, "power", x => new PowerDefinition(Id(x.id), Ids(x.effectIds)));
             var itemDefs = Convert(items, "item", x => new ItemDefinition(Id(x.id), x.slot, Ids(x.effectIds)));
             var lootDefs = Convert(lootTables, "loot table", x => new LootTableDefinition(Id(x.id), Convert(x.entries, "loot entry", e => new LootEntry(Id(e.itemId), e.weight))));
