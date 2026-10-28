@@ -52,7 +52,7 @@ Use one portrait shell with combat above the development panel. There is no sepa
 |---|---|---|
 | Shared combat shell | Location, Stage and actual fight progress; hero/enemies and HP; target, attack readiness and key effects; EXP; Auto Push; Powers and Settings access | Ordinary group, Elite, Boss phases/break counter, downed recovery, pending choice, final authored Boss completed |
 | Stats panel | Spendable EXP; four primary-stat purchase rows with total value, purchase amount, cost and action; derived stats and contribution breakdowns | Affordable/unaffordable, live value changes, selected purchase quantity |
-| Gear panel | Six equipped slots only; item inspection. New drops use manual replace/discard in the separate replacement flow; no inventory, sort/filter, unequip-to-storage, Lock or Auto Equip (owner revision 2026-10-28) | Empty slots, 1/2/3 stats by rarity, separate special effect, named items and equipped retention eligibility |
+| Gear panel | Six equipped slots only; item inspection. New drops use manual replace/sell-for-EXP in the separate replacement flow; price is based on the item's source Location, formula pending (later owner clarification 2026-10-28). No inventory, sort/filter, unequip-to-storage, Lock or Auto Equip | Empty slots, 1/2/3 stats by rarity, separate special effect, named items and equipped retention eligibility |
 | World panel | Four Locations, Stage/Boss list, current frontier, selected online/offline farm targets, milestone and known-drop information | Undiscovered, permanently discovered but inaccessible this run, available, completed, Boss required, no fifth Location |
 | Reset panel | Owned points separately from projected reward; upgrade catalog with current/next effect, cost and unlock condition; carryover selection; reset summary and confirmation | Before reset unlock, locked upgrade families, insufficient points, maxed upgrade, zero reward, zero/positive portable capacity, unused capacity, retention chance |
 | Collections panel | Eight tracks; lifetime counter, tier, next threshold/reward; detail with earned/future tiers and farming source | In progress/completed, unique discovered/undiscovered, item discovered but physical copy lost; rewards are automatic |
@@ -114,7 +114,7 @@ Do not place every derived stat and formula on the Combat screen.
 
 There is no authoritative Gear Score.
 
-The UI may show individual stat gains/losses, but it must not resolve a replacement automatically. The player accepts or discards the new item; Auto Equip is excluded by the owner revision of 2026-10-28.
+The UI may show individual stat gains/losses, but it must not resolve a replacement automatically. The player accepts or sells the new item for EXP; Auto Equip is excluded by the owner revision of 2026-10-28.
 
 Items with trade-offs must show:
 
@@ -161,7 +161,7 @@ EXP spending and primary / derived stat inspection.
 
 ### Gear
 
-Six equipped items and inspection; a new drop leads to a separate manual replace/discard flow. No inventory.
+Six equipped items and inspection; a new drop leads to a separate manual replace/sell flow. No inventory.
 
 ### World
 
@@ -1112,12 +1112,12 @@ If several unlock simultaneously:
 
 ## Purpose
 
-Inspect the six equipped slots. Owner revision, 2026-10-28: no inventory or storage; a new item can only replace the item in its matching slot or be discarded. Replaced gear is removed rather than stored. See the [Equipment preparation/art brief](04_Equipment_Screen_Preparation.md).
+Inspect the six equipped slots. Owner revision, 2026-10-28: no inventory or storage; a new item can only replace the item in its matching slot or be sold for EXP (later clarification). Replaced gear is removed rather than stored. See the [Equipment preparation/art brief](04_Equipment_Screen_Preparation.md).
 
 ## Header
 
 - Gear title;
-- info action explaining the six-slot replace/discard model.
+- info action explaining the six-slot replace/sell model.
 
 No universal Gear Score.
 
@@ -1189,11 +1189,11 @@ Avoid green/red coloring as the only signal; use +/- text and icons.
 For a new drop:
 
 - Replace (Equip when the matching slot is empty): accept the new instance and remove the previous equipped instance;
-- Discard new item: keep current equipment unchanged.
+- Sell new item for {price} EXP: keep current equipment unchanged, remove the new candidate and grant EXP once. Price uses the Location where that item was found, not the current Location; the exact formula is pending.
 
 An equipped item can be inspected; it cannot be moved into storage. There is no inventory or Lock / Unlock action.
 
-Sell/Salvage is not shown until that system is designed.
+Manual sale of the new candidate is required by the later owner clarification of 2026-10-28. Salvage and broader inventory/shop sale controls remain outside scope.
 
 ## Named item example
 
@@ -1207,7 +1207,7 @@ Tooltip on “current Block” clarifies it updates dynamically.
 
 # 18. Item drop presentation
 
-**Owner revision, 2026-10-28:** the rarity-specific visuals below describe acquisition feedback only. They do not automatically equip, discard or place an item in a bag. A pending new item requires the explicit replace/discard decision defined in Gear. The older default combat-pause statements in this section are provisional for the future replacement flow; specify its pause and delivery rules separately before implementation.
+**Owner revision, 2026-10-28, including later sale clarification:** the rarity-specific visuals below describe acquisition feedback only. They do not automatically equip, sell or place an item in a bag. A pending new item requires the explicit replace/sell decision defined in Gear. The older default combat-pause statements in this section are provisional for the future replacement flow; specify its pause and delivery rules separately before implementation.
 
 ## Common / Uncommon
 
@@ -1820,7 +1820,7 @@ Tooltip / inline explanation.
 
 ## Equipment replacement
 
-The player explicitly accepts a new item into its matching slot or discards that new item. Acceptance removes the old instance; there is no inventory, Lock or Auto Equip. Detailed replacement-screen interaction is deferred to its own task.
+The player explicitly accepts a new item into its matching slot or sells that new item for EXP based on its source Location (formula pending). Acceptance removes the old instance; there is no inventory, Lock or Auto Equip. Detailed replacement-screen interaction is deferred to its own task.
 
 ## Leaving blocking Power Choice
 
@@ -2104,7 +2104,7 @@ The following are intentionally not required for the first playable implementati
 1. Exact colors, fonts and component styling within the approved casual mobile direction (Gear Defenders / Lucky Defense).
 2. Exact bottom-navigation iconography.
 3. Whether Stats eventually gets Buy ×10 / Buy Max.
-4. Sell / salvage / auto-disposal UI.
+4. Salvage / auto-disposal and broader sale UI beyond the approved manual sale of a new item in its replacement screen.
 5. Exact reset / Prestige screen.
 6. Collections screen layout.
 7. Achievement / Mastery screen layout.

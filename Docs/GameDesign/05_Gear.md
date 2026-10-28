@@ -1,11 +1,20 @@
 # 05 — Gear
 
-**Status:** v0.5 — equipment lifecycle and affix-count revision approved by owner
+**Status:** v0.6 — manual sale for EXP approved; pricing formula pending
 **Date:** 2026-10-28
 
 ## Owner revision — 2026-10-28
 
-The player has six equipped slots and **no inventory or item storage**. A newly received item offers only two outcomes: replace the item in its matching slot, or discard the new item. Replacing removes the old instance; it does not move to a bag. An empty slot uses the same acceptance action to equip the new item. There is no unequip-to-storage action, deferred stash, Auto Equip, item lock, inventory filter or inventory sorting in this version.
+The player has six equipped slots and **no inventory or item storage**. A newly received item offers only two outcomes: replace the item in its matching slot, or **sell the new item for EXP**. This later owner clarification replaces the earlier discard-without-reward rule. Replacing removes the old instance; it does not move to a bag. An empty slot uses the same acceptance action to equip the new item. There is no unequip-to-storage action, deferred stash, Auto Equip, item lock, inventory filter or inventory sorting in this version.
+
+### Sale price and source Location — later owner clarification, 2026-10-28
+
+- The sale price is calculated relative to the **Location where that item was found**, not the player's current Location when selling it.
+- The item/reward provenance must retain a stable source Location ID for this calculation. Retaining/equipping an instance does not change its original source.
+- The replacement screen shows `Sell for {price} EXP`; selling removes the new candidate and grants that EXP once, leaving current equipment unchanged.
+- Accepting the new item continues to remove the previous equipped instance. The sale reward here belongs to the explicit sale of the new candidate.
+- **Unresolved:** exact formula, per-Location base values, rounding, other pricing factors and treatment of legacy items with unknown source. The mockup's `400 EXP` is illustrative, not approved balance. Do not substitute the current Location for missing provenance or invent a price.
+- This is a documentation revision; sale commands, provenance/save migration and replacement-screen runtime are not implemented by it.
 
 Ordinary items have **at most three stat affixes**, with counts **1 / 1 / 2 / 2 / 3 / 3** for Common / Uncommon / Rare / Epic / Legendary / Godlike. A special effect is separate from that limit; this does not grant a new special effect to any item that lacks one in its definition. Named items retain their authored rules, including no ordinary procedural affixes unless explicitly opted in.
 
@@ -255,7 +264,7 @@ The UI can show stat differences, but should not claim one item is universally b
 
 ## Manual equipment
 
-The player decides whether to equip each newly received item in its matching slot or discard that new item. A replacement destroys the previous equipped instance; it cannot be stored or recovered from an inventory. Discarding the new item leaves the currently equipped item unchanged. A newly accepted item fills an empty matching slot without displacing another item.
+The player decides whether to equip each newly received item in its matching slot or sell that new item for EXP. A replacement destroys the previous equipped instance; it cannot be stored or recovered from an inventory. Selling the new item leaves the currently equipped item unchanged and pays the approved source-Location-based price. A newly accepted item fills an empty matching slot without displacing another item.
 
 The item comparison UI should show:
 
@@ -268,7 +277,7 @@ Manual choice is the authoritative behavior.
 
 ## Manual choice only
 
-Auto Equip and Lock are removed from the current scope. Even a numerically stronger drop is resolved through the player's replace/discard choice. Inspection of equipped gear does not offer a way to move it to storage. Reset retention is governed separately below.
+Auto Equip and Lock are removed from the current scope. Even a numerically stronger drop is resolved through the player's replace/sell choice. Inspection of equipped gear does not offer a way to move it to storage. Reset retention is governed separately below.
 
 ## Gear and buildcraft
 
@@ -301,7 +310,7 @@ This is the most valuable long-term gear design space.
 
 ## No inventory or storage
 
-Only the six equipped slots are player item storage. A new drop is a candidate for an immediate replace/discard decision, not a stored spare. The Equipment panel displays these six slots; it has no bag, item count/capacity, filters, sorting, sell or salvage controls. Discard is not a sale or salvage action and does not introduce a currency or resource reward.
+Only the six equipped slots are player item storage. A new drop is a candidate for an immediate replace/sell decision, not a stored spare. The Equipment panel displays these six slots; it has no bag, item count/capacity, filters, sorting or salvage controls. Manual sale for EXP belongs to the new-item replacement screen, not a separate inventory or shop.
 
 Multiple-drop and offline candidate delivery rules remain to be specified with the replacement flow. A transient/durable pending decision must not become an inventory where the player saves items for later builds.
 
@@ -408,7 +417,7 @@ The first Location includes:
 - procedural affixes;
 - item comparison;
 - manual equip;
-- manual replace/discard choice without inventory;
+- manual replace/sell-for-EXP choice without inventory;
 - one explicit targeted named-item farm source.
 
 All six slots have equal weight under D19. [Locations 2–4](../Content/Locations_02_04.md) specify the complete first-version continuation loot tables and named drops; later content beyond that set is deferred.
@@ -421,7 +430,7 @@ All six slots have equal weight under D19. [Locations 2–4](../Content/Location
 4. Rarity does not override build-specific item value.
 5. There is no authoritative universal Gear Score.
 6. Manual equipment is always available.
-7. Auto Equip is excluded; accepting or discarding a new item is a manual choice (2026-10-28).
+7. Auto Equip is excluded; accepting or selling a new item is a manual choice (2026-10-28).
 8. All replacement trade-offs are reviewed by the player.
 9. Lock is excluded together with automatic item handling (2026-10-28).
 10. Most gear initially resets with the run.
@@ -437,17 +446,17 @@ All six slots have equal weight under D19. [Locations 2–4](../Content/Location
 20. Normal/Elite rarity chances are 60/25/10/4/0.9/0.1% from Common through Godlike.
 21. First Boss guarantees one procedural item with Rare/Epic/Legendary/Godlike chances of 60/30/9/1%.
 22. Stage 8 Hobgoblin Guard has a separate 5% named-item roll for Hobgoblin Bulwark.
-23. No inventory or storage: keep only the six equipped items; accept a drop into its matching slot or discard it (2026-10-28).
+23. No inventory or storage: keep only the six equipped items; accept a drop into its matching slot or sell it for EXP (2026-10-28, later sale clarification).
 24. Named items do not roll ordinary procedural affixes unless the item definition explicitly opts in.
 25. Replacing an equipped item removes the old instance rather than storing it (2026-10-28).
-26. Discarding the new item leaves the equipped item unchanged; an empty slot may receive the new item through acceptance (2026-10-28).
+26. Selling the new item leaves the equipped item unchanged and grants EXP based on its source Location; an empty slot may receive the new item through acceptance (2026-10-28, later sale clarification).
 27. Location Boss guaranteed gear is a first-clear-per-run reward under Run Progression rules.
 
 ## Later / not required for the first playable Location
 
 The following do not block current implementation:
 
-1. Sell / salvage / auto-disposal behavior.
+1. Salvage / auto-disposal beyond the approved manual sale of a new candidate. Manual-sale pricing requires the separate formula decision above.
 2. Exact retained-gear progression.
 3. Exact slot weighting / slot biases.
 4. Later-location rarity and Item Level progression.

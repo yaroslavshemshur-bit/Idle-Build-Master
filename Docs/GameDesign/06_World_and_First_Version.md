@@ -13,7 +13,7 @@ The first complete content set contains four Locations, 40 ordinary Stages, four
 | Topic | V1 rule |
 |---|---|
 | Reset start | Every run starts at Location 1, Stage 1. Later start points are deferred. |
-| Run gear | Independent retention roll for each equipped instance, at most six; no inventory/storage (owner revision 2026-10-28). New drops use manual replace/discard. Named items use the same retention chance. Surviving items keep their slots and identity. |
+| Run gear | Independent retention roll for each equipped instance, at most six; no inventory/storage (owner revision 2026-10-28). New drops use manual replace/sell for EXP based on the item's source Location; formula pending (later clarification). Named items use the same retention chance. Surviving items keep their slots and identity. |
 | Retention chance | `1-0.9^n`, with exact 100% at level 94; no retention from item lock or Collection discovery. |
 | Portable Powers | Current-run owned Powers selected up to purchased capacity; carried ownership excludes them from normal and fixed offers. No milestone grant is consumed by carryover. |
 | Empty Power credit | Keep it dormant/non-blocking; resolve the earliest eligible credit. A fixed offer whose options are all owned cannot block later normal offers. No random replacement of fixed options. |

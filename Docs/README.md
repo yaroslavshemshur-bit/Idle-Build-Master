@@ -56,7 +56,7 @@ Planned next:
 - [00 — UI / UX Specification](UI/00_UI_UX_Specification.md)
 - [02 — Проверка макетов до вёрстки](UI/02_Mockup_Review_and_Acceptance.md) — functional completeness workflow and accepted Hero reference.
 - [03 — Сборка экрана «Герой»](UI/03_Hero_Screen_Implementation.md) — scene, prefabs, dynamic bindings, tool versions, verification and current limits.
-- [04 — Подготовка экрана «Экипировка»](UI/04_Equipment_Screen_Preparation.md) — owner revision 2026-10-28: six equipped slots without inventory, manual replace/discard, at most three ordinary stats by rarity plus a separate special effect; 19-PNG slicing brief and reuse of the implemented Hero UI. Replacement-screen implementation follows separately.
+- [04 — Подготовка экрана «Экипировка»](UI/04_Equipment_Screen_Preparation.md) — implemented six-slot panel, up to three ordinary stats and a separate special effect. Next replacement screen uses manual equip or sale for EXP based on the item's source Location; formula pending (later owner clarification 2026-10-28).
 
 ### Reference evidence
 
