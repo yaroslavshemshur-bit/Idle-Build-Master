@@ -1,0 +1,46 @@
+using System;
+using UnityEngine;
+
+namespace IBM.Presentation.UI
+{
+    [CreateAssetMenu(menuName="IBM/Presentation/Power Choice Catalog")]
+    public sealed class PowerChoiceCatalog : ScriptableObject
+    {
+        [Serializable] public sealed class Skin
+        {
+            [Range(1,6)] public int tier;
+            public Sprite cardBase,iconSocket,nameplate,description,levelBadge;
+        }
+        [Serializable] public sealed class Icon { public string id; public Sprite sprite; }
+        public HeroScreenCatalog shared;
+        public Skin[] skins=Array.Empty<Skin>();
+        public Icon[] icons=Array.Empty<Icon>();
+        public Color ink=new Color(.025f,.12f,.24f);
+        public float panelPadding=24,headerHeight=112,spacing=18;
+        public float cardPadding=18,cardGap=12,minimumCardHeight=280;
+        public float titleFontSize=42,bodyFontSize=34,levelFontSize=34;
+        public Skin Tier(int tier)
+        {foreach(var skin in skins)if(skin.tier==tier)return skin;throw new ArgumentOutOfRangeException(nameof(tier));}
+        public Sprite IconFor(string id)
+        {foreach(var icon in icons)if(icon.id==id)return icon.sprite;return null;}
+    }
+
+    // Presentation-only sample/adapter data. No gameplay rule or mutable game state.
+    public sealed class PowerChoiceCardData
+    {
+        public string Id { get; }
+        public string NameKey { get; }
+        public string DescriptionKey { get; }
+        public string IconId { get; }
+        public int Tier { get; }
+        public int Level { get; }
+        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level)
+        {
+            if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))
+                throw new ArgumentException("Power card requires stable presentation and text IDs.");
+            if(tier<1||tier>6)throw new ArgumentOutOfRangeException(nameof(tier));
+            if(level<1)throw new ArgumentOutOfRangeException(nameof(level));
+            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;
+        }
+    }
+}

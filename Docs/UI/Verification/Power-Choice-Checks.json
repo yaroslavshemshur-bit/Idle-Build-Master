@@ -1,0 +1,207 @@
+{
+  "scope": "Presentation-only Power choice preview; no production offer adapter or gameplay command",
+  "unityVersion": "6000.6.5f1",
+  "interactions": {
+    "success": true,
+    "stableId": true,
+    "singleEvent": true,
+    "languagePreservesSelection": true,
+    "tabs": true,
+    "reopen": true,
+    "oneAndTwoCards": true,
+    "immutableSnapshot": true,
+    "invalidRejected": true,
+    "gameplayCommands": 0
+  },
+  "layouts": [
+    {
+      "label": "RU-Low-1206",
+      "language": "ru",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 1122.2159423828125,
+      "content": 890.9100341796875,
+      "viewport": 968.2159423828125,
+      "problems": []
+    },
+    {
+      "label": "EN-Low-1206",
+      "language": "en",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 1122.2159423828125,
+      "content": 890.9100341796875,
+      "viewport": 968.2159423828125,
+      "problems": []
+    },
+    {
+      "label": "EN-High-1206",
+      "language": "en",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 1122.2159423828125,
+      "content": 890.9100341796875,
+      "viewport": 968.2159423828125,
+      "problems": []
+    },
+    {
+      "label": "EN-Stress-1206",
+      "language": "en",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 1122.2159423828125,
+      "content": 1114.7613525390625,
+      "viewport": 968.2159423828125,
+      "problems": []
+    },
+    {
+      "label": "RU-Short-Safe-1080",
+      "language": "ru",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 853.3976440429688,
+      "content": 890.9100341796875,
+      "viewport": 699.3976440429688,
+      "problems": []
+    },
+    {
+      "label": "RU-Narrow-560",
+      "language": "ru",
+      "success": true,
+      "cards": 3,
+      "width": 560.0,
+      "height": 1122.2159423828125,
+      "content": 1043.4881591796875,
+      "viewport": 968.2159423828125,
+      "problems": []
+    },
+    {
+      "label": "RU-Stress-1206",
+      "language": "ru",
+      "success": true,
+      "cards": 3,
+      "width": 1206.0,
+      "height": 1122.2159423828125,
+      "content": 1209.6304931640625,
+      "viewport": 968.2159423828125,
+      "problems": []
+    }
+  ],
+  "artAudit": {
+    "skins": 6,
+    "slicedSprites": 30,
+    "icons": 3,
+    "copiedPngHashesMatch": true,
+    "unityMetasPresent": true
+  },
+  "localization": {
+    "ruUniqueKeys": 409,
+    "enUniqueKeys": 409,
+    "sameKeySet": true
+  },
+  "scrollEvent": {
+    "event": "IScrollHandler",
+    "scrolled": true,
+    "contentHeight": 890.910034,
+    "viewportHeight": 699.397644
+  },
+  "existingEquipmentCallbacks": {
+    "inspection": true,
+    "info": true,
+    "heroTab": true,
+    "equipment": true,
+    "actualPortCommands": 0
+  },
+  "compilation": {
+    "unity": "6000.6.5f1",
+    "errors": 0,
+    "preExistingObsoleteHelperWarnings": 4
+  },
+  "finalState": {
+    "playMode": false,
+    "sceneDirty": false,
+    "gameRootRestored": true,
+    "language": "ru",
+    "gameView": [
+      1206,
+      2622
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "Assets/Screenshots/Power-Choice-EN-High-1206.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-EN-Low-1206.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-EN-Stress-1206.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-RU-Low-1206.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-RU-Narrow.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-RU-Short-Safe.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-RU-Short-Scrolled.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "Assets/Screenshots/Power-Choice-RU-Stress-1206.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true
+    }
+  ],
+  "originalDynamicFontSmoke": {
+    "ru": true,
+    "en": true,
+    "contentHeight": 890.910034,
+    "fontAssetsUnchangedInGit": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "source": "1-3 tires.png",
+  "source_sha256": "475071ad837d098f0d108e02a671c261acdf970f05ce10f4b11767864342028a",
+  "note": "Opaque artwork/backing together, excluding rarity frame. Test presentation assets, not authored gameplay IDs.",
+  "icons": [
+    {
+      "file": "power_preview_whirlwind.png",
+      "source_box": [
+        32,
+        30,
+        188,
+        183
+      ],
+      "size": [
+        156,
+        153
+      ]
+    },
+    {
+      "file": "power_preview_vigor.png",
+      "source_box": [
+        32,
+        245,
+        188,
+        400
+      ],
+      "size": [
+        156,
+        155
+      ]
+    },
+    {
+      "file": "power_preview_blades.png",
+      "source_box": [
+        32,
+        463,
+        188,
+        619
+      ],
+      "size": [
+        156,
+        156
+      ]
+    }
+  ]
+}
