@@ -91,7 +91,7 @@ namespace IBM.Presentation.UI
             float height=Mathf.Max(50,size.y-top-p);
             Top(listArea,p,top,width,height);
             Top(scroll.viewport,10,10,width-38,height-20);
-            Top((RectTransform)scroll.verticalScrollbar.transform,width-20,12,10,height-24);
+            Top((RectTransform)scroll.verticalScrollbar.transform,width-39,12,48,height-24);
             float y=0,cardWidth=width-38;
             foreach(var row in rows)
             {
