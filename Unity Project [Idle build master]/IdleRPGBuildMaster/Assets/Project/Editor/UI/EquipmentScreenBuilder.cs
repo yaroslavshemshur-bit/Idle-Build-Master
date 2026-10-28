@@ -53,6 +53,7 @@ namespace IBM.Editor.UI
             instance.name="EquipmentPanel";
             hero.equipment=instance.GetComponent<EquipmentScreenPresenter>();
             instance.SetActive(false);
+            EquipmentSwapBuilder.Attach(hero);
         }
 
         static void EnsureCatalog()

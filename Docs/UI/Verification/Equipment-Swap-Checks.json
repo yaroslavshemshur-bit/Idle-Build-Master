@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-28",
+  "scope": "Presentation and isolated test item only; no production drop, sale formula or save migration.",
+  "unity": "6000.6.5f1",
+  "compilation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "localization": {
+    "keys": 399,
+    "parity": true,
+    "unique": true
+  },
+  "layouts": [
+    {
+      "case": "RU-1206",
+      "success": true,
+      "problems": "",
+      "language": "ru",
+      "columns": 2,
+      "content": 647.4,
+      "viewport": 812.215942,
+      "cardWidth": 421.481476,
+      "cardHeight": 444,
+      "cardScale": 1.35,
+      "sellEnabled": true,
+      "frame": 4550
+    },
+    {
+      "case": "EN-1206",
+      "success": true,
+      "problems": "",
+      "language": "en",
+      "columns": 2,
+      "content": 647.4,
+      "viewport": 812.215942,
+      "cardWidth": 421.481476,
+      "cardHeight": 444,
+      "cardScale": 1.35,
+      "sellEnabled": true,
+      "frame": 9985
+    },
+    {
+      "case": "RU-1080-1920-safe",
+      "success": true,
+      "problems": "",
+      "language": "ru",
+      "columns": 2,
+      "content": 534.221436,
+      "viewport": 534.221436,
+      "cardWidth": 486.5522,
+      "cardHeight": 444,
+      "cardScale": 1.09509337,
+      "sellEnabled": true,
+      "frame": 13953
+    },
+    {
+      "case": "RU-short-long-text",
+      "success": true,
+      "problems": "",
+      "language": "ru",
+      "columns": 2,
+      "content": 559.5674,
+      "viewport": 534.221436,
+      "cardWidth": 532.820068,
+      "cardHeight": 511.567383,
+      "cardScale": 1,
+      "sellEnabled": true,
+      "frame": 17911
+    },
+    {
+      "case": "RU-603-logical-width",
+      "success": true,
+      "problems": "",
+      "language": "ru",
+      "columns": 1,
+      "content": 1314.8,
+      "viewport": 400.221436,
+      "cardWidth": 411.1111,
+      "cardHeight": 444,
+      "cardScale": 1.35,
+      "sellEnabled": true,
+      "frame": 22473
+    },
+    {
+      "case": "RU-named-empty-no-price",
+      "success": true,
+      "problems": "",
+      "language": "ru",
+      "columns": 2,
+      "content": 647.4,
+      "viewport": 812.215942,
+      "cardWidth": 421.481476,
+      "cardHeight": 444,
+      "cardScale": 1.35,
+      "sellEnabled": false,
+      "frame": 31246
+    }
+  ],
+  "interactions": {
+    "success": true,
+    "currentInspection": true,
+    "newInspection": true,
+    "browse": true,
+    "resume": true,
+    "saleOnce": true,
+    "equipOnce": true,
+    "busyPreserved": true,
+    "unknownPriceDisabled": true,
+    "cleared": true,
+    "actualGameplayCommands": 0,
+    "fixtureSaleEvents": 1,
+    "fixtureEquipEvents": 1
+  },
+  "equipmentRegression": {
+    "interactions": {
+      "inspection": true,
+      "info": true,
+      "heroTab": true,
+      "equipment": true,
+      "gameplayCommands": 0
+    },
+    "layout": {
+      "success": true,
+      "problems": "",
+      "frame": 34007,
+      "language": "ru",
+      "columns": 3,
+      "cellWidth": 376.58667,
+      "cellHeight": 444,
+      "content": 902,
+      "viewport": 944.9058
+    },
+    "activeGameRoots": 0
+  },
+  "console": {
+    "since": 203,
+    "session": "f70647a81f8847da86d3266431f20917",
+    "entries": [],
+    "cursor": 203
+  },
+  "limits": [
+    "No NUnit/device build claimed.",
+    "Narrow test constrains only the comparison panel via synthetic Safe Area; the existing HUD is not accepted as a narrow-device layout.",
+    "400 EXP is fixture data, not an approved price formula."
+  ]
+}

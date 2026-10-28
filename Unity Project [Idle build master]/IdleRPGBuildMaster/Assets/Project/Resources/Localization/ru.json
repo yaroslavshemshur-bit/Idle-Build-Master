@@ -1443,6 +1443,14 @@
     { "key": "equipment.stat.Evasion", "text": "Уклонение" },
     { "key": "equipment.stat.AttackSpeedRating", "text": "Рейтинг скорости" },
     { "key": "hobgoblin-bulwark", "text": "Оплот хобгоблина" },
-    { "key": "equipment.effect.item.hobgoblin-bulwark", "text": "Макс. урон +50% от текущего Блока" }
+    { "key": "equipment.effect.item.hobgoblin-bulwark", "text": "Макс. урон +50% от текущего Блока" },
+    { "key": "swap.title", "text": "Новый предмет" },
+    { "key": "swap.current", "text": "Сейчас надето" },
+    { "key": "swap.new", "text": "Новое" },
+    { "key": "swap.sell", "text": "Продать" },
+    { "key": "swap.equipment", "text": "Моя экипировка" },
+    { "key": "swap.equip", "text": "Надеть" },
+    { "key": "swap.resume", "text": "К сравнению" },
+    { "key": "swap.price.pending", "text": "Цена не задана" }
   ]
 }
