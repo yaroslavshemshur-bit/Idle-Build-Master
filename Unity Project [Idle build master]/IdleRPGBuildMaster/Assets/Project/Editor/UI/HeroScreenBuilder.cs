@@ -115,6 +115,7 @@ namespace IBM.Editor.UI
             BuildDialog(view,ui);
             Details(view,header,stage.transform,derived,derivedContent,rows);
             ApplyOwnerSkin(view);
+            EquipmentScreenBuilder.Attach(view);
             var actor=BuildActor();var hud=BuildActorHud();
             var presenter=shell.gameObject.AddComponent<HeroScreenPresenter>();presenter.catalog=c;presenter.view=view;presenter.actorPrefab=actor;presenter.hudPrefab=hud;
             PrefabUtility.SaveAsPrefabAsset(ui.gameObject,Prefabs+"UiRoot.prefab");UnityEngine.Object.DestroyImmediate(ui.gameObject);

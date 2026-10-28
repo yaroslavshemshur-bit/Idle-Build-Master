@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0d4675fd367704dbf3383785eb6ab4, type: 3}
+  m_Name: EquipmentScreenCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.EquipmentScreenCatalog
+  shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  skins:
+  - rarity: 1
+    card: {fileID: 21300000, guid: f3fcc1fb3ad2c4a4ca8b086621ed57f3, type: 3}
+    header: {fileID: 21300000, guid: aeb87fefd01fb0d408c0bef692e9ebf5, type: 3}
+    iconBack: {fileID: 21300000, guid: 69f859cabf3ce184d9123695ec4067eb, type: 3}
+    badge: {fileID: 21300000, guid: 613e74bc2743f53458516e60b0f2e43a, type: 3}
+    statsBack: {fileID: 21300000, guid: 6e3a7d35fae1a034ab45f000f1904152, type: 3}
+    specialBack: {fileID: 21300000, guid: cea528c1a80b8594d9b0e72bd71897d8, type: 3}
+  - rarity: 2
+    card: {fileID: 21300000, guid: a1d7320e411c5f246bc4c05b2fc527fa, type: 3}
+    header: {fileID: 21300000, guid: 4a2fcdf39f034f54188ae6211b73fc8f, type: 3}
+    iconBack: {fileID: 21300000, guid: 2cbf79236c9fae74d9c66b1a98f0acdf, type: 3}
+    badge: {fileID: 21300000, guid: 58e4869f1a4a16745a182d9f8485d932, type: 3}
+    statsBack: {fileID: 21300000, guid: 7e9bc9e9cc10d7d4f82564af595ab689, type: 3}
+    specialBack: {fileID: 21300000, guid: f3ede810e0655b041a45e941ebce29a6, type: 3}
+  - rarity: 3
+    card: {fileID: 21300000, guid: 3320706bfd5d75744be521d70683f30c, type: 3}
+    header: {fileID: 21300000, guid: 3f8a1b41161d566469b2a6be30871d42, type: 3}
+    iconBack: {fileID: 21300000, guid: 773f743c266d3304aa3caaa456a24a0d, type: 3}
+    badge: {fileID: 21300000, guid: 82f6d7a42cdd1c348bf3af7b7c6fa785, type: 3}
+    statsBack: {fileID: 21300000, guid: f94051f16103df140a062bace091e696, type: 3}
+    specialBack: {fileID: 21300000, guid: 0739b56b7b5b6e94d9ccc9f973404bf3, type: 3}
+  - rarity: 4
+    card: {fileID: 21300000, guid: f36e86ce2a7d0ee41bf0c339aed38b85, type: 3}
+    header: {fileID: 21300000, guid: 9e579cf9c42c52f43804adb42b9f076e, type: 3}
+    iconBack: {fileID: 21300000, guid: d1fd1609869be3046a6d944e4210bfa5, type: 3}
+    badge: {fileID: 21300000, guid: d47649f39653cbd4ead2626bbc9501d1, type: 3}
+    statsBack: {fileID: 21300000, guid: 3838f7796e5594944bee5651bab88986, type: 3}
+    specialBack: {fileID: 21300000, guid: 46e2b54ec909fea4a997aac02f325179, type: 3}
+  - rarity: 5
+    card: {fileID: 21300000, guid: ae47a1123bc3b6a4084f9918de35a172, type: 3}
+    header: {fileID: 21300000, guid: ebdd76dec9f5cba428334424759ffdc8, type: 3}
+    iconBack: {fileID: 21300000, guid: 530367c36f1cf7846991c88fac1c4e1b, type: 3}
+    badge: {fileID: 21300000, guid: f6045e5a66cc7a648b80ee73cdaaaac8, type: 3}
+    statsBack: {fileID: 21300000, guid: 0587efd52059ff84fb05b1e74a0f4e03, type: 3}
+    specialBack: {fileID: 21300000, guid: bc6d763e1c5d5a440a6bf8a9bbae39ed, type: 3}
+  - rarity: 6
+    card: {fileID: 21300000, guid: b16cf0bcd955f74449414279be4413b9, type: 3}
+    header: {fileID: 21300000, guid: abc46ff8824011243b57b8b3068ebe07, type: 3}
+    iconBack: {fileID: 21300000, guid: fc26a15a44f88f144b40d1ce9ee0d2e6, type: 3}
+    badge: {fileID: 21300000, guid: 9541f65918d4083498abed95cfb10e35, type: 3}
+    statsBack: {fileID: 21300000, guid: 7c080f63cf2f1fb40a660861a2a97ed7, type: 3}
+    specialBack: {fileID: 21300000, guid: fd81bc95df8ce2145be721af727a7410, type: 3}
+  slots:
+  - id: Weapon
+    placeholder: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+  - id: Head
+    placeholder: {fileID: 21300000, guid: 3db1df6766ad8794c9933d798864b0be, type: 3}
+  - id: Chest
+    placeholder: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+  - id: Gloves
+    placeholder: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: Boots
+    placeholder: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+  - id: Accessory
+    placeholder: {fileID: 21300000, guid: 6d4ff68165a803e47a042204fc4e1fdb, type: 3}
+  statIcons:
+  - stat: 0
+    sprite: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - stat: 1
+    sprite: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - stat: 2
+    sprite: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - stat: 3
+    sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - stat: 4
+    sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+  - stat: 5
+    sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+  - stat: 6
+    sprite: {fileID: 21300000, guid: 17fcbcfc9d567d447b044dd6264a86e2, type: 3}
+  - stat: 7
+    sprite: {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+  - stat: 8
+    sprite: {fileID: 21300000, guid: 65a8a2d2a4e66e44d889d3671a175774, type: 3}
+  - stat: 9
+    sprite: {fileID: 21300000, guid: 1eb8875d0e59dad4395af177a29cab38, type: 3}
+  - stat: 10
+    sprite: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+  - stat: 11
+    sprite: {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+  itemIcons: []
+  effectIcons: []
+  minimumCardHeight: 444
+  spacing: 14
+  minimumColumnWidth: 300
