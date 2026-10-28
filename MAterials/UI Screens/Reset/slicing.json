@@ -1,0 +1,208 @@
+{
+  "reference_size_px": [
+    851,
+    1848
+  ],
+  "reference_measurements": "Approximate bounds measured from the supplied flattened mockup; backgrounds exported at 2x.",
+  "border_order": "Unity Left, Bottom, Right, Top; values are sprite pixels",
+  "pixels_per_unit": 100,
+  "import": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "mesh_type": "Full Rect",
+    "mipmaps": false,
+    "compression": "None",
+    "filter_mode": "Bilinear",
+    "wrap_mode": "Clamp",
+    "max_texture_size": 2048,
+    "alpha_is_transparency": true
+  },
+  "notes": [
+    "Backgrounds: Image.Type=Sliced, Fill Center=true; borders fixed while center/edge strips stretch.",
+    "At half-size reference use, scale borders to 24px (pixelsPerUnitMultiplier=2 with the existing referencePixelsPerUnit=100 Canvas).",
+    "Icons: Image.Type=Simple, Preserve Aspect=true; reference_use_px is a layout box, never distort the silhouette.",
+    "No Unity import, scene assembly or gameplay connection in this increment."
+  ],
+  "assets": {
+    "reset_points_icon": {
+      "file": "Assets_v1/reset_points_icon.png",
+      "size_px": [
+        256,
+        256
+      ],
+      "aspect_ratio": 1.0,
+      "reference_use_px": [
+        72,
+        76
+      ],
+      "at_1206x2622_canvas_px": [
+        102.04,
+        107.7
+      ],
+      "border_lbrt_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha_bbox_px": [
+        19,
+        16,
+        236,
+        240
+      ],
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_crop_px": [
+        155,
+        141,
+        1122,
+        1138
+      ],
+      "source_sha256": "3b55baa33709e9c8e775a661a3b546bf8cea53768c0302735291268c00f1ed22",
+      "sha256": "7d0f9a4672171f15d9204f5a878bf39a6f0399ba3a37f69c7cd87daaac131dec",
+      "rgba": true,
+      "transparent_outer_rows_and_columns": true,
+      "opaque_core": false
+    },
+    "reset_lock_icon": {
+      "file": "Assets_v1/reset_lock_icon.png",
+      "size_px": [
+        256,
+        320
+      ],
+      "aspect_ratio": 0.8,
+      "reference_use_px": [
+        34,
+        50
+      ],
+      "at_1206x2622_canvas_px": [
+        48.18,
+        70.86
+      ],
+      "border_lbrt_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha_bbox_px": [
+        18,
+        16,
+        237,
+        304
+      ],
+      "source_size_px": [
+        1122,
+        1402
+      ],
+      "source_crop_px": [
+        255,
+        301,
+        866,
+        1104
+      ],
+      "source_sha256": "7b9d954cc1b8ccd95a9bd0c910c4f9607e4467bf3e59f2b071c750a84714572d",
+      "sha256": "3c652164743e9194c7d7819d0616a2f916cacc5588a217e9154f7508cc122731",
+      "rgba": true,
+      "transparent_outer_rows_and_columns": true,
+      "opaque_core": false
+    },
+    "reset_upgrade_row": {
+      "file": "Assets_v1/reset_upgrade_row.png",
+      "size_px": [
+        1608,
+        156
+      ],
+      "aspect_ratio": 10.307692307692308,
+      "reference_use_px": [
+        804,
+        78
+      ],
+      "at_1206x2622_canvas_px": [
+        1139.39,
+        110.54
+      ],
+      "border_lbrt_px": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "alpha_bbox_px": [
+        2,
+        2,
+        1606,
+        154
+      ],
+      "source_size_px": [
+        2079,
+        756
+      ],
+      "source_crop_px": [
+        48,
+        273,
+        2031,
+        485
+      ],
+      "source_sha256": "3b669143e98872b92b1460fe6a29fb515628f8b7e7682a4faa404cbfe819de3f",
+      "sha256": "865e17ef914ef2873d7348eccff7efab2ec3b526723966041c166636323053b1",
+      "rgba": true,
+      "transparent_outer_rows_and_columns": true,
+      "opaque_core": true
+    },
+    "reset_reward_panel": {
+      "file": "Assets_v1/reset_reward_panel.png",
+      "size_px": [
+        908,
+        184
+      ],
+      "aspect_ratio": 4.934782608695652,
+      "reference_use_px": [
+        454,
+        92
+      ],
+      "at_1206x2622_canvas_px": [
+        643.39,
+        130.38
+      ],
+      "border_lbrt_px": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "alpha_bbox_px": [
+        2,
+        2,
+        906,
+        182
+      ],
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_crop_px": [
+        21,
+        282,
+        1756,
+        603
+      ],
+      "source_sha256": "ff8ddda4efc1285703eecbe92c62e0b861e0d81c85e6f3f3646cad9ae160ce15",
+      "sha256": "5698567902d6cefb1bfa2a4ac42e171ac5f9c99284b450185d26f564c1bf1dfb",
+      "rgba": true,
+      "transparent_outer_rows_and_columns": true,
+      "opaque_core": true
+    }
+  },
+  "verification": {
+    "png_count": 4,
+    "alpha_edges_clear": true,
+    "panel_cores_opaque": true,
+    "nine_slice_cases": 5,
+    "all_four_corners_pixel_identical_in_every_case": true,
+    "unity_run": false
+  }
+}
