@@ -1,0 +1,251 @@
+{
+  "scope": "List layout only; test levels; no power details or gameplay mutations",
+  "unityVersion": "6000.6.5f1",
+  "interactions": {
+    "success": true,
+    "tabs": true,
+    "positionsRemembered": true,
+    "rowsReused": true,
+    "closeAndReopen": true,
+    "noDetails": true,
+    "emptyCurrent": true,
+    "largeList": true,
+    "sourceCopied": true,
+    "gameplayCommands": 0
+  },
+  "layouts": [
+    {
+      "label": "RU-Current-1206",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 0,
+      "count": 12,
+      "pooledRows": 12,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 2772.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "RU-Library-1206",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 1,
+      "count": 25,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 5788.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "RU-Library-Bottom",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 1,
+      "count": 25,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 5788.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "EN-Current-1206",
+      "language": "en",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 0,
+      "count": 12,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 2772.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "EN-Library-1206",
+      "language": "en",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 1,
+      "count": 25,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 5788.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "RU-60-LongText",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 0,
+      "count": 60,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 14198.03515625,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "RU-Empty-Current",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 0,
+      "count": 0,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 1187.7659912109375,
+      "content": 0.0,
+      "viewport": 931.7659912109375,
+      "problems": []
+    },
+    {
+      "label": "RU-Short-Safe-1080",
+      "language": "ru",
+      "success": true,
+      "scrollEnabled": true,
+      "scrollbarPermanent": true,
+      "tab": 0,
+      "count": 12,
+      "pooledRows": 60,
+      "width": 1206.0,
+      "height": 903.2457885742188,
+      "content": 2772.0,
+      "viewport": 647.2457885742188,
+      "problems": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "Assets/Screenshots/Powers-Browser-EN-Current.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-EN-Library.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Current.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Empty.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Library-Bottom.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Library.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Short-Safe.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    },
+    {
+      "file": "Assets/Screenshots/Powers-Browser-RU-Stress.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "nonblank": true,
+      "overlayCanvasVisible": true
+    }
+  ],
+  "localization": {
+    "ruUniqueKeys": 444,
+    "enUniqueKeys": 444,
+    "sameKeySet": true
+  },
+  "cardReuse": {
+    "prefabVariant": true,
+    "separateStyleContainers": true,
+    "choiceMinimumHeight": 280,
+    "browserMinimumHeight": 220
+  },
+  "regression": {
+    "choiceSelectionAndLayout": true,
+    "heroEquipmentCallbacks": true,
+    "actualPortCommands": 0
+  },
+  "wheelScroll": {
+    "libraryEndReached": true,
+    "normalizedPosition": 0
+  },
+  "compilation": {
+    "unity": "6000.6.5f1",
+    "errors": 0,
+    "preExistingWarnings": 4
+  },
+  "originalFontSmoke": {
+    "passed": true,
+    "sharedFontAssetsChanged": false
+  },
+  "finalState": {
+    "playMode": false,
+    "sceneDirty": false,
+    "gameRootRestored": true,
+    "language": "ru",
+    "gameView": [
+      1206,
+      2622
+    ]
+  }
+}

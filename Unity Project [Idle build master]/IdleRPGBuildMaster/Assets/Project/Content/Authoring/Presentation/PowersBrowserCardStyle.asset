@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5390f1f00f1ffa84d8d7ae90bff98b6a, type: 3}
+  m_Name: PowersBrowserCardStyle
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.PowerChoiceCatalog
+  shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  skins:
+  - tier: 1
+    cardBase: {fileID: 21300000, guid: 0a542360b3d24584193c73e1eb4f21d1, type: 3}
+    iconSocket: {fileID: 21300000, guid: 42d0a7c28fbeee741b3cefb62242edb1, type: 3}
+    nameplate: {fileID: 21300000, guid: c92993db774f40944811852681b8a625, type: 3}
+    description: {fileID: 21300000, guid: 426c7cf2ff8b8fb4e96d845fe40f30e1, type: 3}
+    levelBadge: {fileID: 21300000, guid: 4e8c4ffe67a02b24686133640f78e5bc, type: 3}
+  - tier: 2
+    cardBase: {fileID: 21300000, guid: 5e3838cad8853144e9d6ceab999ccd28, type: 3}
+    iconSocket: {fileID: 21300000, guid: f05b8b4401de5db4d97697ff7ca48464, type: 3}
+    nameplate: {fileID: 21300000, guid: e09d4d89184b5de41abb7797332dc598, type: 3}
+    description: {fileID: 21300000, guid: 48ee0cd07858c114d9f175618805e7de, type: 3}
+    levelBadge: {fileID: 21300000, guid: ac9f26bbad34ce94a872082b4867cef2, type: 3}
+  - tier: 3
+    cardBase: {fileID: 21300000, guid: b03e483fc234d0640af6d75bfe90b104, type: 3}
+    iconSocket: {fileID: 21300000, guid: dac1811e872a4704e987512e95e48fe3, type: 3}
+    nameplate: {fileID: 21300000, guid: 32d1c66b71d705d4dac0f6a1d18b461b, type: 3}
+    description: {fileID: 21300000, guid: ac58586531defdc46adadf3885090307, type: 3}
+    levelBadge: {fileID: 21300000, guid: 6bab1856a0ebe304697c09c2db7df9ab, type: 3}
+  - tier: 4
+    cardBase: {fileID: 21300000, guid: da51303935f5b1943a2107c6e7004f5b, type: 3}
+    iconSocket: {fileID: 21300000, guid: 542cad473db9eca4ebd79728d17c2c7b, type: 3}
+    nameplate: {fileID: 21300000, guid: 8d9dd0f75f7d1a849812e159357e9892, type: 3}
+    description: {fileID: 21300000, guid: 7940a37d1c5009a40be2ae4d79b65353, type: 3}
+    levelBadge: {fileID: 21300000, guid: 7a7441b2cb78a04438fb69901c4c9c6f, type: 3}
+  - tier: 5
+    cardBase: {fileID: 21300000, guid: 4091b43e511d8bc45b548395b0b2be25, type: 3}
+    iconSocket: {fileID: 21300000, guid: 563fd880975bab9469f33b444faea731, type: 3}
+    nameplate: {fileID: 21300000, guid: 3ab3c6f5cf57ff1478d5a230e547417d, type: 3}
+    description: {fileID: 21300000, guid: fea748fed178f8343bf0c5897f099f32, type: 3}
+    levelBadge: {fileID: 21300000, guid: 5271287b6b84bcf49bdb261d377d5704, type: 3}
+  - tier: 6
+    cardBase: {fileID: 21300000, guid: 64b0a785458ece64ea3b5888ac2742d1, type: 3}
+    iconSocket: {fileID: 21300000, guid: 73f3c0bffbbb99a4ab0722a9df23bd08, type: 3}
+    nameplate: {fileID: 21300000, guid: 6d4d0e1cd0aef7049aa1f3dae983778c, type: 3}
+    description: {fileID: 21300000, guid: a5fa935faaf538d459a32c611cc3bdd2, type: 3}
+    levelBadge: {fileID: 21300000, guid: 1f1d9efa56b98964caba54f945209684, type: 3}
+  icons:
+  - id: whirlwind
+    sprite: {fileID: 21300000, guid: 92821cdb5fa6d9849ab4b3a4c995e8e7, type: 3}
+  - id: vigor
+    sprite: {fileID: 21300000, guid: 716a76d54583143468ef4f7f92c5f861, type: 3}
+  - id: blades
+    sprite: {fileID: 21300000, guid: 203c089b1336fd74b93b2b3a8a6e35fb, type: 3}
+  - id: crystal
+    sprite: {fileID: 21300000, guid: 5850b448b3dc2ad46a89670c94be9aee, type: 3}
+  - id: sword
+    sprite: {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+  - id: heart
+    sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+  - id: shield
+    sprite: {fileID: 21300000, guid: 00e12568d40776440ac558c508ec0bcf, type: 3}
+  - id: boot
+    sprite: {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+  - id: fire
+    sprite: {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
+  ink: {r: 0.025, g: 0.12, b: 0.24, a: 1}
+  panelPadding: 24
+  headerHeight: 112
+  spacing: 18
+  cardPadding: 14
+  cardGap: 10
+  minimumCardHeight: 220
+  titleFontSize: 38
+  bodyFontSize: 32
+  levelFontSize: 30

@@ -10,6 +10,7 @@ namespace IBM.Presentation.UI
         public TMP_Text title,description,level;
         public Button button;
         public Outline selection;
+        public bool browseMode;
         public PowerChoiceCardData Data { get; private set; }
         PowerChoiceCatalog catalog;
 
@@ -17,6 +18,8 @@ namespace IBM.Presentation.UI
         {
             catalog=value;Data=data;
             button.interactable=data!=null;
+            button.enabled=!browseMode;background.raycastTarget=!browseMode;
+            nameplate.enabled=!browseMode;title.color=browseMode?value.ink:Color.white;
             if(data==null)return;
             var skin=catalog.Tier(data.Tier);
             background.sprite=skin.cardBase;iconSocket.sprite=skin.iconSocket;nameplate.sprite=skin.nameplate;
@@ -42,15 +45,15 @@ namespace IBM.Presentation.UI
         {
             bool compact=width<700;
             float p=catalog.cardPadding;
-            socket=Mathf.Min(250,width*(compact?.23f:.215f));
+            socket=Mathf.Min(browseMode?190:250,width*(compact?.23f:.215f));
             right=p+socket+catalog.cardGap;rightWidth=Mathf.Max(80,width-right-p);
             title.fontSize=compact?catalog.titleFontSize*.86f:catalog.titleFontSize;
             description.fontSize=compact?catalog.bodyFontSize*.88f:catalog.bodyFontSize;
             level.fontSize=compact?catalog.levelFontSize*.82f:catalog.levelFontSize;
             level.fontSizeMax=level.fontSize;
             float titleWidth=(compact?rightWidth:rightWidth-BadgeWidth(rightWidth)-catalog.cardGap)*.92f;
-            heading=Mathf.Max(compact?64:88,(title.GetPreferredValues(title.text,Mathf.Max(40,titleWidth),10000).y+8)/.84f);
-            body=Mathf.Max(130,(description.GetPreferredValues(description.text,Mathf.Max(40,rightWidth*.952f),10000).y+8)/.84f);
+            heading=Mathf.Max(browseMode?60:compact?64:88,(title.GetPreferredValues(title.text,Mathf.Max(40,titleWidth),10000).y+8)/.84f);
+            body=Mathf.Max(browseMode?98:130,(description.GetPreferredValues(description.text,Mathf.Max(40,rightWidth*.952f),10000).y+8)/.84f);
         }
         float BadgeWidth(float available)
         {return Mathf.Min(available*.5f,Mathf.Max(164,level.GetPreferredValues(level.text,10000,10000).x/.86f+10));}
@@ -62,7 +65,7 @@ namespace IBM.Presentation.UI
             Top(iconSocket.rectTransform,p,p,socket,socket);
             // The icon art owns its own inner rounding; the colored socket stays visible.
             var r=icon.rectTransform;r.anchorMin=new Vector2(.047f,.047f);r.anchorMax=new Vector2(.953f,.953f);r.offsetMin=r.offsetMax=Vector2.zero;
-            float titleWidth=compact?rightWidth:Mathf.Min(rightWidth-badgeWidth-catalog.cardGap,
+            float titleWidth=compact?rightWidth:browseMode?rightWidth-badgeWidth-catalog.cardGap:Mathf.Min(rightWidth-badgeWidth-catalog.cardGap,
                 Mathf.Max(330,title.GetPreferredValues(title.text,10000,10000).x+38));
             Top(nameplate.rectTransform,right,p,titleWidth,heading);
             if(compact)Top(levelBadge.rectTransform,p,p+socket+catalog.cardGap,socket,52);

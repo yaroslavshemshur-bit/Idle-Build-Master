@@ -5,6 +5,8 @@
 
 **Complete-version update, 2026-10-09:** all 25 initial Power effects and unlocks are now authored in [Powers](../Content/Powers.md), including explicit event/stat semantics for P014–P025. [World and First Version](06_World_and_First_Version.md) fixes the four-Location choice cadence and carryover queue. Future build examples below involving Crit/DoT/AoE remain outside that selected set.
 
+**Owner direction, 2026-10-29:** Power levels are planned. Keep the level badge in the current UI layout, including the Powers browser. Level acquisition, effects, caps and the meaning of the displayed level in each context are not specified yet; this does not implement level mechanics or change ordinary ownership/offer rules. The older “No in-run Power levels” section below describes the pre-update baseline. A standard rarity ladder remains unapproved.
+
 ## Power-system philosophy
 
 Powers are the main source of temporary build identity inside a run.
@@ -34,7 +36,7 @@ If the player already owns a Power, it should normally be removed from future ra
 
 This keeps every Power choice focused on adding a new interaction rather than repeatedly upgrading the same card.
 
-## No in-run Power levels
+## No in-run Power levels — pre-2026-10-29 baseline
 
 The baseline system does not use:
 
@@ -772,7 +774,7 @@ This lets a relatively small development team create a large Power library.
 
 1. Normal Powers are unique within a run.
 2. Duplicate Power selection is not the default scaling model.
-3. Powers do not have in-run Lv1/Lv2/Lv3 progression.
+3. The existing baseline has no in-run Lv1/Lv2/Lv3 progression. Owner update 2026-10-29 plans levels and keeps their UI fields; progression rules remain to be defined.
 4. Powers do not use a standard rarity ladder.
 5. Strong build-defining Powers may use significant trade-offs.
 6. There is no fixed universal simultaneous-Power cap.

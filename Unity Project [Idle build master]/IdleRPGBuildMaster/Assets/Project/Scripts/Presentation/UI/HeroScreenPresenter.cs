@@ -25,6 +25,7 @@ namespace IBM.Presentation.UI
         private string selectedPower;
         private bool settingsOpen;
         private bool languageChanged;
+        private bool powersReturnSwap;
         public int SelectedTab { get; private set; }
         private readonly List<Button> choices=new List<Button>();
         private readonly Dictionary<ulong,ActorBinding> actors=new Dictionary<ulong,ActorBinding>();
@@ -51,7 +52,8 @@ namespace IBM.Presentation.UI
             view.settingsButton.onClick.AddListener(ShowSettings);
             view.locationButton.onClick.AddListener(()=>Show(view.location.text,catalog.Text("world.info")));
             view.stageButton.onClick.AddListener(()=>Show(view.stage.text,catalog.Text("world.info")));
-            view.powersButton.onClick.AddListener(()=>Show(catalog.Text("powers"),model==null?"":string.Join("\n",Names(model.OwnedPowers))));
+            view.powersButton.onClick.AddListener(OpenPowersBrowser);
+            if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             view.dialogClose.onClick.AddListener(()=>{settingsOpen=false;view.dialog.SetActive(false);});
             view.dialogConfirm.onClick.AddListener(()=>{if(!string.IsNullOrEmpty(selectedPower)){Result(port.Choose(selectedPower));selectedPower=null;view.dialog.SetActive(false);Refresh();}});
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
@@ -92,6 +94,7 @@ namespace IBM.Presentation.UI
             if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
             if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
             if(view.powerChoice!=null)view.powerChoice.gameObject.SetActive(false);
+            if(view.powersBrowser!=null)view.powersBrowser.gameObject.SetActive(false);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
             for(int i=0;i<view.tabs.Length;i++)
             {
@@ -100,6 +103,27 @@ namespace IBM.Presentation.UI
                 {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
                 image.sprite=sprite;image.color=Color.white;
             }
+        }
+        public bool ShowPowersBrowserPreview(PowersBrowserData data)
+        {
+            if(view.powersBrowser==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            view.powersBrowser.Bind(data);OpenPowersBrowser();return true;
+        }
+        public void OpenPowersBrowser()
+        {
+            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(view.powersBrowser==null||view.powersBrowser.Data==null)
+            {Show(catalog.Text("powers"),model==null?"":string.Join("\n",Names(model.OwnedPowers)));return;}
+            if(view.powersBrowser.gameObject.activeSelf)return;
+            powersReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
+            view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
+            if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
+            view.powerChoice?.gameObject.SetActive(false);view.dialog.SetActive(false);view.powersBrowser.gameObject.SetActive(true);
+        }
+        public void ClosePowersBrowser()
+        {
+            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(powersReturnSwap)ResumeEquipmentSwap();else SelectTab(SelectedTab);
         }
         public bool ShowPowerChoicePreview(IReadOnlyList<PowerChoiceCardData> data)
         {
@@ -213,6 +237,7 @@ namespace IBM.Presentation.UI
             if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
             if(view.equipmentSwap!=null)((RectTransform)view.equipmentSwap.transform).anchorMax=new Vector2(1,catalog.panelTop);
             if(view.powerChoice!=null)((RectTransform)view.powerChoice.transform).anchorMax=new Vector2(1,catalog.panelTop);
+            if(view.powersBrowser!=null)((RectTransform)view.powersBrowser.transform).anchorMax=new Vector2(1,view.powersBrowser.catalog.panelTop);
             var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
             var rect=new Rect(corners[0],corners[2]-corners[0]);
             foreach(var pair in actors)

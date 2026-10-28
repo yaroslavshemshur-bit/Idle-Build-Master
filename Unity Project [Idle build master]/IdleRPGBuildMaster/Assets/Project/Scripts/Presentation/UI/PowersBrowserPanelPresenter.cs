@@ -1,0 +1,108 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace IBM.Presentation.UI
+{
+    public sealed class PowersBrowserPanelPresenter : MonoBehaviour
+    {
+        public PowersBrowserCatalog catalog;
+        public RectTransform heading,tabs,listArea;
+        public TMP_Text title,empty;
+        public Button close,currentTab,libraryTab;
+        public TMP_Text currentText,libraryText;
+        public ScrollRect scroll;
+        public PowersBrowserData Data { get; private set; }
+        public int ActiveTab { get; private set; }
+        public IReadOnlyList<PowerChoiceCardView> Rows=>rows;
+        public int VisibleCount=>Data==null?0:ActiveTab==0?Data.Current.Count:Data.Library.Count;
+        public event Action CloseRequested;
+        readonly List<PowerChoiceCardView> rows=new List<PowerChoiceCardView>();
+        readonly float[] positions={1,1};
+        bool dirty=true,restorePosition;
+        Vector2 lastSize;
+        void Awake()
+        {
+            currentTab.onClick.AddListener(()=>SelectTab(0));libraryTab.onClick.AddListener(()=>SelectTab(1));
+            close.onClick.AddListener(()=>CloseRequested?.Invoke());
+        }
+        void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();restorePosition=true;}
+        void OnDisable(){GameLocalization.Changed-=Refresh;SavePosition();scroll.StopMovement();}
+        public void Bind(PowersBrowserData data)
+        {Data=data;ActiveTab=0;positions[0]=positions[1]=1;RenderRows();}
+        void SavePosition()
+        {if(!restorePosition&&scroll.content.rect.height>0)positions[ActiveTab]=Mathf.Clamp01(scroll.verticalNormalizedPosition);}
+        public void SelectTab(int tab)
+        {
+            if(tab<0||tab>1)throw new ArgumentOutOfRangeException(nameof(tab));
+            if(ActiveTab==tab)return;
+            SavePosition();ActiveTab=tab;RenderRows();
+        }
+        void RenderRows()
+        {
+            var data=Data==null?Array.Empty<PowerChoiceCardData>():ActiveTab==0?Data.Current:Data.Library;
+            while(rows.Count<data.Count)
+            {
+                var row=Instantiate(catalog.cardPrefab,scroll.content);row.name="PowerRow_"+rows.Count;
+                rows.Add(row);
+            }
+            for(int i=0;i<rows.Count;i++)
+            {
+                bool active=i<data.Count;rows[i].gameObject.SetActive(active);
+                rows[i].browseMode=true;rows[i].Bind(catalog.cardStyle,active?data[i]:null);
+            }
+            scroll.StopMovement();restorePosition=true;Refresh();
+        }
+        public void Refresh()
+        {
+            if(catalog==null)return;
+            title.text=GameLocalization.Text("powers.browser.title");
+            currentText.text=GameLocalization.Text("powers.browser.current")+" · "+(Data?.Current.Count??0);
+            libraryText.text=GameLocalization.Text("powers.browser.library")+" · "+(Data?.Library.Count??0);
+            empty.text=GameLocalization.Text(ActiveTab==0?"powers.browser.empty.current":"powers.browser.empty.library");
+            empty.gameObject.SetActive(VisibleCount==0);
+            foreach(var row in rows)if(row.gameObject.activeSelf)row.RefreshText();
+            var shared=catalog.cardStyle.shared;
+            currentTab.image.sprite=shared.Sprite(ActiveTab==0?"owner.selected":"owner.mode");
+            libraryTab.image.sprite=shared.Sprite(ActiveTab==1?"owner.selected":"owner.mode");
+            currentText.color=ActiveTab==0?Color.white:catalog.cardStyle.ink;
+            libraryText.color=ActiveTab==1?Color.white:catalog.cardStyle.ink;
+            dirty=true;
+        }
+        public void Invalidate(){dirty=true;}
+        void LateUpdate(){Reflow();}
+        public void Reflow()
+        {
+            var size=((RectTransform)transform).rect.size;
+            if(catalog==null||size.x<=0||size.y<=0||!dirty&&(size-lastSize).sqrMagnitude<.01f)return;
+            // Preserve the user's position when language or dimensions change.
+            if(!restorePosition)SavePosition();
+            dirty=false;lastSize=size;
+            float p=catalog.padding,width=size.x-2*p,gap=catalog.spacing;
+            Top(heading,p,0,Mathf.Min(width-104,660),catalog.headerHeight);
+            Top((RectTransform)close.transform,size.x-p-80,18,80,80);
+            Top(tabs,p,catalog.headerHeight+gap,width,catalog.tabHeight);
+            float half=(width-gap)/2;
+            Top((RectTransform)currentTab.transform,0,0,half,catalog.tabHeight);
+            Top((RectTransform)libraryTab.transform,half+gap,0,half,catalog.tabHeight);
+            float top=catalog.headerHeight+catalog.tabHeight+gap*2;
+            float height=Mathf.Max(50,size.y-top-p);
+            Top(listArea,p,top,width,height);
+            Top(scroll.viewport,10,10,width-38,height-20);
+            Top((RectTransform)scroll.verticalScrollbar.transform,width-20,12,10,height-24);
+            float y=0,cardWidth=width-38;
+            foreach(var row in rows)
+            {
+                if(!row.gameObject.activeSelf)continue;
+                float h=row.MeasureHeight(cardWidth);Top((RectTransform)row.transform,0,y,cardWidth,h);
+                row.Arrange(cardWidth,h);y+=h+gap;
+            }
+            scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(0,y-gap));
+            scroll.verticalNormalizedPosition=positions[ActiveTab];restorePosition=false;
+        }
+        static void Top(RectTransform rect,float x,float y,float width,float height)
+        {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(x,-y);rect.sizeDelta=new Vector2(width,height);}
+    }
+}

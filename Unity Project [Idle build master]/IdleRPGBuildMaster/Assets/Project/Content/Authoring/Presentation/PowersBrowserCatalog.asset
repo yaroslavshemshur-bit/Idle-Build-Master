@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74f4921074934f7448181fe31ef474d7, type: 3}
+  m_Name: PowersBrowserCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.PowersBrowserCatalog
+  cardStyle: {fileID: 11400000, guid: 8bde8a2c6c0960942a754bde96d1c95d, type: 2}
+  cardPrefab: {fileID: 6319218787185633625, guid: d0773540c9172654997d032d8069da08, type: 3}
+  panelTop: 0.55
+  padding: 22
+  headerHeight: 112
+  tabHeight: 78
+  spacing: 12
