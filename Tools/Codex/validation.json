@@ -1,0 +1,62 @@
+[
+  {
+    "case": "Editor CSharp",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Native executable",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Status",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Compilation",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Tests",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Build",
+    "expectedAllow": true,
+    "actualAllow": true,
+    "passed": true
+  },
+  {
+    "case": "Other project",
+    "expectedAllow": false,
+    "actualAllow": false,
+    "passed": true
+  },
+  {
+    "case": "No project selector",
+    "expectedAllow": false,
+    "actualAllow": false,
+    "passed": true
+  },
+  {
+    "case": "Installer",
+    "expectedAllow": false,
+    "actualAllow": false,
+    "passed": true
+  },
+  {
+    "case": "PowerShell wrapper",
+    "expectedAllow": false,
+    "actualAllow": false,
+    "passed": true
+  }
+]
