@@ -57,6 +57,7 @@ Planned next:
 - [02 — Проверка макетов до вёрстки](UI/02_Mockup_Review_and_Acceptance.md) — functional completeness workflow and accepted Hero reference.
 - [03 — Сборка экрана «Герой»](UI/03_Hero_Screen_Implementation.md) — scene, prefabs, dynamic bindings, tool versions, verification and current limits.
 - [04 — Подготовка экрана «Экипировка»](UI/04_Equipment_Screen_Preparation.md) — implemented six-slot panel, up to three ordinary stats and a separate special effect. Next replacement screen uses manual equip or sale for EXP based on the item's source Location; formula pending (later owner clarification 2026-10-28).
+- [05 — Экран «Новый предмет»](UI/05_Equipment_Swap_Implementation.md) — implemented comparison layout and isolated test preview; shared cards, sliced buttons, adaptive layout and verification. Production drops/sale remain a separate step.
 
 ### Reference evidence
 
