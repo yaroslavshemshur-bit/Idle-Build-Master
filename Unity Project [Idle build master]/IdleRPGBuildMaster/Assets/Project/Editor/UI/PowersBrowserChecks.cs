@@ -7,6 +7,7 @@ using IBM.Presentation.UI;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace IBM.Editor.UI
@@ -17,6 +18,8 @@ namespace IBM.Editor.UI
         static PowersBrowserPanelPresenter Screen=>Hero.view.powersBrowser;
         static readonly List<LayoutResult> layouts=new List<LayoutResult>();
         static InteractionResult interactions;
+        static ScrollInputResult scrollInput;
+        static bool review;
         [InitializeOnLoadMethod] static void Watch()
         {
             EditorApplication.playModeStateChanged+=state=>
@@ -37,7 +40,8 @@ namespace IBM.Editor.UI
             EquipmentScreenChecks.Prepare();SessionState.SetBool("PowersBrowserQA.Auto",true);EditorApplication.isPlaying=true;
         }
         public static void Bind()
-        {EquipmentScreenChecks.Bind();layouts.Clear();interactions=null;Sample();}
+        {EquipmentScreenChecks.Bind();layouts.Clear();interactions=null;scrollInput=null;review=false;Sample();}
+        public static void BeginReview(){review=true;layouts.Clear();interactions=null;scrollInput=null;}
         static PowerChoiceCardData Item(int index,string id=null,bool stress=false)
         {
             string power="P"+(index+1).ToString("000");
@@ -101,7 +105,7 @@ namespace IBM.Editor.UI
                 content=Screen.scroll.content.rect.height,viewport=Screen.scroll.viewport.rect.height,scrollEnabled=Screen.scroll.vertical,
                 scrollbarPermanent=Screen.scroll.verticalScrollbarVisibility==ScrollRect.ScrollbarVisibility.Permanent&&Screen.scroll.verticalScrollbar.gameObject.activeInHierarchy};
             if(!Screen.gameObject.activeInHierarchy||Hero.view.panel.gameObject.activeSelf||Hero.view.equipment.gameObject.activeSelf||Hero.view.powerChoice.gameObject.activeSelf||Hero.view.equipmentSwap.gameObject.activeSelf)r.problems.Add("Shell panels overlap");
-            foreach(var text in new[]{Screen.title,Screen.currentText,Screen.libraryText})Check(text,r.problems);
+            foreach(var text in new[]{Screen.title,Screen.currentText,Screen.libraryText,Screen.close.GetComponentInChildren<TMP_Text>()})Check(text,r.problems);
             float bottom=0;
             foreach(var row in Screen.Rows)
             {
@@ -122,6 +126,62 @@ namespace IBM.Editor.UI
         {text.ForceMeshUpdate();if(text.textBounds.size.x>text.rectTransform.rect.width+2||text.preferredHeight>text.rectTransform.rect.height+2)errors.Add(text.name+": text overflow");}
         static Rect Bounds(RectTransform rect)
         {var corners=new Vector3[4];rect.GetWorldCorners(corners);return new Rect(corners[0],corners[2]-corners[0]);}
+        [Serializable] public sealed class ScrollInputResult
+        {
+            public bool success,titleSwipe,descriptionSwipe,iconSwipe,wheelToEnd,lastRowFullyVisible,wideHandleHit,wideHandleDrag;
+            public float cardWidth,cardHeight,iconSize,titleFont,bodyFont,levelFont,visibleTrackWidth,handleHitWidth;
+        }
+        public static ScrollInputResult ScrollInput()
+        {
+            Sample();Library();Settle();var row=Screen.Rows[0];var bar=Screen.scroll.verticalScrollbar;
+            var r=new ScrollInputResult{cardWidth=((RectTransform)row.transform).rect.width,cardHeight=((RectTransform)row.transform).rect.height,
+                iconSize=row.iconSocket.rectTransform.rect.width,titleFont=row.title.fontSize,bodyFont=row.description.fontSize,levelFont=row.level.fontSize,
+                visibleTrackWidth=((RectTransform)bar.transform.Find("TrackVisual")).rect.width,handleHitWidth=bar.handleRect.rect.width};
+            foreach(var rect in new[]{row.title.rectTransform,row.description.rectTransform,row.icon.rectTransform})
+            {
+                Screen.scroll.StopMovement();Screen.scroll.verticalNormalizedPosition=1;Canvas.ForceUpdateCanvases();
+                var pointer=Pointer(rect,0);var hit=Hit(pointer);float before=Screen.scroll.verticalNormalizedPosition;
+                bool routes=ExecuteEvents.GetEventHandler<IDragHandler>(hit)==Screen.scroll.gameObject;
+                ExecuteEvents.ExecuteHierarchy(hit,pointer,ExecuteEvents.initializePotentialDrag);
+                ExecuteEvents.ExecuteHierarchy(hit,pointer,ExecuteEvents.beginDragHandler);
+                pointer.position+=Vector2.up*180;
+                ExecuteEvents.ExecuteHierarchy(hit,pointer,ExecuteEvents.dragHandler);
+                ExecuteEvents.ExecuteHierarchy(hit,pointer,ExecuteEvents.endDragHandler);Screen.scroll.StopMovement();
+                bool moved=routes&&Screen.scroll.verticalNormalizedPosition<before-.01f;
+                if(rect==row.title.rectTransform)r.titleSwipe=moved;
+                else if(rect==row.description.rectTransform)r.descriptionSwipe=moved;else r.iconSwipe=moved;
+            }
+            Screen.scroll.verticalNormalizedPosition=.5f;Canvas.ForceUpdateCanvases();
+            var grab=Pointer(bar.handleRect,17);var grabHit=Hit(grab);
+            r.wideHandleHit=ExecuteEvents.GetEventHandler<IDragHandler>(grabHit)==bar.gameObject;
+            float previous=bar.value;
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.initializePotentialDrag);
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.beginDragHandler);
+            grab.position+=Vector2.down*180;
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.dragHandler);
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.endDragHandler);
+            ExecuteEvents.ExecuteHierarchy(grabHit,grab,ExecuteEvents.pointerUpHandler);
+            r.wideHandleDrag=bar.value<previous-.01f;
+            Screen.scroll.StopMovement();var wheel=Pointer(Screen.scroll.viewport,0);wheel.scrollDelta=new Vector2(0,-100000);
+            ExecuteEvents.ExecuteHierarchy(Hit(wheel),wheel,ExecuteEvents.scrollHandler);Canvas.ForceUpdateCanvases();
+            r.wheelToEnd=Screen.scroll.verticalNormalizedPosition<.001f;
+            var last=Bounds((RectTransform)Screen.Rows[Screen.VisibleCount-1].transform);var viewport=Bounds(Screen.scroll.viewport);
+            r.lastRowFullyVisible=last.yMin>=viewport.yMin-1&&last.yMax<=viewport.yMax+1;
+            r.success=r.titleSwipe&&r.descriptionSwipe&&r.iconSwipe&&r.wideHandleHit&&r.wideHandleDrag&&r.wheelToEnd&&r.lastRowFullyVisible&&r.handleHitWidth>=48&&Mathf.Abs(r.visibleTrackWidth-10)<.1f;
+            scrollInput=r;Save();if(!r.success)throw new InvalidOperationException("Browser pointer review failed: "+JsonUtility.ToJson(r));return r;
+        }
+        static PointerEventData Pointer(RectTransform rect,float horizontalOffset)
+        {
+            var position=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center+Vector2.right*horizontalOffset));
+            return new PointerEventData(EventSystem.current){position=position,pressPosition=position,button=PointerEventData.InputButton.Left};
+        }
+        static GameObject Hit(PointerEventData pointer)
+        {
+            var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);
+            if(hits.Count==0)throw new InvalidOperationException("No UI raycast hit.");
+            pointer.pointerCurrentRaycast=pointer.pointerPressRaycast=hits[0];return hits[0].gameObject;
+        }
         [Serializable] public sealed class InteractionResult
         {
             public bool success,tabs,positionsRemembered,rowsReused,closeAndReopen,noDetails,emptyCurrent,largeList,sourceCopied;
@@ -155,13 +215,14 @@ namespace IBM.Editor.UI
             public string scope="List layout only; test levels; no power details or gameplay mutations";
             public string unityVersion;
             public InteractionResult interactions;
+            public ScrollInputResult scrollInput;
             public List<LayoutResult> layouts;
         }
         static void Save()
         {
             string folder=Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,"../../../Docs/UI/Verification"));Directory.CreateDirectory(folder);
-            File.WriteAllText(Path.Combine(folder,"Powers-Browser-Checks.json"),JsonUtility.ToJson(new Report
-                {unityVersion=UnityEngine.Application.unityVersion,interactions=interactions,layouts=layouts},true));
+            File.WriteAllText(Path.Combine(folder,review?"Powers-Browser-Review-Checks.json":"Powers-Browser-Checks.json"),JsonUtility.ToJson(new Report
+                {unityVersion=UnityEngine.Application.unityVersion,interactions=interactions,scrollInput=scrollInput,layouts=layouts},true));
         }
     }
 }

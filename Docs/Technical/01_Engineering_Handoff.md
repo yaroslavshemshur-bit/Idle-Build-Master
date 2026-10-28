@@ -1,5 +1,13 @@
 # Engineering baseline and chat handoff
 
+## Powers browser reference review and scrollbar usability — 2026-10-29
+
+- Compared the rendered list against the owner's Current Run mockup. Base cards remain 1124×220 at Canvas width 1206, square icon sockets 190, fonts 38/32/30; proportions are close to the reference, with four ordinary rows on the tall screen and measured expansion for long text. Existing shell fonts are denser than the painted reference; test icons/colors remain placeholders. No card size or text reduction was needed.
+- Fixed the 10-unit Scrollbar grab target: track and handle now have real **48-unit** rectangles with separate **10-unit** visual children. Card width is unchanged. Using only Graphic raycast padding would leave Scrollbar's own handle-drag containment test narrow. Builder, saved panel prefab and presenter agree; the existing UiRoot registration, card variant and style remain unchanged.
+- Final saved-prefab smoke also found that the close glyph's font metrics exceeded its text rectangle. Reduced only that symbol from 66 to 52 and added it to layout overflow checks; all eight cases and pointer/interaction checks were repeated successfully afterward.
+- Unity 6000.6.5f1 compilation passes. Eight fresh layouts pass, including RU/EN, 0/12/25/60 rows, long text/level, width 560 and short 1080×1920 Safe Area. Real raycast/event checks pass swipes over title/body/icon, widened-thumb grab/drag, wheel to the end and full visibility of the final row. Existing browser interaction checks pass with zero gameplay commands. [Review report](../UI/Verification/Powers-Browser-Review-Checks.json), four inspected new Overlay Canvas captures, and [usage notes](../UI/07_Powers_Browser_Implementation.md). No device touch test, NUnit run or device build is claimed. Shared font-cache churn is excluded.
+- Branch `feature/powers-browser-polish` from `dev` at `54ab0b5`; scoped fix and verification are committed and merged with `--no-ff` after checks (exact revisions in Git). Unrelated reference moves/files are preserved. Play stopped; saved HeroScreen, GameRoot, RU and 1206×2622 Game View restored.
+
 ## Powers browser list layout — 2026-10-29
 
 - Latest owner direction supersedes the earlier level-field removal note: **keep level badges for future Power levels; layout only, no click-through details yet**. Built Current Run / PowerDex in the existing shell with a compact variant of the original PowerChoiceCard, separate style/catalog and pooled rows sized from immutable display snapshots. Both tabs always retain a vertical ScrollRect and visible scrollbar; no fixed card-count cap. [Usage, deferred work and scripting contract](../UI/07_Powers_Browser_Implementation.md).

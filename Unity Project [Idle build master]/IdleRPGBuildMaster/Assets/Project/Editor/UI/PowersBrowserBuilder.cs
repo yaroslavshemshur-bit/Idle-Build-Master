@@ -50,10 +50,14 @@ namespace IBM.Editor.UI
             var content=Node("Content",viewport,0,1,1,1);content.pivot=new Vector2(.5f,1);
             screen.scroll.viewport=viewport;screen.scroll.content=content;screen.scroll.horizontal=false;screen.scroll.vertical=true;
             screen.scroll.movementType=ScrollRect.MovementType.Clamped;screen.scroll.scrollSensitivity=38;
-            var track=Node("Scrollbar",screen.listArea);var back=Round(track,UiPanelPalette.Custom,new Color(.4f,.3f,.22f,.22f),5);
+            // Keep the artwork thin, but give both track and handle a real 48-unit hit rectangle.
+            // Raycast padding alone does not expand Scrollbar's internal handle drag test.
+            var track=Node("Scrollbar",screen.listArea);var back=Skin(track,null);back.color=Color.clear;
+            Round(Node("TrackVisual",track,19f/48,0,29f/48,1),UiPanelPalette.Custom,new Color(.4f,.3f,.22f,.22f),5);
             var bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;
-            var handle=Node("Handle",track);var knob=Round(handle,UiPanelPalette.Custom,new Color(.27f,.49f,.77f,.9f),5);
-            bar.handleRect=handle;bar.targetGraphic=knob;back.raycastTarget=true;knob.raycastTarget=true;
+            var handle=Node("Handle",track);var hitHandle=Skin(handle,null);hitHandle.color=Color.clear;hitHandle.raycastTarget=true;
+            var knob=Round(Node("HandleVisual",handle,19f/48,0,29f/48,1),UiPanelPalette.Custom,new Color(.27f,.49f,.77f,.9f),5);
+            bar.handleRect=handle;bar.targetGraphic=knob;back.raycastTarget=true;
             screen.scroll.verticalScrollbar=bar;screen.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
             screen.empty=Text("Empty",viewport,.06f,.3f,.94f,.9f,34,catalog.cardStyle.ink);screen.empty.alignment=TextAlignmentOptions.Center;
             screen.Bind(null);
@@ -108,7 +112,7 @@ namespace IBM.Editor.UI
         {
             var image=Round(rect,UiPanelPalette.Red,Color.white,18);image.raycastTarget=true;
             var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;
-            var text=Text("Cross",rect,.1f,.04f,.9f,.96f,66,Color.white);text.text="×";text.alignment=TextAlignmentOptions.Center;return button;
+            var text=Text("Cross",rect,.1f,.04f,.9f,.96f,52,Color.white);text.text="×";text.alignment=TextAlignmentOptions.Center;return button;
         }
         static RectTransform Node(string name,Transform parent,float x0=0,float y0=0,float x1=1,float y1=1)
         {var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);var r=(RectTransform)go.transform;r.anchorMin=new Vector2(x0,y0);r.anchorMax=new Vector2(x1,y1);r.offsetMin=r.offsetMax=Vector2.zero;return r;}
