@@ -56,10 +56,18 @@ namespace IBM.Infrastructure
             }
             if (!File.ReadAllBytes(temporary).SequenceEqual(snapshotBytes)) throw new IOException("Save candidate verification failed.");
             File.Move(temporary, finalPath);
-            if (!File.ReadAllBytes(finalPath).SequenceEqual(snapshotBytes)) throw new IOException("Published save verification failed.");
-            // Retain two previous generations as recovery evidence.
-            foreach (var old in Generations().OrderByDescending(x => x.generation).Skip(3))
-                File.Delete(old.path);
+            // The verified same-directory rename is the commit point. Cleanup must not report
+            // failure after publication: a caller could otherwise roll back an already saved reset.
+            // Retain two previous generations as recovery evidence; locked old files can wait.
+            try
+            {
+                foreach (var old in Generations().OrderByDescending(x => x.generation).Skip(3))
+                    try{File.Delete(old.path);}
+                    catch(IOException){ }
+                    catch(UnauthorizedAccessException){ }
+            }
+            catch(IOException){ }
+            catch(UnauthorizedAccessException){ }
         }
 
         private List<(long generation, string path)> Generations()

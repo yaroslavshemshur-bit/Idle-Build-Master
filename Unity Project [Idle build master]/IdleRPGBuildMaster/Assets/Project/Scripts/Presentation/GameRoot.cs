@@ -91,6 +91,31 @@ namespace IBM.Presentation
             return result;
         }
 
+        public CommandResult ConfirmReset(string runId,string summaryContext,IEnumerable<ContentId> powers)
+        {
+            if(Session==null||_saves==null)throw new InvalidOperationException("Reset requires an initialized session and durable save coordinator.");
+            if(_away)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"OfflineSettlementRequired");
+            var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
+            var command=new ConfirmResetCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,runId,summaryContext,powers,
+                Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow);
+            var result=Session.ExecutePersisted(command,snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+            if(result.Status==CommandStatus.Applied)
+            {
+                _pendingMicroseconds=0;_frameResidue=new RealTimeResidue();LastOfflineSettlement=default;
+                ViewChanged?.Invoke(Session.ReadView());
+            }
+            return result;
+        }
+
+        public CommandResult AcknowledgeResetResult(string receiptId)
+        {
+            if(Session==null||_saves==null)throw new InvalidOperationException("Reset result requires an initialized save coordinator.");
+            var result=Session.ExecutePersisted(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
+                snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+            if(result.Status==CommandStatus.Applied)ViewChanged?.Invoke(Session.ReadView());
+            return result;
+        }
+
         public void ConfigureGameplay(IPowerOfferPolicy offers)
         {
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");

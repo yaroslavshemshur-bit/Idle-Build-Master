@@ -126,9 +126,10 @@ namespace IBM.Application
         public CollectionsData ReadCollections()=>new CollectionsData(_state,_catalog);
         public double CollectionResetMultiplier=>CollectionRules.Factor(_state.Account,CollectionBonus.Reset);
         public bool PortableEquipUnlocked=>CollectionRules.PortableEquipUnlocked(_state.Account);
-        string Claim(GameState draft,ClaimCollectionCommand command,IPrimaryStatTransitionPolicy transition)
+        string Claim(GameState draft,ClaimCollectionCommand command,IPrimaryStatTransitionPolicy transition,BalanceCatalog balance=null)
         {
-            if(draft.Run.PendingPowerOffer.Count>0||draft.Run.PendingPowerChoiceMilestones.Count>0)return "PendingPowerChoice";
+            if(draft.Run.PendingPowerOffer.Count>0||draft.Run.PendingPowerChoiceMilestones.Count>0&&
+                (balance==null||HasActionablePowerCredit(draft,balance)))return "PendingPowerChoice";
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
             if(command.All)
             {

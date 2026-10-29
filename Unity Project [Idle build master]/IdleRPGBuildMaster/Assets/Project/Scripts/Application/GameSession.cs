@@ -20,6 +20,8 @@ namespace IBM.Application
         public bool ResetUnlocked { get; internal set; }
         public ResetTuning ResetTuning {get;internal set;}=ResetTuning.Baseline;
         public string ResetTuningHash {get;internal set;}
+        public int HighestResetDepth {get;internal set;}
+        public ResetReceipt LastReset {get;internal set;}
         public AccountState(string profileId)
         {
             if (string.IsNullOrWhiteSpace(profileId)) throw new ArgumentException("Profile ID is required.", nameof(profileId));
@@ -35,6 +37,7 @@ namespace IBM.Application
             CompletedRunCount = other.CompletedRunCount;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
+            HighestResetDepth=other.HighestResetDepth;LastReset=other.LastReset;
             foreach(var p in other.ResetUpgrades)ResetUpgrades.Add(p.Key,p.Value);
             foreach(var id in other.DefeatedBosses)DefeatedBosses.Add(id);
             DiscoveredStages = new HashSet<ContentId>(other.DiscoveredStages);
@@ -868,14 +871,19 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is ConfirmResetCommand confirmedReset)return ConfirmReset(draft,confirmedReset,purchaseBalance);
+            if(command is AcknowledgeResetResultCommand receipt)return AcknowledgeReset(draft,receipt);
             if(command is PurchaseResetUpgradeCommand resetPurchase)return PurchaseReset(draft,resetPurchase,equipmentTransition,purchaseBalance);
             if(command is ResolveEquipmentCommand decision)return ResolveEquipment(draft,decision,equipmentTransition);
-            if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition);
+            if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition,purchaseBalance);
             if (command is StartNewRunCommand reset)
             {
+                // Low-level lifecycle primitive retained for isolated legacy simulations.
+                // Production voluntary resets use ConfirmResetCommand and durable receipts.
                 if (reset.NewRunId == draft.Run.RunId) return "RunIdNotNew";
                 if (draft.Account.CompletedRunCount == long.MaxValue) return "RunCountLimit";
                 draft.Account.CompletedRunCount++;
+                draft.Account.LastReset=null;
                 draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
                 draft.Run = new RunState(reset.NewRunId, _catalog.StartingStageId);
                 draft.Combat = new CombatState();

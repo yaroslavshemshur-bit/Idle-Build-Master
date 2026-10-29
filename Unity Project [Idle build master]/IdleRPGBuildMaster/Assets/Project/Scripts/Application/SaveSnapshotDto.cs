@@ -33,7 +33,7 @@ namespace IBM.Application
         public int priority, kind;
     }
     [Serializable] public sealed class RngDto { public string state, increment; }
-    [Serializable] public sealed class GameSnapshotDto
+    [Serializable] public sealed partial class GameSnapshotDto
     {
         public const int CurrentSchemaVersion = 3;
         public string[] pendingEquipment;
@@ -45,6 +45,9 @@ namespace IBM.Application
         public bool heroWasDowned,resetUnlocked;
         public int highestResetDepth;
         public string resetTuningHash;
+        public int highestAccountResetDepth;
+        public ResetReceiptDto lastReset;
+        public bool hasResetReceipt;
         public string nextItemSequence;
         public int schemaVersion, rulesVersion, numericVersion, rngVersion;
         public string[] discoveredStages, unlockedPowers, completedStages, completedStageOrder, ownedPowers, pendingPowerOffer;
@@ -84,6 +87,8 @@ namespace IBM.Application
                 completedRunCount = S(state.Account.CompletedRunCount),
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
                 resetTuningHash=state.Account.ResetTuningHash,
+                highestAccountResetDepth=state.Account.HighestResetDepth,lastReset=ReceiptDto(state.Account.LastReset),
+                hasResetReceipt=state.Account.LastReset!=null,
                 defeatedBosses=Ids(state.Account.DefeatedBosses),heroWasDowned=state.Account.HeroWasDowned,resetUnlocked=state.Account.ResetUnlocked,
                 stageEncounterRequirements=Counts(state.Run.StageEncounterRequirements),highestResetDepth=state.Run.HighestResetDepth,
                 recentOperationIds = state.RecentOperationIds.ToArray(),
@@ -179,6 +184,8 @@ namespace IBM.Application
             if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
             account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;
             account.ResetTuningHash=resetTuningHash;
+            account.HighestResetDepth=highestAccountResetDepth;account.LastReset=hasResetReceipt?ReceiptState(lastReset,catalog):null;
+            if(hasResetReceipt&&account.LastReset==null)throw new InvalidOperationException("Reset receipt marker has no receipt.");
             ResetRules.Validate(account,false);
             Add(account.DiscoveredStages, discoveredStages); Add(account.UnlockedPowers, unlockedPowers);
             Add(account.CollectionCounters, collectionCounters);
@@ -260,6 +267,7 @@ namespace IBM.Application
             if (state.Account.CompletedRunCount < 0) throw new InvalidOperationException("Invalid completed-run count.");
             ResetRules.Validate(state.Account,false);
             if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
+            if(state.Account.HighestResetDepth<0)throw new InvalidOperationException("Invalid account reset depth.");
             foreach(var pair in state.Run.StageEncounterRequirements)
                 if(!catalog.Stages.TryGetValue(pair.Key,out var definition)||definition.IsBossStage||pair.Value<1||pair.Value>definition.BaseRequiredEncounters)
                     throw new InvalidOperationException("Invalid Stage requirement snapshot.");
