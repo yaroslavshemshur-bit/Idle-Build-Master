@@ -27,6 +27,7 @@ namespace IBM.Presentation.UI
         private float nextRefresh;
         private string selectedPower;
         private bool settingsOpen;
+        private string feedbackRunId;
         private bool languageChanged;
         private int powersReturnTab;
         private bool powersReturnSwap;
@@ -381,7 +382,10 @@ namespace IBM.Presentation.UI
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {
-            if(port==null)return;model=port.Read(mode);
+            if(port==null)return;
+            model=port.Read(mode);
+            if(feedbackRunId!=null&&feedbackRunId!=model.RunId)combatFeedback?.ClearPresentation();
+            feedbackRunId=model.RunId;
             ReadEquipmentQueue();
             view.collections?.Refresh();
             view.powersBrowser?.RefreshFromPort();
