@@ -64,6 +64,7 @@ Planned next:
 - [09 — Коллекции](UI/09_Collections_Screen_Implementation.md) — task 8: проверка единого зачёта боёв/дропа/очереди, ручных claims, сводки и сохранности при ресете; C003/Portable Equip подключены, C006–C008 недоступны. Проверки и ограничения — в связанном отчёте.
 - [12 — Подготовка и подтверждение ресета](UI/12_Reset_Preparation_Implementation.md) — task 7: portable Powers/equipment, final-only combat pause, atomic payout/new run and durable result; 198/198 EditMode, merged into dev. Owner visual/gameplay acceptance pending.
 - [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — пункт 9: предпочтения/язык/аудиоканалы, реальные боевые события, исправленные подписки и сохранность при ресете; 244/244 EditMode. Аудиоклипы и PGS/Android-приёмка остаются внешними зависимостями.
+- [13 — Мир / Локации и стадии](UI/13_World_Screen_Implementation.md) — пункт 10: сохранённые префабы из отдельных элементов, настоящий каталог, просмотр без изменения боя, атомарный фарм с Auto Push OFF, навигация/приоритеты/восстановление; 280/280 EditMode. Визуальная и игровая приёмка владельца ожидается.
 
 ### Reference evidence
 
