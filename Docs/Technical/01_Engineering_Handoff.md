@@ -1,5 +1,12 @@
 # Engineering baseline and chat handoff
 
+## Power choice integration, task 4 — 2026-10-29
+
+- Tasks 1–3 accepted by the owner and merged into dev as `df9688d`; their earlier pending-merge notes below are historical. Task 4 starts from that dev in `feature/power-choice-game-integration`. Approved temporary presentation contract: `923af03`; Application content projection and context guard: `0aeff01`; UI/assets/tests: `b534d12`, followed by the evidence/documentation commit.
+- New PowerChoice panel replaces the old runtime choice dialog, uses the saved 1–7 candidates, highlights locally and grants only on separate confirmation through the contextual HeroScreenPort / ChoosePowerCommand. Run/milestone/ordered-offer guards, fresh reads and pointer version protect stale/repeated input. Information returns to the same choice/scroll; language and combat ticks preserve it; run-keyed view preference restores matching unfinished choices. Combat continues. Existing shell, equipment queue, card geometry/art and production save path remain intact.
+- Editable `PowerChoiceCatalog.presentation → PowerChoicePresentation` SO maps stable IDs to icon/style/display level, with explicit defaults/common PowerIcon. All current real Powers use gray/Lv.1 without level or rarity mechanics. Effect text receives actual magnitude/probability/duration/cooldown/EXP values from compiled GameContent; preview content is isolated. [Authoritative behavior, SO editing, builder and owner acceptance](../UI/06_Power_Choice_Implementation.md).
+- Unity 6000.6.5f1 compiles; asynchronous Unity Test Framework **99/99 EditMode passed** (22 scoped + previous 77), no skipped/inconclusive. Builder rerun has identical hashes for three prefabs; RU/EN 616 matching unique keys; scoped whitespace checks pass. [Raw evidence, reproduction, corrected failures and limits](../UI/Verification/Integration-4-EditMode.md). No Play/native/visual/device/Player build or real save acceptance performed. Keep task 4 commits in its feature until owner acceptance; do not start task 5. Existing fonts/Materials changes remain separate.
+
 ## Automated verification of integration tasks 1–3 — 2026-10-29
 
 - Owner now delegates compilation and automated EditMode data/regression checks to the agent; Play Mode, visual/native automation and real gameplay acceptance remain with the owner. The agreed clarification/commit/documentation process is recorded in AGENTS.md, commit `b164e47`.
