@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs>
+<linearGradient id="row" x2="1" y2="1"><stop stop-color="#f7e8d9"/><stop offset=".45" stop-color="#f1ddc9"/><stop offset="1" stop-color="#e9cdb3"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff747d"/><stop offset=".22" stop-color="#ff3347"/><stop offset=".7" stop-color="#f51b2e"/><stop offset="1" stop-color="#d10b23"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#62ff45"/><stop offset=".35" stop-color="#16ef2b"/><stop offset="1" stop-color="#00c92e"/></linearGradient>
+<linearGradient id="off" x2="0" y2="1"><stop stop-color="#797e91"/><stop offset=".55" stop-color="#9697aa"/><stop offset="1" stop-color="#afb1be"/></linearGradient>
+<linearGradient id="knob" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f5f7fb"/><stop offset="1" stop-color="#d8dde5"/></linearGradient>
+<linearGradient id="tick" x2="0" y2="1"><stop stop-color="#6dff72"/><stop offset=".5" stop-color="#20ef4f"/><stop offset="1" stop-color="#00c941"/></linearGradient>
+<linearGradient id="segment" x2="0" y2="1"><stop stop-color="#dfcdbc"/><stop offset="1" stop-color="#cbb3a0"/></linearGradient>
+</defs><circle cx="24" cy="24" r="22" fill="url(#knob)" stroke="#707986" stroke-width="2.4"/><path d="M11 17Q14 9 23 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
