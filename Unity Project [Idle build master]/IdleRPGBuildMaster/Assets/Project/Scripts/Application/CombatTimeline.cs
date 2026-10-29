@@ -31,6 +31,13 @@ namespace IBM.Application
         { Time = time; AttackerId = attackerId; TargetId = targetId; Result = result; }
     }
 
+    // Committed observer facts, never replayed as gameplay commands or serialized into saves.
+    public readonly struct CombatVitalFact
+    {
+        public readonly ulong ActorId;public readonly GameNumber Amount;public readonly bool Healing,Hero;
+        public CombatVitalFact(ulong id,GameNumber amount,bool healing,bool hero)
+        {ActorId=id;Amount=amount;Healing=healing;Hero=hero;}
+    }
     public sealed class CombatTimelineResult
     {
         public CombatState Combat { get; }
@@ -39,12 +46,14 @@ namespace IBM.Application
         public IReadOnlyList<CombatAttackRecord> Attacks { get; }
         public IReadOnlyList<ReactiveDamageRecord> Reactions { get; }
         public IReadOnlyList<HitTakenAction> HitTakenActions { get; }
+        public IReadOnlyList<CombatVitalFact> Vitals { get; }
         public CombatTimelineResult(CombatState combat, SessionRandomState random, AdvanceResult advance,
             IReadOnlyList<CombatAttackRecord> attacks, IReadOnlyList<ReactiveDamageRecord> reactions,
-            IReadOnlyList<HitTakenAction> hitTakenActions)
+            IReadOnlyList<HitTakenAction> hitTakenActions,IReadOnlyList<CombatVitalFact> vitals=null)
         {
             Combat = combat; Random = random; Advance = advance; Attacks = attacks;
             Reactions = reactions; HitTakenActions = hitTakenActions;
+            Vitals=vitals??Array.Empty<CombatVitalFact>();
         }
     }
 
@@ -126,7 +135,7 @@ namespace IBM.Application
             if (draft.Active || HasDownedHero(draft)) draft.PendingEvents.AddRange(scheduler.CapturePending());
             randomDraft.Combat.State = random.State;
             return new CombatTimelineResult(draft, randomDraft, advance,
-                handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray());
+                handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray(),handler.Vitals.ToArray());
         }
 
         private static bool HasDownedHero(CombatState combat)
@@ -161,6 +170,7 @@ namespace IBM.Application
             public readonly List<CombatAttackRecord> Attacks = new List<CombatAttackRecord>();
             public readonly List<ReactiveDamageRecord> Reactions = new List<ReactiveDamageRecord>();
             public readonly List<HitTakenAction> HitTakenActions = new List<HitTakenAction>();
+            public readonly List<CombatVitalFact> Vitals = new List<CombatVitalFact>();
 
             public OrdinaryAttackHandler(CombatState combat, SimulationScheduler scheduler, Pcg32 random,
                 ICombatStatsProvider stats, ICombatTargetPolicy targets, BalanceCatalog balance,
@@ -199,7 +209,9 @@ namespace IBM.Application
                         ? CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, actor, _combat), _balance)
                         : ResolveStats(_stats, actor, _combat).RegenPerSecond;
                     var gain = rate.Multiply(duration);
+                    var priorHp=actor.Hp;
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
+                    if(actor.Hp.CompareTo(priorHp)>0)Vitals.Add(new CombatVitalFact(actor.InstanceId,actor.Hp.Subtract(priorHp),true,actor.IsHero));
                 }
             }
 
@@ -265,6 +277,7 @@ namespace IBM.Application
                 bool heroBecameDowned = false;
                 if (attack.Hit)
                 {
+                    if(attack.Damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)Vitals.Add(new CombatVitalFact(target.InstanceId,attack.Damage.ActualHpLost,false,target.IsHero));
                     target.Hp = attack.Damage.FinalHp;
                     target.RegenAnchorAt = scheduler.Now;
                     target.RegenAnchorHp = target.Hp;
@@ -377,7 +390,9 @@ namespace IBM.Application
                     reaction.Damage.CompareTo(GameNumber.Zero) < 0)
                     throw new InvalidOperationException("Reactive damage policy returned an invalid action.");
                 Reactions.Add(reaction);
+                var priorHp=attacker.Hp;
                 attacker.Hp = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(reaction.Damage));
+                if(priorHp.CompareTo(attacker.Hp)>0)Vitals.Add(new CombatVitalFact(attacker.InstanceId,priorHp.Subtract(attacker.Hp),false,attacker.IsHero));
                 attacker.RegenAnchorAt = scheduler.Now;
                 attacker.RegenAnchorHp = attacker.Hp;
             }
@@ -395,6 +410,7 @@ namespace IBM.Application
                 var result = BasicAttackResolver.Resolve(heroStats, enemyStats, enemy.Hp,
                     block, _random, _balance);
                 Attacks.Add(new CombatAttackRecord(scheduler.Now, hero.InstanceId, enemy.InstanceId, result));
+                if(result.Hit&&result.Damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)Vitals.Add(new CombatVitalFact(enemy.InstanceId,result.Damage.ActualHpLost,false,enemy.IsHero));
                 if (!result.Hit) return;
                 enemy.Hp = result.Damage.FinalHp;
                 enemy.RegenAnchorAt = scheduler.Now;

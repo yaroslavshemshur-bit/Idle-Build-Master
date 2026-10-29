@@ -42,7 +42,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(changes, Is.EqualTo(1));
                 Assert.That(GameLocalization.Text("future.id", "Authored name"), Is.EqualTo("Authored name"));
                 Assert.That(GameLocalization.Text("future.id"), Is.EqualTo("future.id"));
-                Assert.That(GameLocalization.Normalize("unknown"), Is.EqualTo("ru"));
+                Assert.That(GameLocalization.Normalize("unknown"), Is.EqualTo("en"));
             }
             finally
             {

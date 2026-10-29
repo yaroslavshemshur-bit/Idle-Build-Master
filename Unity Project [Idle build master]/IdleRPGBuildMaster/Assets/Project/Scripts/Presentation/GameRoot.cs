@@ -105,6 +105,7 @@ namespace IBM.Presentation
         private int SchedulerPriority(string key) => checked((int)Balance.Require(new ContentId(key),
             BalanceValueKind.Integer).Number.ToBoundedDouble());
 
+        public event Action<CombatTimelineResult> CombatPresented;
         private void Update()
         {
             if (_gameplay == null || _away) return;
@@ -113,6 +114,7 @@ namespace IBM.Presentation
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
+            if(result!=null){try{CombatPresented?.Invoke(result);}catch(Exception e){Debug.LogException(e);}}
             ViewChanged?.Invoke(Session.ReadView());
         }
 

@@ -1,0 +1,334 @@
+{
+  "entries": [
+    {
+      "id": "row_inset",
+      "file": "settings_row_inset.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "close_red_base",
+      "file": "settings_close_red_base.png",
+      "border": [
+        46,
+        42,
+        60,
+        40
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "close_cross",
+      "file": "settings_close_cross.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "icon_account",
+      "file": "settings_icon_account.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "icon_language_header",
+      "file": "settings_icon_language_header.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "connected_check",
+      "file": "settings_connected_check.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "arrow_right",
+      "file": "settings_arrow_right.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "avatar_frame",
+      "file": "settings_avatar_frame.png",
+      "border": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "avatar_placeholder",
+      "file": "settings_avatar_placeholder.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "slider_track",
+      "file": "settings_slider_track.png",
+      "border": [
+        34,
+        28,
+        34,
+        28
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "slider_fill",
+      "file": "settings_slider_fill.png",
+      "border": [
+        26,
+        22,
+        26,
+        22
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "slider_thumb",
+      "file": "settings_slider_thumb.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "toggle_on_base",
+      "file": "settings_toggle_on_base.png",
+      "border": [
+        64,
+        54,
+        64,
+        54
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "toggle_off_base",
+      "file": "settings_toggle_off_base.png",
+      "border": [
+        64,
+        54,
+        64,
+        54
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "toggle_thumb",
+      "file": "settings_toggle_thumb.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "window_panel",
+      "file": "settings_window_panel.png",
+      "border": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "section_panel",
+      "file": "settings_section_panel.png",
+      "border": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "header_blue",
+      "file": "settings_header_blue.png",
+      "border": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "close_yellow_base",
+      "file": "settings_close_yellow_base.png",
+      "border": [
+        74,
+        74,
+        74,
+        74
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "segment_selected",
+      "file": "settings_segment_selected.png",
+      "border": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "segment_unselected",
+      "file": "settings_segment_unselected.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "multiplier": 2
+    },
+    {
+      "id": "icon_gear",
+      "file": "settings_icon_gear.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_language",
+      "file": "settings_icon_language.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_music",
+      "file": "settings_icon_music.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_sound",
+      "file": "settings_icon_sound.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_vibration",
+      "file": "settings_icon_vibration.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_screen_shake",
+      "file": "settings_icon_screen_shake.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_reduce_flashes",
+      "file": "settings_icon_reduce_flashes.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "icon_damage_numbers",
+      "file": "settings_icon_damage_numbers.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    },
+    {
+      "id": "google_play_games_official",
+      "file": "settings_google_play_games_official.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier": 1
+    }
+  ]
+}

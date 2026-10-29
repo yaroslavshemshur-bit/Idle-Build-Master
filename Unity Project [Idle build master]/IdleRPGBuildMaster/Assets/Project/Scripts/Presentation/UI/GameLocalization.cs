@@ -8,14 +8,27 @@ namespace IBM.Presentation.UI
     public static class GameLocalization
     {
         public const string PreferenceKey = "IBM.Language";
-        public const string DefaultLanguage = "ru";
+        public const string DefaultLanguage = "en";
+        public static readonly string[] SupportedLanguages = { "ru", "en" };
         [Serializable] public sealed class Entry { public string key; public string text; }
         [Serializable] public sealed class Table { public Entry[] entries; }
         private static readonly Dictionary<string, Dictionary<string, string>> tables = new Dictionary<string, Dictionary<string, string>>();
         private static string language;
         public static event Action Changed;
-        public static string Language => language ?? (language = Normalize(PlayerPrefs.GetString(PreferenceKey, DefaultLanguage)));
-        public static string Normalize(string value) => value == "en" ? "en" : DefaultLanguage;
+        public static string Language
+        {
+            get
+            {
+                if(language!=null)return language;
+                string saved=PlayerPrefs.GetString(PreferenceKey,"");
+                language=InitialLanguage(saved,UnityEngine.Application.systemLanguage);
+                if(string.IsNullOrEmpty(saved)&&UnityEngine.Application.isPlaying)
+                {PlayerPrefs.SetString(PreferenceKey,language);PlayerPrefs.Save();}
+                return language;
+            }
+        }
+        public static string Normalize(string value) => value == "ru" ? "ru" : DefaultLanguage;
+        public static string InitialLanguage(string saved,SystemLanguage device)=>string.IsNullOrEmpty(saved)?device==SystemLanguage.Russian?"ru":"en":Normalize(saved);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() { language = null; tables.Clear(); Changed = null; }
@@ -23,11 +36,11 @@ namespace IBM.Presentation.UI
         public static void SetLanguage(string value)
         {
             value = Normalize(value);
-            if (Language == value) return;
+            bool changed=Language!=value;
             language = value;
             PlayerPrefs.SetString(PreferenceKey, value);
             PlayerPrefs.Save();
-            Changed?.Invoke();
+            if(changed)Changed?.Invoke();
         }
 
         public static Dictionary<string, string> ReadTable(string code)
