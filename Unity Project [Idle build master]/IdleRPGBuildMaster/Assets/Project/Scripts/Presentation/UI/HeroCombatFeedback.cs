@@ -21,17 +21,35 @@ namespace IBM.Presentation.UI
         readonly List<Emission> queue=new List<Emission>();readonly List<Floating> active=new List<Floating>();
         readonly Stack<TMP_Text> pool=new Stack<TMP_Text>();
         Camera camera;Vector3 cameraOrigin;float lastHit=float.NegativeInfinity,shakeUntil;bool reduced;
+        bool listening;
         SettingsScreenCatalog C=>runtime.catalog;
         public bool HasEventPort=>port!=null;
         public void Bind(HeroScreenPresenter owner,ICombatFeedbackPort source)
         {
-            if(port!=null)port.CombatAdvanced-=Committed;
-            if(runtime.Preferences!=null)runtime.Preferences.Changed-=PreferencesChanged;
-            RestoreCamera();queue.Clear();while(active.Count>0)Recycle(0);lastHit=float.NegativeInfinity;shakeUntil=0;
+            Detach();ClearPresentation();
             hero=owner;port=source;camera=hero.worldCamera;cameraOrigin=camera.transform.localPosition;
             numbers=new DamageNumberAccumulator(C.numberWindow);numbers.Shown+=Enqueue;
-            runtime.Initialize();reduced=runtime.Preferences.Current.reducedNumbers;runtime.Preferences.Changed+=PreferencesChanged;
+            runtime.Initialize();reduced=runtime.Preferences.Current.reducedNumbers;
+            if(isActiveAndEnabled)Attach();
+        }
+        void Attach()
+        {
+            if(listening||numbers==null)return;
+            listening=true;reduced=runtime.Preferences.Current.reducedNumbers;
+            runtime.Preferences.Changed+=PreferencesChanged;
             if(port!=null)port.CombatAdvanced+=Committed;
+        }
+        void Detach()
+        {
+            if(!listening)return;listening=false;
+            if(port!=null)port.CombatAdvanced-=Committed;
+            if(runtime!=null&&runtime.Preferences!=null)runtime.Preferences.Changed-=PreferencesChanged;
+        }
+        // Presentation state must not cross a load/reset boundary where actor IDs are reused.
+        public void ClearPresentation()
+        {
+            RestoreCamera();shakeUntil=0;lastHit=float.NegativeInfinity;
+            numbers?.Clear();queue.Clear();while(active.Count>0)Recycle(0);
         }
         void PreferencesChanged()
         {
@@ -100,7 +118,8 @@ namespace IBM.Presentation.UI
             else RestoreCamera();
         }
         void Recycle(int i){var f=active[i];f.text.gameObject.SetActive(false);pool.Push(f.text);active.RemoveAt(i);}
-        void OnDisable(){RestoreCamera();shakeUntil=0;numbers?.Clear();queue.Clear();while(active.Count>0)Recycle(0);}
-        void OnDestroy(){if(port!=null)port.CombatAdvanced-=Committed;if(runtime!=null&&runtime.Preferences!=null)runtime.Preferences.Changed-=PreferencesChanged;}
+        void OnEnable()=>Attach();
+        void OnDisable(){Detach();ClearPresentation();}
+        void OnDestroy()=>Detach();
     }
 }

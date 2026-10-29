@@ -63,7 +63,7 @@ Planned next:
 - [08 — Улучшения ресета](UI/08_Reset_Screen_Implementation.md) — task 6: 16 permanent purchases, authored economy/effects, production panel with stable context and 169/169 EditMode evidence; merged into dev.
 - [09 — Коллекции](UI/09_Collections_Screen_Implementation.md) — task 8: проверка единого зачёта боёв/дропа/очереди, ручных claims, сводки и сохранности при ресете; C003/Portable Equip подключены, C006–C008 недоступны. Проверки и ограничения — в связанном отчёте.
 - [12 — Подготовка и подтверждение ресета](UI/12_Reset_Preparation_Implementation.md) — task 7: portable Powers/equipment, final-only combat pause, atomic payout/new run and durable result; 198/198 EditMode, merged into dev. Owner visual/gameplay acceptance pending.
-- [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — рабочие предпочтения, язык, аудиоканалы и боевой отклик; подготовленный аккаунтный UI и список настройки Play Console.
+- [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — пункт 9: предпочтения/язык/аудиоканалы, реальные боевые события, исправленные подписки и сохранность при ресете; 244/244 EditMode. Аудиоклипы и PGS/Android-приёмка остаются внешними зависимостями.
 
 ### Reference evidence
 

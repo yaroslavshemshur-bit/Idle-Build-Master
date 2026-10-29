@@ -36,6 +36,7 @@ namespace IBM.Presentation.UI
         public float Scale{get;private set;}=1;
         public void Open(SettingsRuntime services)
         {
+            Detach();
             runtime=services;runtime.Initialize();Wire();transform.SetAsLastSibling();
             gameObject.SetActive(true);languageDialog.SetActive(false);
             runtime.Preferences.Changed-=Render;runtime.Preferences.Changed+=Render;
@@ -43,7 +44,7 @@ namespace IBM.Presentation.UI
             GameLocalization.Changed-=Render;GameLocalization.Changed+=Render;
             dirty=true;Render();scroll.verticalNormalizedPosition=1;
         }
-        public void Close(){languageDialog.SetActive(false);gameObject.SetActive(false);}
+        public void Close(){Detach();languageDialog.SetActive(false);gameObject.SetActive(false);}
         void Wire()
         {
             if(wired)return;wired=true;
@@ -141,10 +142,11 @@ namespace IBM.Presentation.UI
             Vector2 min=parent.InverseTransformPoint(corners[0]),max=parent.InverseTransformPoint(corners[2]);
             dimmer.anchorMin=dimmer.anchorMax=Vector2.zero;dimmer.pivot=Vector2.zero;dimmer.anchoredPosition=min-parent.rect.min;dimmer.sizeDelta=max-min;
         }
-        void OnDisable()
+        void Detach()
         {
             GameLocalization.Changed-=Render;
             if(runtime!=null){runtime.Preferences.Changed-=Render;runtime.Account.Changed-=Render;}
         }
+        void OnDisable()=>Detach();
     }
 }

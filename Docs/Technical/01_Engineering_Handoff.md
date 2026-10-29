@@ -1,12 +1,20 @@
 # Engineering baseline and chat handoff
 
+## Settings integration, task 9 — 2026-10-29
+
+Owner confirmed tasks 1–8 ready and the previous agent finished, then authorized only task 9 in a new branch. Clean task 8 feature through `6c2bdbd` merged into dev with `--no-ff` as **`7cd1564`**, without conflicts; merge tree equals tested task 8 tree. `feature/settings-game-integration` starts there. Code/tests **`f316c66`** reuse the completed Settings window/runtime and fix window rebind/close subscriptions, feedback disable/enable subscriptions and stale feedback across run IDs. No gameplay rules/dependencies, layout, prefab/scenes/catalog/builder/art/fonts or other screens changed. [Authoritative contract](../UI/10_Settings_Screen_Implementation.md).
+
+Unity 6000.6.5f1 compilation succeeds; asynchronous Unity Test Framework **244/244 EditMode**, 0 failed/skipped/inconclusive (21 new + previous 223), 20.11 s. Tests cover real gear callbacks, actual PlayerPrefs adapter with original key restored, immediate independent audio-source volumes, RU/EN/shared labels, lifecycle listener counts, real GameRoot/port combat Vitals and floating numbers, tint/throttle/budget, seeded simulation/RNG identity under opposite preferences, choice/reset gates, view restoration and confirmed reset preserving settings. Initial failures and corrected test fixtures are recorded, including the zero-scale WorldSpace Canvas; existing production scroll restoration remains unchanged. Console groundTruth 0 errors/0 warnings; Editor ready, Play stopped. [Evidence, reproduction and limits](../UI/Verification/Integration-9-EditMode.md).
+
+Task 9 stays committed on its feature for owner Play/gameplay/visual/native/device/Player-build and actual restart acceptance under AGENTS.md. AudioClip slots intentionally remain empty. PGS SDK/configuration is absent; Android auth branch and native haptics remain unverified. No task 9 merge/push; dev remains `7cd1564`. Starting tree was clean and no unrelated changes were included. Tasks 10–11 are not started. This supersedes the task-8-unmerged/task-9-unstarted states below.
+
 ## Collections integration, task 8 — 2026-10-29
 
 Owner authorized only task 8 in a new branch after tasks 1–7. `feature/collections-game-integration` starts at clean dev / `a975b06`; code/tests **`0492d09`**. Existing Collection reward/queue/reset transactions already satisfy the design; no gameplay/dependency changes were needed. Added stable pointer targets for card/detail/bulk claims and a compact claimed Portable Equip label, removed unused deferred-effect translations. Existing prefab/scenes/art/fonts/builders and geometry are unchanged. [Authoritative contract](../UI/09_Collections_Screen_Implementation.md).
 
 Unity 6000.6.5f1 compilation succeeds; asynchronous Unity Test Framework **223/223 EditMode** passed (25 task 8 + previous 198), 0 failed/skipped/inconclusive. Covers real seeded loot, online/offline deduplication, production ports/callbacks, manual claims/global badge+count, live VIT/HP/HUD, codec and confirmed reset with both retained/lost named copies. Existing claimed C003/Portable Equip are consumed without reissuing rewards; C006–C008 remain unavailable. Console groundTruth 0 errors/0 warnings, RU/EN 660 matching unique keys. [Raw evidence, reproduction and limits](../UI/Verification/Integration-8-EditMode.md).
 
-Owner Play/visual/native/device/Player-build and real-save acceptance remains open under AGENTS.md. Work remains committed on this feature; dev remains `a975b06`, no merge/push. This supersedes task-8-unstarted statements below; tasks 9–11 were not started. Starting tree was clean; no unrelated changes were included.
+Owner subsequently confirmed the first eight tasks ready; task 8 was merged into dev as **`7cd1564`** without changing the tested tree, before task 9 above. This does not claim agent-performed Play/visual/device acceptance. No push. Starting tree was clean; no unrelated changes were included. This supersedes task-8-unstarted statements below.
 
 ## Task 7 merged and unrelated changes checkpointed — 2026-10-29
 
