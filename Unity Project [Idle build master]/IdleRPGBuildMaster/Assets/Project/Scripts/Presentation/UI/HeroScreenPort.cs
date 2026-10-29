@@ -14,10 +14,12 @@ namespace IBM.Presentation.UI
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
+        public WorldScreenData ReadWorld()=>root.Session.ReadWorldScreen();
+        public CommandResult FarmWorld(string run,string current,string stage)=>root.FarmStage(run,current,stage);
         public event Action<CombatTimelineResult> CombatAdvanced{add{root.CombatPresented+=value;}remove{root.CombatPresented-=value;}}
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
         public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();

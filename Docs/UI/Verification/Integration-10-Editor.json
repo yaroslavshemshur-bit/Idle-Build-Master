@@ -1,0 +1,40 @@
+{
+  "recompile_status": {
+    "status": "up_to_date",
+    "failed": false,
+    "errors": [],
+    "compilationFailed": false
+  },
+  "editor_status": {
+    "status": "ready",
+    "compiling": false,
+    "domainReloadInProgress": false,
+    "playMode": "stopped",
+    "lastHeartbeat": "2026-10-29T16:37:10.5075178Z",
+    "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster",
+    "unityVersion": "6000.6.5f1"
+  },
+  "console_status": {
+    "entries": [],
+    "cursor": 751,
+    "session": "cd6b352249b74b13b43e6959ddf2f524",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 82,
+      "warn": 268,
+      "log": 401
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-10-29T16:37:10.9064293Z",
+      "ageMs": 298,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 4,
+      "consoleLogs": 6,
+      "seeded": true
+    }
+  }
+}

@@ -1,5 +1,15 @@
 # Engineering baseline and chat handoff
 
+## World / Locations and stages, task 10 — 2026-10-29
+
+Owner explicitly approved merging completed task 9 before task 10. `feature/settings-game-integration` through `2192385` merged into dev with `--no-ff` as **`fd56e09`**, same tested tree. New `feature/world-game-integration` starts there; the initially untracked World material folder is preserved. Contract/atomic mechanics **`ddff739`**, discovery/save-error/known-find checks **`67f04ee`**; screen wiring/assets/tests **`aa3fe05`** in a separate UI commit. [Authoritative contract and current implementation](../UI/13_World_Screen_Implementation.md).
+
+Saved WorldLocations/WorldStages/pooled row prefabs use 12 supplied sliced PNGs and the real runtime catalog (one Location, ten ordinary stages and a Boss). Ordinary HUD/source routes open browsing without changing farm. Confirmed manual travel atomically turns Auto Push OFF, abandons unfinished combat without reward and starts/persists a fresh encounter; access/run/current-target/choice/reset gates and pointer context are rechecked. HUD, return panel/candidate, view persistence and new-run invalidation are connected. No full mockup, generated content, new location or next integration task was added.
+
+Compilation succeeds; asynchronous Unity Test Framework **280/280 EditMode**, 0 failed/skipped/inconclusive, 26.76 s (36 task 10 + previous 244). Real production port/UiRoot with isolated GameRoot, codec/memory saves, fresh fights, blocked/old input, mandatory Powers/final reset priority and actual confirmed reset are exercised. RU/EN 691 matching unique keys. Final Editor ready / Play stopped, Console 0 errors / four pre-existing CS0618 warnings. [Evidence, intermediate failures, reproduction and limits](../UI/Verification/Integration-10-EditMode.md).
+
+Task 10 remains in its feature for owner Play/visual/9-slice/phone/device/restart acceptance; no task 10 merge/push. Original font assets and scenes are unchanged after removing test-generated dynamic font caches. Named item information uses its actual name; a dedicated item icon is not authored. This supersedes task-9-unmerged/task-10-unstarted statuses below. Task 11 remains unstarted.
+
 ## Settings integration, task 9 — 2026-10-29
 
 Owner confirmed tasks 1–8 ready and the previous agent finished, then authorized only task 9 in a new branch. Clean task 8 feature through `6c2bdbd` merged into dev with `--no-ff` as **`7cd1564`**, without conflicts; merge tree equals tested task 8 tree. `feature/settings-game-integration` starts there. Code/tests **`f316c66`** reuse the completed Settings window/runtime and fix window rebind/close subscriptions, feedback disable/enable subscriptions and stale feedback across run IDs. No gameplay rules/dependencies, layout, prefab/scenes/catalog/builder/art/fonts or other screens changed. [Authoritative contract](../UI/10_Settings_Screen_Implementation.md).

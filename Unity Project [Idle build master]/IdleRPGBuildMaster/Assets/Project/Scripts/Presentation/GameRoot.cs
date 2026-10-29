@@ -111,6 +111,29 @@ namespace IBM.Presentation
             return result;
         }
 
+        public CommandResult FarmStage(string run,string current,string stage)
+        {
+            if(Session==null)throw new InvalidOperationException("GameRoot is not initialized.");
+            CommandResult Reject(string reason)=>new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,reason);
+            if(ResetConfirmationPaused)return Reject("ResetConfirmationRequired");
+            if(_away)return Reject("OfflineSettlementRequired");
+            if(_saves==null)return Reject("SaveUnavailable");
+            CommandResult result;
+            try
+            {
+                result=Session.ExecutePersisted(new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage)),
+                    snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+            }
+            catch(System.IO.IOException){return Reject("SaveUnavailable");}
+            catch(UnauthorizedAccessException){return Reject("SaveUnavailable");}
+            if(result.Status==CommandStatus.Applied)
+            {
+                _pendingMicroseconds=0;_frameResidue=new RealTimeResidue();
+                ViewChanged?.Invoke(Session.ReadView());
+            }
+            return result;
+        }
+
         public void ConfigureGameplay(IPowerOfferPolicy offers)
         {
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");

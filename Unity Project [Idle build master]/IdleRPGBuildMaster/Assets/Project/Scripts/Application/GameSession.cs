@@ -871,6 +871,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is FarmStageCommand farmStage)return FarmStage(draft,farmStage,purchaseBalance);
             if(command is ConfirmResetCommand confirmedReset)return ConfirmReset(draft,confirmedReset,purchaseBalance);
             if(command is AcknowledgeResetResultCommand receipt)return AcknowledgeReset(draft,receipt);
             if(command is PurchaseResetUpgradeCommand resetPurchase)return PurchaseReset(draft,resetPurchase,equipmentTransition,purchaseBalance);
