@@ -47,5 +47,9 @@ namespace IBM.Tests.EditMode
         {var s=new GameSession(State(),content);var before=Encode(s);Assert.Throws<System.IO.IOException>(()=>s.ExecutePersisted(Farm(s),_=>throw new System.IO.IOException("test"),balance));CollectionAssert.AreEqual(before,Encode(s));}
         [Test] public void AlreadyEarnedRewardsRemainAndAbandonedFightPaysNothing()
         {var state=State();state.Run.CompletedStages.Add(content.StartingStageId);state.Run.StageRequiredClears[content.StartingStageId]=10;var s=new GameSession(state,content);s.Execute(Farm(s),purchaseBalance:balance);var prior=s.CaptureAtSafePoint();s.Execute(Farm(s,"location-01.stage-02"),purchaseBalance:balance);var after=s.CaptureAtSafePoint();Assert.AreEqual(prior.Run.Exp,after.Run.Exp);CollectionAssert.AreEquivalent(prior.Run.CompletedStages,after.Run.CompletedStages);Assert.AreEqual(0,after.Run.PendingEquipment.Count);Assert.AreNotEqual(prior.Combat.EncounterId,after.Combat.EncounterId);}
+        [Test] public void NamedFindsAreHiddenUntilActuallyDiscovered()
+        {var state=State();var s=new GameSession(state,content);var row=s.ReadWorldScreen().Locations[0].Stages[7];Assert.IsTrue(row.UnknownFinds);Assert.IsEmpty(row.KnownFinds);state.Account.CollectionCounters[new ContentId("C005")]=1;s=new GameSession(state,content);row=s.ReadWorldScreen().Locations[0].Stages[7];CollectionAssert.Contains(row.KnownFinds,"hobgoblin-bulwark");Assert.IsFalse(row.UnknownFinds);}
+        [Test] public void DuplicateOperationCannotRestartEncounterAgain()
+        {var s=new GameSession(State(),content);var command=Farm(s);s.Execute(command,purchaseBalance:balance);var before=Encode(s);Assert.AreEqual(CommandStatus.AlreadyApplied,s.Execute(command,purchaseBalance:balance).Status);CollectionAssert.AreEqual(before,Encode(s));}
     }
 }

@@ -84,6 +84,7 @@ namespace IBM.Application
             string reason=WorldStageReason(command.StageId);if(reason!=null)return reason;
             if(balance==null)return "BalanceRequired";
             draft.Run.SelectedStageId=command.StageId;draft.Run.AutoPush=false;
+            draft.Account.DiscoveredStages.Add(command.StageId);
             draft.Combat=new CombatState{Time=draft.Combat.Time};
             var stage=_catalog.Stages[command.StageId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))

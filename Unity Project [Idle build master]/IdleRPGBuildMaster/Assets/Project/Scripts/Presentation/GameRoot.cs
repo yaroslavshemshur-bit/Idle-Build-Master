@@ -125,6 +125,7 @@ namespace IBM.Presentation
                     snapshot=>_saves.SaveSnapshot(snapshot),Balance);
             }
             catch(System.IO.IOException){return Reject("SaveUnavailable");}
+            catch(UnauthorizedAccessException){return Reject("SaveUnavailable");}
             if(result.Status==CommandStatus.Applied)
             {
                 _pendingMicroseconds=0;_frameResidue=new RealTimeResidue();
