@@ -134,7 +134,9 @@ namespace IBM.Tests.EditMode
                     foreach(var row in panel.Rows.Where(x=>x.gameObject.activeSelf))
                     {
                         Assert.That(row.Data.Id,Does.Not.Contain("preview").And.Not.Contain("sample"));Assert.That(row.Data.Power,Is.Not.Null);
-                        Assert.That(row.Data.Level,Is.EqualTo(1));Assert.That(row.Data.Tier,Is.EqualTo(1));Assert.That(row.icon.sprite,Is.SameAs(presentation.fallbackIcon));
+                        Assert.That(row.Data.Level,Is.EqualTo(1));Assert.That(row.Data.Tier,Is.EqualTo(1));
+                        Assert.That(row.icon.sprite,Is.SameAs(choice.presentation.IconFor(row.Data.Id)));
+                        Assert.That(row.icon.sprite,Is.Not.Null.And.Not.SameAs(presentation.fallbackIcon));
                         Assert.That(row.description.text,Does.Contain(GameLocalization.Text("powers.browser.unlocked")));
                         Assert.That(row.description.text,Does.Contain(PowerDescriptionText.Format(row.Data.Power)));
                         Assert.That(row.button.enabled,Is.False);Assert.That(row.info.gameObject.activeSelf,Is.False);Assert.That(row.selection.enabled,Is.False);

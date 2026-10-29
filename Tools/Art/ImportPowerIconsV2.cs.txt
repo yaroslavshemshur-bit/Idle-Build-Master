@@ -1,0 +1,47 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Stop Play Mode before importing.");
+UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var dir = "Assets/Project/Art/UI/PowerIcons/";
+var catalogs = new[] { "PowerChoicePresentation", "PowersBrowserPresentation" };
+var sprites = new UnityEngine.Sprite[10];
+for (int i = 0; i < 10; i++) {
+    var id = "P" + (i + 1).ToString("D3");
+    var path = dir + "power_" + id + ".png";
+    var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+    importer.textureType = UnityEditor.TextureImporterType.Sprite;
+    importer.spriteImportMode = UnityEditor.SpriteImportMode.Single;
+    importer.spritePixelsPerUnit = 100;
+    importer.mipmapEnabled = false;
+    importer.alphaIsTransparency = true;
+    importer.alphaSource = UnityEditor.TextureImporterAlphaSource.FromInput;
+    importer.textureCompression = UnityEditor.TextureImporterCompression.Uncompressed;
+    importer.maxTextureSize = 512;
+    importer.filterMode = UnityEngine.FilterMode.Bilinear;
+    importer.wrapMode = UnityEngine.TextureWrapMode.Clamp;
+    importer.npotScale = UnityEditor.TextureImporterNPOTScale.None;
+    importer.isReadable = false;
+    var settings = new UnityEditor.TextureImporterSettings();
+    importer.ReadTextureSettings(settings);
+    settings.spriteMeshType = UnityEngine.SpriteMeshType.FullRect;
+    settings.spriteAlignment = 0;
+    settings.spritePivot = new UnityEngine.Vector2(.5f, .5f);
+    settings.spriteGenerateFallbackPhysicsShape = false;
+    importer.SetTextureSettings(settings);
+    importer.SaveAndReimport();
+    sprites[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(path);
+    if (sprites[i] == null || sprites[i].rect.width != 512 || sprites[i].rect.height != 512)
+        throw new System.InvalidOperationException("Invalid imported sprite " + id);
+}
+foreach (var name in catalogs) {
+    var path = "Assets/Project/Content/Authoring/Presentation/" + name + ".asset";
+    var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.PowerPresentationCatalog>(path);
+    for (int i = 0; i < 10; i++) {
+        var id = "P" + (i + 1).ToString("D3");
+        var entry = catalog.Find(id);
+        if (entry == null) throw new System.InvalidOperationException("Missing entry " + name + ":" + id);
+        entry.icon = sprites[i];
+    }
+    catalog.Validate();
+    UnityEditor.EditorUtility.SetDirty(catalog);
+    UnityEditor.AssetDatabase.SaveAssetIfDirty(catalog);
+}
+return "Imported 10 single sprites 512x512; assigned 20 ID bindings in two catalogs; levels/styles/fallback preserved.";

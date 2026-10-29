@@ -1,0 +1,27 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("EditMode only.");
+var prefix = "Assets/Project/Content/Authoring/Presentation/";
+var choice = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.PowerChoiceCatalog>(prefix + "PowerChoiceCatalog.asset");
+var browser = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.PowerChoiceCatalog>(prefix + "PowersBrowserCardStyle.asset");
+var reset = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Project/Prefabs/UI/ResetScreen/ResetPreparation.prefab").GetComponent<IBM.Presentation.UI.ResetPreparationPresenter>();
+var paths = new System.Collections.Generic.List<string>();
+for (int i = 1; i <= 10; i++) {
+    var id = "P" + i.ToString("D3");
+    var path = "Assets/Project/Art/UI/PowerIcons/power_" + id + ".png";
+    var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(path);
+    var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+    var settings = new UnityEditor.TextureImporterSettings(); importer.ReadTextureSettings(settings);
+    if (sprite == null || sprite.rect.width != 512 || sprite.rect.height != 512 ||
+        sprite.texture.width != 512 || sprite.texture.height != 512 ||
+        importer.spriteImportMode != UnityEditor.SpriteImportMode.Single ||
+        importer.mipmapEnabled || !importer.alphaIsTransparency ||
+        importer.textureCompression != UnityEditor.TextureImporterCompression.Uncompressed ||
+        settings.spriteMeshType != UnityEngine.SpriteMeshType.FullRect)
+        throw new System.InvalidOperationException("Importer mismatch " + id);
+    if (choice.IconFor(id,true) != sprite || browser.IconFor(id,true) != sprite || reset.powers.IconFor(id,true) != sprite)
+        throw new System.InvalidOperationException("Catalog/Reset routing mismatch " + id);
+    paths.Add(path);
+}
+if (choice.presentation.IconFor("unknown-power") != choice.presentation.fallbackIcon ||
+    browser.presentation.IconFor("unknown-power") != browser.presentation.fallbackIcon)
+    throw new System.InvalidOperationException("Missing-ID fallback changed");
+return new { success=true, count=paths.Count, routes=new[]{"choice","browser","reset-preparation"}, sprites=paths, size="512x512", mipmaps=false, compression="Uncompressed", mesh="FullRect", compilationFailed=UnityEditor.EditorUtility.scriptCompilationFailed, playMode=UnityEditor.EditorApplication.isPlaying };

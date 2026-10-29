@@ -17,42 +17,42 @@ MonoBehaviour:
   defaultDisplayedLevel: 1
   entries:
   - powerId: P001
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: ecc275f76de3e2241b5d9e8531348668, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P002
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 318636e5c4133534a82eccab7df3e26a, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P003
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: b999d8226fdfa1e4cb793e8e93a30458, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P004
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: f1f37f07da8254f49b03b124df66c2d6, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P005
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P006
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P007
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 60c6b1f31f232014fa93ff8fd70cdbec, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P008
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: be3a548f6d9c2e54babccba31822f932, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P009
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 2edf20a0a5423b849925825dc9aa2b1e, type: 3}
     style: 1
     displayedLevel: 1
   - powerId: P010
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: f31c6e9e31467b042b981f29ea016ac0, type: 3}
     style: 1
     displayedLevel: 1
