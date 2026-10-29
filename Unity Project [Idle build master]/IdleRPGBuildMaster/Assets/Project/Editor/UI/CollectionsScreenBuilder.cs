@@ -28,8 +28,10 @@ namespace IBM.Editor.UI
             Directory.CreateDirectory(Folder);const string path="Assets/Project/Content/Authoring/Presentation/CollectionsCatalog.asset";
             c=AssetDatabase.LoadAssetAtPath<CollectionsCatalog>(path);if(c==null){c=ScriptableObject.CreateInstance<CollectionsCatalog>();AssetDatabase.CreateAsset(c,path);}
             c.shared=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
-            string[] icons={"goblin","guard","guard","equipment","armor","dex","agi","vit"};c.entries=new CollectionsCatalog.Entry[8];
-            for(int i=0;i<8;i++)c.entries[i]=new CollectionsCatalog.Entry{id="C00"+(i+1),icon=Shared.Sprite(icons[i])};
+            string[] icons={"goblin","guard","guard","equipment","armor","dex","agi","vit"};
+            var entries=new CollectionsCatalog.Entry[8];
+            for(int i=0;i<8;i++){var id="C00"+(i+1);entries[i]=new CollectionsCatalog.Entry{id=id,icon=c.Icon(id)??Shared.Sprite(icons[i])};}
+            c.entries=entries;
             var card=BuildCard();
             var root=Node("CollectionsPanel",null,0,.097f,1,Shared.panelTop);Skin(root,"owner.cream");
             var p=root.gameObject.AddComponent<CollectionsPanelPresenter>();p.catalog=c;p.cardPrefab=card;

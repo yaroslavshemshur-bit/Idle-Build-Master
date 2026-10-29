@@ -1,0 +1,46 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Stop Play Mode.");
+UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var ids = new[]{"procedural-weapon","procedural-head","procedural-chest","procedural-gloves","procedural-boots","procedural-accessory","hobgoblin-bulwark"};
+var names = new[]{"weapon","head","chest","gloves","boots","accessory","hobgoblin_bulwark"};
+var sprites = new UnityEngine.Sprite[7];
+for(int i=0;i<ids.Length;i++){
+    var file=i==6?"item_hobgoblin_bulwark":"item_procedural_"+names[i];
+    var path="Assets/Project/Art/UI/EquipmentIcons/"+file+".png";
+    var importer=(UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+    importer.textureType=UnityEditor.TextureImporterType.Sprite;
+    importer.spriteImportMode=UnityEditor.SpriteImportMode.Single;
+    importer.spritePixelsPerUnit=100;importer.mipmapEnabled=false;importer.isReadable=false;
+    importer.alphaIsTransparency=true;importer.alphaSource=UnityEditor.TextureImporterAlphaSource.FromInput;
+    importer.textureCompression=UnityEditor.TextureImporterCompression.Uncompressed;importer.maxTextureSize=512;
+    importer.filterMode=UnityEngine.FilterMode.Bilinear;importer.wrapMode=UnityEngine.TextureWrapMode.Clamp;
+    importer.npotScale=UnityEditor.TextureImporterNPOTScale.None;
+    var settings=new UnityEditor.TextureImporterSettings();importer.ReadTextureSettings(settings);
+    settings.spriteMeshType=UnityEngine.SpriteMeshType.FullRect;settings.spriteAlignment=0;
+    settings.spritePivot=new UnityEngine.Vector2(.5f,.5f);settings.spriteGenerateFallbackPhysicsShape=false;
+    importer.SetTextureSettings(settings);importer.SaveAndReimport();
+    sprites[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(path);
+    if(sprites[i]==null||sprites[i].rect.width!=512||sprites[i].rect.height!=512)throw new System.InvalidOperationException("Invalid sprite "+ids[i]);
+}
+var prefix="Assets/Project/Content/Authoring/Presentation/";
+var gear=UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.EquipmentScreenCatalog>(prefix+"EquipmentScreenCatalog.asset");
+var items=new System.Collections.Generic.List<IBM.Presentation.UI.EquipmentScreenCatalog.ContentIcon>(gear.itemIcons);
+for(int i=0;i<ids.Length;i++){
+    items.RemoveAll(e=>e.id==ids[i]);
+    items.Add(new IBM.Presentation.UI.EquipmentScreenCatalog.ContentIcon{id=ids[i],sprite=sprites[i]});
+}
+gear.itemIcons=items.ToArray();
+foreach(var slot in gear.slots){
+    var icon=gear.ItemSprite("procedural-"+slot.id.ToLowerInvariant());
+    if(icon==null)throw new System.InvalidOperationException("Unknown slot "+slot.id);
+    slot.placeholder=icon;
+}
+var world=UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.WorldScreenCatalog>(prefix+"WorldScreenCatalog.asset");
+var art=new System.Collections.Generic.List<IBM.Presentation.UI.WorldScreenCatalog.Art>(world.art);
+for(int i=0;i<ids.Length;i++){art.RemoveAll(e=>e.id==ids[i]);art.Add(new IBM.Presentation.UI.WorldScreenCatalog.Art{id=ids[i],sprite=sprites[i]});}
+world.art=art.ToArray();
+var collections=UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.CollectionsCatalog>(prefix+"CollectionsCatalog.asset");
+var found=false;
+for(int i=0;i<collections.entries.Length;i++)if(collections.entries[i].id=="C005"){collections.entries[i].icon=sprites[6];found=true;}
+if(!found)throw new System.InvalidOperationException("C005 not found");
+foreach(var asset in new UnityEngine.Object[]{gear,world,collections}){UnityEditor.EditorUtility.SetDirty(asset);UnityEditor.AssetDatabase.SaveAssetIfDirty(asset);}
+return "Imported 7 PNGs; assigned 7 item IDs, 6 slot placeholders, 7 World IDs and C005. No effect, rarity or gameplay changes.";

@@ -672,6 +672,20 @@ MonoBehaviour:
     sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.chieftain
     sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: procedural-weapon
+    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+  - id: procedural-head
+    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+  - id: procedural-chest
+    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+  - id: procedural-gloves
+    sprite: {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+  - id: procedural-boots
+    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+  - id: procedural-accessory
+    sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+  - id: hobgoblin-bulwark
+    sprite: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
   completed: {r: 0.2, g: 0.65, b: 0.24, a: 1}
   current: {r: 1, g: 0.81, b: 0.38, a: 1}
   available: {r: 1, g: 1, b: 1, a: 1}

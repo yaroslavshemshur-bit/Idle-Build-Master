@@ -58,17 +58,17 @@ MonoBehaviour:
     specialBack: {fileID: 21300000, guid: fd81bc95df8ce2145be721af727a7410, type: 3}
   slots:
   - id: Weapon
-    placeholder: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+    placeholder: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
   - id: Head
-    placeholder: {fileID: 21300000, guid: 3db1df6766ad8794c9933d798864b0be, type: 3}
+    placeholder: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
   - id: Chest
-    placeholder: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+    placeholder: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
   - id: Gloves
-    placeholder: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    placeholder: {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
   - id: Boots
-    placeholder: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+    placeholder: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
   - id: Accessory
-    placeholder: {fileID: 21300000, guid: 6d4ff68165a803e47a042204fc4e1fdb, type: 3}
+    placeholder: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
   statIcons:
   - stat: 0
     sprite: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
@@ -94,7 +94,21 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
   - stat: 11
     sprite: {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
-  itemIcons: []
+  itemIcons:
+  - id: procedural-weapon
+    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+  - id: procedural-head
+    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+  - id: procedural-chest
+    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+  - id: procedural-gloves
+    sprite: {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+  - id: procedural-boots
+    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+  - id: procedural-accessory
+    sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+  - id: hobgoblin-bulwark
+    sprite: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
   effectIcons: []
   minimumCardHeight: 444
   spacing: 14
