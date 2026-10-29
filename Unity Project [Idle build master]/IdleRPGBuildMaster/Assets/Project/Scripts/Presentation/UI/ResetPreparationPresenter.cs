@@ -184,6 +184,7 @@ namespace IBM.Presentation.UI
             summary.text=F("reset.flow.summary",UiNumber.Format(Data.Balance),UiNumber.Format(Data.Reward))+"\n"+
                 (Phase==ResetFlowPhase.Confirmation?F("reset.flow.balance.after",UiNumber.Format(Data.BalanceAfter))+"\n":"")+
                 F("reset.flow.selected",selected.Count,Data.Capacity,free)+(Data.Capacity==0?"\n"+T("reset.flow.zero.capacity"):free>0?"\n"+T("reset.flow.unused"):"");
+            if(Data.Reward.IsZero)summary.text+="\n"+T("reset.flow.zero.reward");
             powersHeading.text=T("reset.flow.powers");powersHeading.gameObject.SetActive(Phase!=ResetFlowPhase.Result);
             while(rows.Count<Data.Powers.Count){var row=Instantiate(rowPrefab,powersRoot);row.ToggleRequested+=Select;row.InfoRequested+=ShowPowerInfo;rows.Add(row);}
             for(int i=0;i<rows.Count;i++)

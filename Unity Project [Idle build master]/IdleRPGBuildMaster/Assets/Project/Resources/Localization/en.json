@@ -1535,6 +1535,7 @@
     {"key":"reset.flow.powers","text":"Current run Powers"},
     {"key":"reset.flow.carried","text":"Carried Powers:"},
     {"key":"reset.flow.none","text":"None"},
+    {"key":"reset.flow.zero.reward","text":"This reset grants no points. It will still start a new run."},
     {"key":"reset.flow.gear","text":"Equipped: {0} / 6 · Chance per item: {1}"},
     {"key":"reset.flow.consequences","text":"Keep: PowerDex and unlocks, Collections and unclaimed rewards, permanent upgrades and point balance.\nStart over: EXP and stat purchases, uncarried Powers, temporary effects, combat and run progress. Start at the first Stage of the first Location."},
     {"key":"reset.flow.pending","text":"Unresolved items discarded with this run: {0}."},

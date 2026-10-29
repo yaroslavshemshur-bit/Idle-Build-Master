@@ -112,6 +112,9 @@ namespace IBM.Tests.EditMode
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved[0],content,versions),content);Assert.That(loaded.ReadResetResult(balance).Kept.Count,Is.EqualTo(6));
                 flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(2));
                 Assert.That(game.Session.ReadResetResult(balance),Is.Null);
+                var upgrades=(IResetScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
+                Assert.That(upgrades.PurchaseResetUpgrade(game.Session.CaptureAtSafePoint().Run.RunId,"exp",1,0).Status,Is.EqualTo(CommandStatus.Applied));
+                Assert.That(game.Session.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.Create(15,-1)));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(7)));
             });
         }
         [Test] public void RestoreConfirmationReturnsToFreshPreparationWithSelectedPowersAndNoPause()
@@ -122,6 +125,18 @@ namespace IBM.Tests.EditMode
                 var view=JsonUtility.FromJson<GameplayViewState>(JsonUtility.ToJson(hero.CaptureView()));var port=(IHeroScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
                 Set(game,"Session",new GameSession(new UnityJsonSaveCodec().Decode(Encode(game.Session),content,versions),content));hero.Bind(port);hero.RestoreView(view);
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P002"}));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved,Is.Empty);
+            });
+        }
+        [Test] public void LaterZeroRewardResetIsExplicitInUiAndStillCompletesWithoutAnotherPayout()
+        {
+            WithFlow((hero,game,store)=>
+            {
+                var flow=Open(hero);flow.action.onClick.Invoke();flow.action.onClick.Invoke();flow.back.onClick.Invoke();
+                var balanceBefore=game.Session.CaptureAtSafePoint().Account.ResetPoints;flow=Open(hero);
+                Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("reset.flow.zero.reward")));
+                flow.action.onClick.Invoke();Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("reset.flow.zero.reward")));
+                flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(balanceBefore));Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(2));
             });
         }
         [Test] public void MandatoryChoiceInterruptsFinalConfirmationThenRestoresPreparation()
