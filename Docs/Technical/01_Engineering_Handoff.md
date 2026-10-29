@@ -1,5 +1,9 @@
 # Engineering baseline and chat handoff
 
+## Task 10 merged into dev — 2026-10-29
+
+Owner explicitly requested this merge while preserving source materials. `feature/world-game-integration` through `b91ec93` merged into **dev** with separate `--no-ff` commit **`6a153f2`**, parents `fd56e09` / `b91ec93`, without conflicts. Merge and tested feature trees are identical (`92be54635e0e08421b00e0c926e759062bd99638`); existing **280/280 EditMode** evidence applies unchanged, so tests were not rerun for this Git-only operation. All 24 source files and the directory structure under `MAterials/UI Screens/World/` have identical existence/SHA-256 before and after; the original folder remains untracked. Current branch is dev. This supersedes task-10-unmerged statuses below, without claiming unperformed Play/visual/device acceptance. No push or task 11 work.
+
 ## World / Locations and stages, task 10 — 2026-10-29
 
 Owner explicitly approved merging completed task 9 before task 10. `feature/settings-game-integration` through `2192385` merged into dev with `--no-ff` as **`fd56e09`**, same tested tree. New `feature/world-game-integration` starts there; the initially untracked World material folder is preserved. Contract/atomic mechanics **`ddff739`**, discovery/save-error/known-find checks **`67f04ee`**; screen wiring/assets/tests **`aa3fe05`** in a separate UI commit. [Authoritative contract and current implementation](../UI/13_World_Screen_Implementation.md).
