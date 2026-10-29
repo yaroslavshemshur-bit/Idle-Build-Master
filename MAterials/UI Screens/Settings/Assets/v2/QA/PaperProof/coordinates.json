@@ -240,18 +240,18 @@
     {
       "asset": "settings_icon_damage_numbers.png",
       "rect_xywh": [
-        70,
-        1475,
-        48,
-        48
+        68,
+        1471,
+        52,
+        52
       ],
       "render_offset": [
         0,
-        3
+        2
       ],
       "image_type": "Simple",
       "preserve_aspect": true,
-      "source_sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b"
+      "source_sha256": "3d1f32a50273731f865527066b67c00dfa79341ffed99bc555a64ac843062ad2"
     },
     {
       "asset": "settings_row_inset.png",

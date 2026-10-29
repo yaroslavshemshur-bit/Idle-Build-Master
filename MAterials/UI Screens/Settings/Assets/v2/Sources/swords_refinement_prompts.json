@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "reference_original": "../../../Settings_Connected_Account_Mockup.png",
+  "reference_crop_xyxy": [
+    65,
+    1468,
+    120,
+    1525
+  ],
+  "crop_nearest_scale": 8,
+  "attempt": {
+    "prompt": "Use case: stylized-concept. Asset type: ONE isolated compact crossed-swords UI icon on transparent background. Reference is the supplied Settings mockup. Match SPECIFICALLY the tiny crossed-swords symbol to the left of the bottom heading 'Числа урона', around image coordinates x=68..116 y=1473..1522 (canvas 851x1848). Reconstruct that specific simple squat icon closely, NOT an elaborate fantasy weapons illustration. Two SHORT straight sky-blue swords crossed in a compact X. Blades point upper left and upper right, each blade has a narrow simple tapered silhouette with one pale blue facet and one cyan-blue shadow face. The two short blades overlap tightly at center. SMALL yellow-gold crossguards, very short warm amber grip stubs ending in tiny round gold pommels at lower left and lower right. Blade lengths are only about 1.7 times their widths; blade tips are small pointed bevels, not huge diamond-shaped broadswords. Tiny handles: less than one quarter of icon height. Thick clean near-black navy cartoon contours matching the mockup, subtle simple highlights, NO giant glossy white streaks, ornate guards, long grips, extra facets, gems, spikes or decoration. Front-facing almost-square compact silhouette, readable at 48x48. Fully opaque colored interiors. Genuine transparent background outside and in intended open gaps, smooth antialiased complete outline, small safe margins. No labels, words, letters, numbers, UI panel or background. Exactly one crossed-swords icon matching bottom category symbol in reference.",
+    "hint": "Generated images are saved to C:\\Users\\Ya\\.codex\\generated_images\\01a1851e-37ee-7ce3-be3f-ca1d054accb8 as C:\\Users\\Ya\\.codex\\generated_images\\01a1851e-37ee-7ce3-be3f-ca1d054accb8\\exec-0303ab04-d6b4-4161-a442-06e2629fcec8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+  },
+  "final": {
+    "prompt": "Use case: style-transfer. Image 1 is the EXACT DESIGN REFERENCE, an 8x nearest-neighbor enlargement of a tiny crossed-swords UI icon from the supplied mockup. Reconstruct THIS SAME ICON at clean high resolution on genuine transparent background. Preserve the reference silhouette, proportions, angles, overlap, colors and simplicity closely. Exactly TWO short chunky crossed swords. Compact nearly square composition; blade tips near upper-left and upper-right corners and small handle ends at lower corners. The swords form a fairly UPRIGHT X, not a wide horizontal X. Broad simple blue blades with softly rounded tapered tips, pale icy-blue upper-left bevel and muted medium-blue right face. Front sword runs from LOWER LEFT to UPPER RIGHT. Do not lengthen the blades, do not make them slimmer, do not enlarge the handles. Guards are simple SHORT straight gold diagonal bars; SHORT dark warm brown grips; TINY gold dot pommels. Thick bold near-black cartoon contour; only two or three blue facets per blade, soft simple shading. Copy the actual reference's shape, especially the short wide rounded-point blades and stubby brown handles. Remove the beige background completely while keeping the whole blue and gold icon solid opaque. Smooth antialiased clean edges, full unclipped contour and small safe transparent margin. No beige halo, pixel grid, text, checkerboard, new decorations, extra sparkle or hard glossy streak. No interface. One reference-matched icon only.",
+    "hint": "Generated images are saved to C:\\Users\\Ya\\.codex\\generated_images\\01a1851e-37ee-7ce3-be3f-ca1d054accb8 as C:\\Users\\Ya\\.codex\\generated_images\\01a1851e-37ee-7ce3-be3f-ca1d054accb8\\exec-af47a486-e924-476e-b105-b0e82ad36171.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+  },
+  "final_source": "settings_icon_damage_numbers_reference_matched_source.png",
+  "export": "../settings_icon_damage_numbers.png"
+}

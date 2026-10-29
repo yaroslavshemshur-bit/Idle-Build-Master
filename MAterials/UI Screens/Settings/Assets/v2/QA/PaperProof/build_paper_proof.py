@@ -88,7 +88,7 @@ place('icon_gear',70,212)
 place('close_red_base',719,212)
 place('close_cross',738,228)
 for name,x,y,w,h in [('icon_account',72,339,36,38),('icon_language_header',68,619,46,46),
-    ('icon_music',72,817,43,46),('icon_gear',69,1107,46,46),('icon_damage_numbers',70,1475,48,48)]:
+    ('icon_music',72,817,43,46),('icon_gear',69,1107,46,46),('icon_damage_numbers',68,1471,52,52)]:
     place(name,x,y,w,h)
 for y,h in [(395,184),(680,96),(878,90),(977,90),(1168,84),(1260,84),(1352,84)]:
     place('row_inset',60,y,732,h)
