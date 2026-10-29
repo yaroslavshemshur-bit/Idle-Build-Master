@@ -23,7 +23,7 @@ MonoBehaviour:
   - id: C004
     icon: {fileID: 0}
   - id: C005
-    icon: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+    icon: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
   - id: C006
     icon: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: C007

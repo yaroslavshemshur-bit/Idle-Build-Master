@@ -74,7 +74,8 @@ namespace IBM.Editor.UI
             string[] slots={"Weapon","Head","Chest","Gloves","Boots","Accessory"};
             string[] placeholders={"derived.icon.Sword","helmet","armor","str","derived.icon.AttackSpeed","collection"};
             catalog.slots=new EquipmentScreenCatalog.Slot[6];
-            for(int i=0;i<6;i++)catalog.slots[i]=new EquipmentScreenCatalog.Slot{id=slots[i],placeholder=catalog.shared.Sprite(placeholders[i])};
+            for(int i=0;i<6;i++)catalog.slots[i]=new EquipmentScreenCatalog.Slot{id=slots[i],
+                placeholder=catalog.ItemSprite("procedural-"+slots[i].ToLowerInvariant())??catalog.shared.Sprite(placeholders[i])};
             string[] icons={"str","vit","agi","dex","derived.icon.Sword","derived.icon.Sword","derived.icon.Heart","derived.icon.Shield","derived.icon.Accuracy","derived.icon.Evasion","derived.icon.AttackSpeed","derived.icon.Regen"};
             catalog.statIcons=new EquipmentScreenCatalog.StatIcon[12];
             for(int i=0;i<12;i++)catalog.statIcons[i]=new EquipmentScreenCatalog.StatIcon{stat=(CombatStat)i,sprite=catalog.shared.Sprite(icons[i])};
