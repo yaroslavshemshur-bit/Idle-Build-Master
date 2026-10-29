@@ -1,0 +1,725 @@
+{
+  "reference_mockup": "../Settings_Connected_Account_Mockup.png",
+  "reference_size_px": [
+    851,
+    1848
+  ],
+  "border_order": "Unity Left, Bottom, Right, Top, in source sprite pixels",
+  "import_settings": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "mesh_type": "Full Rect",
+    "pixels_per_unit": 100,
+    "alpha_is_transparency": true,
+    "srgb": true,
+    "compression": "None",
+    "mipmaps": false,
+    "filter": "Bilinear",
+    "wrap": "Clamp",
+    "max_texture_size": 2048
+  },
+  "assets": {
+    "settings_row_inset": {
+      "size": [
+        516,
+        132
+      ],
+      "reference_use_px": [
+        732,
+        88
+      ],
+      "border": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "purpose": "Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ РїРѕРґР»РѕР¶РєР° СЃС‚СЂРѕРєРё / РєР°СЂС‚РѕС‡РєРё Р°РєРєР°СѓРЅС‚Р°",
+      "origin": "Sources/settings_row_inset.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "e5678fc5571f3fb2d2444e505bc53f99cd4131640b7912bfbc6bb000d26ce445"
+    },
+    "settings_close_red_base": {
+      "size": [
+        172,
+        172
+      ],
+      "reference_use_px": [
+        82,
+        80
+      ],
+      "border": [
+        46,
+        42,
+        58,
+        38
+      ],
+      "purpose": "РљСЂР°СЃРЅР°СЏ РѕСЃРЅРѕРІР° РєРЅРѕРїРєРё Р·Р°РєСЂС‹С‚РёСЏ, СЃРёРјРІРѕР» РѕС‚РґРµР»СЊРЅРѕ",
+      "origin": "Sources/settings_close_red_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "1a1436b6a3bad484dc3aced253547dc22b8fcd13d586f152c2396261b721a71f"
+    },
+    "settings_close_cross": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РћС‚РґРµР»СЊРЅС‹Р№ Р±РµР»С‹Р№ РєСЂРµСЃС‚РёРє СЃ С‚С‘РјРЅРѕР№ РѕР±РІРѕРґРєРѕР№",
+      "origin": "Sources/settings_close_cross.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "329657bead1645ed35556b5175448bdabe88d52c51e9a605e778e87beb1c345c"
+    },
+    "settings_icon_account": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        36,
+        38
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РЎРёР»СѓСЌС‚ Р°РєРєР°СѓРЅС‚Р°, РЅРµ Р»РѕРіРѕС‚РёРї РїСЂРѕРІР°Р№РґРµСЂР°",
+      "origin": "Sources/settings_icon_account.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "47514b2abb1b5073ed781947c46b72978e7e2fdcf162cf38cbc048bfd6c6cd76"
+    },
+    "settings_icon_language_header": {
+      "size": [
+        108,
+        108
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Р›РёРЅРµР№РЅС‹Р№ РіР»РѕР±СѓСЃ Р·Р°РіРѕР»РѕРІРєР° СЏР·С‹РєР°",
+      "origin": "Sources/settings_icon_language_header.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "ff8cd229b82e7d9be550e917158bbf1e8e75d23668ea60fd9e12891b3d5a7539"
+    },
+    "settings_connected_check": {
+      "size": [
+        108,
+        100
+      ],
+      "reference_use_px": [
+        48,
+        42
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Р“Р°Р»РѕС‡РєР° СЃС‚Р°С‚СѓСЃР° РїРѕРґРєР»СЋС‡РµРЅРёСЏ",
+      "origin": "Sources/settings_connected_check.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "ad149caee6e97502c8ea0df3cb1528e6edd0559a0c453e8337d7917eb800c8c5"
+    },
+    "settings_arrow_right": {
+      "size": [
+        52,
+        84
+      ],
+      "reference_use_px": [
+        22,
+        34
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РЎС‚СЂРµР»РєР° РїРµСЂРµС…РѕРґР° СЏР·С‹РєР°",
+      "origin": "Sources/settings_arrow_right.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "56cd803d66837e5e40b1bd8736e6bdf8cedf3bd87ad68d390e23a92151d73e3e"
+    },
+    "settings_avatar_frame": {
+      "size": [
+        308,
+        308
+      ],
+      "reference_use_px": [
+        152,
+        146
+      ],
+      "border": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "purpose": "Р Р°РјРєР° Р°РІР°С‚Р°СЂР°: С†РµРЅС‚СЂ РїСЂРѕР·СЂР°С‡РµРЅ, РЅР°РєР»Р°РґС‹РІР°РµС‚СЃСЏ РЅР°Рґ РјР°СЃРєРѕР№",
+      "origin": "Sources/settings_avatar_frame.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "f00069ded9a53765078385ccadc8596a4aa4fe713bf6377e7af7777dbdf88c00"
+    },
+    "settings_avatar_placeholder": {
+      "size": [
+        284,
+        284
+      ],
+      "reference_use_px": [
+        138,
+        132
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РќРµР№С‚СЂР°Р»СЊРЅР°СЏ РЅРµРїСЂРѕР·СЂР°С‡РЅР°СЏ Р·Р°РіР»СѓС€РєР°; Р·Р°РјРµРЅСЏРµС‚СЃСЏ РґРёРЅР°РјРёС‡РµСЃРєРёРј Р°РІР°С‚Р°СЂРѕРј",
+      "origin": "Sources/settings_avatar_placeholder.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "be4a12031e512a4c054373c51216d6a78eae87afbba8457ae081f9d89aaadcb2"
+    },
+    "settings_slider_track": {
+      "size": [
+        324,
+        64
+      ],
+      "reference_use_px": [
+        308,
+        28
+      ],
+      "border": [
+        34,
+        28,
+        34,
+        28
+      ],
+      "purpose": "РќРµРїРѕРґРІРёР¶РЅР°СЏ РїРѕР»РЅР°СЏ РґРѕСЂРѕР¶РєР° РїРѕР»Р·СѓРЅРєР°",
+      "origin": "Sources/settings_slider_track.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d"
+    },
+    "settings_slider_fill": {
+      "size": [
+        324,
+        52
+      ],
+      "reference_use_px": [
+        300,
+        22
+      ],
+      "border": [
+        26,
+        22,
+        26,
+        22
+      ],
+      "purpose": "Р“РѕР»СѓР±РѕРµ Р·Р°РїРѕР»РЅРµРЅРёРµ, Р±РµР· С‡РёСЃРµР» Рё Р±РµРіСѓРЅРєР°",
+      "origin": "Sources/settings_slider_fill.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321"
+    },
+    "settings_slider_thumb": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РћС‚РґРµР»СЊРЅС‹Р№ РєСЂСѓРіР»С‹Р№ Р±РµРіСѓРЅРѕРє Р·РІСѓРєР°",
+      "origin": "Sources/settings_slider_thumb.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724"
+    },
+    "settings_toggle_on_base": {
+      "size": [
+        212,
+        124
+      ],
+      "reference_use_px": [
+        104,
+        58
+      ],
+      "border": [
+        62,
+        54,
+        62,
+        54
+      ],
+      "purpose": "Р¤РѕРЅ РїРµСЂРµРєР»СЋС‡Р°С‚РµР»СЏ on, Р±РµР· СЂСѓС‡РєРё Рё С‚РµРєСЃС‚Р°",
+      "origin": "Sources/settings_toggle_on_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "e44d17508bf845e7c34fcc6bd8d35ae5d4904df6e69ba52fa14f169c699e7292"
+    },
+    "settings_toggle_off_base": {
+      "size": [
+        212,
+        124
+      ],
+      "reference_use_px": [
+        104,
+        58
+      ],
+      "border": [
+        62,
+        54,
+        62,
+        54
+      ],
+      "purpose": "Р¤РѕРЅ РїРµСЂРµРєР»СЋС‡Р°С‚РµР»СЏ off, Р±РµР· СЂСѓС‡РєРё Рё С‚РµРєСЃС‚Р°",
+      "origin": "Sources/settings_toggle_off_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "39f8e1c77051c6539f2eed828782958dec298ba0c9662a980f04ff8865f8e933"
+    },
+    "settings_toggle_thumb": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "РћР±С‰Р°СЏ СЂСѓС‡РєР° РїРµСЂРµРєР»СЋС‡Р°С‚РµР»РµР№, РїРѕР·РёС†РёСЏ Р·Р°РґР°С‘С‚СЃСЏ Unity",
+      "origin": "Sources/settings_toggle_thumb.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "e40189892714e6e6fa9e37abcc3b0ef34c653c0561c0b3d7b9b264be58eb2d4f"
+    },
+    "settings_window_panel": {
+      "size": [
+        855,
+        783
+      ],
+      "reference_use_px": [
+        816,
+        1500
+      ],
+      "border": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "purpose": "Основная бежевая панель окна",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Bottom_Back_Simple.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Bottom_Back_Simple.png",
+      "source_sha256": "366f955f01c9fd2e9c0b8ea16c8da6c8e44515e1e31dde8f6b104dce1bf88285",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "9085945ba4d84a5d9c04e8097fb8e503c08a839dd0817f0565fa412156999391"
+    },
+    "settings_section_panel": {
+      "size": [
+        820,
+        282
+      ],
+      "reference_use_px": [
+        776,
+        270
+      ],
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "purpose": "Общая подложка секций, высота задаётся layout",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Bottom_Back_Section.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Bottom_Back_Section.png",
+      "source_sha256": "196548f94f2245e0feaef6f2a7f52bc38296d49bbea0e6412f75c8c14527a676",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "18a7b2e65badc38a485a2c84643690e8475bc395090add7aa7b4d3967ceb834f"
+    },
+    "settings_header_blue": {
+      "size": [
+        417,
+        105
+      ],
+      "reference_use_px": [
+        794,
+        114
+      ],
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "purpose": "Синяя плашка заголовка без текста и иконки",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Плашка_название_нижней_панели.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Плашка_название_нижней_панели.png",
+      "source_sha256": "a270fc2ff0c41f87b5c0e6756664d328ff75defb57003fe1656b88a516e568d7",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "f35c05b1e25cd8b339e3c7fefd66c6944f24d118422816069ba4409966fe78c2"
+    },
+    "settings_close_yellow_base": {
+      "size": [
+        201,
+        68
+      ],
+      "reference_use_px": [
+        332,
+        88
+      ],
+      "border": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "purpose": "Жёлтая основа кнопки Закрыть без текста",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Yellow_Button.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Yellow_Button.png",
+      "source_sha256": "ac25d99e54d1d1f4e690cbdb7f23ae872b301092c00ea5e3d4216f068606f107",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "fc944479b204c47dbbb14db78d4fba9f3c4232deba94d693b836490d5ab3c7d2"
+    },
+    "settings_segment_selected": {
+      "size": [
+        123,
+        60
+      ],
+      "reference_use_px": [
+        360,
+        62
+      ],
+      "border": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "purpose": "Выбранный сегмент без текста",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Selected amount button.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Selected amount button.png",
+      "source_sha256": "e1395ba74d5450638243a0edc31739c7fb74137288267b7e49707b8feceb49e5",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "9588a6b82fbc925d7e64548a15db6fa601efb7f2f91d3c72b1eed3dceb1400d8"
+    },
+    "settings_segment_unselected": {
+      "size": [
+        120,
+        53
+      ],
+      "reference_use_px": [
+        360,
+        62
+      ],
+      "border": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "purpose": "Невыбранный сегмент без текста",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Not_selected_amount_button.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Not_selected_amount_button.png",
+      "source_sha256": "7e5cc4daa2d25fa813ded101827763adae3f897d7dcf5cdedb34e061493178fa",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "89a9b4e516bc103ab118c0fc45210244546090d945f6dd50f1a3a852f08919fa"
+    },
+    "settings_icon_gear": {
+      "size": [
+        172,
+        172
+      ],
+      "reference_use_px": [
+        82,
+        82
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Шестерёнка заголовка; также 46×46 для секции эффектов",
+      "origin": "MAterials/UI Screens/Main Screen Elements/Settings Icon.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Settings Icon.png",
+      "source_sha256": "d73d4184b3bd10f15187817f2eb0c662dd23325b538925f6ec058f494a2d36b2",
+      "kind": "reused",
+      "guard_px": 2,
+      "sha256": "1aa093ef190c4dc8624777b104c5d30f2196e905b4a3bc386d352239d5bb612a"
+    },
+    "settings_icon_language": {
+      "size": [
+        256,
+        254
+      ],
+      "reference_use_px": [
+        72,
+        72
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Глобус языка",
+      "origin": "Sources/icon_language_source.png",
+      "source_sha256": "6d518006c6f33156ef19a1946c30ea0d00207f50224f17801589294a5f682d7a",
+      "crop_source_px": [
+        97,
+        105,
+        1153,
+        1154
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "9df87b2c064f6a24bd63e5cde5d7b85338e84d20889147706189e1402c545091"
+    },
+    "settings_icon_music": {
+      "size": [
+        256,
+        249
+      ],
+      "reference_use_px": [
+        52,
+        58
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Музыка; повторно для заголовка секции",
+      "origin": "Sources/icon_music_source.png",
+      "source_sha256": "580bd73c5e4e6b9c03befe3ab8544a76e3ab313ba84940977729478a9239cda9",
+      "crop_source_px": [
+        216,
+        194,
+        1126,
+        1079
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47"
+    },
+    "settings_icon_sound": {
+      "size": [
+        256,
+        199
+      ],
+      "reference_use_px": [
+        62,
+        62
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Звуки",
+      "origin": "Sources/icon_sound_source.png",
+      "source_sha256": "844b0531e05d45f796e4b59492915154b9dc449262768bb634ce8d8688d32af0",
+      "crop_source_px": [
+        313,
+        139,
+        1318,
+        917
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "0788b50f7f14aeb2281f1a0f72408130537ebf356a365e74a8e5ac8b5bc670dc"
+    },
+    "settings_icon_vibration": {
+      "size": [
+        256,
+        222
+      ],
+      "reference_use_px": [
+        72,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Вибрация",
+      "origin": "Sources/icon_vibration_source.png",
+      "source_sha256": "1a9af8a222b7c30910954ff75f0f5b7556e703ee217d52ac6727742d80a81ff5",
+      "crop_source_px": [
+        187,
+        267,
+        1067,
+        1029
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "fca0f11b893c5eab602511d94dc5508301abed384df2aa65c83e696370b8da22"
+    },
+    "settings_icon_screen_shake": {
+      "size": [
+        256,
+        249
+      ],
+      "reference_use_px": [
+        72,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Тряска экрана",
+      "origin": "Sources/icon_screen_shake_source.png",
+      "source_sha256": "3fa7d71462ef1601649dbfc23f47aaa3d41420272d71f5123277a16a9c079465",
+      "crop_source_px": [
+        201,
+        218,
+        1098,
+        1091
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "83406cb5cdd572e2e5e4daf761cfc040b03bbf550ebbcb40dd5088c1ae0d05e7"
+    },
+    "settings_icon_reduce_flashes": {
+      "size": [
+        256,
+        208
+      ],
+      "reference_use_px": [
+        68,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Уменьшение вспышек",
+      "origin": "Sources/icon_reduce_flashes_source.png",
+      "source_sha256": "309b8009e58f0880dbaec0b2991ed6679c3ced0026d4fefce143f2bd01b68cfb",
+      "crop_source_px": [
+        257,
+        215,
+        1186,
+        967
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "0c2c81297f798f7832d30c51ab6d4ed1cae437c92a7f015c56e6a726d4691b73"
+    },
+    "settings_icon_damage_numbers": {
+      "size": [
+        256,
+        222
+      ],
+      "reference_use_px": [
+        48,
+        48
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Числа урона: скрещённые мечи без цифр",
+      "origin": "Sources/icon_damage_numbers_source.png",
+      "source_sha256": "c5cb1401a2ef695146a47901e8fd7b1b13b2a4ab7759f1c9ec819562c6d6d8fa",
+      "crop_source_px": [
+        83,
+        112,
+        1230,
+        1102
+      ],
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b"
+    },
+    "settings_google_play_games_official": {
+      "size": [
+        488,
+        346
+      ],
+      "reference_use_px": [
+        84,
+        60
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Официальный знак Google Play Games, без стилизации",
+      "origin": "Sources/games_controller_original.png",
+      "source_sha256": "911800ca0180a51a927ed35ea90f1f2e255a0315718d9edbe5124102ea3e88ff",
+      "crop_source_px": [
+        14,
+        93,
+        498,
+        435
+      ],
+      "kind": "official",
+      "guard_px": 2,
+      "download": "https://developer.android.com/static/games/pgs/download-files/games-branding-icons.zip",
+      "archive_member": "games-branding-icons/Individual_Badges_PNG/games_controller.png",
+      "sha256": "a6f8a478fe943da2d24ca898eb3a25c5c1c053dea78495e8676807b67f5c8fdf"
+    }
+  }
+}

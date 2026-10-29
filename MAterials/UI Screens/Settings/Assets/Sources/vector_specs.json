@@ -1,0 +1,302 @@
+{
+  "settings_row_inset": {
+    "size": [
+      516,
+      132
+    ],
+    "reference_use_px": [
+      732,
+      88
+    ],
+    "border": [
+      38,
+      38,
+      38,
+      38
+    ],
+    "purpose": "Внутренняя подложка строки / карточки аккаунта",
+    "origin": "Sources/settings_row_inset.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_close_red_base": {
+    "size": [
+      172,
+      172
+    ],
+    "reference_use_px": [
+      82,
+      80
+    ],
+    "border": [
+      46,
+      42,
+      58,
+      38
+    ],
+    "purpose": "Красная основа кнопки закрытия, символ отдельно",
+    "origin": "Sources/settings_close_red_base.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_close_cross": {
+    "size": [
+      100,
+      100
+    ],
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Отдельный белый крестик с тёмной обводкой",
+    "origin": "Sources/settings_close_cross.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_icon_account": {
+    "size": [
+      100,
+      100
+    ],
+    "reference_use_px": [
+      36,
+      38
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Силуэт аккаунта, не логотип провайдера",
+    "origin": "Sources/settings_icon_account.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_icon_language_header": {
+    "size": [
+      108,
+      108
+    ],
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Линейный глобус заголовка языка",
+    "origin": "Sources/settings_icon_language_header.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_connected_check": {
+    "size": [
+      108,
+      100
+    ],
+    "reference_use_px": [
+      48,
+      42
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Галочка статуса подключения",
+    "origin": "Sources/settings_connected_check.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_arrow_right": {
+    "size": [
+      52,
+      84
+    ],
+    "reference_use_px": [
+      22,
+      34
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Стрелка перехода языка",
+    "origin": "Sources/settings_arrow_right.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_avatar_frame": {
+    "size": [
+      308,
+      308
+    ],
+    "reference_use_px": [
+      152,
+      146
+    ],
+    "border": [
+      46,
+      46,
+      46,
+      46
+    ],
+    "purpose": "Рамка аватара: центр прозрачен, накладывается над маской",
+    "origin": "Sources/settings_avatar_frame.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_avatar_placeholder": {
+    "size": [
+      284,
+      284
+    ],
+    "reference_use_px": [
+      138,
+      132
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Нейтральная непрозрачная заглушка; заменяется динамическим аватаром",
+    "origin": "Sources/settings_avatar_placeholder.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_slider_track": {
+    "size": [
+      324,
+      64
+    ],
+    "reference_use_px": [
+      308,
+      28
+    ],
+    "border": [
+      34,
+      28,
+      34,
+      28
+    ],
+    "purpose": "Неподвижная полная дорожка ползунка",
+    "origin": "Sources/settings_slider_track.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_slider_fill": {
+    "size": [
+      324,
+      52
+    ],
+    "reference_use_px": [
+      300,
+      22
+    ],
+    "border": [
+      26,
+      22,
+      26,
+      22
+    ],
+    "purpose": "Голубое заполнение, без чисел и бегунка",
+    "origin": "Sources/settings_slider_fill.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_slider_thumb": {
+    "size": [
+      100,
+      100
+    ],
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Отдельный круглый бегунок звука",
+    "origin": "Sources/settings_slider_thumb.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_toggle_on_base": {
+    "size": [
+      212,
+      124
+    ],
+    "reference_use_px": [
+      104,
+      58
+    ],
+    "border": [
+      62,
+      54,
+      62,
+      54
+    ],
+    "purpose": "Фон переключателя on, без ручки и текста",
+    "origin": "Sources/settings_toggle_on_base.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_toggle_off_base": {
+    "size": [
+      212,
+      124
+    ],
+    "reference_use_px": [
+      104,
+      58
+    ],
+    "border": [
+      62,
+      54,
+      62,
+      54
+    ],
+    "purpose": "Фон переключателя off, без ручки и текста",
+    "origin": "Sources/settings_toggle_off_base.svg",
+    "kind": "vector",
+    "guard_px": 2
+  },
+  "settings_toggle_thumb": {
+    "size": [
+      100,
+      100
+    ],
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Общая ручка переключателей, позиция задаётся Unity",
+    "origin": "Sources/settings_toggle_thumb.svg",
+    "kind": "vector",
+    "guard_px": 2
+  }
+}
