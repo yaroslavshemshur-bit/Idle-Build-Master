@@ -51,11 +51,12 @@ namespace IBM.Editor.UI
             screen.cards=new PowerChoiceCardView[3];
             for(int i=0;i<3;i++)
             {var instance=(GameObject)PrefabUtility.InstantiatePrefab(card,content);instance.name="PowerOption_"+i;screen.cards[i]=instance.GetComponent<PowerChoiceCardView>();}
-            screen.Bind(null);
+            PowerChoiceIntegrationBuilder.ApplyPanel(screen);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Prefabs+"PowerChoicePanel.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
             var old=hero.transform.Find("PowerChoicePanel");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
             var panel=(GameObject)PrefabUtility.InstantiatePrefab(prefab,hero.transform);panel.name="PowerChoicePanel";
             hero.powerChoice=panel.GetComponent<PowerChoicePanelPresenter>();panel.SetActive(false);
+            PowerChoiceIntegrationBuilder.ApplyHero(hero);
         }
         static void EnsureCatalog()
         {
@@ -119,6 +120,7 @@ namespace IBM.Editor.UI
             view.level=Text("Level",view.levelBadge.transform,.07f,.08f,.93f,.92f,34,catalog.ink,true);view.level.alignment=TextAlignmentOptions.Center;
             view.level.enableAutoSizing=true;view.level.fontSizeMin=14;view.level.fontSizeMax=34;view.level.textWrappingMode=TextWrappingModes.NoWrap;
             view.level.text=GameLocalization.Text("power.choice.level")+" 1";
+            PowerChoiceIntegrationBuilder.EnsureInfo(view);
             root.sizeDelta=new Vector2(1158,280);
             view.Bind(catalog,new PowerChoiceCardData("preview.whirlwind","power.preview.whirlwind.name","power.preview.whirlwind.description","whirlwind",1,1));
             float height=view.MeasureHeight(1158);root.sizeDelta=new Vector2(1158,height);view.Arrange(1158,height);

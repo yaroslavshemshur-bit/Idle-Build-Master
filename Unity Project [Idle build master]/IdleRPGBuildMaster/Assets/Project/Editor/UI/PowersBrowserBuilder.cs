@@ -88,6 +88,7 @@ namespace IBM.Editor.UI
             for(int i=0;i<source.icons.Length;i++)style.icons[i]=new PowerChoiceCatalog.Icon{id=source.icons[i].id,sprite=source.icons[i].sprite};
             string[] ids={"crystal","sword","heart","shield","boot","fire"};string[] sprites={"crystal","effect.Sword","effect.Heart","effect.Shield","effect.Boot","effect.Fire"};
             for(int i=0;i<ids.Length;i++)style.icons[source.icons.Length+i]=new PowerChoiceCatalog.Icon{id=ids[i],sprite=style.shared.Sprite(sprites[i])};
+            PowersBrowserIntegrationBuilder.EnsurePresentation(style);
             catalog.cardStyle=style;EditorUtility.SetDirty(style);EditorUtility.SetDirty(catalog);
         }
         static PowerChoiceCardView BuildCard()
@@ -96,7 +97,8 @@ namespace IBM.Editor.UI
             if(source==null)throw new InvalidOperationException("Missing reusable Power card prefab.");
             var root=(GameObject)PrefabUtility.InstantiatePrefab(source);root.name="PowerListCard";
             var view=root.GetComponent<PowerChoiceCardView>();view.browseMode=true;
-            view.Bind(catalog.cardStyle,new PowerChoiceCardData("browser.sample","power.preview.whirlwind.name","power.preview.whirlwind.description","whirlwind",1,2));
+            view.Bind(catalog.cardStyle,null);view.title.text=view.description.text=view.level.text="";
+            view.icon.sprite=catalog.cardStyle.presentation.fallbackIcon;view.icon.enabled=true;
             float h=view.MeasureHeight(1124);((RectTransform)root.transform).sizeDelta=new Vector2(1124,h);view.Arrange(1124,h);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root,Folder+"PowerListCard.prefab");UnityEngine.Object.DestroyImmediate(root);
             return prefab.GetComponent<PowerChoiceCardView>();

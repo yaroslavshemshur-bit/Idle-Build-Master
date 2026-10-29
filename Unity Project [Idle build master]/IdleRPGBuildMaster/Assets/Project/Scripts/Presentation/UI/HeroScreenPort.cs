@@ -12,12 +12,15 @@ namespace IBM.Presentation.UI
     }
     // Only this adapter knows the composition root; Views never receive GameSession.
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort
+    public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
+    public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
         public event Action<CombatTimelineResult> CombatAdvanced{add{root.CombatPresented+=value;}remove{root.CombatPresented-=value;}}
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
+        public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();
         public EquipmentQueueData ReadEquipmentQueue()
         {
             var data=root.Session.ReadPendingEquipment(root.Balance);
@@ -37,6 +40,7 @@ namespace IBM.Presentation.UI
         public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,stat,count));
         public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
         public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));
+        public CommandResult Choose(string contextId,string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id),contextId));
         private CommandResult Execute(GameCommand command) { var result=root.Execute(command);if(result.Status==CommandStatus.Applied)root.Save();return result; }
     }
 }

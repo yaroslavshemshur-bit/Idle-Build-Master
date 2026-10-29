@@ -8,7 +8,7 @@ namespace IBM.Presentation.UI
     {
         public Image background,iconSocket,nameplate,descriptionBack,levelBadge,icon;
         public TMP_Text title,description,level;
-        public Button button;
+        public Button button,info;
         public Outline selection;
         public bool browseMode;
         public PowerChoiceCardData Data { get; private set; }
@@ -19,19 +19,20 @@ namespace IBM.Presentation.UI
             catalog=value;Data=data;
             button.interactable=data!=null;
             button.enabled=!browseMode;background.raycastTarget=!browseMode;
+            if(info!=null){info.gameObject.SetActive(!browseMode&&data!=null);info.interactable=!browseMode;}
             nameplate.enabled=!browseMode;title.color=browseMode?value.ink:Color.white;
             if(data==null)return;
             var skin=catalog.Tier(data.Tier);
             background.sprite=skin.cardBase;iconSocket.sprite=skin.iconSocket;nameplate.sprite=skin.nameplate;
             descriptionBack.sprite=skin.description;levelBadge.sprite=skin.levelBadge;
-            icon.sprite=catalog.IconFor(data.IconId);icon.enabled=icon.sprite!=null;
+            icon.sprite=catalog.IconFor(data.IconId,data.Power!=null);icon.enabled=icon.sprite!=null;
             RefreshText();SetSelected(false);
         }
         public void RefreshText()
         {
             if(Data==null)return;
             title.text=GameLocalization.Text(Data.NameKey);
-            description.text=GameLocalization.Text(Data.DescriptionKey);
+            description.text=Data.Description;
             level.text=GameLocalization.Text("power.choice.level")+" "+Data.Level;
         }
         public void SetSelected(bool value){selection.enabled=value;}
@@ -71,6 +72,7 @@ namespace IBM.Presentation.UI
             if(compact)Top(levelBadge.rectTransform,p,p+socket+catalog.cardGap,socket,52);
             else Top(levelBadge.rectTransform,width-p-badgeWidth,p+8,badgeWidth,Mathf.Min(78,heading-8));
             Top(descriptionBack.rectTransform,right,p+heading+catalog.cardGap,rightWidth,height-p*2-heading-catalog.cardGap);
+            if(info!=null)Top((RectTransform)info.transform,p+socket-56,p+socket-56,56,56);
         }
         static void Top(RectTransform rect,float x,float y,float width,float height)
         {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(x,-y);rect.sizeDelta=new Vector2(width,height);}

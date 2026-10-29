@@ -4,12 +4,16 @@ namespace IBM.Presentation.UI
 {
     [Serializable] public sealed class GameplayViewState
     {
-        public string runId,candidateContext,powerContext,selectedPower,inspectionSlot;
+        public string runId,candidateContext,powerContext,selectedPower,inspectionSlot,powerInfoId;
         public string dialogTitle,dialogBody;
         public bool dialog;
         public int tab,mode,collectionFilter;
         public bool comparison,settings;
         public float heroScroll=1,equipmentScroll=1,comparisonScroll=1,collectionScroll=1,settingsScroll=1;
+        public float powerScroll=1,powerBuildScroll=1;
+        public PowersBrowserViewState powers;
+        public int powersReturnTab;
+        public bool powersReturnSwap;
     }
     // Presentation state is independent of the authoritative run snapshot.
     // Run identity prevents a view from the discarded test save/new run being reused.
