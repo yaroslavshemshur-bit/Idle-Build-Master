@@ -2,6 +2,8 @@
 
 **Status:** Draft v0.4 — complete-version screen iteration started
 
+**Navigation supersession, 2026-10-29:** [Integration decisions](11_Screens_Game_Integration_Tasks.md) replace the older navigation diagrams below. Bottom tabs: Hero / Equipment / Powers / Reset / Collections. World moves to the former upper Powers button. Equipment opens the authoritative pending candidate when available; My Equipment browses equipped slots and the bottom tab returns to the candidate. Queue production rules/commands remain task 3; task 1 implements the shell contract. See [Hero integration status](03_Hero_Screen_Implementation.md) for completed code and outstanding owner verification.
+
 **Date:** 2026-10-09
 
 **Platform:** Mobile  

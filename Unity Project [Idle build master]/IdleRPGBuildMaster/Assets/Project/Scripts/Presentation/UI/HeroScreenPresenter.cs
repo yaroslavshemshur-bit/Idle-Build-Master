@@ -27,7 +27,15 @@ namespace IBM.Presentation.UI
         private string selectedPower;
         private bool settingsOpen;
         private bool languageChanged;
+        private int powersReturnTab;
         private bool powersReturnSwap;
+        private bool refreshingChoiceText;
+        private bool choiceDialog;
+        private IEquipmentQueueScreenPort equipmentQueue;
+        private EquipmentQueueData queueData;
+        private bool swapPreview;
+        public int? PendingEquipmentCount => queueData?.Count;
+        public event Action WorldRequested;
         public int SelectedTab { get; private set; }
         private readonly List<Button> choices=new List<Button>();
         private readonly Dictionary<ulong,ActorBinding> actors=new Dictionary<ulong,ActorBinding>();
@@ -35,10 +43,23 @@ namespace IBM.Presentation.UI
         private readonly List<ulong> removals=new List<ulong>();
         private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot; }
 
-        public void Bind(IHeroScreenPort value) { port=value;if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh(); }
+        public void Bind(IHeroScreenPort value)
+        {
+            port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
+            view.equipmentSwap?.Bind(null);
+            if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
+            if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);
+            view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh();
+        }
+        public void BindEquipmentQueue(IEquipmentQueueScreenPort value)
+        {
+            equipmentQueue=value;queueData=null;swapPreview=false;view.equipmentSwap?.Bind(null);
+            if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
+            Refresh();
+        }
         private void Awake()
         {
-            view.autoPushButton.onClick.AddListener(()=> { if(model!=null)Result(port.AutoPush(!model.AutoPush)); });
+            view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!RequiredChoice()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{mode=m;Refresh();});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>Show(catalog.Text("stat."+index),catalog.Text("stat.info."+index)));}
             for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
@@ -46,20 +67,20 @@ namespace IBM.Presentation.UI
             if(view.equipmentSwap!=null)
             {
                 view.equipmentSwap.Inspect+=Show;
-                view.equipmentSwap.EquipmentRequested+=()=>SelectTab(1);
+                view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
-            view.expButton.onClick.AddListener(()=>Show(catalog.Text("exp"),catalog.Text("exp.info")));
+            view.expButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Hero));
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>Show(catalog.Text("derived."+index),catalog.Text("derived.info."+index)));}
             view.settingsButton.onClick.AddListener(ShowSettings);
-            view.locationButton.onClick.AddListener(()=>Show(view.location.text,catalog.Text("world.info")));
-            view.stageButton.onClick.AddListener(()=>Show(view.stage.text,catalog.Text("world.info")));
-            view.powersButton.onClick.AddListener(OpenPowersBrowser);
+            view.locationButton.onClick.AddListener(OpenWorld);
+            view.stageButton.onClick.AddListener(OpenWorld);
+            view.worldButton.onClick.AddListener(OpenWorld);
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             if(view.reset!=null)view.reset.Inspect+=Show;
-            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification(4,visible);}
+            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);}
             view.dialogClose.onClick.AddListener(()=>{settingsOpen=false;view.dialog.SetActive(false);});
-            view.dialogConfirm.onClick.AddListener(()=>{if(!string.IsNullOrEmpty(selectedPower)){Result(port.Choose(selectedPower));selectedPower=null;view.dialog.SetActive(false);Refresh();}});
+            view.dialogConfirm.onClick.AddListener(ConfirmPower);
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
         private void OnEnable() => GameLocalization.Changed+=LanguageChanged;
@@ -73,14 +94,15 @@ namespace IBM.Presentation.UI
         private void RefreshLanguage()
         {
             languageChanged=false;
-            offerKey="";
+            refreshingChoiceText=true;
             if(settingsOpen)ShowSettings();
             else if(view.dialog.activeSelf&&(model==null||model.PowerOffer.Count==0))view.dialog.SetActive(false);
             Refresh();
+            refreshingChoiceText=false;
         }
         public void ShowSettings()
         {
-            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(RequiredChoice())return;
             if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime);return;}
             Show(catalog.Text("settings"),catalog.Text("language.choose"));settingsOpen=true;
             foreach(var code in new[]{"ru","en"})
@@ -91,26 +113,74 @@ namespace IBM.Presentation.UI
             }
         }
         private IEnumerable<string> Names(IReadOnlyList<string> ids) { foreach(var id in ids)yield return catalog.Text(id); }
+        private bool RequiredChoice()
+        {
+            if(port!=null)model=port.Read(mode);
+            if(model==null||model.PowerOffer.Count==0)return false;
+            PowerChoice();return true;
+        }
+        public void OpenWorld()
+        {
+            if(RequiredChoice())return;
+            // Task 10 supplies the World panel; all World entry points use this route.
+            if(WorldRequested!=null){WorldRequested.Invoke();return;}
+            Show(catalog.Text("world"),catalog.Text("world.info"));
+        }
         public void SelectTab(int tab)
         {
-            if(model!=null&&model.PowerOffer.Count>0)return;
-            bool resetTab=tab==3&&view.reset!=null&&view.reset.Data!=null;
-            bool collectionsTab=tab==4&&view.collections!=null&&view.collections.Data!=null;
-            if((tab>1&&!resetTab&&!collectionsTab)||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
-            SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
-            if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
-            if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
-            if(view.powerChoice!=null)view.powerChoice.gameObject.SetActive(false);
-            if(view.powersBrowser!=null)view.powersBrowser.gameObject.SetActive(false);
-            if(view.reset!=null)view.reset.gameObject.SetActive(resetTab);
-            if(view.collections!=null)view.collections.gameObject.SetActive(collectionsTab);
-            if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
+            if(tab<0||tab>=(int)GameplayPanel.Collections+1)return;
+            if(RequiredChoice())return;
+            ReadEquipmentQueue();
+            if(tab==(int)GameplayPanel.Powers){OpenPowersBrowser();return;}
+            bool available=tab==(int)GameplayPanel.Hero||
+                tab==(int)GameplayPanel.Equipment&&view.equipment!=null||
+                tab==(int)GameplayPanel.Reset&&view.reset!=null&&view.reset.Data!=null||
+                tab==(int)GameplayPanel.Collections&&view.collections!=null&&view.collections.Data!=null;
+            if(!available){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
+            ShowPanel((GameplayPanel)tab,tab==(int)GameplayPanel.Equipment&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
+        }
+        private void ShowPanel(GameplayPanel panel,bool candidate=false)
+        {
+            SelectedTab=(int)panel;
+            view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
+            view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);
+            view.equipment?.gameObject.SetActive(panel==GameplayPanel.Equipment&&!candidate);
+            view.equipmentSwap?.gameObject.SetActive(panel==GameplayPanel.Equipment&&candidate);
+            view.powerChoice?.gameObject.SetActive(false);
+            view.powersBrowser?.gameObject.SetActive(panel==GameplayPanel.Powers);
+            view.reset?.gameObject.SetActive(panel==GameplayPanel.Reset);
+            view.collections?.gameObject.SetActive(panel==GameplayPanel.Collections);
+            // The bottom Equipment tab is the return route under the new contract.
+            if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
             for(int i=0;i<view.tabs.Length;i++)
             {
-                var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite(i==tab?"owner.nav.selected":"owner.nav");
+                var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite(i==SelectedTab?"owner.nav.selected":"owner.nav");
                 if(image is UiRoundedPanel skin)
                 {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
                 image.sprite=sprite;image.color=Color.white;
+            }
+        }
+        public void ShowEquippedItems()
+        {
+            if(RequiredChoice()||view.equipment==null)return;
+            ShowPanel(GameplayPanel.Equipment);
+        }
+        private void ReadEquipmentQueue()
+        {
+            if(equipmentQueue!=null)
+            {
+                var fresh=equipmentQueue.ReadEquipmentQueue();
+                if(fresh==null)throw new InvalidOperationException("Queue adapter must return an authoritative snapshot.");
+                bool changed=queueData==null||queueData.ContextId!=fresh.ContextId;
+                queueData=fresh;
+                if(changed&&view.equipmentSwap!=null)view.equipmentSwap.Bind(fresh.Candidate);
+                if(fresh.Count==0&&view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)
+                    ShowPanel(GameplayPanel.Equipment);
+            }
+            if(view.pendingEquipmentCount!=null)
+            {
+                view.pendingEquipmentCount.text=queueData?.Count.ToString()??"";
+                view.SetNavigationNotification((int)GameplayPanel.Equipment,queueData?.Count>0);
             }
         }
         public bool ShowPowersBrowserPreview(PowersBrowserData data)
@@ -125,21 +195,23 @@ namespace IBM.Presentation.UI
         }
         public void OpenPowersBrowser()
         {
-            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(RequiredChoice())return;
             if(view.powersBrowser==null||view.powersBrowser.Data==null)
             {Show(catalog.Text("powers"),model==null?"":string.Join("\n",Names(model.OwnedPowers)));return;}
             if(view.powersBrowser.gameObject.activeSelf)return;
-            powersReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
-            view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
-            view.reset?.gameObject.SetActive(false);
-            view.collections?.gameObject.SetActive(false);
-            if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
-            view.powerChoice?.gameObject.SetActive(false);view.dialog.SetActive(false);view.powersBrowser.gameObject.SetActive(true);
+            powersReturnTab=SelectedTab;powersReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
+            ShowPanel(GameplayPanel.Powers);
         }
         public void ClosePowersBrowser()
         {
-            if(model!=null&&model.PowerOffer.Count>0)return;
-            if(powersReturnSwap)ResumeEquipmentSwap();else SelectTab(SelectedTab);
+            if(RequiredChoice())return;
+            if(powersReturnSwap)
+            {
+                ReadEquipmentQueue();
+                if(view.equipmentSwap!=null&&view.equipmentSwap.Data!=null)ResumeEquipmentSwap();else ShowEquippedItems();
+            }
+            else if(powersReturnTab==(int)GameplayPanel.Equipment)ShowEquippedItems();
+            else SelectTab(powersReturnTab==(int)GameplayPanel.Powers?(int)GameplayPanel.Hero:powersReturnTab);
         }
         public bool ShowPowerChoicePreview(IReadOnlyList<PowerChoiceCardData> data)
         {
@@ -149,26 +221,32 @@ namespace IBM.Presentation.UI
         }
         public bool ShowEquipmentSwap(EquipmentSwapData data)
         {
-            if(view.equipmentSwap==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
-            view.equipmentSwap.Bind(data);ResumeEquipmentSwap();return true;
+            if(equipmentQueue!=null||view.equipmentSwap==null||data==null||RequiredChoice())return false;
+            swapPreview=true;view.equipmentSwap.Bind(data);ResumeEquipmentSwap();return true;
         }
         public void ResumeEquipmentSwap()
         {
-            if(view.equipmentSwap==null||view.equipmentSwap.Data==null||model!=null&&model.PowerOffer.Count>0)return;
-            SelectTab(1);view.equipment.gameObject.SetActive(false);view.swapResume.gameObject.SetActive(false);
-            view.equipmentSwap.gameObject.SetActive(true);
+            if(RequiredChoice())return;
+            ReadEquipmentQueue();
+            if(view.equipmentSwap==null||view.equipmentSwap.Data==null)return;
+            ShowPanel(GameplayPanel.Equipment,true);
         }
         public void ClearEquipmentSwap()
         {
-            if(view.equipmentSwap==null)return;
-            view.equipmentSwap.Bind(null);SelectTab(1);
+            if(equipmentQueue!=null||!swapPreview||view.equipmentSwap==null)return;
+            swapPreview=false;view.equipmentSwap.Bind(null);ShowEquippedItems();
         }
-        private void Buy(int index) { if(port==null)return;var fresh=port.Read(mode);var p=fresh.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count)); }
+        private void Buy(int index)
+        {
+            if(port==null||RequiredChoice())return;
+            var p=model.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count));
+        }
         private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text("error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {
             if(port==null)return;model=port.Read(mode);
+            ReadEquipmentQueue();
             view.collections?.Refresh();
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
@@ -193,6 +271,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             SyncActors();
             if(model.PowerOffer.Count>0)PowerChoice();
+            else if(choiceDialog){choiceDialog=false;selectedPower=null;offerKey="";view.dialog.SetActive(false);ClearChoices();}
         }
         private void Show(string title,string body)
         {
@@ -201,19 +280,33 @@ namespace IBM.Presentation.UI
             ClearChoices();view.dialog.SetActive(true);view.dialogTitle.text=title;view.dialogBody.text=body;
             view.dialogClose.gameObject.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);
         }
-        private void ClearChoices(){foreach(var c in choices)Destroy(c.gameObject);choices.Clear();}
+        private void ClearChoices(){foreach(var c in choices){c.gameObject.SetActive(false);Destroy(c.gameObject);}choices.Clear();}
         private string offerKey="";
+        private void ConfirmPower()
+        {
+            if(port==null||string.IsNullOrEmpty(selectedPower))return;
+            view.dialogConfirm.interactable=false;
+            var result=port.Choose(selectedPower);
+            if(result.Status==CommandStatus.Applied){selectedPower=null;view.dialog.SetActive(false);}
+            view.feedback.text=result.Status==CommandStatus.Applied?"":catalog.Text("error");
+            Refresh();
+            if(choiceDialog)view.dialogConfirm.interactable=!string.IsNullOrEmpty(selectedPower);
+        }
         private void PowerChoice()
         {
             view.settings?.Close();
-            var key=string.Join("|",model.PowerOffer);
-            if(offerKey==key&&view.dialog.activeSelf)return;
-            offerKey=key;selectedPower=null;ClearChoices();view.dialog.SetActive(true);
+            var key=model.RunId+"|"+model.PowerOfferContext+"|"+string.Join("|",model.PowerOffer);
+            bool same=offerKey==key;
+            if(same&&view.dialog.activeSelf&&!refreshingChoiceText)return;
+            if(!same)selectedPower=null;
+            offerKey=key;choiceDialog=true;ClearChoices();view.dialog.SetActive(true);
             view.dialogTitle.text=catalog.Text("choose.power");view.dialogBody.text=catalog.Text("choose.info");
-            view.dialogClose.gameObject.SetActive(false);view.dialogConfirm.gameObject.SetActive(true);view.dialogConfirm.interactable=false;
+            view.dialogClose.gameObject.SetActive(false);view.dialogConfirm.gameObject.SetActive(true);view.dialogConfirm.interactable=!string.IsNullOrEmpty(selectedPower);
             foreach(var id in model.PowerOffer)
             {var power=id;var button=Instantiate(view.choicePrefab,view.choicesRoot);button.gameObject.SetActive(true);button.GetComponentInChildren<TMP_Text>().text=catalog.Text(power);choices.Add(button);
+             button.image.color=selectedPower==power?catalog.blue:catalog.cream;
              button.onClick.AddListener(()=>{selectedPower=power;view.dialogConfirm.interactable=true;foreach(var b in choices)b.image.color=b==button?catalog.blue:catalog.cream;view.dialogBody.text=catalog.Text(power+".description");});}
+            if(!string.IsNullOrEmpty(selectedPower))view.dialogBody.text=catalog.Text(selectedPower+".description");
         }
         private void SyncActors()
         {

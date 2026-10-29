@@ -36,7 +36,7 @@ static void ApplyOwnerSkin(HeroScreenView v){
  foreach(var row in v.purchases){Skin(row.transform,"owner.gold");Skin(row.transform.parent.Find("GainBackground"),"owner.gain");}
  for(int i=0;i<3;i++){var p=v.modes[i].GetComponent<UiRoundedPanel>();p.paletteSprites[(int)UiPanelPalette.Blue]=c.Sprite("owner.selected");p.paletteSprites[(int)UiPanelPalette.Inset]=c.Sprite("owner.mode");p.pixelsPerUnitMultiplier=.72f;p.SetPalette(i==0?UiPanelPalette.Blue:UiPanelPalette.Inset);}
  for(int i=0;i<5;i++)Skin(v.tabs[i].transform,i==0?"owner.nav.selected":"owner.nav");
- Skin(v.stageButton.transform,"owner.stage",1);Skin(v.expButton.transform,"owner.expback",1);Skin(v.settingsButton.transform,"owner.hud",2.2f);Skin(v.powersButton.transform,"owner.hud",2.2f);Skin(v.autoPushButton.transform,"owner.auto",2.2f);ReplaceGlyph(v.autoPushButton.transform.Find("Play"),"owner.play");Skin(v.powersButton.transform.Find("Badge"),"owner.red");
+ Skin(v.stageButton.transform,"owner.stage",1);Skin(v.expButton.transform,"owner.expback",1);Skin(v.settingsButton.transform,"owner.hud",2.2f);Skin(v.worldButton.transform,"owner.hud",2.2f);Skin(v.autoPushButton.transform,"owner.auto",2.2f);ReplaceGlyph(v.autoPushButton.transform.Find("Play"),"owner.play");Skin(v.worldButton.transform.Find("Badge"),"owner.red");
  v.autoPush.fontSizeMin=12;v.autoPushState.fontSizeMin=10;
  Skin(v.powerNew.transform,"owner.new");foreach(var t in v.powerNew.GetComponentsInChildren<TMP_Text>())t.gameObject.SetActive(false);
  for(int i=0;i<v.navigationBadges.Length;i++)if(v.navigationBadges[i]!=null){Skin(v.navigationBadges[i].transform,i==1?"owner.new":"owner.red");foreach(var t in v.navigationBadges[i].GetComponentsInChildren<TMP_Text>())t.gameObject.SetActive(false);}

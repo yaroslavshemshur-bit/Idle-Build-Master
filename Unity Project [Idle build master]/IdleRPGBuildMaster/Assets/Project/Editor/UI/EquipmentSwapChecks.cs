@@ -104,11 +104,11 @@ namespace IBM.Editor.UI
             Sample();Screen.currentCard.inspect.onClick.Invoke();bool current=Hero.view.dialog.activeSelf;
             Hero.view.dialogClose.onClick.Invoke();Screen.newCard.inspect.onClick.Invoke();bool candidate=Hero.view.dialog.activeSelf;
             Hero.view.dialogClose.onClick.Invoke();ulong id=Screen.Data.Candidate.InstanceId;
-            Screen.equipment.onClick.Invoke();bool browse=Hero.view.equipment.gameObject.activeSelf&&Hero.view.swapResume.gameObject.activeSelf&&!Screen.gameObject.activeSelf;
-            Hero.view.swapResume.onClick.Invoke();bool resume=Screen.gameObject.activeSelf&&Screen.Data.Candidate.InstanceId==id;
+            Screen.equipment.onClick.Invoke();bool browse=Hero.view.equipment.gameObject.activeSelf&&!Hero.view.swapResume.gameObject.activeSelf&&!Screen.gameObject.activeSelf;
+            Hero.view.tabs[(int)GameplayPanel.Equipment].onClick.Invoke();bool resume=Screen.gameObject.activeSelf&&Screen.Data.Candidate.InstanceId==id;
             sold=equipped=0;Screen.sell.onClick.Invoke();Screen.sell.onClick.Invoke();
             bool once=sold==1&&!Screen.sell.interactable&&!Screen.equip.interactable;
-            Screen.equipment.onClick.Invoke();Hero.view.swapResume.onClick.Invoke();
+            Screen.equipment.onClick.Invoke();Hero.view.tabs[(int)GameplayPanel.Equipment].onClick.Invoke();
             bool busyPreserved=!Screen.equip.interactable;
             Screen.SetBusy(false);Screen.equip.onClick.Invoke();Screen.equip.onClick.Invoke();bool equipOnce=equipped==1;
             Named();bool unknownPrice=!Screen.sell.interactable;

@@ -1629,7 +1629,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &9029989436881431977
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1643,10 +1643,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1384774968645039531}
-  m_Father: {fileID: 3706105183783719621}
+  m_Father: {fileID: 5831968490406666481}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.52, y: -0.11}
-  m_AnchorMax: {x: 1.13, y: 0.17}
+  m_AnchorMin: {x: 0.64, y: 0.02}
+  m_AnchorMax: {x: 1.03, y: 0.26}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2752,7 +2752,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041C\u0438\u0440"
+  m_text: "\u0421\u0438\u043B\u044B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   m_sharedMaterial: {fileID: 7272416536347568215, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
@@ -4722,7 +4722,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d8ca4a525de55d645bf184ed821f8c31, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6730,8 +6730,8 @@ RectTransform:
   - {fileID: 5283267330090958753}
   m_Father: {fileID: 6784261365423421439}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.58, y: 0.82}
-  m_AnchorMax: {x: 1.02, y: 1.04}
+  m_AnchorMin: {x: 0.73, y: 0.73}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6763,7 +6763,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8740b8bd8f3c84047bd69cbf7661d626, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1aeba59218887264f8e9b2f2cf4ecf68, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6784,7 +6784,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 21300000, guid: 8740b8bd8f3c84047bd69cbf7661d626, type: 3}
+  - {fileID: 21300000, guid: 1aeba59218887264f8e9b2f2cf4ecf68, type: 3}
   - {fileID: 0}
 --- !u!1 &2838503178837955218
 GameObject:
@@ -7602,10 +7602,11 @@ MonoBehaviour:
   autoPush: {fileID: 8032146830307226669}
   feedback: {fileID: 7350047447882318542}
   autoPushButton: {fileID: 7958594555619924090}
-  powersButton: {fileID: 369066850117837063}
   settingsButton: {fileID: 2722446933122805973}
   locationButton: {fileID: 4930089488867301629}
   stageButton: {fileID: 2148423572576877627}
+  worldButton: {fileID: 369066850117837063}
+  pendingEquipmentCount: {fileID: 5005263567985879498}
   tabs:
   - {fileID: 7695249656340255363}
   - {fileID: 4227694052065505074}
@@ -9802,7 +9803,7 @@ GameObject:
   - component: {fileID: 6176871797999569731}
   - component: {fileID: 5532488059285056040}
   m_Layer: 0
-  m_Name: PowersLabel
+  m_Name: WorldLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9855,7 +9856,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u0438\u043B\u044B"
+  m_text: "\u041C\u0438\u0440"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   m_sharedMaterial: {fileID: 7272416536347568215, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
@@ -9940,7 +9941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.UiCatalogLabel
   catalog: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
-  key: powers
+  key: world
 --- !u!1 &4418880213529052888
 GameObject:
   m_ObjectHideFlags: 0
@@ -11186,12 +11187,12 @@ GameObject:
   - component: {fileID: 7626968021310453367}
   - component: {fileID: 7622292060363976361}
   m_Layer: 0
-  m_Name: Badge
+  m_Name: PowerCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4222767582757934826
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11205,10 +11206,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7331408478927651934}
-  m_Father: {fileID: 3706105183783719621}
+  m_Father: {fileID: 5831968490406666481}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.71, y: 0.68}
-  m_AnchorMax: {x: 1.02, y: 1.05}
+  m_AnchorMin: {x: 0.73, y: 0.73}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -14114,7 +14115,7 @@ GameObject:
   - component: {fileID: 887992369881273449}
   - component: {fileID: 6127671995178630597}
   m_Layer: 0
-  m_Name: Lightning
+  m_Name: WorldIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14167,7 +14168,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d8ca4a525de55d645bf184ed821f8c31, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -15064,7 +15065,7 @@ GameObject:
   - component: {fileID: 3852416337568302391}
   - component: {fileID: 369066850117837063}
   m_Layer: 0
-  m_Name: Powers
+  m_Name: World
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15083,9 +15084,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5084244023834017302}
-  - {fileID: 4222767582757934826}
   - {fileID: 2893840881682417145}
-  - {fileID: 9029989436881431977}
   m_Father: {fileID: 3286539371227155266}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.86, y: 0.89}
@@ -16240,6 +16239,8 @@ RectTransform:
   - {fileID: 4923411836919197603}
   - {fileID: 1652545002816365137}
   - {fileID: 8687206883467807851}
+  - {fileID: 4222767582757934826}
+  - {fileID: 9029989436881431977}
   m_Father: {fileID: 9030437002132321546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -16375,14 +16376,13 @@ GameObject:
   - component: {fileID: 5283267330090958753}
   - component: {fileID: 8586594226334908339}
   - component: {fileID: 5005263567985879498}
-  - component: {fileID: 809588054950669304}
   m_Layer: 0
   m_Name: New
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5283267330090958753
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16430,7 +16430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NEW
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   m_sharedMaterial: {fileID: 0}
@@ -16461,8 +16461,8 @@ MonoBehaviour:
   m_fontSizeBase: 27
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18.9
-  m_fontSizeMax: 27
+  m_fontSizeMin: 12
+  m_fontSizeMax: 24
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -16474,7 +16474,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
@@ -16502,20 +16502,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &809588054950669304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8953329640369221111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e800cb8258e37348a56bf25b3b39bfa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.UiCatalogLabel
-  catalog: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
-  key: new
 --- !u!1 &9088823013322041590
 GameObject:
   m_ObjectHideFlags: 0

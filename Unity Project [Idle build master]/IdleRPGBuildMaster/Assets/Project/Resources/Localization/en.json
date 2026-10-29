@@ -77,6 +77,10 @@
       "text": "Powers"
     },
     {
+      "key": "world",
+      "text": "World"
+    },
+    {
       "key": "on",
       "text": "ON"
     },
@@ -126,7 +130,7 @@
     },
     {
       "key": "tab.2",
-      "text": "World"
+      "text": "Powers"
     },
     {
       "key": "tab.3",
