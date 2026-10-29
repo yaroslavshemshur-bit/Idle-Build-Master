@@ -612,10 +612,10 @@ namespace IBM.Application
             if (run.PendingPowerChoiceMilestones.Count == 0)
                 return new PowerOfferResult(false, _state.Revision, default, Array.Empty<ContentId>());
             var milestone = FindMilestone(run.PendingPowerChoiceMilestones[0]);
-            var eligible = EligiblePowers(_state, milestone);
+            var eligible = EligiblePowers(_state, milestone,policy);
             if(eligible.Count==0)
                 foreach(var credit in run.PendingPowerChoiceMilestones)
-                {var next=FindMilestone(credit);var pool=EligiblePowers(_state,next);if(pool.Count>0){milestone=next;eligible=pool;break;}}
+                {var next=FindMilestone(credit);var pool=EligiblePowers(_state,next,policy);if(pool.Count>0){milestone=next;eligible=pool;break;}}
             if (eligible.Count == 0)
                 return new PowerOfferResult(false, _state.Revision, milestone.Id, Array.Empty<ContentId>());
             var draft = _state.Copy();
@@ -992,7 +992,7 @@ namespace IBM.Application
             throw new InvalidOperationException("Unknown Power-choice milestone: " + id);
         }
 
-        private static List<ContentId> EligiblePowers(GameState state, ProgressMilestone milestone)
+        private static List<ContentId> EligiblePowers(GameState state, ProgressMilestone milestone,IPowerOfferPolicy policy=null)
         {
             var eligible = new List<ContentId>();
             if (milestone.FixedOfferOptions.Count != 0)
@@ -1003,6 +1003,8 @@ namespace IBM.Application
             else
                 foreach (var id in state.Account.UnlockedPowers)
                     if (!state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+            if(milestone.FixedOfferOptions.Count==0&&policy is WeightedPowerOfferPolicy weighted)
+                eligible.RemoveAll(id=>!weighted.HasPositiveWeight(id));
             eligible.Sort();
             return eligible;
         }

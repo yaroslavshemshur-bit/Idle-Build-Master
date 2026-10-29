@@ -162,5 +162,24 @@ namespace IBM.Tests.EditMode
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
             Assert.That(s.Execute(Buy(s,"regen",0),transition,balance).Reason,Is.EqualTo("RecoveryPrecisionUnsupported"));Assert.That(Encode(s),Is.EqualTo(bytes));
         }
+        [Test] public void NormalOffersExcludeZeroWeightsAndEmptyWeightedCreditsRemainDormantWithoutRng()
+        {
+            var source=UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Authoring.BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset");
+            var copy=UnityEngine.Object.Instantiate(source);
+            try
+            {
+                var so=new UnityEditor.SerializedObject(copy);var parameters=so.FindProperty("parameters");
+                for(int i=0;i<parameters.arraySize;i++)
+                {var p=parameters.GetArrayElementAtIndex(i);if(p.FindPropertyRelative("id").stringValue.StartsWith("power.offer.weight.",StringComparison.Ordinal))p.FindPropertyRelative("coefficient").stringValue="0";}
+                so.ApplyModifiedPropertiesWithoutUndo();var weighted=new WeightedPowerOfferPolicy(content,copy.Compile());
+                var state=State();state.Account.UnlockedPowers.UnionWith(content.Powers.Keys);state.Account.ResetUpgrades[new ContentId("choices")]=4;
+                var milestone=content.Locations.Values.SelectMany(l=>l.Milestones).First(m=>m.Kind==ProgressMilestoneKind.PowerChoice&&m.FixedOfferOptions.Count==0);
+                state.Run.TriggeredMilestones.Add(milestone.Id);state.Run.PendingPowerChoiceMilestones.Add(milestone.Id);var s=new GameSession(state,content);var bytes=Encode(s);
+                Assert.That(s.GenerateNextPowerOffer(weighted).Generated,Is.False);Assert.That(Encode(s),Is.EqualTo(bytes));
+                for(int i=0;i<parameters.arraySize;i++){var p=parameters.GetArrayElementAtIndex(i);if(p.FindPropertyRelative("id").stringValue=="power.offer.weight.P001")p.FindPropertyRelative("coefficient").stringValue="1";}
+                so.ApplyModifiedPropertiesWithoutUndo();weighted=new WeightedPowerOfferPolicy(content,copy.Compile());
+                Assert.That(s.GenerateNextPowerOffer(weighted).Options,Is.EqualTo(new[]{new ContentId("P001")}));
+            }finally{UnityEngine.Object.DestroyImmediate(copy);}
+        }
     }
 }

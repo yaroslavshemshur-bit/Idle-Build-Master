@@ -29,6 +29,8 @@ namespace IBM.Application
             }
         }
 
+        public bool HasPositiveWeight(ContentId id)=>_weights.TryGetValue(id,out double weight)&&weight>0;
+
         public IReadOnlyList<ContentId> CreateOffer(ProgressMilestone milestone,
             IReadOnlyList<ContentId> eligiblePowers, IRandomStream random)
             =>CreateOffer(milestone,eligiblePowers,random,0);
