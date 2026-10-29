@@ -1,0 +1,170 @@
+{
+  "settings_row_inset": {
+    "size": [
+      516,
+      132
+    ],
+    "border": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "purpose": "Внутренняя подложка строки / аккаунта с тёплой глубиной",
+    "reference_use_px": [
+      732,
+      88
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_row_inset.svg",
+    "guard_px": 2
+  },
+  "settings_close_red_base": {
+    "size": [
+      172,
+      172
+    ],
+    "border": [
+      46,
+      42,
+      60,
+      40
+    ],
+    "purpose": "Объёмная красная основа без крестика",
+    "reference_use_px": [
+      82,
+      80
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_close_red_base.svg",
+    "guard_px": 2
+  },
+  "settings_close_cross": {
+    "size": [
+      100,
+      100
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Утолщённый белый крестик с тёмным контуром",
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_close_cross.svg",
+    "guard_px": 2
+  },
+  "settings_connected_check": {
+    "size": [
+      108,
+      100
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Галочка с согласованной толщиной обводки",
+    "reference_use_px": [
+      48,
+      42
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_connected_check.svg",
+    "guard_px": 2
+  },
+  "settings_toggle_on_base": {
+    "size": [
+      212,
+      124
+    ],
+    "border": [
+      64,
+      54,
+      64,
+      54
+    ],
+    "purpose": "Фон переключателя on с одним внешним контуром",
+    "reference_use_px": [
+      104,
+      58
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_toggle_on_base.svg",
+    "guard_px": 2
+  },
+  "settings_toggle_off_base": {
+    "size": [
+      212,
+      124
+    ],
+    "border": [
+      64,
+      54,
+      64,
+      54
+    ],
+    "purpose": "Фон переключателя off с одним внешним контуром",
+    "reference_use_px": [
+      104,
+      58
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_toggle_off_base.svg",
+    "guard_px": 2
+  },
+  "settings_toggle_thumb": {
+    "size": [
+      100,
+      100
+    ],
+    "border": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "purpose": "Белая ручка с мягкой фаской без концентрических колец",
+    "reference_use_px": [
+      46,
+      46
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_toggle_thumb.svg",
+    "guard_px": 2
+  },
+  "settings_segment_unselected": {
+    "size": [
+      404,
+      100
+    ],
+    "border": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "purpose": "Тёплая основа невыбранного сегмента",
+    "reference_use_px": [
+      360,
+      62
+    ],
+    "kind": "vector",
+    "pixels_per_unit_multiplier": 2,
+    "origin": "Sources/settings_segment_unselected.svg",
+    "guard_px": 2
+  }
+}

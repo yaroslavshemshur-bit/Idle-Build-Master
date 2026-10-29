@@ -1,0 +1,1312 @@
+{
+  "canvas_px": [
+    851,
+    1848
+  ],
+  "origin": "top-left",
+  "comparison_crop_xyxy": [
+    10,
+    184,
+    842,
+    1790
+  ],
+  "header_font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+  "body_font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+  "images": [
+    {
+      "asset": "settings_window_panel.png",
+      "rect_xywh": [
+        18,
+        278,
+        816,
+        1500
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "f79ba9f0283cbd3f33ca155f1f61e4de9a6154d73446f7507df414e80a5057d2"
+    },
+    {
+      "asset": "settings_section_panel.png",
+      "rect_xywh": [
+        38,
+        326,
+        776,
+        270
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f"
+    },
+    {
+      "asset": "settings_section_panel.png",
+      "rect_xywh": [
+        38,
+        610,
+        776,
+        180
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f"
+    },
+    {
+      "asset": "settings_section_panel.png",
+      "rect_xywh": [
+        38,
+        806,
+        776,
+        276
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f"
+    },
+    {
+      "asset": "settings_section_panel.png",
+      "rect_xywh": [
+        38,
+        1098,
+        776,
+        352
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f"
+    },
+    {
+      "asset": "settings_section_panel.png",
+      "rect_xywh": [
+        38,
+        1465,
+        776,
+        150
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f"
+    },
+    {
+      "asset": "settings_header_blue.png",
+      "rect_xywh": [
+        30,
+        196,
+        794,
+        114
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "395b4bde05b7aa1a2db9c2ded36bcf3012ca444fe1a661be8a9fc01efd9fc16f"
+    },
+    {
+      "asset": "settings_icon_gear.png",
+      "rect_xywh": [
+        70,
+        212,
+        82,
+        82
+      ],
+      "render_offset": [
+        0,
+        1
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "930b67152951e0b5a23abfbb344623992e0caa728a3dab3317db71173df43973"
+    },
+    {
+      "asset": "settings_close_red_base.png",
+      "rect_xywh": [
+        719,
+        212,
+        82,
+        80
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "94d28703d5746289f569ba14b7a425305cfa22d1b036ebde05a31d44fa5930a4"
+    },
+    {
+      "asset": "settings_close_cross.png",
+      "rect_xywh": [
+        738,
+        228,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "4a9c3c4168772da0e3bee6aad46a75da1d9ac612cfd8b394025153a848eb1d71"
+    },
+    {
+      "asset": "settings_icon_account.png",
+      "rect_xywh": [
+        72,
+        339,
+        36,
+        38
+      ],
+      "render_offset": [
+        0,
+        1
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "47514b2abb1b5073ed781947c46b72978e7e2fdcf162cf38cbc048bfd6c6cd76"
+    },
+    {
+      "asset": "settings_icon_language_header.png",
+      "rect_xywh": [
+        68,
+        619,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "ff8cd229b82e7d9be550e917158bbf1e8e75d23668ea60fd9e12891b3d5a7539"
+    },
+    {
+      "asset": "settings_icon_music.png",
+      "rect_xywh": [
+        72,
+        817,
+        43,
+        46
+      ],
+      "render_offset": [
+        0,
+        2
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47"
+    },
+    {
+      "asset": "settings_icon_gear.png",
+      "rect_xywh": [
+        69,
+        1107,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "930b67152951e0b5a23abfbb344623992e0caa728a3dab3317db71173df43973"
+    },
+    {
+      "asset": "settings_icon_damage_numbers.png",
+      "rect_xywh": [
+        70,
+        1475,
+        48,
+        48
+      ],
+      "render_offset": [
+        0,
+        3
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        395,
+        732,
+        184
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        680,
+        732,
+        96
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        878,
+        732,
+        90
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        977,
+        732,
+        90
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        1168,
+        732,
+        84
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        1260,
+        732,
+        84
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_row_inset.png",
+      "rect_xywh": [
+        60,
+        1352,
+        732,
+        84
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a"
+    },
+    {
+      "asset": "settings_avatar_placeholder.png",
+      "rect_xywh": [
+        94,
+        424,
+        138,
+        132
+      ],
+      "render_offset": [
+        3,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "be4a12031e512a4c054373c51216d6a78eae87afbba8457ae081f9d89aaadcb2"
+    },
+    {
+      "asset": "settings_avatar_frame.png",
+      "rect_xywh": [
+        87,
+        418,
+        152,
+        146
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "f00069ded9a53765078385ccadc8596a4aa4fe713bf6377e7af7777dbdf88c00"
+    },
+    {
+      "asset": "settings_google_play_games_official.png",
+      "rect_xywh": [
+        273,
+        429,
+        84,
+        60
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "a6f8a478fe943da2d24ca898eb3a25c5c1c053dea78495e8676807b67f5c8fdf"
+    },
+    {
+      "asset": "settings_connected_check.png",
+      "rect_xywh": [
+        382,
+        512,
+        48,
+        42
+      ],
+      "render_offset": [
+        1,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "d3d9576d19576693cc60981d49bc0283ae866d5bc2ce8a1b067dbe8e5a788aaa"
+    },
+    {
+      "asset": "settings_icon_language.png",
+      "rect_xywh": [
+        86,
+        693,
+        72,
+        72
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "9df87b2c064f6a24bd63e5cde5d7b85338e84d20889147706189e1402c545091"
+    },
+    {
+      "asset": "settings_arrow_right.png",
+      "rect_xywh": [
+        746,
+        711,
+        22,
+        34
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "56cd803d66837e5e40b1bd8736e6bdf8cedf3bd87ad68d390e23a92151d73e3e"
+    },
+    {
+      "asset": "settings_icon_music.png",
+      "rect_xywh": [
+        87,
+        891,
+        58,
+        64
+      ],
+      "render_offset": [
+        0,
+        4
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47"
+    },
+    {
+      "asset": "settings_icon_sound.png",
+      "rect_xywh": [
+        84,
+        990,
+        64,
+        66
+      ],
+      "render_offset": [
+        0,
+        8
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "0788b50f7f14aeb2281f1a0f72408130537ebf356a365e74a8e5ac8b5bc670dc"
+    },
+    {
+      "asset": "settings_slider_track.png",
+      "rect_xywh": [
+        384,
+        909,
+        308,
+        28
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d"
+    },
+    {
+      "asset": "settings_slider_fill.png",
+      "rect_xywh": [
+        388,
+        912,
+        180,
+        22
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321"
+    },
+    {
+      "asset": "settings_slider_thumb.png",
+      "rect_xywh": [
+        545,
+        900,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724"
+    },
+    {
+      "asset": "settings_slider_track.png",
+      "rect_xywh": [
+        384,
+        1008,
+        308,
+        28
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d"
+    },
+    {
+      "asset": "settings_slider_fill.png",
+      "rect_xywh": [
+        388,
+        1011,
+        240,
+        22
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321"
+    },
+    {
+      "asset": "settings_slider_thumb.png",
+      "rect_xywh": [
+        605,
+        999,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724"
+    },
+    {
+      "asset": "settings_icon_vibration.png",
+      "rect_xywh": [
+        86,
+        1180,
+        72,
+        64
+      ],
+      "render_offset": [
+        0,
+        1
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "fca0f11b893c5eab602511d94dc5508301abed384df2aa65c83e696370b8da22"
+    },
+    {
+      "asset": "settings_toggle_on_base.png",
+      "rect_xywh": [
+        581,
+        1182,
+        104,
+        58
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "c1e43c04550528a8e9b10f0f86f9ffd93b97b53e91fbc7d5667d90203cf7c3cf"
+    },
+    {
+      "asset": "settings_toggle_thumb.png",
+      "rect_xywh": [
+        633,
+        1188,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "e9b0fdcd808e86a987b7ea9c83ef05b176b3caec5fdcd745abaecb6f555cde75"
+    },
+    {
+      "asset": "settings_icon_screen_shake.png",
+      "rect_xywh": [
+        86,
+        1271,
+        72,
+        64
+      ],
+      "render_offset": [
+        3,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "83406cb5cdd572e2e5e4daf761cfc040b03bbf550ebbcb40dd5088c1ae0d05e7"
+    },
+    {
+      "asset": "settings_toggle_off_base.png",
+      "rect_xywh": [
+        581,
+        1273,
+        104,
+        58
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "fffac716433e0f09e6b9a85472e64456a6eff9f6362cb2c92ab09cd2c8396199"
+    },
+    {
+      "asset": "settings_toggle_thumb.png",
+      "rect_xywh": [
+        586,
+        1279,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "e9b0fdcd808e86a987b7ea9c83ef05b176b3caec5fdcd745abaecb6f555cde75"
+    },
+    {
+      "asset": "settings_icon_reduce_flashes.png",
+      "rect_xywh": [
+        86,
+        1364,
+        68,
+        64
+      ],
+      "render_offset": [
+        0,
+        4
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "0c2c81297f798f7832d30c51ab6d4ed1cae437c92a7f015c56e6a726d4691b73"
+    },
+    {
+      "asset": "settings_toggle_on_base.png",
+      "rect_xywh": [
+        581,
+        1366,
+        104,
+        58
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "c1e43c04550528a8e9b10f0f86f9ffd93b97b53e91fbc7d5667d90203cf7c3cf"
+    },
+    {
+      "asset": "settings_toggle_thumb.png",
+      "rect_xywh": [
+        633,
+        1372,
+        46,
+        46
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Simple",
+      "preserve_aspect": true,
+      "source_sha256": "e9b0fdcd808e86a987b7ea9c83ef05b176b3caec5fdcd745abaecb6f555cde75"
+    },
+    {
+      "asset": "settings_segment_unselected.png",
+      "rect_xywh": [
+        63,
+        1530,
+        360,
+        62
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "f35956aaeff3b3fce0aabee09c8d2791213c5ca50aee185b3b16a82a15e6cb62"
+    },
+    {
+      "asset": "settings_segment_selected.png",
+      "rect_xywh": [
+        432,
+        1530,
+        360,
+        62
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "9588a6b82fbc925d7e64548a15db6fa601efb7f2f91d3c72b1eed3dceb1400d8"
+    },
+    {
+      "asset": "settings_close_yellow_base.png",
+      "rect_xywh": [
+        260,
+        1670,
+        332,
+        88
+      ],
+      "render_offset": [
+        0,
+        0
+      ],
+      "image_type": "Sliced",
+      "preserve_aspect": false,
+      "source_sha256": "aa9575cdce06773f94d3236c694f87750d5f38c75b16a64e88db2786c1322da7"
+    }
+  ],
+  "text": [
+    {
+      "text": "Настройки",
+      "position": [
+        175,
+        224
+      ],
+      "font_size": 59,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#fffefa",
+      "center": false,
+      "stroke": 4,
+      "outline": "#131b43",
+      "visible_bounds": [
+        175,
+        224,
+        503,
+        287
+      ]
+    },
+    {
+      "text": "Аккаунт",
+      "position": [
+        143,
+        342
+      ],
+      "font_size": 40,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        143,
+        342,
+        315,
+        377
+      ]
+    },
+    {
+      "text": "Google Play Games",
+      "position": [
+        379,
+        424
+      ],
+      "font_size": 30,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        379,
+        424,
+        610,
+        453
+      ]
+    },
+    {
+      "text": "Player123",
+      "position": [
+        380,
+        465
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#5c5d79",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        380,
+        465,
+        508,
+        496
+      ]
+    },
+    {
+      "text": "Подключено",
+      "position": [
+        444,
+        524
+      ],
+      "font_size": 27,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#217236",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        444,
+        524,
+        588,
+        547
+      ]
+    },
+    {
+      "text": "Язык / Language",
+      "position": [
+        144,
+        629
+      ],
+      "font_size": 38,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        144,
+        629,
+        454,
+        666
+      ]
+    },
+    {
+      "text": "Язык",
+      "position": [
+        185,
+        720
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        185,
+        720,
+        255,
+        743
+      ]
+    },
+    {
+      "text": "Русский",
+      "position": [
+        602,
+        718
+      ],
+      "font_size": 31,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#0755da",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        602,
+        718,
+        709,
+        747
+      ]
+    },
+    {
+      "text": "Звук",
+      "position": [
+        144,
+        824
+      ],
+      "font_size": 40,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        144,
+        824,
+        238,
+        859
+      ]
+    },
+    {
+      "text": "Музыка",
+      "position": [
+        184,
+        911
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        184,
+        911,
+        290,
+        941
+      ]
+    },
+    {
+      "text": "Звуки",
+      "position": [
+        185,
+        1010
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        185,
+        1010,
+        264,
+        1040
+      ]
+    },
+    {
+      "text": "60%",
+      "position": [
+        712,
+        912
+      ],
+      "font_size": 31,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        712,
+        912,
+        764,
+        934
+      ]
+    },
+    {
+      "text": "80%",
+      "position": [
+        712,
+        1011
+      ],
+      "font_size": 31,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        712,
+        1011,
+        764,
+        1033
+      ]
+    },
+    {
+      "text": "Эффекты и отклик",
+      "position": [
+        144,
+        1117
+      ],
+      "font_size": 37,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        144,
+        1117,
+        496,
+        1151
+      ]
+    },
+    {
+      "text": "Вибрация",
+      "position": [
+        185,
+        1199
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        185,
+        1199,
+        315,
+        1230
+      ]
+    },
+    {
+      "text": "Тряска экрана",
+      "position": [
+        185,
+        1292
+      ],
+      "font_size": 32,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        185,
+        1292,
+        380,
+        1322
+      ]
+    },
+    {
+      "text": "Уменьшить вспышки",
+      "position": [
+        185,
+        1385
+      ],
+      "font_size": 31,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        185,
+        1385,
+        462,
+        1407
+      ]
+    },
+    {
+      "text": "Вкл.",
+      "position": [
+        699,
+        1201
+      ],
+      "font_size": 29,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#217236",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        699,
+        1201,
+        752,
+        1222
+      ]
+    },
+    {
+      "text": "Выкл.",
+      "position": [
+        698,
+        1294
+      ],
+      "font_size": 29,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#66677e",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        698,
+        1294,
+        772,
+        1315
+      ]
+    },
+    {
+      "text": "Вкл.",
+      "position": [
+        699,
+        1387
+      ],
+      "font_size": 29,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#217236",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        699,
+        1387,
+        752,
+        1408
+      ]
+    },
+    {
+      "text": "Числа урона",
+      "position": [
+        144,
+        1482
+      ],
+      "font_size": 38,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#101447",
+      "center": false,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        144,
+        1482,
+        384,
+        1516
+      ]
+    },
+    {
+      "text": "Все",
+      "position": [
+        247,
+        1553
+      ],
+      "font_size": 29,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#101447",
+      "center": true,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        226,
+        1553,
+        268,
+        1574
+      ]
+    },
+    {
+      "text": "Меньше",
+      "position": [
+        612,
+        1551
+      ],
+      "font_size": 29,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#fffefa",
+      "center": true,
+      "stroke": 2,
+      "outline": "#2055bd",
+      "visible_bounds": [
+        560,
+        1551,
+        664,
+        1576
+      ]
+    },
+    {
+      "text": "Версия 0.1.0",
+      "position": [
+        425,
+        1640
+      ],
+      "font_size": 22,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/RobotoCondensed-600.ttf",
+      "color": "#8d7868",
+      "center": true,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        368,
+        1640,
+        482,
+        1660
+      ]
+    },
+    {
+      "text": "Закрыть",
+      "position": [
+        425,
+        1696
+      ],
+      "font_size": 40,
+      "font": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Fonts/NunitoSans-800.ttf",
+      "color": "#241904",
+      "center": true,
+      "stroke": 0,
+      "outline": "#131b43",
+      "visible_bounds": [
+        337,
+        1696,
+        513,
+        1731
+      ]
+    }
+  ],
+  "primitives": [
+    {
+      "type": "horizontal_separator",
+      "x1": 334,
+      "x2": 784,
+      "y": 359,
+      "width": 5,
+      "color": "#c7ae99"
+    },
+    {
+      "type": "horizontal_separator",
+      "x1": 474,
+      "x2": 784,
+      "y": 644,
+      "width": 5,
+      "color": "#c7ae99"
+    },
+    {
+      "type": "horizontal_separator",
+      "x1": 258,
+      "x2": 784,
+      "y": 841,
+      "width": 5,
+      "color": "#c7ae99"
+    },
+    {
+      "type": "horizontal_separator",
+      "x1": 515,
+      "x2": 784,
+      "y": 1131,
+      "width": 5,
+      "color": "#c7ae99"
+    },
+    {
+      "type": "horizontal_separator",
+      "x1": 404,
+      "x2": 784,
+      "y": 1499,
+      "width": 5,
+      "color": "#c7ae99"
+    },
+    {
+      "type": "horizontal_separator",
+      "x1": 54,
+      "x2": 798,
+      "y": 1627,
+      "width": 4,
+      "color": "#bda18a"
+    }
+  ]
+}

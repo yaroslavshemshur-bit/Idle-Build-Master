@@ -1,0 +1,794 @@
+{
+  "version": 2,
+  "reference_mockup": "../../Settings_Connected_Account_Mockup.png",
+  "reference_size_px": [
+    851,
+    1848
+  ],
+  "border_order": "Unity Left, Bottom, Right, Top; source PNG pixels",
+  "import_settings": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "mesh_type": "Full Rect",
+    "pixels_per_unit": 100,
+    "alpha_is_transparency": true,
+    "srgb": true,
+    "compression": "None",
+    "mipmaps": false,
+    "filter": "Bilinear",
+    "wrap": "Clamp",
+    "max_texture_size": 2048
+  },
+  "assets": {
+    "settings_row_inset": {
+      "size": [
+        516,
+        132
+      ],
+      "reference_use_px": [
+        732,
+        88
+      ],
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "purpose": "Внутренняя подложка строки / аккаунта с тёплой глубиной",
+      "origin": "Sources/settings_row_inset.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "fe0904842049e38c9615fae06312983b3c85a71c26fcae3fe7b617e2c3d2f86a",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_close_red_base": {
+      "size": [
+        172,
+        172
+      ],
+      "reference_use_px": [
+        82,
+        80
+      ],
+      "border": [
+        46,
+        42,
+        60,
+        40
+      ],
+      "purpose": "Объёмная красная основа без крестика",
+      "origin": "Sources/settings_close_red_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "94d28703d5746289f569ba14b7a425305cfa22d1b036ebde05a31d44fa5930a4",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_close_cross": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Утолщённый белый крестик с тёмным контуром",
+      "origin": "Sources/settings_close_cross.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "4a9c3c4168772da0e3bee6aad46a75da1d9ac612cfd8b394025153a848eb1d71",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_icon_account": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        36,
+        38
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Силуэт аккаунта, не логотип провайдера",
+      "origin": "../settings_icon_account.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "47514b2abb1b5073ed781947c46b72978e7e2fdcf162cf38cbc048bfd6c6cd76",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "47514b2abb1b5073ed781947c46b72978e7e2fdcf162cf38cbc048bfd6c6cd76"
+    },
+    "settings_icon_language_header": {
+      "size": [
+        108,
+        108
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Линейный глобус заголовка языка",
+      "origin": "../settings_icon_language_header.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "ff8cd229b82e7d9be550e917158bbf1e8e75d23668ea60fd9e12891b3d5a7539",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "ff8cd229b82e7d9be550e917158bbf1e8e75d23668ea60fd9e12891b3d5a7539"
+    },
+    "settings_connected_check": {
+      "size": [
+        108,
+        100
+      ],
+      "reference_use_px": [
+        48,
+        42
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Галочка с согласованной толщиной обводки",
+      "origin": "Sources/settings_connected_check.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "d3d9576d19576693cc60981d49bc0283ae866d5bc2ce8a1b067dbe8e5a788aaa",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_arrow_right": {
+      "size": [
+        52,
+        84
+      ],
+      "reference_use_px": [
+        22,
+        34
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Стрелка перехода языка",
+      "origin": "../settings_arrow_right.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "56cd803d66837e5e40b1bd8736e6bdf8cedf3bd87ad68d390e23a92151d73e3e",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "56cd803d66837e5e40b1bd8736e6bdf8cedf3bd87ad68d390e23a92151d73e3e"
+    },
+    "settings_avatar_frame": {
+      "size": [
+        308,
+        308
+      ],
+      "reference_use_px": [
+        152,
+        146
+      ],
+      "border": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "purpose": "Рамка аватара: центр прозрачен, накладывается над маской",
+      "origin": "../settings_avatar_frame.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "f00069ded9a53765078385ccadc8596a4aa4fe713bf6377e7af7777dbdf88c00",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "f00069ded9a53765078385ccadc8596a4aa4fe713bf6377e7af7777dbdf88c00"
+    },
+    "settings_avatar_placeholder": {
+      "size": [
+        284,
+        284
+      ],
+      "reference_use_px": [
+        138,
+        132
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Нейтральная непрозрачная заглушка; заменяется динамическим аватаром",
+      "origin": "../settings_avatar_placeholder.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "be4a12031e512a4c054373c51216d6a78eae87afbba8457ae081f9d89aaadcb2",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "be4a12031e512a4c054373c51216d6a78eae87afbba8457ae081f9d89aaadcb2"
+    },
+    "settings_slider_track": {
+      "size": [
+        324,
+        64
+      ],
+      "reference_use_px": [
+        308,
+        28
+      ],
+      "border": [
+        34,
+        28,
+        34,
+        28
+      ],
+      "purpose": "Неподвижная полная дорожка ползунка",
+      "origin": "../settings_slider_track.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d"
+    },
+    "settings_slider_fill": {
+      "size": [
+        324,
+        52
+      ],
+      "reference_use_px": [
+        300,
+        22
+      ],
+      "border": [
+        26,
+        22,
+        26,
+        22
+      ],
+      "purpose": "Голубое заполнение, без чисел и бегунка",
+      "origin": "../settings_slider_fill.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321"
+    },
+    "settings_slider_thumb": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Отдельный круглый бегунок звука",
+      "origin": "../settings_slider_thumb.png",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724",
+      "pixels_per_unit_multiplier": 2,
+      "source_sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724"
+    },
+    "settings_toggle_on_base": {
+      "size": [
+        212,
+        124
+      ],
+      "reference_use_px": [
+        104,
+        58
+      ],
+      "border": [
+        64,
+        54,
+        64,
+        54
+      ],
+      "purpose": "Фон переключателя on с одним внешним контуром",
+      "origin": "Sources/settings_toggle_on_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "c1e43c04550528a8e9b10f0f86f9ffd93b97b53e91fbc7d5667d90203cf7c3cf",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_toggle_off_base": {
+      "size": [
+        212,
+        124
+      ],
+      "reference_use_px": [
+        104,
+        58
+      ],
+      "border": [
+        64,
+        54,
+        64,
+        54
+      ],
+      "purpose": "Фон переключателя off с одним внешним контуром",
+      "origin": "Sources/settings_toggle_off_base.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "fffac716433e0f09e6b9a85472e64456a6eff9f6362cb2c92ab09cd2c8396199",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_toggle_thumb": {
+      "size": [
+        100,
+        100
+      ],
+      "reference_use_px": [
+        46,
+        46
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Белая ручка с мягкой фаской без концентрических колец",
+      "origin": "Sources/settings_toggle_thumb.svg",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "e9b0fdcd808e86a987b7ea9c83ef05b176b3caec5fdcd745abaecb6f555cde75",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_window_panel": {
+      "size": [
+        816,
+        1500
+      ],
+      "reference_use_px": [
+        816,
+        1500
+      ],
+      "border": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "purpose": "Основная бежевая панель окна",
+      "origin": "Sources/settings_window_panel_source.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Bottom_Back_Simple.png",
+      "source_sha256": "35578b983adf2e5a89e1d865a9c7e99f88a11020b3ac7dcca9fa5001fee94eb2",
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "f79ba9f0283cbd3f33ca155f1f61e4de9a6154d73446f7507df414e80a5057d2",
+      "pixels_per_unit_multiplier": 1,
+      "crop_source_px": [
+        29,
+        57,
+        901,
+        1637
+      ]
+    },
+    "settings_section_panel": {
+      "size": [
+        1552,
+        540
+      ],
+      "reference_use_px": [
+        776,
+        270
+      ],
+      "border": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "purpose": "Общая подложка секций, высота задаётся layout",
+      "origin": "Sources/settings_section_panel_soft_source.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Bottom_Back_Section.png",
+      "source_sha256": "e795f2b14b19052eebb6885a70791572f41f1752abd99f62271bcbb976443b84",
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "9a9cfc46349b80a7a5861231793efccdf741185a4bd31e5c85cac5bafeddde0f",
+      "pixels_per_unit_multiplier": 2,
+      "crop_source_px": [
+        21,
+        41,
+        2152,
+        682
+      ]
+    },
+    "settings_header_blue": {
+      "size": [
+        1588,
+        228
+      ],
+      "reference_use_px": [
+        794,
+        114
+      ],
+      "border": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "purpose": "Синяя плашка заголовка без текста и иконки",
+      "origin": "Sources/settings_header_blue_source.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Плашка_название_нижней_панели.png",
+      "source_sha256": "d9fd2cf357edc10f4d06b4a1feb58ce96273c4f623f591b90bf3b932b175db90",
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "395b4bde05b7aa1a2db9c2ded36bcf3012ca444fe1a661be8a9fc01efd9fc16f",
+      "pixels_per_unit_multiplier": 2,
+      "crop_source_px": [
+        32,
+        161,
+        2140,
+        564
+      ]
+    },
+    "settings_close_yellow_base": {
+      "size": [
+        664,
+        176
+      ],
+      "reference_use_px": [
+        332,
+        88
+      ],
+      "border": [
+        74,
+        74,
+        74,
+        74
+      ],
+      "purpose": "Жёлтая основа кнопки Закрыть без текста",
+      "origin": "Sources/settings_close_yellow_base_source.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Yellow_Button.png",
+      "source_sha256": "39dac37ccc154604e9a3606828e148ce9ea65578f835d95dcf2eb71f8271416b",
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "aa9575cdce06773f94d3236c694f87750d5f38c75b16a64e88db2786c1322da7",
+      "pixels_per_unit_multiplier": 2,
+      "crop_source_px": [
+        88,
+        104,
+        1998,
+        637
+      ]
+    },
+    "settings_segment_selected": {
+      "size": [
+        123,
+        60
+      ],
+      "reference_use_px": [
+        360,
+        62
+      ],
+      "border": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "purpose": "Выбранный сегмент без текста",
+      "origin": "../settings_segment_selected.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Selected amount button.png",
+      "source_sha256": "9588a6b82fbc925d7e64548a15db6fa601efb7f2f91d3c72b1eed3dceb1400d8",
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "9588a6b82fbc925d7e64548a15db6fa601efb7f2f91d3c72b1eed3dceb1400d8",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_segment_unselected": {
+      "size": [
+        404,
+        100
+      ],
+      "reference_use_px": [
+        360,
+        62
+      ],
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "purpose": "Тёплая основа невыбранного сегмента",
+      "origin": "Sources/settings_segment_unselected.svg",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Not_selected_amount_button.png",
+      "source_sha256": "7e5cc4daa2d25fa813ded101827763adae3f897d7dcf5cdedb34e061493178fa",
+      "kind": "vector",
+      "guard_px": 2,
+      "sha256": "f35956aaeff3b3fce0aabee09c8d2791213c5ca50aee185b3b16a82a15e6cb62",
+      "pixels_per_unit_multiplier": 2
+    },
+    "settings_icon_gear": {
+      "size": [
+        256,
+        249
+      ],
+      "reference_use_px": [
+        82,
+        82
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Шестерёнка заголовка; также 46×46 для секции эффектов",
+      "origin": "Sources/settings_icon_gear_source.png",
+      "unity_original": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Settings Icon.png",
+      "source_sha256": "905d053b87f83d2f5fdba60404ee009fcc729d08302bea7cd57f518488067edb",
+      "kind": "imagegen",
+      "guard_px": 2,
+      "sha256": "930b67152951e0b5a23abfbb344623992e0caa728a3dab3317db71173df43973",
+      "pixels_per_unit_multiplier": 1,
+      "crop_source_px": [
+        142,
+        153,
+        1109,
+        1094
+      ]
+    },
+    "settings_icon_language": {
+      "size": [
+        256,
+        254
+      ],
+      "reference_use_px": [
+        72,
+        72
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Глобус языка",
+      "origin": "../settings_icon_language.png",
+      "source_sha256": "9df87b2c064f6a24bd63e5cde5d7b85338e84d20889147706189e1402c545091",
+      "crop_source_px": [
+        97,
+        105,
+        1153,
+        1154
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "9df87b2c064f6a24bd63e5cde5d7b85338e84d20889147706189e1402c545091",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_music": {
+      "size": [
+        256,
+        249
+      ],
+      "reference_use_px": [
+        52,
+        58
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Музыка; повторно для заголовка секции",
+      "origin": "../settings_icon_music.png",
+      "source_sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47",
+      "crop_source_px": [
+        216,
+        194,
+        1126,
+        1079
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_sound": {
+      "size": [
+        256,
+        199
+      ],
+      "reference_use_px": [
+        62,
+        62
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Звуки",
+      "origin": "../settings_icon_sound.png",
+      "source_sha256": "0788b50f7f14aeb2281f1a0f72408130537ebf356a365e74a8e5ac8b5bc670dc",
+      "crop_source_px": [
+        313,
+        139,
+        1318,
+        917
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "0788b50f7f14aeb2281f1a0f72408130537ebf356a365e74a8e5ac8b5bc670dc",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_vibration": {
+      "size": [
+        256,
+        222
+      ],
+      "reference_use_px": [
+        72,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Вибрация",
+      "origin": "../settings_icon_vibration.png",
+      "source_sha256": "fca0f11b893c5eab602511d94dc5508301abed384df2aa65c83e696370b8da22",
+      "crop_source_px": [
+        187,
+        267,
+        1067,
+        1029
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "fca0f11b893c5eab602511d94dc5508301abed384df2aa65c83e696370b8da22",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_screen_shake": {
+      "size": [
+        256,
+        249
+      ],
+      "reference_use_px": [
+        72,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Тряска экрана",
+      "origin": "../settings_icon_screen_shake.png",
+      "source_sha256": "83406cb5cdd572e2e5e4daf761cfc040b03bbf550ebbcb40dd5088c1ae0d05e7",
+      "crop_source_px": [
+        201,
+        218,
+        1098,
+        1091
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "83406cb5cdd572e2e5e4daf761cfc040b03bbf550ebbcb40dd5088c1ae0d05e7",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_reduce_flashes": {
+      "size": [
+        256,
+        208
+      ],
+      "reference_use_px": [
+        68,
+        64
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Уменьшение вспышек",
+      "origin": "../settings_icon_reduce_flashes.png",
+      "source_sha256": "0c2c81297f798f7832d30c51ab6d4ed1cae437c92a7f015c56e6a726d4691b73",
+      "crop_source_px": [
+        257,
+        215,
+        1186,
+        967
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "0c2c81297f798f7832d30c51ab6d4ed1cae437c92a7f015c56e6a726d4691b73",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_icon_damage_numbers": {
+      "size": [
+        256,
+        222
+      ],
+      "reference_use_px": [
+        48,
+        48
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Числа урона: скрещённые мечи без цифр",
+      "origin": "../settings_icon_damage_numbers.png",
+      "source_sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b",
+      "crop_source_px": [
+        83,
+        112,
+        1230,
+        1102
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b",
+      "pixels_per_unit_multiplier": 1
+    },
+    "settings_google_play_games_official": {
+      "size": [
+        488,
+        346
+      ],
+      "reference_use_px": [
+        84,
+        60
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "purpose": "Официальный знак Google Play Games, без стилизации",
+      "origin": "../settings_google_play_games_official.png",
+      "source_sha256": "a6f8a478fe943da2d24ca898eb3a25c5c1c053dea78495e8676807b67f5c8fdf",
+      "crop_source_px": [
+        14,
+        93,
+        498,
+        435
+      ],
+      "kind": "reused_v1",
+      "guard_px": 2,
+      "download": "https://developer.android.com/static/games/pgs/download-files/games-branding-icons.zip",
+      "archive_member": "games-branding-icons/Individual_Badges_PNG/games_controller.png",
+      "sha256": "a6f8a478fe943da2d24ca898eb3a25c5c1c053dea78495e8676807b67f5c8fdf",
+      "pixels_per_unit_multiplier": 1
+    }
+  }
+}
