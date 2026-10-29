@@ -35,8 +35,9 @@ namespace IBM.Application
     public readonly struct CombatVitalFact
     {
         public readonly ulong ActorId;public readonly GameNumber Amount;public readonly bool Healing,Hero;
-        public CombatVitalFact(ulong id,GameNumber amount,bool healing,bool hero)
-        {ActorId=id;Amount=amount;Healing=healing;Hero=hero;}
+        public readonly CombatEventOrigin Origin;
+        public CombatVitalFact(ulong id,GameNumber amount,bool healing,bool hero,CombatEventOrigin origin=CombatEventOrigin.DirectAttack)
+        {ActorId=id;Amount=amount;Healing=healing;Hero=hero;Origin=origin;}
     }
     public sealed class CombatTimelineResult
     {
@@ -47,6 +48,8 @@ namespace IBM.Application
         public IReadOnlyList<ReactiveDamageRecord> Reactions { get; }
         public IReadOnlyList<HitTakenAction> HitTakenActions { get; }
         public IReadOnlyList<CombatVitalFact> Vitals { get; }
+        public GameNumber OverkillPacket { get; internal set; }
+        public bool HeroWasDowned { get; internal set; }
         public CombatTimelineResult(CombatState combat, SessionRandomState random, AdvanceResult advance,
             IReadOnlyList<CombatAttackRecord> attacks, IReadOnlyList<ReactiveDamageRecord> reactions,
             IReadOnlyList<HitTakenAction> hitTakenActions,IReadOnlyList<CombatVitalFact> vitals=null)
@@ -97,7 +100,8 @@ namespace IBM.Application
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
             ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
-            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null)
+            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null,
+            AccountState account = null, bool ordinaryEncounter = false)
         {
             if (source == null || randomState == null || stats == null || targets == null || balance == null)
                 throw new ArgumentNullException("A combat state, RNG, stats, target policy and balance are required.");
@@ -127,7 +131,7 @@ namespace IBM.Application
             var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence, draft.PendingEvents);
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
-                reactions, timedHitEffects, hitTakenActions, onHitControl);
+                reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter);
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
@@ -135,7 +139,8 @@ namespace IBM.Application
             if (draft.Active || HasDownedHero(draft)) draft.PendingEvents.AddRange(scheduler.CapturePending());
             randomDraft.Combat.State = random.State;
             return new CombatTimelineResult(draft, randomDraft, advance,
-                handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray(),handler.Vitals.ToArray());
+                handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray(),handler.Vitals.ToArray())
+                {OverkillPacket=handler.OverkillPacket,HeroWasDowned=handler.HeroWasDowned};
         }
 
         private static bool HasDownedHero(CombatState combat)
@@ -149,7 +154,7 @@ namespace IBM.Application
             CombatState combat) => provider is ICombatStateStatsProvider live
                 ? live.Resolve(actor, combat) : provider.Resolve(actor);
 
-        private sealed class OrdinaryAttackHandler : IScheduledEventHandler
+        private sealed class OrdinaryAttackHandler : IScheduledEventHandler, IScheduledBoundary
         {
             private readonly CombatState _combat;
             private readonly SimulationScheduler _scheduler;
@@ -167,6 +172,11 @@ namespace IBM.Application
             private readonly ITimedHitEffectPolicy _timedHitEffects;
             private readonly IHitTakenActionPolicy _hitTakenActions;
             private readonly IOnHitControlPolicy _onHitControl;
+            private readonly AccountState _account;
+            private readonly bool _ordinary;
+            public GameNumber OverkillPacket;
+            public bool HeroWasDowned;
+            public bool StopRequested=>ResetRules.Level(_account,"overkill")>0&&!_combat.Active&&!HasDownedHero(_combat);
             public readonly List<CombatAttackRecord> Attacks = new List<CombatAttackRecord>();
             public readonly List<ReactiveDamageRecord> Reactions = new List<ReactiveDamageRecord>();
             public readonly List<HitTakenAction> HitTakenActions = new List<HitTakenAction>();
@@ -178,7 +188,7 @@ namespace IBM.Application
                 BossCycleController bossCycle, EffectLifetimeController effects,
                 ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions,
                 ITimedHitEffectPolicy timedHitEffects, IHitTakenActionPolicy hitTakenActions,
-                IOnHitControlPolicy onHitControl)
+                IOnHitControlPolicy onHitControl,AccountState account,bool ordinary)
             {
                 _combat = combat; _scheduler = scheduler; _random = random; _stats = stats;
                 _targets = targets; _balance = balance; _attackPriority = attackPriority;
@@ -190,6 +200,7 @@ namespace IBM.Application
                 _timedHitEffects = timedHitEffects;
                 _hitTakenActions = hitTakenActions;
                 _onHitControl = onHitControl;
+                _account=account;_ordinary=ordinary;
             }
 
             public void AdvanceContinuous(SimTime from, SimTime to)
@@ -206,7 +217,7 @@ namespace IBM.Application
                     long elapsed = checked(to.Microseconds - actor.RegenAnchorAt.Microseconds);
                     var duration = GameNumber.FromInt64(elapsed).Divide(GameNumber.FromInt64(1000000));
                     var rate = actor.Life == ActorLifeState.Downed
-                        ? CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, actor, _combat), _balance)
+                        ? CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, actor, _combat), _balance).Multiply(ResetRules.DeathFactor(_account))
                         : ResolveStats(_stats, actor, _combat).RegenPerSecond;
                     var gain = rate.Multiply(duration);
                     var priorHp=actor.Hp;
@@ -273,6 +284,7 @@ namespace IBM.Application
                     block = _attackModifiers.ModifyBlock(attacker, target, block, _random);
                 var attack = BasicAttackResolver.Resolve(attackerStats, targetStats, target.Hp,
                     block, _random, _balance);
+                var hpBefore=target.Hp;
                 Attacks.Add(new CombatAttackRecord(scheduler.Now, attacker.InstanceId, target.InstanceId, attack));
                 bool heroBecameDowned = false;
                 if (attack.Hit)
@@ -371,6 +383,13 @@ namespace IBM.Application
                         if (!enemyAlive) _combat.Active = false;
                     }
                 }
+                if(attacker.IsHero&&_ordinary&&target.Life==ActorLifeState.Dead&&attack.Hit&&!attack.Damage.FatalPreventionApplied)
+                {
+                    _combat.Time=scheduler.Now;
+                    var packet=GameNumber.Max(GameNumber.Zero,attack.Damage.ResolvedDamage.Subtract(hpBefore))
+                        .Multiply(ResetRules.FromDouble(ResetRules.OverkillFraction(_account)));
+                    OverkillPacket=OverkillDamage.Apply(_combat,packet,_stats,_targets,_balance,ResetRules.OverkillFraction(_account),Vitals);
+                }
                 if (_combat.Active && attacker.Life == ActorLifeState.Alive &&
                     attacker.StunnedUntil.CompareTo(scheduler.Now) <= 0 &&
                     attackerStats.AttacksPerSecond > 0d)
@@ -430,6 +449,7 @@ namespace IBM.Application
 
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
             {
+                HeroWasDowned=true;OverkillPacket=GameNumber.Zero;
                 _combat.DownedStartedAt = scheduler.Now;
                 _combat.DownedAttackPolicy = _heroAttackPolicy;
                 var paused = scheduler.SuspendPending(entry =>
@@ -454,7 +474,7 @@ namespace IBM.Application
                          entry.Kind == ScheduledEventKind.PeriodicTick) && cleared.Contains(entry.Owner.Value));
                     _combat.Effects.RemoveAll(effect => cleared.Contains(effect.InstanceId));
                 }
-                var rate = CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, hero, _combat), _balance);
+                var rate = CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, hero, _combat), _balance).Multiply(ResetRules.DeathFactor(_account));
                 long recoveryMicroseconds = RecoveryTimeMicroseconds(hero.MaxHp, rate, scheduler.Now);
                 scheduler.Schedule(new SimTime(checked(scheduler.Now.Microseconds + recoveryMicroseconds)),
                     _revivePriority, ScheduledEventKind.Revive, new InstanceId(hero.InstanceId),
@@ -532,6 +552,8 @@ namespace IBM.Application
             {
                 if (rate.CompareTo(GameNumber.Zero) <= 0 || maxHp.CompareTo(GameNumber.Zero) <= 0 || now.Microseconds < 0)
                     throw new InvalidOperationException("Downed recovery requires positive HP, regeneration and simulation time.");
+                if(rate.Divide(GameNumber.FromInt64(1000000)).CompareTo(maxHp)>0)
+                    throw new NotSupportedException("Sub-microsecond recovery requires an exact sub-unit timeline.");
                 long limit = long.MaxValue - now.Microseconds;
                 long upper = 1;
                 while (!Recovered(upper, maxHp, rate))

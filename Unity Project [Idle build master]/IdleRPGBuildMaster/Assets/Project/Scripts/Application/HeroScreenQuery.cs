@@ -73,6 +73,7 @@ namespace IBM.Application
             var stage=_catalog.Stages[run.SelectedStageId]; var location=_catalog.Locations[stage.LocationId];
             int index=0; for(int i=0;i<location.StageIds.Count;i++) if(location.StageIds[i]==stage.Id) index=i;
             run.StageRequiredClears.TryGetValue(stage.Id,out long clears);
+            int required=StageTraversal.Required(run,stage,_state.Account);
             var heroStats=new CatalogHeroStatSnapshotProvider(_catalog,balance);
             var purchases=new List<PurchaseData>();
             for(int i=0;i<4;i++)
@@ -106,6 +107,7 @@ namespace IBM.Application
             var powers=new List<string>(); var offers=new List<string>(); var multiplier=CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp);
             foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
             powers.Sort(StringComparer.Ordinal);
+            multiplier=multiplier.Multiply(ResetRules.ExpFactor(_state.Account));
             foreach(var id in run.PendingPowerOffer) offers.Add(id.Value);
             string phase="";long breakRequired=0;double bossSeconds=0;
             foreach(var actor in combat.Actors)
@@ -123,8 +125,8 @@ namespace IBM.Application
             return new HeroScreenData { RunId=run.RunId, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Revision=_state.Revision, LocationId=stage.LocationId.Value,
-                Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=stage.BaseRequiredEncounters,
-                Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/stage.BaseRequiredEncounters))/location.ProgressStageCount),
+                Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
+                Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
                 Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
                 IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };

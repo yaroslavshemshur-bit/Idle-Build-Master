@@ -30,6 +30,7 @@ namespace IBM.Editor.UI
         }
         public static void Attach(HeroScreenView hero)
         {
+            ResetIntegrationAssets.Ensure();
             Directory.CreateDirectory(Folder);
             const string path="Assets/Project/Content/Authoring/Presentation/ResetScreenCatalog.asset";
             catalog=AssetDatabase.LoadAssetAtPath<ResetScreenCatalog>(path);
@@ -98,6 +99,7 @@ namespace IBM.Editor.UI
             var effects=Node("Effect",root);row.effectBack=Skin(effects,Shared.Sprite("owner.gain"),1);
             row.effect=Text("CurrentNext",effects,.04f,.08f,.96f,.92f,29,catalog.ink);row.effect.alignment=TextAlignmentOptions.Center;
             row.buy=Button(Node("Buy",root),Shared.Sprite("owner.gold"),.72f);
+            row.buy.gameObject.AddComponent<ResetPurchaseGuard>();
             row.priceIcon=Icon("Currency",row.buy.transform,catalog.points,.055f,.10f,.34f,.90f);
             row.priceLock=Icon("Lock",row.buy.transform,catalog.locked,.36f,.04f,.64f,.96f);
             row.price=Text("Price",row.buy.transform,.37f,.06f,.95f,.94f,42,catalog.ink);row.price.alignment=TextAlignmentOptions.Center;

@@ -1,0 +1,238 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public sealed class ResetUpgradeDefinition
+    {
+        public string Id { get; }
+        public int Cap { get; }
+        public string Gate { get; }
+        public GameNumber BasePrice { get; }
+        public GameNumber Ratio { get; }
+        internal ResetUpgradeDefinition(string id, long price, long ratio, string gate, int cap = int.MaxValue)
+        { Id=id; BasePrice=GameNumber.FromInt64(price); Ratio=GameNumber.FromInt64(ratio); Gate=gate; Cap=cap; }
+        internal ResetUpgradeDefinition(string id, GameNumber price, GameNumber ratio, string gate,int cap=int.MaxValue)
+        { Id=id; BasePrice=price; Ratio=ratio; Gate=gate; Cap=cap; }
+    }
+
+    public readonly struct ResetPurchaseQuote
+    {
+        public readonly int Count;
+        public readonly GameNumber Cost;
+        public ResetPurchaseQuote(int count, GameNumber cost) { Count=count; Cost=cost; }
+    }
+
+    // Account effects are totals at the purchased level; never incrementally re-granted.
+    public static class ResetRules
+    {
+        public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
+            new ResetUpgradeDefinition("exp",GameNumber.FromInt64(10),GameNumber.Create(15,-1),"reset"),
+            new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
+            new ResetUpgradeDefinition("agi",25,5,"boss1"), new ResetUpgradeDefinition("dex",25,5,"boss1"),
+            new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
+            new ResetUpgradeDefinition("powers",10000,100000,"reset"),
+            new ResetUpgradeDefinition("compression",250,50,"boss2",9),
+            new ResetUpgradeDefinition("equipment",1000,10,"equipment",94),
+            new ResetUpgradeDefinition("regen",100,10,"downed"),
+            new ResetUpgradeDefinition("overkill",10000,10,"boss3",299),
+            new ResetUpgradeDefinition("limit",100000,100,"overkill",98),
+            new ResetUpgradeDefinition("amp.str",1000000,50,"boss4"),
+            new ResetUpgradeDefinition("amp.vit",1000000,50,"boss4"),
+            new ResetUpgradeDefinition("amp.agi",1000000,50,"boss4"),
+            new ResetUpgradeDefinition("amp.dex",1000000,50,"boss4") });
+        public static ResetUpgradeDefinition Find(string id) { foreach(var d in All)if(d.Id==id)return d;return null; }
+        public static int Level(AccountState a,string id)=>a!=null&&a.ResetUpgrades.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
+        public static bool Accessible(AccountState a,ResetUpgradeDefinition d)
+        {
+            switch(d.Gate)
+            {
+                case "reset": return a.CompletedRunCount>0;
+                case "downed": return a.CompletedRunCount>0&&a.HeroWasDowned;
+                case "equipment": return CollectionRules.PortableEquipUnlocked(a);
+                case "overkill": return Level(a,"overkill")>0;
+                default: return a.DefeatedBosses.Contains(new ContentId("location-0"+d.Gate.Substring(4)+".boss"));
+            }
+        }
+        public static GameNumber Pow(GameNumber basis,long n)
+        {
+            if(n<0)throw new ArgumentOutOfRangeException(nameof(n));
+            var result=GameNumber.One;
+            while(n>0){if((n&1)!=0)result=result.Multiply(basis);n>>=1;if(n>0)basis=basis.Multiply(basis);}
+            return result;
+        }
+        public static GameNumber RoundInteger(GameNumber value,bool up)
+        {
+            if(value.Coefficient.Sign<0)throw new ArgumentOutOfRangeException(nameof(value));
+            if(value.Exponent>=0||value.IsZero)return value;
+            if(value.Order<0)return up?GameNumber.One:GameNumber.Zero;
+            var divisor=BigInteger.Pow(10,checked((int)-value.Exponent));
+            var integer=BigInteger.DivRem(value.Coefficient,divisor,out var rem);
+            return GameNumber.Create(integer+(up&&!rem.IsZero?1:0),0);
+        }
+        public static GameNumber Price(ResetUpgradeDefinition d,int level)=>RoundInteger(d.BasePrice.Multiply(Pow(d.Ratio,level)),true);
+        public static GameNumber Total(ResetUpgradeDefinition d,int level,int count)
+        {
+            if(level<0||count<0||count>d.Cap-level)throw new ArgumentOutOfRangeException(nameof(count));
+            if(count==0)return GameNumber.Zero;
+            // Ceil each of the low EXP prices independently. Above this range the currency's
+            // 34-digit precision has no fractional unit; use the geometric sum for huge Max.
+            var total=GameNumber.Zero;
+            while(count>0&&d.BasePrice.Multiply(Pow(d.Ratio,level)).Exponent<0){total=total.Add(Price(d,level++));count--;}
+            if(count>0)total=total.Add(Price(d,level).Multiply(Pow(d.Ratio,count).Subtract(GameNumber.One)).Divide(d.Ratio.Subtract(GameNumber.One)));
+            return RoundInteger(total,true);
+        }
+        public static ResetPurchaseQuote Quote(AccountState a,ResetUpgradeDefinition d,int batch)
+        {
+            if(batch!=0&&batch!=1&&batch!=10)throw new ArgumentOutOfRangeException(nameof(batch));
+            int level=Level(a,d.Id), max=d.Cap-level;
+            if(batch!=0)max=Math.Min(max,batch);
+            int lo=0,hi=max;
+            while(lo<hi)
+            {
+                int mid=lo+(int)(((long)hi-lo+1)/2);
+                if(Total(d,level,mid).CompareTo(a.ResetPoints)<=0)lo=mid;else hi=mid-1;
+            }
+            return new ResetPurchaseQuote(lo,Total(d,level,lo));
+        }
+        public static double AmplifierExponent(int n,ResetTuning tuning=null)
+        {var t=tuning??ResetTuning.Baseline;return t.Scalar("effect.amplifier.cap")*(1-Math.Pow(t.Scalar("effect.amplifier.decay"),n));}
+        public static double Retention(AccountState a)=>Level(a,"equipment")==0?0:Level(a,"equipment")>=a.ResetTuning.Find("equipment").Cap?1:1-Math.Pow(a.ResetTuning.Scalar("effect.retention.decay"),Level(a,"equipment"));
+        public static double OverkillFraction(AccountState a)
+        {var t=a?.ResetTuning??ResetTuning.Baseline;return Math.Min(t.Scalar("effect.overkill.cap"),1-Math.Pow(t.Scalar("effect.overkill.decay"),Level(a,"overkill")));}
+        public static int OverkillLimit(AccountState a)=>Level(a,"overkill")==0?0:1+Level(a,"limit");
+        public static GameNumber ExpFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.exp"),Level(a,"exp"));
+        public static GameNumber DeathFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.regen"),Level(a,"regen"));
+        public static string StatSuffix(PrimaryStatKind stat)=>new[]{"str","vit","agi","dex"}[(int)stat];
+        public static GameNumber Growth(long count,PrimaryStatKind stat,AccountState a)
+        {
+            if(count==0)return GameNumber.Zero;
+            string id=StatSuffix(stat);
+            double factor=Math.Pow(count,AmplifierExponent(Level(a,"amp."+id),a?.ResetTuning));
+            return GameNumber.FromInt64(count).Multiply(GameNumber.FromInt64(1L+Level(a,id)))
+                .Multiply(FromDouble(factor));
+        }
+        public static GameNumber FromDouble(double value)
+        {
+            string s=value.ToString("E16",System.Globalization.CultureInfo.InvariantCulture);
+            int e=s.IndexOf('E');return GameNumber.Parse(s.Substring(0,e).Replace(".",""),(int.Parse(s.Substring(e+1),System.Globalization.CultureInfo.InvariantCulture)-16).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+        public static GameNumber Reward(GameState state)=>state.Run.HighestResetDepth<50?GameNumber.Zero:
+            RoundInteger(GameNumber.FromInt64(10).Multiply(FromDouble(Math.Pow(10,(state.Run.HighestResetDepth-50)%50/50d)))
+                .Multiply(GameNumber.Create(1,(state.Run.HighestResetDepth-50)/50))
+                .Multiply(CollectionRules.FactorNumber(state.Account,CollectionBonus.Reset)),false);
+        public static void Validate(AccountState a,bool caps=true)
+        {
+            if(a.ResetPoints.Coefficient.Sign<0)throw new InvalidOperationException("Negative reset balance.");
+            foreach(var p in a.ResetUpgrades){var d=a.ResetTuning.Find(p.Key.Value);if(d==null||p.Value<0||p.Value>(caps?d.Cap:int.MaxValue))throw new InvalidOperationException("Invalid reset upgrade level.");}
+        }
+    }
+
+    public sealed class PurchaseResetUpgradeCommand:GameCommand
+    {
+        public string Id {get;}
+        public int Batch {get;}
+        public int ExpectedLevel {get;}
+        public string RunId {get;}
+        public PurchaseResetUpgradeCommand(string op,long revision,string run,string id,int batch,int level):base(op,revision)
+        {RunId=run;Id=id;Batch=batch;ExpectedLevel=level;}
+    }
+    public sealed partial class GameSession
+    {
+        ResetScreenSnapshot resetSnapshot;
+        long resetSnapshotRevision=-1;
+        public ResetScreenSnapshot ReadResetScreen()
+        {if(resetSnapshot==null||resetSnapshotRevision!=_state.Revision){resetSnapshot=new ResetScreenSnapshot(_state);resetSnapshotRevision=_state.Revision;}return resetSnapshot;}
+        string PurchaseReset(GameState draft,PurchaseResetUpgradeCommand command,IEquipmentTransitionPolicy transition,BalanceCatalog balance)
+        {
+            var d=draft.Account.ResetTuning.Find(command.Id);
+            if(d==null)return "UnknownResetUpgrade";
+            if(draft.Run.RunId!=command.RunId||ResetRules.Level(draft.Account,d.Id)!=command.ExpectedLevel)return "StaleResetUpgrade";
+            if(draft.Run.PendingPowerOffer.Count>0)return "PendingPowerChoice";
+            if(draft.Offline.Suspended)return "OfflineSettlementRequired";
+            if(!ResetRules.Accessible(draft.Account,d))return "ResetUpgradeLocked";
+            if(command.Batch!=0&&command.Batch!=1&&command.Batch!=10)return "InvalidResetBatch";
+            var q=ResetRules.Quote(draft.Account,d,command.Batch);
+            if(q.Count==0)return command.ExpectedLevel==d.Cap?"ResetUpgradeMax":"InsufficientResetPoints";
+            bool live=HasBuildClock(draft.Combat)&&(d.Id=="regen"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
+            if(live&&transition==null)return "LiveBuildPolicyRequired";
+            draft.Account.ResetPoints=draft.Account.ResetPoints.Subtract(q.Cost);
+            draft.Account.ResetUpgrades[new ContentId(d.Id)]=command.ExpectedLevel+q.Count;
+            if(d.Id=="regen")
+            {
+                if(balance==null)return "ResetBalanceRequired";
+                var stats=new CatalogHeroStatSnapshotProvider(_catalog,balance).Resolve(draft);
+                var remaining=stats.MaxHp;
+                foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)remaining=actor.MaxHp.Subtract(actor.Hp);
+                var rate=CombatMath.DeathRegenerationPerSecond(stats,balance).Multiply(ResetRules.DeathFactor(draft.Account));
+                if(rate.Divide(GameNumber.FromInt64(1000000)).CompareTo(remaining)>0)return "RecoveryPrecisionUnsupported";
+            }
+            if(live)transition.Apply(_state.Copy(),draft,"reset."+d.Id);
+            return null;
+        }
+    }
+    public sealed class ResetScreenSnapshot
+    {
+        public readonly string RunId,Context;
+        public readonly GameNumber Balance,Reward;
+        public readonly bool CanReset;
+        public readonly IReadOnlyList<ResetUpgradeSnapshot> Upgrades;
+        internal ResetScreenSnapshot(GameState s)
+        {
+            RunId=s.Run.RunId;Balance=s.Account.ResetPoints;Reward=ResetRules.Reward(s);
+            CanReset=s.Account.ResetUnlocked;var rows=new List<ResetUpgradeSnapshot>();
+            string key=RunId+":"+Balance+":"+Reward+":"+CanReset;
+            foreach(var d in s.Account.ResetTuning.Upgrades){var r=new ResetUpgradeSnapshot(s.Account,d);rows.Add(r);key+=":"+r.Level+":"+r.Accessible;}
+            Context=key;Upgrades=rows.AsReadOnly();
+        }
+    }
+    public sealed class ResetUpgradeSnapshot
+    {
+        public readonly ResetUpgradeDefinition Definition;
+        public readonly int Level;
+        public readonly bool Accessible;
+        public readonly IReadOnlyList<ResetPurchaseQuote> Quotes;
+        public readonly ResetEffectValue Current;
+        public readonly IReadOnlyList<ResetEffectValue> Next;
+        public readonly IReadOnlyList<GameNumber> DisplayPrices;
+        internal ResetUpgradeSnapshot(AccountState a,ResetUpgradeDefinition d)
+        {
+            Definition=d;Level=ResetRules.Level(a,d.Id);Accessible=ResetRules.Accessible(a,d);
+            Current=ResetEffectValue.Resolve(a,d,Level);
+            var quotes=new List<ResetPurchaseQuote>();var next=new List<ResetEffectValue>();var prices=new List<GameNumber>();
+            foreach(int batch in new[]{1,10,0})
+            {
+                var q=ResetRules.Quote(a,d,batch);quotes.Add(q);
+                int count=q.Count>0?q.Count:Math.Min(d.Cap-Level,batch==10?10:1);
+                prices.Add(q.Count>0?q.Cost:ResetRules.Total(d,Level,count));next.Add(ResetEffectValue.Resolve(a,d,Level+count));
+            }
+            Quotes=quotes.AsReadOnly();Next=next.AsReadOnly();DisplayPrices=prices.AsReadOnly();
+        }
+    }
+    public enum ResetEffectKind{Count,Multiplier,Percent,Exponent}
+    public readonly struct ResetEffectValue
+    {
+        public readonly ResetEffectKind Kind;
+        public readonly GameNumber Value;
+        ResetEffectValue(ResetEffectKind kind,GameNumber value){Kind=kind;Value=value;}
+        internal static ResetEffectValue Resolve(AccountState a,ResetUpgradeDefinition d,int n)
+        {
+            var t=a.ResetTuning;
+            switch(d.Id)
+            {
+                case "exp":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.Pow(t.Number("effect.exp"),n));
+                case "regen":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.Pow(t.Number("effect.regen"),n));
+                case "str":case "vit":case "agi":case "dex":return new ResetEffectValue(ResetEffectKind.Multiplier,GameNumber.FromInt64(1L+n));
+                case "choices":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(3L+n));
+                case "powers":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(n));
+                case "compression":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(Math.Max(1,10-n)));
+                case "equipment":return new ResetEffectValue(ResetEffectKind.Percent,ResetRules.FromDouble(n==0?0:n>=d.Cap?1:1-Math.Pow(t.Scalar("effect.retention.decay"),n)));
+                case "overkill":return new ResetEffectValue(ResetEffectKind.Percent,ResetRules.FromDouble(Math.Min(t.Scalar("effect.overkill.cap"),1-Math.Pow(t.Scalar("effect.overkill.decay"),n))));
+                case "limit":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(1L+n));
+                default:return new ResetEffectValue(ResetEffectKind.Exponent,ResetRules.FromDouble(ResetRules.AmplifierExponent(n,t)));
+            }
+        }
+    }
+}

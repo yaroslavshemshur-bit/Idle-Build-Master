@@ -39,6 +39,12 @@ namespace IBM.Application
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string completedRunCount;
+        public NumberDto resetPoints;
+        public CountDto[] resetUpgrades, stageEncounterRequirements;
+        public string[] defeatedBosses;
+        public bool heroWasDowned,resetUnlocked;
+        public int highestResetDepth;
+        public string resetTuningHash;
         public string nextItemSequence;
         public int schemaVersion, rulesVersion, numericVersion, rngVersion;
         public string[] discoveredStages, unlockedPowers, completedStages, completedStageOrder, ownedPowers, pendingPowerOffer;
@@ -76,6 +82,10 @@ namespace IBM.Application
             {
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
+                resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
+                resetTuningHash=state.Account.ResetTuningHash,
+                defeatedBosses=Ids(state.Account.DefeatedBosses),heroWasDowned=state.Account.HeroWasDowned,resetUnlocked=state.Account.ResetUnlocked,
+                stageEncounterRequirements=Counts(state.Run.StageEncounterRequirements),highestResetDepth=state.Run.HighestResetDepth,
                 recentOperationIds = state.RecentOperationIds.ToArray(),
                 stateRevision = S(state.Revision), contentVersion = state.Versions.Content, mechanicalHash = mechanicalHash,
                 schemaVersion = state.Versions.Schema, rulesVersion = state.Versions.Rules,
@@ -164,6 +174,12 @@ namespace IBM.Application
             var account = new AccountState(profileId);
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
+            account.ResetPoints=resetPoints==null?GameNumber.Zero:V(resetPoints);
+            if(resetUpgrades!=null)Add(account.ResetUpgrades,resetUpgrades);
+            if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
+            account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;
+            account.ResetTuningHash=resetTuningHash;
+            ResetRules.Validate(account,false);
             Add(account.DiscoveredStages, discoveredStages); Add(account.UnlockedPowers, unlockedPowers);
             Add(account.CollectionCounters, collectionCounters);
             if(collectionClaims!=null)Add(account.CollectionClaims,collectionClaims);
@@ -172,6 +188,8 @@ namespace IBM.Application
                 AutoPush = autoPush, Exp = V(exp) };
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
+            if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
+            run.HighestResetDepth=highestResetDepth;
             if (triggeredMilestones != null) Add(run.TriggeredMilestones, triggeredMilestones);
             if (pendingPowerChoiceMilestones != null) Add(run.PendingPowerChoiceMilestones, pendingPowerChoiceMilestones);
             Add(run.OwnedPowers, ownedPowers); Add(run.PendingPowerOffer, pendingPowerOffer);
@@ -240,19 +258,24 @@ namespace IBM.Application
         {
             if (state.Revision < 0 || !catalog.Stages.ContainsKey(state.Run.SelectedStageId)) throw new InvalidOperationException("Invalid saved run state.");
             if (state.Account.CompletedRunCount < 0) throw new InvalidOperationException("Invalid completed-run count.");
+            ResetRules.Validate(state.Account,false);
+            if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
+            foreach(var pair in state.Run.StageEncounterRequirements)
+                if(!catalog.Stages.TryGetValue(pair.Key,out var definition)||definition.IsBossStage||pair.Value<1||pair.Value>definition.BaseRequiredEncounters)
+                    throw new InvalidOperationException("Invalid Stage requirement snapshot.");
             foreach (var purchase in state.Run.PurchasedStats)
                 if (!PrimaryStatProgression.IsKnownId(purchase.Key) || purchase.Value < 0)
                     throw new InvalidOperationException("Invalid purchased primary stat: " + purchase.Key);
             foreach (var pair in state.Run.StageRequiredClears)
                 if (!catalog.Stages.TryGetValue(pair.Key, out var stage) || stage.IsBossStage ||
-                    pair.Value < 0 || pair.Value > stage.BaseRequiredEncounters)
+                    pair.Value < 0 || pair.Value > StageTraversal.Required(state.Run,stage,state.Account))
                     throw new InvalidOperationException("Invalid saved Stage clear count: " + pair.Key);
             foreach (var completed in state.Run.CompletedStages)
             {
                 if (!catalog.Stages.TryGetValue(completed, out var stage))
                     throw new InvalidOperationException("Unknown completed Stage: " + completed);
                 if (!stage.IsBossStage && (!state.Run.StageRequiredClears.TryGetValue(completed, out long count) ||
-                    count != stage.BaseRequiredEncounters))
+                    count != StageTraversal.Required(state.Run,stage,state.Account)))
                     throw new InvalidOperationException("Completed Stage has incomplete required progress: " + completed);
             }
             var orderedCompleted = new HashSet<ContentId>();
@@ -309,7 +332,7 @@ namespace IBM.Application
             else
             {
                 if (state.Run.PendingPowerChoiceMilestones.Count == 0 ||
-                    state.Run.ActivePowerOfferMilestoneId != state.Run.PendingPowerChoiceMilestones[0])
+                    !state.Run.PendingPowerChoiceMilestones.Contains(state.Run.ActivePowerOfferMilestoneId))
                     throw new InvalidOperationException("Power offer does not match first pending choice.");
                 ProgressMilestone? source = null;
                 foreach (var location in catalog.Locations.Values)

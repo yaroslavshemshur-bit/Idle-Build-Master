@@ -23,12 +23,12 @@ namespace IBM.Application
             id == Id(PrimaryStatKind.Strength) || id == Id(PrimaryStatKind.Vitality) ||
             id == Id(PrimaryStatKind.Agility) || id == Id(PrimaryStatKind.Dexterity);
 
-        public static PrimaryAttributes Resolve(RunState run, BalanceCatalog balance)
+        public static PrimaryAttributes Resolve(RunState run, BalanceCatalog balance,AccountState account=null)
         {
             if (run == null || balance == null) throw new ArgumentNullException(run == null ? nameof(run) : nameof(balance));
-            return new PrimaryAttributes(Value(run, balance, PrimaryStatKind.Strength),
-                Value(run, balance, PrimaryStatKind.Vitality), Value(run, balance, PrimaryStatKind.Agility),
-                Value(run, balance, PrimaryStatKind.Dexterity));
+            return new PrimaryAttributes(Value(run, balance, PrimaryStatKind.Strength,account),
+                Value(run, balance, PrimaryStatKind.Vitality,account), Value(run, balance, PrimaryStatKind.Agility,account),
+                Value(run, balance, PrimaryStatKind.Dexterity,account));
         }
 
         public static GameNumber Cost(PrimaryStatKind stat, long nextPurchaseNumber, BalanceCatalog balance)
@@ -51,7 +51,7 @@ namespace IBM.Application
             return result;
         }
 
-        private static GameNumber Value(RunState run, BalanceCatalog balance, PrimaryStatKind stat)
+        private static GameNumber Value(RunState run, BalanceCatalog balance, PrimaryStatKind stat,AccountState account)
         {
             var id = Id(stat);
             run.PurchasedStats.TryGetValue(id, out long bought);
@@ -60,7 +60,7 @@ namespace IBM.Application
                 BalanceValueKind.Integer).Number;
             if (starting.CompareTo(GameNumber.Zero) <= 0)
                 throw new InvalidOperationException("Starting primary stat must be positive.");
-            return starting.Add(GameNumber.FromInt64(bought));
+            return starting.Add(ResetRules.Growth(bought,stat,account));
         }
 
         private static string Suffix(PrimaryStatKind stat)

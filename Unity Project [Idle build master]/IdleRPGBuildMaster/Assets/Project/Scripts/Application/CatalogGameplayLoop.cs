@@ -45,6 +45,9 @@ namespace IBM.Application
         }
 
         public CombatTimelineResult Advance(SimDuration elapsed)
+            =>_session.AtomicStep(()=>AdvanceCore(elapsed));
+
+        private CombatTimelineResult AdvanceCore(SimDuration elapsed)
         {
             var state = _session.CaptureAtSafePoint();
             if (!state.Combat.Active && !IsDowned(state.Combat) &&
@@ -75,9 +78,29 @@ namespace IBM.Application
             var hitActions = new CatalogHitTakenActionPolicy(_content, state.Run);
             var onHitControl = new CatalogOnHitStunPolicy(_content, state.Run);
             var boss = FindBoss(state.Combat);
-            return _session.AdvanceCombat(state.Combat.Time.Add(elapsed), _maxEvents, stats,
+            var result = _session.AdvanceCombat(state.Combat.Time.Add(elapsed), _maxEvents, stats,
                 _targets, _balance, _attackPriority, _revivePriority, _downedClock,
                 boss, _effects, attackModifiers, null, null, hitActions, onHitControl);
+            var packet=result.OverkillPacket;
+            if(packet.IsZero)return result;
+            var vitals=new System.Collections.Generic.List<CombatVitalFact>(result.Vitals);
+            int remaining=ResetRules.OverkillLimit(state.Account);
+            while(true)
+            {
+                state=_session.CaptureAtSafePoint();
+                if(state.Combat.Active)break;
+                LastClearResult=_session.ResolveEncounterClear(_rewards);
+                _session.GenerateNextPowerOffer(_offers);
+                state=_session.CaptureAtSafePoint();
+                if(packet.IsZero||remaining==0||!state.Run.AutoPush||state.Run.PendingPowerOffer.Count>0||
+                    _content.Stages[state.Run.SelectedStageId].IsBossStage)break;
+                var next=_encounters.Prepare(state);
+                _session.BeginEncounter(next.Combat,_effects);remaining--;
+                packet=_session.ApplyOverkill(packet,_balance,_targets,vitals);
+            }
+            state=_session.CaptureAtSafePoint();
+            return new CombatTimelineResult(state.Combat,state.Random,result.Advance,result.Attacks,result.Reactions,result.HitTakenActions,vitals.AsReadOnly())
+                {HeroWasDowned=result.HeroWasDowned};
         }
 
         private BossCycleController FindBoss(CombatState combat)
