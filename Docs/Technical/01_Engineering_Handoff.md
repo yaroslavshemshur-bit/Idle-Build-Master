@@ -1,5 +1,12 @@
 # Engineering baseline and chat handoff
 
+## Equipped gear integration, task 2 — 2026-10-29, awaiting owner verification
+
+- Preserve `GameSession.ReadEquipmentScreen`, six equipped slots, legacy affixes, existing card/panel prefabs and layout. `EquipmentScreenPresenter` now tracks the inspected slot, rereads before a card click and emits read-only `InspectionUpdated` when that slot changes. The shared Hero dialog follows the current item/empty slot; close/navigation/settings/session rebind/mandatory choice cancels the old context. Help dialogs are not overwritten, language refresh keeps live inspection open. Card cache also includes Procedural/catalog identity. No item mutation, inventory migration, sale or queue mechanics were added.
+- Updated RU/EN help from discard to the approved sale of the new candidate, with no invented price or equipped-item sale. Existing My Equipment/bottom-tab routes use task 1; production queue remains task 3. [Exact implementation, owner checks and dependency limits](../UI/04_Equipment_Screen_Preparation.md).
+- Final Unity 6000.6.5f1 compilation: 0 errors / 4 existing warnings; the new runtime event, Editor helper and EquipmentIntegrationTests type are loaded, Play stopped. RU/EN parity: 597 unique keys each. New four-test EditMode suite and session-copy UI helper are prepared but NOT RUN; owner retained subsequent gameplay/visual checks. No Computer Use, Play start, device/build acceptance or production replacement journey is claimed.
+- Branch `feature/equipment-game-integration` was created from dev at `ea57903`, then fast-forwarded to the task 1 dependency `9e81d8c`; dev remains unchanged. Commit task 2 separately and defer merge until owner verification. Preserve pre-existing dirty font assets and Materials moves/new artwork outside this commit.
+
 ## Hero shell integration, task 1 — 2026-10-29, awaiting owner Play verification
 
 - Work is scoped to task 1 in [the integration plan](../UI/11_Screens_Game_Integration_Tasks.md). Bottom navigation is Hero / Equipment / Powers / Reset / Collections; World uses the former upper Powers button and one `OpenWorld` / `WorldRequested` entry point. `GameplayPanel` replaces old World index assumptions. Existing screen prefabs/layout/fonts are retained; a scoped idempotent `HeroShellIntegrationBuilder` migrates UiRoot and is also called by the full Hero builder.

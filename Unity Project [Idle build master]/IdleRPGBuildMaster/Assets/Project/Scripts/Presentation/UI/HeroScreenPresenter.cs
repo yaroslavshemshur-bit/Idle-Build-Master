@@ -31,6 +31,7 @@ namespace IBM.Presentation.UI
         private bool powersReturnSwap;
         private bool refreshingChoiceText;
         private bool choiceDialog;
+        private bool equipmentInspectionOpen;
         private IEquipmentQueueScreenPort equipmentQueue;
         private EquipmentQueueData queueData;
         private bool swapPreview;
@@ -45,6 +46,7 @@ namespace IBM.Presentation.UI
 
         public void Bind(IHeroScreenPort value)
         {
+            CloseEquipmentInspection();
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -63,7 +65,15 @@ namespace IBM.Presentation.UI
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{mode=m;Refresh();});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>Show(catalog.Text("stat."+index),catalog.Text("stat.info."+index)));}
             for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
-            if(view.equipment!=null)view.equipment.Inspect+=Show;
+            if(view.equipment!=null)
+            {
+                view.equipment.Inspect+=(title,body)=>ShowDialog(title,body,true);
+                view.equipment.InspectionUpdated+=(title,body)=>
+                {
+                    if(equipmentInspectionOpen&&view.dialog.activeSelf&&!choiceDialog)
+                    {view.dialogTitle.text=title;view.dialogBody.text=body;}
+                };
+            }
             if(view.equipmentSwap!=null)
             {
                 view.equipmentSwap.Inspect+=Show;
@@ -79,7 +89,7 @@ namespace IBM.Presentation.UI
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             if(view.reset!=null)view.reset.Inspect+=Show;
             if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);}
-            view.dialogClose.onClick.AddListener(()=>{settingsOpen=false;view.dialog.SetActive(false);});
+            view.dialogClose.onClick.AddListener(()=>{CloseEquipmentInspection();settingsOpen=false;view.dialog.SetActive(false);});
             view.dialogConfirm.onClick.AddListener(ConfirmPower);
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
@@ -96,13 +106,14 @@ namespace IBM.Presentation.UI
             languageChanged=false;
             refreshingChoiceText=true;
             if(settingsOpen)ShowSettings();
-            else if(view.dialog.activeSelf&&(model==null||model.PowerOffer.Count==0))view.dialog.SetActive(false);
+            else if(!equipmentInspectionOpen&&view.dialog.activeSelf&&(model==null||model.PowerOffer.Count==0))view.dialog.SetActive(false);
             Refresh();
             refreshingChoiceText=false;
         }
         public void ShowSettings()
         {
             if(RequiredChoice())return;
+            CloseEquipmentInspection();
             if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime);return;}
             Show(catalog.Text("settings"),catalog.Text("language.choose"));settingsOpen=true;
             foreach(var code in new[]{"ru","en"})
@@ -141,6 +152,7 @@ namespace IBM.Presentation.UI
         }
         private void ShowPanel(GameplayPanel panel,bool candidate=false)
         {
+            CloseEquipmentInspection();
             SelectedTab=(int)panel;
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
             view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);
@@ -274,8 +286,17 @@ namespace IBM.Presentation.UI
             else if(choiceDialog){choiceDialog=false;selectedPower=null;offerKey="";view.dialog.SetActive(false);ClearChoices();}
         }
         private void Show(string title,string body)
+        {ShowDialog(title,body,false);}
+        private void CloseEquipmentInspection()
         {
-            if(model!=null&&model.PowerOffer.Count>0)return;
+            if(equipmentInspectionOpen&&view.dialog!=null)view.dialog.SetActive(false);
+            equipmentInspectionOpen=false;view.equipment?.CloseInspection();
+        }
+        private void ShowDialog(string title,string body,bool equipment)
+        {
+            if(RequiredChoice()){CloseEquipmentInspection();return;}
+            if(!equipment)CloseEquipmentInspection();
+            equipmentInspectionOpen=equipment&&view.equipment!=null&&view.equipment.InspectionSlotId!=null;
             settingsOpen=false;
             ClearChoices();view.dialog.SetActive(true);view.dialogTitle.text=title;view.dialogBody.text=body;
             view.dialogClose.gameObject.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);
@@ -294,6 +315,7 @@ namespace IBM.Presentation.UI
         }
         private void PowerChoice()
         {
+            CloseEquipmentInspection();
             view.settings?.Close();
             var key=model.RunId+"|"+model.PowerOfferContext+"|"+string.Join("|",model.PowerOffer);
             bool same=offerKey==key;
