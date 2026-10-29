@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "duration": 0.85,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.DevelopmentEpochClearsOldGenerationsOnceWithoutDeletingOtherFiles",
+      "Status": "Passed",
+      "Duration": 0.1590361,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.EquipRemovesOldInstanceAndQueueEntryWithoutSalePayment",
+      "Status": "Passed",
+      "Duration": 0.032796,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.EveryRarityUsesApprovedAffixCount",
+      "Status": "Passed",
+      "Duration": 0.0099702,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.FailedLiveTransitionLeavesTheWholeDecisionUnapplied",
+      "Status": "Passed",
+      "Duration": 0.0414601,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.NewestFirstQuoteAndReadDoNotMutateStateOrRng",
+      "Status": "Passed",
+      "Duration": 0.0096786,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.NewRunDeletesPendingDecisionsAndOldRunIdCannotResolveNewIds",
+      "Status": "Passed",
+      "Duration": 0.0080615,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.OfflineDropsAreNewestFirstAndSecondSettlementIsNoOp",
+      "Status": "Passed",
+      "Duration": 0.0354178,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.OnlineRewardCreditsOnePendingDropWithSourceOnlyOnce",
+      "Status": "Passed",
+      "Duration": 0.026635,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.PendingPowerChoiceDoesNotStopCombatAndLiveEquipRebasesHp",
+      "Status": "Passed",
+      "Duration": 0.0451959,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.RebindingBetweenPointerDownAndClickCannotResolveAnotherCard",
+      "Status": "Passed",
+      "Duration": 0.1116342,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.SaleIsAtomicDeduplicatedAndNeverChangesEquippedGear",
+      "Status": "Passed",
+      "Duration": 0.0086952,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.SaveLoadKeepsUnfinishedQueueOrderProvenanceAndCombat",
+      "Status": "Passed",
+      "Duration": 0.025497,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.EquipmentQueueTests.StaleRunRevisionAndDirectPendingEquipAreRejectedWithoutMutation",
+      "Status": "Passed",
+      "Duration": 0.0087597,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

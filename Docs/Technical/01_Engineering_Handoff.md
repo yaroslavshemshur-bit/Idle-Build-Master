@@ -1,5 +1,11 @@
 # Engineering baseline and chat handoff
 
+## Automated verification of integration tasks 1–3 — 2026-10-29
+
+- Owner now delegates compilation and automated EditMode data/regression checks to the agent; Play Mode, visual/native automation and real gameplay acceptance remain with the owner. The agreed clarification/commit/documentation process is recorded in AGENTS.md, commit `b164e47`.
+- Actual asynchronous Unity Test Framework run: **77/77 passed**, no failed/skipped/inconclusive tests, Unity 6000.6.5f1. Initial run was 76/77: fixed the online-drop fixture to select an authored reward-bearing Stage instead of the loot-free starting Stage, without changing production behavior. Queue rerun 13/13, then all 77 passed. Final compilation succeeds and current Console has 0 errors/0 warnings. [Coverage, raw results, reproduction and limits](../UI/Verification/Integration-1-3-EditMode.md).
+- This supersedes the earlier NOT RUN statements for EditMode tests below; historical Play/UI-helper limitations still apply. Play stayed stopped; saved HeroScreen scene is clean. Existing fonts/Materials changes are preserved. Remain on `feature/equipment-game-integration`; no dev merge or next integration task before owner acceptance.
+
 ## Pending equipment and uninterrupted combat, task 3 — 2026-10-29
 
 - Owner explicitly continued task 3 on `feature/equipment-game-integration` (after `9039e5f`); no new branch or dev merge. Latest decisions: temporary EXP = Item Level; newest-first online/offline queue; next item after decision or equipped gear when empty; all UI keeps combat running; restart retains state, voluntary run reset deletes pending drops; old pre-release test progress is reset instead of migrated.

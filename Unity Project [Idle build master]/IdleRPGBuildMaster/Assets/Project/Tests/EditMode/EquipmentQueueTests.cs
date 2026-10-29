@@ -24,10 +24,11 @@ namespace IBM.Tests.EditMode
             content=asset.Compile(new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),balance);
             versions=new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,1,1,Pcg32.AlgorithmVersion,asset.contentVersion);
         }
-        GameState State()
+        GameState State(ContentId? stageId=null)
         {
-            var account=new AccountState("queue-test");account.DiscoveredStages.Add(content.StartingStageId);
-            return new GameState(account,new RunState("queue-run",content.StartingStageId),new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
+            var selected=stageId??content.StartingStageId;
+            var account=new AccountState("queue-test");account.DiscoveredStages.Add(selected);
+            return new GameState(account,new RunState("queue-run",selected),new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
         ItemInstanceState Item(ulong id,int level=70,string definition="procedural-head")=>new ItemInstanceState
         {InstanceId=id,DefinitionId=new ContentId(definition),ItemLevel=level,Procedural=true,Rarity=ItemRarity.Common,
@@ -96,13 +97,23 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void OnlineRewardCreditsOnePendingDropWithSourceOnlyOnce()
         {
-            var state=State();var prepared=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
+            // The starting Stage has no loot profile. Select an authored Stage
+            // with a Stage-end reward so the fixture exercises the drop path.
+            var stage=content.Stages.Values.First(s=>!s.IsBossStage&&
+                content.RewardProfiles.ContainsKey(s.EncounterIds[s.EncounterIds.Count-1]));
+            var state=State(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters-1;
+            var prepared=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
+            Assert.That(content.RewardProfiles.ContainsKey(prepared.EncounterId)||
+                !string.IsNullOrEmpty(content.Encounters[prepared.EncounterId].LootTableId.Value),Is.True);
             foreach(var actor in prepared.Actors)if(!actor.IsHero){actor.Hp=GameNumber.Zero;actor.Life=ActorLifeState.Dead;}
             Set(prepared,"Active",false);
             state=new GameState(state.Account,state.Run,prepared,versions,state.Random,state.Offline);
             var session=new GameSession(state,content);var policy=new Rewards(Item(0));
             var result=session.ResolveEncounterClear(policy);Assert.That(result.ItemsGranted.Count,Is.EqualTo(1));
             Assert.That(session.ReadPendingEquipment(balance).Count,Is.EqualTo(1));
+            Assert.That(result.ItemsGranted[0].SourceLocationId,Is.EqualTo(stage.LocationId));
+            Assert.That(session.ReadPendingEquipment(balance).Candidate.SourceLocationId,Is.EqualTo(stage.LocationId.Value));
             Assert.That(session.ResolveEncounterClear(policy).Applied,Is.False);
             var counters=new Dictionary<ContentId,long>(session.CaptureAtSafePoint().Account.CollectionCounters);
             session.Execute(Decision(session,1,true));Assert.That(session.CaptureAtSafePoint().Account.CollectionCounters,Is.EqualTo(counters));
