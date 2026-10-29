@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public enum CollectionBonus { Exp, Vitality, Reset }
+    // Authored starter mechanics from Docs/Content/Collections.md. No Unity/UI dependency.
+    public sealed class CollectionDefinition
+    {
+        public string Id { get; }
+        public string ItemId { get; }
+        public string SourceStageId { get; }
+        public CollectionBonus Bonus { get; }
+        public IReadOnlyList<long> Thresholds { get; }
+        public double BaseFactor { get; }
+        public GameNumber BaseReward {get;}
+        public bool Unique => ItemId != null;
+        public CollectionDefinition(string id,string item,string source,CollectionBonus bonus,int hundredths,params long[] thresholds)
+        { Id=id;ItemId=item;SourceStageId=source;Bonus=bonus;BaseFactor=hundredths/100d;BaseReward=GameNumber.Create(hundredths,-2);Thresholds=Array.AsReadOnly((long[])thresholds.Clone()); }
+        public double TierFactor(int tier) => Unique ? BaseFactor : Math.Pow(BaseFactor,tier);
+    }
+    public static class CollectionRules
+    {
+        public const int Version=1;
+        public static readonly IReadOnlyList<CollectionDefinition> All=Array.AsReadOnly(new[] {
+            new CollectionDefinition("C001",null,"location-01.stage-01",CollectionBonus.Exp,101,10,100,1000,10000,100000),
+            new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000),
+            new CollectionDefinition("C003",null,"location-01.boss",CollectionBonus.Reset,102,1,3,10,30,100),
+            new CollectionDefinition("C004",null,null,CollectionBonus.Exp,101,10,100,1000,10000,100000),
+            new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-08",CollectionBonus.Vitality,110,1),
+            new CollectionDefinition("C006","quarry-sigil","location-02.stage-08",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C007","scout-charm","location-03.stage-08",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C008","warden-heart","location-04.stage-08",CollectionBonus.Vitality,105,1)
+        });
+        public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
+        public static long Counter(AccountState account,string id)=>account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
+        public static int Earned(AccountState account,CollectionDefinition d)
+        {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t)n++;return n;}
+        public static double TrackFactor(AccountState account,CollectionDefinition d)
+        {double f=1;for(int i=1;i<=Claimed(account,d.Id);i++)f*=d.TierFactor(i);return f;}
+        public static double Factor(AccountState account,CollectionBonus bonus)
+        {double f=1;if(account!=null)foreach(var d in All)if(d.Bonus==bonus)f*=TrackFactor(account,d);return f;}
+        public static GameNumber FactorNumber(AccountState account,CollectionBonus bonus)
+        {
+            var result=GameNumber.One;
+            if(account!=null)foreach(var d in All)if(d.Bonus==bonus)
+            {
+                int n=Claimed(account,d.Id);int power=d.Unique?n:n*(n+1)/2;
+                var basis=d.BaseReward;
+                for(int i=0;i<power;i++)result=result.Multiply(basis);
+            }
+            return result;
+        }
+        public static bool PortableEquipUnlocked(AccountState account)=>Claimed(account,"C002")>=3;
+        public static int Available(AccountState account)
+        {int n=0;foreach(var d in All)n+=Earned(account,d)-Claimed(account,d.Id);return n;}
+        public static void Validate(AccountState account)
+        {
+            foreach(var p in account.CollectionCounters)if(Find(p.Key.Value)==null||p.Value<0)throw new InvalidOperationException("Unknown/negative Collection counter: "+p.Key);
+            foreach(var p in account.CollectionClaims)
+            {var d=Find(p.Key.Value);if(d==null||p.Value<0||p.Value>Earned(account,d))throw new InvalidOperationException("Invalid Collection claim: "+p.Key);}
+        }
+        static void Add(AccountState account,string id,long amount)
+        {long n=Counter(account,id);account.CollectionCounters[new ContentId(id)]=amount>long.MaxValue-n?long.MaxValue:n+amount;}
+        // Called inside the existing successful reward transaction, after payout calculation.
+        internal static void Credit(GameState state,StageDefinition stage,IReadOnlyList<ItemInstanceState> items,long clears=1)
+        {
+            if(stage.LocationId.Value=="location-01")
+            {
+                if(stage.IsBossStage)Add(state.Account,"C003",clears);
+                else Add(state.Account,"C001",clears);
+                if(stage.Id.Value=="location-01.stage-08")Add(state.Account,"C002",clears);
+            }
+            Add(state.Account,"C004",items.Count);
+            foreach(var item in items)foreach(var d in All)
+                if(d.Unique&&d.ItemId==item.DefinitionId.Value)state.Account.CollectionCounters[new ContentId(d.Id)]=1;
+        }
+    }
+    public sealed class ClaimCollectionCommand : GameCommand
+    {
+        public string CollectionId {get;}
+        public int Tier {get;}
+        public bool All {get;}
+        // Tier is required for a single claim: a repeated pointer event cannot claim the next tier.
+        public ClaimCollectionCommand(string operation,long revision,string id,int tier):base(operation,revision){CollectionId=id;Tier=tier;}
+        public ClaimCollectionCommand(string operation,long revision):base(operation,revision){All=true;}
+    }
+    public sealed class CollectionData
+    {
+        public CollectionDefinition Definition {get;}
+        public long Counter {get;}
+        public int Earned {get;}
+        public int Claimed {get;}
+        public bool HasCopy {get;}
+        public bool SourceImplemented {get;}
+        public bool Complete=>Claimed==Definition.Thresholds.Count;
+        public int Available=>Earned-Claimed;
+        public CollectionData(CollectionDefinition d,AccountState account,RunState run,ContentCatalog catalog)
+        {
+            Definition=d;Counter=CollectionRules.Counter(account,d.Id);Earned=CollectionRules.Earned(account,d);Claimed=CollectionRules.Claimed(account,d.Id);
+            foreach(var item in run.Inventory)if(item.DefinitionId.Value==d.ItemId)HasCopy=true;
+            SourceImplemented=d.SourceStageId==null||catalog.Stages.ContainsKey(new ContentId(d.SourceStageId))&&(!d.Unique||catalog.Items.ContainsKey(new ContentId(d.ItemId)));
+        }
+    }
+    public sealed class CollectionsData
+    {
+        public IReadOnlyList<CollectionData> Rows {get;}
+        public int Available {get;}
+        public int Completed {get;}
+        public double Exp {get;}
+        public double Vitality {get;}
+        public double Reset {get;}
+        public bool PortableEquip {get;}
+        static IReadOnlyList<CollectionData> BuildRows(GameState state,ContentCatalog catalog)
+        {
+            var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
+        }
+        public CollectionsData(GameState state,ContentCatalog catalog):this(BuildRows(state,catalog),CollectionRules.Factor(state.Account,CollectionBonus.Exp),CollectionRules.Factor(state.Account,CollectionBonus.Vitality),CollectionRules.Factor(state.Account,CollectionBonus.Reset),CollectionRules.PortableEquipUnlocked(state.Account)){}
+        public CollectionsData(IReadOnlyList<CollectionData> rows,double exp=1,double vitality=1,double reset=1,bool portableEquip=false)
+        {var copied=new List<CollectionData>(rows);Rows=copied.AsReadOnly();foreach(var r in Rows){if(r.Complete)Completed++;Available+=r.Available;}Exp=exp;Vitality=vitality;Reset=reset;PortableEquip=portableEquip;}
+    }
+    public sealed partial class GameSession
+    {
+        public CollectionsData ReadCollections()=>new CollectionsData(_state,_catalog);
+        public double CollectionResetMultiplier=>CollectionRules.Factor(_state.Account,CollectionBonus.Reset);
+        public bool PortableEquipUnlocked=>CollectionRules.PortableEquipUnlocked(_state.Account);
+        string Claim(GameState draft,ClaimCollectionCommand command,IPrimaryStatTransitionPolicy transition)
+        {
+            if(draft.Run.PendingPowerOffer.Count>0||draft.Run.PendingPowerChoiceMilestones.Count>0)return "PendingPowerChoice";
+            if(draft.Offline.Suspended)return "OfflineSettlementRequired";
+            if(command.All)
+            {
+                if(CollectionRules.Available(draft.Account)==0)return "NoCollectionRewards";
+                foreach(var d in CollectionRules.All)draft.Account.CollectionClaims[new ContentId(d.Id)]=CollectionRules.Earned(draft.Account,d);
+            }
+            else
+            {
+                var d=CollectionRules.Find(command.CollectionId);if(d==null)return "UnknownCollection";
+                int claimed=CollectionRules.Claimed(draft.Account,d.Id);
+                if(command.Tier!=claimed+1||command.Tier>CollectionRules.Earned(draft.Account,d))return "CollectionRewardUnavailable";
+                draft.Account.CollectionClaims[new ContentId(d.Id)]=command.Tier;
+            }
+            if(draft.Combat.Active&&CollectionRules.Factor(_state.Account,CollectionBonus.Vitality)!=CollectionRules.Factor(draft.Account,CollectionBonus.Vitality))
+            {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}
+            return null;
+        }
+    }
+}

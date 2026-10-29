@@ -47,7 +47,7 @@ namespace IBM.Presentation
             var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, 1, Pcg32.AlgorithmVersion,
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
+            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new CollectionsSaveCompatibility()), store, Content, versions);
             bool restoring = store.ReadCandidatesNewestFirst().Count != 0;
             var state = !restoring
                 ? NewGame(Content, versions)

@@ -70,7 +70,7 @@ namespace IBM.Application
             if (!state.Combat.Active && !IsDowned(state.Combat)) return null;
             AssertImplementedEffects(state);
             var enemies = new CatalogEnemyStatsProvider(_content, _balance);
-            var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies);
+            var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies,state.Account);
             var attackModifiers = new CatalogAttackModifierPolicy(_content, state.Run);
             var hitActions = new CatalogHitTakenActionPolicy(_content, state.Run);
             var onHitControl = new CatalogOnHitStunPolicy(_content, state.Run);

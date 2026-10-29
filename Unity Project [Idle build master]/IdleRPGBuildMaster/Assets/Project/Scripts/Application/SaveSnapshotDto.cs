@@ -35,7 +35,7 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 1;
+        public const int CurrentSchemaVersion = 2;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string completedRunCount;
         public string nextItemSequence;
@@ -45,6 +45,8 @@ namespace IBM.Application
         public string activePowerOfferMilestoneId;
         public string[] recentOperationIds;
         public CountDto[] collectionCounters, purchasedStats, stageRequiredClears;
+        public CountDto[] collectionClaims;
+        public int collectionRulesVersion;
         public string selectedStageId, offlineTargetStageId;
         public bool autoPush;
         public NumberDto exp;
@@ -79,6 +81,8 @@ namespace IBM.Application
                 numericVersion = state.Versions.Numeric, rngVersion = state.Versions.Rng,
                 discoveredStages = Ids(state.Account.DiscoveredStages), unlockedPowers = Ids(state.Account.UnlockedPowers),
                 collectionCounters = Counts(state.Account.CollectionCounters),
+                collectionClaims = Counts(state.Account.CollectionClaims),
+                collectionRulesVersion=CollectionRules.Version,
                 completedStages = Ids(state.Run.CompletedStages), completedStageOrder = OrderedIds(state.Run.CompletedStageOrder),
                 stageRequiredClears = Counts(state.Run.StageRequiredClears),
                 triggeredMilestones = Ids(state.Run.TriggeredMilestones),
@@ -156,9 +160,12 @@ namespace IBM.Application
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId);
+            if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
             Add(account.DiscoveredStages, discoveredStages); Add(account.UnlockedPowers, unlockedPowers);
             Add(account.CollectionCounters, collectionCounters);
+            if(collectionClaims!=null)Add(account.CollectionClaims,collectionClaims);
+            CollectionRules.Validate(account);
             var run = new RunState(runId, new ContentId(selectedStageId)) { OfflineTargetStageId = Optional(offlineTargetStageId),
                 AutoPush = autoPush, Exp = V(exp) };
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);

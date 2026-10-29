@@ -76,9 +76,9 @@ namespace IBM.Application
                 run.PurchasedStats.TryGetValue(id,out long owned);
                 long count=buyMode==0?StatPurchaseQuote.Affordable(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
                 var cost=StatPurchaseQuote.TotalCost(stat,owned,count,balance);
-                var value=heroStats.ResolvePrimary(run,combat,stat);
+                var value=heroStats.ResolvePrimary(run,combat,stat,_state.Account);
                 var future=run.Copy(); future.PurchasedStats[id]=owned+count;
-                var gain=heroStats.ResolvePrimary(future,combat,stat).Subtract(value);
+                var gain=heroStats.ResolvePrimary(future,combat,stat,_state.Account).Subtract(value);
                 purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(cost)>=0));
             }
             ActorState target=null;
@@ -87,7 +87,7 @@ namespace IBM.Application
                    (target==null||actor.DistanceFromHero<target.DistanceFromHero||
                     (actor.DistanceFromHero==target.DistanceFromHero&&actor.InstanceId<target.InstanceId))) target=actor;
             var actors=new List<ActorData>(); var enemyStats=new CatalogEnemyStatsProvider(_catalog,balance);
-            var derived=heroStats.Resolve(run,combat);
+            var derived=heroStats.Resolve(run,combat,_state.Account);
             foreach(var actor in combat.Actors)
             {
                 var effects=new List<EffectData>();
@@ -98,7 +98,7 @@ namespace IBM.Application
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
                 actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects));
             }
-            var powers=new List<string>(); var offers=new List<string>(); var multiplier=GameNumber.One;
+            var powers=new List<string>(); var offers=new List<string>(); var multiplier=CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp);
             foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
             powers.Sort(StringComparer.Ordinal);
             foreach(var id in run.PendingPowerOffer) offers.Add(id.Value);

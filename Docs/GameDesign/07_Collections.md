@@ -16,7 +16,7 @@ Reference roles:
 
 This document consolidates the supported system structure. It does not pretend that the source screenshots specify our resource drop tables or final rewards.
 
-Owner delegated the initial Collection set on 2026-10-08 and completion of the small world on 2026-10-09. [Starter Collections](../Content/Collections.md) now defines C001–C008, thresholds, duplicate handling, reward math, automatic grants and completion behavior. Those definitions govern the starter set; unresolved generic questions below apply to later tracks. The starter set uses farming-source counters without adding a resource economy. Gameplay bot validation waits for a meaningful playable build.
+Owner delegated the initial Collection set on 2026-10-08 and completion of the small world on 2026-10-09. [Starter Collections](../Content/Collections.md) now defines C001–C008, thresholds, duplicate handling, reward math, manual claims and completion behavior. Those definitions govern the starter set; unresolved generic questions below apply to later tracks. The starter set uses farming-source counters without adding a resource economy. Gameplay bot validation waits for a meaningful playable build.
 
 ## Two collection categories
 
@@ -44,7 +44,7 @@ For starter C005, first acquisition of I001 counts once per item definition. Rep
 
 Supported pattern:
 
-**Qualifying acquisition/progress → threshold reached → Collection tier earned → permanent reward and/or unlock.**
+**Qualifying acquisition/progress → threshold reached → tier earned → explicit manual claim → permanent reward and/or unlock.**
 
 Each authored Collection requires:
 
@@ -57,7 +57,7 @@ Each authored Collection requires:
 | Reward for each tier | Concrete permanent benefit or unlock |
 | Completion / later-tier behavior | What happens after the last authored tier |
 | Offline eligibility | Whether normal offline rewards can advance this track |
-| Claim behavior | Automatic grant or explicit claim, with earned/claimed states if necessary |
+| Claim behavior | Explicit manual claim, separate persistent earned/claimed states |
 
 An earned tier/reward is not repeatedly awarded when the same run resets. Permanent unlocks expand future opportunities; they do not necessarily grant an active run Power or item immediately.
 
@@ -124,7 +124,7 @@ The reference achievement overview/detail pattern provides source evidence for t
 | C02 | I001–I004 are discovery-once; repeats count only in general gear finds | Later unique tracks may differ explicitly |
 | C03 | Eight tracks have thresholds and concrete rewards | Bot testing will tune their pace/value |
 | C04 | Tier factors multiply once; timing is specified in content | Do not reapply an accumulated multiplier |
-| C05 | Automatic reward grant selected for the starter set | No separate claim action required |
+| C05 | Manual Claim / Claim All selected on 2026-10-29 | Bonuses apply only after claim; progress and pending claims survive reset |
 | C06 | Keep counters, stop at last authored reward | Future tiers require authored reward definitions |
 
 The starter content now exercises farm tracks, a unique-item record, permanent numeric rewards and an upgrade-family unlock. This is a small content set; it does not require the deferred full achievement system.
@@ -133,7 +133,7 @@ The starter content now exercises farm tracks, a unique-item record, permanent n
 
 - A selected farm source advances the intended track by the specified amount.
 - The same qualifying reward cannot accidentally count twice.
-- A tier grants the authored reward once and persists through reset.
+- A reached tier remains unclaimed until manual Claim / Claim All; the claimed reward applies once. Both states persist through reset.
 - A Power unlock respects existing offer/ownership rules.
 - Collection ownership is independent of physical item ownership and retention.
 - Online and eligible offline rewards follow the same counting definition.

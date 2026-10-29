@@ -11,6 +11,7 @@ namespace IBM.Application
         public HashSet<ContentId> DiscoveredStages { get; }
         public HashSet<ContentId> UnlockedPowers { get; }
         public Dictionary<ContentId, long> CollectionCounters { get; }
+        public Dictionary<ContentId, long> CollectionClaims { get; }
         public long CompletedRunCount { get; internal set; }
         public AccountState(string profileId)
         {
@@ -19,6 +20,7 @@ namespace IBM.Application
             DiscoveredStages = new HashSet<ContentId>();
             UnlockedPowers = new HashSet<ContentId>();
             CollectionCounters = new Dictionary<ContentId, long>();
+            CollectionClaims = new Dictionary<ContentId, long>();
         }
         private AccountState(AccountState other)
         {
@@ -27,6 +29,7 @@ namespace IBM.Application
             DiscoveredStages = new HashSet<ContentId>(other.DiscoveredStages);
             UnlockedPowers = new HashSet<ContentId>(other.UnlockedPowers);
             CollectionCounters = new Dictionary<ContentId, long>(other.CollectionCounters);
+            CollectionClaims = new Dictionary<ContentId, long>(other.CollectionClaims);
         }
         internal AccountState Copy() => new AccountState(this);
     }
@@ -538,6 +541,7 @@ namespace IBM.Application
                     var reward = rewardPolicy.Resolve(encounter, frozen, random);
                     if (reward == null) throw new InvalidOperationException("Offline reward policy returned no plan.");
                     exp = exp.Add(reward.ExpGranted);
+                    CollectionRules.Credit(draft,stage,reward.Items,0);
                     foreach (var item in reward.Items)
                     {
                         if (item.InstanceId != 0 || item.ItemLevel < 1 || !_catalog.Items.ContainsKey(item.DefinitionId) ||
@@ -551,6 +555,7 @@ namespace IBM.Application
                     }
                 }
                 draft.Random.Offline.State = random.State;
+                CollectionRules.Credit(draft,stage,Array.Empty<ItemInstanceState>(),clears);
                 draft.Offline.Residual = calculation.Residual.ToString(CultureInfo.InvariantCulture);
                 draft.Run.Exp = draft.Run.Exp.Add(exp);
             }
@@ -656,7 +661,7 @@ namespace IBM.Application
             var lootRandom = Pcg32.Restore(draft.Random.Loot.State, draft.Random.Loot.Increment);
             var reward = needsPolicy
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
-                : new EncounterRewardPlan(encounter.ExpBudget, Array.Empty<ItemInstanceState>());
+                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
@@ -672,6 +677,7 @@ namespace IBM.Application
             }
             draft.Random.Loot.State = lootRandom.State;
             draft.Run.Exp = draft.Run.Exp.Add(reward.ExpGranted);
+            CollectionRules.Credit(draft,stage,grantedItems);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
             if (stage.IsBossStage)
@@ -816,6 +822,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition);
             if (command is StartNewRunCommand reset)
             {
                 if (reset.NewRunId == draft.Run.RunId) return "RunIdNotNew";

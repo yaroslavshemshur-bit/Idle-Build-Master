@@ -71,7 +71,7 @@ namespace IBM.Application
                 }
             }
             var combat = new CombatState(encounterId, state.Combat.Time, actors);
-            var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies);
+            var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies,state.Account);
             combat = CombatTimeline.StartOrdinaryAttacks(combat, stats, _attackPriority);
             if (HasEncounterInitiative(state.Run))
             {
