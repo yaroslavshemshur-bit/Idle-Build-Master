@@ -3,7 +3,7 @@
 **Status:** Requirements v0.1  
 **Date:** 2026-09-28
 
-**Owner update, 2026-10-29:** current pre-release integration deliberately resets old test progress instead of implementing migrations. Keep explicit schema/version validation; runtime schema 3 uses a one-time development save epoch. Future release migration capability remains a requirement, not work to perform now. Unresolved gear is durable run state, newest first, deleted on run reset. All UI continues combat; mandatory choices gate input only. See [integration decisions](../UI/11_Screens_Game_Integration_Tasks.md).
+**Owner update, 2026-10-29:** current pre-release integration deliberately resets old test progress instead of implementing migrations. Keep explicit schema/version validation; runtime schema 3 uses a one-time development save epoch. Future release migration capability remains a requirement, not work to perform now. Unresolved gear is durable run state, newest first, deleted on run reset. UI continues combat and mandatory choices gate input only, with one later owner exception: **only final Reset confirmation pauses combat**, using a separate GameRoot gate rather than Time.timeScale or OS/offline suspension. Preparation, equipment and results continue combat; cancel releases this pause. See [integration decisions](../UI/11_Screens_Game_Integration_Tasks.md).
 
 ## Purpose
 
