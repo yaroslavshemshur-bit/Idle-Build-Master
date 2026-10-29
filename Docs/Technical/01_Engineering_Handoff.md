@@ -1,5 +1,9 @@
 # Engineering baseline and chat handoff
 
+## Task 7 merged and unrelated changes checkpointed — 2026-10-29
+
+Owner explicitly requested both actions. Task 7 feature through `513bac3` is merged into **dev** with separate `--no-ff` commit **`cbb8193`**, parents `de4d47e` / `513bac3`, without conflicts. Merge tree exactly equals the tested feature tree (`5dacc46fb0933a89c9ad766951214a217f1a7af7`); the existing **198/198 EditMode** evidence remains applicable, so tests were not repeated for this Git-only operation. All 18 pre-merge unrelated working-tree entries retained existence/SHA256 and were then committed separately as **`c853aab`**: four exact PNG moves, eight new UI references and two existing font asset changes. Runtime files were not edited; those same working font bytes were present during the successful tests. Current branch is dev. This supersedes the feature hold below; Play/visual/device acceptance remains unperformed and task 8 remains unstarted.
+
 ## Reset preparation and confirmation, task 7 — 2026-10-29
 
 Owner explicitly authorized task 7 in the same `feature/reset-upgrades-game-integration`, fast-forwarded to dev / `de4d47e`. Contract `0d8b504`, atomic mechanics/save `c209674`, production UI/builder/pause `ea861c9`, zero-reward warning and earned-points purchase check `c09f8fd`. This supersedes task-7-unstarted statements below. [Authoritative contract and current implementation](../UI/12_Reset_Preparation_Implementation.md).
