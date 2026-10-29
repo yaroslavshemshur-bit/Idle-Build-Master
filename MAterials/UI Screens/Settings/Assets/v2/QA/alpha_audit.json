@@ -478,19 +478,19 @@
   "settings_icon_damage_numbers": {
     "size": [
       256,
-      222
+      235
     ],
     "alpha_bbox": [
       2,
       2,
       254,
-      220
+      233
     ],
-    "transparent_pixels": 20458,
-    "opaque_pixels": 33705,
-    "partial_edge_pixels": 2669,
+    "transparent_pixels": 18926,
+    "opaque_pixels": 39941,
+    "partial_edge_pixels": 1293,
     "translucent_core_pixels": 0,
-    "sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b"
+    "sha256": "3d1f32a50273731f865527066b67c00dfa79341ffed99bc555a64ac843062ad2"
   },
   "settings_google_play_games_official": {
     "size": [

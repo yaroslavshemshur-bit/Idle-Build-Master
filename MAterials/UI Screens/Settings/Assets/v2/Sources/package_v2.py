@@ -18,6 +18,7 @@ generated={
  'settings_header_blue':([1588,228],[64]*4,2),
  'settings_close_yellow_base':([664,176],[72]*4,2),
  'settings_icon_gear':([256,256],[0]*4,1),
+ 'settings_icon_damage_numbers':([256,256],[0]*4,1),
 }
 specs={}
 
@@ -76,7 +77,9 @@ for name,s in old['assets'].items():
         spec.update(native[name]);im=normalize(Image.open(OUT/(name+'.png')));im.save(OUT/(name+'.png'))
     elif name in generated:
         size,border,mult=generated[name]
-        source=SRC/(name+('_soft_source.png'if name=='settings_section_panel'else'_source.png'))
+        suffix={'settings_section_panel':'_soft_source.png',
+            'settings_icon_damage_numbers':'_reference_matched_source.png'}.get(name,'_source.png')
+        source=SRC/(name+suffix)
         im,crop=clean_generated(source)
         if any(border):
             # Set section corner radius at the mockup scale before stretching
@@ -98,6 +101,9 @@ for name,s in old['assets'].items():
             pixels_per_unit_multiplier=(2 if s['kind']=='vector' else 1),
             source_sha256=digest(V1/(name+'.png')))
     spec['sha256']=digest(OUT/(name+'.png'))
+    if name=='settings_icon_damage_numbers':
+        spec['reference_use_px']=[52,52]
+        spec['purpose']='Числа урона: компактные скрещённые мечи по фрагменту макета'
     specs[name]=spec
 
 

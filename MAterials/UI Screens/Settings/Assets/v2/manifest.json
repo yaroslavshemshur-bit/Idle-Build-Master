@@ -733,11 +733,11 @@
     "settings_icon_damage_numbers": {
       "size": [
         256,
-        222
+        235
       ],
       "reference_use_px": [
-        48,
-        48
+        52,
+        52
       ],
       "border": [
         0,
@@ -745,18 +745,18 @@
         0,
         0
       ],
-      "purpose": "Числа урона: скрещённые мечи без цифр",
-      "origin": "../settings_icon_damage_numbers.png",
-      "source_sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b",
+      "purpose": "Числа урона: компактные скрещённые мечи по фрагменту макета",
+      "origin": "Sources/settings_icon_damage_numbers_reference_matched_source.png",
+      "source_sha256": "4649f26e0e05eaf822d1056d8c1445515d4765460c29fee298f698e555b3eb20",
       "crop_source_px": [
-        83,
-        112,
-        1230,
-        1102
+        66,
+        75,
+        1205,
+        1119
       ],
-      "kind": "reused_v1",
+      "kind": "imagegen",
       "guard_px": 2,
-      "sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b",
+      "sha256": "3d1f32a50273731f865527066b67c00dfa79341ffed99bc555a64ac843062ad2",
       "pixels_per_unit_multiplier": 1
     },
     "settings_google_play_games_official": {
