@@ -39,11 +39,14 @@ namespace IBM.Presentation.UI
         bool dirty=true;
         Vector2 lastSize;
         public int Columns { get; private set; }
+        public int BindingVersion {get;private set;}
 
         void Awake()
         {
-            sell.onClick.AddListener(()=>Request(true));
-            equip.onClick.AddListener(()=>Request(false));
+            var saleGuard=sell.gameObject.AddComponent<EquipmentDecisionGuard>();saleGuard.owner=this;
+            var equipGuard=equip.gameObject.AddComponent<EquipmentDecisionGuard>();equipGuard.owner=this;
+            sell.onClick.AddListener(()=>{if(saleGuard.Accept())Request(true);});
+            equip.onClick.AddListener(()=>{if(equipGuard.Accept())Request(false);});
             equipment.onClick.AddListener(()=>EquipmentRequested?.Invoke());
             currentCard.inspect.onClick.AddListener(()=>Inspect?.Invoke(currentCard.InspectionTitle(),currentCard.InspectionBody()));
             newCard.inspect.onClick.AddListener(()=>Inspect?.Invoke(newCard.InspectionTitle(),newCard.InspectionBody()));
@@ -55,6 +58,7 @@ namespace IBM.Presentation.UI
         {
             // Changing language/layout never re-enables an already submitted decision.
             Data=data;busy=false;Refresh();
+            BindingVersion++;
             if(scroll!=null)scroll.verticalNormalizedPosition=1;
         }
         public void SetBusy(bool value){busy=value;RefreshButtons();}

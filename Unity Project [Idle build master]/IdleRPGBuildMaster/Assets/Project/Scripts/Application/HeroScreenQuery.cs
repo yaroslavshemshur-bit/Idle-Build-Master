@@ -6,6 +6,8 @@ namespace IBM.Application
 {
     public sealed class HeroScreenData
     {
+        public string RunId { get; internal set; }
+        public string PowerOfferContext { get; internal set; }
         public long Revision { get; internal set; }
         public string LocationId { get; internal set; }
         public int Stage { get; internal set; }
@@ -112,7 +114,8 @@ namespace IBM.Application
                 bossSeconds=phase=="fortify"?0:Math.Max(0,(duration-(combat.Time.Microseconds-combat.Boss.EnteredAt.Microseconds))/1000000d);
                 break;
             }
-            return new HeroScreenData { Revision=_state.Revision, LocationId=stage.LocationId.Value,
+            return new HeroScreenData { RunId=run.RunId, PowerOfferContext=run.ActivePowerOfferMilestoneId.Value,
+                Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=stage.BaseRequiredEncounters,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/stage.BaseRequiredEncounters))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,

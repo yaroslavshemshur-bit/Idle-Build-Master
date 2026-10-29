@@ -198,7 +198,7 @@ namespace IBM.Editor.UI
             Library();Settle();r.positionsRemembered&=Mathf.Abs(Screen.scroll.verticalNormalizedPosition-.67f)<.01f;
             r.rowsReused=Screen.Rows.Count==pooled&&ReferenceEquals(Screen.Rows[0],firstRow);
             Screen.close.onClick.Invoke();bool closed=!Screen.gameObject.activeSelf&&Hero.view.panel.gameObject.activeSelf;
-            Hero.view.powersButton.onClick.Invoke();Settle();r.closeAndReopen=closed&&Screen.gameObject.activeSelf&&Screen.ActiveTab==1;
+            Hero.view.tabs[(int)GameplayPanel.Powers].onClick.Invoke();Settle();r.closeAndReopen=closed&&Screen.gameObject.activeSelf&&Screen.ActiveTab==1;
             bool dialog=Hero.view.dialog.activeSelf;Screen.Rows[0].button.onClick.Invoke();
             r.noDetails=Hero.view.dialog.activeSelf==dialog&&!Screen.Rows[0].button.enabled&&!Screen.Rows[0].selection.enabled;
             Empty();Settle();r.emptyCurrent=Screen.empty.gameObject.activeSelf&&Screen.VisibleCount==0&&Screen.scroll.vertical&&Screen.scroll.verticalScrollbar.gameObject.activeInHierarchy;

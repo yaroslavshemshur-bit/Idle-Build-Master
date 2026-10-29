@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 namespace IBM.Presentation.UI
 {
     public sealed class HeroScreenView : MonoBehaviour
@@ -14,7 +15,9 @@ namespace IBM.Presentation.UI
         public SettingsWindowPresenter settings;
         public Button swapResume;
         public TMP_Text location,stage,battles,exp,multiplier,panelExp,crystals,powerCount,autoPush,feedback;
-        public Button autoPushButton,powersButton,settingsButton,locationButton,stageButton;
+        public Button autoPushButton,settingsButton,locationButton,stageButton;
+        [FormerlySerializedAs("powersButton")] public Button worldButton;
+        public TMP_Text pendingEquipmentCount;
         public Button[] tabs,modes;
         public TMP_Text[] statValues,statGains,statPrices,derivedValues;
         public HoldPurchaseButton[] purchases;

@@ -18,15 +18,27 @@ namespace IBM.Presentation.UI
         private IEquipmentScreenPort port;
         private float nextRefresh;
         public event Action<string,string> Inspect;
+        public event Action<string,string> InspectionUpdated;
+        public string InspectionSlotId { get; private set; }
         public void Bind(IEquipmentScreenPort value){port=value;Refresh();}
         private void Awake()
         {
             foreach(var card in cards)
-            {var captured=card;card.inspect.onClick.AddListener(()=>Inspect?.Invoke(captured.InspectionTitle(),captured.InspectionBody()));}
-            info.onClick.AddListener(()=>Inspect?.Invoke(catalog.Text("tab.1"),catalog.Text("equipment.info")));
+            {var captured=card;card.inspect.onClick.AddListener(()=>InspectCard(captured));}
+            info.onClick.AddListener(()=>{CloseInspection();Inspect?.Invoke(catalog.Text("tab.1"),catalog.Text("equipment.info"));});
         }
         private void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();}
-        private void OnDisable()=>GameLocalization.Changed-=Refresh;
+        private void OnDisable(){GameLocalization.Changed-=Refresh;CloseInspection();}
+        private void InspectCard(EquipmentCardView card)
+        {
+            // Resolve the slot now; a previously painted instance may already be gone.
+            if(port!=null)Refresh();
+            InspectionSlotId=card.SlotId;
+            Inspect?.Invoke(card.InspectionTitle(),card.InspectionBody());
+        }
+        public void CloseInspection()=>InspectionSlotId=null;
+        public void InspectSlot(string id)
+        {foreach(var card in cards)if(card.SlotId==id){InspectCard(card);return;}}
         private void Update(){if(Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+.2f;Refresh();}}
         public void Refresh()
         {
@@ -40,6 +52,9 @@ namespace IBM.Presentation.UI
                 changed|=cards[i].Bind(catalog,catalog.slots[i],item);
             }
             if(changed){grid.Invalidate();grid.Reflow();}
+            if(changed&&InspectionSlotId!=null)
+                foreach(var card in cards)if(card.SlotId==InspectionSlotId)
+                {InspectionUpdated?.Invoke(card.InspectionTitle(),card.InspectionBody());break;}
         }
     }
 }

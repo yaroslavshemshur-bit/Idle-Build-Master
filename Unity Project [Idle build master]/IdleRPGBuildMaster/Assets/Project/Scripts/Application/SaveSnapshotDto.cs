@@ -11,7 +11,7 @@ namespace IBM.Application
     [Serializable] public sealed class SlotDto { public string slot; public string instanceId; }
     [Serializable] public sealed class ItemDto
     { public string instanceId; public string definitionId; public int itemLevel; public string[] affixIds;
-      public bool procedural; public int rarity; public bool locked; }
+      public bool procedural; public int rarity; public bool locked; public string sourceLocationId; }
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
@@ -35,7 +35,8 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 2;
+        public const int CurrentSchemaVersion = 3;
+        public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string completedRunCount;
         public string nextItemSequence;
@@ -93,6 +94,7 @@ namespace IBM.Application
                 selectedStageId = state.Run.SelectedStageId.Value, offlineTargetStageId = state.Run.OfflineTargetStageId.Value,
                 autoPush = state.Run.AutoPush, exp = N(state.Run.Exp),
                 nextItemSequence = S(state.Run.NextItemSequence),
+                pendingEquipment = state.Run.PendingEquipment.ConvertAll(id=>S(id)).ToArray(),
                 inventory = new ItemDto[state.Run.Inventory.Count], equippedItems = new SlotDto[state.Run.EquippedItems.Count],
                 encounterId = state.Combat.EncounterId.Value, combatTime = S(state.Combat.Time.Microseconds),
                 combatActive = state.Combat.Active, encounterRewardClaimed = state.Combat.EncounterRewardClaimed,
@@ -116,7 +118,7 @@ namespace IBM.Application
             int i = 0;
             foreach (var item in state.Run.Inventory) dto.inventory[i++] = new ItemDto { instanceId = S(item.InstanceId),
                 definitionId = item.DefinitionId.Value, itemLevel = item.ItemLevel, affixIds = OrderedIds(item.AffixIds),
-                procedural = item.Procedural, rarity = (int)item.Rarity, locked = item.Locked };
+                procedural = item.Procedural, rarity = (int)item.Rarity, locked = item.Locked, sourceLocationId=item.SourceLocationId.Value };
             i = 0;
             foreach (var slot in state.Run.EquippedItems) dto.equippedItems[i++] = new SlotDto { slot = slot.Key, instanceId = S(slot.Value) };
             for (i = 0; i < dto.actors.Length; i++)
@@ -178,7 +180,12 @@ namespace IBM.Application
             foreach (var item in inventory)
                 run.Inventory.Add(new ItemInstanceState { InstanceId = U(item.instanceId), DefinitionId = new ContentId(item.definitionId),
                     ItemLevel = item.itemLevel, AffixIds = ParseIds(item.affixIds),
-                    Procedural = item.procedural, Rarity = (ItemRarity)item.rarity, Locked = item.locked });
+                    Procedural = item.procedural, Rarity = (ItemRarity)item.rarity, Locked = item.locked,SourceLocationId=Optional(item.sourceLocationId) });
+            if(schemaVersion>=3)
+            {
+                if(pendingEquipment==null)throw new InvalidOperationException("Saved pending queue is missing.");
+                foreach(var id in pendingEquipment)run.PendingEquipment.Add(U(id));
+            }
             if (string.IsNullOrEmpty(nextItemSequence))
             {
                 ulong highest = 0;
@@ -289,6 +296,11 @@ namespace IBM.Application
                 if (string.IsNullOrWhiteSpace(slot.Key) || !itemsById.TryGetValue(slot.Value, out var item) ||
                     !StringComparer.Ordinal.Equals(catalog.Items[item.DefinitionId].Slot, slot.Key))
                     throw new InvalidOperationException("Invalid equipped item reference.");
+            var pendingIds=new HashSet<ulong>();
+            foreach(var id in state.Run.PendingEquipment)
+                if(!pendingIds.Add(id)||!itemsById.TryGetValue(id,out var pending)||
+                    state.Run.EquippedItems.ContainsValue(id)||!catalog.Locations.ContainsKey(pending.SourceLocationId))
+                    throw new InvalidOperationException("Invalid pending equipment queue or provenance.");
             if (state.Run.PendingPowerOffer.Count == 0)
             {
                 if (!string.IsNullOrEmpty(state.Run.ActivePowerOfferMilestoneId.Value))

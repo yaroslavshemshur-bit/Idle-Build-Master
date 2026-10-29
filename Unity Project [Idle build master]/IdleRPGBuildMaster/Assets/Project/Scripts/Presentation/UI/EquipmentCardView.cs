@@ -19,17 +19,18 @@ namespace IBM.Presentation.UI
         private EquippedItemData item;
         private string signature;
         public string SlotId=>slot?.id;
+        public ulong? ItemInstanceId=>item?.InstanceId;
 
         public bool Bind(EquipmentScreenCatalog source,EquipmentScreenCatalog.Slot definition,EquippedItemData data)
         {
             var key=new StringBuilder(GameLocalization.Language).Append('|').Append(definition.id);
             if(data!=null)
             {
-                key.Append('|').Append(data.InstanceId).Append('|').Append(data.DefinitionId).Append('|').Append(data.Level).Append('|').Append(data.Rarity);
+                key.Append('|').Append(data.InstanceId).Append('|').Append(data.DefinitionId).Append('|').Append(data.Level).Append('|').Append(data.Rarity).Append('|').Append(data.Procedural);
                 foreach(var stat in data.Stats)key.Append('|').Append(stat.Stat).Append('=').Append(stat.Value);
                 foreach(var effect in data.EffectIds)key.Append('|').Append(effect);
             }
-            if(signature==key.ToString())return false;
+            if(catalog==source&&signature==key.ToString())return false;
             signature=key.ToString();catalog=source;slot=definition;item=data;
             var skin=catalog.FindSkin(data?.Rarity??ItemRarity.Common);
             background.sprite=skin.card;header.sprite=skin.header;iconBack.sprite=skin.iconBack;

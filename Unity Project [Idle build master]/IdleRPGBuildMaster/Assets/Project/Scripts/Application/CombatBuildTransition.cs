@@ -30,9 +30,9 @@ namespace IBM.Application
 
         private void Apply(GameState before, GameState after)
         {
-            if (before == null || after == null || !before.Combat.Active || !after.Combat.Active ||
+            if (before == null || after == null || !GameSession.HasBuildClock(before.Combat) || !GameSession.HasBuildClock(after.Combat) ||
                 before.Combat.Time.CompareTo(after.Combat.Time) != 0)
-                throw new InvalidOperationException("Build transition requires one active combat safe point.");
+                throw new InvalidOperationException("Build transition requires one combat/recovery safe point.");
             ActorState hero = null;
             foreach (var actor in after.Combat.Actors)
                 if (actor.IsHero)

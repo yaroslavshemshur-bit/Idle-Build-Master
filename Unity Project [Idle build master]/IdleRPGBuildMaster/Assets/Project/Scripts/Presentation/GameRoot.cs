@@ -24,7 +24,6 @@ namespace IBM.Presentation
         private long _pendingMicroseconds;
         private bool _away;
         private bool _paused;
-        private bool _focused = true;
         public GameSession Session { get; private set; }
         public ContentCatalog Content { get; private set; }
         public BalanceCatalog Balance { get; private set; }
@@ -34,6 +33,7 @@ namespace IBM.Presentation
 
         private void Awake()
         {
+            UnityEngine.Application.runInBackground=true;
             if (contentAsset == null || balanceAsset == null || interfaceAsset == null)
                 throw new InvalidOperationException("GameRoot requires content, balance and interface ScriptableObjects.");
             Balance = balanceAsset.Compile();
@@ -47,7 +47,8 @@ namespace IBM.Presentation
             var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, 1, Pcg32.AlgorithmVersion,
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new CollectionsSaveCompatibility()), store, Content, versions);
+            store.PrepareDevelopmentSchema(GameSnapshotDto.CurrentSchemaVersion);
+            _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
             bool restoring = store.ReadCandidatesNewestFirst().Count != 0;
             var state = !restoring
                 ? NewGame(Content, versions)
@@ -55,6 +56,7 @@ namespace IBM.Presentation
             Session = new GameSession(state, Content);
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
+            else Save();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -111,14 +113,21 @@ namespace IBM.Presentation
             if (_gameplay == null || _away) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
+            long revision=Session.ReadView().Revision;
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
             if(result!=null){try{CombatPresented?.Invoke(result);}catch(Exception e){Debug.LogException(e);}}
+            if(Session.ReadView().Revision!=revision)Save();
             ViewChanged?.Invoke(Session.ReadView());
         }
 
-        public void Save() => _saves?.Save(Session);
+        public event Action Saving;
+        public void Save()
+        {
+            try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}
+            _saves?.Save(Session);
+        }
 
         private void OnApplicationPause(bool paused)
         {
@@ -126,11 +135,8 @@ namespace IBM.Presentation
             SynchronizeOfflineLifecycle();
         }
 
-        private void OnApplicationFocus(bool focused)
-        {
-            _focused = focused;
-            SynchronizeOfflineLifecycle();
-        }
+        // Losing window focus does not stop the running game. OS suspension and quit
+        // retain the offline lifecycle; no screen can stop the combat clock.
 
         private void OnApplicationQuit()
         {
@@ -139,7 +145,7 @@ namespace IBM.Presentation
 
         private void SynchronizeOfflineLifecycle()
         {
-            if (_paused || !_focused) SuspendOffline();
+            if (_paused) SuspendOffline();
             else if (_away) ResumeOffline();
         }
 
