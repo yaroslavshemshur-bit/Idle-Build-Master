@@ -1,0 +1,512 @@
+{
+  "settings_row_inset": {
+    "size": [
+      516,
+      132
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      514,
+      130
+    ],
+    "opaque_pixels": 62185,
+    "transparent_pixels": 3499,
+    "partial_edge_pixels": 2428,
+    "translucent_core_pixels": 0,
+    "sha256": "e5678fc5571f3fb2d2444e505bc53f99cd4131640b7912bfbc6bb000d26ce445"
+  },
+  "settings_close_red_base": {
+    "size": [
+      172,
+      172
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      170,
+      170
+    ],
+    "opaque_pixels": 25866,
+    "transparent_pixels": 2500,
+    "partial_edge_pixels": 1218,
+    "translucent_core_pixels": 0,
+    "sha256": "1a1436b6a3bad484dc3aced253547dc22b8fcd13d586f152c2396261b721a71f"
+  },
+  "settings_close_cross": {
+    "size": [
+      100,
+      100
+    ],
+    "alpha_bbox": [
+      5,
+      3,
+      97,
+      95
+    ],
+    "opaque_pixels": 4276,
+    "transparent_pixels": 4849,
+    "partial_edge_pixels": 875,
+    "translucent_core_pixels": 0,
+    "sha256": "329657bead1645ed35556b5175448bdabe88d52c51e9a605e778e87beb1c345c"
+  },
+  "settings_icon_account": {
+    "size": [
+      100,
+      100
+    ],
+    "alpha_bbox": [
+      8,
+      6,
+      92,
+      97
+    ],
+    "opaque_pixels": 4462,
+    "transparent_pixels": 4867,
+    "partial_edge_pixels": 671,
+    "translucent_core_pixels": 0,
+    "sha256": "47514b2abb1b5073ed781947c46b72978e7e2fdcf162cf38cbc048bfd6c6cd76"
+  },
+  "settings_icon_language_header": {
+    "size": [
+      108,
+      108
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      104,
+      104
+    ],
+    "opaque_pixels": 3863,
+    "transparent_pixels": 5682,
+    "partial_edge_pixels": 2119,
+    "translucent_core_pixels": 0,
+    "sha256": "ff8cd229b82e7d9be550e917158bbf1e8e75d23668ea60fd9e12891b3d5a7539"
+  },
+  "settings_connected_check": {
+    "size": [
+      108,
+      100
+    ],
+    "alpha_bbox": [
+      2,
+      5,
+      106,
+      97
+    ],
+    "opaque_pixels": 3756,
+    "transparent_pixels": 6424,
+    "partial_edge_pixels": 620,
+    "translucent_core_pixels": 0,
+    "sha256": "ad149caee6e97502c8ea0df3cb1528e6edd0559a0c453e8337d7917eb800c8c5"
+  },
+  "settings_arrow_right": {
+    "size": [
+      52,
+      84
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      50,
+      80
+    ],
+    "opaque_pixels": 1104,
+    "transparent_pixels": 2846,
+    "partial_edge_pixels": 418,
+    "translucent_core_pixels": 0,
+    "sha256": "56cd803d66837e5e40b1bd8736e6bdf8cedf3bd87ad68d390e23a92151d73e3e"
+  },
+  "settings_avatar_frame": {
+    "size": [
+      308,
+      308
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      306,
+      306
+    ],
+    "opaque_pixels": 16651,
+    "transparent_pixels": 72906,
+    "partial_edge_pixels": 5307,
+    "translucent_core_pixels": 0,
+    "sha256": "f00069ded9a53765078385ccadc8596a4aa4fe713bf6377e7af7777dbdf88c00"
+  },
+  "settings_avatar_placeholder": {
+    "size": [
+      284,
+      284
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      282,
+      282
+    ],
+    "opaque_pixels": 74672,
+    "transparent_pixels": 3832,
+    "partial_edge_pixels": 2152,
+    "translucent_core_pixels": 0,
+    "sha256": "be4a12031e512a4c054373c51216d6a78eae87afbba8457ae081f9d89aaadcb2"
+  },
+  "settings_slider_track": {
+    "size": [
+      324,
+      64
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      322,
+      62
+    ],
+    "opaque_pixels": 17088,
+    "transparent_pixels": 2262,
+    "partial_edge_pixels": 1386,
+    "translucent_core_pixels": 0,
+    "sha256": "fe98760aad3e888a6bcbd6f3ba426a376282a5bcac5438d01f6e5565a608843d"
+  },
+  "settings_slider_fill": {
+    "size": [
+      324,
+      52
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      322,
+      50
+    ],
+    "opaque_pixels": 12860,
+    "transparent_pixels": 2606,
+    "partial_edge_pixels": 1382,
+    "translucent_core_pixels": 0,
+    "sha256": "970933dfdeea01af91a6b3afc6e4da27d16cd0e21aa91c17a8d27634d9ace321"
+  },
+  "settings_slider_thumb": {
+    "size": [
+      100,
+      100
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      98,
+      98
+    ],
+    "opaque_pixels": 6756,
+    "transparent_pixels": 2658,
+    "partial_edge_pixels": 586,
+    "translucent_core_pixels": 0,
+    "sha256": "00052190fb6e7ab6993e1dd2ad92b8f0892468d5c840f1e33c935ab49c76e724"
+  },
+  "settings_toggle_on_base": {
+    "size": [
+      212,
+      124
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      210,
+      122
+    ],
+    "opaque_pixels": 20923,
+    "transparent_pixels": 4270,
+    "partial_edge_pixels": 1095,
+    "translucent_core_pixels": 0,
+    "sha256": "e44d17508bf845e7c34fcc6bd8d35ae5d4904df6e69ba52fa14f169c699e7292"
+  },
+  "settings_toggle_off_base": {
+    "size": [
+      212,
+      124
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      210,
+      122
+    ],
+    "opaque_pixels": 20923,
+    "transparent_pixels": 4270,
+    "partial_edge_pixels": 1095,
+    "translucent_core_pixels": 0,
+    "sha256": "39f8e1c77051c6539f2eed828782958dec298ba0c9662a980f04ff8865f8e933"
+  },
+  "settings_toggle_thumb": {
+    "size": [
+      100,
+      100
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      98,
+      98
+    ],
+    "opaque_pixels": 6625,
+    "transparent_pixels": 2806,
+    "partial_edge_pixels": 569,
+    "translucent_core_pixels": 0,
+    "sha256": "e40189892714e6e6fa9e37abcc3b0ef34c653c0561c0b3d7b9b264be58eb2d4f"
+  },
+  "settings_window_panel": {
+    "size": [
+      855,
+      783
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      853,
+      781
+    ],
+    "opaque_pixels": 662368,
+    "transparent_pixels": 6905,
+    "partial_edge_pixels": 192,
+    "translucent_core_pixels": 0,
+    "sha256": "9085945ba4d84a5d9c04e8097fb8e503c08a839dd0817f0565fa412156999391"
+  },
+  "settings_section_panel": {
+    "size": [
+      820,
+      282
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      818,
+      280
+    ],
+    "opaque_pixels": 226541,
+    "transparent_pixels": 4699,
+    "partial_edge_pixels": 0,
+    "translucent_core_pixels": 0,
+    "sha256": "18a7b2e65badc38a485a2c84643690e8475bc395090add7aa7b4d3967ceb834f"
+  },
+  "settings_header_blue": {
+    "size": [
+      417,
+      105
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      415,
+      103
+    ],
+    "opaque_pixels": 41362,
+    "transparent_pixels": 2347,
+    "partial_edge_pixels": 76,
+    "translucent_core_pixels": 0,
+    "sha256": "f35c05b1e25cd8b339e3c7fefd66c6944f24d118422816069ba4409966fe78c2"
+  },
+  "settings_close_yellow_base": {
+    "size": [
+      201,
+      68
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      199,
+      66
+    ],
+    "opaque_pixels": 12432,
+    "transparent_pixels": 1236,
+    "partial_edge_pixels": 0,
+    "translucent_core_pixels": 0,
+    "sha256": "fc944479b204c47dbbb14db78d4fba9f3c4232deba94d693b836490d5ab3c7d2"
+  },
+  "settings_segment_selected": {
+    "size": [
+      123,
+      60
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      121,
+      58
+    ],
+    "opaque_pixels": 6481,
+    "transparent_pixels": 888,
+    "partial_edge_pixels": 11,
+    "translucent_core_pixels": 0,
+    "sha256": "9588a6b82fbc925d7e64548a15db6fa601efb7f2f91d3c72b1eed3dceb1400d8"
+  },
+  "settings_segment_unselected": {
+    "size": [
+      120,
+      53
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      118,
+      51
+    ],
+    "opaque_pixels": 5569,
+    "transparent_pixels": 791,
+    "partial_edge_pixels": 0,
+    "translucent_core_pixels": 0,
+    "sha256": "89a9b4e516bc103ab118c0fc45210244546090d945f6dd50f1a3a852f08919fa"
+  },
+  "settings_icon_gear": {
+    "size": [
+      172,
+      172
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      170,
+      170
+    ],
+    "opaque_pixels": 20431,
+    "transparent_pixels": 9153,
+    "partial_edge_pixels": 0,
+    "translucent_core_pixels": 0,
+    "sha256": "1aa093ef190c4dc8624777b104c5d30f2196e905b4a3bc386d352239d5bb612a"
+  },
+  "settings_icon_language": {
+    "size": [
+      256,
+      254
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      252
+    ],
+    "opaque_pixels": 48813,
+    "transparent_pixels": 14727,
+    "partial_edge_pixels": 1484,
+    "translucent_core_pixels": 0,
+    "sha256": "9df87b2c064f6a24bd63e5cde5d7b85338e84d20889147706189e1402c545091"
+  },
+  "settings_icon_music": {
+    "size": [
+      256,
+      249
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      247
+    ],
+    "opaque_pixels": 38839,
+    "transparent_pixels": 22721,
+    "partial_edge_pixels": 2184,
+    "translucent_core_pixels": 0,
+    "sha256": "63664731084be1a77411a0846247ac3deba313dc3a36be9aed81bb87f7ba2f47"
+  },
+  "settings_icon_sound": {
+    "size": [
+      256,
+      199
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      197
+    ],
+    "opaque_pixels": 27231,
+    "transparent_pixels": 21485,
+    "partial_edge_pixels": 2228,
+    "translucent_core_pixels": 0,
+    "sha256": "0788b50f7f14aeb2281f1a0f72408130537ebf356a365e74a8e5ac8b5bc670dc"
+  },
+  "settings_icon_vibration": {
+    "size": [
+      256,
+      222
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      220
+    ],
+    "opaque_pixels": 35095,
+    "transparent_pixels": 18973,
+    "partial_edge_pixels": 2764,
+    "translucent_core_pixels": 0,
+    "sha256": "fca0f11b893c5eab602511d94dc5508301abed384df2aa65c83e696370b8da22"
+  },
+  "settings_icon_screen_shake": {
+    "size": [
+      256,
+      249
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      247
+    ],
+    "opaque_pixels": 37999,
+    "transparent_pixels": 22930,
+    "partial_edge_pixels": 2815,
+    "translucent_core_pixels": 0,
+    "sha256": "83406cb5cdd572e2e5e4daf761cfc040b03bbf550ebbcb40dd5088c1ae0d05e7"
+  },
+  "settings_icon_reduce_flashes": {
+    "size": [
+      256,
+      208
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      206
+    ],
+    "opaque_pixels": 20776,
+    "transparent_pixels": 30199,
+    "partial_edge_pixels": 2273,
+    "translucent_core_pixels": 0,
+    "sha256": "0c2c81297f798f7832d30c51ab6d4ed1cae437c92a7f015c56e6a726d4691b73"
+  },
+  "settings_icon_damage_numbers": {
+    "size": [
+      256,
+      222
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      220
+    ],
+    "opaque_pixels": 33705,
+    "transparent_pixels": 20458,
+    "partial_edge_pixels": 2669,
+    "translucent_core_pixels": 0,
+    "sha256": "ff899a6eddfce676da8ebd295aeb6e9a042f5a7cc4d6b5e7d4adbdf843ed940b"
+  },
+  "settings_google_play_games_official": {
+    "size": [
+      488,
+      346
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      486,
+      344
+    ],
+    "opaque_pixels": 112480,
+    "transparent_pixels": 53216,
+    "partial_edge_pixels": 3152,
+    "translucent_core_pixels": 0,
+    "sha256": "a6f8a478fe943da2d24ca898eb3a25c5c1c053dea78495e8676807b67f5c8fdf"
+  }
+}
