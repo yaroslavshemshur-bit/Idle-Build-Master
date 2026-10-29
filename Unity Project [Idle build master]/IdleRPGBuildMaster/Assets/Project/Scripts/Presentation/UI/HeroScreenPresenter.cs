@@ -33,7 +33,7 @@ namespace IBM.Presentation.UI
         private readonly List<ulong> removals=new List<ulong>();
         private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot; }
 
-        public void Bind(IHeroScreenPort value) { port=value;view.equipment?.Bind(value as IEquipmentScreenPort);Refresh(); }
+        public void Bind(IHeroScreenPort value) { port=value;view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh(); }
         private void Awake()
         {
             view.autoPushButton.onClick.AddListener(()=> { if(model!=null)Result(port.AutoPush(!model.AutoPush)); });
@@ -55,6 +55,7 @@ namespace IBM.Presentation.UI
             view.powersButton.onClick.AddListener(OpenPowersBrowser);
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             if(view.reset!=null)view.reset.Inspect+=Show;
+            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification(4,visible);}
             view.dialogClose.onClick.AddListener(()=>{settingsOpen=false;view.dialog.SetActive(false);});
             view.dialogConfirm.onClick.AddListener(()=>{if(!string.IsNullOrEmpty(selectedPower)){Result(port.Choose(selectedPower));selectedPower=null;view.dialog.SetActive(false);Refresh();}});
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
@@ -91,13 +92,15 @@ namespace IBM.Presentation.UI
         {
             if(model!=null&&model.PowerOffer.Count>0)return;
             bool resetTab=tab==3&&view.reset!=null&&view.reset.Data!=null;
-            if((tab>1&&!resetTab)||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
+            bool collectionsTab=tab==4&&view.collections!=null&&view.collections.Data!=null;
+            if((tab>1&&!resetTab&&!collectionsTab)||tab<0||tab==1&&view.equipment==null){Show(catalog.Text("tab."+tab),catalog.Text("next.phase"));return;}
             SelectedTab=tab;view.panel.gameObject.SetActive(tab==0);
             if(view.equipment!=null)view.equipment.gameObject.SetActive(tab==1);
             if(view.equipmentSwap!=null)view.equipmentSwap.gameObject.SetActive(false);
             if(view.powerChoice!=null)view.powerChoice.gameObject.SetActive(false);
             if(view.powersBrowser!=null)view.powersBrowser.gameObject.SetActive(false);
             if(view.reset!=null)view.reset.gameObject.SetActive(resetTab);
+            if(view.collections!=null)view.collections.gameObject.SetActive(collectionsTab);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(tab==1&&view.equipmentSwap!=null&&view.equipmentSwap.Data!=null);
             for(int i=0;i<view.tabs.Length;i++)
             {
@@ -126,6 +129,7 @@ namespace IBM.Presentation.UI
             powersReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
             view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
             view.reset?.gameObject.SetActive(false);
+            view.collections?.gameObject.SetActive(false);
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
             view.powerChoice?.gameObject.SetActive(false);view.dialog.SetActive(false);view.powersBrowser.gameObject.SetActive(true);
         }
@@ -162,6 +166,7 @@ namespace IBM.Presentation.UI
         private void Refresh()
         {
             if(port==null)return;model=port.Read(mode);
+            view.collections?.Refresh();
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");

@@ -10,6 +10,7 @@ namespace IBM.Presentation.UI
         public PowerChoicePanelPresenter powerChoice;
         public PowersBrowserPanelPresenter powersBrowser;
         public ResetPanelPresenter reset;
+        public CollectionsPanelPresenter collections;
         public Button swapResume;
         public TMP_Text location,stage,battles,exp,multiplier,panelExp,crystals,powerCount,autoPush,feedback;
         public Button autoPushButton,powersButton,settingsButton,locationButton,stageButton;
