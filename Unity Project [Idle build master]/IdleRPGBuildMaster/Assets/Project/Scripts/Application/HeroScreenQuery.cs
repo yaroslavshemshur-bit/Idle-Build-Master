@@ -8,6 +8,9 @@ namespace IBM.Application
     {
         public string RunId { get; internal set; }
         public string PowerOfferContext { get; internal set; }
+        public string PowerOfferMilestoneId { get; internal set; }
+        public int PowerOfferPoint { get; internal set; }
+        public IReadOnlyList<PowerDescriptionData> PowerCandidates { get; internal set; }
         public long Revision { get; internal set; }
         public string LocationId { get; internal set; }
         public int Stage { get; internal set; }
@@ -114,7 +117,11 @@ namespace IBM.Application
                 bossSeconds=phase=="fortify"?0:Math.Max(0,(duration-(combat.Time.Microseconds-combat.Boss.EnteredAt.Microseconds))/1000000d);
                 break;
             }
-            return new HeroScreenData { RunId=run.RunId, PowerOfferContext=run.ActivePowerOfferMilestoneId.Value,
+            var candidates=new List<PowerDescriptionData>();foreach(var id in offers)candidates.Add(ReadPowerDescription(id));
+            int offerPoint=0;foreach(var loc in _catalog.Locations.Values)foreach(var milestone in loc.Milestones)
+                if(milestone.Id==run.ActivePowerOfferMilestoneId)offerPoint=milestone.Point;
+            return new HeroScreenData { RunId=run.RunId, PowerOfferContext=PowerChoiceIdentity.For(run),
+                PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=stage.BaseRequiredEncounters,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/stage.BaseRequiredEncounters))/location.ProgressStageCount),

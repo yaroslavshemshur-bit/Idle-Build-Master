@@ -292,8 +292,9 @@ namespace IBM.Application
     public sealed class ChoosePowerCommand : GameCommand
     {
         public ContentId PowerId { get; }
-        public ChoosePowerCommand(string operationId, long expectedRevision, ContentId powerId)
-            : base(operationId, expectedRevision) => PowerId = powerId;
+        public string ExpectedOfferContext { get; }
+        public ChoosePowerCommand(string operationId, long expectedRevision, ContentId powerId,string expectedOfferContext=null)
+            : base(operationId, expectedRevision) { PowerId = powerId;ExpectedOfferContext=expectedOfferContext; }
     }
     public sealed class SetItemLockCommand : GameCommand
     {
@@ -868,6 +869,8 @@ namespace IBM.Application
             }
             if (command is ChoosePowerCommand choice)
             {
+                if(choice.ExpectedOfferContext!=null&&choice.ExpectedOfferContext!=PowerChoiceIdentity.For(draft.Run))
+                    return "StalePowerOffer";
                 if (draft.Run.PendingPowerChoiceMilestones.Count == 0 || draft.Run.PendingPowerOffer.Count == 0 ||
                     draft.Run.ActivePowerOfferMilestoneId != draft.Run.PendingPowerChoiceMilestones[0])
                     return "NoActivePowerOffer";
