@@ -15,20 +15,23 @@ namespace IBM.Presentation.UI
         ResetScreenCatalog catalog;
         int mode;
         bool requestsEnabled;
+        ResetPurchaseGuard guard;
         void Awake()
         {
-            buy.onClick.AddListener(()=>{if(buy.interactable&&Data!=null)Purchase?.Invoke(this);});
+            guard=buy.GetComponent<ResetPurchaseGuard>()??buy.gameObject.AddComponent<ResetPurchaseGuard>();
+            buy.onClick.AddListener(()=>{if(buy.interactable&&Data!=null&&guard.Consume())Purchase?.Invoke(this);});
             info.onClick.AddListener(()=>{if(Data!=null)Inspect?.Invoke(this);});
         }
-        public void Bind(ResetScreenCatalog style,ResetUpgradeData data,int selectedMode,bool enabled)
-        {catalog=style;Data=data;mode=selectedMode;requestsEnabled=enabled;Refresh();}
+        public void Bind(ResetScreenCatalog style,ResetUpgradeData data,int selectedMode,bool enabled,string context=null)
+        {catalog=style;Data=data;mode=selectedMode;requestsEnabled=enabled;
+            if(guard!=null)guard.Bind(context+":"+data?.Id+":"+data?.Level+":"+mode);Refresh();}
         public void Refresh()
         {
             if(catalog==null)return;
             bool locked=!string.IsNullOrEmpty(Data?.ConditionKey),maximum=Data?.IsMax==true;
             title.text=GameLocalization.Text(Data?.NameKey??"empty");description.text=GameLocalization.Text(Data?.DescriptionKey??"empty");
             level.text=Data==null?"":locked?GameLocalization.Text(Data.ConditionKey):
-                string.Format(GameLocalization.Text("reset.level"),Data.Level,Data.Limit);
+                string.Format(GameLocalization.Text("reset.level"),Data.Level,Data.Limit==int.MaxValue?"∞":Data.Limit.ToString());
             var quote=Data?.Quotes[mode];
             effect.text=Data==null?"":maximum?Data.Current:Data.Current+"  →  <color="+(locked?"#777777":"#188532")+">"+quote.Next+"</color>";
             price.text=maximum?GameLocalization.Text("reset.max"):locked?"":quote?.Price??"";

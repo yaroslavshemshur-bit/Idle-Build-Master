@@ -57,6 +57,7 @@ namespace IBM.Presentation.UI
             if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);
             view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);
             view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);Refresh();
+            view.reset?.BindPort(value as IResetScreenPort);
         }
         public void BindEquipmentQueue(IEquipmentQueueScreenPort value)
         {
@@ -80,6 +81,7 @@ namespace IBM.Presentation.UI
                 equipmentScroll=view.equipment?.scroll.verticalNormalizedPosition??1,
                 comparisonScroll=view.equipmentSwap?.scroll.verticalNormalizedPosition??1,
                 collectionFilter=view.collections?.Filter??0,collectionScroll=view.collections?.scroll.verticalNormalizedPosition??1,
+                resetMode=view.reset?.ModeIndex??0,resetScroll=view.reset?.scroll.verticalNormalizedPosition??1,
                 settings=view.settings!=null&&view.settings.gameObject.activeSelf,settingsScroll=view.settings?.scroll.verticalNormalizedPosition??1};
         }
         public void RestoreView(GameplayViewState state)
@@ -88,6 +90,7 @@ namespace IBM.Presentation.UI
             mode=state.mode==1||state.mode==10||state.mode==0?state.mode:1;
             var panel=state.tab==(int)GameplayPanel.Equipment?GameplayPanel.Equipment:
                 state.tab==(int)GameplayPanel.Powers&&view.powersBrowser?.Data!=null?GameplayPanel.Powers:
+                state.tab==(int)GameplayPanel.Reset&&view.reset?.Data!=null?GameplayPanel.Reset:
                 state.tab==(int)GameplayPanel.Collections&&view.collections?.Data!=null?GameplayPanel.Collections:GameplayPanel.Hero;
             ShowPanel(panel,panel==GameplayPanel.Equipment&&state.comparison&&view.equipmentSwap?.Data!=null);
             view.collections?.SetFilter(Mathf.Clamp(state.collectionFilter,0,2));
@@ -107,6 +110,7 @@ namespace IBM.Presentation.UI
             if(view.equipment!=null)view.equipment.scroll.verticalNormalizedPosition=Position(state.equipmentScroll);
             if(view.equipmentSwap!=null&&state.candidateContext==queueData?.ContextId)view.equipmentSwap.scroll.verticalNormalizedPosition=Position(state.comparisonScroll);
             if(view.collections!=null)view.collections.scroll.verticalNormalizedPosition=Position(state.collectionScroll);
+            if(view.reset!=null){view.reset.SelectMode(Mathf.Clamp(state.resetMode,0,2));view.reset.Reflow();view.reset.scroll.verticalNormalizedPosition=Position(state.resetScroll);}
             if(model.PowerOffer.Count==0)
             {
                 if(!string.IsNullOrEmpty(state.inspectionSlot)&&panel==GameplayPanel.Equipment&&!state.comparison)view.equipment?.InspectSlot(state.inspectionSlot);
@@ -145,7 +149,12 @@ namespace IBM.Presentation.UI
             view.stageButton.onClick.AddListener(OpenWorld);
             view.worldButton.onClick.AddListener(OpenWorld);
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
-            if(view.reset!=null)view.reset.Inspect+=Show;
+            if(view.reset!=null)
+            {
+                view.reset.Inspect+=Show;
+                view.reset.PurchaseRequested+=PurchaseReset;
+                view.reset.PrepareRequested+=PrepareReset;
+            }
             if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);}
             view.dialogClose.onClick.AddListener(()=>
             {
@@ -278,7 +287,7 @@ namespace IBM.Presentation.UI
         }
         public bool ShowResetPreview(ResetPanelData data)
         {
-            if(view.reset==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            if(port is IResetScreenPort||view.reset==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
             view.reset.Bind(data);SelectTab(3);view.dialog.SetActive(false);return true;
         }
         public void OpenPowersBrowser()
@@ -330,7 +339,21 @@ namespace IBM.Presentation.UI
             if(port==null||RequiredChoice())return;
             var p=model.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count));
         }
-        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text("error");Refresh();}
+        public event Action ResetPreparationRequested;
+        private void PurchaseReset(string id,int batch)
+        {
+            if(!(port is IResetScreenPort reset)||RequiredChoice())return;
+            var snapshot=view.reset.Snapshot;if(snapshot==null)return;
+            foreach(var row in snapshot.Upgrades)if(row.Definition.Id==id)
+            {Result(reset.PurchaseResetUpgrade(snapshot.RunId,id,batch,row.Level));return;}
+        }
+        private void PrepareReset()
+        {
+            if(RequiredChoice()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
+            if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
+            else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
+        }
+        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {
@@ -338,6 +361,7 @@ namespace IBM.Presentation.UI
             ReadEquipmentQueue();
             view.collections?.Refresh();
             view.powersBrowser?.RefreshFromPort();
+            view.reset?.RefreshFromPort();
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using IBM.Application;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,9 +23,21 @@ namespace IBM.Presentation.UI
         public event Action<string,int> PurchaseRequested;
         public event Action PrepareRequested;
         public event Action<string,string> Inspect;
+        public ResetScreenSnapshot Snapshot {get;private set;}
+        IResetScreenPort port;
         readonly List<ResetUpgradeRowView> rows=new List<ResetUpgradeRowView>();
         bool dirty=true,resetPosition;
         Vector2 lastSize;
+        public void BindPort(IResetScreenPort value)
+        {port=value;Snapshot=null;Bind(null);RefreshFromPort();}
+        public void RefreshFromPort()
+        {
+            if(port==null)return;
+            var next=port.ReadResetScreen();
+            if(next.Context==Snapshot?.Context)return;
+            bool newRun=Snapshot==null||Snapshot.RunId!=next.RunId;
+            Snapshot=next;Bind(ResetScreenProjection.Build(next),!newRun);
+        }
         void Awake()
         {
             for(int i=0;i<3;i++){int index=i;modeButtons[i].onClick.AddListener(()=>SelectMode(index));}
@@ -34,9 +47,9 @@ namespace IBM.Presentation.UI
         }
         void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();}
         void OnDisable(){GameLocalization.Changed-=Refresh;scroll.StopMovement();}
-        public void Bind(ResetPanelData data)
+        public void Bind(ResetPanelData data,bool preserveContext=false)
         {
-            Data=data;ModeIndex=0;resetPosition=true;scroll.StopMovement();
+            Data=data;if(!preserveContext){ModeIndex=0;resetPosition=true;scroll.StopMovement();}
             int count=data?.Upgrades.Count??0;
             while(rows.Count<count)
             {
@@ -64,7 +77,7 @@ namespace IBM.Presentation.UI
                 modeTexts[i].text=GameLocalization.Text("mode."+i);modeTexts[i].color=i==ModeIndex?Color.white:catalog.ink;
                 modeButtons[i].image.sprite=catalog.shared.Sprite(i==ModeIndex?"owner.selected":"owner.mode");
             }
-            for(int i=0;i<rows.Count;i++)rows[i].Bind(catalog,i<(Data?.Upgrades.Count??0)?Data.Upgrades[i]:null,ModeIndex,PurchaseRequested!=null);
+            for(int i=0;i<rows.Count;i++)rows[i].Bind(catalog,i<(Data?.Upgrades.Count??0)?Data.Upgrades[i]:null,ModeIndex,PurchaseRequested!=null,Snapshot?.Context);
             prepare.interactable=Data?.CanPrepare==true&&PrepareRequested!=null;dirty=true;
         }
         public void Invalidate(){dirty=true;}
