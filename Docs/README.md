@@ -61,6 +61,7 @@ Planned next:
 - [06 — Выбор силы](UI/06_Power_Choice_Implementation.md) — implemented three-card test layout, six skins, isolated preview and explicit production-integration handoff.
 - [07 — Просмотр сил](UI/07_Powers_Browser_Implementation.md) — Current Run / PowerDex list layout, persistent scrolling, retained level badges and deferred details/gameplay binding.
 - [08 — Улучшения ресета](UI/08_Reset_Screen_Implementation.md) — existing-shell layout with 16 test rows, shared artwork/fonts, batch selector, pinned reward/action and isolated preview. Gameplay purchases/reset remain deferred.
+- [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — рабочие предпочтения, язык, аудиоканалы и боевой отклик; подготовленный аккаунтный UI и список настройки Play Console.
 
 ### Reference evidence
 

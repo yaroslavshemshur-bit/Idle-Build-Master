@@ -1,0 +1,137 @@
+{
+  "layouts": [
+    {
+      "label": "RU Tall Final",
+      "language": "ru",
+      "width": 1152.936,
+      "height": 2254.92,
+      "content": 1878.4021,
+      "viewport": 1923.18787,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "EN Tall Final",
+      "language": "en",
+      "width": 1152.936,
+      "height": 2254.92,
+      "content": 1848.69214,
+      "viewport": 1923.18787,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "Language picker final",
+      "language": "en",
+      "width": 1152.936,
+      "height": 2254.92,
+      "content": 1848.69214,
+      "viewport": 1923.18787,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "RU Short Safe Area Final",
+      "language": "ru",
+      "width": 1152.936,
+      "height": 1714.771,
+      "content": 1878.4021,
+      "viewport": 1383.039,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "RU Short Bottom Final",
+      "language": "ru",
+      "width": 1152.936,
+      "height": 1714.771,
+      "content": 1878.4021,
+      "viewport": 1383.039,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "RU Narrow Long Profile Final",
+      "language": "ru",
+      "width": 650.08,
+      "height": 1714.771,
+      "content": 1196.21741,
+      "viewport": 1527.72473,
+      "scale": 0.5390382,
+      "success": true,
+      "problems": []
+    },
+    {
+      "label": "Slider Endpoints Final",
+      "language": "ru",
+      "width": 1152.936,
+      "height": 1714.771,
+      "content": 1878.4021,
+      "viewport": 1383.03906,
+      "scale": 0.95600003,
+      "success": true,
+      "problems": []
+    }
+  ],
+  "interactions": {
+    "success": true,
+    "persistence": true,
+    "independentAudio": true,
+    "immediateLanguage": true,
+    "openClose": true,
+    "accountStates": true,
+    "feedbackThrottle": true,
+    "writes": 9,
+    "authDeviceTest": false
+  },
+  "units": {
+    "success": true,
+    "passed": [
+      "FirstOpenUsesApprovedDefaultsWithoutWriting",
+      "PreferencesPersistAndSnapshotsCannotMutateTheService",
+      "UnchangedValuesDoNotSaveAndInvalidVolumesCannotEscape",
+      "ReducedNumbersSeparateTargetsDamageAndHealingAtHalfSecond",
+      "DeathFlushesOnlyThatTargetAndDoesNotRepeat",
+      "FullNumbersAreImmediateAndResetDropsOldEncounterBuckets",
+      "FirstLaunchLanguageUsesDeviceThenEnglishAndPreservesChoice",
+      "UnconfiguredGoogleCannotReportSuccess",
+      "SavedPrefabContainsRealControlsAndCatalogArt"
+    ],
+    "runner": "Direct invocation of NUnit assertion methods in Editor; not the Test Runner"
+  },
+  "regressions": {
+    "success": true,
+    "passed": [
+      "OrdinaryAttackTimelineIsPartitionAndSaveInvariant",
+      "DownedHeroPausesEnemyClocksAndRevivesAfterExactRecovery",
+      "BossFortifyBreakAndTimedExposedContinueAcrossSave",
+      "HitTakenReflectAndStatBuffResolveByTierAndExpireAfterSave"
+    ],
+    "runner": "Direct invocation of existing NUnit assertion methods"
+  },
+  "feedback": {
+    "success": true,
+    "immediate": true,
+    "separateHealing": true,
+    "reducedFlash": true,
+    "normalFlash": true,
+    "shakeMovesCamera": true,
+    "disableRestoresCamera": true,
+    "halfSecondGrouping": true,
+    "deathFlush": true
+  },
+  "gestures": {
+    "success": true,
+    "outsideBlocked": true,
+    "dragToBottom": true,
+    "raycastCrossClick": true
+  },
+  "androidDeviceTest": false,
+  "playerPrefsAdapterRoundTrip": true,
+  "dynamicAvatarBinding": true
+}
