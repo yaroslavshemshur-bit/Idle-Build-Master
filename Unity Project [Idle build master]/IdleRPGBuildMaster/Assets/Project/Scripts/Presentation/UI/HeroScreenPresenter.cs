@@ -30,6 +30,9 @@ namespace IBM.Presentation.UI
         private string feedbackRunId;
         private bool languageChanged;
         private int powersReturnTab;
+        private int worldReturnTab;
+        private bool worldReturnSwap;
+        public bool WorldOpen=>view.world!=null&&view.world.gameObject.activeSelf;
         private bool powersReturnSwap;
         private bool choiceDialog;
         private bool choosingPower;
@@ -60,6 +63,7 @@ namespace IBM.Presentation.UI
             view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);
             view.reset?.BindPort(value as IResetScreenPort);
             view.resetFlow?.BindPort(value as IResetPreparationScreenPort);
+            view.world?.BindPort(value as IWorldScreenPort);
             Refresh();
             if(view.resetFlow?.Phase==ResetFlowPhase.Result&&!RequiredChoice())ShowPanel(GameplayPanel.Reset);
         }
@@ -72,7 +76,8 @@ namespace IBM.Presentation.UI
         public GameplayViewState CaptureView()
         {
             if(model==null)return null;
-            return new GameplayViewState{runId=model.RunId,tab=SelectedTab,mode=mode,
+            var worldState=view.world?.Capture();if(worldState!=null){worldState.returnTab=worldReturnTab;worldState.returnSwap=worldReturnSwap;}
+            return new GameplayViewState{runId=model.RunId,tab=SelectedTab,mode=mode,world=worldState,
                 comparison=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf,
                 candidateContext=queueData?.ContextId,powerContext=offerKey,selectedPower=selectedPower,
                 powerInfoId=powerInfoId,powerScroll=view.powerChoice?.scroll.verticalNormalizedPosition??1,
@@ -125,6 +130,8 @@ namespace IBM.Presentation.UI
                 else if(state.dialog&&view.resetFlow?.InfoId==null)Show(state.dialogTitle??"",state.dialogBody??"");
                 if(state.settings){ShowSettings();if(view.settings!=null)view.settings.scroll.verticalNormalizedPosition=Position(state.settingsScroll);}
             }
+            if(state.world?.open==true&&!RequiredChoice()&&view.world!=null)
+            {OpenWorld();worldReturnTab=Mathf.Clamp(state.world.returnTab,0,4);worldReturnSwap=state.world.returnSwap;view.world.Restore(state.world);}
         }
         static float Position(float value)=>float.IsNaN(value)||float.IsInfinity(value)?1:Mathf.Clamp01(value);
         private void Awake()
@@ -156,6 +163,7 @@ namespace IBM.Presentation.UI
             view.locationButton.onClick.AddListener(OpenWorld);
             view.stageButton.onClick.AddListener(OpenWorld);
             view.worldButton.onClick.AddListener(OpenWorld);
+            if(view.world!=null){view.world.CloseRequested+=CloseWorld;view.world.Committed+=()=>{combatFeedback?.ClearPresentation();Refresh();};}
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             if(view.reset!=null)
             {
@@ -176,7 +184,8 @@ namespace IBM.Presentation.UI
                     view.dialog.SetActive(false);view.equipment?.Refresh();Refresh();ShowPanel(GameplayPanel.Reset);
                 };
             }
-            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);}
+            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);
+                view.collections.SourceRequested+=stage=>{OpenWorld();if(WorldOpen&&!view.world.OpenSource(stage))Show(catalog.Text("world"),WorldScreenPresenter.T("UnknownStage"));};}
             view.dialogClose.onClick.AddListener(()=>
             {
                 if(powerInfoId!=null){powerInfoId=null;SetPowerInfo(false);view.dialog.SetActive(false);Refresh();return;}
@@ -229,9 +238,27 @@ namespace IBM.Presentation.UI
         public void OpenWorld()
         {
             if(RequiredChoice())return;
-            // Task 10 supplies the World panel; all World entry points use this route.
+            if(view.world!=null&&port is IWorldScreenPort)
+            {
+                if(WorldOpen)return;
+                worldReturnTab=SelectedTab;worldReturnSwap=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf;
+                ShowPanel((GameplayPanel)SelectedTab,worldReturnSwap);
+                view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
+                view.powersBrowser?.gameObject.SetActive(false);view.reset?.gameObject.SetActive(false);view.resetFlow?.ShowInResetTab(false);view.collections?.gameObject.SetActive(false);
+                view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
+            }
             if(WorldRequested!=null){WorldRequested.Invoke();return;}
             Show(catalog.Text("world"),catalog.Text("world.info"));
+        }
+        public void CloseWorld()
+        {
+            if(RequiredChoice())return;
+            ReadEquipmentQueue();ShowPanel((GameplayPanel)Mathf.Clamp(worldReturnTab,0,4),worldReturnSwap&&queueData?.Count>0);
+        }
+        void HighlightWorld(bool active)
+        {
+            view.worldButton.image.color=active?new Color(.45f,.85f,1):Color.white;
+            if(active)foreach(var tab in view.tabs)tab.image.sprite=catalog.Sprite("owner.nav");
         }
         public void SelectTab(int tab)
         {
@@ -248,6 +275,7 @@ namespace IBM.Presentation.UI
         }
         private void ShowPanel(GameplayPanel panel,bool candidate=false)
         {
+            view.world?.gameObject.SetActive(false);HighlightWorld(false);
             CloseEquipmentInspection();
             SelectedTab=(int)panel;
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
@@ -384,7 +412,7 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;
             model=port.Read(mode);
-            if(feedbackRunId!=null&&feedbackRunId!=model.RunId)combatFeedback?.ClearPresentation();
+            if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
             ReadEquipmentQueue();
             view.collections?.Refresh();
@@ -460,6 +488,7 @@ namespace IBM.Presentation.UI
         }
         private void PowerChoice()
         {
+            view.world?.gameObject.SetActive(false);HighlightWorld(false);
             view.resetFlow?.SuspendForChoice();
             CloseEquipmentInspection();
             view.settings?.Close();settingsOpen=false;

@@ -119,8 +119,8 @@ namespace IBM.Editor.UI
             Click(Hero.view.tabs[4]);Require(Hero.view.collections.gameObject.activeSelf&&!Hero.view.equipment.gameObject.activeSelf,"Collections route overlaps.");
             Click(Hero.view.tabs[1]);Require(Mathf.Abs(scroll.verticalNormalizedPosition-.37f)<.02f||scroll.content.rect.height<=scroll.viewport.rect.height,"Navigation reset scroll.");
             Click(Hero.view.tabs[2]);Require(Hero.view.powersBrowser.gameObject.activeSelf&&!Hero.view.dialog.activeSelf,"Live Powers browser absent.");
-            Click(Hero.view.powersBrowser.close);Click(Hero.view.worldButton);Require(Hero.view.dialogTitle.text==Hero.catalog.Text("world"),"World did not move to the HUD.");
-            Click(Hero.view.dialogClose);Click(Hero.view.expButton);Require(Hero.SelectedTab==0&&Hero.view.panel.gameObject.activeSelf,"EXP must open Hero.");
+            Click(Hero.view.powersBrowser.close);Click(Hero.view.worldButton);Require(Hero.WorldOpen&&!Hero.view.dialog.activeSelf,"World did not open from the HUD.");
+            Click(Hero.view.world.close);Click(Hero.view.expButton);Require(Hero.SelectedTab==0&&Hero.view.panel.gameObject.activeSelf,"EXP must open Hero.");
             Click(Hero.view.settingsButton);Require(Hero.view.settings.gameObject.activeSelf,"Existing Settings disconnected.");Hero.view.settings.Close();
             SessionState.SetString(Prefix+"browseTime",Root.Session.CombatMicroseconds.ToString());Click(Hero.view.tabs[4]);
             return new{success=true,equipment=true,collections=true,worldEntry=true,powersBrowser=true,settings=true,previewPanelsNotExposed=true};

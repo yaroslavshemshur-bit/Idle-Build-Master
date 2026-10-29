@@ -29,6 +29,7 @@ namespace IBM.Presentation.UI
         public int Filter {get;private set;}
         public event Action<bool> Notification;
         public event Action<string,string> Inspect;
+        public event Action<string> SourceRequested;
         readonly List<CollectionCardView> cards=new List<CollectionCardView>();
         readonly float[] positions={1,1,1};
         ICollectionsScreenPort port;
@@ -50,7 +51,9 @@ namespace IBM.Presentation.UI
             for(int i=0;i<filters.Length;i++){int f=i;filters[i].onClick.AddListener(()=>SetFilter(f));}
             allBonuses.onClick.AddListener(()=>{bonuses=true;detailId=null;OpenDetail();});
             claimAll.onClick.AddListener(()=>{if(allGuard.Consume())ClaimAll();});back.onClick.AddListener(CloseDetail);
-            source.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null)Inspect?.Invoke(GameLocalization.Text(detailId),Source(row));});
+            source.onClick.AddListener(()=>{var row=Find(detailId);if(row==null)return;
+                if(row.SourceImplemented&&row.Definition.SourceStageId!=null&&SourceRequested!=null)SourceRequested.Invoke(row.Definition.SourceStageId);
+                else Inspect?.Invoke(GameLocalization.Text(detailId),Source(row));});
             detailAction.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null&&detailGuard.Consume())Claim(row.Definition.Id,row.Claimed+1);});
             clearFilter.onClick.AddListener(()=>SetFilter(0));
             if(Data!=null)Render();

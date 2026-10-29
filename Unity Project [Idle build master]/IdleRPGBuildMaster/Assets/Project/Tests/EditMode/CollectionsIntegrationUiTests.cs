@@ -74,7 +74,9 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.summary.text,Is.EqualTo(CollectionsPanelPresenter.T("no.bonuses")));card.claim.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved.Count,Is.EqualTo(1));
                 panel.Claim("C001",1);Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved.Count,Is.EqualTo(1));
                 card.inspect.onClick.Invoke();Assert.That(panel.detailRoot.gameObject.activeSelf,Is.True);panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(2));Assert.That(store.Saved.Count,Is.EqualTo(2));
-                panel.source.onClick.Invoke();Assert.That(hero.view.dialog.activeSelf,Is.True);Assert.That(hero.view.dialogBody.text,Does.Contain(GameLocalization.Text("C001.rule")));
+                var target=game.Session.ReadWorldScreen().CurrentStageId;
+                panel.source.onClick.Invoke();Assert.That(hero.WorldOpen,Is.True);Assert.That(hero.view.world.SelectedStageId,Is.EqualTo("location-01.stage-01"));
+                Assert.That(game.Session.ReadWorldScreen().CurrentStageId,Is.EqualTo(target));
                 Assert.That(store.Saved.Count,Is.EqualTo(2));Assert.That(Reload(game.Session).ReadCollections().Available,Is.EqualTo(8));
             });
         }

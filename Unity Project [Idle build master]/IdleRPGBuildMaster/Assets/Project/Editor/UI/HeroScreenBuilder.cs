@@ -124,6 +124,7 @@ namespace IBM.Editor.UI
             var actor=BuildActor();var hud=BuildActorHud();
             var presenter=shell.gameObject.AddComponent<HeroScreenPresenter>();presenter.catalog=c;presenter.view=view;presenter.actorPrefab=actor;presenter.hudPrefab=hud;
             SettingsScreenBuilder.Attach(presenter);
+            WorldScreenBuilder.Attach(view);
             HeroShellIntegrationBuilder.Apply(view);
             PrefabUtility.SaveAsPrefabAsset(ui.gameObject,Prefabs+"UiRoot.prefab");UnityEngine.Object.DestroyImmediate(ui.gameObject);
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"UiRoot.prefab"));presenter=instance.GetComponentInChildren<HeroScreenPresenter>();presenter.worldCamera=camera;presenter.worldRoot=world.transform;presenter.backdrop=bgRenderer;

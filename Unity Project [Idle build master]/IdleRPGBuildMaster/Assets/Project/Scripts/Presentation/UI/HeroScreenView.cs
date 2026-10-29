@@ -15,6 +15,7 @@ namespace IBM.Presentation.UI
         public ResetPreparationPresenter resetFlow;
         public CollectionsPanelPresenter collections;
         public SettingsWindowPresenter settings;
+        public WorldScreenPresenter world;
         public Button swapResume;
         public TMP_Text location,stage,battles,exp,multiplier,panelExp,crystals,powerCount,autoPush,feedback;
         public Button autoPushButton,settingsButton,locationButton,stageButton;
