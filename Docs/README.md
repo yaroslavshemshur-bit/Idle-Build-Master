@@ -61,6 +61,7 @@ Planned next:
 - [06 — Выбор силы](UI/06_Power_Choice_Implementation.md) — saved production offers, 1–7 candidates, explicit confirmation, editable presentation SO and EditMode evidence; owner Play/visual acceptance pending.
 - [07 — Просмотр сил](UI/07_Powers_Browser_Implementation.md) — real run ownership and account PowerDex bindings, independent presentation SO, stable scrolling and EditMode evidence; details remain deferred.
 - [08 — Улучшения ресета](UI/08_Reset_Screen_Implementation.md) — task 6: 16 permanent purchases, authored economy/effects, production panel with stable context and 169/169 EditMode evidence; merged into dev.
+- [09 — Коллекции](UI/09_Collections_Screen_Implementation.md) — task 8: проверка единого зачёта боёв/дропа/очереди, ручных claims, сводки и сохранности при ресете; C003/Portable Equip подключены, C006–C008 недоступны. Проверки и ограничения — в связанном отчёте.
 - [12 — Подготовка и подтверждение ресета](UI/12_Reset_Preparation_Implementation.md) — task 7: portable Powers/equipment, final-only combat pause, atomic payout/new run and durable result; 198/198 EditMode, merged into dev. Owner visual/gameplay acceptance pending.
 - [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — рабочие предпочтения, язык, аудиоканалы и боевой отклик; подготовленный аккаунтный UI и список настройки Play Console.
 

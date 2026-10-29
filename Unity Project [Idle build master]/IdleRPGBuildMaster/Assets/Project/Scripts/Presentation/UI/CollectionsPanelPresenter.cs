@@ -36,6 +36,7 @@ namespace IBM.Presentation.UI
         bool bonuses,busy;
         float next;
         float lastWidth;
+        CollectionClaimGuard allGuard,detailGuard;
         public static string T(string id)=>GameLocalization.Text("collections."+id);
         public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
         static string Bonus(CollectionBonus b)=>T(b==CollectionBonus.Exp?"bonus.exp":b==CollectionBonus.Vitality?"bonus.vit":"bonus.reset");
@@ -44,12 +45,15 @@ namespace IBM.Presentation.UI
         {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f)+(r.Definition.Id=="C002"&&r.Claimed>=3?"\n"+T("retention.ready"):"");}
         void Awake()
         {
+            allGuard=claimAll.gameObject.AddComponent<CollectionClaimGuard>();
+            detailGuard=detailAction.gameObject.AddComponent<CollectionClaimGuard>();
             for(int i=0;i<filters.Length;i++){int f=i;filters[i].onClick.AddListener(()=>SetFilter(f));}
             allBonuses.onClick.AddListener(()=>{bonuses=true;detailId=null;OpenDetail();});
-            claimAll.onClick.AddListener(ClaimAll);back.onClick.AddListener(CloseDetail);
+            claimAll.onClick.AddListener(()=>{if(allGuard.Consume())ClaimAll();});back.onClick.AddListener(CloseDetail);
             source.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null)Inspect?.Invoke(GameLocalization.Text(detailId),Source(row));});
-            detailAction.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null)Claim(row.Definition.Id,row.Claimed+1);});
+            detailAction.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null&&detailGuard.Consume())Claim(row.Definition.Id,row.Claimed+1);});
             clearFilter.onClick.AddListener(()=>SetFilter(0));
+            if(Data!=null)Render();
         }
         void OnEnable(){GameLocalization.Changed+=Render;next=0;if(Data!=null)Render();}
         void OnDisable(){GameLocalization.Changed-=Render;}
@@ -83,6 +87,8 @@ namespace IBM.Presentation.UI
         void Render()
         {
             if(Data==null)return;
+            var claimContext=new List<string>();foreach(var r in Data.Rows)claimContext.Add(r.Definition.Id+":"+r.Claimed+":"+r.Earned);
+            allGuard?.Bind(string.Join("|",claimContext));
             title.text=T("title");completed.text=T("completed")+" "+Data.Completed+" / "+Data.Rows.Count;
             summaryTitle.text=T("bonuses");summary.text=Summary(false);allBonusesText.text=T("all.bonuses")+" ›";
             claimAllText.text=T("claim.all")+" · "+Data.Available;claimAll.interactable=Data.Available>0&&!busy;
@@ -104,7 +110,7 @@ namespace IBM.Presentation.UI
             var lines=new List<string>();if(Data.Exp>1)lines.Add(Bonus(CollectionBonus.Exp)+" "+Percent(Data.Exp));
             if(Data.Vitality>1)lines.Add(Bonus(CollectionBonus.Vitality)+" "+Percent(Data.Vitality));
             if(Data.Reset>1)lines.Add(Bonus(CollectionBonus.Reset)+" "+Percent(Data.Reset));
-            if(Data.PortableEquip)lines.Add(T("retention.ready"));
+            if(Data.PortableEquip)lines.Add(T(full?"retention.ready":"retention.short"));
             if(lines.Count==0)lines.Add(T("no.bonuses"));
             string text=string.Join(full?"\n\n":"     ·     ",lines);
             if(full)text+="\n\n"+T("bonus.explanation");return text;
@@ -117,6 +123,7 @@ namespace IBM.Presentation.UI
             source.gameObject.SetActive(!bonuses);detailAction.gameObject.SetActive(!bonuses);
             if(bonuses){detailTitle.text=T("bonuses");detailBody.text=Summary(true);return;}
             var r=Find(detailId);if(r==null){CloseDetail();return;}var d=r.Definition;
+            detailGuard?.Bind(d.Id+":"+(r.Claimed+1));
             detailTitle.text=GameLocalization.Text(d.Id);
             string body=GameLocalization.Text(d.Id+".rule")+"\n\n"+T("lifetime")+": "+r.Counter.ToString("N0")+"\n"+T("earned")+": "+r.Earned+"   ·   "+T("claimed")+": "+r.Claimed+"\n\n"+T("received")+": "+TrackReward(r)+"\n\n";
             if(d.Unique)body+=T(r.HasCopy?"copy.yes":"copy.no")+"\n"+GameLocalization.Text(d.Id+".effect")+"\n\n";
