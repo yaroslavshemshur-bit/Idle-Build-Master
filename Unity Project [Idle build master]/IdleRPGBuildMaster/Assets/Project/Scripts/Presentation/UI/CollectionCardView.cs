@@ -14,10 +14,18 @@ namespace IBM.Presentation.UI
         public event Action<string> Inspect;
         public event Action<string,int> Claim;
         float baseHeight=210;
-        void Awake(){inspect.onClick.AddListener(()=>Inspect?.Invoke(Data.Definition.Id));claim.onClick.AddListener(()=>Claim?.Invoke(Data.Definition.Id,Data.Claimed+1));}
+        CollectionClaimGuard claimGuard;
+        void Awake()
+        {
+            claimGuard=claim.gameObject.AddComponent<CollectionClaimGuard>();
+            if(Data!=null)claimGuard.Bind(Data.Definition.Id+":"+(Data.Claimed+1));
+            inspect.onClick.AddListener(()=>Inspect?.Invoke(Data.Definition.Id));
+            claim.onClick.AddListener(()=>{if(Data!=null&&Data.Available>0&&claimGuard.Consume())Claim?.Invoke(Data.Definition.Id,Data.Claimed+1);});
+        }
         public void Bind(CollectionsCatalog catalog,CollectionData data)
         {
             Data=data;baseHeight=catalog.rowHeight;var d=data.Definition;title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.Icon(d.Id);icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
+            claimGuard?.Bind(d.Id+":"+(data.Claimed+1));
             state.text=d.Unique?CollectionsPanelPresenter.T(data.Earned==0?"notfound":data.Complete?"received":"found"):
                 CollectionsPanelPresenter.T("earned")+" "+data.Earned+" / "+d.Thresholds.Count+"  ·  "+CollectionsPanelPresenter.T("claimed")+" "+data.Claimed;
             if(d.Unique)state.text+="\n"+CollectionsPanelPresenter.T(data.HasCopy?"copy.yes":"copy.no");
