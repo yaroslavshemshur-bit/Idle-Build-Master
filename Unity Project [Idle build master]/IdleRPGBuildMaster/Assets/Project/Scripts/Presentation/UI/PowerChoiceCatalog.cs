@@ -13,6 +13,7 @@ namespace IBM.Presentation.UI
         }
         [Serializable] public sealed class Icon { public string id; public Sprite sprite; }
         public HeroScreenCatalog shared;
+        public PowerPresentationCatalog presentation;
         public Skin[] skins=Array.Empty<Skin>();
         public Icon[] icons=Array.Empty<Icon>();
         public Color ink=new Color(.025f,.12f,.24f);
@@ -21,8 +22,8 @@ namespace IBM.Presentation.UI
         public float titleFontSize=42,bodyFontSize=34,levelFontSize=34;
         public Skin Tier(int tier)
         {foreach(var skin in skins)if(skin.tier==tier)return skin;throw new ArgumentOutOfRangeException(nameof(tier));}
-        public Sprite IconFor(string id)
-        {foreach(var icon in icons)if(icon.id==id)return icon.sprite;return null;}
+        public Sprite IconFor(string id,bool production=false)
+        {if(production)return presentation.IconFor(id);foreach(var icon in icons)if(icon.id==id)return icon.sprite;return null;}
     }
 
     // Presentation-only sample/adapter data. No gameplay rule or mutable game state.
@@ -34,13 +35,15 @@ namespace IBM.Presentation.UI
         public string IconId { get; }
         public int Tier { get; }
         public int Level { get; }
-        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level)
+        public IBM.Application.PowerDescriptionData Power { get; }
+        public string Description=>Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power);
+        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))
                 throw new ArgumentException("Power card requires stable presentation and text IDs.");
             if(tier<1||tier>6)throw new ArgumentOutOfRangeException(nameof(tier));
             if(level<1)throw new ArgumentOutOfRangeException(nameof(level));
-            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;
+            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;
         }
     }
 }

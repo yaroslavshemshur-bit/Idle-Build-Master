@@ -80,10 +80,10 @@ namespace IBM.Editor.UI
         public static object SelectLivePower()
         {
             var data=Root.Session.ReadHeroScreen(Root.Balance,1);Require(data.PowerOffer.Count>0,"Wait for the real offer.");
-            var buttons=Hero.view.choicesRoot.GetComponentsInChildren<Button>();Require(buttons.Length==data.PowerOffer.Count,"Wrong offer UI.");
-            Click(buttons[0]);int count=data.OwnedPowers.Count;
+            var panel=Hero.view.powerChoice;Require(panel.Data.Count==data.PowerOffer.Count,"Wrong offer UI.");
+            Click(panel.cards[0].button);int count=data.OwnedPowers.Count;
             Hero.view.tabs[1].onClick.Invoke();Hero.view.worldButton.onClick.Invoke();Hero.view.settingsButton.onClick.Invoke();
-            Require(Hero.view.dialog.activeSelf&&!Hero.view.dialogClose.gameObject.activeSelf&&!Hero.view.settings.gameObject.activeSelf,"Required choice was bypassed.");
+            Require(panel.gameObject.activeSelf&&!Hero.view.dialog.activeSelf&&!Hero.view.settings.gameObject.activeSelf,"Required choice was bypassed.");
             Require(Root.Session.ReadHeroScreen(Root.Balance,1).OwnedPowers.Count==count,"Highlight granted a Power.");
             SessionState.SetString(Prefix+"selected",data.PowerOffer[0]);
             SessionState.SetString(Prefix+"pausedTime",Root.Session.CombatMicroseconds.ToString());
@@ -94,8 +94,9 @@ namespace IBM.Editor.UI
         {
             var selected=SessionState.GetString(Prefix+"selected","");
             Require(Root.Session.CombatMicroseconds>=long.Parse(SessionState.GetString(Prefix+"pausedTime","0")),"Combat rewound during required choice.");
-            Require(Hero.view.dialogConfirm.interactable&&Hero.view.dialogBody.text==Hero.catalog.Text(selected+".description"),"Language/ticks lost the choice.");
-            var before=Root.Session.ReadHeroScreen(Root.Balance,1);Click(Hero.view.dialogConfirm);Hero.view.dialogConfirm.onClick.Invoke();
+            var panel=Hero.view.powerChoice;
+            Require(panel.confirm.interactable&&panel.SelectedId==selected,"Language/ticks lost the choice.");
+            var before=Root.Session.ReadHeroScreen(Root.Balance,1);Click(panel.confirm);panel.confirm.onClick.Invoke();
             var after=Root.Session.ReadHeroScreen(Root.Balance,1);
             Require(after.OwnedPowers.Count==before.OwnedPowers.Count+1&&after.OwnedPowers.Contains(selected)&&after.PowerOffer.Count==0,"Power not granted exactly once.");
             return new{success=true,languagePreservedChoice=true,combatNotPaused=true,exactlyOnePower=true};

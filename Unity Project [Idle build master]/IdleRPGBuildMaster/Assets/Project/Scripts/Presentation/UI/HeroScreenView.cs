@@ -9,6 +9,7 @@ namespace IBM.Presentation.UI
         public EquipmentScreenPresenter equipment;
         public EquipmentSwapPresenter equipmentSwap;
         public PowerChoicePanelPresenter powerChoice;
+        public PowerChoiceInfoView powerInfo;
         public PowersBrowserPanelPresenter powersBrowser;
         public ResetPanelPresenter reset;
         public CollectionsPanelPresenter collections;

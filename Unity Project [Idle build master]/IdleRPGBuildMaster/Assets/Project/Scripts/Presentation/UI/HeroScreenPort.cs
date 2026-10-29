@@ -12,7 +12,8 @@ namespace IBM.Presentation.UI
     }
     // Only this adapter knows the composition root; Views never receive GameSession.
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort
+    public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
@@ -37,6 +38,7 @@ namespace IBM.Presentation.UI
         public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,stat,count));
         public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
         public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));
+        public CommandResult Choose(string contextId,string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id),contextId));
         private CommandResult Execute(GameCommand command) { var result=root.Execute(command);if(result.Status==CommandStatus.Applied)root.Save();return result; }
     }
 }
