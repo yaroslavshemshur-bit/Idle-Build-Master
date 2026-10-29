@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd43b4ba3c0363a4f9493dc6687e05fd, type: 3}
+  m_Name: SettingsScreenCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.SettingsScreenCatalog
+  shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  numberPrefab: {fileID: 4183518110566833680, guid: a9fd46fa115327d439989e3c9fc6c159, type: 3}
+  art:
+  - id: row_inset
+    sprite: {fileID: 21300000, guid: 3d60b9879e15f5c408329d1e8dccaddb, type: 3}
+    multiplier: 2
+  - id: close_red_base
+    sprite: {fileID: 21300000, guid: 27b7615ddcfbaec4687bed2103ae61d8, type: 3}
+    multiplier: 2
+  - id: close_cross
+    sprite: {fileID: 21300000, guid: bf5662b6877c4234eb81772899f3a8a0, type: 3}
+    multiplier: 2
+  - id: icon_account
+    sprite: {fileID: 21300000, guid: 42b977549acbc0d46b25539289c8c813, type: 3}
+    multiplier: 2
+  - id: icon_language_header
+    sprite: {fileID: 21300000, guid: 3723eb3373e208d4f9ba9cea6d813d24, type: 3}
+    multiplier: 2
+  - id: connected_check
+    sprite: {fileID: 21300000, guid: 080aa217f1444a649b8dcf272bc9d482, type: 3}
+    multiplier: 2
+  - id: arrow_right
+    sprite: {fileID: 21300000, guid: 60dec19738b930d4683248632efc3e1d, type: 3}
+    multiplier: 2
+  - id: avatar_frame
+    sprite: {fileID: 21300000, guid: 9bc9b5a914926f54f83566f764397598, type: 3}
+    multiplier: 2
+  - id: avatar_placeholder
+    sprite: {fileID: 21300000, guid: 53224db63eda21d408f41c6bf0d60825, type: 3}
+    multiplier: 2
+  - id: slider_track
+    sprite: {fileID: 21300000, guid: 35281f92ca9da164f808edf5919b3ee9, type: 3}
+    multiplier: 2
+  - id: slider_fill
+    sprite: {fileID: 21300000, guid: 9a6dc04733f7ae444a609092b5127e16, type: 3}
+    multiplier: 2
+  - id: slider_thumb
+    sprite: {fileID: 21300000, guid: 6704cbd50744a4143b8b0842fbc87c5b, type: 3}
+    multiplier: 2
+  - id: toggle_on_base
+    sprite: {fileID: 21300000, guid: a1538db69593a5f40bf878374a5133be, type: 3}
+    multiplier: 2
+  - id: toggle_off_base
+    sprite: {fileID: 21300000, guid: 34867b6227d622547b6dc91f349b5d6b, type: 3}
+    multiplier: 2
+  - id: toggle_thumb
+    sprite: {fileID: 21300000, guid: 2ef4f4aea579bcc479bbcc5a5467602d, type: 3}
+    multiplier: 2
+  - id: window_panel
+    sprite: {fileID: 21300000, guid: b01800c037f33954591213e08b78180c, type: 3}
+    multiplier: 1
+  - id: section_panel
+    sprite: {fileID: 21300000, guid: de709ba008f48d242b06fb379cc70bd3, type: 3}
+    multiplier: 2
+  - id: header_blue
+    sprite: {fileID: 21300000, guid: 273e0924a5f623e4db11b4b06f5eecfb, type: 3}
+    multiplier: 2
+  - id: close_yellow_base
+    sprite: {fileID: 21300000, guid: 285bbdc313353e348a5d1079cae85a99, type: 3}
+    multiplier: 2
+  - id: segment_selected
+    sprite: {fileID: 21300000, guid: 8e2f16cb1ad6e9442ad019c5bd36cbe3, type: 3}
+    multiplier: 1
+  - id: segment_unselected
+    sprite: {fileID: 21300000, guid: 873efd8f02fe92f49b2564808d700056, type: 3}
+    multiplier: 2
+  - id: icon_gear
+    sprite: {fileID: 21300000, guid: 64bc5f49af666324cb10b03c6f928331, type: 3}
+    multiplier: 1
+  - id: icon_language
+    sprite: {fileID: 21300000, guid: 4b696a9a99c6d29498c73ad6ecd1402c, type: 3}
+    multiplier: 1
+  - id: icon_music
+    sprite: {fileID: 21300000, guid: 73574206c734e24428e63e6c647f11da, type: 3}
+    multiplier: 1
+  - id: icon_sound
+    sprite: {fileID: 21300000, guid: 0f7d8a809b443e64fa5adb49474af804, type: 3}
+    multiplier: 1
+  - id: icon_vibration
+    sprite: {fileID: 21300000, guid: 7be143fcd01997644a490b2a5cbbb737, type: 3}
+    multiplier: 1
+  - id: icon_screen_shake
+    sprite: {fileID: 21300000, guid: 4d77f261a8e54b244a435fd7d95132b4, type: 3}
+    multiplier: 1
+  - id: icon_reduce_flashes
+    sprite: {fileID: 21300000, guid: 493191d758e6e6544b7579cd9ea1645f, type: 3}
+    multiplier: 1
+  - id: icon_damage_numbers
+    sprite: {fileID: 21300000, guid: 2ce03098440811d4daef1acfbd2979b1, type: 3}
+    multiplier: 1
+  - id: google_play_games_official
+    sprite: {fileID: 21300000, guid: 901df2de67ef3694889b974406d59b5f, type: 3}
+    multiplier: 1
+  defaults:
+    version: 1
+    music: 0.6
+    sound: 0.8
+    vibration: 1
+    shake: 0
+    reduceFlashes: 1
+    reducedNumbers: 1
+  music: {fileID: 0}
+  soundCues:
+  - id: ui.click
+    clip: {fileID: 0}
+  - id: hit
+    clip: {fileID: 0}
+  - id: hero.hit
+    clip: {fileID: 0}
+  ink: {r: 0.06, g: 0.07, b: 0.27, a: 1}
+  secondary: {r: 0.36, g: 0.37, b: 0.46, a: 1}
+  connected: {r: 0.1, g: 0.43, b: 0.17, a: 1}
+  margin: 0.022
+  top: 0.9
+  bottom: 0.04
+  maxWidth: 1200
+  referenceWidth: 1206
+  headerHeight: 160
+  footerHeight: 175
+  contentPadding: 28
+  sectionGap: 20
+  rowHeight: 122
+  sectionHeaderHeight: 90
+  titleSize: 78
+  headingSize: 52
+  bodySize: 43
+  smallSize: 35
+  accountHeight: 270
+  widths:
+  - 94
+  - 260
+  - 146
+  - 115
+  - 210
+  - 105
+  - 115
+  - 200
+  numberWindow: 0.5
+  numberLifetime: 0.7
+  numberRise: 52
+  feedbackCooldown: 0.25
+  shakeSeconds: 0.16
+  shakePixels: 7
+  flashSeconds: 0.18
+  numberBudget: 64
+  googlePlayConfigured: 0

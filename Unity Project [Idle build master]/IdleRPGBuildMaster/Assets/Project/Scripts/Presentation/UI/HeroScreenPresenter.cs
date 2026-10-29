@@ -18,6 +18,8 @@ namespace IBM.Presentation.UI
         public Transform worldRoot;
         public CombatActorVisual actorPrefab;
         public ActorHudView hudPrefab;
+        public SettingsRuntime settingsRuntime;
+        public HeroCombatFeedback combatFeedback;
         private IHeroScreenPort port;
         private HeroScreenData model;
         private int mode=1;
@@ -33,7 +35,7 @@ namespace IBM.Presentation.UI
         private readonly List<ulong> removals=new List<ulong>();
         private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot; }
 
-        public void Bind(IHeroScreenPort value) { port=value;view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh(); }
+        public void Bind(IHeroScreenPort value) { port=value;if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh(); }
         private void Awake()
         {
             view.autoPushButton.onClick.AddListener(()=> { if(model!=null)Result(port.AutoPush(!model.AutoPush)); });
@@ -79,6 +81,7 @@ namespace IBM.Presentation.UI
         public void ShowSettings()
         {
             if(model!=null&&model.PowerOffer.Count>0)return;
+            if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime);return;}
             Show(catalog.Text("settings"),catalog.Text("language.choose"));settingsOpen=true;
             foreach(var code in new[]{"ru","en"})
             {
@@ -202,6 +205,7 @@ namespace IBM.Presentation.UI
         private string offerKey="";
         private void PowerChoice()
         {
+            view.settings?.Close();
             var key=string.Join("|",model.PowerOffer);
             if(offerKey==key&&view.dialog.activeSelf)return;
             offerKey=key;selectedPower=null;ClearChoices();view.dialog.SetActive(true);
@@ -214,7 +218,7 @@ namespace IBM.Presentation.UI
         private void SyncActors()
         {
             removals.Clear();foreach(var pair in actors){bool found=false;foreach(var a in model.Actors)if(a.Id==pair.Key){found=true;break;}if(!found)removals.Add(pair.Key);}
-            foreach(var id in removals){var a=actors[id];a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
+            foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
             int enemySlot=0;
             foreach(var data in model.Actors)
             {
@@ -241,12 +245,13 @@ namespace IBM.Presentation.UI
                     a.hud.effectCounts[i].text=effect.Stacks+"\n"+effect.Seconds.ToString("0.0")+catalog.Text("seconds.short");
                 }
                 if(data.Life==ActorLifeState.Downed||data.Life==ActorLifeState.Reviving)a.hud.title.text=catalog.Text("recovering");
-                if(data.Hp.CompareTo(a.oldHp)<0){a.hud.damage.text="−"+UiNumber.Format(a.oldHp.Subtract(data.Hp));a.flash=Time.unscaledTime+.5f;}
+                if(combatFeedback!=null&&!combatFeedback.HasEventPort&&data.Hp.CompareTo(a.oldHp)<0)combatFeedback.Observe(data.Id,a.oldHp.Subtract(data.Hp),false,data.Hero);
                 a.oldHp=data.Hp;
             }
         }
         private void LateUpdate()
         {
+            combatFeedback?.RestoreCamera();
             view.panel.anchorMax=new Vector2(1,catalog.panelTop);view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
             if(view.equipmentSwap!=null)((RectTransform)view.equipmentSwap.transform).anchorMax=new Vector2(1,catalog.panelTop);
@@ -267,10 +272,13 @@ namespace IBM.Presentation.UI
                 var hudPoint=new Vector2(point.x,point.y+pixels*.57f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,hudPoint,null,out var local);
                 ((RectTransform)a.hud.transform).anchoredPosition=local;
-                a.hud.damage.gameObject.SetActive(Time.unscaledTime<a.flash);
-                a.visual.body.color=Time.unscaledTime<a.flash?new Color(1,.65f,.65f):Color.white;
+                a.hud.damage.gameObject.SetActive(false);
+                bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
+                a.visual.body.color=Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white;
             }
         }
+        public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
+        public bool TryDamageAnchor(ulong id,out Vector3 point){if(actors.TryGetValue(id,out var a)){point=a.hud.damage.transform.position;return true;}point=Vector3.zero;return false;}
         private void OnDestroy(){foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }
