@@ -1,5 +1,13 @@
 # Engineering baseline and chat handoff
 
+## Collections integration, task 8 — 2026-10-29
+
+Owner authorized only task 8 in a new branch after tasks 1–7. `feature/collections-game-integration` starts at clean dev / `a975b06`; code/tests **`0492d09`**. Existing Collection reward/queue/reset transactions already satisfy the design; no gameplay/dependency changes were needed. Added stable pointer targets for card/detail/bulk claims and a compact claimed Portable Equip label, removed unused deferred-effect translations. Existing prefab/scenes/art/fonts/builders and geometry are unchanged. [Authoritative contract](../UI/09_Collections_Screen_Implementation.md).
+
+Unity 6000.6.5f1 compilation succeeds; asynchronous Unity Test Framework **223/223 EditMode** passed (25 task 8 + previous 198), 0 failed/skipped/inconclusive. Covers real seeded loot, online/offline deduplication, production ports/callbacks, manual claims/global badge+count, live VIT/HP/HUD, codec and confirmed reset with both retained/lost named copies. Existing claimed C003/Portable Equip are consumed without reissuing rewards; C006–C008 remain unavailable. Console groundTruth 0 errors/0 warnings, RU/EN 660 matching unique keys. [Raw evidence, reproduction and limits](../UI/Verification/Integration-8-EditMode.md).
+
+Owner Play/visual/native/device/Player-build and real-save acceptance remains open under AGENTS.md. Work remains committed on this feature; dev remains `a975b06`, no merge/push. This supersedes task-8-unstarted statements below; tasks 9–11 were not started. Starting tree was clean; no unrelated changes were included.
+
 ## Task 7 merged and unrelated changes checkpointed — 2026-10-29
 
 Owner explicitly requested both actions. Task 7 feature through `513bac3` is merged into **dev** with separate `--no-ff` commit **`cbb8193`**, parents `de4d47e` / `513bac3`, without conflicts. Merge tree exactly equals the tested feature tree (`5dacc46fb0933a89c9ad766951214a217f1a7af7`); the existing **198/198 EditMode** evidence remains applicable, so tests were not repeated for this Git-only operation. All 18 pre-merge unrelated working-tree entries retained existence/SHA256 and were then committed separately as **`c853aab`**: four exact PNG moves, eight new UI references and two existing font asset changes. Runtime files were not edited; those same working font bytes were present during the successful tests. Current branch is dev. This supersedes the feature hold below; Play/visual/device acceptance remains unperformed and task 8 remains unstarted.
