@@ -16,6 +16,7 @@ namespace IBM.Presentation.UI
         public bool powersReturnSwap;
         public int resetMode;
         public float resetScroll=1;
+        public ResetFlowViewState resetFlow;
     }
     // Presentation state is independent of the authoritative run snapshot.
     // Run identity prevents a view from the discarded test save/new run being reused.

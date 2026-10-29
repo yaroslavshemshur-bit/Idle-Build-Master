@@ -1,0 +1,94 @@
+using System;
+using IBM.Presentation.UI;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+namespace IBM.Editor.UI
+{
+    public static class ResetPreparationBuilder
+    {
+        const string Root="Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab";
+        const string Folder="Assets/Project/Prefabs/UI/ResetScreen/";
+        static ResetScreenCatalog style;
+        [MenuItem("IBM/UI/Build Reset Preparation")]
+        public static void Build()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play before building Reset preparation.");
+            if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Save the scene first.");
+            var root=PrefabUtility.LoadPrefabContents(Root);
+            try{Attach(root.GetComponentInChildren<HeroScreenView>(true));PrefabUtility.SaveAsPrefabAsset(root,Root);}
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+        public static void Attach(HeroScreenView hero)
+        {
+            style=AssetDatabase.LoadAssetAtPath<ResetScreenCatalog>("Assets/Project/Content/Authoring/Presentation/ResetScreenCatalog.asset");
+            if(style==null)throw new InvalidOperationException("Build ResetScreenCatalog before Reset preparation.");
+            var row=BuildRow();var root=Node("ResetPreparation",null);
+            var flow=root.gameObject.AddComponent<ResetPreparationPresenter>();flow.catalog=style;flow.rowPrefab=row;
+            flow.powers=AssetDatabase.LoadAssetAtPath<PowerChoiceCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoiceCatalog.asset");
+            flow.gear=hero.equipment.catalog;
+            var blocker=Node("FinalConfirmationInputBlocker",root);var shade=Skin(blocker,null);shade.color=new Color(0,0,0,.32f);shade.raycastTarget=true;flow.blocker=blocker.gameObject;
+            flow.card=Node("Card",root,0,.097f,1,style.shared.panelTop);var background=Skin(flow.card,style.shared.Sprite("owner.cream"));background.raycastTarget=true;
+            flow.heading=Node("Header",flow.card);Skin(flow.heading,style.shared.Sprite("owner.header"));
+            flow.title=Label("Title",flow.heading,42,Color.white);Fill(flow.title.rectTransform,.04f,.06f,.96f,.94f);flow.title.font=style.shared.font;
+            var list=Node("Scroll",flow.card);flow.scroll=list.gameObject.AddComponent<ScrollRect>();flow.scroll.horizontal=false;flow.scroll.vertical=true;
+            flow.scroll.movementType=ScrollRect.MovementType.Clamped;flow.scroll.scrollSensitivity=38;
+            var viewport=Node("Viewport",list);viewport.gameObject.AddComponent<RectMask2D>();var hit=Skin(viewport,null);hit.color=Color.clear;hit.raycastTarget=true;
+            var content=Node("Content",viewport,0,1,1,1);content.pivot=new Vector2(.5f,1);
+            var group=content.gameObject.AddComponent<VerticalLayoutGroup>();group.padding=new RectOffset(14,14,14,14);group.spacing=12;
+            group.childControlWidth=true;group.childControlHeight=true;group.childForceExpandWidth=true;group.childForceExpandHeight=false;
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            flow.scroll.viewport=viewport;flow.scroll.content=content;
+            flow.summary=Block("Summary",content,32);flow.powersHeading=Block("PowersHeading",content,34);
+            flow.powersRoot=Node("PortablePowers",content);var powerGroup=flow.powersRoot.gameObject.AddComponent<VerticalLayoutGroup>();powerGroup.spacing=10;
+            powerGroup.childControlWidth=true;powerGroup.childControlHeight=true;powerGroup.childForceExpandWidth=true;powerGroup.childForceExpandHeight=false;
+            flow.equipmentBody=Block("SixEquippedSlots",content,30);flow.consequences=Block("Consequences",content,29);
+            flow.equipment=ContentButton("ChangeEquipment",content,out flow.equipmentText);
+            flow.help=ContentButton("RetentionInformation",content,out flow.helpText);
+            flow.error=Block("Status",content,28);flow.error.color=new Color(.7f,.07f,.05f);
+            var track=Node("Scrollbar",list);var trackHit=Skin(track,null);trackHit.color=Color.clear;trackHit.raycastTarget=true;
+            var bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;
+            var handle=Node("Handle",track);var handleHit=Skin(handle,null);handleHit.color=Color.clear;handleHit.raycastTarget=true;
+            var visual=Node("Visual",handle,19f/48,0,29f/48,1);var knob=Skin(visual,style.shared.Sprite("owner.mode"));knob.color=new Color(.27f,.49f,.77f,.9f);
+            bar.handleRect=handle;bar.targetGraphic=knob;flow.scroll.verticalScrollbar=bar;flow.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
+            flow.footer=Node("Footer",flow.card);flow.back=Button(Node("Back",flow.footer),style.shared.Sprite("owner.mode"));
+            flow.action=Button(Node("ContinueOrConfirm",flow.footer),style.shared.Sprite("owner.gold"));
+            flow.backText=Caption(flow.back.transform);flow.actionText=Caption(flow.action.transform);
+            root.gameObject.SetActive(false);
+            var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"ResetPreparation.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
+            var previous=hero.transform.Find("ResetPreparation");if(previous!=null)UnityEngine.Object.DestroyImmediate(previous.gameObject);
+            var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab,hero.transform);instance.name="ResetPreparation";instance.SetActive(false);
+            hero.resetFlow=instance.GetComponent<ResetPreparationPresenter>();
+        }
+        static ResetPortablePowerRow BuildRow()
+        {
+            var root=Node("ResetPortablePowerRow",null);root.sizeDelta=new Vector2(1000,130);
+            var layout=root.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=130;
+            var row=root.gameObject.AddComponent<ResetPortablePowerRow>();row.background=Skin(root,style.rowBackground);
+            row.toggle=Button(Node("Select",root,0,0,.86f,1),null);row.toggle.image.color=Color.clear;
+            row.icon=Skin(Node("Icon",root,.015f,.10f,.12f,.9f),null);row.icon.type=Image.Type.Simple;row.icon.preserveAspect=true;
+            row.title=Label("PowerName",root,32,style.ink);Fill(row.title.rectTransform,.14f,.08f,.70f,.92f);
+            row.mark=Label("Selection",root,36,style.ink);Fill(row.mark.rectTransform,.71f,.08f,.84f,.92f);row.mark.alignment=TextAlignmentOptions.Center;
+            row.info=Button(Node("Information",root,.865f,.12f,.985f,.88f),style.shared.Sprite("owner.mode"));Caption(row.info.transform).text="i";
+            var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"ResetPortablePowerRow.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
+            return prefab.GetComponent<ResetPortablePowerRow>();
+        }
+        static Button ContentButton(string name,Transform parent,out TMP_Text caption)
+        {var rect=Node(name,parent);rect.gameObject.AddComponent<LayoutElement>().preferredHeight=86;var button=Button(rect,style.shared.Sprite("owner.mode"));caption=Caption(rect);return button;}
+        static TMP_Text Block(string name,Transform parent,float size)
+        {var text=Label(name,parent,size,style.ink);text.gameObject.AddComponent<LayoutElement>().preferredHeight=70;return text;}
+        static TMP_Text Caption(Transform parent)
+        {var text=Label("Caption",parent,36,Color.white);Fill(text.rectTransform,.04f,.06f,.96f,.94f);text.alignment=TextAlignmentOptions.Center;text.enableAutoSizing=true;text.fontSizeMin=26;text.fontSizeMax=36;return text;}
+        static TMP_Text Label(string name,Transform parent,float size,Color color)
+        {var text=Node(name,parent).gameObject.AddComponent<TextMeshProUGUI>();text.font=style.shared.bodyFont??style.shared.font;text.fontSize=size;text.color=color;text.textWrappingMode=TextWrappingModes.Normal;text.raycastTarget=false;text.overflowMode=TextOverflowModes.Overflow;return text;}
+        static Button Button(RectTransform rect,Sprite sprite)
+        {var image=Skin(rect,sprite);image.raycastTarget=true;var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;rect.gameObject.AddComponent<ResetPurchaseGuard>();return button;}
+        static Image Skin(RectTransform rect,Sprite sprite)
+        {var image=rect.gameObject.AddComponent<Image>();image.sprite=sprite;image.type=Image.Type.Sliced;image.pixelsPerUnitMultiplier=.72f;image.raycastTarget=false;return image;}
+        static RectTransform Node(string name,Transform parent,float x0=0,float y0=0,float x1=1,float y1=1)
+        {var obj=new GameObject(name,typeof(RectTransform));obj.transform.SetParent(parent,false);var rect=(RectTransform)obj.transform;Fill(rect,x0,y0,x1,y1);return rect;}
+        static void Fill(RectTransform rect,float x0,float y0,float x1,float y1)
+        {rect.anchorMin=new Vector2(x0,y0);rect.anchorMax=new Vector2(x1,y1);rect.offsetMin=rect.offsetMax=Vector2.zero;}
+    }
+}

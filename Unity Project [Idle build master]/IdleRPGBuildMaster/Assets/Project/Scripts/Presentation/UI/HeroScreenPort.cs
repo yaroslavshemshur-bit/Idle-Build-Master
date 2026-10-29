@@ -14,7 +14,7 @@ namespace IBM.Presentation.UI
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
@@ -22,6 +22,12 @@ namespace IBM.Presentation.UI
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
         public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();
         public ResetScreenSnapshot ReadResetScreen()=>root.Session.ReadResetScreen();
+        public ResetPreparationData ReadResetPreparation()=>root.Session.ReadResetPreparation(root.Balance);
+        public ResetResultData ReadResetResult()=>root.Session.ReadResetResult(root.Balance);
+        public CommandResult ConfirmReset(string run,string context,System.Collections.Generic.IReadOnlyList<string> powers)
+        {var ids=new System.Collections.Generic.List<ContentId>();foreach(var id in powers)ids.Add(new ContentId(id));return root.ConfirmReset(run,context,ids);}
+        public CommandResult CloseResetResult(string receipt)=>root.AcknowledgeResetResult(receipt);
+        public void SetResetConfirmationPaused(bool paused)=>root.SetResetConfirmationPaused(paused);
         public CommandResult PurchaseResetUpgrade(string runId,string id,int batch,int expectedLevel)=>
             Execute(new PurchaseResetUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,runId,id,batch,expectedLevel));
         public EquipmentQueueData ReadEquipmentQueue()

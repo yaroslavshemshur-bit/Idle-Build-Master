@@ -119,6 +119,7 @@ namespace IBM.Editor.UI
             PowerChoiceBuilder.Attach(view);
             PowersBrowserBuilder.Attach(view);
             ResetScreenBuilder.Attach(view);
+            ResetPreparationBuilder.Attach(view);
             CollectionsScreenBuilder.Attach(view);
             var actor=BuildActor();var hud=BuildActorHud();
             var presenter=shell.gameObject.AddComponent<HeroScreenPresenter>();presenter.catalog=c;presenter.view=view;presenter.actorPrefab=actor;presenter.hudPrefab=hud;

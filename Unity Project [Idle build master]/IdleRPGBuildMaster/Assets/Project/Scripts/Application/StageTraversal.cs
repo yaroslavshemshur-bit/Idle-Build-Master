@@ -22,6 +22,7 @@ namespace IBM.Application
                 if(p.Value>0&&catalog.Stages.TryGetValue(p.Key,out var stage)&&!stage.IsBossStage)
                     Credit(s,catalog,stage,StageTraversal.Required(s.Run,stage,s.Account),p.Value);
             foreach(var actor in s.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)s.Account.HeroWasDowned=true;
+            s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
         }
         internal static void Credit(GameState s,ContentCatalog catalog,StageDefinition stage,int required,long cleared)
         {
@@ -34,6 +35,7 @@ namespace IBM.Application
             double progress=100d*(index+(double)cleared/required)/location.ProgressStageCount;
             int depth=70*(locationIndex-1)+(int)Math.Floor(1+69*Math.Min(100,progress)/100);
             s.Run.HighestResetDepth=Math.Max(s.Run.HighestResetDepth,depth);
+            s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
             if(locationIndex==1&&progress>=72)s.Account.ResetUnlocked=true;
         }
     }

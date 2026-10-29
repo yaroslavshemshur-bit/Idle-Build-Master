@@ -39,9 +39,9 @@ namespace IBM.Presentation.UI
         public static string T(string id)=>GameLocalization.Text("collections."+id);
         public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
         static string Bonus(CollectionBonus b)=>T(b==CollectionBonus.Exp?"bonus.exp":b==CollectionBonus.Vitality?"bonus.vit":"bonus.reset");
-        public static string Reward(CollectionDefinition d,int tier)=>Bonus(d.Bonus)+" "+Percent(d.TierFactor(tier))+(d.Id=="C002"&&tier==3?"\n+ Portable Equip\n"+T("effect.pending"):d.Bonus==CollectionBonus.Reset?"\n"+T("effect.pending"):"");
+        public static string Reward(CollectionDefinition d,int tier)=>Bonus(d.Bonus)+" "+Percent(d.TierFactor(tier))+(d.Id=="C002"&&tier==3?"\n+ "+T("retention.ready"):"");
         public static string TrackReward(CollectionData r)
-        {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f)+(r.Definition.Id=="C002"&&r.Claimed>=3?"\nPortable Equip\n"+T("effect.pending"):r.Definition.Bonus==CollectionBonus.Reset?"\n"+T("effect.pending"):"");}
+        {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f)+(r.Definition.Id=="C002"&&r.Claimed>=3?"\n"+T("retention.ready"):"");}
         void Awake()
         {
             for(int i=0;i<filters.Length;i++){int f=i;filters[i].onClick.AddListener(()=>SetFilter(f));}
@@ -103,13 +103,10 @@ namespace IBM.Presentation.UI
         {
             var lines=new List<string>();if(Data.Exp>1)lines.Add(Bonus(CollectionBonus.Exp)+" "+Percent(Data.Exp));
             if(Data.Vitality>1)lines.Add(Bonus(CollectionBonus.Vitality)+" "+Percent(Data.Vitality));
+            if(Data.Reset>1)lines.Add(Bonus(CollectionBonus.Reset)+" "+Percent(Data.Reset));
+            if(Data.PortableEquip)lines.Add(T("retention.ready"));
             if(lines.Count==0)lines.Add(T("no.bonuses"));
             string text=string.Join(full?"\n\n":"     ·     ",lines);
-            if(Data.Reset>1||Data.PortableEquip)
-            {
-                text+=(full?"\n\n"+T("pending"):"\n"+T("pending.short"));
-                if(full){if(Data.Reset>1)text+="\n"+Bonus(CollectionBonus.Reset)+" "+Percent(Data.Reset);if(Data.PortableEquip)text+="\n"+T("unlock")+": Portable Equip";text+="\n"+T("effect.pending");}
-            }
             if(full)text+="\n\n"+T("bonus.explanation");return text;
         }
         public static string Source(CollectionData row)=>GameLocalization.Text(row.Definition.Id+".source")+"\n\n"+GameLocalization.Text(row.Definition.Id+".rule")+

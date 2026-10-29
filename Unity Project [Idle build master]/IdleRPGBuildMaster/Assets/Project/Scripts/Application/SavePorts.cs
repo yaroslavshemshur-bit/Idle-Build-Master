@@ -45,7 +45,13 @@ namespace IBM.Application
         public void Save(GameSession session)
         {
             if (session == null) throw new ArgumentNullException(nameof(session));
-            byte[] bytes = _codec.Encode(session.CaptureAtSafePoint(), _catalog);
+            SaveSnapshot(session.CaptureAtSafePoint());
+        }
+
+        public void SaveSnapshot(GameState snapshot)
+        {
+            if(snapshot==null)throw new ArgumentNullException(nameof(snapshot));
+            byte[] bytes = _codec.Encode(snapshot, _catalog);
             // Decode before writing so unsupported state cannot replace a valid generation.
             _codec.Decode(bytes, _catalog, _versions);
             _store.Commit(bytes);
