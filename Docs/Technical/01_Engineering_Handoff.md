@@ -1,5 +1,9 @@
 # Engineering baseline and chat handoff
 
+## Task 6 merged into dev — 2026-10-29
+
+Owner explicitly requested a separate merge commit while preserving unrelated changes. `feature/reset-upgrades-game-integration` through `0c49ccd` is merged into `dev` with `--no-ff` as **`183b553`**, parents `f4e4c28` / `0c49ccd`, without conflicts. Merge and feature trees are identical (`649ac04785125d0f7297c08f383af53237a29963`); the successful **169/169 EditMode** evidence applies unchanged, so tests were not repeated for this Git-only operation. All 18 unrelated working-tree entries are preserved, with matching existence/SHA256 before and after the merge. Current branch is dev. This supersedes the feature hold below, without claiming unperformed Play/visual/device acceptance or starting task 7.
+
 ## Reset upgrades integration, task 6 — 2026-10-29
 
 - Owner requested task 6 in a new branch. `feature/reset-upgrades-game-integration` starts at dev / `f4e4c28`: Application/Domain and dependency tests **`3ca664b`**, production UI/builder/localization and callback tests **`91bfe84`**, dormant zero-weight normal credits **`7ea44d8`**. Current work stays on this feature pending owner Play/visual acceptance; dev and unrelated Materials/font changes are preserved. Task 7 was not started. This supersedes task-6-unstarted statuses in the historical entries below.
