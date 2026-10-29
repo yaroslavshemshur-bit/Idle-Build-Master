@@ -12,6 +12,7 @@ namespace IBM.Presentation.UI
         public PowerChoiceInfoView powerInfo;
         public PowersBrowserPanelPresenter powersBrowser;
         public ResetPanelPresenter reset;
+        public ResetPreparationPresenter resetFlow;
         public CollectionsPanelPresenter collections;
         public SettingsWindowPresenter settings;
         public Button swapResume;

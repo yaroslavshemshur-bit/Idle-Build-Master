@@ -24,6 +24,8 @@ namespace IBM.Presentation
         private long _pendingMicroseconds;
         private bool _away;
         private bool _paused;
+        public bool ResetConfirmationPaused {get;private set;}
+        public void SetResetConfirmationPaused(bool value)=>ResetConfirmationPaused=value;
         public GameSession Session { get; private set; }
         public ContentCatalog Content { get; private set; }
         public BalanceCatalog Balance { get; private set; }
@@ -66,6 +68,8 @@ namespace IBM.Presentation
         public CommandResult Execute(GameCommand command)
         {
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");
+            if(command is StartNewRunCommand)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetPreparationRequired");
+            if(ResetConfirmationPaused)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetConfirmationRequired");
             CombatBuildTransition transition = _clockAdjustment == null ? null :
                 new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content, Balance), _clockAdjustment);
             var result = Session.Execute(command, transition, Balance, transition);
@@ -73,22 +77,12 @@ namespace IBM.Presentation
             return result;
         }
 
-        // A voluntary reset is an application command; presentation can expose it later.
+        // The old production shortcut cannot bypass preparation, payout or retention.
+        [Obsolete("Use Reset preparation and ConfirmReset.")]
         public CommandResult StartNewRun()
         {
-            if (_away) throw new InvalidOperationException("Cannot reset while the game is suspended.");
-            var bytes = new byte[8];
-            using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
-            var result = Execute(new StartNewRunCommand(Guid.NewGuid().ToString("N"),
-                Session.ReadView().Revision, Guid.NewGuid().ToString("N"),
-                BitConverter.ToUInt64(bytes, 0), DateTime.UtcNow));
-            if (result.Status == CommandStatus.Applied)
-            {
-                _pendingMicroseconds = 0;
-                _frameResidue = new RealTimeResidue();
-                Save();
-            }
-            return result;
+            if(Session==null)throw new InvalidOperationException("GameRoot is not initialized.");
+            return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetPreparationRequired");
         }
 
         public CommandResult ConfirmReset(string runId,string summaryContext,IEnumerable<ContentId> powers)
@@ -101,6 +95,7 @@ namespace IBM.Presentation
             var result=Session.ExecutePersisted(command,snapshot=>_saves.SaveSnapshot(snapshot),Balance);
             if(result.Status==CommandStatus.Applied)
             {
+                ResetConfirmationPaused=false;
                 _pendingMicroseconds=0;_frameResidue=new RealTimeResidue();LastOfflineSettlement=default;
                 ViewChanged?.Invoke(Session.ReadView());
             }
@@ -137,7 +132,7 @@ namespace IBM.Presentation
         public event Action<CombatTimelineResult> CombatPresented;
         private void Update()
         {
-            if (_gameplay == null || _away) return;
+            if (_gameplay == null || _away || ResetConfirmationPaused) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
             long revision=Session.ReadView().Revision;

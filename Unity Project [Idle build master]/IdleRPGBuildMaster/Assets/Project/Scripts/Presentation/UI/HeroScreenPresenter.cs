@@ -56,8 +56,11 @@ namespace IBM.Presentation.UI
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
             if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);
             view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);
-            view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);Refresh();
+            view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);
             view.reset?.BindPort(value as IResetScreenPort);
+            view.resetFlow?.BindPort(value as IResetPreparationScreenPort);
+            Refresh();
+            if(view.resetFlow?.Phase==ResetFlowPhase.Result&&!RequiredChoice())ShowPanel(GameplayPanel.Reset);
         }
         public void BindEquipmentQueue(IEquipmentQueueScreenPort value)
         {
@@ -82,12 +85,14 @@ namespace IBM.Presentation.UI
                 comparisonScroll=view.equipmentSwap?.scroll.verticalNormalizedPosition??1,
                 collectionFilter=view.collections?.Filter??0,collectionScroll=view.collections?.scroll.verticalNormalizedPosition??1,
                 resetMode=view.reset?.ModeIndex??0,resetScroll=view.reset?.scroll.verticalNormalizedPosition??1,
+                resetFlow=view.resetFlow?.CaptureView(),
                 settings=view.settings!=null&&view.settings.gameObject.activeSelf,settingsScroll=view.settings?.scroll.verticalNormalizedPosition??1};
         }
         public void RestoreView(GameplayViewState state)
         {
             if(state==null||model==null||state.runId!=model.RunId)return;
             mode=state.mode==1||state.mode==10||state.mode==0?state.mode:1;
+            view.resetFlow?.RestoreView(state.resetFlow);
             var panel=state.tab==(int)GameplayPanel.Equipment?GameplayPanel.Equipment:
                 state.tab==(int)GameplayPanel.Powers&&view.powersBrowser?.Data!=null?GameplayPanel.Powers:
                 state.tab==(int)GameplayPanel.Reset&&view.reset?.Data!=null?GameplayPanel.Reset:
@@ -111,10 +116,12 @@ namespace IBM.Presentation.UI
             if(view.equipmentSwap!=null&&state.candidateContext==queueData?.ContextId)view.equipmentSwap.scroll.verticalNormalizedPosition=Position(state.comparisonScroll);
             if(view.collections!=null)view.collections.scroll.verticalNormalizedPosition=Position(state.collectionScroll);
             if(view.reset!=null){view.reset.SelectMode(Mathf.Clamp(state.resetMode,0,2));view.reset.Reflow();view.reset.scroll.verticalNormalizedPosition=Position(state.resetScroll);}
+            if(view.resetFlow?.InfoId!=null&&view.resetFlow.gameObject.activeSelf)
+            {var power=view.resetFlow.Data.Powers.FirstOrDefault(p=>p.Id==view.resetFlow.InfoId);if(power!=null)Show(catalog.Text(power.Id),PowerDescriptionText.Format(power));}
             if(model.PowerOffer.Count==0)
             {
                 if(!string.IsNullOrEmpty(state.inspectionSlot)&&panel==GameplayPanel.Equipment&&!state.comparison)view.equipment?.InspectSlot(state.inspectionSlot);
-                else if(state.dialog)Show(state.dialogTitle??"",state.dialogBody??"");
+                else if(state.dialog&&view.resetFlow?.InfoId==null)Show(state.dialogTitle??"",state.dialogBody??"");
                 if(state.settings){ShowSettings();if(view.settings!=null)view.settings.scroll.verticalNormalizedPosition=Position(state.settingsScroll);}
             }
         }
@@ -155,11 +162,25 @@ namespace IBM.Presentation.UI
                 view.reset.PurchaseRequested+=PurchaseReset;
                 view.reset.PrepareRequested+=PrepareReset;
             }
+            if(view.resetFlow!=null)
+            {
+                view.resetFlow.OpenRequested+=()=>ShowPanel(GameplayPanel.Reset);
+                view.resetFlow.EquipmentRequested+=()=>SelectTab((int)GameplayPanel.Equipment);
+                view.resetFlow.Inspect+=Show;
+                view.resetFlow.Changed+=()=>{if(view.resetFlow.Phase==ResetFlowPhase.Closed)ShowPanel(GameplayPanel.Reset);};
+                view.resetFlow.CloseResultRequested+=()=>ShowPanel(GameplayPanel.Hero);
+                view.resetFlow.Committed+=()=>
+                {
+                    CloseEquipmentInspection();queueData=null;offerKey="";selectedPower=null;powerInfoId=null;choiceDialog=false;
+                    view.dialog.SetActive(false);view.equipment?.Refresh();Refresh();ShowPanel(GameplayPanel.Reset);
+                };
+            }
             if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);}
             view.dialogClose.onClick.AddListener(()=>
             {
                 if(powerInfoId!=null){powerInfoId=null;SetPowerInfo(false);view.dialog.SetActive(false);Refresh();return;}
                 CloseEquipmentInspection();settingsOpen=false;view.dialog.SetActive(false);
+                view.resetFlow?.CloseInfo();
             });
             if(view.powerChoice!=null)
             {
@@ -201,7 +222,7 @@ namespace IBM.Presentation.UI
         private bool RequiredChoice()
         {
             if(port!=null)model=port.Read(mode);
-            if(model==null||model.PowerOffer.Count==0)return false;
+            if(model==null||model.PowerOffer.Count==0)return view.resetFlow?.BlocksInput==true;
             PowerChoice();return true;
         }
         public void OpenWorld()
@@ -235,6 +256,8 @@ namespace IBM.Presentation.UI
             view.powerChoice?.gameObject.SetActive(false);
             view.powersBrowser?.gameObject.SetActive(panel==GameplayPanel.Powers);
             view.reset?.gameObject.SetActive(panel==GameplayPanel.Reset);
+            view.resetFlow?.ShowInResetTab(panel==GameplayPanel.Reset);
+            if(panel==GameplayPanel.Reset&&view.resetFlow?.Active==true)view.reset?.gameObject.SetActive(false);
             view.collections?.gameObject.SetActive(panel==GameplayPanel.Collections);
             // The bottom Equipment tab is the return route under the new contract.
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
@@ -350,6 +373,7 @@ namespace IBM.Presentation.UI
         private void PrepareReset()
         {
             if(RequiredChoice()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
+            if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();return;}
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
         }
@@ -362,6 +386,8 @@ namespace IBM.Presentation.UI
             view.collections?.Refresh();
             view.powersBrowser?.RefreshFromPort();
             view.reset?.RefreshFromPort();
+            var resetWasActive=view.resetFlow?.Active==true;view.resetFlow?.RefreshFromPort();
+            if(!resetWasActive&&view.resetFlow?.Phase==ResetFlowPhase.Result&&model.PowerOffer.Count==0)ShowPanel(GameplayPanel.Reset);
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
@@ -390,6 +416,7 @@ namespace IBM.Presentation.UI
                 choiceDialog=false;selectedPower=null;powerInfoId=null;offerKey="";SetPowerInfo(false);
                 view.powerChoice.Bind(null);view.dialog.SetActive(false);ClearChoices();
                 ShowPanel((GameplayPanel)SelectedTab,SelectedTab==(int)GameplayPanel.Equipment&&queueData?.Count>0);
+                if(view.resetFlow?.Phase==ResetFlowPhase.Result)ShowPanel(GameplayPanel.Reset);
             }
         }
         private void Show(string title,string body)
@@ -406,6 +433,7 @@ namespace IBM.Presentation.UI
             equipmentInspectionOpen=equipment&&view.equipment!=null&&view.equipment.InspectionSlotId!=null;
             settingsOpen=false;
             ClearChoices();view.dialog.SetActive(true);view.dialogTitle.text=title;view.dialogBody.text=body;
+            view.dialog.transform.SetAsLastSibling();
             view.dialogClose.gameObject.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);
         }
         private void ClearChoices(){foreach(var c in choices){c.gameObject.SetActive(false);Destroy(c.gameObject);}choices.Clear();}
@@ -428,6 +456,7 @@ namespace IBM.Presentation.UI
         }
         private void PowerChoice()
         {
+            view.resetFlow?.SuspendForChoice();
             CloseEquipmentInspection();
             view.settings?.Close();settingsOpen=false;
             bool same=offerKey==model.PowerOfferContext;
