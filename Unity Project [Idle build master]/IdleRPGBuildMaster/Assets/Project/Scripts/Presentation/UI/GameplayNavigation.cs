@@ -1,4 +1,5 @@
 using System;
+using IBM.Application;
 
 namespace IBM.Presentation.UI
 {
@@ -10,6 +11,8 @@ namespace IBM.Presentation.UI
     {
         EquipmentQueueData ReadEquipmentQueue();
     }
+    public interface IEquipmentDecisionPort:IEquipmentQueueScreenPort
+    {CommandResult DecideEquipment(string contextId,ulong candidateId,bool sell);}
 
     public sealed class EquipmentQueueData
     {

@@ -57,7 +57,7 @@ namespace IBM.Application
             if (state.Run.PendingPowerChoiceMilestones.Count != 0)
             {
                 _session.GenerateNextPowerOffer(_offers);
-                return null;
+                state=_session.CaptureAtSafePoint();
             }
             if (!state.Combat.Active && !IsDowned(state.Combat))
             {

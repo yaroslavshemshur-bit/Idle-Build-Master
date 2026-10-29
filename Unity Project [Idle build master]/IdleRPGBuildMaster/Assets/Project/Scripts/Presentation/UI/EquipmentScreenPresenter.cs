@@ -37,6 +37,8 @@ namespace IBM.Presentation.UI
             Inspect?.Invoke(card.InspectionTitle(),card.InspectionBody());
         }
         public void CloseInspection()=>InspectionSlotId=null;
+        public void InspectSlot(string id)
+        {foreach(var card in cards)if(card.SlotId==id){InspectCard(card);return;}}
         private void Update(){if(Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+.2f;Refresh();}}
         public void Refresh()
         {

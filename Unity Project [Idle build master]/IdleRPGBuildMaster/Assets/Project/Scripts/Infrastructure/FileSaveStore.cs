@@ -28,6 +28,19 @@ namespace IBM.Infrastructure
             return candidates;
         }
 
+        // Pre-release policy explicitly selected by the owner: one fresh save epoch,
+        // not migration. Only this store's own generations/temporary files are reset.
+        public void PrepareDevelopmentSchema(int schema)
+        {
+            if(schema<1)throw new ArgumentOutOfRangeException(nameof(schema));
+            Directory.CreateDirectory(_directory);
+            string marker=Path.Combine(_directory,"development-schema.txt");
+            if(File.Exists(marker)&&File.ReadAllText(marker)==schema.ToString(System.Globalization.CultureInfo.InvariantCulture))return;
+            foreach(var old in Generations())File.Delete(old.path);
+            foreach(var temporary in Directory.GetFiles(_directory,"save-*.bin.tmp-*",SearchOption.TopDirectoryOnly))File.Delete(temporary);
+            File.WriteAllText(marker,schema.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+
         public void Commit(byte[] snapshotBytes)
         {
             if (snapshotBytes == null || snapshotBytes.Length == 0) throw new ArgumentException("Snapshot is empty.", nameof(snapshotBytes));

@@ -51,6 +51,9 @@ namespace IBM.Application
         public List<ContentId> PendingPowerOffer { get; }
         public ContentId ActivePowerOfferMilestoneId { get; internal set; }
         public List<ItemInstanceState> Inventory { get; }
+        // Registry of equipped items and unresolved drops; not a player inventory.
+        // Acquisition order is durable; the newest pending ID is offered first.
+        public List<ulong> PendingEquipment { get; }
         public ulong NextItemSequence { get; set; } = 1;
         public Dictionary<string, ulong> EquippedItems { get; }
         public RunState(string runId, ContentId firstStage)
@@ -66,6 +69,7 @@ namespace IBM.Application
             OwnedPowers = new HashSet<ContentId>();
             PendingPowerOffer = new List<ContentId>();
             Inventory = new List<ItemInstanceState>();
+            PendingEquipment = new List<ulong>();
             EquippedItems = new Dictionary<string, ulong>(StringComparer.Ordinal);
         }
         private RunState(RunState other)
@@ -81,6 +85,7 @@ namespace IBM.Application
             PendingPowerOffer = new List<ContentId>(other.PendingPowerOffer);
             ActivePowerOfferMilestoneId = other.ActivePowerOfferMilestoneId;
             Inventory = new List<ItemInstanceState>(other.Inventory.Count);
+            PendingEquipment = new List<ulong>(other.PendingEquipment);
             NextItemSequence = other.NextItemSequence;
             foreach (var item in other.Inventory) Inventory.Add(item.Copy());
             EquippedItems = new Dictionary<string, ulong>(other.EquippedItems, StringComparer.Ordinal);
@@ -187,9 +192,10 @@ namespace IBM.Application
         public bool Procedural { get; set; }
         public ItemRarity Rarity { get; set; }
         public bool Locked { get; set; }
+        public ContentId SourceLocationId { get; set; }
         public ItemInstanceState Copy() => new ItemInstanceState { InstanceId = InstanceId, DefinitionId = DefinitionId,
             ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
-            Rarity = Rarity, Locked = Locked };
+            Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
     public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike }
 
@@ -550,7 +556,9 @@ namespace IBM.Application
                         ValidateItemAffixes(item, _catalog);
                         var granted = item.Copy();
                         granted.InstanceId = draft.Run.NextItemSequence++;
+                        granted.SourceLocationId = stage.LocationId;
                         draft.Run.Inventory.Add(granted);
+                        draft.Run.PendingEquipment.Add(granted.InstanceId);
                         itemCount = checked(itemCount + 1);
                     }
                 }
@@ -672,7 +680,9 @@ namespace IBM.Application
                 ValidateItemAffixes(item, _catalog);
                 var granted = item.Copy();
                 granted.InstanceId = draft.Run.NextItemSequence++;
+                granted.SourceLocationId = stage.LocationId;
                 draft.Run.Inventory.Add(granted);
+                draft.Run.PendingEquipment.Add(granted.InstanceId);
                 grantedItems.Add(granted.Copy());
             }
             draft.Random.Loot.State = lootRandom.State;
@@ -746,10 +756,6 @@ namespace IBM.Application
             var stage = _catalog.Stages[_state.Run.SelectedStageId];
             if (stage.IsBossStage && _state.Run.CompletedStages.Contains(stage.Id))
                 throw new InvalidOperationException("Required Boss cannot be farmed again in this run.");
-            if (_state.Run.PendingPowerOffer.Count != 0 ||
-                (_state.Run.PendingPowerChoiceMilestones.Count != 0 &&
-                 EligiblePowers(_state, FindMilestone(_state.Run.PendingPowerChoiceMilestones[0])).Count != 0))
-                throw new InvalidOperationException("An eligible Power choice must be resolved before combat continues.");
             ContentId expected;
             if (stage.IsBossStage) expected = stage.EncounterIds[0];
             else if (_state.Run.CompletedStages.Contains(stage.Id)) expected = stage.EncounterIds[stage.EncounterIds.Count - 1];
@@ -822,6 +828,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is ResolveEquipmentCommand decision)return ResolveEquipment(draft,decision,equipmentTransition);
             if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition);
             if (command is StartNewRunCommand reset)
             {
@@ -865,24 +872,20 @@ namespace IBM.Application
                     draft.Run.ActivePowerOfferMilestoneId != draft.Run.PendingPowerChoiceMilestones[0])
                     return "NoActivePowerOffer";
                 if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
+                if(HasBuildClock(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
                 draft.Run.PendingPowerChoiceMilestones.RemoveAt(0);
                 draft.Run.PendingPowerOffer.Clear();
                 draft.Run.ActivePowerOfferMilestoneId = default;
+                if(HasBuildClock(draft.Combat))equipmentTransition.Apply(_state.Copy(),draft,"power");
                 return null;
             }
-            if (command is SetItemLockCommand itemLock)
-            {
-                var item = FindItem(draft.Run, itemLock.ItemInstanceId);
-                if (item == null) return "ItemNotOwned";
-                item.Locked = itemLock.Locked;
-                return null;
-            }
+            if (command is SetItemLockCommand)return "ItemLockUnavailable";
             if (command is BuyStatUpgradeCommand buy)
             {
                 if (!Enum.IsDefined(typeof(PrimaryStatKind), buy.Stat)) return "UnknownPrimaryStat";
                 if (purchaseBalance == null) return "StatBalanceRequired";
-                if (draft.Combat.Active && primaryStatTransition == null) return "LiveStatPolicyRequired";
+                if (HasBuildClock(draft.Combat) && primaryStatTransition == null) return "LiveStatPolicyRequired";
                 var id = PrimaryStatProgression.Id(buy.Stat);
                 draft.Run.PurchasedStats.TryGetValue(id, out long previous);
                 if (previous < 0 || buy.Count <= 0 || buy.Count > long.MaxValue - previous) return "StatPurchaseLimit";
@@ -891,29 +894,22 @@ namespace IBM.Application
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;
-                if (draft.Combat.Active) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);
+                if (HasBuildClock(draft.Combat)) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);
                 return null;
             }
             if (command is EquipItemCommand equip)
             {
+                if(draft.Run.PendingEquipment.Contains(equip.ItemInstanceId))return "UsePendingEquipmentDecision";
                 var item = FindItem(draft.Run, equip.ItemInstanceId);
                 if (item == null) return "ItemNotOwned";
                 if (!_catalog.Items.TryGetValue(item.DefinitionId, out var definition)) return "UnknownItemDefinition";
                 string slot = definition.Slot;
-                if (draft.Combat.Active && equipmentTransition == null) return "LiveEquipmentPolicyRequired";
+                if (HasBuildClock(draft.Combat) && equipmentTransition == null) return "LiveEquipmentPolicyRequired";
                 draft.Run.EquippedItems[slot] = item.InstanceId;
-                if (draft.Combat.Active) equipmentTransition.Apply(_state.Copy(), draft, slot);
+                if (HasBuildClock(draft.Combat)) equipmentTransition.Apply(_state.Copy(), draft, slot);
                 return null;
             }
-            if (command is UnequipItemCommand unequip)
-            {
-                if (string.IsNullOrWhiteSpace(unequip.Slot) || !draft.Run.EquippedItems.ContainsKey(unequip.Slot))
-                    return "SlotNotEquipped";
-                if (draft.Combat.Active && equipmentTransition == null) return "LiveEquipmentPolicyRequired";
-                draft.Run.EquippedItems.Remove(unequip.Slot);
-                if (draft.Combat.Active) equipmentTransition.Apply(_state.Copy(), draft, unequip.Slot);
-                return null;
-            }
+            if (command is UnequipItemCommand)return "UnequipStorageUnavailable";
             return "UnsupportedCommand";
         }
 
@@ -933,7 +929,7 @@ namespace IBM.Application
                 return;
             }
             if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Godlike ||
-                item.AffixIds.Length != (int)item.Rarity)
+                item.AffixIds.Length != EquipmentAffixRules.Count(item.Rarity))
                 throw new InvalidOperationException("Procedural item rarity and affix count disagree.");
             var seen = new HashSet<ContentId>();
             for (int i = 0; i < item.AffixIds.Length; i++)

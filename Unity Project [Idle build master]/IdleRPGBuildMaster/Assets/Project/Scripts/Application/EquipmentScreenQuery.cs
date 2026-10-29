@@ -19,14 +19,16 @@ namespace IBM.Application
         public readonly int Level;
         public readonly ItemRarity Rarity;
         public readonly bool Procedural;
+        public readonly string SourceLocationId;
         public readonly IReadOnlyList<EquipmentStatData> Stats;
         public readonly IReadOnlyList<string> EffectIds;
         public EquippedItemData(string slot, string definitionId, ulong instanceId, int level,
             ItemRarity rarity, bool procedural, IReadOnlyList<EquipmentStatData> stats,
-            IReadOnlyList<string> effectIds)
+            IReadOnlyList<string> effectIds,string sourceLocationId=null)
         {
             Slot=slot; DefinitionId=definitionId; InstanceId=instanceId; Level=level;
             Rarity=rarity; Procedural=procedural;
+            SourceLocationId=sourceLocationId;
             Stats=new List<EquipmentStatData>(stats).AsReadOnly();
             EffectIds=new List<string>(effectIds).AsReadOnly();
         }
@@ -38,7 +40,6 @@ namespace IBM.Application
         {
             if(balance==null)throw new ArgumentNullException(nameof(balance));
             var result=new List<EquippedItemData>();
-            ProceduralGearGenerator generator=null;
             foreach(var equipped in _state.Run.EquippedItems)
             {
                 ItemInstanceState item=null;
@@ -46,10 +47,18 @@ namespace IBM.Application
                     if(candidate.InstanceId==equipped.Value){item=candidate;break;}
                 if(item==null||!_catalog.Items.TryGetValue(item.DefinitionId,out var definition))
                     throw new InvalidOperationException("Equipped item is absent from the authoritative item set.");
+                result.Add(ProjectEquipment(item,equipped.Key,balance));
+            }
+            result.Sort((a,b)=>StringComparer.Ordinal.Compare(a.Slot,b.Slot));
+            return result.AsReadOnly();
+        }
+        private EquippedItemData ProjectEquipment(ItemInstanceState item,string slot,BalanceCatalog balance)
+        {
+                var definition=_catalog.Items[item.DefinitionId];
                 var stats=new List<EquipmentStatData>();
                 if(item.Procedural)
                 {
-                    generator=generator??new ProceduralGearGenerator(_catalog,balance);
+                    var generator=new ProceduralGearGenerator(_catalog,balance);
                     foreach(var affix in item.AffixIds)
                     {
                         var modifier=generator.ResolveAffix(affix,item.ItemLevel);
@@ -58,11 +67,8 @@ namespace IBM.Application
                 }
                 var effects=new List<string>();
                 foreach(var id in definition.EffectIds)effects.Add(id.Value);
-                result.Add(new EquippedItemData(equipped.Key,item.DefinitionId.Value,item.InstanceId,
-                    item.ItemLevel,item.Rarity,item.Procedural,stats,effects));
-            }
-            result.Sort((a,b)=>StringComparer.Ordinal.Compare(a.Slot,b.Slot));
-            return result.AsReadOnly();
+                return new EquippedItemData(slot,item.DefinitionId.Value,item.InstanceId,
+                    item.ItemLevel,item.Rarity,item.Procedural,stats,effects,item.SourceLocationId.Value);
         }
     }
 }

@@ -31,7 +31,7 @@ namespace IBM.Tests.EditMode
             for(int i=0;i<Slots.Length;i++)
             {
                 run.Inventory.Add(new ItemInstanceState{InstanceId=(ulong)i+1,DefinitionId=new ContentId("procedural-"+Slots[i].ToLowerInvariant()),ItemLevel=70,Procedural=true,Rarity=legacy&&i==5?ItemRarity.Godlike:ItemRarity.Common,
-                    AffixIds=Enumerable.Repeat(new ContentId("affix.strength"),legacy&&i==5?6:1).ToArray()});
+                    AffixIds=Enumerable.Repeat(new ContentId("affix.strength"),legacy&&i==5?3:1).ToArray()});
                 run.EquippedItems[Slots[i]]=(ulong)i+1;
             }
             run.Inventory.Add(new ItemInstanceState{InstanceId=100,DefinitionId=new ContentId("procedural-weapon"),ItemLevel=140,Procedural=true,Rarity=ItemRarity.Common,AffixIds=new[]{new ContentId("affix.strength")}});
@@ -41,13 +41,13 @@ namespace IBM.Tests.EditMode
             return new GameSession(new GameState(account,run,new CombatState(),versions,SessionRandomState.Create(19),new OfflineAccountingState()),content);
         }
         [Test]
-        public void ProjectionIsEquippedOnlyImmutableAndPreservesLegacyAffixes()
+        public void ProjectionIsEquippedOnlyImmutableAndPreservesAllAffixes()
         {
             var session=Session(true);var codec=new UnityJsonSaveCodec();var before=codec.Encode(session.CaptureAtSafePoint(),content);
             var data=session.ReadEquipmentScreen(balance);
             Assert.That(data.Select(x=>x.Slot),Is.EquivalentTo(Slots));
             Assert.That(data.Select(x=>x.InstanceId),Is.EquivalentTo(new ulong[]{1,2,3,4,5,6}));
-            Assert.That(data.Single(x=>x.Slot=="Accessory").Stats.Count,Is.EqualTo(6));
+            Assert.That(data.Single(x=>x.Slot=="Accessory").Stats.Count,Is.EqualTo(3));
             Assert.That(data.SelectMany(x=>x.Stats).All(x=>x.Value==GameNumber.FromInt64(14)),Is.True);
             Assert.Throws<NotSupportedException>(()=>((IList<EquippedItemData>)data).Clear());
             Assert.Throws<NotSupportedException>(()=>((IList<EquipmentStatData>)data[0].Stats).Clear());

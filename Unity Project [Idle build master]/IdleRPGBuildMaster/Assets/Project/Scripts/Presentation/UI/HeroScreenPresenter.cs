@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using IBM.Application;
 using IBM.Domain;
 using TMPro;
@@ -59,6 +60,43 @@ namespace IBM.Presentation.UI
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
             Refresh();
         }
+        public GameplayViewState CaptureView()
+        {
+            if(model==null)return null;
+            return new GameplayViewState{runId=model.RunId,tab=SelectedTab,mode=mode,
+                comparison=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf,
+                candidateContext=queueData?.ContextId,powerContext=offerKey,selectedPower=selectedPower,
+                inspectionSlot=equipmentInspectionOpen?view.equipment?.InspectionSlotId:null,
+                dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen,
+                dialogTitle=view.dialogTitle.text,dialogBody=view.dialogBody.text,
+                heroScroll=view.panel.GetComponentInChildren<ScrollRect>(true).verticalNormalizedPosition,
+                equipmentScroll=view.equipment?.scroll.verticalNormalizedPosition??1,
+                comparisonScroll=view.equipmentSwap?.scroll.verticalNormalizedPosition??1,
+                collectionFilter=view.collections?.Filter??0,collectionScroll=view.collections?.scroll.verticalNormalizedPosition??1,
+                settings=view.settings!=null&&view.settings.gameObject.activeSelf,settingsScroll=view.settings?.scroll.verticalNormalizedPosition??1};
+        }
+        public void RestoreView(GameplayViewState state)
+        {
+            if(state==null||model==null||state.runId!=model.RunId)return;
+            mode=state.mode==1||state.mode==10||state.mode==0?state.mode:1;
+            var panel=state.tab==(int)GameplayPanel.Equipment?GameplayPanel.Equipment:
+                state.tab==(int)GameplayPanel.Collections&&view.collections?.Data!=null?GameplayPanel.Collections:GameplayPanel.Hero;
+            ShowPanel(panel,panel==GameplayPanel.Equipment&&state.comparison&&view.equipmentSwap?.Data!=null);
+            view.collections?.SetFilter(Mathf.Clamp(state.collectionFilter,0,2));
+            if(state.powerContext==offerKey&&model.PowerOffer.Contains(state.selectedPower))selectedPower=state.selectedPower;
+            Refresh();Canvas.ForceUpdateCanvases();
+            view.panel.GetComponentInChildren<ScrollRect>(true).verticalNormalizedPosition=Position(state.heroScroll);
+            if(view.equipment!=null)view.equipment.scroll.verticalNormalizedPosition=Position(state.equipmentScroll);
+            if(view.equipmentSwap!=null&&state.candidateContext==queueData?.ContextId)view.equipmentSwap.scroll.verticalNormalizedPosition=Position(state.comparisonScroll);
+            if(view.collections!=null)view.collections.scroll.verticalNormalizedPosition=Position(state.collectionScroll);
+            if(model.PowerOffer.Count==0)
+            {
+                if(!string.IsNullOrEmpty(state.inspectionSlot)&&panel==GameplayPanel.Equipment&&!state.comparison)view.equipment?.InspectSlot(state.inspectionSlot);
+                else if(state.dialog)Show(state.dialogTitle??"",state.dialogBody??"");
+                if(state.settings){ShowSettings();if(view.settings!=null)view.settings.scroll.verticalNormalizedPosition=Position(state.settingsScroll);}
+            }
+        }
+        static float Position(float value)=>float.IsNaN(value)||float.IsInfinity(value)?1:Mathf.Clamp01(value);
         private void Awake()
         {
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!RequiredChoice()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
@@ -78,6 +116,8 @@ namespace IBM.Presentation.UI
             {
                 view.equipmentSwap.Inspect+=Show;
                 view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
+                view.equipmentSwap.EquipRequested+=id=>DecideEquipment(id,false);
+                view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
             view.expButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Hero));
@@ -176,6 +216,17 @@ namespace IBM.Presentation.UI
         {
             if(RequiredChoice()||view.equipment==null)return;
             ShowPanel(GameplayPanel.Equipment);
+        }
+        private void DecideEquipment(ulong id,bool sell)
+        {
+            if(!(port is IEquipmentDecisionPort decisions))return;
+            if(RequiredChoice()){view.equipmentSwap.SetBusy(false);return;}
+            try
+            {
+                var result=decisions.DecideEquipment(queueData?.ContextId,id,sell);
+                Result(result);view.equipment?.Refresh();
+            }
+            finally{view.equipmentSwap.SetBusy(false);}
         }
         private void ReadEquipmentQueue()
         {

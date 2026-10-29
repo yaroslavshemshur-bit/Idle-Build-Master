@@ -1411,7 +1411,7 @@
     { "key": "equipment.level", "text": "Lv." },
     { "key": "equipment.empty", "text": "Empty" },
     { "key": "equipment.empty.info", "text": "This slot is empty. Enemies drop items after equipment is unlocked." },
-    { "key": "equipment.info", "text": "Six slots: weapon, head, chest, gloves, boots and accessory. In the new-item comparison, equip the new item or sell it for EXP based on where it was found. Replacing removes the old item; selling the new item leaves equipped gear unchanged. There is no storage. Up to three regular stats are shown on a card; all properties are available in details. Special effects are shown separately." },
+    { "key": "equipment.info", "text": "Six slots: weapon, head, chest, gloves, boots and accessory. In the comparison, equip the new item or sell it for EXP equal to its Item Level. Replacing removes the old item; selling the new item leaves equipped gear unchanged. Newer drops are shown first. There is no storage. Up to three regular stats are shown on a card; all properties are available in details. Special effects are shown separately." },
     { "key": "equipment.no.special", "text": "No special effect" },
     { "key": "equipment.special.details", "text": "Special effect" },
     { "key": "equipment.named", "text": "Named" },

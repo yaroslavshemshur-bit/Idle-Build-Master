@@ -23,7 +23,7 @@ namespace IBM.Application
                 if (affix.Primary) _primary.Add(affix.Id);
             }
             _all.Sort(); _primary.Sort();
-            if (_primary.Count == 0 || _all.Count < 6 &&
+            if (_primary.Count == 0 || _all.Count < 3 &&
                 catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement)
                 throw new InvalidOperationException("Procedural affix pools cannot serve all rarity tiers.");
         }
@@ -35,11 +35,12 @@ namespace IBM.Application
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
             int rarity = SelectRarity(roll.RarityWeights, lootRandom);
-            var affixes = new ContentId[rarity];
+            int count=EquipmentAffixRules.Count((ItemRarity)rarity);
+            var affixes = new ContentId[count];
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
             var pool = new List<ContentId>(_all);
             if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.Remove(affixes[0]);
-            for (int i = 1; i < rarity; i++)
+            for (int i = 1; i < count; i++)
             {
                 if (pool.Count == 0) throw new InvalidOperationException("Affix pool is exhausted.");
                 int index = (int)lootRandom.NextBounded((uint)pool.Count);

@@ -533,7 +533,7 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
-        public void ManualEquipmentAndLockCommandsPreserveInventoryIdentity()
+        public void LegacyLockAndStorageCommandsAreUnavailable()
         {
             var itemId = new ContentId("test.item.weapon");
             var catalog = new ContentCatalog(
@@ -552,20 +552,19 @@ namespace IBM.Tests.EditMode
             var session = new GameSession(new GameState(new AccountState("profile"), run,
                 new CombatState(), versions, SessionRandomState.Create(19), new OfflineAccountingState()), catalog);
             Assert.That(session.Execute(new SetItemLockCommand("lock", 0, 1, true)).Status,
-                Is.EqualTo(CommandStatus.Applied));
-            Assert.That(session.Execute(new EquipItemCommand("equip", 1, 1)).Status,
+                Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(session.Execute(new EquipItemCommand("equip", 0, 1)).Status,
                 Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.CaptureAtSafePoint().Run.EquippedItems["weapon"], Is.EqualTo(1UL));
-            Assert.That(session.CaptureAtSafePoint().Run.Inventory.Single().Locked, Is.True);
-            Assert.That(session.Execute(new EquipItemCommand("absent", 2, 2)).Reason, Is.EqualTo("ItemNotOwned"));
+            Assert.That(session.CaptureAtSafePoint().Run.Inventory.Single().Locked, Is.False);
+            Assert.That(session.Execute(new EquipItemCommand("absent", 1, 2)).Reason, Is.EqualTo("ItemNotOwned"));
             var codec = new UnityJsonSaveCodec();
             var restored = codec.Decode(codec.Encode(session.CaptureAtSafePoint(), catalog), catalog, versions);
             Assert.That(restored.Run.EquippedItems["weapon"], Is.EqualTo(1UL));
-            Assert.That(restored.Run.Inventory.Single().Locked, Is.True);
-            Assert.That(session.Execute(new UnequipItemCommand("unequip", 2, "weapon")).Status,
-                Is.EqualTo(CommandStatus.Applied));
-            Assert.That(session.CaptureAtSafePoint().Run.EquippedItems, Is.Empty);
-            Assert.That(session.CaptureAtSafePoint().Run.Inventory.Single().Locked, Is.True);
+            Assert.That(restored.Run.Inventory.Single().Locked, Is.False);
+            Assert.That(session.Execute(new UnequipItemCommand("unequip", 1, "weapon")).Reason,Is.EqualTo("UnequipStorageUnavailable"));
+            Assert.That(session.CaptureAtSafePoint().Run.EquippedItems["weapon"], Is.EqualTo(1UL));
+            Assert.That(session.CaptureAtSafePoint().Run.Inventory.Single().Locked, Is.False);
         }
 
         [Test]

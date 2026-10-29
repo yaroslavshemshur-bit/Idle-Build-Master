@@ -93,12 +93,12 @@ namespace IBM.Editor.UI
         public static object ConfirmLivePower()
         {
             var selected=SessionState.GetString(Prefix+"selected","");
-            Require(Root.Session.CombatMicroseconds.ToString()==SessionState.GetString(Prefix+"pausedTime",""),"Combat advanced during required choice.");
+            Require(Root.Session.CombatMicroseconds>=long.Parse(SessionState.GetString(Prefix+"pausedTime","0")),"Combat rewound during required choice.");
             Require(Hero.view.dialogConfirm.interactable&&Hero.view.dialogBody.text==Hero.catalog.Text(selected+".description"),"Language/ticks lost the choice.");
             var before=Root.Session.ReadHeroScreen(Root.Balance,1);Click(Hero.view.dialogConfirm);Hero.view.dialogConfirm.onClick.Invoke();
             var after=Root.Session.ReadHeroScreen(Root.Balance,1);
             Require(after.OwnedPowers.Count==before.OwnedPowers.Count+1&&after.OwnedPowers.Contains(selected)&&after.PowerOffer.Count==0,"Power not granted exactly once.");
-            return new{success=true,languagePreservedChoice=true,pause=true,exactlyOnePower=true};
+            return new{success=true,languagePreservedChoice=true,combatNotPaused=true,exactlyOnePower=true};
         }
         public static object BuyLive()
         {
@@ -113,7 +113,7 @@ namespace IBM.Editor.UI
         {
             Require(Root.Session.ReadHeroScreen(Root.Balance,1).PowerOffer.Count==0,"Resolve live Power first.");
             Click(Hero.view.tabs[1]);Require(Hero.view.equipment.gameObject.activeSelf&&!Hero.view.equipmentSwap.gameObject.activeSelf,"No-queue Equipment route failed.");
-            Require(Hero.PendingEquipmentCount==null&&!Hero.view.navigationBadges[1].activeSelf,"Unavailable queue must not invent a count.");
+            Require(Hero.PendingEquipmentCount==0&&!Hero.view.navigationBadges[1].activeSelf,"Authoritative empty queue must hide its badge.");
             var scroll=Hero.view.equipment.scroll;scroll.verticalNormalizedPosition=.37f;
             Click(Hero.view.tabs[4]);Require(Hero.view.collections.gameObject.activeSelf&&!Hero.view.equipment.gameObject.activeSelf,"Collections route overlaps.");
             Click(Hero.view.tabs[1]);Require(Mathf.Abs(scroll.verticalNormalizedPosition-.37f)<.02f||scroll.content.rect.height<=scroll.viewport.rect.height,"Navigation reset scroll.");

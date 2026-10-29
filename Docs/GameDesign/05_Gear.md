@@ -1,7 +1,17 @@
 # 05 — Gear
 
-**Status:** v0.6 — manual sale for EXP approved; pricing formula pending
+**Status:** v0.7 — pending queue and temporary ItemLevel sale curve
 **Date:** 2026-10-28
+
+## Owner clarification — 2026-10-29 (supersedes pending decisions below)
+
+Temporary sale EXP equals the item's **Item Level**, independent of rarity or income multipliers. Keep this calculation in one replaceable rule; retain the item's source Location for the later final pricing design. Never infer origin from the player's current Location.
+
+Online and offline drops enter a durable unresolved queue, newest first. Accepting equips into the matching slot and destroys the displaced instance without paying for it; selling pays once for the new candidate and leaves equipped gear unchanged. Each decision removes that candidate atomically and advances to the newest remaining one, or to equipped gear when empty. Browsing gear does not resolve anything. A newly arriving candidate must not turn an old pointer gesture into a decision about another item.
+
+Combat continues through all UI, including the required Power choice. Save/relaunch preserves the queue and current view, with existing combat snapshot restoration; restarting the current fight is not approved. A voluntary run reset deletes pending drops with that run. Queue acquisition credits Collections once; inspection/equip/sale/load are not new acquisitions.
+
+No backward compatibility work is required during this pre-release iteration. The owner explicitly selected clearing old test progress and creating a fresh save. Save schema 3 uses a one-time development epoch reset; subsequent starts retain the new save. The following dated migration/pricing questions are historical, not blockers for this implementation.
 
 ## Owner revision — 2026-10-28
 

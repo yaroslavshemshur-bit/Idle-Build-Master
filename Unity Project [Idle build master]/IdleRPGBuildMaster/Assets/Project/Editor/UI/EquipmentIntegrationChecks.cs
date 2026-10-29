@@ -52,7 +52,7 @@ namespace IBM.Editor.UI
                     run.Inventory.Add(new ItemInstanceState{InstanceId=(ulong)i+1,DefinitionId=new ContentId("procedural-"+slots[i].ToLowerInvariant()),Procedural=true,ItemLevel=70,Rarity=(ItemRarity)(i+1),AffixIds=Enumerable.Repeat(new ContentId("affix.strength"),new[]{1,1,2,2,3,3}[i]).ToArray()});
                     run.EquippedItems[slots[i]]=(ulong)i+1;
                 }
-                run.Inventory.Add(new ItemInstanceState{InstanceId=100,DefinitionId=new ContentId("procedural-head"),Procedural=true,ItemLevel=140,Rarity=ItemRarity.Godlike,AffixIds=Enumerable.Repeat(new ContentId("affix.vitality"),6).ToArray()});
+                run.Inventory.Add(new ItemInstanceState{InstanceId=100,DefinitionId=new ContentId("procedural-head"),Procedural=true,ItemLevel=140,Rarity=ItemRarity.Godlike,AffixIds=Enumerable.Repeat(new ContentId("affix.vitality"),3).ToArray()});
                 run.Inventory.Add(new ItemInstanceState{InstanceId=101,DefinitionId=new ContentId("hobgoblin-bulwark"),ItemLevel=70});run.NextItemSequence=102;
                 var account=new AccountState("equipment-ui-check");account.DiscoveredStages.Add(root.Content.StartingStageId);
                 var state=new GameState(account,run,new CombatState(),root.Session.CaptureAtSafePoint().Versions,SessionRandomState.Create(55),new OfflineAccountingState());
@@ -63,10 +63,10 @@ namespace IBM.Editor.UI
                 head.inspect.onClick.Invoke();Require(hero.view.dialog.activeSelf&&panel.InspectionSlotId=="Head","Equipment inspection did not open.");
                 port.Equip(100);panel.Refresh();
                 Require(head.ItemInstanceId==100&&hero.view.dialogBody.text==head.InspectionBody()&&hero.view.dialog.activeSelf,"Open inspection kept displaced item.");
-                Require(head.overflow.gameObject.activeSelf&&head.InspectionBody().Split('\n').Length>=9,"Legacy affixes missing from inspection.");
+                Require(!head.overflow.gameObject.activeSelf&&head.InspectionBody().Split('\n').Length>=6,"Authored affixes missing from inspection.");
                 hero.view.modes[0].onClick.Invoke();
                 Require(hero.view.dialog.activeSelf&&hero.view.statValues[1].text==UiNumber.Format(port.Read(1).Purchases[1].Value),"Hero refresh lost inspection or gear stats.");
-                results.Add("replacement: card, open inspection, all six legacy affixes and hero stats");
+                results.Add("replacement: card, open inspection, all six authored affixes and hero stats");
                 var before=codec.Encode(port.session.CaptureAtSafePoint(),root.Content);
                 head.inspect.onClick.Invoke();panel.Refresh();
                 Require(codec.Encode(port.session.CaptureAtSafePoint(),root.Content).SequenceEqual(before),"Inspection mutated snapshot state.");

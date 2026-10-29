@@ -12,12 +12,24 @@ namespace IBM.Presentation.UI
     }
     // Only this adapter knows the composition root; Views never receive GameSession.
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
         public event Action<CombatTimelineResult> CombatAdvanced{add{root.CombatPresented+=value;}remove{root.CombatPresented-=value;}}
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
+        public EquipmentQueueData ReadEquipmentQueue()
+        {
+            var data=root.Session.ReadPendingEquipment(root.Balance);
+            return new EquipmentQueueData(data.ContextId,data.Count,data.Candidate==null?null:new EquipmentSwapData(data.Current,data.Candidate,data.SaleExp));
+        }
+        public CommandResult DecideEquipment(string contextId,ulong candidateId,bool sell)
+        {
+            var data=root.Session.ReadPendingEquipment(root.Balance);
+            if(data.ContextId!=contextId||data.Candidate?.InstanceId!=candidateId)
+                return new CommandResult(CommandStatus.Rejected,root.Session.ReadView().Revision,"StaleCandidate");
+            return Execute(new ResolveEquipmentCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,data.RunId,candidateId,sell));
+        }
         public CollectionsData ReadCollections()=>root.Session.ReadCollections();
         public CommandResult ClaimCollection(string id,int tier)=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,id,tier));
         public CommandResult ClaimAllCollections()=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision));
