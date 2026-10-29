@@ -69,7 +69,7 @@ namespace IBM.Application
                         modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                             effect.Magnitude, effect.SourceStat));
                 }
-            return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance),
+            return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance,account),
                 _balance, modifiers);
         }
 

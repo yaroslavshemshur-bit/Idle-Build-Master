@@ -46,6 +46,8 @@ namespace IBM.Domain
         void Handle(ScheduledEvent scheduled, SimulationScheduler scheduler);
     }
 
+    public interface IScheduledBoundary { bool StopRequested { get; } }
+
     // Mechanics choose phase priorities; this scheduler only guarantees stable key ordering.
     public sealed class SimulationScheduler
     {
@@ -85,6 +87,8 @@ namespace IBM.Domain
                 Now = entry.Due;
                 handler.Handle(entry, this);
                 processed++;
+                if(handler is IScheduledBoundary boundary&&boundary.StopRequested)
+                    return new AdvanceResult(AdvanceStatus.Yielded,Now,processed,"EncounterBoundary");
             }
             handler.AdvanceContinuous(Now, target);
             Now = target;

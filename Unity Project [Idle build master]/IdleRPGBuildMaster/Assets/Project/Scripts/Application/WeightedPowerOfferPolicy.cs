@@ -31,6 +31,10 @@ namespace IBM.Application
 
         public IReadOnlyList<ContentId> CreateOffer(ProgressMilestone milestone,
             IReadOnlyList<ContentId> eligiblePowers, IRandomStream random)
+            =>CreateOffer(milestone,eligiblePowers,random,0);
+
+        public IReadOnlyList<ContentId> CreateOffer(ProgressMilestone milestone,
+            IReadOnlyList<ContentId> eligiblePowers, IRandomStream random,int additional)
         {
             if (eligiblePowers == null || random == null) throw new ArgumentNullException();
             var pool = new List<ContentId>();
@@ -43,7 +47,7 @@ namespace IBM.Application
             pool.Sort();
             if (pool.Count == 0)
                 throw new InvalidOperationException("Normal Power offer has no candidate with positive authored weight.");
-            var offer = new ContentId[Math.Min(_optionCount, pool.Count)];
+            var offer = new ContentId[Math.Min(_optionCount+additional, pool.Count)];
             for (int i = 0; i < offer.Length; i++)
             {
                 double total = 0d;

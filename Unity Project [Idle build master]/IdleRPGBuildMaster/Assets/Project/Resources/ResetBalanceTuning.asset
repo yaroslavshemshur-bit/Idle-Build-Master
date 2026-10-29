@@ -1,0 +1,236 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cdcfafdaa9a4681b24947f1ce1be381, type: 3}
+  m_Name: ResetBalanceTuning
+  m_EditorClassIdentifier: IBM.Authoring::IBM.Authoring.BalanceTuningAsset
+  revision: reset-v1
+  parameters:
+  - id: reset.price.exp
+    kind: 0
+    coefficient: 1
+    exponent: 1
+  - id: reset.ratio.exp
+    kind: 0
+    coefficient: 15
+    exponent: -1
+  - id: reset.cap.exp
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.str
+    kind: 0
+    coefficient: 25
+    exponent: 0
+  - id: reset.ratio.str
+    kind: 0
+    coefficient: 5
+    exponent: 0
+  - id: reset.cap.str
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.vit
+    kind: 0
+    coefficient: 25
+    exponent: 0
+  - id: reset.ratio.vit
+    kind: 0
+    coefficient: 5
+    exponent: 0
+  - id: reset.cap.vit
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.agi
+    kind: 0
+    coefficient: 25
+    exponent: 0
+  - id: reset.ratio.agi
+    kind: 0
+    coefficient: 5
+    exponent: 0
+  - id: reset.cap.agi
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.dex
+    kind: 0
+    coefficient: 25
+    exponent: 0
+  - id: reset.ratio.dex
+    kind: 0
+    coefficient: 5
+    exponent: 0
+  - id: reset.cap.dex
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.choices
+    kind: 0
+    coefficient: 5
+    exponent: 2
+  - id: reset.ratio.choices
+    kind: 0
+    coefficient: 1
+    exponent: 3
+  - id: reset.cap.choices
+    kind: 0
+    coefficient: 4
+    exponent: 0
+  - id: reset.price.powers
+    kind: 0
+    coefficient: 1
+    exponent: 4
+  - id: reset.ratio.powers
+    kind: 0
+    coefficient: 1
+    exponent: 5
+  - id: reset.cap.powers
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.compression
+    kind: 0
+    coefficient: 25
+    exponent: 1
+  - id: reset.ratio.compression
+    kind: 0
+    coefficient: 5
+    exponent: 1
+  - id: reset.cap.compression
+    kind: 0
+    coefficient: 9
+    exponent: 0
+  - id: reset.price.equipment
+    kind: 0
+    coefficient: 1
+    exponent: 3
+  - id: reset.ratio.equipment
+    kind: 0
+    coefficient: 1
+    exponent: 1
+  - id: reset.cap.equipment
+    kind: 0
+    coefficient: 94
+    exponent: 0
+  - id: reset.price.regen
+    kind: 0
+    coefficient: 1
+    exponent: 2
+  - id: reset.ratio.regen
+    kind: 0
+    coefficient: 1
+    exponent: 1
+  - id: reset.cap.regen
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.overkill
+    kind: 0
+    coefficient: 1
+    exponent: 4
+  - id: reset.ratio.overkill
+    kind: 0
+    coefficient: 1
+    exponent: 1
+  - id: reset.cap.overkill
+    kind: 0
+    coefficient: 299
+    exponent: 0
+  - id: reset.price.limit
+    kind: 0
+    coefficient: 1
+    exponent: 5
+  - id: reset.ratio.limit
+    kind: 0
+    coefficient: 1
+    exponent: 2
+  - id: reset.cap.limit
+    kind: 0
+    coefficient: 98
+    exponent: 0
+  - id: reset.price.amp.str
+    kind: 0
+    coefficient: 1
+    exponent: 6
+  - id: reset.ratio.amp.str
+    kind: 0
+    coefficient: 5
+    exponent: 1
+  - id: reset.cap.amp.str
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.amp.vit
+    kind: 0
+    coefficient: 1
+    exponent: 6
+  - id: reset.ratio.amp.vit
+    kind: 0
+    coefficient: 5
+    exponent: 1
+  - id: reset.cap.amp.vit
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.amp.agi
+    kind: 0
+    coefficient: 1
+    exponent: 6
+  - id: reset.ratio.amp.agi
+    kind: 0
+    coefficient: 5
+    exponent: 1
+  - id: reset.cap.amp.agi
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.price.amp.dex
+    kind: 0
+    coefficient: 1
+    exponent: 6
+  - id: reset.ratio.amp.dex
+    kind: 0
+    coefficient: 5
+    exponent: 1
+  - id: reset.cap.amp.dex
+    kind: 0
+    coefficient: 2147483647
+    exponent: 0
+  - id: reset.effect.exp
+    kind: 0
+    coefficient: 15
+    exponent: -1
+  - id: reset.effect.regen
+    kind: 0
+    coefficient: 2
+    exponent: 0
+  - id: reset.effect.retention.decay
+    kind: 0
+    coefficient: 9
+    exponent: -1
+  - id: reset.effect.overkill.decay
+    kind: 0
+    coefficient: 99
+    exponent: -2
+  - id: reset.effect.overkill.cap
+    kind: 0
+    coefficient: 95
+    exponent: -2
+  - id: reset.effect.amplifier.decay
+    kind: 0
+    coefficient: 98
+    exponent: -2
+  - id: reset.effect.amplifier.cap
+    kind: 0
+    coefficient: 5
+    exponent: -1

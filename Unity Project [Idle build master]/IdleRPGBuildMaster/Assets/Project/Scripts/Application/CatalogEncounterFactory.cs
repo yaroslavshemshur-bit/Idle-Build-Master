@@ -39,9 +39,10 @@ namespace IBM.Application
             else
             {
                 state.Run.StageRequiredClears.TryGetValue(stage.Id, out long clears);
-                if (clears < 0 || clears >= stage.BaseRequiredEncounters)
+                int required=StageTraversal.Required(state.Run,stage,state.Account);
+                if (clears < 0 || clears >= required)
                     throw new InvalidOperationException("Stage clear count is outside its authored profile.");
-                encounterId = stage.EncounterIds[stage.EncounterIds.Count == 1 ? 0 : checked((int)clears)];
+                encounterId = stage.EncounterIds[StageTraversal.SourceIndex(stage,required,clears)];
             }
             var encounter = _content.Encounters[encounterId];
             var heroStats = new CatalogHeroStatSnapshotProvider(_content, _balance).Resolve(state);

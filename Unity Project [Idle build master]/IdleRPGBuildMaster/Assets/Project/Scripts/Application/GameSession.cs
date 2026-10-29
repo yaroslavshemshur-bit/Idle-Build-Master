@@ -13,6 +13,13 @@ namespace IBM.Application
         public Dictionary<ContentId, long> CollectionCounters { get; }
         public Dictionary<ContentId, long> CollectionClaims { get; }
         public long CompletedRunCount { get; internal set; }
+        public GameNumber ResetPoints { get; internal set; }
+        public Dictionary<ContentId,long> ResetUpgrades { get; } = new Dictionary<ContentId,long>();
+        public HashSet<ContentId> DefeatedBosses { get; } = new HashSet<ContentId>();
+        public bool HeroWasDowned { get; internal set; }
+        public bool ResetUnlocked { get; internal set; }
+        public ResetTuning ResetTuning {get;internal set;}=ResetTuning.Baseline;
+        public string ResetTuningHash {get;internal set;}
         public AccountState(string profileId)
         {
             if (string.IsNullOrWhiteSpace(profileId)) throw new ArgumentException("Profile ID is required.", nameof(profileId));
@@ -26,6 +33,10 @@ namespace IBM.Application
         {
             ProfileId = other.ProfileId;
             CompletedRunCount = other.CompletedRunCount;
+            ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
+            ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
+            foreach(var p in other.ResetUpgrades)ResetUpgrades.Add(p.Key,p.Value);
+            foreach(var id in other.DefeatedBosses)DefeatedBosses.Add(id);
             DiscoveredStages = new HashSet<ContentId>(other.DiscoveredStages);
             UnlockedPowers = new HashSet<ContentId>(other.UnlockedPowers);
             CollectionCounters = new Dictionary<ContentId, long>(other.CollectionCounters);
@@ -45,6 +56,8 @@ namespace IBM.Application
         public HashSet<ContentId> CompletedStages { get; }
         public List<ContentId> CompletedStageOrder { get; }
         public Dictionary<ContentId, long> StageRequiredClears { get; }
+        public Dictionary<ContentId,long> StageEncounterRequirements { get; } = new Dictionary<ContentId,long>();
+        public int HighestResetDepth { get; internal set; }
         public HashSet<ContentId> TriggeredMilestones { get; }
         public List<ContentId> PendingPowerChoiceMilestones { get; }
         public HashSet<ContentId> OwnedPowers { get; }
@@ -79,6 +92,8 @@ namespace IBM.Application
             CompletedStages = new HashSet<ContentId>(other.CompletedStages);
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
             StageRequiredClears = new Dictionary<ContentId, long>(other.StageRequiredClears);
+            foreach(var p in other.StageEncounterRequirements)StageEncounterRequirements.Add(p.Key,p.Value);
+            HighestResetDepth=other.HighestResetDepth;
             TriggeredMilestones = new HashSet<ContentId>(other.TriggeredMilestones);
             PendingPowerChoiceMilestones = new List<ContentId>(other.PendingPowerChoiceMilestones);
             OwnedPowers = new HashSet<ContentId>(other.OwnedPowers);
@@ -450,10 +465,21 @@ namespace IBM.Application
         private readonly ContentCatalog _catalog;
         private const int RecentOperationLimit = 1024;
 
-        public GameSession(GameState state, ContentCatalog catalog)
+        public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            if(resetTuning!=null)
+            {
+                if(!string.IsNullOrEmpty(_state.Account.ResetTuningHash)&&_state.Account.ResetTuningHash!=resetTuning.Hash)
+                    throw new IncompatibleSaveException("Reset balance changed; explicit compatibility handling required.");
+                _state.Account.ResetTuning=resetTuning;
+            }
+            if(!string.IsNullOrEmpty(_state.Account.ResetTuningHash)&&_state.Account.ResetTuningHash!=_state.Account.ResetTuning.Hash)
+                throw new IncompatibleSaveException("Reset balance changed; explicit compatibility handling required.");
+            _state.Account.ResetTuningHash=_state.Account.ResetTuning.Hash;
+            ResetRules.Validate(_state.Account);
+            ResetProgress.InitializeCurrentFacts(_state,_catalog);
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
         }
 
@@ -587,6 +613,9 @@ namespace IBM.Application
                 return new PowerOfferResult(false, _state.Revision, default, Array.Empty<ContentId>());
             var milestone = FindMilestone(run.PendingPowerChoiceMilestones[0]);
             var eligible = EligiblePowers(_state, milestone);
+            if(eligible.Count==0)
+                foreach(var credit in run.PendingPowerChoiceMilestones)
+                {var next=FindMilestone(credit);var pool=EligiblePowers(_state,next);if(pool.Count>0){milestone=next;eligible=pool;break;}}
             if (eligible.Count == 0)
                 return new PowerOfferResult(false, _state.Revision, milestone.Id, Array.Empty<ContentId>());
             var draft = _state.Copy();
@@ -596,7 +625,9 @@ namespace IBM.Application
             else
             {
                 if (policy == null) throw new InvalidOperationException("Normal Power choice needs an authored offer policy.");
-                proposed = policy.CreateOffer(milestone, eligible.AsReadOnly(), random);
+                proposed = policy is WeightedPowerOfferPolicy weighted
+                    ? weighted.CreateOffer(milestone,eligible.AsReadOnly(),random,ResetRules.Level(draft.Account,"choices"))
+                    : policy.CreateOffer(milestone, eligible.AsReadOnly(), random);
             }
             if (proposed == null || proposed.Count == 0)
                 throw new InvalidOperationException("Offer policy returned no options despite an eligible pool.");
@@ -625,9 +656,11 @@ namespace IBM.Application
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
                 bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
-                onHitControl);
+                onHitControl,draft.Account,!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage);
             draft.Combat = result.Combat;
             draft.Random = result.Random;
+            if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
+            foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
             _state = draft;
             return result;
         }
@@ -670,7 +703,7 @@ namespace IBM.Application
             var lootRandom = Pcg32.Restore(draft.Random.Loot.State, draft.Random.Loot.Increment);
             var reward = needsPolicy
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
-                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)), Array.Empty<ItemInstanceState>());
+                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
@@ -693,6 +726,7 @@ namespace IBM.Application
             bool stageCompleted = false;
             if (stage.IsBossStage)
             {
+                draft.Account.DefeatedBosses.Add(stage.Id);
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
                 stageCompleted = true;
@@ -701,14 +735,15 @@ namespace IBM.Application
             {
                 draft.Run.StageRequiredClears.TryGetValue(stage.Id, out long previous);
                 long next = checked(previous + 1);
-                if (next > stage.BaseRequiredEncounters)
+                int required=StageTraversal.Required(draft.Run,stage,draft.Account);
+                if (next > required)
                     throw new InvalidOperationException("Stage progress exceeds the authored requirement.");
                 draft.Run.StageRequiredClears[stage.Id] = next;
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (index < 0) throw new InvalidOperationException("Stage is absent from its Location order.");
                 foreach (var milestone in LocationProgression.Crossed(location, index,
-                    stage.BaseRequiredEncounters, checked((int)next), draft.Account.CompletedRunCount == 0))
+                    required, checked((int)next), draft.Account.CompletedRunCount == 0))
                 {
                     if (!draft.Run.TriggeredMilestones.Add(milestone.Id)) continue;
                     milestones.Add(milestone);
@@ -717,7 +752,8 @@ namespace IBM.Application
                     else if (milestone.Kind == ProgressMilestoneKind.PowerChoice)
                         draft.Run.PendingPowerChoiceMilestones.Add(milestone.Id);
                 }
-                if (next == stage.BaseRequiredEncounters)
+                ResetProgress.Credit(draft,_catalog,stage,required,next);
+                if (next == required)
                 {
                     draft.Run.CompletedStages.Add(stage.Id);
                     draft.Run.CompletedStageOrder.Add(stage.Id);
@@ -763,11 +799,12 @@ namespace IBM.Application
             else
             {
                 _state.Run.StageRequiredClears.TryGetValue(stage.Id, out long completed);
-                if (completed < 0 || completed >= stage.BaseRequiredEncounters)
+                int required=StageTraversal.Required(_state.Run,stage,_state.Account);
+                if (completed < 0 || completed >= required)
                     throw new InvalidOperationException("Invalid current Stage progress.");
                 if (stage.EncounterIds.Count == 1) expected = stage.EncounterIds[0];
                 else if (stage.EncounterIds.Count == stage.BaseRequiredEncounters)
-                    expected = stage.EncounterIds[checked((int)completed)];
+                    expected = stage.EncounterIds[StageTraversal.SourceIndex(stage,required,completed)];
                 else throw new InvalidOperationException("Stage encounter profiles must be one shared profile or one per required clear.");
             }
             if (prepared.EncounterId != expected)
@@ -790,6 +827,8 @@ namespace IBM.Application
                     throw new InvalidOperationException("Prepared encounter enemy differs from content.");
             var draft = _state.Copy();
             bool carry = false;
+            if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
+                draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             foreach (var effect in _state.Combat.Effects)
                 foreach (var actor in _state.Combat.Actors)
                     if (actor.IsHero && effect.OwnerActorId == actor.InstanceId &&
@@ -829,6 +868,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is PurchaseResetUpgradeCommand resetPurchase)return PurchaseReset(draft,resetPurchase,equipmentTransition,purchaseBalance);
             if(command is ResolveEquipmentCommand decision)return ResolveEquipment(draft,decision,equipmentTransition);
             if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition);
             if (command is StartNewRunCommand reset)
@@ -872,12 +912,12 @@ namespace IBM.Application
                 if(choice.ExpectedOfferContext!=null&&choice.ExpectedOfferContext!=PowerChoiceIdentity.For(draft.Run))
                     return "StalePowerOffer";
                 if (draft.Run.PendingPowerChoiceMilestones.Count == 0 || draft.Run.PendingPowerOffer.Count == 0 ||
-                    draft.Run.ActivePowerOfferMilestoneId != draft.Run.PendingPowerChoiceMilestones[0])
+                    !draft.Run.PendingPowerChoiceMilestones.Contains(draft.Run.ActivePowerOfferMilestoneId))
                     return "NoActivePowerOffer";
                 if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
                 if(HasBuildClock(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
-                draft.Run.PendingPowerChoiceMilestones.RemoveAt(0);
+                draft.Run.PendingPowerChoiceMilestones.Remove(draft.Run.ActivePowerOfferMilestoneId);
                 draft.Run.PendingPowerOffer.Clear();
                 draft.Run.ActivePowerOfferMilestoneId = default;
                 if(HasBuildClock(draft.Combat))equipmentTransition.Apply(_state.Copy(),draft,"power");

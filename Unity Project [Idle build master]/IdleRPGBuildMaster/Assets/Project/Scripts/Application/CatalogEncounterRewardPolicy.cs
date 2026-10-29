@@ -31,6 +31,7 @@ namespace IBM.Application
                 throw new InvalidOperationException("Reward encounter is absent from the active catalog.");
             var exp = encounter.ExpBudget;
             exp=exp.Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp));
+            exp=exp.Multiply(ResetRules.ExpFactor(snapshot.Account));
             var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
             owned.Sort();
             foreach (var power in owned)

@@ -27,7 +27,7 @@ namespace IBM.Application
                 scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Revive &&
                     e.Owner.Value == hero.InstanceId);
                 var remaining = hero.MaxHp.Subtract(hero.Hp);
-                var rate = CombatMath.DeathRegenerationPerSecond(current, _balance);
+                var rate = CombatMath.DeathRegenerationPerSecond(current, _balance).Multiply(ResetRules.DeathFactor(after.Account));
                 long delay = FullHpDelay(remaining, rate, scheduler.Now);
                 scheduler.Schedule(new SimTime(checked(scheduler.Now.Microseconds + delay)),
                     _revivePriority, ScheduledEventKind.Revive,
@@ -60,6 +60,8 @@ namespace IBM.Application
         {
             if (remaining.CompareTo(GameNumber.Zero) <= 0) return 0;
             if (rate.CompareTo(GameNumber.Zero) <= 0) throw new InvalidOperationException("Death regeneration must be positive.");
+            if(rate.Divide(GameNumber.FromInt64(1000000)).CompareTo(remaining)>0)
+                throw new NotSupportedException("Sub-microsecond recovery needs an exact sub-unit timeline; purchase was not committed.");
             long limit = long.MaxValue - now.Microseconds;
             long upper = 1;
             while (!Recovered(upper, remaining, rate))

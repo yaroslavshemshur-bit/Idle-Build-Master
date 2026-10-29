@@ -53,7 +53,9 @@ namespace IBM.Presentation
             var state = !restoring
                 ? NewGame(Content, versions)
                 : _saves.RestoreOrThrow();
-            Session = new GameSession(state, Content);
+            var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
+            if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
+            Session = new GameSession(state, Content,ResetTuning.Compile(resetTuning.Compile()));
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
             else Save();
