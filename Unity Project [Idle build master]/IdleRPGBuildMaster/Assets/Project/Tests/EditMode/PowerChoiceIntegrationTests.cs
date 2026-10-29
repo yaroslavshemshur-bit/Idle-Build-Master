@@ -69,7 +69,7 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
-        [Test] public void AllRealPowersHaveLocalizedContentAndTemporarySOPresentation()
+        [Test] public void AllRealPowersHaveLocalizedContentAndDedicatedSOPresentation()
         {
             var session=new GameSession(State(),content);
             var catalog=AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoicePresentation.asset");catalog.Validate();
@@ -79,7 +79,9 @@ namespace IBM.Tests.EditMode
                 foreach(var id in content.Powers.Keys)
                 {
                     var power=session.ReadPowerDescription(id.Value);var card=catalog.Project(power);
-                    Assert.That(card.Level,Is.EqualTo(1));Assert.That(card.Tier,Is.EqualTo(1));Assert.That(catalog.IconFor(id.Value),Is.SameAs(catalog.fallbackIcon));
+                    Assert.That(card.Level,Is.EqualTo(1));Assert.That(card.Tier,Is.EqualTo(1));
+                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/PowerIcons/power_"+id.Value+".png");
+                    Assert.That(expected,Is.Not.Null);Assert.That(catalog.IconFor(id.Value),Is.SameAs(expected));
                     Assert.That(table.ContainsKey(id.Value),Is.True);
                     foreach(var effect in power.Effects)Assert.That(table.ContainsKey(effect.Id.Value+".format"),Is.True);
                     string description=card.Description;
@@ -219,7 +221,7 @@ namespace IBM.Tests.EditMode
                 panel.Reflow();panel.scroll.verticalNormalizedPosition=.35f;panel.cards[0].info.onClick.Invoke();
                 Assert.That(hero.view.dialog.activeSelf,Is.True);Assert.That(hero.view.dialogConfirm.gameObject.activeSelf,Is.False);
                 Assert.That(hero.view.powerInfo.gameObject.activeSelf,Is.True);
-                Assert.That(hero.view.powerInfo.icon.sprite,Is.SameAs(panel.catalog.presentation.fallbackIcon));
+                Assert.That(hero.view.powerInfo.icon.sprite,Is.SameAs(panel.catalog.presentation.IconFor(panel.Data[0].Id)));
                 Assert.That(hero.view.dialogBody.gameObject.activeSelf,Is.False);
                 GameLocalization.SetLanguage(GameLocalization.Language=="ru"?"en":"ru");Call(hero,"RefreshLanguage");panel.Reflow();
                 Assert.That(hero.view.dialogBody.text,Is.EqualTo(panel.Data[0].Description));

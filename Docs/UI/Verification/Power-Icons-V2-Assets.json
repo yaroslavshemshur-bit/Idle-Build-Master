@@ -1,0 +1,32 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "success": true,
+    "count": 10,
+    "routes": [
+      "choice",
+      "browser",
+      "reset-preparation"
+    ],
+    "sprites": [
+      "Assets/Project/Art/UI/PowerIcons/power_P001.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P002.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P003.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P004.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P005.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P006.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P007.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P008.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P009.png",
+      "Assets/Project/Art/UI/PowerIcons/power_P010.png"
+    ],
+    "size": "512x512",
+    "mipmaps": false,
+    "compression": "Uncompressed",
+    "mesh": "FullRect",
+    "compilationFailed": false,
+    "playMode": false
+  }
+}
