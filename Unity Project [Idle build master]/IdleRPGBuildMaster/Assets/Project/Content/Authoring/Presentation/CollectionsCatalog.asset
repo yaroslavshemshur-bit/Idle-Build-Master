@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d2be4bdc6e7d947aa28809ef875211, type: 3}
+  m_Name: CollectionsCatalog
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.CollectionsCatalog
+  shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  entries:
+  - id: C001
+    icon: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: C002
+    icon: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: C003
+    icon: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: C004
+    icon: {fileID: 0}
+  - id: C005
+    icon: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+  - id: C006
+    icon: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: C007
+    icon: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: C008
+    icon: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  rowHeight: 210
+  rowSpacing: 10

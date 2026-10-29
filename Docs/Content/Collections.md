@@ -35,37 +35,41 @@ I001–I004 remain ordinary run items with named identities. Permanent Collectio
 - C004 counts separate awarded instances. A procedural item and independent named drop from one battle count as two. Moving, equipping, retaining, locking or loading an existing item does not count as acquisition.
 - C005–C008 are keyed by item definition, not instance. The second copy adds no discovery progress/reward; it is still usable run gear and advances C004 once.
 - No kill/damage simulation is invented offline. Only the awarded virtual-clear and item results advance eligible tracks. Offline gains do not advance C003 or any existing live damage/stat achievement by pretending attacks occurred.
-- All counters and awarded tiers persist through reset, including when run equipment is lost.
+- All counters, earned but unclaimed tiers, and claimed tiers persist through reset, including when run equipment is lost.
 
 ## Reward math and grant timing
 
 Each row's reward is the **new factor granted for that tier**, not the total track factor. For C001, completing tiers 1–3 gives `1.01^1 * 1.01^2 * 1.01^3 = 1.01^6`.
 
-For completed tier k, track factors are:
+For claimed tier k, track factors are:
 
 ```
 C001_EXP = C004_EXP = 1.01^(k*(k+1)/2)
 C002_VIT = 1.01^(k*(k+1)/2)
 C003_Reset = 1.02^(k*(k+1)/2)
-C005_VIT = 1.10 if discovered, otherwise 1
+C005_VIT = 1.10 if claimed, otherwise 1
 C006_EXP = C007_EXP = 1.05 for each discovered item, otherwise 1
-C008_VIT = 1.05 if discovered, otherwise 1
+C008_VIT = 1.05 if claimed, otherwise 1
 ```
 
 Each track's factor multiplies the relevant existing independent sources. Do not multiply the full accumulated factor again whenever a counter changes. At five tiers, a 1.01 track contributes about x1.161 and C003 about x1.346. Both EXP tracks together give about x1.348. This is intentionally a small first content set, not an endgame ceiling.
 
 VIT rewards participate in the existing permanent primary-stat multiplier layer before derived HP/Block/Regeneration. Existing live-stat transition rules preserve HP percentage; they do not create a free full heal.
 
-Rewards grant automatically, once, in ascending tier order. A single gain can cross several thresholds. First calculate a battle's rewards using its applicable existing multipliers, then advance Collections; newly earned Collection bonuses affect subsequent reward events, not the triggering payout. C002 unlocks become available after that transaction. Existing saved Power offers are unaffected.
+Progress advances automatically; a single gain can cross several thresholds even while earlier rewards remain unclaimed. Each reward is claimed manually once in ascending tier order, through Claim or Claim All (all Collections, independent of filter). Only claimed rewards apply permanent factors or unlocks. First calculate the battle payout with its existing modifiers, then credit progress. Claiming never repeats the triggering payout or changes a saved Power offer.
 
-Offline reward calculation uses the snapshot of applicable multipliers at the start of the absence. Accumulate qualifying counters and grant crossed tiers on return, after calculating the entire absence; no new reward improves that same absence retroactively.
+Offline reward calculation uses the snapshot of applicable multipliers at the start of the absence. Accumulate qualifying counters and expose crossed tiers as unclaimed on return, after calculating the entire absence; no new reward improves that absence retroactively. Claiming is a separate player action.
 
 ## Completion and future content
 
-Keep the lifetime numeric counter after the last authored tier; show the track as completed and do not invent further rewards. C005–C008 retain their discovered flags. Future authored tiers may use accumulated totals, but must have explicit thresholds and reward definitions before granting anything.
+Keep the lifetime numeric counter after the last authored tier; show the track as completed only after its last reward is claimed (all thresholds reached with pending rewards remains claimable) and do not invent further rewards. C005–C008 retain their discovered flags. Future authored tiers may use accumulated totals, but must have explicit thresholds and reward definitions before granting anything.
 
 These eight tracks exercise repeat farming, fixed bosses, gear acquisition, four unique discoveries, permanent multipliers and an upgrade unlock. No speedrun Collection is included initially: meaningful timing targets will come from later bot runs of the playable game, as requested by the owner.
 
 ## Validation to run with a playable build
 
 Verify online/offline award deduplication, simultaneous multi-tier gains, retained gear not counting as a new find, and bosses granting once per run. Bots should then measure time to each tier, whether C002's unlock is a worthwhile farm target, and how much Collection bonuses change subsequent runs. These gameplay checks have not yet run.
+
+## Runtime scope — 2026-10-29
+
+C001–C005 consume the existing first-Location runtime transactions. C006–C008 remain visible authored tracks with sources explicitly unavailable in this version; Locations 2–4 and their items are not added by this screen. Claimed C003 reset factors and C002 tier-3 Portable Equip access persist, but their consuming systems are not implemented. UI labels these separately: «Эффект станет доступен после подключения системы». They are excluded from active EXP/VIT totals. Future consumers read the existing claimed result and must not grant it again.

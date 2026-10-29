@@ -97,6 +97,10 @@ Checkpoint after important committed actions such as a Power choice, equipment c
 
 ## 6. Migrations and content compatibility
 
+Collections schema 2 (2026-10-29) adds account-owned `collectionClaims` (the last consecutively claimed tier for each stable C001–C008 ID). `collectionCounters` remain lifetime totals; reached tiers are derived from authored thresholds. Both survive `StartNewRunCommand`; offline settlement changes counters only. Claims are committed through the session and immediately saved by the production UI port. Claimed effects without an implemented consumer (C003 reset multiplier, C002 tier-3 Portable Equip) remain saved and must not be issued a second time when that consumer ships.
+
+`CollectionsSaveCompatibility` accepts schema 1 only with identical content/mechanical/rules/numeric/RNG versions and zero/empty legacy counters. The actual schema-1 runtime never advanced Collection counters or applied their rewards, so it migrates to empty claims without inventing past rewards. Nonzero legacy counters are ambiguous and preserve the original save with an explicit incompatibility diagnostic; no earned/claimed mapping is guessed. A future legacy source that actually issued Collection bonuses needs a source-specific mapping before migration.
+
 Migrations are pure ordered transformations `N -> N+1`, with fixtures for each supported version. Work on a copy, validate the result, then persist as a new generation. Keep the original until the migrated generation is verified.
 
 Distinguish:

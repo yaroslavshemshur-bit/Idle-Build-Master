@@ -1,0 +1,141 @@
+{
+  "unityVersion": "6000.6.5f1",
+  "scope": "Session transactions and isolated Play Mode UI; no device build",
+  "functional": [
+    "thresholds remain earned until manual claim; several tiers accumulate",
+    "claim all spans all tracks, exact count and no repeated bonuses",
+    "online clear and named discovery credited once; triggering reward uses previous multiplier",
+    "offline frozen payouts, counters, unique repeats and settlement dedup",
+    "save/load, reset and pending claims independent of physical copies",
+    "live VIT claim rebases HP percentage and combat stats",
+    "production EXP policy only uses claimed Collection factors",
+    "first Boss reward counts once per run and remains independent of claim",
+    "legacy empty schema migrates without rewards; ambiguous counters preserved",
+    "invalid claims rejected on load; stale revision cannot mutate rewards",
+    "UI filters, global bulk count, single detail claim, source, navigation and scroll callbacks",
+    "Raycast claim clicks, title/icon swipes, 48-unit scrollbar drag, wheel to final card and badge clear",
+    "Raycast empty-filter reset after render; no rewards and no bonuses state"
+  ],
+  "layouts": [
+    {
+      "name": "RU tall all",
+      "success": true,
+      "language": "ru",
+      "width": 1206,
+      "height": 2622,
+      "filter": 0,
+      "errors": []
+    },
+    {
+      "name": "RU tall items",
+      "success": true,
+      "language": "ru",
+      "width": 1206,
+      "height": 2622,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "RU short Safe Area items",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "RU short claimed item",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "RU short details",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "RU short pending bonuses",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "EN short pending summary",
+      "success": true,
+      "language": "en",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "EN short empty filter",
+      "success": true,
+      "language": "en",
+      "width": 1080,
+      "height": 1920,
+      "filter": 2,
+      "errors": []
+    },
+    {
+      "name": "EN short panel width 680",
+      "success": true,
+      "language": "en",
+      "width": 1080,
+      "height": 1920,
+      "filter": 0,
+      "errors": []
+    },
+    {
+      "name": "RU short panel width 680",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 0,
+      "errors": []
+    },
+    {
+      "name": "RU short 680 enlarged card text",
+      "success": true,
+      "language": "ru",
+      "width": 1080,
+      "height": 1920,
+      "filter": 0,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    "Collections-All-Tall.png",
+    "Collections-Bonuses-Short.png",
+    "Collections-Claimed-Item-Short.png",
+    "Collections-Details-Short.png",
+    "Collections-Empty-Filter.png",
+    "Collections-Items-Short.png",
+    "Collections-Items-Tall.png",
+    "Collections-Large-Text.png",
+    "Collections-Narrow-EN.png",
+    "Collections-Narrow-RU.png",
+    "Collections-Pending-Summary-EN.png"
+  ],
+  "finalConsole": {
+    "cursor": 357,
+    "session": "f70647a81f8847da86d3266431f20917",
+    "compilationFailed": false,
+    "playErrors": 0,
+    "playWarnings": 0,
+    "preExistingCompileWarnings": 4
+  }
+}

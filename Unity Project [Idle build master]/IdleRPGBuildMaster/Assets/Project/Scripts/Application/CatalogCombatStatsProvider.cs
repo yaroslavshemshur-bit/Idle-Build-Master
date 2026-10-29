@@ -7,13 +7,15 @@ namespace IBM.Application
     public sealed class CatalogCombatStatsProvider : ICombatStatsProvider, ICombatStateStatsProvider
     {
         private readonly RunState _run;
+        private readonly AccountState _account;
         private readonly CatalogHeroStatSnapshotProvider _hero;
         private readonly ICombatStatsProvider _enemy;
 
         public CatalogCombatStatsProvider(RunState run, ContentCatalog catalog, BalanceCatalog balance,
-            ICombatStatsProvider enemy)
+            ICombatStatsProvider enemy,AccountState account=null)
         {
             _run = run?.Copy() ?? throw new ArgumentNullException(nameof(run));
+            _account=account?.Copy();
             _hero = new CatalogHeroStatSnapshotProvider(catalog, balance);
             _enemy = enemy ?? throw new ArgumentNullException(nameof(enemy));
         }
@@ -28,7 +30,7 @@ namespace IBM.Application
         public DerivedStats Resolve(ActorState actor, CombatState combat)
         {
             if (actor == null || combat == null) throw new ArgumentNullException();
-            return actor.IsHero ? _hero.Resolve(_run, combat) : _enemy.Resolve(actor);
+            return actor.IsHero ? _hero.Resolve(_run, combat,_account) : _enemy.Resolve(actor);
         }
     }
 }

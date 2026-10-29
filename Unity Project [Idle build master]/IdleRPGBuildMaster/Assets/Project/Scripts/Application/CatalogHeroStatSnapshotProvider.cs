@@ -20,18 +20,19 @@ namespace IBM.Application
         public DerivedStats Resolve(GameState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
-            return Resolve(state.Run, state.Combat);
+            return Resolve(state.Run, state.Combat,state.Account);
         }
 
-        public DerivedStats Resolve(RunState run, CombatState combat) => Resolver(run, combat).ResolveDerived();
+        public DerivedStats Resolve(RunState run, CombatState combat,AccountState account=null) => Resolver(run, combat,account).ResolveDerived();
 
-        public GameNumber ResolvePrimary(RunState run, CombatState combat, PrimaryStatKind stat) =>
-            Resolver(run, combat).Resolve((CombatStat)(int)stat);
+        public GameNumber ResolvePrimary(RunState run, CombatState combat, PrimaryStatKind stat,AccountState account=null) =>
+            Resolver(run, combat,account).Resolve((CombatStat)(int)stat);
 
-        private CombatStatResolver Resolver(RunState run, CombatState combat)
+        private CombatStatResolver Resolver(RunState run, CombatState combat,AccountState account)
         {
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = new List<StatModifier>();
+            modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,CollectionBonus.Vitality)));
             var powers = new List<ContentId>(run.OwnedPowers);
             powers.Sort();
             foreach (var powerId in powers)
