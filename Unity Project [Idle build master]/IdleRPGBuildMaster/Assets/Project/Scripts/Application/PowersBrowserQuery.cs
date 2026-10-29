@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+
+namespace IBM.Application
+{
+    public sealed class PowerLibraryEntryData
+    {
+        public PowerDescriptionData Power {get;}
+        public bool Unlocked {get;}
+        internal PowerLibraryEntryData(PowerDescriptionData power,bool unlocked){Power=power;Unlocked=unlocked;}
+    }
+    public sealed class PowersBrowserScreenData
+    {
+        public string RunId {get;}
+        public string ContextId {get;}
+        public IReadOnlyList<PowerDescriptionData> Current {get;}
+        public IReadOnlyList<PowerLibraryEntryData> Library {get;}
+        internal PowersBrowserScreenData(string runId,string context,List<PowerDescriptionData> current,List<PowerLibraryEntryData> library)
+        {RunId=runId;ContextId=context;Current=current.AsReadOnly();Library=library.AsReadOnly();}
+    }
+    public sealed partial class GameSession
+    {
+        // Membership/content identity excludes combat time, HP, currency and revision.
+        // This is a read-only projection, not a new unlock or ownership policy.
+        public PowersBrowserScreenData ReadPowersBrowser()
+        {
+            var current=new List<PowerDescriptionData>();var library=new List<PowerLibraryEntryData>();
+            var ids=new List<IBM.Domain.ContentId>(_catalog.Powers.Keys);ids.Sort();
+            var context=new System.Text.StringBuilder();
+            Action<string> append=value=>context.Append(value.Length).Append(':').Append(value);
+            append(_state.Run.RunId);append(_catalog.MechanicalHash);
+            foreach(var id in ids)
+            {
+                var power=ReadPowerDescription(id.Value);
+                bool owned=_state.Run.OwnedPowers.Contains(id),unlocked=_state.Account.UnlockedPowers.Contains(id);
+                if(owned)current.Add(power);
+                library.Add(new PowerLibraryEntryData(power,unlocked));
+                append(id.Value);append(owned?"owned":"absent");append(unlocked?"unlocked":"locked");
+            }
+            return new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library);
+        }
+    }
+}
