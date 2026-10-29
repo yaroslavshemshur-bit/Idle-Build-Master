@@ -1462,6 +1462,8 @@
     { "key": "power.choice.context", "text": "Веха {point}. Выберите одну силу. Бой продолжается." },
     { "key": "power.choice.build", "text": "Текущий билд ({count}):" },
     { "key": "power.choice.candidate", "text": "Открыта в PowerDex. Ещё не получена в этом забеге." },
+    { "key": "powers.browser.unlocked", "text": "Открыта" },
+    { "key": "powers.browser.locked", "text": "Закрыта" },
     { "key": "power.effect.exp", "text": "Доход EXP ×{multiplier}." },
     { "key": "P001.strength.format", "text": "Сила ×{magnitude}." },
     { "key": "P002.agility.format", "text": "Ловкость ×{magnitude}." },

@@ -19,6 +19,7 @@ namespace IBM.Presentation.UI
             catalog=value;Data=data;
             button.interactable=data!=null;
             button.enabled=!browseMode;background.raycastTarget=!browseMode;
+            if(info!=null){info.gameObject.SetActive(!browseMode&&data!=null);info.interactable=!browseMode;}
             nameplate.enabled=!browseMode;title.color=browseMode?value.ink:Color.white;
             if(data==null)return;
             var skin=catalog.Tier(data.Tier);

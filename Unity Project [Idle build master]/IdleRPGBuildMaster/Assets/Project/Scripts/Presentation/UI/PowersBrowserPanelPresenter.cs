@@ -19,21 +19,79 @@ namespace IBM.Presentation.UI
         public IReadOnlyList<PowerChoiceCardView> Rows=>rows;
         public int VisibleCount=>Data==null?0:ActiveTab==0?Data.Current.Count:Data.Library.Count;
         public event Action CloseRequested;
+        public string ContextId {get;private set;}
+        public int RenderVersion {get;private set;}
+        IPowersBrowserScreenPort source;
+        string runId;
         readonly List<PowerChoiceCardView> rows=new List<PowerChoiceCardView>();
         readonly float[] positions={1,1};
+        readonly string[] anchors=new string[2];
+        readonly float[] offsets=new float[2];
         bool dirty=true,restorePosition;
+        bool wired;
         Vector2 lastSize;
         void Awake()
         {
+            Wire();
+        }
+        void Wire()
+        {
+            if(wired)return;wired=true;
             currentTab.onClick.AddListener(()=>SelectTab(0));libraryTab.onClick.AddListener(()=>SelectTab(1));
             close.onClick.AddListener(()=>CloseRequested?.Invoke());
         }
-        void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();restorePosition=true;}
+        void OnEnable(){GameLocalization.Changed+=Refresh;restorePosition=true;RefreshFromPort();Refresh();}
         void OnDisable(){GameLocalization.Changed-=Refresh;SavePosition();scroll.StopMovement();}
         public void Bind(PowersBrowserData data)
-        {Data=data;ActiveTab=0;positions[0]=positions[1]=1;RenderRows();}
+        {source=null;ContextId=null;runId=null;Apply(data,true);}
+        public void BindPort(IPowersBrowserScreenPort port)
+        {
+            source=port;Wire();
+            if(source==null){Bind(null);return;}
+            RefreshFromPort();
+        }
+        public void RefreshFromPort()
+        {
+            if(source==null)return;
+            var model=source.ReadPowersBrowser();
+            if(model==null)throw new InvalidOperationException("Powers browser requires an authoritative snapshot.");
+            if(ContextId==model.ContextId)return;
+            var data=PowersBrowserData.Project(model,catalog.cardStyle.presentation);
+            bool reset=runId!=model.RunId;runId=model.RunId;ContextId=model.ContextId;Apply(data,reset);
+        }
+        void Apply(PowersBrowserData data,bool reset)
+        {
+            Wire();if(!reset)SavePosition();Data=data;
+            if(reset){ActiveTab=0;positions[0]=positions[1]=1;anchors[0]=anchors[1]=null;offsets[0]=offsets[1]=0;}
+            RenderRows();
+        }
         void SavePosition()
-        {if(!restorePosition&&scroll.content.rect.height>0)positions[ActiveTab]=Mathf.Clamp01(scroll.verticalNormalizedPosition);}
+        {
+            if(restorePosition||scroll.content.rect.height<=0)return;
+            positions[ActiveTab]=Position(scroll.verticalNormalizedPosition);anchors[ActiveTab]=null;
+            float top=scroll.content.anchoredPosition.y;
+            foreach(var row in rows)
+            {
+                if(!row.gameObject.activeSelf||row.Data==null)continue;
+                var rect=(RectTransform)row.transform;float y=-rect.anchoredPosition.y;
+                if(y+rect.rect.height<=top)continue;
+                anchors[ActiveTab]=row.Data.Id;offsets[ActiveTab]=top-y;break;
+            }
+        }
+        public PowersBrowserViewState CaptureView()
+        {
+            SavePosition();return new PowersBrowserViewState{tab=ActiveTab,current=positions[0],library=positions[1],
+                currentAnchor=anchors[0],libraryAnchor=anchors[1],currentOffset=offsets[0],libraryOffset=offsets[1]};
+        }
+        public void RestoreView(PowersBrowserViewState state)
+        {
+            if(state==null)return;
+            ActiveTab=Mathf.Clamp(state.tab,0,1);positions[0]=Position(state.current);positions[1]=Position(state.library);
+            anchors[0]=state.currentAnchor;anchors[1]=state.libraryAnchor;
+            offsets[0]=Finite(state.currentOffset);offsets[1]=Finite(state.libraryOffset);RenderRows();
+        }
+        static float Position(float value)=>float.IsNaN(value)||float.IsInfinity(value)?1:Mathf.Clamp01(value);
+        static float Finite(float value)=>float.IsNaN(value)||float.IsInfinity(value)?0:value;
         public void SelectTab(int tab)
         {
             if(tab<0||tab>1)throw new ArgumentOutOfRangeException(nameof(tab));
@@ -42,6 +100,7 @@ namespace IBM.Presentation.UI
         }
         void RenderRows()
         {
+            RenderVersion++;
             var data=Data==null?Array.Empty<PowerChoiceCardData>():ActiveTab==0?Data.Current:Data.Library;
             while(rows.Count<data.Count)
             {
@@ -58,6 +117,8 @@ namespace IBM.Presentation.UI
         public void Refresh()
         {
             if(catalog==null)return;
+            if(!dirty&&!restorePosition)SavePosition();
+            restorePosition=true;
             title.text=GameLocalization.Text("powers.browser.title");
             currentText.text=GameLocalization.Text("powers.browser.current")+" · "+(Data?.Current.Count??0);
             libraryText.text=GameLocalization.Text("powers.browser.library")+" · "+(Data?.Library.Count??0);
@@ -100,7 +161,20 @@ namespace IBM.Presentation.UI
                 row.Arrange(cardWidth,h);y+=h+gap;
             }
             scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(0,y-gap));
-            scroll.verticalNormalizedPosition=positions[ActiveTab];restorePosition=false;
+            float position=positions[ActiveTab];
+            if(anchors[ActiveTab]!=null)
+            {
+                foreach(var row in rows)
+                {
+                    if(!row.gameObject.activeSelf||row.Data?.Id!=anchors[ActiveTab])continue;
+                    float range=Mathf.Max(0,scroll.content.rect.height-scroll.viewport.rect.height);
+                    var rect=(RectTransform)row.transform;
+                    float offset=Mathf.Clamp(offsets[ActiveTab],-gap,Mathf.Max(0,rect.rect.height-.01f));
+                    float target=-rect.anchoredPosition.y+offset;
+                    position=range>0?1-Mathf.Clamp01(target/range):1;break;
+                }
+            }
+            scroll.verticalNormalizedPosition=position;restorePosition=false;
         }
         static void Top(RectTransform rect,float x,float y,float width,float height)
         {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(x,-y);rect.sizeDelta=new Vector2(width,height);}

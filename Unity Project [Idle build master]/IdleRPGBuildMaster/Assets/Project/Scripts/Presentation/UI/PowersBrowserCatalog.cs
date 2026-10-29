@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace IBM.Presentation.UI
 {
+    [Serializable] public sealed class PowersBrowserViewState
+    {
+        public int tab;
+        public float current=1,library=1,currentOffset,libraryOffset;
+        public string currentAnchor,libraryAnchor;
+    }
     [CreateAssetMenu(menuName="IBM/Presentation/Powers Browser Catalog")]
     public sealed class PowersBrowserCatalog : ScriptableObject
     {
@@ -19,6 +25,14 @@ namespace IBM.Presentation.UI
         public IReadOnlyList<PowerChoiceCardData> Library { get; }
         public PowersBrowserData(IReadOnlyList<PowerChoiceCardData> current,IReadOnlyList<PowerChoiceCardData> library)
         {Current=Copy(current);Library=Copy(library);}
+        public static PowersBrowserData Project(IBM.Application.PowersBrowserScreenData model,PowerPresentationCatalog presentation)
+        {
+            presentation.Validate();
+            var current=new List<PowerChoiceCardData>();var library=new List<PowerChoiceCardData>();
+            foreach(var power in model.Current)current.Add(presentation.Project(power));
+            foreach(var entry in model.Library)library.Add(presentation.Project(entry.Power,entry.Unlocked?"powers.browser.unlocked":"powers.browser.locked"));
+            return new PowersBrowserData(current,library);
+        }
         static IReadOnlyList<PowerChoiceCardData> Copy(IReadOnlyList<PowerChoiceCardData> input)
         {
             if(input==null)throw new ArgumentNullException(nameof(input));

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PowersBrowserCardStyle
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.PowerChoiceCatalog
   shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
+  presentation: {fileID: 11400000, guid: bbf5be3ef8eb05748ab16468a5b81ff4, type: 2}
   skins:
   - tier: 1
     cardBase: {fileID: 21300000, guid: 0a542360b3d24584193c73e1eb4f21d1, type: 3}

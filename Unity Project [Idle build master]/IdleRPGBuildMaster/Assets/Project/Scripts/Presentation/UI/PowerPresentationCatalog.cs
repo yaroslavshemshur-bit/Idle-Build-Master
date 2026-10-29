@@ -22,11 +22,11 @@ namespace IBM.Presentation.UI
         {foreach(var entry in entries)if(entry!=null&&entry.powerId==id)return entry;return null;}
         public Sprite IconFor(string id)
         {var icon=Find(id)?.icon;return icon!=null?icon:fallbackIcon;}
-        public PowerChoiceCardData Project(PowerDescriptionData power)
+        public PowerChoiceCardData Project(PowerDescriptionData power,string statusKey=null)
         {
             var entry=Find(power.Id);
             return new PowerChoiceCardData(power.Id,power.Id,power.Id+".description",power.Id,
-                entry?.style??defaultStyle,entry?.displayedLevel??defaultDisplayedLevel,power);
+                entry?.style??defaultStyle,entry?.displayedLevel??defaultDisplayedLevel,power,statusKey);
         }
         public void Validate()
         {

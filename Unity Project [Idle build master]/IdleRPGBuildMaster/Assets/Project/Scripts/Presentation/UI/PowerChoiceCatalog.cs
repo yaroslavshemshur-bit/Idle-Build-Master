@@ -36,14 +36,15 @@ namespace IBM.Presentation.UI
         public int Tier { get; }
         public int Level { get; }
         public IBM.Application.PowerDescriptionData Power { get; }
-        public string Description=>Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power);
-        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null)
+        public string StatusKey {get;}
+        public string Description=>(StatusKey==null?"":GameLocalization.Text(StatusKey)+"\n")+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
+        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))
                 throw new ArgumentException("Power card requires stable presentation and text IDs.");
             if(tier<1||tier>6)throw new ArgumentOutOfRangeException(nameof(tier));
             if(level<1)throw new ArgumentOutOfRangeException(nameof(level));
-            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;
+            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;StatusKey=statusKey;
         }
     }
 }

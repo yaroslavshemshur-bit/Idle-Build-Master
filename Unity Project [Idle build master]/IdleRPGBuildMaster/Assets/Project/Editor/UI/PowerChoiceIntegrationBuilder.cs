@@ -22,7 +22,7 @@ namespace IBM.Editor.UI
             // Save only owned assets; do not save unrelated dirty font caches or the owner's scene.
             AssetDatabase.SaveAssetIfDirty(AssetDatabase.LoadAssetAtPath<PowerChoiceCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoiceCatalog.asset"));
         }
-        static void Edit(string path,Action<GameObject> action)
+        internal static void Edit(string path,Action<GameObject> action)
         {
             string original=System.IO.File.ReadAllText(path);
             var root=PrefabUtility.LoadPrefabContents(path);

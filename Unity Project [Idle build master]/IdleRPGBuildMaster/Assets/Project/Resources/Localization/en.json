@@ -1462,6 +1462,8 @@
     { "key": "power.choice.context", "text": "Milestone {point}. Select one Power. Combat continues." },
     { "key": "power.choice.build", "text": "Current build ({count}):" },
     { "key": "power.choice.candidate", "text": "Unlocked in PowerDex. Not yet acquired this run." },
+    { "key": "powers.browser.unlocked", "text": "Unlocked" },
+    { "key": "powers.browser.locked", "text": "Locked" },
     { "key": "power.effect.exp", "text": "EXP income ×{multiplier}." },
     { "key": "P001.strength.format", "text": "Strength ×{magnitude}." },
     { "key": "P002.agility.format", "text": "Agility ×{magnitude}." },

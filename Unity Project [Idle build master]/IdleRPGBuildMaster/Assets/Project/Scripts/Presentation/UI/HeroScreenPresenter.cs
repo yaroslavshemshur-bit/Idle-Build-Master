@@ -55,7 +55,8 @@ namespace IBM.Presentation.UI
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
             if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);
-            view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);Refresh();
+            view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);
+            view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);Refresh();
         }
         public void BindEquipmentQueue(IEquipmentQueueScreenPort value)
         {
@@ -71,6 +72,7 @@ namespace IBM.Presentation.UI
                 candidateContext=queueData?.ContextId,powerContext=offerKey,selectedPower=selectedPower,
                 powerInfoId=powerInfoId,powerScroll=view.powerChoice?.scroll.verticalNormalizedPosition??1,
                 powerBuildScroll=view.powerChoice?.ownedScroll?.verticalNormalizedPosition??1,
+                powers=view.powersBrowser?.CaptureView(),powersReturnTab=powersReturnTab,powersReturnSwap=powersReturnSwap,
                 inspectionSlot=equipmentInspectionOpen?view.equipment?.InspectionSlotId:null,
                 dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen,
                 dialogTitle=view.dialogTitle.text,dialogBody=view.dialogBody.text,
@@ -85,9 +87,12 @@ namespace IBM.Presentation.UI
             if(state==null||model==null||state.runId!=model.RunId)return;
             mode=state.mode==1||state.mode==10||state.mode==0?state.mode:1;
             var panel=state.tab==(int)GameplayPanel.Equipment?GameplayPanel.Equipment:
+                state.tab==(int)GameplayPanel.Powers&&view.powersBrowser?.Data!=null?GameplayPanel.Powers:
                 state.tab==(int)GameplayPanel.Collections&&view.collections?.Data!=null?GameplayPanel.Collections:GameplayPanel.Hero;
             ShowPanel(panel,panel==GameplayPanel.Equipment&&state.comparison&&view.equipmentSwap?.Data!=null);
             view.collections?.SetFilter(Mathf.Clamp(state.collectionFilter,0,2));
+            view.powersBrowser?.RestoreView(state.powers);
+            powersReturnTab=state.powersReturnTab>=0&&state.powersReturnTab<5?state.powersReturnTab:0;powersReturnSwap=state.powersReturnSwap;
             if(state.powerContext==offerKey&&model.PowerOffer.Contains(state.selectedPower))selectedPower=state.selectedPower;
             Refresh();Canvas.ForceUpdateCanvases();
             if(state.powerContext==offerKey&&model.PowerOffer.Count>0)
@@ -268,7 +273,7 @@ namespace IBM.Presentation.UI
         }
         public bool ShowPowersBrowserPreview(PowersBrowserData data)
         {
-            if(view.powersBrowser==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
+            if(port is IPowersBrowserScreenPort||view.powersBrowser==null||data==null||model!=null&&model.PowerOffer.Count>0)return false;
             view.powersBrowser.Bind(data);OpenPowersBrowser();return true;
         }
         public bool ShowResetPreview(ResetPanelData data)
@@ -279,6 +284,7 @@ namespace IBM.Presentation.UI
         public void OpenPowersBrowser()
         {
             if(RequiredChoice())return;
+            view.powersBrowser?.RefreshFromPort();
             if(view.powersBrowser==null||view.powersBrowser.Data==null)
             {Show(catalog.Text("powers"),model==null?"":string.Join("\n",Names(model.OwnedPowers)));return;}
             if(view.powersBrowser.gameObject.activeSelf)return;
@@ -331,6 +337,7 @@ namespace IBM.Presentation.UI
             if(port==null)return;model=port.Read(mode);
             ReadEquipmentQueue();
             view.collections?.Refresh();
+            view.powersBrowser?.RefreshFromPort();
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
