@@ -138,9 +138,26 @@ namespace IBM.Tests.EditMode
             var all=new ClaimCollectionCommand("all",s.ReadView().Revision);Assert.That(s.Execute(all).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(s.Execute(all).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
             Assert.That(s.Execute(new ClaimCollectionCommand("empty",s.ReadView().Revision)).Reason,Is.EqualTo("NoCollectionRewards"));
             s=Reload(s);Assert.That(s.ReadCollections().Available,Is.Zero);Assert.That(s.ReadCollections().Completed,Is.EqualTo(1));
-            Assert.That(s.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,9)).Within(1e-12));Assert.That(s.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,6)*1.1).Within(1e-12));
+            Assert.That(s.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,9)).Within(1e-12));Assert.That(s.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,3)*1.1).Within(1e-12));
             Assert.That(s.CollectionResetMultiplier,Is.EqualTo(Math.Pow(1.02,3)).Within(1e-12));Assert.That(s.PortableEquipUnlocked,Is.True);
             Assert.That(Claim(s,"C005",1).Status,Is.EqualTo(CommandStatus.Rejected));
+        }
+        [Test] public void EveryTierHasOneRewardAndGuardUnlockDoesNotGrantVitality()
+        {
+            foreach(var definition in CollectionRules.All){Assert.That(definition.Rewards.Count,Is.EqualTo(definition.Thresholds.Count));Assert.That(definition.Rewards.All(r=>r!=null),Is.True);}
+            var state=State();state.Account.CollectionCounters[new ContentId("C002")]=100;state.Account.CollectionClaims[new ContentId("C002")]=2;
+            var session=new GameSession(state,content);double before=session.ReadCollections().Vitality;
+            Assert.That(CollectionRules.Find("C002").Rewards[2].Bonus,Is.EqualTo(CollectionBonus.PortableEquip));
+            Assert.That(Claim(session,"C002",3).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.PortableEquipUnlocked,Is.True);Assert.That(session.ReadCollections().Vitality,Is.EqualTo(before));
+            Assert.That(CollectionRules.FactorNumber(session.CaptureAtSafePoint().Account,CollectionBonus.Vitality),Is.EqualTo(GameNumber.Create(1030301,-6)));
+            var dto=GameSnapshotDto.FromState(session.CaptureAtSafePoint(),content.MechanicalHash);dto.collectionRulesVersion=1;
+            Assert.Throws<IncompatibleSaveException>(()=>dto.ToState(content,versions));dto.collectionRulesVersion=CollectionRules.Version;
+            var restored=new GameSession(dto.ToState(content,versions),content);
+            Assert.That(restored.PortableEquipUnlocked,Is.True);Assert.That(Row(restored,"C002").Claimed,Is.EqualTo(3));Assert.That(restored.ReadCollections().Vitality,Is.EqualTo(before));
+            Assert.That(Claim(restored,"C002",3).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(GameSnapshotDto.FromState(restored.CaptureAtSafePoint(),content.MechanicalHash).collectionRulesVersion,Is.EqualTo(2));
+            Assert.Throws<ArgumentException>(()=>new CollectionTierReward(CollectionBonus.PortableEquip,1.01,GameNumber.Create(101,-2)));
         }
         [Test] public void LiveVitClaimRebasesCombatAndProductionExpUsesOnlyClaimedFactors()
         {

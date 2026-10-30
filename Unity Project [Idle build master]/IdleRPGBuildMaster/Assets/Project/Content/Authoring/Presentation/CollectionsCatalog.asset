@@ -16,19 +16,81 @@ MonoBehaviour:
   entries:
   - id: C001
     icon: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 63
+      y: 85
+      width: 386
+      height: 343
   - id: C002
     icon: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 63
+      y: 85
+      width: 386
+      height: 343
   - id: C003
     icon: {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 63
+      y: 86
+      width: 386
+      height: 341
   - id: C004
     icon: {fileID: 21300000, guid: fb2758f2781436c4dbcf324f2f1f66f8, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 70
+      y: 63
+      width: 372
+      height: 386
   - id: C005
     icon: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 95
+      y: 64
+      width: 322
+      height: 384
   - id: C006
     icon: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 962
+      y: 602
+      width: 263
+      height: 249
   - id: C007
     icon: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 643
+      y: 602
+      width: 250
+      height: 254
   - id: C008
     icon: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    visiblePixels:
+      serializedVersion: 2
+      x: 360
+      y: 602
+      width: 238
+      height: 260
   rowHeight: 210
   rowSpacing: 10
+  panel: {fileID: 21300000, guid: de709ba008f48d242b06fb379cc70bd3, type: 3}
+  inset: {fileID: 21300000, guid: 3d60b9879e15f5c408329d1e8dccaddb, type: 3}
+  brown: {fileID: 21300000, guid: b3f8df07ef94d1a4dbf47d8eb130c343, type: 3}
+  selected: {fileID: 21300000, guid: 8e2f16cb1ad6e9442ad019c5bd36cbe3, type: 3}
+  normal: {fileID: 21300000, guid: 873efd8f02fe92f49b2564808d700056, type: 3}
+  progressBack: {fileID: 21300000, guid: 0aeb2f10b9709074b95a91368487cfa0, type: 3}
+  progressBlue: {fileID: 21300000, guid: ff00ccb06f2e3c949bda075605298823, type: 3}
+  progressGreen: {fileID: 21300000, guid: b80a08a81ad587b44836166745c53ec3, type: 3}
+  check: {fileID: 21300000, guid: 080aa217f1444a649b8dcf272bc9d482, type: 3}
+  info: {fileID: 21300000, guid: 8c96f241270f6ca5f618c703118965e4, type: 3}
+  exp: {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+  vit: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+  reset: {fileID: 21300000, guid: 2c9c4bdaa4b2d15468b911f0c31f1fc4, type: 3}
+  portable: {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
