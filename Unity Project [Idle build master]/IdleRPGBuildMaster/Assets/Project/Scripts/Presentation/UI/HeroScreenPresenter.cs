@@ -136,6 +136,8 @@ namespace IBM.Presentation.UI
         static float Position(float value)=>float.IsNaN(value)||float.IsInfinity(value)?1:Mathf.Clamp01(value);
         private void Awake()
         {
+            HeroPrimaryParameters.Ensure(view,catalog);
+            for(int i=0;i<4;i++){int index=i;view.primaryInfo[i].onClick.AddListener(()=>ShowPrimaryParameterInformation(index));}
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!RequiredChoice()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{if(!RequiredChoice()){mode=m;Refresh();}});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>ShowStatInformation(index,false));}
@@ -441,6 +443,7 @@ namespace IBM.Presentation.UI
             var d=model.Derived;
             var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.00",CultureInfo.InvariantCulture)+catalog.Text("per.second")};
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
+            if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
             if(model.PowerOffer.Count>0)PowerChoice();
             else if(choiceDialog)

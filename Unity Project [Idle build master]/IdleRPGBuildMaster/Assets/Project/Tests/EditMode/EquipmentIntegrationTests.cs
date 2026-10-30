@@ -61,11 +61,11 @@ namespace IBM.Tests.EditMode
             var after=session.ReadEquipmentScreen(balance);
             Assert.That(after.Single(x=>x.Slot=="Weapon").InstanceId,Is.EqualTo(100));
             Assert.That(after.Any(x=>x.InstanceId==1),Is.False);
-            Assert.That(session.ReadHeroScreen(balance,1).Purchases[0].Value,Is.EqualTo(before.Purchases[0].Value.Add(GameNumber.FromInt64(14))));
+            Assert.That(session.ReadHeroScreen(balance,1).PrimaryParameters[0].Value,Is.EqualTo(before.PrimaryParameters[0].Value.Add(GameNumber.FromInt64(14))));
             Assert.That(earlier.Single(x=>x.Slot=="Weapon").InstanceId,Is.EqualTo(1),"Earlier snapshots must stay frozen.");
             var codec=new UnityJsonSaveCodec();var loaded=new GameSession(codec.Decode(codec.Encode(session.CaptureAtSafePoint(),content),content,versions),content);
             Assert.That(loaded.ReadEquipmentScreen(balance).Single(x=>x.Slot=="Weapon").InstanceId,Is.EqualTo(100));
-            Assert.That(loaded.ReadHeroScreen(balance,1).Purchases[0].Value,Is.EqualTo(session.ReadHeroScreen(balance,1).Purchases[0].Value));
+            Assert.That(loaded.ReadHeroScreen(balance,1).PrimaryParameters[0].Value,Is.EqualTo(session.ReadHeroScreen(balance,1).PrimaryParameters[0].Value));
             // This tests the existing internal equip command only. Task 3 owns removal
             // of the displaced instance and the production candidate decision flow.
         }

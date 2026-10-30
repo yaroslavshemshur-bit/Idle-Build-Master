@@ -200,7 +200,7 @@
     },
     {
       "key": "stat.info.0",
-      "text": "Strength increases damage and Block."
+      "text": "Strength increases maximum damage and Block."
     },
     {
       "key": "stat.info.1",
@@ -248,35 +248,35 @@
     },
     {
       "key": "derived.info.0",
-      "text": "Minimum direct-hit damage before target mitigation."
+      "text": "The lowest damage a hit can deal. Enemy Block can reduce this damage."
     },
     {
       "key": "derived.info.1",
-      "text": "Maximum direct-hit damage before target mitigation."
+      "text": "The highest damage a hit can deal. Enemy Block can reduce this damage."
     },
     {
       "key": "derived.info.2",
-      "text": "Maximum hero health."
+      "text": "The hero's maximum health."
     },
     {
       "key": "derived.info.3",
-      "text": "Health restored per second."
+      "text": "Health the hero restores each second."
     },
     {
       "key": "derived.info.4",
-      "text": "Block rating reduces incoming damage with diminishing returns."
+      "text": "Reduces damage taken from enemy hits."
     },
     {
       "key": "derived.info.5",
-      "text": "Accuracy rating is compared to the target Evasion."
+      "text": "Helps your attacks hit enemies. Enemies with high Evasion are harder to hit."
     },
     {
       "key": "derived.info.6",
-      "text": "Evasion rating is compared to the attacker Accuracy."
+      "text": "Helps you dodge enemy attacks. High enemy Accuracy reduces your chance to dodge."
     },
     {
       "key": "derived.info.7",
-      "text": "Attacks per second, derived from Attack Speed rating."
+      "text": "How many times the hero attacks each second."
     },
     {
       "key": "exp.info",
@@ -1808,6 +1808,30 @@
     {"key":"info.life.Alive","text":"Alive"},
     {"key":"info.life.Downed","text":"Downed"},
     {"key":"info.life.Reviving","text":"Recovering"},
-    {"key":"info.life.Dead","text":"Defeated"}
+    {"key":"info.life.Dead","text":"Defeated"},
+    {"key":"r03.primary.0","text":"STR"},
+    {"key":"r03.primary.1","text":"VIT"},
+    {"key":"r03.primary.2","text":"AGI"},
+    {"key":"r03.primary.3","text":"DEX"},
+    {"key":"r03.purchased","text":"Purchased with EXP"},
+    {"key":"r03.purchased.info","text":"Shows how much you have purchased with EXP this run, before bonuses. See Parameters for your total."},
+    {"key":"r03.total.info","text":"Your current stat with all bonuses and combat effects."},
+    {"key":"r03.current","text":"Current value"},
+    {"key":"r03.baseline","text":"Starting stat + EXP growth"},
+    {"key":"r03.level","text":"Level"},
+    {"key":"r03.from","text":"from"},
+    {"key":"r03.source.collections","text":"Collections"},
+    {"key":"r03.source.power","text":"Power"},
+    {"key":"r03.source.equipment","text":"Equipment"},
+    {"key":"r03.source.effect","text":"Temporary effect"},
+    {"key":"r03.source.reset","text":"Reset upgrade"},
+    {"key":"r03.field.MinDamage","text":"Min Damage"},
+    {"key":"r03.field.MaxDamage","text":"Max Damage"},
+    {"key":"r03.field.MaxHp","text":"Max HP"},
+    {"key":"r03.field.Block","text":"Block"},
+    {"key":"r03.field.Accuracy","text":"Accuracy"},
+    {"key":"r03.field.Evasion","text":"Evasion"},
+    {"key":"r03.field.AttackSpeedRating","text":"Attack Speed rating"},
+    {"key":"r03.field.RegenPerSecond","text":"Regen"}
   ]
 }
