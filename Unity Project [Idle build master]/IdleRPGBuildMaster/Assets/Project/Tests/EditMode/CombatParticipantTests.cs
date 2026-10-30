@@ -151,12 +151,26 @@ namespace IBM.Tests.EditMode
         [TestCase(1206,2622,"en",true)][TestCase(1080,1920,"ru",true)]
         public void PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(int width,int height,string lang,bool insets)
         {
-            GameLocalization.SetLanguage(lang);var data=Read(State(true,true));View(data,width,height,insets);hero.ShowActorInformation(data.Actors.First(a=>!a.Hero));var v=Popup.ParticipantView;
+            GameLocalization.SetLanguage(lang);var state=State(true,true);var enemy=state.Combat.Actors.First(a=>!a.IsHero);
+            state.Combat.Boss.PhaseId=content.BossCycles[content.Enemies[enemy.DefinitionId].BehaviorId].FortifyPhaseId;
+            state.Combat.Effects.Add(new EffectInstanceState{InstanceId=1,DefinitionId=new ContentId("P005.stun"),OwnerActorId=enemy.InstanceId,SourceActorId=1,CreatedAt=new SimTime(0),ExpiresAt=new SimTime(1000000),Stacks=1});
+            var data=Read(state);View(data,width,height,insets);hero.ShowActorInformation(data.Actors.First(a=>!a.Hero));var v=Popup.ParticipantView;
             Canvas.ForceUpdateCanvases();v.Reflow();Canvas.ForceUpdateCanvases();
             Assert.That(v.card.rect.width,Is.GreaterThan(0));Assert.That(v.content.rect.height,Is.GreaterThan(v.viewport.rect.height));
             Assert.That(v.statsRoot.GetComponent<Mask>(),Is.Not.Null);Assert.That(v.statsRoot.GetComponent<RectMask2D>(),Is.Null);
             Assert.That(v.scroll.verticalScrollbar,Is.Not.Null);Assert.That(v.hpFill.type,Is.EqualTo(Image.Type.Filled));
             Assert.That(v.statRows.Select(r=>r.background.sprite).Distinct().Count(),Is.EqualTo(1));Assert.That(v.statRows[0].background.color,Is.Not.EqualTo(v.statRows[1].background.color));
+            Assert.That(v.statRows.All(r=>r.icon.sprite!=null&&r.icon.gameObject.activeSelf),Is.True,"All seven combat icons must resolve catalog IDs");
+            Assert.That(v.statsTitle.fontSize/v.card.rect.width,Is.GreaterThan(.05f));
+            Assert.That(v.statRows[0].label.fontStyle,Is.EqualTo(FontStyles.Normal));
+            Assert.That(v.primaryRows.All(r=>r.icon.rectTransform.rect.width>=90),Is.True);
+            Assert.That(v.typeLabel.transform.parent.GetComponent<RectTransform>().rect.width,Is.LessThan(v.identityRect.rect.width*.8f));
+            Assert.That(v.portrait,Is.TypeOf<CombatParticipantImage>());
+            Assert.That(((CombatParticipantImage)v.portrait).art.Bounds(v.portrait.sprite).height,Is.LessThan(.95f),"Transparent portrait margins must be removed");
+            foreach(var text in new[]{v.hint,v.currentProgress,v.currentPhase,v.nameLabel}.Concat(v.phases.SelectMany(p=>new[]{p.title,p.description})))
+                Assert.That(text.rectTransform.rect.height,Is.GreaterThanOrEqualTo(text.GetPreferredValues(text.text,text.rectTransform.rect.width,Mathf.Infinity).y-.5f),text.name);
+            Assert.That(v.breakFill.transform.parent.parent.parent,Is.EqualTo(v.currentProgress.transform.parent));
+            Assert.That(v.phases[0].arrow.gameObject.activeSelf&&v.phases[1].arrow.gameObject.activeSelf&&!v.phases[2].arrow.gameObject.activeSelf,Is.True);
             var corners=new Vector3[4];v.viewport.GetWorldCorners(corners);float bottom=corners[0].y;((RectTransform)v.okay.transform).GetWorldCorners(corners);Assert.That(corners[1].y,Is.LessThan(bottom));
             foreach(var row in v.statRows.Concat(v.comparisonRows).Where(r=>r.gameObject.activeInHierarchy))
             {

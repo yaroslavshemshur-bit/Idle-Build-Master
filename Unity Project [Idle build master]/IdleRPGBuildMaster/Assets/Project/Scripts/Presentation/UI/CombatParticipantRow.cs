@@ -13,10 +13,10 @@ namespace IBM.Presentation.UI
         {label.text=name;value.text=number;icon.sprite=sprite;icon.gameObject.SetActive(sprite!=null);background.color=tint;}
         public void Reflow(float width)
         {
-            float available=Mathf.Max(60,width-40-(icon.gameObject.activeSelf?64:0));
-            labelSize.preferredWidth=available*.63f;valueSize.preferredWidth=available*.37f;
-            size.preferredHeight=Mathf.Max(68,Mathf.Max(label.GetPreferredValues(label.text,labelSize.preferredWidth,Mathf.Infinity).y,
-                value.GetPreferredValues(value.text,valueSize.preferredWidth,Mathf.Infinity).y)+24);
+            float available=Mathf.Max(60,width-32-20-(icon.gameObject.activeSelf?iconSize.preferredWidth+20:0));
+            labelSize.preferredWidth=available*.68f;valueSize.preferredWidth=available*.32f;
+            size.preferredHeight=Mathf.Max(icon.gameObject.activeSelf?iconSize.preferredHeight+32:90,Mathf.Max(label.GetPreferredValues(label.text,labelSize.preferredWidth,Mathf.Infinity).y,
+                value.GetPreferredValues(value.text,valueSize.preferredWidth,Mathf.Infinity).y)+32);
         }
     }
 }

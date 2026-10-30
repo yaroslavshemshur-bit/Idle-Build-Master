@@ -75,7 +75,7 @@ namespace IBM.Presentation.UI
                 var s=d.Stats;
                 var nums=new[]{N(s.MinDamage)+"–"+N(s.MaxDamage),N(s.MaxHp),N(s.RegenPerSecond)+GameLocalization.Text("per.second"),D(s.AttacksPerSecond)+GameLocalization.Text("per.second"),N(s.Block),N(s.Accuracy),N(s.Evasion)};
                 var keys=new[]{"damage","max.hp","regen","speed","block","accuracy","evasion"};
-                var icons=new[]{"Sword","Heart","Regen","Boot","Shield","Target","Wing"};
+                var icons=new[]{"Sword","Heart","Regen","AttackSpeed","Shield","Accuracy","Evasion"};
                 for(int i=0;i<statRows.Length;i++)Row(statRows[i],T(keys[i]),nums[i],"derived.icon."+icons[i],i);
             }
             bool compare=d?.Comparison!=null&&!data.Terminal;
@@ -84,7 +84,7 @@ namespace IBM.Presentation.UI
             {
                 var c=d.Comparison;
                 if(a.Hero)comparisonTitle.text+=" · "+catalog.Text(c.OpponentDefinitionId);
-                Row(comparisonRows[0],T("your.hit"),Percent(c.HeroHitChance),"derived.icon.Target",0);
+                Row(comparisonRows[0],T("your.hit"),Percent(c.HeroHitChance),"derived.icon.Accuracy",0);
                 Row(comparisonRows[1],T("enemy.hit"),Percent(c.EnemyHitChance),"derived.icon.Sword",1);
                 Row(comparisonRows[2],T("block.ordinary"),Percent(c.OrdinaryReduction),"derived.icon.Shield",2);
                 bool bypass=Math.Abs(c.OrdinaryReduction-c.EffectiveReduction)>1e-8;
@@ -109,7 +109,7 @@ namespace IBM.Presentation.UI
                 var factors=new[]{c.NormalBlockMultiplier,c.FortifyBlockMultiplier,c.ExposedBlockMultiplier};
                 for(int i=0;i<3;i++)
                 {
-                    phases[i].number.text=(i+1).ToString();phases[i].title.text=T("phase."+i)+(i==1?"":" · "+durations[i]+GameLocalization.Text("seconds.short"));
+                    phases[i].arrow.gameObject.SetActive(i<2);phases[i].number.text=(i+1).ToString();phases[i].title.text=T("phase."+i)+(i==1?"":" · "+durations[i]+GameLocalization.Text("seconds.short"));
                     phases[i].description.text=T("block")+" ×"+N(factors[i])+". "+(i==1?string.Format(T("break.description"),c.FortifyBreakHits):T(i==2?"repeat":"normal.description"));
                     phases[i].disc.color=i==b.PhaseIndex&&!data.Terminal?new Color(0,.66f,1):i==2?new Color(1,.1f,.35f):new Color(.45f,.53f,.65f);
                 }
@@ -141,12 +141,13 @@ namespace IBM.Presentation.UI
             float width=Mathf.Max(200,viewport.rect.width-40);
             float portraitWidth=width*.44f;portraitSize.preferredWidth=portraitWidth;
             portraitSize.preferredHeight=portraitWidth;
-            introSize.preferredHeight=Mathf.Max(portraitWidth,nameLabel.GetPreferredValues(nameLabel.text,width*.51f,Mathf.Infinity).y+190);
+            introSize.preferredHeight=Mathf.Max(portraitWidth,nameLabel.GetPreferredValues(nameLabel.text,width-portraitWidth-24,Mathf.Infinity).y+280);
             foreach(var row in statRows)row.Reflow(width);foreach(var row in comparisonRows)if(row.gameObject.activeSelf)row.Reflow(width);
             foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
             foreach(var phase in phases)phase.Reflow(width);
             // Primary cards use a small vertical layout; allow long values to wrap instead of clipping.
-            foreach(var row in primaryRows)row.size.preferredHeight=Mathf.Max(140,row.value.GetPreferredValues(row.value.text,width/4-20,Mathf.Infinity).y+75);
+            float primaryTextWidth=Mathf.Max(48,(width-36)/4-130);
+            foreach(var row in primaryRows)row.size.preferredHeight=Mathf.Max(166,row.value.GetPreferredValues(row.value.text,primaryTextWidth,Mathf.Infinity).y+78);
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             content.anchoredPosition=new Vector2(content.anchoredPosition.x,Mathf.Clamp(y,0,Mathf.Max(0,content.rect.height-viewport.rect.height)));
         }
@@ -158,7 +159,7 @@ namespace IBM.Presentation.UI
             header.anchorMin=new Vector2(0,1);header.anchorMax=Vector2.one;header.pivot=new Vector2(.5f,1);header.anchoredPosition=Vector2.zero;header.sizeDelta=new Vector2(0,h);
             body.anchorMin=Vector2.zero;body.anchorMax=Vector2.one;body.offsetMin=Vector2.zero;body.offsetMax=new Vector2(0,-h+20*scale);
             viewport.anchorMin=Vector2.zero;viewport.anchorMax=Vector2.one;viewport.offsetMin=new Vector2(28,190);viewport.offsetMax=new Vector2(-40,-30);
-            var footer=(RectTransform)okay.transform;footer.anchorMin=footer.anchorMax=new Vector2(.5f,0);footer.pivot=new Vector2(.5f,0);footer.anchoredPosition=new Vector2(0,28);footer.sizeDelta=new Vector2(w*.64f,130);
+            var footer=(RectTransform)okay.transform;footer.anchorMin=footer.anchorMax=new Vector2(.5f,0);footer.pivot=new Vector2(.5f,0);footer.anchoredPosition=new Vector2(0,28);footer.sizeDelta=new Vector2(w*.64f,144);
             header.GetComponent<Image>().pixelsPerUnitMultiplier=1/scale;
         }
     }

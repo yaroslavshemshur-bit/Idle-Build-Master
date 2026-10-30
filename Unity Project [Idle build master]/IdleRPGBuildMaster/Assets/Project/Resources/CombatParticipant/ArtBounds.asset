@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d62e3274c9d717e448dafe03c19b3f45, type: 3}
+  m_Name: ArtBounds
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.CombatParticipantArt
+  entries:
+  - sprite: {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.23604466
+      y: 0.0018607124
+      width: 0.6634769
+      height: 0.92622125
+  - sprite: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.1275917
+      y: 0.0018607124
+      width: 0.71132374
+      height: 0.88841635
+  - sprite: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.16746412
+      y: 0.035885166
+      width: 0.72727275
+      height: 0.75987947
+  - sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.084529504
+      y: 0.0018607124
+      width: 0.75279105
+      height: 0.92622125
+  - sprite: {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.06804891
+      y: 0.015762426
+      width: 0.9309091
+      height: 0.9162726
+  - sprite: {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.005167959
+      y: 0.005076142
+      width: 0.97932816
+      height: 0.98730963
+  - sprite: {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.06683805
+      y: 0.07542579
+      width: 0.874036
+      height: 0.81751823
+  - sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.0076923077
+      y: 0.0026385225
+      width: 0.98205125
+      height: 0.88918203
+  - sprite: {fileID: 21300000, guid: 323a638a6c3583f40b394d1ddf682cfc, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.12890625
+      y: 0.125
+      width: 0.7421875
+      height: 0.75
+  - sprite: {fileID: 21300000, guid: 3ad668f510e39ba44953ca0670c4a992, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.0625
+      y: 0.06666667
+      width: 0.8958333
+      height: 0.8666667
+  - sprite: {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 17fcbcfc9d567d447b044dd6264a86e2, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 65a8a2d2a4e66e44d889d3671a175774, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: 1eb8875d0e59dad4395af177a29cab38, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16796875
+      width: 0.75
+      height: 0.6660156
+  - sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.12695312
+      y: 0.13867188
+      width: 0.7480469
+      height: 0.72265625
+  - sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.13671875
+      width: 0.75
+      height: 0.7265625
+  - sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16796875
+      width: 0.75
+      height: 0.6660156
+  - sprite: {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16992188
+      width: 0.75
+      height: 0.6621094

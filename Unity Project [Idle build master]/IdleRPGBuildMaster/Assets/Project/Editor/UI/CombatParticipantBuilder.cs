@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Linq;
 using IBM.Presentation.UI;
 using TMPro;
 using UnityEditor;
@@ -11,6 +13,25 @@ namespace IBM.Editor.UI
     {
         const string Folder="Assets/Project/Resources/CombatParticipant/";
         static HeroScreenCatalog shared;
+        static CombatParticipantArt artBounds;
+        static void BuildArtBounds()
+        {
+            artBounds=AssetDatabase.LoadAssetAtPath<CombatParticipantArt>(Folder+"ArtBounds.asset");
+            if(artBounds==null){artBounds=ScriptableObject.CreateInstance<CombatParticipantArt>();AssetDatabase.CreateAsset(artBounds,Folder+"ArtBounds.asset");}
+            var world=AssetDatabase.LoadAssetAtPath<WorldScreenCatalog>("Assets/Project/Content/Authoring/Presentation/WorldScreenCatalog.asset");
+            var sprites=shared.entries.Where(e=>new[]{"str","vit","agi","dex","hero","hero.portrait","combat.target"}.Contains(e.id)||e.id.StartsWith("derived.icon.")||e.id.StartsWith("P")).Select(e=>e.sprite).Concat(world.art.Where(e=>e.id.StartsWith("portrait.")).Select(e=>e.sprite)).Where(s=>s!=null).Distinct();
+            var entries=new System.Collections.Generic.List<CombatParticipantArt.Entry>();
+            foreach(var sprite in sprites)
+            {
+                var texture=new Texture2D(2,2);ImageConversion.LoadImage(texture,File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite.texture)));
+                var rect=sprite.rect;int x0=Mathf.CeilToInt(rect.xMin),y0=Mathf.CeilToInt(rect.yMin),x1=Mathf.FloorToInt(rect.xMax),y1=Mathf.FloorToInt(rect.yMax);
+                int l=x1,b=y1,r=x0,t=y0;var pixels=texture.GetPixels32();
+                for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++)if(pixels[y*texture.width+x].a>16){l=Mathf.Min(l,x);b=Mathf.Min(b,y);r=Mathf.Max(r,x+1);t=Mathf.Max(t,y+1);}
+                if(r>l&&t>b)entries.Add(new CombatParticipantArt.Entry{sprite=sprite,bounds=new Rect((l-rect.x)/rect.width,(b-rect.y)/rect.height,(r-l)/rect.width,(t-b)/rect.height)});
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+            artBounds.entries=entries.ToArray();EditorUtility.SetDirty(artBounds);AssetDatabase.SaveAssetIfDirty(artBounds);
+        }
         static Color Cream=Hex("F4E4D1"),Gold=Hex("FFE0AA"),Purple=Hex("DCD5F7"),Border=Hex("E4CBB0");
         static Color Hex(string hex){ColorUtility.TryParseHtmlString("#"+hex,out var c);return c;}
         static RectTransform Node(string name,Transform parent)
@@ -29,7 +50,7 @@ namespace IBM.Editor.UI
         static RectTransform Card(string name,Transform parent,Color color,int padding=20)
         {var r=Art(name,parent,"card_surface",color).rectTransform;Vertical(r,padding);return r;}
         static Image ContentIcon(string name,Transform parent,Sprite sprite,float size)
-        {var i=Node(name,parent).gameObject.AddComponent<Image>();i.sprite=sprite;i.preserveAspect=true;i.raycastTarget=false;Size(i,size,size);return i;}
+        {var i=Node(name,parent).gameObject.AddComponent<CombatParticipantImage>();i.art=artBounds;i.sprite=sprite;i.preserveAspect=true;i.raycastTarget=false;Size(i,size,size);return i;}
         static Button Button(string name,Transform parent,string skin)
         {var im=Art(name,parent,skin);im.raycastTarget=true;var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;return b;}
         static T Save<T>(T component,string name) where T:Component
@@ -38,20 +59,22 @@ namespace IBM.Editor.UI
         static CombatParticipantRow BuildRow(bool effect)
         {
             var bg=Art(effect?"EffectRow":"StatRow",null,effect?"card_surface":"pixel_white");if(!effect)bg.type=Image.Type.Simple;
-            var row=bg.gameObject.AddComponent<CombatParticipantRow>();row.background=bg;row.size=Size(bg,72);Horizontal(bg.rectTransform,12,12);
-            row.icon=ContentIcon("Icon",bg.transform,shared.Sprite("derived.icon.Sword"),48);row.iconSize=row.icon.GetComponent<LayoutElement>();
-            row.label=Text("Label",bg.transform,36,true);row.value=Text("Value",bg.transform,36,true);row.value.alignment=TextAlignmentOptions.TopRight;
+            var row=bg.gameObject.AddComponent<CombatParticipantRow>();row.background=bg;row.size=Size(bg,90);Horizontal(bg.rectTransform,16,20);
+            row.icon=ContentIcon("Icon",bg.transform,shared.Sprite("derived.icon.Sword"),effect?112:64);row.iconSize=row.icon.GetComponent<LayoutElement>();
+            row.label=Text("Label",bg.transform,52,effect);row.value=Text("Value",bg.transform,48,true);row.value.alignment=TextAlignmentOptions.TopRight;
             row.labelSize=Size(row.label,-1,400);row.valueSize=Size(row.value,-1,300);
             if(effect){row.button=bg.gameObject.AddComponent<Button>();bg.raycastTarget=true;row.button.targetGraphic=bg;}
             return Save(row,effect?"EffectRow":"StatRow");
         }
         static CombatPhaseCard BuildPhase()
         {
-            var root=Node("PhaseCard",null);Horizontal(root,0,20);var p=root.gameObject.AddComponent<CombatPhaseCard>();p.size=Size(root,160);
-            p.disc=Art("Disc",root,"phase_disc");p.disc.type=Image.Type.Simple;p.disc.preserveAspect=true;Size(p.disc,86,86);
-            p.number=Text("Number",p.disc.transform,46,true);p.number.color=Color.white;p.number.alignment=TextAlignmentOptions.Center;Fill(p.number.rectTransform);
+            var root=Node("PhaseCard",null);Horizontal(root,0,28);var p=root.gameObject.AddComponent<CombatPhaseCard>();p.size=Size(root,190);
+            var rail=Node("Rail",root);Vertical(rail,0,4);Size(rail,-1,104);
+            p.disc=Art("Disc",rail,"phase_disc");p.disc.type=Image.Type.Simple;p.disc.preserveAspect=true;Size(p.disc,104,104);
+            p.number=Text("Number",p.disc.transform,58,true);p.number.color=Color.white;p.number.alignment=TextAlignmentOptions.Center;Fill(p.number.rectTransform);
+            p.arrow=Text("NextPhase",rail,46,true,"↓");p.arrow.alignment=TextAlignmentOptions.Center;
             var body=Card("DescriptionCard",root,Cream,18);Size(body).flexibleWidth=1;
-            p.title=Text("Title",body,40,true);p.description=Text("Description",body,36,true);
+            p.title=Text("Title",body,52,true);p.description=Text("Description",body,48);
             return Save(p,"PhaseCard");
         }
         static RectTransform Table(string name,Transform parent,CombatParticipantRow prefab,int count,out CombatParticipantRow[] rows)
@@ -72,12 +95,13 @@ namespace IBM.Editor.UI
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first.");
             shared=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
+            BuildArtBounds();
             var row=BuildRow(false);var effect=BuildRow(true);var phase=BuildPhase();
             var root=Node("CombatParticipant",null);Fill(root);var v=root.gameObject.AddComponent<CombatParticipantView>();v.catalog=shared;v.rowPrefab=row;v.effectPrefab=effect;v.phasePrefab=phase;
             v.card=Node("Card",root);v.card.anchorMin=new Vector2(.03f,.035f);v.card.anchorMax=new Vector2(.97f,.965f);v.card.offsetMin=v.card.offsetMax=Vector2.zero;v.card.gameObject.AddComponent<InformationPopupSurface>();
             v.header=Art("Header",v.card,"header_blue_flat").rectTransform;v.header.GetComponent<Image>().raycastTarget=true;
             var info=ContentIcon("Information",v.header,Resources.Load<Sprite>("InfoPopup/icon_info"),80);info.rectTransform.anchorMin=info.rectTransform.anchorMax=new Vector2(0,.5f);info.rectTransform.pivot=new Vector2(0,.5f);info.rectTransform.anchoredPosition=new Vector2(34,0);info.rectTransform.sizeDelta=new Vector2(80,80);
-            v.title=Text("Title",v.header,60,true);v.title.color=Color.white;Fill(v.title.rectTransform);v.title.rectTransform.offsetMin=new Vector2(144,14);v.title.rectTransform.offsetMax=new Vector2(-140,-14);v.title.enableAutoSizing=true;v.title.fontSizeMin=42;v.title.fontSizeMax=60;v.title.alignment=TextAlignmentOptions.MidlineLeft;
+            v.title=Text("Title",v.header,76,true);v.title.color=Color.white;Fill(v.title.rectTransform);v.title.rectTransform.offsetMin=new Vector2(134,14);v.title.rectTransform.offsetMax=new Vector2(-140,-14);v.title.enableAutoSizing=true;v.title.fontSizeMin=60;v.title.fontSizeMax=76;v.title.alignment=TextAlignmentOptions.MidlineLeft;
             v.close=Button("Close",v.header,"pixel_white");v.close.GetComponent<Image>().sprite=Resources.Load<Sprite>("InfoPopup/button_close");var cr=(RectTransform)v.close.transform;cr.anchorMin=cr.anchorMax=new Vector2(1,.5f);cr.pivot=new Vector2(1,.5f);cr.anchoredPosition=new Vector2(-28,0);cr.sizeDelta=new Vector2(104,104);
             v.body=Art("Body",v.card,"panel_cream_flat").rectTransform;v.body.GetComponent<Image>().raycastTarget=true;
             v.viewport=Node("Viewport",v.body);var hit=v.viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;v.viewport.gameObject.AddComponent<RectMask2D>();
@@ -87,35 +111,36 @@ namespace IBM.Editor.UI
             var track=Art("Scrollbar",v.body,"scroll_track",Hex("D3B998"));track.raycastTarget=true;var tr=track.rectTransform;tr.anchorMin=new Vector2(1,0);tr.anchorMax=Vector2.one;tr.pivot=new Vector2(1,.5f);tr.offsetMin=new Vector2(-26,190);tr.offsetMax=new Vector2(-10,-34);
             var slide=Node("SlidingArea",tr);Fill(slide);var thumb=Art("Thumb",slide,"scroll_thumb");thumb.raycastTarget=true;Fill(thumb.rectTransform);
             var bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;bar.handleRect=thumb.rectTransform;bar.targetGraphic=thumb;v.scroll.verticalScrollbar=bar;v.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
-            v.okay=Button("Acknowledge",v.body,"button_gold_flat");var label=Text("Label",v.okay.transform,54,true);label.alignment=TextAlignmentOptions.Center;Fill(label.rectTransform);
+            v.okay=Button("Acknowledge",v.body,"button_gold_flat");var label=Text("Label",v.okay.transform,64,true);label.alignment=TextAlignmentOptions.Center;Fill(label.rectTransform);
             v.introduction=Node("Introduction",v.content);Horizontal(v.introduction,0,24);v.introSize=Size(v.introduction,360);
             v.portraitRect=Art("PortraitSocket",v.introduction,"card_surface",Hex("DFC5A4")).rectTransform;v.portraitSize=Size(v.portraitRect,360,380);
             v.portrait=ContentIcon("Portrait",v.portraitRect,null,100);Fill(v.portrait.rectTransform);v.portrait.rectTransform.offsetMin=new Vector2(12,12);v.portrait.rectTransform.offsetMax=new Vector2(-12,-12);
             v.identityRect=Node("Identity",v.introduction);Vertical(v.identityRect,0,16);Size(v.identityRect).flexibleWidth=1;
-            v.nameLabel=Text("Name",v.identityRect,46,true);v.typeLabel=Text("Type",Card("TypeBadge",v.identityRect,Gold,10),38,true);
-            var target=Node("Target",v.identityRect);Horizontal(target);v.targetIcon=ContentIcon("TargetIcon",target,shared.Sprite("combat.target"),48);v.targetLabel=Text("Label",target,36,true);Size(v.targetLabel).flexibleWidth=1;
-            v.status=Text("Status",v.identityRect,32);
-            var hp=Card("Health",v.content,Cream,16);var hpRow=Node("Labels",hp);Horizontal(hpRow);v.hpLabel=Text("Label",hpRow,40,true);Size(v.hpLabel).flexibleWidth=1;v.hpValue=Text("Value",hpRow,40,true);Size(v.hpValue).flexibleWidth=1;v.hpValue.alignment=TextAlignmentOptions.TopRight;v.hpFill=Progress("HealthBar",hp,Hex("36DE13"));
+            v.nameLabel=Text("Name",v.identityRect,62,true);var badgeLine=Node("TypeBadgeLine",v.identityRect);Horizontal(badgeLine,0,0);var badge=Card("TypeBadge",badgeLine,Gold,12);Size(badge).preferredWidth=250;v.typeLabel=Text("Type",badge,52,true);v.typeLabel.alignment=TextAlignmentOptions.Center;
+            var target=Node("Target",v.identityRect);Horizontal(target);v.targetIcon=ContentIcon("TargetIcon",target,shared.Sprite("combat.target"),68);v.targetLabel=Text("Label",target,48);Size(v.targetLabel).flexibleWidth=1;
+            v.status=Text("Status",v.identityRect,38);
+            var hp=Card("Health",v.content,Cream,16);var hpRow=Node("Labels",hp);Horizontal(hpRow);v.hpLabel=Text("Label",hpRow,52,true);Size(v.hpLabel).flexibleWidth=1;v.hpValue=Text("Value",hpRow,52,true);Size(v.hpValue).flexibleWidth=1;v.hpValue.alignment=TextAlignmentOptions.TopRight;v.hpFill=Progress("HealthBar",hp,Hex("36DE13"));
             v.primaryRoot=Node("PrimaryStats",v.content);Horizontal(v.primaryRoot,0,12);v.primaryRows=new CombatParticipantRow[4];
             for(int i=0;i<4;i++)
             {
-                var card=Card("Primary_"+i,v.primaryRoot,Cream,10);var pr=card.gameObject.AddComponent<CombatParticipantRow>();pr.background=card.GetComponent<Image>();pr.size=Size(card,150);pr.size.flexibleWidth=1;pr.size.preferredWidth=0;
-                var top=Node("LabelLine",card);Horizontal(top,0,8);pr.icon=ContentIcon("Icon",top,null,48);pr.label=Text("Label",top,32,true);Size(pr.label).flexibleWidth=1;
-                pr.value=Text("Value",card,40,true);pr.value.alignment=TextAlignmentOptions.Center;v.primaryRows[i]=pr;
+                var card=Art("Primary_"+i,v.primaryRoot,"card_surface",Cream).rectTransform;Horizontal(card,12,12);var pr=card.gameObject.AddComponent<CombatParticipantRow>();pr.background=card.GetComponent<Image>();pr.size=Size(card,166);pr.size.flexibleWidth=1;pr.size.preferredWidth=0;
+                pr.icon=ContentIcon("Icon",card,null,94);
+                var texts=Node("Texts",card);Vertical(texts,0,2);Size(texts).flexibleWidth=1;
+                pr.label=Text("Label",texts,38,true);pr.value=Text("Value",texts,50,true);v.primaryRows[i]=pr;
             }
-            v.statsTitle=Text("StatsHeading",v.content,48,true);v.statsRoot=Table("StatsTable",v.content,row,7,out v.statRows);
-            v.phaseStrip=Text("PhaseStrip",Card("PhaseStripCard",v.content,Purple,18),40,true);
-            v.comparisonTitle=Text("ComparisonHeading",v.content,46,true);v.comparisonRoot=Table("ComparisonTable",v.content,row,4,out v.comparisonRows);
-            v.bossTitle=Text("BossHeading",v.content,48,true);v.bossRoot=Card("BossCurrent",v.content,Gold,22);
-            var current=Node("Current",v.bossRoot);Horizontal(current,0,22);v.phaseIcon=ContentIcon("PhaseIcon",current,shared.Sprite("derived.icon.Shield"),100);
+            v.statsTitle=Text("StatsHeading",v.content,62,true);v.statsRoot=Table("StatsTable",v.content,row,7,out v.statRows);
+            var strip=Art("PhaseStripCard",v.content,"card_surface",Purple).rectTransform;Horizontal(strip,18,20);ContentIcon("Shield",strip,shared.Sprite("derived.icon.Shield"),70);v.phaseStrip=Text("PhaseStrip",strip,50,true);Size(v.phaseStrip).flexibleWidth=1;
+            v.comparisonTitle=Text("ComparisonHeading",v.content,62,true);v.comparisonRoot=Table("ComparisonTable",v.content,row,4,out v.comparisonRows);
+            v.bossTitle=Text("BossHeading",v.content,62,true);v.bossRoot=Card("BossCurrent",v.content,Gold,22);
+            var current=Node("Current",v.bossRoot);Horizontal(current,0,22);v.phaseIcon=ContentIcon("PhaseIcon",current,shared.Sprite("derived.icon.Shield"),150);
             var currentText=Node("Texts",current);Vertical(currentText,0,12);Size(currentText).flexibleWidth=1;
-            v.currentPhase=Text("Phase",currentText,44,true);v.currentBlock=Text("Block",currentText,40,true);v.currentProgress=Text("ProgressText",currentText,36,true);
-            v.breakFill=Progress("BreakProgress",v.bossRoot,Hex("06C9F5"));
-            v.cycleTitle=Text("CycleHeading",v.content,48,true);v.cycleRoot=Node("Cycle",v.content);Vertical(v.cycleRoot,0,20);v.phases=new CombatPhaseCard[3];for(int i=0;i<3;i++)v.phases[i]=Instance(phase,v.cycleRoot);
-            v.hint=Text("Hint",Card("HintCard",v.content,Purple,22),38,true);
-            v.featuresTitle=Text("FeaturesHeading",v.content,48,true);v.featuresText=Text("Features",Card("FeaturesCard",v.content,Cream,20),36);
-            v.resistanceTitle=Text("ResistanceHeading",v.content,48,true);v.resistanceRoot=Node("Resistances",v.content);Vertical(v.resistanceRoot);v.resistance=Instance(effect,v.resistanceRoot);v.resistance.button.enabled=false;
-            v.effectsTitle=Text("EffectsHeading",v.content,48,true);v.effectsRoot=Node("Effects",v.content);Vertical(v.effectsRoot);v.noEffects=Text("NoEffects",v.effectsRoot,36);
+            v.currentPhase=Text("Phase",currentText,58,true);v.currentBlock=Text("Block",currentText,50);v.currentProgress=Text("ProgressText",currentText,48);
+            v.breakFill=Progress("BreakProgress",currentText,Hex("06C9F5"));
+            v.cycleTitle=Text("CycleHeading",v.content,62,true);v.cycleRoot=Node("Cycle",v.content);Vertical(v.cycleRoot,0,20);v.phases=new CombatPhaseCard[3];for(int i=0;i<3;i++)v.phases[i]=Instance(phase,v.cycleRoot);
+            var hintCard=Art("HintCard",v.content,"card_surface",Purple).rectTransform;Horizontal(hintCard,24,24);ContentIcon("Information",hintCard,Resources.Load<Sprite>("InfoPopup/icon_info"),100);v.hint=Text("Hint",hintCard,48);Size(v.hint).flexibleWidth=1;
+            v.featuresTitle=Text("FeaturesHeading",v.content,62,true);v.featuresText=Text("Features",Card("FeaturesCard",v.content,Cream,20),48);
+            v.resistanceTitle=Text("ResistanceHeading",v.content,62,true);v.resistanceRoot=Node("Resistances",v.content);Vertical(v.resistanceRoot);v.resistance=Instance(effect,v.resistanceRoot);v.resistance.button.enabled=false;
+            v.effectsTitle=Text("EffectsHeading",v.content,62,true);v.effectsRoot=Node("Effects",v.content);Vertical(v.effectsRoot);v.noEffects=Text("NoEffects",v.effectsRoot,48);
             Save(v,"Window");AssetDatabase.Refresh();
         }
     }
