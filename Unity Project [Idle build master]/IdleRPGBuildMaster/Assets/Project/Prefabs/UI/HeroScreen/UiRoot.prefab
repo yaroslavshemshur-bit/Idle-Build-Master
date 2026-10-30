@@ -17840,7 +17840,7 @@ PrefabInstance:
     - target: {fileID: 2174231218983259746, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+      objectReference: {fileID: 21300000, guid: 853a2310f2a348363d710a2fc927a690, type: 3}
     - target: {fileID: 4057228316638153459, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: key
       value: stat.2
@@ -18346,7 +18346,7 @@ PrefabInstance:
     - target: {fileID: 2174231218983259746, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+      objectReference: {fileID: 21300000, guid: d930194ba71ccef2de7d309bc53f668b, type: 3}
     - target: {fileID: 4057228316638153459, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: key
       value: stat.1
@@ -18948,7 +18948,7 @@ PrefabInstance:
     - target: {fileID: 2174231218983259746, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+      objectReference: {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
     - target: {fileID: 4057228316638153459, guid: 0ecf0e8d410a04f48a8fd0cd0da6da8b, type: 3}
       propertyPath: key
       value: stat.3

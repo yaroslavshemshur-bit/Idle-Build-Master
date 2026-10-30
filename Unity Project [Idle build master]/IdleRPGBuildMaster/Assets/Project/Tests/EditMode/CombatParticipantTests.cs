@@ -52,6 +52,28 @@ namespace IBM.Tests.EditMode
         }
         void Model(HeroScreenData data)=>typeof(HeroScreenPresenter).GetField("model",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(hero,data);
         InformationPopup Popup=>hero.view.dialog.GetComponent<InformationPopup>();
+        [TestCase("str")][TestCase("vit")][TestCase("agi")][TestCase("dex")]
+        public void PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(string id)
+        {
+            var catalog=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
+            var sprite=catalog.Sprite(id);string path=AssetDatabase.GetAssetPath(sprite);
+            Assert.That(path,Does.Contain("/PrimaryIcons/"));
+            var texture=new Texture2D(2,2);
+            try
+            {
+                ImageConversion.LoadImage(texture,System.IO.File.ReadAllBytes(path));var pixels=texture.GetPixels32();
+                Assert.That(Enumerable.Range(0,texture.width).Any(x=>pixels[x].a>0),Is.True,"empty bottom source row");
+                Assert.That(Enumerable.Range(0,texture.width).Any(x=>pixels[(texture.height-1)*texture.width+x].a>0),Is.True,"empty top source row");
+                Assert.That(Enumerable.Range(0,texture.height).Any(y=>pixels[y*texture.width].a>0),Is.True,"empty left source column");
+                Assert.That(Enumerable.Range(0,texture.height).Any(y=>pixels[y*texture.width+texture.width-1].a>0),Is.True,"empty right source column");
+                Assert.That(sprite.rect.size,Is.EqualTo(new Vector2(texture.width,texture.height)));
+            }
+            finally {UnityEngine.Object.DestroyImmediate(texture);}
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab");
+            var icons=prefab.GetComponentsInChildren<Image>(true).Where(i=>i.sprite==sprite).ToArray();
+            Assert.That(icons,Is.Not.Empty,"Hero must reference the prepared source");
+            Assert.That(icons.All(i=>i.GetType()==typeof(Image)&&i.preserveAspect),Is.True);
+        }
         [TestCase(false)][TestCase(true)] public void ProjectionMatchesCombatProvidersAndDoesNotChangeSave(bool boss)
         {
             var state=State(boss,true);var session=new GameSession(state,content);var before=Encode(session);var model=session.ReadHeroScreen(balance,1);
@@ -164,6 +186,7 @@ namespace IBM.Tests.EditMode
             Assert.That(v.statsTitle.fontSize/v.card.rect.width,Is.GreaterThan(.05f));
             Assert.That(v.statRows[0].label.fontStyle,Is.EqualTo(FontStyles.Normal));
             Assert.That(v.primaryRows.All(r=>r.icon.rectTransform.rect.width>=76),Is.True);
+            Assert.That(v.GetComponentsInChildren<CombatParticipantImage>(true).All(i=>i==v.portrait),Is.True,"Icons must use ordinary Images; only portraits may crop");
             Assert.That(v.typeLabel.transform.parent.GetComponent<RectTransform>().rect.width,Is.LessThan(v.identityRect.rect.width*.8f));
             Assert.That(v.portrait,Is.TypeOf<CombatParticipantImage>());
             Assert.That(((CombatParticipantImage)v.portrait).art.Bounds(v.portrait.sprite).height,Is.LessThan(.95f),"Transparent portrait margins must be removed");

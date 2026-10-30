@@ -21,7 +21,7 @@ namespace IBM.Editor.UI
             artBounds=AssetDatabase.LoadAssetAtPath<CombatParticipantArt>(Folder+"ArtBounds.asset");
             if(artBounds==null){artBounds=ScriptableObject.CreateInstance<CombatParticipantArt>();AssetDatabase.CreateAsset(artBounds,Folder+"ArtBounds.asset");}
             var world=AssetDatabase.LoadAssetAtPath<WorldScreenCatalog>("Assets/Project/Content/Authoring/Presentation/WorldScreenCatalog.asset");
-            var sprites=shared.entries.Where(e=>new[]{"str","vit","agi","dex","hero","hero.portrait","combat.target"}.Contains(e.id)||e.id.StartsWith("derived.icon.")||e.id.StartsWith("P")).Select(e=>e.sprite).Concat(world.art.Where(e=>e.id.StartsWith("portrait.")).Select(e=>e.sprite)).Where(s=>s!=null).Distinct();
+            var sprites=shared.entries.Where(e=>new[]{"hero","hero.portrait"}.Contains(e.id)).Select(e=>e.sprite).Concat(world.art.Where(e=>e.id.StartsWith("portrait.")).Select(e=>e.sprite)).Where(s=>s!=null).Distinct();
             var entries=new System.Collections.Generic.List<CombatParticipantArt.Entry>();
             foreach(var sprite in sprites)
             {
@@ -52,7 +52,7 @@ namespace IBM.Editor.UI
         static RectTransform Card(string name,Transform parent,Color color,int padding=20)
         {var r=Art(name,parent,"card_surface",color).rectTransform;Vertical(r,padding);return r;}
         static Image ContentIcon(string name,Transform parent,Sprite sprite,float size)
-        {var i=Node(name,parent).gameObject.AddComponent<CombatParticipantImage>();i.art=artBounds;i.sprite=sprite;i.preserveAspect=true;i.raycastTarget=false;Size(i,size,size);return i;}
+        {var r=Node(name,parent);Image i;if(name=="Portrait"){var portrait=r.gameObject.AddComponent<CombatParticipantImage>();portrait.art=artBounds;i=portrait;}else i=r.gameObject.AddComponent<Image>();i.sprite=sprite;i.preserveAspect=true;i.raycastTarget=false;Size(i,size,size);return i;}
         static Button Button(string name,Transform parent,string skin)
         {var im=Art(name,parent,skin);im.raycastTarget=true;var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;return b;}
         static T Save<T>(T component,string name) where T:Component
