@@ -1,6 +1,6 @@
 # Starter Collections
 
-**Status:** selected v1 starter content, 2026-10-09. Owner delegated selection and initial rewards; the complete-world task adds three unique-item tracks. Numbers are our calibration, not copied reference tables. No runtime content was changed.
+**Status:** starter content connected to runtime; CollectionRules v2, 2026-10-31. Original selection: 2026-10-09. The owner approved one reward per tier and removed VIT from C002/3; the current rule and save policy are specified below. Numbers are our calibration, not copied reference tables.
 
 ## Reference and scope
 
