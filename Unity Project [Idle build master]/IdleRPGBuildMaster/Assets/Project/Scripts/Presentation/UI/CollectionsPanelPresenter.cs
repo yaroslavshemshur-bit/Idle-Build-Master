@@ -64,6 +64,8 @@ namespace IBM.Presentation.UI
         void Update(){if(port!=null&&Time.unscaledTime>=next){next=Time.unscaledTime+.2f;Refresh();}}
         void LateUpdate()
         {
+            var summaryRect=(RectTransform)summaryTitle.transform.parent;
+            summaryRect.anchorMax=new Vector2(.975f,.865f);
             float w=((RectTransform)transform).rect.width;if(Mathf.Abs(lastWidth-w)<1)return;lastWidth=w;bool narrow=w<850;
             footer.rectTransform.anchorMin=new Vector2(.035f,.005f);footer.rectTransform.anchorMax=new Vector2(narrow?.975f:.56f,narrow?.125f:.105f);
             var claim=(RectTransform)claimAll.transform;claim.anchorMin=new Vector2(narrow?.48f:.58f,narrow?.13f:.012f);claim.anchorMax=new Vector2(.975f,narrow?.235f:.10f);

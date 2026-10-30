@@ -563,11 +563,8 @@ namespace IBM.Presentation.UI
         private void LateUpdate()
         {
             combatFeedback?.RestoreCamera();
-            view.panel.anchorMax=new Vector2(1,catalog.panelTop);view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
-            if(view.equipment!=null)((RectTransform)view.equipment.transform).anchorMax=new Vector2(1,catalog.panelTop);
-            if(view.equipmentSwap!=null)((RectTransform)view.equipmentSwap.transform).anchorMax=new Vector2(1,catalog.panelTop);
+            view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.powerChoice!=null)((RectTransform)view.powerChoice.transform).anchorMax=new Vector2(1,catalog.panelTop);
-            if(view.powersBrowser!=null)((RectTransform)view.powersBrowser.transform).anchorMax=new Vector2(1,view.powersBrowser.catalog.panelTop);
             var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
             var rect=new Rect(corners[0],corners[2]-corners[0]);
             foreach(var pair in actors)

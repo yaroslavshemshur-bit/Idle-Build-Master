@@ -107,7 +107,7 @@ namespace IBM.Presentation.UI
             bool stackedActions=width<720;
             SaleCaption(stackedActions);
             float actionHeight=stackedActions?3*84+2*12:catalog.actionHeight;
-            Top(heading,p,0,Mathf.Min(width,760),catalog.headerHeight);
+            float headerHeight=LowerWindowLayout.Header(heading,title,catalog.equipment.shared);
             Top(actions,p,size.y-p-actionHeight,width,actionHeight);
             for(int i=0;i<3;i++)
             {
@@ -115,7 +115,7 @@ namespace IBM.Presentation.UI
                 Top(actionRects[i],stackedActions?0:i*(w+12),stackedActions?i*96:0,w,stackedActions?84:actionHeight);
                 actionRects[i].GetComponent<Image>().pixelsPerUnitMultiplier=stackedActions?3:2;
             }
-            float viewportTop=catalog.headerHeight+12;
+            float viewportTop=headerHeight+12;
             Top(scroll.viewport,p,viewportTop,width,Mathf.Max(40,size.y-viewportTop-actionHeight-p-20));
             Columns=width>=catalog.minimumColumnWidth*2+gap?2:1;
             float columnWidth=Columns==2?(width-gap)/2:width;
