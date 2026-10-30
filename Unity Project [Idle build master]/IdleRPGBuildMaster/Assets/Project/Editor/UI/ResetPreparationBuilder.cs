@@ -47,15 +47,17 @@ namespace IBM.Editor.UI
             powerGroup.childControlWidth=true;powerGroup.childControlHeight=true;powerGroup.childForceExpandWidth=true;powerGroup.childForceExpandHeight=false;
             flow.equipmentHeading=Block("EquipmentHeading",content,42);flow.equipmentHeading.fontStyle=FontStyles.Bold;
             flow.equipmentRoot=Node("SixEquippedSlots",content);flow.equipmentRoot.gameObject.AddComponent<LayoutElement>();
-            var grid=flow.equipmentRoot.gameObject.AddComponent<GridLayoutGroup>();grid.spacing=new Vector2(12,12);
-            grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=3;grid.cellSize=new Vector2(320,200);
+            var equipmentGroup=flow.equipmentRoot.gameObject.AddComponent<VerticalLayoutGroup>();equipmentGroup.spacing=10;
+            equipmentGroup.childControlWidth=true;equipmentGroup.childControlHeight=true;
+            equipmentGroup.childForceExpandWidth=true;equipmentGroup.childForceExpandHeight=false;
             flow.equipmentSlots=new ResetPreparationPresenter.EquipmentPreview[flow.gear.slots.Length];
             for(int i=0;i<flow.equipmentSlots.Length;i++)
             {
                 var tile=Node(flow.gear.slots[i].id,flow.equipmentRoot);Skin(tile,style.rowBackground);
+                tile.gameObject.AddComponent<LayoutElement>().preferredHeight=136;
                 var icon=Skin(Node("ItemIcon",tile),flow.gear.slots[i].placeholder);icon.type=Image.Type.Simple;icon.preserveAspect=true;
-                var name=Label("Name",tile,36,style.ink);name.alignment=TextAlignmentOptions.Center;
-                var chance=Label("RetentionChance",tile,34,style.ink);chance.alignment=TextAlignmentOptions.Center;
+                var name=Label("Name",tile,36,style.ink);name.alignment=TextAlignmentOptions.MidlineLeft;
+                var chance=Label("RetentionChance",tile,34,style.ink);chance.alignment=TextAlignmentOptions.MidlineRight;
                 flow.equipmentSlots[i]=new ResetPreparationPresenter.EquipmentPreview{root=tile,icon=icon,name=name,chance=chance};
             }
             flow.equipmentBody=Block("ResultEquipmentDetails",content,36);

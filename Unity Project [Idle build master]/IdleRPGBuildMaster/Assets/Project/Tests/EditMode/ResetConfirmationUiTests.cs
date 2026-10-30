@@ -253,5 +253,40 @@ namespace IBM.Tests.EditMode
                 Assert.That(store.Saved,Is.Empty);Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
+        [TestCase(680,"ru")][TestCase(1128,"ru")][TestCase(680,"en")][TestCase(1128,"en")]
+        public void EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(int width,string language)
+        {
+            WithFlow((hero,game,store)=>{
+                GameLocalization.SetLanguage(language);var before=Encode(game.Session);var flow=Open(hero);
+                flow.card.anchorMin=flow.card.anchorMax=Vector2.zero;flow.card.sizeDelta=new Vector2(width,940);flow.Reflow();
+                Assert.That(flow.equipmentRoot.GetComponent<UnityEngine.UI.GridLayoutGroup>(),Is.Null);
+                Assert.That(flow.equipmentRoot.GetComponent<UnityEngine.UI.VerticalLayoutGroup>(),Is.Not.Null);
+                Assert.That(flow.equipmentSlots.Length,Is.EqualTo(6));
+                Bounds? previous=null;
+                foreach(var slot in flow.equipmentSlots)
+                {
+                    Assert.That(slot.root.rect.width,Is.EqualTo(flow.equipmentRoot.rect.width).Within(.1));
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.equipmentRoot,slot.root);
+                    if(previous.HasValue)Assert.That(bounds.max.y,Is.LessThan(previous.Value.min.y));previous=bounds;
+                    var name=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.name.transform);
+                    var chance=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.chance.transform);
+                    var icon=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.icon.transform);
+                    Assert.That(icon.max.x,Is.LessThan(name.min.x));Assert.That(name.max.x,Is.LessThan(chance.min.x));
+                    Assert.That(slot.name.rectTransform.anchoredPosition.x,Is.EqualTo(flow.Rows[0].title.rectTransform.anchoredPosition.x));
+                    Assert.That(name.center.y,Is.EqualTo(slot.root.rect.center.y).Within(.1));
+                    Assert.That(chance.center.y,Is.EqualTo(slot.root.rect.center.y).Within(.1));
+                    foreach(var text in new[]{slot.name,slot.chance}){text.ForceMeshUpdate(true,true);Assert.That(text.isTextOverflowing,Is.False,text.name+" "+language);}
+                }
+                flow.equipmentSlots[0].name.text=string.Join(" ",Enumerable.Repeat(language=="ru"?"Длинное название предмета":"A long equipment name",8));
+                Field(flow,"dirty",true);flow.Reflow();flow.equipmentSlots[0].name.ForceMeshUpdate(true,true);
+                Assert.That(flow.equipmentSlots[0].root.rect.height,Is.GreaterThan(136));
+                Assert.That(flow.equipmentSlots[0].name.isTextOverflowing,Is.False);
+                flow.scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
+                var last=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.scroll.viewport,flow.equipmentSlots.Last().root);
+                Assert.That(last.min.y,Is.GreaterThanOrEqualTo(flow.scroll.viewport.rect.yMin-1));
+                Assert.That(last.max.y,Is.LessThanOrEqualTo(flow.scroll.viewport.rect.yMax+1));
+                Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(store.Saved,Is.Empty);
+            });
+        }
     }
 }

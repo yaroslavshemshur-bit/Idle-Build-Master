@@ -270,18 +270,20 @@ namespace IBM.Presentation.UI
             float rewardHeight=Mathf.Max(128,summary.GetPreferredValues(summary.text,(w-58)*.78f,0).y/.84f+24);
             rewardsRoot.GetComponent<LayoutElement>().preferredHeight=rewardHeight;
             if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(128,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.78f,0).y/.84f+24);
-            var grid=equipmentRoot.GetComponent<GridLayoutGroup>();int columns=w<850?2:3;
-            float cellWidth=(w-58-grid.spacing.x*(columns-1))/columns,cellHeight=190;
-            foreach(var slot in equipmentSlots)cellHeight=Mathf.Max(cellHeight,96+slot.name.GetPreferredValues(slot.name.text,cellWidth-24,0).y+slot.chance.GetPreferredValues(slot.chance.text,cellWidth-24,0).y+24);
-            grid.constraintCount=columns;grid.cellSize=new Vector2(cellWidth,cellHeight);
-            equipmentRoot.GetComponent<LayoutElement>().preferredHeight=(cellHeight+grid.spacing.y)*Mathf.CeilToInt(equipmentSlots.Length/(float)columns)-grid.spacing.y;
+            var equipmentGroup=equipmentRoot.GetComponent<VerticalLayoutGroup>();
+            float rowWidth=w-58,chanceWidth=Mathf.Clamp(rowWidth*.30f,180,280);
+            float chanceX=rowWidth-24-chanceWidth,nameX=140,nameWidth=Mathf.Max(60,chanceX-20-nameX),equipmentHeight=0;
             foreach(var slot in equipmentSlots)
             {
-                Top(slot.icon.rectTransform,(cellWidth-80)/2,8,80,80);
-                float nameHeight=slot.name.GetPreferredValues(slot.name.text,cellWidth-24,0).y+8;
-                Top(slot.name.rectTransform,12,96,cellWidth-24,nameHeight);
-                Top(slot.chance.rectTransform,12,96+nameHeight,cellWidth-24,cellHeight-108-nameHeight);
+                float rowHeight=Mathf.Max(136,Mathf.Max(slot.name.GetPreferredValues(slot.name.text,nameWidth,0).y,
+                    slot.chance.GetPreferredValues(slot.chance.text,chanceWidth,0).y)+32);
+                slot.root.GetComponent<LayoutElement>().preferredHeight=rowHeight;
+                Top(slot.icon.rectTransform,24,(rowHeight-96)/2,96,96);
+                Top(slot.name.rectTransform,nameX,16,nameWidth,rowHeight-32);
+                Top(slot.chance.rectTransform,chanceX,16,chanceWidth,rowHeight-32);
+                equipmentHeight+=rowHeight+equipmentGroup.spacing;
             }
+            equipmentRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(0,equipmentHeight-equipmentGroup.spacing);
             foreach(var row in rows)if(row.gameObject.activeSelf)
                 row.GetComponent<LayoutElement>().preferredHeight=row.Arrange(w-58);
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
