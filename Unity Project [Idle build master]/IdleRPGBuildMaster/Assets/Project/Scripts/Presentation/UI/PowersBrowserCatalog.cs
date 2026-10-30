@@ -15,7 +15,8 @@ namespace IBM.Presentation.UI
     {
         public PowerChoiceCatalog cardStyle;
         public PowerChoiceCardView cardPrefab;
-        public float panelTop=.55f,padding=22,headerHeight=112,tabHeight=78,spacing=12;
+        public Sprite selectedTab,unselectedTab;
+        public float panelTop=.55f,padding=22,headerHeight=112,tabHeight=96,tabSpacing=18,spacing=12;
     }
 
     // Display snapshots only. Levels/skin assignments do not define gameplay rules.

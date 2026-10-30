@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace IBM.Tests.EditMode
 {
-    public sealed class PowersBrowserIntegrationTests
+    public sealed partial class PowersBrowserIntegrationTests
     {
         ContentCatalog content;BalanceCatalog balance;VersionStamp versions;
         bool hadLanguage;string originalPreference,originalLanguage;
