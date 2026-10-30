@@ -49,11 +49,19 @@ namespace IBM.Presentation.UI
             socket=Mathf.Min(browseMode?190:250,width*(compact?.23f:.215f));
             right=p+socket+catalog.cardGap;rightWidth=Mathf.Max(80,width-right-p);
             title.fontSize=compact?catalog.titleFontSize*.86f:catalog.titleFontSize;
+            if(!browseMode)
+            {
+                title.enableAutoSizing=true;title.fontSizeMax=title.fontSize;
+                title.fontSizeMin=Mathf.Min(36,title.fontSizeMax);
+                title.textWrappingMode=TextWrappingModes.NoWrap;title.overflowMode=TextOverflowModes.Overflow;
+            }
+            else{title.enableAutoSizing=false;title.textWrappingMode=TextWrappingModes.Normal;}
             description.fontSize=compact?catalog.bodyFontSize*.88f:catalog.bodyFontSize;
             level.fontSize=compact?catalog.levelFontSize*.82f:catalog.levelFontSize;
             level.fontSizeMax=level.fontSize;
             float titleWidth=(compact?rightWidth:rightWidth-BadgeWidth(rightWidth)-catalog.cardGap)*.92f;
             heading=Mathf.Max(browseMode?60:compact?64:88,(title.GetPreferredValues(title.text,Mathf.Max(40,titleWidth),10000).y+8)/.84f);
+            if(!browseMode)heading=compact?64:88;
             body=Mathf.Max(browseMode?98:130,(description.GetPreferredValues(description.text,Mathf.Max(40,rightWidth*.952f),10000).y+8)/.84f);
         }
         float BadgeWidth(float available)
@@ -67,7 +75,7 @@ namespace IBM.Presentation.UI
             // The icon art owns its own inner rounding; the colored socket stays visible.
             var r=icon.rectTransform;r.anchorMin=new Vector2(.047f,.047f);r.anchorMax=new Vector2(.953f,.953f);r.offsetMin=r.offsetMax=Vector2.zero;
             float titleWidth=compact?rightWidth:browseMode?rightWidth-badgeWidth-catalog.cardGap:Mathf.Min(rightWidth-badgeWidth-catalog.cardGap,
-                Mathf.Max(330,title.GetPreferredValues(title.text,10000,10000).x+38));
+                Mathf.Max(330,title.GetPreferredValues(title.text,10000,10000).x/.92f+8));
             Top(nameplate.rectTransform,right,p,titleWidth,heading);
             if(compact)Top(levelBadge.rectTransform,p,p+socket+catalog.cardGap,socket,52);
             else Top(levelBadge.rectTransform,width-p-badgeWidth,p+8,badgeWidth,Mathf.Min(78,heading-8));

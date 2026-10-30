@@ -14,7 +14,7 @@ using UnityEngine.EventSystems;
 
 namespace IBM.Tests.EditMode
 {
-    public sealed class PowerChoiceIntegrationTests
+    public sealed partial class PowerChoiceIntegrationTests
     {
         ContentCatalog content;BalanceCatalog balance;VersionStamp versions;
         string originalLanguage,originalPreference;bool hadLanguage;
@@ -168,10 +168,11 @@ namespace IBM.Tests.EditMode
             var session=new GameSession(new GameState(source.Account,source.Run,combat,versions,source.Random,source.Offline),content);var before=Encode(session);
             Assert.Throws<InvalidOperationException>(()=>session.Execute(Command(session,"P001"),new FailedTransition()));Assert.That(Encode(session),Is.EqualTo(before));
         }
-        sealed class Port:IHeroScreenPort,IContextualPowerChoicePort
+        sealed class Port:IHeroScreenPort,IContextualPowerChoicePort,IPowersBrowserScreenPort
         {
             public GameSession session;public BalanceCatalog balance;public int calls,saves;public bool reject;
             public HeroScreenData Read(int mode)=>session.ReadHeroScreen(balance,mode);
+            public PowersBrowserScreenData ReadPowersBrowser()=>session.ReadPowersBrowser();
             public CommandResult Buy(PrimaryStatKind stat,long count)=>throw new InvalidOperationException("Choice must block purchases.");
             public CommandResult AutoPush(bool value)=>throw new InvalidOperationException("Choice must block Auto Push.");
             public CommandResult Choose(string id)=>throw new InvalidOperationException("Use saved offer context.");
@@ -282,7 +283,7 @@ namespace IBM.Tests.EditMode
                 panel.scroll.verticalNormalizedPosition=0;
                 var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.cards[6].transform);
                 Assert.That(bounds.min.y,Is.EqualTo(panel.scroll.viewport.rect.yMin).Within(1));
-                Assert.That(panel.confirmText.text,Does.Contain(GameLocalization.Text("P005")));
+                Assert.That(panel.confirmText.text,Is.EqualTo(GameLocalization.Text("power.choice.confirm")));
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }

@@ -11,9 +11,9 @@ namespace IBM.Presentation.UI
     {
         public PowerChoiceCatalog catalog;
         public RectTransform heading;
-        public TMP_Text title,context,owned,confirmText,error;
+        public TMP_Text title,context,owned,confirmText,error,myPowersText;
         public ScrollRect scroll,ownedScroll;
-        public Button confirm;
+        public Button confirm,myPowers;
         public PowerChoiceCardView[] cards;
         public IReadOnlyList<PowerChoiceCardData> Data {get;private set;}
         public string SelectedId {get;private set;}
@@ -22,6 +22,7 @@ namespace IBM.Presentation.UI
         public event Action<string> SelectionChanged;
         public event Action<string,string> ConfirmRequested;
         public event Action<string> InfoRequested;
+        public event Action MyPowersRequested;
         bool dirty=true,busy,failed,production;
         int milestonePoint;
         string[] ownedIds=Array.Empty<string>();
@@ -38,6 +39,7 @@ namespace IBM.Presentation.UI
                 if(card.info!=null)Hook(card.info,()=>{if(Data!=null&&index<Data.Count)InfoRequested?.Invoke(Data[index].Id);});
             }
             if(confirm!=null)Hook(confirm,()=>{if(!busy&&production&&SelectedId!=null)ConfirmRequested?.Invoke(ContextId,SelectedId);});
+            if(myPowers!=null)Hook(myPowers,()=>{if(!busy&&production)MyPowersRequested?.Invoke();});
         }
         void Hook(Button button,Action action)
         {
@@ -104,22 +106,34 @@ namespace IBM.Presentation.UI
             foreach(var card in cards)card.RefreshText();
             if(context!=null)
             {
-                context.gameObject.SetActive(production);
+                context.gameObject.SetActive(false);
                 context.text=GameLocalization.Text("power.choice.context").Replace("{point}",milestonePoint.ToString());
             }
             if(ownedScroll!=null)
             {
-                ownedScroll.gameObject.SetActive(production);
+                ownedScroll.gameObject.SetActive(false);
                 var names=new List<string>();foreach(var id in ownedIds)names.Add(GameLocalization.Text(id));
                 owned.text=GameLocalization.Text("power.choice.build").Replace("{count}",names.Count.ToString())+" "+string.Join(", ",names);
             }
             if(confirm!=null)
             {
                 confirm.gameObject.SetActive(production);confirm.interactable=production&&SelectedId!=null&&!busy;
-                confirmText.text=SelectedId==null?GameLocalization.Text("choose.power"):GameLocalization.Text("power.choice.confirm").Replace("{name}",GameLocalization.Text(SelectedId));
+                confirmText.text=GameLocalization.Text("power.choice.confirm");
+                StyleAction(confirm,confirmText);
             }
+            if(myPowers!=null){myPowers.gameObject.SetActive(production);myPowers.interactable=!busy;
+                myPowersText.text=GameLocalization.Text("power.choice.my");StyleAction(myPowers,myPowersText);}
             if(error!=null){error.gameObject.SetActive(production&&failed);error.text=GameLocalization.Text("error");}
             dirty=true;
+        }
+        void StyleAction(Button button,TMP_Text label)
+        {
+            button.image.sprite=catalog.shared.Sprite("owner.gold");button.image.type=Image.Type.Sliced;
+            button.image.pixelsPerUnitMultiplier=.72f;button.image.color=Color.white;
+            var colors=button.colors;colors.disabledColor=new Color(.65f,.65f,.65f,1);button.colors=colors;
+            label.color=catalog.ink;label.font=catalog.shared.font;
+            label.enableAutoSizing=true;label.fontSizeMax=34;label.fontSizeMin=26;
+            label.textWrappingMode=TextWrappingModes.NoWrap;
         }
         public void Invalidate(){dirty=true;}
         void LateUpdate()=>Reflow();
@@ -136,13 +150,11 @@ namespace IBM.Presentation.UI
             float top=catalog.headerHeight+catalog.spacing,footer=0;
             if(production)
             {
-                float h=Mathf.Max(72,context.GetPreferredValues(context.text,width,10000).y+8);
-                Top((RectTransform)context.transform,p,top,width,h);top+=h+8;
-                Top(ownedScroll.viewport,p,top,width,76);top+=76+catalog.spacing;
-                owned.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(76,owned.GetPreferredValues(owned.text,width-12,10000).y+8));
-                float confirmHeight=Mathf.Max(88,confirmText.GetPreferredValues(confirmText.text,width-36,10000).y+24);
+                float half=(width-catalog.spacing)/2;
+                float confirmHeight=96;
                 footer=confirmHeight+p+(failed?48:0);
-                Top((RectTransform)confirm.transform,p,size.y-footer,width,confirmHeight);
+                if(myPowers!=null)Top((RectTransform)myPowers.transform,p,size.y-footer,half,confirmHeight);
+                Top((RectTransform)confirm.transform,p+half+catalog.spacing,size.y-footer,half,confirmHeight);
                 Top((RectTransform)error.transform,p,size.y-p-44,width,44);
             }
             Top(scroll.viewport,p,top,width,Mathf.Max(40,size.y-top-p-footer));

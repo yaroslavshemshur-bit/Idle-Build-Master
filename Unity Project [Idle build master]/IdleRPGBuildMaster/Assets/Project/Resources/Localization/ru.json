@@ -1500,7 +1500,7 @@
     { "key": "swap.price.pending", "text": "Цена не задана" },
     { "key": "power.choice.title", "text": "Выберите новую силу!" },
     { "key": "power.choice.level", "text": "Ур." },
-    { "key": "power.choice.confirm", "text": "Выбрать: {name}" },
+    { "key": "power.choice.confirm", "text": "Подтвердить выбор" },
     { "key": "power.choice.context", "text": "Веха {point}. Выберите одну силу. Бой продолжается." },
     { "key": "power.choice.build", "text": "Текущий билд ({count}):" },
     { "key": "power.choice.candidate", "text": "Открыта в PowerDex. Ещё не получена в этом забеге." },
@@ -1832,6 +1832,7 @@
     {"key":"r03.field.Accuracy","text":"Точность"},
     {"key":"r03.field.Evasion","text":"Уклонение"},
     {"key":"r03.field.AttackSpeedRating","text":"Рейтинг скорости атаки"},
-    {"key":"r03.field.RegenPerSecond","text":"Регенерация"}
+    {"key":"r03.field.RegenPerSecond","text":"Регенерация"},
+    {"key": "power.choice.my", "text": "Мои силы"}
   ]
 }
