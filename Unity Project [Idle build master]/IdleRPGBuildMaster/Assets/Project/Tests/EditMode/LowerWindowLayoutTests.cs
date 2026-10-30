@@ -235,22 +235,16 @@ namespace IBM.Tests.EditMode
             }
         }
 
-        [Test] public void ModalSurfacesAreExcludedAndResetConfirmationRetainsLegacyHeader()
+        [Test] public void ModalSurfacesAreExcludedAndDirectResetPreparationUsesStandardHeader()
         {
             WithView(1206,2622,false,v =>
             {
                 var settings = v.settings.panel.anchorMin;
                 var choice = ((RectTransform)v.powerChoice.transform).anchorMax;
-                typeof(ResetPreparationPresenter).GetProperty("Phase").SetValue(v.resetFlow,ResetFlowPhase.Confirmation);
+                typeof(ResetPreparationPresenter).GetProperty("Phase").SetValue(v.resetFlow,ResetFlowPhase.Preparation);
                 LowerWindowLayout.Apply(v); v.resetFlow.Reflow();
-                Assert.That(v.resetFlow.heading.rect.height,Is.EqualTo(105).Within(.01f));
-                Assert.That(v.resetFlow.title.fontSize,Is.EqualTo(42));
-                Assert.That(v.resetFlow.title.enableAutoSizing,Is.False);
                 Assert.That(v.settings.panel.anchorMin,Is.EqualTo(settings));
                 Assert.That(((RectTransform)v.powerChoice.transform).anchorMax,Is.EqualTo(choice));
-                typeof(ResetPreparationPresenter).GetProperty("Phase").SetValue(v.resetFlow,ResetFlowPhase.Preparation);
-                typeof(ResetPreparationPresenter).GetField("dirty",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(v.resetFlow,true);
-                LowerWindowLayout.Apply(v); v.resetFlow.Reflow();
                 Assert.That(v.resetFlow.heading.rect.height,Is.EqualTo(v.panel.rect.height*.125f).Within(.01f));
                 Assert.That(v.resetFlow.heading.Find("R01Icon").gameObject.activeSelf,Is.True);
             });

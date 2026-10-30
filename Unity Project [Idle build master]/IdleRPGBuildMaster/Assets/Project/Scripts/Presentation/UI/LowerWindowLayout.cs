@@ -159,7 +159,7 @@ namespace IBM.Presentation.UI
             {
                 Window(view.resetFlow.card, background);
                 Icon(view.resetFlow.heading, shared, "reset");
-                Header(view.resetFlow.heading, view.resetFlow.title, shared);
+                Header(view.resetFlow.heading, view.resetFlow.title, shared, .84f);
             }
             if (view.collections != null)
             {

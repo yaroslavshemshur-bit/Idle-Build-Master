@@ -178,8 +178,8 @@ namespace IBM.Presentation.UI
             if(view.resetFlow!=null)
             {
                 view.resetFlow.OpenRequested+=()=>ShowPanel(GameplayPanel.Reset);
-                view.resetFlow.EquipmentRequested+=()=>SelectTab((int)GameplayPanel.Equipment);
                 view.resetFlow.Inspect+=Show;
+                view.resetFlow.PreparationInspected+=ShowResetPreparationInformation;
                 view.resetFlow.Changed+=()=>{if(view.resetFlow.Phase==ResetFlowPhase.Closed)ShowPanel(GameplayPanel.Reset);};
                 view.resetFlow.CloseResultRequested+=()=>ShowPanel(GameplayPanel.Hero);
                 view.resetFlow.Committed+=()=>

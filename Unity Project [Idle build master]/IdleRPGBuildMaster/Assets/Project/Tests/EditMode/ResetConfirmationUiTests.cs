@@ -25,7 +25,7 @@ namespace IBM.Tests.EditMode
         void WithFlow(Action<HeroScreenPresenter,GameRoot,Store> test,int gearCount=6,int retention=94,int capacity=2)
         {
             string language=GameLocalization.Language,preference=PlayerPrefs.GetString(GameLocalization.PreferenceKey,"");bool had=PlayerPrefs.HasKey(GameLocalization.PreferenceKey);
-            var root=PrefabUtility.LoadPrefabContents("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab");var gameObject=new GameObject("IsolatedResetRoot");gameObject.SetActive(false);
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));var gameObject=new GameObject("IsolatedResetRoot");gameObject.SetActive(false);
             try
             {
                 var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;root.transform.localScale=Vector3.one;((RectTransform)root.transform).sizeDelta=new Vector2(1206,2622);
@@ -40,70 +40,74 @@ namespace IBM.Tests.EditMode
             finally
             {
                 var flow=root.GetComponentInChildren<ResetPreparationPresenter>(true);if(flow!=null)Invoke(flow,"OnDisable");
-                PrefabUtility.UnloadPrefabContents(root);UnityEngine.Object.DestroyImmediate(gameObject);GameLocalization.SetLanguage(language);
+                UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(gameObject);GameLocalization.SetLanguage(language);
                 if(had)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);PlayerPrefs.Save();
             }
         }
         static ResetPreparationPresenter Open(HeroScreenPresenter hero)
         {hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();Invoke(hero.view.resetFlow,"OnEnable");return hero.view.resetFlow;}
-        [Test] public void RealPortPreparationSelectionAndInformationDoNotMutateGameOrRng()
+        [Test] public void RealPortPreparationSelectionAndR02DoNotMutateGameOrRng()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var bytes=Encode(game.Session);var flow=Open(hero);flow.Reflow();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(hero.view.reset.gameObject.activeSelf,Is.False);
-                Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(flow.Rows.Count,Is.EqualTo(2));
-                flow.Rows[0].toggle.onClick.Invoke();Assert.That(flow.Selected.Count,Is.EqualTo(1));
-                flow.Rows[1].info.onClick.Invoke();Assert.That(flow.Selected.Count,Is.EqualTo(1));Assert.That(hero.view.dialog.activeSelf,Is.True);
-                Assert.That(hero.view.dialogBody.text,Is.EqualTo(PowerDescriptionText.Format(flow.Data.Powers[1])));
-                hero.view.dialogClose.onClick.Invoke();Assert.That(flow.InfoId,Is.Null);Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved,Is.Empty);
+            WithFlow((hero,game,store)=>{
+                var bytes=Encode(game.Session);var flow=Open(hero);flow.Reflow();flow.scroll.verticalNormalizedPosition=.4f;
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(game.ResetConfirmationPaused,Is.False);
+                flow.Rows[0].toggle.onClick.Invoke();Assert.That(flow.Rows[0].checkmark.gameObject.activeSelf,Is.True);
+                Assert.That(flow.Selected.Count,Is.EqualTo(1));
+                flow.help.onClick.Invoke();var popup=InformationPopup.Ensure(hero.view,hero.catalog);
+                Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.flow.prepare.title")));
+                Assert.That(popup.Data.Description,Is.EqualTo(GameLocalization.Text("r06.info")));
+                Assert.That(popup.Data.Parameters.Any(p=>p.Value==flow.Data.PendingDiscarded.ToString()),Is.True);
+                popup.Close();Assert.That(flow.Selected.Count,Is.EqualTo(1));Assert.That(flow.scroll.verticalNormalizedPosition,Is.EqualTo(.4f).Within(.01));
+                flow.Rows[1].info.onClick.Invoke();Assert.That(hero.view.dialogBody.text,Is.EqualTo(PowerDescriptionText.Format(flow.Data.Powers[1])));
+                hero.view.dialogClose.onClick.Invoke();Assert.That(flow.InfoId,Is.Null);
+                Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved,Is.Empty);
                 flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.view.reset.gameObject.activeSelf,Is.True);
             });
         }
-        [Test] public void ZeroCapacityOffersInformationButNoFreePortableSelection()
+        [Test] public void ZeroCapacityOffersInformationAndDirectResetWithoutFreeSelection()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("reset.flow.zero.capacity")));
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);Assert.That(flow.selectionHint.text,Is.EqualTo(GameLocalization.Text("r06.zero.capacity")));
                 Assert.That(flow.Rows.All(x=>!x.toggle.interactable&&x.info.interactable),Is.True);flow.Select("P001");Assert.That(flow.Selected,Is.Empty);
-                flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Confirmation));Assert.That(game.ResetConfirmationPaused,Is.True);
-                flow.back.onClick.Invoke();Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved,Is.Empty);
+                flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(store.Saved.Count,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Run.OwnedPowers,Is.Empty);
             },capacity:0);
         }
-        [Test] public void FinalConfirmationPausesRootDriverAndBlocksCommandsWithoutChangingTimescale()
+        [Test] public void PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale()
         {
-            WithFlow((hero,game,store)=>
-            {
+            WithFlow((hero,game,store)=>{
                 float scale=Time.timeScale;var flow=Open(hero);Field(game,"_pendingMicroseconds",100000L);Invoke(game,"Update");Invoke(hero,"Refresh");long time=game.Session.CombatMicroseconds;
-                flow.action.onClick.Invoke();Assert.That(game.ResetConfirmationPaused,Is.True);Assert.That(flow.blocker.activeSelf,Is.True);
-                Field(game,"_pendingMicroseconds",100000L);Invoke(game,"Update");Assert.That(game.Session.CombatMicroseconds,Is.EqualTo(time));
-                hero.SelectTab(0);hero.ShowSettings();hero.OpenWorld();Assert.That(hero.SelectedTab,Is.EqualTo(3));
-                Assert.That(game.Execute(new SetAutoPushCommand("blocked",game.Session.ReadView().Revision,false)).Reason,Is.EqualTo("ResetConfirmationRequired"));
-                flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(game.ResetConfirmationPaused,Is.False);
-                Invoke(game,"Update");Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(time));Assert.That(Time.timeScale,Is.EqualTo(scale));
+                Field(game,"_pendingMicroseconds",100000L);Invoke(game,"Update");Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(time));
+                Assert.That(flow.BlocksInput,Is.False);Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(flow.blocker==null||!flow.blocker.activeSelf,Is.True);
+                Assert.That(game.Execute(new SetAutoPushCommand("allowed",game.Session.ReadView().Revision,false)).Status,Is.EqualTo(CommandStatus.Applied));
+                hero.SelectTab(0);Assert.That(hero.SelectedTab,Is.Zero);Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));
+                Assert.That(Time.timeScale,Is.EqualTo(scale));Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.Zero);
                 Assert.That(game.Execute(new StartNewRunCommand("old-route",game.Session.ReadView().Revision,"illegal-reset",1,DateTime.UtcNow)).Reason,Is.EqualTo("ResetPreparationRequired"));
             });
         }
-        [Test] public void EquipmentQueueReturnPreservesSelectionAndReadsActualReplacedSlot()
+        [Test] public void EquipmentTabReturnPreservesSelectionScrollAndRefreshesEquipmentRewardAndChance()
         {
-            WithFlow((hero,game,store)=>
-            {
+            WithFlow((hero,game,store)=>{
                 var state=game.Session.CaptureAtSafePoint();ulong candidate=state.Run.NextItemSequence++;
                 state.Run.Inventory.Add(new ItemInstanceState{InstanceId=candidate,DefinitionId=new ContentId("procedural-head"),ItemLevel=50,Procedural=true,Rarity=ItemRarity.Common,AffixIds=new[]{new ContentId("affix.vitality")},SourceLocationId=new ContentId("location-01")});
                 state.Run.PendingEquipment.Add(candidate);Set(game,"Session",new GameSession(state,content));
-                var flow=Open(hero);flow.Select("P001");flow.equipment.onClick.Invoke();Assert.That(hero.view.equipmentSwap.gameObject.activeSelf,Is.True);
+                var flow=Open(hero);flow.Select("P001");flow.Reflow();flow.scroll.verticalNormalizedPosition=.35f;
+                Assert.That(flow.transform.Find("Card/Scroll/Viewport/Content/ChangeEquipment"),Is.Null);
+                hero.view.tabs[1].onClick.Invoke();Assert.That(hero.view.equipmentSwap.gameObject.activeSelf,Is.True);
                 var port=(IEquipmentDecisionPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
                 var queue=port.ReadEquipmentQueue();Assert.That(port.DecideEquipment(queue.ContextId,candidate,false).Status,Is.EqualTo(CommandStatus.Applied));
-                hero.view.tabs[3].onClick.Invoke();Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
-                Assert.That(flow.Data.Equipment.Single(x=>x.Slot=="Head").InstanceId,Is.EqualTo(candidate));Assert.That(game.ResetConfirmationPaused,Is.False);
-                flow.equipment.onClick.Invoke();Assert.That(hero.view.equipment.gameObject.activeSelf,Is.True);hero.view.tabs[3].onClick.Invoke();Assert.That(flow.Selected.Count,Is.EqualTo(1));
+                state=game.Session.CaptureAtSafePoint();state.Account.ResetUpgrades[new ContentId("equipment")]=1;Set(state.Run,"HighestResetDepth",100);Set(game,"Session",new GameSession(state,content));
+                hero.view.tabs[3].onClick.Invoke();flow.Reflow();Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
+                Assert.That(flow.Data.Equipment.Single(x=>x.Slot=="Head").InstanceId,Is.EqualTo(candidate));Assert.That(flow.Data.Retention,Is.EqualTo(.1).Within(1e-12));
+                Assert.That(flow.actionText.text,Does.Contain(UiNumber.Format(flow.Data.Reward)));Assert.That(flow.scroll.verticalNormalizedPosition,Is.EqualTo(.35f).Within(.01));
+                hero.view.tabs[1].onClick.Invoke();Assert.That(hero.view.equipment.gameObject.activeSelf,Is.True);hero.view.tabs[3].onClick.Invoke();Assert.That(flow.Selected.Count,Is.EqualTo(1));
+                Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
-        [Test] public void ConfirmedUiTransactionPersistsOnceRefreshesAllPanelsAndNeverRerollsResult()
+        [Test] public void SingleClickPersistsOnceRefreshesPanelsAndRepeatedClickNeverRerollsResult()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);flow.Select("P001");flow.action.onClick.Invoke();flow.action.onClick.Invoke();
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.Select("P001");flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(17)));
                 Assert.That(game.Session.ReadEquipmentScreen(balance).Count,Is.EqualTo(6));Assert.That(hero.PendingEquipmentCount,Is.Zero);
@@ -117,78 +121,171 @@ namespace IBM.Tests.EditMode
                 Assert.That(game.Session.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.Create(15,-1)));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(7)));
             });
         }
-        [Test] public void RestoreConfirmationReturnsToFreshPreparationWithSelectedPowersAndNoPause()
+        [Test] public void LegacyConfirmationViewRestoresAsFreshPreparationWithoutPause()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);flow.Select("P002");flow.action.onClick.Invoke();
-                var view=JsonUtility.FromJson<GameplayViewState>(JsonUtility.ToJson(hero.CaptureView()));var port=(IHeroScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.Select("P002");var view=JsonUtility.FromJson<GameplayViewState>(JsonUtility.ToJson(hero.CaptureView()));view.resetFlow.phase=(int)ResetFlowPhase.Confirmation;
+                var port=(IHeroScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
                 Set(game,"Session",new GameSession(new UnityJsonSaveCodec().Decode(Encode(game.Session),content,versions),content));hero.Bind(port);hero.RestoreView(view);
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P002"}));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved,Is.Empty);
             });
         }
-        [Test] public void LaterZeroRewardResetIsExplicitInUiAndStillCompletesWithoutAnotherPayout()
+        [Test] public void LaterZeroRewardResetRemainsExplicitAndDoesNotAddPoints()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);flow.action.onClick.Invoke();flow.action.onClick.Invoke();flow.back.onClick.Invoke();
-                var balanceBefore=game.Session.CaptureAtSafePoint().Account.ResetPoints;flow=Open(hero);
-                Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("reset.flow.zero.reward")));
-                flow.action.onClick.Invoke();Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("reset.flow.zero.reward")));
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.action.onClick.Invoke();flow.back.onClick.Invoke();var before=game.Session.CaptureAtSafePoint().Account.ResetPoints;flow=Open(hero);
+                Assert.That(flow.summary.text,Does.Contain(GameLocalization.Text("r06.zero.reward")));Assert.That(flow.actionText.text,Does.Contain("+0"));
                 flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);
-                Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(balanceBefore));Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(2));
+                Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(before));Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(2));
             });
         }
-        [Test] public void MandatoryChoiceInterruptsFinalConfirmationThenRestoresPreparation()
+        [Test] public void MandatoryChoicePreventsResetThenRestoresPreparationAndSelection()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);flow.Select("P001");flow.action.onClick.Invoke();var state=game.Session.CaptureAtSafePoint();
-                var milestone=new ContentId("location-01.starter-choice");state.Run.TriggeredMilestones.Add(milestone);state.Run.PendingPowerChoiceMilestones.Add(milestone);state.Run.PendingPowerOffer.Add(new ContentId("P003"));Set(state.Run,"ActivePowerOfferMilestoneId",milestone);
-                Set(game,"Session",new GameSession(state,content));Invoke(hero,"Refresh");
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.Select("P001");var state=game.Session.CaptureAtSafePoint();var milestone=new ContentId("location-01.starter-choice");
+                state.Run.TriggeredMilestones.Add(milestone);state.Run.PendingPowerChoiceMilestones.Add(milestone);state.Run.PendingPowerOffer.Add(new ContentId("P003"));Set(state.Run,"ActivePowerOfferMilestoneId",milestone);
+                Set(game,"Session",new GameSession(state,content));flow.action.onClick.Invoke();Assert.That(store.Saved,Is.Empty);Invoke(hero,"Refresh");
                 Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.True);Assert.That(flow.gameObject.activeSelf,Is.False);
                 hero.view.powerChoice.cards[0].button.onClick.Invoke();hero.view.powerChoice.confirm.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
             });
         }
-        [Test] public void StorageFailureKeepsOldRunAndCancelOrDisableAlwaysReleasesOnlyResetPause()
+        [Test] public void StorageFailureLeavesOldRunUnpausedAndAllowsSafeRetry()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);var before=Encode(game.Session);flow.action.onClick.Invoke();store.Fail=true;flow.action.onClick.Invoke();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Confirmation));Assert.That(flow.error.text,Is.EqualTo(GameLocalization.Text("reset.flow.save.failure")));
-                Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(flow.back.interactable,Is.True);Assert.That(game.ResetConfirmationPaused,Is.True);
-                flow.gameObject.SetActive(false);Invoke(flow,"OnDisable");Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));
-                hero.SelectTab(3);Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(store.Saved,Is.Empty);
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);var before=Encode(game.Session);store.Fail=true;flow.action.onClick.Invoke();
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.error.text,Is.EqualTo(GameLocalization.Text("reset.flow.save.failure")));
+                Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(flow.back.interactable,Is.True);Assert.That(game.ResetConfirmationPaused,Is.False);
+                store.Fail=false;flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(store.Saved.Count,Is.EqualTo(1));
             });
         }
-        [Test] public void StalePointerCannotConfirmChangedConsequencesAndLanguageKeepsSelection()
+        [Test] public void StalePointerRejectsChangedRewardAndKeepsLanguageSelection()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);flow.Select("P001");GameLocalization.SetLanguage("en");flow.Render();Assert.That(flow.Selected.Count,Is.EqualTo(1));
-                flow.action.onClick.Invoke();flow.action.GetComponent<ResetPurchaseGuard>().OnPointerDown(null);
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.Select("P001");GameLocalization.SetLanguage("en");flow.Render();flow.action.GetComponent<ResetPurchaseGuard>().OnPointerDown(null);
                 var state=game.Session.CaptureAtSafePoint();Set(state.Run,"HighestResetDepth",100);Set(game,"Session",new GameSession(state,content));Invoke(hero,"Refresh");
                 flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(store.Saved,Is.Empty);Assert.That(game.ResetConfirmationPaused,Is.False);
                 Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
+                flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));
             });
         }
-        [TestCase(1206,1180,"ru")][TestCase(1206,940,"en")][TestCase(680,825,"ru")][TestCase(680,825,"en")]
-        public void PreparationAndConfirmationGeometryUseScrollAndKeepFooterOutsideContent(int width,int height,string language)
+        [Test] public void FreshValidationRejectsUnrenderedChangesAndInvalidSelectionIsNeverReplaced()
         {
-            WithFlow((hero,game,store)=>
-            {
-                var flow=Open(hero);GameLocalization.SetLanguage(language);flow.card.anchorMin=flow.card.anchorMax=Vector2.zero;flow.card.sizeDelta=new Vector2(width,height);flow.Render();flow.Reflow();
-                foreach(bool confirmation in new[]{false,true})
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);flow.Select("P001");flow.Select("P002");var state=game.Session.CaptureAtSafePoint();state.Account.ResetUpgrades[new ContentId("powers")]=1;Set(game,"Session",new GameSession(state,content));
+                flow.action.onClick.Invoke();Assert.That(store.Saved,Is.Empty);Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.Selected,Is.Empty);
+                Assert.That(flow.error.text,Is.EqualTo(GameLocalization.Text("reset.flow.stale")));Assert.That(flow.powersHeading.text,Is.EqualTo(string.Format(GameLocalization.Text("r06.transfer"),0,1)));
+                state=game.Session.CaptureAtSafePoint();Set(state.Account,"ResetUnlocked",false);Set(game,"Session",new GameSession(state,content));flow.Advance();
+                Assert.That(flow.action.interactable,Is.False);Assert.That(store.Saved,Is.Empty);
+            });
+        }
+        [TestCase(0,"0%")][TestCase(1,"10%")][TestCase(94,"100%")]
+        public void EquippedChancesAndGuaranteedRewardsAreAccurateAndReadOnly(int retention,string chance)
+        {
+            WithFlow((hero,game,store)=>{
+                var before=Encode(game.Session);var flow=Open(hero);Assert.That(flow.equipmentSlots.Length,Is.EqualTo(6));
+                Assert.That(flow.equipmentSlots.All(s=>s.icon.sprite!=null&&s.chance.text==string.Format(GameLocalization.Text("r06.chance"),chance)),Is.True);
+                Assert.That(flow.unlockRewardRoot.gameObject.activeSelf,Is.True);Assert.That(flow.unlockReward.text,Does.Contain(GameLocalization.Text("P004")));
+                Assert.That(flow.summary.text,Does.Contain(UiNumber.Format(flow.Data.Reward)));Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(store.Saved,Is.Empty);
+                flow.action.onClick.Invoke();Assert.That(flow.Result.Receipt.IronConstitutionUnlocked,Is.True);flow.back.onClick.Invoke();flow=Open(hero);Assert.That(flow.unlockRewardRoot.gameObject.activeSelf,Is.False);
+            },retention:retention);
+        }
+        [Test] public void EmptySlotsNeverPromiseRetentionAndInformationTracksCurrentReward()
+        {
+            WithFlow((hero,game,store)=>{
+                var flow=Open(hero);Assert.That(flow.equipmentSlots.All(s=>s.chance.text==GameLocalization.Text("equipment.empty")),Is.True);
+                flow.help.onClick.Invoke();var popup=InformationPopup.Ensure(hero.view,hero.catalog);var old=popup.Data.Parameters[0].Value;
+                var state=game.Session.CaptureAtSafePoint();Set(state.Run,"HighestResetDepth",100);Set(game,"Session",new GameSession(state,content));Invoke(hero,"Refresh");popup.RefreshContent();
+                Assert.That(popup.Data.Parameters[0].Value,Is.Not.EqualTo(old));Assert.That(store.Saved,Is.Empty);
+            },gearCount:0);
+        }
+        [TestCase(1206,2622,"ru",false)][TestCase(1206,2622,"en",true)]
+        [TestCase(1080,1920,"ru",true)][TestCase(1080,1920,"en",false)]
+        public void CompactPreparationFitsSafeAreaAndScrollKeepsActionsAndWarningVisible(int width,int height,string language,bool inset)
+        {
+            WithFlow((hero,game,store)=>{
+                GameLocalization.SetLanguage(language);var canvas=hero.GetComponentInParent<Canvas>();((RectTransform)canvas.transform).sizeDelta=new Vector2(1206,height*1206f/width);
+                if(inset)LowerWindowLayout.Bounds((RectTransform)hero.view.transform.parent,.02f,.04f,.98f,.96f);
+                LowerWindowLayout.Apply(hero.view);var flow=Open(hero);Canvas.ForceUpdateCanvases();flow.Render();flow.Reflow();
+                Assert.That(flow.scroll.viewport.rect.height,Is.GreaterThan(40));Assert.That(((RectTransform)flow.scroll.verticalScrollbar.transform).rect.width,Is.EqualTo(48));
+                Assert.That(flow.footer.parent,Is.Not.SameAs(flow.scroll.content));Assert.That(flow.consequences.transform.parent,Is.EqualTo(flow.footer));
+                Assert.That(flow.scroll.content.rect.height,Is.GreaterThan(flow.scroll.viewport.rect.height));
+                foreach(var text in new[]{flow.title,flow.summary,flow.selectionHint,flow.consequences,flow.actionText,flow.unlockReward}.Concat(flow.equipmentSlots.SelectMany(s=>new[]{s.name,s.chance})).Concat(flow.Rows.Select(r=>r.title)))
+                {text.ForceMeshUpdate(true,true);Assert.That(text.isTextOverflowing,Is.False,text.name+" "+language);}
+                flow.scroll.verticalNormalizedPosition=0;var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.scroll.viewport,flow.scroll.content);
+                Assert.That(bounds.min.y,Is.EqualTo(flow.scroll.viewport.rect.yMin).Within(1));
+                Assert.That(flow.action.image.sprite,Is.EqualTo(flow.primaryButtonSprite));Assert.That(flow.action.image.color.b,Is.GreaterThan(flow.action.image.color.r));
+                Assert.That(flow.actionCurrency.sprite,Is.EqualTo(flow.catalog.points));Assert.That(store.Saved,Is.Empty);
+            });
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void PreparationUsesConsistentTextScaleSquareChecksAndCenteredWrappingPowerRows(string language)
+        {
+            WithFlow((hero,game,store)=>{
+                GameLocalization.SetLanguage(language);var flow=Open(hero);flow.Reflow();
+                Assert.That(flow.summary.fontSize,Is.InRange(40,44));
+                Assert.That(flow.powersHeading.fontSize,Is.InRange(40,44));
+                Assert.That(flow.selectionHint.fontSize,Is.InRange(34,38));
+                Assert.That(flow.consequences.fontSize,Is.InRange(34,38));
+                Assert.That(flow.actionText.fontSizeMin,Is.GreaterThanOrEqualTo(40));
+                Assert.That(flow.help.image.color.b,Is.GreaterThan(flow.help.image.color.r+.3f));
+                Assert.That(flow.helpText.color,Is.EqualTo(Color.white));Assert.That(flow.helpText.fontSize,Is.GreaterThanOrEqualTo(60));
+                Assert.That(((RectTransform)flow.help.transform).rect.size,Is.EqualTo(new Vector2(96,96)));
+                var row=flow.Rows[0];Assert.That(row.title.fontSize,Is.InRange(40,44));
+                foreach(var r in flow.Rows)
                 {
-                    if(confirmation)flow.action.onClick.Invoke();flow.Reflow();
-                    Assert.That(flow.scroll.viewport.rect.height,Is.GreaterThan(40));Assert.That(((RectTransform)flow.scroll.verticalScrollbar.transform).rect.width,Is.EqualTo(48));
-                    Assert.That(flow.footer.parent,Is.Not.SameAs(flow.scroll.content));Assert.That(flow.scroll.content.rect.height,Is.GreaterThan(flow.scroll.viewport.rect.height));
-                    flow.scroll.verticalNormalizedPosition=0;var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.scroll.viewport,flow.scroll.content);
-                    Assert.That(bounds.min.y,Is.EqualTo(flow.scroll.viewport.rect.yMin).Within(1));
-                    Assert.That(flow.title.text,Does.Not.StartWith("reset.flow."));
+                    Assert.That(r.selectionBox.rectTransform.rect.size,Is.EqualTo(new Vector2(96,96)));
+                    Assert.That(((RectTransform)r.info.transform).rect.size,Is.EqualTo(new Vector2(96,96)));
+                    Assert.That(r.info.image.color.b,Is.GreaterThan(r.info.image.color.r+.3f));
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(r.transform,r.title.transform);
+                    Assert.That(bounds.center.y,Is.EqualTo(((RectTransform)r.transform).rect.center.y).Within(.1));
+                    var click=RectTransformUtility.CalculateRelativeRectTransformBounds(r.transform,r.toggle.transform);
+                    var info=RectTransformUtility.CalculateRelativeRectTransformBounds(r.transform,r.info.transform);
+                    Assert.That(click.max.x,Is.LessThan(info.min.x));
                 }
-                Assert.That(store.Saved,Is.Empty);
+                row.toggle.onClick.Invoke();Assert.That(row.checkmark.gameObject.activeSelf,Is.True);
+                row.toggle.onClick.Invoke();Assert.That(row.checkmark.gameObject.activeSelf,Is.False);
+                row.title.text=string.Join(" ",Enumerable.Repeat(language=="ru"?"Очень длинное название силы":"A very long Power name",8));
+                float width=((RectTransform)row.transform).rect.width;
+                row.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=row.Arrange(width);
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(flow.scroll.content);row.title.ForceMeshUpdate(true,true);
+                Assert.That(row.title.isTextOverflowing,Is.False);Assert.That(((RectTransform)row.transform).rect.height,Is.GreaterThan(136));
+                Assert.That(store.Saved,Is.Empty);Assert.That(game.ResetConfirmationPaused,Is.False);
+            });
+        }
+        [TestCase(680,"ru")][TestCase(1128,"ru")][TestCase(680,"en")][TestCase(1128,"en")]
+        public void EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(int width,string language)
+        {
+            WithFlow((hero,game,store)=>{
+                GameLocalization.SetLanguage(language);var before=Encode(game.Session);var flow=Open(hero);
+                flow.card.anchorMin=flow.card.anchorMax=Vector2.zero;flow.card.sizeDelta=new Vector2(width,940);flow.Reflow();
+                Assert.That(flow.equipmentRoot.GetComponent<UnityEngine.UI.GridLayoutGroup>(),Is.Null);
+                Assert.That(flow.equipmentRoot.GetComponent<UnityEngine.UI.VerticalLayoutGroup>(),Is.Not.Null);
+                Assert.That(flow.equipmentSlots.Length,Is.EqualTo(6));
+                Bounds? previous=null;
+                foreach(var slot in flow.equipmentSlots)
+                {
+                    Assert.That(slot.root.rect.width,Is.EqualTo(flow.equipmentRoot.rect.width).Within(.1));
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.equipmentRoot,slot.root);
+                    if(previous.HasValue)Assert.That(bounds.max.y,Is.LessThan(previous.Value.min.y));previous=bounds;
+                    var name=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.name.transform);
+                    var chance=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.chance.transform);
+                    var icon=RectTransformUtility.CalculateRelativeRectTransformBounds(slot.root,slot.icon.transform);
+                    Assert.That(icon.max.x,Is.LessThan(name.min.x));Assert.That(name.max.x,Is.LessThan(chance.min.x));
+                    Assert.That(slot.name.rectTransform.anchoredPosition.x,Is.EqualTo(flow.Rows[0].title.rectTransform.anchoredPosition.x));
+                    Assert.That(name.center.y,Is.EqualTo(slot.root.rect.center.y).Within(.1));
+                    Assert.That(chance.center.y,Is.EqualTo(slot.root.rect.center.y).Within(.1));
+                    foreach(var text in new[]{slot.name,slot.chance}){text.ForceMeshUpdate(true,true);Assert.That(text.isTextOverflowing,Is.False,text.name+" "+language);}
+                }
+                flow.equipmentSlots[0].name.text=string.Join(" ",Enumerable.Repeat(language=="ru"?"Длинное название предмета":"A long equipment name",8));
+                Field(flow,"dirty",true);flow.Reflow();flow.equipmentSlots[0].name.ForceMeshUpdate(true,true);
+                Assert.That(flow.equipmentSlots[0].root.rect.height,Is.GreaterThan(136));
+                Assert.That(flow.equipmentSlots[0].name.isTextOverflowing,Is.False);
+                flow.scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
+                var last=RectTransformUtility.CalculateRelativeRectTransformBounds(flow.scroll.viewport,flow.equipmentSlots.Last().root);
+                Assert.That(last.min.y,Is.GreaterThanOrEqualTo(flow.scroll.viewport.rect.yMin-1));
+                Assert.That(last.max.y,Is.LessThanOrEqualTo(flow.scroll.viewport.rect.yMax+1));
+                Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(store.Saved,Is.Empty);
             });
         }
     }
