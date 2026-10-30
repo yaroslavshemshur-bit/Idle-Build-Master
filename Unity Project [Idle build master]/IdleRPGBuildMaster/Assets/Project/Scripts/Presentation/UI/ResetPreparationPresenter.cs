@@ -44,7 +44,7 @@ namespace IBM.Presentation.UI
         public ResetPreparationData Data {get;private set;}
         public ResetResultData Result {get;private set;}
         public bool Active=>Phase!=ResetFlowPhase.Closed;
-        public bool BlocksInput=>Phase==ResetFlowPhase.Confirmation||busy;
+        public bool BlocksInput=>busy;
         public IReadOnlyCollection<string> Selected=>selected;
         public IReadOnlyList<ResetPortablePowerRow> Rows=>rows;
         public bool EquipmentReturn {get;private set;}
@@ -55,7 +55,7 @@ namespace IBM.Presentation.UI
         readonly HashSet<string> selected=new HashSet<string>(StringComparer.Ordinal);
         readonly List<ResetPortablePowerRow> rows=new List<ResetPortablePowerRow>();
         readonly HashSet<Button> wired=new HashSet<Button>();
-        bool busy,details,dirty=true;string signature,problem;float preparationPosition=1;Vector2 lastSize;
+        bool busy,details,dirty=true;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
         void Awake()=>Wire();
         void Wire()
@@ -93,8 +93,9 @@ namespace IBM.Presentation.UI
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
             {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;}
             else if(receipt==null&&Phase==ResetFlowPhase.Result){Result=null;Phase=ResetFlowPhase.Closed;signature=null;}
-            if(Phase==ResetFlowPhase.Confirmation&&Data?.ContextId!=fresh.ContextId)
-            {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;problem="reset.flow.stale";signature=null;}
+            // Keep the old serialized enum value readable; R06 never enters Confirmation.
+            if(Phase==ResetFlowPhase.Confirmation)
+            {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
             Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
             if(selected.Count>fresh.Capacity){selected.Clear();problem="reset.flow.stale";}
             Render();
@@ -121,24 +122,17 @@ namespace IBM.Presentation.UI
         {
             if(busy||port==null)return;
             if(Phase==ResetFlowPhase.Result){details=!details;signature=null;Render();return;}
-            if(Phase==ResetFlowPhase.Preparation)
-            {
-                preparationPosition=scroll.verticalNormalizedPosition;InfoId=null;
-                port.SetResetConfirmationPaused(true);Data=port.ReadResetPreparation();
-                if(!Data.CanReset){port.SetResetConfirmationPaused(false);problem="reset.flow.stale";signature=null;Render();return;}
-                selected.RemoveWhere(id=>!Data.Powers.Any(p=>p.Id==id));
-                Phase=ResetFlowPhase.Confirmation;problem=null;signature=null;Render();scroll.verticalNormalizedPosition=1;Changed?.Invoke();return;
-            }
-            if(Phase!=ResetFlowPhase.Confirmation)return;
+            if(Phase!=ResetFlowPhase.Preparation)return;
             var fresh=port.ReadResetPreparation();
-            if(fresh.ContextId!=Data.ContextId||!fresh.CanReset){RefreshFromPort();return;}
-            busy=true;problem=null;signature=null;Render();
+            if(fresh.ContextId!=Data?.ContextId||!fresh.CanReset||selected.Count>fresh.Capacity||selected.Any(id=>!fresh.Powers.Any(p=>p.Id==id)))
+            {problem="reset.flow.stale";signature=null;RefreshFromPort();return;}
+            busy=true;InfoId=null;problem=null;signature=null;Render();
             try
             {
                 var result=port.ConfirmReset(Data.RunId,Data.ContextId,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());
                 if(result.Status==CommandStatus.Applied||result.Status==CommandStatus.AlreadyApplied)
                 {port.SetResetConfirmationPaused(false);selected.Clear();InfoId=null;RefreshFromPort();Committed?.Invoke();}
-                else{problem="reset.flow.stale";busy=false;Back();}
+                else{problem="reset.flow.stale";RefreshFromPort();}
             }
             catch(System.IO.IOException){problem="reset.flow.save.failure";}
             catch(UnauthorizedAccessException){problem="reset.flow.save.failure";}
@@ -147,9 +141,7 @@ namespace IBM.Presentation.UI
         public void Back()
         {
             if(busy||port==null)return;InfoId=null;
-            if(Phase==ResetFlowPhase.Confirmation)
-            {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;RefreshFromPort();Reflow();scroll.verticalNormalizedPosition=preparationPosition;}
-            else if(Phase==ResetFlowPhase.Preparation)
+            if(Phase==ResetFlowPhase.Preparation||Phase==ResetFlowPhase.Confirmation)
             {Phase=ResetFlowPhase.Closed;selected.Clear();EquipmentReturn=false;signature=null;port.SetResetConfirmationPaused(false);gameObject.SetActive(false);Changed?.Invoke();}
             else if(Phase==ResetFlowPhase.Result&&Result!=null)
             {
