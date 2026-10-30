@@ -200,7 +200,7 @@ namespace IBM.Presentation.UI
                 var slot=gear.slots[i];var preview=equipmentSlots[i];
                 var item=Data.Equipment.FirstOrDefault(x=>x.Slot==slot.id);
                 preview.icon.sprite=item==null?slot.placeholder:gear.ItemSprite(item.DefinitionId)??slot.placeholder;
-                preview.icon.color=item==null?new Color(1,1,1,.24f):Color.white;
+                preview.icon.color=item==null?new Color(1,1,1,.5f):Color.white;
                 preview.name.text=T("equipment.slot."+slot.id)+(item==null?"":"\n"+ItemName(item)+" · "+T("equipment.level")+" "+item.Level);
                 preview.chance.text=item==null?T("equipment.empty"):F("r06.chance",Chance(Data.Retention));
             }
@@ -255,21 +255,21 @@ namespace IBM.Presentation.UI
             if(catalog==null||card==null)return;var size=card.rect.size;if(size.x<=0||size.y<=0||!dirty&&(lastSize-size).sqrMagnitude<.01f)return;
             float position=scroll.verticalNormalizedPosition;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.84f);
-            Top((RectTransform)help.transform,size.x-p-72,Mathf.Max(4,(headerHeight-72)/2),72,72);
+            Top((RectTransform)help.transform,size.x-p-96,Mathf.Max(4,(headerHeight-96)/2),96,96);
             float warningHeight=Mathf.Max(32,consequences.GetPreferredValues(consequences.text,w,0).y+8);
-            float footerHeight=warningHeight+120;
+            float footerHeight=warningHeight+148;
             Top(footer,p,size.y-footerHeight-p,w,footerHeight);
             Top(consequences.rectTransform,0,0,w,warningHeight);
-            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,100);Top((RectTransform)action.transform,w*.32f,warningHeight+12,w*.68f,100);
+            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,128);Top((RectTransform)action.transform,w*.32f,warningHeight+12,w*.68f,128);
             LowerWindowLayout.Bounds(actionText.rectTransform,.04f,.06f,Phase==ResetFlowPhase.Preparation?.82f:.96f,.94f);
             float h=Mathf.Max(40,size.y-headerHeight-footerHeight-p-24);Top((RectTransform)scroll.transform,p,headerHeight+12,w,h);Top(scroll.viewport,0,0,w-30,h);
             Top((RectTransform)scroll.verticalScrollbar.transform,w-36,0,48,h);
             foreach(var text in new[]{powersHeading,equipmentBody,error,selectionHint,equipmentHeading})
                 if(text!=null)text.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(30,text.GetPreferredValues(text.text,w-70,0).y+16);
             error.gameObject.SetActive(!string.IsNullOrEmpty(error.text));
-            float rewardHeight=Mathf.Max(110,summary.GetPreferredValues(summary.text,(w-58)*.80f-12,0).y+24);
+            float rewardHeight=Mathf.Max(144,summary.GetPreferredValues(summary.text,(w-58)*.78f,0).y/.84f+24);
             rewardsRoot.GetComponent<LayoutElement>().preferredHeight=rewardHeight;
-            if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(110,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.80f-12,0).y+24);
+            if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(144,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.78f,0).y/.84f+24);
             var grid=equipmentRoot.GetComponent<GridLayoutGroup>();int columns=w<850?2:3;
             float cellWidth=(w-58-grid.spacing.x*(columns-1))/columns,cellHeight=190;
             foreach(var slot in equipmentSlots)cellHeight=Mathf.Max(cellHeight,96+slot.name.GetPreferredValues(slot.name.text,cellWidth-24,0).y+slot.chance.GetPreferredValues(slot.chance.text,cellWidth-24,0).y+24);
@@ -283,7 +283,7 @@ namespace IBM.Presentation.UI
                 Top(slot.chance.rectTransform,12,96+nameHeight,cellWidth-24,cellHeight-108-nameHeight);
             }
             foreach(var row in rows)if(row.gameObject.activeSelf)
-                row.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(130,row.title.GetPreferredValues(row.title.text,(w-70)*.56f,0).y+24);
+                row.GetComponent<LayoutElement>().preferredHeight=row.Arrange(w-58);
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
         }
         static void Top(RectTransform r,float x,float y,float width,float height)

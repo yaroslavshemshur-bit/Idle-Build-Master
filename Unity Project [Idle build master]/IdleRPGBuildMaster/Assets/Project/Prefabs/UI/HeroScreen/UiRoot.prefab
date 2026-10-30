@@ -7703,7 +7703,7 @@ RectTransform:
   - {fileID: 7453222639087211476}
   - {fileID: 383608355121020042}
   - {fileID: 1394374003421735006}
-  - {fileID: 409556900067270412}
+  - {fileID: 152959902992011892}
   - {fileID: 3346360498572031356}
   m_Father: {fileID: 4941140530554820201}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7730,7 +7730,7 @@ MonoBehaviour:
   powerInfo: {fileID: 6253042414134028502}
   powersBrowser: {fileID: 5460090160373888705}
   reset: {fileID: 7195800925105471605}
-  resetFlow: {fileID: 2952675955857128887}
+  resetFlow: {fileID: 3407649108391178447}
   collections: {fileID: 653707914525942628}
   settings: {fileID: 4887771943269341778}
   world: {fileID: 1305642592726168925}
@@ -17559,7 +17559,7 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9095689632820389360, guid: ce8b03c835c00e64386b305772613a9b, type: 3}
   m_PrefabInstance: {fileID: 329147969833901965}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1780035316152234679
+--- !u!1001 &2234789666299658191
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -17656,15 +17656,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 751af9516888ffc4ca27b432e3cb468a, type: 3}
---- !u!224 &409556900067270412 stripped
+--- !u!224 &152959902992011892 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2097830135695060411, guid: 751af9516888ffc4ca27b432e3cb468a, type: 3}
-  m_PrefabInstance: {fileID: 1780035316152234679}
+  m_PrefabInstance: {fileID: 2234789666299658191}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2952675955857128887 stripped
+--- !u!114 &3407649108391178447 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3479584398646710016, guid: 751af9516888ffc4ca27b432e3cb468a, type: 3}
-  m_PrefabInstance: {fileID: 1780035316152234679}
+  m_PrefabInstance: {fileID: 2234789666299658191}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
