@@ -84,7 +84,7 @@ namespace IBM.Presentation.UI
                 powerBuildScroll=view.powerChoice?.ownedScroll?.verticalNormalizedPosition??1,
                 powers=view.powersBrowser?.CaptureView(),powersReturnTab=powersReturnTab,powersReturnSwap=powersReturnSwap,
                 inspectionSlot=equipmentInspectionOpen?view.equipment?.InspectionSlotId:null,
-                dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen,
+                dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen&&view.dialog.GetComponent<InformationPopup>()?.IsParticipantContext!=true,
                 dialogTitle=view.dialogTitle.text,dialogBody=view.dialogBody.text,
                 heroScroll=view.panel.GetComponentInChildren<ScrollRect>(true).verticalNormalizedPosition,
                 equipmentScroll=view.equipment?.scroll.verticalNormalizedPosition??1,

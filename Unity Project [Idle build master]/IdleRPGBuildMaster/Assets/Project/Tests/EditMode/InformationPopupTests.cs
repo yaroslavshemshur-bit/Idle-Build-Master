@@ -67,7 +67,7 @@ namespace IBM.Tests.EditMode
         {
             var first=new EffectData("P005.stun",1,1.2,12,100,2,"hero");
             var actor=new ActorState{InstanceId=7};
-            var data=new HeroScreenData();Set(data,"EncounterId","encounter");Set(data,"PowerOffer",new string[0]);
+            var data=new HeroScreenData();Set(data,"EncounterId","encounter");Set(data,"EncounterActive",true);Set(data,"PowerOffer",new string[0]);
             Set(data,"Actors",new[]{new ActorData(actor,false,0,new System.Collections.Generic.List<EffectData>{first})});Model(hero,data);
             hero.ShowEffectInformation(7,first);var popup=Popup();
             Assert.That(popup.Data.Parameters[1].Value,Does.Contain("1.2"));

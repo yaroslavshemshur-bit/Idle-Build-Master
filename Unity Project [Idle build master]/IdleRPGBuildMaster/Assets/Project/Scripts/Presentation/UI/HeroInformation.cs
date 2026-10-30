@@ -63,20 +63,21 @@ namespace IBM.Presentation.UI
                 .Add(GameLocalization.Text("power.choice.level"),data.Level.ToString())
                 .Add(Info("context"),GameLocalization.Text("power.choice.candidate"));
         }
-        void ShowActorInformation(ActorData selected)
+        public void ShowActorInformation(ActorData selected)
         {
             if(!BeginInformation())return;
-            string encounter=model.EncounterId;var last=selected;
+            string encounter=model.EncounterId;object token=model.EncounterToken;var last=selected;
             OpenInformation("actor:"+encounter+":"+selected.Id,()=>{
                 var actor=last;bool found=false;
-                if(model.EncounterId==encounter)foreach(var a in model.Actors)if(a.Id==selected.Id){actor=a;found=true;break;}
+                bool same=ReferenceEquals(model.EncounterToken,token)&&model.EncounterId==encounter;
+                if(same)foreach(var a in model.Actors)if(a.Id==selected.Id){actor=a;found=true;break;}
                 last=actor;
-                var result=new InformationContent(catalog.Text(actor.Hero?"hero":actor.DefinitionId),Info(found?"actor.description":"actor.finished"),
-                    catalog.Sprite(actor.Hero?"hero.portrait":actor.DefinitionId)??catalog.Sprite(actor.Hero?"hero":"goblin"));
-                result.Add(Info("hp"),UiNumber.Format(actor.Hp)+" / "+UiNumber.Format(actor.MaxHp));
-                result.Add(Info("status"),Info(found?"life."+actor.Life:"ended"));
-                if(found)foreach(var effect in actor.Effects)result.Add(catalog.Text(effect.Id),effect.Stacks+" × · "+Seconds(effect.Seconds));
-                return result;
+                return new InformationContent(GameLocalization.Text("participant.title"),catalog.Text(actor.Hero?"hero":actor.DefinitionId))
+                {Participant=new CombatParticipantPresentation(actor,!model.EncounterActive,!same||!found,effect=>{
+                    if(RequiredChoice())return;
+                    InformationPopup.Ensure(view,catalog).Push("effect:"+effect.InstanceId+":"+effect.CreatedAt,
+                        ()=>ReadEffectInformation(selected.Id,effect,encounter,token));
+                })};
             });
         }
         static string Seconds(double value)=>value.ToString("0.0",CultureInfo.InvariantCulture)+GameLocalization.Text("seconds.short");
@@ -96,10 +97,13 @@ namespace IBM.Presentation.UI
         }
         public void ShowEffectInformation(ulong actorId,EffectData selected)
         {
-            if(!BeginInformation())return;string encounter=model.EncounterId;
-            OpenInformation("effect:"+encounter+":"+selected.InstanceId+":"+selected.CreatedAt,()=>{
+            if(!BeginInformation())return;string encounter=model.EncounterId;object token=model.EncounterToken;
+            OpenInformation("effect:"+encounter+":"+selected.InstanceId+":"+selected.CreatedAt,()=>ReadEffectInformation(actorId,selected,encounter,token));
+        }
+        InformationContent ReadEffectInformation(ulong actorId,EffectData selected,string encounter,object token)
+        {
                 EffectData? live=null;
-                if(model.EncounterId==encounter)foreach(var actor in model.Actors)if(actor.Id==actorId)
+                if(model.EncounterActive&&model.EncounterId==encounter&&ReferenceEquals(model.EncounterToken,token))foreach(var actor in model.Actors)if(actor.Id==actorId&&actor.Life!=ActorLifeState.Dead)
                     foreach(var effect in actor.Effects)if(effect.InstanceId==selected.InstanceId&&effect.CreatedAt==selected.CreatedAt&&effect.Id==selected.Id){live=effect;break;}
                 var e=live??selected;
                 var content=new InformationContent(catalog.Text(e.Id),EffectDescription(e),catalog.Sprite(e.Id));
@@ -107,9 +111,8 @@ namespace IBM.Presentation.UI
                 content.Add(Info("stacks"),live.HasValue?e.Stacks.ToString():"0");
                 if(!string.IsNullOrEmpty(e.SourceId))content.Source=catalog.Text(e.SourceId);
                 return content;
-            });
         }
-        static string EffectDescription(EffectData data)
+        public static string EffectDescription(EffectData data)
         {
             if(data.Definition==null)return Info("effect.description");
             var d=data.Definition;

@@ -25,6 +25,12 @@ namespace IBM.Presentation.UI
         string identity,signature;
         Vector2 size;
         InformationContent data;
+        CombatParticipantView participantView;
+        Func<InformationContent> returnProvider;
+        string returnIdentity;
+        float returnPosition;
+        public CombatParticipantView ParticipantView=>participantView;
+        public bool IsParticipantContext=>data?.Participant!=null||returnProvider!=null;
         public InformationContent Data=>data;
         public ScrollRect Scroll=>scroll;
         public RectTransform Card=>card;
@@ -88,15 +94,30 @@ namespace IBM.Presentation.UI
         }
         public void Show(string key,Func<InformationContent> read)
         {
+            returnProvider=null;returnIdentity=null;
             bool changed=identity!=key||provider==null;identity=key;provider=read;current=this;
             foreach(Transform child in transform)child.gameObject.SetActive(child==card);
             gameObject.SetActive(true);transform.SetAsLastSibling();RefreshContent();
-            if(changed){scroll.StopMovement();scroll.verticalNormalizedPosition=1;content.anchoredPosition=Vector2.zero;
+            if(changed){participantView?.ResetScroll();scroll.StopMovement();scroll.verticalNormalizedPosition=1;content.anchoredPosition=Vector2.zero;
                 titleScroll.StopMovement();titleScroll.verticalNormalizedPosition=1;titleScroll.content.anchoredPosition=Vector2.zero;}
         }
-        public void Close(){if(provider==null)return;CancelFrame=Time.frameCount;Clear();owner.dialogClose.onClick.Invoke();}
+        public void Push(string key,Func<InformationContent> read)
+        {
+            var back=provider;var backKey=identity;float y=participantView!=null?participantView.content.anchoredPosition.y:0;
+            Show(key,read);returnProvider=back;returnIdentity=backKey;returnPosition=y;
+        }
+        public void Close()
+        {
+            if(provider==null)return;CancelFrame=Time.frameCount;
+            if(returnProvider!=null)
+            {
+                var back=returnProvider;var key=returnIdentity;float y=returnPosition;Show(key,back);
+                if(participantView!=null)participantView.RestoreScroll(y);return;
+            }
+            Clear();owner.dialogClose.onClick.Invoke();
+        }
         public void OnCancel(BaseEventData e){Close();e?.Use();}
-        void Clear(){provider=null;identity=null;signature=null;data=null;if(current==this)current=null;}
+        void Clear(){provider=null;returnProvider=null;returnIdentity=null;identity=null;signature=null;data=null;if(current==this)current=null;}
         void OnDisable()=>Clear();
         void Update()
         {
@@ -107,6 +128,17 @@ namespace IBM.Presentation.UI
         public void RefreshContent()
         {
             if(provider==null)return;var next=provider();if(next==null){Close();return;}data=next;
+            if(next.Participant!=null)
+            {
+                if(participantView==null)
+                {
+                    participantView=Instantiate(Resources.Load<CombatParticipantView>("CombatParticipant/Window"),transform);
+                    participantView.Initialize(catalog,owner.world?.catalog,Close);
+                }
+                card.gameObject.SetActive(false);participantView.gameObject.SetActive(true);participantView.Bind(next.Participant);
+                owner.dialogTitle.text=next.Title;owner.dialogBody.text=next.Description;return;
+            }
+            if(participantView!=null)participantView.gameObject.SetActive(false);card.gameObject.SetActive(true);
             var key=GameLocalization.Language+"|"+next.Title+"|"+next.Description+"|"+next.Source+"|"+next.Icon;
             foreach(var row in next.Parameters)key+="|"+row.Key+":"+row.Value;
             var rect=((RectTransform)transform).rect;

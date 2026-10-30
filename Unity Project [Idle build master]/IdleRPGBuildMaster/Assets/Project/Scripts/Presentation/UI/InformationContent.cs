@@ -8,6 +8,7 @@ namespace IBM.Presentation.UI
     {
         public string Title, Description, Source;
         public Sprite Icon;
+        public CombatParticipantPresentation Participant;
         public readonly List<KeyValuePair<string,string>> Parameters=new List<KeyValuePair<string,string>>();
         public InformationContent(string title,string description,Sprite icon=null)
         {Title=title??"";Description=description??"";Icon=icon;}
