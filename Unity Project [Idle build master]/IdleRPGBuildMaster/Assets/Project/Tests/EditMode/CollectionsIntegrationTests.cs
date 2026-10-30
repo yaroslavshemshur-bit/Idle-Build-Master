@@ -152,6 +152,7 @@ namespace IBM.Tests.EditMode
             Assert.That(session.PortableEquipUnlocked,Is.True);Assert.That(session.ReadCollections().Vitality,Is.EqualTo(before));
             Assert.That(CollectionRules.FactorNumber(session.CaptureAtSafePoint().Account,CollectionBonus.Vitality),Is.EqualTo(GameNumber.Create(1030301,-6)));
             var dto=GameSnapshotDto.FromState(session.CaptureAtSafePoint(),content.MechanicalHash);dto.collectionRulesVersion=1;
+            Assert.Throws<IncompatibleSaveException>(()=>dto.ToState(content,versions));dto.collectionRulesVersion=CollectionRules.Version;
             var restored=new GameSession(dto.ToState(content,versions),content);
             Assert.That(restored.PortableEquipUnlocked,Is.True);Assert.That(Row(restored,"C002").Claimed,Is.EqualTo(3));Assert.That(restored.ReadCollections().Vitality,Is.EqualTo(before));
             Assert.That(Claim(restored,"C002",3).Status,Is.EqualTo(CommandStatus.Rejected));

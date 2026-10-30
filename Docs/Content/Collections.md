@@ -58,7 +58,7 @@ Each track's factor multiplies the relevant existing independent sources. Do not
 
 VIT rewards participate in the existing permanent primary-stat multiplier layer before derived HP/Block/Regeneration. Existing live-stat transition rules preserve HP percentage; they do not create a free full heal.
 
-Collection rules v2 explicitly accepts v1 saves with unchanged counters/claim IDs. Previously claimed C002/3 still unlocks carryover purchases, but no longer contributes VIT. Recompute factors from the tier definitions on load; do not reissue claims, erase progress, remove purchased upgrade levels or replay reward transactions. Future saves write rules version 2. Schema 3 is unchanged.
+Collection rules v2 changes the reward at C002/3. By explicit owner decision, this development version does not migrate v1 saves: they are incompatible and may be deleted to start fresh. New saves write rules version 2; schema 3 is unchanged. Do not silently load v1 combat/bonuses under the new rules.
 
 Progress advances automatically; a single gain can cross several thresholds even while earlier rewards remain unclaimed. Each reward is claimed manually once in ascending tier order, through Claim or Claim All (all Collections, independent of filter). Only claimed rewards apply permanent factors or unlocks. First calculate the battle payout with its existing modifiers, then credit progress. Claiming never repeats the triggering payout or changes a saved Power offer.
 
