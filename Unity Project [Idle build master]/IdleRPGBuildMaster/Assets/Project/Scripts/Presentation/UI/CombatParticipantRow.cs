@@ -14,9 +14,19 @@ namespace IBM.Presentation.UI
         public void Reflow(float width)
         {
             float available=Mathf.Max(60,width-32-20-(icon.gameObject.activeSelf?iconSize.preferredWidth+20:0));
-            labelSize.preferredWidth=available*.68f;valueSize.preferredWidth=available*.32f;
+            value.fontSize=48;
+            float desired=value.GetPreferredValues(value.text,Mathf.Infinity,Mathf.Infinity).x;
+            valueSize.preferredWidth=Mathf.Clamp(desired+4,available*.32f,available*.49f);
+            labelSize.preferredWidth=available-valueSize.preferredWidth;
+            FitValue(valueSize.preferredWidth,48,38);
             size.preferredHeight=Mathf.Max(icon.gameObject.activeSelf?iconSize.preferredHeight+32:90,Mathf.Max(label.GetPreferredValues(label.text,labelSize.preferredWidth,Mathf.Infinity).y,
                 value.GetPreferredValues(value.text,valueSize.preferredWidth,Mathf.Infinity).y)+32);
+        }
+        public void FitValue(float width,float maximum,float minimum)
+        {
+            value.fontSize=maximum;
+            float preferred=value.GetPreferredValues(value.text,Mathf.Infinity,Mathf.Infinity).x;
+            if(preferred>width)value.fontSize=Mathf.Max(minimum,maximum*width/preferred);
         }
     }
 }

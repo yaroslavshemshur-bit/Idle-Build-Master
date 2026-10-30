@@ -163,7 +163,7 @@ namespace IBM.Tests.EditMode
             Assert.That(v.statRows.All(r=>r.icon.sprite!=null&&r.icon.gameObject.activeSelf),Is.True,"All seven combat icons must resolve catalog IDs");
             Assert.That(v.statsTitle.fontSize/v.card.rect.width,Is.GreaterThan(.05f));
             Assert.That(v.statRows[0].label.fontStyle,Is.EqualTo(FontStyles.Normal));
-            Assert.That(v.primaryRows.All(r=>r.icon.rectTransform.rect.width>=90),Is.True);
+            Assert.That(v.primaryRows.All(r=>r.icon.rectTransform.rect.width>=76),Is.True);
             Assert.That(v.typeLabel.transform.parent.GetComponent<RectTransform>().rect.width,Is.LessThan(v.identityRect.rect.width*.8f));
             Assert.That(v.portrait,Is.TypeOf<CombatParticipantImage>());
             Assert.That(((CombatParticipantImage)v.portrait).art.Bounds(v.portrait.sprite).height,Is.LessThan(.95f),"Transparent portrait margins must be removed");
@@ -171,6 +171,17 @@ namespace IBM.Tests.EditMode
                 Assert.That(text.rectTransform.rect.height,Is.GreaterThanOrEqualTo(text.GetPreferredValues(text.text,text.rectTransform.rect.width,Mathf.Infinity).y-.5f),text.name);
             Assert.That(v.breakFill.transform.parent.parent.parent,Is.EqualTo(v.currentProgress.transform.parent));
             Assert.That(v.phases[0].arrow.gameObject.activeSelf&&v.phases[1].arrow.gameObject.activeSelf&&!v.phases[2].arrow.gameObject.activeSelf,Is.True);
+            Assert.That(UiNumber.Format(GameNumber.Parse("10367","-2"),1),Is.EqualTo("103.7"));
+            Assert.That(UiNumber.Format(GameNumber.Parse("12345","0"),1),Is.EqualTo("12.3K"));
+            var decimals=new[]{"74.1","103.7","9999.9","38.5"};
+            for(int i=0;i<4;i++)v.primaryRows[i].value.text=decimals[i];
+            v.statRows[0].value.text="24.3–172.4";v.Reflow();Canvas.ForceUpdateCanvases();
+            foreach(var row in v.primaryRows.Concat(new[]{v.statRows[0]}))
+            {
+                row.value.ForceMeshUpdate();Assert.That(row.value.textInfo.lineCount,Is.EqualTo(1),row.name+" decimal value must stay whole");
+                var r=row.GetComponent<RectTransform>();var imageCorners=new Vector3[4];row.icon.rectTransform.GetWorldCorners(imageCorners);
+                foreach(var corner in imageCorners){var local=r.InverseTransformPoint(corner);Assert.That(local.x,Is.InRange(r.rect.xMin-.5f,r.rect.xMax+.5f),row.name+" icon must stay in card");}
+            }
             var corners=new Vector3[4];v.viewport.GetWorldCorners(corners);float bottom=corners[0].y;((RectTransform)v.okay.transform).GetWorldCorners(corners);Assert.That(corners[1].y,Is.LessThan(bottom));
             foreach(var row in v.statRows.Concat(v.comparisonRows).Where(r=>r.gameObject.activeInHierarchy))
             {

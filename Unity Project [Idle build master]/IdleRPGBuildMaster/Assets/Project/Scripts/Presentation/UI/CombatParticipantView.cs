@@ -45,8 +45,8 @@ namespace IBM.Presentation.UI
         void ApplyFonts(GameObject subtree)
         {foreach(var text in subtree.GetComponentsInChildren<TMP_Text>(true))text.font=text.fontStyle.HasFlag(FontStyles.Bold)?catalog.font:catalog.bodyFont??catalog.font;}
         static string T(string key)=>GameLocalization.Text("participant."+key);
-        static string N(GameNumber n)=>UiNumber.Format(n);
-        static string D(double n)=>n.ToString("0.##",CultureInfo.InvariantCulture);
+        static string N(GameNumber n)=>UiNumber.Format(n,1);
+        static string D(double n)=>n.ToString("0.#",CultureInfo.InvariantCulture);
         static string Percent(double n)=>D(n*100)+"%";
         Sprite Icon(string id)=>catalog.Sprite(id);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
@@ -145,9 +145,13 @@ namespace IBM.Presentation.UI
             foreach(var row in statRows)row.Reflow(width);foreach(var row in comparisonRows)if(row.gameObject.activeSelf)row.Reflow(width);
             foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
             foreach(var phase in phases)phase.Reflow(width);
-            // Primary cards use a small vertical layout; allow long values to wrap instead of clipping.
-            float primaryTextWidth=Mathf.Max(48,(width-36)/4-130);
-            foreach(var row in primaryRows)row.size.preferredHeight=Mathf.Max(166,row.value.GetPreferredValues(row.value.text,primaryTextWidth,Mathf.Infinity).y+78);
+            // Reserve the icon slot and fit ordinary decimals as one number. Exceptional values can still wrap.
+            float primaryTextWidth=Mathf.Max(48,(width-36)/4-112);
+            foreach(var row in primaryRows)
+            {
+                row.FitValue(primaryTextWidth-2,50,28);
+                row.size.preferredHeight=Mathf.Max(166,row.value.GetPreferredValues(row.value.text,primaryTextWidth,Mathf.Infinity).y+78);
+            }
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             content.anchoredPosition=new Vector2(content.anchoredPosition.x,Mathf.Clamp(y,0,Mathf.Max(0,content.rect.height-viewport.rect.height)));
         }

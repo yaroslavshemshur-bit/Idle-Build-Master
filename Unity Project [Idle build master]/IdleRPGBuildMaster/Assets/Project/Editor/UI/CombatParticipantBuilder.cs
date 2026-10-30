@@ -65,6 +65,7 @@ namespace IBM.Editor.UI
             row.icon=ContentIcon("Icon",bg.transform,shared.Sprite("derived.icon.Sword"),effect?112:64);row.iconSize=row.icon.GetComponent<LayoutElement>();
             row.label=Text("Label",bg.transform,52,effect);row.value=Text("Value",bg.transform,48,true);row.value.alignment=TextAlignmentOptions.TopRight;
             row.labelSize=Size(row.label,-1,400);row.valueSize=Size(row.value,-1,300);
+            row.labelSize.minWidth=0;row.valueSize.minWidth=0;
             if(effect){row.button=bg.gameObject.AddComponent<Button>();bg.raycastTarget=true;row.button.targetGraphic=bg;}
             return Save(row,effect?"EffectRow":"StatRow");
         }
@@ -134,9 +135,10 @@ namespace IBM.Editor.UI
             for(int i=0;i<4;i++)
             {
                 var card=Art("Primary_"+i,v.primaryRoot,"card_surface",Cream).rectTransform;Horizontal(card,12,12);var pr=card.gameObject.AddComponent<CombatParticipantRow>();pr.background=card.GetComponent<Image>();pr.size=Size(card,166);pr.size.flexibleWidth=1;pr.size.preferredWidth=0;
-                pr.icon=ContentIcon("Icon",card,null,94);
-                var texts=Node("Texts",card);Vertical(texts,0,2);Size(texts).flexibleWidth=1;
-                pr.label=Text("Label",texts,38,true);pr.value=Text("Value",texts,50,true);v.primaryRows[i]=pr;
+                pr.icon=ContentIcon("Icon",card,null,76);
+                var texts=Node("Texts",card);Vertical(texts,0,2);Size(texts).flexibleWidth=1;Size(texts).minWidth=0;Size(texts).preferredWidth=0;
+                pr.label=Text("Label",texts,38,true);Size(pr.label).minWidth=0;
+                pr.value=Text("Value",texts,50,true);Size(pr.value).minWidth=0;v.primaryRows[i]=pr;
             }
             v.statsTitle=Text("StatsHeading",v.content,62,true);v.statsRoot=Table("StatsTable",v.content,row,7,out v.statRows);
             var strip=Art("PhaseStripCard",v.content,"card_surface",Purple).rectTransform;Horizontal(strip,18,20);ContentIcon("Shield",strip,shared.Sprite("derived.icon.Shield"),70);v.phaseStrip=Text("PhaseStrip",strip,50,true);Size(v.phaseStrip).flexibleWidth=1;
