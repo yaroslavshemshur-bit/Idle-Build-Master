@@ -7,47 +7,62 @@ namespace IBM.Presentation.UI
 {
     public sealed class CollectionCardView : MonoBehaviour
     {
-        public Image icon,fill;
-        public TMP_Text title,state,progress,reward,claimText;
-        public Button inspect,claim;
+        public Image icon,rewardIcon,check;
+        public TMP_Text title,state,progress,reward,rewardTitle;
+        public Button inspect;
+        public CollectionProgressView bar;
+        public RectTransform socket,rewardPanel;
         public CollectionData Data {get;private set;}
         public event Action<string> Inspect;
-        public event Action<string,int> Claim;
-        float baseHeight=210;
-        CollectionClaimGuard claimGuard;
-        void Awake()
-        {
-            claimGuard=claim.gameObject.AddComponent<CollectionClaimGuard>();
-            if(Data!=null)claimGuard.Bind(Data.Definition.Id+":"+(Data.Claimed+1));
-            inspect.onClick.AddListener(()=>Inspect?.Invoke(Data.Definition.Id));
-            claim.onClick.AddListener(()=>{if(Data!=null&&Data.Available>0&&claimGuard.Consume())Claim?.Invoke(Data.Definition.Id,Data.Claimed+1);});
-        }
+        float baseHeight=210,width;
+        CollectionClaimGuard inspectGuard;
+        void Awake(){inspectGuard=inspect.gameObject.AddComponent<CollectionClaimGuard>();if(Data!=null)inspectGuard.Bind(Data.Definition.Id);inspect.onClick.AddListener(()=>{if(Data!=null&&inspectGuard.Consume())Inspect?.Invoke(Data.Definition.Id);});}
         public void Bind(CollectionsCatalog catalog,CollectionData data)
         {
-            Data=data;baseHeight=catalog.rowHeight;var d=data.Definition;title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.Icon(d.Id);icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
-            claimGuard?.Bind(d.Id+":"+(data.Claimed+1));
+            Data=data;baseHeight=catalog.rowHeight;var d=data.Definition;
+            inspectGuard?.Bind(d.Id);
+            title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.DisplayIcon(d.Id);
+            icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
             state.text=d.Unique?CollectionsPanelPresenter.T(data.Earned==0?"notfound":data.Complete?"received":"found"):
-                CollectionsPanelPresenter.T("earned")+" "+data.Earned+" / "+d.Thresholds.Count+"  ·  "+CollectionsPanelPresenter.T("claimed")+" "+data.Claimed;
+                CollectionsPanelPresenter.T("earned")+" "+data.Earned+" / "+d.Thresholds.Count+" · "+CollectionsPanelPresenter.T("claimed")+" "+data.Claimed;
             if(d.Unique)state.text+="\n"+CollectionsPanelPresenter.T(data.HasCopy?"copy.yes":"copy.no");
             if(!data.SourceImplemented)state.text=CollectionsPanelPresenter.T("notfound")+"\n"+CollectionsPanelPresenter.T("source.unavailable");
+            check.gameObject.SetActive(data.Complete||d.Unique&&data.Earned>0);
             int tier=data.Available>0?data.Claimed+1:Math.Min(data.Earned+1,d.Thresholds.Count);
-            long threshold=d.Thresholds[tier-1];fill.fillAmount=(float)Math.Min(1,(double)data.Counter/threshold);
-            fill.color=data.Available>0?new Color(.22f,.78f,.12f):new Color(.10f,.62f,1);
-            progress.text=data.Complete?CollectionsPanelPresenter.T("complete"):Math.Min(data.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
-            reward.text=(data.Complete?CollectionsPanelPresenter.T("received"):data.Available>0?CollectionsPanelPresenter.T("tier.reward")+" "+tier:CollectionsPanelPresenter.T("next"))+"\n"+
-                (data.Complete?CollectionsPanelPresenter.TrackReward(data):CollectionsPanelPresenter.Reward(d,tier));
-            claim.gameObject.SetActive(data.Available>0);claimText.text=CollectionsPanelPresenter.T("claim");
-            claim.interactable=data.Available>0;
+            long threshold=d.Thresholds[tier-1];
+            bar.gameObject.SetActive(!d.Unique&&!data.Complete);
+            bar.Set((float)Math.Min(1,(double)data.Counter/threshold),data.Available>0?catalog.progressGreen:catalog.progressBlue);
+            progress.text=Math.Min(data.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
+            if(data.Complete&&!d.Unique)state.text=CollectionsPanelPresenter.T("complete");
+            rewardTitle.text=data.Complete?CollectionsPanelPresenter.T("received"):data.Available>0?CollectionsPanelPresenter.T("tier.reward")+" "+tier:CollectionsPanelPresenter.T("next");
+            reward.text=data.Complete?CollectionsPanelPresenter.TrackReward(data):CollectionsPanelPresenter.Reward(d,tier);
+            rewardIcon.sprite=catalog.BonusIcon(d.Bonus);
             Reflow();
         }
-        float width;
         void LateUpdate(){if(Mathf.Abs(((RectTransform)transform).rect.width-width)>1)Reflow();}
-        void Reflow()
+        public void Reflow()
         {
             width=((RectTransform)transform).rect.width;if(width<1||Data==null)return;
-            float height=Mathf.Max(baseHeight,title.GetPreferredValues(title.text,width*.581f,0).y/.295f+8,
-                state.GetPreferredValues(state.text,width*.426f,0).y/.39f+8,reward.GetPreferredValues(reward.text,width*.365f,0).y/.63f+8);
-            GetComponent<LayoutElement>().preferredHeight=height;
+            float left=width*.46f,right=width*.34f,content=left-24;
+            float titleH=title.GetPreferredValues(title.text,content,0).y;
+            float stateW=content-(check.gameObject.activeSelf?48:0);
+            float stateH=state.GetPreferredValues(state.text,stateW,0).y;
+            float rewardH=reward.GetPreferredValues(reward.text,Mathf.Max(50,right-114),0).y;
+            float rewardTitleH=rewardTitle.GetPreferredValues(rewardTitle.text,right-36,0).y;
+            float h=Mathf.Max(baseHeight,titleH+stateH+(bar.gameObject.activeSelf?88:36),rewardTitleH+Mathf.Max(66,rewardH)+48);
+            GetComponent<LayoutElement>().preferredHeight=h;
+            float iconSize=Mathf.Min(width*.15f,h-32);Top(socket,16,16,iconSize,iconSize);
+            float x=width*.174f;
+            Top(title.rectTransform,x,10,content,titleH);
+            Top(state.rectTransform,x+(check.gameObject.activeSelf?48:0),titleH+20,stateW,stateH);
+            Top(check.rectTransform,x,titleH+25,38,38);
+            Top((RectTransform)bar.transform,x,h-56,content,44);
+            Top(rewardPanel,width*.65f,12,right,h-24);
+            Top(rewardTitle.rectTransform,18,14,right-36,rewardTitleH);
+            float ry=28+rewardTitleH,remaining=h-24-ry-12;
+            Top(rewardIcon.rectTransform,18,ry+Mathf.Max(0,(remaining-66)/2),66,66);
+            Top(reward.rectTransform,100,ry,right-114,remaining);
         }
+        static void Top(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
     }
 }

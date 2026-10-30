@@ -49,6 +49,21 @@ function Slice($g,[string]$path,[int]$x,[int]$y,[int]$w,[int]$h,[int]$border,[do
 }
 function Icon($g,[string]$path,[int]$x,[int]$y,[int]$w,[int]$h,[bool]$dim=$false) {
     $img=Asset $path
+    if($path -match 'Art/UI/(EnemyPortraits|CollectionIcons|EquipmentIcons)/'){
+        $key='visible:'+ $path
+        if(!$cache.ContainsKey($key)){
+            $minX=$img.Width;$minY=$img.Height;$maxX=-1;$maxY=-1
+            for($py=0;$py -lt $img.Height;$py++){for($px=0;$px -lt $img.Width;$px++){
+                if($img.GetPixel($px,$py).A -gt 0){$minX=[Math]::Min($minX,$px);$minY=[Math]::Min($minY,$py);$maxX=[Math]::Max($maxX,$px);$maxY=[Math]::Max($maxY,$py)}
+            }}
+            if($maxX -ge $minX){
+                $minX=[Math]::Max(0,$minX-1);$minY=[Math]::Max(0,$minY-1);$maxX=[Math]::Min($img.Width-1,$maxX+1);$maxY=[Math]::Min($img.Height-1,$maxY+1)
+                $rect=[Drawing.Rectangle]::new($minX,$minY,($maxX-$minX+1),($maxY-$minY+1))
+                $cache[$key]=$img.Clone($rect,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            }else{$cache[$key]=$img.Clone()}
+        }
+        $img=$cache[$key]
+    }
     $scale=[Math]::Min($w/[double]$img.Width,$h/[double]$img.Height)
     $iw=[int]($img.Width*$scale);$ih=[int]($img.Height*$scale)
     $rect=[Drawing.Rectangle]::new(($x+($w-$iw)/2),($y+($h-$ih)/2),$iw,$ih)

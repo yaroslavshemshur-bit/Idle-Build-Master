@@ -1,0 +1,135 @@
+{
+  "playing": false,
+  "compilationFailed": false,
+  "icons": [
+    {
+      "id": "C001",
+      "source": "Assets/Project/Art/UI/EnemyPortraits/portrait_goblin.png",
+      "original": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "visible": [
+        63.0,
+        85.0,
+        386.0,
+        343.0
+      ]
+    },
+    {
+      "id": "C002",
+      "source": "Assets/Project/Art/UI/EnemyPortraits/portrait_hobgoblin_guard.png",
+      "original": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "visible": [
+        63.0,
+        85.0,
+        386.0,
+        343.0
+      ]
+    },
+    {
+      "id": "C003",
+      "source": "Assets/Project/Art/UI/EnemyPortraits/portrait_goblin_chieftain.png",
+      "original": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "visible": [
+        63.0,
+        86.0,
+        386.0,
+        341.0
+      ]
+    },
+    {
+      "id": "C004",
+      "source": "Assets/Project/Art/UI/CollectionIcons/collection_C004.png",
+      "original": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "visible": [
+        70.0,
+        63.0,
+        372.0,
+        386.0
+      ]
+    },
+    {
+      "id": "C005",
+      "source": "Assets/Project/Art/UI/EquipmentIcons/item_hobgoblin_bulwark.png",
+      "original": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "visible": [
+        95.0,
+        64.0,
+        322.0,
+        384.0
+      ]
+    },
+    {
+      "id": "C006",
+      "source": "Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "original": [
+        940.5,
+        602.5078,
+        313.5,
+        264.515625
+      ],
+      "visible": [
+        962.0,
+        602.0,
+        263.0,
+        249.0
+      ]
+    },
+    {
+      "id": "C007",
+      "source": "Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "original": [
+        627.0,
+        602.5078,
+        313.5,
+        264.515625
+      ],
+      "visible": [
+        643.0,
+        602.0,
+        250.0,
+        254.0
+      ]
+    },
+    {
+      "id": "C008",
+      "source": "Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "original": [
+        313.5,
+        602.5078,
+        313.5,
+        264.515625
+      ],
+      "visible": [
+        360.0,
+        602.0,
+        238.0,
+        260.0
+      ]
+    }
+  ],
+  "brown": "Assets/Project/Art/UI/Collections/Owner/Brown_Panel.png"
+}
