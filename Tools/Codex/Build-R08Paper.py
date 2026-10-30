@@ -136,4 +136,26 @@ for x,name,title in [(42,'Locations','Локации'),(1262,'Stages','Этап�
     sheet.alpha_composite(Image.open(OUT/f'{name}-1206x2622.png').convert('RGBA'),(x,216))
 text(sheet,(48,1385),'Окно R01: 1206 × 1122 px • HUD и нижняя навигация вне этой сборки • прогресс условный',29,'#afbed2')
 sheet.convert('RGB').save(OUT/'R08-paper-v1.png')
+
+# Compare the lower working window only, at equal widths and natural aspect ratios.
+for name,title,filename,bottom in [
+    ('Locations','ЛОКАЦИИ','World_Locations_v1.png',1664),
+    ('Stages','ЭТАПЫ','World_Stages_3Rows_v1.png',1698),
+]:
+    source=Image.open(REPO/'MAterials/UI Screens/World/Mockups'/filename).convert('RGBA')
+    original=source.crop((0,876,source.width,bottom))
+    paper=Image.open(OUT/f'{name}-1206x2622.png').convert('RGBA')
+    width=1100
+    original=original.resize((width,round(original.height*width/original.width)),Image.Resampling.LANCZOS)
+    paper=paper.resize((width,round(paper.height*width/paper.width)),Image.Resampling.LANCZOS)
+    ch=max(original.height,paper.height)+255
+    comparison=Image.new('RGBA',(2300,ch),'#172237')
+    text(comparison,(36,24),'R08 / '+title+' / СРАВНЕНИЕ',38,'white',True)
+    text(comparison,(36,87),'Исходный макет',32,'white',True)
+    text(comparison,(1164,87),'Бумажная сборка из ассетов Unity',32,'white',True)
+    comparison.alpha_composite(original,(36,145))
+    comparison.alpha_composite(paper,(1164,145))
+    text(comparison,(36,ch-76),'Одинаковая ширина; пропорции сохранены. Показано только нижнее окно.',29,'#afbed2')
+    text(comparison,(36,ch-39),'Справа — предложение с шапкой R01; это не рендер Unity.',28,'#afbed2')
+    comparison.convert('RGB').save(OUT/f'Compare-{name}-v1.png')
 print(OUT)
