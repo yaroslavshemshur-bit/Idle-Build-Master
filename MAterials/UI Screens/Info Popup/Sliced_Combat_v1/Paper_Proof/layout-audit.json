@@ -1,0 +1,945 @@
+{
+  "mode": "Offline paper composite, not a Unity screenshot.",
+  "fontFiles": [
+    "NunitoSans-800.ttf"
+  ],
+  "checks": [
+    {
+      "screen": "Top",
+      "canvas": [
+        852,
+        1846
+      ],
+      "textBoxes": [
+        {
+          "text": "Участник боя",
+          "box": [
+            150,
+            103,
+            550,
+            72
+          ],
+          "rendered": [
+            321,
+            37
+          ],
+          "font": "Nunito Sans ExtraBold 48",
+          "size": 48
+        },
+        {
+          "text": "Понятно",
+          "box": [
+            197,
+            1664,
+            460,
+            68
+          ],
+          "rendered": [
+            202,
+            35
+          ],
+          "font": "Nunito Sans ExtraBold 48",
+          "size": 48
+        },
+        {
+          "text": "Вождь гоблинов",
+          "box": [
+            416,
+            231,
+            373,
+            72
+          ],
+          "rendered": [
+            303,
+            34
+          ],
+          "font": "Nunito Sans ExtraBold 37",
+          "size": 37
+        },
+        {
+          "text": "Босс",
+          "box": [
+            426,
+            326,
+            160,
+            44
+          ],
+          "rendered": [
+            75,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Текущая цель",
+          "box": [
+            478,
+            407,
+            304,
+            48
+          ],
+          "rendered": [
+            213,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "Здоровье",
+          "box": [
+            88,
+            504,
+            260,
+            42
+          ],
+          "rendered": [
+            152,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "18 420 / 23 820",
+          "box": [
+            390,
+            504,
+            374,
+            42
+          ],
+          "rendered": [
+            244,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 33",
+          "size": 33
+        },
+        {
+          "text": "STR",
+          "box": [
+            146,
+            648,
+            85,
+            36
+          ],
+          "rendered": [
+            51,
+            18
+          ],
+          "font": "Nunito Sans ExtraBold 26",
+          "size": 26
+        },
+        {
+          "text": "109",
+          "box": [
+            146,
+            692,
+            85,
+            42
+          ],
+          "rendered": [
+            57,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "VIT",
+          "box": [
+            329,
+            648,
+            85,
+            36
+          ],
+          "rendered": [
+            45,
+            18
+          ],
+          "font": "Nunito Sans ExtraBold 26",
+          "size": 26
+        },
+        {
+          "text": "238",
+          "box": [
+            329,
+            692,
+            85,
+            42
+          ],
+          "rendered": [
+            59,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "AGI",
+          "box": [
+            512,
+            648,
+            85,
+            36
+          ],
+          "rendered": [
+            45,
+            18
+          ],
+          "font": "Nunito Sans ExtraBold 26",
+          "size": 26
+        },
+        {
+          "text": "64",
+          "box": [
+            512,
+            692,
+            85,
+            42
+          ],
+          "rendered": [
+            38,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "DEX",
+          "box": [
+            695,
+            648,
+            85,
+            36
+          ],
+          "rendered": [
+            53,
+            18
+          ],
+          "font": "Nunito Sans ExtraBold 26",
+          "size": 26
+        },
+        {
+          "text": "89",
+          "box": [
+            695,
+            692,
+            85,
+            42
+          ],
+          "rendered": [
+            38,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Боевые характеристики",
+          "box": [
+            70,
+            775,
+            717,
+            52
+          ],
+          "rendered": [
+            479,
+            35
+          ],
+          "font": "Nunito Sans ExtraBold 40",
+          "size": 40
+        },
+        {
+          "text": "Урон",
+          "box": [
+            144,
+            844,
+            390,
+            46
+          ],
+          "rendered": [
+            75,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "49,5–267,5",
+          "box": [
+            539,
+            844,
+            225,
+            46
+          ],
+          "rendered": [
+            163,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Здоровье",
+          "box": [
+            144,
+            902,
+            390,
+            46
+          ],
+          "rendered": [
+            148,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "23 820",
+          "box": [
+            539,
+            902,
+            225,
+            46
+          ],
+          "rendered": [
+            102,
+            23
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Регенерация",
+          "box": [
+            144,
+            960,
+            390,
+            46
+          ],
+          "rendered": [
+            195,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "24,8 / с",
+          "box": [
+            539,
+            960,
+            225,
+            46
+          ],
+          "rendered": [
+            108,
+            30
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Скорость атаки",
+          "box": [
+            144,
+            1018,
+            390,
+            46
+          ],
+          "rendered": [
+            236,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "1,71 / с",
+          "box": [
+            539,
+            1018,
+            225,
+            46
+          ],
+          "rendered": [
+            107,
+            30
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Блок",
+          "box": [
+            144,
+            1076,
+            390,
+            46
+          ],
+          "rendered": [
+            76,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "649,5",
+          "box": [
+            539,
+            1076,
+            225,
+            46
+          ],
+          "rendered": [
+            82,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Точность",
+          "box": [
+            144,
+            1134,
+            390,
+            46
+          ],
+          "rendered": [
+            138,
+            23
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "189",
+          "box": [
+            539,
+            1134,
+            225,
+            46
+          ],
+          "rendered": [
+            54,
+            23
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Уклонение",
+          "box": [
+            144,
+            1192,
+            390,
+            46
+          ],
+          "rendered": [
+            166,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 31",
+          "size": 31
+        },
+        {
+          "text": "164",
+          "box": [
+            539,
+            1192,
+            225,
+            46
+          ],
+          "rendered": [
+            55,
+            23
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Блок ×5 · Укрепление",
+          "box": [
+            154,
+            1278,
+            610,
+            49
+          ],
+          "rendered": [
+            360,
+            30
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Против вашего героя",
+          "box": [
+            70,
+            1367,
+            717,
+            53
+          ],
+          "rendered": [
+            426,
+            35
+          ],
+          "font": "Nunito Sans ExtraBold 40",
+          "size": 40
+        },
+        {
+          "text": "Ваш шанс попасть",
+          "box": [
+            147,
+            1438,
+            480,
+            48
+          ],
+          "rendered": [
+            274,
+            21
+          ],
+          "font": "Nunito Sans ExtraBold 30",
+          "size": 30
+        },
+        {
+          "text": "75%",
+          "box": [
+            645,
+            1438,
+            119,
+            48
+          ],
+          "rendered": [
+            66,
+            25
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Шанс босса попасть",
+          "box": [
+            147,
+            1503,
+            480,
+            48
+          ],
+          "rendered": [
+            299,
+            23
+          ],
+          "font": "Nunito Sans ExtraBold 30",
+          "size": 30
+        },
+        {
+          "text": "70%",
+          "box": [
+            645,
+            1503,
+            119,
+            48
+          ],
+          "rendered": [
+            66,
+            25
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        },
+        {
+          "text": "Снижение урона блоком",
+          "box": [
+            147,
+            1568,
+            480,
+            48
+          ],
+          "rendered": [
+            367,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 30",
+          "size": 30
+        },
+        {
+          "text": "86,7%",
+          "box": [
+            645,
+            1568,
+            119,
+            48
+          ],
+          "rendered": [
+            93,
+            29
+          ],
+          "font": "Nunito Sans ExtraBold 32",
+          "size": 32
+        }
+      ],
+      "allTextFits": true,
+      "assets": "Clean base rebuilt from actual Sprites via build-assets.cjs; existing project icons and fonts layered on top."
+    },
+    {
+      "screen": "Scrolled",
+      "canvas": [
+        852,
+        1846
+      ],
+      "textBoxes": [
+        {
+          "text": "Участник боя",
+          "box": [
+            150,
+            103,
+            550,
+            72
+          ],
+          "rendered": [
+            321,
+            37
+          ],
+          "font": "Nunito Sans ExtraBold 48",
+          "size": 48
+        },
+        {
+          "text": "Понятно",
+          "box": [
+            197,
+            1664,
+            460,
+            68
+          ],
+          "rendered": [
+            202,
+            35
+          ],
+          "font": "Nunito Sans ExtraBold 48",
+          "size": 48
+        },
+        {
+          "text": "Особенности босса",
+          "box": [
+            75,
+            220,
+            707,
+            54
+          ],
+          "rendered": [
+            405,
+            33
+          ],
+          "font": "Nunito Sans ExtraBold 43",
+          "size": 43
+        },
+        {
+          "text": "Сейчас: Укрепление",
+          "box": [
+            228,
+            304,
+            530,
+            54
+          ],
+          "rendered": [
+            378,
+            35
+          ],
+          "font": "Nunito Sans ExtraBold 38",
+          "size": 38
+        },
+        {
+          "text": "Блок ×5",
+          "box": [
+            239,
+            365,
+            500,
+            43
+          ],
+          "rendered": [
+            132,
+            25
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Прямые попадания героя: 9 / 16",
+          "box": [
+            239,
+            418,
+            520,
+            42
+          ],
+          "rendered": [
+            450,
+            27
+          ],
+          "font": "Nunito Sans ExtraBold 28",
+          "size": 28
+        },
+        {
+          "text": "Цикл защиты",
+          "box": [
+            75,
+            568,
+            707,
+            54
+          ],
+          "rendered": [
+            286,
+            38
+          ],
+          "font": "Nunito Sans ExtraBold 43",
+          "size": 43
+        },
+        {
+          "text": "1",
+          "box": [
+            101,
+            669,
+            60,
+            50
+          ],
+          "rendered": [
+            19,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 40",
+          "size": 40
+        },
+        {
+          "text": "Обычная фаза · 6 с",
+          "box": [
+            214,
+            650,
+            543,
+            48
+          ],
+          "rendered": [
+            319,
+            32
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Базовый блок.",
+          "box": [
+            214,
+            700,
+            543,
+            48
+          ],
+          "rendered": [
+            210,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 29",
+          "size": 29
+        },
+        {
+          "text": "2",
+          "box": [
+            101,
+            808,
+            60,
+            50
+          ],
+          "rendered": [
+            21,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 40",
+          "size": 40
+        },
+        {
+          "text": "Укрепление",
+          "box": [
+            214,
+            789,
+            543,
+            48
+          ],
+          "rendered": [
+            202,
+            30
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Блок ×5. Пробивается 16 успешными\nпрямыми попаданиями героя.",
+          "box": [
+            214,
+            839,
+            543,
+            88
+          ],
+          "rendered": [
+            535,
+            71
+          ],
+          "font": "Nunito Sans ExtraBold 29",
+          "size": 29
+        },
+        {
+          "text": "3",
+          "box": [
+            101,
+            983,
+            60,
+            50
+          ],
+          "rendered": [
+            21,
+            28
+          ],
+          "font": "Nunito Sans ExtraBold 40",
+          "size": 40
+        },
+        {
+          "text": "Уязвимость · 6 с",
+          "box": [
+            214,
+            964,
+            543,
+            48
+          ],
+          "rendered": [
+            273,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Блок ×0,25. Затем цикл повторяется.",
+          "box": [
+            214,
+            1014,
+            543,
+            51
+          ],
+          "rendered": [
+            531,
+            26
+          ],
+          "font": "Nunito Sans ExtraBold 29",
+          "size": 29
+        },
+        {
+          "text": "Что поможет",
+          "box": [
+            184,
+            1109,
+            575,
+            43
+          ],
+          "rendered": [
+            220,
+            24
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Точность и частые атаки ускоряют\nпробитие защиты.",
+          "box": [
+            184,
+            1161,
+            575,
+            75
+          ],
+          "rendered": [
+            518,
+            70
+          ],
+          "font": "Nunito Sans ExtraBold 30",
+          "size": 30
+        },
+        {
+          "text": "Сопротивления",
+          "box": [
+            75,
+            1274,
+            707,
+            52
+          ],
+          "rendered": [
+            330,
+            39
+          ],
+          "font": "Nunito Sans ExtraBold 43",
+          "size": 43
+        },
+        {
+          "text": "Оглушение: длительность ×0,2",
+          "box": [
+            174,
+            1350,
+            586,
+            58
+          ],
+          "rendered": [
+            458,
+            26
+          ],
+          "font": "Nunito Sans ExtraBold 30",
+          "size": 30
+        },
+        {
+          "text": "Активные эффекты",
+          "box": [
+            75,
+            1443,
+            707,
+            52
+          ],
+          "rendered": [
+            426,
+            39
+          ],
+          "font": "Nunito Sans ExtraBold 43",
+          "size": 43
+        },
+        {
+          "text": "Оглушение",
+          "box": [
+            196,
+            1536,
+            260,
+            50
+          ],
+          "rendered": [
+            187,
+            30
+          ],
+          "font": "Nunito Sans ExtraBold 34",
+          "size": 34
+        },
+        {
+          "text": "Осталось 0,3 с",
+          "box": [
+            538,
+            1541,
+            220,
+            43
+          ],
+          "rendered": [
+            200,
+            25
+          ],
+          "font": "Nunito Sans ExtraBold 28",
+          "size": 28
+        }
+      ],
+      "allTextFits": true,
+      "assets": "Clean base rebuilt from actual Sprites via build-assets.cjs; existing project icons and fonts layered on top."
+    }
+  ]
+}

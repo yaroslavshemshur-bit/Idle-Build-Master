@@ -1,0 +1,501 @@
+{
+  "status": "Asset-only draft for owner visual approval. No Unity import or scene modifications.",
+  "generatedWith": "Built-in imagegen cleanup, then deterministic solid-fill normalization/rasterization with Sharp.",
+  "newSpriteCount": 11,
+  "reusedCount": 2,
+  "palette": {
+    "body": "#F4E4D1",
+    "border": "#E4CBB0",
+    "rowLight": "#F6E9D8",
+    "rowDark": "#EDDBC4",
+    "socket": "#DFC5A4",
+    "cream": "#F4E4D1",
+    "gold": "#FFE0AA",
+    "lavender": "#DCD5F7",
+    "track": "#303A44",
+    "green": "#36DE13",
+    "cyan": "#06C9F5",
+    "scroll": "#D3B998"
+  },
+  "sprites": [
+    {
+      "name": "header_blue_flat",
+      "file": "Sprites/header_blue_flat.png",
+      "width": 711,
+      "height": 127,
+      "borderLeftBottomRightTop": [
+        32,
+        20,
+        32,
+        32
+      ],
+      "role": "Blue header. Cream body overlaps by 20px at original scale.",
+      "source": "Sliced_v1/BlueHeader.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "panel_cream_flat",
+      "file": "Sprites/panel_cream_flat.png",
+      "width": 256,
+      "height": 256,
+      "borderLeftBottomRightTop": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "role": "Opaque main body; flat fill replaces source patch seams and grain.",
+      "source": "Sliced_v1/panel_cream.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "button_gold_flat",
+      "file": "Sprites/button_gold_flat.png",
+      "width": 451,
+      "height": 108,
+      "borderLeftBottomRightTop": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "role": "Single blank footer button; may also serve a short badge with suitable sizing.",
+      "source": "Sliced_v1/button_gold.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "card_surface",
+      "file": "Sprites/card_surface.png",
+      "width": 128,
+      "height": 96,
+      "borderLeftBottomRightTop": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "role": "One neutral card for portrait socket, attributes, phase, effect, hint and resistance rows. Tint via Image.color.",
+      "source": "Sliced_v1/parameters_panel.png; Sliced_v1/icon_socket.png; Mockups/Info_Popup_Boss_Scrolled_v3.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "rounded_mask",
+      "file": "Sprites/rounded_mask.png",
+      "width": 64,
+      "height": 64,
+      "borderLeftBottomRightTop": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "role": "White rounded stencil mask. Image Sliced + Mask, Show Mask Graphic=false. Also full white progress fill silhouette.",
+      "source": "Rounded tables in Mockups/Info_Popup_Boss_Top_v3.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "scroll_track",
+      "file": "Sprites/scroll_track.png",
+      "width": 12,
+      "height": 48,
+      "borderLeftBottomRightTop": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "role": "Single white capsule tinted tan; scrollbar track.",
+      "source": "Mockups/Info_Popup_Boss_Scrolled_v3.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "rounded_frame",
+      "file": "Sprites/rounded_frame.png",
+      "width": 64,
+      "height": 64,
+      "borderLeftBottomRightTop": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "role": "Optional table border, transparent center. Render above masked rows, raycast off.",
+      "source": "Rounded tables in Mockups/Info_Popup_Boss_Top_v3.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "pixel_white",
+      "file": "Sprites/pixel_white.png",
+      "width": 4,
+      "height": 4,
+      "borderLeftBottomRightTop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "role": "One opaque white rectangle for ALL alternating rows, separators and simple colored fills. Image.color supplies color.",
+      "source": "Owner requested flat rectangular stat rows; no per-row duplicate sprites.",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "progress_track",
+      "file": "Sprites/progress_track.png",
+      "width": 128,
+      "height": 56,
+      "borderLeftBottomRightTop": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "role": "Empty track for HP and phase progress. Full fill supplied dynamically using rounded_mask or a masked pixel_white.",
+      "source": "Clean/CombatParticipant_v1/Sources/Top_imagegen.png; Scrolled_imagegen.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "phase_disc",
+      "file": "Sprites/phase_disc.png",
+      "width": 80,
+      "height": 80,
+      "borderLeftBottomRightTop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "role": "One empty grayscale disc for all phase numbers. Image.color supplies normal/current/exposed state. Number TMP separate.",
+      "source": "Clean/CombatParticipant_v1/Sources/Scrolled_imagegen.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    },
+    {
+      "name": "scroll_thumb",
+      "file": "Sprites/scroll_thumb.png",
+      "width": 24,
+      "height": 80,
+      "borderLeftBottomRightTop": [
+        10,
+        12,
+        10,
+        12
+      ],
+      "role": "One draggable thumb, no duplicates for top/bottom states.",
+      "source": "Clean/CombatParticipant_v1/Sources/Top_imagegen.png",
+      "method": "Geometry normalized to flat solid fills; no generated texture. Antialiasing only at edges."
+    }
+  ],
+  "reused": [
+    {
+      "name": "button_close",
+      "file": "../Sliced_v1/button_close.png",
+      "role": "Existing X button, reused unchanged; intentionally absent from blank templates."
+    },
+    {
+      "name": "icon_info",
+      "file": "../Sliced_v1/icon_info.png",
+      "role": "Existing information symbol, reused unchanged; intentionally absent from blank templates."
+    }
+  ],
+  "layouts": [
+    {
+      "file": "../Clean/CombatParticipant_v1/Boss_Top_Clean.png",
+      "canvas": [
+        852,
+        1846
+      ],
+      "placements": [
+        {
+          "sprite": "header_blue_flat",
+          "x": 26,
+          "y": 80,
+          "width": 804,
+          "height": 147,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "panel_cream_flat",
+          "x": 26,
+          "y": 190,
+          "width": 804,
+          "height": 1582,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "scroll_track",
+          "x": 808,
+          "y": 214,
+          "width": 12,
+          "height": 1404,
+          "tint": "#D3B998"
+        },
+        {
+          "sprite": "scroll_thumb",
+          "x": 801,
+          "y": 214,
+          "width": 24,
+          "height": 80,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "button_gold_flat",
+          "x": 177,
+          "y": 1646,
+          "width": 500,
+          "height": 108,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 70,
+          "y": 223,
+          "width": 325,
+          "height": 255,
+          "tint": "#DFC5A4"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 69,
+          "y": 496,
+          "width": 718,
+          "height": 129,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "progress_track",
+          "x": 85,
+          "y": 556,
+          "width": 684,
+          "height": 55,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 69,
+          "y": 638,
+          "width": 171,
+          "height": 112,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 252,
+          "y": 638,
+          "width": 171,
+          "height": 112,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 435,
+          "y": 638,
+          "width": 171,
+          "height": 112,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 618,
+          "y": 638,
+          "width": 169,
+          "height": 112,
+          "tint": "#F4E4D1"
+        },
+        {
+          "kind": "VerticalLayoutGroup+Mask",
+          "x": 69,
+          "y": 838,
+          "width": 718,
+          "height": 406,
+          "rows": 7,
+          "rowSprite": "pixel_white",
+          "mask": "rounded_mask",
+          "frame": "rounded_frame",
+          "colors": [
+            "#F6E9D8",
+            "#EDDBC4"
+          ]
+        },
+        {
+          "sprite": "card_surface",
+          "x": 69,
+          "y": 1262,
+          "width": 718,
+          "height": 82,
+          "tint": "#DCD5F7"
+        },
+        {
+          "kind": "VerticalLayoutGroup+Mask",
+          "x": 69,
+          "y": 1430,
+          "width": 718,
+          "height": 195,
+          "rows": 3,
+          "rowSprite": "pixel_white",
+          "mask": "rounded_mask",
+          "frame": "rounded_frame",
+          "colors": [
+            "#F6E9D8",
+            "#EDDBC4"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "../Clean/CombatParticipant_v1/Boss_Scrolled_Clean.png",
+      "canvas": [
+        852,
+        1846
+      ],
+      "placements": [
+        {
+          "sprite": "header_blue_flat",
+          "x": 26,
+          "y": 80,
+          "width": 804,
+          "height": 147,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "panel_cream_flat",
+          "x": 26,
+          "y": 190,
+          "width": 804,
+          "height": 1582,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "scroll_track",
+          "x": 808,
+          "y": 214,
+          "width": 12,
+          "height": 1404,
+          "tint": "#D3B998"
+        },
+        {
+          "sprite": "scroll_thumb",
+          "x": 801,
+          "y": 1538,
+          "width": 24,
+          "height": 80,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "button_gold_flat",
+          "x": 177,
+          "y": 1646,
+          "width": 500,
+          "height": 108,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 75,
+          "y": 286,
+          "width": 707,
+          "height": 262,
+          "tint": "#FFE0AA"
+        },
+        {
+          "sprite": "progress_track",
+          "x": 239,
+          "y": 469,
+          "width": 517,
+          "height": 52,
+          "tint": "#FFFFFF"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 74,
+          "y": 637,
+          "width": 708,
+          "height": 438,
+          "tint": "#EDDBC4"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 190,
+          "y": 637,
+          "width": 592,
+          "height": 120,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "phase_disc",
+          "x": 91,
+          "y": 655,
+          "width": 80,
+          "height": 80,
+          "tint": "#697C99"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 190,
+          "y": 776,
+          "width": 592,
+          "height": 160,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "phase_disc",
+          "x": 91,
+          "y": 794,
+          "width": 80,
+          "height": 80,
+          "tint": "#009FFF"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 190,
+          "y": 951,
+          "width": 592,
+          "height": 123,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "phase_disc",
+          "x": 91,
+          "y": 969,
+          "width": 80,
+          "height": 80,
+          "tint": "#FF174E"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 75,
+          "y": 1092,
+          "width": 707,
+          "height": 160,
+          "tint": "#DCD5F7"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 75,
+          "y": 1337,
+          "width": 707,
+          "height": 87,
+          "tint": "#F4E4D1"
+        },
+        {
+          "sprite": "card_surface",
+          "x": 75,
+          "y": 1508,
+          "width": 707,
+          "height": 110,
+          "tint": "#F4E4D1"
+        }
+      ]
+    }
+  ],
+  "unity": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Single",
+    "meshType": "Full Rect",
+    "pixelsPerUnit": 100,
+    "mipmaps": false,
+    "filterMode": "Bilinear",
+    "wrapMode": "Clamp",
+    "compression": "None",
+    "alphaIsTransparency": true,
+    "maxTextureSize": 2048
+  }
+}

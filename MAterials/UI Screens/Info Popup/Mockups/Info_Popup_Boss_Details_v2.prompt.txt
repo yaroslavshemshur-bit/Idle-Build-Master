@@ -1,0 +1,33 @@
+Use case: ui-mockup.
+Create ONE high-resolution UI presentation image containing TWO portrait mobile game screenshots side by side, showing TOP and LOWER SCROLL POSITIONS of the SAME battle participant inspection popup. Overall canvas roughly square 2048x2048; each screenshot portrait 9:19.5. Simple slim gutter. Reference 1 supplies approved casual chibi RPG popup visual style and dimmed game background. Reference 2 supplies the actual boss portrait. Keep exactly this accessible casual style: blue glossy rounded header, ivory/beige softly shaded inset panels, dark indigo readable rounded type, thick clean icon outlines, golden yellow bottom button, no ornate fantasy filigree. This is a revised detailed inspection panel for planning a build against a boss. NOT a battle command interface.
+Each phone screenshot: nearly full height centered popup, about92% width and90% height, strongly dimmed gameplay behind it, no phone hardware. Fixed BLUE HEADER title "Участник боя", small info icon and X close button. Fixed cream FOOTER with yellow "Понятно" button. Body between them is scrollable with slim right scrollbar: thumb at top on left screenshot and bottom on right screenshot. Large comfortably readable text; avoid microtext. No tabs. One continuous content sequence represented in two scroll states. Exact Russian text below.
+LEFT screenshot / top scroll:
+Compact identity section: reference2 boss portrait left, "Вождь гоблинов" title right, gold badge "Босс", red target icon with "Текущая цель".
+Health label "Здоровье" and "18 420 / 23 820", green bar filled77%.
+One row FOUR attribute chips with familiar simple icons: red fist "STR 109", green heart "VIT 238", blue wing "AGI 64", golden target "DEX 89".
+Section heading "Боевые характеристики". Clean single-column table with label left and bold value right, tiny matching icons:
+"Урон" — "49,5–267,5"
+"Здоровье" — "23 820"
+"Регенерация" — "24,8 / с"
+"Скорость атаки" — "1,71 / с"
+"Блок" — "649,5"
+"Точность" — "189"
+"Уклонение" — "164"
+Below table a compact purple-tinted inset note "Блок ×5 · Укрепление".
+Next section "Против вашего героя", three compact rows:
+"Ваш шанс попасть" — "75%"
+"Шанс босса попасть" — "70%"
+"Снижение урона блоком" — "86,7%"
+Keep header/body/footer uncluttered and all rows legible. No attack readiness bar in this revision; that space is used for useful tactical stats.
+RIGHT screenshot / lower scroll of same panel:
+Do NOT repeat portrait or stats. Start with heading "Особенности босса".
+Large warm tan inset highlighted phase card, blue shield icon and bold "Сейчас: Укрепление", line "Блок ×5", line "Прямые попадания героя: 9 / 16", blue progress bar filled56%.
+Next section "Цикл защиты", three generously spaced sequential rows, numbered small circles or simple arrows:
+"1. Обычная фаза · 6 с" and description "Базовый блок."
+"2. Укрепление" and description "Блок ×5. Пробивается 16 успешными прямыми попаданиями героя."
+"3. Уязвимость · 6 с" and description "Блок ×0,25. Затем цикл повторяется."
+Then a compact inset info note with lightbulb icon, heading "Что поможет", text "Точность и частые атаки ускоряют пробитие защиты."
+Then small section "Сопротивления", one row with little stars icon "Оглушение: длительность ×0,2".
+Then section "Активные эффекты", one compact row with simple dizzy face stars icon, bold "Оглушение", time "0,3 с", small circular info button.
+Both screenshot fixed footers show "Понятно".
+Clearly distinguish mechanical phase from temporary stun. Numbers are illustrative scenario with boss baseline attributes from game design, don't print sample disclaimers in image. Preserve identical chrome across both screenshots. Do not label Block as block chance. Do not add arbitrary loot, level, rarity or abilities, no manual attack/target action. Render beautiful finished UI with exact Cyrillic text and sufficient whitespace. All content requested must be visible across the TWO screenshots, not crammed into one.

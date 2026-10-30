@@ -1,0 +1,12 @@
+Use case: ui-mockup.
+Create one polished portrait mobile game screenshot showing a BATTLE PARTICIPANT INFORMATION POPUP, in the exact simple casual chibi RPG visual language of reference image 1. This is a new sibling mockup, not an infographic. Reference 1 is the approved popup style and dimmed gameplay background. Reference 2 is the exact goblin guard portrait to use. Reference 3 is the exact stun icon to use.
+Keep the background gameplay strongly dimmed and subordinate as in reference1; no phone frame, no explanatory annotations outside popup. Main popup centered, occupies about 86% of screen width and 64% height, with adequate margins. Royal blue rounded glossy header, cream/beige body with softly inset rounded section panels, thick restrained dark outlines, large readable rounded bold Cyrillic typography, yellow bottom button. Match reference style without ornamentation. Increase popup height as needed for readable content.
+Top blue header: small white information icon left, exact Russian title "Участник боя", dark blue square close button white X right.
+Body layout:
+1. Identity panel: large goblin guard portrait (reference2) on a tan rounded square left; right bold name on two lines "Гоблин-страж", secondary line "Противник", compact pink target marker plus label "Текущая цель". Do not add level or rarity.
+2. Health row: label "Здоровье", right bold "180 / 280"; below a broad green health bar filled about64%, dark track.
+3. Attack row: label "Готовность атаки", right "65%"; below a thinner cyan-blue bar filled65%, dark track. Clearly a readiness meter, not mana.
+4. Heading "Активные эффекты" with small subtle count badge "1".
+5. One generous inset effect card: reference3 stun icon left, title "Оглушение" and concise two-line description "Временно не может атаковать." in middle; right a small clock and "1,2 с". Small circled info symbol near effect name indicates detail available. No fictional extra effects or stats, no extra buttons.
+6. Footer large golden yellow rounded button "Понятно", centered with generous padding.
+All labels must be exactly in Russian as above, sharp legible, spacing clean, consistent visual hierarchy. Sample health/readiness/time are illustrative data, do not print any disclaimer in artwork. Underlying background may retain faint original gameplay but popup dominates. No attack command, no choose target command, no reward or loot section. Render a single finished high quality image, portrait roughly 9:19.5.

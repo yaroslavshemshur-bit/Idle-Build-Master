@@ -1,0 +1,13 @@
+Built-in image_gen. Visual proposal only, not implemented. Values illustrative, not gameplay configuration. Reference: original Hero mockup plus Effects/Sprites_v2/effect_stun.png.
+
+Use case: ui-mockup. Edit the first reference game screen by placing ONE polished compact informational popup in the center, over a dark translucent full-screen scrim. Keep the underlying chibi forest battle and beige lower hero UI recognizable and in the same layout as reference, but dim them evenly by approximately 55 percent so popup text is clearly dominant. Portrait full mobile screenshot, no device frame and no external annotations.
+
+Popup exactly in the art style of the first reference's beige panel and blue Hero header: simple friendly casual mobile game UI, warm ivory/beige body, soft brown inset border, rounded corners, subtle restrained depth, royal-blue rounded header, bold legible rounded Cyrillic typography. Not dark RPG, no ornamental scrollwork, no gold filigree. Panel spans about85% of screen width and only about43% of screen height centered vertically. Comfortable padding, no excessive empty space, spacious readable text. Do not make a full-screen menu.
+Header: left small white information-circle icon, large white title 'Оглушение', right a separate dark-blue square rounded close button with white X inside the header. Body:
+Top horizontal introduction: at left the second reference's stun icon faithfully preserved (peach dizzy head, two yellow stars) in a subtle pale inset square; at right two-line dark-purple text 'Цель временно не может атаковать.' in large readable font.
+Next a short section label 'Параметры', followed by a rounded slightly darker beige inset with TWO well-aligned rows, thin separators and generous vertical padding:
+left 'Длительность' and right bold '2 с'
+left 'Осталось' and right bold '1,2 с'
+Below, one clear source row: muted label 'Источник' on left; bold text 'Клеймо бури' on right. No cost, rarity, level, progress bar or extra invented properties.
+Footer: one wide rounded golden yellow button matching the reference purchase buttons, dark outline, gentle highlight, bold dark-purple centered text 'Понятно'. Button well inside panel with adequate bottom padding.
+No second button, no purchase CTA, no tabs, no scroll bar for this short content. Text must be clear correctly spelled Russian. Use only the specified text inside popup. Preserve the second reference stun icon's simple style. The surrounding original game text can remain dimmed as reference. This is a visual design proposal, parameter values are illustrative.

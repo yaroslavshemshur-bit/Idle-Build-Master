@@ -1,0 +1,15 @@
+Tool: built-in imagegen
+Actual output: 852 x 1846, RGBA PNG, 9:19.5. Requested 1440 x 3120 was not honored by generator. Original output retained without resampling.
+
+Edit/reference extraction: From reference1 (approved two-panel UI mockup), reproduce ONLY the RIGHT popup, the lower scroll position, as ONE standalone high resolution portrait image. Reference2 is the separately made top scroll popup; exactly match its outer panel, header, footer, rendering style and proportions. Output canvas 1440 x 3120 pixels, exact 9:19.5 aspect ratio. Only ONE popup, never side by side. Reconstruct at high resolution for slicing UI assets, crisp type and smooth edges. Keep the entire rounded outer border in frame, small equal margins. Entire popup fully OPAQUE, only the surrounding exterior is transparent. No gameplay background, no checkerboard.
+Preserve original right panel content, arrangement and Russian text verbatim. Blue header: "Участник боя", info circle left, white X close right. Cream body:
+"Особенности босса";
+highlighted phase card blue shield, "Сейчас: Укрепление", "Блок ×5", "Прямые попадания героя: 9 / 16", blue bar filled56%.
+"Цикл защиты":
+1 "Обычная фаза · 6 с", "Базовый блок."
+2 "Укрепление", "Блок ×5. Пробивается 16 успешными прямыми попаданиями героя."
+3 "Уязвимость · 6 с", "Блок ×0,25. Затем цикл повторяется."
+lavender inset lightbulb hint: "Что поможет", "Точность и частые атаки ускоряют пробитие защиты."
+"Сопротивления", stars icon, "Оглушение: длительность ×0,2".
+"Активные эффекты", dizzy face icon, "Оглушение", circled info, clock "0,3 с".
+Fixed footer large golden button "Понятно". Slim right scrollbar thumb at bottom. Do not repeat boss portrait or stats from left screenshot. Keep readable font and even clean spacing. Match reference2 panel proportions at high resolution with about4%top andbottom margins. No new art style, ornaments, extra content or annotations.
