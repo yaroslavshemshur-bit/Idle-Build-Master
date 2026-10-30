@@ -22,4 +22,3 @@ foreach($class in $Classes){
         throw "Checks failed or empty: $class"
     }
 }
-
