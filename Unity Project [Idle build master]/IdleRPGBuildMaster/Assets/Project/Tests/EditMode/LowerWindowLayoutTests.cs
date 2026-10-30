@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using IBM.Presentation.UI;
 using NUnit.Framework;
@@ -43,6 +44,78 @@ namespace IBM.Tests.EditMode
             v.equipmentSwap.title, v.powersBrowser.title, v.reset.title, v.resetFlow.title,
             v.collections.title, v.collections.detailTitle, v.world.title
         };
+
+        static void SameSkin(Image target,Image reference)
+        {
+            Assert.That(target.sprite,Is.SameAs(reference.sprite),target.name);
+            Assert.That(target.overrideSprite,Is.SameAs(reference.overrideSprite),target.name);
+            Assert.That(target.mainTexture,Is.SameAs(reference.mainTexture),target.name);
+            Assert.That(target.material,Is.SameAs(reference.material),target.name);
+            Assert.That(target.color,Is.EqualTo(reference.color),target.name);
+            Assert.That(target.type,Is.EqualTo(reference.type),target.name);
+            Assert.That(target.pixelsPerUnitMultiplier,Is.EqualTo(reference.pixelsPerUnitMultiplier),target.name);
+            Assert.That(target.preserveAspect,Is.EqualTo(reference.preserveAspect),target.name);
+            Assert.That(target.fillCenter,Is.EqualTo(reference.fillCenter),target.name);
+            Assert.That(target.useSpriteMesh,Is.EqualTo(reference.useSpriteMesh),target.name);
+        }
+
+        [TestCase(1206,2622)] [TestCase(1080,1920)]
+        public void AllWindowBackgroundsAndHeadersFollowHeroAsSingleSkinSource(int width,int height)
+        {
+            WithView(width,height,false,v =>
+            {
+                var background=v.panel.GetComponent<Image>();
+                var header=v.panel.Find("HeroHeader").GetComponent<Image>();
+                // Change the instance, not the catalog: consumers must follow the actual Hero.
+                background.pixelsPerUnitMultiplier=.93f;background.color=new Color(.9f,.8f,.7f,.95f);
+                header.pixelsPerUnitMultiplier=1.17f;header.color=new Color(.8f,.9f,1,.9f);
+                header.overrideSprite=background.sprite;
+                var blockers=new List<bool>();foreach(var window in Windows(v))blockers.Add(window.GetComponent<Image>().raycastTarget);
+                LowerWindowLayout.Apply(v);
+                v.equipmentSwap.Invalidate();v.equipmentSwap.Reflow();
+                v.resetFlow.Reflow();v.powersBrowser.Invalidate();v.powersBrowser.Reflow();
+                v.reset.Invalidate();v.reset.Reflow();
+                int i=0;foreach(var window in Windows(v))
+                {
+                    var image=window.GetComponent<Image>();SameSkin(image,background);
+                    Assert.That(image.raycastTarget,Is.EqualTo(blockers[i++]),window.name);
+                }
+                foreach(var title in Titles(v))SameSkin(title.transform.parent.GetComponent<Image>(),header);
+            });
+        }
+
+        static List<UIVertex> Vertices(Image image)
+        {
+            using(var helper=new VertexHelper())
+            {
+                image.GetType().GetMethod("OnPopulateMesh",BindingFlags.Instance|BindingFlags.NonPublic,
+                    null,new[]{typeof(VertexHelper)},null).Invoke(image,new object[]{helper});
+                var vertices=new List<UIVertex>();helper.GetUIVertexStream(vertices);return vertices;
+            }
+        }
+
+        [TestCase(1206,2622,false)] [TestCase(1080,1920,false)]
+        [TestCase(1206,2622,true)] [TestCase(1080,1920,true)]
+        public void CandidateAndPreparationHeaderMeshMatchesHeroAtSamePlateSize(int width,int height,bool preparation)
+        {
+            WithView(width,height,false,v =>
+            {
+                var hero=v.panel.Find("HeroHeader").GetComponent<Image>();
+                hero.pixelsPerUnitMultiplier=.91f; // catches a consumer still hardcoding .72
+                LowerWindowLayout.Apply(v);
+                var target=(preparation?v.resetFlow.heading:v.equipmentSwap.heading).GetComponent<Image>();
+                // Width expansion is intentional; compare the Hero skin at that same width.
+                hero.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,target.rectTransform.rect.width);
+                var expected=Vertices(hero);var actual=Vertices(target);
+                Assert.That(actual.Count,Is.GreaterThan(0));Assert.That(actual.Count,Is.EqualTo(expected.Count));
+                for(int i=0;i<expected.Count;i++)
+                {
+                    Assert.That(Vector3.Distance(actual[i].position,expected[i].position),Is.LessThan(.01f));
+                    Assert.That(actual[i].color,Is.EqualTo(expected[i].color));
+                    Assert.That(Vector4.Distance(actual[i].uv0,expected[i].uv0),Is.LessThan(.0001f));
+                }
+            });
+        }
 
         [TestCase(1206,2622,false)] [TestCase(1080,1920,false)]
         [TestCase(1206,2622,true)] [TestCase(1080,1920,true)]

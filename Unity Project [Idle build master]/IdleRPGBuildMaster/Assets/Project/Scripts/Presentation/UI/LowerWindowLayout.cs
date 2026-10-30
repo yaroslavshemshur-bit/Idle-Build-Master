@@ -9,11 +9,46 @@ namespace IBM.Presentation.UI
     {
         public const float Bottom = .097f, Top = .525f, HeaderFraction = .125f;
 
-        public static void Window(RectTransform rect)
+        public static void Window(RectTransform rect, Image background = null)
         {
             rect.anchorMin = new Vector2(0, Bottom);
             rect.anchorMax = new Vector2(1, Top);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
+            if (background != null) CopySkin(rect.GetComponent<Image>(), background);
+        }
+
+        // Share Hero's effective skin, including 9-slice scale and palette-backed rendering.
+        // Keep input/masking ownership on the destination screen.
+        static void CopySkin(Image target, Image source)
+        {
+            if (target == source) return;
+            if (target is UiRoundedPanel rounded)
+            {
+                if (source is UiRoundedPanel reference)
+                {
+                    bool changed = rounded.radius != reference.radius || rounded.palette != reference.palette ||
+                        rounded.paletteSprites != reference.paletteSprites;
+                    rounded.radius = reference.radius;
+                    rounded.paletteSprites = reference.paletteSprites;
+                    if (changed) rounded.SetPalette(reference.palette);
+                }
+                else
+                {
+                    if (rounded.paletteSprites == null || rounded.paletteSprites.Length <= (int)rounded.palette)
+                        rounded.paletteSprites = new Sprite[10];
+                    rounded.paletteSprites[(int)rounded.palette] = source.overrideSprite;
+                }
+            }
+            // SetPalette can select a stored sprite. The Hero's actual Image remains authoritative.
+            target.sprite = source.sprite;
+            target.overrideSprite = source.overrideSprite;
+            target.type = source.type;
+            target.color = source.color;
+            target.material = source.material;
+            target.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
+            target.preserveAspect = source.preserveAspect;
+            target.fillCenter = source.fillCenter;
+            target.useSpriteMesh = source.useSpriteMesh;
         }
 
         public static void Bounds(RectTransform rect, float x0, float y0, float x1, float y1)
@@ -30,7 +65,8 @@ namespace IBM.Presentation.UI
             float width = window.rect.width;
             if (width <= 0) return 0;
             var hero = heading.GetComponentInParent<HeroScreenView>();
-            var reference = hero != null ? hero.panel.Find("HeroHeader/HeroLabel").GetComponent<TMP_Text>() : null;
+            var referenceHeader = hero != null ? hero.panel.Find("HeroHeader").GetComponent<Image>() : null;
+            var reference = referenceHeader != null ? referenceHeader.transform.Find("HeroLabel").GetComponent<TMP_Text>() : null;
             title.font = reference != null ? reference.font : shared.font;
             title.fontStyle = reference != null ? reference.fontStyle : FontStyles.Normal;
             title.fontSizeMax = reference != null ? reference.fontSizeMax : 60.72f;
@@ -55,15 +91,19 @@ namespace IBM.Presentation.UI
             Bounds(heading, .03f, 1 - HeaderFraction, .03f + plate, 1);
             Bounds(title.rectTransform, .1225f / plate, .1f, 1 - .0245f / plate, .9f);
             var image = heading.GetComponent<Image>();
-            image.sprite = shared.Sprite("owner.header");
-            image.type = Image.Type.Sliced;
-            image.color = Color.white;
-            image.pixelsPerUnitMultiplier = .72f;
-            if (image is UiRoundedPanel rounded)
+            if (referenceHeader != null) CopySkin(image, referenceHeader);
+            else
             {
-                if (rounded.paletteSprites == null || rounded.paletteSprites.Length <= (int)rounded.palette)
-                    rounded.paletteSprites = new Sprite[10];
-                rounded.paletteSprites[(int)rounded.palette] = image.sprite;
+                image.sprite = shared.Sprite("owner.header");
+                image.type = Image.Type.Sliced;
+                image.color = Color.white;
+                image.pixelsPerUnitMultiplier = .72f;
+                if (image is UiRoundedPanel rounded)
+                {
+                    if (rounded.paletteSprites == null || rounded.paletteSprites.Length <= (int)rounded.palette)
+                        rounded.paletteSprites = new Sprite[10];
+                    rounded.paletteSprites[(int)rounded.palette] = image.sprite;
+                }
             }
             foreach (Transform child in heading)
             {
@@ -92,37 +132,38 @@ namespace IBM.Presentation.UI
             var presenter = view.GetComponent<HeroScreenPresenter>();
             if (presenter == null || presenter.catalog == null) return;
             var shared = presenter.catalog;
+            var background = view.panel.GetComponent<Image>();
             Window(view.panel); // Hero's existing anchors, skin, header and wallets are preserved.
             if (view.equipment != null)
             {
-                var root = (RectTransform)view.equipment.transform; Window(root);
+                var root = (RectTransform)view.equipment.transform; Window(root, background);
                 var header = (RectTransform)root.Find("EquipmentHeader");
                 Header(header, header.Find("Title").GetComponent<TMP_Text>(), shared, .895f);
             }
             if (view.equipmentSwap != null)
             {
-                Window((RectTransform)view.equipmentSwap.transform);
+                Window((RectTransform)view.equipmentSwap.transform, background);
                 Header(view.equipmentSwap.heading, view.equipmentSwap.title, shared);
             }
             if (view.powersBrowser != null)
             {
-                Window((RectTransform)view.powersBrowser.transform);
+                Window((RectTransform)view.powersBrowser.transform, background);
                 Header(view.powersBrowser.heading, view.powersBrowser.title, shared, .88f);
             }
             if (view.reset != null)
             {
-                Window((RectTransform)view.reset.transform);
+                Window((RectTransform)view.reset.transform, background);
                 Header(view.reset.heading, view.reset.title, shared, .60f);
             }
             if (view.resetFlow != null && view.resetFlow.Phase != ResetFlowPhase.Confirmation)
             {
-                Window(view.resetFlow.card);
+                Window(view.resetFlow.card, background);
                 Icon(view.resetFlow.heading, shared, "reset");
                 Header(view.resetFlow.heading, view.resetFlow.title, shared);
             }
             if (view.collections != null)
             {
-                var collections = view.collections; Window((RectTransform)collections.transform);
+                var collections = view.collections; Window((RectTransform)collections.transform, background);
                 Header((RectTransform)collections.title.transform.parent, collections.title, shared, .55f);
                 var header = collections.detailRoot.Find("R01Header") as RectTransform;
                 if (header == null)
@@ -137,7 +178,7 @@ namespace IBM.Presentation.UI
             }
             if (view.world != null)
             {
-                var world = view.world; Window((RectTransform)world.transform);
+                var world = view.world; Window((RectTransform)world.transform, background);
                 var header = (RectTransform)world.title.transform.parent;
                 // Back and close remain independent controls, outside the expandable title plate.
                 if (world.back.transform.parent != world.transform) world.back.transform.SetParent(world.transform, false);
