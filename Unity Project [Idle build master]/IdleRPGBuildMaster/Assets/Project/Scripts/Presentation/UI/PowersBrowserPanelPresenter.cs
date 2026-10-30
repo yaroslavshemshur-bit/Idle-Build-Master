@@ -119,7 +119,7 @@ namespace IBM.Presentation.UI
             if(catalog==null)return;
             if(!dirty&&!restorePosition)SavePosition();
             restorePosition=true;
-            title.text=GameLocalization.Text("powers.browser.title");
+            title.text=GameLocalization.Text("powers.browser.title")+" · "+(Data?.Current.Count??0);
             currentText.text=GameLocalization.Text("powers.browser.current")+" · "+(Data?.Current.Count??0);
             libraryText.text=GameLocalization.Text("powers.browser.library")+" · "+(Data?.Library.Count??0);
             empty.text=GameLocalization.Text(ActiveTab==0?"powers.browser.empty.current":"powers.browser.empty.library");

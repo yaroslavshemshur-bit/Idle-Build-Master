@@ -429,7 +429,9 @@ namespace IBM.Presentation.UI
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=catalog.Text("exp.multiplier")+" x"+UiNumber.Format(model.ExpMultiplier);
             view.crystals.text=catalog.Text("currency.pending");
-            view.powerCount.text=model.OwnedPowers.Count.ToString();view.powerCount.transform.parent.gameObject.SetActive(model.OwnedPowers.Count>0);view.powerNew.SetActive(model.PowerOffer.Count>0);
+            // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
+            view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
+            view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
             view.autoPush.text=catalog.Text("auto.title");view.autoPushState.text=catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
             bool fortify=model.IsBoss&&model.BossPhase=="fortify";view.progress.transform.parent.gameObject.SetActive(fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
