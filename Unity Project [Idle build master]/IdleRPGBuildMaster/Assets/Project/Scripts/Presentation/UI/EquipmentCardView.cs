@@ -76,6 +76,19 @@ namespace IBM.Presentation.UI
             return text.ToString();
         }
         public string InspectionTitle()=>item==null?catalog.Text("equipment.slot."+slot.id):ItemTitle();
+        public InformationContent Information()
+        {
+            var result=new InformationContent(InspectionTitle(),item==null?catalog.Text("equipment.empty.info"):SpecialText(),itemIcon.sprite);
+            result.Add(catalog.Text("tab.1"),catalog.Text("equipment.slot."+slot.id));
+            if(item!=null)
+            {
+                result.Add(catalog.Text("equipment.level"),item.Level.ToString());
+                result.Add(GameLocalization.Text("info.rarity"),rarity.text);
+                foreach(var stat in item.Stats)result.Add(catalog.Text("equipment.stat."+stat.Stat),"+"+UiNumber.Format(stat.Value));
+                if(!string.IsNullOrEmpty(item.SourceLocationId))result.Source=GameLocalization.Text(item.SourceLocationId);
+            }
+            return result;
+        }
         public string InspectionBody()
         {
             if(item==null)return catalog.Text("equipment.empty.info");

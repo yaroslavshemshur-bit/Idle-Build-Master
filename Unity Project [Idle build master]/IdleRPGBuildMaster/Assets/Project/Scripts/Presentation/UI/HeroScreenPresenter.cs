@@ -10,7 +10,7 @@ using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
-    public sealed class HeroScreenPresenter : MonoBehaviour
+    public sealed partial class HeroScreenPresenter : MonoBehaviour
     {
         public HeroScreenCatalog catalog;
         public HeroScreenView view;
@@ -84,7 +84,7 @@ namespace IBM.Presentation.UI
                 powerBuildScroll=view.powerChoice?.ownedScroll?.verticalNormalizedPosition??1,
                 powers=view.powersBrowser?.CaptureView(),powersReturnTab=powersReturnTab,powersReturnSwap=powersReturnSwap,
                 inspectionSlot=equipmentInspectionOpen?view.equipment?.InspectionSlotId:null,
-                dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen,
+                dialog=view.dialog.activeSelf&&!choiceDialog&&!equipmentInspectionOpen&&view.dialog.GetComponent<InformationPopup>()?.IsParticipantContext!=true,
                 dialogTitle=view.dialogTitle.text,dialogBody=view.dialogBody.text,
                 heroScroll=view.panel.GetComponentInChildren<ScrollRect>(true).verticalNormalizedPosition,
                 equipmentScroll=view.equipment?.scroll.verticalNormalizedPosition??1,
@@ -138,7 +138,7 @@ namespace IBM.Presentation.UI
         {
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!RequiredChoice()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{if(!RequiredChoice()){mode=m;Refresh();}});}
-            for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>Show(catalog.Text("stat."+index),catalog.Text("stat.info."+index)));}
+            for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>ShowStatInformation(index,false));}
             for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
             if(view.equipment!=null)
             {
@@ -151,14 +151,14 @@ namespace IBM.Presentation.UI
             }
             if(view.equipmentSwap!=null)
             {
-                view.equipmentSwap.Inspect+=Show;
+                view.equipmentSwap.Inspect+=(title,body)=>ShowCardInformation(view.equipmentSwap.InspectionCard);
                 view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
                 view.equipmentSwap.EquipRequested+=id=>DecideEquipment(id,false);
                 view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
             view.expButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Hero));
-            for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>Show(catalog.Text("derived."+index),catalog.Text("derived.info."+index)));}
+            for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);
             view.locationButton.onClick.AddListener(OpenWorld);
             view.stageButton.onClick.AddListener(OpenWorld);
@@ -167,7 +167,7 @@ namespace IBM.Presentation.UI
             if(view.powersBrowser!=null)view.powersBrowser.CloseRequested+=ClosePowersBrowser;
             if(view.reset!=null)
             {
-                view.reset.Inspect+=Show;
+                view.reset.Inspect+=ShowResetInformation;
                 view.reset.PurchaseRequested+=PurchaseReset;
                 view.reset.PrepareRequested+=PrepareReset;
             }
@@ -212,7 +212,7 @@ namespace IBM.Presentation.UI
         {
             languageChanged=false;
             if(settingsOpen)ShowSettings();
-            else if(!equipmentInspectionOpen&&view.dialog.activeSelf&&(model==null||model.PowerOffer.Count==0))view.dialog.SetActive(false);
+            else if(!equipmentInspectionOpen&&view.dialog.activeSelf&&view.dialog.GetComponent<InformationPopup>()==null&&(model==null||model.PowerOffer.Count==0))view.dialog.SetActive(false);
             Refresh();
         }
         public void ShowSettings()
@@ -412,7 +412,7 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;
             model=port.Read(mode);
-            if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
+            if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();view.dialog.SetActive(false);if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
             ReadEquipmentQueue();
             view.collections?.Refresh();
@@ -467,6 +467,7 @@ namespace IBM.Presentation.UI
             ClearChoices();view.dialog.SetActive(true);view.dialogTitle.text=title;view.dialogBody.text=body;
             view.dialog.transform.SetAsLastSibling();
             view.dialogClose.gameObject.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);
+            OpenInformation("text:"+title,()=>ReadInformation(title,body,equipment));
         }
         private void ClearChoices(){foreach(var c in choices){c.gameObject.SetActive(false);Destroy(c.gameObject);}choices.Clear();}
         private string offerKey="";
@@ -519,6 +520,7 @@ namespace IBM.Presentation.UI
             view.dialog.SetActive(true);view.dialogTitle.text=catalog.Text(data.NameKey);
             view.dialogBody.text=data.Description;SetPowerInfo(true);view.powerInfo.Bind(view.powerChoice.catalog,data);
             view.dialogClose.gameObject.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);
+            OpenInformation("power:"+data.Id,()=>ReadCandidateInformation(data.Id));
         }
         private void SetPowerInfo(bool active)
         {
@@ -536,7 +538,8 @@ namespace IBM.Presentation.UI
                 if(!actors.TryGetValue(data.Id,out var a))
                 {a=pool.Count>0?pool.Pop():new ActorBinding{visual=Instantiate(actorPrefab,worldRoot),hud=Instantiate(hudPrefab,view.actorHudLayer)};
                  a.oldHp=data.Hp;a.flash=0;actors.Add(data.Id,a);var binding=a;
-                 a.hud.inspect.onClick.AddListener(()=>Show(binding.hud.title.text,binding.hud.hp.text+"\n"+binding.hud.effects.text));}
+                 a.hud.inspect.onClick.AddListener(()=>ShowActorInformation(binding.data));
+                 HookEffectInformation(a.hud);}
                 a.data=data;a.slot=data.Hero?-1:enemySlot++;
                 a.visual.gameObject.SetActive(data.Life!=ActorLifeState.Dead);a.hud.gameObject.SetActive(data.Life!=ActorLifeState.Dead);
                 string icon=data.Hero?"hero":catalog.Sprite(data.DefinitionId)!=null?data.DefinitionId:"goblin";

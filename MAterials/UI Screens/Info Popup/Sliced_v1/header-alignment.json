@@ -1,0 +1,127 @@
+{
+  "BlueHeader.png": {
+    "width": 711,
+    "height": 127,
+    "alphaRows": [
+      {
+        "y": 0,
+        "span": [
+          20,
+          687
+        ]
+      },
+      {
+        "y": 1,
+        "span": [
+          17,
+          691
+        ]
+      },
+      {
+        "y": 10,
+        "span": [
+          4,
+          703
+        ]
+      },
+      {
+        "y": 20,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 30,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 100,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 107,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 126,
+        "span": [
+          0,
+          710
+        ]
+      }
+    ]
+  },
+  "panel_cream.png": {
+    "width": 711,
+    "height": 688,
+    "alphaRows": [
+      {
+        "y": 0,
+        "span": [
+          23,
+          687
+        ]
+      },
+      {
+        "y": 1,
+        "span": [
+          19,
+          691
+        ]
+      },
+      {
+        "y": 10,
+        "span": [
+          6,
+          704
+        ]
+      },
+      {
+        "y": 20,
+        "span": [
+          1,
+          709
+        ]
+      },
+      {
+        "y": 30,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 100,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 107,
+        "span": [
+          0,
+          710
+        ]
+      },
+      {
+        "y": 687,
+        "span": [
+          23,
+          687
+        ]
+      }
+    ]
+  },
+  "placement": "Equal width 711 source pixels. Header top=0, body top=107; full header height=127, overlap=20. Body drawn above header. Runtime scales these by popup width/711."
+}

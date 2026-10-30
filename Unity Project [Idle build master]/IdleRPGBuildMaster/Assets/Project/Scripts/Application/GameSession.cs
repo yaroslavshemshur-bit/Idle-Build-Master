@@ -113,6 +113,9 @@ namespace IBM.Application
 
     public sealed class CombatState
     {
+        // Session-local read-only view identity. Copies of the same fight share it; a new fight
+        // (including a freshly restored session) gets another token. Not gameplay or save data.
+        internal object InspectionIdentity { get; private set; } = new object();
         public CombatState() { }
         public CombatState(ContentId encounterId, SimTime startTime, IEnumerable<ActorState> actors, bool active = true)
         {
@@ -150,7 +153,7 @@ namespace IBM.Application
         public bool EncounterRewardClaimed { get; internal set; }
         public CombatState Copy()
         {
-            var copy = new CombatState { EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
+            var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
                 NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), EncounterRewardClaimed = EncounterRewardClaimed };
             copy.DownedStartedAt = DownedStartedAt;

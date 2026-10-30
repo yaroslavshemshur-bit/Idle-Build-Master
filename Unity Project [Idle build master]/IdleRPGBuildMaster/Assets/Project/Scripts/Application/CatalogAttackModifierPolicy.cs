@@ -64,8 +64,24 @@ namespace IBM.Application
             if (!attacker.IsHero || target.IsHero) return effectiveBlock;
             foreach (var effect in _ignoreBlock)
                 if (Proc(effect, random))
-                    effectiveBlock = effectiveBlock.Multiply(GameNumber.One.Subtract(effect.Magnitude));
+                    effectiveBlock = ApplyBypass(effectiveBlock,effect);
             return effectiveBlock;
+        }
+
+        static GameNumber ApplyBypass(GameNumber block,EffectDefinition effect)=>block.Multiply(GameNumber.One.Subtract(effect.Magnitude));
+
+        // Exact expectation over independent proc outcomes; never draw or advance gameplay RNG.
+        // Average the actual damage reduction, not the Block rating (the mitigation curve is nonlinear).
+        public double PreviewReduction(GameNumber block,BalanceCatalog balance)
+        {
+            return Expected(0,block,balance);
+        }
+        double Expected(int index,GameNumber block,BalanceCatalog balance)
+        {
+            if(index==_ignoreBlock.Count)return 1-CombatMath.ApplyBlock(GameNumber.One,block,balance).ToBoundedDouble();
+            var effect=_ignoreBlock[index];double p=effect.Probability;
+            double miss=p<1?(1-p)*Expected(index+1,block,balance):0;
+            return miss+(p>0?p*Expected(index+1,ApplyBypass(block,effect),balance):0);
         }
 
         private static bool Proc(EffectDefinition effect, IRandomStream random) =>

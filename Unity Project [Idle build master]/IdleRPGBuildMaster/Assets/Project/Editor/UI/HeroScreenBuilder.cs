@@ -292,6 +292,12 @@ namespace IBM.Editor.UI
             importer.spritesheet=meta;
 #pragma warning restore 0618
             importer.SaveAndReimport();foreach(var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>())Add(sprite.name,sprite.name,sprite);
+            // Whole, tightly cropped primary artwork replaces the old atlas rects, which clipped the lower edges.
+            foreach(var id in new[]{"str","vit","agi","dex"})
+            {
+                var icon=AssetDatabase.LoadAssetAtPath<Sprite>(Art+"PrimaryIcons/"+id+".png");
+                if(icon!=null){entries.RemoveAll(e=>e.id==id);Add(id,id,icon);}
+            }
             ImportPanels();ImportPaintedArt();ImportHudSymbols();c.entries=entries.ToArray();
             Add("P001.strength","Strength",c.Sprite("str"));Add("P002.agility","Agility",c.Sprite("agi"));Add("P003.dexterity","Dexterity",c.Sprite("dex"));Add("P004.vitality","Vitality",c.Sprite("vit"));
             Add("P005.stun","Stun",AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EffectIcons/effect_stun.png") ?? c.Sprite("P005.stun"));c.entries=entries.ToArray();

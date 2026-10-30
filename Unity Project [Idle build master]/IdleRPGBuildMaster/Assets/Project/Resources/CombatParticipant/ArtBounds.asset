@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d62e3274c9d717e448dafe03c19b3f45, type: 3}
+  m_Name: ArtBounds
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.CombatParticipantArt
+  entries:
+  - sprite: {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.06804891
+      y: 0.015762426
+      width: 0.9309091
+      height: 0.9162726
+  - sprite: {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+  - sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16796875
+      width: 0.75
+      height: 0.6660156
+  - sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.12695312
+      y: 0.13867188
+      width: 0.7480469
+      height: 0.72265625
+  - sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.13671875
+      width: 0.75
+      height: 0.7265625
+  - sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16796875
+      width: 0.75
+      height: 0.6660156
+  - sprite: {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.125
+      y: 0.16992188
+      width: 0.75
+      height: 0.6621094

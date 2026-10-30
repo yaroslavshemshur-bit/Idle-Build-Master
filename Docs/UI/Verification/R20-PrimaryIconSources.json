@@ -1,0 +1,50 @@
+{
+  "source": "Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+  "method": "Full alpha > 0 connected component bounds; original pixels, no resampling or padding. Isolated source specks outside artwork are excluded.",
+  "items": [
+    {
+      "id": "str",
+      "rect": {
+        "left": 67,
+        "top": 403,
+        "width": 220,
+        "height": 256
+      },
+      "connectedArtworkPixels": 38987,
+      "guid": "49e5becb2c4d129536146ba20bf022e0"
+    },
+    {
+      "id": "vit",
+      "rect": {
+        "left": 361,
+        "top": 437,
+        "width": 236,
+        "height": 207
+      },
+      "connectedArtworkPixels": 35083,
+      "guid": "d930194ba71ccef2de7d309bc53f668b"
+    },
+    {
+      "id": "agi",
+      "rect": {
+        "left": 662,
+        "top": 411,
+        "width": 230,
+        "height": 250
+      },
+      "connectedArtworkPixels": 35476,
+      "guid": "853a2310f2a348363d710a2fc927a690"
+    },
+    {
+      "id": "dex",
+      "rect": {
+        "left": 963,
+        "top": 404,
+        "width": 244,
+        "height": 255
+      },
+      "connectedArtworkPixels": 35626,
+      "guid": "d2e9ce5b03a03dc0b759db7fc6914246"
+    }
+  ]
+}
