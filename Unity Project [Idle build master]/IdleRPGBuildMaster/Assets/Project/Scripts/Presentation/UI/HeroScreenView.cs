@@ -4,8 +4,11 @@ using UnityEngine.UI;
 using UnityEngine.Serialization;
 namespace IBM.Presentation.UI
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class HeroScreenView : MonoBehaviour
     {
+        private void Awake() => LowerWindowLayout.Apply(this);
+        private void LateUpdate() => LowerWindowLayout.Apply(this);
         public EquipmentScreenPresenter equipment;
         public EquipmentSwapPresenter equipmentSwap;
         public PowerChoicePanelPresenter powerChoice;

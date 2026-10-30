@@ -89,9 +89,9 @@ namespace IBM.Presentation.UI
             float position=resetPosition?1:scroll.verticalNormalizedPosition;
             dirty=false;lastSize=size;
             float p=catalog.padding,width=size.x-2*p;bool narrow=width<900;
-            float headerHeight=narrow?catalog.headerHeight+106:catalog.headerHeight;
-            Top(heading,p,0,narrow?width:width*.59f,catalog.headerHeight);
-            Top(wallet,narrow?p:p+width*.61f,narrow?catalog.headerHeight+6:12,narrow?width:width*.39f,narrow?94:100);
+            float plateHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.60f);
+            float headerHeight=narrow?plateHeight+106:plateHeight;
+            Top(wallet,narrow?p:p+width*.61f,narrow?plateHeight+6:12,narrow?width:width*.39f,narrow?94:Mathf.Min(100,plateHeight-12));
             float modeWidth=Mathf.Min(width,440);Top(modes,size.x-p-modeWidth,headerHeight+12,modeWidth,catalog.modeHeight);
             for(int i=0;i<3;i++)Top((RectTransform)modeButtons[i].transform,i*(modeWidth/3),0,modeWidth/3,catalog.modeHeight);
             float footerHeight=narrow?224:catalog.footerHeight;

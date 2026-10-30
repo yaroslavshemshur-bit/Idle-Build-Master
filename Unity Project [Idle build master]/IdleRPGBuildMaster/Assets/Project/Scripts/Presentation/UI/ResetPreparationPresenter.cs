@@ -239,9 +239,25 @@ namespace IBM.Presentation.UI
         {
             if(catalog==null||card==null)return;var size=card.rect.size;if(size.x<=0||size.y<=0||!dirty&&(lastSize-size).sqrMagnitude<.01f)return;
             float position=scroll.verticalNormalizedPosition;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
-            Top(heading,p,0,w,105);Top(footer,p,size.y-112-p,w,112);
+            float headerHeight;
+            if(Phase==ResetFlowPhase.Confirmation)
+            {
+                // This card is reused by the modal: retain its pre-R01 layout and typography.
+                headerHeight=105;Top(heading,p,0,w,headerHeight);
+                LowerWindowLayout.Bounds(title.rectTransform,.04f,.06f,.96f,.94f);
+                title.fontSize=42;title.enableAutoSizing=false;
+                title.alignment=TextAlignmentOptions.TopLeft;
+                title.textWrappingMode=TextWrappingModes.Normal;title.overflowMode=TextOverflowModes.Overflow;
+                var icon=heading.Find("R01Icon");if(icon!=null)icon.gameObject.SetActive(false);
+            }
+            else
+            {
+                var icon=heading.Find("R01Icon");if(icon!=null)icon.gameObject.SetActive(true);
+                headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared);
+            }
+            Top(footer,p,size.y-112-p,w,112);
             Top((RectTransform)back.transform,0,0,w*.38f,100);Top((RectTransform)action.transform,w*.40f,0,w*.60f,100);
-            float h=Mathf.Max(40,size.y-105-112-p-24);Top((RectTransform)scroll.transform,p,117,w,h);Top(scroll.viewport,0,0,w-30,h);
+            float h=Mathf.Max(40,size.y-headerHeight-112-p-24);Top((RectTransform)scroll.transform,p,headerHeight+12,w,h);Top(scroll.viewport,0,0,w-30,h);
             Top((RectTransform)scroll.verticalScrollbar.transform,w-36,0,48,h);
             foreach(var text in new[]{summary,powersHeading,equipmentBody,consequences,error})
                 text.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(30,text.GetPreferredValues(text.text,w-70,0).y+16);

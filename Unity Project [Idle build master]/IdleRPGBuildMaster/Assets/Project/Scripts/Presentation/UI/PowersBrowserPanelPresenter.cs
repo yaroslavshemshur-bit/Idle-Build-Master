@@ -142,13 +142,13 @@ namespace IBM.Presentation.UI
             if(!restorePosition)SavePosition();
             dirty=false;lastSize=size;
             float p=catalog.padding,width=size.x-2*p,gap=catalog.spacing;
-            Top(heading,p,0,Mathf.Min(width-104,660),catalog.headerHeight);
+            float headerHeight=LowerWindowLayout.Header(heading,title,catalog.cardStyle.shared,.88f);
             Top((RectTransform)close.transform,size.x-p-80,18,80,80);
-            Top(tabs,p,catalog.headerHeight+gap,width,catalog.tabHeight);
+            Top(tabs,p,headerHeight+gap,width,catalog.tabHeight);
             float half=(width-gap)/2;
             Top((RectTransform)currentTab.transform,0,0,half,catalog.tabHeight);
             Top((RectTransform)libraryTab.transform,half+gap,0,half,catalog.tabHeight);
-            float top=catalog.headerHeight+catalog.tabHeight+gap*2;
+            float top=headerHeight+catalog.tabHeight+gap*2;
             float height=Mathf.Max(50,size.y-top-p);
             Top(listArea,p,top,width,height);
             Top(scroll.viewport,10,10,width-38,height-20);
