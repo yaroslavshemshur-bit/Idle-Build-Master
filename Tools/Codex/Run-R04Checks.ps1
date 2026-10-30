@@ -25,7 +25,14 @@ foreach($class in $Classes){
 }
 # Retain raw runs above, including corrected fixture failures; summarize the latest result per test.
 $latest=@{}
-foreach($run in $runs){foreach($result in $run.result.results){$latest[$result.FullName]=$result}}
+foreach($run in $runs){
+    # A full-class rerun supersedes removed/renamed tests as well as prior method-only results.
+    if(!$run.class.Contains('.')){
+        $prefix='IBM.Tests.EditMode.'+$run.class+'.'
+        foreach($key in @($latest.Keys)){if($key.StartsWith($prefix)){$latest.Remove($key)}}
+    }
+    foreach($result in $run.result.results){$latest[$result.FullName]=$result}
+}
 $results=@($latest.Values | Sort-Object FullName)
 $effective=@{source='R04-Scoped-EditMode.json';policy='Latest recorded result per FullName';
     summary=@{total=$results.Count;passed=@($results | Where-Object Status -eq Passed).Count;failed=@($results | Where-Object Status -eq Failed).Count};results=$results}

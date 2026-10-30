@@ -2,204 +2,6 @@
   {
     "result": {
       "status": "completed",
-      "duration": 3.57,
-      "summary": {
-        "total": 26,
-        "passed": 22,
-        "failed": 4,
-        "skipped": 0,
-        "inconclusive": 0
-      },
-      "results": [
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.BottomRouteAndReturnPreserveComparisonOrEquippedBrowseWithoutResolvingQueue",
-          "Status": "Passed",
-          "Duration": 1.4167628,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ChangedMembershipKeepsVisibleStableIdInsteadOfJumpingToStart",
-          "Status": "Passed",
-          "Duration": 0.0590548,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CodecAndRunResetKeepAccountUnlocksButClearCurrentPowers",
-          "Status": "Passed",
-          "Duration": 0.0399825,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CombatTimeAndRevisionDoNotChangeBrowserIdentityOrGameplayStateOnRead",
-          "Status": "Passed",
-          "Duration": 0.0511151,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CurrentOwnershipAndPermanentUnlocksAreIndependentImmutableRealCatalogProjections",
-          "Status": "Passed",
-          "Duration": 0.0153134,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LanguageAndViewStateRoundTripRetainTabAnchorAndScroll",
-          "Status": "Passed",
-          "Duration": 0.0399831,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LiveRowsUseRealDescriptionsStatusAndSeparateEditableSOWithSafeFallback",
-          "Status": "Passed",
-          "Duration": 0.040696,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LockedRowsAreVisibleWithoutInventedEffectsAndEmptyCurrentKeepsPermanentScrollbar",
-          "Status": "Passed",
-          "Duration": 0.0314739,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndNotificationRefreshKeepInformationPopupAndTabSwitching",
-          "Status": "Passed",
-          "Duration": 0.1914216,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"ru\")",
-          "Status": "Passed",
-          "Duration": 0.0418764,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"en\")",
-          "Status": "Passed",
-          "Duration": 0.0245439,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"ru\")",
-          "Status": "Passed",
-          "Duration": 0.0296618,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"en\")",
-          "Status": "Passed",
-          "Duration": 0.0331034,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged(1206,2622,\"ru\",False)",
-          "Status": "Failed",
-          "Duration": 0.1402953,
-          "Message": "Unhandled log message: '[Error] Setting the parent of a transform which resides in a Prefab instance is not possible (GameObject: 'DetailTitle').'. Use UnityEngine.TestTools.LogAssert.Expect",
-          "StackTrace": "UnityEngine.Transform:SetParent (UnityEngine.Transform,bool)\r\nIBM.Presentation.UI.LowerWindowLayout:Apply (IBM.Presentation.UI.HeroScreenView) (at Assets/Project/Scripts/Presentation/UI/LowerWindowLayout.cs:173)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests/<>c__DisplayClass32_0:<R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged>b__0 (IBM.Presentation.UI.HeroScreenPresenter,IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:96)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:WithHero (System.Action`2<IBM.Presentation.UI.HeroScreenPresenter, IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port>) (at Assets/Project/Tests/EditMode/PowersBrowserIntegrationTests.cs:217)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged (int,int,string,bool) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:90)\r\nSystem.Reflection.MethodBase:Invoke (object,object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\r\n[./Library/PackageCache/com.unity.test-f\r\n\r\n"
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged(1206,2622,\"en\",True)",
-          "Status": "Failed",
-          "Duration": 0.1578267,
-          "Message": "Unhandled log message: '[Error] Setting the parent of a transform which resides in a Prefab instance is not possible (GameObject: 'DetailTitle').'. Use UnityEngine.TestTools.LogAssert.Expect",
-          "StackTrace": "UnityEngine.Transform:SetParent (UnityEngine.Transform,bool)\r\nIBM.Presentation.UI.LowerWindowLayout:Apply (IBM.Presentation.UI.HeroScreenView) (at Assets/Project/Scripts/Presentation/UI/LowerWindowLayout.cs:173)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests/<>c__DisplayClass32_0:<R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged>b__0 (IBM.Presentation.UI.HeroScreenPresenter,IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:96)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:WithHero (System.Action`2<IBM.Presentation.UI.HeroScreenPresenter, IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port>) (at Assets/Project/Tests/EditMode/PowersBrowserIntegrationTests.cs:217)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged (int,int,string,bool) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:90)\r\nSystem.Reflection.MethodBase:Invoke (object,object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\r\n[./Library/PackageCache/com.unity.test-f\r\n\r\n"
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged(1080,1920,\"ru\",True)",
-          "Status": "Failed",
-          "Duration": 0.1207889,
-          "Message": "Unhandled log message: '[Error] Setting the parent of a transform which resides in a Prefab instance is not possible (GameObject: 'DetailTitle').'. Use UnityEngine.TestTools.LogAssert.Expect",
-          "StackTrace": "UnityEngine.Transform:SetParent (UnityEngine.Transform,bool)\r\nIBM.Presentation.UI.LowerWindowLayout:Apply (IBM.Presentation.UI.HeroScreenView) (at Assets/Project/Scripts/Presentation/UI/LowerWindowLayout.cs:173)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests/<>c__DisplayClass32_0:<R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged>b__0 (IBM.Presentation.UI.HeroScreenPresenter,IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:96)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:WithHero (System.Action`2<IBM.Presentation.UI.HeroScreenPresenter, IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port>) (at Assets/Project/Tests/EditMode/PowersBrowserIntegrationTests.cs:217)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged (int,int,string,bool) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:90)\r\nSystem.Reflection.MethodBase:Invoke (object,object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\r\n[./Library/PackageCache/com.unity.test-f\r\n\r\n"
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged(1080,1920,\"en\",False)",
-          "Status": "Failed",
-          "Duration": 0.1221432,
-          "Message": "Unhandled log message: '[Error] Setting the parent of a transform which resides in a Prefab instance is not possible (GameObject: 'DetailTitle').'. Use UnityEngine.TestTools.LogAssert.Expect",
-          "StackTrace": "UnityEngine.Transform:SetParent (UnityEngine.Transform,bool)\r\nIBM.Presentation.UI.LowerWindowLayout:Apply (IBM.Presentation.UI.HeroScreenView) (at Assets/Project/Scripts/Presentation/UI/LowerWindowLayout.cs:173)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests/<>c__DisplayClass32_0:<R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged>b__0 (IBM.Presentation.UI.HeroScreenPresenter,IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:96)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:WithHero (System.Action`2<IBM.Presentation.UI.HeroScreenPresenter, IBM.Tests.EditMode.PowersBrowserIntegrationTests/Port>) (at Assets/Project/Tests/EditMode/PowersBrowserIntegrationTests.cs:217)\r\nIBM.Tests.EditMode.PowersBrowserIntegrationTests:R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged (int,int,string,bool) (at Assets/Project/Tests/EditMode/PowersBrowserR04Tests.cs:90)\r\nSystem.Reflection.MethodBase:Invoke (object,object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\r\n[./Library/PackageCache/com.unity.test-f\r\n\r\n"
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04OnlyAvailableOffersLightPowersAndChoicesAndResetRefreshWithoutReopening",
-          "Status": "Passed",
-          "Duration": 0.1889462,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,1180,\"ru\")",
-          "Status": "Passed",
-          "Duration": 0.0298409,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,940,\"en\")",
-          "Status": "Passed",
-          "Duration": 0.026836,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"ru\")",
-          "Status": "Passed",
-          "Duration": 0.0266669,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"en\")",
-          "Status": "Passed",
-          "Duration": 0.0268276,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealMilestoneUnlockChangesPowerDexWithoutGrantingThePower",
-          "Status": "Passed",
-          "Duration": 0.021352,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ReloadRestoresBrowserContextAndRunResetInvalidatesOldView",
-          "Status": "Passed",
-          "Duration": 0.1790512,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RequiredChoiceBlocksBrowserThenNewPowerAppearsAfterConfirmation",
-          "Status": "Passed",
-          "Duration": 0.1171342,
-          "Message": null,
-          "StackTrace": null
-        },
-        {
-          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.TicksDoNotRenderOrAllocateRowsAndTabsPoolRowsWithIndependentPositionMemory",
-          "Status": "Passed",
-          "Duration": 0.0337871,
-          "Message": null,
-          "StackTrace": null
-        }
-      ]
-    },
-    "class": "PowersBrowserIntegrationTests"
-  },
-  {
-    "result": {
-      "status": "completed",
       "duration": 1.63,
       "summary": {
         "total": 4,
@@ -519,5 +321,203 @@
       ]
     },
     "class": "InformationPopupTests"
+  },
+  {
+    "result": {
+      "status": "completed",
+      "duration": 11.42,
+      "summary": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.BottomRouteAndReturnPreserveComparisonOrEquippedBrowseWithoutResolvingQueue",
+          "Status": "Passed",
+          "Duration": 6.8829253,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ChangedMembershipKeepsVisibleStableIdInsteadOfJumpingToStart",
+          "Status": "Passed",
+          "Duration": 0.1236263,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CodecAndRunResetKeepAccountUnlocksButClearCurrentPowers",
+          "Status": "Passed",
+          "Duration": 0.1258242,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CombatTimeAndRevisionDoNotChangeBrowserIdentityOrGameplayStateOnRead",
+          "Status": "Passed",
+          "Duration": 0.1136148,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CurrentOwnershipAndPermanentUnlocksAreIndependentImmutableRealCatalogProjections",
+          "Status": "Passed",
+          "Duration": 0.0343038,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LanguageAndViewStateRoundTripRetainTabAnchorAndScroll",
+          "Status": "Passed",
+          "Duration": 0.0658093,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LiveRowsUseRealDescriptionsStatusAndSeparateEditableSOWithSafeFallback",
+          "Status": "Passed",
+          "Duration": 0.0876145,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LockedRowsAreVisibleWithoutInventedEffectsAndEmptyCurrentKeepsPermanentScrollbar",
+          "Status": "Passed",
+          "Duration": 0.0510844,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndNotificationRefreshKeepInformationPopupAndTabSwitching",
+          "Status": "Passed",
+          "Duration": 0.3640925,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1206,2622,\"ru\",False)",
+          "Status": "Passed",
+          "Duration": 0.5247632,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1206,2622,\"en\",True)",
+          "Status": "Passed",
+          "Duration": 0.3927925,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1080,1920,\"ru\",True)",
+          "Status": "Passed",
+          "Duration": 0.2895375,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1080,1920,\"en\",False)",
+          "Status": "Passed",
+          "Duration": 0.2780802,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0704902,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0463995,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.1612395,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.1591848,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04OnlyAvailableOffersLightPowersAndChoicesAndResetRefreshWithoutReopening",
+          "Status": "Passed",
+          "Duration": 0.3548928,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,1180,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0573404,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,940,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0509544,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0661045,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0738679,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealMilestoneUnlockChangesPowerDexWithoutGrantingThePower",
+          "Status": "Passed",
+          "Duration": 0.0524416,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ReloadRestoresBrowserContextAndRunResetInvalidatesOldView",
+          "Status": "Passed",
+          "Duration": 0.3424014,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RequiredChoiceBlocksBrowserThenNewPowerAppearsAfterConfirmation",
+          "Status": "Passed",
+          "Duration": 0.1964965,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.TicksDoNotRenderOrAllocateRowsAndTabsPoolRowsWithIndependentPositionMemory",
+          "Status": "Passed",
+          "Duration": 0.0598685,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "class": "PowersBrowserIntegrationTests"
   }
 ]
