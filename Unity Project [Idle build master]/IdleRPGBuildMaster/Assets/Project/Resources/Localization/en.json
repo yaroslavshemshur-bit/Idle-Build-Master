@@ -1747,6 +1747,25 @@
     {"key":"world.OfflineSettlementRequired","text":"Wait for the game to resume"},
     {"key":"world.SaveUnavailable","text":"Unable to save travel. Try again"},
     {"key":"world.StaleRevision","text":"State changed. Try again"},
-    {"key":"world.BalanceRequired","text":"Game tuning is unavailable"}
+    {"key":"world.BalanceRequired","text":"Game tuning is unavailable"},
+    {"key":"info.parameters","text":"Parameters"},
+    {"key":"info.source","text":"Source"},
+    {"key":"info.okay","text":"Got it"},
+    {"key":"info.value","text":"Current value"},
+    {"key":"info.rarity","text":"Rarity"},
+    {"key":"info.context","text":"Context"},
+    {"key":"info.duration","text":"Duration"},
+    {"key":"info.remaining","text":"Remaining"},
+    {"key":"info.stacks","text":"Stacks"},
+    {"key":"info.ended","text":"Ended"},
+    {"key":"info.hp","text":"Health"},
+    {"key":"info.status","text":"Status"},
+    {"key":"info.actor.description","text":"Current combatant information. Values update during combat."},
+    {"key":"info.actor.finished","text":"This combatant is no longer in the current encounter."},
+    {"key":"info.effect.description","text":"An active combat effect. Its current parameters are shown below."},
+    {"key":"info.life.Alive","text":"Alive"},
+    {"key":"info.life.Downed","text":"Downed"},
+    {"key":"info.life.Reviving","text":"Recovering"},
+    {"key":"info.life.Dead","text":"Defeated"}
   ]
 }

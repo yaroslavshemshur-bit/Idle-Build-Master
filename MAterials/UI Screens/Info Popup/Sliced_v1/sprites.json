@@ -1,0 +1,95 @@
+{
+  "status": "Draft for owner review; not imported into Unity",
+  "sprites": [
+    {
+      "name": "header_blue",
+      "borderLeftBottomRightTop": [
+        32,
+        20,
+        32,
+        32
+      ],
+      "notes": "Owner replacement, full alpha silhouette. Place cream body at y=107, overlapping header by 20 source pixels."
+    },
+    {
+      "name": "panel_cream",
+      "borderLeftBottomRightTop": [
+        32,
+        32,
+        32,
+        36
+      ],
+      "notes": "Empty center and edges reconstructed from clean source samples; review seams."
+    },
+    {
+      "name": "icon_socket",
+      "borderLeftBottomRightTop": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "notes": "Cropped from owner source; rounded alpha mask where needed."
+    },
+    {
+      "name": "parameters_panel",
+      "borderLeftBottomRightTop": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "notes": "Baked divider removed; reusable variable-height panel."
+    },
+    {
+      "name": "parameter_divider",
+      "borderLeftBottomRightTop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Cropped from owner source; rounded alpha mask where needed."
+    },
+    {
+      "name": "source_row",
+      "borderLeftBottomRightTop": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "notes": "Cropped from owner source; rounded alpha mask where needed."
+    },
+    {
+      "name": "button_gold",
+      "borderLeftBottomRightTop": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "notes": "Cropped from owner source; rounded alpha mask where needed."
+    },
+    {
+      "name": "button_close",
+      "borderLeftBottomRightTop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Owner-provided separate element, unchanged."
+    },
+    {
+      "name": "icon_info",
+      "borderLeftBottomRightTop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "Owner-provided separate element, unchanged."
+    }
+  ]
+}

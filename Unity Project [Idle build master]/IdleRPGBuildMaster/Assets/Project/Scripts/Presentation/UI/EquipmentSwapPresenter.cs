@@ -35,6 +35,7 @@ namespace IBM.Presentation.UI
         public event Action<ulong> SellRequested,EquipRequested;
         public event Action EquipmentRequested;
         public event Action<string,string> Inspect;
+        public EquipmentCardView InspectionCard {get;private set;}
         bool busy;
         bool dirty=true;
         Vector2 lastSize;
@@ -48,8 +49,8 @@ namespace IBM.Presentation.UI
             sell.onClick.AddListener(()=>{if(saleGuard.Accept())Request(true);});
             equip.onClick.AddListener(()=>{if(equipGuard.Accept())Request(false);});
             equipment.onClick.AddListener(()=>EquipmentRequested?.Invoke());
-            currentCard.inspect.onClick.AddListener(()=>Inspect?.Invoke(currentCard.InspectionTitle(),currentCard.InspectionBody()));
-            newCard.inspect.onClick.AddListener(()=>Inspect?.Invoke(newCard.InspectionTitle(),newCard.InspectionBody()));
+            currentCard.inspect.onClick.AddListener(()=>{InspectionCard=currentCard;Inspect?.Invoke(currentCard.InspectionTitle(),currentCard.InspectionBody());});
+            newCard.inspect.onClick.AddListener(()=>{InspectionCard=newCard;Inspect?.Invoke(newCard.InspectionTitle(),newCard.InspectionBody());});
         }
         void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();}
         void OnDisable(){GameLocalization.Changed-=Refresh;}

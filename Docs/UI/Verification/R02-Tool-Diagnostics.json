@@ -1,0 +1,26 @@
+[
+  {
+    "timestampUtc": "2026-10-30T14:00:15.9484165Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile' is available. "
+  },
+  {
+    "timestampUtc": "2026-10-30T14:00:16.6812133Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile_status' is available. "
+  },
+  {
+    "timestampUtc": "2026-10-30T14:00:17.1939422Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile_status' is available. "
+  },
+  {
+    "timestampUtc": "2026-10-30T14:00:17.7297011Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile_status' is available. "
+  },
+  {
+    "timestampUtc": "2026-10-30T14:00:18.2334775Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile_status' is available. "
+  },
+  {
+    "timestampUtc": "2026-10-30T14:00:18.7378909Z",
+    "message": "ExecuteCommandByName: No command named 'script recompile_status' is available. "
+  }
+]

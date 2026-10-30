@@ -1747,6 +1747,25 @@
     {"key":"world.OfflineSettlementRequired","text":"Дождитесь восстановления игры"},
     {"key":"world.SaveUnavailable","text":"Не удалось сохранить переход. Попробуйте снова"},
     {"key":"world.StaleRevision","text":"Состояние изменилось. Повторите действие"},
-    {"key":"world.BalanceRequired","text":"Игровые настройки недоступны"}
+    {"key":"world.BalanceRequired","text":"Игровые настройки недоступны"},
+    {"key":"info.parameters","text":"Параметры"},
+    {"key":"info.source","text":"Источник"},
+    {"key":"info.okay","text":"Понятно"},
+    {"key":"info.value","text":"Текущее значение"},
+    {"key":"info.rarity","text":"Редкость"},
+    {"key":"info.context","text":"Контекст"},
+    {"key":"info.duration","text":"Длительность"},
+    {"key":"info.remaining","text":"Осталось"},
+    {"key":"info.stacks","text":"Стаки"},
+    {"key":"info.ended","text":"Завершен"},
+    {"key":"info.hp","text":"Здоровье"},
+    {"key":"info.status","text":"Состояние"},
+    {"key":"info.actor.description","text":"Сведения об участнике боя. Значения обновляются во время боя."},
+    {"key":"info.actor.finished","text":"Этот участник больше не находится в текущем бою."},
+    {"key":"info.effect.description","text":"Действующий боевой эффект. Его текущие параметры показаны ниже."},
+    {"key":"info.life.Alive","text":"В бою"},
+    {"key":"info.life.Downed","text":"Повержен"},
+    {"key":"info.life.Reviving","text":"Восстанавливается"},
+    {"key":"info.life.Dead","text":"Побежден"}
   ]
 }
