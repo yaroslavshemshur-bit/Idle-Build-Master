@@ -41,11 +41,11 @@ namespace IBM.Editor.UI
             flow.scroll.viewport=viewport;flow.scroll.content=content;
             flow.rewardsRoot=RewardRow("ResetPointsReward",content,style.points,out flow.summary);
             flow.unlockRewardRoot=RewardRow("LibraryUnlockReward",content,flow.powers.IconFor("P004",true),out flow.unlockReward);
-            flow.powersHeading=Block("PowersHeading",content,54);flow.powersHeading.fontStyle=FontStyles.Bold;
-            flow.selectionHint=Block("SelectionHint",content,48);
+            flow.powersHeading=Block("PowersHeading",content,42);flow.powersHeading.fontStyle=FontStyles.Bold;
+            flow.selectionHint=Block("SelectionHint",content,36);
             flow.powersRoot=Node("PortablePowers",content);var powerGroup=flow.powersRoot.gameObject.AddComponent<VerticalLayoutGroup>();powerGroup.spacing=10;
             powerGroup.childControlWidth=true;powerGroup.childControlHeight=true;powerGroup.childForceExpandWidth=true;powerGroup.childForceExpandHeight=false;
-            flow.equipmentHeading=Block("EquipmentHeading",content,54);flow.equipmentHeading.fontStyle=FontStyles.Bold;
+            flow.equipmentHeading=Block("EquipmentHeading",content,42);flow.equipmentHeading.fontStyle=FontStyles.Bold;
             flow.equipmentRoot=Node("SixEquippedSlots",content);flow.equipmentRoot.gameObject.AddComponent<LayoutElement>();
             var grid=flow.equipmentRoot.gameObject.AddComponent<GridLayoutGroup>();grid.spacing=new Vector2(12,12);
             grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=3;grid.cellSize=new Vector2(320,200);
@@ -54,20 +54,20 @@ namespace IBM.Editor.UI
             {
                 var tile=Node(flow.gear.slots[i].id,flow.equipmentRoot);Skin(tile,style.rowBackground);
                 var icon=Skin(Node("ItemIcon",tile),flow.gear.slots[i].placeholder);icon.type=Image.Type.Simple;icon.preserveAspect=true;
-                var name=Label("Name",tile,48,style.ink);name.alignment=TextAlignmentOptions.Center;
-                var chance=Label("RetentionChance",tile,46,style.ink);chance.alignment=TextAlignmentOptions.Center;
+                var name=Label("Name",tile,36,style.ink);name.alignment=TextAlignmentOptions.Center;
+                var chance=Label("RetentionChance",tile,34,style.ink);chance.alignment=TextAlignmentOptions.Center;
                 flow.equipmentSlots[i]=new ResetPreparationPresenter.EquipmentPreview{root=tile,icon=icon,name=name,chance=chance};
             }
-            flow.equipmentBody=Block("ResultEquipmentDetails",content,48);
+            flow.equipmentBody=Block("ResultEquipmentDetails",content,36);
             flow.help=InformationButton(Node("PreparationInformation",flow.card),out flow.helpText);
-            flow.error=Block("Status",content,44);flow.error.color=new Color(.7f,.07f,.05f);
+            flow.error=Block("Status",content,36);flow.error.color=new Color(.7f,.07f,.05f);
             var track=Node("Scrollbar",list);var trackHit=Skin(track,null);trackHit.color=Color.clear;trackHit.raycastTarget=true;
             var bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;
             var handle=Node("Handle",track);var handleHit=Skin(handle,null);handleHit.color=Color.clear;handleHit.raycastTarget=true;
             var visual=Node("Visual",handle,19f/48,0,29f/48,1);var knob=Skin(visual,style.shared.Sprite("owner.mode"));knob.color=new Color(.27f,.49f,.77f,.9f);
             bar.handleRect=handle;bar.targetGraphic=knob;flow.scroll.verticalScrollbar=bar;flow.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
             flow.footer=Node("Footer",flow.card);flow.back=Button(Node("Back",flow.footer),style.shared.Sprite("owner.mode"));
-            flow.consequences=Label("ResetWarning",flow.footer,48,style.ink);
+            flow.consequences=Label("ResetWarning",flow.footer,36,style.ink);
             flow.primaryButtonSprite=style.shared.button;
             flow.action=Button(Node("ResetAction",flow.footer),flow.primaryButtonSprite);flow.action.image.color=new Color(.58f,.26f,.85f);
             flow.backText=Caption(flow.back.transform);flow.actionText=Caption(flow.action.transform);
@@ -83,12 +83,12 @@ namespace IBM.Editor.UI
         }
         static ResetPortablePowerRow BuildRow()
         {
-            var root=Node("ResetPortablePowerRow",null);root.sizeDelta=new Vector2(1000,160);
-            var layout=root.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=160;
+            var root=Node("ResetPortablePowerRow",null);root.sizeDelta=new Vector2(1000,136);
+            var layout=root.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=136;
             var row=root.gameObject.AddComponent<ResetPortablePowerRow>();row.background=Skin(root,style.rowBackground);
             row.toggle=Button(Node("Select",root,0,0,.86f,1),null);row.toggle.image.color=Color.clear;
             row.icon=Skin(Node("Icon",root,.015f,.10f,.12f,.9f),null);row.icon.type=Image.Type.Simple;row.icon.preserveAspect=true;
-            row.title=Label("PowerName",root,56,style.ink);row.title.alignment=TextAlignmentOptions.MidlineLeft;
+            row.title=Label("PowerName",root,42,style.ink);row.title.alignment=TextAlignmentOptions.MidlineLeft;
             var checkBox=Node("CheckBox",root);row.selectionBox=Skin(checkBox,style.shared.button);
             row.checkmark=Skin(Node("Checkmark",checkBox,.08f,.08f,.92f,.92f),AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/Settings/Owner/settings_connected_check.png"));
             row.checkmark.type=Image.Type.Simple;row.checkmark.preserveAspect=true;
@@ -100,12 +100,12 @@ namespace IBM.Editor.UI
         {
             var rect=Node(name,parent);rect.gameObject.AddComponent<LayoutElement>().preferredHeight=110;Skin(rect,style.rewardBackground);
             var image=Skin(Node("RewardIcon",rect,.025f,.1f,.17f,.9f),icon);image.type=Image.Type.Simple;image.preserveAspect=true;
-            text=Label("Reward",rect,56,style.ink);text.alignment=TextAlignmentOptions.MidlineLeft;Fill(text.rectTransform,.20f,.08f,.98f,.92f);return rect;
+            text=Label("Reward",rect,42,style.ink);text.alignment=TextAlignmentOptions.MidlineLeft;Fill(text.rectTransform,.20f,.08f,.98f,.92f);return rect;
         }
         static TMP_Text Block(string name,Transform parent,float size)
         {var text=Label(name,parent,size,style.ink);text.gameObject.AddComponent<LayoutElement>().preferredHeight=70;return text;}
         static TMP_Text Caption(Transform parent)
-        {var text=Label("Caption",parent,52,Color.white);Fill(text.rectTransform,.04f,.06f,.96f,.94f);text.alignment=TextAlignmentOptions.Center;text.enableAutoSizing=true;text.fontSizeMin=44;text.fontSizeMax=52;return text;}
+        {var text=Label("Caption",parent,48,Color.white);Fill(text.rectTransform,.04f,.06f,.96f,.94f);text.alignment=TextAlignmentOptions.Center;text.enableAutoSizing=true;text.fontSizeMin=40;text.fontSizeMax=48;return text;}
         static Button InformationButton(RectTransform rect,out TMP_Text caption)
         {
             var button=Button(rect,style.shared.button);button.image.color=new Color(.14f,.32f,.68f);

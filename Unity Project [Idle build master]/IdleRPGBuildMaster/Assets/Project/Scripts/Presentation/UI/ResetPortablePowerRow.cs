@@ -32,10 +32,10 @@ namespace IBM.Presentation.UI
         }
         public float Arrange(float width)
         {
-            const float padding=24,gap=20,iconSize=112,control=96;
+            const float padding=24,gap=20,iconSize=96,control=96;
             float infoX=width-padding-control,checkX=infoX-gap-control,titleX=padding+iconSize+gap;
             float titleWidth=Mathf.Max(60,checkX-gap-titleX);
-            float height=Mathf.Max(160,title.GetPreferredValues(title.text,titleWidth,0).y+32);
+            float height=Mathf.Max(136,title.GetPreferredValues(title.text,titleWidth,0).y+32);
             Place(icon.rectTransform,padding,(height-iconSize)/2,iconSize,iconSize);
             Place(title.rectTransform,titleX,16,titleWidth,height-32);
             Place(selectionBox.rectTransform,checkX,(height-control)/2,control,control);

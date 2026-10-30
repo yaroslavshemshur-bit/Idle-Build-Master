@@ -219,19 +219,19 @@ namespace IBM.Tests.EditMode
             });
         }
         [TestCase("ru")][TestCase("en")]
-        public void ReadablePreparationHasLargeTextSquareChecksAndCenteredWrappingPowerRows(string language)
+        public void PreparationUsesConsistentTextScaleSquareChecksAndCenteredWrappingPowerRows(string language)
         {
             WithFlow((hero,game,store)=>{
                 GameLocalization.SetLanguage(language);var flow=Open(hero);flow.Reflow();
-                Assert.That(flow.summary.fontSize,Is.GreaterThanOrEqualTo(56));
-                Assert.That(flow.powersHeading.fontSize,Is.GreaterThanOrEqualTo(54));
-                Assert.That(flow.selectionHint.fontSize,Is.GreaterThanOrEqualTo(48));
-                Assert.That(flow.consequences.fontSize,Is.GreaterThanOrEqualTo(48));
-                Assert.That(flow.actionText.fontSizeMin,Is.GreaterThanOrEqualTo(44));
+                Assert.That(flow.summary.fontSize,Is.InRange(40,44));
+                Assert.That(flow.powersHeading.fontSize,Is.InRange(40,44));
+                Assert.That(flow.selectionHint.fontSize,Is.InRange(34,38));
+                Assert.That(flow.consequences.fontSize,Is.InRange(34,38));
+                Assert.That(flow.actionText.fontSizeMin,Is.GreaterThanOrEqualTo(40));
                 Assert.That(flow.help.image.color.b,Is.GreaterThan(flow.help.image.color.r+.3f));
                 Assert.That(flow.helpText.color,Is.EqualTo(Color.white));Assert.That(flow.helpText.fontSize,Is.GreaterThanOrEqualTo(60));
                 Assert.That(((RectTransform)flow.help.transform).rect.size,Is.EqualTo(new Vector2(96,96)));
-                var row=flow.Rows[0];Assert.That(row.title.fontSize,Is.GreaterThanOrEqualTo(56));
+                var row=flow.Rows[0];Assert.That(row.title.fontSize,Is.InRange(40,44));
                 foreach(var r in flow.Rows)
                 {
                     Assert.That(r.selectionBox.rectTransform.rect.size,Is.EqualTo(new Vector2(96,96)));
@@ -249,7 +249,7 @@ namespace IBM.Tests.EditMode
                 float width=((RectTransform)row.transform).rect.width;
                 row.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=row.Arrange(width);
                 UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(flow.scroll.content);row.title.ForceMeshUpdate(true,true);
-                Assert.That(row.title.isTextOverflowing,Is.False);Assert.That(((RectTransform)row.transform).rect.height,Is.GreaterThan(160));
+                Assert.That(row.title.isTextOverflowing,Is.False);Assert.That(((RectTransform)row.transform).rect.height,Is.GreaterThan(136));
                 Assert.That(store.Saved,Is.Empty);Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }

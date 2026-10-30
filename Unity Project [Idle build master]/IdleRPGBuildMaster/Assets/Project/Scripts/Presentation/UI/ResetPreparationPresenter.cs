@@ -257,19 +257,19 @@ namespace IBM.Presentation.UI
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.84f);
             Top((RectTransform)help.transform,size.x-p-96,Mathf.Max(4,(headerHeight-96)/2),96,96);
             float warningHeight=Mathf.Max(32,consequences.GetPreferredValues(consequences.text,w,0).y+8);
-            float footerHeight=warningHeight+148;
+            float footerHeight=warningHeight+132;
             Top(footer,p,size.y-footerHeight-p,w,footerHeight);
             Top(consequences.rectTransform,0,0,w,warningHeight);
-            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,128);Top((RectTransform)action.transform,w*.32f,warningHeight+12,w*.68f,128);
+            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,116);Top((RectTransform)action.transform,w*.32f,warningHeight+12,w*.68f,116);
             LowerWindowLayout.Bounds(actionText.rectTransform,.04f,.06f,Phase==ResetFlowPhase.Preparation?.82f:.96f,.94f);
             float h=Mathf.Max(40,size.y-headerHeight-footerHeight-p-24);Top((RectTransform)scroll.transform,p,headerHeight+12,w,h);Top(scroll.viewport,0,0,w-30,h);
             Top((RectTransform)scroll.verticalScrollbar.transform,w-36,0,48,h);
             foreach(var text in new[]{powersHeading,equipmentBody,error,selectionHint,equipmentHeading})
                 if(text!=null)text.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(30,text.GetPreferredValues(text.text,w-70,0).y+16);
             error.gameObject.SetActive(!string.IsNullOrEmpty(error.text));
-            float rewardHeight=Mathf.Max(144,summary.GetPreferredValues(summary.text,(w-58)*.78f,0).y/.84f+24);
+            float rewardHeight=Mathf.Max(128,summary.GetPreferredValues(summary.text,(w-58)*.78f,0).y/.84f+24);
             rewardsRoot.GetComponent<LayoutElement>().preferredHeight=rewardHeight;
-            if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(144,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.78f,0).y/.84f+24);
+            if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(128,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.78f,0).y/.84f+24);
             var grid=equipmentRoot.GetComponent<GridLayoutGroup>();int columns=w<850?2:3;
             float cellWidth=(w-58-grid.spacing.x*(columns-1))/columns,cellHeight=190;
             foreach(var slot in equipmentSlots)cellHeight=Mathf.Max(cellHeight,96+slot.name.GetPreferredValues(slot.name.text,cellWidth-24,0).y+slot.chance.GetPreferredValues(slot.chance.text,cellWidth-24,0).y+24);
