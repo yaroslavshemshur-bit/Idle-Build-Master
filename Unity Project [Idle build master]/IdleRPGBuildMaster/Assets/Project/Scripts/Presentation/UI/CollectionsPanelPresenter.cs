@@ -50,12 +50,17 @@ namespace IBM.Presentation.UI
         public static string T(string id)=>GameLocalization.Text("collections."+id);
         public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
         static string Bonus(CollectionBonus b)=>T(b==CollectionBonus.Exp?"bonus.exp":b==CollectionBonus.Vitality?"bonus.vit":"bonus.reset");
-        public static string RewardValue(CollectionDefinition d,int tier)=>Bonus(d.Bonus)+" "+Percent(d.TierFactor(tier));
-        public static string Reward(CollectionDefinition d,int tier)=>RewardValue(d,tier)+(d.Id=="C002"&&tier==3?"\n+ "+T("retention.label"):"");
+        public static string RewardValue(CollectionDefinition d,int tier)
+        {var reward=d.Rewards[tier-1];return reward.Bonus==CollectionBonus.PortableEquip?T("retention.label"):Bonus(reward.Bonus)+" "+Percent(reward.Factor);}
+        public static string Reward(CollectionDefinition d,int tier)=>RewardValue(d,tier);
         public static string TrackValue(CollectionData r)
-        {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f);}
+        {return Bonus(r.Definition.Bonus)+" "+Percent(TrackFactor(r,r.Definition.Bonus));}
+        static double TrackFactor(CollectionData row,CollectionBonus bonus)
+        {double factor=1;for(int i=0;i<row.Claimed;i++)if(row.Definition.Rewards[i].Bonus==bonus)factor*=row.Definition.Rewards[i].Factor;return factor;}
+        static bool TrackUnlock(CollectionData row)
+        {for(int i=0;i<row.Claimed;i++)if(row.Definition.Rewards[i].Bonus==CollectionBonus.PortableEquip)return true;return false;}
         public static string TrackReward(CollectionData r)
-        {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f)+(r.Definition.Id=="C002"&&r.Claimed>=3?"\n"+T("retention.ready"):"");}
+        {return TrackValue(r)+(TrackUnlock(r)?"\n"+T("retention.ready"):"");}
         void Awake()
         {
             allGuard=claimAll.gameObject.AddComponent<CollectionClaimGuard>();
@@ -186,11 +191,11 @@ namespace IBM.Presentation.UI
             detailProgress.Set((float)Math.Min(1,(double)r.Counter/threshold),r.Available>0?catalog.progressGreen:catalog.progressBlue);
             detailProgress.gameObject.SetActive(!d.Unique&&!r.Complete);
             detailProgressText.text=r.Complete?T("complete"):Math.Min(r.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
-            double factor=1;for(int i=1;i<=r.Claimed;i++)factor*=d.TierFactor(i);
+            double exp=TrackFactor(r,CollectionBonus.Exp),vit=TrackFactor(r,CollectionBonus.Vitality),reset=TrackFactor(r,CollectionBonus.Reset);
             // One-time finds have no useful tier ladder. Show their reward once,
             // clearly labelled as a preview until it is claimed.
-            if(d.Unique&&r.Claimed==0)factor=d.TierFactor(1);
-            RenderBonuses(detailBonuses,detailBonusViews,d.Bonus==CollectionBonus.Exp?factor:1,d.Bonus==CollectionBonus.Vitality?factor:1,d.Bonus==CollectionBonus.Reset?factor:1,d.Id=="C002"&&r.Claimed>=3);
+            if(d.Unique&&r.Claimed==0){var preview=d.Rewards[0];if(preview.Bonus==CollectionBonus.Exp)exp=preview.Factor;else if(preview.Bonus==CollectionBonus.Vitality)vit=preview.Factor;else if(preview.Bonus==CollectionBonus.Reset)reset=preview.Factor;}
+            RenderBonuses(detailBonuses,detailBonusViews,exp,vit,reset,TrackUnlock(r));
             detailReceivedTitle.text=T(r.Claimed>0?"bonus.received":d.Unique?"reward.short":"no.bonuses");detailTierTitle.text=T("tiers.title");
             detailTiers.gameObject.SetActive(!d.Unique);detailTierTitle.gameObject.SetActive(!d.Unique);
             detailNotes.text=Source(r)+"\n\n"+T(d.Id=="C003"?"offline.no":"offline.yes")+"\n"+T("footer");

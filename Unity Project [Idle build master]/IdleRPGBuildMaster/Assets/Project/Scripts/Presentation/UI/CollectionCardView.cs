@@ -35,8 +35,7 @@ namespace IBM.Presentation.UI
             if(data.Complete&&!d.Unique)state.text=CollectionsPanelPresenter.T("complete");
             rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":d.Unique||data.Available>0?"reward.short":"next");
             reward.text=data.Complete?CollectionsPanelPresenter.TrackValue(data):CollectionsPanelPresenter.RewardValue(d,tier);
-            if(d.Id=="C002"&&(data.Complete||tier==3))reward.text+="\n"+CollectionsPanelPresenter.T("retention.card");
-            rewardIcon.sprite=catalog.BonusIcon(d.Bonus);
+            rewardIcon.sprite=catalog.BonusIcon(data.Complete?d.Bonus:d.Rewards[tier-1].Bonus);
             Reflow();
         }
         void LateUpdate(){if(Mathf.Abs(((RectTransform)transform).rect.width-width)>1)Reflow();}

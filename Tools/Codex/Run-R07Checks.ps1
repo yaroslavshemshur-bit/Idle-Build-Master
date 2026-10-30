@@ -1,4 +1,4 @@
-param([string[]]$Classes=@('CollectionsIntegrationTests','InformationPopupTests','LowerWindowLayoutTests'))
+param([string[]]$Classes=@('CollectionsIntegrationTests','ResetUpgradeIntegrationTests','InformationPopupTests','LowerWindowLayoutTests'))
 $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $project=Join-Path $repo 'Unity Project [Idle build master]/IdleRPGBuildMaster'

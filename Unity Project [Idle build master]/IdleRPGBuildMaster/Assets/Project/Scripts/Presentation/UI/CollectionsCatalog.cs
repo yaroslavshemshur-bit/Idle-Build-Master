@@ -28,7 +28,7 @@ namespace IBM.Presentation.UI
             }
             return null;
         }
-        public Sprite BonusIcon(CollectionBonus bonus)=>bonus==CollectionBonus.Exp?exp:bonus==CollectionBonus.Vitality?vit:reset;
+        public Sprite BonusIcon(CollectionBonus bonus)=>bonus==CollectionBonus.Exp?exp:bonus==CollectionBonus.Vitality?vit:bonus==CollectionBonus.PortableEquip?portable:reset;
         void OnDisable(){foreach(var sprite in displayIcons.Values)if(sprite!=null){if(UnityEngine.Application.isPlaying)Destroy(sprite);else DestroyImmediate(sprite);}displayIcons.Clear();}
     }
 }

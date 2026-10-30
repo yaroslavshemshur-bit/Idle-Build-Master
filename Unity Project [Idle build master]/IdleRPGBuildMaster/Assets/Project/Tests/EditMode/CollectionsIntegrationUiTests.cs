@@ -62,7 +62,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.claimAllText.text,Does.EndWith("10"));panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved.Count,Is.EqualTo(1));
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved.Single(),content,versions),content);Assert.That(loaded.ReadCollections().Available,Is.Zero);Assert.That(loaded.PortableEquipUnlocked,Is.True);
-                Assert.That(loaded.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,7)).Within(1e-12));Assert.That(loaded.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,6)*1.1).Within(1e-12));
+                Assert.That(loaded.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,7)).Within(1e-12));Assert.That(loaded.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,3)*1.1).Within(1e-12));
                 hero.view.tabs[0].onClick.Invoke();hero.view.tabs[4].onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(store.Saved.Count,Is.EqualTo(1));
             });
         }
@@ -146,7 +146,9 @@ namespace IBM.Tests.EditMode
             {
                 GameLocalization.SetLanguage(language);hero.SelectTab(4);var panel=hero.view.collections;Call(panel,"Render");
                 Canvas.ForceUpdateCanvases();var guard=panel.Cards.Single(c=>c.Data.Definition.Id=="C002");guard.Reflow();
-                Assert.That(guard.reward.text,Does.Contain(CollectionsPanelPresenter.T("retention.card")));
+                Assert.That(guard.reward.text,Is.EqualTo(CollectionsPanelPresenter.T("retention.label")));
+                Assert.That(guard.rewardIcon.sprite,Is.SameAs(panel.catalog.portable));
+                Assert.That(guard.reward.text,Does.Not.Contain("VIT").And.Not.Contain("%"));
                 Assert.That(guard.reward.text,Does.Not.Contain(CollectionsPanelPresenter.T("retention.ready")));
                 Assert.That(guard.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.LessThan(panel.catalog.rowHeight*1.5f),"Unlock explanation must not stretch the list row");
                 foreach(string id in new[]{"C001","C002","C003","C004","C005","C006","C007","C008"})
