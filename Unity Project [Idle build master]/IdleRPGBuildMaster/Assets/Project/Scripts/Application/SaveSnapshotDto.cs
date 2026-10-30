@@ -177,7 +177,9 @@ namespace IBM.Application
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId);
-            if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
+            // Collection rules v1 -> v2: preserve counters/claims. Recompute from the
+            // new tier definitions, so old C002/3 claims keep the unlock without VIT.
+            if(schemaVersion>=2&&collectionRulesVersion!=1&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
             account.ResetPoints=resetPoints==null?GameNumber.Zero:V(resetPoints);
             if(resetUpgrades!=null)Add(account.ResetUpgrades,resetUpgrades);

@@ -10,12 +10,14 @@ Our starter set gives farming targets to the existing first Location. It does no
 
 ## Eight authored tracks
 
+**Owner rule, 2026-10-31: one tier completion grants exactly one reward.** Different tiers of the same Collection may grant different kinds of reward. A tier may grant a stat factor or unlock a feature, never both. C002 tier 3 grants only the Equipment Carryover purchase unlock; its former VIT factor is removed. C002 tiers 1, 2, 4 and 5 keep their existing VIT rewards. This supersedes the earlier combined reward below and in historical implementation reports.
+
 All thresholds are lifetime totals, not additional amounts to collect after each tier. Tier numbering is 1–5 unless stated otherwise.
 
 | ID / working name | Qualifying event | Thresholds | Reward at tier t | Offline |
 |---|---|---|---|---|
 | C001 — Goblin Outskirts / Зачистка окраин | One successfully cleared ordinary battle in Location 1, including repeat farms and the Hobgoblin Elite; excludes the fixed Boss | 10 / 100 / 1,000 / 10,000 / 100,000 | Multiply permanent EXP income by `1.01^t` | Yes, one credit per eligible virtual clear |
-| C002 — Hobgoblin Guard / Страж лагеря | One cleared Stage-8 Hobgoblin Guard battle; counts clears, not item drops | 1 / 10 / 100 / 1,000 / 10,000 | Multiply permanent VIT by `1.01^t`; tier 3 also unlocks the Portable Equip upgrade family | Yes, only when the selected eligible farm profile is the Hobgoblin Guard |
+| C002 — Hobgoblin Guard / Страж лагеря | One cleared Stage-8 Hobgoblin Guard battle; counts clears, not item drops | 1 / 10 / 100 / 1,000 / 10,000 | Tiers 1, 2, 4, 5: VIT × `1.01^t`. Tier 3: only unlock Equipment Carryover purchases | Yes, only when the selected eligible farm profile is the Hobgoblin Guard |
 | C003 — Goblin Chieftain / Победитель вождя | First rewarded kill of the fixed Goblin Chieftain in each run | 1 / 3 / 10 / 30 / 100 | Multiply reset reward by `1.02^t` | No; bosses are not offline targets |
 | C004 — Equipment Finds / Оружейный запас | Each newly generated and awarded gear instance, procedural or named | 10 / 100 / 1,000 / 10,000 / 100,000 | Multiply permanent EXP income by `1.01^t` | Yes, actual awarded item instances only |
 | C005 — Hobgoblin Bulwark / Бастион хобгоблина | First acquisition of item definition I001 | 1, one authored tier | Permanent VIT x1.10 | Yes, if I001 actually drops |
@@ -45,7 +47,7 @@ For claimed tier k, track factors are:
 
 ```
 C001_EXP = C004_EXP = 1.01^(k*(k+1)/2)
-C002_VIT = 1.01^(k*(k+1)/2)
+C002_VIT = 1.01^(k*(k+1)/2 - (3 if k >= 3 else 0))
 C003_Reset = 1.02^(k*(k+1)/2)
 C005_VIT = 1.10 if claimed, otherwise 1
 C006_EXP = C007_EXP = 1.05 for each discovered item, otherwise 1
@@ -55,6 +57,8 @@ C008_VIT = 1.05 if claimed, otherwise 1
 Each track's factor multiplies the relevant existing independent sources. Do not multiply the full accumulated factor again whenever a counter changes. At five tiers, a 1.01 track contributes about x1.161 and C003 about x1.346. Both EXP tracks together give about x1.348. This is intentionally a small first content set, not an endgame ceiling.
 
 VIT rewards participate in the existing permanent primary-stat multiplier layer before derived HP/Block/Regeneration. Existing live-stat transition rules preserve HP percentage; they do not create a free full heal.
+
+Collection rules v2 explicitly accepts v1 saves with unchanged counters/claim IDs. Previously claimed C002/3 still unlocks carryover purchases, but no longer contributes VIT. Recompute factors from the tier definitions on load; do not reissue claims, erase progress, remove purchased upgrade levels or replay reward transactions. Future saves write rules version 2. Schema 3 is unchanged.
 
 Progress advances automatically; a single gain can cross several thresholds even while earlier rewards remain unclaimed. Each reward is claimed manually once in ascending tier order, through Claim or Claim All (all Collections, independent of filter). Only claimed rewards apply permanent factors or unlocks. First calculate the battle payout with its existing modifiers, then credit progress. Claiming never repeats the triggering payout or changes a saved Power offer.
 

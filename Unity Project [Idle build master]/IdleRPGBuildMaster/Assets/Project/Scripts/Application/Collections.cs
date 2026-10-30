@@ -4,7 +4,19 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum CollectionBonus { Exp, Vitality, Reset }
+    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip }
+    // One immutable reward per tier: a factor OR an unlock, never a bundle.
+    public sealed class CollectionTierReward
+    {
+        public CollectionBonus Bonus {get;}
+        public double Factor {get;}
+        public GameNumber NumberFactor {get;}
+        public CollectionTierReward(CollectionBonus bonus,double factor,GameNumber numberFactor)
+        {
+            if(bonus==CollectionBonus.PortableEquip&&(factor!=1||numberFactor!=GameNumber.One))throw new ArgumentException("An unlock cannot also grant a stat factor.");
+            Bonus=bonus;Factor=factor;NumberFactor=numberFactor;
+        }
+    }
     // Authored starter mechanics from Docs/Content/Collections.md. No Unity/UI dependency.
     public sealed class CollectionDefinition
     {
@@ -16,16 +28,28 @@ namespace IBM.Application
         public double BaseFactor { get; }
         public GameNumber BaseReward {get;}
         public bool Unique => ItemId != null;
+        CollectionTierReward[] rewards;
+        public IReadOnlyList<CollectionTierReward> Rewards {get;private set;}
         public CollectionDefinition(string id,string item,string source,CollectionBonus bonus,int hundredths,params long[] thresholds)
-        { Id=id;ItemId=item;SourceStageId=source;Bonus=bonus;BaseFactor=hundredths/100d;BaseReward=GameNumber.Create(hundredths,-2);Thresholds=Array.AsReadOnly((long[])thresholds.Clone()); }
-        public double TierFactor(int tier) => Unique ? BaseFactor : Math.Pow(BaseFactor,tier);
+        {
+            Id=id;ItemId=item;SourceStageId=source;Bonus=bonus;BaseFactor=hundredths/100d;BaseReward=GameNumber.Create(hundredths,-2);Thresholds=Array.AsReadOnly((long[])thresholds.Clone());
+            rewards=new CollectionTierReward[thresholds.Length];
+            for(int i=0;i<rewards.Length;i++){var number=GameNumber.One;for(int j=0;j<(Unique?1:i+1);j++)number=number.Multiply(BaseReward);rewards[i]=new CollectionTierReward(bonus,Unique?BaseFactor:Math.Pow(BaseFactor,i+1),number);}
+            Rewards=Array.AsReadOnly(rewards);
+        }
+        public CollectionDefinition WithReward(int tier,CollectionTierReward reward)
+        {
+            if(tier<1||tier>rewards.Length||reward==null)throw new ArgumentException("A tier requires one reward.");
+            var copy=(CollectionDefinition)MemberwiseClone();copy.rewards=(CollectionTierReward[])rewards.Clone();copy.rewards[tier-1]=reward;copy.Rewards=Array.AsReadOnly(copy.rewards);return copy;
+        }
+        public double TierFactor(int tier) => Rewards[tier-1].Factor;
     }
     public static class CollectionRules
     {
-        public const int Version=1;
+        public const int Version=2;
         public static readonly IReadOnlyList<CollectionDefinition> All=Array.AsReadOnly(new[] {
             new CollectionDefinition("C001",null,"location-01.stage-01",CollectionBonus.Exp,101,10,100,1000,10000,100000),
-            new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000),
+            new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)),
             new CollectionDefinition("C003",null,"location-01.boss",CollectionBonus.Reset,102,1,3,10,30,100),
             new CollectionDefinition("C004",null,null,CollectionBonus.Exp,101,10,100,1000,10000,100000),
             new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-08",CollectionBonus.Vitality,110,1),
@@ -41,19 +65,15 @@ namespace IBM.Application
         public static double TrackFactor(AccountState account,CollectionDefinition d)
         {double f=1;for(int i=1;i<=Claimed(account,d.Id);i++)f*=d.TierFactor(i);return f;}
         public static double Factor(AccountState account,CollectionBonus bonus)
-        {double f=1;if(account!=null)foreach(var d in All)if(d.Bonus==bonus)f*=TrackFactor(account,d);return f;}
+        {double f=1;if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)f*=d.Rewards[i].Factor;return f;}
         public static GameNumber FactorNumber(AccountState account,CollectionBonus bonus)
         {
             var result=GameNumber.One;
-            if(account!=null)foreach(var d in All)if(d.Bonus==bonus)
-            {
-                int n=Claimed(account,d.Id);int power=d.Unique?n:n*(n+1)/2;
-                var basis=d.BaseReward;
-                for(int i=0;i<power;i++)result=result.Multiply(basis);
-            }
+            if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)result=result.Multiply(d.Rewards[i].NumberFactor);
             return result;
         }
-        public static bool PortableEquipUnlocked(AccountState account)=>Claimed(account,"C002")>=3;
+        public static bool PortableEquipUnlocked(AccountState account)
+        {if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==CollectionBonus.PortableEquip)return true;return false;}
         public static int Available(AccountState account)
         {int n=0;foreach(var d in All)n+=Earned(account,d)-Claimed(account,d.Id);return n;}
         public static void Validate(AccountState account)
