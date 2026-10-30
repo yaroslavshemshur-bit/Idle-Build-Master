@@ -138,6 +138,31 @@ namespace IBM.Tests.EditMode
                 Assert.That(hero.view.navigationBadges[4].activeSelf,Is.True);Assert.That(hero.PendingEquipmentCount,Is.EqualTo(2));Assert.That(Encode(game.Session),Is.EqualTo(original));Assert.That(store.Saved,Is.Empty);
             },s.CaptureAtSafePoint());
         }
+        [TestCase("ru")] [TestCase("en")]
+        public void PlayerCopyKeepsUnlockCardCompactAndDetailsFreeOfImplementationText(string language)
+        {
+            var state=ClaimableState();state.Account.CollectionClaims[new ContentId("C002")]=2;
+            WithUI((hero,game,store)=>
+            {
+                GameLocalization.SetLanguage(language);hero.SelectTab(4);var panel=hero.view.collections;Call(panel,"Render");
+                Canvas.ForceUpdateCanvases();var guard=panel.Cards.Single(c=>c.Data.Definition.Id=="C002");guard.Reflow();
+                Assert.That(guard.reward.text,Does.Contain(CollectionsPanelPresenter.T("retention.card")));
+                Assert.That(guard.reward.text,Does.Not.Contain(CollectionsPanelPresenter.T("retention.ready")));
+                Assert.That(guard.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.LessThan(panel.catalog.rowHeight*1.5f),"Unlock explanation must not stretch the list row");
+                foreach(string id in new[]{"C001","C002","C003","C004","C005","C006","C007","C008"})
+                {
+                    panel.Open(id);Assert.That(panel.detailNotes.gameObject.activeSelf,Is.False);
+                    foreach(var label in panel.detailRoot.GetComponentsInChildren<TMPro.TMP_Text>())
+                        Assert.That(System.Text.RegularExpressions.Regex.IsMatch(label.text,@"\b[IC]00[1-8]\b|Portable Equip|экземпляр|офлайн-награды|implemented|equipment instance"),Is.False,label.text);
+                }
+                double vitality=game.Session.ReadCollections().Vitality;panel.Open("C005");
+                Assert.That(panel.detailProgress.gameObject.activeSelf,Is.False,"A one-time item discovery needs no redundant progress bar");
+                Assert.That(panel.detailTiers.gameObject.activeSelf,Is.False);
+                Assert.That(panel.detailReceivedTitle.text,Is.EqualTo(CollectionsPanelPresenter.T("reward.short")));
+                Assert.That(panel.detailBonuses.GetComponentsInChildren<CollectionBonusView>().Single(b=>b.gameObject.activeSelf).label.text,Does.Contain("+10%"));
+                Assert.That(game.Session.ReadCollections().Vitality,Is.EqualTo(vitality),"Preview must never apply a bonus");
+            },state);
+        }
         [TestCase("ru",1206,2622)] [TestCase("en",1206,2622)]
         [TestCase("ru",1080,1920)] [TestCase("en",1080,1920)]
         public void ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(string language,int width,int height)

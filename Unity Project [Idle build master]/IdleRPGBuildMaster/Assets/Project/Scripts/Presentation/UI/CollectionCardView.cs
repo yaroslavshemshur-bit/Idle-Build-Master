@@ -24,9 +24,8 @@ namespace IBM.Presentation.UI
             title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.DisplayIcon(d.Id);
             icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
             state.text=d.Unique?CollectionsPanelPresenter.T(data.Earned==0?"notfound":data.Complete?"received":"found"):
-                CollectionsPanelPresenter.T("earned")+" "+data.Earned+" / "+d.Thresholds.Count+" · "+CollectionsPanelPresenter.T("claimed")+" "+data.Claimed;
-            if(d.Unique)state.text+="\n"+CollectionsPanelPresenter.T(data.HasCopy?"copy.yes":"copy.no");
-            if(!data.SourceImplemented)state.text=CollectionsPanelPresenter.T("notfound")+"\n"+CollectionsPanelPresenter.T("source.unavailable");
+                data.Available>0?CollectionsPanelPresenter.T("ready"):CollectionsPanelPresenter.T("tier")+" "+data.Claimed+" / "+d.Thresholds.Count;
+            if(!data.SourceImplemented)state.text=CollectionsPanelPresenter.T("source.unavailable");
             check.gameObject.SetActive(data.Complete||d.Unique&&data.Earned>0);
             int tier=data.Available>0?data.Claimed+1:Math.Min(data.Earned+1,d.Thresholds.Count);
             long threshold=d.Thresholds[tier-1];
@@ -34,8 +33,9 @@ namespace IBM.Presentation.UI
             bar.Set((float)Math.Min(1,(double)data.Counter/threshold),data.Available>0?catalog.progressGreen:catalog.progressBlue);
             progress.text=Math.Min(data.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
             if(data.Complete&&!d.Unique)state.text=CollectionsPanelPresenter.T("complete");
-            rewardTitle.text=data.Complete?CollectionsPanelPresenter.T("received"):data.Available>0?CollectionsPanelPresenter.T("tier.reward")+" "+tier:CollectionsPanelPresenter.T("next");
-            reward.text=data.Complete?CollectionsPanelPresenter.TrackReward(data):CollectionsPanelPresenter.Reward(d,tier);
+            rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":d.Unique||data.Available>0?"reward.short":"next");
+            reward.text=data.Complete?CollectionsPanelPresenter.TrackValue(data):CollectionsPanelPresenter.RewardValue(d,tier);
+            if(d.Id=="C002"&&(data.Complete||tier==3))reward.text+="\n"+CollectionsPanelPresenter.T("retention.card");
             rewardIcon.sprite=catalog.BonusIcon(d.Bonus);
             Reflow();
         }

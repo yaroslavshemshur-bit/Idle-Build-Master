@@ -50,7 +50,10 @@ namespace IBM.Presentation.UI
         public static string T(string id)=>GameLocalization.Text("collections."+id);
         public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
         static string Bonus(CollectionBonus b)=>T(b==CollectionBonus.Exp?"bonus.exp":b==CollectionBonus.Vitality?"bonus.vit":"bonus.reset");
-        public static string Reward(CollectionDefinition d,int tier)=>Bonus(d.Bonus)+" "+Percent(d.TierFactor(tier))+(d.Id=="C002"&&tier==3?"\n+ "+T("retention.ready"):"");
+        public static string RewardValue(CollectionDefinition d,int tier)=>Bonus(d.Bonus)+" "+Percent(d.TierFactor(tier));
+        public static string Reward(CollectionDefinition d,int tier)=>RewardValue(d,tier)+(d.Id=="C002"&&tier==3?"\n+ "+T("retention.label"):"");
+        public static string TrackValue(CollectionData r)
+        {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f);}
         public static string TrackReward(CollectionData r)
         {double f=1;for(int i=1;i<=r.Claimed;i++)f*=r.Definition.TierFactor(i);return Bonus(r.Definition.Bonus)+" "+Percent(f)+(r.Definition.Id=="C002"&&r.Claimed>=3?"\n"+T("retention.ready"):"");}
         void Awake()
@@ -164,7 +167,7 @@ namespace IBM.Presentation.UI
         {
             backText.text="‹ "+T("back");sourceText.text=T("source");
             source.gameObject.SetActive(!bonuses);detailAction.gameObject.SetActive(!bonuses);
-            detailHeader.gameObject.SetActive(!bonuses);detailTiers.gameObject.SetActive(!bonuses);detailTierTitle.gameObject.SetActive(!bonuses);detailNotes.gameObject.SetActive(!bonuses);detailBody.gameObject.SetActive(bonuses);
+            detailHeader.gameObject.SetActive(!bonuses);detailTiers.gameObject.SetActive(!bonuses);detailTierTitle.gameObject.SetActive(!bonuses);detailNotes.gameObject.SetActive(false);detailBody.gameObject.SetActive(bonuses);
             if(bonuses){detailTitle.text=T("bonuses");detailBody.text=Summary(true);return;}
             var r=Find(detailId);if(r==null){CloseDetail();return;}var d=r.Definition;
             detailGuard?.Bind(d.Id+":"+(r.Claimed+1));
@@ -176,22 +179,27 @@ namespace IBM.Presentation.UI
             detailBody.text=body;detailActionText.text=r.Available>0?T("claim")+" · "+T("tier")+" "+(r.Claimed+1):T(r.Complete?"complete":"no.rewards");
             detailAction.interactable=r.Available>0&&!busy;
             detailIcon.sprite=catalog.DisplayIcon(d.Id);detailIcon.color=d.Unique&&r.Earned==0?new Color(.38f,.38f,.38f):Color.white;
-            detailDescription.text=GameLocalization.Text(d.Id+".rule");
-            detailCounters.text=T("lifetime")+": "+r.Counter.ToString("N0")+" · "+T("earned")+" "+r.Earned+" / "+d.Thresholds.Count+" · "+T("claimed")+" "+r.Claimed;
+            detailDescription.text=GameLocalization.Text(d.Id+".rule")+(!r.SourceImplemented?"\n"+T("source.unavailable"):"");
+            detailCounters.text=d.Unique?T(r.Earned==0?"notfound":r.Complete?"received":"found"):T("tier")+" "+r.Claimed+" / "+d.Thresholds.Count;
             if(d.Unique)detailCounters.text+="\n"+T(r.HasCopy?"copy.yes":"copy.no");
             int tier=r.Available>0?r.Claimed+1:Math.Min(r.Earned+1,d.Thresholds.Count);long threshold=d.Thresholds[tier-1];
             detailProgress.Set((float)Math.Min(1,(double)r.Counter/threshold),r.Available>0?catalog.progressGreen:catalog.progressBlue);
+            detailProgress.gameObject.SetActive(!d.Unique&&!r.Complete);
             detailProgressText.text=r.Complete?T("complete"):Math.Min(r.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
             double factor=1;for(int i=1;i<=r.Claimed;i++)factor*=d.TierFactor(i);
+            // One-time finds have no useful tier ladder. Show their reward once,
+            // clearly labelled as a preview until it is claimed.
+            if(d.Unique&&r.Claimed==0)factor=d.TierFactor(1);
             RenderBonuses(detailBonuses,detailBonusViews,d.Bonus==CollectionBonus.Exp?factor:1,d.Bonus==CollectionBonus.Vitality?factor:1,d.Bonus==CollectionBonus.Reset?factor:1,d.Id=="C002"&&r.Claimed>=3);
-            detailReceivedTitle.text=T("bonus.received")+(r.Claimed==0?" · "+T("no.bonuses"):"");detailTierTitle.text=T("tiers.title");
+            detailReceivedTitle.text=T(r.Claimed>0?"bonus.received":d.Unique?"reward.short":"no.bonuses");detailTierTitle.text=T("tiers.title");
+            detailTiers.gameObject.SetActive(!d.Unique);detailTierTitle.gameObject.SetActive(!d.Unique);
             detailNotes.text=Source(r)+"\n\n"+T(d.Id=="C003"?"offline.no":"offline.yes")+"\n"+T("footer");
             float width=Mathf.Max(100,detailScroll.viewport.rect.width-32),left=width-204;
-            float descH=Mathf.Max(146,detailDescription.GetPreferredValues(detailDescription.text,left,0).y);
+            float descH=Mathf.Max(160,detailDescription.GetPreferredValues(detailDescription.text,left,0).y);
             float counterH=detailCounters.GetPreferredValues(detailCounters.text,width-32,0).y;
             Top((RectTransform)detailIcon.transform.parent,16,16,160,160);Top(detailDescription.rectTransform,198,16,left,descH);
             Top(detailCounters.rectTransform,16,descH+36,width-32,counterH);
-            float y=descH+counterH+58;Top((RectTransform)detailProgress.transform,16,y,width-32,44);y+=66;
+            float y=descH+counterH+48;Top((RectTransform)detailProgress.transform,16,y,width-32,44);if(detailProgress.gameObject.activeSelf)y+=66;
             Top(detailReceivedTitle.rectTransform,16,y,width-32,48);y+=60;
             float bx=0,by=0;
             foreach(var bonus in detailBonusViews)if(bonus.gameObject.activeSelf){float bw=Mathf.Min(width-32,bonus.layout.preferredWidth);if(bx>0&&bx+bw>width-32){bx=0;by+=116;}Top((RectTransform)bonus.transform,bx,by,bw,104);bx+=bw+14;}
@@ -200,7 +208,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<d.Thresholds.Count;i++)
             {
                 if(i==tierViews.Count)tierViews.Add(Instantiate(tierPrefab,detailTiers));
-                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind(T("tier")+" "+(i+1)+" · "+d.Thresholds[i].ToString("N0"),Reward(d,i+1),T(i<r.Claimed?"received":i<r.Earned?"ready":"later"),i<r.Claimed,width);
+                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind(T("tier")+" "+(i+1)+" · "+T("goal")+" "+d.Thresholds[i].ToString("N0"),Reward(d,i+1),T(i<r.Claimed?"claimed.short":i<r.Earned?"ready.short":"later.short"),i<r.Claimed,width);
             }
             for(int i=d.Thresholds.Count;i<tierViews.Count;i++)tierViews[i].gameObject.SetActive(false);
         }

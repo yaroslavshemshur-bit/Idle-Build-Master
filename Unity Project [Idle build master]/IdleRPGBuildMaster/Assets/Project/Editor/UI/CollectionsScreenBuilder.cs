@@ -42,8 +42,8 @@ namespace IBM.Editor.UI
             var completed=Node("CompletedPlate",p.listRoot,.68f,.905f,.975f,.975f);Skin(completed,Shared.Sprite("owner.wallet"));
             p.completed=Text("Completed",completed,.03f,0,.97f,1,30,Color.white);p.completed.alignment=TextAlignmentOptions.Center;
             var summary=Node("ClaimedBonuses",p.listRoot);Skin(summary,c.panel,3);
-            p.summaryTitle=Text("Title",summary,.02f,.72f,.98f,.99f,38,Shared.ink,true);
-            p.bonusSubtitle=Text("ClaimedCaption",summary,.02f,.55f,.98f,.74f,27,Muted);
+            p.summaryTitle=Text("Title",summary,.02f,.72f,.98f,.99f,40,Shared.ink,true);
+            p.bonusSubtitle=Text("ClaimedCaption",summary,.02f,.55f,.98f,.74f,30,Muted);
             p.bonusScroll=Horizontal("BonusScroll",summary,.015f,.055f,.985f,.555f,out p.bonusContent);
             p.bonusEmpty=Text("EmptyBonuses",p.bonusScroll.viewport,.02f,0,.98f,1,30,Muted);
             // Keep the existing detailed-bonus route serialized, outside the requested visual scope.
@@ -55,27 +55,27 @@ namespace IBM.Editor.UI
             p.scroll=Scroll("CollectionsList",p.listRoot,out var content);Vertical(content,c.rowSpacing);
             p.empty=Text("Empty",p.scroll.viewport,.04f,.45f,.96f,.8f,34,Shared.ink);
             p.clearFilter=Button("ClearFilter",p.scroll.viewport,c.normal);LowerWindowLayout.Bounds((RectTransform)p.clearFilter.transform,.22f,.22f,.78f,.4f);Text("Caption",p.clearFilter.transform,.02f,0,.98f,1,32,Shared.ink).alignment=TextAlignmentOptions.Center;
-            p.footer=Text("PersistenceNote",p.listRoot,0,0,1,1,27,Muted);
+            p.footer=Text("PersistenceNote",p.listRoot,0,0,1,1,30,Muted);
             p.footerInfo=Picture("FooterInfo",p.listRoot,c.info,0,0,1,1);
-            p.claimAll=Button("ClaimAll",p.listRoot,Shared.Sprite("owner.gold"));p.claimAllText=Text("Caption",p.claimAll.transform,.025f,.02f,.975f,.98f,36,Shared.ink,true);p.claimAllText.alignment=TextAlignmentOptions.Center;
+            p.claimAll=Button("ClaimAll",p.listRoot,Shared.Sprite("owner.gold"));p.claimAllText=Text("Caption",p.claimAll.transform,.025f,.02f,.975f,.98f,38,Shared.ink,true);p.claimAllText.alignment=TextAlignmentOptions.Center;
             p.detailRoot=Node("Details",root);
             var detailHeading=Node("R01Header",p.detailRoot,.03f,.875f,.78f,1);Skin(detailHeading,Shared.Sprite("owner.header"),.72f);
             Picture("R01Icon",detailHeading,Shared.Sprite("collection"),.02f,.04f,.18f,.96f);p.detailTitle=Text("DetailTitle",detailHeading,.20f,.04f,.98f,.96f,48,Color.white,true);
-            p.back=Button("Back",p.detailRoot,c.normal);LowerWindowLayout.Bounds((RectTransform)p.back.transform,.8f,.895f,.975f,.985f);p.backText=Text("Caption",p.back.transform,.02f,0,.98f,1,32,Shared.ink,true);p.backText.alignment=TextAlignmentOptions.Center;
+            p.back=Button("Back",p.detailRoot,c.normal);LowerWindowLayout.Bounds((RectTransform)p.back.transform,.8f,.895f,.975f,.985f);p.backText=Text("Caption",p.back.transform,.02f,0,.98f,1,36,Shared.ink,true);p.backText.alignment=TextAlignmentOptions.Center;
             p.detailScroll=Scroll("DetailScroll",p.detailRoot,out var detailContent);Skin(detailContent,c.panel,3);Vertical(detailContent,12,16);
             p.detailHeader=Node("Overview",detailContent);p.detailHeader.gameObject.AddComponent<LayoutElement>().preferredHeight=460;
             var socket=Node("IconSocket",p.detailHeader);Skin(socket,c.brown);p.detailIcon=Picture("Icon",socket,null,.045f,.045f,.955f,.955f);
-            p.detailDescription=Text("Rule",p.detailHeader,0,0,1,1,35,Shared.ink);
-            p.detailCounters=Text("LifetimeAndStages",p.detailHeader,0,0,1,1,29,Muted);
+            p.detailDescription=Text("Rule",p.detailHeader,0,0,1,1,38,Shared.ink);
+            p.detailCounters=Text("LifetimeAndStages",p.detailHeader,0,0,1,1,32,Muted);
             p.detailProgress=Progress("Progress",p.detailHeader,out p.detailProgressText);
-            p.detailReceivedTitle=Text("ReceivedHeading",p.detailHeader,0,0,1,1,36,Shared.ink,true);
+            p.detailReceivedTitle=Text("ReceivedHeading",p.detailHeader,0,0,1,1,38,Shared.ink,true);
             p.detailBonuses=Node("ReceivedBonuses",p.detailHeader);
-            p.detailTierTitle=Text("TierHeading",detailContent,0,0,1,1,36,Shared.ink,true);p.detailTierTitle.gameObject.AddComponent<LayoutElement>().preferredHeight=56;
+            p.detailTierTitle=Text("TierHeading",detailContent,0,0,1,1,38,Shared.ink,true);p.detailTierTitle.gameObject.AddComponent<LayoutElement>().preferredHeight=56;
             p.detailTiers=Node("Tiers",detailContent);Vertical(p.detailTiers,0);
-            p.detailNotes=Text("SourceAndNotes",detailContent,0,0,1,1,30,Muted);p.detailNotes.alignment=TextAlignmentOptions.TopLeft;
+            p.detailNotes=Text("SourceAndNotes",detailContent,0,0,1,1,34,Muted);p.detailNotes.alignment=TextAlignmentOptions.TopLeft;
             p.detailBody=Text("BonusExplanation",detailContent,0,0,1,1,32,Shared.ink);p.detailBody.alignment=TextAlignmentOptions.TopLeft;p.detailBody.gameObject.SetActive(false);
-            p.source=Button("Source",p.detailRoot,c.normal);p.sourceText=Text("Caption",p.source.transform,.02f,0,.98f,1,32,Shared.ink,true);p.sourceText.alignment=TextAlignmentOptions.Center;
-            p.detailAction=Button("Claim",p.detailRoot,Shared.Sprite("owner.gold"));p.detailActionText=Text("Caption",p.detailAction.transform,.02f,0,.98f,1,32,Shared.ink,true);p.detailActionText.alignment=TextAlignmentOptions.Center;
+            p.source=Button("Source",p.detailRoot,c.normal);p.sourceText=Text("Caption",p.source.transform,.02f,0,.98f,1,36,Shared.ink,true);p.sourceText.alignment=TextAlignmentOptions.Center;
+            p.detailAction=Button("Claim",p.detailRoot,Shared.Sprite("owner.gold"));p.detailActionText=Text("Caption",p.detailAction.transform,.02f,0,.98f,1,36,Shared.ink,true);p.detailActionText.alignment=TextAlignmentOptions.Center;
             p.detailRoot.gameObject.SetActive(false);EditorUtility.SetDirty(c);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"CollectionsPanel.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
             var old=hero.transform.Find("CollectionsPanel");int sibling=old!=null?old.GetSiblingIndex():hero.transform.childCount;if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
@@ -87,26 +87,26 @@ namespace IBM.Editor.UI
             var root=Node("CollectionCard",null);root.sizeDelta=new Vector2(1124,c.rowHeight);Skin(root,c.panel,3);root.gameObject.AddComponent<LayoutElement>().preferredHeight=c.rowHeight;
             var row=root.gameObject.AddComponent<CollectionCardView>();row.inspect=Button("Inspect",root,null);row.inspect.image.color=Color.clear;
             row.socket=Node("IconSocket",root);Skin(row.socket,c.brown);row.icon=Picture("Icon",row.socket,null,.045f,.045f,.955f,.955f);
-            row.title=Text("Title",root,0,0,1,1,37,Shared.ink,true);row.state=Text("EarnedAndClaimed",root,0,0,1,1,29,Muted);
+            row.title=Text("Title",root,0,0,1,1,40,Shared.ink,true);row.state=Text("EarnedAndClaimed",root,0,0,1,1,32,Muted);
             row.check=Picture("Check",root,c.check,0,0,1,1);
             row.bar=Progress("Progress",root,out row.progress);
             row.rewardPanel=Node("RewardInset",root);var inset=Skin(row.rewardPanel,c.inset,1.8f);inset.color=new Color(.94f,.92f,.90f);
-            row.rewardTitle=Text("RewardHeading",row.rewardPanel,0,0,1,1,29,Muted);
-            row.rewardIcon=Picture("RewardIcon",row.rewardPanel,null,0,0,1,1);row.reward=Text("Reward",row.rewardPanel,0,0,1,1,32,Shared.ink,true);
+            row.rewardTitle=Text("RewardHeading",row.rewardPanel,0,0,1,1,32,Muted);
+            row.rewardIcon=Picture("RewardIcon",row.rewardPanel,null,0,0,1,1);row.reward=Text("Reward",row.rewardPanel,0,0,1,1,36,Shared.ink,true);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"CollectionCard.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);return prefab.GetComponent<CollectionCardView>();
         }
         static CollectionBonusView BuildBonus()
         {
             var root=Node("CollectionBonus",null);root.sizeDelta=new Vector2(340,104);Skin(root,c.inset,1.8f);var view=root.gameObject.AddComponent<CollectionBonusView>();view.layout=root.gameObject.AddComponent<LayoutElement>();view.layout.preferredHeight=104;view.layout.preferredWidth=340;
             view.icon=Picture("Icon",root,null,0,0,0,0);Fixed(view.icon.rectTransform,18,22,60,60);
-            view.label=Text("Value",root,0,0,1,1,31,Shared.ink,true);view.label.textWrappingMode=TextWrappingModes.NoWrap;view.label.rectTransform.offsetMin=new Vector2(90,12);view.label.rectTransform.offsetMax=new Vector2(-18,-12);
+            view.label=Text("Value",root,0,0,1,1,34,Shared.ink,true);view.label.textWrappingMode=TextWrappingModes.NoWrap;view.label.rectTransform.offsetMin=new Vector2(90,12);view.label.rectTransform.offsetMax=new Vector2(-18,-12);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"CollectionBonus.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);return prefab.GetComponent<CollectionBonusView>();
         }
         static CollectionTierView BuildTier()
         {
             var root=Node("CollectionTier",null);root.sizeDelta=new Vector2(1100,104);var view=root.gameObject.AddComponent<CollectionTierView>();view.layout=root.gameObject.AddComponent<LayoutElement>();view.layout.preferredHeight=104;
             var divider=Skin(Node("Divider",root,0,.985f,1,1),null);divider.color=new Color(.49f,.40f,.35f,.18f);
-            view.title=Text("Title",root,0,0,1,1,31,Shared.ink,true);view.reward=Text("Reward",root,0,0,1,1,29,Muted);view.state=Text("State",root,0,0,1,1,27,Muted);view.check=Picture("Check",root,c.check,0,0,1,1);
+            view.title=Text("Title",root,0,0,1,1,34,Shared.ink,true);view.reward=Text("Reward",root,0,0,1,1,32,Muted);view.state=Text("State",root,0,0,1,1,30,Muted);view.check=Picture("Check",root,c.check,0,0,1,1);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"CollectionTier.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);return prefab.GetComponent<CollectionTierView>();
         }
         static CollectionProgressView Progress(string name,Transform parent,out TMP_Text counter)
@@ -114,7 +114,7 @@ namespace IBM.Editor.UI
             var rect=Node(name,parent);Skin(rect,c.progressBack,.6f);var view=rect.gameObject.AddComponent<CollectionProgressView>();
             var inner=Node("Inner",rect);inner.offsetMin=new Vector2(6,6);inner.offsetMax=new Vector2(-6,-6);
             view.fill=Skin(Node("Fill",inner),c.progressBlue,.625f);
-            counter=Text("Counter",rect,.02f,0,.98f,1,27,Color.white,true);counter.alignment=TextAlignmentOptions.Center;
+            counter=Text("Counter",rect,.02f,0,.98f,1,30,Color.white,true);counter.alignment=TextAlignmentOptions.Center;
             return view;
         }
         static void Vertical(RectTransform content,float spacing,int padding=0)
