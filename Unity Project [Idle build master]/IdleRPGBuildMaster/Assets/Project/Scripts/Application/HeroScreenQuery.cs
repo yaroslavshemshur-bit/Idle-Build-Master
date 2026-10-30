@@ -8,6 +8,8 @@ namespace IBM.Application
     {
         public string RunId { get; internal set; }
         public string EncounterId { get; internal set; }
+        public object EncounterToken { get; internal set; }
+        public bool EncounterActive { get; internal set; }
         public string PowerOfferContext { get; internal set; }
         public string PowerOfferMilestoneId { get; internal set; }
         public int PowerOfferPoint { get; internal set; }
@@ -66,9 +68,10 @@ namespace IBM.Application
         public readonly ActorLifeState Life;
         public readonly float Readiness;
         public readonly IReadOnlyList<EffectData> Effects;
-        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects)
+        public readonly CombatParticipantData Participant;
+        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null)
         { Id=actor.InstanceId; DefinitionId=actor.DefinitionId.Value; Hero=actor.IsHero; Target=target;
-          Hp=actor.Hp; MaxHp=actor.MaxHp; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); }
+          Hp=actor.Hp; MaxHp=actor.MaxHp; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); Participant=participant; }
     }
     public sealed partial class GameSession
     {
@@ -103,6 +106,7 @@ namespace IBM.Application
                     (actor.DistanceFromHero==target.DistanceFromHero&&actor.InstanceId<target.InstanceId))) target=actor;
             var actors=new List<ActorData>(); var enemyStats=new CatalogEnemyStatsProvider(_catalog,balance);
             var derived=heroStats.Resolve(run,combat,_state.Account);
+            var inspections=ReadCombatParticipants(balance,target);
             foreach(var actor in combat.Actors)
             {
                 var effects=new List<EffectData>();
@@ -113,14 +117,14 @@ namespace IBM.Application
                     {source=from.IsHero?"hero":from.DefinitionId.Value;break;}
                     _catalog.Effects.TryGetValue(effect.DefinitionId,out var definition);
                     effects.Add(new EffectData(effect.DefinitionId.Value,effect.Stacks,
-                        Math.Max(0,(effect.ExpiresAt.Microseconds-combat.Time.Microseconds)/1000000d),
+                        Math.Max(0,(effect.ExpiresAt.Microseconds-InspectionClock(combat,actor.IsHero))/1000000d),
                         effect.InstanceId,effect.CreatedAt.Microseconds,
                         Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
                 }
                 double rate=actor.IsHero?derived.AttacksPerSecond:enemyStats.Resolve(actor).AttacksPerSecond;
                 double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-combat.Time.Microseconds)/1000000d);
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
-                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects));
+                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections[actor.InstanceId]));
             }
             var powers=new List<string>(); var offers=new List<string>(); var multiplier=CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp);
             foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
@@ -140,7 +144,7 @@ namespace IBM.Application
             var candidates=new List<PowerDescriptionData>();foreach(var id in offers)candidates.Add(ReadPowerDescription(id));
             int offerPoint=0;foreach(var loc in _catalog.Locations.Values)foreach(var milestone in loc.Milestones)
                 if(milestone.Id==run.ActivePowerOfferMilestoneId)offerPoint=milestone.Point;
-            return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, PowerOfferContext=PowerChoiceIdentity.For(run),
+            return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
