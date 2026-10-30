@@ -213,7 +213,7 @@
         1990,
         467
       ],
-      "method": "AI-restored background, cropped and resized",
+      "method": "AI-restored background, cropped and resized; R08 outer 3px alpha cleanup",
       "centerAlpha": 255
     },
     {
@@ -265,7 +265,7 @@
         1318,
         475
       ],
-      "method": "AI-restored background, cropped and resized",
+      "method": "AI-restored background, cropped and resized; R08 outer 3px alpha cleanup",
       "centerAlpha": 255
     },
     {
@@ -291,7 +291,7 @@
         1318,
         556
       ],
-      "method": "AI-restored background, cropped and resized",
+      "method": "AI-restored background, cropped and resized; R08 outer 3px alpha cleanup",
       "centerAlpha": 255
     },
     {

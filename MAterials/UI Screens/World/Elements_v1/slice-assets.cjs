@@ -38,7 +38,15 @@ function mask(w,h,r,kind) {
     // Preserve opaque interior; only the geometric exterior is removed.
     const opaque=await sharp(input).extract({left,top,width,height}).removeAlpha().png().toBuffer();
     const cut=await sharp(opaque).composite([{input:mask(width,height,r,kind),blend:'dest-in'}]).png().toBuffer();
-    const png=await sharp(cut).resize(size?.[0]||width,size?.[1]||height,{fit:'fill'}).png().toBuffer();
+    let png=await sharp(cut).resize(size?.[0]||width,size?.[1]||height,{fit:'fill'}).png().toBuffer();
+    // R08: the restored sheets contain foreign pixels outside the illustrated border.
+    // Clip only that outer 3px band after resizing, preserving original canvas and RGB.
+    const cleanupRadius={location_row:31,panel_cream:22,details_panel_with_header:24}[name];
+    if(cleanupRadius){
+      const w=size[0],h=size[1],inset=3;
+      const alphaMask=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect x="${inset}" y="${inset}" width="${w-inset*2}" height="${h-inset*2}" rx="${cleanupRadius-inset}" fill="white"/></svg>`);
+      png=await sharp(png).composite([{input:alphaMask,blend:'dest-in'}]).png().toBuffer();
+    }
     const file=path.join(root,name+'.png'); fs.writeFileSync(file,png);
     const meta=await sharp(png).metadata();
     const {data,info}=await sharp(png).raw().toBuffer({resolveWithObject:true});
@@ -47,7 +55,7 @@ function mask(w,h,r,kind) {
     if(r>3&&data[3]!==0) throw new Error(name+': outside corner is not transparent');
     sprites.push({file:name+'.png',width:meta.width,height:meta.height,borderLTRB:[border[0],border[3],border[2],border[1]],
       unityBorderLeftBottomRightTop:border,source:path.relative(root,input).replaceAll('\\','/'),sourceRectXYWH:rect,
-      method:input.includes('_Sources')?'AI-restored background, cropped and resized':'Original pixels, cropped with antialiased contour mask',centerAlpha});
+      method:input.includes('_Sources')?'AI-restored background, cropped and resized'+(cleanupRadius?'; R08 outer 3px alpha cleanup':''):'Original pixels, cropped with antialiased contour mask',centerAlpha});
   }
   fs.writeFileSync(path.join(root,'sprites.json'),JSON.stringify({pixelsPerUnit:100,textureType:'Sprite (2D and UI)',spriteMode:'Single',alphaIsTransparency:true,filterMode:'Bilinear',mipmaps:false,compression:'None',notes:'Suggested borders; verify in Unity Sprite Editor. Use Image Sliced, not scaling the full image. Import is not performed.',sprites},null,2));
   const tileW=420,tileH=210,cols=3,rows=Math.ceil(sprites.length/cols),layers=[];

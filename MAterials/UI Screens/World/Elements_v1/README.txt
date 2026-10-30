@@ -1,5 +1,12 @@
 WORLD — отдельные элементы, версия 1
 
+R08, 2026-10-31: у location_row, panel_cream и details_panel_with_header
+удалена загрязненная внешняя полоса 3 px сглаженной alpha-маской.
+Размеры холста и предложенные borders 9-slice сохранены; внутренние пиксели
+не менялись. slice-assets.cjs воспроизводит очистку после resize.
+Исходные восстановленные изображения в _Sources оставлены без изменений.
+Tools/Codex/Clean-R08Edges.cjs обновляет эти три Unity PNG и проверяет инварианты.
+
 12 PNG-спрайтов. Preview.png — контактный лист, не игровой ассет.
 Исходные Separate_pannel1.png и Separate_pannel2.png не изменены.
 
