@@ -65,6 +65,8 @@ Planned next:
 - [12 — Подготовка и подтверждение ресета](UI/12_Reset_Preparation_Implementation.md) — task 7: portable Powers/equipment, final-only combat pause, atomic payout/new run and durable result; 198/198 EditMode, merged into dev. Owner visual/gameplay acceptance pending.
 - [10 — Настройки](UI/10_Settings_Screen_Implementation.md) — пункт 9: предпочтения/язык/аудиоканалы, реальные боевые события, исправленные подписки и сохранность при ресете; 244/244 EditMode. Аудиоклипы и PGS/Android-приёмка остаются внешними зависимостями.
 - [13 — Мир / Локации и стадии](UI/13_World_Screen_Implementation.md) — пункт 10: сохранённые префабы из отдельных элементов, настоящий каталог, просмотр без изменения боя, атомарный фарм с Auto Push OFF, навигация/приоритеты/восстановление; 280/280 EditMode. Визуальная и игровая приёмка владельца ожидается.
+- [14 — Недостающая графика динамических объектов](UI/14_Dynamic_Art_Asset_Backlog.md) — аудит после интеграции карты: отсутствующие и временные изображения, переиспользование готового арта, размеры исходников, ID и порядок подключения.
+- [15 — Запросы для генерации динамической графики](UI/15_Dynamic_Art_Generation_Prompts.md) — отдельные тематические атласы, точные сетки и ячейки, промпты персонажей/окружения и правила нарезки для Unity.
 
 ### Reference evidence
 

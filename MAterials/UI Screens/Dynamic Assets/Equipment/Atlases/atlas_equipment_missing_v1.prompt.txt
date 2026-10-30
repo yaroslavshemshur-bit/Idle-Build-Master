@@ -1,0 +1,13 @@
+Built-in image_gen, transparent_background=true. Technical cropping/resizing/packing by prepare_equipment_v1.ps1; no painted changes.
+
+Use case: stylized-concept. Create a NEW transparent sprite atlas of THREE equipment item icons for a simple casual chibi fantasy mobile RPG. Match the simple approved cartoon icon family visible in the conversation: rounded chunky forms, thick smooth very dark brown outline, large flat color areas, two or three cel shading tones per material, at most one modest highlight per surface. Light from upper left. Readable at 64x64. This must be simple game UI cartoon art, not detailed RPG loot, not realistic, not shiny 3D, no complex metallic facets or tiny ornamentation.
+
+Canvas target1536x512, horizontal 3:1 aspect ratio. Exactly THREE columns, ONE row, square512x512 cells. Icon centers x256,768,1280 y256. Each complete icon fits inside a centered384x384 safe square, leaving at least64px transparent on every side of its cell. Equal optical size. Objects never touch neighboring cells.
+
+Left: one EMPTY brown leather adventurer glove, three-quarter view, broad cuff opening and clear thumb, four simple rounded finger shapes. A single plain gray steel knuckle plate. Warm medium brown, uncomplicated construction. No actual human hand, red fist, sword, glowing symbol, stitching or multiple tiny rivets. Show the glove as an equipment item.
+
+Middle: an ORDINARY simple copper amulet, rounded oval warm copper rim, one large smooth light blue oval stone filling most of it, a short dark-brown suspension loop at the top. Compact clean silhouette. One highlight on gem, no facets, engraving, long chain or magical effects. It is a simple everyday adventurer accessory.
+
+Right: a SPECIAL protective hobgoblin amulet, a small thick shield-shaped steel pendant, a clearly visible short brown suspension loop at the top, gray rim and muted dark charcoal center, one big simple green gemstone, only two broad dark rivets near the shoulders. The loop and pendant construction must clearly make this an accessory, not a handheld shield. Chunky squat shape, different from the oval copper amulet. No skull, letters, invented emblem, spikes, intricate filigree or handle. Restrained metal shading, no realistic texture.
+
+CRITICAL actual transparent RGBA background (alpha zero), including between and around objects. Solid opaque interiors; transparency only on antialiased outside edges. No drawn checkerboard, backdrop, glow, mist, shadows, UI borders, card slots, rarity panels, numbers, text, labels, IDs, watermark or other objects. Keep all three visually consistent with our approved simple Power icons and chibi UI.

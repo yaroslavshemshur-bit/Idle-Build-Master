@@ -1,0 +1,37 @@
+﻿{
+    "id":  "C004",
+    "name":  "Weapon Stockpile",
+    "generator":  "built-in imagegen",
+    "status":  "awaiting owner review; not integrated",
+    "file":  "Sprites_v1/collection_C004.png",
+    "size":  [
+                 512,
+                 512
+             ],
+    "source":  "Sources/collection_C004_v1_source.png",
+    "sourceSize":  [
+                       1254,
+                       1254
+                   ],
+    "sourceCrop":  [
+                       206,
+                       178,
+                       867,
+                       901
+                   ],
+    "contentSize":  [
+                        370,
+                        384
+                    ],
+    "paddingLTRB":  [
+                        71,
+                        64,
+                        71,
+                        64
+                    ],
+    "processing":  "Source unchanged; alpha \u003c=8 cleared, \u003e=240 made opaque, contour alpha retained; proportional bicubic resize and centered packing",
+    "prompt":  "collection_C004_v1_prompt.txt",
+    "preview":  "collection_C004_v1_preview_64_128px.png",
+    "unityChecks":  "deferred by owner",
+    "commits":  "none"
+}

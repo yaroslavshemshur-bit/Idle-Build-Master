@@ -1,0 +1,324 @@
+{
+  "pixelsPerUnit": 100,
+  "textureType": "Sprite (2D and UI)",
+  "spriteMode": "Single",
+  "alphaIsTransparency": true,
+  "filterMode": "Bilinear",
+  "mipmaps": false,
+  "compression": "None",
+  "notes": "Suggested borders; verify in Unity Sprite Editor. Use Image Sliced, not scaling the full image. Import is not performed.",
+  "sprites": [
+    {
+      "file": "button_gold.png",
+      "width": 186,
+      "height": 78,
+      "borderLTRB": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "unityBorderLeftBottomRightTop": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "source": "../Clean/Separate_pannel1.png",
+      "sourceRectXYWH": [
+        604,
+        105,
+        186,
+        78
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "button_disabled.png",
+      "width": 186,
+      "height": 79,
+      "borderLTRB": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "unityBorderLeftBottomRightTop": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "source": "../Clean/Separate_pannel1.png",
+      "sourceRectXYWH": [
+        604,
+        492,
+        186,
+        79
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "button_gold_wide.png",
+      "width": 750,
+      "height": 73,
+      "borderLTRB": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "unityBorderLeftBottomRightTop": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "source": "../Clean/Separate_pannel2.png",
+      "sourceRectXYWH": [
+        30,
+        589,
+        750,
+        73
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "location_thumbnail_socket.png",
+      "width": 215,
+      "height": 150,
+      "borderLTRB": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "unityBorderLeftBottomRightTop": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "source": "../Clean/Separate_pannel1.png",
+      "sourceRectXYWH": [
+        41,
+        38,
+        215,
+        150
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "stage_thumbnail_socket.png",
+      "width": 220,
+      "height": 86,
+      "borderLTRB": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "unityBorderLeftBottomRightTop": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "source": "../Clean/Separate_pannel2.png",
+      "sourceRectXYWH": [
+        33,
+        56,
+        220,
+        86
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "item_socket.png",
+      "width": 94,
+      "height": 95,
+      "borderLTRB": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "unityBorderLeftBottomRightTop": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "source": "../Clean/Separate_pannel2.png",
+      "sourceRectXYWH": [
+        87,
+        455,
+        94,
+        95
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "divider_vertical.png",
+      "width": 6,
+      "height": 149,
+      "borderLTRB": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "unityBorderLeftBottomRightTop": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "source": "../Clean/Separate_pannel2.png",
+      "sourceRectXYWH": [
+        402,
+        427,
+        6,
+        149
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    },
+    {
+      "file": "location_row.png",
+      "width": 780,
+      "height": 184,
+      "borderLTRB": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "unityBorderLeftBottomRightTop": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "source": "_Sources/location_row_restored.png",
+      "sourceRectXYWH": [
+        15,
+        149,
+        1990,
+        467
+      ],
+      "method": "AI-restored background, cropped and resized",
+      "centerAlpha": 255
+    },
+    {
+      "file": "stage_row.png",
+      "width": 760,
+      "height": 98,
+      "borderLTRB": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "unityBorderLeftBottomRightTop": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "source": "_Sources/stage_panels_restored.png",
+      "sourceRectXYWH": [
+        39,
+        248,
+        1269,
+        162
+      ],
+      "method": "AI-restored background, cropped and resized",
+      "centerAlpha": 255
+    },
+    {
+      "file": "panel_cream.png",
+      "width": 790,
+      "height": 285,
+      "borderLTRB": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "unityBorderLeftBottomRightTop": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "source": "_Sources/stage_panels_restored.png",
+      "sourceRectXYWH": [
+        14,
+        685,
+        1318,
+        475
+      ],
+      "method": "AI-restored background, cropped and resized",
+      "centerAlpha": 255
+    },
+    {
+      "file": "details_panel_with_header.png",
+      "width": 790,
+      "height": 333,
+      "borderLTRB": [
+        27,
+        76,
+        27,
+        27
+      ],
+      "unityBorderLeftBottomRightTop": [
+        27,
+        27,
+        27,
+        76
+      ],
+      "source": "_Sources/stage_panels_restored.png",
+      "sourceRectXYWH": [
+        14,
+        604,
+        1318,
+        556
+      ],
+      "method": "AI-restored background, cropped and resized",
+      "centerAlpha": 255
+    },
+    {
+      "file": "header_blue.png",
+      "width": 790,
+      "height": 50,
+      "borderLTRB": [
+        24,
+        24,
+        24,
+        0
+      ],
+      "unityBorderLeftBottomRightTop": [
+        24,
+        0,
+        24,
+        24
+      ],
+      "source": "../Clean/Separate_pannel2.png",
+      "sourceRectXYWH": [
+        10,
+        365,
+        790,
+        50
+      ],
+      "method": "Original pixels, cropped with antialiased contour mask",
+      "centerAlpha": 255
+    }
+  ]
+}

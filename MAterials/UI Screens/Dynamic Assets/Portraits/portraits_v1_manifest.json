@@ -1,0 +1,191 @@
+﻿{
+    "status":  "for owner review; not integrated",
+    "generator":  "built-in imagegen with approved sprite references",
+    "atlas":  "Atlases/atlas_enemy_portraits_v1.png",
+    "size":  [
+                 1536,
+                 1024
+             ],
+    "grid":  [
+                 3,
+                 2
+             ],
+    "cell":  [
+                 512,
+                 512
+             ],
+    "emptyCell":  [
+                      2,
+                      1
+                  ],
+    "source":  "Sources/portraits_v1_source.png",
+    "processing":  "Alpha \u003c=8 cleared; \u003e=240 opaque; antialias preserved. Proportional resize and centered packing. Original source preserved.",
+    "sprites":  [
+                    {
+                        "portraitKey":  "goblin",
+                        "file":  "Sprites_v1/portrait_goblin.png",
+                        "reference":  "CharactersAndIcons.png top row, second character",
+                        "rectTopLeft":  [
+                                            0,
+                                            0,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          0,
+                                          512,
+                                          512,
+                                          512
+                                      ],
+                        "sourceCrop":  [
+                                           58,
+                                           108,
+                                           430,
+                                           382
+                                       ],
+                        "contentSize":  [
+                                            384,
+                                            341
+                                        ],
+                        "paddingLTRB":  [
+                                            64,
+                                            85,
+                                            64,
+                                            86
+                                        ]
+                    },
+                    {
+                        "portraitKey":  "guard",
+                        "file":  "Sprites_v1/portrait_guard.png",
+                        "reference":  "CharactersAndIcons.png top row, third character",
+                        "rectTopLeft":  [
+                                            512,
+                                            0,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          512,
+                                          512,
+                                          512,
+                                          512
+                                      ],
+                        "sourceCrop":  [
+                                           556,
+                                           59,
+                                           447,
+                                           433
+                                       ],
+                        "contentSize":  [
+                                            384,
+                                            372
+                                        ],
+                        "paddingLTRB":  [
+                                            64,
+                                            70,
+                                            64,
+                                            70
+                                        ]
+                    },
+                    {
+                        "portraitKey":  "archer",
+                        "file":  "Sprites_v1/portrait_archer.png",
+                        "reference":  "CharactersAndIcons.png top row, fourth character",
+                        "rectTopLeft":  [
+                                            1024,
+                                            0,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          1024,
+                                          512,
+                                          512,
+                                          512
+                                      ],
+                        "sourceCrop":  [
+                                           1076,
+                                           72,
+                                           436,
+                                           420
+                                       ],
+                        "contentSize":  [
+                                            384,
+                                            370
+                                        ],
+                        "paddingLTRB":  [
+                                            64,
+                                            71,
+                                            64,
+                                            71
+                                        ]
+                    },
+                    {
+                        "portraitKey":  "hobgoblin_guard",
+                        "file":  "Sprites_v1/portrait_hobgoblin_guard.png",
+                        "reference":  "Enemies/Sprites_v1/enemy_hobgoblin_guard.png",
+                        "rectTopLeft":  [
+                                            0,
+                                            512,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          0,
+                                          0,
+                                          512,
+                                          512
+                                      ],
+                        "sourceCrop":  [
+                                           30,
+                                           543,
+                                           485,
+                                           431
+                                       ],
+                        "contentSize":  [
+                                            384,
+                                            341
+                                        ],
+                        "paddingLTRB":  [
+                                            64,
+                                            85,
+                                            64,
+                                            86
+                                        ]
+                    },
+                    {
+                        "portraitKey":  "goblin_chieftain",
+                        "file":  "Sprites_v1/portrait_goblin_chieftain.png",
+                        "reference":  "Enemies/Sprites_v1/enemy_goblin_chieftain.png",
+                        "rectTopLeft":  [
+                                            512,
+                                            512,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          512,
+                                          0,
+                                          512,
+                                          512
+                                      ],
+                        "sourceCrop":  [
+                                           540,
+                                           538,
+                                           497,
+                                           439
+                                       ],
+                        "contentSize":  [
+                                            384,
+                                            339
+                                        ],
+                        "paddingLTRB":  [
+                                            64,
+                                            86,
+                                            64,
+                                            87
+                                        ]
+                    }
+                ],
+    "runtimeNote":  "UI portraits only; do not replace battle bodies. Runtime bindings postponed."
+}

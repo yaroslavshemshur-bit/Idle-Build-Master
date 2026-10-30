@@ -94,8 +94,6 @@ MonoBehaviour:
     sprite: {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: P004.vitality
     sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
-  - id: P005.stun
-    sprite: {fileID: -3938203369652739983, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: owner.cream
     sprite: {fileID: 21300000, guid: 295f66b6f470cf5418f2845029f9d752, type: 3}
   - id: owner.inset
@@ -470,26 +468,6 @@ MonoBehaviour:
     sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.slot-070.runt-4
     sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-071.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-072.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-073.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-074.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-075.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-076.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-077.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-078.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-079.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.slot-080.hobgoblin-1
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.slot-081.runt-1
     sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.slot-081.runt-2
@@ -670,8 +648,6 @@ MonoBehaviour:
     sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.slot-100.scout-3
     sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
-  - id: location-01.chieftain
-    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: procedural-weapon
     sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
   - id: procedural-head
@@ -686,6 +662,516 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
   - id: hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+  - id: P005.stun
+    sprite: {fileID: 21300000, guid: 323a638a6c3583f40b394d1ddf682cfc, type: 3}
+  - id: portrait.location-01.slot-001.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-002.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-003.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-004.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-005.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-006.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-007.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-008.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-009.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-010.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-011.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-012.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-013.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-014.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-015.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-016.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-017.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-018.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-019.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-020.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-021.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-021.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-022.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-022.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-023.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-023.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-024.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-024.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-025.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-025.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-026.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-026.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-027.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-027.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-028.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-028.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-029.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-029.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-030.grunt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-030.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-031.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-031.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-032.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-032.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-033.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-033.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-034.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-034.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-035.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-035.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-036.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-036.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-037.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-037.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-038.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-038.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-039.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-039.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-040.scout-1
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-040.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-041.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-042.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-043.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-044.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-045.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-046.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-047.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-048.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-049.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-050.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-051.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-051.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-051.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-052.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-052.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-052.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-053.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-053.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-053.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-054.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-054.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-054.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-055.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-055.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-055.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-056.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-056.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-056.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-057.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-057.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-057.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-058.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-058.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-058.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-059.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-059.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-059.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-060.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-060.grunt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-060.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-061.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-061.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-061.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-061.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-062.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-062.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-062.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-062.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-063.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-063.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-063.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-063.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-064.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-064.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-064.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-064.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-065.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-065.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-065.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-065.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-066.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-066.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-066.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-066.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-067.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-067.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-067.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-067.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-068.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-068.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-068.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-068.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-069.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-069.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-069.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-069.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-070.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-070.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-070.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-070.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-071.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-071.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-072.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-072.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-073.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-073.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-074.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-074.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-075.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-075.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-076.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-076.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-077.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-077.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-078.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-078.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-079.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-079.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-080.hobgoblin-1
+    sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+  - id: location-01.slot-080.hobgoblin-1
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: portrait.location-01.slot-081.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-081.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-081.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-081.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-081.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-081.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-082.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-083.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-084.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-085.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-086.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-087.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-088.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-089.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-1
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-2
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-3
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-4
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-5
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-090.runt-6
+    sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+  - id: portrait.location-01.slot-091.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-091.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-091.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-092.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-092.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-092.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-093.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-093.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-093.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-094.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-094.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-094.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-095.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-095.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-095.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-096.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-096.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-096.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-097.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-097.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-097.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-098.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-098.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-098.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-099.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-099.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-099.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-100.guard-1
+    sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+  - id: portrait.location-01.slot-100.scout-2
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.slot-100.scout-3
+    sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+  - id: portrait.location-01.chieftain
+    sprite: {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+  - id: location-01.chieftain
+    sprite: {fileID: 21300000, guid: 8a9867a3eb8615041ad688ab122bd4d7, type: 3}
+  - id: location.thumbnail.location-01
+    sprite: {fileID: 21300000, guid: aff0770a22e7d0c47910648c9a632992, type: 3}
+  - id: location.stage.location-01
+    sprite: {fileID: 21300000, guid: 434e6a8813c0b854b968437bef9c6709, type: 3}
   completed: {r: 0.2, g: 0.65, b: 0.24, a: 1}
   current: {r: 1, g: 0.81, b: 0.38, a: 1}
   available: {r: 1, g: 1, b: 1, a: 1}

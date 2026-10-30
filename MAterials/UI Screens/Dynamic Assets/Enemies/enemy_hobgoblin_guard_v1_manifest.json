@@ -1,0 +1,39 @@
+{
+    "id":  "location-01.slot-071.hobgoblin-1 through location-01.slot-080.hobgoblin-1",
+    "name":  "Hobgoblin Guard",
+    "facing":  "left",
+    "feetBaselineTopLeft":  920,
+    "generator":  "built-in imagegen",
+    "status":  "awaiting owner review; not integrated",
+    "file":  "Sprites_v1/enemy_hobgoblin_guard.png",
+    "size":  [
+                 1024,
+                 1024
+             ],
+    "source":  "Sources/enemy_hobgoblin_guard_v1_source.png",
+    "sourceSize":  [
+                       1254,
+                       1254
+                   ],
+    "sourceCrop":  [
+                       26,
+                       122,
+                       1204,
+                       1013
+                   ],
+    "contentSize":  [
+                        896,
+                        754
+                    ],
+    "paddingLTRB":  [
+                        64,
+                        166,
+                        64,
+                        104
+                    ],
+    "processing":  "Source unchanged; alpha \u003c=8 cleared, \u003e=240 made opaque, contour alpha retained; proportional bicubic resize, horizontal centering and feet baseline y=920",
+    "prompt":  "hobgoblin_guard_v1_prompt.txt",
+    "preview":  "enemy_hobgoblin_guard_v1_preview_128_256px.png",
+    "unityChecks":  "deferred by owner",
+    "commits":  "none"
+}

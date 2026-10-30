@@ -42,7 +42,12 @@ namespace IBM.Editor.UI
             {
                 string spriteId=enemy.id.Contains("scout")?"archer":enemy.id.Contains("guard")||enemy.id.Contains("chieftain")?"guard":"goblin";
                 string name=enemy.id.Contains("chieftain")?"Goblin Chieftain":spriteId=="archer"?"Goblin Scout":spriteId=="guard"?"Goblin Guard":"Goblin";
-                Add(enemy.id,name,c.Sprite(spriteId));
+                var battleSprite=c.Sprite(spriteId);
+                if(enemy.id=="location-01.chieftain")
+                    battleSprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EnemySprites/enemy_goblin_chieftain.png")??battleSprite;
+                else if(enemy.id.StartsWith("location-01.",StringComparison.Ordinal)&&enemy.id.Contains("hobgoblin"))
+                    battleSprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EnemySprites/enemy_hobgoblin_guard.png")??battleSprite;
+                Add(enemy.id,name,battleSprite);
             }
             c.entries=entries.ToArray();EditorUtility.SetDirty(c);AssetDatabase.SaveAssets();
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -288,7 +293,8 @@ namespace IBM.Editor.UI
 #pragma warning restore 0618
             importer.SaveAndReimport();foreach(var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>())Add(sprite.name,sprite.name,sprite);
             ImportPanels();ImportPaintedArt();ImportHudSymbols();c.entries=entries.ToArray();
-            Add("P001.strength","Strength",c.Sprite("str"));Add("P002.agility","Agility",c.Sprite("agi"));Add("P003.dexterity","Dexterity",c.Sprite("dex"));Add("P004.vitality","Vitality",c.Sprite("vit"));Add("P005.stun","Stun",c.Sprite("exp"));c.entries=entries.ToArray();
+            Add("P001.strength","Strength",c.Sprite("str"));Add("P002.agility","Agility",c.Sprite("agi"));Add("P003.dexterity","Dexterity",c.Sprite("dex"));Add("P004.vitality","Vitality",c.Sprite("vit"));
+            Add("P005.stun","Stun",AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EffectIcons/effect_stun.png") ?? c.Sprite("P005.stun"));c.entries=entries.ToArray();
         }
         static void ImportPaintedArt()
         {

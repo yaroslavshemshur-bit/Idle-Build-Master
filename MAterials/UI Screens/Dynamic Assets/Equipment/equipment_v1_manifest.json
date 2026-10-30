@@ -1,0 +1,101 @@
+{
+  "atlas": "Atlases/atlas_equipment_missing_v1.png",
+  "size": [
+    1536,
+    512
+  ],
+  "grid": [
+    3,
+    1
+  ],
+  "cell": [
+    512,
+    512
+  ],
+  "maxContent": 384,
+  "minPadding": 64,
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "sprites": [
+    {
+      "id": "procedural-gloves",
+      "file": "Sprites_v1/item_procedural_gloves.png",
+      "rectTopLeft": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        89,
+        41,
+        589,
+        615
+      ]
+    },
+    {
+      "id": "procedural-accessory",
+      "file": "Sprites_v1/item_procedural_accessory.png",
+      "rectTopLeft": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        877,
+        28,
+        419,
+        618
+      ]
+    },
+    {
+      "id": "hobgoblin-bulwark",
+      "file": "Sprites_v1/item_hobgoblin_bulwark.png",
+      "rectTopLeft": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        1552,
+        28,
+        527,
+        628
+      ]
+    }
+  ]
+}

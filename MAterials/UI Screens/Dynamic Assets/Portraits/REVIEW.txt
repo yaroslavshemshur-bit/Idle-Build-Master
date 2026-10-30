@@ -1,0 +1,11 @@
+Five enemy portraits v1 — for owner review
+
+Atlas: Atlases/atlas_enemy_portraits_v1.png, 1536x1024, grid 3x2.
+Separate PNGs: Sprites_v1/portrait_{goblin,guard,archer,hobgoblin_guard,goblin_chieftain}.png, each 512x512 RGBA.
+Order: goblin, guard, archer; hobgoblin guard, chieftain, transparent empty cell.
+Content fitted proportionally to 384x384 maximum, centered, transparent padding at least 64px.
+Preview: portraits_v1_preview_128_48_64px.png. Each background shows 128px portraits above 48px (left) and 64px (right) samples.
+
+Created using built-in imagegen with original CharactersAndIcons and both owner-approved new battle sprites as identity references. These are derived bust illustrations rather than literal crops. Initial output, contour revision and final olive palette revision are preserved in Sources. Prompts and reference paths: portraits_v1_prompts.txt. Preparation and crop rectangles: prepare_portraits_v1.ps1 and portraits_v1_manifest.json.
+
+Only art preparation performed. No Unity integration, tests, Play Mode, compilation check or commits. Prior materials preserved. These UI portraits must not replace full battle sprites; runtime presentation bindings are deferred until all generation is complete. Owner acceptance pending. Two Location 1 image crops remain in the agreed generation scope.

@@ -102,7 +102,7 @@ namespace IBM.Presentation.UI
             int i=0;foreach(var l in Data.Locations)
             {
                 var row=Row(locations,i++,locationPrefab,locationsScroll.content,OpenLocation);row.Bind(l.Id,Data.RunId);
-                row.title.text=l.Number+". "+GameLocalization.Text(l.Id);row.illustration.sprite=catalog.Sprite(l.Id)??catalog.shared.backdrop;
+                row.title.text=l.Number+". "+GameLocalization.Text(l.Id);row.illustration.sprite=catalog.LocationThumbnail(l.Id);row.illustration.preserveAspect=true;
                 row.description.text=T("progress")+" "+l.Completed+" / "+l.Total;
                 row.status.text=(l.Current?T("here")+" · ":"")+(l.BossDefeated?T("boss.defeated"):l.Accessible?T("available"):Reason(l.Stages[0]));
                 row.marker.gameObject.SetActive(!l.Accessible);row.marker.sprite=catalog.Sprite("world.lock");
@@ -122,7 +122,7 @@ namespace IBM.Presentation.UI
                 var row=Row(stages,i++,stagePrefab,stagesScroll.content,SelectStage);row.Bind(s.Id,Data.RunId+"|"+LocationId);
                 row.title.text=StageName(s);row.status.text=(s.Current?T("here")+" · ":"")+(s.Completed?T("completed"):s.Accessible?T("available"):T("locked"));
                 row.description.text=s.Boss?s.Completed?T("boss.defeated"):T("boss.once"):s.Clears+" / "+s.Required+" "+GameLocalization.Text("battles");
-                row.illustration.sprite=catalog.Sprite(s.LocationId)??catalog.shared.backdrop;
+                row.illustration.sprite=catalog.StageThumbnail(s.LocationId);row.illustration.preserveAspect=true;
                 row.marker.gameObject.SetActive(!s.Accessible&&!s.Completed||s.Boss);row.marker.sprite=catalog.Sprite(!s.Accessible&&!s.Completed?"world.lock":"hud.boss");
                 row.background.color=s.Current?catalog.current:s.Boss?catalog.boss:s.Completed?catalog.completed:s.Accessible?catalog.available:catalog.locked;
                 row.selection.gameObject.SetActive(s.Id==SelectedStageId);row.selection.color=catalog.selected;
@@ -141,21 +141,21 @@ namespace IBM.Presentation.UI
         {
             var s=FindStage(SelectedStageId);if(s==null)return;
             detailsTitle.text=T("selected")+": "+StageName(s);enemiesTitle.text=T("enemies");findsTitle.text=T("finds");
-            Icons(enemyIcons,enemiesRoot,s.Enemies.GroupBy(x=>GameLocalization.Text(x)).Select(g=>(g.First(),g.Key)).ToList(),T("unknown"));
+            Icons(enemyIcons,enemiesRoot,s.Enemies.GroupBy(x=>GameLocalization.Text(x)).Select(g=>(g.First(),g.Key)).ToList(),T("unknown"),true);
             Icons(findIcons,findsRoot,s.KnownFinds.Select(x=>(x,GameLocalization.Text("item."+x))).ToList(),T(s.UnknownFinds?"unknown.finds":"no.finds"));
             message.text=error=="StageNotAccessible"?Reason(s):error!=null?T(error):Data.MandatoryChoice?T("PowerChoiceRequired"):s.Accessible?T("farm.note"):Reason(s);
             farm.interactable=!busy&&!Data.MandatoryChoice&&s.Accessible;
             farm.image.sprite=catalog.Sprite(farm.interactable?"button_gold_wide":"button_disabled");
             farmGuard.Bind(Data.RunId+"|"+Data.CurrentStageId+"|"+SelectedStageId+"|"+s.Accessible+"|"+Data.MandatoryChoice);
         }
-        void Icons(List<WorldDetailIcon> pool,Transform parent,List<(string id,string name)> values,string empty)
+        void Icons(List<WorldDetailIcon> pool,Transform parent,List<(string id,string name)> values,string empty,bool enemyPortraits=false)
         {
             int count=Math.Max(1,values.Count);
             for(int i=0;i<count;i++)
             {
                 if(i==pool.Count)pool.Add(Instantiate(iconPrefab,parent));var item=pool[i];item.gameObject.SetActive(true);
                 item.caption.text=values.Count==0?empty:values[i].name;
-                item.icon.sprite=values.Count==0?null:catalog.Sprite(values[i].id);
+                item.icon.sprite=values.Count==0?null:enemyPortraits?catalog.EnemyPortrait(values[i].id):catalog.Sprite(values[i].id);
                 item.icon.transform.parent.gameObject.SetActive(item.icon.sprite!=null);
                 item.caption.rectTransform.anchorMax=new Vector2(.99f,values.Count==0?1:.33f);
             }

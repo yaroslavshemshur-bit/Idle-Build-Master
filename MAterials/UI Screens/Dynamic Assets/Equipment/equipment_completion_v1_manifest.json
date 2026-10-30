@@ -1,0 +1,127 @@
+{
+  "atlas": "Atlases/atlas_equipment_completion_v1.png",
+  "size": [
+    1024,
+    1024
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "cell": [
+    512,
+    512
+  ],
+  "maxContent": 384,
+  "minPadding": 64,
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "sprites": [
+    {
+      "id": "procedural-weapon",
+      "file": "Sprites_v1/item_procedural_weapon.png",
+      "rectTopLeft": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        83,
+        66,
+        515,
+        525
+      ]
+    },
+    {
+      "id": "procedural-head",
+      "file": "Sprites_v1/item_procedural_head.png",
+      "rectTopLeft": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        711,
+        107,
+        460,
+        474
+      ]
+    },
+    {
+      "id": "procedural-chest",
+      "file": "Sprites_v1/item_procedural_chest.png",
+      "rectTopLeft": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        63,
+        685,
+        579,
+        497
+      ]
+    },
+    {
+      "id": "procedural-boots",
+      "file": "Sprites_v1/item_procedural_boots.png",
+      "rectTopLeft": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourceBounds": [
+        707,
+        678,
+        455,
+        514
+      ]
+    }
+  ]
+}

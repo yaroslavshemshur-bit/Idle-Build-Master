@@ -1,0 +1,46 @@
+﻿{
+    "locationId":  "location-01",
+    "status":  "for owner art review; not integrated",
+    "method":  "Deterministic crop of approved GreenFields; no image generation or content repainting",
+    "source":  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/GreenFields.png",
+    "sourceCopy":  "Sources/GreenFields_v1_source.png",
+    "sourceSize":  [
+                       1122,
+                       1402
+                   ],
+    "coordinateOrigin":  "top-left",
+    "outputs":  [
+                    {
+                        "file":  "Sprites_v1/location_01_thumbnail.png",
+                        "size":  [
+                                     768,
+                                     512
+                                 ],
+                        "crop":  [
+                                     0,
+                                     96,
+                                     1122,
+                                     748
+                                 ],
+                        "purpose":  "location card"
+                    },
+                    {
+                        "file":  "Sprites_v1/location_01_stage_thumbnail.png",
+                        "size":  [
+                                     768,
+                                     288
+                                 ],
+                        "crop":  [
+                                     2,
+                                     180,
+                                     1120,
+                                     420
+                                 ],
+                        "purpose":  "stage row"
+                    }
+                ],
+    "format":  "opaque RGB PNG",
+    "resampling":  "HighQualityBicubic; exact aspect ratios, no stretching",
+    "unityChecks":  "deferred",
+    "commits":  "none"
+}

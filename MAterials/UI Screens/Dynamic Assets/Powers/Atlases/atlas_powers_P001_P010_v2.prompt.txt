@@ -1,0 +1,19 @@
+Built-in image_gen, transparent_background=true. References: v1 atlas and Chibi RPG Battle Stats Interface.png. Generated source preserved; prepare_powers_v2.ps1 handles only cropping, resizing and packing.
+
+Redraw image 1 (ten power icons) to match the MUCH SIMPLER casual chibi UI icon style of image 2. Image 1 is the edit target; image 2 is ONLY an art-style reference, particularly its STR/VIT/AGI/DEX and bottom-navigation icons. Do not copy its UI or text. The previous icon sheet is too ornate and realistic: remove all glossy metallic facets, texture, elaborate trails, particles, detailed anatomy and ornamentation. REPLACE the rendering entirely. Each icon: bold clean near-black dark-brown contour, simple chunky rounded silhouette, 2-3 broad color tones per material, one small soft highlight at most, same outline weight and lighting, flat cel shaded hand-drawn mobile casual fantasy. NOT polished rendered RPG loot, NOT 3D, NOT realistic. Readable at 64x64 pixels.
+
+Keep TEN subjects in exactly 5 columns by 2 rows. Target 2560x1024, each square cell512x512. Generous empty transparent margins: each drawing at most384px wide/high centered in its cell; at least64px all sides. No part touches neighboring cells. Consistent optical size. No frames or circular backgrounds.
+Top row left to right:
+1: Simple red clenched fist with a short wrist. No muscles, veins, impact explosion or stars.
+2: Simple blue boot with one small white wing, only three chunky feather shapes. No swirls, no jewels or ornate buckles.
+3: Small golden target with a red center and one plain arrow hitting its center. No stand, debris or sparkle.
+4: Bright green heart with one simple silver armored band around its bottom half. Minimal armor plates, no rivets.
+5: Simple gray shield split by one thick purple/cyan lightning bolt. No shards, sparks or extra electric spikes.
+Bottom row left to right:
+6: Simple silver curved blade with brown grip and ONE broad turquoise curved swoosh for counterstrike. No spirals or multiple trails.
+7: Simple red-orange flame charm with one chunky yellow returning arrow. No fine flame patterns or spark particles.
+8: Simplified gray armored mitten/gauntlet grasping a short sword: clear thumb, three broad finger blocks, short plain blade pointing diagonally upward. No gemstones, ornate pommel or fine knuckles. Entire weapon fully visible.
+9: Simple open eye with blue iris and golden outer contour, one tiny blue diamond beside it. No lashes, detailed iris fibers or layered golden ornaments.
+10: Simple purple mischievous mask with a crooked smile and ONE small cyan returning arrow. No gem, filigree or detailed face shading.
+
+CRITICAL: truly transparent PNG RGBA background (alpha0), no checkerboard rendered, no labels/numbers/letters/runes or watermarks. All icon interiors fully opaque; alpha only on antialiased outside edges. Empty margins transparent. No glow, mist, cast shadows. One cohesive cartoon style faithful to image2, simple bold forms.

@@ -1,0 +1,54 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Stop Play Mode before importing.");
+UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var names = new[] { "effect_stun", "effect_block_to_damage" };
+var sprites = new UnityEngine.Sprite[2];
+for (int i = 0; i < names.Length; i++) {
+    var path = "Assets/Project/Art/UI/EffectIcons/" + names[i] + ".png";
+    var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+    importer.textureType = UnityEditor.TextureImporterType.Sprite;
+    importer.spriteImportMode = UnityEditor.SpriteImportMode.Single;
+    importer.spritePixelsPerUnit = 100;
+    importer.mipmapEnabled = false;
+    importer.isReadable = false;
+    importer.alphaIsTransparency = true;
+    importer.alphaSource = UnityEditor.TextureImporterAlphaSource.FromInput;
+    importer.textureCompression = UnityEditor.TextureImporterCompression.Uncompressed;
+    importer.maxTextureSize = 256;
+    importer.filterMode = UnityEngine.FilterMode.Bilinear;
+    importer.wrapMode = UnityEngine.TextureWrapMode.Clamp;
+    importer.npotScale = UnityEditor.TextureImporterNPOTScale.None;
+    var settings = new UnityEditor.TextureImporterSettings();
+    importer.ReadTextureSettings(settings);
+    settings.spriteMeshType = UnityEngine.SpriteMeshType.FullRect;
+    settings.spriteAlignment = 0;
+    settings.spritePivot = new UnityEngine.Vector2(.5f, .5f);
+    settings.spriteGenerateFallbackPhysicsShape = false;
+    importer.SetTextureSettings(settings);
+    importer.SaveAndReimport();
+    sprites[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(path);
+    if (sprites[i] == null) throw new System.InvalidOperationException("Cannot assign missing sprite: " + path);
+}
+var prefix = "Assets/Project/Content/Authoring/Presentation/";
+var hero = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.HeroScreenCatalog>(prefix + "HeroScreenCatalog.asset");
+var entries = new System.Collections.Generic.List<IBM.Presentation.UI.HeroScreenCatalog.Entry>(hero.entries);
+var index = entries.FindIndex(e => e.id == "P005.stun");
+var entry = index >= 0 ? entries[index] : new IBM.Presentation.UI.HeroScreenCatalog.Entry { id = "P005.stun", text = "Stun" };
+entry.sprite = sprites[0];
+if (index >= 0) entries[index] = entry; else entries.Add(entry);
+hero.entries = entries.ToArray();
+var gear = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.EquipmentScreenCatalog>(prefix + "EquipmentScreenCatalog.asset");
+var effects = new System.Collections.Generic.List<IBM.Presentation.UI.EquipmentScreenCatalog.ContentIcon>(gear.effectIcons);
+effects.RemoveAll(e => e.id == "item.hobgoblin-bulwark");
+effects.Add(new IBM.Presentation.UI.EquipmentScreenCatalog.ContentIcon { id = "item.hobgoblin-bulwark", sprite = sprites[1] });
+gear.effectIcons = effects.ToArray();
+// World stores a copy of the shared Hero art; keep that existing ID consistent.
+var world = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.WorldScreenCatalog>(prefix + "WorldScreenCatalog.asset");
+var art = new System.Collections.Generic.List<IBM.Presentation.UI.WorldScreenCatalog.Art>(world.art);
+art.RemoveAll(e => e.id == "P005.stun");
+art.Add(new IBM.Presentation.UI.WorldScreenCatalog.Art { id = "P005.stun", sprite = sprites[0] });
+world.art = art.ToArray();
+foreach (var asset in new UnityEngine.Object[] { hero, gear, world }) {
+    UnityEditor.EditorUtility.SetDirty(asset);
+    UnityEditor.AssetDatabase.SaveAssetIfDirty(asset);
+}
+return "Imported two effect sprites; assigned P005.stun in Hero/World and item.hobgoblin-bulwark in Equipment. No tests run.";

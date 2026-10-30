@@ -1,0 +1,20 @@
+Effects symbols — 2026-10-29
+Prepared with built-in imagegen. Owner approved v2 and requested Unity integration on 2026-10-29. Integrated without checks or commits; see Docs/UI/Verification/Effect-Symbols-V2-Integration.md. Preparation details below describe the original delivery.
+
+REVIEW THESE FILES:
+Atlases/atlas_effect_symbols_v2.png — exact 1024x512, 2x1 grid.
+Masters_v2/effect_stun.png — 512x512, P005.stun, left cell.
+Masters_v2/effect_block_to_damage.png — 512x512, item.hobgoblin-bulwark, right cell.
+Sprites_v2/ — same filenames exported at 256x256.
+effects_v2_preview_32_48px.png — actual-size 32px and 48px samples on light/dark backgrounds.
+effects_v2_manifest.json — IDs, source crops, atlas coordinates, alpha statistics.
+effects_v1_prompt.txt — exact generation prompt (one generation, two processing versions).
+Atlases/atlas_effect_symbols_v2_source.png — original generated 1774x887 RGBA, unchanged bytes.
+
+Preparation: cleared alpha <=8 noise, normalized alpha >=240 to opaque; preserved antialiased contour. Cropped isolated source cells and proportionally resized their visible content, centered inside 512x512 transparent cells. Exports resize the whole master cell.
+Verified master content bounds: stun 378x384, padding L/T/R/B 67/64/67/64; block-to-damage 384x232, padding 64/140/64/140. Exact atlas cell copies, true transparent background. Large interior fills opaque; partial alpha confined to contours/resampling. Both icons visually inspected at 32/48 on light/dark. At 32px the facial expression and sword details are small, while stars/head and shield/arrow/sword silhouettes remain distinguishable. Owner acceptance pending.
+
+The initial v1 preparation is retained, but superseded by v2: raw near-opaque fills and low-alpha source noise made its framing too loose. Do not integrate v1.
+prepare_effects_v1.ps1 is the preparation script updated to emit v2; refuses existing atlas/source destinations. Use a fresh directory to reproduce.
+
+Git: dev at 930a984. Files prepared without commits. Pre-existing documents/materials retained. No Unity commands, Play Mode, runtime tests or subsequent categories were started.

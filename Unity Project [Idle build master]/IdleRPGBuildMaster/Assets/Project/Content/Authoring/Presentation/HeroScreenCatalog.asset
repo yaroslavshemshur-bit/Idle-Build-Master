@@ -93,7 +93,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
   - id: P005.stun
     text: Stun
-    sprite: {fileID: -3938203369652739983, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: 323a638a6c3583f40b394d1ddf682cfc, type: 3}
   - id: owner.cream
     text: owner.cream
     sprite: {fileID: 21300000, guid: 295f66b6f470cf5418f2845029f9d752, type: 3}
@@ -917,34 +917,34 @@ MonoBehaviour:
     sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.slot-071.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-072.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-073.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-074.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-075.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-076.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-077.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-078.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-079.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-080.hobgoblin-1
     text: Goblin
-    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
   - id: location-01.slot-081.runt-1
     text: Goblin
     sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
@@ -1217,7 +1217,7 @@ MonoBehaviour:
     sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
   - id: location-01.chieftain
     text: Goblin Chieftain
-    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+    sprite: {fileID: 21300000, guid: 8a9867a3eb8615041ad688ab122bd4d7, type: 3}
   font: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   bodyFont: {fileID: 11400000, guid: cbeded4bc028e1943b34ea9efbcdff48, type: 2}
   panel: {fileID: 5001757994501424965, guid: 0ce11f5431e98024389436400c84154f, type: 3}

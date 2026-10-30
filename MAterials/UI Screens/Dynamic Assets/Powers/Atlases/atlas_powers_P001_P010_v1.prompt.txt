@@ -1,0 +1,20 @@
+Generated with built-in image_gen; transparent_background=true.
+Actual source: 1983 x 793 PNG RGBA. Requested target: 2560 x 1024. Source layout: 5 columns x 2 rows; P001-P005 top row, P006-P010 bottom row. Before Unity import, normalize cell layout and transparent margins; source is not yet a pixel-exact 512px grid. No runtime bindings changed.
+
+Use case: stylized-concept. Generate a production-quality transparent game sprite atlas of TEN distinct power ability icons for a charming chibi fantasy mobile RPG. Match the art direction of the provided conversation reference: bold dark brown/near-black clean outlines, rounded chunky shapes, cheerful saturated colors, soft painted volumetric shading, restrained bright highlights, readable at 64 pixels. This is a new consistent icon family, not a screenshot or UI panel. All ten must have the same line weight, polish, density and top-left lighting.
+
+Canvas target 2560 x 1024 pixels, aspect ratio 5:2. EXACT regular grid of FIVE columns and TWO rows. Equal square cells 512x512. Centers at x 256,768,1280,1792,2304; row centers y256,768. Each icon completely within a centered 416x416 square in its cell, with 48px fully transparent padding on all four sides. Equal optical size. No drawn grid lines. Exactly ten icons, one per cell. No overlapping cells.
+
+ORDER left-to-right top row then left-to-right bottom row:
+TOP 1 P001 Giant's Might: a chunky muscular red-orange clenched fist and short forearm, forceful upward punch with a small solid golden impact accent. No weapon. Clear powerful silhouette.
+TOP 2 P002 Wind Step: one blue leather fantasy boot with a small silver-white feathered wing and a compact turquoise curling wind trail. Dynamic swift step, no character.
+TOP 3 P003 Accuracy Training: a small thick gold target with a single red-fletched arrow embedded precisely in the center, slight three-quarter view, clear target and accurate hit.
+TOP 4 P004 Iron Body: a vibrant green heart partially wrapped in curved silver steel armor plates, green heart remains clearly visible. Robust, rounded protection silhouette.
+TOP 5 P005 Storm Brand: violet-cyan solid lightning bolt crossing a cracked steel shield, one compact impact burst. Defense penetration and stun.
+BOTTOM 1 P006 Ghost Step: short silver blade with a broad curved turquoise counterstrike swoosh curling back toward the incoming strike. Solid colored outlined trail, no ghost figure or transparent body.
+BOTTOM 2 P007 Fire Talisman: small vivid red-orange fiery charm enclosed by one thick golden returning arrow. Magical reflected hit, no burning enemy. Compact readable symbol.
+BOTTOM 3 P008 Power Grip: massive steel armored glove firmly gripping a short sword handle with part of the silver blade visible diagonally. Distinct from top-left bare red fist. Clear hand grasp.
+BOTTOM 4 P009 Battle Instinct: one alert expressive eye in a thick golden contour, rich blue iris, one small blue crystalline sparkle beside it. Simple bold readable shape.
+BOTTOM 5 P010 Trickster Form: mischievous purple theatrical mask with asymmetric sly smile and one compact cyan arrow curving back on itself beside it. No hat or fine dangly decorations.
+
+All image background and empty cell margins must be genuinely transparent alpha zero. Interior colored icon surfaces must be opaque. Alpha only for thin antialiased edges. No checkerboard pattern, no white or colored backdrop, no diffuse glows, no fog, no ground shadows. Magic uses solid outlined color shapes. No labels, letters, numerals, IDs, rune text, watermark, currency, UI frames, card borders, rarity squares, buttons, badges. Large clear forms, minimal small detail, polished and charming rather than realistic, gritty, 3D plastic, or flat office symbols.

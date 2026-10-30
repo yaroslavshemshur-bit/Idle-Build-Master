@@ -1,0 +1,363 @@
+{
+  "atlas": "Atlases/atlas_powers_P001_P010_v2.png",
+  "size": [
+    2560,
+    1024
+  ],
+  "grid": [
+    5,
+    2
+  ],
+  "cell": [
+    512,
+    512
+  ],
+  "maxContent": 384,
+  "minPadding": 64,
+  "sourceSize": [
+    1983,
+    793
+  ],
+  "sprites": [
+    {
+      "id": "P001",
+      "file": "Sprites_v2/power_P001.png",
+      "rectTopLeft": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        56,
+        42,
+        348,
+        350
+      ],
+      "contentSize": [
+        382,
+        384
+      ],
+      "padding": [
+        65,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P002",
+      "file": "Sprites_v2/power_P002.png",
+      "rectTopLeft": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        428,
+        26,
+        362,
+        363
+      ],
+      "contentSize": [
+        383,
+        384
+      ],
+      "padding": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P003",
+      "file": "Sprites_v2/power_P003.png",
+      "rectTopLeft": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        834,
+        32,
+        364,
+        359
+      ],
+      "contentSize": [
+        384,
+        379
+      ],
+      "padding": [
+        64,
+        66
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P004",
+      "file": "Sprites_v2/power_P004.png",
+      "rectTopLeft": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        1536,
+        512,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        1212,
+        81,
+        355,
+        314
+      ],
+      "contentSize": [
+        384,
+        340
+      ],
+      "padding": [
+        64,
+        86
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P005",
+      "file": "Sprites_v2/power_P005.png",
+      "rectTopLeft": [
+        2048,
+        0,
+        512,
+        512
+      ],
+      "rectUnity": [
+        2048,
+        512,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        1631,
+        25,
+        313,
+        368
+      ],
+      "contentSize": [
+        327,
+        384
+      ],
+      "padding": [
+        92,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P006",
+      "file": "Sprites_v2/power_P006.png",
+      "rectTopLeft": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        34,
+        412,
+        370,
+        339
+      ],
+      "contentSize": [
+        384,
+        352
+      ],
+      "padding": [
+        64,
+        80
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P007",
+      "file": "Sprites_v2/power_P007.png",
+      "rectTopLeft": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        442,
+        415,
+        349,
+        346
+      ],
+      "contentSize": [
+        384,
+        381
+      ],
+      "padding": [
+        64,
+        65
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P008",
+      "file": "Sprites_v2/power_P008.png",
+      "rectTopLeft": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        825,
+        403,
+        343,
+        356
+      ],
+      "contentSize": [
+        370,
+        384
+      ],
+      "padding": [
+        71,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P009",
+      "file": "Sprites_v2/power_P009.png",
+      "rectTopLeft": [
+        1536,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        1192,
+        447,
+        368,
+        303
+      ],
+      "contentSize": [
+        384,
+        316
+      ],
+      "padding": [
+        64,
+        98
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "P010",
+      "file": "Sprites_v2/power_P010.png",
+      "rectTopLeft": [
+        2048,
+        512,
+        512,
+        512
+      ],
+      "rectUnity": [
+        2048,
+        0,
+        512,
+        512
+      ],
+      "sourceBounds": [
+        1604,
+        404,
+        378,
+        355
+      ],
+      "contentSize": [
+        384,
+        361
+      ],
+      "padding": [
+        64,
+        75
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+if (UnityEditor.EditorApplication.isPlaying) throw new System.InvalidOperationException("Stop Play Mode before importing.");
+UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var files = new[] {
+    "EnemySprites/enemy_hobgoblin_guard", "EnemySprites/enemy_goblin_chieftain",
+    "EnemyPortraits/portrait_goblin", "EnemyPortraits/portrait_guard", "EnemyPortraits/portrait_archer",
+    "EnemyPortraits/portrait_hobgoblin_guard", "EnemyPortraits/portrait_goblin_chieftain",
+    "LocationThumbnails/location_01_thumbnail", "LocationThumbnails/location_01_stage_thumbnail"
+};
+var sprites = new UnityEngine.Sprite[files.Length];
+for (int i = 0; i < files.Length; i++) {
+    var path = "Assets/Project/Art/UI/" + files[i] + ".png";
+    var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+    importer.textureType = UnityEditor.TextureImporterType.Sprite;
+    importer.spriteImportMode = UnityEditor.SpriteImportMode.Single;
+    importer.spritePixelsPerUnit = 100;
+    importer.mipmapEnabled = false; importer.isReadable = false;
+    importer.alphaIsTransparency = i < 7;
+    importer.alphaSource = UnityEditor.TextureImporterAlphaSource.FromInput;
+    importer.textureCompression = UnityEditor.TextureImporterCompression.Uncompressed;
+    importer.maxTextureSize = i >= 2 && i <= 6 ? 512 : 1024;
+    importer.filterMode = UnityEngine.FilterMode.Bilinear;
+    importer.wrapMode = UnityEngine.TextureWrapMode.Clamp;
+    importer.npotScale = UnityEditor.TextureImporterNPOTScale.None;
+    var settings = new UnityEditor.TextureImporterSettings(); importer.ReadTextureSettings(settings);
+    settings.spriteMeshType = UnityEngine.SpriteMeshType.FullRect; settings.spriteAlignment = 0;
+    settings.spritePivot = new UnityEngine.Vector2(.5f, .5f); settings.spriteGenerateFallbackPhysicsShape = false;
+    importer.SetTextureSettings(settings); importer.SaveAndReimport();
+    sprites[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(path);
+    if (sprites[i] == null) throw new System.InvalidOperationException("Missing sprite: " + path);
+}
+var prefix = "Assets/Project/Content/Authoring/Presentation/";
+var hero = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.HeroScreenCatalog>(prefix + "HeroScreenCatalog.asset");
+var world = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.WorldScreenCatalog>(prefix + "WorldScreenCatalog.asset");
+var collections = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Presentation.UI.CollectionsCatalog>(prefix + "CollectionsCatalog.asset");
+var content = UnityEditor.AssetDatabase.LoadAssetAtPath<IBM.Authoring.GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
+var heroEntries = new System.Collections.Generic.List<IBM.Presentation.UI.HeroScreenCatalog.Entry>(hero.entries);
+var worldArt = new System.Collections.Generic.List<IBM.Presentation.UI.WorldScreenCatalog.Art>(world.art);
+System.Action<string,UnityEngine.Sprite> setWorld = (id,sprite) => {
+    worldArt.RemoveAll(e => e.id == id);
+    worldArt.Add(new IBM.Presentation.UI.WorldScreenCatalog.Art { id = id, sprite = sprite });
+};
+foreach (var enemy in content.enemies) {
+    var id = enemy.id;
+    if (!id.StartsWith("location-01.", System.StringComparison.Ordinal)) continue;
+    int portrait = id.Contains("chieftain") ? 6 : id.Contains("hobgoblin") ? 5 : id.Contains("scout") ? 4 : id.Contains("guard") ? 3 : 2;
+    setWorld("portrait." + id, sprites[portrait]);
+    if (portrait >= 5) {
+        int index = heroEntries.FindIndex(e => e.id == id);
+        if (index < 0) throw new System.InvalidOperationException("Missing Hero entry: " + id);
+        var entry = heroEntries[index]; entry.sprite = sprites[portrait - 5]; heroEntries[index] = entry;
+        setWorld(id, entry.sprite);
+    }
+}
+hero.entries = heroEntries.ToArray();
+setWorld("location.thumbnail.location-01", sprites[7]);
+setWorld("location.stage.location-01", sprites[8]);
+world.art = worldArt.ToArray();
+foreach (var pair in new[] { new[] { "C001", "2" }, new[] { "C002", "5" }, new[] { "C003", "6" } }) {
+    int index = System.Array.FindIndex(collections.entries, e => e.id == pair[0]);
+    if (index < 0) throw new System.InvalidOperationException("Missing collection: " + pair[0]);
+    collections.entries[index].icon = sprites[int.Parse(pair[1])];
+}
+foreach (var asset in new UnityEngine.Object[] { hero, world, collections }) {
+    UnityEditor.EditorUtility.SetDirty(asset); UnityEditor.AssetDatabase.SaveAssetIfDirty(asset);
+}
+return "Imported 9 sprites; assigned two battle families, separate World portraits/location crops and C001-C003. No tests run.";

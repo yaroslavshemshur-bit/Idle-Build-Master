@@ -1,0 +1,126 @@
+﻿{
+    "generator":  "built-in imagegen",
+    "status":  "prepared for owner review; not integrated",
+    "atlas":  "Atlases/atlas_effect_symbols_v2.png",
+    "size":  [
+                 1024,
+                 512
+             ],
+    "grid":  [
+                 2,
+                 1
+             ],
+    "cell":  [
+                 512,
+                 512
+             ],
+    "exportSize":  [
+                       256,
+                       256
+                   ],
+    "maxContent":  384,
+    "minPadding":  64,
+    "sourceSize":  [
+                       1774,
+                       887
+                   ],
+    "sourceAlphaCounts":  [
+                              1046930,
+                              2346,
+                              524262,
+                              499965
+                          ],
+    "alphaProcessing":  "Source preserved byte-for-byte. Alpha \u003c=8 cleared, \u003e=240 made opaque; intermediate contour alpha preserved. Proportional bicubic resize and centered packing.",
+    "sprites":  [
+                    {
+                        "id":  "P005.stun",
+                        "master":  "Masters_v2/effect_stun.png",
+                        "export":  "Sprites_v2/effect_stun.png",
+                        "rectTopLeft":  [
+                                            0,
+                                            0,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          0,
+                                          0,
+                                          512,
+                                          512
+                                      ],
+                        "pivot":  [
+                                      0.5,
+                                      0.5
+                                  ],
+                        "sourceBounds":  [
+                                             137,
+                                             100,
+                                             680,
+                                             691
+                                         ],
+                        "masterBounds":  [
+                                             67,
+                                             64,
+                                             378,
+                                             384
+                                         ],
+                        "paddingLTRB":  [
+                                            67,
+                                            64,
+                                            67,
+                                            64
+                                        ],
+                        "alphaCountsTransparentOpaquePartialInteriorPartial":  [
+                                                                                   168444,
+                                                                                   90495,
+                                                                                   3205,
+                                                                                   14
+                                                                               ]
+                    },
+                    {
+                        "id":  "item.hobgoblin-bulwark",
+                        "master":  "Masters_v2/effect_block_to_damage.png",
+                        "export":  "Sprites_v2/effect_block_to_damage.png",
+                        "rectTopLeft":  [
+                                            512,
+                                            0,
+                                            512,
+                                            512
+                                        ],
+                        "rectUnity":  [
+                                          512,
+                                          0,
+                                          512,
+                                          512
+                                      ],
+                        "pivot":  [
+                                      0.5,
+                                      0.5
+                                  ],
+                        "sourceBounds":  [
+                                             943,
+                                             225,
+                                             764,
+                                             462
+                                         ],
+                        "masterBounds":  [
+                                             64,
+                                             140,
+                                             384,
+                                             232
+                                         ],
+                        "paddingLTRB":  [
+                                            64,
+                                            140,
+                                            64,
+                                            140
+                                        ],
+                        "alphaCountsTransparentOpaquePartialInteriorPartial":  [
+                                                                                   207636,
+                                                                                   52560,
+                                                                                   1948,
+                                                                                   8
+                                                                               ]
+                    }
+                ]
+}

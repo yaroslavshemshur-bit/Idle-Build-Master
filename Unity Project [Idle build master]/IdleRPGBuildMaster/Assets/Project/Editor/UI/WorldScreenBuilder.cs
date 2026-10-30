@@ -52,6 +52,13 @@ namespace IBM.Editor.UI
             foreach(var iconEntry in hero.equipment.catalog.itemIcons)if(iconEntry.sprite!=null)art.Add(new WorldScreenCatalog.Art{id=iconEntry.id,sprite=iconEntry.sprite});
             art.Add(new WorldScreenCatalog.Art{id="world.lock",sprite=hero.reset.catalog.IconFor("lock")});
             foreach(var entry in c.shared.entries)if(entry.sprite!=null)art.Add(new WorldScreenCatalog.Art{id=entry.id,sprite=entry.sprite});
+            // UI portraits and landscape crops are independent of shared battle art.
+            foreach(var entry in c.art)
+                if(entry.id!=null&&(entry.id.StartsWith("portrait.",StringComparison.Ordinal)||entry.id.StartsWith("location.thumbnail.",StringComparison.Ordinal)||entry.id.StartsWith("location.stage.",StringComparison.Ordinal)))
+                {
+                    art.RemoveAll(e=>e.id==entry.id);
+                    art.Add(entry);
+                }
             c.art=art.ToArray();EditorUtility.SetDirty(c);
             var location=BuildRow(false);var stage=BuildRow(true);var icon=BuildIcon();
             var root=Node("World",null,0,.097f,1,c.shared.panelTop);Skin(root,"panel_cream").raycastTarget=true;
@@ -99,7 +106,7 @@ namespace IBM.Editor.UI
             // A narrow colored outline sits behind the inner content rather than covering text.
             var inset=Node("Inner",root,.006f,.035f,.994f,.965f);row.background=Skin(inset,stage?"stage_row":"location_row");
             var socket=Node("Thumbnail",inset,.015f,.09f,.27f,.91f);Skin(socket,stage?"stage_thumbnail_socket":"location_thumbnail_socket");
-            row.illustration=Skin(Node("Image",socket,.06f,.08f,.94f,.92f),null);row.illustration.type=Image.Type.Simple;row.illustration.preserveAspect=false;
+            row.illustration=Skin(Node("Image",socket,.06f,.08f,.94f,.92f),null);row.illustration.type=Image.Type.Simple;row.illustration.preserveAspect=true;
             row.marker=Skin(Node("AccessOrBoss",socket,.32f,.15f,.68f,.85f),"world.lock");row.marker.type=Image.Type.Simple;row.marker.preserveAspect=true;
             row.title=Label("Title",inset,stage?34:36,c.shared.ink,.29f,.57f,.78f,.96f);row.title.font=c.shared.font;
             row.status=Label("Status",inset,28,c.shared.ink,.29f,.30f,.97f,.59f);

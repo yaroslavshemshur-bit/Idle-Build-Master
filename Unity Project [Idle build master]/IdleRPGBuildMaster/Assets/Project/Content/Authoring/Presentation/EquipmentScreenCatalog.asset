@@ -109,7 +109,9 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
   - id: hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
-  effectIcons: []
+  effectIcons:
+  - id: item.hobgoblin-bulwark
+    sprite: {fileID: 21300000, guid: eaa5d93ecca17b347a478fb34db4fc8e, type: 3}
   minimumCardHeight: 444
   spacing: 14
   minimumColumnWidth: 300
