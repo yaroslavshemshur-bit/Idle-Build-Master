@@ -16,6 +16,7 @@ namespace IBM.Presentation.UI
         int mode;
         bool requestsEnabled;
         ResetPurchaseGuard guard;
+        RectTransform infoGlyph;
         void Awake()
         {
             guard=buy.GetComponent<ResetPurchaseGuard>()??buy.gameObject.AddComponent<ResetPurchaseGuard>();
@@ -29,21 +30,32 @@ namespace IBM.Presentation.UI
         {
             if(catalog==null)return;
             bool locked=!string.IsNullOrEmpty(Data?.ConditionKey),maximum=Data?.IsMax==true;
-            title.text=GameLocalization.Text(Data?.NameKey??"empty");description.text=GameLocalization.Text(Data?.DescriptionKey??"empty");
-            level.text=Data==null?"":locked?GameLocalization.Text(Data.ConditionKey):
-                string.Format(GameLocalization.Text("reset.level"),Data.Level,Data.Limit==int.MaxValue?"∞":Data.Limit.ToString());
+            title.text=GameLocalization.Text(Data?.NameKey??"empty");
+            description.text=Data==null?"":GameLocalization.Text("r05.short."+Data.Id,GameLocalization.Text(Data.DescriptionKey));
+            level.text=Data==null?"":ResetScreenProjection.Level(Data.Level,Data.Limit)+(locked?"\n"+GameLocalization.Text(Data.ConditionKey):"");
             var quote=Data?.Quotes[mode];
             effect.text=Data==null?"":maximum?Data.Current:Data.Current+"  →  <color="+(locked?"#777777":"#188532")+">"+quote.Next+"</color>";
-            price.text=maximum?GameLocalization.Text("reset.max"):locked?"":quote?.Price??"";
+            price.text=maximum?GameLocalization.Text("reset.max"):quote?.Price??"";
+            if(Data!=null&&!locked&&!maximum&&!quote.Available)description.text+="\n"+GameLocalization.Text("r05.insufficient");
+            price.textWrappingMode=TextWrappingModes.Normal;
             price.rectTransform.anchorMin=new Vector2(maximum ? .05f : .37f,.06f);price.rectTransform.anchorMax=new Vector2(.95f,.94f);
             background.color=locked?new Color(.78f,.77f,.75f):Color.white;
             icon.sprite=locked?catalog.locked:catalog.IconFor(Data?.IconId);icon.color=Color.white;
             priceIcon.sprite=catalog.points;priceIcon.gameObject.SetActive(!locked&&!maximum);
-            priceLock.sprite=catalog.locked;priceLock.gameObject.SetActive(locked);
+            priceLock.sprite=catalog.locked;priceLock.gameObject.SetActive(locked&&!maximum);
+            priceLock.rectTransform.anchorMin=new Vector2(.055f,.10f);priceLock.rectTransform.anchorMax=new Vector2(.34f,.90f);
             buy.image.sprite=catalog.shared.Sprite(locked||maximum?"owner.mode":"owner.gold");
             buy.image.color=locked?new Color(.68f,.68f,.68f):Color.white;
             buy.interactable=Data!=null&&!locked&&!maximum&&quote.Available&&requestsEnabled;
             info.interactable=Data!=null;
+            if(infoGlyph==null)infoGlyph=transform.Find("InformationGlyph") as RectTransform;
+            if(infoGlyph==null)
+            {
+                var glyph=new GameObject("InformationGlyph",typeof(RectTransform),typeof(UiGlyphGraphic));glyph.transform.SetParent(transform,false);
+                var graphic=glyph.GetComponent<UiGlyphGraphic>();graphic.glyph=UiGlyph.Info;graphic.color=new Color(.25f,.5f,.85f);graphic.raycastTarget=false;
+                infoGlyph=(RectTransform)glyph.transform;
+            }
+            Top(infoGlyph,84,8,28,28);
             var muted=new Color(.30f,.32f,.35f);title.color=description.color=level.color=locked?muted:catalog.ink;
             effect.color=locked?muted:catalog.ink;price.color=catalog.ink;
         }
@@ -59,11 +71,12 @@ namespace IBM.Presentation.UI
         {
             if(width<940)
             {
-                Top(icon.rectTransform,8,10,100,94);Top((RectTransform)info.transform,0,0,width,height-88);
+                Top(icon.rectTransform,8,10,100,94);
                 float y=12,t=Height(title,width-130);Top(title.rectTransform,116,y,width-130,t);y+=t+3;
                 t=Height(level,width-130);Top(level.rectTransform,116,y,width-130,t);y+=t+3;
                 Top(description.rectTransform,116,y,width-130,Height(description,width-130));
                 float w=(width-44)*.57f,h=Mathf.Max(76,Height(effect,w*.92f)/.84f+2);
+                Top((RectTransform)info.transform,0,0,width,height-h-12);
                 Top(effectBack.rectTransform,12,height-h-12,w,h);Top((RectTransform)buy.transform,w+24,height-h-12,width-w-36,h);
             }
             else
