@@ -21,11 +21,12 @@ namespace IBM.Presentation.UI
                 for(int i=0;i<3;i++)
                 {
                     var q=r.Quotes[i];
-                    quotes.Add(new ResetQuoteData(Format(r.Next[i]),UiNumber.Format(r.DisplayPrices[i])+(q.Count>1?" (+"+q.Count+")":""),r.Accessible&&q.Count>0));
+                    quotes.Add(new ResetQuoteData(Format(r.DisplayNext[i]),UiNumber.Format(r.DisplayPrices[i])+
+                        (r.PreviewCounts[i]>1?" (+"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0));
                 }
-                string icon=d.Id.StartsWith("amp.",StringComparison.Ordinal)?d.Id.Substring(4):d.Id=="choices"||d.Id=="powers"?"powers":d.Id=="compression"?"stage":d.Id;
+                string icon=IconId(d.Id);
                 rows.Add(new ResetUpgradeData(d.Id,"reset.upgrade."+d.Id+".name","reset.upgrade."+d.Id+".description",icon,r.Level,d.Cap,
-                    Format(r.Current),quotes,r.Accessible?null:"reset.gate."+d.Gate,r.Level==d.Cap));
+                    Format(r.DisplayCurrent),quotes,r.Accessible?null:"reset.gate."+d.Gate,r.Level==d.Cap));
             }
             return new ResetPanelData(UiNumber.Format(data.Balance),UiNumber.Format(data.Reward),rows,data.CanReset);
         }
@@ -38,6 +39,40 @@ namespace IBM.Presentation.UI
                 case ResetEffectKind.Exponent:return "a="+effect.Value.ToBoundedDouble().ToString("0.####",CultureInfo.InvariantCulture);
                 default:return UiNumber.Format(effect.Value);
             }
+        }
+        public static string Level(int level,int limit)=>limit==int.MaxValue?
+            string.Format(GameLocalization.Text("r05.level"),level):string.Format(GameLocalization.Text("reset.level"),level,limit);
+        static string IconId(string id)=>id.StartsWith("amp.",StringComparison.Ordinal)?id.Substring(4):
+            id=="choices"||id=="powers"?"powers":id=="compression"?"stage":id;
+        public static InformationContent Information(ResetScreenSnapshot snapshot,string id,int mode,ResetScreenCatalog catalog)
+        {
+            if(snapshot==null||mode<0||mode>2)return null;
+            ResetUpgradeSnapshot row=null;
+            foreach(var candidate in snapshot.Upgrades)if(candidate.Definition.Id==id){row=candidate;break;}
+            if(row==null)return null;
+            var d=row.Definition;bool maximum=row.Level==d.Cap;
+            var q=row.Quotes[mode];bool affordable=q.Count>0;
+            var content=new InformationContent(GameLocalization.Text("reset.upgrade."+id+".name"),
+                GameLocalization.Text("reset.upgrade."+id+".description"),catalog?.IconFor(IconId(id)));
+            content.Add(GameLocalization.Text("r05.level.label"),Level(row.Level,d.Cap));
+            content.Add(GameLocalization.Text("r05.effect"),GameLocalization.Text("r05.short."+id));
+            content.Add(GameLocalization.Text("r05.current"),Format(row.DisplayCurrent));
+            if(!maximum)
+            {
+                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after.level":"r05.preview.level"),Level(row.Level+row.PreviewCounts[mode],d.Cap));
+                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after":"r05.preview"),Format(row.DisplayNext[mode]));
+                content.Add(GameLocalization.Text("r05.batch"),row.PreviewCounts[mode].ToString());
+                content.Add(GameLocalization.Text("r05.price"),UiNumber.Format(row.DisplayPrices[mode]));
+            }
+            content.Add(GameLocalization.Text("r05.balance"),UiNumber.Format(snapshot.Balance));
+            content.Add(GameLocalization.Text("r05.status"),GameLocalization.Text(maximum?"r05.maximum":!row.Accessible?"r05.locked":affordable?"r05.available":"r05.insufficient"));
+            content.Add(GameLocalization.Text("r05.unlock"),GameLocalization.Text("reset.gate."+d.Gate));
+            if(id.StartsWith("amp.",StringComparison.Ordinal))
+            {
+                content.Add(GameLocalization.Text("r05.purchases"),row.StatPurchases.ToString());
+                if(row.StatPurchases<=1)content.Description+="\n\n"+GameLocalization.Text("r05.amplifier.empty");
+            }
+            return content;
         }
     }
 }

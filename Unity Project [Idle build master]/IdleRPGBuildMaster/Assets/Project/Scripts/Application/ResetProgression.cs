@@ -106,13 +106,14 @@ namespace IBM.Application
         public static GameNumber ExpFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.exp"),Level(a,"exp"));
         public static GameNumber DeathFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.regen"),Level(a,"regen"));
         public static string StatSuffix(PrimaryStatKind stat)=>new[]{"str","vit","agi","dex"}[(int)stat];
+        public static GameNumber AmplifierFactor(long count,int level,ResetTuning tuning=null)=>
+            count<=1?GameNumber.One:FromDouble(Math.Pow(count,AmplifierExponent(level,tuning)));
         public static GameNumber Growth(long count,PrimaryStatKind stat,AccountState a)
         {
             if(count==0)return GameNumber.Zero;
             string id=StatSuffix(stat);
-            double factor=Math.Pow(count,AmplifierExponent(Level(a,"amp."+id),a?.ResetTuning));
             return GameNumber.FromInt64(count).Multiply(GameNumber.FromInt64(1L+Level(a,id)))
-                .Multiply(FromDouble(factor));
+                .Multiply(AmplifierFactor(count,Level(a,"amp."+id),a?.ResetTuning));
         }
         public static GameNumber FromDouble(double value)
         {
@@ -184,7 +185,7 @@ namespace IBM.Application
             RunId=s.Run.RunId;Balance=s.Account.ResetPoints;Reward=ResetRules.Reward(s);
             CanReset=s.Account.ResetUnlocked;var rows=new List<ResetUpgradeSnapshot>();
             string key=RunId+":"+Balance+":"+Reward+":"+CanReset;
-            foreach(var d in s.Account.ResetTuning.Upgrades){var r=new ResetUpgradeSnapshot(s.Account,d);rows.Add(r);key+=":"+r.Level+":"+r.Accessible;}
+            foreach(var d in s.Account.ResetTuning.Upgrades){var r=new ResetUpgradeSnapshot(s.Account,d,s.Run);rows.Add(r);key+=":"+r.Level+":"+r.Accessible+":"+r.StatPurchases;}
             Context=key;Upgrades=rows.AsReadOnly();
         }
     }
@@ -197,18 +198,32 @@ namespace IBM.Application
         public readonly ResetEffectValue Current;
         public readonly IReadOnlyList<ResetEffectValue> Next;
         public readonly IReadOnlyList<GameNumber> DisplayPrices;
-        internal ResetUpgradeSnapshot(AccountState a,ResetUpgradeDefinition d)
+        public readonly long StatPurchases;
+        public readonly ResetEffectValue DisplayCurrent;
+        public readonly IReadOnlyList<ResetEffectValue> DisplayNext;
+        public readonly IReadOnlyList<int> PreviewCounts;
+        internal ResetUpgradeSnapshot(AccountState a,ResetUpgradeDefinition d,RunState run)
         {
             Definition=d;Level=ResetRules.Level(a,d.Id);Accessible=ResetRules.Accessible(a,d);
             Current=ResetEffectValue.Resolve(a,d,Level);
+            bool amplifier=d.Id.StartsWith("amp.",StringComparison.Ordinal);
+            if(amplifier&&run!=null)
+            {
+                int index=Array.IndexOf(new[]{"str","vit","agi","dex"},d.Id.Substring(4));
+                run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id((PrimaryStatKind)index),out StatPurchases);
+            }
+            DisplayCurrent=amplifier?ResetEffectValue.Amplification(StatPurchases,Level,a.ResetTuning):Current;
             var quotes=new List<ResetPurchaseQuote>();var next=new List<ResetEffectValue>();var prices=new List<GameNumber>();
+            var displayNext=new List<ResetEffectValue>();var counts=new List<int>();
             foreach(int batch in new[]{1,10,0})
             {
                 var q=ResetRules.Quote(a,d,batch);quotes.Add(q);
                 int count=q.Count>0?q.Count:Math.Min(d.Cap-Level,batch==10?10:1);
                 prices.Add(q.Count>0?q.Cost:ResetRules.Total(d,Level,count));next.Add(ResetEffectValue.Resolve(a,d,Level+count));
+                counts.Add(count);displayNext.Add(amplifier?ResetEffectValue.Amplification(StatPurchases,Level+count,a.ResetTuning):next[next.Count-1]);
             }
             Quotes=quotes.AsReadOnly();Next=next.AsReadOnly();DisplayPrices=prices.AsReadOnly();
+            DisplayNext=displayNext.AsReadOnly();PreviewCounts=counts.AsReadOnly();
         }
     }
     public enum ResetEffectKind{Count,Multiplier,Percent,Exponent}
@@ -217,6 +232,8 @@ namespace IBM.Application
         public readonly ResetEffectKind Kind;
         public readonly GameNumber Value;
         ResetEffectValue(ResetEffectKind kind,GameNumber value){Kind=kind;Value=value;}
+        internal static ResetEffectValue Amplification(long count,int level,ResetTuning tuning)=>
+            new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.AmplifierFactor(count,level,tuning));
         internal static ResetEffectValue Resolve(AccountState a,ResetUpgradeDefinition d,int n)
         {
             var t=a.ResetTuning;

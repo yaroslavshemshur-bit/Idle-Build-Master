@@ -82,6 +82,16 @@ namespace IBM.Presentation.UI
                 GameLocalization.Text(reward?"reset.reward":"reset.points"),GameLocalization.Text(reward?"reset.reward.info":"reset.points.info"),catalog.Sprite("reset"))
                 .Add(Info("value"),reward?view.reset?.Data?.Reward:view.reset?.Data?.Balance));
         }
+        void ShowResetUpgradeInformation(string id)
+        {
+            if(!BeginInformation())return;
+            view.reset.RefreshFromPort();
+            string run=view.reset?.Snapshot?.RunId;
+            OpenInformation("reset:upgrade:"+run+":"+id,()=>{
+                if(view.reset.Snapshot?.RunId!=run)return null;
+                return ResetScreenProjection.Information(view.reset.Snapshot,id,view.reset.ModeIndex,view.reset.catalog);
+            });
+        }
         InformationContent ReadCandidateInformation(string id)
         {
             var data=view.powerChoice.Data?.FirstOrDefault(p=>p.Id==id);if(data==null)return null;

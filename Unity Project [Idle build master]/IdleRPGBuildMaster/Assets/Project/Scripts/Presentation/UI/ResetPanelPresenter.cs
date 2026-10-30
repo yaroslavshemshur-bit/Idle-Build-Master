@@ -23,6 +23,7 @@ namespace IBM.Presentation.UI
         public event Action<string,int> PurchaseRequested;
         public event Action PrepareRequested;
         public event Action<string,string> Inspect;
+        public event Action<string> UpgradeInspected;
         public ResetScreenSnapshot Snapshot {get;private set;}
         IResetScreenPort port;
         readonly List<ResetUpgradeRowView> rows=new List<ResetUpgradeRowView>();
@@ -62,8 +63,7 @@ namespace IBM.Presentation.UI
         void Request(ResetUpgradeRowView row)
         {if(row.Data!=null&&row.buy.interactable)PurchaseRequested?.Invoke(row.Data.Id,Batch);}
         void InspectRow(ResetUpgradeRowView row)
-        {Inspect?.Invoke(GameLocalization.Text(row.Data.NameKey),GameLocalization.Text(row.Data.DescriptionKey)+
-            (string.IsNullOrEmpty(row.Data.ConditionKey)?"":"\n"+GameLocalization.Text(row.Data.ConditionKey)));}
+        {if(row.Data!=null)UpgradeInspected?.Invoke(row.Data.Id);}
         public void SelectMode(int index)
         {if(index<0||index>2)throw new ArgumentOutOfRangeException(nameof(index));ModeIndex=index;Refresh();}
         public void Refresh()

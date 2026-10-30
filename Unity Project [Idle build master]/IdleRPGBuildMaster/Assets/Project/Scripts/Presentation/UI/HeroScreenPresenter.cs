@@ -171,6 +171,7 @@ namespace IBM.Presentation.UI
             if(view.reset!=null)
             {
                 view.reset.Inspect+=ShowResetInformation;
+                view.reset.UpgradeInspected+=ShowResetUpgradeInformation;
                 view.reset.PurchaseRequested+=PurchaseReset;
                 view.reset.PrepareRequested+=PrepareReset;
             }
