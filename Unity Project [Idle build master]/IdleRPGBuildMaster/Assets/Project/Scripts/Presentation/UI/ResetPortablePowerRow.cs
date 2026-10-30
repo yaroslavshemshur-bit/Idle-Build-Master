@@ -7,7 +7,7 @@ namespace IBM.Presentation.UI
 {
     public sealed class ResetPortablePowerRow:MonoBehaviour
     {
-        public Image icon,background;
+        public Image icon,background,checkmark;
         public TMP_Text title,mark;
         public Button toggle,info;
         public string Id {get;private set;}
@@ -25,7 +25,7 @@ namespace IBM.Presentation.UI
         public void Bind(PowerDescriptionData data,PowerChoiceCatalog style,bool selected,bool canSelect,string context)
         {
             Wire();Id=data.Id;title.text=GameLocalization.Text(data.Id);icon.sprite=style.IconFor(data.Id,true);
-            mark.text=selected?"[x]":"[ ]";toggle.interactable=canSelect||selected;info.interactable=true;
+            mark.text="";if(checkmark!=null)checkmark.gameObject.SetActive(selected);toggle.interactable=canSelect||selected;info.interactable=true;
             background.color=selected?new Color(.82f,1,.8f):Color.white;
             toggleGuard.Bind(context+":"+Id+":"+selected);infoGuard.Bind(context+":"+Id);
         }

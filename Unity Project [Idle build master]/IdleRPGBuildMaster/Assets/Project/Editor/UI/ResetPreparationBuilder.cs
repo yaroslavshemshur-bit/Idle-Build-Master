@@ -28,7 +28,6 @@ namespace IBM.Editor.UI
             var flow=root.gameObject.AddComponent<ResetPreparationPresenter>();flow.catalog=style;flow.rowPrefab=row;
             flow.powers=AssetDatabase.LoadAssetAtPath<PowerChoiceCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoiceCatalog.asset");
             flow.gear=hero.equipment.catalog;
-            var blocker=Node("FinalConfirmationInputBlocker",root);var shade=Skin(blocker,null);shade.color=new Color(0,0,0,.32f);shade.raycastTarget=true;flow.blocker=blocker.gameObject;
             flow.card=Node("Card",root,0,.097f,1,style.shared.panelTop);var background=Skin(flow.card,style.shared.Sprite("owner.cream"));background.raycastTarget=true;
             flow.heading=Node("Header",flow.card);Skin(flow.heading,style.shared.Sprite("owner.header"));
             flow.title=Label("Title",flow.heading,42,Color.white);Fill(flow.title.rectTransform,.04f,.06f,.96f,.94f);flow.title.font=style.shared.font;
@@ -40,12 +39,27 @@ namespace IBM.Editor.UI
             group.childControlWidth=true;group.childControlHeight=true;group.childForceExpandWidth=true;group.childForceExpandHeight=false;
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
             flow.scroll.viewport=viewport;flow.scroll.content=content;
-            flow.summary=Block("Summary",content,32);flow.powersHeading=Block("PowersHeading",content,34);
+            flow.rewardsRoot=RewardRow("ResetPointsReward",content,style.points,out flow.summary);
+            flow.unlockRewardRoot=RewardRow("LibraryUnlockReward",content,flow.powers.IconFor("P004",true),out flow.unlockReward);
+            flow.powersHeading=Block("PowersHeading",content,34);
+            flow.selectionHint=Block("SelectionHint",content,28);
             flow.powersRoot=Node("PortablePowers",content);var powerGroup=flow.powersRoot.gameObject.AddComponent<VerticalLayoutGroup>();powerGroup.spacing=10;
             powerGroup.childControlWidth=true;powerGroup.childControlHeight=true;powerGroup.childForceExpandWidth=true;powerGroup.childForceExpandHeight=false;
-            flow.equipmentBody=Block("SixEquippedSlots",content,30);flow.consequences=Block("Consequences",content,29);
-            flow.equipment=ContentButton("ChangeEquipment",content,out flow.equipmentText);
-            flow.help=ContentButton("RetentionInformation",content,out flow.helpText);
+            flow.equipmentHeading=Block("EquipmentHeading",content,34);
+            flow.equipmentRoot=Node("SixEquippedSlots",content);flow.equipmentRoot.gameObject.AddComponent<LayoutElement>();
+            var grid=flow.equipmentRoot.gameObject.AddComponent<GridLayoutGroup>();grid.spacing=new Vector2(12,12);
+            grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=3;grid.cellSize=new Vector2(320,200);
+            flow.equipmentSlots=new ResetPreparationPresenter.EquipmentPreview[flow.gear.slots.Length];
+            for(int i=0;i<flow.equipmentSlots.Length;i++)
+            {
+                var tile=Node(flow.gear.slots[i].id,flow.equipmentRoot);Skin(tile,style.rowBackground);
+                var icon=Skin(Node("ItemIcon",tile),flow.gear.slots[i].placeholder);icon.type=Image.Type.Simple;icon.preserveAspect=true;
+                var name=Label("Name",tile,26,style.ink);name.alignment=TextAlignmentOptions.Center;
+                var chance=Label("RetentionChance",tile,26,style.ink);chance.alignment=TextAlignmentOptions.Center;
+                flow.equipmentSlots[i]=new ResetPreparationPresenter.EquipmentPreview{root=tile,icon=icon,name=name,chance=chance};
+            }
+            flow.equipmentBody=Block("ResultEquipmentDetails",content,30);
+            flow.help=Button(Node("PreparationInformation",flow.card),style.shared.Sprite("owner.mode"));flow.helpText=Caption(flow.help.transform);flow.helpText.text="i";
             flow.error=Block("Status",content,28);flow.error.color=new Color(.7f,.07f,.05f);
             var track=Node("Scrollbar",list);var trackHit=Skin(track,null);trackHit.color=Color.clear;trackHit.raycastTarget=true;
             var bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;
@@ -53,12 +67,18 @@ namespace IBM.Editor.UI
             var visual=Node("Visual",handle,19f/48,0,29f/48,1);var knob=Skin(visual,style.shared.Sprite("owner.mode"));knob.color=new Color(.27f,.49f,.77f,.9f);
             bar.handleRect=handle;bar.targetGraphic=knob;flow.scroll.verticalScrollbar=bar;flow.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
             flow.footer=Node("Footer",flow.card);flow.back=Button(Node("Back",flow.footer),style.shared.Sprite("owner.mode"));
-            flow.action=Button(Node("ContinueOrConfirm",flow.footer),style.shared.Sprite("owner.gold"));
+            flow.consequences=Label("ResetWarning",flow.footer,27,style.ink);
+            flow.primaryButtonSprite=style.shared.button;
+            flow.action=Button(Node("ResetAction",flow.footer),flow.primaryButtonSprite);flow.action.image.color=new Color(.58f,.26f,.85f);
             flow.backText=Caption(flow.back.transform);flow.actionText=Caption(flow.action.transform);
+            flow.actionCurrency=Skin(Node("ResetPointsIcon",flow.action.transform,.84f,.16f,.97f,.84f),style.points);
+            flow.actionCurrency.type=Image.Type.Simple;flow.actionCurrency.preserveAspect=true;
             root.gameObject.SetActive(false);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"ResetPreparation.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
-            var previous=hero.transform.Find("ResetPreparation");if(previous!=null)UnityEngine.Object.DestroyImmediate(previous.gameObject);
+            var previous=hero.transform.Find("ResetPreparation");int sibling=previous!=null?previous.GetSiblingIndex():hero.transform.childCount;
+            if(previous!=null)UnityEngine.Object.DestroyImmediate(previous.gameObject);
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab,hero.transform);instance.name="ResetPreparation";instance.SetActive(false);
+            instance.transform.SetSiblingIndex(sibling);
             hero.resetFlow=instance.GetComponent<ResetPreparationPresenter>();
         }
         static ResetPortablePowerRow BuildRow()
@@ -70,12 +90,19 @@ namespace IBM.Editor.UI
             row.icon=Skin(Node("Icon",root,.015f,.10f,.12f,.9f),null);row.icon.type=Image.Type.Simple;row.icon.preserveAspect=true;
             row.title=Label("PowerName",root,32,style.ink);Fill(row.title.rectTransform,.14f,.08f,.70f,.92f);
             row.mark=Label("Selection",root,36,style.ink);Fill(row.mark.rectTransform,.71f,.08f,.84f,.92f);row.mark.alignment=TextAlignmentOptions.Center;
+            var checkBox=Node("CheckBox",root,.72f,.24f,.83f,.76f);Skin(checkBox,style.shared.Sprite("owner.mode"));
+            row.checkmark=Skin(Node("Checkmark",checkBox,.08f,.08f,.92f,.92f),AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/Settings/Owner/settings_connected_check.png"));
+            row.checkmark.type=Image.Type.Simple;row.checkmark.preserveAspect=true;
             row.info=Button(Node("Information",root,.865f,.12f,.985f,.88f),style.shared.Sprite("owner.mode"));Caption(row.info.transform).text="i";
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"ResetPortablePowerRow.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
             return prefab.GetComponent<ResetPortablePowerRow>();
         }
-        static Button ContentButton(string name,Transform parent,out TMP_Text caption)
-        {var rect=Node(name,parent);rect.gameObject.AddComponent<LayoutElement>().preferredHeight=86;var button=Button(rect,style.shared.Sprite("owner.mode"));caption=Caption(rect);return button;}
+        static RectTransform RewardRow(string name,Transform parent,Sprite icon,out TMP_Text text)
+        {
+            var rect=Node(name,parent);rect.gameObject.AddComponent<LayoutElement>().preferredHeight=110;Skin(rect,style.rewardBackground);
+            var image=Skin(Node("RewardIcon",rect,.025f,.1f,.17f,.9f),icon);image.type=Image.Type.Simple;image.preserveAspect=true;
+            text=Label("Reward",rect,32,style.ink);Fill(text.rectTransform,.20f,.08f,.98f,.92f);return rect;
+        }
         static TMP_Text Block(string name,Transform parent,float size)
         {var text=Label(name,parent,size,style.ink);text.gameObject.AddComponent<LayoutElement>().preferredHeight=70;return text;}
         static TMP_Text Caption(Transform parent)

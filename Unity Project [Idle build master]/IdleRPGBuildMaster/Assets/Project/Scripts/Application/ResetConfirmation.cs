@@ -49,6 +49,7 @@ namespace IBM.Application
         public double Retention {get;}
         public int PendingDiscarded {get;}
         public bool CanReset {get;}
+        public bool UnlocksIronConstitution {get;}
         public IReadOnlyList<PowerDescriptionData> Powers {get;}
         public IReadOnlyList<EquippedItemData> Equipment {get;}
         internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment,bool actionableChoice)
@@ -56,10 +57,11 @@ namespace IBM.Application
             RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
             CanReset=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice;
+            UnlocksIronConstitution=state.Account.CompletedRunCount==0&&!state.Account.UnlockedPowers.Contains(new ContentId("P004"));
             Powers=new List<PowerDescriptionData>(powers).AsReadOnly();Equipment=new List<EquippedItemData>(equipment).AsReadOnly();
             var key=new StringBuilder(RunId).Append('|').Append(Balance).Append('|').Append(Reward).Append('|').Append(Capacity)
                 .Append('|').Append(Retention.ToString("R",CultureInfo.InvariantCulture)).Append('|').Append(PendingDiscarded).Append('|').Append(CanReset)
-                .Append('|').Append(state.Account.ResetTuningHash);
+                .Append('|').Append(state.Account.ResetTuningHash).Append('|').Append(UnlocksIronConstitution);
             foreach(var power in Powers)key.Append('|').Append(power.Id);
             foreach(var item in Equipment)key.Append('|').Append(item.Slot).Append(':').Append(item.InstanceId).Append(':').Append(item.DefinitionId).Append(':').Append(item.Level);
             using(var sha=SHA256.Create())ContextId=BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(key.ToString()))).Replace("-","").ToLowerInvariant();

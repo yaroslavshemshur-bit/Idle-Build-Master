@@ -32,6 +32,12 @@ namespace IBM.Presentation.UI
             return new InformationContent(title,body);
         }
         Sprite PowerIcon(string id)=>view.powerChoice?.catalog?.presentation?.IconFor(id);
+        void ShowResetPreparationInformation()
+        {
+            if(!BeginInformation())return;
+            string run=view.resetFlow?.Data?.RunId;
+            OpenInformation("reset:preparation:"+run,()=>view.resetFlow?.Data?.RunId==run?view.resetFlow.PreparationInformation():null);
+        }
         public void ShowStatInformation(int index,bool derived)
         {
             if(model==null||index<0||index>=(derived?8:4)||!BeginInformation())return;
