@@ -4,7 +4,9 @@ using System.Linq;
 using IBM.Presentation.UI;
 using TMPro;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace IBM.Editor.UI
@@ -94,6 +96,14 @@ namespace IBM.Editor.UI
         public static void Build()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first.");
+            // Generate assets in an owned temporary scene, without dirtying the owner's open scene.
+            var previous=SceneManager.GetActiveScene();
+            var temporary=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            try {SceneManager.SetActiveScene(temporary);BuildInScene();}
+            finally {SceneManager.SetActiveScene(previous);EditorSceneManager.CloseScene(temporary,true);}
+        }
+        static void BuildInScene()
+        {
             shared=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
             BuildArtBounds();
             var row=BuildRow(false);var effect=BuildRow(true);var phase=BuildPhase();
@@ -116,7 +126,7 @@ namespace IBM.Editor.UI
             v.portraitRect=Art("PortraitSocket",v.introduction,"card_surface",Hex("DFC5A4")).rectTransform;v.portraitSize=Size(v.portraitRect,360,380);
             v.portrait=ContentIcon("Portrait",v.portraitRect,null,100);Fill(v.portrait.rectTransform);v.portrait.rectTransform.offsetMin=new Vector2(12,12);v.portrait.rectTransform.offsetMax=new Vector2(-12,-12);
             v.identityRect=Node("Identity",v.introduction);Vertical(v.identityRect,0,16);Size(v.identityRect).flexibleWidth=1;
-            v.nameLabel=Text("Name",v.identityRect,62,true);var badgeLine=Node("TypeBadgeLine",v.identityRect);Horizontal(badgeLine,0,0);var badge=Card("TypeBadge",badgeLine,Gold,12);Size(badge).preferredWidth=250;v.typeLabel=Text("Type",badge,52,true);v.typeLabel.alignment=TextAlignmentOptions.Center;
+            v.nameLabel=Text("Name",v.identityRect,62,true);var badgeLine=Node("TypeBadgeLine",v.identityRect);Horizontal(badgeLine,0,0);var badge=Card("TypeBadge",badgeLine,Gold,12);Size(badge).preferredWidth=250;Size(badge).flexibleWidth=0;v.typeLabel=Text("Type",badge,52,true);v.typeLabel.alignment=TextAlignmentOptions.Center;
             var target=Node("Target",v.identityRect);Horizontal(target);v.targetIcon=ContentIcon("TargetIcon",target,shared.Sprite("combat.target"),68);v.targetLabel=Text("Label",target,48);Size(v.targetLabel).flexibleWidth=1;
             v.status=Text("Status",v.identityRect,38);
             var hp=Card("Health",v.content,Cream,16);var hpRow=Node("Labels",hp);Horizontal(hpRow);v.hpLabel=Text("Label",hpRow,52,true);Size(v.hpLabel).flexibleWidth=1;v.hpValue=Text("Value",hpRow,52,true);Size(v.hpValue).flexibleWidth=1;v.hpValue.alignment=TextAlignmentOptions.TopRight;v.hpFill=Progress("HealthBar",hp,Hex("36DE13"));
