@@ -107,7 +107,7 @@ namespace IBM.Editor.UI
             view.background=Skin(root,skin.cardBase);view.background.raycastTarget=true;
             view.button=root.gameObject.AddComponent<Button>();view.button.targetGraphic=view.background;
             var colors=view.button.colors;colors.highlightedColor=new Color(1,1,1,.96f);colors.pressedColor=new Color(.84f,.90f,1);colors.selectedColor=Color.white;view.button.colors=colors;
-            view.selection=root.gameObject.AddComponent<Outline>();view.selection.effectColor=new Color(1,1,1,.85f);view.selection.effectDistance=new Vector2(3,-3);view.selection.enabled=false;
+            view.selection=root.gameObject.AddComponent<Outline>();view.selection.effectColor=new Color32(92,158,101,255);view.selection.effectDistance=new Vector2(3,-3);view.selection.enabled=false;
             view.iconSocket=Skin(Node("IconSocket",root),skin.iconSocket);
             view.icon=Icon("PowerIcon",view.iconSocket.transform,catalog.IconFor("whirlwind"),.047f,.047f,.953f,.953f);
             view.nameplate=Skin(Node("Nameplate",root),skin.nameplate);
