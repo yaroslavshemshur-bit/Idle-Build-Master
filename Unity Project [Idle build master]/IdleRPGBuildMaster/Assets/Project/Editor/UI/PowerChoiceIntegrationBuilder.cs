@@ -22,6 +22,12 @@ namespace IBM.Editor.UI
             // Save only owned assets; do not save unrelated dirty font caches or the owner's scene.
             AssetDatabase.SaveAssetIfDirty(AssetDatabase.LoadAssetAtPath<PowerChoiceCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoiceCatalog.asset"));
         }
+        [MenuItem("IBM/UI/Apply R19 Power Choice")]
+        public static void ApplyR19()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first.");
+            Edit(Folder+"PowerChoicePanel.prefab",root=>ApplyPanel(root.GetComponent<PowerChoicePanelPresenter>()));
+        }
         internal static void Edit(string path,Action<GameObject> action)
         {
             string original=System.IO.File.ReadAllText(path);
@@ -96,6 +102,7 @@ namespace IBM.Editor.UI
                 panel.ownedScroll.movementType=ScrollRect.MovementType.Clamped;panel.ownedScroll.scrollSensitivity=36;
             }
             if(panel.confirm==null)panel.confirm=Button("ConfirmPower",panel.transform,shared,out panel.confirmText);
+            if(panel.myPowers==null)panel.myPowers=Button("MyPowers",panel.transform,shared,out panel.myPowersText);
             if(panel.error==null)panel.error=Text("ChoiceError",panel.transform,shared,28);
             panel.Bind(null);EditorUtility.SetDirty(panel);
         }

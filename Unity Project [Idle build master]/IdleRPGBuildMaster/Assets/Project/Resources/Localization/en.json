@@ -1500,7 +1500,7 @@
     { "key": "swap.price.pending", "text": "Price unavailable" },
     { "key": "power.choice.title", "text": "Choose a New Power!" },
     { "key": "power.choice.level", "text": "Lv." },
-    { "key": "power.choice.confirm", "text": "Choose {name}" },
+    { "key": "power.choice.confirm", "text": "Confirm choice" },
     { "key": "power.choice.context", "text": "Milestone {point}. Select one Power. Combat continues." },
     { "key": "power.choice.build", "text": "Current build ({count}):" },
     { "key": "power.choice.candidate", "text": "Unlocked in PowerDex. Not yet acquired this run." },
@@ -1832,6 +1832,7 @@
     {"key":"r03.field.Accuracy","text":"Accuracy"},
     {"key":"r03.field.Evasion","text":"Evasion"},
     {"key":"r03.field.AttackSpeedRating","text":"Attack Speed rating"},
-    {"key":"r03.field.RegenPerSecond","text":"Regen"}
+    {"key":"r03.field.RegenPerSecond","text":"Regen"},
+    {"key": "power.choice.my", "text": "My Powers"}
   ]
 }
