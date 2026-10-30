@@ -90,7 +90,7 @@ namespace IBM.Tests.EditMode
         }
         [TestCase(1206,2622,"ru",false)][TestCase(1206,2622,"en",true)]
         [TestCase(1080,1920,"ru",true)][TestCase(1080,1920,"en",false)]
-        public void R04HeaderFitsR01SafeAreaAndLeavesButtonsAndScrollUnchanged(int width,int height,string language,bool inset)
+        public void R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(int width,int height,string language,bool inset)
         {
             WithHero((hero,port)=>
             {
@@ -104,9 +104,26 @@ namespace IBM.Tests.EditMode
                 Assert.That(rect.anchorMin,Is.EqualTo(new Vector2(0,LowerWindowLayout.Bottom)));Assert.That(rect.anchorMax,Is.EqualTo(new Vector2(1,LowerWindowLayout.Top)));
                 panel.title.ForceMeshUpdate(true,true);Assert.That(panel.title.isTextOverflowing,Is.False);Assert.That(panel.title.isTextTruncated,Is.False);
                 Assert.That(panel.title.text,Is.EqualTo(GameLocalization.Text("powers.browser.title")+" · 1"));
-                Assert.That(panel.currentText.text,Is.EqualTo(GameLocalization.Text("powers.browser.current")+" · 1"));
-                Assert.That(panel.libraryText.text,Is.EqualTo(GameLocalization.Text("powers.browser.library")+" · 10"));
+                Assert.That(panel.currentText.text,Is.EqualTo(GameLocalization.Text("powers.browser.current")));
+                Assert.That(panel.libraryText.text,Is.EqualTo(GameLocalization.Text("powers.browser.library")));
                 Assert.That(((RectTransform)panel.currentTab.transform).rect.height,Is.EqualTo(panel.catalog.tabHeight));
+                Assert.That(panel.catalog.tabHeight,Is.EqualTo(96));
+                var left=(RectTransform)panel.currentTab.transform;var right=(RectTransform)panel.libraryTab.transform;
+                Assert.That(left.rect.width,Is.EqualTo(right.rect.width).Within(.01));
+                Assert.That(right.anchoredPosition.x-left.anchoredPosition.x-left.rect.width,Is.EqualTo(panel.catalog.tabSpacing).Within(.01));
+                foreach(int tab in new[]{0,1})
+                {
+                    (tab==0?panel.currentTab:panel.libraryTab).onClick.Invoke();panel.Reflow();
+                    var active=tab==0?panel.currentTab:panel.libraryTab;var inactive=tab==0?panel.libraryTab:panel.currentTab;
+                    Assert.That(UnityEditor.AssetDatabase.GetAssetPath(active.image.sprite),Does.EndWith("Settings/Owner/settings_segment_selected.png"));
+                    Assert.That(UnityEditor.AssetDatabase.GetAssetPath(inactive.image.sprite),Does.EndWith("Settings/Owner/settings_segment_unselected.png"));
+                    Assert.That(active.image.type,Is.EqualTo(Image.Type.Sliced));Assert.That(inactive.image.type,Is.EqualTo(Image.Type.Sliced));
+                    Assert.That(active.image.pixelsPerUnitMultiplier,Is.EqualTo(1));Assert.That(inactive.image.pixelsPerUnitMultiplier,Is.EqualTo(2));
+                    Assert.That((tab==0?panel.currentText:panel.libraryText).color,Is.EqualTo(Color.white));
+                    Assert.That((tab==0?panel.libraryText:panel.currentText).color,Is.EqualTo(panel.catalog.cardStyle.ink));
+                    foreach(var label in new[]{panel.currentText,panel.libraryText})
+                    {label.ForceMeshUpdate(true,true);Assert.That(label.isTextOverflowing,Is.False);Assert.That(label.isTextTruncated,Is.False);}
+                }
                 Assert.That(panel.scroll.viewport.rect.height,Is.GreaterThan(50));panel.scroll.verticalNormalizedPosition=0;panel.Reflow();
                 Assert.That(panel.scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01));
             });

@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.PowersBrowserCatalog
   cardStyle: {fileID: 11400000, guid: 8bde8a2c6c0960942a754bde96d1c95d, type: 2}
   cardPrefab: {fileID: 6319218787185633625, guid: d0773540c9172654997d032d8069da08, type: 3}
+  selectedTab: {fileID: 21300000, guid: 8e2f16cb1ad6e9442ad019c5bd36cbe3, type: 3}
+  unselectedTab: {fileID: 21300000, guid: 873efd8f02fe92f49b2564808d700056, type: 3}
   panelTop: 0.55
   padding: 22
   headerHeight: 112
-  tabHeight: 78
+  tabHeight: 96
+  tabSpacing: 18
   spacing: 12

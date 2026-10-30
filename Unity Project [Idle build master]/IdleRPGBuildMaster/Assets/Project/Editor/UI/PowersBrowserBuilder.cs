@@ -89,7 +89,30 @@ namespace IBM.Editor.UI
             string[] ids={"crystal","sword","heart","shield","boot","fire"};string[] sprites={"crystal","effect.Sword","effect.Heart","effect.Shield","effect.Boot","effect.Fire"};
             for(int i=0;i<ids.Length;i++)style.icons[source.icons.Length+i]=new PowerChoiceCatalog.Icon{id=ids[i],sprite=style.shared.Sprite(sprites[i])};
             PowersBrowserIntegrationBuilder.EnsurePresentation(style);
-            catalog.cardStyle=style;EditorUtility.SetDirty(style);EditorUtility.SetDirty(catalog);
+            catalog.cardStyle=style;ConfigureTabStyle(catalog);EditorUtility.SetDirty(style);EditorUtility.SetDirty(catalog);
+        }
+        static void ConfigureTabStyle(PowersBrowserCatalog target)
+        {
+            const string art="Assets/Project/Art/UI/Settings/Owner/";
+            target.selectedTab=AssetDatabase.LoadAssetAtPath<Sprite>(art+"settings_segment_selected.png");
+            target.unselectedTab=AssetDatabase.LoadAssetAtPath<Sprite>(art+"settings_segment_unselected.png");
+            if(target.selectedTab==null||target.unselectedTab==null)throw new InvalidOperationException("Missing Settings segment artwork.");
+            target.tabHeight=96;target.tabSpacing=18;
+        }
+        [MenuItem("IBM/UI/Apply R04 Powers Tabs")]
+        public static void ApplyR04Tabs()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first.");
+            var target=AssetDatabase.LoadAssetAtPath<PowersBrowserCatalog>(Content+"PowersBrowserCatalog.asset");
+            ConfigureTabStyle(target);EditorUtility.SetDirty(target);
+            var root=PrefabUtility.LoadPrefabContents(Folder+"PowersBrowserPanel.prefab");
+            try
+            {
+                var panel=root.GetComponent<PowersBrowserPanelPresenter>();panel.Refresh();
+                PrefabUtility.SaveAsPrefabAsset(root,Folder+"PowersBrowserPanel.prefab");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+            AssetDatabase.SaveAssetIfDirty(target);
         }
         static PowerChoiceCardView BuildCard()
         {

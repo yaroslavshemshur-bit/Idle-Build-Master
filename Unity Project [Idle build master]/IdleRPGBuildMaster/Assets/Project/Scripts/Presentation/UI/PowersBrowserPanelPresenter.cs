@@ -120,17 +120,27 @@ namespace IBM.Presentation.UI
             if(!dirty&&!restorePosition)SavePosition();
             restorePosition=true;
             title.text=GameLocalization.Text("powers.browser.title")+" · "+(Data?.Current.Count??0);
-            currentText.text=GameLocalization.Text("powers.browser.current")+" · "+(Data?.Current.Count??0);
-            libraryText.text=GameLocalization.Text("powers.browser.library")+" · "+(Data?.Library.Count??0);
+            currentText.text=GameLocalization.Text("powers.browser.current");
+            libraryText.text=GameLocalization.Text("powers.browser.library");
             empty.text=GameLocalization.Text(ActiveTab==0?"powers.browser.empty.current":"powers.browser.empty.library");
             empty.gameObject.SetActive(VisibleCount==0);
             foreach(var row in rows)if(row.gameObject.activeSelf)row.RefreshText();
-            var shared=catalog.cardStyle.shared;
-            currentTab.image.sprite=shared.Sprite(ActiveTab==0?"owner.selected":"owner.mode");
-            libraryTab.image.sprite=shared.Sprite(ActiveTab==1?"owner.selected":"owner.mode");
-            currentText.color=ActiveTab==0?Color.white:catalog.cardStyle.ink;
-            libraryText.color=ActiveTab==1?Color.white:catalog.cardStyle.ink;
+            StyleTab(currentTab,currentText,ActiveTab==0);
+            StyleTab(libraryTab,libraryText,ActiveTab==1);
             dirty=true;
+        }
+        void StyleTab(Button button,TMP_Text caption,bool selected)
+        {
+            button.image.sprite=(selected?catalog.selectedTab:catalog.unselectedTab)??
+                catalog.cardStyle.shared.Sprite(selected?"owner.selected":"owner.mode");
+            button.image.type=Image.Type.Sliced;button.image.color=Color.white;
+            // Match the imported Settings segments: 17px blue borders, 30px beige borders / 2.
+            button.image.pixelsPerUnitMultiplier=selected?1:2;
+            caption.color=selected?Color.white:catalog.cardStyle.ink;
+            LowerWindowLayout.Bounds(caption.rectTransform,.04f,.10f,.96f,.90f);
+            caption.margin=new Vector4(10,0,10,0);
+            caption.enableAutoSizing=true;caption.fontSizeMin=22;caption.fontSizeMax=34;
+            caption.textWrappingMode=TextWrappingModes.NoWrap;
         }
         public void Invalidate(){dirty=true;}
         void LateUpdate(){Reflow();}
@@ -145,9 +155,9 @@ namespace IBM.Presentation.UI
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.cardStyle.shared,.88f);
             Top((RectTransform)close.transform,size.x-p-80,18,80,80);
             Top(tabs,p,headerHeight+gap,width,catalog.tabHeight);
-            float half=(width-gap)/2;
+            float half=(width-catalog.tabSpacing)/2;
             Top((RectTransform)currentTab.transform,0,0,half,catalog.tabHeight);
-            Top((RectTransform)libraryTab.transform,half+gap,0,half,catalog.tabHeight);
+            Top((RectTransform)libraryTab.transform,half+catalog.tabSpacing,0,half,catalog.tabHeight);
             float top=headerHeight+catalog.tabHeight+gap*2;
             float height=Mathf.Max(50,size.y-top-p);
             Top(listArea,p,top,width,height);
