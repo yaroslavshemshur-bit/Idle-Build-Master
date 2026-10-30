@@ -38,9 +38,35 @@ namespace IBM.Presentation.UI
             OpenInformation((derived?"derived:":"stat:")+index,()=>{
                 var id=(derived?"derived.":"stat.")+index;
                 string sprite=derived?new[]{"Sword","Sword","Heart","Regen","Shield","Target","Wing","Boot"}[index]:new[]{"str","vit","agi","dex"}[index];
-                return new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index),catalog.Sprite(derived?"derived.icon."+sprite:sprite))
-                    .Add(Info("value"),derived?view.derivedValues[index].text:UiNumber.Format(model.Purchases[index].Value));
+                return new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index)+(derived?"":"\n\n"+GameLocalization.Text("r03.purchased.info")),catalog.Sprite(derived?"derived.icon."+sprite:sprite))
+                    .Add(derived?Info("value"):GameLocalization.Text("r03.purchased"),derived?view.derivedValues[index].text:UiNumber.Format(model.Purchases[index].Value));
             });
+        }
+        public void ShowPrimaryParameterInformation(int index)
+        {
+            if(model?.PrimaryParameters==null||index<0||index>=4||!BeginInformation())return;
+            OpenInformation("primary:"+index,()=>PrimaryParameterInformation(model,index,catalog));
+        }
+        public static InformationContent PrimaryParameterInformation(HeroScreenData data,int index,HeroScreenCatalog catalog)
+        {
+            var parameter=data.PrimaryParameters[index];
+            var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
+                catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),catalog.Sprite(new[]{"str","vit","agi","dex"}[index]));
+            content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
+            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value));
+            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline));
+            foreach(var source in parameter.Sources)
+            {
+                string label=GameLocalization.Text("r03.source."+source.Category);
+                if(!string.IsNullOrEmpty(source.Id))label+=" · "+catalog.Text(source.Id);
+                var m=source.Modifier;
+                string value=source.Category=="reset"?GameLocalization.Text("r03.level")+" "+source.Level:
+                    m.Kind==StatModifierKind.Multiplier?"×"+UiNumber.Format(m.Amount):
+                    m.Kind==StatModifierKind.Conversion?UiNumber.Format(m.Amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
+                    (m.Amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(m.Amount);
+                content.Add(label,value);
+            }
+            return content;
         }
         void ShowCardInformation(EquipmentCardView card)
         {

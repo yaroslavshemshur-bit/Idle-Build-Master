@@ -147,10 +147,10 @@ namespace IBM.Tests.EditMode
             var state=State();state.Account.CollectionCounters[new ContentId("C005")]=1;state.Account.CollectionCounters[new ContentId("C001")]=10;
             var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;var old= combat.Actors.Single(a=>a.IsHero);old.Hp=old.MaxHp.Divide(GameNumber.FromInt64(2));var hp=old.MaxHp;
             var s=new GameSession(new GameState(state.Account,state.Run,combat,versions,state.Random,state.Offline),content);
-            var vitality=s.ReadHeroScreen(balance,1).Purchases[(int)PrimaryStatKind.Vitality].Value;
+            var vitality=s.ReadHeroScreen(balance,1).PrimaryParameters[(int)PrimaryStatKind.Vitality].Value;
             Assert.That(Claim(s,"C005",1).Status,Is.EqualTo(CommandStatus.Applied));var hero=s.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero);
             Assert.That(hero.MaxHp.CompareTo(hp),Is.GreaterThan(0));Assert.That(hero.MaxHp,Is.EqualTo(new CatalogHeroStatSnapshotProvider(content,balance).Resolve(s.CaptureAtSafePoint()).MaxHp));
-            Assert.That(s.ReadHeroScreen(balance,1).Purchases[(int)PrimaryStatKind.Vitality].Value,Is.EqualTo(vitality.Multiply(GameNumber.Create(11,-1))));
+            Assert.That(s.ReadHeroScreen(balance,1).PrimaryParameters[(int)PrimaryStatKind.Vitality].Value,Is.EqualTo(vitality.Multiply(GameNumber.Create(11,-1))));
             Assert.That(hero.Hp.Divide(hero.MaxHp).ToBoundedDouble(),Is.EqualTo(.5).Within(1e-12));
             var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));var e=content.Encounters[content.Stages[content.StartingStageId].EncounterIds[0]];
             Assert.That(policy.Resolve(e,s.CaptureAtSafePoint(),new Pcg32(1,2)).ExpGranted,Is.EqualTo(e.ExpBudget));Claim(s,"C001",1);

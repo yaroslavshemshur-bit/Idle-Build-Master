@@ -26,6 +26,8 @@ namespace IBM.Presentation.UI
         public TMP_Text pendingEquipmentCount;
         public Button[] tabs,modes;
         public TMP_Text[] statValues,statGains,statPrices,derivedValues;
+        [System.NonSerialized] public TMP_Text[] primaryValues;
+        [System.NonSerialized] public Button[] primaryInfo;
         public HoldPurchaseButton[] purchases;
         public Button[] statInfo,derivedInfo;
         public Button expButton;

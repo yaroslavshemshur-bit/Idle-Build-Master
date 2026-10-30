@@ -25,6 +25,7 @@ namespace IBM.Application
         public GameNumber Exp { get; internal set; }
         public GameNumber ExpMultiplier { get; internal set; }
         public DerivedStats Derived { get; internal set; }
+        public IReadOnlyList<PrimaryParameterData> PrimaryParameters { get; internal set; }
         public IReadOnlyList<PurchaseData> Purchases { get; internal set; }
         public IReadOnlyList<ActorData> Actors { get; internal set; }
         public IReadOnlyList<string> OwnedPowers { get; internal set; }
@@ -34,6 +35,22 @@ namespace IBM.Application
         public bool IsBoss { get; internal set; }
         public long BossBreakRequired { get; internal set; }
         public double BossSeconds { get; internal set; }
+    }
+    public readonly struct PrimaryParameterData
+    {
+        public readonly PrimaryStatKind Stat;
+        public readonly GameNumber Value, Baseline;
+        public readonly IReadOnlyList<HeroStatSource> Sources;
+        public PrimaryParameterData(PrimaryStatKind stat, GameNumber value, GameNumber baseline, IReadOnlyList<HeroStatSource> sources)
+        { Stat=stat; Value=value; Baseline=baseline; Sources=sources; }
+    }
+    public readonly struct HeroStatSource
+    {
+        public readonly string Category, Id;
+        public readonly StatModifier Modifier;
+        public readonly int Level;
+        public HeroStatSource(string category,string id,StatModifier modifier,int level=0)
+        { Category=category; Id=id; Modifier=modifier; Level=level; }
     }
     public readonly struct PurchaseData
     {
@@ -94,9 +111,8 @@ namespace IBM.Application
                 run.PurchasedStats.TryGetValue(id,out long owned);
                 long count=buyMode==0?StatPurchaseQuote.Affordable(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
                 var cost=StatPurchaseQuote.TotalCost(stat,owned,count,balance);
-                var value=heroStats.ResolvePrimary(run,combat,stat,_state.Account);
-                var future=run.Copy(); future.PurchasedStats[id]=owned+count;
-                var gain=heroStats.ResolvePrimary(future,combat,stat,_state.Account).Subtract(value);
+                var value=GameNumber.FromInt64(owned);
+                var gain=GameNumber.FromInt64(count);
                 purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(cost)>=0));
             }
             ActorState target=null;
@@ -150,6 +166,7 @@ namespace IBM.Application
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
+                PrimaryParameters=heroStats.ReadPrimaryParameters(run,combat,_state.Account),
                 Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
                 IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };
         }

@@ -28,18 +28,44 @@ namespace IBM.Application
         public GameNumber ResolvePrimary(RunState run, CombatState combat, PrimaryStatKind stat,AccountState account=null) =>
             Resolver(run, combat,account).Resolve((CombatStat)(int)stat);
 
-        private CombatStatResolver Resolver(RunState run, CombatState combat,AccountState account)
+        public IReadOnlyList<PrimaryParameterData> ReadPrimaryParameters(RunState run,CombatState combat,AccountState account=null)
+        {
+            var sources=new List<HeroStatSource>();
+            var resolver=Resolver(run,combat,account,sources);
+            var result=new List<PrimaryParameterData>();
+            var baseline=PrimaryStatProgression.Resolve(run,_balance,account);
+            var values=new[]{baseline.Strength,baseline.Vitality,baseline.Agility,baseline.Dexterity};
+            for(int i=0;i<4;i++)
+            {
+                var selected=new List<HeroStatSource>();
+                foreach(var source in sources)if(source.Modifier.Target==(CombatStat)i)selected.Add(source);
+                result.Add(new PrimaryParameterData((PrimaryStatKind)i,resolver.Resolve((CombatStat)i),values[i],selected.AsReadOnly()));
+            }
+            return result.AsReadOnly();
+        }
+
+        private CombatStatResolver Resolver(RunState run, CombatState combat,AccountState account,List<HeroStatSource> sources=null)
         {
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = new List<StatModifier>();
             modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,CollectionBonus.Vitality)));
+            Trace(sources,"collections","",modifiers,0);
+            if(sources!=null)for(int i=0;i<4;i++)
+            {
+                string suffix=ResetRules.StatSuffix((PrimaryStatKind)i);
+                foreach(var id in new[]{suffix,"amp."+suffix})
+                    if(ResetRules.Level(account,id)>0)sources.Add(new HeroStatSource("reset","reset.upgrade."+id+".name",
+                        new StatModifier((CombatStat)i,StatModifierKind.Flat,GameNumber.Zero),ResetRules.Level(account,id)));
+            }
             var powers = new List<ContentId>(run.OwnedPowers);
             powers.Sort();
             foreach (var powerId in powers)
             {
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
+                int start=modifiers.Count;
                 AddPassive(power.EffectIds, modifiers);
+                Trace(sources,"power",powerId.Value,modifiers,start);
             }
             var itemIds = new List<ulong>(run.EquippedItems.Values);
             itemIds.Sort();
@@ -51,12 +77,18 @@ namespace IBM.Application
                     if (candidate.InstanceId == id) { item = candidate; break; }
                 if (item == null || !_catalog.Items.TryGetValue(item.DefinitionId, out var definition))
                     throw new InvalidOperationException("Equipped item is absent from inventory or catalog.");
+                int start=modifiers.Count;
                 AddPassive(definition.EffectIds, modifiers);
+                Trace(sources,"equipment",definition.Id.Value,modifiers,start);
                 if (item.Procedural)
                 {
                     gear = gear ?? new ProceduralGearGenerator(_catalog, _balance);
                     foreach (var affixId in item.AffixIds)
+                    {
+                        start=modifiers.Count;
                         modifiers.Add(gear.ResolveAffix(affixId, item.ItemLevel));
+                        Trace(sources,"equipment",definition.Id.Value,modifiers,start);
+                    }
                 }
             }
             foreach (var active in combat.Effects)
@@ -65,12 +97,22 @@ namespace IBM.Application
                     var effect = _catalog.Effects[active.DefinitionId];
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
+                    int start=modifiers.Count;
                     for (int i = 0; i < active.Stacks; i++)
                         modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                             effect.Magnitude, effect.SourceStat));
+                    Trace(sources,"effect",effect.Id.Value,modifiers,start);
                 }
             return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance,account),
                 _balance, modifiers);
+        }
+
+        private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start)
+        {
+            if(sources==null)return;
+            for(int i=start;i<modifiers.Count;i++)
+                if(modifiers[i].Kind!=StatModifierKind.Multiplier||modifiers[i].Amount!=GameNumber.One)
+                    sources.Add(new HeroStatSource(category,id,modifiers[i]));
         }
 
         private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers)
