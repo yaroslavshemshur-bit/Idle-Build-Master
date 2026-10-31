@@ -146,8 +146,8 @@ Transform:
   m_GameObject: {fileID: 296230689}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5629363, z: 1}
-  m_LocalScale: {x: 0.9182687, y: 0.9182687, z: 0.9182687}
+  m_LocalPosition: {x: 0, y: 5, z: 1}
+  m_LocalScale: {x: 0.390625, y: 0.390625, z: 0.390625}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1625924538}
@@ -165,8 +165,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.BattleBackdropLayout
   worldCamera: {fileID: 836013371}
-  coveredScreenHeight: 0.56
-  framingZoom: 1.12
+  safeArea: {fileID: 2093541023}
+  panelTop: 0.525
 --- !u!212 &296230692
 SpriteRenderer:
   serializedVersion: 3
@@ -216,7 +216,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1530649402597560207, guid: 29b14fb4e8865b242a961079fed872a8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3f6c23fee1c10214a809bf117f17cfa6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1832,3 +1832,8 @@ SceneRoots:
   - {fileID: 1538148962}
   - {fileID: 2093541021}
   - {fileID: 597577299}
+--- !u!224 &2093541023 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4941140530554820201, guid: 1877d74da33866743a62b0d77e88a143, type: 3}
+  m_PrefabInstance: {fileID: 2093541021}
+  m_PrefabAsset: {fileID: 0}

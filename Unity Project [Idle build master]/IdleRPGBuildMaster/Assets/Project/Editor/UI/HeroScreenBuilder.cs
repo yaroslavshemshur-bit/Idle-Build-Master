@@ -131,6 +131,7 @@ namespace IBM.Editor.UI
             SettingsScreenBuilder.Attach(presenter);
             WorldScreenBuilder.Attach(view);
             HeroShellIntegrationBuilder.Apply(view);
+            R16R17Authoring.ConfigureHeader(view);
             PrefabUtility.SaveAsPrefabAsset(ui.gameObject,Prefabs+"UiRoot.prefab");UnityEngine.Object.DestroyImmediate(ui.gameObject);
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"UiRoot.prefab"));presenter=instance.GetComponentInChildren<HeroScreenPresenter>();presenter.worldCamera=camera;presenter.worldRoot=world.transform;presenter.backdrop=bgRenderer;
             var boot=root.AddComponent<HeroScreenBootstrap>();boot.gameRoot=game;boot.presenter=presenter;
@@ -138,6 +139,7 @@ namespace IBM.Editor.UI
             UnityEngine.Application.runInBackground=true;
             PlayerSettings.runInBackground=true;
             EditorSceneManager.SaveScene(scene,"Assets/Scenes/HeroScreen.unity");AssetDatabase.SaveAssets();
+            R16R17Authoring.Apply();
             Debug.Log("HERO_SCREEN_BUILD_COMPLETE");
         }
         static TMP_FontAsset BodyFont()
@@ -209,6 +211,7 @@ namespace IBM.Editor.UI
             for(int i=0;i<3;i++){var slot=Panel("Effect"+i,effectRow,0,0,1,1,Dark);slot.gameObject.AddComponent<LayoutElement>().preferredWidth=63;Icon("Icon",slot,"exp",0,0,.6f,1);hud.effectIcons[i]=slot.Find("Icon").GetComponent<Image>();hud.effectCounts[i]=Label("Count",slot,"empty",.48f,0,1,1,14,Color.white);}
             hud.damage=Label("Damage",root,"empty",0,-1.0f,1,-.5f,46,Color.white);Outline(hud.damage);
             ApplyActorSkin(hud);
+            R16R17Authoring.ConfigureActor(hud);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Prefabs+"ActorHud.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);return prefab.GetComponent<ActorHudView>();
         }
         static void BuildDialog(HeroScreenView v,Transform parent)

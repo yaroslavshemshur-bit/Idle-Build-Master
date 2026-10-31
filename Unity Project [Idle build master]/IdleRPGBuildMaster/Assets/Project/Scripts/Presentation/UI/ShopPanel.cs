@@ -70,8 +70,9 @@ namespace IBM.Presentation.UI
             check=MakeButton("Check",offlineCard,out checkLabel);LowerWindowLayout.Bounds((RectTransform)check.transform,.06f,.20f,.49f,.31f);
             abandon=MakeButton("Abandon",offlineCard,out abandonLabel);LowerWindowLayout.Bounds((RectTransform)abandon.transform,.51f,.20f,.94f,.31f);
             var close=MakeButton("Close",offlineCard,out closeLabel);LowerWindowLayout.Bounds((RectTransform)close.transform,.22f,.06f,.78f,.17f);
-            collections=MakeButton("TopCollections",view.worldButton.transform.parent,out collectionsLabel);
-            var cr=(RectTransform)collections.transform;cr.anchorMin=new Vector2(.72f,.535f);cr.anchorMax=new Vector2(.97f,.575f);cr.offsetMin=cr.offsetMax=Vector2.zero;collectionsLabel.fontSize=26;
+            if(view.combatHeader!=null){collections=view.combatHeader.collections;collectionsLabel=view.combatHeader.collectionsLabel;}
+            else {collections=MakeButton("TopCollections",view.worldButton.transform.parent,out collectionsLabel);
+            var cr=(RectTransform)collections.transform;cr.anchorMin=new Vector2(.72f,.535f);cr.anchorMax=new Vector2(.97f,.575f);cr.offsetMin=cr.offsetMax=Vector2.zero;collectionsLabel.fontSize=26;}
             window.gameObject.SetActive(false);
         }
         void Wire()

@@ -196,7 +196,7 @@ namespace IBM.Presentation.UI
                     view.dialog.SetActive(false);view.equipment?.Refresh();Refresh();ShowPanel(GameplayPanel.Reset);
                 };
             }
-            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>{view.SetNavigationNotification((int)GameplayPanel.Collections,false);if(shop!=null)shop.collections.image.color=visible?new Color(1,.9f,.55f):Color.white;};
+            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>{view.SetNavigationNotification((int)GameplayPanel.Collections,false);if(view.combatHeader!=null)view.combatHeader.collectionsBadge.SetActive(visible);else if(shop!=null)shop.collections.image.color=visible?new Color(1,.9f,.55f):Color.white;};
                 view.collections.SourceRequested+=stage=>{OpenWorld();if(WorldOpen&&!view.world.OpenSource(stage))Show(catalog.Text("world"),WorldScreenPresenter.T("UnknownStage"));};}
             view.dialogClose.onClick.AddListener(()=>
             {
@@ -383,6 +383,7 @@ namespace IBM.Presentation.UI
         {
             if(port==null||view.powersBrowser==null)return;
             model=port.Read(mode);
+            if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(model.PowerOffer.Count==0){OpenPowersBrowser();return;}
             view.powersBrowser.RefreshFromPort();
             if(view.powersBrowser.Data==null)return;
@@ -447,9 +448,9 @@ namespace IBM.Presentation.UI
             var resetWasActive=view.resetFlow?.Active==true;view.resetFlow?.RefreshFromPort();
             if(!resetWasActive&&view.resetFlow?.Phase==ResetFlowPhase.Result&&model.PowerOffer.Count==0)ShowPanel(GameplayPanel.Reset);
             view.location.text=catalog.Text(model.LocationId);
-            view.stage.text=catalog.Text("stage")+" "+model.Stage+" / "+model.StageCount;
+            view.stage.text=CombatHeaderView.StageLabel(catalog.Text("stage"),model.LocationId,model.Stage);
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
-            if(model.IsBoss){view.stage.text=catalog.Text("boss");view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
+            if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=catalog.Text("exp.multiplier")+" ×"+UiNumber.Format(model.ExpMultiplier);
             if(shop!=null){shop.RefreshView(!RequiredChoice());if(RequiredChoice())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Магазин","Shop");}
@@ -460,6 +461,7 @@ namespace IBM.Presentation.UI
             view.autoPush.text=catalog.Text("auto.title");view.autoPushState.text=catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
             bool fortify=model.IsBoss&&model.BossPhase=="fortify";view.progress.transform.parent.gameObject.SetActive(fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
+            if(view.combatHeader!=null){view.stageTrack.SetActive(false);view.battles.gameObject.SetActive(model.IsBoss);view.combatHeader.Refresh(model.IsBoss?1:model.Required,model.Clears,model.AutoPush);}
             view.progress.fillAmount=(float)model.Progress;
             if(model.IsBoss&&model.BossPhase=="fortify")view.progress.fillAmount=model.BossBreakRequired>0?(float)model.BossBreak/model.BossBreakRequired:0;
             for(int i=0;i<3;i++){var panel=view.modes[i].GetComponent<UiRoundedPanel>();panel.SetPalette(mode==new[]{1,10,0}[i]?UiPanelPalette.Blue:UiPanelPalette.Inset);panel.color=Color.white;view.modes[i].GetComponentInChildren<TMP_Text>().color=mode==new[]{1,10,0}[i]?Color.white:catalog.ink;}
@@ -559,11 +561,13 @@ namespace IBM.Presentation.UI
             view.powerInfo.gameObject.SetActive(active);view.dialogBody.gameObject.SetActive(!active);
             view.choicesRoot.parent.gameObject.SetActive(!active);
         }
+        private readonly CombatSlots combatSlots=new CombatSlots();
+        private readonly Vector3[] combatCorners=new Vector3[4];
         private void SyncActors()
         {
+            combatSlots.Begin(model.RunId,model.EncounterToken);
             removals.Clear();foreach(var pair in actors){bool found=false;foreach(var a in model.Actors)if(a.Id==pair.Key){found=true;break;}if(!found)removals.Add(pair.Key);}
             foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
-            int enemySlot=0;
             foreach(var data in model.Actors)
             {
                 if(!actors.TryGetValue(data.Id,out var a))
@@ -571,7 +575,7 @@ namespace IBM.Presentation.UI
                  a.oldHp=data.Hp;a.flash=0;actors.Add(data.Id,a);var binding=a;
                  a.hud.inspect.onClick.AddListener(()=>ShowActorInformation(binding.data));
                  HookEffectInformation(a.hud);}
-                a.data=data;a.slot=data.Hero?-1:enemySlot++;
+                a.data=data;a.slot=data.Hero?-1:combatSlots.Get(data.Id);
                 a.visual.gameObject.SetActive(data.Life!=ActorLifeState.Dead);a.hud.gameObject.SetActive(data.Life!=ActorLifeState.Dead);
                 string icon=data.Hero?"hero":catalog.Sprite(data.DefinitionId)!=null?data.DefinitionId:"goblin";
                 a.visual.body.sprite=catalog.Sprite(icon);
@@ -587,7 +591,7 @@ namespace IBM.Presentation.UI
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);
                     if(!visible)continue;var effect=data.Effects[i];
                     a.hud.effectIcons[i].sprite=catalog.Sprite(effect.Id)??catalog.Sprite("exp");
-                    a.hud.effectCounts[i].text=effect.Stacks+"\n"+effect.Seconds.ToString("0.0")+catalog.Text("seconds.short");
+                    a.hud.effectCounts[i].text=effect.Stacks>1?effect.Stacks.ToString():"";
                 }
                 if(data.Life==ActorLifeState.Downed||data.Life==ActorLifeState.Reviving)a.hud.title.text=catalog.Text("recovering");
                 if(combatFeedback!=null&&!combatFeedback.HasEventPort&&data.Hp.CompareTo(a.oldHp)<0)combatFeedback.Observe(data.Id,a.oldHp.Subtract(data.Hp),false,data.Hero);
@@ -599,21 +603,36 @@ namespace IBM.Presentation.UI
             combatFeedback?.RestoreCamera();
             view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.powerChoice!=null)((RectTransform)view.powerChoice.transform).anchorMax=new Vector2(1,catalog.panelTop);
-            var corners=new Vector3[4];view.battleViewport.GetWorldCorners(corners);
-            var rect=new Rect(corners[0],corners[2]-corners[0]);
+            var safeRoot=view.GetComponentInChildren<SafeAreaRoot>(true);
+            if(safeRoot==null)safeRoot=view.GetComponentInParent<SafeAreaRoot>();
+            var safeTransform=safeRoot!=null?(RectTransform)safeRoot.transform:view.actorHudLayer;
+            safeTransform.GetWorldCorners(combatCorners);
+            var canvas=view.GetComponentInParent<Canvas>();
+            var uiCamera=canvas!=null&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null;
+            Vector2 bottom=RectTransformUtility.WorldToScreenPoint(uiCamera,combatCorners[0]);
+            Vector2 top=RectTransformUtility.WorldToScreenPoint(uiCamera,combatCorners[2]);
+            var rect=new Rect(bottom,top-bottom);
+            float s=rect.width/1206f;
             foreach(var pair in actors)
             {
-                var a=pair.Value;bool hero=a.data.Hero;int col=a.slot%3,row=a.slot/3;
-                float x=hero?.20f:.48f+col*.19f;float y=hero?.31f:.26f+row*.49f;
-                float jitter=hero?0:catalog.enemyJitter*((a.data.Id%17)/8f-1);
-                Vector3 point=new Vector3(rect.x+rect.width*(x+jitter),rect.y+rect.height*y,10);
-                var pos=worldCamera.ScreenToWorldPoint(point);pos.z=0;a.visual.transform.position=pos;
-                float pixels=rect.height*(hero?.49f:.33f);var sprite=a.visual.body.sprite;
-                if(sprite!=null)a.visual.transform.localScale=Vector3.one*(pixels/worldCamera.pixelHeight*(worldCamera.orthographicSize*2)/sprite.bounds.size.y);
-                a.visual.body.sortingOrder=20-row;
-                var hudPoint=new Vector2(point.x,point.y+pixels*.57f);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,hudPoint,null,out var local);
-                ((RectTransform)a.hud.transform).anchoredPosition=local;
+                var a=pair.Value;bool boss=model!=null&&model.IsBoss&&!a.data.Hero;
+                Vector2 foot=CombatComposition.Foot(rect,a.slot,boss,out float maxHeight);
+                var sprite=a.visual.body.sprite;if(sprite==null)continue;
+                var visible=catalog.VisibleBounds(sprite);
+                float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:.17f)/visible.width,maxHeight/visible.height);
+                float bodyHeight=visible.height*pixelsPerUnit;
+                var origin=foot-new Vector2(visible.center.x,visible.yMin)*pixelsPerUnit;
+                var pos=worldCamera.ScreenToWorldPoint(new Vector3(origin.x,origin.y,-worldCamera.transform.position.z));pos.z=0;
+                a.visual.transform.position=pos;
+                a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
+                a.visual.body.sortingOrder=a.slot>=3?19:20;
+                float hudTop=foot.y+bodyHeight+62*s;
+                float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x+clickWidth/2,hudTop),uiCamera,out var localTop);
+                var root=(RectTransform)a.hud.transform;root.anchorMin=root.anchorMax=Vector2.one*.5f;root.pivot=new Vector2(.5f,0);
+                root.anchoredPosition=localFoot;root.sizeDelta=new Vector2((localTop.x-localFoot.x)*2,localTop.y-localFoot.y);
+                if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);}
                 a.hud.damage.gameObject.SetActive(false);
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white;

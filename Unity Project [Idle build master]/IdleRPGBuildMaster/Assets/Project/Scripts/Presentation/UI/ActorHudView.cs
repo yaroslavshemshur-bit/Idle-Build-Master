@@ -5,6 +5,7 @@ namespace IBM.Presentation.UI
 {
     public sealed class ActorHudView : MonoBehaviour
     {
+        public RectTransform compactRoot;
         public TMP_Text title,hp,effects,damage;
         public Image health,readiness;
         public GameObject target;

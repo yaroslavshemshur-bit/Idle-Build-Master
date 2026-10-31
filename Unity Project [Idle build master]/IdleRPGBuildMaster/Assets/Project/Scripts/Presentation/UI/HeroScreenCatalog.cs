@@ -9,7 +9,15 @@ namespace IBM.Presentation.UI
     {
         [Serializable] public struct Entry { public string id; public string text; public Sprite sprite; }
         public Entry[] entries=Array.Empty<Entry>();
+        [Serializable] public struct ActorBounds { public Sprite sprite; public Rect local; }
+        public ActorBounds[] actorBounds=Array.Empty<ActorBounds>();
+        public Rect VisibleBounds(Sprite sprite)
+        {foreach(var item in actorBounds)if(item.sprite==sprite)return item.local;return new Rect(sprite.bounds.min,sprite.bounds.size);}
         public TMP_FontAsset font;
+        [Serializable] public struct LocationBackdrop { public string locationId; public Sprite sprite; }
+        public LocationBackdrop[] locationBackdrops=Array.Empty<LocationBackdrop>();
+        public Sprite Backdrop(string locationId)
+        {foreach(var item in locationBackdrops)if(item.locationId==locationId&&item.sprite!=null)return item.sprite;return backdrop;}
         public TMP_FontAsset bodyFont;
         public Sprite panel, button, backdrop;
         public Color ink=new Color(.17f,.12f,.23f), blue=new Color(.16f,.34f,.67f), cream=new Color(.91f,.83f,.70f);
