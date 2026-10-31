@@ -1,113 +1,71 @@
-# R10 — актуальная интеграционная база после R10.2
+# R10 — актуальная интеграционная база после R10.3
 
-## Уточнения владельца для R10.3 — 2026-10-31
+2026-10-31. **На проверке управляющего чата**. База `dev / 7a6d9ec`, ветка `feature/r10-3-economy`; merge выполняет управляющий чат. Контракт [R09](R09_Large_Numbers_Contract.md). Историческая база и evidence [R10.2](../Правки/Reports/R10.2.md) сохранены; текущий отчет [R10.3](../Правки/Reports/R10.3.md).
 
-- Не ограничивать коэффициенты/пакеты и не вводить отказ покупки из-за вычислительного бюджета.
-- В интерфейсе показывать дешевую приблизительную оценку с `~`; точный расчет запускать только по нажатию покупки. Пополнение валюты не должно перезапускать точную котировку.
-- Если вычисление не завершилось быстро, продолжать его порциями; игра продолжается. На кнопке показывать только `...`, без текста «Расчёт». Повторное нажатие не создает дополнительные покупки.
-- Бюджет Max фиксируется **в момент нажатия**. Новые поступления не включаются в эту покупку и сохраняются в актуальном балансе. Перед применением повторно проверить run/уровень/доступ/достаточность текущего баланса; стоимость, результат и отметка операции фиксируются атомарно.
-- Приблизительная подпись не участвует в окончательной проверке доступности/списании. Точный результат не подменять оценкой. Для произвольного баланса время завершения резервного расчета пока не гарантировано.
+## Решения владельца
 
-Реализация R10.3 продолжается в `feature/r10-3-economy`; сведения о завершенной R10.2 ниже остаются исторической базой до финального handoff.
+- GameNumber сохраняется. Историческая совместимость не нужна; несовместимый профиль отклоняется без удаления, перезаписи или создания замены. Пользовательские сохранения не читались.
+- В UI — дешевая оценка с `~`. Точный расчет запускается только нажатием; изменение баланса не запускает и не перезапускает его.
+- При необходимости расчет продолжается порциями, игра продолжается, на кнопке только `...`. Повторный ввод не создает вторую покупку.
+- Max фиксирует бюджет **на момент нажатия**. Новые поступления остаются в текущем балансе; перед применением проверяются run, исходный уровень/счетчик, доступ и актуальная платежеспособность.
+- Не вводить ограничения коэффициентов/размера пакета и отказ по вычислительному бюджету. Для произвольного баланса конечное практически приемлемое время не гарантировано. Это уточнение разрешает длительное продолжение порциями вместо синхронного прохода по всему пакету.
 
-2026-10-31. Статус R10.2: **На проверке управляющего чата**. База `dev / cd674a6`, ветка `feature/r10-2-number-core`, исходное дерево чистое. Контракт [R09](R09_Large_Numbers_Contract.md); исторические результаты [R10.1](../Правки/Reports/R10.1.md) сохранены без изменений. R10.3 не начата.
+## Авторитетные расчеты
 
-**Уточнение владельца перед реализацией:** GameNumber сохраняется; старых версий нет, историческая совместимость не нужна. Поэтому R10.2 не строит legacy mapping/мигратор и не требует старых fixtures. Это уточнение заменяет требование исторической совместимости для текущей поставки; не разрешает удалять или перезаписывать пользовательские saves. Пользовательские файлы не читались. Проверка текущего формата и отказ от несовместимых данных сохранены.
+Все пути ниже относительно `Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/`.
 
-D01–D05, D07, D08 исправлены; 11 соответствующих Explicit cases R10.1 перенесены в обычный `R102RegressionTests` без ослабления assertions. D06 (Reset экономика) и D09 (formatter) остаются 6 отдельно запускаемыми Explicit cases.
+| Операция | Расчет и потребитель | Фиксация |
+|---|---|---|
+| Числовое ядро | `Scripts/Domain/GameNumber`: 34 цифры, ties-even, long exponent; без изменений R10.3 | NumericVersion=2 |
+| Reset Price | `ResetRules.Price` и `ResetPriceSeries` сохраняют порядок binary Pow → Multiply(BasePrice) → ceil | Индивидуальная целая каноническая цена |
+| Reset Total/Quote/Max | `ResetTotalCalculation` суммирует индивидуальные ceil; `ResetQuoteCalculation` ищет доступное количество и окончательную стоимость | `GameSession` использует готовую точную котировку, не UI |
+| Характеристики | `PrimaryStatProgression.Cost` и `StatPurchaseQuote.TotalCost`: точные BigInteger степень/сумма степеней × coefficient(scale), одно финальное округление | `BuyStatUpgradeCommand` повторно рассчитывает стоимость на актуальном owned |
+| Max характеристик | `StatMaxCalculation`: оценка задает старт, точные сравнения расширяют границы, затем бинарный поиск | Бюджет нажатия, точный long count |
+| Предпросмотр | `PreviewQuote`, `PreviewTotal`, `PreviewCount`, `PreviewCost`; `HeroScreenQuery`, `ResetScreenProjection` | Только подписи `~`, не разрешение списания |
+| Debit | Compare до Subtract, B<C отказ; B=C→0; B>=C>0 допускает B'=B | Покупка/счетчик/operation marker в одном draft |
+| Награды | Существующие encounter/collection/reset guards; offline paid-through теперь не откатывается при переводе часов назад | Marker сохраняется даже при округленном нулевом приросте баланса |
 
-## 1. Карта авторитетных расчетов
+Исправлен D06: 10,15,23,34,51 дают Total(5)=133; B=132→Max4, B=133→Max5. Три строгих D06 cases перенесены из Explicit в обычный `R103EconomicRegressionTests`. Для характеристик устранено расхождение промежуточного округления единичной и пакетной цены; новые независимые векторы покрывают power1/2/16, большие scale/owned. Это изменение экономических правил, а не числового ядра. Счетчики остаются int/long; перед сложением проверяется cap.
 
-Пути ниже относительно `Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/`; D = `Scripts/Domain`, A = `Scripts/Application`, I = `Scripts/Infrastructure`, P = `Scripts/Presentation/UI`, T = `Tests/EditMode`. Названия тестов — существующие точки проверки, а не утверждение, что весь класс запускался в R10.2.
+## Большие пакеты: доказательство и границы
 
-| Операция | Авторитетный расчет | Потребители | Сохранение / версия | Тесты |
-|---|---|---|---|---|
-| Нормализация, compare, +/−/×/÷ | D/GameNumber: 34 цифры, ties-even, long exponent; Add gap >70; Compare без epsilon | Все величины ниже; Parse также вход DTO/каталогов | Numeric=2, coefficient/exponent strings | FoundationTests; R10OracleTests, R10NumberBaselineTests, R102RegressionTests |
-| Отдельная цена характеристики | A/PrimaryStatProgression.Cost: scale × next^power, последовательные Multiply, power 1–16 | StatPurchaseQuote, отображение/тесты цен | Rules=1, balance mechanical hash; owned — long | StatPurchaseQuoteTests; ArchitectureTests.PrimaryStatPurchasesUseAuthoredQuadraticCostAndRemainRevisioned |
-| Total/Max характеристики | A/StatPurchaseQuote.TotalCost: точный BigInteger power sum → GameNumber → scale.Multiply; Affordable: бинарный поиск до long.MaxValue−owned | GameSession BuyStatUpgradeCommand; HeroScreenQuery/Presenter и HeroScreenPort | Run.Exp, PurchasedStats; Numeric и Rules | StatPurchaseQuoteTests; R10IntegrationBaselineTests.StatTotalAndMaxAgainstExactSmallPowerSum |
-| Доступность и списание EXP | A/GameSession.Apply: Compare(cost), Subtract, точный count; draft commit в Execute | Герой, повторные покупки; UI читает Affordable, не строку | Exp, revision, RecentOperationIds | R10IntegrationBaselineTests.PurchaseBoundaryAndTinyDebitReplay (B<C, B=C, tiny debit, повтор до/после codec) |
-| Reset Price/Total/Max | A/ResetProgression: ResetRules.Price ceil, Total смешивает индивидуальные цены и геометрическую ветку, Quote бинарный поиск | PurchaseReset, ResetUpgradeSnapshot; P/ResetScreenProjection/ResetUpgradeRowView | Account.ResetPoints, ResetUpgrades; ResetTuningHash, Rules | ResetUpgradeIntegrationTests; R10IntegrationBaselineTests и diagnostics |
-| Reset growth/reward | A/ResetRules.Growth, AmplifierFactor, Reward; Pow — последовательность квадратов; FromDouble(Math.Pow) для дробных степеней | primary stats, EXP multiplier, preparation/results; R05 DisplayCurrent/Next | Account.LastReset, CompletedRunCount, HighestResetDepth; numeric/rules/tuning | ResetUpgradeEffectsTests, ResetConfirmationTests, ResetUpgradeInformationTests |
-| HitChance | D/CombatMath.HitChance: точное сравнение отношения с bounds до Divide, затем bounded double | CombatTimeline атаки; A/CombatParticipantQuery и R20 popup | Hit bounds в balance hash; HP/RNG результаты сохраняются | ArchitectureTests; R102RegressionTests.HitChanceMustClampBeforeConversion; R102BoundedConsumerTests |
-| Block/урон/HP | D/CombatMath.ApplyBlock, RollDamage, ResolveDamage, RebaseCurrentHp | CombatTimeline, reflect, vitals; A/CatalogAttackModifierPolicy.PreviewReduction и CombatParticipantQuery | Actor HP/MaxHP, RNG, эффекты и clocks | R10IntegrationBaselineTests.TinyDamageIsNotActualHpLost; ArchitectureTests; R102RegressionTests.BlockPreviewMustAllowTinyBoundedFraction |
-| Модификаторы | D/CombatStatResolver.Resolve: baseline → flat → fully resolved conversions → multipliers, порядок списка; ResolveDerived Log2 для speed | CatalogHeroStatSnapshotProvider, экипировка, Powers, временные эффекты, Hero/участник | source IDs/levels/effects; Numeric/Rules/content hash | ArchitectureTests.PassivePowerAndNamedItemConversionShareResolvedStatGraph; HeroStatSeparationTests |
-| Регенерация | A/CombatTimeline.AdvanceContinuous: elapsed microseconds / 10^6, rate × duration, anchor HP + gain, min MaxHP | Alive/downed actors; anchor rebased на переходах | RegenAnchorAt/Hp, life/time/events в DTO | ArchitectureTests.OrdinaryAttackTimelineIsPartitionAndSaveInvariant |
-| Награды/повтор | GameSession.ResolveEncounterClear: EncounterRewardClaimed; ApplyOffline: AccountedThroughUtc/LastOperationId; Collections: counters/claims; ConfirmReset: run/context + LastReset | settlement, коллекции, reset, equipment decisions | marker/receipts + bounded RecentOperationIds=1024 | ArchitectureTests.EncounterRewardPolicyGrantsLootAtomicallyAndKeepsItsRandomStream; ResetConfirmationTests; CollectionsIntegrationTests; EquipmentQueueTests |
-| Точные величины | checked/ограниченные int/long/ulong: purchases, tiers, revisions, IDs, sequence/time | Все команды/DTO | invariant integer strings и int fields | StatPurchaseQuoteTests.MaxRespectsLongPurchaseLimit; FoundationTests; domain-specific tests |
-| UI формат/отношение | P/UiNumber.Format: default 2 decimals, R20 1; K/M/B/T, далее scientific; промежуточный double; Ratio min(1,a/b), cutoff −20 | Hero/HP/feedback, EquipmentCard/Swap, PowerDescriptionText, ResetScreenProjection/Preparation, CombatParticipantView | Не сохраняется, не меняет affordability | CombatParticipantTests, InformationPopupTests; R10ContractDiagnostics UI cases |
-| DTO/codec/store | A/SaveSnapshotDto (тип GameSnapshotDto), I/UnityJsonSaveCodec, I/FileSaveStore, A/SavePorts.cs: SaveCoordinator | GameRoot restore/save и atomic reset | См. §2 | ArchitectureTests save/compatibility; R102SaveTests, R10IntegrationBaselineTests in-memory roundtrip |
+Reset использует один алгоритм для целых и дробных ratio>1. Кэш — 31 степень; вычисление одной цены требует не более 31 бинарного шага. Суммирование идет от старших цен с направленными 96-значными десятичными границами. Если обе границы округляются к одному GameNumber, результат доказан; иначе продолжается работа.
 
-Адресный поиск в D/A/I не обнаружил crystal/gem/кристалл кошелька. Новую валюту не вводить. Не считать finite int/long пределы числовой точностью GameNumber.
+Ошибка каждого Multiply по модулю не больше 5e-34 относительно результата. При Int32 уровнях число накопленных факторов ограничено 2*level+1, поэтому вычисленная неокругленная вверх цена лежит между половиной и удвоенным точным произведением. Из роста точной степени и ceil следует безопасная оценка каждой предыдущей цены <=8*текущая. Необработанный хвост ограничен 8*remaining*price. Для ratio>=1.5 геометрическая граница <=16*lastPrice+count позволяет быстро доказать доступность кандидата Max; меньший lastPrice сам по себе не считается доказательством доступности пакета.
 
-## 2. Версии, вход и активация
+Если после обхода всех цен 96 цифр недостаточно, резервный алгоритм повторно сканирует точные цены по колонкам base1e9, пропускает пустые разрывы exponent и хранит только шесть ведущих блоков плюс sticky bit. До пяти блоков на цену, до двух блоков carry; огромный BigInteger всей суммы и массив цен не создаются. Ties-even с ненулевым отброшенным хвостом проверен отдельно. Время худшего случая пропорционально N × числу занятых колонок × log(level), но память и работа одной порции ограничены. При ratio очень близком к1 расчет может быть чрезвычайно долгим; нет скрытого уменьшения Max, таймаута или подмены оценкой.
 
-| Компонент | Текущая поставка |
-|---|---|
-| GameRoot VersionStamp | schema **3**, rules **1**, numeric **2** (`GameNumber.NumericVersion`), RNG **1** |
-| Content | `first-location-v1`, mechanical hash каталога и баланса |
-| Collections / Reset | CollectionRules **2**, отдельный ResetTuningHash; без изменений |
-| DTO / envelope | coefficient/exponent strings; `IBM.LocalSave.JSON.v1`; поля и schema не менялись |
-| Лимиты кодека | payload 16 MiB, envelope 32 MiB, SHA256; без изменений |
+В production первый Reset шаг — 16 единиц работы, следующие — 8 за Update; Max характеристик — одно точное сравнение за шаг. Незавершенные Cost/Result нельзя прочитать как нулевую цену. Пауза/офлайн приостанавливают обработку. Незавершенное намерение не сериализуется: перезапуск отменяет его без списания/выдачи. Реальная непредставимость цены дает явный отказ; исчерпание порции отказом не является.
 
-Новый числовой путь активирован в GameRoot с numeric2. Codec без compatibility handler требует точного совпадения versions/content/hash. Numeric1 и неизвестная numeric3 проверены синтетическими fixture с **явно заданной старой/будущей версией**: IncompatibleSaveException, исходные байты неизменны, store.Commit не вызывается. Миграции и принятия произвольной версии нет. GameRoot больше не вызывает PrepareDevelopmentSchema: отсутствующий/старый development marker не является поводом удалить поколения. Сам метод остался как прежний явный development-инструмент, runtime consumers у него нет. При существующих несовместимых saves загрузка останавливается, новый профиль поверх них не создается этим путем.
+## Replay и атомарность
 
-SaveCoordinator по-прежнему делает decode-before-write, а IncompatibleSaveException не перехватывает как corruption. FileSaveStore, схема backup/crash recovery и обработка I/O вне числовых проверок не перерабатывались; R10.4 не объявлена выполненной. Исторический CollectionsSaveCompatibility schema1→2 не подключен к GameRoot и не является мигратором этой поставки.
+| Источник / идентичность | Защита | Сохраняемое состояние / срок |
+|---|---|---|
+| Покупка характеристики: command ID + expected revision | Recent IDs ускоряют повтор; после вытеснения старая revision отклоняется | Revision и PurchasedStats/Exp; до конца профиля/run соответственно |
+| Reset upgrade: ID + run + expected level | Revision, run/level/access; pending намерение сохраняет исходный контекст при rebasing revision | Account.ResetUpgrades/ResetPoints, revision; account lifetime |
+| Награда боя: текущий encounter | Одноразовый EncounterRewardClaimed и encounter context | Combat marker, RNG/loot; срок боя, далее старый контекст недействителен |
+| Офлайн: интервал времени | AccountedThroughUtc high-water + LastOperationId; граница больше не уменьшается | Offline state; профиль |
+| Коллекция: collection/tier | Claimed tier + eligibility | CollectionClaims; account lifetime |
+| Reset reward: исходный run/context | ConfirmReset guards + LastReset receipt + новый run | CompletedRunCount, LastReset, run; последующий старый run недействителен |
 
-`Parse` (контентный ввод): до BigInteger.TryParse проверяет ASCII integer syntax, не более **128 цифр coefficient плюс знак**, exponent до **19 цифр плюс знак** и диапазон Int64. Лимит 128 — локальный ресурсный предел текстового ввода, с запасом для guard digits, а не новая точность; все текущие authored каталоги компилируются. Слишком длинные записи отклоняются, не обрезаются. `Create` остается арифметическим API: принимает вычисляемый BigInteger и законно округляет до 34 цифр, лимит текстового ввода на него не переносится.
+Новый бесконечный журнал/ledger/скрытый долг/ULP debit не добавлен. Проверены tiny debit/reward, немедленный replay, codec roundtrip, 1025 последующих операций и новый run в затронутых сценариях. Это не обещание корректности любого искусственно переписанного command ID/revision.
 
-`ParseCanonical` для сохранений проверяет максимум **34 цифры плюс знак** до BigInteger parse и требует точного совпадения строк с нормализованной парой: без `+`, leading zeros, trailing coefficient zeros, `-0`; zero только `(0,0)`, canonical Int64 exponent. Охвачены EXP, ResetPoints, receipt reward/balanceAfter, HP/MaxHP/regen anchor. Отсутствующие обязательные числовые поля не заменяются нулем/HP. 35-значный coefficient текущего DTO больше не округляется молча. Неканонический legacy transform не добавлен по уточнению владельца.
+`GameRoot.Execute` и завершение отложенной покупки используют `ExecutePersisted`: публикация результата после сохранения, rollback in-memory state/caches при исключении store. Проверены test doubles отказа записи для primary, Reset и collection, также отложенного Reset. Новая валюта не теряется. Полная гарантия при crash или store, который успел записать и затем бросил исключение, относится к R10.4, не доказана здесь.
 
-## 3. Числовые изменения и подтвержденные результаты
+## Версии и проверки
 
-| ID | Исправление и постоянная проверка |
-|---|---|
-| D01 Divide | Порядок отношения coefficients определяется сравнением с 10^digitDifference; quotient масштабируется ровно до 34 цифр. Один DivRem, точный remainder и nearest/ties-even. ±5/11 теперь дают ±4545454545454545454545454545454545e−34; grid 55 пар и midpoint/соседи проходят. |
-| D02 Create/Order | Order использует `E+(digits−1)`; временный exponent расширен. `(1,long.MaxValue)` и `(10,long.MaxValue−1)` канонически допустимы. Реальный выход конечных E/Order за Int64 вызывает OverflowException. |
-| D03 Divide extremes | `(1,long.MinValue)/1` сохраняет пару; пересечение границ при E1−E2 не вызывает ложный overflow, если конечная пара представима. |
-| D04 Multiply | `(2,long.MinValue)×(5,−1)=(1,long.MinValue)`; ноль и оба знака, cancellation, соседние значения и настоящий overflow проверены. |
-| D05 HitChance | `CompareRatioTo` сравнивает numerator с **неокругленным** bound×denominator, не материализует опасное отношение. Проверены 10^±1000 и оба Int64 extreme exponents. Authored bounds .05/.95 сохранены. |
-| D07 Block preview | `PreviewBlockReduction` масштабирует через min/max(block,reference), поэтому не строит overflow-prone block+reference. Применяется в PreviewReduction/Expected и OrdinaryReduction реальной CombatParticipantQuery. Огромные enemy primary=10^1000 дают authored Block=6×10^999, reduction=1, шансы .05/.95; query сохраняет state/RNG. |
-| D08 DTO | Строгий canonical parser, ограниченный текст до BigInteger parse, все семь групп числовых полей проверены. Текущий numeric2 roundtrip сохраняет все сериализованные байты synthetic state. |
+Активны **Schema3 / Rules2 / Numeric2 / RNG1**. Rules bump отражает цены и offline high-water. DTO полей не добавлено; current-format roundtrip проверен. Rules1/unknown и Numeric1/unknown отклоняются без автоматического нового профиля. Миграция не создавалась.
 
-Расширенный exponent реализован через **decimal исключительно как точное целое**: суммы/разности двух Int64 и digit offsets помещаются в его 96-bit integer range. Это не перевод GameNumber в decimal: coefficient и округление остаются BigInteger; публичный exponent остается long. После нормализации проверяются конечные exponent и Order. Никаких 10^long.MaxValue, saturation или Infinity. Максимальное масштабирование Divide ограничено коэффициентами (0..67); Add сохраняет прежний cutoff 70, Compare не получает epsilon.
+Unity Editor6000.6.5f1, Pipeline async EditMode: [компиляция](../UI/Verification/R10.3-Compilation.json) 0 errors/0 warnings. [История](../UI/Verification/R10.3-Baseline.json), [последние уникальные результаты](../UI/Verification/R10.3-Baseline-Latest.json): **680 passed / 1 failed из681**, без skipped/нулевых засчитанных запусков. Единственный failure — неизмененный `SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess`: ожидает удаленную владельцем в R06 финальную Confirmation, получает Result. Сам тест и ResetFlowController не изменены относительно7a6d9ec; production ради старого ожидания не откатывался. Это остается отдельным долгом теста, а не зеленым результатом.
 
-В bounded probability/preview helper сознательно разрешена абсолютная потеря отношения **меньше 5e−324** при переводе в double. Сравнение выполняется до Divide; глобальный ToBoundedDouble остается строгим. Hit bounds конвертируются и валидируются, а финальный double дополнительно ограничивается ими. PreviewBlockReduction вычисляет block/(block+reference) в эквивалентной масштабированной форме с точностью double; это только проекция, не изменение ApplyBlock/урона или RNG. Existing conditional bypass expectation regression проходит. Общий порядок modifiers, Pow, наград и списаний не менялся.
+[D09 отдельно](../UI/Verification/R10.3-Diagnostics-Latest.json): 3/3 failed, ожидаемые дефекты `1000K`, `10e44`, tiny nonzero→0 остаются R10.5. D06 больше не Explicit. Старые evidence/oracle R10.1/R10.2 не перезаписаны. Runner хранит commit, dirty tree, C# SHA256, timestamp, filter и все попытки; повторные FullName не суммируются. Новые решения сначала записаны commit9003ba3; проверки выполнены на нем с рабочими изменениями, точные source hashes находятся в истории. После последних тестов C# не менялся.
 
-## 4. Эталон, покрытие и ограничения
+Воспроизведение: `Tools/Codex/Run-R103Checks.ps1 -Group Baseline` (основной scoped набор); дополнительные filters находятся в каждой записи history. `-Group Diagnostics` возвращает nonzero при сохраненных failures. Полный suite, Play, native UI automation, build и устройство не запускались; prefab assertions существующих EditMode fixtures не заменяют визуальную приемку.
 
-`R10RationalOracle.cs` и его self-tests не изменены: только Editor test assembly, точная rational пара, независимое единственное округление, без GameNumber/double/decimal. Лимит 4096 цифр на rational component и Ten 0..4095; extreme exponent expectations аналитические. В production oracle не импортирован.
+[Финальный замер production](../UI/Verification/R10.3-ProductionPerformance-Final.json): 100 обновлений preview 5.58мс суммарно; Reset Max для1e6/Int32.MaxValue — 8–131 порция, 1.20–496.13мс вычисления суммарно, максимум порции38.42мс. Primary Max на long cap при powers2/16 — одно сравнение,0.029/0.241мс. Это синтетический Editor, не ARM64; work-unit budget не является жесткой гарантией времени кадра. Mono allocation counter в исследовании вернул0: нулевые аллокации не заявляются.
 
-Обычные проверки: oracle **15**, R10 number baseline **25**, R10 integration **8**, исправленные R102 diagnostics **11**, новые number/input **36**, saves **13**, bounded consumers/projection **15**, Foundation **8**, StatPurchaseQuote **3**, Architecture **26**, две адресные R20 projection cases и один bypass case **3**, ResetConfirmation **40**, ResetUpgradeIntegration (включает partial Effects) **76**, CollectionsIntegration **32**, EquipmentQueue **13**. Итого **324 уникальных passed / 0 failed / 0 skipped / 0 inconclusive** по последнему результату каждого FullName.
+Исследования сохранены отдельно: [Python136 cases/80 exact sums](../UI/Verification/R10.3-ResetAlgorithmProbe.json), C#147 tests и три последовательных `R10.3-ResetEditorBenchmark*.json`; они не заменяют финальный runtime benchmark. Production tests157, transaction26, reward3 проверяют точные/представимые соседние границы, cap, произвольный медленный ratio и точный fallback. Повторы замеров не считаются новыми уникальными тестами.
 
-Новые векторы включают 34/35 digits, 0/±1/10^1000, midpoint even/odd и обе стороны, разные масштабы ±1000, carry у верхнего порядка, обоих знаков long extrema, zero multiply, настоящее переполнение, exact cross-product comparison, malformed/canonical text, tiny double boundary, overflowing block+reference, projection без мутации, numeric2 roundtrip и отказ numeric1/3 без записи. Grid Divide детерминированный, 55 пар; случайной генерации нет.
+## Передача R10.4
 
-**Оставшиеся Explicit:** D06 — Total=132 вместо133, Max(132)=5 вместо4, cost Max(133)=132 вместо133; D09 — 1000K/10e44/0 вместо1M/1e45/1e−3. Отдельный запуск: **0 passed / 6 failed / 0 skipped / 0 inconclusive**. Это известные незавершенные части R10.3/R10.5, не скрытые исключения.
-
-Не доказаны всем этим набором: все комбинации extreme chained formulas, полная устойчивость игры при бесконечной скорости, Max на больших рациональных Reset ratio, вечный replay после 1024 операций, полная crash recovery, IL2CPP/ARM64 performance. ApplyBlock остается последовательностью GameNumber операций и сохраняет явный fault действительно непредставимой промежуточной операции; bounded preview не обещает возможность любого такого authoritative damage calculation. Log2/Math.Pow не получили 34-digit гарантии. Новый crystal wallet/ledger не вводился.
-
-## 5. Воспроизведение и доказательства
-
-Основной Unity Editor **6000.6.5f1**, Pipeline async EditMode. Компиляция **0 errors / 0 warnings**: [evidence](../UI/Verification/R10.2-Compilation.json). [История запусков](../UI/Verification/R10.2-Baseline.json), [324 последних уникальных результата](../UI/Verification/R10.2-Baseline-Latest.json), [diagnostics history](../UI/Verification/R10.2-Diagnostics.json), [6 diagnostic failures](../UI/Verification/R10.2-Diagnostics-Latest.json). Исторические R10.1 JSON и runner не перезаписаны.
-
-Каждая запись нового runner содержит commit, dirty working tree, SHA256 совокупности всех Assets/Project C# sources, timestamp, фактический фильтр и includeExplicit. Повторные запуски сохраняются, итог считается по последнему FullName, а не суммой попыток. Проверяемое состояние: `cd674a6` + рабочие изменения R10.2; source hash фиксирует конкретное содержимое. Поздние изменения исходников были только исправлениями одной тестовой fixture, production между успешными прогонами не менялся.
-
-```powershell
-unity recompile --project-path 'W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster' --json
-& Tools/Codex/Run-R102Checks.ps1 -Group Baseline
-& Tools/Codex/Run-R102Checks.ps1 -Group Baseline -Classes 'ArchitectureTests','CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave','CombatParticipantTests.ExpectedBlockBypassUsesActualPolicyOutcomesWithoutRng','ResetConfirmationTests','ResetUpgradeIntegrationTests','CollectionsIntegrationTests','EquipmentQueueTests'
-& Tools/Codex/Run-R102Checks.ps1 -Group Diagnostics
-```
-
-Runner возвращает nonzero при failures, в том числе Explicit. На первом прогоне runner имел ошибку накопления PowerShell array после oracle; завершенные 25 number tests восстановлены из test_status без повторения. Один запуск сразу после recompilation был отклонен до тестов. Фильтр ResetUpgradeEffectsTests вернул 0: это имя файла, настоящий partial class ResetUpgradeIntegrationTests; позднее выполнены все 76 его cases. Нулевой результат не засчитан как успех. Projection test имел две ошибки подготовки: неверное ожидание Block order=1000 вместо точного6e999 и снимок до Session tuning initialization; исправлены на точное authored значение и byte comparison непосредственно вокруг query. Обе неудачные попытки сохранены; после правок повторялся только этот case. Assertions production-дефектов не ослаблялись.
-
-Полный suite не запускался: выбран расширенный scoped набор для риска изменения общего числового ядра, DTO и bounded consumers. Play Mode, UI-автоматизация, устройство, build и профилирование не выполнялись; данные получены из EditMode и synthetic fixtures. Тест проекции вызывает реальный GameSession.ReadHeroScreen, без визуальной/игровой приемки.
-
-## 6. Следующий этап R10.3
-
-1. Исправить D06: сумма **каждого ceil**, общий алгоритм цены для Total/Quote/Max/command, единый debit; сохранить B<C отказ, B=C→0, tiny debit success exactly once.
-2. Не заменять сумму ceil геометрической аппроксимацией и не вводить цикл до int.MaxValue. Для рационального ratio определить доказанную сумму либо процедуру с ограниченным бюджетом; измерить стоимость на больших count. Точный остаточный ledger не нужен.
-3. Сверить StatPurchaseQuote/PrimaryStatProgression на больших owned/scale; проверить price consistency и точные пределы счетчиков. Не менять порядок округления без новых эталонных векторов.
-4. Проверить receipts/source transitions, replay до/после save и за окном1024, draft rollback; дополнительные поля/семантика потребуют отдельно согласованной schema/rules версии от фактической dev. R10.2 изменила только numeric.
-5. Переносить исправленные D06 cases в обычные regression; D09 оставить R10.5. Новые результаты писать под R10.3, не в R10.1/R10.2. Полноценная R10.4 миграция/backup/crash recovery не выполнена; историческая совместимость сейчас исключена решением владельца.
-
-Блокирующих вопросов владельцу для R10.2 нет. Поддержка старых сохранений не требуется; будущий релизный контракт совместимости, игровой горизонт UI и ARM64 бюджеты остаются отдельными задачами. R10.3 не начата.
+R10.3 реализована в пределах уточнений владельца и передана на проверку; вся R10 не завершена. R10.4 не начата: исследовать файловые кандидаты/backup, interruption/crash recovery, запись до исключения и безопасный отказ несовместимого профиля. Историческую миграцию без нового требования владельца не вводить. R10.5 сохраняет три D09 failures. Дополнительно управляющему чату: обновить устаревший Settings test по принятому R06, оценить кадровые задержки и профилирование целевого устройства до performance acceptance. R11, tracker, R09, сцены/prefabs/арт не изменены.
