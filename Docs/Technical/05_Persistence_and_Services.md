@@ -3,6 +3,8 @@
 **Status:** §5 implemented in R10.4 (2026-10-31), accepted and merged into dev (`465145c`). Other service/migration sections remain capability contracts unless explicitly implemented.
 **Sources:** Architecture Requirements §2, §4, §31–34, §38, §45; owner decisions A01–A13 in document 02.
 
+Current R13 implementation: Schema5 / Rules2 / Numeric2 / RNG1. Supported Schema3/4 snapshots migrate through a verified generation, retaining the R12 transition. Shop purchases and ad outcomes use the same save transaction and generation recovery. See [R13 baseline](R13_Implementation_Baseline.md); real payment/ad providers are not connected.
+
 ## 1. Operating modes
 
 | Mode | Authority | Required integrations |
@@ -170,7 +172,7 @@ Authoritative game-design source:
 Baseline design constants:
 
 ```
-MaxOfflineTime = 6 hours
+MaxOfflineTime = saved departure cap from shop: 3/4/6/8/10/12 hours
 OfflineEfficiency = 0.50
 MinOfflineEncounterTime = 60 seconds
 ```
@@ -238,13 +240,13 @@ ClearProgress - OfflineClears
 At baseline:
 
 ```
-OfflineClears per 6h = 180
+OfflineClears per 6h (shop level 2) = 180
 ```
 
 At future 100% efficiency:
 
 ```
-OfflineClears per 6h = 360
+OfflineClears per 6h (shop level 2) = 360
 ```
 
 The 60-second minimum therefore remains the maximum offline clear rate unless game design explicitly changes it.
