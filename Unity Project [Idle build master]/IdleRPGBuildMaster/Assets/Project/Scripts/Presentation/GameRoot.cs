@@ -46,10 +46,10 @@ namespace IBM.Presentation
             foreach (EffectOperation operation in Enum.GetValues(typeof(EffectOperation)))
                 authoredOperations.Add(operation);
             Content = contentAsset.Compile(authoredOperations, Balance);
-            var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, 1, Pcg32.AlgorithmVersion,
+            var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, GameNumber.NumericVersion, Pcg32.AlgorithmVersion,
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
-            store.PrepareDevelopmentSchema(GameSnapshotDto.CurrentSchemaVersion);
+            // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
             _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
             bool restoring = store.ReadCandidatesNewestFirst().Count != 0;
             var state = !restoring

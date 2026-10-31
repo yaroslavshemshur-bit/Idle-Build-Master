@@ -92,7 +92,7 @@ namespace IBM.Application
                 var stats=result[enemy.InstanceId].Stats;var hs=result[hero.InstanceId].Stats;
                 result[actor.InstanceId].Comparison=new CombatComparisonData{OpponentId=actor.IsHero?enemy.InstanceId:hero.InstanceId,
                     OpponentDefinitionId=actor.IsHero?enemy.DefinitionId.Value:"hero",HeroHitChance=CombatMath.HitChance(hs,stats,balance),
-                    EnemyHitChance=CombatMath.HitChance(stats,hs,balance),OrdinaryReduction=1-CombatMath.ApplyBlock(GameNumber.One,stats.Block,balance).ToBoundedDouble(),
+                    EnemyHitChance=CombatMath.HitChance(stats,hs,balance),OrdinaryReduction=CombatMath.PreviewBlockReduction(stats.Block,balance),
                     EffectiveReduction=attackPolicy.PreviewReduction(stats.Block,balance)};
             }
             return result;

@@ -1,0 +1,41 @@
+{
+  "workingTree": [
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogAttackModifierPolicy.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatParticipantQuery.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatMath.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/GameNumber.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/GameRoot.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R10ContractDiagnostics.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R10IntegrationBaselineTests.cs\"",
+    "?? Docs/UI/Verification/R10.2-Baseline.json",
+    "?? Docs/UI/Verification/R10.2-Compilation.json",
+    "?? Tools/Codex/Run-R102Checks.ps1",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102BoundedConsumerTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102BoundedConsumerTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102NumberTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102NumberTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102RegressionTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102RegressionTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102SaveTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102SaveTests.cs.meta\""
+  ],
+  "commit": "cd674a6414d4fc149d2aec0e5b6410e047230099",
+  "utc": "2026-10-31T12:13:27.5100227Z",
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  }
+}

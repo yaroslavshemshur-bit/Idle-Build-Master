@@ -179,7 +179,7 @@ namespace IBM.Application
             var account = new AccountState(profileId);
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
-            account.ResetPoints=resetPoints==null?GameNumber.Zero:V(resetPoints);
+            account.ResetPoints=V(resetPoints);
             if(resetUpgrades!=null)Add(account.ResetUpgrades,resetUpgrades);
             if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
             account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;
@@ -229,15 +229,13 @@ namespace IBM.Application
                 DownedAttackPolicy = (HeroDownedAttackClockPolicy)downedAttackPolicy };
             foreach (var actor in actors)
                 combat.Actors.Add(new ActorState { InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
-                    Hp = GameNumber.Parse(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.Parse(actor.maxHpCoefficient, actor.maxHpExponent),
+                    Hp = GameNumber.ParseCanonical(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.ParseCanonical(actor.maxHpCoefficient, actor.maxHpExponent),
                     IsHero = actor.isHero, DistanceFromHero = actor.distanceFromHero,
                     StunnedUntil = string.IsNullOrEmpty(actor.stunnedUntil) ? new SimTime(0) : new SimTime(L(actor.stunnedUntil)),
                     Life = (ActorLifeState)actor.life,
                     AttackClockRevision = L(actor.attackClockRevision), NextAttackAt = new SimTime(L(actor.nextAttackAt)),
                     RegenAnchorAt = string.IsNullOrEmpty(actor.regenAnchorAt) ? new SimTime(L(combatTime)) : new SimTime(L(actor.regenAnchorAt)),
-                    RegenAnchorHp = string.IsNullOrEmpty(actor.regenAnchorHpCoefficient) ?
-                        GameNumber.Parse(actor.hpCoefficient, actor.hpExponent) :
-                        GameNumber.Parse(actor.regenAnchorHpCoefficient, actor.regenAnchorHpExponent) });
+                    RegenAnchorHp = GameNumber.ParseCanonical(actor.regenAnchorHpCoefficient, actor.regenAnchorHpExponent) });
             foreach (var effect in effects)
                 combat.Effects.Add(new EffectInstanceState { InstanceId = U(effect.instanceId), DefinitionId = new ContentId(effect.definitionId),
                     SourceActorId = U(effect.sourceActorId), OwnerActorId = U(effect.ownerActorId),
@@ -421,7 +419,9 @@ namespace IBM.Application
         private static ScheduledEvent ParseEvent(ScheduledEventDto entry) => new ScheduledEvent(new SimTime(L(entry.due)),
             entry.priority, U(entry.sequence), (ScheduledEventKind)entry.kind, new InstanceId(U(entry.ownerId)),
             L(entry.ownerRevision), Optional(entry.definitionId));
-        private static GameNumber V(NumberDto value) => GameNumber.Parse(value.coefficient, value.exponent);
+        private static GameNumber V(NumberDto value) => value == null
+            ? throw new FormatException("Saved GameNumber is missing.")
+            : GameNumber.ParseCanonical(value.coefficient, value.exponent);
         private static RngDto R(RngStreamState value) => new RngDto { state = S(value.State), increment = S(value.Increment) };
         private static RngStreamState Parse(RngDto value) => new RngStreamState { State = U(value.state), Increment = U(value.increment) };
         private static string S(object value) => value is System.Numerics.BigInteger big
