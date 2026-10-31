@@ -11,7 +11,7 @@ INK = '#182644'
 MUTED = '#526078'
 FONT = ART / 'HeroScreen/Fonts/NunitoSans-800.ttf'
 BODY = ART / 'HeroScreen/Fonts/RobotoCondensed-600.ttf'
-VERSION='v2'
+VERSION='v3'
 
 def text(im, xy, value, size=32, color=INK, bold=False, anchor='la', stroke=0):
     ImageDraw.Draw(im).text(xy, value, font=ImageFont.truetype(str(FONT if bold else BODY), size), fill=color, anchor=anchor,stroke_width=stroke,stroke_fill='#15305b')
@@ -69,8 +69,12 @@ def button(im,box,label,size=32,gold=True):
     x,y,w,h=box; text(im,(x+w/2,y+h/2),label,size,bold=True,anchor='mm')
 
 def badge(im,box,label,size=30):
-    sprite(im,'Settings/Owner/settings_segment_selected.png',box,sliced=True)
+    # Native rounded uGUI layers, matching the reference capsule without a white rim.
     x,y,w,h=box
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle((x,y,x+w,y+h),radius=h/2,fill='#0956b4')
+    d.rounded_rectangle((x+2,y+2,x+w-2,y+h-2),radius=(h-4)/2,fill='#1689ff')
+    d.rounded_rectangle((x+5,y+5,x+w-5,y+h-5),radius=(h-10)/2,fill='#147bfa')
     text(im,(x+w/2,y+h/2),label,size,'white',True,'mm',1)
 
 def scrollbar(im,y,h):
@@ -86,7 +90,7 @@ def base(h,stages=False):
     sprite(im,'HeroScreen/Owner/Map_Icon_nav.png',(60,hh*.12,106,hh*.76),contain=True)
     text(im,(184,hh/2),'Мир',61,'white',True,'lm')
     if stages:
-        sprite(im,'Settings/Owner/settings_segment_selected.png',(924,hh*.12,104,hh*.76),sliced=True)
+        owner(im,'Плашка_название_нижней_панели',(924,hh*.12,104,hh*.76))
         text(im,(976,hh/2),'‹',72,'white',True,'mm',2)
     sprite(im,'Settings/Owner/settings_close_red_base.png',(1065,hh*.12,104,hh*.76),contain=True)
     sprite(im,'Settings/Owner/settings_close_cross.png',(1085,hh*.27,64,hh*.46),contain=True)
@@ -94,19 +98,31 @@ def base(h,stages=False):
     text(im,(603,h-27),'Просмотр не меняет текущий бой',28,MUTED,anchor='mm')
     return im,hh+52
 
+def location_card(im,y,state='current',height=260):
+    skin(im,'location_row',(30,y,1120,height))
+    thumbnail(im,'LocationThumbnails/location_01_thumbnail.png',(60,y+24,274,height-48),22)
+    text(im,(361,y+29),'1. Зелёные поля',42,bold=True)
+    if state=='current': badge(im,(854,y+25,264,61),'Сейчас здесь',30)
+    if state=='completed':
+        sprite(im,'Settings/Owner/settings_connected_check.png',(838,y+31,45,45),contain=True)
+        text(im,(894,y+40),'Босс побеждён',28,'#247436',True)
+    if state=='locked':
+        tint(im,(60,y+24,274,height-48),'#6c7483',140,22)
+        sprite(im,'ResetScreen/Owner/reset_lock_icon.png',(148,y+height/2-46,86,92),contain=True)
+        text(im,(361,y+99),'Победите босса',33,MUTED)
+        text(im,(361,y+143),'предыдущей локации',33,MUTED)
+        text(im,(983,y+52),'Закрыто',31,MUTED,True,'mm')
+    else:
+        text(im,(361,y+100),'Пройдено этапов: '+('10' if state=='completed' else '6' if state=='current' else '0')+' / 10',33)
+        owner(im,'Combat_Bar_Back',(360,y+height-70,441,43))
+        if state!='available': owner(im,'Combat_HP_Fill' if state=='completed' else 'Combat_Readiness_Fill',(365,y+height-65,431 if state=='completed' else 258,33))
+    button(im,(854,y+height-110,264,87),'Этапы',37,state!='locked')
+
 def locations(h):
     im,y=base(h)
-    skin(im,'location_row',(30,y,1120,302))
-    skin(im,'location_thumbnail_socket',(52,y+29,284,242))
-    thumbnail(im,'LocationThumbnails/location_01_thumbnail.png',(65,y+42,258,216),21)
-    text(im,(361,y+37),'1. Зелёные поля',42,bold=True)
-    badge(im,(854,y+28,264,68),'Сейчас здесь',30)
-    text(im,(361,y+110),'Пройдено этапов: 6 / 10',33)
-    text(im,(361,y+163),'Босс ещё не побеждён',29,MUTED)
-    owner(im,'Combat_Bar_Back',(360,y+218,441,43))
-    owner(im,'Combat_Readiness_Fill',(365,y+223,258,33))
-    button(im,(854,y+155,264,101),'Этапы',39)
-    text(im,(42,y+337),'В текущей версии доступна одна локация.',30,MUTED)
+    rh=212 if h<1000 else 260
+    for i,state in enumerate(['current','completed','locked']): location_card(im,y+i*(rh+10),state,rh)
+    scrollbar(im,y,min(h-y-60,3*(rh+10)-10))
     return im
 
 def stages(h,locked=False,known=False):
@@ -138,23 +154,21 @@ def stages(h,locked=False,known=False):
     scrollbar(im,row_y,3*rh+2*gap)
     dy=row_y+3*(rh+gap)+10
     dh=h-52-dy
-    skin(im,'panel_cream',(30,dy,1120,dh))
-    hh=48 if h<1000 else 62
-    # Use the cleaned combined panel's blue strip; its cream body is laid out separately.
-    blue=Image.open(ART/'World/details_panel_with_header.png').convert('RGBA').crop((0,0,790,48))
-    im.alpha_composite(blue.resize((1108,hh),Image.Resampling.LANCZOS),(36,dy+5))
+    # The original combined asset gives the blue strip the full panel width and overlap.
+    skin(im,'details_panel_with_header',(30,dy,1120,dh))
+    hh=62
     text(im,(65,dy+hh/2+4),'Выбран этап '+str(selected),34,'white',True,'lm',1)
     ty=dy+hh+13; iy=ty+39; sz=96 if h<1000 else 142
     text(im,(66,ty),'Противники',32,bold=True)
     text(im,(622,ty),'Известные находки',32,bold=True)
     for x,name,label in [(120,'portrait_guard','Страж'),(343,'portrait_archer','Лучник')]:
-        sprite(im,'EquipmentScreen/Owner/equipment_icon_back_rare.png',(x,iy,sz,sz),sliced=True)
+        sprite(im,'Collections/Owner/Brown_Panel.png',(x,iy,sz,sz),sliced=True)
         sprite(im,'EnemyPortraits/'+name+'.png',(x+5,iy+5,sz-10,sz-10),contain=True)
         if h<1000: text(im,(x+sz+10,iy+sz/2),label,27,anchor='lm',bold=True)
         else: text(im,(x+sz/2,iy+sz+4),label,28,anchor='ma',bold=True)
     skin(im,'divider_vertical',(578,ty+3,4,sz+68))
     if known:
-        sprite(im,'EquipmentScreen/Owner/equipment_icon_back_rare.png',(720,iy,sz,sz),sliced=True)
+        sprite(im,'Collections/Owner/Brown_Panel.png',(720,iy,sz,sz),sliced=True)
         sprite(im,'EquipmentIcons/item_hobgoblin_bulwark.png',(725,iy+5,sz-10,sz-10),contain=True)
         text(im,(720+sz/2,iy+sz+4),'Оплот хобгоблина',26,anchor='ma',bold=True)
     else:
@@ -173,6 +187,9 @@ for h,label in [(1122,'1206x2622'),(918,'1080x1920')]:
         panel.convert('RGB').save(OUT/f'{name}-{label}-{VERSION}.png')
 stages(1122,known=True).convert('RGB').save(OUT/f'Stages-known-find-{VERSION}.png')
 stages(1122,locked=True).convert('RGB').save(OUT/f'Stages-locked-{VERSION}.png')
+available=Image.new('RGBA',(1206,290),'#ded0c0')
+location_card(available,8,'available',270)
+available.convert('RGB').save(OUT/f'Location-available-{VERSION}.png')
 
 # Review sheet: exact same scale for the two paper window variants.
 sheet=Image.new('RGBA',(2510,1460),'#172237')
@@ -181,7 +198,7 @@ text(sheet,(48,94),'Сборка из импортированных ассет�
 for x,name,title in [(42,'Locations','Локации'),(1262,'Stages','Этапы и подробности')]:
     text(sheet,(x,157),title,32,'white',True)
     sheet.alpha_composite(Image.open(OUT/f'{name}-1206x2622-{VERSION}.png').convert('RGBA'),(x,216))
-text(sheet,(48,1385),'Окно R01: 1206 × 1122 px • HUD и нижняя навигация вне этой сборки • прогресс условный',29,'#afbed2')
+text(sheet,(48,1385),'Окно R01 • слева — примеры состояний одной карточки, не игровой список • справа — просмотр этапа',29,'#afbed2')
 sheet.convert('RGB').save(OUT/f'R08-paper-{VERSION}.png')
 
 # Compare the lower working window only, at equal widths and natural aspect ratios.

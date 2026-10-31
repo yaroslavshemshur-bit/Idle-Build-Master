@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "duration": 0.44,
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.DetailHeaderAndBodyUseOneFullWidthOverlappingSprite",
+      "Status": "Passed",
+      "Duration": 0.0262876,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.EnemyIconReusesCollectionsBrownBackground",
+      "Status": "Passed",
+      "Duration": 0.00194,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Current\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.0113124,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Completed\",True,True,False)",
+      "Status": "Passed",
+      "Duration": 0.0056556,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Locked\",False,False,True)",
+      "Status": "Passed",
+      "Duration": 0.0038608,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Available\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.0019878,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StatusCapsuleUsesNativeRoundedLayersWithoutSettingsWhiteFrame",
+      "Status": "Passed",
+      "Duration": 0.0019161,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.ThumbnailUsesHiddenRoundedStencilAndCoverCropWithoutBrownSocket",
+      "Status": "Passed",
+      "Duration": 0.0007001,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
