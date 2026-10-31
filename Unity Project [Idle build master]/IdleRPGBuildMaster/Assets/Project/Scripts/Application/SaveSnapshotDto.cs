@@ -35,8 +35,8 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 5;
-        public ShopSaveDto shop;
+        public const int CurrentSchemaVersion = 6;
+        public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
@@ -86,7 +86,7 @@ namespace IBM.Application
             var dto = new GameSnapshotDto
             {
                 rewards = RewardsDto.From(state.Account.Rewards),
-                shop=ShopSaveDto.From(state),
+                shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
@@ -260,7 +260,7 @@ namespace IBM.Application
                 Residual = offlineResidual, LastOperationId = offlineLastOperationId,
                 Suspended = offlineSuspended };
             var state = new GameState(account, run, combat, expected, random, offline) { Revision = L(stateRevision) };
-            if(schemaVersion>=5)(shop??throw new InvalidOperationException("Missing shop state.")).Apply(state);
+            if(schemaVersion>=5)(shop??throw new InvalidOperationException("Missing shop state.")).Apply(state);if(schemaVersion>=6)(carry??throw new InvalidOperationException("Missing carry state.")).Apply(state);
             if (recentOperationIds != null) state.RecentOperationIds.AddRange(recentOperationIds);
             Validate(state, catalog);
             return state;

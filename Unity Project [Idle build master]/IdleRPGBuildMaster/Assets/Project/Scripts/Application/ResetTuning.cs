@@ -16,15 +16,16 @@ namespace IBM.Application
         public static readonly ResetTuning Baseline=Compile(BaselineBalance());
         ResetTuning(IReadOnlyList<ResetUpgradeDefinition> rows,Dictionary<string,GameNumber> values,string hash)
         {Upgrades=rows;effects=values;Hash=hash;}
-        public static BalanceCatalog BaselineBalance()
+        public static string LegacyHash=>BaselineBalance(true).MechanicalHash;
+        public static BalanceCatalog BaselineBalance(bool legacy=false)
         {
             var values=new List<KeyValuePair<ContentId,BalanceValue>>();
             foreach(var d in ResetRules.All)
             {
-                Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(d.Cap));
+                Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,legacy&&d.Id=="equipment"?GameNumber.FromInt64(10):d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(legacy&&d.Id=="equipment"?94:d.Cap));
             }
             Add(values,"effect.exp",GameNumber.Create(15,-1));Add(values,"effect.regen",GameNumber.FromInt64(2));
-            Add(values,"effect.retention.decay",GameNumber.Create(9,-1));Add(values,"effect.overkill.decay",GameNumber.Create(99,-2));
+            Add(values,legacy?"effect.retention.decay":"effect.retention.step",legacy?GameNumber.Create(9,-1):GameNumber.Create(2,-2));Add(values,"effect.overkill.decay",GameNumber.Create(99,-2));
             Add(values,"effect.overkill.cap",GameNumber.Create(95,-2));Add(values,"effect.amplifier.decay",GameNumber.Create(98,-2));
             Add(values,"effect.amplifier.cap",GameNumber.Create(5,-1));
             return new BalanceCatalog("reset-v1",values);
@@ -43,7 +44,7 @@ namespace IBM.Application
                     throw new InvalidOperationException("Invalid reset price/ratio/cap: "+d.Id);
                 rows.Add(new ResetUpgradeDefinition(d.Id,price,ratio,d.Gate,(int)cap));
             }
-            foreach(string id in new[]{"effect.exp","effect.regen","effect.retention.decay","effect.overkill.decay","effect.overkill.cap","effect.amplifier.decay","effect.amplifier.cap"})
+            foreach(string id in new[]{"effect.exp","effect.regen","effect.retention.step","effect.overkill.decay","effect.overkill.cap","effect.amplifier.decay","effect.amplifier.cap"})
             {
                 var n=source.Require(new ContentId("reset."+id),BalanceValueKind.Number).Number;
                 if(n.CompareTo(GameNumber.Zero)<0||id.EndsWith("decay",StringComparison.Ordinal)&&n.CompareTo(GameNumber.One)>=0||

@@ -116,11 +116,11 @@ MonoBehaviour:
     exponent: 3
   - id: reset.ratio.equipment
     kind: 0
-    coefficient: 1
-    exponent: 1
+    coefficient: 15
+    exponent: -1
   - id: reset.cap.equipment
     kind: 0
-    coefficient: 94
+    coefficient: 40
     exponent: 0
   - id: reset.price.regen
     kind: 0
@@ -214,10 +214,10 @@ MonoBehaviour:
     kind: 0
     coefficient: 2
     exponent: 0
-  - id: reset.effect.retention.decay
+  - id: reset.effect.retention.step
     kind: 0
-    coefficient: 9
-    exponent: -1
+    coefficient: 2
+    exponent: -2
   - id: reset.effect.overkill.decay
     kind: 0
     coefficient: 99

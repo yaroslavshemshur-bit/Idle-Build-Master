@@ -15,7 +15,7 @@ namespace IBM.Application
         public string settlements,attempts,paid;
         public bool hasOffer,hasAttempt,canAbandon;
         public OfflineOfferDto offer,reward;
-        public string attemptId,profile,placement,run;
+        public string attemptId,profile,placement,run,target;
         public int state;
         static string S(long n)=>n.ToString(CultureInfo.InvariantCulture);
         static long L(string s)=>long.Parse(s,NumberStyles.None,CultureInfo.InvariantCulture);
@@ -25,7 +25,7 @@ namespace IBM.Application
             return new ShopSaveDto{str=p.Strength,vit=p.Vitality,agi=p.Agility,dex=p.Dexterity,offline=p.Offline,carry=p.Carry,
                 frozenCap=s.Offline.FrozenCapSeconds,settlements=S(a.SettlementSequence),attempts=S(a.AttemptSequence),paid=S(a.PaidSettlementSequence),
                 hasOffer=a.Offer!=null,offer=OfflineOfferDto.From(a.Offer),hasAttempt=t!=null,attemptId=t?.Id,profile=t?.ProfileId,placement=t?.Placement,
-                run=t?.RunId,state=(int)(t?.State??AdvertisementState.Showing),canAbandon=t?.CanAbandon??false,reward=OfflineOfferDto.From(t?.Reward)};
+                run=t?.RunId,target=t?.TargetId,state=(int)(t?.State??AdvertisementState.Showing),canAbandon=t?.CanAbandon??false,reward=OfflineOfferDto.From(t?.Reward)};
         }
         public void Apply(GameState s)
         {
@@ -35,7 +35,7 @@ namespace IBM.Application
             var a=new AdvertisementRewards{SettlementSequence=L(settlements),AttemptSequence=L(attempts),PaidSettlementSequence=L(paid)};
             if(hasOffer)a.Offer=(offer??throw new InvalidOperationException("Missing offer.")).ToState();
             if(hasAttempt)a.Attempt=new AdvertisementAttempt{Sequence=a.AttemptSequence,Id=attemptId,ProfileId=profile,Placement=placement,RunId=run,
-                State=(AdvertisementState)state,CanAbandon=canAbandon,Reward=(reward??throw new InvalidOperationException("Missing attempt reward.")).ToState()};
+                TargetId=string.IsNullOrEmpty(target)?(placement=="offline.exp"?reward?.id:run):target,State=(AdvertisementState)state,CanAbandon=canAbandon,Reward=placement=="offline.exp"?(reward??throw new InvalidOperationException("Missing attempt reward.")).ToState():null};
             a.Validate(s.Account.ProfileId,s.Run.RunId);s.Account.Advertisements=a;
         }
     }

@@ -37,13 +37,13 @@ namespace IBM.Application
             if(queuedAttempt==id&&queuedResult==AdvertisementOutcome.VerifiedSuccess)return;
             queuedAttempt=id;queuedResult=outcome;Tick();
         }
-        public async Task Start(string profile,string run)
+        public async Task Start(string profile,string run,string placement="offline.exp")
         {
             if(!Available){Error="AdUnavailable";return;}
             var a=read();if(a.Pending||Busy){Error="AdPending";return;}
-            if(a.Offer==null){Error="OfflineOfferExpired";return;}
+            if(placement=="offline.exp"&&a.Offer==null){Error="OfflineOfferExpired";return;}
             CommandResult r;
-            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,a.Offer.SettlementId,a.AttemptSequence));}
+            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="reset.carry"?run:a.Offer?.SettlementId,a.AttemptSequence,placement));}
             catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException){Error="SaveUnavailable";return;}
             if(r.Status!=CommandStatus.Applied){Error=r.Reason;return;}
             var attempt=read().Attempt;
