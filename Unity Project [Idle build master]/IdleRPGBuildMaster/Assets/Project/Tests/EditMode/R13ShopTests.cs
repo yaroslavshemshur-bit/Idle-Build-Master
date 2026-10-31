@@ -89,9 +89,9 @@ namespace IBM.Tests.EditMode
         public void SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(int schema,bool suspended)
         {
             var s=State();if(suspended){var session=new GameSession(s,content);session.MarkOfflineDeparture(DateTime.UtcNow);s=session.CaptureAtSafePoint();}
-            var old=new GameState(s.Account,s.Run,s.Combat,new VersionStamp(schema,2,2,1,s.Versions.Content),s.Random,s.Offline);
-            var codec=new UnityJsonSaveCodec(new ShopSaveCompatibility(content));var loaded=codec.Decode(codec.Encode(old,content),content,R10Fixture.Versions);
-            Assert.That(loaded.Versions.Schema,Is.EqualTo(5));Assert.That(loaded.RequiresVerifiedMigration,Is.True);Assert.That(loaded.Account.ProfileId,Is.EqualTo(s.Account.ProfileId));Assert.That(loaded.Run.Exp,Is.EqualTo(s.Run.Exp));Assert.That(loaded.Offline.FrozenCapSeconds,Is.EqualTo(suspended?21600:10800));Assert.That(loaded.Account.Shop.Strength,Is.Zero);
+            R10Fixture.Set(s.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(s.Account,s.Run,s.Combat,new VersionStamp(schema,2,2,1,s.Versions.Content),s.Random,s.Offline);
+            var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var loaded=codec.Decode(codec.Encode(old,content),content,R10Fixture.Versions);
+            Assert.That(loaded.Versions.Schema,Is.EqualTo(6));Assert.That(loaded.RequiresVerifiedMigration,Is.True);Assert.That(loaded.Account.ProfileId,Is.EqualTo(s.Account.ProfileId));Assert.That(loaded.Run.Exp,Is.EqualTo(s.Run.Exp));Assert.That(loaded.Offline.FrozenCapSeconds,Is.EqualTo(suspended?21600:10800));Assert.That(loaded.Account.Shop.Strength,Is.Zero);
         }
         [Test]public void AuthoredCatalogAndStatSourcesAgree()
         {

@@ -24,7 +24,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(Parameter(exp,"r05.price"),Is.EqualTo("10"));
                 var equipment=ResetScreenProjection.Information(snapshot,"equipment",0,hero.view.reset.catalog);
                 Assert.That(Parameter(equipment,"r05.current"),Is.EqualTo("0%"));
-                Assert.That(Parameter(equipment,"r05.after"),Is.EqualTo("10%"));
+                Assert.That(Parameter(equipment,"r05.after"),Is.EqualTo("2%"));
                 Assert.That(Parameter(equipment,"r05.price"),Is.EqualTo(UiNumber.Format(GameNumber.FromInt64(1000))));
                 var state=port.session.CaptureAtSafePoint();state.Account.ResetUpgrades[new ContentId("choices")]=4;
                 snapshot=new GameSession(state,content).ReadResetScreen();
@@ -78,7 +78,7 @@ namespace IBM.Tests.EditMode
             Assert.That(new GameSession(changed,content).ReadResetScreen().Context,Is.Not.EqualTo(snapshot.Context));
         }
         [TestCase("choices",4,"7")][TestCase("compression",9,"1")]
-        [TestCase("equipment",94,"100%")][TestCase("overkill",299,"95%")][TestCase("limit",98,"99")]
+        [TestCase("equipment",40,"80%")][TestCase("overkill",299,"95%")][TestCase("limit",98,"99")]
         public void EveryFiniteUpgradeHasExactMaximumAndNoNextPurchase(string id,int cap,string effect)
         {
             var state=State();state.Account.ResetUpgrades[new ContentId(id)]=cap;

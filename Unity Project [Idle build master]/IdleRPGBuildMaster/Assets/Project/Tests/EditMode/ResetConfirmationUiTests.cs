@@ -22,7 +22,7 @@ namespace IBM.Tests.EditMode
         }
         static void Field(object target,string name,object value)=>target.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).SetValue(target,value);
         static void Invoke(object target,string name)=>target.GetType().GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(target,null);
-        void WithFlow(Action<HeroScreenPresenter,GameRoot,Store> test,int gearCount=6,int retention=94,int capacity=2)
+        void WithFlow(Action<HeroScreenPresenter,GameRoot,Store> test,int gearCount=6,int retention=40,int capacity=2)
         {
             string language=GameLocalization.Language,preference=PlayerPrefs.GetString(GameLocalization.PreferenceKey,"");bool had=PlayerPrefs.HasKey(GameLocalization.PreferenceKey);
             var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));var gameObject=new GameObject("IsolatedResetRoot");gameObject.SetActive(false);
@@ -98,7 +98,7 @@ namespace IBM.Tests.EditMode
                 var queue=port.ReadEquipmentQueue();Assert.That(port.DecideEquipment(queue.ContextId,candidate,false).Status,Is.EqualTo(CommandStatus.Applied));
                 state=game.Session.CaptureAtSafePoint();state.Account.ResetUpgrades[new ContentId("equipment")]=1;Set(state.Run,"HighestResetDepth",100);Set(game,"Session",new GameSession(state,content));
                 hero.view.tabs[3].onClick.Invoke();flow.Reflow();Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
-                Assert.That(flow.Data.Equipment.Single(x=>x.Slot=="Head").InstanceId,Is.EqualTo(candidate));Assert.That(flow.Data.Retention,Is.EqualTo(.1).Within(1e-12));
+                Assert.That(flow.Data.Equipment.Single(x=>x.Slot=="Head").InstanceId,Is.EqualTo(candidate));Assert.That(flow.Data.Retention,Is.EqualTo(.02).Within(1e-12));
                 Assert.That(flow.actionText.text,Does.Contain(UiNumber.Format(flow.Data.Reward)));Assert.That(flow.scroll.verticalNormalizedPosition,Is.EqualTo(.35f).Within(.01));
                 hero.view.tabs[1].onClick.Invoke();Assert.That(hero.view.equipment.gameObject.activeSelf,Is.True);hero.view.tabs[3].onClick.Invoke();Assert.That(flow.Selected.Count,Is.EqualTo(1));
                 Assert.That(game.ResetConfirmationPaused,Is.False);
@@ -110,10 +110,10 @@ namespace IBM.Tests.EditMode
                 var flow=Open(hero);flow.Select("P001");flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(17)));
-                Assert.That(game.Session.ReadEquipmentScreen(balance).Count,Is.EqualTo(6));Assert.That(hero.PendingEquipmentCount,Is.Zero);
+                Assert.That(game.Session.ReadEquipmentScreen(balance).Count,Is.EqualTo(4));Assert.That(hero.PendingEquipmentCount,Is.Zero);
                 Assert.That(hero.view.powersBrowser.Data.Current.Select(x=>x.Id),Is.EqualTo(new[]{"P001"}));
                 var bytes=Encode(game.Session);flow.action.onClick.Invoke();flow.action.onClick.Invoke();Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved.Count,Is.EqualTo(1));
-                var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved[0],content,versions),content);Assert.That(loaded.ReadResetResult(balance).Kept.Count,Is.EqualTo(6));
+                var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved[0],content,versions),content);Assert.That(loaded.ReadResetResult(balance).Kept.Count,Is.EqualTo(4));
                 flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(2));
                 Assert.That(game.Session.ReadResetResult(balance),Is.Null);
                 var upgrades=(IResetScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
@@ -179,7 +179,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(flow.action.interactable,Is.False);Assert.That(store.Saved,Is.Empty);
             });
         }
-        [TestCase(0,"0%")][TestCase(1,"10%")][TestCase(94,"100%")]
+        [TestCase(0,"0%")][TestCase(1,"2%")][TestCase(40,"80%")]
         public void EquippedChancesAndGuaranteedRewardsAreAccurateAndReadOnly(int retention,string chance)
         {
             WithFlow((hero,game,store)=>{
