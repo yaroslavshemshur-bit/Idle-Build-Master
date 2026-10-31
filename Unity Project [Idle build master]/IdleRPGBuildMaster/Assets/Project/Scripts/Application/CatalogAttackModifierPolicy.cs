@@ -78,7 +78,7 @@ namespace IBM.Application
         }
         double Expected(int index,GameNumber block,BalanceCatalog balance)
         {
-            if(index==_ignoreBlock.Count)return 1-CombatMath.ApplyBlock(GameNumber.One,block,balance).ToBoundedDouble();
+            if(index==_ignoreBlock.Count)return CombatMath.PreviewBlockReduction(block,balance);
             var effect=_ignoreBlock[index];double p=effect.Probability;
             double miss=p<1?(1-p)*Expected(index+1,block,balance):0;
             return miss+(p>0?p*Expected(index+1,ApplyBypass(block,effect),balance):0);

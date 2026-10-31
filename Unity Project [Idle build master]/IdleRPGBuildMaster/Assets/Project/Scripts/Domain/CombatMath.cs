@@ -67,11 +67,37 @@ namespace IBM.Domain
         public static double HitChance(DerivedStats attacker, DerivedStats target, BalanceCatalog balance)
         {
             if (target.Evasion.CompareTo(GameNumber.Zero) <= 0) throw new InvalidOperationException("Target Evasion must be positive.");
-            double raw = attacker.Accuracy.Divide(target.Evasion).ToBoundedDouble();
-            double low = N(balance, "combat.hit.min").ToBoundedDouble();
-            double high = N(balance, "combat.hit.max").ToBoundedDouble();
-            if (low < 0 || high > 1 || low > high) throw new InvalidOperationException("Invalid authored hit bounds.");
-            return Math.Max(low, Math.Min(high, raw));
+            var low = N(balance, "combat.hit.min");
+            var high = N(balance, "combat.hit.max");
+            if (low.Coefficient.Sign < 0 || high.CompareTo(GameNumber.One) > 0 || low.CompareTo(high) > 0)
+                throw new InvalidOperationException("Invalid authored hit bounds.");
+            double lowDouble = low.ToBoundedDouble(), highDouble = high.ToBoundedDouble();
+            if (attacker.Accuracy.CompareRatioTo(target.Evasion, low) <= 0) return lowDouble;
+            if (attacker.Accuracy.CompareRatioTo(target.Evasion, high) >= 0) return highDouble;
+            return Math.Max(lowDouble, Math.Min(highDouble, UnitRatio(attacker.Accuracy, target.Evasion)));
+        }
+
+        // Only for probability/preview consumers, with a deliberate absolute underflow error < 5e-324.
+        // ToBoundedDouble itself remains strict. Compare before Divide, even across Int64 extremes.
+        private static double UnitRatio(GameNumber numerator, GameNumber denominator)
+        {
+            if (numerator.Coefficient.Sign < 0 || denominator.Coefficient.Sign <= 0 || numerator.CompareTo(denominator) > 0)
+                throw new ArgumentOutOfRangeException(nameof(numerator));
+            if (numerator.CompareRatioTo(denominator, GameNumber.Create(5, -324)) < 0) return 0d;
+            return Math.Min(1d, numerator.Divide(denominator).ToBoundedDouble());
+        }
+
+        /// <summary>Display-only reduction in [0,1]. Scale before adding to avoid an overflowing
+        /// block+reference, and convert only a ratio <=1. Does not alter authoritative damage.</summary>
+        public static double PreviewBlockReduction(GameNumber block, BalanceCatalog balance)
+        {
+            var reference = N(balance, "combat.block.reference");
+            if (block.Coefficient.Sign < 0 || reference.Coefficient.Sign <= 0)
+                throw new ArgumentOutOfRangeException(nameof(block));
+            if (block.CompareTo(reference) >= 0)
+                return 1d / (1d + UnitRatio(reference, block));
+            double ratio = UnitRatio(block, reference);
+            return ratio / (1d + ratio);
         }
 
         public static GameNumber RollDamage(DerivedStats attacker, IRandomStream random)

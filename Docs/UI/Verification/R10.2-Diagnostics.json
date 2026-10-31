@@ -1,0 +1,85 @@
+{
+  "sourceSha256": "AF71522E8D354CDF7D4C44F6135DC770D5C1E49DE2F60012C542474FC8374A95",
+  "includeExplicit": true,
+  "class": "R10ContractDiagnostics",
+  "utc": "2026-10-31T12:14:25.1070505Z",
+  "workingTree": [
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogAttackModifierPolicy.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatParticipantQuery.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatMath.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/GameNumber.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/GameRoot.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R10ContractDiagnostics.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R10IntegrationBaselineTests.cs\"",
+    "?? Docs/UI/Verification/R10.2-Baseline-Latest.json",
+    "?? Docs/UI/Verification/R10.2-Baseline.json",
+    "?? Docs/UI/Verification/R10.2-Compilation.json",
+    "?? Tools/Codex/Run-R102Checks.ps1",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102BoundedConsumerTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102BoundedConsumerTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102NumberTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102NumberTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102RegressionTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102RegressionTests.cs.meta\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102SaveTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102SaveTests.cs.meta\""
+  ],
+  "filter": "IBM.Tests.EditMode.R10ContractDiagnostics",
+  "result": {
+    "status": "completed",
+    "duration": 0.42,
+    "summary": {
+      "total": 6,
+      "passed": 0,
+      "failed": 6,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal(132,4)",
+        "Status": "Failed",
+        "Duration": 0.0082305,
+        "Message": "  balance=132\r\n  Expected: 4\r\n  But was:  5\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal (System.Int64 balance, System.Int32 count) [0x00030] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:24\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal(133,5)",
+        "Status": "Failed",
+        "Duration": 0.0022231,
+        "Message": "  Expected: 133e0\r\n  But was:  132e0\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal (System.Int64 balance, System.Int32 count) [0x0005c] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:25\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetTotalMustSumIndividualCeil",
+        "Status": "Failed",
+        "Duration": 0.0003964,
+        "Message": "  10+15+23+34+51\r\n  Expected: 133e0\r\n  But was:  132e0\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetTotalMustSumIndividualCeil () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:17\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"999950\",0,1,\"1M\")",
+        "Status": "Failed",
+        "Duration": 0.0019471,
+        "Message": "  Expected string length 2 but was 5. Strings differ at index 1.\r\n  Expected: \"1M\"\r\n  But was:  \"1000K\"\r\n  ------------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:31\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"99995\",40,2,\"1e45\")",
+        "Status": "Failed",
+        "Duration": 0.0002037,
+        "Message": "  Expected string length 4 but was 5. Strings differ at index 1.\r\n  Expected: \"1e45\"\r\n  But was:  \"10e44\"\r\n  ------------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:31\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"1\",-3,2,\"1e-3\")",
+        "Status": "Failed",
+        "Duration": 0.0001765,
+        "Message": "  Expected string length 4 but was 1. Strings differ at index 0.\r\n  Expected: \"1e-3\"\r\n  But was:  \"0\"\r\n  -----------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:31\r\n"
+      }
+    ]
+  },
+  "commit": "cd674a6414d4fc149d2aec0e5b6410e047230099"
+}
