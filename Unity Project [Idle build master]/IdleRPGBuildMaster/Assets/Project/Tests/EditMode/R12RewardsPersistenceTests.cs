@@ -119,6 +119,33 @@ namespace IBM.Tests.EditMode
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }
+        [Test]public void StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry()
+        {
+            bool fail=false;var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(fail&&stage==SaveWriteStage.BeforePublish)throw new IOException("activity checkpoint failure");}));
+            var session=new GameSession(State(),content);saves.Save(session);
+            var go=new UnityEngine.GameObject("R12 review lifecycle storage");go.SetActive(false);
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            try
+            {
+                var root=go.AddComponent<GameRoot>();R10Fixture.Set(root,"Session",session);R10Fixture.Set(root,"Balance",balance);
+                typeof(GameRoot).GetField("_saves",flags).SetValue(root,saves);
+                var runtime=go.AddComponent<RewardsRuntime>();
+                void Set(string name,object value)=>typeof(RewardsRuntime).GetField(name,flags).SetValue(runtime,value);
+                long Mono()=> (long)typeof(RewardsRuntime).GetMethod("Mono",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,null);
+                var clock=(RewardTime)typeof(RewardsRuntime).GetField("clock",flags).GetValue(runtime);
+                long mono=Mono();Assert.That(clock.Accept(clock.Begin(mono),Day+10*TimeSpan.TicksPerSecond,mono,0,null),Is.True);
+                Set("root",root);Set("startUtc",Day);Set("lastUtc",Day);Set("lastMono",mono);Set("segmentActive",true);
+                fail=true;runtime.SetAdvertisementActive(true);
+                Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));Assert.That(runtime.Active,Is.False);
+                // Advance only the trusted test clock; no sleep/network or user save is involved.
+                mono=Mono();Set("lastMono",mono);
+                Assert.That(clock.Accept(clock.Begin(mono),Day+610*TimeSpan.TicksPerSecond,mono,0,null),Is.True);
+                fail=false;runtime.SetAdvertisementActive(false);
+                typeof(RewardsRuntime).GetMethod("Pump",flags).Invoke(runtime,null);
+                Assert.That(session.ReadRewards().ActiveTicks,Is.LessThan(11*TimeSpan.TicksPerSecond),"The 600-second excluded gap must not become active after retry.");
+            }
+            finally{UnityEngine.Object.DestroyImmediate(go);}
+        }
         sealed class BossReward:IEncounterRewardPolicy
         {public EncounterRewardPlan Resolve(EncounterDefinition e,GameState s,IRandomStream rng){rng.NextUInt32();return new EncounterRewardPlan(GameNumber.One,Array.Empty<ItemInstanceState>());}}
         [TestCase(false)][TestCase(true)]public void RewardedBossUsesCurrentRunReceipt(bool priorBossInRun)

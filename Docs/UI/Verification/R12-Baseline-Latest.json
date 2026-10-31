@@ -1,10 +1,10 @@
 {
-  "inconclusive": 0,
-  "includeExplicit": false,
-  "uniqueLatest": 192,
-  "failed": 0,
-  "passed": 192,
+  "failed": 1,
   "skipped": 0,
+  "passed": 192,
+  "includeExplicit": false,
+  "uniqueLatest": 193,
+  "inconclusive": 0,
   "results": [
     {
       "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1080,1920)",
@@ -677,6 +677,13 @@
       "Duration": 0.0504694,
       "Message": null,
       "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry",
+      "Status": "Failed",
+      "Duration": 0.4437622,
+      "Message": "  The 600-second excluded gap must not become active after retry.\r\n  Expected: less than 110000000\r\n  But was:  6100329130\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry () [0x0023b] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R12RewardsPersistenceTests.cs:145\r\n"
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.UiReadsOnlyDurablyConfirmedBalance(AfterPublish)",

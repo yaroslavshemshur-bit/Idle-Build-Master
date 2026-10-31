@@ -5186,7 +5186,7 @@
   },
   {
     "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
-    "utc": "2026-10-31T16:33:59.2169300Z",
+    "utc": "2026-10-31T16:33:59.21693Z",
     "filter": "IBM.Tests.EditMode.R12RewardsTests",
     "class": "R12RewardsTests",
     "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
@@ -5705,5 +5705,34 @@
       "?? Docs/UI/Verification/R12-Final.json",
       "?? \"Docs/\\320\\237\\321\\200\\320\\260\\320\\262\\320\\272\\320\\270/Reports/R12.md\""
     ]
+  },
+  {
+    "workingTree": " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R12RewardsPersistenceTests.cs\"",
+    "includeExplicit": false,
+    "class": "R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry",
+    "commit": "9f70908782fa76321e055f7bc87e26c5fcb025ae",
+    "result": {
+      "status": "completed",
+      "duration": 0.79,
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry",
+          "Status": "Failed",
+          "Duration": 0.4437622,
+          "Message": "  The 600-second excluded gap must not become active after retry.\r\n  Expected: less than 110000000\r\n  But was:  6100329130\r\n",
+          "StackTrace": "at IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry () [0x0023b] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R12RewardsPersistenceTests.cs:145\r\n"
+        }
+      ]
+    },
+    "sourceSha256": "DB182BB95ED3494D380BC861AF0204D5CC725FDEF7BE7F9B87E4100F69D28822",
+    "utc": "2026-10-31T16:39:14.8032255Z",
+    "filter": "IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry"
   }
 ]
