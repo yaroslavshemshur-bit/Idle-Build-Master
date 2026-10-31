@@ -864,6 +864,7 @@ namespace IBM.Application
         public CommandResult Execute(GameCommand command, IEquipmentTransitionPolicy equipmentTransition = null,
             BalanceCatalog purchaseBalance = null, IPrimaryStatTransitionPolicy primaryStatTransition = null)
         {
+            if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Restore a new session before continuing.");
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (_state.RecentOperationIds.Contains(command.OperationId)) return new CommandResult(CommandStatus.AlreadyApplied, _state.Revision, "DuplicateOperation");
             if (command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");

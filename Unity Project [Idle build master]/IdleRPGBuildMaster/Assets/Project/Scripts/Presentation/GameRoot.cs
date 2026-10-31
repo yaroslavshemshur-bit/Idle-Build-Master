@@ -51,7 +51,7 @@ namespace IBM.Presentation
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
             _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
-            bool restoring = store.ReadCandidatesNewestFirst().Count != 0;
+            bool restoring = _saves.HasExistingProfile;
             var state = !restoring
                 ? NewGame(Content, versions)
                 : _saves.RestoreOrThrow();
@@ -65,8 +65,14 @@ namespace IBM.Presentation
             ViewChanged?.Invoke(Session.ReadView());
         }
 
+        public bool PersistenceRecoveryRequired => (_saves?.RecoveryRequired??false)||(Session?.PersistenceRecoveryRequired??false);
+        bool checkpointPending;
+        void EnsurePersistenceReady(bool retryCheckpoint=false)
+        {if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Save outcome unresolved; restart and restore before continuing.");
+            if(checkpointPending&&!retryCheckpoint)throw new System.IO.IOException("Pending checkpoint must be saved before new commands.");}
         public CommandResult Execute(GameCommand command)
         {
+            EnsurePersistenceReady();
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");
             if(command is StartNewRunCommand)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetPreparationRequired");
             if(ResetConfirmationPaused)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetConfirmationRequired");
@@ -88,6 +94,7 @@ namespace IBM.Presentation
         public PrimaryStatKind? PendingStatPurchase => pendingStatCalculation==null?(PrimaryStatKind?)null:pendingStatKind;
         public CommandResult BuyStatBatch(PrimaryStatKind stat,int batch)
         {
+            EnsurePersistenceReady();
             if(Session==null)throw new InvalidOperationException("GameRoot is not initialized.");
             if(_saves==null)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");
             if(pendingStatCalculation!=null)return new CommandResult(CommandStatus.Pending,Session.ReadView().Revision,"StatCalculationPending");
@@ -133,6 +140,7 @@ namespace IBM.Presentation
 
         public CommandResult ConfirmReset(string runId,string summaryContext,IEnumerable<ContentId> powers)
         {
+            EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset requires an initialized session and durable save coordinator.");
             if(_away)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"OfflineSettlementRequired");
             var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
@@ -150,6 +158,7 @@ namespace IBM.Presentation
 
         public CommandResult AcknowledgeResetResult(string receiptId)
         {
+            EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset result requires an initialized save coordinator.");
             var result=Session.ExecutePersisted(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
                 snapshot=>_saves.SaveSnapshot(snapshot),Balance);
@@ -159,6 +168,7 @@ namespace IBM.Presentation
 
         public CommandResult FarmStage(string run,string current,string stage)
         {
+            EnsurePersistenceReady();
             if(Session==null)throw new InvalidOperationException("GameRoot is not initialized.");
             CommandResult Reject(string reason)=>new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,reason);
             if(ResetConfirmationPaused)return Reject("ResetConfirmationRequired");
@@ -204,7 +214,7 @@ namespace IBM.Presentation
         {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}_saves.SaveSnapshot(snapshot);}
         public void AdvancePurchaseCalculations()
         {
-            if(Session==null||_saves==null||_away)return;
+            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired||checkpointPending)return;
             var statResult=AdvanceStatPurchaseCalculation();
             if(statResult.HasValue){PurchaseCompleted?.Invoke(statResult.Value);ViewChanged?.Invoke(Session.ReadView());}
             if(!Session.HasPendingResetPurchase)return;
@@ -218,7 +228,8 @@ namespace IBM.Presentation
         }
         private void Update()
         {
-            if (_away || ResetConfirmationPaused) return;
+            if (_away || ResetConfirmationPaused || PersistenceRecoveryRequired) return;
+            if(checkpointPending)Save();
             AdvancePurchaseCalculations();
             if (_gameplay == null) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
@@ -227,16 +238,19 @@ namespace IBM.Presentation
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
-            if(result!=null){try{CombatPresented?.Invoke(result);}catch(Exception e){Debug.LogException(e);}}
             if(Session.ReadView().Revision!=revision)Save();
+            if(result!=null){try{CombatPresented?.Invoke(result);}catch(Exception e){Debug.LogException(e);}}
             ViewChanged?.Invoke(Session.ReadView());
         }
 
         public event Action Saving;
         public void Save()
         {
+            EnsurePersistenceReady(true);
+            checkpointPending=true;
             try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}
             _saves?.Save(Session);
+            checkpointPending=false;
         }
 
         private void OnApplicationPause(bool paused)
@@ -261,7 +275,7 @@ namespace IBM.Presentation
 
         private void SuspendOffline()
         {
-            if (Session == null || _away) return;
+            if (Session == null || _away || PersistenceRecoveryRequired) return;
             Session.MarkOfflineDeparture(DateTime.UtcNow);
             Save();
             _away = true;
@@ -269,7 +283,8 @@ namespace IBM.Presentation
 
         private void ResumeOffline()
         {
-            if (Session == null) return;
+            if (Session == null || PersistenceRecoveryRequired) return;
+            if(checkpointPending)Save();
             LastOfflineSettlement = Session.SettleOfflineReturn(DateTime.UtcNow, Balance,
                 new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)));
             if (LastOfflineSettlement.Applied) Save();

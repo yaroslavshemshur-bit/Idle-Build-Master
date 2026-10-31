@@ -40,11 +40,12 @@ namespace IBM.Infrastructure
             if (bytes == null || bytes.Length == 0 || bytes.Length > MaxPayloadBytes * 2)
                 throw new InvalidOperationException("Save envelope is empty or too large.");
             var envelope = JsonUtility.FromJson<SaveEnvelopeDto>(Encoding.UTF8.GetString(bytes));
-            if (envelope == null || envelope.formatId != FormatId || string.IsNullOrEmpty(envelope.payloadJson))
+            if (envelope == null || string.IsNullOrEmpty(envelope.formatId) || string.IsNullOrEmpty(envelope.payloadJson))
                 throw new InvalidOperationException("Unsupported save envelope.");
             byte[] payloadBytes = Encoding.UTF8.GetBytes(envelope.payloadJson);
             if (payloadBytes.Length > MaxPayloadBytes || !StringComparer.OrdinalIgnoreCase.Equals(Sha256(payloadBytes), envelope.payloadChecksum))
                 throw new InvalidOperationException("Save payload checksum failed.");
+            if(envelope.formatId!=FormatId)throw new IncompatibleSaveException("Unsupported save envelope version.");
             var dto = JsonUtility.FromJson<GameSnapshotDto>(envelope.payloadJson);
             if (dto == null || dto.schemaVersion != envelope.schemaVersion) throw new InvalidOperationException("Save schema header mismatch.");
             bool needsTransform = dto.schemaVersion != expectedVersions.Schema || dto.rulesVersion != expectedVersions.Rules ||

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-10-31T14:22:49.0679945Z",
+  "workingTree": [
+    " M Docs/Technical/05_Persistence_and_Services.md",
+    " M Docs/Technical/R10_Implementation_Baseline.md",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/GameSession.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetConfirmation.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SavePorts.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Infrastructure/FileSaveStore.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Infrastructure/UnityJsonSaveCodec.cs\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/GameRoot.cs\"",
+    "?? Docs/UI/Verification/R10.4-Baseline-Latest.json",
+    "?? Docs/UI/Verification/R10.4-Baseline.json",
+    "?? Docs/UI/Verification/R10.4-Compilation.json",
+    "?? Tools/Codex/Run-R104Checks.ps1",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R104PersistenceTests.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R104PersistenceTests.cs.meta\""
+  ],
+  "commit": "62ff852e7d1aadad23b4c4037c85bef844bfbb77",
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  }
+}
