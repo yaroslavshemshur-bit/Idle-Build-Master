@@ -75,7 +75,7 @@ namespace IBM.Application
         // Acquisition order is durable; the newest pending ID is offered first.
         public List<ulong> PendingEquipment { get; }
         public ulong NextItemSequence { get; set; } = 1;
-        public Dictionary<string, ulong> EquippedItems { get; }
+        public HashSet<ulong> CarrySelection {get;}=new HashSet<ulong>(); public bool TemporaryCarry {get;internal set;} public Dictionary<string, ulong> EquippedItems { get; }
         public RunState(string runId, ContentId firstStage)
         {
             if (string.IsNullOrWhiteSpace(runId)) throw new ArgumentException("Run ID is required.", nameof(runId));
@@ -94,7 +94,7 @@ namespace IBM.Application
         }
         private RunState(RunState other)
         {
-            RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
+            CarrySelection.UnionWith(other.CarrySelection);TemporaryCarry=other.TemporaryCarry;RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
             PurchasedStats = new Dictionary<ContentId, long>(other.PurchasedStats);
             CompletedStages = new HashSet<ContentId>(other.CompletedStages);
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
@@ -491,7 +491,7 @@ namespace IBM.Application
                 throw new IncompatibleSaveException("Reset balance changed; explicit compatibility handling required.");
             _state.Account.ResetTuningHash=_state.Account.ResetTuning.Hash;
             ResetRules.Validate(_state.Account);
-            _state.Account.Shop.Validate();
+            _state.Account.Shop.Validate();CarryoverRules.Validate(_state);
             _state.Account.Advertisements.Validate(_state.Account.ProfileId,_state.Run.RunId);
             if(shopCatalog!=null)_state.Account.ShopCatalog=shopCatalog;
             ResetProgress.InitializeCurrentFacts(_state,_catalog);
@@ -879,14 +879,14 @@ namespace IBM.Application
             if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Restore a new session before continuing.");
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (_state.RecentOperationIds.Contains(command.OperationId)) return new CommandResult(CommandStatus.AlreadyApplied, _state.Revision, "DuplicateOperation");
-            if (!(command is PurchaseShopCommand) && !(command is AdvertisementCommand) && !(command is StartAdvertisementCommand) && command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");
+            if (!(command is CarrySelectionCommand) && !(command is PurchaseShopCommand) && !(command is AdvertisementCommand) && !(command is StartAdvertisementCommand) && command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");
             if(command is PurchaseResetUpgradeCommand resetRequest && !readyResetQuote.HasValue)
                 return BeginResetPurchase(resetRequest,equipmentTransition,purchaseBalance,primaryStatTransition);
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
             draft.Revision = checked(draft.Revision + 1);
-            draft.RecentOperationIds.Add(command.OperationId);
+            draft.Run.CarrySelection.RemoveWhere(id=>!draft.Run.EquippedItems.ContainsValue(id));CarryoverRules.Validate(draft);draft.RecentOperationIds.Add(command.OperationId);
             if (draft.RecentOperationIds.Count > RecentOperationLimit) draft.RecentOperationIds.RemoveAt(0);
             _state = draft;
             return new CommandResult(CommandStatus.Applied, _state.Revision, "");
@@ -895,7 +895,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
-            if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
+            if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
             if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
             if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);

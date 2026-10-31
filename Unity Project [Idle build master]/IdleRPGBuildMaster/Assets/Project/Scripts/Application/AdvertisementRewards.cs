@@ -13,7 +13,7 @@ namespace IBM.Application
     }
     public sealed class AdvertisementAttempt
     {
-        public long Sequence; public string Id, ProfileId, Placement, RunId;
+        public long Sequence; public string Id, ProfileId, Placement, RunId, TargetId;
         public AdvertisementState State; public bool CanAbandon;
         public OfflineRewardOffer Reward;
         public bool Pending=>State==AdvertisementState.Showing||State==AdvertisementState.Checking;
@@ -34,10 +34,15 @@ namespace IBM.Application
             if(Attempt!=null)
             {
                 if(Attempt.Sequence!=AttemptSequence||Attempt.Sequence<=0||Attempt.Id!=AttemptId(profile,AttemptSequence)||Attempt.ProfileId!=profile||
-                    Attempt.Placement!="offline.exp"||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||Attempt.Reward==null||Attempt.RunId!=Attempt.Reward.RunId)
+                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
                     throw new InvalidOperationException("Invalid advertisement attempt.");
-                ValidateOffer(Attempt.Reward,Attempt.Pending?run:Attempt.RunId);
-                if(Attempt.State==AdvertisementState.Succeeded&&PaidSettlementSequence<Attempt.Reward.Sequence)throw new InvalidOperationException("Missing ad receipt.");
+                if(Attempt.Placement=="offline.exp")
+                {
+                    if(Attempt.Reward==null||Attempt.RunId!=Attempt.Reward.RunId||Attempt.TargetId!=Attempt.Reward.SettlementId)throw new InvalidOperationException("Invalid offline target.");
+                    ValidateOffer(Attempt.Reward,Attempt.Pending?run:Attempt.RunId);
+                    if(Attempt.State==AdvertisementState.Succeeded&&PaidSettlementSequence<Attempt.Reward.Sequence)throw new InvalidOperationException("Missing ad receipt.");
+                }
+                else if(Attempt.TargetId!=Attempt.RunId||Attempt.Reward!=null)throw new InvalidOperationException("Invalid carry target.");
             }
         }
         void ValidateOffer(OfflineRewardOffer offer,string run)
@@ -51,9 +56,9 @@ namespace IBM.Application
     }
     public sealed class StartAdvertisementCommand:GameCommand
     {
-        public string ProfileId,RunId,SettlementId;public long ExpectedAttemptSequence;
-        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence):base(op,revision)
-        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;}
+        public string ProfileId,RunId,SettlementId,Placement;public long ExpectedAttemptSequence;
+        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp"):base(op,revision)
+        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;}
     }
     public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon }
     public sealed class AdvertisementCommand:GameCommand
@@ -86,10 +91,13 @@ namespace IBM.Application
             if(ads.Pending)return "AdPending";
             if(c.ExpectedAttemptSequence!=ads.AttemptSequence)return "AdAttemptClosed";
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
-            if(offer==null||offer.SettlementId!=c.SettlementId||offer.RunId!=c.RunId||offer.Sequence<=ads.PaidSettlementSequence)return "OfflineOfferExpired";
+            if(c.Placement=="reset.carry")
+            {if(!draft.Account.ResetUnlocked)return "ResetLocked";if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";}
+            else if(c.Placement!="offline.exp")return "InvalidAdPlacement";
+            else if(offer==null||offer.SettlementId!=c.SettlementId||offer.RunId!=c.RunId||offer.Sequence<=ads.PaidSettlementSequence)return "OfflineOfferExpired";
             ads.AttemptSequence=checked(ads.AttemptSequence+1);
             ads.Attempt=new AdvertisementAttempt{Sequence=ads.AttemptSequence,Id=AdvertisementRewards.AttemptId(c.ProfileId,ads.AttemptSequence),
-                ProfileId=c.ProfileId,RunId=c.RunId,Placement="offline.exp",State=AdvertisementState.Showing,Reward=offer.Copy()};
+                ProfileId=c.ProfileId,RunId=c.RunId,Placement=c.Placement,TargetId=c.SettlementId,State=AdvertisementState.Showing,Reward=c.Placement=="offline.exp"?offer.Copy():null};
             return null;
         }
         string ApplyAdvertisement(GameState draft,AdvertisementCommand c)
@@ -112,12 +120,14 @@ namespace IBM.Application
                     if(c.Outcome==AdvertisementOutcome.Cancelled){a.State=AdvertisementState.Cancelled;return null;}
                     if(c.Outcome==AdvertisementOutcome.Failed){a.State=AdvertisementState.Failed;return null;}
                     if(c.Outcome!=AdvertisementOutcome.VerifiedSuccess)return "InvalidAdOutcome";
-                    if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";
-                    draft.Run.Exp=draft.Run.Exp.Add(a.Reward.Exp);
-                    ads.PaidSettlementSequence=a.Reward.Sequence;a.State=AdvertisementState.Succeeded;break;
+                    if(a.Placement=="reset.carry")
+                    {if(a.TargetId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";draft.Run.TemporaryCarry=true;}
+                    else
+                    {if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";draft.Run.Exp=draft.Run.Exp.Add(a.Reward.Exp);ads.PaidSettlementSequence=a.Reward.Sequence;}
+                    a.State=AdvertisementState.Succeeded;break;
                 default:return "InvalidAdAction";
             }
-            if(ads.Offer?.SettlementId==a.Reward.SettlementId)ads.Offer=null;
+            if(a.Placement=="offline.exp"&&ads.Offer?.SettlementId==a.Reward.SettlementId)ads.Offer=null;
             return null;
         }
     }

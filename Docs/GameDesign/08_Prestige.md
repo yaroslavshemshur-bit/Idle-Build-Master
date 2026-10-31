@@ -79,7 +79,7 @@ The following table records selected project roles. The formula specification su
 | Stage Compression / Sublevels | Reduce mandatory encounters before advancing | Boss 2 access; R=max(1,10-n), fixed source sampling and Stage snapshot |
 | Overkill | Transfer excess damage to the next target, then next battle | Boss 3 access; selected packet, mitigation and boundary rules |
 | Overkill Limit | Increase maximum traversal from an Overkill chain | First Overkill purchase unlocks; counts additional ordinary battles |
-| Portable Equip | Chance to retain run equipment through reset | C002 tier 3 access; independent equipped-only rolls, p=1-0.9^n, exact 100% at 94 |
+| Portable Equip | Chance to retain run equipment through reset | Claimed C002/3; 40 levels, p=0.02*n, maximum 80%; guaranteed selections do not roll |
 | Death Regeneration | Increase regeneration while downed | First reset plus downed record; ×2^n on existing downed regeneration |
 | Stat Amplifiers | Strengthen scaling associated with primary-stat purchases | Boss 4 access; bounded exponent on purchased stat count |
 
@@ -158,9 +158,9 @@ Owner confirmed on 2026-10-09: transfer to the next living target using normal t
 
 Approved: gear retention unlocks through progression, is purchased with reset points, and is separate from permanent Collection records. Owner revision 2026-10-28 removes item locking and inventory/storage.
 
-Direct reference evidence: S15 describes a chance to carry equipment through Time Travel and displays 74.58%. Owner clarification now selects this probability-based model for run items. Protected/guaranteed slots are superseded, not a second retention system.
+Direct reference evidence: S15 describes a chance to carry equipment through Time Travel and displays 74.58%. Owner clarification now selects this probability-based model for run items. R14 adds the separately purchased permanent capacity and one temporary ad slot from R11 §5; selected instances bypass ordinary rolls.
 
-Selected rule: independently roll the up to six equipped run items with `p(n)=1-0.9^n`, reaching exact 100% at level 94. Named drops I001–I004 use the same rule. There is no unequipped inventory under the 2026-10-28 revision: new gear is manually accepted into its slot (old instance removed) or sold for EXP based on its source Location (later sale clarification, formula pending). Collection discovery never guarantees item retention.
+Selected R14 rule: independently roll unselected equipped items with `p(n)=0.02*n`, n=0…40 (maximum 80%). Selected guaranteed instances survive without a roll. Price of purchase k is ceil(1000×1.5^(k−1)), rounded separately; first/40th/total are 1000 / 7,371,554,881 / 22,114,662,659 Reset Points. Named drops I001–I004 use the same rule. There is no unequipped inventory under the 2026-10-28 revision: new gear is manually accepted into its slot (old instance removed) or sold for EXP based on its source Location (later sale clarification, formula pending). Collection discovery never guarantees item retention.
 
 The owner separately requests a later item system: items obtained from other mechanics with distinct unique buffs. Keep that category separate from run equipment, with its own acquisition and lifetime policy. No slots, sources, upgrade recipe, guaranteed persistence or buff stacking rules are invented here; they are deferred. A Collection discovery record and future special-buff ownership must not be treated as the same state; the current run-equipment model has no Lock.
 

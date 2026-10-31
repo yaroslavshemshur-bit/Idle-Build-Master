@@ -54,7 +54,7 @@ namespace IBM.Presentation
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new ShopSaveCompatibility(Content)), store, Content, versions);
+            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new CarrySaveCompatibility(Content)), store, Content, versions);
             bool restoring = _saves.HasExistingProfile;
             var state = !restoring
                 ? NewGame(Content, versions)

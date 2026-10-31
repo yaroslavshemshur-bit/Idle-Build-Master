@@ -28,7 +28,7 @@ namespace IBM.Presentation.UI
         public float position=1;
         public bool equipmentReturn,details;
     }
-    public sealed class ResetPreparationPresenter:MonoBehaviour,ICancelHandler
+    public sealed partial class ResetPreparationPresenter:MonoBehaviour,ICancelHandler
     {
         public ResetScreenCatalog catalog;
         public PowerChoiceCatalog powers;
@@ -78,14 +78,14 @@ namespace IBM.Presentation.UI
         }
         public void BindPort(IResetPreparationScreenPort value)
         {
-            port?.SetResetConfirmationPaused(false);port=value;selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;
+            port?.SetResetConfirmationPaused(false);port=value;if(value is ICarryScreenPort)BindCarryControls();selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;
             InfoId=null;signature=null;problem=null;EquipmentReturn=false;busy=false;
             gameObject.SetActive(false);
             RefreshFromPort();
         }
         public bool OpenPreparation()
         {
-            if(port==null)return false;RefreshFromPort();if(Data?.CanReset!=true)return false;
+            if(port==null)return false;RefreshFromPort();if(Data?.CanPrepare!=true)return false;
             Phase=ResetFlowPhase.Preparation;EquipmentReturn=false;InfoId=null;problem=null;signature=null;
             OpenRequested?.Invoke();Render();return true;
         }
@@ -175,7 +175,7 @@ namespace IBM.Presentation.UI
         string Chance(double value)=>(value*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
         public void Render()
         {
-            Wire();if(catalog==null||Data==null)return;
+            Wire();if(catalog==null||Data==null)return;RenderCarryControls();
             string key=Data.ContextId+":"+Phase+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+details+":"+busy+":"+problem;
             if(key==signature)return;signature=key;
             title.text=T(Phase==ResetFlowPhase.Result?"reset.flow.result.title":"reset.flow.prepare.title");
@@ -202,7 +202,7 @@ namespace IBM.Presentation.UI
                 preview.icon.sprite=item==null?slot.placeholder:gear.ItemSprite(item.DefinitionId)??slot.placeholder;
                 preview.icon.color=item==null?new Color(1,1,1,.5f):Color.white;
                 preview.name.text=T("equipment.slot."+slot.id)+(item==null?"":"\n"+ItemName(item)+" · "+T("equipment.level")+" "+item.Level);
-                preview.chance.text=item==null?T("equipment.empty"):F("r06.chance",Chance(Data.Retention));
+                preview.chance.text=item==null?T("equipment.empty"):F("r06.chance",Chance(Data.Retention));BindCarryItem(preview,item);
             }
             equipmentBody.gameObject.SetActive(Phase==ResetFlowPhase.Result);
             consequences.text=T("r06.warning");
@@ -249,7 +249,7 @@ namespace IBM.Presentation.UI
             scroll.verticalNormalizedPosition=float.IsNaN(state.position)||float.IsInfinity(state.position)?1:Mathf.Clamp01(state.position);
             if(Phase==ResetFlowPhase.Preparation&&Data.Powers.Any(p=>p.Id==state.infoId))InfoId=state.infoId;
         }
-        void LateUpdate()=>Reflow();
+        void LateUpdate(){RenderCarryControls();Reflow();}
         public void Reflow()
         {
             if(catalog==null||card==null)return;var size=card.rect.size;if(size.x<=0||size.y<=0||!dirty&&(lastSize-size).sqrMagnitude<.01f)return;

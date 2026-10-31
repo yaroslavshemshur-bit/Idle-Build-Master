@@ -52,7 +52,7 @@ namespace IBM.Tests.EditMode
         [Test] public void PreparationIsReadOnlyAndHpTimeExpDoNotInvalidateConsequences()
         {
             var s=new GameSession(State(6,13,2),content);var before=Encode(s);var data=s.ReadResetPreparation(balance);
-            Assert.That(data.Capacity,Is.EqualTo(2));Assert.That(data.Retention,Is.EqualTo(1-Math.Pow(.9,13)).Within(1e-12));
+            Assert.That(data.Capacity,Is.EqualTo(2));Assert.That(data.Retention,Is.EqualTo(.26).Within(1e-12));
             Assert.That(data.Equipment.Count,Is.EqualTo(6));Assert.That(data.Powers.Select(p=>p.Id),Is.EqualTo(new[]{"P001","P002"}));
             Assert.That(Encode(s),Is.EqualTo(before));Assert.That(s.ReadResetPreparation(balance),Is.SameAs(data));
             var state=s.CaptureAtSafePoint();Set(state.Run,"Exp",GameNumber.FromInt64(1000));Set(state.Combat,"Time",new SimTime(12345));
@@ -76,10 +76,10 @@ namespace IBM.Tests.EditMode
             Assert.That(Confirm(s,command).Status,Is.EqualTo(CommandStatus.AlreadyApplied));Assert.That(s.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(next.Account.ResetPoints));
             var receipt=s.ReadResetResult(balance).Receipt;Assert.That(receipt.Reward,Is.EqualTo(data.Reward));Assert.That(receipt.IronConstitutionUnlocked,Is.True);
         }
-        [TestCase(0,0)] [TestCase(94,6)]
-        public void EquipmentZeroAndHundredPercentPreserveExactInstancesWithoutNewAcquisition(int level,int kept)
+        [TestCase(false)] [TestCase(true)]
+        public void EquipmentZeroAndGuaranteedPreserveExactInstancesWithoutNewAcquisition(bool guaranteed)
         {
-            var state=State(6,level,2);var s=new GameSession(state,content);Confirm(s,Command(s,new[]{"P001"}));var next=s.CaptureAtSafePoint();
+            int kept=guaranteed?3:0;var state=State(6,0,2);if(guaranteed){state.Account.Shop.Carry=2;Set(state.Run,"TemporaryCarry",true);state.Run.CarrySelection.UnionWith(new ulong[]{1,2,3});}var s=new GameSession(state,content);Confirm(s,Command(s,new[]{"P001"}));var next=s.CaptureAtSafePoint();
             Assert.That(next.Run.Inventory.Count,Is.EqualTo(kept));Assert.That(next.Run.EquippedItems.Count,Is.EqualTo(kept));
             Assert.That(next.Account.CollectionCounters,Is.EqualTo(state.Account.CollectionCounters));Assert.That(next.Run.NextItemSequence,Is.EqualTo(state.Run.NextItemSequence));
             foreach(var item in next.Run.Inventory)
@@ -92,7 +92,7 @@ namespace IBM.Tests.EditMode
             bool mixed=false;var keptBySlot=new Dictionary<string,int>();
             for(ulong seed=1;seed<=100;seed++)
             {
-                var state=State(6,1,0,seed);var a=new GameSession(state,content);var b=new GameSession(state,content);
+                var state=State(6,5,0,seed);var a=new GameSession(state,content);var b=new GameSession(state,content);
                 Confirm(a,Command(a,seed:123));Confirm(b,Command(b,seed:456));
                 var left=a.ReadResetResult(balance).Receipt.Equipment;var right=b.ReadResetResult(balance).Receipt.Equipment;
                 Assert.That(left.Select(x=>x.Kept),Is.EqualTo(right.Select(x=>x.Kept)));
@@ -126,8 +126,8 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void PendingDropsAreDiscardedWhileNamedEquipmentUsesSameRetentionAndCollectionRecord()
         {
-            var state=State(0,94,0);state.Run.Inventory.Add(new ItemInstanceState{InstanceId=1,DefinitionId=new ContentId("hobgoblin-bulwark"),ItemLevel=56,SourceLocationId=new ContentId("location-01")});
-            state.Run.EquippedItems.Add("Accessory",1);state.Account.CollectionCounters[new ContentId("C005")]=1;
+            var state=State(0,40,0);state.Run.Inventory.Add(new ItemInstanceState{InstanceId=1,DefinitionId=new ContentId("hobgoblin-bulwark"),ItemLevel=56,SourceLocationId=new ContentId("location-01")});
+            state.Run.EquippedItems.Add("Accessory",1);state.Account.Shop.Carry=1;state.Run.CarrySelection.Add(1);state.Account.CollectionCounters[new ContentId("C005")]=1;
             state.Run.Inventory.Add(new ItemInstanceState{InstanceId=2,DefinitionId=new ContentId("procedural-head"),ItemLevel=10,Procedural=true,Rarity=ItemRarity.Common,AffixIds=new[]{new ContentId("affix.vitality")},SourceLocationId=new ContentId("location-01")});
             state.Run.PendingEquipment.Add(2);state.Run.NextItemSequence=3;var s=new GameSession(state,content);Confirm(s,Command(s));
             Assert.That(s.CaptureAtSafePoint().Run.PendingEquipment,Is.Empty);Assert.That(s.CaptureAtSafePoint().Run.Inventory.Select(x=>x.InstanceId),Is.EqualTo(new ulong[]{1}));
@@ -147,13 +147,13 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void NewRunHasFreshCombatClocksValidOfflineFallbackAndWorksWithCarriedBuild()
         {
-            var s=new GameSession(State(6,94,2),content);Confirm(s,Command(s,new[]{"P001"}));
+            var s=new GameSession(State(6,40,2),content);Confirm(s,Command(s,new[]{"P001"}));
             Assert.That(OfflineCalculator.ChooseTarget(s.CaptureAtSafePoint().Run,content),Is.EqualTo(default(ContentId)));
             var loop=new CatalogGameplayLoop(s,content,balance,new NearestCombatTargetPolicy(),new WeightedPowerOfferPolicy(content,balance),
                 new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,1000);
             var result=loop.Advance(SimDuration.FromSeconds(.1));Assert.That(result.Combat.Active,Is.True);Assert.That(result.Combat.Time.Microseconds,Is.EqualTo(100000));
             Assert.That(result.Combat.Actors.Single(x=>x.IsHero).Hp.CompareTo(GameNumber.Zero),Is.GreaterThan(0));
-            Assert.That(s.ReadHeroScreen(balance,1).Purchases.Count,Is.EqualTo(4));Assert.That(s.ReadEquipmentScreen(balance).Count,Is.EqualTo(6));
+            Assert.That(s.ReadHeroScreen(balance,1).Purchases.Count,Is.EqualTo(4));Assert.That(s.ReadEquipmentScreen(balance).Count,Is.EqualTo(4));
         }
         [Test] public void ActionableChoiceBlocksResetButLaterZeroRewardResetIsLegal()
         {
@@ -175,7 +175,7 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void ReceiptCopiesAreIndependentAndMalformedReceiptCannotReplaceAValidSave()
         {
-            var s=new GameSession(State(6,94,1),content);Confirm(s,Command(s,new[]{"P001"}));var receipt=s.ReadResetResult(balance).Receipt;
+            var s=new GameSession(State(6,40,1),content);Confirm(s,Command(s,new[]{"P001"}));var receipt=s.ReadResetResult(balance).Receipt;
             var item=receipt.Equipment[0].CopyItem();int level=item.ItemLevel;item.ItemLevel=999;item.AffixIds[0]=new ContentId("not-an-affix");
             Assert.That(receipt.Equipment[0].CopyItem().ItemLevel,Is.EqualTo(level));
             var dto=GameSnapshotDto.FromState(s.CaptureAtSafePoint(),content.MechanicalHash);dto.lastReset.powers=new[]{"P001","P001"};

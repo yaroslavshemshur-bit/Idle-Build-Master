@@ -29,7 +29,7 @@ namespace IBM.Application
     // Account effects are totals at the purchased level; never incrementally re-granted.
     public static class ResetRules
     {
-        public const int RulesVersion=2;
+        public const int RulesVersion=3;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
             new ResetUpgradeDefinition("exp",GameNumber.FromInt64(10),GameNumber.Create(15,-1),"reset"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
@@ -37,7 +37,7 @@ namespace IBM.Application
             new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
             new ResetUpgradeDefinition("powers",10000,100000,"reset"),
             new ResetUpgradeDefinition("compression",250,50,"boss2",9),
-            new ResetUpgradeDefinition("equipment",1000,10,"equipment",94),
+            new ResetUpgradeDefinition("equipment",GameNumber.FromInt64(1000),GameNumber.Create(15,-1),"equipment",40),
             new ResetUpgradeDefinition("regen",100,10,"downed"),
             new ResetUpgradeDefinition("overkill",10000,10,"boss3",299),
             new ResetUpgradeDefinition("limit",100000,100,"overkill",98),
@@ -112,7 +112,7 @@ namespace IBM.Application
         static double LogOnePlus(double x)=>x<.0001?x*(1-x/2+x*x/3)/Math.Log(2):Math.Log(1+x,2);
         public static double AmplifierExponent(int n,ResetTuning tuning=null)
         {var t=tuning??ResetTuning.Baseline;return t.Scalar("effect.amplifier.cap")*(1-Math.Pow(t.Scalar("effect.amplifier.decay"),n));}
-        public static double Retention(AccountState a)=>Level(a,"equipment")==0?0:Level(a,"equipment")>=a.ResetTuning.Find("equipment").Cap?1:1-Math.Pow(a.ResetTuning.Scalar("effect.retention.decay"),Level(a,"equipment"));
+        public static double Retention(AccountState a)=>a==null?0:a.ResetTuning.Scalar("effect.retention.step")*Level(a,"equipment");
         public static double OverkillFraction(AccountState a)
         {var t=a?.ResetTuning??ResetTuning.Baseline;return Math.Min(t.Scalar("effect.overkill.cap"),1-Math.Pow(t.Scalar("effect.overkill.decay"),Level(a,"overkill")));}
         public static int OverkillLimit(AccountState a)=>Level(a,"overkill")==0?0:1+Level(a,"limit");
@@ -263,7 +263,7 @@ namespace IBM.Application
                 case "choices":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(3L+n));
                 case "powers":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(n));
                 case "compression":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(Math.Max(1,10-n)));
-                case "equipment":return new ResetEffectValue(ResetEffectKind.Percent,ResetRules.FromDouble(n==0?0:n>=d.Cap?1:1-Math.Pow(t.Scalar("effect.retention.decay"),n)));
+                case "equipment":return new ResetEffectValue(ResetEffectKind.Percent,t.Number("effect.retention.step").Multiply(GameNumber.FromInt64(n)));
                 case "overkill":return new ResetEffectValue(ResetEffectKind.Percent,ResetRules.FromDouble(Math.Min(t.Scalar("effect.overkill.cap"),1-Math.Pow(t.Scalar("effect.overkill.decay"),n))));
                 case "limit":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(1L+n));
                 default:return new ResetEffectValue(ResetEffectKind.Exponent,ResetRules.FromDouble(ResetRules.AmplifierExponent(n,t)));

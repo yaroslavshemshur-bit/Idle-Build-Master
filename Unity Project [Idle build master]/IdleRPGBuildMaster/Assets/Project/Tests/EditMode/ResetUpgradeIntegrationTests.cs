@@ -27,7 +27,7 @@ namespace IBM.Tests.EditMode
             Set(a,"HeroWasDowned",true);Set(a,"ResetUnlocked",true);
             a.DiscoveredStages.Add(content.StartingStageId);
             for(int i=1;i<=4;i++)a.DefeatedBosses.Add(new ContentId("location-0"+i+".boss"));
-            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;
+            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
             return new GameState(a,new RunState("reset-run",content.StartingStageId),new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
         PurchaseResetUpgradeCommand Buy(GameSession s,string id,int batch=1,int? level=null,string op=null)=>
@@ -37,7 +37,7 @@ namespace IBM.Tests.EditMode
         [TestCase("exp",10,15)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
         [TestCase("agi",25,125)] [TestCase("dex",25,125)] [TestCase("choices",500,500000)]
         [TestCase("powers",10000,1000000000)] [TestCase("compression",250,12500)]
-        [TestCase("equipment",1000,10000)] [TestCase("regen",100,1000)]
+        [TestCase("equipment",1000,1500)] [TestCase("regen",100,1000)]
         [TestCase("overkill",10000,100000)] [TestCase("limit",100000,10000000)]
         [TestCase("amp.str",1000000,50000000)] [TestCase("amp.vit",1000000,50000000)]
         [TestCase("amp.agi",1000000,50000000)] [TestCase("amp.dex",1000000,50000000)]
@@ -66,7 +66,7 @@ namespace IBM.Tests.EditMode
             foreach(string id in new[]{"str","vit","agi","dex","choices","compression","overkill","amp.str","amp.vit","amp.agi","amp.dex"})Assert.That(ResetRules.Accessible(a,ResetRules.Find(id)),Is.True,id);
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.False);a.ResetUpgrades[new ContentId("overkill")]=1;
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.True);
-            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;
+            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("equipment")),Is.True);Assert.That(ResetRules.Level(a,"equipment"),Is.Zero);
         }
         [Test] public void DuplicateStaleWrongRunInvalidAndLockedCommandsCannotSpend()
@@ -82,7 +82,7 @@ namespace IBM.Tests.EditMode
             var state=State();state.Account.DefeatedBosses.Clear();s=new GameSession(state,content);bytes=Encode(s);
             Assert.That(ExecuteSettled(s,Buy(s,"str")).Reason,Is.EqualTo("ResetUpgradeLocked"));Assert.That(Encode(s),Is.EqualTo(bytes));
         }
-        [TestCase("choices",4)] [TestCase("compression",9)] [TestCase("equipment",94)] [TestCase("overkill",299)] [TestCase("limit",98)]
+        [TestCase("choices",4)] [TestCase("compression",9)] [TestCase("equipment",40)] [TestCase("overkill",299)] [TestCase("limit",98)]
         public void MaxHonorsCapsAndLargeCurrency(string id,int cap)
         {
             var state=State();Set(state.Account,"ResetPoints",GameNumber.Create(1,1000));state.Account.ResetUpgrades[new ContentId("overkill")]=1;
@@ -154,8 +154,8 @@ namespace IBM.Tests.EditMode
         [Test] public void RetentionAndOverkillTotalsMatchCapsWithoutFreeLevels()
         {
             var a=State().Account;Assert.That(ResetRules.Retention(a),Is.Zero);Assert.That(ResetRules.OverkillLimit(a),Is.Zero);
-            a.ResetUpgrades[new ContentId("equipment")]=13;Assert.That(ResetRules.Retention(a),Is.EqualTo(1-Math.Pow(.9,13)).Within(1e-12));
-            a.ResetUpgrades[new ContentId("equipment")]=94;Assert.That(ResetRules.Retention(a),Is.EqualTo(1));
+            a.ResetUpgrades[new ContentId("equipment")]=13;Assert.That(ResetRules.Retention(a),Is.EqualTo(.26).Within(1e-12));
+            a.ResetUpgrades[new ContentId("equipment")]=40;Assert.That(ResetRules.Retention(a),Is.EqualTo(.8));
             a.ResetUpgrades[new ContentId("overkill")]=299;a.ResetUpgrades[new ContentId("limit")]=98;
             Assert.That(ResetRules.OverkillFraction(a),Is.EqualTo(.95));Assert.That(ResetRules.OverkillLimit(a),Is.EqualTo(99));
         }

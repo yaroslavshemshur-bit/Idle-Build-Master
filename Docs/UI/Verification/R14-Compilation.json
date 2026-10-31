@@ -1,0 +1,42 @@
+{
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "utc": "2026-10-31T19:24:43.6423362Z",
+  "command": "unity recompile --project-path <project> --json",
+  "commit": "315da9b271043032439cec4052770e35f59d7b62",
+  "sourceSha256": "667820C519DD4113F5287D7557A8ECA37BCB54B707CC905F1383F3467D0EE48F",
+  "workingTree": [
+    " M AGENTS.md",
+    " M Docs/Economy/03_Reset_Formulas_and_Forecast.md",
+    " M Docs/GameDesign/08_Prestige.md",
+    " M Docs/GameDesign/R11_Crystals_And_Shop_Contract.md",
+    " M Docs/Technical/05_Persistence_and_Services.md",
+    " M Docs/UI/00_UI_UX_Specification.md",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/en.json\"",
+    " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/ru.json\"",
+    "?? Docs/Technical/R14_Implementation_Baseline.md",
+    "?? Docs/UI/Verification/R14-Baseline-Latest.json",
+    "?? Docs/UI/Verification/R14-Baseline.json",
+    "?? Docs/UI/Verification/R14-Compilation.json"
+  ],
+  "finalAssetsSha256": {
+    "Assets/Project/Resources/Localization/en.json": "C453DAC7AEB9F2A91EA175FB5D168504CC6F84D8FB3D49628EA5DA939F6ADE49",
+    "Assets/Project/Resources/ResetBalanceTuning.asset": "39E7BDA935747A1A94E5D616561799CB5D822007FA08C2E6FDB31CC0D5AA3BD4",
+    "Assets/Project/Resources/Localization/ru.json": "B0F857E3BF3CE6FE214EDCA3B4E3C7EBAAA057AEF0336C38BC47C1836F343302",
+    "Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab": "F99751FDD46490B322B2266B89DFA6BE9B244CB38F35D7DC5F1BE8777406A2C7"
+  }
+}
