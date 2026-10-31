@@ -217,9 +217,24 @@ namespace IBM.Tests.EditMode
         {
             WithUI((hero,game,store,account,saves)=>
             {
-                hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");flow.action.onClick.Invoke();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Confirmation));hero.view.settingsButton.onClick.Invoke();Assert.That(hero.view.settings.gameObject.activeSelf,Is.False);
-                flow.back.onClick.Invoke();hero.view.settingsButton.onClick.Invoke();Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(game.ResetConfirmationPaused,Is.False);
+                // Retain the historical test identity so the evidence replaces its old failure.
+                // R06 removed confirmation: Settings is accessible in preparation and result.
+                hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.BlocksInput,Is.False);
+                var before=Encode(game.Session);hero.view.settingsButton.onClick.Invoke();
+                Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(Encode(game.Session),Is.EqualTo(before));
+                Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(saves.Bytes,Is.Empty);
+                long clock=game.Session.CombatMicroseconds;Advance(game,100000);
+                Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(clock));Close(hero.view.settings);
+                int writesBeforeReset=saves.Bytes.Count;flow.action.onClick.Invoke();
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(flow.BlocksInput,Is.False);
+                Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));Assert.That(game.ResetConfirmationPaused,Is.False);
+                before=Encode(game.Session);hero.view.settingsButton.onClick.Invoke();
+                Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(Encode(game.Session),Is.EqualTo(before));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));
+                clock=game.Session.CombatMicroseconds;Advance(game,100000);
+                Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(clock));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
         [TestCase("ru")][TestCase("en")]

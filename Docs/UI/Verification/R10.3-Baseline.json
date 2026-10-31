@@ -13706,5 +13706,351 @@
     "commit": "9003ba3539e7366325daff2208d8ce23a323989c",
     "sourceSha256": "E05CAD04D69871CCE47093372AB858F243596205120D80ACEC51F584C58B827A",
     "class": "ResetUpgradeIntegrationTests.LockedPoorAndPartialBatchHaveHonestReadOnlyPreviews"
+  },
+  {
+    "sourceSha256": "789328CCE815734DFC53C62DF99C0CC18DBC7A5EFA3D3623F328113EDB1F753C",
+    "result": {
+      "status": "completed",
+      "duration": 7.29,
+      "summary": {
+        "total": 21,
+        "passed": 20,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.AccountStatesUseOnlyProviderProfileAndUnsubscribeOnClose",
+          "Status": "Passed",
+          "Duration": 1.7104851,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ConfirmedResetPreservesSettingsAndDropsPreviousCombatFeedback",
+          "Status": "Passed",
+          "Duration": 0.4407029,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DifferentRunDropsPendingNumbersAndRestoresCamera",
+          "Status": "Passed",
+          "Duration": 0.2188532,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DisablingFeedbackDetachesPortAndReenableResubscribesExactlyOnce",
+          "Status": "Passed",
+          "Duration": 0.206628,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess",
+          "Status": "Failed",
+          "Duration": 0.5051693,
+          "Message": "  Expected: 1\r\n  But was:  2\r\n",
+          "StackTrace": "at IBM.Tests.EditMode.SettingsIntegrationTests.<FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess>b__31_0 (IBM.Presentation.UI.HeroScreenPresenter hero, IBM.Presentation.GameRoot game, IBM.Tests.EditMode.SettingsIntegrationTests+PreferencesStore store, IBM.Tests.EditMode.SettingsIntegrationTests+Account account, IBM.Tests.EditMode.SettingsIntegrationTests+Saves saves) [0x00177] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\SettingsIntegrationTests.cs:232\r\nat IBM.Tests.EditMode.SettingsIntegrationTests.WithUI (System.Action`5[T1,T2,T3,T4,T5] test, System.Boolean offer) [0x001f4] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\SettingsIntegrationTests.cs:101\r\nat IBM.Tests.EditMode.SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\SettingsIntegrationTests.cs:218\r\n"
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.GearReadsRealValuesAndEveryControlAppliesImmediatelyWithoutChangingGameState",
+          "Status": "Passed",
+          "Duration": 0.2558649,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.MandatoryChoiceClosesSettingsAndRejectsGearWithoutPausingCombat",
+          "Status": "Passed",
+          "Duration": 0.2969158,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.2929877,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.3206596,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OppositePresentationPreferencesProduceIdenticalSeededBattleAndRng",
+          "Status": "Passed",
+          "Duration": 0.4854368,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealPlayerPrefsStoreRestoresAllPreferencesAndPreservesOriginalPlayerData",
+          "Status": "Passed",
+          "Duration": 0.0117411,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealRootEventsDriveNumbersWhileSettingsRemainOpenWithoutDuplicateBinding",
+          "Status": "Passed",
+          "Duration": 0.3038631,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RebindingOpenWindowDetachesThePreviousRuntime",
+          "Status": "Passed",
+          "Duration": 0.2417159,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedFlashesChangesOnlyActorTintAndFloatingNumberBudgetIsBounded",
+          "Status": "Passed",
+          "Duration": 0.2876282,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedModeFlushesOnChangeAndFeedbackSwitchesApplyImmediately",
+          "Status": "Passed",
+          "Duration": 0.1701203,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{invalid\")",
+          "Status": "Passed",
+          "Duration": 0.0125142,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"version\\\":2,\\\"music\\\":0}\")",
+          "Status": "Passed",
+          "Duration": 0.0104834,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"music\\\":0.25}\")",
+          "Status": "Passed",
+          "Duration": 0.0106654,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReopeningAndClosingDoesNotAccumulateAccountOrPreferenceSubscriptions",
+          "Status": "Passed",
+          "Duration": 0.3764474,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.SettingsViewRestoresThroughExistingGameplayViewContract",
+          "Status": "Passed",
+          "Duration": 0.5313118,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.UnconfiguredAccountUsesRealServiceAndAuthoredAudioRemainsExplicitlySilent",
+          "Status": "Passed",
+          "Duration": 0.2348815,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "utc": "2026-10-31T13:59:15.5185154Z",
+    "commit": "9cf0ca90faf8055e584b29b7bff8f8d65879dd33",
+    "includeExplicit": false,
+    "class": "SettingsIntegrationTests",
+    "filter": "IBM.Tests.EditMode.SettingsIntegrationTests",
+    "workingTree": [
+      " M Tools/Codex/Run-R103Checks.ps1",
+      " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs\""
+    ]
+  },
+  {
+    "workingTree": [
+      " M Docs/UI/Verification/R10.3-Baseline-Latest.json",
+      " M Docs/UI/Verification/R10.3-Baseline.json",
+      " M Tools/Codex/Run-R103Checks.ps1",
+      " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs\""
+    ],
+    "filter": "IBM.Tests.EditMode.SettingsIntegrationTests",
+    "commit": "9cf0ca90faf8055e584b29b7bff8f8d65879dd33",
+    "sourceSha256": "E0E2C04068A2FC3767ED730E4A26D6DC6808BB837C0B540DDF17B3D46823EE9F",
+    "class": "SettingsIntegrationTests",
+    "includeExplicit": false,
+    "result": {
+      "status": "completed",
+      "duration": 6.11,
+      "summary": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.AccountStatesUseOnlyProviderProfileAndUnsubscribeOnClose",
+          "Status": "Passed",
+          "Duration": 1.1388249,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ConfirmedResetPreservesSettingsAndDropsPreviousCombatFeedback",
+          "Status": "Passed",
+          "Duration": 0.308273,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DifferentRunDropsPendingNumbersAndRestoresCamera",
+          "Status": "Passed",
+          "Duration": 0.1651914,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DisablingFeedbackDetachesPortAndReenableResubscribesExactlyOnce",
+          "Status": "Passed",
+          "Duration": 0.1594441,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess",
+          "Status": "Passed",
+          "Duration": 0.3276828,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.GearReadsRealValuesAndEveryControlAppliesImmediatelyWithoutChangingGameState",
+          "Status": "Passed",
+          "Duration": 0.2377386,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.MandatoryChoiceClosesSettingsAndRejectsGearWithoutPausingCombat",
+          "Status": "Passed",
+          "Duration": 0.3849643,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.2517,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.2858653,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OppositePresentationPreferencesProduceIdenticalSeededBattleAndRng",
+          "Status": "Passed",
+          "Duration": 0.406773,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealPlayerPrefsStoreRestoresAllPreferencesAndPreservesOriginalPlayerData",
+          "Status": "Passed",
+          "Duration": 0.0450371,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealRootEventsDriveNumbersWhileSettingsRemainOpenWithoutDuplicateBinding",
+          "Status": "Passed",
+          "Duration": 0.243875,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RebindingOpenWindowDetachesThePreviousRuntime",
+          "Status": "Passed",
+          "Duration": 0.211495,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedFlashesChangesOnlyActorTintAndFloatingNumberBudgetIsBounded",
+          "Status": "Passed",
+          "Duration": 0.2180762,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedModeFlushesOnChangeAndFeedbackSwitchesApplyImmediately",
+          "Status": "Passed",
+          "Duration": 0.1441144,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{invalid\")",
+          "Status": "Passed",
+          "Duration": 0.0102364,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"version\\\":2,\\\"music\\\":0}\")",
+          "Status": "Passed",
+          "Duration": 0.0097434,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"music\\\":0.25}\")",
+          "Status": "Passed",
+          "Duration": 0.0095252,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReopeningAndClosingDoesNotAccumulateAccountOrPreferenceSubscriptions",
+          "Status": "Passed",
+          "Duration": 0.5128828,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.SettingsViewRestoresThroughExistingGameplayViewContract",
+          "Status": "Passed",
+          "Duration": 0.4534725,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.UnconfiguredAccountUsesRealServiceAndAuthoredAudioRemainsExplicitlySilent",
+          "Status": "Passed",
+          "Duration": 0.2248491,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "utc": "2026-10-31T14:00:06.7363529Z"
   }
 ]

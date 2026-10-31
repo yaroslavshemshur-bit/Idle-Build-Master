@@ -45,4 +45,3 @@ $failed | Select-Object FullName,Status,Message | Format-List
     includeExplicit=($Group -eq 'Diagnostics');results=@($latest.Values | Sort-Object FullName)} |
     ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $repo "Docs/UI/Verification/R10.3-$Group-Latest.json") -Encoding utf8
 if($failed.Count -gt 0){exit 1}
-
