@@ -175,6 +175,7 @@ namespace IBM.Application
             if(draft.Account.LastReset.Acknowledged)return "ResetResultAlreadyClosed";
             draft.Account.LastReset=draft.Account.LastReset.Acknowledge();return null;
         }
+        public bool PersistenceRecoveryRequired { get; private set; }
         public CommandResult ExecutePersisted(GameCommand command,Action<GameState> persist,BalanceCatalog balance,
             IEquipmentTransitionPolicy equipmentTransition=null,IPrimaryStatTransitionPolicy primaryStatTransition=null)
         {
@@ -183,6 +184,7 @@ namespace IBM.Application
             var result=Execute(command,equipmentTransition,balance,primaryStatTransition);
             if(result.Status!=CommandStatus.Applied)return result;
             try{persist(_state.Copy());}
+            catch(SaveRecoveryRequiredException){PersistenceRecoveryRequired=true;throw;}
             catch{_state=before;resetSnapshot=null;preparationSnapshot=null;throw;}
             return result;
         }

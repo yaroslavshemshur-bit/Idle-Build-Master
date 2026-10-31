@@ -262,6 +262,7 @@ namespace IBM.Application
         private static void Validate(GameState state, ContentCatalog catalog)
         {
             if (state.Revision < 0 || !catalog.Stages.ContainsKey(state.Run.SelectedStageId)) throw new InvalidOperationException("Invalid saved run state.");
+            if (state.Run.Exp.Coefficient.Sign < 0) throw new InvalidOperationException("Negative saved EXP.");
             if (state.Account.CompletedRunCount < 0) throw new InvalidOperationException("Invalid completed-run count.");
             ResetRules.Validate(state.Account,false);
             if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
