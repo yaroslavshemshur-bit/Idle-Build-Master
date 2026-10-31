@@ -90,7 +90,7 @@ namespace IBM.Presentation.UI
         static Button ButtonAt(TMP_Text label)=>label.GetComponentInParent<Button>(true);
         public void SetVisible(bool visible){window.gameObject.SetActive(visible);if(!visible)confirmation.gameObject.SetActive(false);RefreshView(false);}
         public void CloseOverlays(){confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}
-        public void OpenOffline(){offlineWindow.gameObject.SetActive(true);offlineWindow.SetAsLastSibling();RefreshView(false);}
+        public void OpenAbandon(){abandonConfirmation=true;packages=false;quoted=null;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}public void OpenOffline(){offlineWindow.gameObject.SetActive(true);offlineWindow.SetAsLastSibling();RefreshView(false);}
         public void OpenPurchase(string id)
         {if(port==null)return;quoted=port.QuoteShop(id);if(quoted==null)return;packages=false;abandonConfirmation=false;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
         public void Confirm()

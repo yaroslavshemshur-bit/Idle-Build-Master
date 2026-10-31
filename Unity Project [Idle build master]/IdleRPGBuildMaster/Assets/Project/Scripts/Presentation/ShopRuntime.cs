@@ -21,7 +21,7 @@ namespace IBM.Presentation
             if(quote==null)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"StaleShopQuote");
             return Execute(new PurchaseShopCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,quote));
         }
-        public void StartOfflineAdvertisement()
+        public void StartCarryAdvertisement(){var state=confirmedShopSnapshot;if(state!=null&&Advertisements!=null)_=Advertisements.Start(state.Account.ProfileId,state.Run.RunId,"reset.carry");}public void StartOfflineAdvertisement()
         {
             var view=Session.ReadView();
             var state=confirmedShopSnapshot;

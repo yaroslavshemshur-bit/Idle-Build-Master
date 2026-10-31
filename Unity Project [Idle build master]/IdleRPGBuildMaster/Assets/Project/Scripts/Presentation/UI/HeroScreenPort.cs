@@ -16,7 +16,7 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IShopScreenPort,IRewardsScreenPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : ICarryScreenPort,IRewardsScreenPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public ShopQuote QuoteShop(string id)=>root.ReadConfirmedShopQuote(id);
@@ -24,7 +24,7 @@ namespace IBM.Presentation.UI
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
         public bool AdAvailable=>root.Advertisements?.Available??false;
         public string AdError=>root.Advertisements?.Error;
-        public void StartOfflineAd()=>root.StartOfflineAdvertisement();
+        public CommandResult SelectCarry(string run,ulong item,bool selected)=>root.Execute(new CarrySelectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,run,item,selected));public void StartCarryAd()=>root.StartCarryAdvertisement();public void StartOfflineAd()=>root.StartOfflineAdvertisement();
         public void CheckAd(){if(root.Advertisements!=null)_=root.Advertisements.Reconcile();}
         public void AbandonAd()=>root.Advertisements?.Abandon();
         public AccountRewards ReadRewards()=>root.ReadConfirmedRewards();
