@@ -155,6 +155,7 @@ namespace IBM.Application
                 outcomes.Add(new ResetEquipmentOutcome(slot,item,keep));
                 if(keep){next.Inventory.Add(item.Copy());next.EquippedItems.Add(slot,item.InstanceId);}
             }
+            draft.Account.Rewards.Reset(reward);
             draft.Account.ResetPoints=draft.Account.ResetPoints.Add(reward);
             bool first=draft.Account.CompletedRunCount==0;var vitality=new ContentId("P004");
             if(first&&!_catalog.Powers.ContainsKey(vitality))return "FirstResetPowerMissing";

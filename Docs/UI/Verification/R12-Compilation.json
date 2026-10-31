@@ -1,0 +1,24 @@
+{
+  "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3",
+  "command": "unity recompile --project-path <Unity project> --json",
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+  "note": "Compiled final C# bytes before source commit; tests were then run on those bytes.",
+  "sourceCommit": "4deb5f7a54fee0ca948fb6d8e09947185e21b45f",
+  "utc": "2026-10-31T16:47:27.8815294Z"
+}

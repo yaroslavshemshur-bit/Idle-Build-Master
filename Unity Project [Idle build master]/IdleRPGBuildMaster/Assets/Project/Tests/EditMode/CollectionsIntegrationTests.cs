@@ -179,6 +179,8 @@ namespace IBM.Tests.EditMode
             state.Account.CollectionCounters[new ContentId("C002")]=100;state.Account.CollectionClaims[new ContentId("C002")]=3;
             state.Account.CollectionCounters[new ContentId("C003")]=3;state.Account.CollectionClaims[new ContentId("C003")]=1;
             state.Account.CollectionCounters[new ContentId("C001")]=100;state.Account.CollectionClaims[new ContentId("C001")]=1;
+            // This fixture starts with five already claimed tiers in a schema-4 profile.
+            state.Account.Rewards.CollectionTiers=5;state.Account.Rewards.PaidCollections=3;state.Account.Rewards.Balance=30;
             state.Account.CollectionCounters[new ContentId("C004")]=2;state.Account.CollectionCounters[new ContentId("C005")]=1;
             var item=Named();item.InstanceId=1;item.SourceLocationId=new ContentId("location-01");state.Run.Inventory.Add(item);state.Run.EquippedItems.Add(content.Items[item.DefinitionId].Slot,1);
             var pending=Ordinary();pending.InstanceId=2;pending.SourceLocationId=new ContentId("location-01");state.Run.Inventory.Add(pending);state.Run.PendingEquipment.Add(2);state.Run.NextItemSequence=3;

@@ -35,7 +35,8 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 3;
+        public const int CurrentSchemaVersion = 4;
+        public RewardsDto rewards;
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string completedRunCount;
@@ -83,6 +84,7 @@ namespace IBM.Application
             if (state.Combat.IsResolving) throw new InvalidOperationException("Cannot serialize an in-flight action.");
             var dto = new GameSnapshotDto
             {
+                rewards = RewardsDto.From(state.Account.Rewards),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
@@ -177,6 +179,7 @@ namespace IBM.Application
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId);
+            if(schemaVersion>=4)account.Rewards=(rewards??throw new InvalidOperationException("Missing rewards state.")).ToState();
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
             account.ResetPoints=V(resetPoints);
@@ -191,6 +194,7 @@ namespace IBM.Application
             Add(account.CollectionCounters, collectionCounters);
             if(collectionClaims!=null)Add(account.CollectionClaims,collectionClaims);
             CollectionRules.Validate(account);
+            if(schemaVersion>=4){long tiers=0;foreach(var pair in account.CollectionClaims)tiers=checked(tiers+pair.Value);if(tiers!=account.Rewards.CollectionTiers)throw new InvalidOperationException("Collection reward boundary mismatch.");}
             var run = new RunState(runId, new ContentId(selectedStageId)) { OfflineTargetStageId = Optional(offlineTargetStageId),
                 AutoPush = autoPush, Exp = V(exp) };
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);

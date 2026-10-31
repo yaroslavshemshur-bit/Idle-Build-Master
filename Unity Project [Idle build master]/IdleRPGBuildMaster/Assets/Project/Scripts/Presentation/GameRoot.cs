@@ -17,6 +17,10 @@ namespace IBM.Presentation
         [SerializeField] private BalanceTuningAsset balanceAsset;
         [SerializeField] private InterfaceTuningAsset interfaceAsset;
 
+        public RewardsRuntime Rewards {get;private set;}
+        AccountRewards confirmedRewards=new AccountRewards();
+        public AccountRewards ReadConfirmedRewards()=>confirmedRewards.Copy();
+        void SaveConfirmed(GameState snapshot){_saves.SaveSnapshot(snapshot);confirmedRewards=snapshot.Account.Rewards.Copy();}
         private SaveCoordinator _saves;
         private CatalogGameplayLoop _gameplay;
         private ICombatClockAdjustment _clockAdjustment;
@@ -50,7 +54,7 @@ namespace IBM.Presentation
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, Content, versions);
+            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new RewardsSaveCompatibility(Content)), store, Content, versions);
             bool restoring = _saves.HasExistingProfile;
             var state = !restoring
                 ? NewGame(Content, versions)
@@ -58,9 +62,11 @@ namespace IBM.Presentation
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
             Session = new GameSession(state, Content,ResetTuning.Compile(resetTuning.Compile()));
+            confirmedRewards=state.Account.Rewards.Copy();
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
             else Save();
+            Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -146,7 +152,7 @@ namespace IBM.Presentation
             var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
             var command=new ConfirmResetCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,runId,summaryContext,powers,
                 Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow);
-            var result=Session.ExecutePersisted(command,snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+            var result=Session.ExecutePersisted(command,snapshot=>SaveConfirmed(snapshot),Balance);
             if(result.Status==CommandStatus.Applied)
             {
                 ResetConfirmationPaused=false;
@@ -161,7 +167,7 @@ namespace IBM.Presentation
             EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset result requires an initialized save coordinator.");
             var result=Session.ExecutePersisted(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
-                snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+                snapshot=>SaveConfirmed(snapshot),Balance);
             if(result.Status==CommandStatus.Applied)ViewChanged?.Invoke(Session.ReadView());
             return result;
         }
@@ -178,7 +184,7 @@ namespace IBM.Presentation
             try
             {
                 result=Session.ExecutePersisted(new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage)),
-                    snapshot=>_saves.SaveSnapshot(snapshot),Balance);
+                    snapshot=>SaveConfirmed(snapshot),Balance);
             }
             catch(System.IO.IOException){return Reject("SaveUnavailable");}
             catch(UnauthorizedAccessException){return Reject("SaveUnavailable");}
@@ -211,7 +217,7 @@ namespace IBM.Presentation
         public event Action<CombatTimelineResult> CombatPresented;
         public event Action<CommandResult> PurchaseCompleted;
         void PersistPurchaseSnapshot(GameState snapshot)
-        {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}_saves.SaveSnapshot(snapshot);}
+        {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}SaveConfirmed(snapshot);}
         public void AdvancePurchaseCalculations()
         {
             if(Session==null||_saves==null||_away||PersistenceRecoveryRequired||checkpointPending)return;
@@ -250,6 +256,7 @@ namespace IBM.Presentation
             checkpointPending=true;
             try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}
             _saves?.Save(Session);
+            confirmedRewards=Session.ReadRewards();
             checkpointPending=false;
         }
 

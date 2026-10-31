@@ -1,0 +1,127 @@
+{
+  "uniqueLatest": 224,
+  "retainedUnchanged": 123,
+  "recordedUtc": "2026-10-31T16:49:56.5385015Z",
+  "failed": 0,
+  "recheckedUnique": 101,
+  "limits": "After review fc4e077: 101/101 affected results on final production code; 123 unchanged regressions retain previous run provenance. Full-class reruns supersede obsolete parameter cases, history including original review failure retained. Review regression body/assertions unchanged. No Play Mode, native UI automation, full suite, build, IL2CPP, device, bots or R10.6/performance.",
+  "classes": [
+    {
+      "class": "CollectionsIntegrationTests",
+      "filter": "IBM.Tests.EditMode.CollectionsIntegrationTests",
+      "utc": "2026-10-31T16:24:18.674465Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R103RewardTests",
+      "filter": "IBM.Tests.EditMode.R103RewardTests",
+      "utc": "2026-10-31T16:23:56.7498385Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R104PersistenceTests",
+      "filter": "IBM.Tests.EditMode.R104PersistenceTests",
+      "utc": "2026-10-31T16:23:52.0474984Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 48,
+        "passed": 48,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12LiveTimeTests",
+      "filter": "IBM.Tests.EditMode.R12LiveTimeTests",
+      "utc": "2026-10-31T16:46:21.1038837Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "EB90FCC9B885FCB0C6264DC2D58B1D86B30F5000D8A6F310B25C2D9C454E8F2B",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsPersistenceTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsPersistenceTests",
+      "utc": "2026-10-31T16:47:47.2652491Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3",
+      "summary": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsTests",
+      "utc": "2026-10-31T16:46:08.3037828Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "EB90FCC9B885FCB0C6264DC2D58B1D86B30F5000D8A6F310B25C2D9C454E8F2B",
+      "summary": {
+        "total": 57,
+        "passed": 57,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsUiTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsUiTests",
+      "utc": "2026-10-31T16:47:54.0544551Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "ResetConfirmationTests",
+      "filter": "IBM.Tests.EditMode.ResetConfirmationTests",
+      "utc": "2026-10-31T16:24:09.1437732Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    }
+  ],
+  "reviewBase": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+  "commit": "4deb5f7a54fee0ca948fb6d8e09947185e21b45f",
+  "passed": 224,
+  "skipped": 0,
+  "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3"
+}
