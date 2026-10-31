@@ -1,7 +1,7 @@
 # R13 — shop and offline ad rewards
 
-2026-10-31. Implementation submitted for management review; owner visual/gameplay acceptance remains pending.
-Authoritative gameplay: [R11 §4–6/9](../GameDesign/R11_Crystals_And_Shop_Contract.md). Base: `dev/72d5c17`; branch `feature/r13-shop-offline-rewards`. No merge or push.
+2026-10-31. Accepted by management and merged into dev as c54c28e; owner visual/gameplay acceptance remains pending.
+Authoritative gameplay: [R11 §4–6/9](../GameDesign/R11_Crystals_And_Shop_Contract.md). Base: `dev/72d5c17`; branch `feature/r13-shop-offline-rewards`. Management reran 40/40 shop/ad checks (dd0e434); merge tree equals the verified feature tree. No push.
 
 ## Catalog and purchases
 
