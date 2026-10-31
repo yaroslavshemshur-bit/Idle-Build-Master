@@ -1,0 +1,516 @@
+{
+  "asset": "MAterials/UI Screens/Combat/R16/Revision02/GreenFields_B_v2_source.png",
+  "assetSha256": "f87bb71af17d888af8671b97682c7dd54367e81028a0feb3237fc393b15a0826",
+  "r15ScriptSha256": "b56544cd5eecacea508650f56fb70b069f52c36ffd098c0d777004f93fb765eb",
+  "sourceChecks": [
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_hobgoblin_guard.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_goblin_chieftain.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "MAterials/UI Screens/World/Mockups/World_Locations_v1.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/ActorHud.prefab",
+      "exactHash": false,
+      "checkoutCRLFOnly": true
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    }
+  ],
+  "method": "Exact accepted R15 layout/render functions loaded read-only; only background placeholders replaced. No generative character changes.",
+  "results": [
+    {
+      "profile": "1206x2622_safe",
+      "state": "1",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 46,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 207,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "1",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 46,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 207,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "1",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 46,
+      "failures": [],
+      "crop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 207,
+      "failures": [],
+      "crop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "1",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 46,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 207,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    }
+  ],
+  "summary": {
+    "layouts": 20,
+    "renderedSheets": 40,
+    "geometryFailures": 0,
+    "unchangedGeometry": true,
+    "floorPasses": 20,
+    "coveragePasses": 20
+  },
+  "visualInspection": "Review rendered sheets. Ground boundary uses conservative observed source y=58%, not the superseded lower60 rule.",
+  "limits": [
+    "Synthetic Safe Area only.",
+    "No Unity, device or performance checks.",
+    "Generated source used at native resolution; dimensions available in source metadata.",
+    "HUD and lower window remain technical references from R15.",
+    "Original source images and R15 outputs were not modified."
+  ]
+}
