@@ -1,0 +1,18 @@
+{
+  "source": "../background.png",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "sourceSha256": "315dfcf5d3aae84a4299cfc8189c2b93cb4a5e514f45ac890c5b360364b57d41",
+  "master": "location_01_green_fields_2560.png",
+  "masterSize": [
+    2560,
+    2560
+  ],
+  "masterSha256": "6a097dd737281681f1a3a53022689b92247b15c2dcbf2baed1550e383b6a5ebc",
+  "method": "Uniform Lanczos3 upscale, no crop or repaint; NOT native 2560 detail.",
+  "colorSpace": "srgb",
+  "alpha": false,
+  "icc": true
+}
