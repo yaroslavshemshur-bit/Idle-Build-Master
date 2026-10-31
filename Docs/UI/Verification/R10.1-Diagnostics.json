@@ -1,0 +1,135 @@
+{
+  "class": "R10ContractDiagnostics",
+  "result": {
+    "status": "completed",
+    "duration": 0.63,
+    "summary": {
+      "total": 17,
+      "passed": 0,
+      "failed": 17,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.BlockPreviewMustAllowTinyBoundedFraction",
+        "Status": "Failed",
+        "Duration": 0.1296369,
+        "Message": "System.OverflowException : Value is outside bounded double range.",
+        "StackTrace": "  at IBM.Domain.GameNumber.ToBoundedDouble () [0x00092] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:110 \r\n  at IBM.Application.CatalogAttackModifierPolicy.Expected (System.Int32 index, IBM.Domain.GameNumber block, IBM.Domain.BalanceCatalog balance) [0x0000e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CatalogAttackModifierPolicy.cs:81 \r\n  at IBM.Application.CatalogAttackModifierPolicy.PreviewReduction (IBM.Domain.GameNumber block, IBM.Domain.BalanceCatalog balance) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CatalogAttackModifierPolicy.cs:77 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.BlockPreviewMustAllowTinyBoundedFraction () [0x00023] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:66 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.CurrentDtoMustRejectNoncanonicalCoefficientWithoutMigration",
+        "Status": "Failed",
+        "Duration": 0.0462261,
+        "Message": "  35 significant digits in current DTO need explicit bounded legacy handling, not silent rounding\r\n  Expected: an exception to be thrown\r\n  But was:  no exception thrown\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.CurrentDtoMustRejectNoncanonicalCoefficientWithoutMigration () [0x00062] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:73\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.DivideIdentityAtMinimumExponent",
+        "Status": "Failed",
+        "Duration": 0.0006823,
+        "Message": "System.OverflowException : Arithmetic operation resulted in an overflow.",
+        "StackTrace": "  at IBM.Domain.GameNumber.Divide (IBM.Domain.GameNumber other) [0x000d7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:84 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.DivideIdentityAtMinimumExponent () [0x00015] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:34 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.DivideMustRoundOnlyOnce(5,11)",
+        "Status": "Failed",
+        "Duration": 0.010246,
+        "Message": "  5/11; expected 4545454545454545454545454545454545e-34; actual 4545454545454545454545454545454546e-34\r\n  Expected: 4545454545454545454545454545454545\r\n  But was:  4545454545454545454545454545454546\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10NumberBaselineTests.Equal (IBM.Tests.EditMode.R10RationalOracle+Rounded expected, IBM.Domain.GameNumber actual, System.String input) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10NumberBaselineTests.cs:12\r\nat IBM.Tests.EditMode.R10ContractDiagnostics.DivideMustRoundOnlyOnce (System.Int32 numerator, System.Int32 denominator) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:16\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.DivideMustRoundOnlyOnce(-5,11)",
+        "Status": "Failed",
+        "Duration": 0.0002883,
+        "Message": "  -5/11; expected -4545454545454545454545454545454545e-34; actual -4545454545454545454545454545454546e-34\r\n  Expected: -4545454545454545454545454545454545\r\n  But was:  -4545454545454545454545454545454546\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10NumberBaselineTests.Equal (IBM.Tests.EditMode.R10RationalOracle+Rounded expected, IBM.Domain.GameNumber actual, System.String input) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10NumberBaselineTests.cs:12\r\nat IBM.Tests.EditMode.R10ContractDiagnostics.DivideMustRoundOnlyOnce (System.Int32 numerator, System.Int32 denominator) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:16\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.HitChanceMustClampBeforeConversion(1000)",
+        "Status": "Failed",
+        "Duration": 0.0015179,
+        "Message": "System.OverflowException : Value is outside bounded double range.",
+        "StackTrace": "  at IBM.Domain.GameNumber.ToBoundedDouble () [0x00092] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:110 \r\n  at IBM.Domain.CombatMath.HitChance (IBM.Domain.DerivedStats attacker, IBM.Domain.DerivedStats target, IBM.Domain.BalanceCatalog balance) [0x00022] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\CombatMath.cs:70 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.HitChanceMustClampBeforeConversion (System.Int32 exponent) [0x00033] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:46 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.HitChanceMustClampBeforeConversion(-1000)",
+        "Status": "Failed",
+        "Duration": 0.0004251,
+        "Message": "System.OverflowException : Value is outside bounded double range.",
+        "StackTrace": "  at IBM.Domain.GameNumber.ToBoundedDouble () [0x00092] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:110 \r\n  at IBM.Domain.CombatMath.HitChance (IBM.Domain.DerivedStats attacker, IBM.Domain.DerivedStats target, IBM.Domain.BalanceCatalog balance) [0x00022] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\CombatMath.cs:70 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.HitChanceMustClampBeforeConversion (System.Int32 exponent) [0x00033] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:46 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.MultiplyIntermediateUnderflowHasRepresentableResult",
+        "Status": "Failed",
+        "Duration": 0.000409,
+        "Message": "System.OverflowException : Arithmetic operation resulted in an overflow.",
+        "StackTrace": "  at IBM.Domain.GameNumber.Multiply (IBM.Domain.GameNumber other) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:71 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.MultiplyIntermediateUnderflowHasRepresentableResult () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:38 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.NormalizationCanReachUpperOrder",
+        "Status": "Failed",
+        "Duration": 0.0003532,
+        "Message": "System.OverflowException : Arithmetic operation resulted in an overflow.",
+        "StackTrace": "  at IBM.Domain.GameNumber.Create (System.Numerics.BigInteger coefficient, System.Int64 exponent) [0x000ab] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:53 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.NormalizationCanReachUpperOrder () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:28 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal(132,4)",
+        "Status": "Failed",
+        "Duration": 0.0062106,
+        "Message": "  balance=132\r\n  Expected: 4\r\n  But was:  5\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal (System.Int64 balance, System.Int32 count) [0x00030] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:58\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal(133,5)",
+        "Status": "Failed",
+        "Duration": 0.0022678,
+        "Message": "  Expected: 133e0\r\n  But was:  132e0\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetMaxMustRespectCeilTotal (System.Int64 balance, System.Int32 count) [0x0005c] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:59\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.ResetTotalMustSumIndividualCeil",
+        "Status": "Failed",
+        "Duration": 0.000383,
+        "Message": "  10+15+23+34+51\r\n  Expected: 133e0\r\n  But was:  132e0\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.ResetTotalMustSumIndividualCeil () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:51\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.SmallDivisionGridFindsMinimalDiscrepancyReproducibly",
+        "Status": "Failed",
+        "Duration": 0.002301,
+        "Message": "  5/11; expected 4545454545454545454545454545454545e-34; actual 4545454545454545454545454545454546e-34\r\n  Expected: 4545454545454545454545454545454545\r\n  But was:  4545454545454545454545454545454546\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10NumberBaselineTests.Equal (IBM.Tests.EditMode.R10RationalOracle+Rounded expected, IBM.Domain.GameNumber actual, System.String input) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10NumberBaselineTests.cs:12\r\nat IBM.Tests.EditMode.R10ContractDiagnostics.SmallDivisionGridFindsMinimalDiscrepancyReproducibly () [0x00008] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:80\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"999950\",0,1,\"1M\")",
+        "Status": "Failed",
+        "Duration": 0.0028633,
+        "Message": "  Expected string length 2 but was 5. Strings differ at index 1.\r\n  Expected: \"1M\"\r\n  But was:  \"1000K\"\r\n  ------------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:87\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"99995\",40,2,\"1e45\")",
+        "Status": "Failed",
+        "Duration": 0.0002749,
+        "Message": "  Expected string length 4 but was 5. Strings differ at index 1.\r\n  Expected: \"1e45\"\r\n  But was:  \"10e44\"\r\n  ------------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:87\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero(\"1\",-3,2,\"1e-3\")",
+        "Status": "Failed",
+        "Duration": 0.0002057,
+        "Message": "  Expected string length 4 but was 1. Strings differ at index 0.\r\n  Expected: \"1e-3\"\r\n  But was:  \"0\"\r\n  -----------^\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.R10ContractDiagnostics.UiMustRenormalizeAndKeepTinyNonzero (System.String coefficient, System.Int32 exponent, System.Int32 decimals, System.String expected) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:87\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R10ContractDiagnostics.UpperOrderIsRepresentable",
+        "Status": "Failed",
+        "Duration": 0.0004456,
+        "Message": "System.OverflowException : Arithmetic operation resulted in an overflow.",
+        "StackTrace": "  at IBM.Domain.GameNumber.Create (System.Numerics.BigInteger coefficient, System.Int64 exponent) [0x000ab] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Domain\\GameNumber.cs:53 \r\n  at IBM.Tests.EditMode.R10ContractDiagnostics.UpperOrderIsRepresentable () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R10ContractDiagnostics.cs:22 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0007c] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 \r\n  at NUnit.Framework.Internal.Reflect.InvokeMethod (System.Reflection.MethodInfo method, System.Object fixture, System.Object[] args) [0x00053] in <8b63e8ac0a4746599ed207982825ae6c>:0 "
+      }
+    ]
+  }
+}
