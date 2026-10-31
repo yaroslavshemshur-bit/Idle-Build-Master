@@ -1,7 +1,7 @@
 # 01 — Offline Farming
 
-**Status:** Locked baseline v0.1  
-**Date:** 2026-09-28
+**Status:** R13 shop cap; reward formula unchanged
+**Updated:** 2026-10-31
 
 ## Purpose
 
@@ -55,10 +55,14 @@ Offline farming never:
 
 # 2. Baseline constants
 
+R13 uses the single shop scale from [R11 §4](../GameDesign/R11_Crystals_And_Shop_Contract.md). Prices: 10/20/30/100/200 crystals. There is no additional six-hour base or Reset Points cap line. A purchase affects the next absence; the current cap is saved at departure. Existing suspended Schema3/4 periods retain their old six-hour cap during migration.
+
+The six-hour numerical examples below assume shop level 2 (or a migrated legacy absence). Efficiency remains unchanged. Offline EXP offers and ad attempt lifetime follow R11 §9 and [R13 implementation](../Technical/R13_Implementation_Baseline.md).
+
 First implementation:
 
 ```
-MaxOfflineTime = 6 hours
+MaxOfflineTime = ShopOfflineHours[level] × 3600 seconds // 3/4/6/8/10/12 hours
 OfflineEfficiency = 0.50
 MinOfflineEncounterTime = 60 seconds
 ```
@@ -67,7 +71,7 @@ Interpretation:
 
 - at baseline efficiency, one virtual encounter clear is earned every 120 seconds;
 - offline farming can never resolve faster than one virtual clear per 60 seconds even if future permanent bonuses improve Offline Efficiency;
-- only the first 6 hours of one continuous absence generate rewards in the baseline system.
+- the rewarded limit is frozen at departure: 3 hours initially, up to 12 hours through the shop.
 
 Future permanent progression may increase:
 
@@ -92,7 +96,7 @@ Baseline:
 
 ```
 EligibleSeconds =
-min(max(AbsenceSeconds, 0), 6 × 60 × 60)
+min(max(AbsenceSeconds, 0), FrozenMaxOfflineSeconds)
 ```
 
 Effective efficiency:
@@ -458,7 +462,7 @@ Its reward value is determined by its Stage reward profile, not visible enemy co
 2. Offline farming is a separate reward calculation.
 3. Only completed normal Stages are eligible.
 4. Bosses cannot be offline farm targets.
-5. Baseline Max Offline Time is 6 hours.
+5. Baseline Max Offline Time is 3 hours; shop levels extend it to 4/6/8/10/12 hours.
 6. Baseline Offline Efficiency is 50%.
 7. Minimum offline encounter time is 60 seconds.
 8. At baseline, one virtual clear is earned every 120 seconds.

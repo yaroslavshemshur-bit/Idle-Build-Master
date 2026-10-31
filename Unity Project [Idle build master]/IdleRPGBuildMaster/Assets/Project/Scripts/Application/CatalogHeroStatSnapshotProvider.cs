@@ -48,8 +48,9 @@ namespace IBM.Application
         {
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = new List<StatModifier>();
+            if(account!=null)for(int i=0;i<4;i++){int start=modifiers.Count;string id=ShopCatalog.Products[i];modifiers.Add(new StatModifier((CombatStat)i,StatModifierKind.Multiplier,account.ShopCatalog.StatFactor(account.Shop.Level(id))));Trace(sources,"shop",id,modifiers,start);}
             modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,CollectionBonus.Vitality)));
-            Trace(sources,"collections","",modifiers,0);
+            Trace(sources,"collections","",modifiers,modifiers.Count-1);
             if(sources!=null)for(int i=0;i<4;i++)
             {
                 string suffix=ResetRules.StatSuffix((PrimaryStatKind)i);

@@ -56,7 +56,7 @@ namespace IBM.Application
         {
             RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
-            CanReset=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice;
+            CanReset=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice&&!state.Account.Advertisements.Pending;
             UnlocksIronConstitution=state.Account.CompletedRunCount==0&&!state.Account.UnlockedPowers.Contains(new ContentId("P004"));
             Powers=new List<PowerDescriptionData>(powers).AsReadOnly();Equipment=new List<EquippedItemData>(equipment).AsReadOnly();
             var key=new StringBuilder(RunId).Append('|').Append(Balance).Append('|').Append(Reward).Append('|').Append(Capacity)
@@ -125,6 +125,7 @@ namespace IBM.Application
         }
         string ConfirmReset(GameState draft,ConfirmResetCommand command,BalanceCatalog balance)
         {
+            if(draft.Account.Advertisements.Pending)return "AdPending";
             if(balance==null)return "ResetBalanceRequired";
             if(draft.Run.RunId!=command.RunId)return "StaleRun";
             if(!draft.Account.ResetUnlocked)return "ResetLocked";
@@ -167,6 +168,7 @@ namespace IBM.Application
             draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
             draft.Run=next;draft.Combat=new CombatState();draft.Random=SessionRandomState.Create(command.NewSeed);
             next.StageEncounterRequirements[_catalog.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[_catalog.StartingStageId],draft.Account);
+            draft.Account.Advertisements.Offer=null;
             draft.Offline=new OfflineAccountingState{AccountedThroughUtc=command.StartedAtUtc.ToString("O",CultureInfo.InvariantCulture)};
             return null;
         }

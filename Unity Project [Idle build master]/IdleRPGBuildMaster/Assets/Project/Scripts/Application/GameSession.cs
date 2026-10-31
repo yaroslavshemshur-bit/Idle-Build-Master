@@ -9,6 +9,9 @@ namespace IBM.Application
     {
         public string ProfileId { get; }
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
+        public ShopState Shop {get;internal set;}=new ShopState();
+        public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
+        public AdvertisementRewards Advertisements {get;internal set;}=new AdvertisementRewards();
         public HashSet<ContentId> DiscoveredStages { get; }
         public HashSet<ContentId> UnlockedPowers { get; }
         public Dictionary<ContentId, long> CollectionCounters { get; }
@@ -34,7 +37,7 @@ namespace IBM.Application
         }
         private AccountState(AccountState other)
         {
-            ProfileId = other.ProfileId; Rewards=other.Rewards.Copy();
+            ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
@@ -254,6 +257,7 @@ namespace IBM.Application
         public string Residual { get; set; } = "0";
         public string LastOperationId { get; set; }
         public bool Suspended { get; set; }
+        public int FrozenCapSeconds {get;set;}=10800;
         public OfflineAccountingState Copy() => (OfflineAccountingState)MemberwiseClone();
     }
 
@@ -473,7 +477,7 @@ namespace IBM.Application
         private readonly ContentCatalog _catalog;
         private const int RecentOperationLimit = 1024;
 
-        public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null)
+        public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
@@ -487,6 +491,9 @@ namespace IBM.Application
                 throw new IncompatibleSaveException("Reset balance changed; explicit compatibility handling required.");
             _state.Account.ResetTuningHash=_state.Account.ResetTuning.Hash;
             ResetRules.Validate(_state.Account);
+            _state.Account.Shop.Validate();
+            _state.Account.Advertisements.Validate(_state.Account.ProfileId,_state.Run.RunId);
+            if(shopCatalog!=null)_state.Account.ShopCatalog=shopCatalog;
             ResetProgress.InitializeCurrentFacts(_state,_catalog);
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
         }
@@ -528,6 +535,7 @@ namespace IBM.Application
                 if (departure < accounted) departure = accounted;
             }
             draft.Offline.AccountedThroughUtc = departure.ToString("O", CultureInfo.InvariantCulture);
+            draft.Offline.FrozenCapSeconds=draft.Account.ShopCatalog.OfflineSeconds(draft.Account.Shop.Offline);
             draft.Offline.Suspended = true;
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
@@ -577,7 +585,7 @@ namespace IBM.Application
             {
                 decimal residual = decimal.Parse(draft.Offline.Residual, NumberStyles.Float,
                     CultureInfo.InvariantCulture);
-                var calculation = OfflineCalculator.Calculate(now - through, residual, efficiencyModifier, balance);
+                var calculation = OfflineCalculator.Calculate(now - through, residual, efficiencyModifier, balance, draft.Offline.FrozenCapSeconds);
                 clears = calculation.VirtualClears;
                 capped = calculation.CapReached;
                 var stage = _catalog.Stages[stageId];
@@ -610,6 +618,7 @@ namespace IBM.Application
             }
             draft.Offline.LastOperationId = "offline:" + through.Ticks.ToString(CultureInfo.InvariantCulture) +
                 ":" + now.Ticks.ToString(CultureInfo.InvariantCulture);
+            draft.Account.Advertisements.Settle(draft.Offline.LastOperationId,draft.Run.RunId,draft.Offline.FrozenCapSeconds,exp);
             draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
@@ -870,7 +879,7 @@ namespace IBM.Application
             if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Restore a new session before continuing.");
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (_state.RecentOperationIds.Contains(command.OperationId)) return new CommandResult(CommandStatus.AlreadyApplied, _state.Revision, "DuplicateOperation");
-            if (command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");
+            if (!(command is PurchaseShopCommand) && !(command is AdvertisementCommand) && !(command is StartAdvertisementCommand) && command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");
             if(command is PurchaseResetUpgradeCommand resetRequest && !readyResetQuote.HasValue)
                 return BeginResetPurchase(resetRequest,equipmentTransition,purchaseBalance,primaryStatTransition);
             var draft = _state.Copy();
@@ -886,6 +895,9 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
+            if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
+            if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);
             if(command is FarmStageCommand farmStage)return FarmStage(draft,farmStage,purchaseBalance);
             if(command is ConfirmResetCommand confirmedReset)return ConfirmReset(draft,confirmedReset,purchaseBalance);
@@ -897,6 +909,8 @@ namespace IBM.Application
             {
                 // Low-level lifecycle primitive retained for isolated legacy simulations.
                 // Production voluntary resets use ConfirmResetCommand and durable receipts.
+                if(draft.Account.Advertisements.Pending)return "AdPending";
+                draft.Account.Advertisements.Offer=null;
                 if (reset.NewRunId == draft.Run.RunId) return "RunIdNotNew";
                 if (draft.Account.CompletedRunCount == long.MaxValue) return "RunCountLimit";
                 draft.Account.CompletedRunCount++;

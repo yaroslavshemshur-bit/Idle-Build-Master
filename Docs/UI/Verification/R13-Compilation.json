@@ -1,0 +1,22 @@
+{
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "up_to_date",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": null,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "sourceSha256": "45955FFB900C7FD1E98B030957EC22A22649E993899BA6FF06CADEC5EE0E377B",
+  "commit": "c7c6eac209153189868abeb54fe8caf6f91d390c",
+  "utc": "2026-10-31T18:34:04.0446233Z",
+  "command": "unity recompile --project-path <project> --json"
+}

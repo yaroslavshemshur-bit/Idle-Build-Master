@@ -1,5 +1,7 @@
 # Engineering instructions
 
+- R13 implementation (management review pending): Schema5 / Rules2 / Numeric2 / RNG1, supported Schema3/4 migrations retained. Current shop/ad/offline implementation and R14 reuse points: Docs/Technical/R13_Implementation_Baseline.md; gameplay authority remains R11. Production ad/IAP providers are not connected. Do not infer visual/device acceptance from scoped EditMode evidence.
+
 - R11 gameplay contracts for R13/R14 integrated as `fcd2990`; authoritative rules: Docs/GameDesign/R11_Crystals_And_Shop_Contract.md §4–6/§9. Real payments/ad SDK connections are a separate owner-approved monetization stage; no fake rewards in ordinary gameplay. R14 ad capacity opens at the first available reset without C002/3; permanent slots and ordinary retention upgrades still require claimed C002/3. Owner waived legacy equipment-line migration for the R14 rule change only (§5); reject incompatible files without deleting/replacing profiles, preserve R12 migration and supported new rights.
 
 - R12 integration baseline: Schema4 / Rules2 / Numeric2 / RNG1, merged into dev as `a0ff8c6`. Supported Schema3 profiles migrate through a new verified save generation; preserve profile/progress and one-time retrospective rewards. Do not apply historical no-migration exceptions to this transition. Owner selected public HTTPS time (TimeAPI.io), replacing the earlier own-service requirement; see Docs/Technical/R12_Implementation_Baseline.md and R11 contract §11.

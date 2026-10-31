@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"r03.source.shop","text":"Магазин"},
     {"key":"participant.title","text":"Участник боя"},
     {"key":"participant.hero","text":"Герой"},
     {"key":"participant.enemy","text":"Противник"},
