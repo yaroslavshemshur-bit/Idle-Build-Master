@@ -96,6 +96,13 @@ namespace IBM.Tests.EditMode
         [TestCase("60",null)][TestCase(null,"HIT")][TestCase("garbage",null)]
         public void CachedPublicResponseRejected(string age,string cache)
         {Assert.Throws<FormatException>(()=>PublicHttpsTime.ValidateResponse("{\"dateTime\":\"2026-10-31T12:00:00\",\"timeZone\":\"UTC\"}",200,age,cache,"Sat, 31 Oct 2026 12:00:00 GMT"));}
+        [TestCase(UnityEngine.Networking.UnityWebRequest.Result.ProtocolError,503,UnityEngine.NetworkReachability.ReachableViaLocalAreaNetwork,"TimeServiceUnavailable")]
+        [TestCase(UnityEngine.Networking.UnityWebRequest.Result.ProtocolError,429,UnityEngine.NetworkReachability.NotReachable,"TimeServiceUnavailable")]
+        [TestCase(UnityEngine.Networking.UnityWebRequest.Result.ConnectionError,0,UnityEngine.NetworkReachability.NotReachable,"NetworkRequired")]
+        [TestCase(UnityEngine.Networking.UnityWebRequest.Result.ConnectionError,0,UnityEngine.NetworkReachability.ReachableViaLocalAreaNetwork,"TimeServiceUnavailable")]
+        [TestCase(UnityEngine.Networking.UnityWebRequest.Result.DataProcessingError,200,UnityEngine.NetworkReachability.ReachableViaCarrierDataNetwork,"TimeServiceUnavailable")]
+        public void TransportFailureClassification(UnityEngine.Networking.UnityWebRequest.Result result,long status,UnityEngine.NetworkReachability network,string expected)
+        {Assert.That(PublicHttpsTime.ClassifyFailure(result,status,network),Is.EqualTo(expected));}
         [Test]public void RealApiShapeAndHttpDate()
         {string json="{\"dateTime\":\"2026-10-31T12:00:00\",\"timeZone\":\"UTC\"}";Assert.That(PublicHttpsTime.ValidateResponse(json,200,null,null,"Sat, 31 Oct 2026 12:00:00 GMT"),Is.EqualTo(Day));Assert.Throws<FormatException>(()=>PublicHttpsTime.ValidateResponse(json,200,null,null,"Sat, 31 Oct 2026 11:00:00 GMT"));}
     }

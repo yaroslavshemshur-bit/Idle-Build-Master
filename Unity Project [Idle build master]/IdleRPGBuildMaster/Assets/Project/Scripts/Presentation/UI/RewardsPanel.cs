@@ -85,7 +85,8 @@ namespace IBM.Presentation.UI
         {
             if(string.IsNullOrEmpty(error))return T("Для получения проверяется время через интернет.","Claiming verifies time online.");
             if(error=="SaveUnavailable")return T("Ошибка сохранения. Повторите проверку; незаписанные минуты могут быть потеряны.","Save failed. Retry; unsaved minutes may be lost.");
-            if(error=="NetworkRequired"||error=="TimeEndpointUnavailable")return T("Для получения ежедневной награды подключитесь к интернету.","Connect to the internet to claim daily rewards.");
+            if(error=="NetworkRequired")return T("Для получения ежедневной награды подключитесь к интернету.","Connect to the internet to claim daily rewards.");
+            if(error=="TimeServiceUnavailable"||error=="TimeEndpointUnavailable")return T("Сервис времени недоступен. Повторите проверку позже.","Time service unavailable. Try again later.");
             return T("Ошибка проверки времени. Повторите проверку.","Time verification failed. Retry.");
         }
     }

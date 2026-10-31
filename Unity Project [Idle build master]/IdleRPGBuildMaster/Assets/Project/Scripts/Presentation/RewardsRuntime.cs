@@ -44,12 +44,23 @@ namespace IBM.Presentation
         bool Flush(long https=0,int claim=0)
         {
             if(startUtc==0)return true;
+            bool retry=storageFailed;
             try
             {
                 var c=new RewardTimeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,startUtc,lastUtc,segmentActive,https,claim);
                 var result=root.Execute(c);
                 if(result.Status!=CommandStatus.Applied){Error=result.Reason;storageFailed=result.Reason=="SaveUnavailable";return false;}
-                startUtc=lastUtc;segmentActive=Active;storageFailed=false;Error=null;return true;
+                startUtc=lastUtc;
+                if(retry)
+                {
+                    // The failed segment is frozen. Persist only its original bounds, then
+                    // resume at NOW, never at the end of that segment: the intervening
+                    // time may contain any number of focus/ad/pause transitions.
+                    long sample=Mono();lastSampleMono=sample;
+                    if(clock.TryUtc(sample,out long utc)&&utc>=lastUtc)startUtc=lastUtc=utc;
+                    else startUtc=lastUtc=0; // A new HTTPS anchor must start a new interval.
+                }
+                segmentActive=Active;storageFailed=false;Error=null;return true;
             }
             catch(Exception e) when(e is System.IO.IOException||e is UnauthorizedAccessException||e is InvalidOperationException||e is OverflowException)
             {Error="SaveUnavailable";storageFailed=true;return false;}

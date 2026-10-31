@@ -146,6 +146,44 @@ namespace IBM.Tests.EditMode
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }
+        static System.Collections.Generic.IEnumerable<TestCaseData> RetryCases()
+        {foreach(string mode in new[]{"ad","focus","pause"})foreach(bool repeated in new[]{false,true})foreach(bool lost in new[]{false,true})foreach(bool threshold in new[]{false,true})yield return new TestCaseData(mode,repeated,lost,threshold);}
+        [TestCaseSource(nameof(RetryCases))]
+        public void RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(string mode,bool repeated,bool lost,bool threshold)
+        {
+            bool fail=false;var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(fail&&stage==SaveWriteStage.BeforePublish)throw new IOException("retry matrix");}));
+            var state=State();
+            if(threshold){var rewards=state.Account.Rewards;rewards.Period=AccountRewards.Day(Day);rewards.ActivityThroughUtcTicks=Day;rewards.ActiveTicks=895*TimeSpan.TicksPerSecond;rewards.ActiveDays=2;rewards.LoginEligible=true;}
+            var session=new GameSession(state,content);saves.Save(session);
+            var go=new UnityEngine.GameObject("R12 retry matrix");go.SetActive(false);
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            try
+            {
+                var root=go.AddComponent<GameRoot>();R10Fixture.Set(root,"Session",session);R10Fixture.Set(root,"Balance",balance);typeof(GameRoot).GetField("_saves",flags).SetValue(root,saves);
+                var runtime=go.AddComponent<RewardsRuntime>();
+                void Set(string name,object value)=>typeof(RewardsRuntime).GetField(name,flags).SetValue(runtime,value);
+                object Call(string name,params object[] args)=>typeof(RewardsRuntime).GetMethod(name,flags).Invoke(runtime,args);
+                long Mono()=>(long)typeof(RewardsRuntime).GetMethod("Mono",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,null);
+                var clock=(RewardTime)typeof(RewardsRuntime).GetField("clock",flags).GetValue(runtime);
+                void Anchor(int seconds){long now=Mono();Assert.That(clock.Accept(clock.Begin(now),Day+seconds*TimeSpan.TicksPerSecond,now,0,null),Is.True);Set("lastMono",now);}
+                void Exclude(bool value){if(mode=="ad")runtime.SetAdvertisementActive(value);else if(mode=="focus")Call("OnApplicationFocus",!value);else Call("OnApplicationPause",value);}
+                Anchor(10);Set("root",root);Set("busy",true);Set("startUtc",Day);Set("lastUtc",Day);Set("segmentActive",true);
+                fail=true;Exclude(true);Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));
+                Anchor(610);if(lost)Set("lastMono",Mono()-6*TimeSpan.TicksPerSecond);
+                fail=repeated;Exclude(false);
+                if(repeated){Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));Call("Pump");Assert.That(Call("Flush",0L,0),Is.EqualTo(false));fail=false;Assert.That(Call("Flush",0L,0),Is.EqualTo(true));}
+                Call("Pump");
+                if(threshold){Assert.That(session.ReadRewards().ActiveTicks,Is.EqualTo(AccountRewards.RequiredTicks));Assert.That(session.ReadRewards().ActiveDays,Is.EqualTo(3));Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));}
+                else Assert.That(session.ReadRewards().ActiveTicks,Is.InRange(10*TimeSpan.TicksPerSecond,11*TimeSpan.TicksPerSecond-1));
+                if(mode=="pause"||lost){Assert.That(clock.Trusted,Is.False);Call("Pump");Anchor(1210);Call("Pump");}
+                int resumed=(mode=="pause"||lost)?1210:610;
+                Anchor(resumed+35);Call("Pump");Call("Flush",0L,0);
+                var r=session.ReadRewards();if(threshold)Assert.That(r.ActiveTicks,Is.EqualTo(AccountRewards.RequiredTicks));else Assert.That(r.ActiveTicks,Is.InRange(44*TimeSpan.TicksPerSecond,46*TimeSpan.TicksPerSecond));Assert.That(r.ActiveDays,Is.EqualTo(threshold?3:0));Assert.That(r.Balance,Is.EqualTo(threshold?10:0));
+                long before=r.ActiveTicks;Call("Flush",0L,0);Assert.That(session.ReadRewards().ActiveTicks,Is.EqualTo(before));
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.ActiveTicks,Is.EqualTo(before));
+            }
+            finally{UnityEngine.Object.DestroyImmediate(go);}
+        }
         sealed class BossReward:IEncounterRewardPolicy
         {public EncounterRewardPlan Resolve(EncounterDefinition e,GameState s,IRandomStream rng){rng.NextUInt32();return new EncounterRewardPlan(GameNumber.One,Array.Empty<ItemInstanceState>());}}
         [TestCase(false)][TestCase(true)]public void RewardedBossUsesCurrentRunReceipt(bool priorBossInRun)

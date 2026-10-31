@@ -39,7 +39,7 @@ namespace IBM.Infrastructure
                 request.SetRequestHeader("Cache-Control","no-cache, no-store");request.SetRequestHeader("Pragma","no-cache");
                 var operation=request.SendWebRequest();
                 while(!operation.isDone)yield return null;
-                if(request.result!=UnityWebRequest.Result.Success){diagnostic?.Invoke(request.result+" HTTP "+request.responseCode+": "+request.error);result(0,"NetworkRequired");yield break;}
+                if(request.result!=UnityWebRequest.Result.Success){diagnostic?.Invoke(request.result+" HTTP "+request.responseCode+": "+request.error);result(0,ClassifyFailure(request.result,request.responseCode,UnityEngine.Application.internetReachability));yield break;}
                 long utc=0;string error=null;
                 try
                 {
@@ -49,6 +49,13 @@ namespace IBM.Infrastructure
                 catch(Exception e) when(e is FormatException||e is ArgumentException||e is OverflowException){error="TimeResponseInvalid";}
                 result(utc,error);
             }
+        }
+        public static string ClassifyFailure(UnityWebRequest.Result result,long status,NetworkReachability reachability)
+        {
+            // HTTP proves a response was received. DNS/TLS/timeout errors alone do not
+            // prove the device is offline; only explicit lack of reachability does.
+            if(status!=0||result==UnityWebRequest.Result.ProtocolError||result==UnityWebRequest.Result.DataProcessingError)return "TimeServiceUnavailable";
+            return reachability==NetworkReachability.NotReachable?"NetworkRequired":"TimeServiceUnavailable";
         }
     }
 }

@@ -36,7 +36,16 @@ foreach($class in $Classes){
 }
 # Diagnostic failures remain failures: persist evidence, print each, and return nonzero.
 $latest=@{}
-foreach($run in $runs){foreach($test in $run.result.results){$latest[$test.FullName]=$test}}
+foreach($run in $runs){
+    if($run.result.summary.total -eq 0){continue}
+    # A later complete class/method filter replaces its earlier cases, including
+    # parameter cases removed or renamed in the final source. Keep history separately.
+    $filter=$run.filter
+    foreach($name in @($latest.Keys)){
+        if($name -eq $filter -or $name.StartsWith($filter+'.') -or $name.StartsWith($filter+'(')){$latest.Remove($name)}
+    }
+    foreach($test in $run.result.results){$latest[$test.FullName]=$test}
+}
 $failed=@($latest.Values | Where-Object Status -eq Failed)
 $failed | Select-Object FullName,Status,Message | Format-List
 @{uniqueLatest=$latest.Count;passed=@($latest.Values | Where-Object Status -eq Passed).Count;

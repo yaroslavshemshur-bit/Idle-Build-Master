@@ -19,6 +19,22 @@ namespace IBM.Tests.EditMode
             public void ClaimDaily(int kind)=>Claims|=kind;public void CheckRewardTime(){}
         }
         static T Field<T>(object owner,string name)=>(T)owner.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(owner);
+        [TestCase("ru")][TestCase("en")] public void OfflineAndServiceErrorsHaveDistinctMessages(string language)
+        {
+            string previous=GameLocalization.Language,preference=PlayerPrefs.GetString(GameLocalization.PreferenceKey,"");bool had=PlayerPrefs.HasKey(GameLocalization.PreferenceKey);
+            try
+            {
+                GameLocalization.SetLanguage(language);
+                var method=typeof(RewardsPanel).GetMethod("ErrorText",BindingFlags.Static|BindingFlags.NonPublic);
+                string offline=(string)method.Invoke(null,new object[]{"NetworkRequired"});
+                string service=(string)method.Invoke(null,new object[]{"TimeServiceUnavailable"});
+                Assert.That(offline,Does.Contain(language=="ru"?"подключитесь к интернету":"Connect to the internet"));
+                Assert.That(service,Does.Contain(language=="ru"?"Сервис времени недоступен":"Time service unavailable"));
+                Assert.That(service,Is.Not.EqualTo(offline));
+                Assert.That(method.Invoke(null,new object[]{"TimeEndpointUnavailable"}),Is.EqualTo(service));
+            }
+            finally{GameLocalization.SetLanguage(previous);if(had)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);}
+        }
         [TestCase(1206,2622)][TestCase(1080,1920)]
         public void RewardsEntryKeepsWalletsAndSeparateClaims(int width,int height)
         {
