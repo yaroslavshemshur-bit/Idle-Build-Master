@@ -41,7 +41,8 @@ namespace IBM.Editor.UI
         static GameObject BuildBadge()
         {
             var root = Node("WorldStatusCapsule", null); root.sizeDelta = new Vector2(264,61);
-            var skin=Round(root,Color.white,30.5f); skin.palette=UiPanelPalette.Blue;
+            Round(root,new Color32(13,100,195,255),30.5f);
+            Round(Inset("Face",root,2),new Color32(20,129,249,255),28.5f);
             var label = Label("Caption",root,30,Color.white,.025f,.04f,.975f,.96f); label.text="Сейчас здесь"; label.alignment=TextAlignmentOptions.Center;
             return Save(root,"WorldStatusCapsule");
         }

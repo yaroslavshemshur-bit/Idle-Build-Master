@@ -75,8 +75,10 @@ namespace IBM.Tests.EditMode
         [Test] public void StatusCapsuleUsesNativeRoundedLayersWithoutSettingsWhiteFrame()
         {
             var asset=Load("WorldStatusCapsule");var panel=asset.GetComponent<UiRoundedPanel>();
-            Assert.That(panel.palette,Is.EqualTo(UiPanelPalette.Blue));Assert.That(panel.radius,Is.EqualTo(30.5f));
+            Assert.That(panel.palette,Is.EqualTo(UiPanelPalette.Custom));Assert.That(panel.radius,Is.EqualTo(30.5f));
             Assert.That(panel.sprite,Is.Null);
+            Assert.That(asset.transform.Find("Face").GetComponent<UiRoundedPanel>().palette,Is.EqualTo(UiPanelPalette.Custom));
+            Assert.That(asset.transform.Find("Rim"),Is.Null);Assert.That(asset.transform.Find("Gloss"),Is.Null);
             Assert.That(asset.transform.Find("Caption"),Is.Not.Null);
         }
 

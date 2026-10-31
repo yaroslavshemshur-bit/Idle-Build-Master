@@ -11,7 +11,7 @@ INK = '#182644'
 MUTED = '#526078'
 FONT = ART / 'HeroScreen/Fonts/NunitoSans-800.ttf'
 BODY = ART / 'HeroScreen/Fonts/RobotoCondensed-600.ttf'
-VERSION='v5'
+VERSION='v6'
 
 def text(im, xy, value, size=32, color=INK, bold=False, anchor='la', stroke=0):
     ImageDraw.Draw(im).text(xy, value, font=ImageFont.truetype(str(FONT if bold else BODY), size), fill=color, anchor=anchor,stroke_width=stroke,stroke_fill='#15305b')
@@ -120,7 +120,8 @@ def portrait(im,name,box):
 
 def badge(im,box,label,size=30):
     x,y,w,h=box
-    blue_surface(im,box,h/2)
+    gradient_round(im,box,h/2,(13,100,195),(13,100,195))
+    gradient_round(im,(x+2,y+2,w-4,h-4),(h-4)/2,(20,129,249),(20,129,249))
     text(im,(x+w/2,y+h/2),label,size,'white',True,'mm',1)
 
 def scrollbar(im,y,h):
