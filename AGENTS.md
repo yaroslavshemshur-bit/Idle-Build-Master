@@ -1,5 +1,7 @@
 # Engineering instructions
 
+- R12 integration baseline: Schema4 / Rules2 / Numeric2 / RNG1, merged into dev as `a0ff8c6`. Supported Schema3 profiles migrate through a new verified save generation; preserve profile/progress and one-time retrospective rewards. Do not apply historical no-migration exceptions to this transition. Owner selected public HTTPS time (TimeAPI.io), replacing the earlier own-service requirement; see Docs/Technical/R12_Implementation_Baseline.md and R11 contract §11.
+
 - Owner scheduling decision (2026-10-31): defer R10.6 final integration tests and performance acceptance until all correction tasks are complete. Keep R10.6 open, including the 38.42 ms Editor slice limitation; do not start it as the next task. Proportionate compilation and targeted checks for individual changes still follow the existing verification rules.
 
 - Owner R10.2 clarification (2026-10-31, recorded in Docs/Technical/R10_Implementation_Baseline.md): historical save compatibility is not required for this delivery. NumericVersion 2 is active; numeric1/unknown versions fail without deleting, overwriting or creating a replacement profile. This supersedes the earlier R09 historical migration requirement for this delivery only; it does not authorize deleting saves or claim backup/crash recovery is complete. R10.2 merged as `049d9f4`, with 324 scoped passes and six remaining Explicit failures reserved for R10.3/R10.5.
