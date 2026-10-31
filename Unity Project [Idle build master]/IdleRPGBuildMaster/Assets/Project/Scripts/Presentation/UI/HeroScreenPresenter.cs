@@ -58,6 +58,7 @@ namespace IBM.Presentation.UI
             CloseEquipmentInspection();
             offerKey="";selectedPower=null;powerInfoId=null;choiceDialog=false;browsingChoicePowers=false;
             view.powerChoice?.Bind(null);view.powerChoice?.gameObject.SetActive(false);SetPowerInfo(false);view.dialog.SetActive(false);
+            RewardsPanel.Ensure(view,catalog).Bind(value as IRewardsScreenPort);
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -446,7 +447,7 @@ namespace IBM.Presentation.UI
             if(model.IsBoss){view.stage.text=catalog.Text("boss");view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=catalog.Text("exp.multiplier")+" ×"+UiNumber.Format(model.ExpMultiplier);
-            view.crystals.text=catalog.Text("currency.pending");
+            view.crystals.text=(port as IRewardsScreenPort)?.ReadRewards().Balance.ToString(CultureInfo.InvariantCulture)??"0";
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
             view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);

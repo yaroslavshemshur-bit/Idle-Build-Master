@@ -16,9 +16,14 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IRewardsScreenPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
+        public AccountRewards ReadRewards()=>root.ReadConfirmedRewards();
+        public string RewardsError=>root.Rewards?.Error;
+        public bool RewardsBusy=>root.Rewards?.Busy??false;
+        public void ClaimDaily(int kind)=>root.Rewards?.Claim(kind);
+        public void CheckRewardTime()=>root.Rewards?.RefreshTime();
         public HeroScreenPort(GameRoot value) { root=value; }
         public event Action<CommandResult> PurchaseCompleted{add{root.PurchaseCompleted+=value;}remove{root.PurchaseCompleted-=value;}}
         public CommandResult BuyBatch(PrimaryStatKind stat,int batch)=>root.BuyStatBatch(stat,batch);
