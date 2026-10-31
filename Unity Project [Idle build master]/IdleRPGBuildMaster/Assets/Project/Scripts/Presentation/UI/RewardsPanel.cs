@@ -31,8 +31,9 @@ namespace IBM.Presentation.UI
         void Build(HeroScreenView owner,HeroScreenCatalog skin)
         {
             view=owner;catalog=skin;
-            var open=Button(view.panel,"button_gold",()=>{if(port!=null){overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}},out openLabel);
-            var openRect=(RectTransform)open.transform;openRect.anchorMin=openRect.anchorMax=new Vector2(1,1);openRect.pivot=new Vector2(1,1);openRect.anchoredPosition=new Vector2(-28,-28);openRect.sizeDelta=new Vector2(230,76);
+            // Use an ordinary scroll-content row; the header's right side already owns both wallets.
+            var open=Button(view.panel.Find("Viewport/Content"),"button_gold",()=>{if(port!=null){overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}},out openLabel);
+            open.gameObject.name="OpenRewards";open.gameObject.AddComponent<LayoutElement>().preferredHeight=80;open.transform.SetAsFirstSibling();
             overlay=Node("RewardsOverlay",view.dialog.transform.parent);Fill(overlay);var shade=overlay.gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.65f);
             card=Node("RewardsCard",overlay);card.anchorMin=new Vector2(.05f,.15f);card.anchorMax=new Vector2(.95f,.85f);card.offsetMin=card.offsetMax=Vector2.zero;
             var bg=card.gameObject.AddComponent<Image>();bg.sprite=Resources.Load<Sprite>("InfoPopup/panel_cream");bg.type=Image.Type.Sliced;
@@ -51,7 +52,7 @@ namespace IBM.Presentation.UI
             overlay.gameObject.SetActive(false);
         }
         void Update(){openLabel.text=T("Награды","Rewards");if(overlay.gameObject.activeSelf)Refresh();}
-        void OnDestroy(){if(overlay!=null)Destroy(overlay.gameObject);}
+        void OnDestroy(){if(overlay!=null){if(UnityEngine.Application.isPlaying)Destroy(overlay.gameObject);else DestroyImmediate(overlay.gameObject);}}
         void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();

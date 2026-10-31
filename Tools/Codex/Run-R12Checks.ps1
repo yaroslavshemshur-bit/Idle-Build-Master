@@ -4,7 +4,7 @@ $repo=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $project=Join-Path $repo 'Unity Project [Idle build master]/IdleRPGBuildMaster'
 if(!$Classes){
     $Classes=if($Group -eq 'Diagnostics'){@('R10ContractDiagnostics')}else{
-        @('R12RewardsTests','R12RewardsPersistenceTests','R104PersistenceTests','R103RewardTests','ResetConfirmationTests','CollectionsIntegrationTests')
+        @('R12RewardsUiTests','R12RewardsTests','R12RewardsPersistenceTests','R104PersistenceTests','R103RewardTests','ResetConfirmationTests','CollectionsIntegrationTests')
     }
 }
 $evidence=Join-Path $repo "Docs/UI/Verification/R12-$Group.json"
