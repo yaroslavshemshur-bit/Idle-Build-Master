@@ -32,6 +32,7 @@ namespace IBM.Tests.EditMode
         }
         PurchaseResetUpgradeCommand Buy(GameSession s,string id,int batch=1,int? level=null,string op=null)=>
             new PurchaseResetUpgradeCommand(op??Guid.NewGuid().ToString("N"),s.ReadView().Revision,s.CaptureAtSafePoint().Run.RunId,id,batch,level??ResetRules.Level(s.CaptureAtSafePoint().Account,id));
+        CommandResult ExecuteSettled(GameSession s,GameCommand c,IEquipmentTransitionPolicy equipmentTransition=null,BalanceCatalog purchaseBalance=null,IPrimaryStatTransitionPolicy primaryStatTransition=null) => R103TestQuotes.Settle(s,s.Execute(c,equipmentTransition,purchaseBalance,primaryStatTransition),purchaseBalance,equipmentTransition,primaryStatTransition);
         byte[] Encode(GameSession s)=>new UnityJsonSaveCodec().Encode(s.CaptureAtSafePoint(),content);
         [TestCase("exp",10,15)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
         [TestCase("agi",25,125)] [TestCase("dex",25,125)] [TestCase("choices",500,500000)]
@@ -45,15 +46,15 @@ namespace IBM.Tests.EditMode
         [Test] public void SequentialRoundedPricesPartialTenAndMaxUseOwnedBalanceOnly()
         {
             var state=State(82);var d=ResetRules.Find("exp");
-            Assert.That(ResetRules.Total(d,0,4),Is.EqualTo(GameNumber.FromInt64(82)),"10+15+23+34");
-            Assert.That(ResetRules.Quote(state.Account,d,10).Count,Is.EqualTo(4));
-            Assert.That(ResetRules.Quote(state.Account,d,0).Count,Is.EqualTo(4));
-            var s=new GameSession(state,content);Assert.That(s.Execute(Buy(s,"exp",10)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(R103TestQuotes.Total(d,0,4),Is.EqualTo(GameNumber.FromInt64(82)),"10+15+23+34");
+            Assert.That(R103TestQuotes.Quote(state.Account,d,10).Count,Is.EqualTo(4));
+            Assert.That(R103TestQuotes.Quote(state.Account,d,0).Count,Is.EqualTo(4));
+            var s=new GameSession(state,content);Assert.That(ExecuteSettled(s,Buy(s,"exp",10)).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(s.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.Zero));
-            Assert.That(s.Execute(Buy(s,"exp")).Reason,Is.EqualTo("InsufficientResetPoints"));
+            Assert.That(ExecuteSettled(s,Buy(s,"exp")).Reason,Is.EqualTo("InsufficientResetPoints"));
             state=State(0);Set(state.Run,"HighestResetDepth",70);s=new GameSession(state,content);
             Assert.That(s.ReadResetScreen().Reward.CompareTo(GameNumber.Zero),Is.GreaterThan(0));
-            Assert.That(s.Execute(Buy(s,"exp")).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(ExecuteSettled(s,Buy(s,"exp")).Status,Is.EqualTo(CommandStatus.Rejected));
         }
         [Test] public void AllGatesArePermanentAndCollectionUnlockDoesNotGrantLevel()
         {
@@ -73,28 +74,28 @@ namespace IBM.Tests.EditMode
             var s=new GameSession(State(),content);var cmd=Buy(s,"exp",1,op:"repeat");
             Assert.That(s.Execute(cmd).Status,Is.EqualTo(CommandStatus.Applied));var bytes=Encode(s);
             Assert.That(s.Execute(cmd).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
-            Assert.That(s.Execute(Buy(s,"exp",1,0)).Reason,Is.EqualTo("StaleResetUpgrade"));
-            Assert.That(s.Execute(Buy(s,"exp",7)).Reason,Is.EqualTo("InvalidResetBatch"));
-            Assert.That(s.Execute(Buy(s,"unknown")).Reason,Is.EqualTo("UnknownResetUpgrade"));
+            Assert.That(ExecuteSettled(s,Buy(s,"exp",1,0)).Reason,Is.EqualTo("StaleResetUpgrade"));
+            Assert.That(ExecuteSettled(s,Buy(s,"exp",7)).Reason,Is.EqualTo("InvalidResetBatch"));
+            Assert.That(ExecuteSettled(s,Buy(s,"unknown")).Reason,Is.EqualTo("UnknownResetUpgrade"));
             var wrong=new PurchaseResetUpgradeCommand("wrong",s.ReadView().Revision,"old-run","exp",1,1);
             Assert.That(s.Execute(wrong).Reason,Is.EqualTo("StaleResetUpgrade"));Assert.That(Encode(s),Is.EqualTo(bytes));
             var state=State();state.Account.DefeatedBosses.Clear();s=new GameSession(state,content);bytes=Encode(s);
-            Assert.That(s.Execute(Buy(s,"str")).Reason,Is.EqualTo("ResetUpgradeLocked"));Assert.That(Encode(s),Is.EqualTo(bytes));
+            Assert.That(ExecuteSettled(s,Buy(s,"str")).Reason,Is.EqualTo("ResetUpgradeLocked"));Assert.That(Encode(s),Is.EqualTo(bytes));
         }
         [TestCase("choices",4)] [TestCase("compression",9)] [TestCase("equipment",94)] [TestCase("overkill",299)] [TestCase("limit",98)]
         public void MaxHonorsCapsAndLargeCurrency(string id,int cap)
         {
             var state=State();Set(state.Account,"ResetPoints",GameNumber.Create(1,1000));state.Account.ResetUpgrades[new ContentId("overkill")]=1;
-            var s=new GameSession(state,content);Assert.That(s.Execute(Buy(s,id,0)).Status,Is.EqualTo(CommandStatus.Applied));
+            var s=new GameSession(state,content);Assert.That(ExecuteSettled(s,Buy(s,id,0)).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(ResetRules.Level(s.CaptureAtSafePoint().Account,id),Is.EqualTo(cap));
-            Assert.That(s.Execute(Buy(s,id)).Reason,Is.EqualTo("ResetUpgradeMax"));
+            Assert.That(ExecuteSettled(s,Buy(s,id)).Reason,Is.EqualTo("ResetUpgradeMax"));
         }
         [Test] public void HugeMaxIsBoundedByPriceAndDoesNotLoopPerLevel()
         {
             var a=State().Account;Set(a,"ResetPoints",GameNumber.Create(1,100000));var d=ResetRules.Find("exp");
-            var watch=System.Diagnostics.Stopwatch.StartNew();var q=ResetRules.Quote(a,d,0);watch.Stop();
+            var watch=System.Diagnostics.Stopwatch.StartNew();var q=R103TestQuotes.Quote(a,d,0);watch.Stop();
             Assert.That(q.Count,Is.GreaterThan(500000));Assert.That(q.Cost.CompareTo(a.ResetPoints),Is.LessThanOrEqualTo(0));
-            Assert.That(ResetRules.Total(d,0,q.Count+1).CompareTo(a.ResetPoints),Is.GreaterThan(0));
+            Assert.That(R103TestQuotes.Total(d,0,q.Count+1).CompareTo(a.ResetPoints),Is.GreaterThan(0));
             Assert.That(watch.Elapsed.TotalSeconds,Is.LessThan(10));
         }
         [Test] public void StatsRecomputeOnlyPurchasedGrowthAndAmplifierHasZeroOneEdges()
@@ -113,9 +114,9 @@ namespace IBM.Tests.EditMode
             var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
             combat.Actors[0].Hp=combat.Actors[0].MaxHp.Divide(GameNumber.FromInt64(2));
             state=new GameState(state.Account,state.Run,combat,versions,state.Random,state.Offline);var s=new GameSession(state,content);
-            Assert.That(s.Execute(Buy(s,"vit")).Reason,Is.EqualTo("LiveBuildPolicyRequired"));
+            Assert.That(ExecuteSettled(s,Buy(s,"vit")).Reason,Is.EqualTo("LiveBuildPolicyRequired"));
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
-            Assert.That(s.Execute(Buy(s,"vit"),transition).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(ExecuteSettled(s,Buy(s,"vit"),transition).Status,Is.EqualTo(CommandStatus.Applied));
             var hero=s.CaptureAtSafePoint().Combat.Actors[0];Assert.That(hero.Hp.Divide(hero.MaxHp),Is.EqualTo(GameNumber.Create(5,-1)));
             Assert.That(hero.MaxHp.CompareTo(combat.Actors[0].MaxHp),Is.GreaterThan(0));
         }
@@ -134,7 +135,7 @@ namespace IBM.Tests.EditMode
         [Test] public void CompressionSnapshotsCurrentStageAndSamplesFinalSourcesWithoutRewardsForOmissions()
         {
             var state=State();var s=new GameSession(state,content);var factory=new CatalogEncounterFactory(content,balance,0,1);
-            s.BeginEncounter(factory.Prepare(s.CaptureAtSafePoint()).Combat);s.Execute(Buy(s,"compression",1));state=s.CaptureAtSafePoint();
+            s.BeginEncounter(factory.Prepare(s.CaptureAtSafePoint()).Combat);ExecuteSettled(s,Buy(s,"compression",1));state=s.CaptureAtSafePoint();
             Assert.That(StageTraversal.Required(state.Run,content.Stages[content.StartingStageId],state.Account),Is.EqualTo(10));
             var next=content.Stages[content.Locations.Values.First().StageIds[1]];
             Assert.That(StageTraversal.Required(state.Run,next,state.Account),Is.EqualTo(9));

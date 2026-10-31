@@ -109,11 +109,11 @@ namespace IBM.Application
             {
                 var stat=(PrimaryStatKind)i; var id=PrimaryStatProgression.Id(stat);
                 run.PurchasedStats.TryGetValue(id,out long owned);
-                long count=buyMode==0?StatPurchaseQuote.Affordable(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
-                var cost=StatPurchaseQuote.TotalCost(stat,owned,count,balance);
+                long count=buyMode==0?StatPurchaseQuote.PreviewCount(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
+                var cost=StatPurchaseQuote.PreviewCost(stat,owned,count,balance);
                 var value=GameNumber.FromInt64(owned);
                 var gain=GameNumber.FromInt64(count);
-                purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(cost)>=0));
+                purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(PrimaryStatProgression.Cost(stat,owned+1,balance))>=0));
             }
             ActorState target=null;
             foreach(var actor in combat.Actors)

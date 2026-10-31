@@ -12,12 +12,17 @@ namespace IBM.Presentation.UI
     }
     // Only this adapter knows the composition root; Views never receive GameSession.
     public interface ICombatFeedbackPort{event Action<CombatTimelineResult> CombatAdvanced;}
+    public interface IDeferredPurchasePort{event Action<CommandResult> PurchaseCompleted;}
+    public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort
+    internal sealed class HeroScreenPort : IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public HeroScreenPort(GameRoot value) { root=value; }
+        public event Action<CommandResult> PurchaseCompleted{add{root.PurchaseCompleted+=value;}remove{root.PurchaseCompleted-=value;}}
+        public CommandResult BuyBatch(PrimaryStatKind stat,int batch)=>root.BuyStatBatch(stat,batch);
+        public PrimaryStatKind? PendingStatPurchase=>root.PendingStatPurchase;
         public WorldScreenData ReadWorld()=>root.Session.ReadWorldScreen();
         public CommandResult FarmWorld(string run,string current,string stage)=>root.FarmStage(run,current,stage);
         public event Action<CombatTimelineResult> CombatAdvanced{add{root.CombatPresented+=value;}remove{root.CombatPresented-=value;}}
@@ -52,6 +57,6 @@ namespace IBM.Presentation.UI
         public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
         public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));
         public CommandResult Choose(string contextId,string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id),contextId));
-        private CommandResult Execute(GameCommand command) { var result=root.Execute(command);if(result.Status==CommandStatus.Applied)root.Save();return result; }
+        private CommandResult Execute(GameCommand command) => root.Execute(command);
     }
 }

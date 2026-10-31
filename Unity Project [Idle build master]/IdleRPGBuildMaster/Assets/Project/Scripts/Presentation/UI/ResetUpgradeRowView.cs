@@ -36,7 +36,7 @@ namespace IBM.Presentation.UI
             var quote=Data?.Quotes[mode];
             effect.text=Data==null?"":maximum?Data.Current:Data.Current+"  →  <color="+(locked?"#777777":"#188532")+">"+quote.Next+"</color>";
             price.text=maximum?GameLocalization.Text("reset.max"):quote?.Price??"";
-            if(Data!=null&&!locked&&!maximum&&!quote.Available)description.text+="\n"+GameLocalization.Text("r05.insufficient");
+            if(Data!=null&&!locked&&!maximum&&!quote.Available&&!quote.Pending)description.text+="\n"+GameLocalization.Text("r05.insufficient");
             price.textWrappingMode=TextWrappingModes.Normal;
             price.rectTransform.anchorMin=new Vector2(maximum ? .05f : .37f,.06f);price.rectTransform.anchorMax=new Vector2(.95f,.94f);
             background.color=locked?new Color(.78f,.77f,.75f):Color.white;

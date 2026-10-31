@@ -381,7 +381,7 @@ namespace IBM.Application
         }
     }
 
-    public enum CommandStatus { Applied, AlreadyApplied, Rejected }
+    public enum CommandStatus { Applied, AlreadyApplied, Rejected, Pending }
     public readonly struct CommandResult
     {
         public CommandStatus Status { get; }
@@ -519,7 +519,13 @@ namespace IBM.Application
             if (_state.Combat.IsResolving) throw new InvalidOperationException("Cannot suspend mid-action.");
             if (_state.Offline.Suspended) return;
             var draft = _state.Copy();
-            draft.Offline.AccountedThroughUtc = utcNow.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture);
+            var departure = utcNow.ToUniversalTime();
+            if (!string.IsNullOrEmpty(draft.Offline.AccountedThroughUtc))
+            {
+                var accounted = DateTime.Parse(draft.Offline.AccountedThroughUtc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToUniversalTime();
+                if (departure < accounted) departure = accounted;
+            }
+            draft.Offline.AccountedThroughUtc = departure.ToString("O", CultureInfo.InvariantCulture);
             draft.Offline.Suspended = true;
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
@@ -552,7 +558,7 @@ namespace IBM.Application
             if (now <= through)
             {
                 var empty = _state.Copy();
-                empty.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                // Keep the paid-through boundary when the wall clock moves backwards.
                 empty.Offline.Suspended = false;
                 empty.Revision = checked(empty.Revision + 1);
                 _state = empty;
@@ -861,6 +867,8 @@ namespace IBM.Application
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (_state.RecentOperationIds.Contains(command.OperationId)) return new CommandResult(CommandStatus.AlreadyApplied, _state.Revision, "DuplicateOperation");
             if (command.ExpectedRevision != _state.Revision) return new CommandResult(CommandStatus.Rejected, _state.Revision, "StaleRevision");
+            if(command is PurchaseResetUpgradeCommand resetRequest && !readyResetQuote.HasValue)
+                return BeginResetPurchase(resetRequest,equipmentTransition,purchaseBalance,primaryStatTransition);
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
@@ -945,7 +953,11 @@ namespace IBM.Application
                 draft.Run.PurchasedStats.TryGetValue(id, out long previous);
                 if (previous < 0 || buy.Count <= 0 || buy.Count > long.MaxValue - previous) return "StatPurchaseLimit";
                 long next = previous + buy.Count;
-                var cost = StatPurchaseQuote.TotalCost(buy.Stat, previous, buy.Count, purchaseBalance);
+                GameNumber cost;
+                try { cost = StatPurchaseQuote.TotalCost(buy.Stat, previous, buy.Count, purchaseBalance); }
+                catch(ArithmeticException){return "PriceOutOfRange";}
+                catch(InvalidOperationException){return "InvalidStatPrice";}
+                if(cost.Coefficient.Sign<=0)return "InvalidStatPrice";
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;

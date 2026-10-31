@@ -22,12 +22,14 @@ namespace IBM.Application
     {
         public readonly int Count;
         public readonly GameNumber Cost;
-        public ResetPurchaseQuote(int count, GameNumber cost) { Count=count; Cost=cost; }
+        public readonly bool Approximate;
+        public ResetPurchaseQuote(int count, GameNumber cost,bool approximate=false) { Count=count; Cost=cost; Approximate=approximate; }
     }
 
     // Account effects are totals at the purchased level; never incrementally re-granted.
     public static class ResetRules
     {
+        public const int RulesVersion=2;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
             new ResetUpgradeDefinition("exp",GameNumber.FromInt64(10),GameNumber.Create(15,-1),"reset"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
@@ -73,30 +75,41 @@ namespace IBM.Application
             return GameNumber.Create(integer+(up&&!rem.IsZero?1:0),0);
         }
         public static GameNumber Price(ResetUpgradeDefinition d,int level)=>RoundInteger(d.BasePrice.Multiply(Pow(d.Ratio,level)),true);
-        public static GameNumber Total(ResetUpgradeDefinition d,int level,int count)
+        public static ResetTotalCalculation BeginTotal(ResetUpgradeDefinition d,int level,int count)=>
+            new ResetTotalCalculation(new ResetPriceSeries(d),level,count);
+        public static ResetQuoteCalculation BeginQuote(AccountState a,ResetUpgradeDefinition d,int batch)=>
+            new ResetQuoteCalculation(d,Level(a,d.Id),batch,a.ResetPoints);
+
+        // Display only. Neither estimated count nor cost authorizes a purchase.
+        public static GameNumber PreviewTotal(ResetUpgradeDefinition d,int level,int count)
         {
             if(level<0||count<0||count>d.Cap-level)throw new ArgumentOutOfRangeException(nameof(count));
             if(count==0)return GameNumber.Zero;
-            // Ceil each of the low EXP prices independently. Above this range the currency's
-            // 34-digit precision has no fractional unit; use the geometric sum for huge Max.
-            var total=GameNumber.Zero;
-            while(count>0&&d.BasePrice.Multiply(Pow(d.Ratio,level)).Exponent<0){total=total.Add(Price(d,level++));count--;}
-            if(count>0)total=total.Add(Price(d,level).Multiply(Pow(d.Ratio,count).Subtract(GameNumber.One)).Divide(d.Ratio.Subtract(GameNumber.One)));
-            return RoundInteger(total,true);
+            if(count==1)return Price(d,level);
+            return RoundInteger(d.BasePrice.Multiply(Pow(d.Ratio,level))
+                .Multiply(Pow(d.Ratio,count).Subtract(GameNumber.One)).Divide(d.Ratio.Subtract(GameNumber.One)),true);
         }
-        public static ResetPurchaseQuote Quote(AccountState a,ResetUpgradeDefinition d,int batch)
+        public static ResetPurchaseQuote PreviewQuote(AccountState a,ResetUpgradeDefinition d,int batch)
         {
             if(batch!=0&&batch!=1&&batch!=10)throw new ArgumentOutOfRangeException(nameof(batch));
             int level=Level(a,d.Id), max=d.Cap-level;
             if(batch!=0)max=Math.Min(max,batch);
-            int lo=0,hi=max;
-            while(lo<hi)
+            if(max==0||a.ResetPoints.IsZero||Price(d,level).CompareTo(a.ResetPoints)>0)return new ResetPurchaseQuote(0,GameNumber.Zero,true);
+            var delta=d.Ratio.Subtract(GameNumber.One);
+            double growth=d.Ratio.CompareTo(GameNumber.FromInt64(2))<=0?LogOnePlus(delta.ToBoundedDouble()):d.Ratio.Log2();
+            if(growth<=0)
             {
-                int mid=lo+(int)(((long)hi-lo+1)/2);
-                if(Total(d,level,mid).CompareTo(a.ResetPoints)<=0)lo=mid;else hi=mid-1;
+                var first=Price(d,level);
+                int nearConstant=first.Multiply(GameNumber.FromInt64(max)).CompareTo(a.ResetPoints)<=0?max:
+                    Math.Max(1,(int)Math.Floor(a.ResetPoints.Divide(first).ToBoundedDouble()));
+                return new ResetPurchaseQuote(nearConstant,PreviewTotal(d,level,nearConstant),nearConstant>1);
             }
-            return new ResetPurchaseQuote(lo,Total(d,level,lo));
+            double x=a.ResetPoints.Log2()+delta.Log2()-d.BasePrice.Log2()-level*growth;
+            double estimated=(x>64?x:LogOnePlus(Math.Pow(2,x)))/growth;
+            int count=estimated>=max?max:Math.Max(1,(int)Math.Floor(Math.Max(0,estimated)));
+            return new ResetPurchaseQuote(count,PreviewTotal(d,level,count),count>1);
         }
+        static double LogOnePlus(double x)=>x<.0001?x*(1-x/2+x*x/3)/Math.Log(2):Math.Log(1+x,2);
         public static double AmplifierExponent(int n,ResetTuning tuning=null)
         {var t=tuning??ResetTuning.Baseline;return t.Scalar("effect.amplifier.cap")*(1-Math.Pow(t.Scalar("effect.amplifier.decay"),n));}
         public static double Retention(AccountState a)=>Level(a,"equipment")==0?0:Level(a,"equipment")>=a.ResetTuning.Find("equipment").Cap?1:1-Math.Pow(a.ResetTuning.Scalar("effect.retention.decay"),Level(a,"equipment"));
@@ -145,7 +158,7 @@ namespace IBM.Application
         ResetScreenSnapshot resetSnapshot;
         long resetSnapshotRevision=-1;
         public ResetScreenSnapshot ReadResetScreen()
-        {if(resetSnapshot==null||resetSnapshotRevision!=_state.Revision){resetSnapshot=new ResetScreenSnapshot(_state);resetSnapshotRevision=_state.Revision;}return resetSnapshot;}
+        {if(resetSnapshot==null||resetSnapshotRevision!=_state.Revision){resetSnapshot=new ResetScreenSnapshot(_state,PendingResetUpgradeId);resetSnapshotRevision=_state.Revision;}return resetSnapshot;}
         string PurchaseReset(GameState draft,PurchaseResetUpgradeCommand command,IEquipmentTransitionPolicy transition,BalanceCatalog balance)
         {
             var d=draft.Account.ResetTuning.Find(command.Id);
@@ -155,12 +168,15 @@ namespace IBM.Application
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
             if(!ResetRules.Accessible(draft.Account,d))return "ResetUpgradeLocked";
             if(command.Batch!=0&&command.Batch!=1&&command.Batch!=10)return "InvalidResetBatch";
-            var q=ResetRules.Quote(draft.Account,d,command.Batch);
+            if(!readyResetQuote.HasValue)return "ResetQuoteRequired";
+            var q=readyResetQuote.Value;
             if(q.Count==0)return command.ExpectedLevel==d.Cap?"ResetUpgradeMax":"InsufficientResetPoints";
+            if(q.Cost.Coefficient.Sign<=0||q.Count<0||q.Count>d.Cap-command.ExpectedLevel)return "InvalidResetQuote";
+            if(draft.Account.ResetPoints.CompareTo(q.Cost)<0)return "InsufficientResetPoints";
             bool live=HasBuildClock(draft.Combat)&&(d.Id=="regen"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
             if(live&&transition==null)return "LiveBuildPolicyRequired";
             draft.Account.ResetPoints=draft.Account.ResetPoints.Subtract(q.Cost);
-            draft.Account.ResetUpgrades[new ContentId(d.Id)]=command.ExpectedLevel+q.Count;
+            draft.Account.ResetUpgrades[new ContentId(d.Id)]=checked(command.ExpectedLevel+q.Count);
             if(d.Id=="regen")
             {
                 if(balance==null)return "ResetBalanceRequired";
@@ -179,12 +195,14 @@ namespace IBM.Application
         public readonly string RunId,Context;
         public readonly GameNumber Balance,Reward;
         public readonly bool CanReset;
+        public readonly string PendingUpgradeId;
         public readonly IReadOnlyList<ResetUpgradeSnapshot> Upgrades;
-        internal ResetScreenSnapshot(GameState s)
+        internal ResetScreenSnapshot(GameState s,string pendingUpgradeId=null)
         {
+            PendingUpgradeId=pendingUpgradeId;
             RunId=s.Run.RunId;Balance=s.Account.ResetPoints;Reward=ResetRules.Reward(s);
             CanReset=s.Account.ResetUnlocked;var rows=new List<ResetUpgradeSnapshot>();
-            string key=RunId+":"+Balance+":"+Reward+":"+CanReset;
+            string key=RunId+":"+Balance+":"+Reward+":"+CanReset+":"+pendingUpgradeId;
             foreach(var d in s.Account.ResetTuning.Upgrades){var r=new ResetUpgradeSnapshot(s.Account,d,s.Run);rows.Add(r);key+=":"+r.Level+":"+r.Accessible+":"+r.StatPurchases;}
             Context=key;Upgrades=rows.AsReadOnly();
         }
@@ -217,9 +235,9 @@ namespace IBM.Application
             var displayNext=new List<ResetEffectValue>();var counts=new List<int>();
             foreach(int batch in new[]{1,10,0})
             {
-                var q=ResetRules.Quote(a,d,batch);quotes.Add(q);
+                var q=ResetRules.PreviewQuote(a,d,batch);quotes.Add(q);
                 int count=q.Count>0?q.Count:Math.Min(d.Cap-Level,batch==10?10:1);
-                prices.Add(q.Count>0?q.Cost:ResetRules.Total(d,Level,count));next.Add(ResetEffectValue.Resolve(a,d,Level+count));
+                prices.Add(q.Count>0?q.Cost:ResetRules.PreviewTotal(d,Level,count));next.Add(ResetEffectValue.Resolve(a,d,Level+count));
                 counts.Add(count);displayNext.Add(amplifier?ResetEffectValue.Amplification(StatPurchases,Level+count,a.ResetTuning):next[next.Count-1]);
             }
             Quotes=quotes.AsReadOnly();Next=next.AsReadOnly();DisplayPrices=prices.AsReadOnly();

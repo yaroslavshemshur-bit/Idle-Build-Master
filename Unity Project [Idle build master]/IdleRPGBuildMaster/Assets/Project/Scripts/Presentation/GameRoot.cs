@@ -46,7 +46,7 @@ namespace IBM.Presentation
             foreach (EffectOperation operation in Enum.GetValues(typeof(EffectOperation)))
                 authoredOperations.Add(operation);
             Content = contentAsset.Compile(authoredOperations, Balance);
-            var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, 1, GameNumber.NumericVersion, Pcg32.AlgorithmVersion,
+            var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion, GameNumber.NumericVersion, Pcg32.AlgorithmVersion,
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
@@ -72,11 +72,57 @@ namespace IBM.Presentation
             if(ResetConfirmationPaused)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetConfirmationRequired");
             CombatBuildTransition transition = _clockAdjustment == null ? null :
                 new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content, Balance), _clockAdjustment);
-            var result = Session.Execute(command, transition, Balance, transition);
+            if (_saves == null) return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");
+            CommandResult result;
+            try { result = Session.ExecutePersisted(command, PersistPurchaseSnapshot, Balance, transition, transition); }
+            catch (System.IO.IOException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
+            catch (UnauthorizedAccessException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
             if (result.Status == CommandStatus.Applied) ViewChanged?.Invoke(Session.ReadView());
             return result;
         }
 
+        StatMaxCalculation pendingStatCalculation;
+        PrimaryStatKind pendingStatKind;
+        string pendingStatRun,pendingStatOperation;
+        long pendingStatOwned;
+        public PrimaryStatKind? PendingStatPurchase => pendingStatCalculation==null?(PrimaryStatKind?)null:pendingStatKind;
+        public CommandResult BuyStatBatch(PrimaryStatKind stat,int batch)
+        {
+            if(Session==null)throw new InvalidOperationException("GameRoot is not initialized.");
+            if(_saves==null)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");
+            if(pendingStatCalculation!=null)return new CommandResult(CommandStatus.Pending,Session.ReadView().Revision,"StatCalculationPending");
+            if(batch!=0&&batch!=1&&batch!=10)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"InvalidStatBatch");
+            var state=Session.CaptureAtSafePoint();state.Run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(stat),out long owned);
+            if(batch==0)
+            {
+                try
+                {
+                    pendingStatKind=stat;pendingStatRun=state.Run.RunId;pendingStatOwned=owned;pendingStatOperation=Guid.NewGuid().ToString("N");
+                    pendingStatCalculation=new StatMaxCalculation(stat,owned,state.Run.Exp,Balance);
+                }
+                catch(ArithmeticException){return new CommandResult(CommandStatus.Rejected,state.Revision,"PriceOutOfRange");}
+                catch(InvalidOperationException){return new CommandResult(CommandStatus.Rejected,state.Revision,"InvalidStatPrice");}
+                return AdvanceStatPurchaseCalculation()??new CommandResult(CommandStatus.Pending,state.Revision,"StatCalculationPending");
+            }
+            long count=Math.Min(batch,long.MaxValue-owned);
+            if(count==0)return new CommandResult(CommandStatus.Rejected,state.Revision,"InsufficientExp");
+            return Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),state.Revision,stat,count));
+        }
+        CommandResult? AdvanceStatPurchaseCalculation()
+        {
+            if(pendingStatCalculation==null)return null;
+            try { pendingStatCalculation.Advance(1); }
+            catch(ArithmeticException)
+            {pendingStatCalculation=null;return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"PriceOutOfRange");}
+            catch(InvalidOperationException)
+            {pendingStatCalculation=null;return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"InvalidStatPrice");}
+            if(!pendingStatCalculation.IsComplete)return null;
+            long count=pendingStatCalculation.Count;pendingStatCalculation=null;
+            var state=Session.CaptureAtSafePoint();state.Run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(pendingStatKind),out long owned);
+            if(state.Run.RunId!=pendingStatRun||owned!=pendingStatOwned)return new CommandResult(CommandStatus.Rejected,state.Revision,"StaleStatPurchase");
+            if(count==0)return new CommandResult(CommandStatus.Rejected,state.Revision,"InsufficientExp");
+            return Execute(new BuyStatUpgradeCommand(pendingStatOperation,state.Revision,pendingStatKind,count));
+        }
         // The old production shortcut cannot bypass preparation, payout or retention.
         [Obsolete("Use Reset preparation and ConfirmReset.")]
         public CommandResult StartNewRun()
@@ -153,9 +199,28 @@ namespace IBM.Presentation
             BalanceValueKind.Integer).Number.ToBoundedDouble());
 
         public event Action<CombatTimelineResult> CombatPresented;
+        public event Action<CommandResult> PurchaseCompleted;
+        void PersistPurchaseSnapshot(GameState snapshot)
+        {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}_saves.SaveSnapshot(snapshot);}
+        public void AdvancePurchaseCalculations()
+        {
+            if(Session==null||_saves==null||_away)return;
+            var statResult=AdvanceStatPurchaseCalculation();
+            if(statResult.HasValue){PurchaseCompleted?.Invoke(statResult.Value);ViewChanged?.Invoke(Session.ReadView());}
+            if(!Session.HasPendingResetPurchase)return;
+            CombatBuildTransition transition=_clockAdjustment==null?null:
+                new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content,Balance),_clockAdjustment);
+            CommandResult? completed;
+            try { completed=Session.AdvanceResetPurchaseCalculation(8,PersistPurchaseSnapshot,Balance,transition,transition); }
+            catch(System.IO.IOException){completed=new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");}
+            catch(UnauthorizedAccessException){completed=new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");}
+            if(completed.HasValue){PurchaseCompleted?.Invoke(completed.Value);ViewChanged?.Invoke(Session.ReadView());}
+        }
         private void Update()
         {
-            if (_gameplay == null || _away || ResetConfirmationPaused) return;
+            if (_away || ResetConfirmationPaused) return;
+            AdvancePurchaseCalculations();
+            if (_gameplay == null) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
             long revision=Session.ReadView().Revision;

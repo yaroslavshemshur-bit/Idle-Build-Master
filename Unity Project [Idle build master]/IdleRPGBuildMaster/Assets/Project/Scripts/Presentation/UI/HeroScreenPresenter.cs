@@ -53,6 +53,8 @@ namespace IBM.Presentation.UI
 
         public void Bind(IHeroScreenPort value)
         {
+            if(port is IDeferredPurchasePort previousPurchases)previousPurchases.PurchaseCompleted-=Result;
+            if(value is IDeferredPurchasePort nextPurchases)nextPurchases.PurchaseCompleted+=Result;
             CloseEquipmentInspection();
             offerKey="";selectedPower=null;powerInfoId=null;choiceDialog=false;browsingChoicePowers=false;
             view.powerChoice?.Bind(null);view.powerChoice?.gameObject.SetActive(false);SetPowerInfo(false);view.dialog.SetActive(false);
@@ -407,7 +409,7 @@ namespace IBM.Presentation.UI
         private void Buy(int index)
         {
             if(port==null||RequiredChoice())return;
-            var p=model.Purchases[index];if(p.Affordable)Result(port.Buy(p.Stat,p.Count));
+            var p=model.Purchases[index];if(p.Affordable)Result(port is IStatBatchPurchasePort batches?batches.BuyBatch(p.Stat,mode):port.Buy(p.Stat,p.Count));
         }
         public event Action ResetPreparationRequested;
         private void PurchaseReset(string id,int batch)
@@ -424,7 +426,7 @@ namespace IBM.Presentation.UI
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
         }
-        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
+        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied||r.Status==CommandStatus.Pending?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {
@@ -455,9 +457,10 @@ namespace IBM.Presentation.UI
             if(model.IsBoss&&model.BossPhase=="fortify")view.progress.fillAmount=model.BossBreakRequired>0?(float)model.BossBreak/model.BossBreakRequired:0;
             for(int i=0;i<3;i++){var panel=view.modes[i].GetComponent<UiRoundedPanel>();panel.SetPalette(mode==new[]{1,10,0}[i]?UiPanelPalette.Blue:UiPanelPalette.Inset);panel.color=Color.white;view.modes[i].GetComponentInChildren<TMP_Text>().color=mode==new[]{1,10,0}[i]?Color.white:catalog.ink;}
             for(int i=0;i<4;i++)
-            {var p=model.Purchases[i];view.statValues[i].text=UiNumber.Format(p.Value);view.statGains[i].text="+"+UiNumber.Format(p.Gain);
-             view.statPrices[i].text=UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
-             if(!p.Affordable)view.statPrices[i].text+="\n"+(p.Count==0?catalog.Text("no.purchases"):catalog.Text("need")+" "+UiNumber.Format(GameNumber.Max(GameNumber.Zero,p.Cost.Subtract(model.Exp)))+" "+catalog.Text("exp"));view.purchases[i].GetComponent<Button>().interactable=p.Affordable;view.purchases[i].allowRepeat=mode==1;}
+            {var p=model.Purchases[i];view.statValues[i].text=UiNumber.Format(p.Value);view.statGains[i].text="+"+(mode==0?"~":"")+UiNumber.Format(p.Gain);
+             var pending=(port as IStatBatchPurchasePort)?.PendingStatPurchase;
+             view.statPrices[i].text=pending==p.Stat?"...":(p.Count>1?"~":"")+UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
+             if(!p.Affordable&&!pending.HasValue)view.statPrices[i].text+="\n"+(p.Count==0?catalog.Text("no.purchases"):catalog.Text("need")+" "+UiNumber.Format(GameNumber.Max(GameNumber.Zero,p.Cost.Subtract(model.Exp)))+" "+catalog.Text("exp"));view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1;}
             var d=model.Derived;
             var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.00",CultureInfo.InvariantCulture)+catalog.Text("per.second")};
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
@@ -611,6 +614,6 @@ namespace IBM.Presentation.UI
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
         public bool TryDamageAnchor(ulong id,out Vector3 point){if(actors.TryGetValue(id,out var a)){point=a.hud.damage.transform.position;return true;}point=Vector3.zero;return false;}
-        private void OnDestroy(){foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
+        private void OnDestroy(){if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }

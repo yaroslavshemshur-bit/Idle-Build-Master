@@ -79,13 +79,18 @@ namespace IBM.Tests.EditMode
             var session=new GameSession(state,content);var quote=session.ReadHeroScreen(balance,mode).Purchases[index];
             Assert.That(quote.Gain,Is.EqualTo(GameNumber.FromInt64(quote.Count)));
             Assert.That(quote.Value,Is.EqualTo(GameNumber.FromInt64(3)));
-            Assert.That(quote.Cost,Is.EqualTo(StatPurchaseQuote.TotalCost(quote.Stat,3,quote.Count,balance)));
+            // R10.3: display values are estimates. The click resolves a fresh canonical quote.
+            long exactCount=mode==0?StatPurchaseQuote.Affordable(quote.Stat,3,state.Run.Exp,balance):quote.Count;
+            var exactCost=StatPurchaseQuote.TotalCost(quote.Stat,3,exactCount,balance);
+            if(mode==1)Assert.That(quote.Cost,Is.EqualTo(exactCost));
+            else Assert.That(quote.Cost.Coefficient.Sign,Is.Positive);
+            if(mode==0)Assert.That(StatPurchaseQuote.TotalCost(quote.Stat,3,exactCount+1,balance).CompareTo(state.Run.Exp),Is.Positive);
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
-            var result=session.Execute(new BuyStatUpgradeCommand("buy",session.ReadView().Revision,quote.Stat,quote.Count),primaryStatTransition:transition,purchaseBalance:balance);
+            var result=session.Execute(new BuyStatUpgradeCommand("buy",session.ReadView().Revision,quote.Stat,exactCount),primaryStatTransition:transition,purchaseBalance:balance);
             Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied),result.Reason);
             var after=session.ReadHeroScreen(balance,mode);var snapshot=session.CaptureAtSafePoint();
-            Assert.That(after.Purchases[index].Value,Is.EqualTo(GameNumber.FromInt64(3+quote.Count)));
-            Assert.That(snapshot.Run.Exp,Is.EqualTo(state.Run.Exp.Subtract(quote.Cost)));
+            Assert.That(after.Purchases[index].Value,Is.EqualTo(GameNumber.FromInt64(3+exactCount)));
+            Assert.That(snapshot.Run.Exp,Is.EqualTo(state.Run.Exp.Subtract(exactCost)));
             Assert.That(after.PrimaryParameters[index].Value,Is.EqualTo(new CatalogHeroStatSnapshotProvider(content,balance).ResolvePrimary(snapshot.Run,snapshot.Combat,quote.Stat,snapshot.Account)));
             var codec=new UnityJsonSaveCodec();var restored=new GameSession(codec.Decode(codec.Encode(snapshot,content),content,versions),content).ReadHeroScreen(balance,mode);
             Assert.That(restored.Purchases[index].Value,Is.EqualTo(after.Purchases[index].Value));

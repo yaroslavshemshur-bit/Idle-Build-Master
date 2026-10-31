@@ -160,7 +160,7 @@ namespace IBM.Tests.EditMode
             combat.Actors[0].Life=ActorLifeState.Downed;combat.Actors[0].Hp=GameNumber.Zero;combat.PendingEvents.Clear();
             state=new GameState(state.Account,state.Run,combat,versions,state.Random,state.Offline);var s=new GameSession(state,content);var bytes=Encode(s);
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
-            Assert.That(s.Execute(Buy(s,"regen",0),transition,balance).Reason,Is.EqualTo("RecoveryPrecisionUnsupported"));Assert.That(Encode(s),Is.EqualTo(bytes));
+            Assert.That(ExecuteSettled(s,Buy(s,"regen",0),transition,balance).Reason,Is.EqualTo("RecoveryPrecisionUnsupported"));Assert.That(Encode(s),Is.EqualTo(bytes));
         }
         [Test] public void NormalOffersExcludeZeroWeightsAndEmptyWeightedCreditsRemainDormantWithoutRng()
         {
