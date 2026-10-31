@@ -16,9 +16,9 @@ namespace IBM.Presentation.UI
                 string text=GameLocalization.Text(effect.Id+".format")
                     .Replace("{magnitude}",UiNumber.Format(effect.Magnitude))
                     .Replace("{percent}",UiNumber.Format(effect.Magnitude.Multiply(GameNumber.FromInt64(100))))
-                    .Replace("{chance}",(effect.Probability*100).ToString("0.##",CultureInfo.InvariantCulture))
-                    .Replace("{duration}",(effect.Duration.Microseconds/1000000d).ToString("0.###",CultureInfo.InvariantCulture))
-                    .Replace("{cooldown}",(effect.Cooldown.Microseconds/1000000d).ToString("0.###",CultureInfo.InvariantCulture));
+                    .Replace("{chance}",(effect.Probability*100).ToString("0.##",UiNumber.Culture(GameLocalization.Language)))
+                    .Replace("{duration}",(effect.Duration.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)))
+                    .Replace("{cooldown}",(effect.Cooldown.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)));
                 lines.Add(text);
             }
             if(power.ExpMultiplier!=GameNumber.One)lines.Add(GameLocalization.Text("power.effect.exp").Replace("{multiplier}",UiNumber.Format(power.ExpMultiplier)));

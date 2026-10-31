@@ -8,7 +8,7 @@ using NUnit.Framework;
 namespace IBM.Tests.EditMode
 {
     // Assertions express R09, never the known wrong answer. Run explicitly by fixture name.
-    [Explicit("R10.5 UI contract discrepancies; see R10_Implementation_Baseline.md")]
+
     [Category("R10ContractDiagnostics")]
     public sealed class R10ContractDiagnostics
     {

@@ -38,8 +38,8 @@ namespace IBM.Presentation.UI
             switch(effect.Kind)
             {
                 case ResetEffectKind.Multiplier:return "×"+UiNumber.Format(effect.Value);
-                case ResetEffectKind.Percent:return effect.Value.Multiply(GameNumber.FromInt64(100)).ToBoundedDouble().ToString("0.##",CultureInfo.InvariantCulture)+"%";
-                case ResetEffectKind.Exponent:return "a="+effect.Value.ToBoundedDouble().ToString("0.####",CultureInfo.InvariantCulture);
+                case ResetEffectKind.Percent:return effect.Value.Multiply(GameNumber.FromInt64(100)).ToBoundedDouble().ToString("0.##",UiNumber.Culture(GameLocalization.Language))+"%";
+                case ResetEffectKind.Exponent:return "a="+effect.Value.ToBoundedDouble().ToString("0.####",UiNumber.Culture(GameLocalization.Language));
                 default:return UiNumber.Format(effect.Value);
             }
         }

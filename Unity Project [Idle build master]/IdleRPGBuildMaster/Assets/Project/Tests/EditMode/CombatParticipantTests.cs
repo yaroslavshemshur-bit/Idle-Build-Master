@@ -194,8 +194,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(text.rectTransform.rect.height,Is.GreaterThanOrEqualTo(text.GetPreferredValues(text.text,text.rectTransform.rect.width,Mathf.Infinity).y-.5f),text.name);
             Assert.That(v.breakFill.transform.parent.parent.parent,Is.EqualTo(v.currentProgress.transform.parent));
             Assert.That(v.phases[0].arrow.gameObject.activeSelf&&v.phases[1].arrow.gameObject.activeSelf&&!v.phases[2].arrow.gameObject.activeSelf,Is.True);
-            Assert.That(UiNumber.Format(GameNumber.Parse("10367","-2"),1),Is.EqualTo("103.7"));
-            Assert.That(UiNumber.Format(GameNumber.Parse("12345","0"),1),Is.EqualTo("12.3K"));
+            Assert.That(UiNumber.Format(GameNumber.Parse("10367","-2"),1),Is.EqualTo(lang=="ru"?"103,7":"103.7"));
+            Assert.That(UiNumber.Format(GameNumber.Parse("12345","0"),1),Is.EqualTo(lang=="ru"?"12,3K":"12.3K"));
+            string compactDamage=v.statRows[0].value.text;
+            v.statRows[0].button.onClick.Invoke();
+            var damage=v.Data.Actor.Participant.Stats;
+            Assert.That(v.statRows[0].value.text,Is.EqualTo(UiNumber.Range(damage.MinDamage,damage.MaxDamage,NumberProfile.Detail,lang)));
+            v.statRows[0].button.onClick.Invoke();Assert.That(v.statRows[0].value.text,Is.EqualTo(compactDamage));
             var decimals=new[]{"74.1","103.7","9999.9","38.5"};
             for(int i=0;i<4;i++)v.primaryRows[i].value.text=decimals[i];
             v.statRows[0].value.text="24.3–172.4";v.Reflow();Canvas.ForceUpdateCanvases();

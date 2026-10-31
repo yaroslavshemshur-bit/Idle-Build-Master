@@ -1,0 +1,20 @@
+{
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "utc": "2026-10-31T14:57:25.1122509Z",
+  "commit": "23ea5f7bfb3754501fa7676cd744a78a1ad95520"
+}

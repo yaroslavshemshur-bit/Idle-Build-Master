@@ -45,13 +45,21 @@ namespace IBM.Presentation.UI
         void ApplyFonts(GameObject subtree)
         {foreach(var text in subtree.GetComponentsInChildren<TMP_Text>(true))text.font=text.fontStyle.HasFlag(FontStyles.Bold)?catalog.font:catalog.bodyFont??catalog.font;}
         static string T(string key)=>GameLocalization.Text("participant."+key);
-        static string N(GameNumber n)=>UiNumber.Format(n,1);
-        static string D(double n)=>n.ToString("0.#",CultureInfo.InvariantCulture);
+        static string N(GameNumber n)=>UiNumber.Format(n,NumberProfile.Participant,GameLocalization.Language);
+        static string D(double n)=>n.ToString("0.#",UiNumber.Culture(GameLocalization.Language));
         static string Percent(double n)=>D(n*100)+"%";
         Sprite Icon(string id)=>catalog.Sprite(id);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
         {row.Bind(label,value,Icon(icon),index%2==0?rowLight:rowDark);}
-        public void Bind(CombatParticipantPresentation data)
+        readonly HashSet<CombatParticipantRow> expandedNumbers=new HashSet<CombatParticipantRow>();
+        void Detail(CombatParticipantRow row,string exact)
+        {
+            if(row.button==null){row.button=row.gameObject.AddComponent<Button>();row.button.targetGraphic=row.background;row.background.raycastTarget=true;}
+            string compact=row.value.text;bool expanded=expandedNumbers.Contains(row);
+            if(expanded)row.value.text=exact;
+            row.button.onClick.RemoveAllListeners();row.button.onClick.AddListener(()=>
+            {expanded=!expanded;if(expanded)expandedNumbers.Add(row);else expandedNumbers.Remove(row);row.value.text=expanded?exact:compact;row.value.textWrappingMode=TextWrappingModes.Normal;Reflow();});
+        }        public void Bind(CombatParticipantPresentation data)
         {
             ArrangeWindow();
             Data=data;var a=data.Actor;var d=a.Participant;
@@ -70,6 +78,7 @@ namespace IBM.Presentation.UI
             var values=p.HasValue?new[]{p.Value.Strength,p.Value.Vitality,p.Value.Agility,p.Value.Dexterity}:null;
             var statKeys=new[]{"str","vit","agi","dex"};
             for(int i=0;i<4;i++)primaryRows[i].Bind(statKeys[i].ToUpperInvariant(),values==null?T("unavailable"):N(values[i]),Icon(statKeys[i]),rowLight);
+            if(values!=null)for(int i=0;i<4;i++)Detail(primaryRows[i],UiNumber.Format(values[i],NumberProfile.Detail,GameLocalization.Language));
             if(d!=null)
             {
                 var s=d.Stats;
@@ -77,6 +86,7 @@ namespace IBM.Presentation.UI
                 var keys=new[]{"damage","max.hp","regen","speed","block","accuracy","evasion"};
                 var icons=new[]{"Sword","Heart","Regen","AttackSpeed","Shield","Accuracy","Evasion"};
                 for(int i=0;i<statRows.Length;i++)Row(statRows[i],T(keys[i]),nums[i],"derived.icon."+icons[i],i);
+                Detail(statRows[0],UiNumber.Range(s.MinDamage,s.MaxDamage,NumberProfile.Detail,GameLocalization.Language));
             }
             bool compare=d?.Comparison!=null&&!data.Terminal;
             comparisonTitle.gameObject.SetActive(compare);comparisonRoot.gameObject.SetActive(compare);

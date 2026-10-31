@@ -445,7 +445,7 @@ namespace IBM.Presentation.UI
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
             if(model.IsBoss){view.stage.text=catalog.Text("boss");view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
-            view.multiplier.text=catalog.Text("exp.multiplier")+" x"+UiNumber.Format(model.ExpMultiplier);
+            view.multiplier.text=catalog.Text("exp.multiplier")+" ×"+UiNumber.Format(model.ExpMultiplier);
             view.crystals.text=catalog.Text("currency.pending");
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
@@ -462,7 +462,7 @@ namespace IBM.Presentation.UI
              view.statPrices[i].text=pending==p.Stat?"...":(p.Count>1?"~":"")+UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
              if(!p.Affordable&&!pending.HasValue)view.statPrices[i].text+="\n"+(p.Count==0?catalog.Text("no.purchases"):catalog.Text("need")+" "+UiNumber.Format(GameNumber.Max(GameNumber.Zero,p.Cost.Subtract(model.Exp)))+" "+catalog.Text("exp"));view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1;}
             var d=model.Derived;
-            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.00",CultureInfo.InvariantCulture)+catalog.Text("per.second")};
+            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.00",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
