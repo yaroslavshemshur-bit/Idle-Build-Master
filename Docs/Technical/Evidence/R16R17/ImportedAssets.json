@@ -1,0 +1,35 @@
+{
+  "assets": [
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_off.png",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Assets/auto_off.png",
+      "sha256": "eae50845e3294efb0e9f9dfe9a08f297ee8fa3c199c20668386d0e5a88cfe9ae"
+    },
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_on.png",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Assets/auto_on.png",
+      "sha256": "77397197245c9aa231b81e3f91488c5b5d4230de29d4a31532327981b3b590d2"
+    },
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_complete.png",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Assets/dot_complete.png",
+      "sha256": "343bdc709bd005785d5e725e2c58e905f341183121ab98f2229e703f97e91da6"
+    },
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_pending.png",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Assets/dot_pending.png",
+      "sha256": "1bebeb599f793cb75faca0b4b604904809c03410c05afcb6432d13a46e54efbe"
+    },
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/location_01_green_fields_2560.png",
+      "source": "MAterials/UI Screens/Combat/R16/Revision04/Master/location_01_green_fields_2560.png",
+      "sha256": "6a097dd737281681f1a3a53022689b92247b15c2dcbf2baed1550e383b6a5ebc"
+    },
+    {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/readiness_fill.png",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Assets/readiness_fill.png",
+      "sha256": "dfa0e9e1c3ad531011b4c55cd3493a1b9a5ba015bc57e49240c293a480c757e3"
+    }
+  ],
+  "identical": 6
+}
