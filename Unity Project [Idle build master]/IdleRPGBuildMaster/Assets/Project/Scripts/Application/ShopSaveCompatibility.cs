@@ -1,0 +1,60 @@
+using System;
+using System.Globalization;
+using IBM.Domain;
+namespace IBM.Application
+{
+    [Serializable] public sealed class OfflineOfferDto
+    {
+        public string sequence,id,run,coefficient,exponent;public int cap;
+        public static OfflineOfferDto From(OfflineRewardOffer v)=>v==null?null:new OfflineOfferDto{sequence=v.Sequence.ToString(CultureInfo.InvariantCulture),id=v.SettlementId,run=v.RunId,cap=v.AppliedCapSeconds,coefficient=v.Exp.Coefficient.ToString(CultureInfo.InvariantCulture),exponent=v.Exp.Exponent.ToString(CultureInfo.InvariantCulture)};
+        public OfflineRewardOffer ToState()=>new OfflineRewardOffer{Sequence=long.Parse(sequence,NumberStyles.None,CultureInfo.InvariantCulture),SettlementId=id,RunId=run,AppliedCapSeconds=cap,Exp=GameNumber.Parse(coefficient,exponent)};
+    }
+    [Serializable] public sealed class ShopSaveDto
+    {
+        public int str,vit,agi,dex,offline,carry,frozenCap;
+        public string settlements,attempts,paid;
+        public bool hasOffer,hasAttempt,canAbandon;
+        public OfflineOfferDto offer,reward;
+        public string attemptId,profile,placement,run;
+        public int state;
+        static string S(long n)=>n.ToString(CultureInfo.InvariantCulture);
+        static long L(string s)=>long.Parse(s,NumberStyles.None,CultureInfo.InvariantCulture);
+        public static ShopSaveDto From(GameState s)
+        {
+            var p=s.Account.Shop;var a=s.Account.Advertisements;var t=a.Attempt;
+            return new ShopSaveDto{str=p.Strength,vit=p.Vitality,agi=p.Agility,dex=p.Dexterity,offline=p.Offline,carry=p.Carry,
+                frozenCap=s.Offline.FrozenCapSeconds,settlements=S(a.SettlementSequence),attempts=S(a.AttemptSequence),paid=S(a.PaidSettlementSequence),
+                hasOffer=a.Offer!=null,offer=OfflineOfferDto.From(a.Offer),hasAttempt=t!=null,attemptId=t?.Id,profile=t?.ProfileId,placement=t?.Placement,
+                run=t?.RunId,state=(int)(t?.State??AdvertisementState.Showing),canAbandon=t?.CanAbandon??false,reward=OfflineOfferDto.From(t?.Reward)};
+        }
+        public void Apply(GameState s)
+        {
+            s.Account.Shop=new ShopState{Strength=str,Vitality=vit,Agility=agi,Dexterity=dex,Offline=offline,Carry=carry};s.Account.Shop.Validate();
+            if(frozenCap<=0)throw new InvalidOperationException("Invalid frozen offline cap.");
+            s.Offline.FrozenCapSeconds=frozenCap;
+            var a=new AdvertisementRewards{SettlementSequence=L(settlements),AttemptSequence=L(attempts),PaidSettlementSequence=L(paid)};
+            if(hasOffer)a.Offer=(offer??throw new InvalidOperationException("Missing offer.")).ToState();
+            if(hasAttempt)a.Attempt=new AdvertisementAttempt{Sequence=a.AttemptSequence,Id=attemptId,ProfileId=profile,Placement=placement,RunId=run,
+                State=(AdvertisementState)state,CanAbandon=canAbandon,Reward=(reward??throw new InvalidOperationException("Missing attempt reward.")).ToState()};
+            a.Validate(s.Account.ProfileId,s.Run.RunId);s.Account.Advertisements=a;
+        }
+    }
+    public sealed class ShopSaveCompatibility:ISaveCompatibilityHandler
+    {
+        readonly ContentCatalog catalog;
+        public ShopSaveCompatibility(ContentCatalog catalog)=>this.catalog=catalog;
+        public bool CanTransform(GameSnapshotDto s,VersionStamp target,string hash)=>
+            (s.schemaVersion==3||s.schemaVersion==4)&&target.Schema==5&&s.rulesVersion==target.Rules&&target.Rules==2&&
+            s.numericVersion==target.Numeric&&target.Numeric==2&&s.rngVersion==target.Rng&&target.Rng==1&&s.contentVersion==target.Content&&s.mechanicalHash==hash;
+        public GameSnapshotDto Transform(GameSnapshotDto s,VersionStamp target,string hash)
+        {
+            if(!CanTransform(s,target,hash))throw new IncompatibleSaveException("Unsupported R13 migration.");
+            var r12=new VersionStamp(4,2,2,1,target.Content);
+            if(s.schemaVersion==3)s=new RewardsSaveCompatibility(catalog).Transform(s,r12,hash);
+            var original=s.ToState(catalog,r12);
+            // Existing suspended absence keeps its old six-hour cap; subsequent departures use the shop.
+            original.Offline.FrozenCapSeconds=original.Offline.Suspended?21600:10800;
+            s.shop=ShopSaveDto.From(original);s.schemaVersion=5;return s;
+        }
+    }
+}
