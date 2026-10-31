@@ -56,11 +56,11 @@ namespace IBM.Tests.EditMode
         {
             WithUI((hero,game,store)=>
             {
-                var panel=hero.view.collections;Assert.That(hero.view.GetComponent<ShopPanel>().collections.image.color,Is.Not.EqualTo(Color.white));
+                var panel=hero.view.collections;Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.True);
                 hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Collections));Assert.That(panel.gameObject.activeSelf,Is.True);
                 panel.filters[2].onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(panel.Cards.Count(c=>c.gameObject.activeSelf),Is.EqualTo(4));
                 Assert.That(panel.claimAllText.text,Does.EndWith("10"));panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
-                Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved.Count,Is.EqualTo(1));
+                Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved.Count,Is.EqualTo(1));
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved.Single(),content,versions),content);Assert.That(loaded.ReadCollections().Available,Is.Zero);Assert.That(loaded.PortableEquipUnlocked,Is.True);
                 Assert.That(loaded.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,7)).Within(1e-12));Assert.That(loaded.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,3)*1.1).Within(1e-12));
                 hero.view.tabs[0].onClick.Invoke();hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(store.Saved.Count,Is.EqualTo(1));
@@ -135,7 +135,7 @@ namespace IBM.Tests.EditMode
                 var original=Encode(game.Session);hero.SelectTab(4);hero.view.collections.SetFilter(2);hero.SelectTab(1);Assert.That(hero.view.equipmentSwap.gameObject.activeSelf,Is.True);hero.ShowEquippedItems();hero.SelectTab(4);
                 var view=JsonUtility.FromJson<GameplayViewState>(JsonUtility.ToJson(hero.CaptureView()));Set(game,"Session",Reload(game.Session));Call(hero,"Refresh");hero.RestoreView(view);
                 Assert.That(hero.SelectedTab,Is.EqualTo(4));Assert.That(hero.view.collections.Filter,Is.EqualTo(2));Assert.That(hero.view.collections.Data.Available,Is.EqualTo(2));
-                Assert.That(hero.view.GetComponent<ShopPanel>().collections.image.color,Is.Not.EqualTo(Color.white));Assert.That(hero.PendingEquipmentCount,Is.EqualTo(2));Assert.That(Encode(game.Session),Is.EqualTo(original));Assert.That(store.Saved,Is.Empty);
+                Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.True);Assert.That(hero.PendingEquipmentCount,Is.EqualTo(2));Assert.That(Encode(game.Session),Is.EqualTo(original));Assert.That(store.Saved,Is.Empty);
             },s.CaptureAtSafePoint());
         }
         [TestCase("ru")] [TestCase("en")]

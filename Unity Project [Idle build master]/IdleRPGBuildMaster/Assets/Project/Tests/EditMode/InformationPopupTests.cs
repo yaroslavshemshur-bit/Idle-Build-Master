@@ -76,7 +76,7 @@ namespace IBM.Tests.EditMode
             var other=new EffectData("P005.stun",1,9,13,200,9,"hero");
             Set(data,"Actors",new[]{new ActorData(actor,false,0,new System.Collections.Generic.List<EffectData>{other})});popup.RefreshContent();
             Assert.That(popup.Data.Parameters[1].Value,Is.EqualTo(GameLocalization.Text("info.ended")));
-            Assert.That(popup.Data.Parameters[0].Value,Does.Contain("2.0"));
+            Assert.That(popup.Data.Parameters[0].Value,Does.Contain(2.0.ToString("0.0",UiNumber.Culture(GameLocalization.Language))));
             Assert.That(view.dialog.activeSelf,Is.True);
         }
         [Test] public void CloseRoutesOnlyClosePopupAndConsumeCancel()

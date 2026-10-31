@@ -1239,7 +1239,7 @@ MonoBehaviour:
       x: -1.13
       y: -1.015
       width: 2.28
-      height: 2.02
+      height: 2.01
   - sprite: {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
     local:
       serializedVersion: 2
@@ -1258,9 +1258,9 @@ MonoBehaviour:
     local:
       serializedVersion: 2
       x: -1.3411015
-      y: -1.6124531
+      y: -1.5924531
       width: 2.52
-      height: 2.53
+      height: 2.51
   - sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
     local:
       serializedVersion: 2
@@ -1278,9 +1278,9 @@ MonoBehaviour:
   - sprite: {fileID: 550023655, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
     local:
       serializedVersion: 2
-      x: -3.295
+      x: -3.275
       y: -1.165
-      width: 6.62
+      width: 6.6
       height: 2.27
   - sprite: {fileID: 1168294190, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
     local:
@@ -1320,10 +1320,10 @@ MonoBehaviour:
   - sprite: {fileID: 1638660745, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
     local:
       serializedVersion: 2
-      x: -2.4
-      y: -1.085
-      width: 4.78
-      height: 2.17
+      x: -2.39
+      y: -1.075
+      width: 4.77
+      height: 2.16
   - sprite: {fileID: 922647738, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
     local:
       serializedVersion: 2
@@ -1349,9 +1349,9 @@ MonoBehaviour:
     local:
       serializedVersion: 2
       x: -2.39
-      y: -1.085
-      width: 4.79
-      height: 2.17
+      y: -1.075
+      width: 4.78
+      height: 2.16
   - sprite: {fileID: 503751965, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
     local:
       serializedVersion: 2
@@ -1369,17 +1369,17 @@ MonoBehaviour:
   - sprite: {fileID: 1189648848, guid: 95f765d8aca06cc4a8890b00f42bda09, type: 3}
     local:
       serializedVersion: 2
-      x: -3.02
-      y: -2.63
-      width: 6.05
-      height: 5.25
+      x: -3.01
+      y: -2.61
+      width: 6.04
+      height: 5.21
   - sprite: {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
     local:
       serializedVersion: 2
       x: -1.915
       y: -1.95
       width: 3.79
-      height: 3.9
+      height: 3.89
   - sprite: {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
     local:
       serializedVersion: 2
@@ -1698,9 +1698,9 @@ MonoBehaviour:
   - sprite: {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
     local:
       serializedVersion: 2
-      x: -1.665
+      x: -1.655
       y: -1.915
-      width: 3.42
+      width: 3.41
       height: 3.87
   - sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
     local:

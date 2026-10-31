@@ -187,7 +187,7 @@ namespace IBM.Tests.EditMode
             var s=Reload(new GameSession(state,content));Assert.That(ResetRules.Accessible(s.CaptureAtSafePoint().Account,ResetRules.Find("equipment")),Is.True);
             Assert.That(ResetRules.Level(s.CaptureAtSafePoint().Account,"equipment"),Is.Zero,"Collection unlock does not give a free level");
             Assert.That(s.Execute(new PurchaseResetUpgradeCommand("retention",s.ReadView().Revision,s.CaptureAtSafePoint().Run.RunId,"equipment",1,0),purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied));
-            var purchased=s.CaptureAtSafePoint();purchased.Account.ResetUpgrades[new ContentId("equipment")]=94;s=Reload(new GameSession(purchased,content));
+            var purchased=s.CaptureAtSafePoint();purchased.Account.ResetUpgrades[new ContentId("equipment")]=40;purchased.Account.Shop.Carry=1;purchased.Run.CarrySelection.Add(1);s=Reload(new GameSession(purchased,content));
             var data=s.ReadResetPreparation(balance);Assert.That(data.Reward,Is.EqualTo(GameNumber.FromInt64(102)));var counters=s.CaptureAtSafePoint().Account.CollectionCounters.ToArray();var claims=s.CaptureAtSafePoint().Account.CollectionClaims.ToArray();int available=s.ReadCollections().Available;
             var command=new ConfirmResetCommand("confirmed",s.ReadView().Revision,data.RunId,data.ContextId,Array.Empty<ContentId>(),"after-reset",77,DateTime.UtcNow);
             Assert.That(s.Execute(command,purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(s.Execute(command,purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.AlreadyApplied));s=Reload(s);
