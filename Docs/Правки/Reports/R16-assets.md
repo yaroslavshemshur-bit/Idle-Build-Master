@@ -13,6 +13,6 @@
 - Ограничения: синтетические Safe Area; без Unity/устройства/производительности; upscale, не дополнительная нативная детализация. Блоки UI — технический контекст R15.
 - Для Unity остаются импорт, crop, композиция и компактный HUD R17, проверка устройства/производительности.
 - Ветка `feature/r16-background-assets`, отдельный worktree `Idle-Build-Master-r16-assets`, база dev `f1f892a`.
-- Материалы подготовлены к scoped-коммиту; хеш сдачи будет записан после фиксации.
+- Материалы зафиксированы коммитом `d87b3dc` (`art(r16): prepare owner-approved Green Fields background assets`); хеш внесён отдельным документационным коммитом.
 - R12, основной worktree, Assets/Packages/ProjectSettings, сцены и prefab не менялись.
 - Unity/Editor, тесты/build/import, merge и push не выполнялись.
