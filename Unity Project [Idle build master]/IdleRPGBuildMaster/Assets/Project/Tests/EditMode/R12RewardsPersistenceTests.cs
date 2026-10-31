@@ -12,7 +12,7 @@ namespace IBM.Tests.EditMode
     {
         string directory;BalanceCatalog balance;ContentCatalog content;UnityJsonSaveCodec codec;
         static readonly long Day=new DateTime(2026,10,31,12,0,0,DateTimeKind.Utc).Ticks;
-        [SetUp]public void Setup(){directory=Path.Combine(Path.GetTempPath(),"ibm-r12-"+Guid.NewGuid().ToString("N"));balance=R10Fixture.Balance();content=R10Fixture.Content(balance);codec=new UnityJsonSaveCodec(new RewardsSaveCompatibility(content));}
+        [SetUp]public void Setup(){directory=Path.Combine(Path.GetTempPath(),"ibm-r12-"+Guid.NewGuid().ToString("N"));balance=R10Fixture.Balance();content=R10Fixture.Content(balance);codec=new UnityJsonSaveCodec(new ShopSaveCompatibility(content));}
         [TearDown]public void Cleanup(){string full=Path.GetFullPath(directory);if(!full.StartsWith(Path.GetFullPath(Path.GetTempPath()),StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(full).StartsWith("ibm-r12-"))throw new InvalidOperationException();if(Directory.Exists(full))Directory.Delete(full,true);}
         SaveCoordinator Coordinator(ISaveStore store=null)=>new SaveCoordinator(codec,store??new FileSaveStore(directory),content,R10Fixture.Versions);
         GameState State()=>R10Fixture.State(content,GameNumber.Create(1,1000));
@@ -27,7 +27,7 @@ namespace IBM.Tests.EditMode
         [Test]public void SixTiersMigrationPreservesProgressAndPublishesBeforeActivation()
         {
             var old=Old();var store=new FileSaveStore(directory);store.Commit(old);store.Commit(old);store.Commit(old);
-            var loaded=Coordinator().RestoreOrThrow();Assert.That(loaded.Versions.Schema,Is.EqualTo(4));
+            var loaded=Coordinator().RestoreOrThrow();Assert.That(loaded.Versions.Schema,Is.EqualTo(5));
             Assert.That(loaded.Account.Rewards.CollectionTiers,Is.EqualTo(6));Assert.That(loaded.Account.Rewards.Balance,Is.EqualTo(60));
             Assert.That(loaded.Account.Rewards.PositiveResets,Is.Zero);Assert.That(loaded.Account.Rewards.BossRuns,Is.Zero);
             Assert.That(loaded.Account.CompletedRunCount,Is.EqualTo(25));Assert.That(loaded.Run.Exp,Is.EqualTo(GameNumber.Create(1,1000)));
@@ -84,7 +84,7 @@ namespace IBM.Tests.EditMode
         {
             var dto=GameSnapshotDto.FromState(State(),content.MechanicalHash);dto.schemaVersion=3;
             string boss=content.Stages.Values.First(s=>s.IsBossStage).Id.Value;dto.completedStages=new[]{boss};dto.completedStageOrder=new[]{boss};
-            var transformed=new RewardsSaveCompatibility(content).Transform(dto,R10Fixture.Versions,content.MechanicalHash);
+            var transformed=new ShopSaveCompatibility(content).Transform(dto,R10Fixture.Versions,content.MechanicalHash);
             Assert.That(transformed.rewards.bossRunId,Is.EqualTo(dto.runId));Assert.That(transformed.rewards.bosses,Is.EqualTo("0"));
         }
         [TestCase(SaveWriteStage.BeforePublish)][TestCase(SaveWriteStage.AfterPublish)]

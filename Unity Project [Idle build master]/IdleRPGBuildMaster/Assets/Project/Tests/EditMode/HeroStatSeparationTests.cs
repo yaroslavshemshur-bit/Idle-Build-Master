@@ -46,6 +46,7 @@ namespace IBM.Tests.EditMode
             }
             state.Account.CollectionClaims[new ContentId("C005")]=1;
             state.Account.CollectionCounters[new ContentId("C005")]=1;
+            state.Account.Rewards.CollectionTiers=1;state.Account.Rewards.PaidCollections=1;state.Account.Rewards.Balance=10; // Keep the R12 receipt coherent with the synthetic claim.
             var power=content.Powers.Values.First(p=>p.EffectIds.Any(id=>content.Effects[id].Trigger==EffectTrigger.Passive&&
                 content.Effects[id].Operation==EffectOperation.ModifyStat&&(int)content.Effects[id].StatTarget<4&&content.Effects[id].StatKind==StatModifierKind.Multiplier));
             state.Run.OwnedPowers.Add(power.Id);
