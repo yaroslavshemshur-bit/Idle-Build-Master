@@ -20,7 +20,7 @@ namespace IBM.Application
     }
     public sealed class WorldScreenData
     {
-        public string RunId,CurrentStageId; public bool MandatoryChoice;
+        public string RunId,CurrentStageId; public bool MandatoryChoice,AutoPush;
         public IReadOnlyList<WorldLocationData> Locations;
     }
     public sealed class FarmStageCommand:GameCommand
@@ -69,7 +69,7 @@ namespace IBM.Application
                     BossDefeated=stages.Any(x=>x.Boss&&x.Completed),Accessible=stages.Any(x=>x.Accessible||x.Completed),Stages=stages.AsReadOnly()});
             }
             return new WorldScreenData{RunId=_state.Run.RunId,CurrentStageId=_state.Run.SelectedStageId.Value,
-                MandatoryChoice=_state.Run.PendingPowerOffer.Count>0,Locations=locations.AsReadOnly()};
+                MandatoryChoice=_state.Run.PendingPowerOffer.Count>0,AutoPush=_state.Run.AutoPush,Locations=locations.AsReadOnly()};
         }
         string WorldStageReason(ContentId id)
         {

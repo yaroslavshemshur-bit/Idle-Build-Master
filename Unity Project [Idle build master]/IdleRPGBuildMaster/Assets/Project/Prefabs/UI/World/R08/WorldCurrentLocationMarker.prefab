@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7611207203714477045}
+  - component: {fileID: 3223198979873495432}
   - component: {fileID: 352526011133281100}
   m_Layer: 0
   m_Name: WorldCurrentLocationMarker
@@ -36,6 +37,14 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 44, y: 58}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3223198979873495432
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758560238667377593}
+  m_CullTransparentMesh: 1
 --- !u!114 &352526011133281100
 MonoBehaviour:
   m_ObjectHideFlags: 0

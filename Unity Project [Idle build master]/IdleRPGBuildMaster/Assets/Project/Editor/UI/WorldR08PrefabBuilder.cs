@@ -43,7 +43,7 @@ namespace IBM.Editor.UI
             var root = Node("WorldStatusCapsule", null); root.sizeDelta = new Vector2(264,61);
             Round(root,new Color32(13,100,195,255),30.5f);
             Round(Inset("Face",root,2),new Color32(20,129,249,255),28.5f);
-            var label = Label("Caption",root,30,Color.white,.025f,.04f,.975f,.96f); label.text="Сейчас здесь"; label.alignment=TextAlignmentOptions.Center;
+            var label = Label("Caption",root,30,Color.white,.025f,.04f,.975f,.96f); label.text="Сейчас здесь"; label.font=font;label.alignment=TextAlignmentOptions.Center;
             return Save(root,"WorldStatusCapsule");
         }
 
@@ -63,17 +63,21 @@ namespace IBM.Editor.UI
             fit.aspectRatio=row.illustration.sprite.rect.width/row.illustration.sprite.rect.height;
             row.marker=Skin(Node("Lock",root,.105f,.32f,.181f,.68f),"ResetScreen/Owner/reset_lock_icon.png");
             row.marker.type=Image.Type.Simple; row.marker.preserveAspect=true; row.marker.gameObject.SetActive(false);
-            row.title=Label("Title",root,42,Ink,350f/1120,166f/260,.70f,218f/260); row.title.text="1. Зелёные поля"; row.title.font=font;
+            row.title=Label("Title",root,42,Ink,350f/1120,154f/260,.70f,218f/260); row.title.text="1. Зелёные поля"; row.title.font=font;row.title.overflowMode=TextOverflowModes.Overflow;
             row.description=Label("ProgressLabel",root,33,Ink,350f/1120,100f/260,766f/1120,148f/260); row.description.text="Пройдено этапов: 6 / 10";
             var track=Node("ProgressTrack",root,350f/1120,44f/260,766f/1120,82f/260); Skin(track,"HeroScreen/Owner/Combat_Bar_Back.png");
             row.progress=Skin(Inset("Fill",track,5),"HeroScreen/Owner/Combat_Readiness_Fill.png");
             row.progress.type=Image.Type.Filled; row.progress.fillMethod=Image.FillMethod.Horizontal; row.progress.fillAmount=.6f;
             var badgeInstance=(GameObject)PrefabUtility.InstantiatePrefab(badge,preview); badgeInstance.transform.SetParent(root,false);
+            row.statusBadge=badgeInstance;row.badgeText=badgeInstance.GetComponentInChildren<TMP_Text>(true);
             Bounds((RectTransform)badgeInstance.transform,814f/1120,157f/260,1078f/1120,218f/260);
-            row.status=Label("Status",root,26,Ink,864f/1120,166f/260,1078f/1120,214f/260); row.status.text="Доступна"; row.status.alignment=TextAlignmentOptions.Center;
+            row.status=Label("Status",root,26,Ink,864f/1120,166f/260,1078f/1120,214f/260); row.status.text="Доступна";row.status.font=font; row.status.alignment=TextAlignmentOptions.Center;
             badgeInstance.SetActive(false);
             var check=Skin(Node("BossCheck",root,814f/1120,178f/260,854f/1120,218f/260),"Settings/Owner/settings_connected_check.png");
             check.type=Image.Type.Simple; check.preserveAspect=true; check.gameObject.SetActive(false);
+            row.completedMark=check.gameObject;row.progressTrack=track.gameObject;
+            row.normalAction=Sprite("World/button_gold.png");row.lockedAction=Sprite("World/button_disabled.png");
+            row.progressBlue=Sprite("HeroScreen/Owner/Combat_Readiness_Fill.png");row.progressGreen=Sprite("HeroScreen/Owner/Combat_HP_Fill.png");
             row.action=Button(Node("Stages",root,814f/1120,42f/260,1078f/1120,126f/260),"World/button_gold.png"); row.guard=row.action.GetComponent<ResetPurchaseGuard>();
             row.actionText=Label("Caption",(RectTransform)row.action.transform,37,Ink,.03f,.03f,.97f,.97f); row.actionText.text="Этапы"; row.actionText.font=font; row.actionText.alignment=TextAlignmentOptions.Center;
             return Save(root,"WorldLocationCardLayout");
@@ -114,7 +118,7 @@ namespace IBM.Editor.UI
             icon.icon=Skin(Node("Portrait",socket,.10f,.10f,.90f,.90f),"EnemyPortraits/portrait_guard.png"); icon.icon.type=Image.Type.Simple; icon.icon.preserveAspect=true;
             icon.portraitSource=icon.icon.sprite;
             icon.portraitVisiblePixels=CollectionsScreenBuilder.VisiblePixels(icon.portraitSource);
-            icon.caption=Label("Caption",root,28,Ink,0,0,1,.22f); icon.caption.text="Страж"; icon.caption.font=font; icon.caption.alignment=TextAlignmentOptions.Center;
+            icon.caption=Label("Caption",root,26,Ink,0,0,1,.22f); icon.caption.text="Страж"; icon.caption.font=body; icon.caption.alignment=TextAlignmentOptions.Center;icon.caption.overflowMode=TextOverflowModes.Overflow;
             Save(root,"WorldDetailIcon");
         }
 

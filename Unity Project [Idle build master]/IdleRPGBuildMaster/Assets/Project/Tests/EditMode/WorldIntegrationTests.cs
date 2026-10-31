@@ -29,6 +29,11 @@ namespace IBM.Tests.EditMode
         static void Set(object target,string property,object value)=>target.GetType().GetProperty(property).SetValue(target,value);
         static void Field(object target,string field,object value)=>target.GetType().GetField(field,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(target,value);
         static void Call(object target,string method)=>target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
+        static Bounds RootBounds(RectTransform relative,Transform target)
+        {
+            var corners=new Vector3[4];((RectTransform)target).GetWorldCorners(corners);var bounds=new Bounds(relative.InverseTransformPoint(corners[0]),Vector3.zero);
+            for(int i=1;i<4;i++)bounds.Encapsulate(relative.InverseTransformPoint(corners[i]));return bounds;
+        }
         [SetUp] public void Setup()
         {
             var source=AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
@@ -81,8 +86,8 @@ namespace IBM.Tests.EditMode
         {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;w.OpenSource(content.StartingStageId.Value);w.farmGuard.OnPointerDown(new PointerEventData(null));w.SelectStage("location-01.stage-02");w.farm.onClick.Invoke();Assert.IsEmpty(s.Bytes);Assert.IsTrue(g.Session.CaptureAtSafePoint().Run.AutoPush);Assert.AreEqual(WorldScreenPresenter.T("StaleWorldTarget"),w.message.text);});}
         [Test] public void MandatoryChoiceClosesWorldAndPreventsReopening()
         {WithUI((h,g,s)=>{h.OpenWorld();var state=State();state.Account.UnlockedPowers.UnionWith(content.Powers.Keys);var milestone=new ContentId("location-01.normal-choice");state.Run.PendingPowerChoiceMilestones.Add(milestone);state.Run.TriggeredMilestones.Add(milestone);Set(state.Run,"ActivePowerOfferMilestoneId",milestone);state.Run.PendingPowerOffer.AddRange(content.Powers.Keys.OrderBy(x=>x).Take(3));Set(g,"Session",new GameSession(state,content));Call(h,"Refresh");Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.powerChoice.gameObject.activeSelf);h.OpenWorld();Assert.IsFalse(h.WorldOpen);Assert.AreEqual("PowerChoiceRequired",g.FarmStage(state.Run.RunId,state.Run.SelectedStageId.Value,state.Run.SelectedStageId.Value).Reason);});}
-        [Test] public void FinalResetGateBlocksEntryAndFarmWithoutMutation()
-        {WithUI((h,g,s)=>{h.view.resetFlow.OpenPreparation();h.view.resetFlow.Advance();h.OpenWorld();Assert.IsFalse(h.WorldOpen);var before=Encode(g.Session);Assert.AreEqual("ResetConfirmationRequired",g.FarmStage("world-integration",content.StartingStageId.Value,content.StartingStageId.Value).Reason);CollectionAssert.AreEqual(before,Encode(g.Session));});}
+        [Test] public void ResetPreparationAllowsWorldBrowsingWithoutPauseOrMutation()
+        {WithUI((h,g,s)=>{Assert.IsTrue(h.view.resetFlow.OpenPreparation());var before=Encode(g.Session);h.OpenWorld();Assert.IsTrue(h.WorldOpen);Assert.IsFalse(g.ResetConfirmationPaused);CollectionAssert.AreEqual(before,Encode(g.Session));});}
         [Test] public void CollectionSourceOpensStageWithoutFarming()
         {WithUI((h,g,s)=>{h.SelectTab(4);h.view.collections.Open("C005");var before=Encode(g.Session);h.view.collections.source.onClick.Invoke();Assert.IsTrue(h.WorldOpen);Assert.AreEqual("location-01.stage-08",h.view.world.SelectedStageId);CollectionAssert.AreEqual(before,Encode(g.Session));h.CloseWorld();Assert.IsTrue(h.view.collections.detailRoot.gameObject.activeSelf);});}
         [Test] public void CombatTicksRetainRowsSelectionAndScroll()
@@ -96,15 +101,70 @@ namespace IBM.Tests.EditMode
         [Test] public void ImportedArtHasUsableSliceCentersAndSavedScreenReferences()
         {WithUI((h,g,s)=>{Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/World/WorldStages.prefab"));foreach(var file in System.IO.Directory.GetFiles("Assets/Project/Art/UI/World","*.png")){var imp=(TextureImporter)AssetImporter.GetAtPath(file.Replace('\\','/'));Assert.AreEqual(TextureImporterType.Sprite,imp.textureType);Assert.IsFalse(imp.mipmapEnabled);Assert.AreEqual(TextureImporterCompression.Uncompressed,imp.textureCompression);var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(file);Assert.Less(sprite.border.x+sprite.border.z,sprite.rect.width);Assert.Less(sprite.border.y+sprite.border.w,sprite.rect.height);}Assert.AreEqual(3*h.view.world.catalog.stageHeight+2*h.view.world.catalog.spacing,h.view.world.stagesScroll.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);});}
         [Test] public void BackKeepsLocationsScrollWithScrollableFixture()
-        {WithUI((h,g,s)=>{var data=g.Session.ReadWorldScreen();var real=data.Locations[0];var many=Enumerable.Range(1,8).Select(i=>new WorldLocationData{Id="test-location-"+i,Number=i,Stages=real.Stages,Total=10,Accessible=true}).ToArray();data.Locations=many;var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();Canvas.ForceUpdateCanvases();w.locationsScroll.verticalNormalizedPosition=.38f;w.OpenLocation("test-location-1");w.Back();Assert.IsTrue(w.locationsPage.activeSelf);Assert.AreEqual(.38f,w.locationsScroll.verticalNormalizedPosition,.02f);Assert.IsEmpty(s.Bytes);});}
+        {WithUI((h,g,s)=>{var data=g.Session.ReadWorldScreen();var real=data.Locations[0];var many=Enumerable.Range(1,8).Select(i=>new WorldLocationData{Id="test-location-"+i,Number=i,Stages=real.Stages,Total=10,Accessible=true}).ToArray();data.Locations=many;var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();Canvas.ForceUpdateCanvases();w.locationsScroll.verticalNormalizedPosition=.38f;w.OpenLocation("test-location-1");w.Back();Assert.IsTrue(w.locationsPage.activeSelf);Assert.AreEqual(.38f,w.locationsScroll.verticalNormalizedPosition,.02f);w.locationsScroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();var last=RootBounds(w.locationsScroll.viewport,w.LocationRows.Last().transform);Assert.That(last.min.y,Is.GreaterThanOrEqualTo(w.locationsScroll.viewport.rect.yMin-1));Assert.That(last.max.y,Is.LessThanOrEqualTo(w.locationsScroll.viewport.rect.yMax+1));Assert.IsEmpty(s.Bytes);});}
         [Test] public void ActualResetDropsOldWorldSelectionAndRestoresRunStart()
-        {WithUI((h,g,s)=>{h.OpenWorld();h.view.world.OpenSource("location-01.stage-08");h.CloseWorld();h.SelectTab(3);Assert.IsTrue(h.view.resetFlow.OpenPreparation());h.view.resetFlow.Advance();Assert.IsTrue(g.ResetConfirmationPaused);h.view.resetFlow.Advance();Assert.IsFalse(g.ResetConfirmationPaused);Assert.AreNotEqual("world-integration",g.Session.ReadWorldScreen().RunId);h.OpenWorld();Assert.IsTrue(h.WorldOpen);Assert.IsTrue(h.view.world.locationsPage.activeSelf);Assert.IsNull(h.view.world.SelectedStageId);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);});}
+        {WithUI((h,g,s)=>{h.OpenWorld();h.view.world.OpenSource("location-01.stage-08");h.CloseWorld();h.SelectTab(3);Assert.IsTrue(h.view.resetFlow.OpenPreparation());h.view.resetFlow.Advance();Assert.IsFalse(g.ResetConfirmationPaused);Assert.AreNotEqual("world-integration",g.Session.ReadWorldScreen().RunId);h.OpenWorld();Assert.IsTrue(h.WorldOpen);Assert.IsTrue(h.view.world.locationsPage.activeSelf);Assert.IsNull(h.view.world.SelectedStageId);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);});}
         [Test] public void ActualRowButtonsBrowseWithoutFarmCommands()
         {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;var card=w.LocationRows[0];Call(card,"Awake");card.action.onClick.Invoke();Assert.IsTrue(w.stagesPage.activeSelf);var row=w.StageRows[7];Call(row,"Awake");row.action.onClick.Invoke();Assert.AreEqual("location-01.stage-08",w.SelectedStageId);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);Assert.IsEmpty(s.Bytes);});}
         [Test] public void LoadRemovesAccessAndInvalidatesPressedFarmButton()
         {WithUI((h,g,s)=>{var state=State();state.Run.CompletedStages.Add(content.StartingStageId);Set(g,"Session",new GameSession(state,content));h.OpenWorld();var w=h.view.world;w.OpenSource("location-01.stage-02");Assert.IsTrue(w.farm.interactable);w.farmGuard.OnPointerDown(new PointerEventData(null));var loaded=new UnityJsonSaveCodec().Decode(Encode(new GameSession(State(),content)),content,versions);Set(g,"Session",new GameSession(loaded,content));w.Refresh();Assert.AreEqual("location-01.stage-02",w.SelectedStageId);Assert.IsFalse(w.farm.interactable);w.farm.onClick.Invoke();Assert.IsEmpty(s.Bytes);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);});}
         [Test] public void ShortLayoutKeepsThreeLargeRowsAndUsesOuterScroll()
-        {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;w.OpenSource(content.StartingStageId.Value);((RectTransform)h.GetComponentInParent<Canvas>().transform).sizeDelta=new Vector2(1206,1800);Canvas.ForceUpdateCanvases();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.detailsScroll.content);Assert.Greater(w.detailsScroll.content.rect.height,w.detailsScroll.viewport.rect.height);Assert.AreEqual(135,w.StageRows[0].GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);Assert.IsFalse(w.StageRows[0].title.enableAutoSizing);Assert.AreEqual(421,w.stagesScroll.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);});}
+        {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;w.OpenSource(content.StartingStageId.Value);((RectTransform)h.GetComponentInParent<Canvas>().transform).sizeDelta=new Vector2(1206,1800);Canvas.ForceUpdateCanvases();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.detailsScroll.content);Assert.Greater(w.detailsScroll.content.rect.height,w.detailsScroll.viewport.rect.height);Assert.AreEqual(126,w.StageRows[0].GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);Assert.IsFalse(w.StageRows[0].title.enableAutoSizing);Assert.AreEqual(394,w.stagesScroll.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);});}
+        [Test] public void OnlyBrowsedStageHasBlueOutlineAndLocationNumberIsNotDuplicated()
+        {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;Assert.That(w.LocationRows[0].title.text,Is.EqualTo(GameLocalization.Text("location-01")));var before=Encode(g.Session);w.OpenSource("location-01.stage-02");Assert.IsFalse(w.StageRows[0].selection.gameObject.activeSelf);Assert.IsTrue(w.StageRows[1].selection.gameObject.activeSelf);Assert.IsTrue(w.StageRows[0].statusBadge.activeSelf);CollectionAssert.AreEqual(before,Encode(g.Session));});}
+        [Test] public void AutoPushBadgeRefreshDoesNotChangeBrowsedStage()
+        {WithUI((h,g,s)=>{var data=g.Session.ReadWorldScreen();data.AutoPush=true;var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();w.OpenSource("location-01.stage-02");Assert.That(w.StageRows[0].badgeText.text,Is.EqualTo(WorldScreenPresenter.T("here")));data.AutoPush=false;w.Refresh();Assert.That(w.StageRows[0].badgeText.text,Is.EqualTo(WorldScreenPresenter.T("farming")));Assert.That(w.SelectedStageId,Is.EqualTo("location-01.stage-02"));Assert.IsEmpty(s.Bytes);});}
+        [TestCase(1206,2622,false,"ru")] [TestCase(1206,2622,true,"en")]
+        [TestCase(1080,1920,false,"ru")] [TestCase(1080,1920,true,"en")]
+        [TestCase(1206,2622,false,"en")] [TestCase(1206,2622,true,"ru")]
+        [TestCase(1080,1920,false,"en")] [TestCase(1080,1920,true,"ru")]
+        public void ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(int width,int height,bool insets,string lang)
+        {
+            WithUI((h,g,s)=>
+            {
+                GameLocalization.SetLanguage(lang);var w=h.view.world;h.OpenWorld();
+                ((RectTransform)h.GetComponentInParent<Canvas>().transform).sizeDelta=new Vector2(1206,height*1206f/width);
+                if(insets)LowerWindowLayout.Bounds((RectTransform)h.view.transform.parent,.01f,.035f,.99f,.96f);
+                LowerWindowLayout.Apply(h.view);Canvas.ForceUpdateCanvases();
+                var card=w.LocationRows[0];card.title.text=lang=="ru"?"1. Очень длинное название локации у дальнего каменного перевала":"1. A very long location name beyond the distant mountain crossing";
+                card.SizeLocationTitle();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.locationsScroll.content);Canvas.ForceUpdateCanvases();card.title.ForceMeshUpdate(true,true);
+                Assert.That(card.title.rectTransform.rect.height,Is.GreaterThanOrEqualTo(card.title.preferredHeight-.5f));
+                Assert.That(card.title.textInfo.characterCount,Is.GreaterThan(10));
+                Assert.That(card.illustration.GetComponentInParent<UnityEngine.UI.Mask>().showMaskGraphic,Is.False);
+                w.OpenSource("location-01.boss");Canvas.ForceUpdateCanvases();
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.stagesScroll.content);UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.detailsScroll.content);
+                w.stagesScroll.verticalNormalizedPosition=0;w.detailsScroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
+                var last=RootBounds(w.stagesScroll.viewport,w.StageRows.Last().transform);
+                Assert.That(last.min.y,Is.EqualTo(w.stagesScroll.viewport.rect.yMin).Within(2));
+                var farm=RectTransformUtility.CalculateRelativeRectTransformBounds(w.detailsScroll.viewport,w.farm.transform);
+                Assert.That(farm.min.y,Is.GreaterThanOrEqualTo(w.detailsScroll.viewport.rect.yMin-1));
+                Assert.That(farm.max.y,Is.LessThanOrEqualTo(w.detailsScroll.viewport.rect.yMax+1));
+                Assert.IsEmpty(s.Bytes);
+            });
+        }
+        [TestCase("ru")] [TestCase("en")]
+        public void LargeLocationCountersGrowCardInsteadOfOverlappingProgress(string lang)
+        {
+            WithUI((h,g,s)=>
+            {
+                GameLocalization.SetLanguage(lang);var data=g.Session.ReadWorldScreen();data.Locations[0].Completed=int.MaxValue;data.Locations[0].Total=int.MaxValue;
+                var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();Canvas.ForceUpdateCanvases();
+                var row=w.LocationRows[0];row.SizeLocationTitle();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.locationsScroll.content);Canvas.ForceUpdateCanvases();
+                Assert.That(row.description.rectTransform.rect.height,Is.GreaterThanOrEqualTo(row.description.preferredHeight-.5f));
+                Assert.That(row.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.GreaterThan(260));Assert.IsEmpty(s.Bytes);
+            });
+        }
+        [Test] public void CurrentCompletedLocationKeepsBothCurrentAndBossStatusesWithoutOverlap()
+        {
+            WithUI((h,g,s)=>
+            {
+                var data=g.Session.ReadWorldScreen();data.Locations[0].BossDefeated=true;data.Locations[0].Completed=10;data.Locations[0].Current=true;
+                var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();var row=w.LocationRows[0];
+                Assert.IsTrue(row.statusBadge.activeSelf);Assert.That(row.status.text,Is.EqualTo(WorldScreenPresenter.T("boss.defeated")));
+                Assert.That(row.status.rectTransform.anchorMax.y,Is.LessThan(((RectTransform)row.statusBadge.transform).anchorMin.y));
+                Assert.That(((RectTransform)row.action.transform).anchorMax.y,Is.LessThan(row.status.rectTransform.anchorMin.y));Assert.IsEmpty(s.Bytes);
+            });
+        }
         [Test] public void CloseReturnsToUnresolvedEquipmentCandidate()
         {WithUI((h,g,s)=>{var state=State();state.Run.Inventory.Add(new ItemInstanceState{InstanceId=1,DefinitionId=content.Items.Keys.First(),ItemLevel=1});state.Run.PendingEquipment.Add(1);Set(g,"Session",new GameSession(state,content));h.SelectTab(1);Assert.IsTrue(h.view.equipmentSwap.gameObject.activeSelf);h.OpenWorld();h.CloseWorld();Assert.IsTrue(h.view.equipmentSwap.gameObject.activeSelf);Assert.AreEqual(1,g.Session.CaptureAtSafePoint().Run.PendingEquipment.Count);Assert.IsEmpty(s.Bytes);});}
     }

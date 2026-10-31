@@ -1,165 +1,256 @@
 {
   "status": "completed",
-  "duration": 5.83,
+  "duration": 7.71,
   "summary": {
-    "total": 22,
-    "passed": 20,
-    "failed": 2,
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
     "skipped": 0,
     "inconclusive": 0
   },
   "results": [
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ActualResetDropsOldWorldSelectionAndRestoresRunStart",
-      "Status": "Failed",
-      "Duration": 0.9699923,
-      "Message": "  Expected: True\r\n  But was:  False\r\n",
-      "StackTrace": "at IBM.Tests.EditMode.WorldIntegrationTests.<ActualResetDropsOldWorldSelectionAndRestoresRunStart>b__33_0 (IBM.Presentation.UI.HeroScreenPresenter h, IBM.Presentation.GameRoot g, IBM.Tests.EditMode.WorldIntegrationTests+Saves s) [0x0004e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:101\r\nat IBM.Tests.EditMode.WorldIntegrationTests.WithUI (System.Action`3[T1,T2,T3] test) [0x001d6] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:62\r\nat IBM.Tests.EditMode.WorldIntegrationTests.ActualResetDropsOldWorldSelectionAndRestoresRunStart () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:101\r\n"
+      "Status": "Passed",
+      "Duration": 0.9573121,
+      "Message": null,
+      "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ActualRowButtonsBrowseWithoutFarmCommands",
       "Status": "Passed",
-      "Duration": 0.1709052,
+      "Duration": 0.1671374,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,False,\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.1885945,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,True,\"en\")",
+      "Status": "Passed",
+      "Duration": 0.1888136,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,False,\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.1918354,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,True,\"en\")",
+      "Status": "Passed",
+      "Duration": 0.1858286,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,False,\"en\")",
+      "Status": "Passed",
+      "Duration": 0.2199931,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,True,\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.1853986,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,False,\"en\")",
+      "Status": "Passed",
+      "Duration": 0.1862232,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,True,\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.192337,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.AutoPushBadgeRefreshDoesNotChangeBrowsedStage",
+      "Status": "Passed",
+      "Duration": 0.1856706,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BackKeepsLocationsScrollWithScrollableFixture",
       "Status": "Passed",
-      "Duration": 0.2428738,
+      "Duration": 0.205709,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BottomTabLeavesWorldNormally",
       "Status": "Passed",
-      "Duration": 0.2325057,
+      "Duration": 0.1654648,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BrowseLockedStageDoesNotChangeFarmOrSave",
       "Status": "Passed",
-      "Duration": 0.2368158,
+      "Duration": 0.1597063,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CloseReturnsToPreviousEquipmentPanel",
       "Status": "Passed",
-      "Duration": 0.1891471,
+      "Duration": 0.2031897,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CloseReturnsToUnresolvedEquipmentCandidate",
       "Status": "Passed",
-      "Duration": 0.1676568,
+      "Duration": 0.1653517,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CollectionSourceOpensStageWithoutFarming",
       "Status": "Passed",
-      "Duration": 0.235348,
+      "Duration": 0.2058275,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CombatTicksRetainRowsSelectionAndScroll",
       "Status": "Passed",
-      "Duration": 0.2447201,
+      "Duration": 0.1878029,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CurrentCompletedLocationKeepsBothCurrentAndBossStatusesWithoutOverlap",
+      "Status": "Passed",
+      "Duration": 0.1648797,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.FailedSaveShowsReasonAndRollsBack",
       "Status": "Passed",
-      "Duration": 0.1856069,
+      "Duration": 0.1901137,
       "Message": null,
       "StackTrace": null
     },
     {
-      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.FinalResetGateBlocksEntryAndFarmWithoutMutation",
-      "Status": "Failed",
-      "Duration": 0.2275776,
-      "Message": "  Expected: False\r\n  But was:  True\r\n",
-      "StackTrace": "at IBM.Tests.EditMode.WorldIntegrationTests.<FinalResetGateBlocksEntryAndFarmWithoutMutation>b__25_0 (IBM.Presentation.UI.HeroScreenPresenter h, IBM.Presentation.GameRoot g, IBM.Tests.EditMode.WorldIntegrationTests+Saves s) [0x00027] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:85\r\nat IBM.Tests.EditMode.WorldIntegrationTests.WithUI (System.Action`3[T1,T2,T3] test) [0x001d6] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:62\r\nat IBM.Tests.EditMode.WorldIntegrationTests.FinalResetGateBlocksEntryAndFarmWithoutMutation () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:85\r\n"
-    },
-    {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ImportedArtHasUsableSliceCentersAndSavedScreenReferences",
       "Status": "Passed",
-      "Duration": 0.1937993,
+      "Duration": 0.1409021,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LanguageUsesSharedTablesAndPreservesSelection",
       "Status": "Passed",
-      "Duration": 0.1936521,
+      "Duration": 0.1907444,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LargeLocationCountersGrowCardInsteadOfOverlappingProgress(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.2057311,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LargeLocationCountersGrowCardInsteadOfOverlappingProgress(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.1629915,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LoadRemovesAccessAndInvalidatesPressedFarmButton",
       "Status": "Passed",
-      "Duration": 0.3051269,
+      "Duration": 0.1605945,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.MandatoryChoiceClosesWorldAndPreventsReopening",
       "Status": "Passed",
-      "Duration": 0.1992838,
+      "Duration": 0.1984738,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.NewRunClosesWorldAndInvalidatesOldSelection",
       "Status": "Passed",
-      "Duration": 0.2443144,
+      "Duration": 0.238627,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OldPointerCannotFarmNewlySelectedStage",
       "Status": "Passed",
-      "Duration": 0.168657,
+      "Duration": 0.1573558,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OnlyBrowsedStageHasBlueOutlineAndLocationNumberIsNotDuplicated",
+      "Status": "Passed",
+      "Duration": 0.1848336,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OrdinaryHudButtonOpensWorldAndKeepsFiveTabsAndBattle",
       "Status": "Passed",
-      "Duration": 0.1842603,
+      "Duration": 0.1594186,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.RejectedFarmShowsReasonAndKeepsAutoPushCombatAndSave",
       "Status": "Passed",
-      "Duration": 0.2130324,
+      "Duration": 0.1636068,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ResetPreparationAllowsWorldBrowsingWithoutPauseOrMutation",
+      "Status": "Passed",
+      "Duration": 0.1811703,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ShortLayoutKeepsThreeLargeRowsAndUsesOuterScroll",
       "Status": "Passed",
-      "Duration": 0.1883184,
+      "Duration": 0.2191555,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.SuccessfulFarmRefreshesHudAndPersistsFreshBattle",
       "Status": "Passed",
-      "Duration": 0.2420303,
+      "Duration": 0.2518868,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ViewRoundTripRestoresWorldTargetAndStageScroll",
       "Status": "Passed",
-      "Duration": 0.2795279,
+      "Duration": 0.255417,
       "Message": null,
       "StackTrace": null
     }

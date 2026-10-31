@@ -5,7 +5,7 @@ namespace IBM.Presentation.UI
     [CreateAssetMenu(menuName="IBM/Presentation/World Screen Catalog")]
     public sealed class WorldScreenCatalog:ScriptableObject
     {
-        [Serializable] public struct Art {public string id;public Sprite sprite;}
+        [Serializable] public struct Art {public string id;public Sprite sprite;public Rect visiblePixels;}
         public HeroScreenCatalog shared;
         public Art[] art=Array.Empty<Art>();
         public Color completed=new Color(.2f,.65f,.24f),current=new Color(1,.81f,.38f),available=Color.white,
@@ -15,5 +15,6 @@ namespace IBM.Presentation.UI
         public Sprite EnemyPortrait(string id)=>Sprite("portrait."+id)??Sprite(id);
         public Sprite LocationThumbnail(string id)=>Sprite("location.thumbnail."+id)??Sprite(id)??shared.backdrop;
         public Sprite StageThumbnail(string id)=>Sprite("location.stage."+id)??LocationThumbnail(id);
+        public Rect VisiblePixels(Sprite sprite){foreach(var entry in art)if(entry.sprite==sprite&&entry.visiblePixels.width>0)return entry.visiblePixels;return sprite!=null?sprite.rect:default;}
     }
 }

@@ -1,0 +1,16 @@
+{
+  "baselineCommit": "381298f",
+  "preservedCommonDocuments": 728,
+  "changedCommonDocuments": [
+    "6904985251585962359",
+    "7639843084221737806"
+  ],
+  "allowedChanges": [
+    "World child reference in host RectTransform",
+    "World presenter reference in HeroScreenView"
+  ],
+  "oldWorldDocumentsRemoved": 3,
+  "newWorldDocuments": 3,
+  "beforeSha256": "97cde433b4804bdd4d3b70f434f4e84f67645dd73db65a5e0158d9f38d5c39f4",
+  "afterSha256": "744ffb5fddb3b394c5812feec665e3acfd60b4a3d96664ccbe77a53113c2fac7"
+}

@@ -7,6 +7,7 @@ namespace IBM.Presentation.UI
 
     // Small editable uGUI symbols; no generated textures or dependency on font glyphs.
     [AddComponentMenu("IBM/UI/World Navigation Symbol")]
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class WorldNavigationSymbol : MaskableGraphic
     {
         public WorldNavigationSymbolKind kind;

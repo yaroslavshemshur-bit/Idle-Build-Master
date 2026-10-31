@@ -133,6 +133,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3240842766922443702}
+  - component: {fileID: 2979371207684847078}
   - component: {fileID: 8241770762195115420}
   m_Layer: 0
   m_Name: Arrow
@@ -160,6 +161,14 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2979371207684847078
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6226343524672856095}
+  m_CullTransparentMesh: 1
 --- !u!114 &8241770762195115420
 MonoBehaviour:
   m_ObjectHideFlags: 0
