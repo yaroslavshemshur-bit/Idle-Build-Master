@@ -11,7 +11,7 @@ using UnityEngine;
 namespace IBM.Presentation
 {
     // Unity owns lifecycle and presentation references; the session owns gameplay state.
-    public sealed class GameRoot : MonoBehaviour
+    public sealed partial class GameRoot : MonoBehaviour
     {
         [SerializeField] private GameContentAsset contentAsset;
         [SerializeField] private BalanceTuningAsset balanceAsset;
@@ -20,7 +20,7 @@ namespace IBM.Presentation
         public RewardsRuntime Rewards {get;private set;}
         AccountRewards confirmedRewards=new AccountRewards();
         public AccountRewards ReadConfirmedRewards()=>confirmedRewards.Copy();
-        void SaveConfirmed(GameState snapshot){_saves.SaveSnapshot(snapshot);confirmedRewards=snapshot.Account.Rewards.Copy();}
+        void SaveConfirmed(GameState snapshot){_saves.SaveSnapshot(snapshot);confirmedRewards=snapshot.Account.Rewards.Copy();ConfirmShopSnapshot(snapshot);}
         private SaveCoordinator _saves;
         private CatalogGameplayLoop _gameplay;
         private ICombatClockAdjustment _clockAdjustment;
@@ -54,19 +54,22 @@ namespace IBM.Presentation
                 contentAsset.contentVersion);
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new RewardsSaveCompatibility(Content)), store, Content, versions);
+            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new ShopSaveCompatibility(Content)), store, Content, versions);
             bool restoring = _saves.HasExistingProfile;
             var state = !restoring
                 ? NewGame(Content, versions)
                 : _saves.RestoreOrThrow();
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
-            Session = new GameSession(state, Content,ResetTuning.Compile(resetTuning.Compile()));
+            var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
+            if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
+            Session = new GameSession(state, Content,ResetTuning.Compile(resetTuning.Compile()),shopAsset.Compile());
+            ConfirmShopSnapshot(Session.CaptureAtSafePoint());
             confirmedRewards=state.Account.Rewards.Copy();
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
             else Save();
-            Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);
+            Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -236,6 +239,7 @@ namespace IBM.Presentation
         {
             if (_away || ResetConfirmationPaused || PersistenceRecoveryRequired) return;
             if(checkpointPending)Save();
+            Advertisements?.Tick();
             AdvancePurchaseCalculations();
             if (_gameplay == null) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
@@ -255,14 +259,15 @@ namespace IBM.Presentation
             EnsurePersistenceReady(true);
             checkpointPending=true;
             try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}
-            _saves?.Save(Session);
+            var snapshot=Session.CaptureAtSafePoint();
+            _saves?.SaveSnapshot(snapshot);ConfirmShopSnapshot(snapshot);
             confirmedRewards=Session.ReadRewards();
             checkpointPending=false;
         }
 
         private void OnApplicationPause(bool paused)
         {
-            _paused = paused;
+            _paused = paused;Advertisements?.LostContinuity();
             SynchronizeOfflineLifecycle();
         }
 

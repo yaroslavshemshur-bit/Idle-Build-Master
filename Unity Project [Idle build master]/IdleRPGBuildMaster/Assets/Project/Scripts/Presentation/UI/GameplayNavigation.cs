@@ -3,7 +3,7 @@ using IBM.Application;
 
 namespace IBM.Presentation.UI
 {
-    public enum GameplayPanel { Hero, Equipment, Powers, Reset, Collections }
+    public enum GameplayPanel { Hero, Equipment, Powers, Reset, Collections, Shop }
 
     // Optional production adapter implemented by integration task 3. Absence means
     // unavailable, not an empty queue. UI never infers a queue from legacy inventory.

@@ -16,9 +16,17 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : IRewardsScreenPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IShopScreenPort,IRewardsScreenPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
+        public ShopQuote QuoteShop(string id)=>root.ReadConfirmedShopQuote(id);
+        public CommandResult BuyShop(ShopQuote quote)=>root.BuyShop(quote);
+        public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
+        public bool AdAvailable=>root.Advertisements?.Available??false;
+        public string AdError=>root.Advertisements?.Error;
+        public void StartOfflineAd()=>root.StartOfflineAdvertisement();
+        public void CheckAd(){if(root.Advertisements!=null)_=root.Advertisements.Reconcile();}
+        public void AbandonAd()=>root.Advertisements?.Abandon();
         public AccountRewards ReadRewards()=>root.ReadConfirmedRewards();
         public string RewardsError=>root.Rewards?.Error;
         public bool RewardsBusy=>root.Rewards?.Busy??false;

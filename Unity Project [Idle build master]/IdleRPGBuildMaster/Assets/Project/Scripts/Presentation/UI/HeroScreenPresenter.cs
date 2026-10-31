@@ -22,6 +22,7 @@ namespace IBM.Presentation.UI
         public SettingsRuntime settingsRuntime;
         public HeroCombatFeedback combatFeedback;
         private IHeroScreenPort port;
+        private ShopPanel shop;
         private HeroScreenData model;
         private int mode=1;
         private float nextRefresh;
@@ -59,6 +60,10 @@ namespace IBM.Presentation.UI
             offerKey="";selectedPower=null;powerInfoId=null;choiceDialog=false;browsingChoicePowers=false;
             view.powerChoice?.Bind(null);view.powerChoice?.gameObject.SetActive(false);SetPowerInfo(false);view.dialog.SetActive(false);
             RewardsPanel.Ensure(view,catalog).Bind(value as IRewardsScreenPort);
+            shop=ShopPanel.Ensure(view,catalog);shop.Bind(value as IShopScreenPort);
+            shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
+            var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
+            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Shop));
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -106,7 +111,7 @@ namespace IBM.Presentation.UI
             var panel=state.tab==(int)GameplayPanel.Equipment?GameplayPanel.Equipment:
                 state.tab==(int)GameplayPanel.Powers&&view.powersBrowser?.Data!=null?GameplayPanel.Powers:
                 state.tab==(int)GameplayPanel.Reset&&view.reset?.Data!=null?GameplayPanel.Reset:
-                state.tab==(int)GameplayPanel.Collections&&view.collections?.Data!=null?GameplayPanel.Collections:GameplayPanel.Hero;
+                state.tab==(int)GameplayPanel.Collections&&view.collections?.Data!=null?GameplayPanel.Collections:state.tab==(int)GameplayPanel.Shop&&shop!=null?GameplayPanel.Shop:GameplayPanel.Hero;
             ShowPanel(panel,panel==GameplayPanel.Equipment&&state.comparison&&view.equipmentSwap?.Data!=null);
             view.collections?.SetFilter(Mathf.Clamp(state.collectionFilter,0,2));
             view.powersBrowser?.RestoreView(state.powers);
@@ -135,7 +140,7 @@ namespace IBM.Presentation.UI
                 if(state.settings){ShowSettings();if(view.settings!=null)view.settings.scroll.verticalNormalizedPosition=Position(state.settingsScroll);}
             }
             if(state.world?.open==true&&!RequiredChoice()&&view.world!=null)
-            {OpenWorld();worldReturnTab=Mathf.Clamp(state.world.returnTab,0,4);worldReturnSwap=state.world.returnSwap;view.world.Restore(state.world);}
+            {OpenWorld();worldReturnTab=Mathf.Clamp(state.world.returnTab,0,(int)GameplayPanel.Shop);worldReturnSwap=state.world.returnSwap;view.world.Restore(state.world);}
         }
         static float Position(float value)=>float.IsNaN(value)||float.IsInfinity(value)?1:Mathf.Clamp01(value);
         private void Awake()
@@ -145,7 +150,7 @@ namespace IBM.Presentation.UI
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!RequiredChoice()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{if(!RequiredChoice()){mode=m;Refresh();}});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>ShowStatInformation(index,false));}
-            for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab));}
+            for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab==4?(int)GameplayPanel.Shop:tab));}
             if(view.equipment!=null)
             {
                 view.equipment.Inspect+=(title,body)=>ShowDialog(title,body,true);
@@ -191,7 +196,7 @@ namespace IBM.Presentation.UI
                     view.dialog.SetActive(false);view.equipment?.Refresh();Refresh();ShowPanel(GameplayPanel.Reset);
                 };
             }
-            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>view.SetNavigationNotification((int)GameplayPanel.Collections,visible);
+            if(view.collections!=null){view.collections.Inspect+=Show;view.collections.Notification+=visible=>{view.SetNavigationNotification((int)GameplayPanel.Collections,false);if(shop!=null)shop.collections.image.color=visible?new Color(1,.9f,.55f):Color.white;};
                 view.collections.SourceRequested+=stage=>{OpenWorld();if(WorldOpen&&!view.world.OpenSource(stage))Show(catalog.Text("world"),WorldScreenPresenter.T("UnknownStage"));};}
             view.dialogClose.onClick.AddListener(()=>
             {
@@ -253,7 +258,7 @@ namespace IBM.Presentation.UI
                 ShowPanel((GameplayPanel)SelectedTab,worldReturnSwap);
                 view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
                 view.powersBrowser?.gameObject.SetActive(false);view.reset?.gameObject.SetActive(false);view.resetFlow?.ShowInResetTab(false);view.collections?.gameObject.SetActive(false);
-                view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
+                shop?.SetVisible(false);shop?.CloseOverlays();view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
             }
             if(WorldRequested!=null){WorldRequested.Invoke();return;}
             Show(catalog.Text("world"),catalog.Text("world.info"));
@@ -261,7 +266,7 @@ namespace IBM.Presentation.UI
         public void CloseWorld()
         {
             if(RequiredChoice())return;
-            ReadEquipmentQueue();ShowPanel((GameplayPanel)Mathf.Clamp(worldReturnTab,0,4),worldReturnSwap&&queueData?.Count>0);
+            ReadEquipmentQueue();ShowPanel((GameplayPanel)Mathf.Clamp(worldReturnTab,0,(int)GameplayPanel.Shop),worldReturnSwap&&queueData?.Count>0);
         }
         void HighlightWorld(bool active)
         {
@@ -270,12 +275,12 @@ namespace IBM.Presentation.UI
         }
         public void SelectTab(int tab)
         {
-            if(tab<0||tab>=(int)GameplayPanel.Collections+1)return;
+            if(tab<0||tab>(int)GameplayPanel.Shop)return;
             if(tab==(int)GameplayPanel.Powers)browsingChoicePowers=false;
             if(RequiredChoice())return;
             ReadEquipmentQueue();
             if(tab==(int)GameplayPanel.Powers){OpenPowersBrowser();return;}
-            bool available=tab==(int)GameplayPanel.Hero||
+            bool available=tab==(int)GameplayPanel.Shop&&shop!=null||tab==(int)GameplayPanel.Hero||
                 tab==(int)GameplayPanel.Equipment&&view.equipment!=null||
                 tab==(int)GameplayPanel.Reset&&view.reset!=null&&view.reset.Data!=null||
                 tab==(int)GameplayPanel.Collections&&view.collections!=null&&view.collections.Data!=null;
@@ -286,7 +291,7 @@ namespace IBM.Presentation.UI
         {
             view.world?.gameObject.SetActive(false);HighlightWorld(false);
             CloseEquipmentInspection();
-            SelectedTab=(int)panel;
+            SelectedTab=(int)panel;shop?.SetVisible(panel==GameplayPanel.Shop);
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
             view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);
             view.equipment?.gameObject.SetActive(panel==GameplayPanel.Equipment&&!candidate);
@@ -301,7 +306,7 @@ namespace IBM.Presentation.UI
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
             for(int i=0;i<view.tabs.Length;i++)
             {
-                var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite(i==SelectedTab?"owner.nav.selected":"owner.nav");
+                var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite((i==SelectedTab&&SelectedTab!=4||i==4&&SelectedTab==(int)GameplayPanel.Shop)?"owner.nav.selected":"owner.nav");
                 if(image is UiRoundedPanel skin)
                 {if(skin.paletteSprites==null||skin.paletteSprites.Length<10)skin.paletteSprites=new Sprite[10];skin.paletteSprites[0]=sprite;skin.SetPalette(UiPanelPalette.Custom);}
                 image.sprite=sprite;image.color=Color.white;
@@ -447,6 +452,7 @@ namespace IBM.Presentation.UI
             if(model.IsBoss){view.stage.text=catalog.Text("boss");view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=catalog.Text("exp.multiplier")+" ×"+UiNumber.Format(model.ExpMultiplier);
+            if(shop!=null){shop.RefreshView(!RequiredChoice());if(RequiredChoice())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Магазин","Shop");}
             view.crystals.text=(port as IRewardsScreenPort)?.ReadRewards().Balance.ToString(CultureInfo.InvariantCulture)??"0";
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
