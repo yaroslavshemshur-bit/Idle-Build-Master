@@ -1,0 +1,9 @@
+R16 background B revision 02 — visual candidate, not yet owner-approved.
+Generated with built-in imagegen; exact prompt: Generation_prompt.txt.
+Source: GreenFields_B_v2_source.png (native generated image, no upscale).
+Owner correction supersedes the former universal lower-60%-empty rule.
+Scenery now ends approximately 56–58% down this particular square source.
+Ground clearance must be checked after bottom-centered cover against actual feet envelopes, not a universal source percentage.
+Original R15 characters, positions, sizes, HUD and panel geometry retained exactly by the proof renderer.
+Reviewed six-enemy and boss boards on 1206x2622 and 1080x1920: the former empty band above enemies is replaced by grove scenery; feet remain on clear ground.
+Offline mockups only; not Unity or device verification. Prior Final retained for history, not overwritten by this unapproved revision.

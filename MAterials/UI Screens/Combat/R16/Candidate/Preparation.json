@@ -1,0 +1,17 @@
+{
+  "source": "../Variants/B_Meadow_Edge_source.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "c01ac10c1cd890ca0f44f8c76bd9cbe4ca482d4e345abaa0683341ec3a283eb6",
+  "output": "GreenFields_B_master_2560.png",
+  "width": 2560,
+  "height": 2560,
+  "space": "srgb",
+  "channels": 3,
+  "hasAlpha": false,
+  "hasProfile": true,
+  "outputSha256": "240a2518d7130068490cec5f51b33d01fc6585f04248eabbd5d7174409145bc1",
+  "method": "Uniform 2560/1254 scaling, Lanczos3; no crop, no compositional edits, no native-detail claim.",
+  "directionChosenByOwner": "B — meadow edge",
+  "finalVisualApproval": false
+}

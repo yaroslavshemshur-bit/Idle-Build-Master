@@ -1,0 +1,148 @@
+{
+  "asset": "MAterials/UI Screens/Combat/R16/Revision03A/background.png",
+  "assetSha256": "b482872fb6a2164095e396ed3d82acdb8b644817218e9ab0cb9172af2f5648de",
+  "r15ScriptSha256": "b56544cd5eecacea508650f56fb70b069f52c36ffd098c0d777004f93fb765eb",
+  "sourceChecks": [
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_hobgoblin_guard.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_goblin_chieftain.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "MAterials/UI Screens/World/Mockups/World_Locations_v1.png",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/ActorHud.prefab",
+      "exactHash": false,
+      "checkoutCRLFOnly": true
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "exactHash": true,
+      "checkoutCRLFOnly": false
+    }
+  ],
+  "method": "Exact accepted R15 layout/render functions loaded read-only; only background placeholders replaced. No generative character changes.",
+  "results": [
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 261,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "boss",
+      "acceptedGeometryEqual": true,
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      },
+      "assertions": 50,
+      "failures": [],
+      "crop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "noEmptyStrips": true,
+      "groundEnvelopeBelowObservedScenery": true
+    }
+  ],
+  "summary": {
+    "layouts": 4,
+    "renderedSheets": 8,
+    "geometryFailures": 0,
+    "unchangedGeometry": true,
+    "floorPasses": 4,
+    "coveragePasses": 4
+  },
+  "visualInspection": "Review rendered sheets. Ground boundary uses conservative observed source y=58%, not the superseded lower60 rule.",
+  "limits": [
+    "Synthetic Safe Area only.",
+    "No Unity, device or performance checks.",
+    "Generated source used at native resolution; dimensions available in source metadata.",
+    "HUD and lower window remain technical references from R15.",
+    "Original source images and R15 outputs were not modified."
+  ]
+}

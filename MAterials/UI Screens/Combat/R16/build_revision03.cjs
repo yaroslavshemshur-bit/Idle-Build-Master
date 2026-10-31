@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),Module=require('module');
+const variant=process.argv[2]; if(!['A','B'].includes(variant))throw Error('A or B required');
+let wrapper=fs.readFileSync(path.join(__dirname,'build_revision02.cjs'),'utf8');
+wrapper=wrapper.replaceAll('Revision02','Revision03'+variant).replaceAll('GreenFields_B_v2_source.png','background.png');
+wrapper=wrapper.replaceAll('ФОН Б v2','ВАРИАНТ '+variant).replaceAll('Б v2 · роща ближе к персонажам',variant==='A'?'А · цветущая опушка':'Б · старый лесной тракт');
+wrapper=wrapper.replace('const mod = new Module',`code=code.replace("const stateIds=['1','6','boss','death_2','wide'];", "const stateIds=['6','boss'];");
+code=code.replace("for(const p of api.profiles)for", "for(const p of api.profiles.filter(p=>['1206x2622_safe','1080x1920_safe'].includes(p.id)))for");
+code=code.split('\\n').filter(line=>!line.includes("await board('B_All_Profiles'")&&!line.includes("await board('B_One_Death_Wide'")).join('\\n');
+const mod = new Module`);
+const m=new Module(path.join(__dirname,'rev03_wrapper.cjs'),module);m.filename=path.join(__dirname,'rev03_wrapper.cjs');m.paths=module.paths;m._compile(wrapper,m.filename);
