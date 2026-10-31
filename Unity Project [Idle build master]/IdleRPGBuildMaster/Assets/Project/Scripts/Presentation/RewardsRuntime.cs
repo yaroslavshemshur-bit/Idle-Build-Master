@@ -83,7 +83,14 @@ namespace IBM.Presentation
                     if(!clock.Unambiguous(Mono())){Error="MidnightUncertain";continue;}
                     // A stale/unavailable claim must not undo the accepted day or HTTPS high-water mark.
                     if(!Flush(server))yield break;
-                    if(claim!=0)Flush(server,claim);yield break;
+                    if(claim!=0)
+                    {
+                        Pump();if(storageFailed)yield break;
+                        // Storage work can cross midnight after the response was received.
+                        if(!clock.CanClaimDay(server,Mono())){Error="MidnightUncertain";continue;}
+                        Flush(server,claim);
+                    }
+                    yield break;
                 }
             }
             finally{busy=false;nextSync=Mono()+30*TimeSpan.TicksPerMinute;}

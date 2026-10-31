@@ -43,6 +43,8 @@ namespace IBM.Application
         }
         public bool Unambiguous(long mono)
         {return TryUtc(mono,out long utc)&&AccountRewards.Day(utc)==AccountRewards.Day(checked(utc+uncertainty));}
+        public bool CanClaimDay(long httpsTicks,long mono)
+        {return Unambiguous(mono)&&TryUtc(mono,out long utc)&&AccountRewards.Day(utc)==AccountRewards.Day(httpsTicks);}
         public void Fail(string request,string error)
         {if(request==pending){pending=null;Error=error;}}
         public void Invalidate(string error){Trusted=false;pending=null;Error=error;}
