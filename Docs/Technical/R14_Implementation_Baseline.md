@@ -1,6 +1,6 @@
 # R14 — equipment carryover
 
-2026-10-31. Submitted for management review, branch `feature/r14-equipment-carryover`, base `dev/fcc163a`. No merge/push. Visual/gameplay acceptance remains with the owner.
+2026-10-31. Accepted by management and merged into dev as f8e342a, branch `feature/r14-equipment-carryover`, base `dev/fcc163a`. Management reran 94/94 scoped checks (7c8f841); merge tree equals the verified feature. Final source and four asset hashes match compilation evidence. No push. Visual/gameplay acceptance remains with the owner.
 Authority: [R11 §4–6/9](../GameDesign/R11_Crystals_And_Shop_Contract.md).
 
 Compatibility boundary decided before implementation: Schema6 / Rules3 / Numeric2 / RNG1.

@@ -1,6 +1,6 @@
 # Engineering instructions
 
-- R14 implementation (management review pending): Schema6 / Rules3 / Numeric2 / RNG1. Legacy equipment levels greater than zero are incompatible without deletion/replacement; zero-level Schema3–5 profiles retain R12/R13 migration and rights. Current selection/ad/reset ownership and verification: Docs/Technical/R14_Implementation_Baseline.md. Real providers remain unavailable; R21 shop design is separate.
+- R14 implementation accepted by management and merged into dev as f8e342a: Schema6 / Rules3 / Numeric2 / RNG1. Legacy equipment levels greater than zero are incompatible without deletion/replacement; zero-level Schema3–5 profiles retain R12/R13 migration and rights. Current selection/ad/reset ownership and verification: Docs/Technical/R14_Implementation_Baseline.md. Real providers remain unavailable; R21 shop design is separate.
 
 - R13 implementation accepted by management and merged into dev as c54c28e: Schema5 / Rules2 / Numeric2 / RNG1, supported Schema3/4 migrations retained. Current shop/ad/offline implementation and R14 reuse points: Docs/Technical/R13_Implementation_Baseline.md; gameplay authority remains R11. Production ad/IAP providers are not connected. Do not infer visual/device acceptance from scoped EditMode evidence.
 
