@@ -89,6 +89,8 @@ namespace IBM.Tests.EditMode
         {var c=new RewardTime();Assert.That(c.Accept(c.Begin(0),Day,Second,0,null),Is.True);Assert.That(c.Accept(c.Begin(Second),Day-1,2*Second,Day,null),Is.False);Assert.That(c.TryUtc(3*Second,out _),Is.False);Assert.That(c.Accept(c.Begin(3*Second),Day+4*Second,4*Second,Day,null),Is.True);}
         [Test]public void MonotonicDiscontinuityNeedsHttps()
         {var c=new RewardTime();c.Accept(c.Begin(10*Second),Day,11*Second,0,null);Assert.That(c.TryUtc(10*Second,out _),Is.False);Assert.That(c.Trusted,Is.False);}
+        [Test]public void ConsistentResyncDoesNotMoveMonotonicAnchorBackward()
+        {var c=new RewardTime();Assert.That(c.Accept(c.Begin(0),Day,Second,0,null),Is.True);Assert.That(c.Accept(c.Begin(101*Second),Day+100*Second+Second/2,102*Second,Day,null),Is.True);Assert.That(c.TryUtc(103*Second,out long utc),Is.True);Assert.That(utc,Is.EqualTo(Day+102*Second));}
         [TestCase("60",null)][TestCase(null,"HIT")][TestCase("garbage",null)]
         public void CachedPublicResponseRejected(string age,string cache)
         {Assert.Throws<FormatException>(()=>PublicHttpsTime.ValidateResponse("{\"dateTime\":\"2026-10-31T12:00:00\",\"timeZone\":\"UTC\"}",200,age,cache,"Sat, 31 Oct 2026 12:00:00 GMT"));}

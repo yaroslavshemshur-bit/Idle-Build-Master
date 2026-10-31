@@ -23,7 +23,15 @@ namespace IBM.Application
             {Invalidate("TimeContradiction");return false;}
             if(AccountRewards.Day(utcTicks)!=AccountRewards.Day(utcTicks+elapsed))
             {Error="MidnightUncertain";return false;}
-            anchorMono=lastMono=received;anchorUtc=utcTicks;uncertainty=elapsed;Trusted=true;Error=null;return true;
+            long lower=utcTicks;
+            if(Trusted)
+            {
+                if(received<lastMono){Invalidate("TimeContinuityLost");return false;}
+                long projected=checked(anchorUtc+received-anchorMono);
+                if(projected>utcTicks+elapsed){Invalidate("TimeContradiction");return false;}
+                lower=Math.Max(lower,projected);
+            }
+            anchorMono=lastMono=received;anchorUtc=lower;uncertainty=utcTicks+elapsed-lower;Trusted=true;Error=null;return true;
         }
         public bool TryUtc(long mono,out long utc)
         {

@@ -11,7 +11,7 @@ namespace IBM.Presentation
         [SerializeField] public string endpoint=PublicHttpsTime.DefaultEndpoint;
         GameRoot root;
         readonly RewardTime clock=new RewardTime();
-        long startUtc,lastUtc,lastMono,nextSync;
+        long startUtc,lastUtc,lastMono,lastSampleMono,nextSync;
         bool focused=true,paused,advertisement,busy,storageFailed,segmentActive;
         public string Error {get;private set;}="NetworkRequired";
         public bool Busy=>busy;
@@ -32,10 +32,11 @@ namespace IBM.Presentation
         }
         void Pump()
         {
-            if(storageFailed||!clock.TryUtc(Mono(),out long utc))return;
+            long sample=Mono();
+            if(storageFailed||!clock.TryUtc(sample,out long utc))return;
             if(startUtc==0){startUtc=lastUtc=utc;segmentActive=Active;}
             if(utc<startUtc)return;
-            lastUtc=utc;
+            lastUtc=utc;lastSampleMono=sample;
             var r=Read();
             bool threshold=Active&&r.ActiveTicks<AccountRewards.RequiredTicks&&r.ActiveTicks+lastUtc-startUtc>=AccountRewards.RequiredTicks;
             if(lastUtc-startUtc>=30*TimeSpan.TicksPerSecond||AccountRewards.Day(startUtc)!=AccountRewards.Day(lastUtc)||threshold)Flush();
@@ -69,10 +70,15 @@ namespace IBM.Presentation
                     {clock.Invalidate("TimeContradiction");Error=clock.Error;yield break;}
                     Pump();if(!Flush())yield break;
                     var r=Read();
-                    if(!clock.Accept(request,server,Mono(),r.LastHttpsTicks,r.Period))
+                    long received=Mono();bool continuous=clock.Trusted;
+                    if(!clock.Accept(request,server,received,r.LastHttpsTicks,r.Period))
                     {Error=clock.Error;if(Error=="MidnightUncertain")continue;yield break;}
-                    // Preserve accounted-through if the conservative new bound is slightly behind it.
-                    startUtc=lastUtc=Math.Max(server,r.ActivityThroughUtcTicks);segmentActive=Active;
+                    clock.TryUtc(received,out lastUtc);
+                    if(lastUtc<r.ActivityThroughUtcTicks){clock.Invalidate("TimeContradiction");Error=clock.Error;yield break;}
+                    // Rebase calendar position without counting the UTC correction as activity,
+                    // while preserving actual monotonic time spent committing the prior interval.
+                    startUtc=continuous?lastUtc-(received-lastSampleMono):lastUtc;
+                    startUtc=Math.Max(startUtc,r.ActivityThroughUtcTicks);lastSampleMono=received;segmentActive=Active;
                     if(!Active&&claim!=0){Error="DailyUnavailable";yield break;}
                     if(!clock.Unambiguous(Mono())){Error="MidnightUncertain";continue;}
                     // A stale/unavailable claim must not undo the accepted day or HTTPS high-water mark.
