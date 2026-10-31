@@ -5,6 +5,8 @@
 
 Current R13 implementation: Schema5 / Rules2 / Numeric2 / RNG1. Supported Schema3/4 snapshots migrate through a verified generation, retaining the R12 transition. Shop purchases and ad outcomes use the same save transaction and generation recovery. See [R13 baseline](R13_Implementation_Baseline.md); real payment/ad providers are not connected.
 
+R14 extends this baseline to Schema6 / Rules3 / Numeric2 / RNG1. Carry selection and the temporary slot are run-owned and saved in the same snapshot. Legacy equipment levels greater than zero are incompatible; zero-level Schema3–5 profiles retain the verified R12/R13 migration chain and account rights. See [R14 compatibility boundary](R14_Implementation_Baseline.md).
+
 ## 1. Operating modes
 
 | Mode | Authority | Required integrations |

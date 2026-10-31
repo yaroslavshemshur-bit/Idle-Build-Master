@@ -39,7 +39,7 @@ Round each currency price up separately. Bulk purchase sums sequential prices an
 | Choosable Powers | `ceil(500 * 1000^n)` | `3+n` normal offered options; still grant one | 4 purchases, 7 options |
 | Portable Powers | `10^4 * 10^(5*n)` | n selected carried Powers | Limited by owned eligible Powers; no extra purchased cap |
 | Stage Compression | `ceil(250 * 50^n)` | `max(1,10-n)` required ordinary fights per Stage | 9 purchases |
-| Portable Equip | `ceil(1000 * 10^n)` | `p(n)=1-0.9^n` per equipped item; at n=94, p=1 exactly | 94 purchases |
+| Portable Equip | `ceil(1000 * 1.5^n)` | `p(n)=0.02*n` per unselected equipped item | 40 purchases, maximum 80% |
 | Death Regeneration | `ceil(100 * 10^n)` | `2^n` multiplier to existing downed regeneration | None |
 | Overkill | `ceil(10^4 * 10^n)` | `alpha(n)=min(0.95,1-0.99^n)` | 299 purchases |
 | Overkill Limit | `ceil(10^5 * 100^n)` | `1+n` additional ordinary battles per chain, when Overkill n>0 | 98 purchases, limit 99 |
@@ -47,7 +47,7 @@ Round each currency price up separately. Bulk purchase sums sequential prices an
 
 Retain high portable prices: first 10,000, second 1e9, third 1e14. The aim is delayed reliable build control, not a portable after each reset. Purchase capacity does not grant an additional random Power.
 
-The 94th retention purchase explicitly reaches 100%; the uncapped geometric expression would be about 99.995%. This tiny final-step change is a project rule. Overkill's 95% cap ensures diminishing transferred damage even far beyond the tested range. Amplifier saturation is a proposed balance safeguard, not a claimed reference formula.
+R14: retention has 40 levels, +2 percentage points each, capped at 80%. Only selected guaranteed instances get 100%. Price of purchase k is ceil(1000×1.5^(k−1)), rounding each formula result independently: level 40 costs 7,371,554,881; all levels total 22,114,662,659 Reset Points. Claimed C002/3 gates this line. Overkill's 95% cap ensures diminishing transferred damage even far beyond the tested range. Amplifier saturation is a proposed balance safeguard, not a claimed reference formula.
 
 ### Unlock routes without Challenges
 
@@ -101,16 +101,16 @@ As VIT grows, this tends to `100/2^n` seconds: 100,50,12.5,3.125,0.78125 at leve
 
 All eligible rolls are independent, use the same pre-reset p, and commit once with reset. A failed named item stays discovered in its Collection. Surviving gear is not a new C004/C005 acquisition.
 
-| Upgrade level | Per-item chance | Expected survivors from six | Chance a particular item survives five consecutive resets |
+| Upgrade level | Per-item chance | Expected survivors from six unselected items | Chance one item survives five resets |
 |---:|---:|---:|---:|
 | 0 | 0% | 0 | 0% |
-| 1 | 10% | 0.60 | 0.001% |
-| 5 | 40.95% | 2.46 | about 1.15% |
-| 13 | 74.58% | 4.47 | 23.08% |
-| 30 | 95.76% | 5.75 | 80.53% |
-| 94 | 100% | 6 | 100% |
+| 1 | 2% | 0.12 | 0.00000032% |
+| 10 | 20% | 1.2 | 0.032% |
+| 20 | 40% | 2.4 | 1.024% |
+| 30 | 60% | 3.6 | 7.776% |
+| 40 | 80% | 4.8 | 32.768% |
 
-For k eligible items, `E[kept]=k*p`, `Pr(any)=1-(1-p)^k`, `Pr(all)=p^k`. At the first level, six slots give 46.86% chance of retaining anything. Historical rationale: permitting 100 duplicate inventory items would make at least one survive with probability 99.9973% at the same 10% chance. The 2026-10-28 no-inventory revision removes that scenario entirely; equipped-only eligibility and the probability curve remain unchanged.
+For k unselected equipped items, E[kept]=k*p, Pr(any)=1−(1−p)^k, Pr(all)=p^k. Guaranteed selected instances are retained without consuming ordinary lottery rolls. Permanent shop slots (0…2) plus one temporary ad slot permit up to three different equipped instance IDs. Selection persists within the run; replacing an instance removes its selection. Successful reset consumes the temporary slot even with empty selection. See [R11 §5](../GameDesign/R11_Crystals_And_Shop_Contract.md) and [R14 implementation](../Technical/R14_Implementation_Baseline.md).
 
 ## Overkill routing, math and boundaries
 
