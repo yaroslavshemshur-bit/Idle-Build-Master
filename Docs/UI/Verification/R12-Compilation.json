@@ -1,0 +1,22 @@
+{
+  "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
+  "command": "unity recompile --project-path <Unity project> --json",
+  "result": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+  "utc": "2026-10-31T16:33:40.5083201Z"
+}

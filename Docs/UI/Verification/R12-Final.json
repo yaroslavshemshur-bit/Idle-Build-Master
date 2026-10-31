@@ -1,0 +1,124 @@
+{
+  "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
+  "uniqueLatest": 192,
+  "classes": [
+    {
+      "class": "CollectionsIntegrationTests",
+      "filter": "IBM.Tests.EditMode.CollectionsIntegrationTests",
+      "utc": "2026-10-31T16:24:18.674465Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R103RewardTests",
+      "filter": "IBM.Tests.EditMode.R103RewardTests",
+      "utc": "2026-10-31T16:23:56.7498385Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R104PersistenceTests",
+      "filter": "IBM.Tests.EditMode.R104PersistenceTests",
+      "utc": "2026-10-31T16:23:52.0474984Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 48,
+        "passed": 48,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12LiveTimeTests",
+      "filter": "IBM.Tests.EditMode.R12LiveTimeTests",
+      "utc": "2026-10-31T16:24:25.5275271Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsPersistenceTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsPersistenceTests",
+      "utc": "2026-10-31T16:34:06.0996602Z",
+      "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
+      "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+      "summary": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsTests",
+      "utc": "2026-10-31T16:33:59.21693Z",
+      "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
+      "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+      "summary": {
+        "total": 52,
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "R12RewardsUiTests",
+      "filter": "IBM.Tests.EditMode.R12RewardsUiTests",
+      "utc": "2026-10-31T16:31:16.6743449Z",
+      "commit": "1aa0005c227a598c80fa2b759f10473a4418bc93",
+      "sourceSha256": "D270F01E4635E00B19946AFDF26D46355506B6A927BA87709407A65DB63C20F7",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    },
+    {
+      "class": "ResetConfirmationTests",
+      "filter": "IBM.Tests.EditMode.ResetConfirmationTests",
+      "utc": "2026-10-31T16:24:09.1437732Z",
+      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
+      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "summary": {
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      }
+    }
+  ],
+  "skipped": 0,
+  "failed": 0,
+  "limits": "Scoped EditMode only; latest results per test, no sum of repeated runs. No Play Mode, visual/native automation, full suite, build, IL2CPP, device, bots or performance. Later changes after d8529ed touched only RewardTime/RewardsRuntime/R12 tests and RewardsPanel; affected R12 classes were repeated. Startup HTTP 400 after domain reload produced no test results; retry succeeded.",
+  "recordedUtc": "2026-10-31T16:34:44.0582138Z",
+  "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+  "passed": 192
+}
