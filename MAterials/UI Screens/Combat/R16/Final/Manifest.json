@@ -1,0 +1,26 @@
+{
+  "file": "location_01_green_fields_master_2560.png",
+  "sha256": "240a2518d7130068490cec5f51b33d01fc6585f04248eabbd5d7174409145bc1",
+  "width": 2560,
+  "height": 2560,
+  "format": "PNG RGB",
+  "colorSpace": "sRGB with ICC",
+  "alpha": false,
+  "source": "../Variants/B_Meadow_Edge_source.png",
+  "sourceResolution": [
+    1254,
+    1254
+  ],
+  "preparation": "Uniform Lanczos3 resize; no crop or repaint; upscale, not native 2560 detail.",
+  "approval": {
+    "date": "2026-10-31",
+    "ownerMessage": "Принимаю фон Б",
+    "direction": "Б — луг у рощи"
+  },
+  "sameBytesAsTestedCandidate": true,
+  "importFileIsMaster": true,
+  "secondCropRequired": false,
+  "crop": "cover, centered horizontally, bottom aligned; exact formulas in R15",
+  "evidence": "../Checks/B_Asset_Evidence.json",
+  "scope": "R16-assets only; no Unity integration."
+}
