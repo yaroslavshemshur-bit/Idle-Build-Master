@@ -162,7 +162,7 @@ namespace IBM.Editor.UI
             c.progressBack=Load("HeroScreen/Owner/Combat_Bar_Back");c.progressBlue=Load("HeroScreen/Owner/Combat_Readiness_Fill");c.progressGreen=Load("HeroScreen/Owner/Combat_HP_Fill");c.check=Load("Settings/Owner/settings_connected_check");c.info=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Resources/InfoPopup/icon_info.png");
             c.exp=Load("HeroScreen/Owner/Exp_icon");c.vit=Load("HeroScreen/Owner/Effect_Heart");c.reset=Load("ResetScreen/Owner/reset_points_icon");c.portable=Load("HeroScreen/Owner/Armor_icon");
         }
-        static Rect VisiblePixels(Sprite sprite)
+        public static Rect VisiblePixels(Sprite sprite)
         {
             if(sprite==null)return default;
             var texture=new Texture2D(2,2);try

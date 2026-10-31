@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "duration": 0.41,
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.BackUsesFullArrowGeometryAndButton",
+      "Status": "Passed",
+      "Duration": 0.0021018,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.CardContentHasAtLeastFortyReferencePixelsOfOuterPadding",
+      "Status": "Passed",
+      "Duration": 0.0061232,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.CurrentMarkerUsesBlueLocationSymbol",
+      "Status": "Passed",
+      "Duration": 0.000468,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.DetailHeaderAndBodyUseOneFullWidthOverlappingSprite",
+      "Status": "Passed",
+      "Duration": 0.001276,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.EnemyIconReusesCollectionsBrownBackground",
+      "Status": "Passed",
+      "Duration": 0.0032834,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Current\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.0038543,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Completed\",True,True,False)",
+      "Status": "Passed",
+      "Duration": 0.0012587,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Locked\",False,False,True)",
+      "Status": "Passed",
+      "Duration": 0.0011836,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StateVariantsRetainSharedLayoutAndCorrectControls(\"Available\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.0011674,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.StatusCapsuleUsesNativeRoundedLayersWithoutSettingsWhiteFrame",
+      "Status": "Passed",
+      "Duration": 0.0010413,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R08WorldCardPrefabTests.ThumbnailUsesHiddenRoundedStencilAndCoverCropWithoutBrownSocket",
+      "Status": "Passed",
+      "Duration": 0.0006324,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
