@@ -57,7 +57,7 @@ namespace IBM.Infrastructure
                     throw new IncompatibleSaveException("Save requires a content/rules/schema migration before activation.");
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }
-            return dto.ToState(catalog, expectedVersions);
+            var state=dto.ToState(catalog, expectedVersions);state.RequiresVerifiedMigration=needsTransform;return state;
         }
 
         private static string Sha256(byte[] bytes)

@@ -148,7 +148,9 @@ namespace IBM.Application
                 try
                 {
                     var state=Select(_store.ReadCandidatesNewestFirst(),out var selected);
-                    Accept(selected,state.Account.ProfileId);RecoveryRequired=false;return state;
+                    Accept(selected,state.Account.ProfileId);RecoveryRequired=false;
+                    if(state.RequiresVerifiedMigration){SaveSnapshot(state);state.RequiresVerifiedMigration=false;}
+                    return state;
                 }
                 catch {RecoveryRequired=true;throw;}
             }

@@ -8,6 +8,7 @@ namespace IBM.Application
     public sealed class AccountState
     {
         public string ProfileId { get; }
+        public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public HashSet<ContentId> DiscoveredStages { get; }
         public HashSet<ContentId> UnlockedPowers { get; }
         public Dictionary<ContentId, long> CollectionCounters { get; }
@@ -33,7 +34,7 @@ namespace IBM.Application
         }
         private AccountState(AccountState other)
         {
-            ProfileId = other.ProfileId;
+            ProfileId = other.ProfileId; Rewards=other.Rewards.Copy();
             CompletedRunCount = other.CompletedRunCount;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
@@ -262,6 +263,7 @@ namespace IBM.Application
         public RunState Run { get; internal set; }
         public CombatState Combat { get; internal set; }
         public long Revision { get; internal set; }
+        public bool RequiresVerifiedMigration { get; set; }
         public VersionStamp Versions { get; }
         public SessionRandomState Random { get; internal set; }
         public OfflineAccountingState Offline { get; internal set; }
@@ -738,6 +740,7 @@ namespace IBM.Application
             bool stageCompleted = false;
             if (stage.IsBossStage)
             {
+                draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
@@ -883,6 +886,7 @@ namespace IBM.Application
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);
             if(command is FarmStageCommand farmStage)return FarmStage(draft,farmStage,purchaseBalance);
             if(command is ConfirmResetCommand confirmedReset)return ConfirmReset(draft,confirmedReset,purchaseBalance);
             if(command is AcknowledgeResetResultCommand receipt)return AcknowledgeReset(draft,receipt);
