@@ -11,7 +11,7 @@ INK = '#182644'
 MUTED = '#526078'
 FONT = ART / 'HeroScreen/Fonts/NunitoSans-800.ttf'
 BODY = ART / 'HeroScreen/Fonts/RobotoCondensed-600.ttf'
-VERSION='v3'
+VERSION='v5'
 
 def text(im, xy, value, size=32, color=INK, bold=False, anchor='la', stroke=0):
     ImageDraw.Draw(im).text(xy, value, font=ImageFont.truetype(str(FONT if bold else BODY), size), fill=color, anchor=anchor,stroke_width=stroke,stroke_fill='#15305b')
@@ -68,13 +68,59 @@ def button(im,box,label,size=32,gold=True):
     skin(im,'button_gold' if gold else 'button_disabled',box)
     x,y,w,h=box; text(im,(x+w/2,y+h/2),label,size,bold=True,anchor='mm')
 
+def shade(rgb,a):
+    return tuple(round(c+(255-c)*a) if a>=0 else round(c*(1+a)) for c in rgb)
+
+def gradient_round(im,box,radius,top,bottom):
+    x,y,w,h=map(round,box)
+    layer=Image.new('RGBA',(w,h)); draw=ImageDraw.Draw(layer)
+    for yy in range(h):
+        t=yy/max(1,h-1)
+        draw.line((0,yy,w,yy),fill=tuple(round(a+(b-a)*t) for a,b in zip(top,bottom)))
+    layer.putalpha(round_mask(w,h,radius))
+    im.alpha_composite(layer,(x,y))
+
+def blue_surface(im,box,radius):
+    # Approximate the existing UiRoundedPanel Blue palette, with its rim, lip and gloss.
+    x,y,w,h=box; edge=(23,43,80); rim=(49,174,255); face=(40,107,208)
+    gradient_round(im,box,radius,shade(edge,.13),edge)
+    gradient_round(im,(x+4,y+4,w-8,h-8),radius-4,shade(rim,.22),shade(rim,-.36))
+    gradient_round(im,(x+4,y+5,w-8,h-18),radius-4,shade(rim,.24),shade(rim,-.12))
+    gradient_round(im,(x+11,y+12,w-22,h-32),max(1,radius-11),shade(face,.12),shade(face,-.16))
+    tint(im,(x+13,y+12,w-26,max(6,(h-32)*.48)),'#ffffff',24,max(1,(h-32)*.14))
+
+def navigation_symbol(im,box,kind):
+    x,y,w,h=map(round,box); scale=4
+    layer=Image.new('RGBA',(w*scale,h*scale)); draw=ImageDraw.Draw(layer)
+    def poly(points,color): draw.polygon([(round(px*w*scale),round((1-py)*h*scale)) for px,py in points],fill=color)
+    def circle(cx,cy,r,color):
+        xx=cx*w*scale; yy=(1-cy)*h*scale; rr=r*w*scale
+        draw.ellipse((xx-rr,yy-rr,xx+rr,yy+rr),fill=color)
+    if kind=='back':
+        points=[(.04,.5),(.45,.92),(.45,.70),(.96,.70),(.96,.30),(.45,.30),(.45,.08)]
+        poly(points,'#15305b');poly([(.5+(px-.5)*.86,.5+(py-.5)*.86) for px,py in points],'white')
+    else:
+        poly([(.06,.63),(.5,.02),(.94,.63)],'#094897');circle(.5,.65,.46,'#094897')
+        poly([(.14,.63),(.5,.10),(.86,.63)],'#0f91ff');circle(.5,.65,.39,'#0f91ff')
+        circle(.5,.67,.20,'#48deff');circle(.5,.67,.13,'#0550b5')
+    im.alpha_composite(layer.resize((w,h),Image.Resampling.LANCZOS),(x,y))
+
+def portrait(im,name,box):
+    x,y,w,h=map(round,box); layer=Image.new('RGBA',(w,h))
+    source=Image.open(ART/name).convert('RGBA')
+    bounds=source.getchannel('A').getbbox()
+    if not bounds: raise ValueError('Empty portrait: '+name)
+    l,t,r,b=bounds
+    # R07 display crop: visible alpha bounds with a one-pixel guard, same source texture.
+    source=source.crop((max(0,l-1),max(0,t-1),min(source.width,r+1),min(source.height,b+1)))
+    art=ImageOps.contain(source,(round(w*.8),round(h*.8)),Image.Resampling.LANCZOS)
+    layer.alpha_composite(art,((w-art.width)//2,(h-art.height)//2))
+    layer.putalpha(ImageChops.multiply(layer.getchannel('A'),round_mask(w,h,16)))
+    im.alpha_composite(layer,(x,y))
+
 def badge(im,box,label,size=30):
-    # Native rounded uGUI layers, matching the reference capsule without a white rim.
     x,y,w,h=box
-    d=ImageDraw.Draw(im)
-    d.rounded_rectangle((x,y,x+w,y+h),radius=h/2,fill='#0956b4')
-    d.rounded_rectangle((x+2,y+2,x+w-2,y+h-2),radius=(h-4)/2,fill='#1689ff')
-    d.rounded_rectangle((x+5,y+5,x+w-5,y+h-5),radius=(h-10)/2,fill='#147bfa')
+    blue_surface(im,box,h/2)
     text(im,(x+w/2,y+h/2),label,size,'white',True,'mm',1)
 
 def scrollbar(im,y,h):
@@ -90,8 +136,8 @@ def base(h,stages=False):
     sprite(im,'HeroScreen/Owner/Map_Icon_nav.png',(60,hh*.12,106,hh*.76),contain=True)
     text(im,(184,hh/2),'Мир',61,'white',True,'lm')
     if stages:
-        owner(im,'Плашка_название_нижней_панели',(924,hh*.12,104,hh*.76))
-        text(im,(976,hh/2),'‹',72,'white',True,'mm',2)
+        blue_surface(im,(924,hh*.12,104,hh*.76),18)
+        navigation_symbol(im,(942,hh*.12+hh*.76*.17,68,hh*.76*.66),'back')
     sprite(im,'Settings/Owner/settings_close_red_base.png',(1065,hh*.12,104,hh*.76),contain=True)
     sprite(im,'Settings/Owner/settings_close_cross.png',(1085,hh*.27,64,hh*.46),contain=True)
     text(im,(42,hh+8),'1. Зелёные поля' if stages else 'Локации',36,bold=True)
@@ -100,23 +146,25 @@ def base(h,stages=False):
 
 def location_card(im,y,state='current',height=260):
     skin(im,'location_row',(30,y,1120,height))
-    thumbnail(im,'LocationThumbnails/location_01_thumbnail.png',(60,y+24,274,height-48),22)
-    text(im,(361,y+29),'1. Зелёные поля',42,bold=True)
-    if state=='current': badge(im,(854,y+25,264,61),'Сейчас здесь',30)
+    compact=height<240
+    thumbnail(im,'LocationThumbnails/location_01_thumbnail.png',(80,y+42,250,height-84),20)
+    text(im,(380,y+(36 if compact else 42)),'1. Зелёные поля',38 if compact else 42,bold=True)
+    if state=='current': badge(im,(844,y+(33 if compact else 42),264,48 if compact else 61),'Сейчас здесь',27 if compact else 30)
     if state=='completed':
-        sprite(im,'Settings/Owner/settings_connected_check.png',(838,y+31,45,45),contain=True)
-        text(im,(894,y+40),'Босс побеждён',28,'#247436',True)
+        sprite(im,'Settings/Owner/settings_connected_check.png',(844,y+42,40,40),contain=True)
+        text(im,(894,y+46),'Босс побеждён',26,'#247436',True)
     if state=='locked':
-        tint(im,(60,y+24,274,height-48),'#6c7483',140,22)
+        tint(im,(80,y+42,250,height-84),'#6c7483',140,20)
         sprite(im,'ResetScreen/Owner/reset_lock_icon.png',(148,y+height/2-46,86,92),contain=True)
-        text(im,(361,y+99),'Победите босса',33,MUTED)
-        text(im,(361,y+143),'предыдущей локации',33,MUTED)
-        text(im,(983,y+52),'Закрыто',31,MUTED,True,'mm')
+        text(im,(380,y+(92 if compact else 112)),'Победите босса',29 if compact else 33,MUTED)
+        text(im,(380,y+(132 if compact else 156)),'предыдущей локации',29 if compact else 33,MUTED)
+        text(im,(976,y+62),'Закрыто',29,MUTED,True,'mm')
     else:
-        text(im,(361,y+100),'Пройдено этапов: '+('10' if state=='completed' else '6' if state=='current' else '0')+' / 10',33)
-        owner(im,'Combat_Bar_Back',(360,y+height-70,441,43))
-        if state!='available': owner(im,'Combat_HP_Fill' if state=='completed' else 'Combat_Readiness_Fill',(365,y+height-65,431 if state=='completed' else 258,33))
-    button(im,(854,y+height-110,264,87),'Этапы',37,state!='locked')
+        text(im,(380,y+(88 if compact else 112)),'Пройдено этапов: '+('10' if state=='completed' else '6' if state=='current' else '0')+' / 10',30 if compact else 33)
+        bh=34 if compact else 38
+        owner(im,'Combat_Bar_Back',(380,y+height-44-bh,416,bh))
+        if state!='available': owner(im,'Combat_HP_Fill' if state=='completed' else 'Combat_Readiness_Fill',(385,y+height-39-bh,406 if state=='completed' else 244,bh-10))
+    button(im,(844,y+height-126,264,84),'Этапы',35,state!='locked')
 
 def locations(h):
     im,y=base(h)
@@ -139,9 +187,9 @@ def stages(h,locked=False,known=False):
         if i==2:
             tint(im,(37,yy+7,1106,rh-14),'#c1c3c7' if locked else '#7bd0ff',135,20)
             ImageDraw.Draw(im).rounded_rectangle((34,yy+3,1146,yy+rh-4),radius=23,outline='#218be0',width=5)
-        thumbnail(im,'LocationThumbnails/location_01_stage_thumbnail.png',(50,yy+12,272,rh-24),18)
+        thumbnail(im,'LocationThumbnails/location_01_stage_thumbnail.png',(60,yy+18,252,rh-36),16)
         if i==1:
-            sprite(im,'HeroScreen/Owner/Combat_Target.png',(344,yy+rh/2-25,44,50),contain=True)
+            navigation_symbol(im,(344,yy+rh/2-29,44,58),'pin')
         text(im,(407 if i==1 else 356,yy+rh/2),'Этап '+str(n),42,bold=True,anchor='lm')
         if i==0:
             sprite(im,'Settings/Owner/settings_connected_check.png',(708,yy+rh/2-24,51,48),contain=True)
@@ -158,15 +206,15 @@ def stages(h,locked=False,known=False):
     skin(im,'details_panel_with_header',(30,dy,1120,dh))
     hh=62
     text(im,(65,dy+hh/2+4),'Выбран этап '+str(selected),34,'white',True,'lm',1)
-    ty=dy+hh+13; iy=ty+39; sz=96 if h<1000 else 142
+    ty=dy+hh+13; iy=ty+48; sz=84 if h<1000 else 126
     text(im,(66,ty),'Противники',32,bold=True)
     text(im,(622,ty),'Известные находки',32,bold=True)
     for x,name,label in [(120,'portrait_guard','Страж'),(343,'portrait_archer','Лучник')]:
         sprite(im,'Collections/Owner/Brown_Panel.png',(x,iy,sz,sz),sliced=True)
-        sprite(im,'EnemyPortraits/'+name+'.png',(x+5,iy+5,sz-10,sz-10),contain=True)
+        portrait(im,'EnemyPortraits/'+name+'.png',(x,iy,sz,sz))
         if h<1000: text(im,(x+sz+10,iy+sz/2),label,27,anchor='lm',bold=True)
-        else: text(im,(x+sz/2,iy+sz+4),label,28,anchor='ma',bold=True)
-    skin(im,'divider_vertical',(578,ty+3,4,sz+68))
+        else: text(im,(x+sz/2,iy+sz+4),label,26,anchor='ma',bold=True)
+    skin(im,'divider_vertical',(578,ty+3,4,min(sz+68,dy+dh-124-(ty+3)-18)))
     if known:
         sprite(im,'Collections/Owner/Brown_Panel.png',(720,iy,sz,sz),sliced=True)
         sprite(im,'EquipmentIcons/item_hobgoblin_bulwark.png',(725,iy+5,sz-10,sz-10),contain=True)

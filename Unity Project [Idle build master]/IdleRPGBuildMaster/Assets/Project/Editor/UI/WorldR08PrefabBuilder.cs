@@ -32,7 +32,7 @@ namespace IBM.Editor.UI
                 var badge = BuildBadge();
                 var card = BuildCard(badge);
                 foreach (var state in new[] { "Current", "Completed", "Locked", "Available" }) BuildVariant(card, state);
-                BuildDetailIcon(); BuildDetailsShell();
+                BuildDetailIcon(); BuildDetailsShell(); BuildSymbols();
             }
             finally { EditorSceneManager.ClosePreviewScene(preview); }
             Debug.Log("R08_CARD_PROTOTYPES_COMPLETE: base, four variants, capsule, detail icon and shell; production wiring unchanged.");
@@ -41,9 +41,7 @@ namespace IBM.Editor.UI
         static GameObject BuildBadge()
         {
             var root = Node("WorldStatusCapsule", null); root.sizeDelta = new Vector2(264,61);
-            Round(root, new Color32(9,86,180,255),30.5f);
-            Round(Inset("Rim",root,2),new Color32(22,137,255,255),28.5f);
-            Round(Inset("Face",root,5),new Color32(20,123,250,255),25.5f);
+            var skin=Round(root,Color.white,30.5f); skin.palette=UiPanelPalette.Blue;
             var label = Label("Caption",root,30,Color.white,.025f,.04f,.975f,.96f); label.text="Сейчас здесь"; label.alignment=TextAlignmentOptions.Center;
             return Save(root,"WorldStatusCapsule");
         }
@@ -55,8 +53,8 @@ namespace IBM.Editor.UI
             var row=root.gameObject.AddComponent<WorldRowView>();
             row.selection=Round(Node("SelectionOutline",root),new Color32(33,139,224,255),29); row.selection.gameObject.SetActive(false);
             row.background=Skin(Inset("Body",root,3),"World/location_row.png");
-            var mask=Node("ThumbnailMask",root,.027f,.092f,.272f,.908f);
-            Round(mask,Color.white,22);
+            var mask=Node("ThumbnailMask",root,50f/1120,42f/260,300f/1120,218f/260);
+            Round(mask,Color.white,20);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
             row.illustration=Skin(Node("Image",mask),"LocationThumbnails/location_01_thumbnail.png");
             row.illustration.type=Image.Type.Simple; row.illustration.preserveAspect=false;
@@ -64,18 +62,18 @@ namespace IBM.Editor.UI
             fit.aspectRatio=row.illustration.sprite.rect.width/row.illustration.sprite.rect.height;
             row.marker=Skin(Node("Lock",root,.105f,.32f,.181f,.68f),"ResetScreen/Owner/reset_lock_icon.png");
             row.marker.type=Image.Type.Simple; row.marker.preserveAspect=true; row.marker.gameObject.SetActive(false);
-            row.title=Label("Title",root,42,Ink,.295f,.64f,.72f,.92f); row.title.text="1. Зелёные поля"; row.title.font=font;
-            row.description=Label("ProgressLabel",root,33,Ink,.295f,.37f,.70f,.63f); row.description.text="Пройдено этапов: 6 / 10";
-            var track=Node("ProgressTrack",root,.295f,.115f,.689f,.28f); Skin(track,"HeroScreen/Owner/Combat_Bar_Back.png");
+            row.title=Label("Title",root,42,Ink,350f/1120,166f/260,.70f,218f/260); row.title.text="1. Зелёные поля"; row.title.font=font;
+            row.description=Label("ProgressLabel",root,33,Ink,350f/1120,100f/260,766f/1120,148f/260); row.description.text="Пройдено этапов: 6 / 10";
+            var track=Node("ProgressTrack",root,350f/1120,44f/260,766f/1120,82f/260); Skin(track,"HeroScreen/Owner/Combat_Bar_Back.png");
             row.progress=Skin(Inset("Fill",track,5),"HeroScreen/Owner/Combat_Readiness_Fill.png");
             row.progress.type=Image.Type.Filled; row.progress.fillMethod=Image.FillMethod.Horizontal; row.progress.fillAmount=.6f;
             var badgeInstance=(GameObject)PrefabUtility.InstantiatePrefab(badge,preview); badgeInstance.transform.SetParent(root,false);
-            Bounds((RectTransform)badgeInstance.transform,.735f,.67f,.972f,.905f);
-            row.status=Label("Status",root,28,Ink,.77f,.68f,.972f,.895f); row.status.text="Доступна"; row.status.alignment=TextAlignmentOptions.Center;
+            Bounds((RectTransform)badgeInstance.transform,814f/1120,157f/260,1078f/1120,218f/260);
+            row.status=Label("Status",root,26,Ink,864f/1120,166f/260,1078f/1120,214f/260); row.status.text="Доступна"; row.status.alignment=TextAlignmentOptions.Center;
             badgeInstance.SetActive(false);
-            var check=Skin(Node("BossCheck",root,.721f,.715f,.761f,.888f),"Settings/Owner/settings_connected_check.png");
+            var check=Skin(Node("BossCheck",root,814f/1120,178f/260,854f/1120,218f/260),"Settings/Owner/settings_connected_check.png");
             check.type=Image.Type.Simple; check.preserveAspect=true; check.gameObject.SetActive(false);
-            row.action=Button(Node("Stages",root,.735f,.09f,.972f,.425f),"World/button_gold.png"); row.guard=row.action.GetComponent<ResetPurchaseGuard>();
+            row.action=Button(Node("Stages",root,814f/1120,42f/260,1078f/1120,126f/260),"World/button_gold.png"); row.guard=row.action.GetComponent<ResetPurchaseGuard>();
             row.actionText=Label("Caption",(RectTransform)row.action.transform,37,Ink,.03f,.03f,.97f,.97f); row.actionText.text="Этапы"; row.actionText.font=font; row.actionText.alignment=TextAlignmentOptions.Center;
             return Save(root,"WorldLocationCardLayout");
         }
@@ -99,7 +97,7 @@ namespace IBM.Editor.UI
             if(locked)
             {
                 row.illustration.color=new Color(.55f,.58f,.64f,1);
-                Bounds(row.description.rectTransform,.295f,.20f,.70f,.63f);
+                Bounds(row.description.rectTransform,350f/1120,52f/260,766f/1120,148f/260);
             }
             PrefabUtility.SaveAsPrefabAsset(instance,Folder+instance.name+".prefab");
             UnityEngine.Object.DestroyImmediate(instance);
@@ -111,7 +109,10 @@ namespace IBM.Editor.UI
             root.gameObject.AddComponent<LayoutElement>().preferredWidth=180;
             var icon=root.gameObject.AddComponent<WorldDetailIcon>();
             var socket=Node("BrownBackground",root,.105f,.22f,.895f,1); Skin(socket,"Collections/Owner/Brown_Panel.png");
-            icon.icon=Skin(Inset("Portrait",socket,5),"EnemyPortraits/portrait_guard.png"); icon.icon.type=Image.Type.Simple; icon.icon.preserveAspect=true;
+            socket.gameObject.AddComponent<Mask>().showMaskGraphic=true;
+            icon.icon=Skin(Node("Portrait",socket,.10f,.10f,.90f,.90f),"EnemyPortraits/portrait_guard.png"); icon.icon.type=Image.Type.Simple; icon.icon.preserveAspect=true;
+            icon.portraitSource=icon.icon.sprite;
+            icon.portraitVisiblePixels=CollectionsScreenBuilder.VisiblePixels(icon.portraitSource);
             icon.caption=Label("Caption",root,28,Ink,0,0,1,.22f); icon.caption.text="Страж"; icon.caption.font=font; icon.caption.alignment=TextAlignmentOptions.Center;
             Save(root,"WorldDetailIcon");
         }
@@ -123,6 +124,19 @@ namespace IBM.Editor.UI
             var heading=Label("SelectedStageTitle",root,34,Color.white,.025f,.846f,.975f,.99f); heading.text="Выбран этап 7"; heading.font=font;
             // One combined sprite makes the header span the full width and overlap the body.
             Save(root,"WorldDetailsShell");
+        }
+
+        static void BuildSymbols()
+        {
+            var back=Node("WorldBackButton",null);back.sizeDelta=new Vector2(104,104);
+            var panel=Round(back,Color.white,18);panel.palette=UiPanelPalette.Blue;panel.raycastTarget=true;
+            back.gameObject.AddComponent<Button>().targetGraphic=panel;
+            var arrow=Node("Arrow",back,.17f,.17f,.83f,.83f).gameObject.AddComponent<WorldNavigationSymbol>();
+            arrow.kind=WorldNavigationSymbolKind.BackArrow;arrow.raycastTarget=false;
+            Save(back,"WorldBackButton");
+            var pin=Node("WorldCurrentLocationMarker",null);pin.sizeDelta=new Vector2(44,58);
+            var symbol=pin.gameObject.AddComponent<WorldNavigationSymbol>();symbol.kind=WorldNavigationSymbolKind.CurrentLocation;symbol.raycastTarget=false;
+            Save(pin,"WorldCurrentLocationMarker");
         }
 
         static GameObject Save(RectTransform root,string name)

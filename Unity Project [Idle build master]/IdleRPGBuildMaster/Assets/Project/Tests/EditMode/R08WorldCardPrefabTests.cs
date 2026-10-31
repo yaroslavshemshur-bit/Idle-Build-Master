@@ -37,7 +37,7 @@ namespace IBM.Tests.EditMode
             var card=Load("WorldLocationCardLayout");var row=card.GetComponent<WorldRowView>();
             var mask=card.transform.Find("ThumbnailMask").GetComponent<Mask>();
             Assert.That(mask,Is.Not.Null);Assert.That(mask.showMaskGraphic,Is.False);
-            Assert.That(mask.GetComponent<UiRoundedPanel>().radius,Is.EqualTo(22));
+            Assert.That(mask.GetComponent<UiRoundedPanel>().radius,Is.EqualTo(20));
             Assert.That(row.illustration.transform.parent,Is.EqualTo(mask.transform));
             Assert.That(row.illustration.GetComponent<AspectRatioFitter>().aspectMode,Is.EqualTo(AspectRatioFitter.AspectMode.EnvelopeParent));
             Assert.That(card.transform.Find("ThumbnailSocket"),Is.Null);
@@ -49,6 +49,18 @@ namespace IBM.Tests.EditMode
             var image=asset.transform.Find("BrownBackground").GetComponent<Image>();
             Assert.That(AssetDatabase.GetAssetPath(image.sprite),Is.EqualTo("Assets/Project/Art/UI/Collections/Owner/Brown_Panel.png"));
             Assert.That(icon.icon.transform.parent,Is.EqualTo(image.transform));
+            Assert.That(image.GetComponent<Mask>().showMaskGraphic,Is.True);
+            Assert.That(icon.icon.rectTransform.anchorMin.x,Is.EqualTo(.10f));
+            Assert.That(icon.icon.rectTransform.anchorMax.x,Is.EqualTo(.90f));
+            Assert.That(icon.portraitVisiblePixels.width,Is.LessThan(icon.portraitSource.texture.width),"Use R07 visible artwork bounds, not the full PNG.");
+            var instance=Object.Instantiate(asset);
+            try
+            {
+                var view=instance.GetComponent<WorldDetailIcon>();view.ApplyPortraitCrop();
+                Assert.That(view.icon.sprite.rect,Is.EqualTo(view.portraitVisiblePixels));
+                Assert.That(view.icon.sprite.texture,Is.SameAs(view.portraitSource.texture));
+            }
+            finally{Object.DestroyImmediate(instance);}
             Assert.That(icon.caption,Is.Not.Null);
         }
 
@@ -63,10 +75,35 @@ namespace IBM.Tests.EditMode
         [Test] public void StatusCapsuleUsesNativeRoundedLayersWithoutSettingsWhiteFrame()
         {
             var asset=Load("WorldStatusCapsule");var panel=asset.GetComponent<UiRoundedPanel>();
-            Assert.That(panel.palette,Is.EqualTo(UiPanelPalette.Custom));Assert.That(panel.radius,Is.EqualTo(30.5f));
+            Assert.That(panel.palette,Is.EqualTo(UiPanelPalette.Blue));Assert.That(panel.radius,Is.EqualTo(30.5f));
             Assert.That(panel.sprite,Is.Null);
-            Assert.That(asset.transform.Find("Rim").GetComponent<Image>().color,Is.Not.EqualTo(Color.white));
             Assert.That(asset.transform.Find("Caption"),Is.Not.Null);
+        }
+
+        [Test] public void BackUsesFullArrowGeometryAndButton()
+        {
+            var asset=Load("WorldBackButton");Assert.That(asset.GetComponent<Button>(),Is.Not.Null);
+            Assert.That(asset.GetComponentInChildren<WorldNavigationSymbol>().kind,Is.EqualTo(WorldNavigationSymbolKind.BackArrow));
+            Assert.That(asset.GetComponentsInChildren<TMPro.TMP_Text>(),Is.Empty,"Arrow cannot depend on a font glyph.");
+        }
+
+        [Test] public void CurrentMarkerUsesBlueLocationSymbol()
+        {
+            var symbol=Load("WorldCurrentLocationMarker").GetComponent<WorldNavigationSymbol>();
+            Assert.That(symbol.kind,Is.EqualTo(WorldNavigationSymbolKind.CurrentLocation));Assert.That(symbol.raycastTarget,Is.False);
+        }
+
+        [Test] public void CardContentHasAtLeastFortyReferencePixelsOfOuterPadding()
+        {
+            var card=Load("WorldLocationCardLayout");var row=card.GetComponent<WorldRowView>();
+            foreach(var name in new[]{"ThumbnailMask","ProgressTrack","Stages","WorldStatusCapsule","Title"})
+            {
+                var rect=(RectTransform)card.transform.Find(name);
+                float left=rect.anchorMin.x*1120+rect.offsetMin.x,right=rect.anchorMax.x*1120+rect.offsetMax.x;
+                float bottom=rect.anchorMin.y*260+rect.offsetMin.y,top=rect.anchorMax.y*260+rect.offsetMax.y;
+                Assert.That(left,Is.GreaterThanOrEqualTo(40),name+" left");Assert.That(1120-right,Is.GreaterThanOrEqualTo(40),name+" right");
+                Assert.That(bottom,Is.GreaterThanOrEqualTo(40),name+" bottom");Assert.That(260-top,Is.GreaterThanOrEqualTo(40),name+" top");
+            }
         }
     }
 }
