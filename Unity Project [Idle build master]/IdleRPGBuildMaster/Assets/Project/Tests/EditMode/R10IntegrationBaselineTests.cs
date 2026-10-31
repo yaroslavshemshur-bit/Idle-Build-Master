@@ -16,7 +16,7 @@ namespace IBM.Tests.EditMode
         internal static ContentCatalog Content(BalanceCatalog balance) => AssetDatabase.LoadAssetAtPath<GameContentAsset>(
             "Assets/Project/Content/Authoring/GameContent.asset").Compile(
                 new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),balance);
-        internal static VersionStamp Versions => new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,1,GameNumber.NumericVersion,Pcg32.AlgorithmVersion,
+        internal static VersionStamp Versions => new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,ResetRules.RulesVersion,GameNumber.NumericVersion,Pcg32.AlgorithmVersion,
             AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset").contentVersion);
         internal static void Set(object obj, string property, object value) => obj.GetType().GetProperty(property).SetValue(obj,value);
         internal static GameState State(ContentCatalog content, GameNumber exp)

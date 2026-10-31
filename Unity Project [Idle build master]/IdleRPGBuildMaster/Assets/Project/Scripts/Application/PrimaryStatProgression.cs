@@ -1,4 +1,5 @@
 using System;
+using System.Numerics;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -33,9 +34,15 @@ namespace IBM.Application
 
         public static GameNumber Cost(PrimaryStatKind stat, long nextPurchaseNumber, BalanceCatalog balance)
         {
-            if (balance == null) throw new ArgumentNullException(nameof(balance));
             if (nextPurchaseNumber <= 0) throw new ArgumentOutOfRangeException(nameof(nextPurchaseNumber));
-            var scale = balance.Require(new ContentId("primary.upgrade.cost.scale." + Suffix(stat)),
+            CostParameters(stat,balance,out var scale,out int power);
+            return GameNumber.Create(scale.Coefficient*BigInteger.Pow(new BigInteger(nextPurchaseNumber),power),scale.Exponent);
+        }
+
+        internal static void CostParameters(PrimaryStatKind stat,BalanceCatalog balance,out GameNumber scale,out int power)
+        {
+            if (balance == null) throw new ArgumentNullException(nameof(balance));
+            scale = balance.Require(new ContentId("primary.upgrade.cost.scale." + Suffix(stat)),
                 BalanceValueKind.Integer).Number;
             if (scale.CompareTo(GameNumber.Zero) <= 0)
                 throw new InvalidOperationException("Stat purchase cost scale must be positive.");
@@ -44,11 +51,7 @@ namespace IBM.Application
             double bounded = powerValue.ToBoundedDouble();
             if (bounded < 1 || bounded > 16 || Math.Truncate(bounded) != bounded)
                 throw new InvalidOperationException("Stat purchase cost power is outside the supported integer range.");
-            int power = (int)bounded;
-            var factor = GameNumber.FromInt64(nextPurchaseNumber);
-            var result = scale;
-            for (int i = 0; i < power; i++) result = result.Multiply(factor);
-            return result;
+            power = (int)bounded;
         }
 
         private static GameNumber Value(RunState run, BalanceCatalog balance, PrimaryStatKind stat,AccountState account)

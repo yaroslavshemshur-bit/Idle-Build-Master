@@ -25,8 +25,9 @@ namespace IBM.Presentation.UI
         public string Next { get; }
         public string Price { get; }
         public bool Available { get; }
-        public ResetQuoteData(string next,string price,bool available=true)
-        {Next=next??"";Price=price??"";Available=available;}
+        public bool Pending { get; }
+        public ResetQuoteData(string next,string price,bool available=true,bool pending=false)
+        {Next=next??"";Price=price??"";Available=available;Pending=pending;}
     }
     public sealed class ResetUpgradeData
     {
