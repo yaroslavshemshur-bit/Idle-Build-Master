@@ -33,6 +33,7 @@ Source of truth for game design and production decisions.
 - [Starter Collections](Content/Collections.md) — eight selected tracks, counters, rewards and offline rules; initial calibration.
 - [Location 01 — Goblin Outskirts / Goblin Camp](Content/Location_01_Mechanical_Baseline.md)
 - [Locations 02–04 — Iron Quarry, Raider Pass, Ash Citadel](Content/Locations_02_04.md) — enemies, Bosses, rewards, milestones and named drops.
+- [Фоны будущих локаций](GameDesign/06_World_and_First_Version.md#фоны-будущих-локаций) — пять визуальных заготовок из `MAterials/UI Screens/Backgrounds`; порядок и игровой контент пока не определены.
 - [World content ledger](Content/World_01_04_Ledger.json) — generated expansion of 400 ordinary profiles and four Bosses; design data, not runtime assets.
 
 Planned next:

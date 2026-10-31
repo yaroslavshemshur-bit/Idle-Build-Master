@@ -68,4 +68,20 @@ At D=280, base reset payout is 398,107 before Collection factors. This supports 
 
 ## Delivery boundary
 
+### Фоны будущих локаций
+
+По решению владельца от 2026-10-31 изображения в [MAterials/UI Screens/Backgrounds](<../../MAterials/UI Screens/Backgrounds/>) — визуальные заготовки **будущих локаций** для расширения мира. Рабочие названия соответствуют темам генерации:
+
+| Будущая локация | Файл фона |
+|---|---|
+| Amber Grove / Янтарная роща | [Cheerful Autumn Forest Battlefield.png](<../../MAterials/UI Screens/Backgrounds/Cheerful Autumn Forest Battlefield.png>) |
+| Frostvale / Снежная долина | [Snowy Evergreen Battle Landscape.png](<../../MAterials/UI Screens/Backgrounds/Snowy Evergreen Battle Landscape.png>) |
+| Sunstone Basin / Долина солнечного камня | [Cartoon Desert Canyon Game Background.png](<../../MAterials/UI Screens/Backgrounds/Cartoon Desert Canyon Game Background.png>) |
+| Elderstone Vale / Долина древних руин | [Peaceful Ruined Arch Countryside.png](<../../MAterials/UI Screens/Backgrounds/Peaceful Ruined Arch Countryside.png>) |
+| Ember Plain / Пепельная равнина | [Calm Volcanic Plain Battle Stage.png](<../../MAterials/UI Screens/Backgrounds/Calm Volcanic Plain Battle Stage.png>) |
+
+Номера, порядок открытия, противники, боссы, награды и баланс этих локаций пока не определены. Наличие фонов не расширяет текущую цепочку локаций 01–04 и не назначает им замену. Перед подключением нужны проверка стиля и композиции на боевом макете с шестью врагами и боссом, затем интеграция и проверка в Unity; эта запись не означает, что проверки выполнены.
+
+### Текущий объём поставки
+
 Design includes enemy/stat/reward profiles, all milestone placements, Boss parameters, named drops and the missing stat-unlocked Power effect definitions. Runtime/Unity assets still require implementation. Actual clear time, economy pace and viable builds must be measured by bots; mathematical coverage of the access graph is not proof of combat reachability.
