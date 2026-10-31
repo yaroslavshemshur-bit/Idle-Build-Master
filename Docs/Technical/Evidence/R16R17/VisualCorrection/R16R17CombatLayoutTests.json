@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "duration": 0.45,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.AuthoredHeaderUsesRequiredGroupsAndCurrentAutoState",
+      "Status": "Passed",
+      "Duration": 0.1254714,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.CompactPrefabKeepsInspectAndBakedAlphaBounds",
+      "Status": "Passed",
+      "Duration": 0.0038123,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,180,102)",
+      "Status": "Passed",
+      "Duration": 0.0014339,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,72,48)",
+      "Status": "Passed",
+      "Duration": 0.0001037,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,0,0)",
+      "Status": "Passed",
+      "Duration": 0.0001251,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,144,96)",
+      "Status": "Passed",
+      "Duration": 0.0000913,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.SlotsSurviveRemovalAndResetForNewEncounter",
+      "Status": "Passed",
+      "Duration": 0.002564,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Этап\",\"location-03\",2,\"Этап 3-2\")",
+      "Status": "Passed",
+      "Duration": 0.0007043,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Stage\",\"location-01\",6,\"Stage 1-6\")",
+      "Status": "Passed",
+      "Duration": 0.0000673,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

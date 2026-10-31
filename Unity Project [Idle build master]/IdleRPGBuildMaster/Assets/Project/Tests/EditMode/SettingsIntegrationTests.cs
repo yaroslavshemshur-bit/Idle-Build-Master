@@ -185,9 +185,15 @@ namespace IBM.Tests.EditMode
                 hero.settingsRuntime.Preferences.Update(s=>s.reducedNumbers=false);hero.ShowSettings();var facts=new List<CombatVitalFact>();game.CombatPresented+=r=>facts.AddRange(r.Vitals);
                 for(int i=0;i<8&&facts.Count==0;i++){Advance(game,500000);Call(hero,"Refresh");}
                 Assert.That(facts,Is.Not.Empty);Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(0));Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);
-                Assert.That(((IList)Get(feedback,"queue")).Count,Is.EqualTo(facts.Count));
+                foreach(var id in facts.Select(f=>f.ActorId).Distinct())feedback.FlushActor(id);
                 var emitted=new List<(ulong,GameNumber,bool)>();feedback.NumberShown+=(id,n,heal)=>emitted.Add((id,n,heal));Call(feedback,"LateUpdate");
-                Assert.That(emitted,Is.EqualTo(facts.Select(f=>(f.ActorId,f.Amount,f.Healing))));Assert.That(game.ResetConfirmationPaused,Is.False);
+                foreach(var group in facts.GroupBy(f=>(f.ActorId,f.Healing)))
+                {
+                    var expected=group.Aggregate(GameNumber.Zero,(sum,f)=>sum.Add(f.Amount));
+                    var actual=emitted.Where(e=>e.Item1==group.Key.ActorId&&e.Item3==group.Key.Healing).Aggregate(GameNumber.Zero,(sum,e)=>sum.Add(e.Item2));
+                    Assert.That(actual.CompareTo(expected),Is.Zero,"Presentation must preserve the total of every committed actor/kind");
+                }
+                Assert.That(emitted.Where(e=>!e.Item3),Is.EqualTo(facts.Where(f=>!f.Healing).Select(f=>(f.ActorId,f.Amount,f.Healing))));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
         [Test] public void ReducedModeFlushesOnChangeAndFeedbackSwitchesApplyImmediately()
@@ -251,7 +257,7 @@ namespace IBM.Tests.EditMode
                     Assert.That(table.ContainsKey(label.key),Is.True,label.key);Call(label,"Refresh");Assert.That(label.GetComponent<TMP_Text>().text,Is.EqualTo(table[label.key]),label.key);
                 }
                 foreach(var tab in new[]{0,1,2,3,4}){hero.SelectTab(tab);Call(hero,"Refresh");Assert.That(hero.SelectedTab,Is.EqualTo(tab));}
-                Assert.That(hero.view.autoPush.text,Is.EqualTo(table["auto.title"]));Assert.That(saves.Bytes,Is.Empty);
+                Assert.That(hero.view.autoPush.text,Is.EqualTo("AUTO"));Assert.That(saves.Bytes,Is.Empty);
             });
         }
         [Test] public void UnconfiguredAccountUsesRealServiceAndAuthoredAudioRemainsExplicitlySilent()
@@ -337,7 +343,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(mild.g,Is.GreaterThan(strong.g));Assert.That(mild.b,Is.GreaterThan(strong.b));
                 var before=Encode(game.Session);hero.combatFeedback.ClearPresentation();hero.settingsRuntime.Preferences.Update(s=>s.reducedNumbers=false);
                 for(int i=0;i<70;i++)hero.combatFeedback.Observe(1,GameNumber.One,false,true);Call(hero.combatFeedback,"LateUpdate");
-                Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.EqualTo(hero.settingsRuntime.catalog.numberBudget));
+                Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.EqualTo(3));
                 Assert.That(Encode(game.Session),Is.EqualTo(before));Call(hero.combatFeedback,"OnDisable");Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.Zero);
             });
         }

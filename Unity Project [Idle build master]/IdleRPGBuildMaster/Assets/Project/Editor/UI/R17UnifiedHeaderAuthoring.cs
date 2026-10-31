@@ -32,7 +32,7 @@ namespace IBM.Editor.UI
         {r.anchorMin=new Vector2(x0,y0);r.anchorMax=new Vector2(x1,y1);r.offsetMin=r.offsetMax=Vector2.zero;r.localScale=Vector3.one;}
         static void Skin(Button button,string name,bool sliced=true)
         {
-            var im=button.GetComponent<Image>();var sprite=Sprite(name);im.sprite=sprite;im.overrideSprite=sprite;im.color=Color.white;im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=!sliced;
+            var im=button.GetComponent<Image>();var sprite=Sprite(name);im.sprite=sprite;im.overrideSprite=sprite;im.color=Color.white;im.type=sliced?Image.Type.Sliced:Image.Type.Simple;im.preserveAspect=!sliced;if(name=="auto_tab")im.pixelsPerUnitMultiplier=1;
             if(im is UiRoundedPanel rounded){rounded.palette=UiPanelPalette.Custom;rounded.paletteSprites=new[]{sprite};}
             var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=Color.white;colors.pressedColor=new Color(.87f,.82f,.72f);colors.disabledColor=new Color(.59f,.59f,.59f,.55f);button.colors=colors;
         }
@@ -45,9 +45,9 @@ namespace IBM.Editor.UI
             layout.plaque=(RectTransform)v.locationButton.transform;layout.settings=(RectTransform)v.settingsButton.transform;layout.collections=(RectTransform)h.collections.transform;layout.auto=(RectTransform)v.autoPushButton.transform;
             Skin(v.locationButton,"location_01_plaque",false);
             foreach(var graphic in v.locationButton.GetComponentsInChildren<Graphic>(true))if(graphic.gameObject!=v.locationButton.gameObject)graphic.gameObject.SetActive(false);
-            v.location.gameObject.SetActive(true);Bounds(v.location.rectTransform,.08f,.54f,.92f,.84f);v.location.alignment=TextAlignmentOptions.Center;v.location.enableAutoSizing=true;v.location.fontSizeMax=44;v.location.fontSizeMin=24;
-            v.stage.transform.SetParent(v.locationButton.transform,false);v.stage.gameObject.SetActive(true);Bounds(v.stage.rectTransform,.1f,.30f,.9f,.54f);v.stage.fontSize=32;v.stage.alignment=TextAlignmentOptions.Center;
-            h.dotsRoot.SetParent(v.locationButton.transform,false);h.dotsRoot.gameObject.SetActive(true);Bounds(h.dotsRoot,.12f,.13f,.88f,.29f);h.complete=Sprite("pip_complete");h.pending=Sprite("pip_pending");
+            v.location.gameObject.SetActive(true);Bounds(v.location.rectTransform,.08f,.48f,.92f,.90f);v.location.alignment=TextAlignmentOptions.Center;v.location.enableAutoSizing=true;v.location.fontSizeMax=64;v.location.fontSizeMin=40;
+            v.stage.transform.SetParent(v.locationButton.transform,false);v.stage.gameObject.SetActive(true);Bounds(v.stage.rectTransform,.1f,.27f,.9f,.53f);v.stage.enableAutoSizing=false;v.stage.fontSize=44;v.stage.alignment=TextAlignmentOptions.Center;
+            h.dotsRoot.SetParent(v.locationButton.transform,false);h.dotsRoot.gameObject.SetActive(true);Bounds(h.dotsRoot,.12f,.08f,.88f,.27f);h.complete=Sprite("pip_complete");h.pending=Sprite("pip_pending");
             v.stageButton.gameObject.SetActive(false);v.worldButton.gameObject.SetActive(false);
             Skin(v.settingsButton,"button_beige");Skin(h.collections,"button_beige");
             var rewards=v.GetComponent<HeaderRewardView>()??v.gameObject.AddComponent<HeaderRewardView>();
@@ -63,14 +63,17 @@ namespace IBM.Editor.UI
             layout.reward=(RectTransform)rewards.button.transform;
             Skin(v.autoPushButton,"auto_tab");h.autoIcon.gameObject.SetActive(false);
             v.autoPush.gameObject.SetActive(true);v.autoPushState.gameObject.SetActive(true);Bounds(v.autoPush.rectTransform,.06f,.05f,.64f,.95f);Bounds(v.autoPushState.rectTransform,.64f,.05f,.96f,.95f);
-            foreach(var t in new[]{v.autoPush,v.autoPushState}){t.enableAutoSizing=true;t.fontSizeMin=18;t.fontSizeMax=40;t.alignment=TextAlignmentOptions.Center;var loc=t.GetComponent<UiCatalogLabel>();if(loc!=null)Object.DestroyImmediate(loc);}
+            foreach(var t in new[]{v.autoPush,v.autoPushState}){t.enableAutoSizing=true;t.fontSizeMin=40;t.fontSizeMax=48;t.alignment=TextAlignmentOptions.Center;var loc=t.GetComponent<UiCatalogLabel>();if(loc!=null)Object.DestroyImmediate(loc);}
             v.autoPush.text="AUTO";v.autoPush.color=new Color(.09f,.11f,.22f);v.autoPushState.text="ON";v.autoPushState.color=new Color(.09f,.62f,.15f);
-            v.autoPushButton.transform.SetSiblingIndex(v.panel.GetSiblingIndex()+1);
+            v.autoPushButton.transform.SetSiblingIndex(v.dialog.transform.GetSiblingIndex()-1);
+            var seam=v.autoPushButton.transform.Find("PanelSeam") as RectTransform;if(seam==null)seam=Node("PanelSeam",v.autoPushButton.transform);
+            var seamImage=seam.GetComponent<Image>()??seam.gameObject.AddComponent<Image>();seamImage.color=new Color(232/255f,214/255f,190/255f);seamImage.raycastTarget=false;
+            Bounds(seam,.025f,0,.975f,0);seam.offsetMin=new Vector2(0,-10);seam.offsetMax=new Vector2(0,4);seam.SetAsFirstSibling();
             var purchase=v.panel.Find("Viewport/Content/PurchasePanel");v.expButton.transform.SetParent(purchase,false);Bounds((RectTransform)v.expButton.transform,.32f,.82f,.54f,.985f);
             foreach(var graphic in v.expButton.GetComponentsInChildren<Graphic>(true))if(graphic.gameObject!=v.expButton.gameObject)graphic.gameObject.SetActive(false);
             var expImage=v.expButton.GetComponent<Image>();expImage.color=Color.clear;
             if(expImage is UiRoundedPanel expRounded){expRounded.palette=UiPanelPalette.Custom;expRounded.paletteSprites=null;}
-            v.multiplier.gameObject.SetActive(true);Bounds(v.multiplier.rectTransform,.36f,0,1,1);v.multiplier.color=new Color(.09f,.11f,.22f);v.multiplier.enableAutoSizing=true;v.multiplier.fontSizeMin=18;v.multiplier.fontSizeMax=34;
+            v.multiplier.gameObject.SetActive(true);Bounds(v.multiplier.rectTransform,.36f,0,1,1);v.multiplier.color=new Color(.09f,.11f,.22f);v.multiplier.enableAutoSizing=true;v.multiplier.fontSizeMin=40;v.multiplier.fontSizeMax=48;
             var expIcon=v.expButton.transform.Find("CompactExpIcon") as RectTransform;if(expIcon==null)expIcon=Node("CompactExpIcon",v.expButton.transform);
             var ei=expIcon.GetComponent<Image>()??expIcon.gameObject.AddComponent<Image>();ei.sprite=Sprite("icon_exp");ei.preserveAspect=true;ei.raycastTarget=false;expIcon.gameObject.SetActive(true);Bounds(expIcon,0,.08f,.36f,.92f);
             layout.Apply();LowerWindowLayout.Apply(v);

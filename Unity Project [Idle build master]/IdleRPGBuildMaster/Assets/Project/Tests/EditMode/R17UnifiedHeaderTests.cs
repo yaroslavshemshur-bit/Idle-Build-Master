@@ -36,6 +36,11 @@ namespace IBM.Tests.EditMode
                 Assert.That(v.stage.transform.parent,Is.EqualTo(v.locationButton.transform));Assert.That(v.expButton.transform.parent.name,Is.EqualTo("PurchasePanel"));
                 Assert.That(v.autoPush.gameObject.activeSelf,Is.True);Assert.That(v.autoPushState.gameObject.activeSelf,Is.True);
                 Assert.That(v.panel.localScale,Is.EqualTo(Vector3.one));
+                Assert.That(layout.plaque.rect.width/shell.rect.width,Is.EqualTo(.60f).Within(.001));
+                Assert.That(v.location.fontSizeMax,Is.GreaterThanOrEqualTo(64));Assert.That(v.stage.fontSize,Is.GreaterThanOrEqualTo(44));
+                Assert.That(v.multiplier.fontSizeMin,Is.GreaterThanOrEqualTo(40));
+                Assert.That(layout.auto.Find("PanelSeam"),Is.Not.Null);
+                v.combatHeader.Refresh(10,3,true);foreach(var dot in v.combatHeader.dotsRoot.GetComponentsInChildren<UnityEngine.UI.Image>())Assert.That(dot.rectTransform.rect.width,Is.GreaterThan(30));
             }finally{UnityEngine.Object.DestroyImmediate(root);}
         }
         [Test] public void DailyThenActivityThenCheckmarkAndNextDayUsesConfirmedRights()

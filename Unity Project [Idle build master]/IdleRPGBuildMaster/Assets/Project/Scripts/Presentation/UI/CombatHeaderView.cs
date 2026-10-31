@@ -25,7 +25,7 @@ namespace IBM.Presentation.UI
                 var dot=dots[i];dot.gameObject.SetActive(i<required);if(i>=required)continue;
                 dot.sprite=i<cleared?complete:pending;dot.color=Color.white;
                 var r=dot.rectTransform;r.anchorMin=r.anchorMax=new Vector2((i+.5f)/required,.5f);
-                r.anchoredPosition=Vector2.zero;r.sizeDelta=Vector2.one*Mathf.Clamp(dotsRoot.rect.width/required-3,4,26);
+                r.anchoredPosition=Vector2.zero;r.sizeDelta=Vector2.one*Mathf.Min(dotsRoot.rect.height,Mathf.Clamp(dotsRoot.rect.width/required-6,4,44));
             }
         }
     }

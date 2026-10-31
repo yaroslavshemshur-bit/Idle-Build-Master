@@ -1,0 +1,42 @@
+{
+  "uniquePassed": 63,
+  "suites": {
+    "LowerWindowLayoutTests": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R16R17CombatLayoutTests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R17UnifiedHeaderTests": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "SettingsIntegrationTests": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "playMode": false,
+  "visualAcceptance": false,
+  "files": {
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Prefabs\\UI\\HeroScreen\\UiRoot.prefab": "c4353210042214011bd1884aa0fd5bf8f0fbf16f3c8ce90fe1e08df4ddc0dea4",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Editor\\UI\\R17UnifiedHeaderAuthoring.cs": "4acf3e851d9fb84b3542791f56dbf1a81f78749ba516bf915331d3a8f3df6a88",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\UnifiedCombatHeaderLayout.cs": "545a2dcadb2c7fc30d2cc6231274c5269767ef611e433578209319cbc6991c93",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\CombatHeaderView.cs": "92fa4a80f3a496dfdf21e340fc16eff0ef19cfac78e287c9e44b90d25b095217",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\HeroCombatFeedback.cs": "fa2650238edb8c240156096a47dbabb498f0903d74de67728636e37ccd9fbaf1"
+  }
+}

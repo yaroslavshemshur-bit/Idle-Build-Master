@@ -12,7 +12,7 @@ namespace IBM.Presentation.UI
             var shell=(RectTransform)transform;float w=shell.rect.width,h=shell.rect.height,s=w/1206;
             if(w<=0||h<=0)return;
             float side=ButtonSide(w,h),top=18*s,gap=12*s;
-            Place(plaque,.02f*w,top,.79f*w,.79f*w*435/1536);
+            Place(plaque,.20f*w,top,.60f*w,.60f*w*435/1536);
             Place(settings,.98f*w-side,top,side,side);
             Place(collections,.98f*w-side,top+side+gap,side,side);
             Place(reward,.98f*w-side,top+2*(side+gap),side,side);
