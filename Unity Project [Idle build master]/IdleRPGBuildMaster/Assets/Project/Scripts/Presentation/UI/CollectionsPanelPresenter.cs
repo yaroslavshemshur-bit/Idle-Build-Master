@@ -48,7 +48,7 @@ namespace IBM.Presentation.UI
         Vector2 lastSize;
         CollectionClaimGuard allGuard,detailGuard;
         public static string T(string id)=>GameLocalization.Text("collections."+id);
-        public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
+        public static string Percent(double f)=>"+"+((f-1)*100).ToString("0.##",UiNumber.Culture(GameLocalization.Language))+"%";
         static string Bonus(CollectionBonus b)=>T(b==CollectionBonus.Exp?"bonus.exp":b==CollectionBonus.Vitality?"bonus.vit":"bonus.reset");
         public static string RewardValue(CollectionDefinition d,int tier)
         {var reward=d.Rewards[tier-1];return reward.Bonus==CollectionBonus.PortableEquip?T("retention.label"):Bonus(reward.Bonus)+" "+Percent(reward.Factor);}
@@ -177,9 +177,9 @@ namespace IBM.Presentation.UI
             var r=Find(detailId);if(r==null){CloseDetail();return;}var d=r.Definition;
             detailGuard?.Bind(d.Id+":"+(r.Claimed+1));
             detailTitle.text=GameLocalization.Text(d.Id);
-            string body=GameLocalization.Text(d.Id+".rule")+"\n\n"+T("lifetime")+": "+r.Counter.ToString("N0")+"\n"+T("earned")+": "+r.Earned+"   ·   "+T("claimed")+": "+r.Claimed+"\n\n"+T("received")+": "+TrackReward(r)+"\n\n";
+            string body=GameLocalization.Text(d.Id+".rule")+"\n\n"+T("lifetime")+": "+r.Counter.ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+T("earned")+": "+r.Earned+"   ·   "+T("claimed")+": "+r.Claimed+"\n\n"+T("received")+": "+TrackReward(r)+"\n\n";
             if(d.Unique)body+=T(r.HasCopy?"copy.yes":"copy.no")+"\n"+GameLocalization.Text(d.Id+".effect")+"\n\n";
-            for(int i=1;i<=d.Thresholds.Count;i++)body+=T("tier")+" "+i+"  ·  "+d.Thresholds[i-1].ToString("N0")+"\n"+Reward(d,i)+"\n"+T(i<=r.Claimed?"received":i<=r.Earned?"ready":"later")+"\n\n";
+            for(int i=1;i<=d.Thresholds.Count;i++)body+=T("tier")+" "+i+"  ·  "+d.Thresholds[i-1].ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+Reward(d,i)+"\n"+T(i<=r.Claimed?"received":i<=r.Earned?"ready":"later")+"\n\n";
             body+=Source(r)+"\n\n"+T(d.Id=="C003"?"offline.no":"offline.yes")+"\n"+T("footer");
             detailBody.text=body;detailActionText.text=r.Available>0?T("claim")+" · "+T("tier")+" "+(r.Claimed+1):T(r.Complete?"complete":"no.rewards");
             detailAction.interactable=r.Available>0&&!busy;
@@ -190,7 +190,7 @@ namespace IBM.Presentation.UI
             int tier=r.Available>0?r.Claimed+1:Math.Min(r.Earned+1,d.Thresholds.Count);long threshold=d.Thresholds[tier-1];
             detailProgress.Set((float)Math.Min(1,(double)r.Counter/threshold),r.Available>0?catalog.progressGreen:catalog.progressBlue);
             detailProgress.gameObject.SetActive(!d.Unique&&!r.Complete);
-            detailProgressText.text=r.Complete?T("complete"):Math.Min(r.Counter,threshold).ToString("N0")+" / "+threshold.ToString("N0");
+            detailProgressText.text=r.Complete?T("complete"):Math.Min(r.Counter,threshold).ToString("N0",UiNumber.Culture(GameLocalization.Language))+" / "+threshold.ToString("N0",UiNumber.Culture(GameLocalization.Language));
             double exp=TrackFactor(r,CollectionBonus.Exp),vit=TrackFactor(r,CollectionBonus.Vitality),reset=TrackFactor(r,CollectionBonus.Reset);
             // One-time finds have no useful tier ladder. Show their reward once,
             // clearly labelled as a preview until it is claimed.
@@ -213,7 +213,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<d.Thresholds.Count;i++)
             {
                 if(i==tierViews.Count)tierViews.Add(Instantiate(tierPrefab,detailTiers));
-                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind(T("tier")+" "+(i+1)+" · "+T("goal")+" "+d.Thresholds[i].ToString("N0"),Reward(d,i+1),T(i<r.Claimed?"claimed.short":i<r.Earned?"ready.short":"later.short"),i<r.Claimed,width);
+                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind(T("tier")+" "+(i+1)+" · "+T("goal")+" "+d.Thresholds[i].ToString("N0",UiNumber.Culture(GameLocalization.Language)),Reward(d,i+1),T(i<r.Claimed?"claimed.short":i<r.Earned?"ready.short":"later.short"),i<r.Claimed,width);
             }
             for(int i=d.Thresholds.Count;i<tierViews.Count;i++)tierViews[i].gameObject.SetActive(false);
         }

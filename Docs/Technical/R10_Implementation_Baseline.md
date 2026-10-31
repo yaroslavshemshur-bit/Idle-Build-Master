@@ -1,3 +1,23 @@
+# R10.5 — актуальный formatter и UI
+
+Статус: на проверке управляющего чата. База dev/23ea5f7, ветка feature/r10-5-number-formatting. R10.4 принята; числовое ядро, экономика и сохранения не менялись. Schema3/Rules2/Numeric2/RNG1.
+
+API и контракт: [R09 §8](R09_Large_Numbers_Contract.md#8-отображение--отдельный-контракт). UiNumber: NumberProfile.Compact/Participant/Detail, явный language; старые Format(n) выбирают Compact и GameLocalization.Language, Format(n, decimals) сохранен для callers. Range форматирует оба конца; Percent/Multiplier/Exact — семантические вспомогательные API. Ratio остается только графической полосой.
+
+| Consumers | Профиль/поведение |
+|---|---|
+| HeroScreenPresenter, EquipmentCard/Swap, HeroCombatFeedback, World/Reset panels | Compact; автоматический перенос групп, RU/EN |
+| HeroInformation, PowerDescriptionText, R19 PowerChoice | Compact величины/множители, локализованные вероятности; длительности остаются длительностями |
+| HeroInformation primary details | Detail текущего/приобретенного/baseline без потери коэффициента |
+| R20 CombatParticipantView | Participant; урон с двумя концами; accuracy/evasion величины; атрибуты/урон раскрываются нажатием в Detail |
+| CollectionCard/CollectionsPanel | Точные long counters с явно заданной игровой culture; проценты локализованы |
+| Reset projections | Сохранены ~ для оценок, ... для pending; formatter не участвует в доступности/списании |
+
+Проверки R10.5: **223/223 уникальных результатов**, compile0/0; R105Formatting22, D09 regression3, Participant16, R19/PowerChoice29, Hero24, Reset76, Collections32, Settings21. D09 закрыт: 999950→1M (одна дробная), перенос scientific→1e45, tiny nonzero→scientific. Три прежних строгих cases стали обычными regression tests без Explicit. Исторические evidence не менялись. Новые доказательства: R10.5-Baseline.json/Latest и Compilation.json в Docs/UI/Verification, runner Tools/Codex/Run-R105Checks.ps1. Нулевой фильтр имени файла R19 не засчитан; выполнен настоящий partial class PowerChoiceIntegrationTests. История сохраняет попытки и source SHA256, не складывает повторы.
+
+Ограничения: Layout R20 проверен в существующих EditMode fixtures RU/EN1206×2622 и1080×1920, включая detail toggle. Полный Int64 exponent и все длинные detail на устройстве визуально не приняты. Владелец проверяет перенос, шрифты, смену языка, detail, ~ и ... в игре. Performance acceptance остается R10.6: прежние38,42мс/порция Editor не закрыты. R10.6/R12 не начаты. Материалы R15/чужие untracked файлы сохранены и не включаются в коммиты.
+
+## Принятая база R10.4 и R10.3
 # R10 — актуальная интеграционная база после R10.4
 
 2026-10-31. R10.4: **Принята и интегрирована в dev (`465145c`)**. База `dev / 62ff852`, ветка `feature/r10-4-persistence`; Управляющий чат повторил 244/244 проверки на финальном коде; evidence `5b6222c`. R10.3 принята и интегрирована (681/681); исторические отчеты/evidence не изменялись. Текущий [отчет R10.4](../Правки/Reports/R10.4.md); авторитетный протокол — [05 Persistence §5](05_Persistence_and_Services.md#5-durable-local-commit--r104).

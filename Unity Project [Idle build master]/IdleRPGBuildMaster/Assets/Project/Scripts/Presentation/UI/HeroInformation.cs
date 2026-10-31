@@ -58,9 +58,9 @@ namespace IBM.Presentation.UI
             var parameter=data.PrimaryParameters[index];
             var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
                 catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),catalog.Sprite(new[]{"str","vit","agi","dex"}[index]));
-            content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
-            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value));
-            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline));
+            content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value,NumberProfile.Detail,GameLocalization.Language));
+            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value,NumberProfile.Detail,GameLocalization.Language));
+            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline,NumberProfile.Detail,GameLocalization.Language));
             foreach(var source in parameter.Sources)
             {
                 string label=GameLocalization.Text("r03.source."+source.Category);
@@ -122,7 +122,7 @@ namespace IBM.Presentation.UI
                 })};
             });
         }
-        static string Seconds(double value)=>value.ToString("0.0",CultureInfo.InvariantCulture)+GameLocalization.Text("seconds.short");
+        static string Seconds(double value)=>value.ToString("0.0",UiNumber.Culture(GameLocalization.Language))+GameLocalization.Text("seconds.short");
         void HookEffectInformation(ActorHudView hud)
         {
             for(int i=0;i<hud.effectIcons.Length;i++)
@@ -162,9 +162,9 @@ namespace IBM.Presentation.UI
             if(text==key)return Info("effect.description");
             return text.Replace("{magnitude}",UiNumber.Format(d.Magnitude))
                 .Replace("{percent}",UiNumber.Format(d.Magnitude.Multiply(GameNumber.FromInt64(100))))
-                .Replace("{chance}",(d.Probability*100).ToString("0.##",CultureInfo.InvariantCulture))
-                .Replace("{duration}",(d.Duration.Microseconds/1000000d).ToString("0.###",CultureInfo.InvariantCulture))
-                .Replace("{cooldown}",(d.Cooldown.Microseconds/1000000d).ToString("0.###",CultureInfo.InvariantCulture));
+                .Replace("{chance}",(d.Probability*100).ToString("0.##",UiNumber.Culture(GameLocalization.Language)))
+                .Replace("{duration}",(d.Duration.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)))
+                .Replace("{cooldown}",(d.Cooldown.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)));
         }
     }
 }

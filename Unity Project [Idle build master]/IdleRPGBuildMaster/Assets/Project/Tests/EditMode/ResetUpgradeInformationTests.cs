@@ -20,7 +20,7 @@ namespace IBM.Tests.EditMode
                 var snapshot=port.session.ReadResetScreen();
                 var exp=ResetScreenProjection.Information(snapshot,"exp",0,hero.view.reset.catalog);
                 Assert.That(Parameter(exp,"r05.current"),Is.EqualTo("×1"));
-                Assert.That(Parameter(exp,"r05.after"),Is.EqualTo("×1.5"));
+                Assert.That(Parameter(exp,"r05.after"),Is.EqualTo(GameLocalization.Language=="ru"?"×1,5":"×1.5"));
                 Assert.That(Parameter(exp,"r05.price"),Is.EqualTo("10"));
                 var equipment=ResetScreenProjection.Information(snapshot,"equipment",0,hero.view.reset.catalog);
                 Assert.That(Parameter(equipment,"r05.current"),Is.EqualTo("0%"));
@@ -143,11 +143,11 @@ namespace IBM.Tests.EditMode
                 popup.Scroll.verticalNormalizedPosition=.4f;
                 Assert.That(port.session.Execute(Buy(port.session,"exp")).Status,Is.EqualTo(CommandStatus.Applied));
                 Call(hero,"Refresh");
-                popup.RefreshContent();Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo("×1.5"));
+                popup.RefreshContent();Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo(GameLocalization.Language=="ru"?"×1,5":"×1.5"));
                 Assert.That(popup.Scroll.verticalNormalizedPosition,Is.EqualTo(.4f).Within(.01));
                 panel.SelectMode(1);GameLocalization.SetLanguage("ru");popup.RefreshContent();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.exp.name")));
-                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("10"));
+                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("~10"));
                 panel.Rows.Single(r=>r.Data.Id=="equipment").info.onClick.Invoke();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.equipment.name")));
                 Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo("0%"));
