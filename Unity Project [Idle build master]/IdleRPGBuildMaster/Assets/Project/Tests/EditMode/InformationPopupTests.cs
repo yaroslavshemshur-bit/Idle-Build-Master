@@ -70,9 +70,9 @@ namespace IBM.Tests.EditMode
             var data=new HeroScreenData();Set(data,"EncounterId","encounter");Set(data,"EncounterActive",true);Set(data,"PowerOffer",new string[0]);
             Set(data,"Actors",new[]{new ActorData(actor,false,0,new System.Collections.Generic.List<EffectData>{first})});Model(hero,data);
             hero.ShowEffectInformation(7,first);var popup=Popup();
-            Assert.That(popup.Data.Parameters[1].Value,Does.Contain("1.2"));
+            Assert.That(popup.Data.Parameters[1].Value,Does.Contain(1.2.ToString("0.0",UiNumber.Culture(GameLocalization.Language))));
             Set(data,"Actors",new[]{new ActorData(actor,false,0,new System.Collections.Generic.List<EffectData>{new EffectData("P005.stun",1,.6,12,100,2,"hero")})});popup.RefreshContent();
-            Assert.That(popup.Data.Parameters[1].Value,Does.Contain("0.6"));
+            Assert.That(popup.Data.Parameters[1].Value,Does.Contain(0.6.ToString("0.0",UiNumber.Culture(GameLocalization.Language))));
             var other=new EffectData("P005.stun",1,9,13,200,9,"hero");
             Set(data,"Actors",new[]{new ActorData(actor,false,0,new System.Collections.Generic.List<EffectData>{other})});popup.RefreshContent();
             Assert.That(popup.Data.Parameters[1].Value,Is.EqualTo(GameLocalization.Text("info.ended")));

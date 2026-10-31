@@ -73,7 +73,7 @@ namespace IBM.Tests.EditMode
         [Test] public void CloseReturnsToPreviousEquipmentPanel()
         {WithUI((h,g,s)=>{h.ShowEquippedItems();h.OpenWorld();h.view.world.close.onClick.Invoke();Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.equipment.gameObject.activeSelf);Assert.AreEqual(1,h.SelectedTab);});}
         [Test] public void BottomTabLeavesWorldNormally()
-        {WithUI((h,g,s)=>{h.OpenWorld();h.view.tabs[4].onClick.Invoke();Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.collections.gameObject.activeSelf);Assert.AreEqual(Color.white,h.view.worldButton.image.color);});}
+        {WithUI((h,g,s)=>{h.OpenWorld();h.view.tabs[4].onClick.Invoke();Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.GetComponent<ShopPanel>().window.gameObject.activeSelf);Assert.IsFalse(h.view.collections.gameObject.activeSelf);Assert.AreEqual(Color.white,h.view.worldButton.image.color);});}
         [Test] public void BrowseLockedStageDoesNotChangeFarmOrSave()
         {WithUI((h,g,s)=>{var before=Encode(g.Session);h.OpenWorld();h.view.world.OpenLocation("location-01");h.view.world.SelectStage("location-01.stage-08");Assert.AreEqual("location-01.stage-08",h.view.world.SelectedStageId);Assert.IsFalse(h.view.world.farm.interactable);CollectionAssert.AreEqual(before,Encode(g.Session));Assert.IsEmpty(s.Bytes);});}
         [Test] public void SuccessfulFarmRefreshesHudAndPersistsFreshBattle()
