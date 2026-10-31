@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "duration": 0.64,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.0023185,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.0002474,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1206,2622)",
+      "Status": "Passed",
+      "Duration": 0.1691034,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1080,1920)",
+      "Status": "Passed",
+      "Duration": 0.0676699,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

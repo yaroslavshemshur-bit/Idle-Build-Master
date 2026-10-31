@@ -1,0 +1,16 @@
+{
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/RewardsRuntime.cs": "a5f416e8e021c5a730c16a431321f1a89f7aa8c166e7312497b97de9efefa497",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R16R17Authoring.cs": "70ae496f43df9fd967c539ea6b98ba7e298c9ca18dc89d78262285c96c18c2e1",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R17UnifiedHeaderAuthoring.cs": "04a2d2a5c1d47b96b85d693976fd0fd7ba8e7d6738442fc68e6d5daa52fcab7b",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab": "9a1f3233964c3edecd6dac5dd607eac7d485a06575be8d92a4ead4ceefd64fd1",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeaderRewardView.cs": "c7a602101e363982282d644057d6554f1c6905360837e9f8e5f2c1a527f90cbf",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/UnifiedCombatHeaderLayout.cs": "965bd03966407040fb26d2ccd5992a1f70ac992d4133aa29141066b01eb5acc7",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/BattleBackdropLayout.cs": "e0bf0e20e36e7849948a4792772e9afaade9b4593711e367b0015abddd0d82a1",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPort.cs": "4be70d9ea9ae3755d69535ffabe8847bd1bd45611ae0f2b06e8dc9e9c90ce100",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs": "f82052f3fa39eb1da2d9f39f6edc90412d03c8989e46d9fed69b89b4e9fa35a0",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/LowerWindowLayout.cs": "0c5992469548106550ae4acce465c1c7ecd26286649a8aa60a690e1fae74c6bf",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/RewardsPanel.cs": "13be9721b7bb443a01b6bea5fec721c8c8739d5f0d495be7e93ab39d25671dd7",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R17UnifiedHeaderTests.cs": "6e2a1b5dc7b1bc28738430633cb4aaeb44dbcdb0bd77c109d08437f0f8383237",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R16R17CombatLayoutTests.cs": "5ad86586a432a1916409fc054748eb196d66bf7f5978d0103f1058bb2ec139c5",
+  "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R12RewardsUiTests.cs": "fcfc30e69ffd1f290c6543c2eafb2e2ecaf8dc99457be53a49196a85c1c958e4"
+}
