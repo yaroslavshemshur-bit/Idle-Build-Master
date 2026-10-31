@@ -1,6 +1,6 @@
 # 05 — Persistence, offline progression and service integration
 
-**Status:** §5 implemented in R10.4 (2026-10-31), pending management review. Other service/migration sections remain capability contracts unless explicitly implemented.
+**Status:** §5 implemented in R10.4 (2026-10-31), accepted and merged into dev (`465145c`). Other service/migration sections remain capability contracts unless explicitly implemented.
 **Sources:** Architecture Requirements §2, §4, §31–34, §38, §45; owner decisions A01–A13 in document 02.
 
 ## 1. Operating modes
