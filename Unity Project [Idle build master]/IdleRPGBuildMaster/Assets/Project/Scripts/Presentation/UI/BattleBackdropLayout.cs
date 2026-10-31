@@ -21,6 +21,7 @@ namespace IBM.Presentation.UI
                 var camera=canvas!=null&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null;
                 var a=RectTransformUtility.WorldToScreenPoint(camera,corners[0]);var b=RectTransformUtility.WorldToScreenPoint(camera,corners[2]);
                 bottom=a.y+(b.y-a.y)*panelTop;
+                if(safeArea.GetComponentInChildren<UnifiedCombatHeaderLayout>(true)!=null)bottom-=UnifiedCombatHeaderLayout.LowerInset*(b.x-a.x)/1206;
             }
             var bounds=body.sprite.bounds;var cover=CombatComposition.Cover(viewport,bottom,bounds.size.x/bounds.size.y);
             float scale=cover.width/worldCamera.pixelWidth*(2*worldCamera.orthographicSize*worldCamera.aspect)/bounds.size.x;

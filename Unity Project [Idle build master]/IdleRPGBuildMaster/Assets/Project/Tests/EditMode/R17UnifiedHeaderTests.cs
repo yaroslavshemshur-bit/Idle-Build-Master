@@ -1,0 +1,72 @@
+using System;
+using IBM.Application;
+using IBM.Presentation;
+using IBM.Presentation.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+namespace IBM.Tests.EditMode
+{
+    public sealed class R17UnifiedHeaderTests
+    {
+        sealed class Port:IRewardsScreenPort,IRewardsProgressPort
+        {
+            public AccountRewards rewards=new AccountRewards();public int claim;public bool busy;
+            public AccountRewards ReadRewards()=>rewards;
+            public string RewardsError=>null;public bool RewardsBusy=>busy;
+            public long DisplayActiveTicks=>rewards.ActiveTicks;
+            public void ClaimDaily(int kind){claim=kind;busy=true;}
+            public void CheckRewardTime(){}
+        }
+        [TestCase(1206,2340)][TestCase(1080,1800)][TestCase(1206,2622)][TestCase(1080,1680)]
+        public void AuthoredControlsStaySquareAndAutoTouchesNativeWindow(int w,int h)
+        {
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
+            try
+            {
+                root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(w,h);
+                var v=root.GetComponentInChildren<HeroScreenView>(true);var layout=v.GetComponent<UnifiedCombatHeaderLayout>();Assert.That(layout,Is.Not.Null);
+                var shell=(RectTransform)v.transform;LowerWindowLayout.Bounds((RectTransform)shell.parent,0,0,1,1);Canvas.ForceUpdateCanvases();layout.Apply();LowerWindowLayout.Apply(v);Canvas.ForceUpdateCanvases();
+                foreach(var r in new[]{layout.settings,layout.collections,layout.reward})Assert.That(r.rect.width,Is.EqualTo(r.rect.height).Within(.01));
+                Assert.That(layout.plaque.anchoredPosition.y,Is.EqualTo(layout.settings.anchoredPosition.y).Within(.01));
+                Assert.That(layout.auto.rect.width,Is.GreaterThan(layout.auto.rect.height*2));
+                float panelTop=(1-LowerWindowLayout.Top)*shell.rect.height-v.panel.offsetMax.y;
+                Assert.That(-layout.auto.anchoredPosition.y+layout.auto.rect.height-panelTop,Is.EqualTo(2*shell.rect.width/1206).Within(.01));
+                Assert.That(v.worldButton.gameObject.activeSelf,Is.False);Assert.That(v.stageButton.gameObject.activeSelf,Is.False);
+                Assert.That(v.stage.transform.parent,Is.EqualTo(v.locationButton.transform));Assert.That(v.expButton.transform.parent.name,Is.EqualTo("PurchasePanel"));
+                Assert.That(v.autoPush.gameObject.activeSelf,Is.True);Assert.That(v.autoPushState.gameObject.activeSelf,Is.True);
+                Assert.That(v.panel.localScale,Is.EqualTo(Vector3.one));
+            }finally{UnityEngine.Object.DestroyImmediate(root);}
+        }
+        [Test] public void DailyThenActivityThenCheckmarkAndNextDayUsesConfirmedRights()
+        {
+            var r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(1));
+            r.LoginClaimed=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);Assert.That(HeaderRewardView.Done(r),Is.False);
+            r.ActiveTicks=AccountRewards.RequiredTicks;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero,"Timer reaching zero alone is not claim authority");
+            r.ActiveCompleted=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(2));
+            r.ActiveClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.True);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
+            r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.Done(r),Is.False);Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(1));
+        }
+        [TestCase(0,"15:00")][TestCase(1,"15:00")][TestCase(10000000,"14:59")][TestCase(8999999999,"00:01")][TestCase(9000000000,"00:00")]
+        public void CountdownRoundsUp(long ticks,string text)=>Assert.That(HeaderRewardView.Countdown(ticks),Is.EqualTo(text));
+        [Test] public void DisplayInterpolationCannotCrossDayOrAwardExtraTime()
+        {
+            long from=new DateTime(2026,11,1,12,0,0,DateTimeKind.Utc).Ticks;string day=AccountRewards.Day(from);
+            Assert.That(RewardsRuntime.DisplayTicks(0,day,from,from+12*TimeSpan.TicksPerSecond),Is.EqualTo(12*TimeSpan.TicksPerSecond));
+            Assert.That(RewardsRuntime.DisplayTicks(100,day,from,from-1),Is.EqualTo(100));
+            Assert.That(RewardsRuntime.DisplayTicks(100,day,from,from+TimeSpan.TicksPerDay),Is.EqualTo(100));
+            Assert.That(RewardsRuntime.DisplayTicks(AccountRewards.RequiredTicks-1,day,from,from+100),Is.EqualTo(AccountRewards.RequiredTicks));
+        }
+        [Test] public void HeaderUsesExistingPopupAndDoesNotRepeatBusyClaim()
+        {
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
+            try
+            {
+                var v=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var header=v.GetComponent<HeaderRewardView>();var port=new Port();header.Bind(v,p.catalog,port,()=>true);
+                header.Click();Assert.That(v.dialog.GetComponent<InformationPopup>(),Is.Not.Null);Assert.That(port.claim,Is.Zero);
+                port.rewards.LoginEligible=true;header.Click();Assert.That(port.claim,Is.EqualTo(1));port.claim=0;header.Click();Assert.That(port.claim,Is.Zero);
+                port.rewards.LoginClaimed=port.rewards.ActiveClaimed=true;header.Refresh();Assert.That(header.label.text,Is.EqualTo("✓"));Assert.That(header.icon.gameObject.activeSelf,Is.False);
+            }finally{UnityEngine.Object.DestroyImmediate(root);}
+        }
+    }
+}

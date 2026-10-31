@@ -60,6 +60,7 @@ namespace IBM.Presentation.UI
             offerKey="";selectedPower=null;powerInfoId=null;choiceDialog=false;browsingChoicePowers=false;
             view.powerChoice?.Bind(null);view.powerChoice?.gameObject.SetActive(false);SetPowerInfo(false);view.dialog.SetActive(false);
             RewardsPanel.Ensure(view,catalog).Bind(value as IRewardsScreenPort);
+            view.GetComponent<HeaderRewardView>()?.Bind(view,catalog,value as IRewardsScreenPort,()=>!RequiredChoice());
             shop=ShopPanel.Ensure(view,catalog);shop.Bind(value as IShopScreenPort);
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
@@ -168,7 +169,7 @@ namespace IBM.Presentation.UI
                 view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
-            view.expButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Hero));
+            view.expButton.onClick.AddListener(()=>{if(RequiredChoice())return;if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)ShowDialog(catalog.Text("exp"),catalog.Text("exp.info"),false);else SelectTab((int)GameplayPanel.Hero);});
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);
             view.locationButton.onClick.AddListener(OpenWorld);
@@ -452,13 +453,13 @@ namespace IBM.Presentation.UI
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
             if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
-            view.multiplier.text=catalog.Text("exp.multiplier")+" ×"+UiNumber.Format(model.ExpMultiplier);
+            view.multiplier.text=(view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"×":catalog.Text("exp.multiplier")+" ×")+UiNumber.Format(model.ExpMultiplier);
             if(shop!=null){shop.RefreshView(!RequiredChoice());if(RequiredChoice())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Магазин","Shop");}
             view.crystals.text=(port as IRewardsScreenPort)?.ReadRewards().Balance.ToString(CultureInfo.InvariantCulture)??"0";
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
             view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
-            view.autoPush.text=catalog.Text("auto.title");view.autoPushState.text=catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
+            view.autoPush.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"AUTO":catalog.Text("auto.title");view.autoPushState.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?(model.AutoPush?"ON":"OFF"):catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
             bool fortify=model.IsBoss&&model.BossPhase=="fortify";view.progress.transform.parent.gameObject.SetActive(fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
             if(view.combatHeader!=null){view.stageTrack.SetActive(false);view.battles.gameObject.SetActive(model.IsBoss);view.combatHeader.Refresh(model.IsBoss?1:model.Required,model.Clears,model.AutoPush);}

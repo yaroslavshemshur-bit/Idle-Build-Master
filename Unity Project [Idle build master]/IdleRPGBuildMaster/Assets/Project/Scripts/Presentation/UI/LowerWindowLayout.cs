@@ -14,6 +14,8 @@ namespace IBM.Presentation.UI
             rect.anchorMin = new Vector2(0, Bottom);
             rect.anchorMax = new Vector2(1, Top);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var header=rect.GetComponentInParent<UnifiedCombatHeaderLayout>();
+            if(header!=null)rect.offsetMax=new Vector2(0,-UnifiedCombatHeaderLayout.LowerInset*((RectTransform)header.transform).rect.width/1206);
             if (background != null) CopySkin(rect.GetComponent<Image>(), background);
         }
 

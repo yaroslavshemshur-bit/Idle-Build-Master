@@ -34,6 +34,7 @@ namespace IBM.Presentation.UI
             // Use an ordinary scroll-content row; the header's right side already owns both wallets.
             var open=Button(view.panel.Find("Viewport/Content"),"button_gold",()=>{if(port!=null){overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}},out openLabel);
             open.gameObject.name="OpenRewards";open.gameObject.AddComponent<LayoutElement>().preferredHeight=80;open.transform.SetAsFirstSibling();
+            if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)open.gameObject.SetActive(false);
             overlay=Node("RewardsOverlay",view.dialog.transform.parent);Fill(overlay);var shade=overlay.gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.65f);
             card=Node("RewardsCard",overlay);card.anchorMin=new Vector2(.05f,.15f);card.anchorMax=new Vector2(.95f,.85f);card.offsetMin=card.offsetMax=Vector2.zero;
             var bg=card.gameObject.AddComponent<Image>();bg.sprite=Resources.Load<Sprite>("InfoPopup/panel_cream");bg.type=Image.Type.Sliced;

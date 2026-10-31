@@ -73,6 +73,7 @@ namespace IBM.Editor.UI
         }
         public static void ConfigureHeader(HeroScreenView view)
         {
+            if(R17UnifiedHeaderAuthoring.Available){R17UnifiedHeaderAuthoring.Configure(view);return;}
             var header=view.combatHeader;if(header==null)header=view.gameObject.AddComponent<CombatHeaderView>();view.combatHeader=header;
             Anchors((RectTransform)view.locationButton.transform,.02f,.925f,.32f,.98f);
             Anchors((RectTransform)view.stageButton.transform,.35f,.923f,.65f,.978f);

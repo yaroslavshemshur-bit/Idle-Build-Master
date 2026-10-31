@@ -39,7 +39,7 @@ namespace IBM.Tests.EditMode
                 header.Refresh(10,3,true);var dots=header.dotsRoot.GetComponentsInChildren<Image>();Assert.That(dots.Length,Is.EqualTo(10));Assert.That(dots.Count(d=>d.sprite==header.complete),Is.EqualTo(3));Assert.That(header.autoIcon.sprite,Is.EqualTo(header.autoOn));
                 header.Refresh(7,2,false);dots=header.dotsRoot.GetComponentsInChildren<Image>();Assert.That(dots.Length,Is.EqualTo(7));Assert.That(dots.Count(d=>d.sprite==header.complete),Is.EqualTo(2));Assert.That(header.autoIcon.sprite,Is.EqualTo(header.autoOff));
                 header.Refresh(10,0,true);Assert.That(header.dotsRoot.GetComponentsInChildren<Image>().Length,Is.EqualTo(10));
-                Assert.That(header.collections,Is.Not.Null);Assert.That(view.autoPush.gameObject.activeSelf,Is.False);
+                Assert.That(header.collections,Is.Not.Null);Assert.That(view.autoPush.gameObject.activeSelf,Is.True);
             }finally{Object.DestroyImmediate(root);}
         }
         [Test] public void CompactPrefabKeepsInspectAndBakedAlphaBounds()

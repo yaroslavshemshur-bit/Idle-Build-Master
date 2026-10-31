@@ -44,7 +44,7 @@ namespace IBM.Tests.EditMode
                 root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(1206,height*(1206f/width));
                 var view=root.GetComponentInChildren<HeroScreenView>(true);var presenter=root.GetComponentInChildren<HeroScreenPresenter>(true);
                 var panel=RewardsPanel.Ensure(view,presenter.catalog);var port=new Port();panel.Bind(port);LowerWindowLayout.Apply(view);Canvas.ForceUpdateCanvases();
-                var entry=view.panel.Find("Viewport/Content/OpenRewards");Assert.That(entry,Is.Not.Null);Assert.That(entry.GetSiblingIndex(),Is.Zero);
+                var entry=view.panel.Find("Viewport/Content/OpenRewards");Assert.That(entry,Is.Not.Null);Assert.That(entry.GetSiblingIndex(),Is.Zero);Assert.That(entry.gameObject.activeSelf,Is.False);
                 Assert.That(view.panel.Find("CrystalWallet").gameObject.activeSelf,Is.True);Assert.That(view.panel.Find("ExpWallet").gameObject.activeSelf,Is.True);
                 entry.GetComponent<Button>().onClick.Invoke();Assert.That(Field<TMP_Text>(panel,"heading").text,Does.Contain("9223372036854775807"));
                 var claims=Field<Button[]>(panel,"claims");Assert.That(claims.Length,Is.EqualTo(2));foreach(var claim in claims){Assert.That(claim.interactable,Is.True);claim.onClick.Invoke();}Assert.That(port.Claims,Is.EqualTo(3));
