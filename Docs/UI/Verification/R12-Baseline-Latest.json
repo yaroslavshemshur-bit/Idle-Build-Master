@@ -1,10 +1,6 @@
 {
-  "failed": 1,
   "skipped": 0,
-  "passed": 192,
-  "includeExplicit": false,
-  "uniqueLatest": 193,
-  "inconclusive": 0,
+  "failed": 0,
   "results": [
     {
       "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1080,1920)",
@@ -590,490 +586,707 @@
     {
       "FullName": "IBM.Tests.EditMode.R12LiveTimeTests.PublicEndpointReturnsFreshUtcTwice",
       "Status": "Passed",
-      "Duration": 0.6523718,
+      "Duration": 0.8140508,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.ActualResetTinyPayoutUsesPayoutNotRoundedBalance",
       "Status": "Passed",
-      "Duration": 0.120136,
+      "Duration": 0.3274455,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.CollectionClaimAllOwnEffectsAndThresholdsAreAtomic",
       "Status": "Passed",
-      "Duration": 0.1030797,
+      "Duration": 0.1011148,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyCommitFailureAndCommitThenException(AfterPublish)",
       "Status": "Passed",
-      "Duration": 0.0337727,
+      "Duration": 0.0301106,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyCommitFailureAndCommitThenException(BeforePublish)",
       "Status": "Passed",
-      "Duration": 0.0402717,
+      "Duration": 0.0495582,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.LifecycleExclusionsComposeWithoutPausingCombat",
       "Status": "Passed",
-      "Duration": 0.0134877,
+      "Duration": 0.0115286,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.MigrationFaultKeepsOriginalAndResolvesCommit(AfterPublish)",
       "Status": "Passed",
-      "Duration": 0.0424745,
+      "Duration": 0.0255612,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.MigrationFaultKeepsOriginalAndResolvesCommit(BeforePublish)",
       "Status": "Passed",
-      "Duration": 0.0409841,
+      "Duration": 0.0366599,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.MigrationMarksCurrentBossRunWithoutInventingHistory",
       "Status": "Passed",
-      "Duration": 0.036397,
+      "Duration": 0.0109276,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.NumericOneStillUnsupportedWithoutReplacingFiles",
       "Status": "Passed",
-      "Duration": 0.0328102,
+      "Duration": 0.0312769,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RewardedBossUsesCurrentRunReceipt(False)",
       "Status": "Passed",
-      "Duration": 0.0544697,
+      "Duration": 0.0594428,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RewardedBossUsesCurrentRunReceipt(True)",
       "Status": "Passed",
-      "Duration": 0.0196494,
+      "Duration": 0.0573876,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",False,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1337719,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",False,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1365432,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",False,True,False)",
+      "Status": "Passed",
+      "Duration": 0.1214784,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",False,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1131206,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1511827,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",True,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1441814,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",True,True,False)",
+      "Status": "Passed",
+      "Duration": 0.181993,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"ad\",True,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1539375,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",False,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1142882,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",False,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1181072,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",False,True,False)",
+      "Status": "Passed",
+      "Duration": 0.1180957,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",False,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1185286,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1425905,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",True,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1882784,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",True,True,False)",
+      "Status": "Passed",
+      "Duration": 0.1480352,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"focus\",True,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1488003,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",False,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1142992,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",False,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1149896,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",False,True,False)",
+      "Status": "Passed",
+      "Duration": 0.1146976,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",False,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1148795,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",True,False,False)",
+      "Status": "Passed",
+      "Duration": 0.1843555,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",True,False,True)",
+      "Status": "Passed",
+      "Duration": 0.1482273,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",True,True,False)",
+      "Status": "Passed",
+      "Duration": 0.1470221,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(\"pause\",True,True,True)",
+      "Status": "Passed",
+      "Duration": 0.1436191,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.SixTiersMigrationPreservesProgressAndPublishesBeforeActivation",
       "Status": "Passed",
-      "Duration": 0.0504694,
+      "Duration": 0.0492106,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry",
-      "Status": "Failed",
-      "Duration": 0.4437622,
-      "Message": "  The 600-second excluded gap must not become active after retry.\r\n  Expected: less than 110000000\r\n  But was:  6100329130\r\n",
-      "StackTrace": "at IBM.Tests.EditMode.R12RewardsPersistenceTests.StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry () [0x0023b] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R12RewardsPersistenceTests.cs:145\r\n"
+      "Status": "Passed",
+      "Duration": 0.0555835,
+      "Message": null,
+      "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.UiReadsOnlyDurablyConfirmedBalance(AfterPublish)",
       "Status": "Passed",
-      "Duration": 0.024416,
+      "Duration": 0.0243678,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.UiReadsOnlyDurablyConfirmedBalance(BeforePublish)",
       "Status": "Passed",
-      "Duration": 0.0266297,
+      "Duration": 0.0257603,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(14,45)",
       "Status": "Passed",
-      "Duration": 0.0091295,
+      "Duration": 0.0101442,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(3,10)",
       "Status": "Passed",
-      "Duration": 0.2154645,
+      "Duration": 0.0239078,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(30,70)",
       "Status": "Passed",
-      "Duration": 0.0107776,
+      "Duration": 0.010222,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(60,105)",
       "Status": "Passed",
-      "Duration": 0.0089641,
+      "Duration": 0.0116019,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(7,25)",
       "Status": "Passed",
-      "Duration": 0.0108187,
+      "Duration": 0.03579,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayThresholdTable(90,150)",
       "Status": "Passed",
-      "Duration": 0.010511,
+      "Duration": 0.01307,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ActiveDayWithoutClaimSurvivesExpiration",
       "Status": "Passed",
-      "Duration": 0.0201412,
+      "Duration": 0.0125787,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.AllCollectionThresholdsArePaidTogether",
       "Status": "Passed",
-      "Duration": 0.0107507,
+      "Duration": 0.0113933,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.BossOnlyOncePerRun",
       "Status": "Passed",
-      "Duration": 0.0113394,
+      "Duration": 0.0133878,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.BothDailyClaimsAreSeparateAndPersisted",
       "Status": "Passed",
-      "Duration": 0.0562699,
+      "Duration": 0.0143192,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.CachedPublicResponseRejected(\"60\",null)",
       "Status": "Passed",
-      "Duration": 0.0186916,
+      "Duration": 0.0110609,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.CachedPublicResponseRejected(\"garbage\",null)",
       "Status": "Passed",
-      "Duration": 0.0291032,
+      "Duration": 0.0085833,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.CachedPublicResponseRejected(null,\"HIT\")",
       "Status": "Passed",
-      "Duration": 0.0228803,
+      "Duration": 0.0115368,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ConsistentResyncDoesNotMoveMonotonicAnchorBackward",
       "Status": "Passed",
-      "Duration": 0.0104089,
+      "Duration": 0.009083,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ContradictionSuspendsUntilConsistentResponse",
       "Status": "Passed",
-      "Duration": 0.010144,
+      "Duration": 0.0107607,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExactCredit(0L,1L,1L)",
       "Status": "Passed",
-      "Duration": 0.0112586,
+      "Duration": 0.0103529,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExactCredit(9007199254740992L,1L,9007199254740993L)",
       "Status": "Passed",
-      "Duration": 0.0085101,
+      "Duration": 0.0196646,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExactCredit(9223372036854775806L,1L,long.MaxValue)",
       "Status": "Passed",
-      "Duration": 0.010868,
+      "Duration": 0.0319083,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExactDebit",
       "Status": "Passed",
-      "Duration": 0.0099573,
+      "Duration": 0.0096502,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExactDtoRoundtrip",
       "Status": "Passed",
-      "Duration": 0.0092479,
+      "Duration": 0.0122465,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExcludedIntervalsDoNotAccrue(\"advertisement\")",
       "Status": "Passed",
-      "Duration": 0.0108257,
+      "Duration": 0.0113143,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExcludedIntervalsDoNotAccrue(\"background\")",
       "Status": "Passed",
-      "Duration": 0.0101805,
+      "Duration": 0.0124325,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ExcludedIntervalsDoNotAccrue(\"focus\")",
       "Status": "Passed",
-      "Duration": 0.00827,
+      "Duration": 0.0092078,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidCredit(-1L,0L)",
       "Status": "Passed",
-      "Duration": 0.0123954,
+      "Duration": 0.0111148,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidCredit(0L,-1L)",
       "Status": "Passed",
-      "Duration": 0.0127955,
+      "Duration": 0.008316,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidCredit(long.MaxValue,1L)",
       "Status": "Passed",
-      "Duration": 0.0373047,
+      "Duration": 0.0112617,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidDebit(-1L,0L)",
       "Status": "Passed",
-      "Duration": 0.0100464,
+      "Duration": 0.0101233,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidDebit(0L,1L)",
       "Status": "Passed",
-      "Duration": 0.011013,
+      "Duration": 0.0095788,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.InvalidDebit(1L,-1L)",
       "Status": "Passed",
-      "Duration": 0.0086986,
+      "Duration": 0.0086615,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.MidnightSplitsAndExpiresWithoutRestart",
       "Status": "Passed",
-      "Duration": 0.0093488,
+      "Duration": 0.0096241,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.MonotonicDiscontinuityNeedsHttps",
       "Status": "Passed",
-      "Duration": 0.0102813,
+      "Duration": 0.0102117,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.NetworkLossAfterSyncKeepsContinuousClock",
       "Status": "Passed",
-      "Duration": 0.0121168,
+      "Duration": 0.010552,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RealApiShapeAndHttpDate",
       "Status": "Passed",
-      "Duration": 0.0218202,
+      "Duration": 0.0291511,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RejectUntrustedResponses(\"backward\")",
       "Status": "Passed",
-      "Duration": 0.0096656,
+      "Duration": 0.0102011,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RejectUntrustedResponses(\"late\")",
       "Status": "Passed",
-      "Duration": 0.0099837,
+      "Duration": 0.0387823,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RejectUntrustedResponses(\"midnight\")",
       "Status": "Passed",
-      "Duration": 0.0099823,
+      "Duration": 0.008588,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RejectUntrustedResponses(\"old-day\")",
       "Status": "Passed",
-      "Duration": 0.0089772,
+      "Duration": 0.0104676,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.RejectUntrustedResponses(\"old-request\")",
       "Status": "Passed",
-      "Duration": 0.0085713,
+      "Duration": 0.0096706,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ReplayIntervalAfter1025OperationsAndReload",
       "Status": "Passed",
-      "Duration": 0.0676408,
+      "Duration": 0.0891764,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(0,0)",
       "Status": "Passed",
-      "Duration": 0.0108404,
+      "Duration": 0.029117,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(1,10)",
       "Status": "Passed",
-      "Duration": 0.0123969,
+      "Duration": 0.010309,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(100,150)",
       "Status": "Passed",
-      "Duration": 0.0099789,
+      "Duration": 0.0107225,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(20,60)",
       "Status": "Passed",
-      "Duration": 0.0091107,
+      "Duration": 0.0094947,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(5,30)",
       "Status": "Passed",
-      "Duration": 0.0353685,
+      "Duration": 0.0110803,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ResetThresholdTable(50,100)",
       "Status": "Passed",
-      "Duration": 0.0094075,
+      "Duration": 0.0108138,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.SaveFailureCannotPublishClaim(False)",
       "Status": "Passed",
-      "Duration": 0.0141122,
+      "Duration": 0.0141686,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.SaveFailureCannotPublishClaim(True)",
       "Status": "Passed",
-      "Duration": 0.0114282,
+      "Duration": 0.0148536,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.SixFourFiveMinutesAcrossReloads",
       "Status": "Passed",
-      "Duration": 0.0125036,
+      "Duration": 0.0105985,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.StartWithoutNetworkCannotEstablishClock",
       "Status": "Passed",
-      "Duration": 0.0110567,
+      "Duration": 0.0112468,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.StorageDelayCrossingMidnightRequiresAnotherFreshResponse",
       "Status": "Passed",
-      "Duration": 0.0093546,
+      "Duration": 0.010984,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.ThresholdOverflowLeavesPaidMarksUnchanged",
       "Status": "Passed",
-      "Duration": 0.011285,
+      "Duration": 0.0104816,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsTests.TinyPositiveResetAndZeroPayout",
       "Status": "Passed",
-      "Duration": 0.0100533,
+      "Duration": 0.0119657,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.TransportFailureClassification(ConnectionError,0,NotReachable,\"NetworkRequired\")",
+      "Status": "Passed",
+      "Duration": 0.0361064,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.TransportFailureClassification(ConnectionError,0,ReachableViaLocalAreaNetwork,\"TimeServiceUnavailable\")",
+      "Status": "Passed",
+      "Duration": 0.0101592,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.TransportFailureClassification(DataProcessingError,200,ReachableViaCarrierDataNetwork,\"TimeServiceUnavailable\")",
+      "Status": "Passed",
+      "Duration": 0.0091852,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.TransportFailureClassification(ProtocolError,429,NotReachable,\"TimeServiceUnavailable\")",
+      "Status": "Passed",
+      "Duration": 0.0151933,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.TransportFailureClassification(ProtocolError,503,ReachableViaLocalAreaNetwork,\"TimeServiceUnavailable\")",
+      "Status": "Passed",
+      "Duration": 0.0118469,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.0005336,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.0058385,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1080,1920)",
       "Status": "Passed",
-      "Duration": 0.0956901,
+      "Duration": 0.1174964,
       "Message": null,
       "StackTrace": null
     },
     {
       "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1206,2622)",
       "Status": "Passed",
-      "Duration": 0.7621589,
+      "Duration": 0.4606469,
       "Message": null,
       "StackTrace": null
     },
@@ -1357,5 +1570,9 @@
       "Message": null,
       "StackTrace": null
     }
-  ]
+  ],
+  "inconclusive": 0,
+  "uniqueLatest": 224,
+  "includeExplicit": false,
+  "passed": 224
 }

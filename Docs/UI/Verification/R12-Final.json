@@ -1,6 +1,10 @@
 {
-  "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
-  "uniqueLatest": 192,
+  "uniqueLatest": 224,
+  "retainedUnchanged": 123,
+  "recordedUtc": "2026-10-31T16:49:56.5385015Z",
+  "failed": 0,
+  "recheckedUnique": 101,
+  "limits": "After review fc4e077: 101/101 affected results on final production code; 123 unchanged regressions retain previous run provenance. Full-class reruns supersede obsolete parameter cases, history including original review failure retained. Review regression body/assertions unchanged. No Play Mode, native UI automation, full suite, build, IL2CPP, device, bots or R10.6/performance.",
   "classes": [
     {
       "class": "CollectionsIntegrationTests",
@@ -47,9 +51,9 @@
     {
       "class": "R12LiveTimeTests",
       "filter": "IBM.Tests.EditMode.R12LiveTimeTests",
-      "utc": "2026-10-31T16:24:25.5275271Z",
-      "commit": "d8529edc1e72e8434455c8a6ef0729ccf81bca51",
-      "sourceSha256": "2D527725D8FDEF5FDC01E3A131DF97FC9B231896A1A9489AB180FE7A35EB0AF0",
+      "utc": "2026-10-31T16:46:21.1038837Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "EB90FCC9B885FCB0C6264DC2D58B1D86B30F5000D8A6F310B25C2D9C454E8F2B",
       "summary": {
         "total": 1,
         "passed": 1,
@@ -61,12 +65,12 @@
     {
       "class": "R12RewardsPersistenceTests",
       "filter": "IBM.Tests.EditMode.R12RewardsPersistenceTests",
-      "utc": "2026-10-31T16:34:06.0996602Z",
-      "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
-      "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+      "utc": "2026-10-31T16:47:47.2652491Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3",
       "summary": {
-        "total": 14,
-        "passed": 14,
+        "total": 39,
+        "passed": 39,
         "failed": 0,
         "skipped": 0,
         "inconclusive": 0
@@ -75,12 +79,12 @@
     {
       "class": "R12RewardsTests",
       "filter": "IBM.Tests.EditMode.R12RewardsTests",
-      "utc": "2026-10-31T16:33:59.21693Z",
-      "commit": "c1e5928a6be56c7ca2208cb3814ddd84ded0f323",
-      "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
+      "utc": "2026-10-31T16:46:08.3037828Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "EB90FCC9B885FCB0C6264DC2D58B1D86B30F5000D8A6F310B25C2D9C454E8F2B",
       "summary": {
-        "total": 52,
-        "passed": 52,
+        "total": 57,
+        "passed": 57,
         "failed": 0,
         "skipped": 0,
         "inconclusive": 0
@@ -89,12 +93,12 @@
     {
       "class": "R12RewardsUiTests",
       "filter": "IBM.Tests.EditMode.R12RewardsUiTests",
-      "utc": "2026-10-31T16:31:16.6743449Z",
-      "commit": "1aa0005c227a598c80fa2b759f10473a4418bc93",
-      "sourceSha256": "D270F01E4635E00B19946AFDF26D46355506B6A927BA87709407A65DB63C20F7",
+      "utc": "2026-10-31T16:47:54.0544551Z",
+      "commit": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+      "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3",
       "summary": {
-        "total": 2,
-        "passed": 2,
+        "total": 4,
+        "passed": 4,
         "failed": 0,
         "skipped": 0,
         "inconclusive": 0
@@ -115,10 +119,9 @@
       }
     }
   ],
+  "reviewBase": "fc4e0776d34753cf45aad87ebf69ba84ccc08952",
+  "commit": "4deb5f7a54fee0ca948fb6d8e09947185e21b45f",
+  "passed": 224,
   "skipped": 0,
-  "failed": 0,
-  "limits": "Scoped EditMode only; latest results per test, no sum of repeated runs. No Play Mode, visual/native automation, full suite, build, IL2CPP, device, bots or performance. Later changes after d8529ed touched only RewardTime/RewardsRuntime/R12 tests and RewardsPanel; affected R12 classes were repeated. Startup HTTP 400 after domain reload produced no test results; retry succeeded.",
-  "recordedUtc": "2026-10-31T16:34:44.0582138Z",
-  "sourceSha256": "D2CF8C5EBCC1BEF0177CB5701E3656E8AA7CD01C3F78B921B16F1402FAD38EA5",
-  "passed": 192
+  "sourceSha256": "3EADDADC3987A2A0A8B3C407E3D5A08B7576EECC8453D3CEA88D0B709DBB46F3"
 }
