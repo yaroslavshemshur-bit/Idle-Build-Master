@@ -1,0 +1,3896 @@
+{
+  "schema": 2,
+  "mode": "owner-approved compact HUD direction",
+  "method": "Offline SVG geometry with original PNG image references; sharp rasterizes diagrams. No Unity.",
+  "sourceHashes": {
+    "atlas": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "sha256": "e37d7eea8570b4cb2d4420a790d866dc69c650039652f6447f16f9ab12be858d"
+    },
+    "hob": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_hobgoblin_guard.png",
+      "sha256": "4de5d77f58159d8f7824de8a2dcefb34004cfd116e3d8a20a63a4810807fba08"
+    },
+    "boss": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/EnemySprites/enemy_goblin_chieftain.png",
+      "sha256": "5d1c9dd9804dfa7578d65880cc65cfb60173fd85e6ab82b6f4a7963068927a4f"
+    },
+    "lower": {
+      "path": "MAterials/UI Screens/World/Mockups/World_Locations_v1.png",
+      "sha256": "56bd29b3865d5b781e0eab63ba1532a474e9e752fc4ec8cec3af3c2b0f136582"
+    },
+    "hud": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/ActorHud.prefab",
+      "sha256": "ce374985050e53371db5f2a97c505274bdb3072bd74f48bd588a1c3ddda721bf"
+    },
+    "shell": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "sha256": "b63ab7c015c2c8dd49f804ed7f3c5d62f0ac6d62e0845a608e1f829df2e685bd"
+    }
+  },
+  "profiles": [
+    {
+      "id": "1206x2622_safe",
+      "w": 1206,
+      "h": 2622,
+      "top": 180,
+      "bot": 102,
+      "note": "Синтетический профиль: верх 180 / низ 102 px"
+    },
+    {
+      "id": "1080x1920_safe",
+      "w": 1080,
+      "h": 1920,
+      "top": 72,
+      "bot": 48,
+      "note": "Синтетический профиль: верх 72 / низ 48 px"
+    },
+    {
+      "id": "1206x2622_zero",
+      "w": 1206,
+      "h": 2622,
+      "top": 0,
+      "bot": 0,
+      "note": "Контроль без системных отступов"
+    },
+    {
+      "id": "1080x1920_stress",
+      "w": 1080,
+      "h": 1920,
+      "top": 144,
+      "bot": 96,
+      "note": "Стресс-профиль: верх 144 / низ 96 px"
+    }
+  ],
+  "sprites": {
+    "hero": {
+      "imgId": "atlas",
+      "sourceCrop": {
+        "x": 0,
+        "y": 37,
+        "w": 367,
+        "h": 335
+      },
+      "alpha": {
+        "x": 25,
+        "y": 60,
+        "w": 342,
+        "h": 307
+      },
+      "aspect": 1.1140065146579805
+    },
+    "goblin": {
+      "imgId": "atlas",
+      "sourceCrop": {
+        "x": 367,
+        "y": 37,
+        "w": 267,
+        "h": 335
+      },
+      "alpha": {
+        "x": 367,
+        "y": 113,
+        "w": 252,
+        "h": 251
+      },
+      "aspect": 1.00398406374502
+    },
+    "guard": {
+      "imgId": "atlas",
+      "sourceCrop": {
+        "x": 635,
+        "y": 37,
+        "w": 320,
+        "h": 335
+      },
+      "alpha": {
+        "x": 639,
+        "y": 74,
+        "w": 301,
+        "h": 293
+      },
+      "aspect": 1.0273037542662116
+    },
+    "archer": {
+      "imgId": "atlas",
+      "sourceCrop": {
+        "x": 955,
+        "y": 37,
+        "w": 299,
+        "h": 335
+      },
+      "alpha": {
+        "x": 961,
+        "y": 92,
+        "w": 266,
+        "h": 275
+      },
+      "aspect": 0.9672727272727273
+    },
+    "hob": {
+      "imgId": "hob",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 1024
+      },
+      "alpha": {
+        "x": 64,
+        "y": 166,
+        "w": 896,
+        "h": 754
+      },
+      "aspect": 1.1883289124668435
+    },
+    "boss": {
+      "imgId": "boss",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 1024
+      },
+      "alpha": {
+        "x": 64,
+        "y": 177,
+        "w": 896,
+        "h": 743
+      },
+      "aspect": 1.205921938088829
+    }
+  },
+  "hudPrefab": {
+    "ActorHud": {
+      "name": "ActorHud",
+      "active": true,
+      "min": [
+        0.5,
+        0.5
+      ],
+      "max": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        205,
+        150
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Name": {
+      "name": "Name",
+      "active": true,
+      "min": [
+        0,
+        0.68
+      ],
+      "max": [
+        1,
+        0.9
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Hp": {
+      "name": "Hp",
+      "active": true,
+      "min": [
+        0,
+        0.47
+      ],
+      "max": [
+        1,
+        0.7
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Health": {
+      "name": "Health",
+      "active": true,
+      "min": [
+        0,
+        0.29
+      ],
+      "max": [
+        1,
+        0.46
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Readiness": {
+      "name": "Readiness",
+      "active": true,
+      "min": [
+        0,
+        0.14
+      ],
+      "max": [
+        1,
+        0.27
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Target": {
+      "name": "Target",
+      "active": true,
+      "min": [
+        0.3,
+        0.9
+      ],
+      "max": [
+        0.7,
+        1.22
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "EffectRow": {
+      "name": "EffectRow",
+      "active": true,
+      "min": [
+        0,
+        -0.18
+      ],
+      "max": [
+        1,
+        0.11
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    },
+    "Effects": {
+      "name": "Effects",
+      "active": false,
+      "min": [
+        -0.12,
+        -0.2
+      ],
+      "max": [
+        1.12,
+        0.12
+      ],
+      "size": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ]
+    }
+  },
+  "touchUnits": "Design unit = safe width / 360; NOT verified device dp or Canvas units.",
+  "results": [
+    {
+      "profile": "1206x2622_safe",
+      "state": "1",
+      "target": 1,
+      "checks": 46,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "2",
+      "target": 1,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "2",
+      "target": 2,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "3",
+      "target": 1,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "3",
+      "target": 2,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "3",
+      "target": 3,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "4",
+      "target": 1,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "4",
+      "target": 2,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "4",
+      "target": 3,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "4",
+      "target": 4,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "5",
+      "target": 1,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "5",
+      "target": 2,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "5",
+      "target": 3,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "5",
+      "target": 4,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "5",
+      "target": 5,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "6",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "boss",
+      "target": null,
+      "checks": 50,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_1",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_1",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_1",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_1",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_1",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_2",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_3",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_3",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_3",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_3",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_3",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_4",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_4",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_4",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_4",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_4",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_5",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_5",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_5",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_5",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_5",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_6",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_6",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_6",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_6",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "death_6",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_safe",
+      "state": "wide",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 975.6,
+        "lowerFoot": 1281.5,
+        "heroFoot": 1128.55,
+        "maxBodyH": 198.9,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "1",
+      "target": 1,
+      "checks": 46,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "2",
+      "target": 1,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "2",
+      "target": 2,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "3",
+      "target": 1,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "3",
+      "target": 2,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "3",
+      "target": 3,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "4",
+      "target": 1,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "4",
+      "target": 2,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "4",
+      "target": 3,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "4",
+      "target": 4,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "5",
+      "target": 1,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "5",
+      "target": 2,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "5",
+      "target": 3,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "5",
+      "target": 4,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "5",
+      "target": 5,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "6",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "boss",
+      "target": null,
+      "checks": 50,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_1",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_1",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_1",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_1",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_1",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_2",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_3",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_3",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_3",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_3",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_3",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_4",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_4",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_4",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_4",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_4",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_5",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_5",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_5",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_5",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_5",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_6",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_6",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_6",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_6",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "death_6",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_safe",
+      "state": "wide",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 684,
+        "lowerFoot": 918.044776119403,
+        "heroFoot": 801.0223880597015,
+        "maxBodyH": 153,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "1",
+      "target": 1,
+      "checks": 46,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "2",
+      "target": 1,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "2",
+      "target": 2,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "3",
+      "target": 1,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "3",
+      "target": 2,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "3",
+      "target": 3,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "4",
+      "target": 1,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "4",
+      "target": 2,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "4",
+      "target": 3,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "4",
+      "target": 4,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "5",
+      "target": 1,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "5",
+      "target": 2,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "5",
+      "target": 3,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "5",
+      "target": 4,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "5",
+      "target": 5,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "6",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "boss",
+      "target": null,
+      "checks": 50,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_1",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_1",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_1",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_1",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_1",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_2",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_3",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_3",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_3",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_3",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_3",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_4",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_4",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_4",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_4",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_4",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_5",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_5",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_5",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_5",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_5",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_6",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_6",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_6",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_6",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "death_6",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1206x2622_zero",
+      "state": "wide",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 891.48,
+        "lowerFoot": 1235.45,
+        "heroFoot": 1063.4650000000001,
+        "maxBodyH": 222.87,
+        "compactHeight": 58,
+        "gap": 26.8
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "1",
+      "target": 1,
+      "checks": 46,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "2",
+      "target": 1,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "2",
+      "target": 2,
+      "checks": 77,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "3",
+      "target": 1,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "3",
+      "target": 2,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "3",
+      "target": 3,
+      "checks": 114,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "4",
+      "target": 1,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "4",
+      "target": 2,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "4",
+      "target": 3,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "4",
+      "target": 4,
+      "checks": 157,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "5",
+      "target": 1,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "5",
+      "target": 2,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "5",
+      "target": 3,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "5",
+      "target": 4,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "5",
+      "target": 5,
+      "checks": 206,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "6",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "boss",
+      "target": null,
+      "checks": 50,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_1",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_1",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_1",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_1",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_1",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_2",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_3",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_3",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_3",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_3",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_3",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_4",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_4",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_4",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_4",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_4",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_5",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_5",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_5",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_5",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_5",
+      "target": 6,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_6",
+      "target": 1,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_6",
+      "target": 2,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_6",
+      "target": 3,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_6",
+      "target": 4,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "death_6",
+      "target": 5,
+      "checks": 207,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 1,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 2,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 3,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 4,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 5,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    },
+    {
+      "profile": "1080x1920_stress",
+      "state": "wide",
+      "target": 6,
+      "checks": 261,
+      "failures": [],
+      "geometry": {
+        "upperFoot": 713.2244776119403,
+        "lowerFoot": 933.044776119403,
+        "heroFoot": 823.1346268656716,
+        "maxBodyH": 140.29791044776118,
+        "compactHeight": 51.940298507462686,
+        "gap": 24
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 232,
+    "assertions": 46368,
+    "failures": 0,
+    "failureTypes": {}
+  },
+  "cropResults": [
+    {
+      "profile": "1206x2622_safe",
+      "sourceCrop": {
+        "x": 84.7386759581882,
+        "y": 0,
+        "w": 2390.5226480836236,
+        "h": 2560
+      },
+      "scale": 0.5044921875,
+      "groundTopScreen": 516.6,
+      "requiredGround": {
+        "x": 72.36,
+        "y": 835.2,
+        "w": 1097.46,
+        "h": 456.3
+      },
+      "ok": true
+    },
+    {
+      "profile": "1080x1920_safe",
+      "sourceCrop": {
+        "x": 0,
+        "y": 362.6666666666665,
+        "w": 2560,
+        "h": 2197.3333333333335
+      },
+      "scale": 0.421875,
+      "groundTopScreen": 279.00000000000006,
+      "requiredGround": {
+        "x": 64.8,
+        "y": 576,
+        "w": 982.8000000000001,
+        "h": 351
+      },
+      "ok": true
+    },
+    {
+      "profile": "1206x2622_zero",
+      "sourceCrop": {
+        "x": 40.54438154883769,
+        "y": 0,
+        "w": 2478.9112369023246,
+        "h": 2560
+      },
+      "scale": 0.48650390625,
+      "groundTopScreen": 498.18,
+      "requiredGround": {
+        "x": 72.36,
+        "y": 734.1600000000001,
+        "w": 1097.46,
+        "h": 511.29
+      },
+      "ok": true
+    },
+    {
+      "profile": "1080x1920_stress",
+      "sourceCrop": {
+        "x": 0,
+        "y": 327.1111111111113,
+        "w": 2560,
+        "h": 2232.8888888888887
+      },
+      "scale": 0.421875,
+      "groundTopScreen": 293.9999999999999,
+      "requiredGround": {
+        "x": 64.8,
+        "y": 614.4000000000001,
+        "w": 982.8000000000001,
+        "h": 327.6
+      },
+      "ok": true
+    }
+  ],
+  "limits": [
+    "No actual device Safe Area provided.",
+    "No TextMeshPro line-break or runtime hit-testing verification.",
+    "Compact HUD dimensions are a R17 design proposal, not current runtime.",
+    "Lower window is an unmodified contained reference crop, not reconstructed current runtime UI.",
+    "Ground proof validates a flat mask, not final painted artwork.",
+    "Motion allowance is a design reservation, not an R18 animation measurement."
+  ]
+}
