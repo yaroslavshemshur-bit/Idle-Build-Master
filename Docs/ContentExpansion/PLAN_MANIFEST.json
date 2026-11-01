@@ -1,0 +1,399 @@
+{
+  "version": 2,
+  "sourceBaseCommit": "11988248a2277793c9410d33538fb019e11ea5c9",
+  "originalUserArchiveSha256": "8b3789764407db7f5107f9e1124cfc545eaae08df71006a6392c49161003f7d5",
+  "repositoryRequired": true,
+  "files": [
+    {
+      "path": "Bot_Coverage.md",
+      "bytes": 10225,
+      "sha256": "8053348aa9657401afd616c849907cffd305a43ca79071a4bad32698fd781dbc"
+    },
+    {
+      "path": "Management.md",
+      "bytes": 3605,
+      "sha256": "7505ff388741b70edb501ce03b5d68a1cdd79cd007f1f8bfb08c8a141e4fcfe8"
+    },
+    {
+      "path": "Package_Config.json",
+      "bytes": 582,
+      "sha256": "cdae0265dd835e479a04fc57098d04f79e0b1d862434164b73f46d6e5db9254a"
+    },
+    {
+      "path": "Plan.md",
+      "bytes": 8662,
+      "sha256": "c74d9c311d5459eeff9a30fc8d9c4eefeea0f1dbd43414c4b60ccbad82752022"
+    },
+    {
+      "path": "Prompts/CE01.md",
+      "bytes": 7234,
+      "sha256": "1eca80826909f211de2309ce290db83d1afc8f578bd7ed266ccb406de767fc08"
+    },
+    {
+      "path": "Prompts/CE02.md",
+      "bytes": 6566,
+      "sha256": "af027f15dc92964f98a12cc9ac24f5f4991f04670d557273d8a86ac1b1ae432d"
+    },
+    {
+      "path": "Prompts/CE02S.md",
+      "bytes": 8741,
+      "sha256": "436135363f71c48ba81274d4f9041fe313292b3f1fa72cb6b01b5b060bf10e7d"
+    },
+    {
+      "path": "Prompts/CE03.md",
+      "bytes": 5997,
+      "sha256": "4c4a6387c26f025d9cb92740abc30500e7587c642ea63940035eaf0acd4a926d"
+    },
+    {
+      "path": "Prompts/CE04.md",
+      "bytes": 6797,
+      "sha256": "bc99cc3c6275aa58c592356f7c5772fc6f926088a6d6c450c57c17696b80c2c0"
+    },
+    {
+      "path": "Prompts/CE05.md",
+      "bytes": 5758,
+      "sha256": "7db58a984addaec7ed46677d9c33472a171aebb31817b8c221a8a0ff025dd589"
+    },
+    {
+      "path": "Prompts/CE06.md",
+      "bytes": 5705,
+      "sha256": "98dd587d61027037583a526a0340ac3a350404774751e2d78d6455f17a068dbf"
+    },
+    {
+      "path": "Prompts/CE07.md",
+      "bytes": 5679,
+      "sha256": "a1567ba056e8f4f8b8bc56eab6ff4c2f7974112eb5c8a1344f1e90eff8fec182"
+    },
+    {
+      "path": "Prompts/CE08.md",
+      "bytes": 5854,
+      "sha256": "423e5d0d899cb8d4c2bb8ea6d417866d2621dc4f93d3c09d9b11a3eddbaa57d3"
+    },
+    {
+      "path": "Prompts/CE09.md",
+      "bytes": 5202,
+      "sha256": "b9f8a1cb49936cdd5ea3779c456b28798b57561592826b42e85fbb4e20bb4fad"
+    },
+    {
+      "path": "Prompts/CE10.md",
+      "bytes": 4926,
+      "sha256": "7ee52861b7ed2655600ac6dcd40051494b7901cc729cc3c49ceb273bbc038fe7"
+    },
+    {
+      "path": "Prompts/CE11.md",
+      "bytes": 5021,
+      "sha256": "b1055759db81bf3f28b6f2eb7c9b03090d0e549837133f0cf4251f2a1a8a62da"
+    },
+    {
+      "path": "Prompts/CE12.md",
+      "bytes": 6955,
+      "sha256": "05cfb8d4f0c991f13657dfc755e9a7d71d5b69668def2cd3d46315889ef2a3ef"
+    },
+    {
+      "path": "Prompts/CE13.md",
+      "bytes": 6307,
+      "sha256": "c4f33b7d1c6562c1ce3a1c8dc642780361c0c46e7951ff74205de8716142deb9"
+    },
+    {
+      "path": "Prompts/CE14.md",
+      "bytes": 5579,
+      "sha256": "60bd3a8b9bd9ab6173334bbf9e580fa01e0c97397e22cfab1e0f882fb78047f0"
+    },
+    {
+      "path": "Prompts/CE15.md",
+      "bytes": 6642,
+      "sha256": "30576298afe1b6ba823bdab28d9e860bd01453e4c3c0aadc446db5facddd5340"
+    },
+    {
+      "path": "Prompts/CE16.md",
+      "bytes": 6038,
+      "sha256": "f6b576240c4cf24199258b660a40116aae3c42f761b4a77b9baa660ca7204cd3"
+    },
+    {
+      "path": "Prompts/CE17.md",
+      "bytes": 7706,
+      "sha256": "a8186891ea907592c18199f872ada99ee61d0b25977c058d4b76ba589c05eefc"
+    },
+    {
+      "path": "Prompts/CE18A.md",
+      "bytes": 7111,
+      "sha256": "11caefedb7a3a0e87991444b0f4233764cac54677a4993f17ff3f6c8a1f4ccbc"
+    },
+    {
+      "path": "Prompts/CE18B.md",
+      "bytes": 6152,
+      "sha256": "68bb87d640fd5efce043b36f698c38f54879d972651bae79297a63c480d0f1f5"
+    },
+    {
+      "path": "Prompts/CE19.md",
+      "bytes": 5619,
+      "sha256": "25c976e37f5ee1a61ddd89f6e465a861499c9f855a117085b88e8fed9cdca043"
+    },
+    {
+      "path": "Prompts/CE20.md",
+      "bytes": 5503,
+      "sha256": "8d616b8a9cebc6a138f888e46ec37cbd99e80e5dd1168b088ce462be78360cd7"
+    },
+    {
+      "path": "Prompts/CE21.md",
+      "bytes": 6734,
+      "sha256": "b22154bd60073244a4ac228562b1360d6f3c328d1acdec141ab9bff63fac9fe5"
+    },
+    {
+      "path": "Prompts/CE22.md",
+      "bytes": 6025,
+      "sha256": "cab3aad4343ff9079d7f8b39cb153b26be68c426b609dcd0431431ed345fa89e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2243,
+      "sha256": "005837275a607ab733977a19cbad534338a41c98134dfe71ac7d703b78f53167"
+    },
+    {
+      "path": "Report.md",
+      "bytes": 1242,
+      "sha256": "171ee72d4d540ccef8017199d03ebef0def1e401a5964dc77e535e3c5ee15bfb"
+    },
+    {
+      "path": "Revision_Notes.md",
+      "bytes": 2371,
+      "sha256": "3f3c6171568ecf547c63a6c0be8796d1d86c3a2d425ce4114894b1daa4cd927c"
+    },
+    {
+      "path": "Source_Gaps.md",
+      "bytes": 10481,
+      "sha256": "7f7f4934f7f8db335ef623d0c26c87ef8924e8bcfa55cf1b997fee7b3bb1bf18"
+    },
+    {
+      "path": "Sources/AGENTS.md",
+      "bytes": 16685,
+      "sha256": "5db87355986cd7daf8f72243c7ec32c0009b66f9dece8feb85f688dd2648872b"
+    },
+    {
+      "path": "Sources/Docs/Content/Collections.md",
+      "bytes": 9778,
+      "sha256": "a5ce70ba87d1410c28c8f0fd5349301ed112a00506ed1cab748a99ab7d2310ff"
+    },
+    {
+      "path": "Sources/Docs/Content/Items.md",
+      "bytes": 4216,
+      "sha256": "977466f8abe858b44d181964c3442720333058cfbd2dc80c9b43232aea49860a"
+    },
+    {
+      "path": "Sources/Docs/Content/Locations_02_04.md",
+      "bytes": 12482,
+      "sha256": "9b19b4531143280f5409a06889f2450a4681fa5f42459fc85551a5f932b8915b"
+    },
+    {
+      "path": "Sources/Docs/Content/Powers.md",
+      "bytes": 24489,
+      "sha256": "1f86b36ccebcd19b9c6458e27c213269a4e0fd437a4a0843ca937469a17330bf"
+    },
+    {
+      "path": "Sources/Docs/Content/Tools/world_baseline.mjs",
+      "bytes": 5748,
+      "sha256": "a39cb0d2db63f73a87e30bb85577c8b9e377ca8f183db372a6e64ce5adbc653d"
+    },
+    {
+      "path": "Sources/Docs/Content/World_01_04_Ledger.json",
+      "bytes": 482888,
+      "sha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093"
+    },
+    {
+      "path": "Sources/Docs/Economy/01_Offline_Farming.md",
+      "bytes": 11569,
+      "sha256": "9271a105954763b89024bc87094302510bc3af68f566322d2ce3859e587b246b"
+    },
+    {
+      "path": "Sources/Docs/Economy/03_Reset_Formulas_and_Forecast.md",
+      "bytes": 22576,
+      "sha256": "f5d644e1db511596af9856f71b40e6623645c4d20931cee7039f0517d2e448d5"
+    },
+    {
+      "path": "Sources/Docs/GameDesign/03_Combat.md",
+      "bytes": 30482,
+      "sha256": "2313ca5cc3bf5c943775a428f92fcf13f9287a7b821517aa0b6a120041c8d120"
+    },
+    {
+      "path": "Sources/Docs/GameDesign/04_Powers_Builds.md",
+      "bytes": 26629,
+      "sha256": "e762e63a88c3452e6b3cf63ee66118e60fcef6e6c2603f128660ccb2e54708a6"
+    },
+    {
+      "path": "Sources/Docs/GameDesign/05_Gear.md",
+      "bytes": 20073,
+      "sha256": "45a00e7c475c0a75076575046606b4e6cd3c8b688402c1f914dfd11f5d4dfddf"
+    },
+    {
+      "path": "Sources/Docs/GameDesign/06_World_and_First_Version.md",
+      "bytes": 9732,
+      "sha256": "ec8033e23d44c1f06c03c01574add3ca86d7df345ce84c34ea7b389b3692990b"
+    },
+    {
+      "path": "Sources/Docs/GameDesign/R11_Crystals_And_Shop_Contract.md",
+      "bytes": 110163,
+      "sha256": "4e0397ae421a29b2aeef2cdd89422725b43df463b832fe5da8dff0f9da146a49"
+    },
+    {
+      "path": "Sources/Docs/README.md",
+      "bytes": 11579,
+      "sha256": "8922458f7b8232276845659958ebc78e5317323e5cd2e0939c965546c054cd9f"
+    },
+    {
+      "path": "Sources/Docs/References/IdleSuperpowers_Screenshots_2026-10-08.md",
+      "bytes": 20265,
+      "sha256": "255f3f689d3ed49434967259e8791bc28c39a89d4bd11ad70ae31bb6f2fd130f"
+    },
+    {
+      "path": "Sources/Docs/Technical/00_Architecture_Requirements.md",
+      "bytes": 35471,
+      "sha256": "8fe4b410f1b8e00b17894bca411b0954a6bdc03b533d70b617f7f012fe42687d"
+    },
+    {
+      "path": "Sources/Docs/Technical/01_Engineering_Handoff.md",
+      "bytes": 107477,
+      "sha256": "6f176074c1ff1d13e6220835ed78457ffd1b370524f76274c551ef1ba54aeec2"
+    },
+    {
+      "path": "Sources/Docs/Technical/02_Architecture_Decisions.md",
+      "bytes": 20290,
+      "sha256": "2e01dd2e4680bd0599a493a23a0f16dd784cd0a37280cae0182d3264349e19b0"
+    },
+    {
+      "path": "Sources/Docs/Technical/04_Simulation_Contracts.md",
+      "bytes": 17698,
+      "sha256": "2ef9af38714c7adce7759c84ced229f6606233e9ef0a5f3ca4ac6ea1334fb96a"
+    },
+    {
+      "path": "Sources/Docs/Technical/05_Persistence_and_Services.md",
+      "bytes": 26780,
+      "sha256": "e2a8383325b36432b63fc7373cd3707bb35a741404233d7c54bf5c693c6340bb"
+    },
+    {
+      "path": "Sources/Docs/Technical/R09_Large_Numbers_Contract.md",
+      "bytes": 51396,
+      "sha256": "30747ac58732b9af641ecac0065144b5804759ba78cc699b306a424d97a031fb"
+    },
+    {
+      "path": "Sources/Docs/Technical/R10_Implementation_Baseline.md",
+      "bytes": 25306,
+      "sha256": "fe876bec314471d087d9f164b590d62b5d1a9897389d008df77efda7297cbc2d"
+    },
+    {
+      "path": "Sources/Docs/Technical/R12_Implementation_Baseline.md",
+      "bytes": 15880,
+      "sha256": "fe8fae3ee97c373c64e6120db711eae2c0ff026192dfe0df8aaa89662fb9ad6f"
+    },
+    {
+      "path": "Sources/Docs/Technical/R13_Implementation_Baseline.md",
+      "bytes": 7750,
+      "sha256": "afb83ebb50b72710870fa90e34a7d5dd9db504be3cda762b3c745af2c0c6c187"
+    },
+    {
+      "path": "Sources/Docs/Technical/R14_Implementation_Baseline.md",
+      "bytes": 7023,
+      "sha256": "1ac4fc17536827691416f934ebe02ef7f88e05b08a1ebcd29c7539ec272711fe"
+    },
+    {
+      "path": "Sources/Docs/Technical/R16_R17_Implementation_Baseline.md",
+      "bytes": 7791,
+      "sha256": "413f5c7bac7c46648d76d07e9663d715a993a84509a6764aed54cd5ee9f9a10b"
+    },
+    {
+      "path": "Sources/Docs/Technical/R18_Combat_Motion.md",
+      "bytes": 9671,
+      "sha256": "0858a1c81fc7648db166b2818bfcf135c3f6b746a93b467590cd708bb5c5d460"
+    },
+    {
+      "path": "Sources/Docs/Technical/R21_Shop_Visuals.md",
+      "bytes": 10007,
+      "sha256": "6fa07a010c0ce1e48e98389502ab60fef0661be2091e71691ff8315db8e6f89d"
+    },
+    {
+      "path": "Sources/Docs/Technical/R22_Bot_Harness.md",
+      "bytes": 12128,
+      "sha256": "6f54d8b2d45667f542a393b23af26af0b282bf6cddbd32360d92988c87b00c2d"
+    },
+    {
+      "path": "Sources/Docs/UI/00_UI_UX_Specification.md",
+      "bytes": 100845,
+      "sha256": "c0d526b59b41d91f835acc18af91134204e2ed4638445cb2c4297c57ecd60850"
+    },
+    {
+      "path": "Sources/Docs/UI/01_Screens_Elements_and_Layout.md",
+      "bytes": 96538,
+      "sha256": "078cba444c641f42955f7de2133f09c745bfe5b080ad85008012a5b4be43d9f9"
+    },
+    {
+      "path": "Sources/Docs/UI/07_Powers_Browser_Implementation.md",
+      "bytes": 23920,
+      "sha256": "e362e39f3dde23566cc6cca1e658b9bba6fa78964340162d23ba71ada54751b9"
+    },
+    {
+      "path": "Sources/Docs/UI/09_Collections_Screen_Implementation.md",
+      "bytes": 33853,
+      "sha256": "dcb7b797075cf094e77194d39bd006eba9ea767c0b919b6ec13e63d6fc834641"
+    },
+    {
+      "path": "Sources/Docs/UI/13_World_Screen_Implementation.md",
+      "bytes": 15622,
+      "sha256": "8e3717450e5078939eec18fa65704312770461cf0c6a004c256de079ae97404c"
+    },
+    {
+      "path": "Sources/Docs/UI/14_Dynamic_Art_Asset_Backlog.md",
+      "bytes": 32734,
+      "sha256": "143656e1952d2cf3fc5f0f6fcc1e23e68a809ee51855fb9f8b13baa391c4c065"
+    },
+    {
+      "path": "Sources/Docs/UI/15_Dynamic_Art_Generation_Prompts.md",
+      "bytes": 38367,
+      "sha256": "6538e993de486404186316f9f5b71b223380bc41e09ad80e2e6175125c05c349"
+    },
+    {
+      "path": "Sources/Docs/UI/R16_Background_Assets.md",
+      "bytes": 11484,
+      "sha256": "a097d56041905c704947d060c55d404756d3725d0efd3534137f126f76df23e4"
+    },
+    {
+      "path": "Sources/Docs/Правки/Reports/FINAL_First_Iteration.md",
+      "bytes": 9248,
+      "sha256": "64334b6c5555385e85b2372c0de5a8c9fad10b5270a7d560d52e0157ef77d80d"
+    },
+    {
+      "path": "Sources/SOURCE_MANIFEST.json",
+      "bytes": 6225,
+      "sha256": "c4f4df30a1acf3fdef4048d7045e7e91ff5a3d08f70d8cd17fafcbb878911a42"
+    },
+    {
+      "path": "Tables/Approved_Transfer_Matrix.csv",
+      "bytes": 8137,
+      "sha256": "a7bd14c8b325d30ef0ec3b2535f42a812e7ff9cc5f99711c259e2372c5914b50"
+    },
+    {
+      "path": "Tables/Task_Index.csv",
+      "bytes": 17053,
+      "sha256": "66237c940e585d8b8f57c7a611b6ee1ced70b8432af04fe1e38f8719998cfe27"
+    },
+    {
+      "path": "Tables/Task_Index.json",
+      "bytes": 87975,
+      "sha256": "4d364ce1f2fb2f502b67222ba4d070346c35da8dd142ef6fc0533250952883f0"
+    },
+    {
+      "path": "Tasks.md",
+      "bytes": 89011,
+      "sha256": "00d148b19b7527b2706fbe28f288989e7a35937e7de324cb546edf0aa13f0cf7"
+    },
+    {
+      "path": "Tracker.md",
+      "bytes": 1846,
+      "sha256": "1e34811323d594e2d276a310e808f81d24f8ec27885dc615730bfe3e5b046681"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 402,
+      "sha256": "f1fe5ae4e3ee67f21c56e39efc079c8db6249ff0d4573496ef5bdf3814b6f80d"
+    }
+  ],
+  "selfHash": "Manifest excluded from its own file list; archive SHA-256 is supplied beside ZIP."
+}

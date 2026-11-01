@@ -1,0 +1,14 @@
+{
+  "taskCount": 24,
+  "promptCount": 24,
+  "dependencyOrderValid": true,
+  "sourceDocumentsIncluded": 39,
+  "missingRequiredSources": [],
+  "futureContractOutputsNotYetCreated": [
+    "Docs/ContentExpansion/Contracts/Save_Transition.md"
+  ],
+  "staleActiveInstructions": 0,
+  "generatedPromptsMatchCanonicalCards": true,
+  "unityOrBotsRun": false,
+  "gameplayAcceptanceClaimed": false
+}

@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "date": "2026-11-01",
+  "sourceBaseCommit": "11988248a2277793c9410d33538fb019e11ea5c9",
+  "sourceArchiveSha256": "8b3789764407db7f5107f9e1124cfc545eaae08df71006a6392c49161003f7d5",
+  "executionOrder": [
+    "CE01",
+    "CE02",
+    "CE02S",
+    "CE04",
+    "CE03",
+    "CE05",
+    "CE06",
+    "CE07",
+    "CE08",
+    "CE09",
+    "CE10",
+    "CE11",
+    "CE12",
+    "CE13",
+    "CE17",
+    "CE18A",
+    "CE14",
+    "CE15",
+    "CE16",
+    "CE18B",
+    "CE19",
+    "CE21",
+    "CE22",
+    "CE20"
+  ],
+  "repositoryRequired": true
+}

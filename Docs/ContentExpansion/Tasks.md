@@ -1,0 +1,1156 @@
+# Карточки задач v2
+
+Сгенерировано из Tables/Task_Index.json. Выдавать по одной по Management.md.
+
+## CE01 — Контрактный freeze, фактические ID и порядок интеграции
+
+Фаза: A. Зависимости: нет. Статус: ISSUED.
+
+Ветка: `feature/content-ce01`. Отчёт: `Docs/ContentExpansion/Reports/CE01.md`.
+
+**Цель и объём.** Собрать неизменяемую матрицу current-dev ↔ approved-v1: 1→4 locations, 10→25 powers, I001→I004, C001–C008, gates 16 существующих reset lines. Снять риск перекрытия более раннего ошибочного C-плана; определить, кто имеет право писать общий `.asset`.
+
+**Предметные источники.**
+
+- `Docs/Content/{Powers,Locations_02_04,Items,Collections}.md`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `AGENTS.md`
+- `Docs/Правки/Reports/FINAL_First_Iteration.md`
+- `Docs/Technical/R21_Shop_Visuals.md`
+
+**ID / сущности.** P001–P025; I001–I004 → hobgoblin-bulwark/quarry-sigil/scout-charm/warden-heart; C001–C008; location-01..04; reset 16 lines
+
+**Файлы и выходные материалы.**
+
+- `Content/Authoring/GameContent.asset (READ)`
+- `Scripts/Application/Collections.cs (READ)`
+- `Scripts/Application/ResetProgression.cs (READ)`
+- `Docs/Content/World_01_04_Ledger.json (READ)`
+- `Новый документ mapping/ownership вне game sources`
+- `Docs/ContentExpansion/Contracts/Content_Map.md (создать)`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md (создать)`
+
+**Порядок работы.**
+
+1. Зафиксировать фактические HEAD/branch/clean status принятого dev. Исходный снимок плана: 11988248a2277793c9410d33538fb019e11ea5c9; R21 принят и интегрирован (63400ee). Старые архивы не накладывать на рабочий репозиторий.
+2. Сверить списки id и ссылки в существующих коде, SO, ledger; взять поздние Gear/Collections/R14; построить ID mapping без переименований
+3. Назначить владельцев общих файлов и составить матрицу ID/hash/сохранённых ссылок для CE02S. Сначала закончить и принять CE01, затем выдавать CE02.
+4. Пометить неизвестные значения/отложенные системы как gaps, не как open design
+
+**Арт.** Инвентаризация art-ключей; рисунки не создавать.
+
+**Локализация.** Проверить существующие RU/EN ID-ключи, только список отсутствующих.
+
+**Сохранения.** Проверить сохранённые строки ID и Schema6/Rules3/Numeric2/RNG1; не менять версии.
+
+**Проверки.** Статическая проверка наличия/уникальности ID, отсылок source↔runtime, ссылок на источники и версий; без Unity.
+
+**Критерии приёмки.** Имеется одна утверждённая таблица соответствий и ownership; старые P026+/loc05+ исключены; неопределённости перечислены без новых чисел. Матрица построена по текущему репозиторию; входы CE02S и различия со снимком перечислены. Это инвентаризация, а не решение о миграции.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE02 — Аудит компилятора и минимальных effect primitives P011–P025
+
+Фаза: A. Зависимости: CE01. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce02`. Отчёт: `Docs/ContentExpansion/Reports/CE02.md`.
+
+**Цель и объём.** Для всех 15 утверждённых сил составить «семантика → имеющийся EffectTrigger/Operation → реально работающий handler → требуемый узкий extension». Никаких новых эффектов за пределами Content/Powers.md. Включить I002–I004 в ту же матрицу механизмов и владельцев.
+
+**Предметные источники.**
+
+- `Docs/Content/Powers.md §P011–P025, §Project event and stat semantics`
+- `Docs/GameDesign/03_Combat.md`
+- `Docs/Technical/{02_Architecture_Decisions,04_Simulation_Contracts,R09_Large_Numbers_Contract}.md`
+- `Docs/Content/Items.md`
+
+**ID / сущности.** P011–P025; target/source/stat dependency graph; действующие P001–P010 (regression)
+
+**Файлы и выходные материалы.**
+
+- `Scripts/Authoring/GameContentAsset.cs`
+- `Scripts/Domain/{ContentCatalog,CombatStatResolver,CombatEventProcessor,CombatMath}.cs`
+- `Scripts/Application/Catalog*Policy.cs`
+- `Scripts/Application/{CombatTimeline,EffectLifetimeController,CombatBuildTransition}.cs`
+- `Docs/ContentExpansion/Contracts/Effect_Matrix.md (создать)`
+
+**Порядок работы.**
+
+1. Сверить Authored `EffectRecord` и compiler с `EffectDefinition`: целевые trigger, probability, cooldown, duration, child effects
+2. Разделить data-only/handler extensions: P014 dynamic missing-target factor; P016/P020/P021 timed debuffs; P023 heal; P025 on-death packet и т.д.
+3. Зафиксировать event origin, mitigated ResolvedDamage, stat dependency, target, stacking, offline & saved lifetime для каждого
+4. Описать compatibility/save fields, тестовые boundary fixtures и единый code-owner для дальнейшего CE04
+
+**Арт.** Не требуется.
+
+**Локализация.** Только список описаний/длительностей для будущего CE14.
+
+**Сохранения.** Определить, какие новые instance/timer fields требуют schema/revision, не назначать их без проверки R12–R14.
+
+**Проверки.** Code/read-only matrix, API/enum audit, отсутствие дублирования формул; для любого TBD есть точный контракт, не самостоятельно выбранное число.
+
+**Критерии приёмки.** Матрица 15/15 и план минимального handler set, ни одна механика IS не выдается за подтверждённую без источника; исходники на этапе аудита неизменны. Также проверены три предмета; описан формат staging и граница API для CE04, перечислены все затрагиваемые сохраняемые поля.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE02S — Контракт перехода сохранений при расширении контента
+
+Фаза: A. Зависимости: CE01, CE02. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce02s`. Отчёт: `Docs/ContentExpansion/Reports/CE02S.md`.
+
+**Цель и объём.** До изменения эффектов и общего каталога зафиксировать исполнимую политику перехода с принятого контента на расширенный. Эта задача пишет контракт и проверяемые сценарии, не реализует миграцию и не меняет версии.
+
+**Предметные источники.**
+
+- `Docs/Technical/00_Architecture_Requirements.md`
+- `Docs/Technical/05_Persistence_and_Services.md`
+- `Docs/Technical/R10_Implementation_Baseline.md`
+- `Docs/Technical/R12_Implementation_Baseline.md`
+- `Docs/Technical/R13_Implementation_Baseline.md`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `Docs/Content/Powers.md`
+
+**ID / сущности.** Schema6/Rules3/Numeric2/RNG1 — входная база, contentVersion/mechanicalHash, старые ID, новые P011–P025 и I002–I004
+
+**Файлы и выходные материалы.**
+
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (создать)`
+- `Scripts/Infrastructure/UnityJsonSaveCodec.cs (READ)`
+- `Scripts/Application/SaveSnapshotDto.cs и SavePorts.cs (READ)`
+- `Существующие compatibility handlers и verified save store (READ)`
+
+**Порядок работы.**
+
+1. Снять точные версии, старый mechanicalHash, структуру DTO и существующие цепочки R12–R14; проверить, что изменение контента требует transform, а не только стабильных ID.
+2. Составить таблицу поддерживаемых входов и отклонений: текущие валидные профили, поддержанные legacy-переходы R12–R14, positive legacy carry, неизвестные версии/hash, повреждённые поколения. Старые исключения не распространять на новый переход.
+3. Для текущего боя, RNG/таймеров/эффектов/HP, run/account progression, сохранённого offer и dormant credits, gear instances/queue, claimed/pending rewards, wallet/shop/carry/ad rights, offline settlement и trusted time указать точное сохранение или преобразование.
+4. Отдельно определить открытие новых сил для уже достигнутых порогов: какие сохранённые доказательства существуют, что нельзя восстановить, когда выполняется проверка; не переигрывать выплаты и не менять сохранённое предложение. Если действующие контракты не определяют поведение, вынести один сгруппированный вопрос управляющему, не придумывать политику.
+5. Зафиксировать необходимость или отсутствие повышения каждого номера версии с обоснованием; определить последовательность transform → validate → verified generation → activate, повтор после сбоя, readback/recovery и сохранение исходных байтов.
+6. Подготовить таблицу независимых ожидаемых результатов и fault-injection случаев; назначить реализацию DTO/эффектов CE04, перехода каталога CE12, метаоткрытий CE13, файловые проверки CE18A. Управляющий принимает контракт до выдачи CE04.
+
+**Арт.** Нет.
+
+**Локализация.** Диагностика несовместимости должна использовать существующий путь ошибок; UI не проектировать.
+
+**Сохранения.** Запрещены удаление/подмена профиля, молчаливая смена hash и обход валидации. Сохранить действующие поддержанные права и переходы. При неразрешённом решении задача BLOCKED, зависимые задачи не выдаются.
+
+**Проверки.** Сопоставить каждый пункт контракта с реальным reader/validator/compatibility/store и сценариями. Только чтение кода и работа с документацией; не открывать профили игрока.
+
+**Критерии приёмки.** Контракт содержит точную матрицу переходов, версии, правила новых открытий, сохраняемые права и результаты при сбоях; нет TBD, влияющего на реализацию. Управляющая приёмка зафиксирована.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE04 — Минимальная реализация approved effect primitives
+
+Фаза: B. Зависимости: CE02S. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce04`. Отчёт: `Docs/ContentExpansion/Reports/CE04.md`.
+
+**Цель и объём.** Реализовать только отсутствующие из матрицы CE02 handler/event primitives для существующих P011–P025 и I002–I004 без расширения контентных коэффициентов. При возможности переиспользовать текущие каталожные политики.
+
+**Предметные источники.**
+
+- `Docs/Content/Powers.md §P011–P025 и семантики`
+- `Docs/Content/Items.md`
+- `Docs/GameDesign/03_Combat.md`
+- `Docs/Technical/02_Architecture_Decisions.md`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+
+**ID / сущности.** P014 missing target multiplier, P016 two independent debuffs, P020 target VIT, P021 source AS, P023 on-hit heal, P025 death packet; статовые зависимости I002–I004
+
+**Файлы и выходные материалы.**
+
+- `Scripts/Domain/{CombatEventProcessor,CombatStatResolver,ContentCatalog}.cs`
+- `Scripts/Application/{Catalog*Policy,CombatTimeline,EffectLifetimeController,CombatBuildTransition}.cs`
+- `Scripts/Authoring/GameContentAsset.cs (только согласованная schema extension, единый owner)`
+- `Tests/EditMode (new narrow cases)`
+
+**Порядок работы.**
+
+1. По матрице CE02 закрыть только реально отсутствующие event operations; не менять уже работающие P001–P010
+2. Сохранить deterministic RNG + order by IDs, reaction recursion guard, committed ResolvedDamage, target/source и HP ratio on stat change
+3. Гарантировать duration/cooldown/stack preserved & serialized где необходимо; отсутствие нового enum без оправданной потребности
+4. Подготовить scoped tests, не менять GameContent.asset до CE12
+5. Зафиксировать окончательный формат staging/API. Сохраняемые поля и валидаторы реализовать только по принятому Save_Transition; если аудит выявил новый случай, сначала вернуть контракт на проверку.
+
+**Арт.** Нет; не создавать эффекты отложенных Crit/DoT/AoE.
+
+**Локализация.** Строки отображения ошибок/таймеров по существующим RU/EN rules; CE14 UI.
+
+**Сохранения.** Сохраняемые эффекты/expiry и battle RNG валидируются R10/R12–R14; migration только если доказана необходимость и оговорена политика.
+
+**Проверки.** Unit tests on P014 change-target, P016 independent rolls, P020 live HP rebase, P023 cap, P025 no recursive proc, existing P005 cooldown; deterministic repeat.
+
+**Критерии приёмки.** Каждый новый handler имеет конкретный approved источник; P001–P010 outcomes не меняются; не возникает механики power levels/mastery/rarity.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE03 — Воспроизводимые data-fixtures мира 02–04
+
+Фаза: A–B. Зависимости: CE01. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce03`. Отчёт: `Docs/ContentExpansion/Reports/CE03.md`.
+
+**Цель и объём.** Из утверждённых `Locations_02_04.md` и `World_01_04_Ledger.json` подготовить stage/encounter/enemy/boss/bossCycle/milestone manifests без изменения чисел: 3 locations, 30 ordinary +3 boss stages, 300 ordinary source profiles, 910 ordinary actors +3 bosses.
+
+**Предметные источники.**
+
+- `Docs/Content/Locations_02_04.md`
+- `Docs/Content/World_01_04_Ledger.json`
+- `Docs/Content/Tools/world_baseline.mjs (проверить воспроизводимость в CE03, не менять формулы)`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+
+**ID / сущности.** location-02/03/04; 02:100 ordinary profiles/240 actors; 03:100/310; 04:100/360; bossDepth D140/D210/D280
+
+**Файлы и выходные материалы.**
+
+- `Отдельные fixture tables/JSON (никаких одновременных правок GameContent.asset)`
+- `Read-only GameContent.asset and GameContentAsset.cs for serialization mapping`
+
+**Порядок работы.**
+
+1. Проверить формулы P,L, role coefficients, per-enemy sqrt(N), L² EXP и ItemLevel=floor(L)
+2. Зафиксировать `ceil(10*i/R)` compression source order, source10 offline farm, stage8 E и boss gate transitions
+3. Сформировать deterministic ID manifest, источник каждого поля, diff со 01 baseline
+4. Разделить пакеты CE09/CE10/CE11 и commit/merge окна для единого CE12
+
+**Арт.** Только ссылки на существующие/заказываемые themes; не создавать новую пятую локацию.
+
+**Локализация.** Список 3 названий локаций, 15 archetype labels, 3 boss labels RU/EN для CE14.
+
+**Сохранения.** Все старые ID 01 неизменны; новые ID не наследуют индекс массива, сохранённые source references проверяются.
+
+**Проверки.** Статические counts 100/100/100 ordinary, 240/310/360 actors, 3 bosses; конечный 10-й слот и boss milestone; одинаковые формулы/ledger.
+
+**Критерии приёмки.** Все новые числа буквально трассируются к docs/ledger; zero additions to Economy/Reset/Shop; staging разрешён к дальнейшей интеграции.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE05 — Подключение P011–P013 как данных и world-unlocks
+
+Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce05`. Отчёт: `Docs/ContentExpansion/Reports/CE05.md`.
+
+**Цель и объём.** Подготовить три approved Power определения + эффекты и открытия: P011 Dragon Breath (D80), P012 Domination (D90), P013 Pain-Forged Strength (D100); без собственной переоценки множителей.
+
+**Предметные источники.**
+
+- `Docs/Content/Powers.md §P011–P013`
+- `Docs/Content/Locations_02_04.md §Milestones`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+
+**ID / сущности.** P011,P012,P013; D80/D90/D100; локация02 P14/28/43 (normalized)
+
+**Файлы и выходные материалы.**
+
+- `Staging P011-P013 effects/records`
+- `GameContent.asset только через CE12`
+- `Power presentation RU/EN через CE14`
+
+**Порядок работы.**
+
+1. Записать точные эффекты/trigger/proc/EXP semantics from approved table
+2. Указать ID/expiry/target/source/order зависимости CE04
+3. Связать milestone unlock, не создавать немедленно owned Power и не мутировать saved offer
+4. Добавить фикстуры на D threshold crossing/compression and save offer persistence
+5. Разделить evidence: staging подготовлен / компилируется / поведение проверено. Для приёмки нужны все три на принятой реализации CE04, а не только JSON-фикстура.
+
+**Арт.** Три читаемые иконки power; CE15, без редкости/уровней.
+
+**Локализация.** Полные RU/EN имена и descriptions, не только preview label.
+
+**Сохранения.** Unlocked/owned/pending offers после reset сохранять в соответствии с действующей моделью; нет лишних grants.
+
+**Проверки.** P011 block bypass; P012 incoming self-attack + EXP×10; P013 timed STR×1.1/5s incoming hits and group triggers.
+
+**Критерии приёмки.** 3/3 ID трассируются в source; P011–013 не копируются в другой PowerID/Collection; source milestones проверяются.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE06 — P014–P019 + achievement gates
+
+Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce06`. Отчёт: `Docs/ContentExpansion/Reports/CE06.md`.
+
+**Цель и объём.** Подготовить шесть approved Power effect records, threshold unlock events и tests: P014 STR by missing target HP, P015 AGI/MaxDamage, P016 timed AS/Ev, P017 Accuracy→MinDamage, P018 Stone Form, P019 incoming reflect.
+
+**Предметные источники.**
+
+- `Docs/Content/Powers.md §Stat-achievement unlocks, §Effects for P014–P025`
+- `Docs/GameDesign/04_Powers_Builds.md`
+- `Docs/GameDesign/03_Combat.md`
+
+**ID / сущности.** P014–P019: total STR1000; AGI10000/1000 (P015/P016); Acc1000; Block1000/10000
+
+**Файлы и выходные материалы.**
+
+- `Staging P014–P019 records`
+- `Approved achievement thresholds in Application; интеграция CE13`
+- `Tests/EditMode fixtures without shared GameContent edit`
+
+**Порядок работы.**
+
+1. Проверить порядок magnitude/target in stat graph и avoiding cycles
+2. P014 uses committed target HP, before next snapshot; P016 two independent rolls/1 sec; P017 one-way Acc conversion
+3. Permanent unlock from fully resolved stat maxima, not raw purchases; owned only after chosen
+4. Проверить save/pending offer semantics на принятых обработчиках CE04; записать их commit в evidence
+5. Разделить evidence: staging подготовлен / компилируется / поведение проверено. Для приёмки нужны все три на принятой реализации CE04, а не только JSON-фикстура.
+
+**Арт.** Шесть иконок согласно P-ID, можно подготовить art в CE15.
+
+**Локализация.** Шесть RU/EN имён и описаний + точные source/achievement labels.
+
+**Сохранения.** Account ever-unlock persists; temporary high stat snapshot should unlock once; rewards do not replay after load/reset.
+
+**Проверки.** 6/6 Power definitions; tested thresholds and target-switch, no reroll/duplicate; multi-enemy policy source-target unaffected.
+
+**Критерии приёмки.** Пакет staged ready to CE12/CE13, no new skill families, unchanged accepted multipliers.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE07 — P020–P025 + achievement gates
+
+Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce07`. Отчёт: `Docs/ContentExpansion/Reports/CE07.md`.
+
+**Цель и объём.** Подготовить шесть approved Power records: P020 Crippling Presence, P021 Calm Guard, P022 Healing Focus, P023 Blood Drinker, P024 Mirror Veil, P025 Radiation Curse и соответствующие статовые/damage taken unlocks.
+
+**Предметные источники.**
+
+- `Docs/Content/Powers.md §P020–P025 + §Project event and stat semantics`
+- `Docs/GameDesign/03_Combat.md`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+
+**ID / сущности.** P020 VIT1000; P021 VIT10000; P022 Regen100000; P023 DEX1000000; P024 Evasion100000; P025 DamageTaken10000
+
+**Файлы и выходные материалы.**
+
+- `Staging P020–P025 records`
+- `Application unlock condition fixtures`
+- `GameContent.asset via CE12 only`
+- `Presentation via CE14`
+
+**Порядок работы.**
+
+1. Encode P020 target VIT temporary; P021 source enemy AS; P022 passive dmg tradeoff; P023 heal on resolved hit
+2. P024 independent redirect semantics; P025 reflect/bypass/fatal death to primary only
+3. DamageTaken accumulation uses resolved incoming damage, not actual HP lost; preserve unlock after reset
+4. Test proc cooldown, downed prevention, death packet ровно 2×снимок MaxDamage до очистки баффов; без выдуманного лимита урона & no AoE/Overkill/reactions
+5. Разделить evidence: staging подготовлен / компилируется / поведение проверено. Для приёмки нужны все три на принятой реализации CE04, а не только JSON-фикстура.
+
+**Арт.** Шесть power icons after content ID validation.
+
+**Локализация.** Six RU/EN descriptions including source/duration/target.
+
+**Сохранения.** Achievement once-ever account; stable save of temporary debuffs; safe power carry ownership.
+
+**Проверки.** All six unique P-ID/conditions, no recursion, no unresolved runtime enum, no duplicate reward; no XP from Power unlock itself.
+
+**Критерии приёмки.** Approved effects exactly matched; deferred Crit/DoT/AoE/Power levels excluded.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE08 — Именные I002–I004: fixed effects + independent loot
+
+Фаза: B. Зависимости: CE02, CE04. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce08`. Отчёт: `Docs/ContentExpansion/Reports/CE08.md`.
+
+**Цель и объём.** Описать/реализовать 3 named-item definitions и их fixed-only effects, независимые Stage8 5% rolls, ItemLevel=floor(sourceDepth), никаких procedural affixes on named; связать runtime ID с approved I-ID.
+
+**Предметные источники.**
+
+- `Docs/Content/Items.md`
+- `Docs/Content/Locations_02_04.md §Loot`
+- `Docs/GameDesign/05_Gear.md (2026-10-28/29)`
+- `Docs/Content/Collections.md`
+
+**ID / сущности.** I002=quarry-sigil (Accessory; MaxDamage +=2×DEX before max multipliers); I003=scout-charm (Accessory; Accuracy×2, Evasion×2); I004=warden-heart (Chest; MaxHP×1.5, Regen×2)
+
+**Файлы и выходные материалы.**
+
+- `Staging item definitions/reward profile snippets`
+- `Scripts/Application/ProceduralGearGenerator.cs (READ/if necessary narrow change)`
+- `GameContent.asset via CE12`
+- `Equipment/World presentation CE14–16`
+
+**Порядок работы.**
+
+1. Обеспечить fixed effects и правильный слой статов, current HP ratio on equip/unequip
+2. Stage8 procedural 35% independent from named 5%; separate two grants if both roll
+3. Сохранить I001, 6 slots, no inventory/auto equip, queue newest-first и sell=ItemLevel EXP one-shot
+4. Проверить source Stage8 linkage and physical item identity vs first-discovery Collections
+
+**Арт.** Три item icons + special effect icons if needed; C006–C008 используют те же item images.
+
+**Локализация.** RU/EN имена предметов и эффектов в equipment, world и C006–C008.
+
+**Сохранения.** Same equipped instance ID/affixes on carry; newly acquired item event one time; no extra claim/grant from load.
+
+**Проверки.** Deterministic independent drops; dual-drop C004 counts two; I002/3 Accessory mutual exclusion; I004 HP ratio preserved; sale once.
+
+**Критерии приёмки.** Все 3 ID есть, 5% independent and no affixes; gear/queue/reset guarantees R14 не изменены.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат. Общие effect handlers уже принадлежат CE04; дополнительный механизм возвращается на адресную доработку CE04, не создаётся второй владелец.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE09 — Подготовить Location 02 Iron Quarry
+
+Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce09`. Отчёт: `Docs/ContentExpansion/Reports/CE09.md`.
+
+**Цель и объём.** Полный staged пакет location-02: 10 ordinary stages (10 source profiles каждая) + boss; 240 ordinary enemy actors; Boss2 Quarry Overseer с утверждёнными фазами, rewards, unlock.
+
+**Предметные источники.**
+
+- `Docs/Content/Locations_02_04.md §Role/Stage/Boss/Milestones`
+- `Docs/Content/World_01_04_Ledger.json location-02`
+
+**ID / сущности.** location-02.stage-01..10, location-02.boss, boss D140; Stage8 I002; C006 source; unlock Compression and Location03 after boss2
+
+**Файлы и выходные материалы.**
+
+- `Staging location02 records; owner not GameContent.asset`
+- `BossCycle/RewardRecord proposals based on selected tables`
+- `Boss/ordinary UI asset index`
+
+**Порядок работы.**
+
+1. Записать AB.. compositions exact ledger, role B/F/A/S/E and distances near→far
+2. Boss2 STR/VIT/AGI/DEX ratios and 6s/×3/12/6s/×0.25, stun0.2
+3. 100 ordinary profiles and 240 actors; EXP per battle L², /N per actor, guaranteed boss item
+4. World milestone P011–13 and D101 choice; compression source slots reach 10
+
+**Арт.** Quarry role palettes/enemy silhouettes and one boss from CE15; reuse when possible.
+
+**Локализация.** Quarry Worker/Tunnel Runner/Quarry Guard/Tunnel Runt/Quarry Enforcer + boss RU/EN.
+
+**Сохранения.** IDs immutable, permanent Boss2 access once; no reset skip on discovery.
+
+**Проверки.** Ledger parity 100/240; boss rewarded once per run, no C003 credit; gate L03 after boss2.
+
+**Критерии приёмки.** Location02 staged fully without changed balance or GameContent merge; ready for CE12.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE10 — Подготовить Location 03 Raider Pass
+
+Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce10`. Отчёт: `Docs/ContentExpansion/Reports/CE10.md`.
+
+**Цель и объём.** Полный staged пакет location-03: 10 ordinary stages + boss, 100 ordinary profiles, 310 ordinary enemy instances, boss3 and Overkill unlock.
+
+**Предметные источники.**
+
+- `Docs/Content/Locations_02_04.md §Location3, Boss3`
+- `Docs/Content/World_01_04_Ledger.json location-03`
+
+**ID / сущности.** location-03.stage-01..10, location-03.boss at D210; Stage8 I003; C007 source; boss3 Overkill
+
+**Файлы и выходные материалы.**
+
+- `Staging location03 records; no shared SO`
+- `Separate snapshot tests/visual map IDs`
+
+**Порядок работы.**
+
+1. Transfer FF/FB/SSSS/AFF and remaining exact stage composition from ledger
+2. Boss3 ratios 1.3/1.8/1.4/1.3, 8s/×2/10 hits/5s/×0.5 and stun0.2
+3. Ordinary EXP L², enemy /sqrt(N), on-farm slot10; milestones D151/201 choices
+4. Only Boss2 clear this run permits Location03; Boss3 opens Location04/Overkill
+
+**Арт.** Raider roles and boss distinctive but within existing style.
+
+**Локализация.** Five enemy role labels and Raider Captain RU/EN.
+
+**Сохранения.** No current-run Boss2 skip from permanent unlock; no duplicate boss reward on revisit.
+
+**Проверки.** Ledger parity 100/310; Overkill not jumping across mandatory Boss; no C003 for Boss3.
+
+**Критерии приёмки.** Location03 staged, no invented PvP/Rogue/Slayer actions.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE11 — Подготовить Location 04 Ash Citadel
+
+Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce11`. Отчёт: `Docs/ContentExpansion/Reports/CE11.md`.
+
+**Цель и объём.** Полный staged пакет location-04: 10 ordinary stages + final authored Boss4, 100 ordinary profiles, 360 ordinary actor records; four Stat Amplifier gates.
+
+**Предметные источники.**
+
+- `Docs/Content/Locations_02_04.md §Location4, Boss4`
+- `Docs/Content/World_01_04_Ledger.json location-04`
+- `Docs/GameDesign/06_World_and_First_Version.md §After Boss 4`
+
+**ID / сущности.** location-04.stage-01..10, location-04.boss at D280; I004/C008; Boss4 unlock four amp lines
+
+**Файлы и выходные материалы.**
+
+- `Staging location04 records; no shared SO`
+- `Existing Boss4/World end-boundary logic queries`
+
+**Порядок работы.**
+
+1. Transfer exact AAB/FFSS/AFF/SSSSSS/... composition from ledger and 100 profiles
+2. Boss4 ratios 1.35/2.5/0.85/1.25, 6s/×4/20 hits/8s/×0.2, stun0.2
+3. Milestone D251 choice; D280 terminal depth and Boss4 clear tracked once
+4. After Boss4 stop Auto Push, retain state, allow farming accessible ordinary stages/reset, no invented fifth destination
+
+**Арт.** Citadel role palettes + Warden boss silhouette, no lava system.
+
+**Локализация.** Five role names and Citadel Warden RU/EN.
+
+**Сохранения.** No reset auto start at L4; preserve completed Boss4 gate and run progress.
+
+**Проверки.** Ledger 100/360; no silent L05; can farm afterward; no C003 credit Boss4.
+
+**Критерии приёмки.** Location04 staged using approved definitions only.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE12 — Единая компиляция GameContent и world traversal до D280
+
+Фаза: C. Зависимости: CE04, CE05, CE06, CE07, CE08, CE09, CE10, CE11, CE02S. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce12`. Отчёт: `Docs/ContentExpansion/Reports/CE12.md`.
+
+**Цель и объём.** Один интегратор вносит staged контент в GameContent.asset: 4 locations, 40 ordinary+4 boss stages, 400 ordinary +4 boss encounters, P001–P025, I001–I004. Синхронизировать contentVersion/mechanicalHash строго с определённой save policy.
+
+**Предметные источники.**
+
+- `Docs/Content/{World_01_04_Ledger.json,Locations_02_04.md,Powers.md,Items.md}`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+- `Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md`
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+
+**ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
+
+**Файлы и выходные материалы.**
+
+- `Content/Authoring/GameContent.asset (EXCLUSIVE OWNER)`
+- `Content/Authoring/Tuning/BalanceTuning.asset (only if already authored approved values need data)`
+- `Scripts/Authoring/GameContentAsset.cs`
+- `Scripts/Application/{StageTraversal,CatalogGameplayLoop}.cs`
+- `Tests/EditMode`
+- `Scripts/Infrastructure/UnityJsonSaveCodec.cs и существующий compatibility/store путь (только по CE02S)`
+
+**Порядок работы.**
+
+1. Merge CE09/10/11 world once, CE05–07 power definitions and CE08 items/reward rolls, ensure unique stable IDs
+2. Author boss cycles and 3 mandatory boss gates, 28 account Progress EXP milestones D10..280; preserve existing milestones
+3. Finish progression to D280 with all original choice credits, 1st-run special and saved offers without double credit
+4. Compile and validate cross-references, missing/duplicate IDs, no negative/NaN/prob sum and deterministic RNG/time
+5. Реализовать и проверить утверждённый CE02S переход каталога/сохранений, включая known source hashes, supported legacy chain и verified activation. Не решать заново политику во время интеграции. Новое противоречие блокирует приёмку до уточнения контракта.
+
+**Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
+
+**Локализация.** Content authoring IDs matched by localized keys, CE14 supplies finished tables.
+
+**Сохранения.** Schema6/Rules3/Numeric2/RNG1 baseline; differentiate GameContent SO schemaVersion=1; revision and migration with documented compatibility, three generations retained.
+
+**Проверки.** Scoped authoring compile; world 4×(10+1), 400+4 encounters, no missing references; no skipped Boss/loot/Progress; no P-ID duplicate; current L01 smoke unaffected.
+
+**Критерии приёмки.** Каталог содержит ровно утверждённую цепочку. Переходы Boss1→Boss4 и запрет обхода проверены управляемыми сценариями; это не доказательство достижимости естественной прокачкой. Переход сохранений соответствует CE02S; локальные проверки проходят.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE13 — Связать прогресс, открытия и источники C006–C008
+
+Фаза: C. Зависимости: CE12. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce13`. Отчёт: `Docs/ContentExpansion/Reports/CE13.md`.
+
+**Цель и объём.** Убедиться, что runtime gates и транзакции правильно связывают принятые 4 Boss, milestones D80..280, 12 stat unlocks, Stage8 discoveries I002–I004 и reset unlocks, при этом не дублируют C001–C005/вознаграждения.
+
+**Предметные источники.**
+
+- `Docs/Content/{Powers,Collections,Locations_02_04}.md`
+- `Docs/GameDesign/06_World_and_First_Version.md §Complete access chain`
+- `Docs/Economy/03_Reset_Formulas_and_Forecast.md (с R14 overrides)`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+
+**ID / сущности.** P011–P025 eligibility; C006/C007/C008; boss2→compression, boss3→overkill(+limit after purchase), boss4→amp.str/vit/agi/dex; C002/3→equipment
+
+**Файлы и выходные материалы.**
+
+- `Scripts/Application/{StageTraversal,GameSession,Collections,ResetProgression,PowerChoiceQuery}.cs`
+- `Scripts/Domain/LocationProgression.cs`
+- `Tests/EditMode`
+- `No new ResetBalanceTuning rows`
+
+**Порядок работы.**
+
+1. Apply once-only progress factors D80–D280 and power unlock eligibility on battle commits
+2. Ensure account max fully resolved stats, cumulative ResolvedDamage and carry ownership checkpoint unlock semantics
+3. Enable C006–C008 from exact item definition first acquisition; C004 counts every newly awarded instance, including dual drop
+4. Retain existing C002 tier3 no VIT, C003 boss1-only, manual claims, unlock gates without free purchase
+5. Verify save/race/no duplicate after repeated navigation/offline and reset
+6. Реализовать только правила новых открытий для существующего профиля из CE02S. Проверить границы below/equal/above, временный пик статов, повтор загрузки, неизменность старого offer и отсутствие повторной выплаты.
+
+**Арт.** Reusing I002–I004 item icons for C006–C008; no new reward panels.
+
+**Локализация.** RU/EN unlock/locked/claim labels from CE14; no raw IDs visible.
+
+**Сохранения.** Claimed rewards, gates, stat high water, pending offers persist across reset/reload; no retroactive offline bonus.
+
+**Проверки.** Tests D milestones crossing/compression, 12 achievement exact threshold and first account grant, C006–8 first acquisition, boss gates, no C003 on bosses2–4.
+
+**Критерии приёмки.** Existing 16 permanent upgrades unchanged in price/cap, formerly unreachable gates become obtainable; no duplicated collection/stat reward.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE17 — Подготовить покрытие ботов R22 для новой цепочки и R11 сценариев
+
+Фаза: B. Зависимости: CE12, CE13. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce17`. Отчёт: `Docs/ContentExpansion/Reports/CE17.md`.
+
+**Цель и объём.** Расширить именно проверочное покрытие standalone R22: адаптер настоящего offline settlement/time, daily/achievements, shop+reset purchases, 0–2+ad carry, manual stage farm, build preference. Не запускать массовые кампании до CE18A.
+
+**Предметные источники.**
+
+- `Docs/Technical/R22_Bot_Harness.md`
+- `Docs/GameDesign/R11_Crystals_And_Shop_Contract.md §8`
+- `Docs/Economy/01_Offline_Farming.md`
+- `Docs/Technical/{R12,R13,R14}_Implementation_Baseline.md`
+
+**ID / сущности.** R22 existing baseline; metrics for P011–P025, Boss2–4, C002/3, C006–8, later seeds; shop prices untouched
+
+**Файлы и выходные материалы.**
+
+- `Tools/Bots/{Engine,Policy,AssetReader,ReportSummary}.cs`
+- `Tools/Bots/Bots.csproj`
+- `Tools/Bots/Checks.cs`
+- `Tools/Bots/verify_summary.py`
+- `Tools/Bots/Program.cs (явная политика завершения и время после Boss4)`
+
+**Порядок работы.**
+
+1. Keep same Domain/Application engine and C# commands; no copied formula or hidden state policy
+2. Add opt-in deterministic lab clock/authorized service stubs for approved actual offline/daily without real production providers or fake grants
+3. Add policies for shop/reset purchases, guaranteed selected carry, farm targets & alternate builds with declared config/seed
+4. Update reader for expanded GameContent sections without silent defaults; update metrics/unknown/censored and source/data hashes
+5. Write address-only tests/oracles for adapter; smoke not presented as 1–2-month audience evidence
+6. Добавить явный параметр цели кампании: первое завершение мира либо развитие аккаунта. Для первого оставить остановку authored_world_complete; для второго наблюдать Boss4 и продолжать реальные команды фарма/ресета/покупок. Не изменять gameplay completion и не телепортировать героя.
+7. Проверить отсутствие busy loop, остановленного virtual time и cannot_advance при удержании завершённого Boss4, отсутствии доступного действия и ожидании следующего решения/офлайн-цикла; ограниченные детерминированные шаги и причины остановки должны сохраняться.
+8. После интеграции CE12/13 обязательно пересобрать reader, проверить все новые fields/enums и source/data hashes; провести короткие сценарии Boss4→farm→reset→повторный проход и сохранения Amplifier gate. Это проверка сценария, не естественного темпа прокачки.
+
+**Арт.** No assets.
+
+**Локализация.** Metrics/labels can be machine-readable; translations not required for bot logic.
+
+**Сохранения.** In-memory persistence is NOT file durability; new save/retry tests separate CE18A.
+
+**Проверки.** Repeat determinism+digest, config rejection, offline once, no-daily grant without HTTPS, zero vs unknown metric, paid-right gate, source-hash checking, censored aggregator. Два режима завершения, отсутствие повтора Boss4 reward, продолжение времени и команд после Boss4, тесты reader на итоговом каталоге обязательны.
+
+**Критерии приёмки.** Bot can exercise same commands across all future approved content without granting own rewards; extended bot policies independent of balance tuning. Реализованы и проверены оба режима завершения; сценарий после Boss4 не завершается автоматически в account-lifecycle режиме.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE18A — Техническая проверка контента, механик и сохранений
+
+Фаза: D. Зависимости: CE13, CE17. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce18a`. Отчёт: `Docs/ContentExpansion/Reports/CE18A.md`.
+
+**Цель и объём.** Проверить интегрированную цепочку и реальные файловые сохранения независимо от готовности арта. Управляемые фикстуры проверяют механику, но не доказывают естественную достижимость D280.
+
+**Предметные источники.**
+
+- `Docs/Technical/04_Simulation_Contracts.md`
+- `Docs/Technical/05_Persistence_and_Services.md`
+- `Docs/Technical/R10_Implementation_Baseline.md`
+- `Docs/Technical/R12_Implementation_Baseline.md`
+- `Docs/Technical/R13_Implementation_Baseline.md`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `Docs/Technical/R22_Bot_Harness.md`
+- `Docs/Content/Powers.md`
+- `Docs/Content/Locations_02_04.md`
+- `Docs/Content/Collections.md`
+- `Docs/Content/Items.md`
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+
+**ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
+
+**Файлы и выходные материалы.**
+
+- `Tests/EditMode (scope only)`
+- `Tools/Bots check/single-seed deterministic cases`
+- `No production player saves`
+
+**Порядок работы.**
+
+1. Compile content and check unique IDs, every reference/weight/phase/role/stage
+2. Run targeted encounter cases (weak/tank/control/high APS) and status source/primary target semantics; verify reward transactions exact once
+3. Test Boss gates, compression, Overkill stopping, World completion/farming, reset direct without UI pause
+4. Test ContentHash/version compatibility, 3 generations, reject unsupported legacy positive carry without deletion, replay and double claims
+5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
+6. Проверить старый→новый профиль через production codec/store в изолированной тестовой директории: rollback/readback/повтор миграции, все поля матрицы CE02S, реальные три поколения. Не использовать save игрока и не заменять файловую проверку in-memory ботом.
+7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
+
+**Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
+
+**Локализация.** Проверка полноты RU/EN и UI bindings относится к CE18B.
+
+**Сохранения.** Exact save/rollback/migration tests mandatory; no in-memory bot substitute for filesystem failure.
+
+**Проверки.** Explicit test evidence with no failed scoped cases and no unsupported guessed values; any failure is reported and addressed narrowly.
+
+**Критерии приёмки.** Все адресные технические проверки проходят на принятой интеграции; сохранения подтверждены файловыми тестами по CE02S. Арт, Play/device, производительность и баланс не объявляются принятыми.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE14 — RU/EN контентные подписи и presentation mapping
+
+Фаза: B. Зависимости: CE01. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce14`. Отчёт: `Docs/ContentExpansion/Reports/CE14.md`.
+
+**Цель и объём.** Подготовить адресный RU/EN инвентарь и labels P011–P025, named I002–I004, 3 locations+archetypes+Bosses, C006–C008 и reset unlocks в существующих UI catalog/popup схемах.
+
+**Предметные источники.**
+
+- `Docs/Content/{Powers,Items,Locations_02_04,Collections}.md`
+- `Docs/UI/{07_Powers_Browser_Implementation,09_Collections_Screen_Implementation,13_World_Screen_Implementation,14_Dynamic_Art_Asset_Backlog}.md`
+
+**ID / сущности.** P011–P025; I002–I004; C006–C008; location-02..04 + role/boss keys; only existing reset upgrade IDs
+
+**Файлы и выходные материалы.**
+
+- `Resources/Localization/{en,ru}.json (one localization owner)`
+- `Content/Authoring/Presentation/{PowerChoicePresentation,PowersBrowserPresentation,WorldScreenCatalog,CollectionsCatalog,EquipmentScreenCatalog}.asset (staged tables first)`
+- `Scripts/Presentation/UI/GameLocalization.cs`
+
+**Порядок работы.**
+
+1. Inventory current localization IDs and presentation gaps; no invented rarity words/Power levels mechanics
+2. Draft descriptions from exact approved effect semantics, max 1 source-of-truth value per binding
+3. Use one icon per Power across PowerChoice and PowerDex; item icons reused for discovery Collections
+4. Check fallback fonts/line wrapping/localized numeric units; actual art references integrated CE16
+
+**Арт.** Assign ID-to-art-key table; CE15 delivers assets, not duplicate icons across screens.
+
+**Локализация.** Two languages fully covered; UI may have separate flavor names but must not alter mechanics.
+
+**Сохранения.** Presentation assets do not modify mechanicalHash; localized state never enters authoritative command.
+
+**Проверки.** Static missing key/duplicate key check, RU/EN switch and long labels in later EditMode/owner check.
+
+**Критерии приёмки.** All new content IDs have correct RU/EN without raw ID/fake level/rarity claims; no new UI tabs.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE15 — Арт по утверждённым P011–P025, I002–I004 и миру 02–04
+
+Фаза: B. Зависимости: CE01. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce15`. Отчёт: `Docs/ContentExpansion/Reports/CE15.md`.
+
+**Цель и объём.** Подготовить production art backlog и assets для именно существующей approved цепочки: 15 Power icons, 3 fixed item icons + unique effects, 3 Boss silhouettes, role/reused body variants и 3 battle/world backdrops при необходимости. Не проектировать loc05+ mechanics.
+
+**Предметные источники.**
+
+- `Docs/UI/{14_Dynamic_Art_Asset_Backlog,15_Dynamic_Art_Generation_Prompts,R16_Background_Assets}.md`
+- `Docs/Content/{Powers,Items,Locations_02_04}.md`
+- `Docs/GameDesign/06_World_and_First_Version.md §Фоны будущих локаций`
+- `Docs/Technical/R16_R17_Implementation_Baseline.md`
+
+**ID / сущности.** P011–P025; I002–I004; boss2–boss4; location02–04 character roles, backgrounds; C006–8 reuse named item icons
+
+**Файлы и выходные материалы.**
+
+- `Новые PNG/texture imports с прозрачностью/правильным alpha`
+- `Presentation id→sprite mapping staged for CE16`
+- `MAterials/UI Screens/… assets full repository; сохранять существующий принятый арт R21`
+
+**Порядок работы.**
+
+1. Проверить реальные существующие спрайты в полном репозитории, не заказывать дубликаты
+2. Для new sprites сохранить утверждённый calm chibi fantasy стиль, чистые плоскости без ряби, UI-battle consistent sizes
+3. Развести большие боевые спрайты и small portrait crops; Boss icons на последнем progress dot
+4. Подготовить export/naming/import settings и `.meta` ownership; никаких боевых эффектов «яд/крит/АОЕ» без утверждения
+
+**Арт.** Исходные Power PNG 512² RGBA; item PNG 512²; status/effect icons 256²; combat sprites ориентир 1024²; sizes из UI/14 — **рекомендации художнику**, не гарантированные native размеры.
+
+**Локализация.** Не наносить текст на игровые sprite; RU/EN остаётся в UI.
+
+**Сохранения.** No gameplay save impact, asset references must preserve existing IDs/meta GUID.
+
+**Проверки.** Art checklist silhouette/readability at small UI scale, enemy orientation and ground contact, transparency and no UI baked in; owner visual review separate.
+
+**Критерии приёмки.** У всех утверждённых добавляемых ID однозначный art key; missing assets tracked, no fabricated future location. Итоговый список явно разделяет готовые assets и отсутствующие. CE16 требует готовых ресурсов или явно согласованного временного отображения; запись missing сама по себе не закрывает визуальную поставку.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE16 — Подключить новый контент в существующие экраны
+
+Фаза: C. Зависимости: CE12, CE13, CE14, CE15. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce16`. Отчёт: `Docs/ContentExpansion/Reports/CE16.md`.
+
+**Цель и объём.** Используя уже реализованные Hero/Equipment/Powers/World/Collections/Reset UI, отобразить 4 locations, 25 Powers, named items и locked/unlocked states без нового flow и с сохранением принятого R21.
+
+**Предметные источники.**
+
+- `Docs/UI/{00_UI_UX_Specification,01_Screens_Elements_and_Layout,07_Powers_Browser_Implementation,09_Collections_Screen_Implementation,13_World_Screen_Implementation,14_Dynamic_Art_Asset_Backlog}.md`
+- `Docs/Technical/R16_R17_Implementation_Baseline.md`
+- `Docs/Technical/R18_Combat_Motion.md`
+- `Docs/Technical/R21_Shop_Visuals.md`
+
+**ID / сущности.** P001–P025; I001–I004; C001–C008; location01..04 and 4 Boss; 16 reset upgrades unchanged
+
+**Файлы и выходные материалы.**
+
+- `Content/Authoring/Presentation/*.asset`
+- `Resources/Localization/{ru,en}.json`
+- `Scripts/Presentation/UI/{WorldScreenPresenter,PowersBrowserPanelPresenter,CollectionsPanelPresenter,EquipmentScreenPresenter,ResetPanelPresenter}.cs`
+
+**Порядок работы.**
+
+1. Map new content IDs to proper sprite/loc keys, not index positions
+2. Preserve current nav/HUD (settings→powers→auto push, boss last dot), continuous combat in Power choices/Equipment/Reset preparation
+3. Display C006–C008 as actionable only when source implemented, show Boss2–4 gates/Stage choices
+4. Check no stale screen caches, scroll/safe area in two device target ratios and RU/EN
+5. Сохранить R18 motion, ограничения эффектов, R17 HUD и принятую реализацию R21. Визуальные проверки выполняет владелец; не запускать Play/native automation без отдельного поручения.
+
+**Арт.** Apply CE15 art; missing final hero remains explicitly deferred.
+
+**Локализация.** RU/EN from CE14 with localized numerical labels only from authoritative calculations.
+
+**Сохранения.** UI must not award EXP/loot/currency or mutate save outside commands; repeated openings no grants.
+
+**Проверки.** Scoped presenters/serialized references and smoke navigation tests; actual visual/gameplay on device owner acceptance (not automated proof).
+
+**Критерии приёмки.** UI shows all 4 locations and 25 Powers with correct states and no invented mechanics; no compromise of fixed combat HUD.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE18B — Проверка интеграции экранов и локализации
+
+Фаза: D. Зависимости: CE18A, CE16. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce18b`. Отчёт: `Docs/ContentExpansion/Reports/CE18B.md`.
+
+**Цель и объём.** Проверить ссылки presentation, RU/EN и маршруты команд после CE16. Ручная визуальная/игровая приёмка остаётся отдельной.
+
+**Предметные источники.**
+
+- `Docs/UI/00_UI_UX_Specification.md`
+- `Docs/Technical/R16_R17_Implementation_Baseline.md`
+- `Docs/Technical/R18_Combat_Motion.md`
+- `Docs/Technical/R21_Shop_Visuals.md`
+
+**ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
+
+**Файлы и выходные материалы.**
+
+- `Tests/EditMode (scope only)`
+- `Tools/Bots check/single-seed deterministic cases`
+- `No production player saves`
+
+**Порядок работы.**
+
+1. Проверить все новые content→presentation IDs, sprites, RU/EN keys и сериализованные prefab references; отсутствие неправильных fallback и потерянных .meta.
+2. Провести scoped EditMode проверки presenters/commands/stale contexts, сохранности R17/R18/R21 и непрерывного боя по действующим контрактам.
+3. Если CE16 изменил механику/сохранения, повторить затронутую часть CE18A; не считать ранний результат достаточным после новых изменений.
+4. Составить чек-лист владельцу для Safe Area, двух соотношений экрана, прокрутки, длинных подписей и новых противников. Указать NOT_RUN для невыполненных ручных проверок.
+
+**Арт.** Visual owner check separate; may reuse art checklist CE15.
+
+**Локализация.** RU/EN coverage tests and portrait fallback readability.
+
+**Сохранения.** Никаких новых правил сохранений. Повторить затронутые CE18A при изменении источников.
+
+**Проверки.** Адресные EditMode и статические проверки bindings/localization; без запуска Play/native/device автоматизации.
+
+**Критерии приёмки.** Автоматические проверки интеграции пройдены, ручные статусы отражены отдельно. Не означает финальную визуальную или релизную приёмку.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE19 — Реестр доказательств IS и unknown-source backlog
+
+Фаза: A–E. Зависимости: CE01. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce19`. Отчёт: `Docs/ContentExpansion/Reports/CE19.md`.
+
+**Цель и объём.** Составить реестр IS-OBS/IS-DOC/IBM-APPROVED/UNKNOWN по доступной документации и первичным материалам рабочего репозитория. Старые внешние индексы, 8 вложений R11 и save-inspection не считаются переданными этим пакетом; недоступное отметить MISSING. Новое исследование/измерения не входят в задачу.
+
+**Предметные источники.**
+
+- `Docs/References/IdleSuperpowers_Screenshots_2026-10-08.md`
+- `Docs/GameDesign/R11_Crystals_And_Shop_Contract.md`
+- `Docs/Content/Powers.md`
+- `Docs/ContentExpansion/Source_Gaps.md`
+
+**ID / сущности.** IS reference analogs P001–P025; stat formulas; Time Energy; late Powers/Mastery; future world; evidence IDs S01–S34
+
+**Файлы и выходные материалы.**
+
+- `Source evidence register, future verification checklist, no changes in Unity source/data`
+
+**Порядок работы.**
+
+1. Record per-value exact source/time/account/app version and strength of evidence
+2. Mark which IBM formulas are approved adaptation despite unclear IS original, especially n²/L²/reset payout/world
+3. List query/search/export recipes for data not yet confirmed, keep unknown rather than numeric placeholder
+4. For future waves attach source table and approval mapping before CE20; no automatic transfer beyond v1
+
+**Арт.** Only screenshot indices/art provenance, not art generation.
+
+**Локализация.** No in-game localization; note original titles and project localized analog IDs.
+
+**Сохранения.** No save change; external IS save is observation not import contract.
+
+**Проверки.** Trace links and evidence quality classification with reviewable limitations; 34/8 screenshot existence is not validity of formula.
+
+**Критерии приёмки.** One authoritative Unknown register; no new inferred coefficients and no claim entire IS data restored.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE21 — Массовая seed-кампания R11 и отчёт о балансе после контента
+
+Фаза: E. Зависимости: CE18A. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce21`. Отчёт: `Docs/ContentExpansion/Reports/CE21.md`.
+
+**Цель и объём.** Только после успешного наполнения и R22 adapters: отдельная контролируемая кампания с 15/30/60 минутами активной игры, редким/частым входом, 3/8/12ч offline, no-pay/$5/$20, ad/no-ad, shop/Reset prioritization, 0–2+ad carry, C002/3, long builds and bosses2–4.
+
+**Предметные источники.**
+
+- `Docs/GameDesign/R11_Crystals_And_Shop_Contract.md §8`
+- `Docs/Technical/R22_Bot_Harness.md`
+- `Docs/Content/Powers.md build clusters`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+
+**ID / сущности.** Metrics first reset, D140/D210/D280, C002/3, two permanent slots, shop 8h, P011–P025 unlocks, deep runs; no new mechanic ID
+
+**Файлы и выходные материалы.**
+
+- `Tools/Bots/results outside tracked repo`
+- `New reproducible campaign configs/results with sources/data hashes`
+
+**Порядок работы.**
+
+1. Before running publish target metric definitions, seeds, horizon, censor rules and memory/CPU budget
+2. Run sequential bounded batches with deterministic saved inputs; separate sessions/provider stubs and record exact assumptions
+3. Aggregate distributions reached/total; do not convert interrupted to zero or limit time
+4. Publish report: observed vs extrapolated vs blocked; every proposed balance change separate for owner decision, never applied automatically
+5. Задать отдельно 15/30/60 активных минут в сутки и общий календарный горизонт, объём seed-выборки и режим account-lifecycle. Параметры эксперимента согласует управляющий до прогона; это не изменение экономики.
+6. Измерить первые и повторные Boss1–4, реальные маршруты фарма/ресета, время до Amplifiers, покупки shop/reset, retention value, опасные multi-enemy builds. Не обещать второй Portable Power за 1e9 или достижимость всех 25 сил в пределах четырёх локаций.
+7. Для каждого показателя показать reached/total, условную медиану среди достигших, цензурированные и прерванные случаи раздельно. Не выдавать условную медиану за медиану всех игроков; отдельно фиксировать стены прогресса и ограничения стратегий.
+
+**Арт.** No art.
+
+**Локализация.** Reports in RU/EN optional, metric machine names stable.
+
+**Сохранения.** Bot in-memory save tests not disk proof; refer CE18A R10 save evidence.
+
+**Проверки.** Campaign report has seeds, versions, provider policies, sample sizes, medians/ranges/censoring and explicit failure counts.
+
+**Критерии приёмки.** Only evidence and optional owner-approved change proposals; no direct update to gameplay coefficients in this task.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE22 — Отдельная итоговая QA и приёмка владельцем
+
+Фаза: E. Зависимости: CE18A, CE18B, CE21. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce22`. Отчёт: `Docs/ContentExpansion/Reports/CE22.md`.
+
+**Цель и объём.** Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными.
+
+**Предметные источники.**
+
+- `AGENTS.md (поздние поправки)`
+- `Docs/Technical/{R10_Implementation_Baseline,R16_R17_Implementation_Baseline,R21_Shop_Visuals,R22_Bot_Harness}.md`
+
+**ID / сущности.** Existing UI and new loc02–04 assets; no new balance IDs
+
+**Файлы и выходные материалы.**
+
+- `Отчёт приёмки владельцем и отдельный measured performance report; без повторной интеграции R21`
+
+**Порядок работы.**
+
+1. По отдельному поручению владельца проверить реальный UI, Safe Area, RU/EN, 6 противников, новых боссов и взаимодействие при продолжающемся бое; отсутствие такого поручения = NOT_RUN, не запускать автоматизацию самостоятельно.
+2. Performance check R10.6 with actual profiler context and acceptance threshold independently; SDK/IAP real providers separate
+3. Check accepted dev / feature merge state, no missing `.meta` or overwritten reference assets
+4. Final release report explicit NOT_RUN/FAILED/PASSED for each concern
+
+**Арт.** Validate final character/frames only if separately approved; 3 new bosses/loc assets require visual check.
+
+**Локализация.** No missing/broken localized text in target devices.
+
+**Сохранения.** Device restart/recovery check to supplement CE18A but not silently change save compatibility.
+
+**Проверки.** Report separate statuses for R21, R10.6, SDK, native UI and app lifecycle; never infer pass from EditMode.
+
+**Критерии приёмки.** По каждому виду проверки есть PASSED/FAILED/NOT_RUN/BLOCKED с evidence. Релизная готовность не выводится автоматически из завершения контента; SDK-подключение отдельно.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+---
+
+## CE20 — Верификация кандидатов следующей reference-only волны
+
+Фаза: E (blocked). Зависимости: CE19. Статус: BLOCKED_EXTERNAL_EVIDENCE.
+
+Ветка: `feature/content-ce20`. Отчёт: `Docs/ContentExpansion/Reports/CE20.md`.
+
+**Цель и объём.** Не реализовывать механики! На основании **новых полученных подтверждений** (когда они появятся) составить доказуемый список отсутствующего оригинального IS контента, соответствие IBM-authorized pathways и precise source with version. До этого статус BLOCKED.
+
+**Предметные источники.**
+
+- `Docs/ContentExpansion/Source_Gaps.md`
+- `Docs/GameDesign/06_World_and_First_Version.md`
+
+**ID / сущности.** P026+ / loc05+ / Mastery / Challenges / Blood / Slayer / PvP — только если появился verified source + отдельная действующая IBM-authority
+
+**Файлы и выходные материалы.**
+
+- `Новый evidence-backed data manifest (future)`
+- `NO changes to GameContent, ResetBalanceTuning, ShopCatalog or source code`
+
+**Порядок работы.**
+
+1. Gather verified source with version/raw figures and conditions, separate observed from inferred
+2. Cross-reference already approved difference; do not silently supersede IBM
+3. If source insufficient, leave candidate blocked; no numeric padding or simulated stats
+4. Prepare future incremental task pack for manager assignment only after source and scope are authorised
+
+**Арт.** Five visual background themes are only visual backlog, no stage/boss numbers.
+
+**Локализация.** Original names and potential localized names are not gameplay approval.
+
+**Сохранения.** No save change until real approved content revision exists.
+
+**Проверки.** Evidence matrix contains source and limitations per proposed row; number of implemented new IDs = 0.
+
+**Критерии приёмки.** No phantom C-stage content; separate future scope may be scheduled once evidence exists.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.

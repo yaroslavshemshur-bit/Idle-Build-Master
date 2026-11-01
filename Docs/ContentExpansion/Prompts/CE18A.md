@@ -1,0 +1,69 @@
+# Задание исполнителю — CE18A
+
+Выполнять только после явной выдачи управляющим чатом. Эта карточка не разрешает начать остальные задачи.
+
+Работай в полном Git-репозитории Idle-Build-Master. Прочитай актуальные AGENTS.md, Docs/Правки/Reports/FINAL_First_Iteration.md и Docs/ContentExpansion/Management.md, затем предметные источники ниже. При расхождении архивного снимка с принятым dev сообщи управляющему; старые архивы поверх проекта не распаковывай. R21 уже принят, R23 отменён.
+
+Перед правками зафиксируй branch/base/head и git status. База — принятый dev на момент выдачи, включающий принятые зависимости. Исходный снимок v2: `11988248a2277793c9410d33538fb019e11ea5c9`. При отсутствующей зависимости останови зависимую работу и верни точный блокер. Не меняй геймдизайн, коэффициенты, цены или правила сохранений догадкой.
+
+## CE18A — Техническая проверка контента, механик и сохранений
+
+Фаза: D. Зависимости: CE13, CE17. Статус: NOT_ISSUED.
+
+Ветка: `feature/content-ce18a`. Отчёт: `Docs/ContentExpansion/Reports/CE18A.md`.
+
+**Цель и объём.** Проверить интегрированную цепочку и реальные файловые сохранения независимо от готовности арта. Управляемые фикстуры проверяют механику, но не доказывают естественную достижимость D280.
+
+**Предметные источники.**
+
+- `Docs/Technical/04_Simulation_Contracts.md`
+- `Docs/Technical/05_Persistence_and_Services.md`
+- `Docs/Technical/R10_Implementation_Baseline.md`
+- `Docs/Technical/R12_Implementation_Baseline.md`
+- `Docs/Technical/R13_Implementation_Baseline.md`
+- `Docs/Technical/R14_Implementation_Baseline.md`
+- `Docs/Technical/R22_Bot_Harness.md`
+- `Docs/Content/Powers.md`
+- `Docs/Content/Locations_02_04.md`
+- `Docs/Content/Collections.md`
+- `Docs/Content/Items.md`
+- `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+
+**ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
+
+**Файлы и выходные материалы.**
+
+- `Tests/EditMode (scope only)`
+- `Tools/Bots check/single-seed deterministic cases`
+- `No production player saves`
+
+**Порядок работы.**
+
+1. Compile content and check unique IDs, every reference/weight/phase/role/stage
+2. Run targeted encounter cases (weak/tank/control/high APS) and status source/primary target semantics; verify reward transactions exact once
+3. Test Boss gates, compression, Overkill stopping, World completion/farming, reset direct without UI pause
+4. Test ContentHash/version compatibility, 3 generations, reject unsupported legacy positive carry without deletion, replay and double claims
+5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
+6. Проверить старый→новый профиль через production codec/store в изолированной тестовой директории: rollback/readback/повтор миграции, все поля матрицы CE02S, реальные три поколения. Не использовать save игрока и не заменять файловую проверку in-memory ботом.
+7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
+
+**Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
+
+**Локализация.** Проверка полноты RU/EN и UI bindings относится к CE18B.
+
+**Сохранения.** Exact save/rollback/migration tests mandatory; no in-memory bot substitute for filesystem failure.
+
+**Проверки.** Explicit test evidence with no failed scoped cases and no unsupported guessed values; any failure is reported and addressed narrowly.
+
+**Критерии приёмки.** Все адресные технические проверки проходят на принятой интеграции; сохранения подтверждены файловыми тестами по CE02S. Арт, Play/device, производительность и баланс не объявляются принятыми.
+
+**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
+
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+
+
+## Сдача управляющему
+
+Остановись на границе этой задачи. Сдай feature commit/head/base, git status и один отчёт по указанному пути: проблема/результат, изменённые файлы, ссылки на источники, точные команды проверок, passed/failed/NOT_RUN и оставшиеся ограничения. Для кода укажи проверенный commit/tree и source/data hashes; при изменениях после теста повтори затронутые проверки. Не выдавай подготовленную фикстуру за выполненный тест.
+
+Не сливай в dev и не начинай следующую задачу: приёмку/интеграцию делает управляющий. Play Mode, native UI/device и массовые кампании не запускать вне явно выданной области и действующих разрешений AGENTS.md. Исторические результаты не считать новой проверкой.
