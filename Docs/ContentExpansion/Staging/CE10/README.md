@@ -1,5 +1,7 @@
 # CE10 — Location03 Raider Pass
 
+Принято управляющим: feature 99905da, merge e1fa939; независимо 31/31 CE10 EditMode и 6/6 Python. [Проверка](../../Reports/CE10_Review.md).
+
 [Location03.json](Location03.json) — reference-composed пакет по принятому [подходу CE09](../CE09/README.md), не production loader/второй источник определений. Источники: [Locations](../../../Content/Locations_02_04.md), [ledger](../../../Content/World_01_04_Ledger.json), [CE03](../../Fixtures/CE03/README.md), [CE08 I003](../CE08/I003.json), [CE09 review](../../Reports/CE09_Review.md). Каталог/stamp/binding — CE12/CE13, тексты/арт/presentation — CE14–16. Shared runtime в CE10 не меняется.
 
 ## Состав

@@ -1,0 +1,124 @@
+{
+  "filter": "IBM.Tests.EditMode.CE10ContentTests",
+  "result": {
+    "status": "completed",
+    "duration": 6.18,
+    "summary": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.ApprovedBossCycleAndPrimaryInputsAreExactNotDisplayRounded",
+        "Status": "Passed",
+        "Duration": 0.2809364,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompleteStagingCompilesWithUniqueSourcesAndRealFallbackStats",
+        "Status": "Passed",
+        "Duration": 0.3343418,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(1)",
+        "Status": "Passed",
+        "Duration": 0.4266865,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(2)",
+        "Status": "Passed",
+        "Duration": 0.3602416,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(3)",
+        "Status": "Passed",
+        "Duration": 0.4178254,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(4)",
+        "Status": "Passed",
+        "Duration": 0.4956769,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(5)",
+        "Status": "Passed",
+        "Duration": 0.4506612,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(6)",
+        "Status": "Passed",
+        "Duration": 0.5034873,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(7)",
+        "Status": "Passed",
+        "Duration": 0.4724419,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(8)",
+        "Status": "Passed",
+        "Duration": 0.4541936,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(9)",
+        "Status": "Passed",
+        "Duration": 0.4668022,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(10)",
+        "Status": "Passed",
+        "Duration": 0.5087008,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.FarmUsesSlotTenAndCannotReplayChoiceOrCompletedReward",
+        "Status": "Passed",
+        "Duration": 0.2190801,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.MaterializedAuthoringEvidenceUsesRealCompilerAndResolverOutput",
+        "Status": "Passed",
+        "Duration": 0.2622129,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.Stage8UsesAcceptedI003RecordsWithoutDuplicatingAnyId",
+        "Status": "Passed",
+        "Duration": 0.2143212,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-01T23:46:52.4775919Z",
+  "includeExplicit": false,
+  "mode": "EditMode"
+}

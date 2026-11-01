@@ -530,7 +530,7 @@
 
 ## CE10 — Подготовить Location 03 Raider Pass
 
-Фаза: B. Зависимости: CE03, CE08, CE09. Статус: ISSUED.
+Фаза: B. Зависимости: CE03, CE08, CE09. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce10`. Отчёт: `Docs/ContentExpansion/Reports/CE10.md`.
 
@@ -582,7 +582,7 @@
 
 ## CE11 — Подготовить Location 04 Ash Citadel
 
-Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE03, CE08, CE10. Статус: ISSUED.
 
 Ветка: `feature/content-ce11`. Отчёт: `Docs/ContentExpansion/Reports/CE11.md`.
 
@@ -594,6 +594,10 @@
 - `Docs/Content/World_01_04_Ledger.json location-04`
 - `Docs/GameDesign/06_World_and_First_Version.md §After Boss 4`
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
+- `Docs/ContentExpansion/Staging/CE08/README.md`
+- `Docs/ContentExpansion/Staging/CE10/README.md`
+- `Docs/ContentExpansion/Reports/CE10_Review.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
 
 **ID / сущности.** location-04.stage-01..10, location-04.boss at D280; I004/C008; Boss4 unlock four amp lines
 
@@ -608,6 +612,10 @@
 2. Boss4 ratios 1.35/2.5/0.85/1.25, 6s/×4/20 hits/8s/×0.2, stun0.2
 3. Milestone D251 choice; D280 terminal depth and Boss4 clear tracked once
 4. After Boss4 stop Auto Push, retain state, allow farming accessible ordinary stages/reset, no invented fifth destination
+5. Использовать CE03 location-04 и CE08 I004/Stage8 snippets без дублей и смены source IDs; CE10 reference-composed adapter как основу. Fallback stats вычислять настоящими CombatMath/CombatStatResolver с compiled BalanceCatalog, не display-only числами или копиями формул.
+6. Проверить Boss3→Location04 при Auto Push ON/OFF, reset/reload и запрет обхода current-run Boss через permanent discovery. Использовать принятый GameSession gate.
+7. Проверить настоящий gameplay loop после Boss4 повторными Advance: остаётся completed Boss snapshot, нет нового encounter/повторных EXP/items или выдуманной пятой локации; доступны ручной farm обычной стадии и reset. Проверить остановку Overkill перед обязательным Boss4.
+8. Четыре Stat Amplifier access открываются только после Boss4, без бесплатных уровней, сохраняются после reset; сам current-run доступ к Location04 после reset закрыт. RU/EN и art index передать CE14/CE15; production binding остаётся CE12/CE13.
 
 **Арт.** Citadel role palettes + Warden boss silhouette, no lava system.
 
@@ -615,13 +623,13 @@
 
 **Сохранения.** No reset auto start at L4; preserve completed Boss4 gate and run progress.
 
-**Проверки.** Ledger 100/360; no silent L05; can farm afterward; no C003 credit Boss4.
+**Проверки.** Ledger 100/360; no silent L05; can farm afterward; no C003 credit Boss4. Staged compile, source/fallback parity, 101 reward profiles including CE08 Stage8; Boss4 timeline/downed/save; terminal loop idle without duplicate rewards; four amplifier access gates; current-run reset/reload and manual farm.
 
 **Критерии приёмки.** Location04 staged using approved definitions only.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Только Location04 staging/tests/adapters. Не менять shared runtime, GameContent.asset, ledger, generator, баланс или production wiring без адресного решения управляющего. Обнаруженный runtime blocker вернуть управляющему, не скрывать ожидаемым отказом. CE12, Play/device/боты не начинать.
 
 
 ---
