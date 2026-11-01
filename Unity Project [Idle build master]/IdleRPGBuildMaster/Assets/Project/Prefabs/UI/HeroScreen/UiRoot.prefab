@@ -784,9 +784,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -5483,7 +5483,6 @@ GameObject:
   - component: {fileID: 5001929428378969122}
   - component: {fileID: 6133301553421769490}
   - component: {fileID: 9083956916915630523}
-  - component: {fileID: 6411269293563277746}
   m_Layer: 0
   m_Name: StageText
   m_TagString: Untagged
@@ -5538,7 +5537,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u042D\u0442\u0430\u043F"
+  m_text: "\u042D\u0442\u0430\u043F 1-1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   m_sharedMaterial: {fileID: 7272416536347568215, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
@@ -5582,9 +5581,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -5610,20 +5609,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6411269293563277746
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000609879168653911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e800cb8258e37348a56bf25b3b39bfa, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.UiCatalogLabel
-  catalog: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
-  key: stage
 --- !u!1 &2024493508684748783
 GameObject:
   m_ObjectHideFlags: 0
@@ -7681,6 +7666,7 @@ RectTransform:
   - {fileID: 7091668848360554016}
   - {fileID: 9030738616160751243}
   - {fileID: 738953506822251109}
+  - {fileID: 5017354346006451567}
   m_Father: {fileID: 4941140530554820201}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -13613,7 +13599,7 @@ RectTransform:
   - {fileID: 8640545238410499827}
   - {fileID: 5279717750725080109}
   - {fileID: 327223166602140407}
-  m_Father: {fileID: 3286539371227155266}
+  m_Father: {fileID: 6904985251585962359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.86, y: 0.782}
   m_AnchorMax: {x: 0.976, y: 0.834}
@@ -14387,7 +14373,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5017354346006451567}
   - {fileID: 1657473547940397136}
   - {fileID: 7457308715294023374}
   - {fileID: 2250337598900959322}
@@ -14608,9 +14593,9 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0

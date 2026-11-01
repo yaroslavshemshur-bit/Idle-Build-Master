@@ -35,7 +35,12 @@ namespace IBM.Tests.EditMode
                 Assert.That(-layout.auto.anchoredPosition.y+layout.auto.rect.height-panelTop,Is.EqualTo(2*shell.rect.width/1206).Within(.01));
                 Assert.That(v.worldButton.gameObject.activeSelf,Is.False);Assert.That(v.stageButton.gameObject.activeSelf,Is.False);
                 Assert.That(v.stage.transform.parent,Is.EqualTo(v.locationButton.transform));Assert.That(v.expButton.transform.parent.name,Is.EqualTo("PurchasePanel"));
+                Assert.That(v.autoPushButton.transform.parent,Is.EqualTo(v.transform));
+                Assert.That(v.autoPushButton.transform.GetSiblingIndex(),Is.GreaterThan(v.panel.GetSiblingIndex()));
+                v.stage.text="\u042d\u0442\u0430\u043f 3-2";v.stage.ForceMeshUpdate(true,true);Assert.That(v.stage.textInfo.characterCount,Is.GreaterThan(0));
+                Assert.That(v.stage.textInfo.characterInfo.Count(c=>c.isVisible),Is.GreaterThanOrEqualTo(7));
                 Assert.That(v.autoPush.gameObject.activeSelf,Is.True);Assert.That(v.autoPushState.gameObject.activeSelf,Is.True);
+                foreach(var text in new[]{v.autoPush,v.autoPushState}){text.ForceMeshUpdate(true,true);Assert.That(text.textInfo.characterInfo.Count(c=>c.isVisible),Is.GreaterThanOrEqualTo(2));}
                 Assert.That(v.panel.localScale,Is.EqualTo(Vector3.one));
                 Assert.That(v.GetComponentsInChildren<UnityEngine.UI.Button>(true).Count(b=>b.name=="TopCollections"&&b.gameObject.activeSelf),Is.EqualTo(1));
                 Assert.That(layout.settings.rect.width,Is.EqualTo(.8f*Mathf.Min(shell.rect.width*.155f,(shell.rect.height*.218f-42*shell.rect.width/1206)/3)).Within(.01));

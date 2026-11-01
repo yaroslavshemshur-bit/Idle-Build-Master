@@ -47,6 +47,9 @@ namespace IBM.Editor.UI
             foreach(var graphic in v.locationButton.GetComponentsInChildren<Graphic>(true))if(graphic.gameObject!=v.locationButton.gameObject)graphic.gameObject.SetActive(false);
             v.location.gameObject.SetActive(true);Bounds(v.location.rectTransform,.08f,.48f,.92f,.90f);v.location.alignment=TextAlignmentOptions.Center;v.location.enableAutoSizing=true;v.location.fontSizeMax=64;v.location.fontSizeMin=40;
             v.stage.transform.SetParent(v.locationButton.transform,false);v.stage.gameObject.SetActive(true);Bounds(v.stage.rectTransform,.1f,.27f,.9f,.53f);v.stage.enableAutoSizing=false;v.stage.fontSize=44;v.stage.alignment=TextAlignmentOptions.Center;
+            v.stage.overflowMode=TextOverflowModes.Overflow;v.stage.textWrappingMode=TextWrappingModes.NoWrap;v.stage.color=Color.white;
+            var stageBinding=v.stage.GetComponent<UiCatalogLabel>();if(stageBinding!=null)Object.DestroyImmediate(stageBinding);
+            v.stage.text="\u042d\u0442\u0430\u043f 1-1";
             h.dotsRoot.SetParent(v.locationButton.transform,false);h.dotsRoot.gameObject.SetActive(true);Bounds(h.dotsRoot,.12f,.08f,.88f,.27f);h.complete=Sprite("pip_complete");h.pending=Sprite("pip_pending");
             v.stageButton.gameObject.SetActive(false);v.worldButton.gameObject.SetActive(false);
             Skin(v.settingsButton,"button_beige");Skin(h.collections,"button_beige");
@@ -72,7 +75,8 @@ namespace IBM.Editor.UI
             v.autoPush.gameObject.SetActive(true);v.autoPushState.gameObject.SetActive(true);Bounds(v.autoPush.rectTransform,.06f,.05f,.64f,.95f);Bounds(v.autoPushState.rectTransform,.64f,.05f,.96f,.95f);
             foreach(var t in new[]{v.autoPush,v.autoPushState}){t.enableAutoSizing=true;t.fontSizeMin=40;t.fontSizeMax=48;t.alignment=TextAlignmentOptions.Center;var loc=t.GetComponent<UiCatalogLabel>();if(loc!=null)Object.DestroyImmediate(loc);}
             v.autoPush.text="AUTO";v.autoPush.color=new Color(.09f,.11f,.22f);v.autoPushState.text="ON";v.autoPushState.color=new Color(.09f,.62f,.15f);
-            v.autoPushButton.transform.SetSiblingIndex(v.dialog.transform.GetSiblingIndex()-1);
+            v.autoPushButton.transform.SetParent(v.transform,false);v.autoPushButton.transform.SetAsLastSibling();
+            foreach(var t in new[]{v.autoPush,v.autoPushState}){t.overflowMode=TextOverflowModes.Overflow;t.textWrappingMode=TextWrappingModes.NoWrap;}
             var autoBackground=v.autoPushButton.GetComponent<UiRoundedPanel>();autoBackground.sprite=null;autoBackground.overrideSprite=null;autoBackground.paletteSprites=null;autoBackground.palette=UiPanelPalette.Custom;autoBackground.color=Color.clear;
             var seam=v.autoPushButton.transform.Find("PanelSeam");if(seam!=null)seam.gameObject.SetActive(false);
             var purchase=v.panel.Find("Viewport/Content/PurchasePanel");v.expButton.transform.SetParent(purchase,false);Bounds((RectTransform)v.expButton.transform,.32f,.82f,.54f,.985f);
