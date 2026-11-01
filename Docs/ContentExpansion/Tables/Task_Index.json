@@ -217,7 +217,7 @@
     "accept": "Все новые числа буквально трассируются к docs/ledger; zero additions to Economy/Reset/Shop; staging разрешён к дальнейшей интеграции.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce03",
     "report": "Docs/ContentExpansion/Reports/CE03.md"
   },
@@ -234,7 +234,9 @@
       "Docs/Content/Powers.md §P011–P013",
       "Docs/Content/Locations_02_04.md §Milestones",
       "Docs/GameDesign/06_World_and_First_Version.md",
-      "Docs/ContentExpansion/Contracts/Effect_Implementation.md"
+      "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
+      "Docs/ContentExpansion/Fixtures/CE03/README.md",
+      "Docs/ContentExpansion/Fixtures/CE03/location-02.json"
     ],
     "ids": "P011,P012,P013; D80/D90/D100; локация02 P14/28/43 (normalized)",
     "targets": [
@@ -256,7 +258,7 @@
     "accept": "3/3 ID трассируются в source; P011–013 не копируются в другой PowerID/Collection; source milestones проверяются.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ISSUED",
     "branch": "feature/content-ce05",
     "report": "Docs/ContentExpansion/Reports/CE05.md"
   },
@@ -391,7 +393,8 @@
     "scope": "Полный staged пакет location-02: 10 ordinary stages (10 source profiles каждая) + boss; 240 ordinary enemy actors; Boss2 Quarry Overseer с утверждёнными фазами, rewards, unlock.",
     "sources": [
       "Docs/Content/Locations_02_04.md §Role/Stage/Boss/Milestones",
-      "Docs/Content/World_01_04_Ledger.json location-02"
+      "Docs/Content/World_01_04_Ledger.json location-02",
+      "Docs/ContentExpansion/Fixtures/CE03/README.md"
     ],
     "ids": "location-02.stage-01..10, location-02.boss, boss D140; Stage8 I002; C006 source; unlock Compression and Location03 after boss2",
     "targets": [
@@ -427,7 +430,8 @@
     "scope": "Полный staged пакет location-03: 10 ordinary stages + boss, 100 ordinary profiles, 310 ordinary enemy instances, boss3 and Overkill unlock.",
     "sources": [
       "Docs/Content/Locations_02_04.md §Location3, Boss3",
-      "Docs/Content/World_01_04_Ledger.json location-03"
+      "Docs/Content/World_01_04_Ledger.json location-03",
+      "Docs/ContentExpansion/Fixtures/CE03/README.md"
     ],
     "ids": "location-03.stage-01..10, location-03.boss at D210; Stage8 I003; C007 source; boss3 Overkill",
     "targets": [
@@ -463,7 +467,8 @@
     "sources": [
       "Docs/Content/Locations_02_04.md §Location4, Boss4",
       "Docs/Content/World_01_04_Ledger.json location-04",
-      "Docs/GameDesign/06_World_and_First_Version.md §After Boss 4"
+      "Docs/GameDesign/06_World_and_First_Version.md §After Boss 4",
+      "Docs/ContentExpansion/Fixtures/CE03/README.md"
     ],
     "ids": "location-04.stage-01..10, location-04.boss at D280; I004/C008; Boss4 unlock four amp lines",
     "targets": [
@@ -510,7 +515,8 @@
       "Docs/GameDesign/06_World_and_First_Version.md",
       "Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md",
       "Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)",
-      "Docs/ContentExpansion/Contracts/Effect_Implementation.md"
+      "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
+      "Docs/ContentExpansion/Fixtures/CE03/README.md"
     ],
     "ids": "location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain",
     "targets": [

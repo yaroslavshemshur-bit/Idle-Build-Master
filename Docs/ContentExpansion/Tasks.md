@@ -226,7 +226,7 @@
 
 ## CE03 — Воспроизводимые data-fixtures мира 02–04
 
-Фаза: A–B. Зависимости: CE01. Статус: ISSUED.
+Фаза: A–B. Зависимости: CE01. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce03`. Отчёт: `Docs/ContentExpansion/Reports/CE03.md`.
 
@@ -272,7 +272,7 @@
 
 ## CE05 — Подключение P011–P013 как данных и world-unlocks
 
-Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ISSUED.
 
 Ветка: `feature/content-ce05`. Отчёт: `Docs/ContentExpansion/Reports/CE05.md`.
 
@@ -284,6 +284,8 @@
 - `Docs/Content/Locations_02_04.md §Milestones`
 - `Docs/GameDesign/06_World_and_First_Version.md`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Fixtures/CE03/README.md`
+- `Docs/ContentExpansion/Fixtures/CE03/location-02.json`
 
 **ID / сущности.** P011,P012,P013; D80/D90/D100; локация02 P14/28/43 (normalized)
 
@@ -476,6 +478,7 @@
 
 - `Docs/Content/Locations_02_04.md §Role/Stage/Boss/Milestones`
 - `Docs/Content/World_01_04_Ledger.json location-02`
+- `Docs/ContentExpansion/Fixtures/CE03/README.md`
 
 **ID / сущности.** location-02.stage-01..10, location-02.boss, boss D140; Stage8 I002; C006 source; unlock Compression and Location03 after boss2
 
@@ -521,6 +524,7 @@
 
 - `Docs/Content/Locations_02_04.md §Location3, Boss3`
 - `Docs/Content/World_01_04_Ledger.json location-03`
+- `Docs/ContentExpansion/Fixtures/CE03/README.md`
 
 **ID / сущности.** location-03.stage-01..10, location-03.boss at D210; Stage8 I003; C007 source; boss3 Overkill
 
@@ -566,6 +570,7 @@
 - `Docs/Content/Locations_02_04.md §Location4, Boss4`
 - `Docs/Content/World_01_04_Ledger.json location-04`
 - `Docs/GameDesign/06_World_and_First_Version.md §After Boss 4`
+- `Docs/ContentExpansion/Fixtures/CE03/README.md`
 
 **ID / сущности.** location-04.stage-01..10, location-04.boss at D280; I004/C008; Boss4 unlock four amp lines
 
@@ -614,6 +619,7 @@
 - `Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Fixtures/CE03/README.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 

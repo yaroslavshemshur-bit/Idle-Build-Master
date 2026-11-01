@@ -1,6 +1,6 @@
 # Управленческий трекер расширения
 
-CE01, CE02, CE02S и CE04 приняты. CE04: feature `97f25db`, merge `a8116cb`, независимые 201/201 scoped EditMode. Единственная следующая выданная задача — CE03, ветка `feature/content-ce03` от dev после фиксации этой приёмки. Точный base передаётся исполнителю в сообщении выдачи; остальные задачи не выданы. Миграция старых/test сейвов не требуется.
+CE01, CE02, CE02S, CE04 и CE03 приняты. CE03: feature `e00de4f`, merge `ac102a2`, независимые 26/26 Node tests и 6/6 побайтно воспроизводимых JSON. Единственная следующая выданная задача — CE05, ветка `feature/content-ce05` от dev после фиксации этой приёмки. Точный base передаётся исполнителю в сообщении выдачи; остальные задачи не выданы. Миграция старых/test сейвов не требуется.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -8,8 +8,8 @@ CE01, CE02, CE02S и CE04 приняты. CE04: feature `97f25db`, merge `a8116c
 | 2 | CE02 | ACCEPTED | Feature c9a6920; merge 791194c; Reports/CE02_Review.md |
 | 3 | CE02S | ACCEPTED | Feature e6f38b2; merge 78d25ea; Reports/CE02S_Review.md |
 | 4 | CE04 | ACCEPTED | Base 2552dc7; feature 97f25db; merge a8116cb; Reports/CE04_Review.md; 2026-11-01 |
-| 5 | CE03 | ISSUED | Prompts/CE03.md; feature/content-ce03 от dev после приёмки CE04; точный base в сообщении выдачи; 2026-11-01 |
-| 6 | CE05 | NOT_ISSUED | — |
+| 5 | CE03 | ACCEPTED | Base 5a39480; feature e00de4f; merge ac102a2; Reports/CE03_Review.md; 2026-11-01 |
+| 6 | CE05 | ISSUED | Prompts/CE05.md; feature/content-ce05 от dev после приёмки CE03; точный base в сообщении выдачи; 2026-11-01 |
 | 7 | CE06 | NOT_ISSUED | — |
 | 8 | CE07 | NOT_ISSUED | — |
 | 9 | CE08 | NOT_ISSUED | — |
