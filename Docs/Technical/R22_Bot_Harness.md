@@ -1,6 +1,6 @@
 # R22 — headless bot laboratory
 
-Status: first infrastructure delivery, awaiting management review. Gameplay authority remains the existing Domain/Application and [R11 §8](../GameDesign/R11_Crystals_And_Shop_Contract.md#8-обязательная-будущая-проверка-ботами). No balance, content or Unity source was changed.
+Status: infrastructure base accepted by management on 2026-11-01 and merged into dev as c581be6 after the partial-report fix. Rebuild succeeded and 20/20 aggregation regressions passed on the integrated tree; broader economy coverage and campaigns remain future work. Gameplay authority remains the existing Domain/Application and [R11 §8](../GameDesign/R11_Crystals_And_Shop_Contract.md#8-обязательная-будущая-проверка-ботами). No balance, content or Unity source was changed.
 
 ## Run without Editor
 
