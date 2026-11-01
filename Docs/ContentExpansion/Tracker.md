@@ -1,12 +1,12 @@
 # Управленческий трекер расширения
 
-CE01 и CE02 приняты. CE02: feature `c9a6920`, merge `791194c`. Единственная следующая выданная задача — CE02S, ветка `feature/content-ce02s` от dev после фиксации этой приёмки. Точный base передаётся исполнителю; CE04 и другая реализация пока не выданы.
+CE01 и CE02 приняты. CE02: feature `c9a6920`, merge `791194c`. По уточнению владельца миграция старых/test сейвов отменена (Contracts/Save_Scope.md). Единственная следующая выданная задача — сокращённая CE02S, ветка `feature/content-ce02s` от dev после фиксации этой приёмки. Точный base передаётся исполнителю; CE04 и другая реализация пока не выданы.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
 | 1 | CE01 | ACCEPTED | Feature 3da1bdb; merge 922114f; Reports/CE01_Review.md |
 | 2 | CE02 | ACCEPTED | Feature c9a6920; merge 791194c; Reports/CE02_Review.md |
-| 3 | CE02S | ISSUED | Prompts/CE02S.md; feature/content-ce02s; результат пока отсутствует |
+| 3 | CE02S | ISSUED | Исправленный Prompts/CE02S.md; feature/content-ce02s; новая версия без legacy migration; результат пока отсутствует |
 | 4 | CE04 | NOT_ISSUED | — |
 | 5 | CE03 | NOT_ISSUED | — |
 | 6 | CE05 | NOT_ISSUED | — |

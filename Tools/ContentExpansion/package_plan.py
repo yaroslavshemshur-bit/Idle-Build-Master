@@ -9,6 +9,7 @@ import io
 import json
 import re
 import zipfile
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +60,9 @@ def task_body(task):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--render-only', action='store_true', help='Refresh current cards/prompts only; preserve historical ZIP/manifests.')
+    args = parser.parse_args()
     tasks = json.loads((PLAN / 'Tables/Task_Index.json').read_text(encoding='utf-8'))
     config = json.loads((PLAN / 'Package_Config.json').read_text(encoding='utf-8'))
     ids = [t['id'] for t in tasks]
@@ -74,7 +78,7 @@ def main():
     assert by_id['CE17']['deps'] == ['CE12', 'CE13']
     assert 'CE16' not in by_id['CE18A']['deps'] and 'CE16' in by_id['CE18B']['deps']
     assert by_id['CE20']['status'] == 'BLOCKED_EXTERNAL_EVIDENCE'
-    assert [t['id'] for t in tasks if t['status'] == 'ISSUED'] == ['CE01']
+    assert len([t for t in tasks if t['status'] == 'ISSUED']) <= 1
 
     write('Tasks.md', '# Карточки задач v2\n\nСгенерировано из Tables/Task_Index.json. Выдавать по одной по Management.md.\n\n' + '\n---\n\n'.join(task_body(t) for t in tasks))
     for task in tasks:
@@ -107,6 +111,10 @@ def main():
         text += ''.join(f"| {i} | {t['id']} | {t['status']} | — |\n" for i, t in enumerate(tasks, 1))
         text += '\nCE20 не блокирует завершение текущей волны. Статусы в карточках — исходный снимок; актуальные выдачи и приёмки записывать здесь, с base/branch/head и датой.\n'
         write('Tracker.md', text)
+
+    if args.render_only:
+        print(dump({'renderedTasks': len(tasks), 'renderedPrompts': len(tasks), 'dependencyOrderValid': True, 'archiveUnchanged': True}))
+        return
 
     source_paths = {'AGENTS.md', 'Docs/README.md', 'Docs/Правки/Reports/FINAL_First_Iteration.md'}
     future_outputs = set()

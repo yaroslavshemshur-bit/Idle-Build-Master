@@ -122,11 +122,11 @@ Boss2/3/4 пока недостижимы; расширение открывае
 
 ## Вход CE02S
 
-Schema6 / Rules3 / Numeric2 / RNG1; contentVersion=first-location-v1. GameSnapshotDto.ToState проверяет contentVersion и mechanicalHash вместе с версиями. SHA256 файла ниже не является mechanicalHash каталога. Численное значение runtime hash без Unity не вычислялось: gap для CE02/CE02S. Стабильные ID сами по себе не разрешают загрузку после изменения каталога.
+Schema6 / Rules3 / Numeric2 / RNG1; contentVersion=first-location-v1. GameSnapshotDto.ToState проверяет contentVersion и mechanicalHash вместе с версиями. SHA256 файла ниже не является mechanicalHash каталога. Численное значение runtime hash при инвентаризации не вычислялось; после решения Save_Scope.md вычисление старого hash ради миграции не требуется. Стабильные ID сами по себе не разрешают загрузку после изменения каталога.
 
 Сохраняемые ссылки: discoveredStages, completedStages/order, selectedStageId, offlineTargetStageId, stageRequiredClears/EncounterRequirements; unlockedPowers, ownedPowers, pendingPowerOffer, activePowerOfferMilestoneId, triggeredMilestones/pendingPowerChoiceMilestones; collectionCounters/Claims; resetUpgrades, defeatedBosses, resetTuningHash, lastReset; inventory.definitionId/affixIds/sourceLocationId и instanceId, equippedItems и pendingEquipment; encounterId, actors.definitionId, effects.definitionId/sourceActorId/ownerActorId, cooldown.effectId, scheduled definitionId/ownerId, bossPhaseId.
 
-CE02S должен определить поддержку старого боя/эффектов/таймеров и RNG streams, сохранённых offers, ретроспективных открытий, claims/wallet/shop/carry/ad/offline и verified publication. Политику перехода CE01 не выбирает. Права и выплаты R12–R14 сохраняются; legacy positive equipment levels несовместимы по R14.
+Позднее [решение владельца](Save_Scope.md) исключает миграцию старого каталога. CE02S определяет сохранения боя/эффектов/RNG/offers/прав новой версии, версии/hash, безопасное отклонение несовместимых файлов и verified persistence/recovery. Ретроспективные открытия не нужны. Исторические R12–R14 описывают существующий код, не обязательную совместимость новой поставки.
 
 ## Локализация и арт
 

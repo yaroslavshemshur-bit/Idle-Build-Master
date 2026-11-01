@@ -15,7 +15,7 @@
 | Магазин/характеристики | Нет покупок | Шоп-политики по R11: 4×5 стат, офлайн5, 2 carry slots; no-pay/$5/$20 только по разрешённым simulated inputs без production payments | Exact Int64, per-level 50/100/200/400/800, офлайн 10/20/30/100/200; transaction no extra grants | 1/2 carry slots, offline8h, alternative spending priorities |
 | Reset upgrades | Боты не покупают | Покупка 16 уже существующих линий, открытие Boss2/3/4 gates, перенос Powers/gear | Exact GameNumber prices, cap/gate/bulk price, no repeat purchase, payout D50+ | Частота reset, первая переносимая сила/вещь, пересечение с progression |
 | 0–2+1 guaranteed carry | Ordinary lottery без выбранных платных слотов | Buy/select 0–2 permanent slots, temporary ad +1, selection by instance IDs | R14 40×2pp up to80%; chosen 100%, others independent lottery, shared pending ad blocks reset, no roll for chosen | Жизнь предметов, скорость новых забегов, value of ordinary retention |
-| File save durability | In-memory sink | Не заменять R10 save tests; делегировать CE18A | Три поколения/readback/recovery, миграция/ошибки и несовместимые positive legacy equipment levels без удаления | Не метрика массовой кампании |
+| File save durability | In-memory sink | Не заменять R10 save tests; делегировать CE18A | Три поколения/readback/recovery, new-version roundtrip/ошибки и безопасный отказ для несовместимых версий/hash без удаления/подмены | Не метрика массовой кампании |
 | Censor/отчёты | R22 умеет deterministic digest/aggregation | Позаботиться о новых полях `Unsupported`/status, timestamp/data/source hashes, predeclared horizon | Поврежденный/partial report = unknown, не ноль; одно и то же config+data повторяемо | Рange/median/reached-over-total и upper/lower bounds с цензурой |
 
 ## Принцип запуска

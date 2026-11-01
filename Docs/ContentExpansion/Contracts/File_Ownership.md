@@ -18,4 +18,4 @@
 | Docs/Content/World_01_04_Ledger.json | управляющий | контрактный source; CE09–CE11 читают |
 | Tracker, принятие, merge dev | управляющий | исполнитель сдаёт feature и отчёт |
 
-Unity-пути отсчитываются от Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/. Docs/ и Tools/Bots — от корня репозитория. CE02S владеет контрактом перехода. Конфликты общего файла возвращаются интегратору, а не решаются созданием второй версии.
+Unity-пути отсчитываются от Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/. Docs/ и Tools/Bots — от корня репозитория. CE02S владеет контрактом сохранений новой версии и безопасного отказа; миграция старых профилей исключена решением Save_Scope.md. Конфликты общего файла возвращаются интегратору, а не решаются созданием второй версии.

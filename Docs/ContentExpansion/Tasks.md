@@ -4,7 +4,7 @@
 
 ## CE01 — Контрактный freeze, фактические ID и порядок интеграции
 
-Фаза: A. Зависимости: нет. Статус: ISSUED.
+Фаза: A. Зависимости: нет. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce01`. Отчёт: `Docs/ContentExpansion/Reports/CE01.md`.
 
@@ -56,7 +56,7 @@
 
 ## CE02 — Аудит компилятора и минимальных effect primitives P011–P025
 
-Фаза: A. Зависимости: CE01. Статус: NOT_ISSUED.
+Фаза: A. Зависимости: CE01. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce02`. Отчёт: `Docs/ContentExpansion/Reports/CE02.md`.
 
@@ -64,6 +64,9 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Content_Map.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
+- `Docs/ContentExpansion/Contracts/Localization_Art_Map.md`
 - `Docs/Content/Powers.md §P011–P025, §Project event and stat semantics`
 - `Docs/GameDesign/03_Combat.md`
 - `Docs/Technical/{02_Architecture_Decisions,04_Simulation_Contracts,R09_Large_Numbers_Contract}.md`
@@ -103,16 +106,22 @@
 
 ---
 
-## CE02S — Контракт перехода сохранений при расширении контента
+## CE02S — Контракт сохранений новой версии без миграции старых профилей
 
-Фаза: A. Зависимости: CE01, CE02. Статус: NOT_ISSUED.
+Фаза: A. Зависимости: CE01, CE02. Статус: ISSUED.
 
 Ветка: `feature/content-ce02s`. Отчёт: `Docs/ContentExpansion/Reports/CE02S.md`.
 
-**Цель и объём.** До изменения эффектов и общего каталога зафиксировать исполнимую политику перехода с принятого контента на расширенный. Эта задача пишет контракт и проверяемые сценарии, не реализует миграцию и не меняет версии.
+**Цель и объём.** По решению владельца совместимость старых/test сейвов не нужна. Зафиксировать версии/hash, сохранение и загрузку новой версии, атомарную запись/recovery и безопасное отклонение несовместимых данных. Только контракт и сценарии, без реализации и без изменения номеров версий в игре.
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
+- `Docs/ContentExpansion/Contracts/Content_Map.md`
+- `Docs/ContentExpansion/Contracts/Effect_Matrix.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
+- `Docs/ContentExpansion/Reports/CE02_Review.md`
+- `Docs/Economy/01_Offline_Farming.md`
 - `Docs/Technical/00_Architecture_Requirements.md`
 - `Docs/Technical/05_Persistence_and_Services.md`
 - `Docs/Technical/R10_Implementation_Baseline.md`
@@ -121,33 +130,33 @@
 - `Docs/Technical/R14_Implementation_Baseline.md`
 - `Docs/Content/Powers.md`
 
-**ID / сущности.** Schema6/Rules3/Numeric2/RNG1 — входная база, contentVersion/mechanicalHash, старые ID, новые P011–P025 и I002–I004
+**ID / сущности.** Новые P011–P025/I002–I004 и эффекты; текущая исходная база Schema6/Rules3/Numeric2/RNG1; версии и mechanicalHash новой поставки
 
 **Файлы и выходные материалы.**
 
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (создать)`
 - `Scripts/Infrastructure/UnityJsonSaveCodec.cs (READ)`
 - `Scripts/Application/SaveSnapshotDto.cs и SavePorts.cs (READ)`
-- `Существующие compatibility handlers и verified save store (READ)`
+- `Существующие verified save store и compatibility guards (READ; без расширения legacy chains)`
 
 **Порядок работы.**
 
-1. Снять точные версии, старый mechanicalHash, структуру DTO и существующие цепочки R12–R14; проверить, что изменение контента требует transform, а не только стабильных ID.
-2. Составить таблицу поддерживаемых входов и отклонений: текущие валидные профили, поддержанные legacy-переходы R12–R14, positive legacy carry, неизвестные версии/hash, повреждённые поколения. Старые исключения не распространять на новый переход.
-3. Для текущего боя, RNG/таймеров/эффектов/HP, run/account progression, сохранённого offer и dormant credits, gear instances/queue, claimed/pending rewards, wallet/shop/carry/ad rights, offline settlement и trusted time указать точное сохранение или преобразование.
-4. Отдельно определить открытие новых сил для уже достигнутых порогов: какие сохранённые доказательства существуют, что нельзя восстановить, когда выполняется проверка; не переигрывать выплаты и не менять сохранённое предложение. Если действующие контракты не определяют поведение, вынести один сгруппированный вопрос управляющему, не придумывать политику.
-5. Зафиксировать необходимость или отсутствие повышения каждого номера версии с обоснованием; определить последовательность transform → validate → verified generation → activate, повтор после сбоя, readback/recovery и сохранение исходных байтов.
-6. Подготовить таблицу независимых ожидаемых результатов и fault-injection случаев; назначить реализацию DTO/эффектов CE04, перехода каталога CE12, метаоткрытий CE13, файловые проверки CE18A. Управляющий принимает контракт до выдачи CE04.
+1. Прочитать решение Save_Scope.md и текущие DTO/codec/store. Зафиксировать исходные версии; предложить необходимые изменения версий и правило вычисления/проверки нового contentVersion/mechanicalHash. Старые hashes ради миграции не восстанавливать.
+2. Определить матрицу загрузки: валидный сейв новой версии; старый каталог или неподдержанная версия/hash; повреждённый файл; совместимые резервные поколения. Явный отказ не удаляет, не перезаписывает и не подменяет профиль.
+3. Для профиля новой версии перечислить roundtrip-инварианты боя/HP/эффектов/expiry/таймеров/RNG, offers/credits, run/account progression, gear/queue, claims/wallet/shop/carry/ad/offline/trusted time. Учитывать новые поля из Effect_Matrix и запрет save mid-action.
+4. Сохранить обычные открытия сил в новой игре и неизменность уже сгенерированного offer при reload. Не проектировать ретроспективные открытия или перенос достижений из прежнего каталога.
+5. Описать validate → verified write → readback → activate, три поколения, повтор после сбоя, recovery и различие повреждения/несовместимости. Не расширять legacy migration; существующие R12–R14 специально не демонтировать.
+6. Составить точные сценарии: new-save roundtrip, reload после expiry/действия, duplicate claims/retry, несовместимый hash/version без изменения байтов, ошибки записи до/после публикации и recovery из совместимых поколений. Реализация CE04/CE12, обычные открытия CE13, файловые проверки CE18A.
 
 **Арт.** Нет.
 
 **Локализация.** Диагностика несовместимости должна использовать существующий путь ошибок; UI не проектировать.
 
-**Сохранения.** Запрещены удаление/подмена профиля, молчаливая смена hash и обход валидации. Сохранить действующие поддержанные права и переходы. При неразрешённом решении задача BLOCKED, зависимые задачи не выдаются.
+**Сохранения.** Старые/test профили переносить не требуется. Для профиля новой версии обязательны сохранность состояния/прав, атомарность и recovery. Несовместимый профиль не удалять и не подменять; hash не обходить. Неизвестное поведение новой версии вернуть управляющему.
 
-**Проверки.** Сопоставить каждый пункт контракта с реальным reader/validator/compatibility/store и сценариями. Только чтение кода и работа с документацией; не открывать профили игрока.
+**Проверки.** Чтение актуальных DTO/validator/codec/store и сопоставление с контрактом и ожидаемыми результатами. Не открывать реальные профили; не запускать миграцию или игровые тесты в этой документальной задаче.
 
-**Критерии приёмки.** Контракт содержит точную матрицу переходов, версии, правила новых открытий, сохраняемые права и результаты при сбоях; нет TBD, влияющего на реализацию. Управляющая приёмка зафиксирована.
+**Критерии приёмки.** Есть точный контракт версий/hash новой поставки, roundtrip-инвариантов, отказа и сбоев без TBD, влияющего на CE04/CE12. Миграция прежнего каталога и ретроспективные открытия явно исключены; принято управляющим.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
@@ -166,6 +175,7 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `Docs/Content/Powers.md §P011–P025 и семантики`
 - `Docs/Content/Items.md`
 - `Docs/GameDesign/03_Combat.md`
@@ -194,7 +204,7 @@
 
 **Локализация.** Строки отображения ошибок/таймеров по существующим RU/EN rules; CE14 UI.
 
-**Сохранения.** Сохраняемые эффекты/expiry и battle RNG валидируются R10/R12–R14; migration только если доказана необходимость и оговорена политика.
+**Сохранения.** Поля новых эффектов/expiry и battle RNG сериализуются и валидируются по CE02S для новой версии. Миграция старого каталога не требуется; несовместимое отклоняется безопасно.
 
 **Проверки.** Unit tests on P014 change-target, P016 independent rolls, P020 live HP rebase, P023 cap, P025 no recursive proc, existing P005 cooldown; deterministic repeat.
 
@@ -583,10 +593,11 @@
 
 Ветка: `feature/content-ce12`. Отчёт: `Docs/ContentExpansion/Reports/CE12.md`.
 
-**Цель и объём.** Один интегратор вносит staged контент в GameContent.asset: 4 locations, 40 ordinary+4 boss stages, 400 ordinary +4 boss encounters, P001–P025, I001–I004. Синхронизировать contentVersion/mechanicalHash строго с определённой save policy.
+**Цель и объём.** Интегрировать утверждённые fragments в GameContent.asset: 4 locations, 40+4 stages, 400+4 encounters, P001–P025, I001–I004. Подключить новые версии/hash и сохранения по CE02S без миграции прежнего каталога.
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `Docs/Content/{World_01_04_Ledger.json,Locations_02_04.md,Powers.md,Items.md}`
 - `Docs/GameDesign/06_World_and_First_Version.md`
 - `Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md`
@@ -609,17 +620,17 @@
 2. Author boss cycles and 3 mandatory boss gates, 28 account Progress EXP milestones D10..280; preserve existing milestones
 3. Finish progression to D280 with all original choice credits, 1st-run special and saved offers without double credit
 4. Compile and validate cross-references, missing/duplicate IDs, no negative/NaN/prob sum and deterministic RNG/time
-5. Реализовать и проверить утверждённый CE02S переход каталога/сохранений, включая known source hashes, supported legacy chain и verified activation. Не решать заново политику во время интеграции. Новое противоречие блокирует приёмку до уточнения контракта.
+5. Подключить новую версию каталога и версии/validators по CE02S. Проверить new-save roundtrip и безопасный отказ для несовместимых файлов. Не реализовывать перенос старого профиля, legacy chain или молчаливую подмену hash.
 
 **Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
 
 **Локализация.** Content authoring IDs matched by localized keys, CE14 supplies finished tables.
 
-**Сохранения.** Schema6/Rules3/Numeric2/RNG1 baseline; differentiate GameContent SO schemaVersion=1; revision and migration with documented compatibility, three generations retained.
+**Сохранения.** Текущая база Schema6/Rules3/Numeric2/RNG1; новые номера обосновывает CE02S. GameContent SO schemaVersion — отдельное поле. Три поколения и verified persistence сохраняются; старый каталог не мигрируется.
 
 **Проверки.** Scoped authoring compile; world 4×(10+1), 400+4 encounters, no missing references; no skipped Boss/loot/Progress; no P-ID duplicate; current L01 smoke unaffected.
 
-**Критерии приёмки.** Каталог содержит ровно утверждённую цепочку. Переходы Boss1→Boss4 и запрет обхода проверены управляемыми сценариями; это не доказательство достижимости естественной прокачкой. Переход сохранений соответствует CE02S; локальные проверки проходят.
+**Критерии приёмки.** Каталог содержит утверждённую цепочку, переходы Boss1→Boss4 проверены управляемыми сценариями (не доказательство баланса). Сохранения новой версии и отказ для несовместимой версии/hash соответствуют CE02S; адресные проверки проходят.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
@@ -638,6 +649,7 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `Docs/Content/{Powers,Collections,Locations_02_04}.md`
 - `Docs/GameDesign/06_World_and_First_Version.md §Complete access chain`
 - `Docs/Economy/03_Reset_Formulas_and_Forecast.md (с R14 overrides)`
@@ -660,7 +672,7 @@
 3. Enable C006–C008 from exact item definition first acquisition; C004 counts every newly awarded instance, including dual drop
 4. Retain existing C002 tier3 no VIT, C003 boss1-only, manual claims, unlock gates without free purchase
 5. Verify save/race/no duplicate after repeated navigation/offline and reset
-6. Реализовать только правила новых открытий для существующего профиля из CE02S. Проверить границы below/equal/above, временный пик статов, повтор загрузки, неизменность старого offer и отсутствие повторной выплаты.
+6. Проверить обычные открытия в профиле новой версии: below/equal/above threshold, временный пик статов, reload, неизменность generated offer и отсутствие повторной выплаты. Ретроспективные открытия из старого каталога исключены.
 
 **Арт.** Reusing I002–I004 item icons for C006–C008; no new reward panels.
 
@@ -742,6 +754,7 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `Docs/Technical/04_Simulation_Contracts.md`
 - `Docs/Technical/05_Persistence_and_Services.md`
 - `Docs/Technical/R10_Implementation_Baseline.md`
@@ -768,16 +781,16 @@
 1. Compile content and check unique IDs, every reference/weight/phase/role/stage
 2. Run targeted encounter cases (weak/tank/control/high APS) and status source/primary target semantics; verify reward transactions exact once
 3. Test Boss gates, compression, Overkill stopping, World completion/farming, reset direct without UI pause
-4. Test ContentHash/version compatibility, 3 generations, reject unsupported legacy positive carry without deletion, replay and double claims
+4. Проверить версии/hash новой поставки, три поколения, безопасный отказ для несовместимых файлов без удаления/подмены, replay и double claims
 5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
-6. Проверить старый→новый профиль через production codec/store в изолированной тестовой директории: rollback/readback/повтор миграции, все поля матрицы CE02S, реальные три поколения. Не использовать save игрока и не заменять файловую проверку in-memory ботом.
+6. Проверить профиль новой версии через production codec/store в изолированной тестовой директории: roundtrip, rollback/readback, повтор записи после сбоя, поля CE02S, три совместимых поколения. Старые→новые миграции не требуются; не открывать профиль игрока и не подменять файловые тесты in-memory ботом.
 7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
 
 **Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
 
 **Локализация.** Проверка полноты RU/EN и UI bindings относится к CE18B.
 
-**Сохранения.** Exact save/rollback/migration tests mandatory; no in-memory bot substitute for filesystem failure.
+**Сохранения.** Обязательны новые save/load, rollback/recovery и несовместимость без изменения файла. Миграция прежнего каталога не входит в приёмку.
 
 **Проверки.** Explicit test evidence with no failed scoped cases and no unsupported guessed values; any failure is reported and addressed narrowly.
 
@@ -1081,6 +1094,7 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `AGENTS.md (поздние поправки)`
 - `Docs/Technical/{R10_Implementation_Baseline,R16_R17_Implementation_Baseline,R21_Shop_Visuals,R22_Bot_Harness}.md`
 

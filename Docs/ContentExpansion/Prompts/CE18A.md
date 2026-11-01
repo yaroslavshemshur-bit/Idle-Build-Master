@@ -16,6 +16,7 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Save_Scope.md`
 - `Docs/Technical/04_Simulation_Contracts.md`
 - `Docs/Technical/05_Persistence_and_Services.md`
 - `Docs/Technical/R10_Implementation_Baseline.md`
@@ -42,16 +43,16 @@
 1. Compile content and check unique IDs, every reference/weight/phase/role/stage
 2. Run targeted encounter cases (weak/tank/control/high APS) and status source/primary target semantics; verify reward transactions exact once
 3. Test Boss gates, compression, Overkill stopping, World completion/farming, reset direct without UI pause
-4. Test ContentHash/version compatibility, 3 generations, reject unsupported legacy positive carry without deletion, replay and double claims
+4. Проверить версии/hash новой поставки, три поколения, безопасный отказ для несовместимых файлов без удаления/подмены, replay и double claims
 5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
-6. Проверить старый→новый профиль через production codec/store в изолированной тестовой директории: rollback/readback/повтор миграции, все поля матрицы CE02S, реальные три поколения. Не использовать save игрока и не заменять файловую проверку in-memory ботом.
+6. Проверить профиль новой версии через production codec/store в изолированной тестовой директории: roundtrip, rollback/readback, повтор записи после сбоя, поля CE02S, три совместимых поколения. Старые→новые миграции не требуются; не открывать профиль игрока и не подменять файловые тесты in-memory ботом.
 7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
 
 **Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
 
 **Локализация.** Проверка полноты RU/EN и UI bindings относится к CE18B.
 
-**Сохранения.** Exact save/rollback/migration tests mandatory; no in-memory bot substitute for filesystem failure.
+**Сохранения.** Обязательны новые save/load, rollback/recovery и несовместимость без изменения файла. Миграция прежнего каталога не входит в приёмку.
 
 **Проверки.** Explicit test evidence with no failed scoped cases and no unsupported guessed values; any failure is reported and addressed narrowly.
 
