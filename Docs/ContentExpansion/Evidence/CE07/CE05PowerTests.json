@@ -1,0 +1,313 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 4.47,
+    "summary": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.CompiledFixtureIsDeterministicAndRecordsRealMechanicalHash",
+        "Status": "Passed",
+        "Duration": 0.1170802,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.CompilerRejectsWrongNewTupleRatherThanSilentlySkippingIt",
+        "Status": "Passed",
+        "Duration": 0.1057529,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.CompressedUnlockPrecedesChoiceInSameClearAndNewOfferSeesP013",
+        "Status": "Passed",
+        "Duration": 0.0660323,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ConfirmResetKeepsUnlocksAndOnlyExplicitCarriedOwnershipAcrossReload(False)",
+        "Status": "Passed",
+        "Duration": 0.098127,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ConfirmResetKeepsUnlocksAndOnlyExplicitCarriedOwnershipAcrossReload(True)",
+        "Status": "Passed",
+        "Duration": 0.0525763,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P011\",80,14)",
+        "Status": "Passed",
+        "Duration": 0.0884771,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P012\",90,28)",
+        "Status": "Passed",
+        "Duration": 0.0511464,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P013\",100,43)",
+        "Status": "Passed",
+        "Duration": 0.1797764,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(1)",
+        "Status": "Passed",
+        "Duration": 0.0725273,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(2)",
+        "Status": "Passed",
+        "Duration": 0.0972925,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(3)",
+        "Status": "Passed",
+        "Duration": 0.1011685,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(4)",
+        "Status": "Passed",
+        "Duration": 0.1129451,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(5)",
+        "Status": "Passed",
+        "Duration": 0.1271328,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(6)",
+        "Status": "Passed",
+        "Duration": 0.0953388,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(7)",
+        "Status": "Passed",
+        "Duration": 0.1230294,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(8)",
+        "Status": "Passed",
+        "Duration": 0.1352161,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(9)",
+        "Status": "Passed",
+        "Duration": 0.1328167,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(10)",
+        "Status": "Passed",
+        "Duration": 0.1529304,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ExistingGeneratedOfferSurvivesAllUnlocksCompressionAndReloadUnchanged",
+        "Status": "Passed",
+        "Duration": 0.2389232,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P011\")",
+        "Status": "Passed",
+        "Duration": 0.0920505,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P012\")",
+        "Status": "Passed",
+        "Duration": 0.1067654,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P013\")",
+        "Status": "Passed",
+        "Duration": 0.0772275,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011ComposesWithP005AndP007ByIdWithoutExtraGuaranteedDraw",
+        "Status": "Passed",
+        "Duration": 0.0911176,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011RealTimelineUsesReducedRecipientBlockAndSameRngDrawOrder",
+        "Status": "Passed",
+        "Duration": 0.0692626,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011UsesIndependentHalfChanceAndIgnoresSeventyPercentOfBlock(0.499999d,30)",
+        "Status": "Passed",
+        "Duration": 0.0714072,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011UsesIndependentHalfChanceAndIgnoresSeventyPercentOfBlock(0.5d,100)",
+        "Status": "Passed",
+        "Duration": 0.0913331,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(False,False,1)",
+        "Status": "Passed",
+        "Duration": 0.0515695,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(True,False,1)",
+        "Status": "Passed",
+        "Duration": 0.0994266,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(True,True,10)",
+        "Status": "Passed",
+        "Duration": 0.0487246,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012FirstSuccessCompositionWithP010StopsLaterDraws(0.05d,1)",
+        "Status": "Passed",
+        "Duration": 0.1727278,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012FirstSuccessCompositionWithP010StopsLaterDraws(0.2d,2)",
+        "Status": "Passed",
+        "Duration": 0.0492557,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RealSelfHitUsesIncomingActorAndDoesNotTriggerP013",
+        "Status": "Passed",
+        "Duration": 0.0973163,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RedirectsOnlyIncomingSourceWithThirtyPercentChance(0.299999d,True)",
+        "Status": "Passed",
+        "Duration": 0.0658339,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RedirectsOnlyIncomingSourceWithThirtyPercentChance(0.3d,False)",
+        "Status": "Passed",
+        "Duration": 0.0857287,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013GroupHitsCreateThreeIndependentMultipliersAndNoProcDraws",
+        "Status": "Passed",
+        "Duration": 0.1114255,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013MissDoesNotCreateTimedInstance",
+        "Status": "Passed",
+        "Duration": 0.0559285,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013StaggeredStacksExpireAtFiveAndSixSecondsAfterSaveWithoutReroll",
+        "Status": "Passed",
+        "Duration": 0.1044052,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.RepeatFarmAndDuplicateClearDoNotRepeatUnlocksOrPowerCredits",
+        "Status": "Passed",
+        "Duration": 0.1282235,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.SavedCompressionSnapshotRemainsUntilStageEndAndNewLevelAppliesNextStage",
+        "Status": "Passed",
+        "Duration": 0.1205658,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.UnlockAloneActivatesNeitherAttackModifiersNorHitTakenActions(\"P011\")",
+        "Status": "Passed",
+        "Duration": 0.0501259,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.UnlockAloneActivatesNeitherAttackModifiersNorHitTakenActions(\"P012\")",
+        "Status": "Passed",
+        "Duration": 0.0931069,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.UnlockAloneActivatesNeitherAttackModifiersNorHitTakenActions(\"P013\")",
+        "Status": "Passed",
+        "Duration": 0.0509812,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-01T21:02:14.6909638Z",
+  "filter": "IBM.Tests.EditMode.CE05PowerTests",
+  "mode": "EditMode",
+  "includeExplicit": false
+}

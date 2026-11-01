@@ -1,0 +1,118 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P023",
+  "contentId": "P023",
+  "effects": [
+    {
+      "id": "P023.vit",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Vitality",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P023.regen",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "RegenPerSecond",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P023.heal",
+      "trigger": "OnHit",
+      "operation": "Heal",
+      "magnitude": {
+        "coefficient": "1",
+        "exponent": "-1"
+      },
+      "probability": 0.25,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "ResolvedDamage"
+    }
+  ],
+  "power": {
+    "id": "P023",
+    "effectIds": [
+      "P023.vit",
+      "P023.regen",
+      "P023.heal"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P023",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P023",
+      "kind": "Integer",
+      "coefficient": "3",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P023",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "6"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.dexterity.4",
+    "stat": "Dexterity",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "6"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Сноровка IV — 1000000 полностью рассчитанной сноровки",
+      "en": "Dexterity IV Achievement — 1000000 fully resolved Dexterity"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Кровопийца",
+      "description": "Живучесть ×5, регенерация ×2. При попадании: 25% восстановить HP в размере 10% рассчитанного урона до ограничения HP цели. Лечение ограничено недостающим HP героя и не воскрешает."
+    },
+    "en": {
+      "name": "Blood Drinker",
+      "description": "Vitality ×5, Regeneration ×2. On hit: 25% chance to heal 10% of ResolvedDamage before target HP clamping. Healing is capped at the hero’s missing HP and cannot revive a downed hero."
+    }
+  }
+}

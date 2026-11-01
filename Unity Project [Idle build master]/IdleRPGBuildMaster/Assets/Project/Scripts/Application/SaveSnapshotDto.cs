@@ -43,6 +43,7 @@ namespace IBM.Application
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string completedRunCount;
         public NumberDto resetPoints;
+        public NumberDto cumulativeDamageTaken;
         public CountDto[] resetUpgrades, stageEncounterRequirements;
         public string[] defeatedBosses;
         public bool heroWasDowned,resetUnlocked;
@@ -83,6 +84,8 @@ namespace IBM.Application
 
         public static GameSnapshotDto FromState(GameState state, string mechanicalHash)
         {
+            if(state.Account.CumulativeDamageTaken.CompareTo(GameNumber.Zero)<0 || state.Versions.Schema<7 && !state.Account.CumulativeDamageTaken.IsZero)
+                throw new InvalidOperationException("Invalid cumulative damage taken for writer schema.");
             if (state.Combat.IsResolving) throw new InvalidOperationException("Cannot serialize an in-flight action.");
             var dto = new GameSnapshotDto
             {
@@ -90,6 +93,7 @@ namespace IBM.Application
                 shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
+                cumulativeDamageTaken=state.Versions.Schema>=7?N(state.Account.CumulativeDamageTaken):null,
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
                 resetTuningHash=state.Account.ResetTuningHash,
                 highestAccountResetDepth=state.Account.HighestResetDepth,lastReset=ReceiptDto(state.Account.LastReset),
@@ -186,6 +190,7 @@ namespace IBM.Application
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
             account.ResetPoints=V(resetPoints);
+            if(schemaVersion>=7)account.CumulativeDamageTaken=V(cumulativeDamageTaken??throw new InvalidOperationException("Missing cumulative damage taken."));
             if(resetUpgrades!=null)Add(account.ResetUpgrades,resetUpgrades);
             if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
             account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;
@@ -272,6 +277,9 @@ namespace IBM.Application
             if (state.Revision < 0 || !catalog.Stages.ContainsKey(state.Run.SelectedStageId)) throw new InvalidOperationException("Invalid saved run state.");
             if (state.Run.Exp.Coefficient.Sign < 0) throw new InvalidOperationException("Negative saved EXP.");
             if (state.Account.CompletedRunCount < 0) throw new InvalidOperationException("Invalid completed-run count.");
+            if(state.Account.CumulativeDamageTaken.CompareTo(GameNumber.Zero)<0 ||
+                state.Versions.Schema<7 && !state.Account.CumulativeDamageTaken.IsZero)
+                throw new InvalidOperationException("Invalid cumulative damage taken.");
             ResetRules.Validate(state.Account,false);
             if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
             if(state.Account.HighestResetDepth<0)throw new InvalidOperationException("Invalid account reset depth.");

@@ -1,0 +1,137 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P025",
+  "contentId": "P025",
+  "effects": [
+    {
+      "id": "P025.regen",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "RegenPerSecond",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P025.reflect",
+      "trigger": "OnHitTaken",
+      "operation": "DealDamage",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "IncomingSource",
+      "basis": "RecipientMitigatedDamage"
+    },
+    {
+      "id": "P025.bypass",
+      "trigger": "OnAttack",
+      "operation": "IgnoreBlock",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "HitTarget",
+      "basis": "Authored"
+    },
+    {
+      "id": "P025.death",
+      "trigger": "OnDeath",
+      "operation": "DealDamage",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "PrimaryEnemy",
+      "basis": "MaxDamage"
+    }
+  ],
+  "power": {
+    "id": "P025",
+    "effectIds": [
+      "P025.regen",
+      "P025.reflect",
+      "P025.bypass",
+      "P025.death"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P025",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.metric.P025",
+      "kind": "Integer",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P025",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "4"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.damage-taken.2",
+    "stat": "DamageTaken",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "4"
+    },
+    "measurement": "CumulativeResolvedIncomingDamage",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Полученный урон II — 10000 суммарного полученного рассчитанного урона",
+      "en": "Damage Taken II Achievement — 10000 cumulative ResolvedDamage taken"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Проклятие излучения",
+      "description": "Регенерация ×0,2. При получении попадания возвращает 50% рассчитанного урона атакующему с его обычным снижением урона. Игнорирует 50% Блока. Если смерть не предотвращена: один удар 2×максимальный урон до очистки усилений по ближайшей живой цели с обычным снижением и применимым обходом Блока; без AoE и цепных реакций."
+    },
+    "en": {
+      "name": "Radiation Curse",
+      "description": "Regeneration ×0.2. On taking a hit, reflect 50% of ResolvedDamage to its attacker with normal recipient mitigation. Ignore 50% of Block. If death is not prevented: one packet of 2×Max Damage captured before buff cleanup to the nearest living enemy, with normal mitigation and applicable Block bypass; no AoE or reaction chains."
+    }
+  }
+}
