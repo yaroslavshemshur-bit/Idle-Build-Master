@@ -1,0 +1,15 @@
+{
+  "testedBaseCommit": "be2771e95bad78bf384d93c133beb94cd13f00a5",
+  "prompt": "MAterials/UI Screens/Combat/R18/ImpactFlash_Prompt.txt",
+  "promptSha256": "C5C3F8266F92F8E6D9548B3F35CCE2E39E44F18CF4176784752463AA7C898008",
+  "fullyTransparentSamples": 17292,
+  "transparentBackground": true,
+  "asset": "Assets/Project/Art/UI/CombatR18/impact_flash_v1.png",
+  "size": "1254x1254",
+  "source": "MAterials/UI Screens/Combat/R18/ImpactFlash_Source.png",
+  "sampledAlphaMin": 0,
+  "sampleStride": 8,
+  "sha256": "7D5284E391AD579D13091FD0469F4B92DD52487D0E9ABF3D1B48A16AD96B882D",
+  "sampledAlphaMax": 255,
+  "generator": "built-in image_gen"
+}

@@ -63,6 +63,20 @@ namespace IBM.Tests.EditMode
             Assert.That(s.enabled,Is.True);Assert.That(s.slashSprite,Is.Not.Null);
             Assert.That(s.returnCurve.Evaluate(0),Is.EqualTo(1));Assert.That(s.returnCurve.Evaluate(1),Is.Zero);
             Assert.That(s.duration,Is.LessThan(.1));Assert.That(s.effectBudget,Is.InRange(1,7));
+            Assert.That(s.impactSprite,Is.Not.Null);Assert.That(s.impactOpacity,Is.InRange(.1f,.9f));
+        }
+        [Test] public void HeroLungesHalfVisibleWidthAndReturnsExactlyToBase()
+        {
+            var settings=new CombatMotionSettings();var visible=new Rect(-1,-1,2,3);
+            var pivot=new Vector3(visible.center.x,visible.yMin,0);
+            var peak=Quaternion.Euler(0,0,-settings.leanDegrees)*Vector3.Scale(pivot,new Vector3(1+settings.squash,1-settings.squash,1))+CombatMotionGeometry.Offset(visible,1,settings,100,true);
+            Assert.That(peak.x-pivot.x,Is.EqualTo(visible.width*.5f).Within(.0001));
+            Assert.That(peak.y,Is.EqualTo(pivot.y).Within(.0001));
+            Assert.That(CombatMotionGeometry.Offset(visible,0,settings,100,true),Is.EqualTo(Vector3.zero));
+            var pulse=new CombatMotionPulse();pulse.Trigger(1,settings.duration);
+            Assert.That(pulse.Sample(1,settings.returnCurve),Is.EqualTo(1));
+            Assert.That(pulse.Sample(1.09f,settings.returnCurve),Is.Zero);
+            for(int i=1;i<100;i++){pulse.Trigger(1+i*.02f,settings.duration);Assert.That(pulse.Sample(1+i*.02f,settings.returnCurve),Is.InRange(0,1));}
         }
         [TestCase(1206,2622,180,102)][TestCase(1080,1920,72,48)]
         [TestCase(1206,2622,0,0)][TestCase(1080,1920,144,96)]
@@ -87,7 +101,7 @@ namespace IBM.Tests.EditMode
                     var envelope=new Rect(foot,Vector2.zero);
                     for(int step=0;step<=40;step++)
                     {
-                        float value=-1+step*.05f;
+                        float value=hero?step*.025f:-1+step*.05f;
                         var scale=new Vector3(1+Mathf.Abs(value)*c.combatMotion.squash,1-Mathf.Abs(value)*c.combatMotion.squash,1);
                         var rotation=Quaternion.Euler(0,0,(hero?-1:1)*value*c.combatMotion.leanDegrees);
                         var offset=CombatMotionGeometry.Offset(visible,value,c.combatMotion,ppu,hero);
@@ -104,8 +118,10 @@ namespace IBM.Tests.EditMode
                 }
                 for(int i=0;i<envelopes.Count;i++)
                 {
-                    for(int j=i+1;j<envelopes.Count;j++)Assert.That(envelopes[i].Overlaps(envelopes[j]),Is.False,"Bodies "+count+"/"+missing);
-                    for(int j=0;j<hud.Count;j++)Assert.That(envelopes[i].Overlaps(hud[j]),Is.False,"HUD "+count+"/"+missing);
+                    // Owner approved the hero crossing a target silhouette during the lunge.
+                    // Screen-space HUD stays fixed above world sprites; only the hero may pass behind it.
+                    for(int j=i+1;j<envelopes.Count;j++)if(i!=0)Assert.That(envelopes[i].Overlaps(envelopes[j]),Is.False,"Bodies "+count+"/"+missing);
+                    for(int j=0;j<hud.Count;j++)if(i!=0 || j==0)Assert.That(envelopes[i].Overlaps(hud[j]),Is.False,"HUD "+count+"/"+missing);
                 }
             }
         }

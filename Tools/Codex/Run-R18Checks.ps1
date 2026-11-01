@@ -12,7 +12,8 @@ $files=@(
  'Content/Authoring/Presentation/HeroScreenCatalog.asset','Prefabs/UI/HeroScreen/CombatActor.prefab',
  'Prefabs/UI/HeroScreen/UiRoot.prefab','Resources/CombatParticipant/Sprites/pixel_white.png',
  'Resources/CombatParticipant/Sprites/pixel_white.png.meta','Art/UI/HeroScreen/CharactersAndIcons.png',
- 'Art/UI/EnemySprites/enemy_hobgoblin_guard.png','Art/UI/EnemySprites/enemy_goblin_chieftain.png'
+ 'Art/UI/EnemySprites/enemy_hobgoblin_guard.png','Art/UI/EnemySprites/enemy_goblin_chieftain.png',
+ 'Art/UI/CombatR18/impact_flash_v1.png','Art/UI/CombatR18/impact_flash_v1.png.meta'
 )
 foreach($class in $Classes){$files+='Tests/EditMode/'+$class+'.cs'}
 $hashes=@{}
@@ -26,8 +27,10 @@ if(!$compiled.success -or $compiled.data.summary.errors -gt 0 -or $compiled.data
 $summary=@()
 foreach($class in $Classes){
  $filter='IBM.Tests.EditMode.'+$class
- $started=(& unity command --project-path $project run_tests --mode EditMode --filter $filter --include_explicit false --async_tests true --json | ConvertFrom-Json)
- if(!$started.success -or $started.data.result.success -eq $false){throw "Cannot start $class"}
+ # Current CLI binds booleans as switches; literal "true"/"false" can produce HTTP 400.
+ # include_explicit defaults to false in the Editor's command schema.
+ $started=(& unity command --project-path $project run_tests --mode editor --filter $filter --async_tests --json | ConvertFrom-Json)
+ if(!$started.success -or $started.data.result.success -eq $false){throw "Cannot start ${class}: $($started | ConvertTo-Json -Depth 10 -Compress)"}
  $deadline=[DateTime]::UtcNow.AddMinutes(5)
  do {
   Start-Sleep -Seconds 2

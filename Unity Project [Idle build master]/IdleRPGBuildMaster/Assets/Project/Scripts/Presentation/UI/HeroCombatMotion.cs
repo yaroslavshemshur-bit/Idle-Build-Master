@@ -17,6 +17,7 @@ namespace IBM.Presentation.UI
             public object encounter;
             public float born,lifetime;
             public bool terminal;
+            public bool impact;
         }
         readonly System.Collections.Generic.List<Slash> slashes=new System.Collections.Generic.List<Slash>();
         static void Retire(Slash slash)
@@ -85,7 +86,8 @@ namespace IBM.Presentation.UI
                 slot=new Slash{renderer=go.AddComponent<SpriteRenderer>()};slashes.Add(slot);
             }
             if(slot==null){slot=slashes[0];foreach(var s in slashes)if(s.born<slot.born)slot=s;}
-            var sprite=Motion.slashSprite!=null?Motion.slashSprite:Resources.Load<Sprite>("CombatParticipant/Sprites/pixel_white");
+            bool impact=hit && Motion.impactSprite!=null;
+            var sprite=impact?Motion.impactSprite:Motion.slashSprite!=null?Motion.slashSprite:Resources.Load<Sprite>("CombatParticipant/Sprites/pixel_white");
             if(sprite==null)return;
             var body=target.visual.body;var bounds=catalog.VisibleBounds(body.sprite);
             // Snapshot before model refresh removes a killed actor or reuses its pooled visual.
@@ -99,6 +101,13 @@ namespace IBM.Presentation.UI
             slot.renderer.transform.rotation=Quaternion.Euler(0,0,45+CombatMotionGeometry.Variation(serial,3)*Mathf.Min(30,Motion.slashJitterDegrees));
             float length=Mathf.Min(Mathf.Clamp(Motion.slashLengthPixels,48,200)*units,bounds.height*target.visual.transform.lossyScale.y*.9f);
             slot.renderer.transform.localScale=new Vector3(length/sprite.bounds.size.x,Mathf.Clamp(Motion.slashThicknessPixels,2,24)*(hit?1:.43f)*units/sprite.bounds.size.y,1);
+            if(impact)
+            {
+                float size=Mathf.Min(Mathf.Clamp(Motion.impactSizePixels,80,240)*units,bounds.height*target.visual.transform.lossyScale.y*1.1f);
+                slot.renderer.transform.localScale=Vector3.one*(size/Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y));
+                slot.renderer.transform.rotation=Quaternion.Euler(0,0,CombatMotionGeometry.Variation(serial,3)*Mathf.Min(30,Motion.slashJitterDegrees));
+            }
+            slot.impact=impact;
             slot.target=targetId;slot.encounter=encounter;slot.born=now;slot.terminal=terminal;
             slot.lifetime=Mathf.Clamp(Mathf.Min(Motion.slashSeconds,cadence*.55f),.016f,.15f);
             slot.renderer.gameObject.SetActive(true);
@@ -111,7 +120,7 @@ namespace IBM.Presentation.UI
                 if(!s.renderer.gameObject.activeSelf)continue;
                 float age=(Time.unscaledTime-s.born)/s.lifetime;
                 if(!Motion.enabled || age>=1){Retire(s);continue;}
-                var color=Motion.slashColor;color.a*=Mathf.Clamp01(1-age)*(reduced?.4f:1);s.renderer.color=color;
+                var color=s.impact?new Color(1,1,1,Motion.impactOpacity):Motion.slashColor;color.a*=Mathf.Clamp01(1-age)*(reduced?.4f:1);s.renderer.color=color;
             }
         }
         void ApplyMotion(ActorBinding actor,Rect visible,float pixelsPerUnit)

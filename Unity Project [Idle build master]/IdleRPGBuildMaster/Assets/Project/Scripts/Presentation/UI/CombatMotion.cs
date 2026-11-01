@@ -11,6 +11,7 @@ namespace IBM.Presentation.UI
         [Range(0,.04f)] public float squash = .032f;
         [Range(0,3)] public float leanDegrees = 1.8f;
         [Range(0,8)] public float shiftPixels = 6f;
+        [Range(.5f,.75f)] public float heroAdvanceWidths = .5f;
         [Range(.02f,.15f)] public float slashSeconds = .065f;
         [Range(0,12)] public float slashJitterPixels = 6;
         [Range(0,30)] public float slashJitterDegrees = 18;
@@ -18,6 +19,9 @@ namespace IBM.Presentation.UI
         [Range(48,200)] public float slashLengthPixels = 144;
         [Range(2,24)] public float slashThicknessPixels = 14;
         public Sprite slashSprite;
+        public Sprite impactSprite;
+        [Range(80,240)] public float impactSizePixels = 180;
+        [Range(0,1)] public float impactOpacity = .75f;
         public Color slashColor = new Color(1,.94f,.73f,.8f);
         public AnimationCurve returnCurve = AnimationCurve.EaseInOut(0,1,1,0);
     }
@@ -46,7 +50,7 @@ namespace IBM.Presentation.UI
         {
             if(now>=until || Count==0)return 0;
             // Do not reset phase during overlapping impulses: sustained fire must keep moving.
-            if(rapid)return Mathf.Sin((now-epoch)*Mathf.PI*2*Mathf.Min(12,1/Mathf.Max(.001f,cadence)));
+            if(rapid)return .5f+.5f*Mathf.Cos((now-epoch)*Mathf.PI*2*Mathf.Min(12,1/Mathf.Max(.001f,cadence)));
             return Mathf.Clamp01(curve.Evaluate(Mathf.Clamp01((now-last)/duration)));
         }
         public void Clear(){last=float.NegativeInfinity;until=0;Count=0;rapid=false;cadence=.1f;}
@@ -73,7 +77,8 @@ namespace IBM.Presentation.UI
             var pivot=new Vector3(visible.center.x,visible.yMin,0);
             var scale=new Vector3(1+Mathf.Abs(amount)*Mathf.Min(.04f,settings.squash),1-Mathf.Abs(amount)*Mathf.Min(.04f,settings.squash),1);
             var rotation=Quaternion.Euler(0,0,-direction*amount*Mathf.Min(3,settings.leanDegrees));
-            return pivot-rotation*Vector3.Scale(pivot,scale)+Vector3.right*(direction*amount*Mathf.Min(8,settings.shiftPixels)/Mathf.Max(1,pixelsPerUnit));
+            float advance=hero?visible.width*Mathf.Clamp(settings.heroAdvanceWidths,.5f,.75f):Mathf.Min(8,settings.shiftPixels)/Mathf.Max(1,pixelsPerUnit);
+            return pivot-rotation*Vector3.Scale(pivot,scale)+Vector3.right*(direction*amount*advance);
         }
         public static float Variation(int serial,int salt)
         {unchecked{uint x=(uint)(serial*747796405+salt*2891336453L);x=(x^(x>>16))*2246822519u;return (x&65535)/32767.5f-1;}}

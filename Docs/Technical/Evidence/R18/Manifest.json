@@ -1,5 +1,5 @@
 ﻿{
-    "commit":  "6ea3288b7c8fb4b68a051115e366add16662be1e",
+    "commit":  "be2771e95bad78bf384d93c133beb94cd13f00a5",
     "classes":  [
                     "R18CombatMotionTests",
                     "SettingsIntegrationTests",
@@ -8,34 +8,43 @@
                     "CombatParticipantTests"
                 ],
     "workingTree":  [
+                        " M Docs/Technical/Evidence/R18/Manifest.json",
+                        " M Tools/Codex/Run-R18Checks.ps1",
                         " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset\"",
                         " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatMotion.cs\"",
                         " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroCombatMotion.cs\"",
-                        "?? Docs/Technical/Evidence/R18/Initial/"
+                        " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R18CombatMotionTests.cs\"",
+                        " M \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs\"",
+                        "?? Docs/Technical/Evidence/R18/StrokeTuning/",
+                        "?? \"MAterials/UI Screens/Combat/R18/\"",
+                        "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR18.meta\"",
+                        "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR18/\""
                     ],
     "sha256":  {
                    "Tests/EditMode/SettingsTests.cs":  "A9B83B1F75F8FF6BD8470082527765D9F0865A16CF9D323BAE95949BB32B7449",
                    "Scripts/Presentation/UI/HeroCombatFeedback.cs":  "FA2650238EDB8C240156096A47DBABB498F0903D74DE67728636E37CCD9FBAF1",
-                   "Tests/EditMode/CombatParticipantTests.cs":  "2A9E7F59349B08CD1AD91393B16B30E6C41CEA87E8C8C0DA907C2FF281E3DDCA",
-                   "Scripts/Presentation/UI/HeroScreenPresenter.cs":  "B579258433D2CEC0D69432B06744C127A7E874D7C2D3EDD994BE121E2D348493",
+                   "Art/UI/CombatR18/impact_flash_v1.png":  "7D5284E391AD579D13091FD0469F4B92DD52487D0E9ABF3D1B48A16AD96B882D",
+                   "Art/UI/CombatR18/impact_flash_v1.png.meta":  "4E5A6CC7A880EAD40DF7A483DCE351AFDD852FC65D386A8CF3ABDB1DC82C0691",
                    "Art/UI/EnemySprites/enemy_hobgoblin_guard.png":  "4DE5D77F58159D8F7824DE8A2DCEFB34004CFD116E3D8A20A63A4810807FBA08",
                    "Art/UI/EnemySprites/enemy_goblin_chieftain.png":  "5D1C9DD9804DFA7578D65880CC65CFB60173FD85E6AB82B6F4A7963068927A4F",
-                   "Scripts/Presentation/UI/CombatMotion.cs":  "3700E943DE91CC0A69734D1EDE5585E6AC8AAEB5CE251F668D8FC3FB0726ED03",
+                   "Scripts/Presentation/UI/CombatMotion.cs":  "ECE02514E9250897DFB9B4290BD99F73FA3283B355C251714EA124C376E7F4D2",
                    "Scripts/Application/CombatTimeline.cs":  "7865BE6DAD97A1E7ADEC898E42651C7676927B335196FFAD8E146DE3E8C44B18",
                    "Art/UI/HeroScreen/CharactersAndIcons.png":  "E37D7EEA8570B4CB2D4420A790D866DC69C650039652F6447F16F9AB12BE858D",
-                   "Tests/EditMode/SettingsIntegrationTests.cs":  "A6C16D86E00E9473136A149D73E5BB6CD911467B57E999389D51FD6849FBB64E",
+                   "Tests/EditMode/SettingsIntegrationTests.cs":  "4B2EB13BDEF2C41747809799D7AEEB2EFB5C13B9F0FC544C5B36255C92BFBE9B",
                    "Scripts/Application/GameSession.cs":  "AEC75FD5FB275C346D1351E3AD9B31639FA2431AF3EAB48D91675C6120CD12F2",
-                   "Scripts/Presentation/UI/HeroCombatMotion.cs":  "7D287F5342763E4D11B44BBBB44471F4D124D152A1238FACB26F8B9D35551AA6",
+                   "Scripts/Presentation/UI/HeroCombatMotion.cs":  "FE5F7748023FDB35ECD16E5B4096135F72D9E0C153B36C91575EA5C0F68F2189",
                    "Scripts/Presentation/UI/HeroScreenCatalog.cs":  "0338708A6FFFF8AB21EADAE1620A9AC06E38A54FE423DE2D73B27B70807DB27E",
                    "Resources/CombatParticipant/Sprites/pixel_white.png":  "B2D5F06630C929C12AB80D6C96391A277D49BA34ACFB511A3741628D33A4DA02",
+                   "Scripts/Presentation/UI/HeroScreenPresenter.cs":  "B579258433D2CEC0D69432B06744C127A7E874D7C2D3EDD994BE121E2D348493",
                    "Tests/EditMode/R16R17CombatLayoutTests.cs":  "D681B395561BC9980DFF6F2B5A670F1638C9E9CEC0E9DC2DDE6B45CB9AE248F1",
+                   "Tests/EditMode/CombatParticipantTests.cs":  "2A9E7F59349B08CD1AD91393B16B30E6C41CEA87E8C8C0DA907C2FF281E3DDCA",
                    "Scripts/Presentation/UI/CombatComposition.cs":  "E81E985D0A98861F216279E02A59BC8FA0D25DD7FAB2F9CC58BC5149C399117D",
-                   "Content/Authoring/Presentation/HeroScreenCatalog.asset":  "FDC5F3CD6A69DC78F168C7530393C5775833CECEFE56EF2E02A2C9E8BA9F9FA5",
-                   "Tests/EditMode/R18CombatMotionTests.cs":  "3B0F023367E3B4645534DC59A7757E5B6DD61F944642C3A4D620B445AFC7BEC5",
+                   "Content/Authoring/Presentation/HeroScreenCatalog.asset":  "79378A5756E813E5D2880B46136C841172470DE41DA17EF12ACA014DF7F7AD6E",
+                   "Tests/EditMode/R18CombatMotionTests.cs":  "FDDA0DCE87BA00C871CAEEFCFF9ABC225EF4CC320791161F564985118707926D",
                    "Resources/CombatParticipant/Sprites/pixel_white.png.meta":  "72A0D19B0014E443CBEFDBFC766D6582EABEDD38D6FCF431B712CCB99B329E57",
                    "Prefabs/UI/HeroScreen/CombatActor.prefab":  "255B7586F1D523571D4C184349B5378D5322E0E7D71A0F14BC7E04B4B1322F5D",
                    "Prefabs/UI/HeroScreen/UiRoot.prefab":  "3C44556C4B798019D698AC9D50F619867D842465B273B3DE7913A4DAAA3C0673"
                },
     "mode":  "EditMode",
-    "utc":  "2026-11-01T04:48:22.5144589Z"
+    "utc":  "2026-11-01T04:59:01.8736903Z"
 }

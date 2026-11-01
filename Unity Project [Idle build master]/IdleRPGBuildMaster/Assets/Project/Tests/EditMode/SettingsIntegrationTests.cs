@@ -198,6 +198,8 @@ namespace IBM.Tests.EditMode
                 Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
                 Invoke(hero,"MotionCommitted",MotionFact(hero,game,1000,true,true));
                 var stroke=hero.worldRoot.GetComponentsInChildren<SpriteRenderer>().Single(r=>r.name=="R18 Attack stroke");var position=stroke.transform.position;
+                Assert.That(stroke.sprite,Is.SameAs(hero.catalog.combatMotion.impactSprite));
+                Assert.That(stroke.transform.localScale.x,Is.EqualTo(stroke.transform.localScale.y).Within(.0001),"Impact art must preserve aspect ratio");
                 hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=false);Call(hero,"TickSlashes");float full=stroke.color.a;
                 hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=true);Call(hero,"TickSlashes");Assert.That(stroke.color.a,Is.LessThan(full*.5f));
                 foreach(var body in hero.worldRoot.GetComponentsInChildren<CombatActorVisual>())body.transform.position+=Vector3.one*100;
