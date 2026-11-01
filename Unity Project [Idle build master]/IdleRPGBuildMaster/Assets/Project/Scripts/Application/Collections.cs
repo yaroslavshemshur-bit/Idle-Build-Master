@@ -164,7 +164,7 @@ namespace IBM.Application
                 draft.Account.CollectionClaims[new ContentId(d.Id)]=command.Tier;
             }
             draft.Account.Rewards.Collections(draft.Account);
-            if(draft.Combat.Active&&CollectionRules.Factor(_state.Account,CollectionBonus.Vitality)!=CollectionRules.Factor(draft.Account,CollectionBonus.Vitality))
+            if(RequiresBuildTransition(draft.Combat)&&CollectionRules.Factor(_state.Account,CollectionBonus.Vitality)!=CollectionRules.Factor(draft.Account,CollectionBonus.Vitality))
             {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}
             return null;
         }

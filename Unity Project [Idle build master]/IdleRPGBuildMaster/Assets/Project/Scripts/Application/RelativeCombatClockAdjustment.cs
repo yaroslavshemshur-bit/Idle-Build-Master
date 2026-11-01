@@ -20,6 +20,8 @@ namespace IBM.Application
             ActorState hero = null;
             foreach (var actor in after.Combat.Actors) if (actor.IsHero) hero = actor;
             if (hero == null) throw new InvalidOperationException("Combat hero is absent.");
+            // Stats/HP were reconciled, but completed living actors have no live clocks to service.
+            if(!after.Combat.Active && hero.Life != ActorLifeState.Downed)return;
             var scheduler = SimulationScheduler.Restore(after.Combat.Time,
                 after.Combat.NextScheduleSequence, after.Combat.PendingEvents);
             if (hero.Life == ActorLifeState.Downed)

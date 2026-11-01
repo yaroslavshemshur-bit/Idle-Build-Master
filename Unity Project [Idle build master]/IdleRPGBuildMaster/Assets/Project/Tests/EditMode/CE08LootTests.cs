@@ -91,7 +91,6 @@ namespace IBM.Tests.EditMode
         public void DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(int location)
         {
             var session=new GameSession(f.SeededDrop(f.Cleared(location),2),f.Catalog);session.ResolveEncounterClear(f.Rewards);var frag=f.Fragments[location-2];var id=Id(frag.source.collectionId);
-            session.BeginEncounter(new CatalogEncounterFactory(f.Catalog,f.Balance,0,1).Prepare(session.CaptureAtSafePoint()).Combat);
             Assert.That(session.Execute(CE08Fixture.Decide(session,2,false,"equip-named"),equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
             var claim=new ClaimCollectionCommand("claim-named",session.ReadView().Revision,id.Value,1);Assert.That(session.Execute(claim,purchaseBalance:f.Balance,primaryStatTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(session.Execute(claim,purchaseBalance:f.Balance,primaryStatTransition:f.Transition).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
             var s=Reload(session.CaptureAtSafePoint());Assert.That(s.Run.Inventory.Any(i=>i.DefinitionId==Id(frag.contentId)),Is.True);CE08Fixture.Set(s.Account,"ResetUnlocked",true);CE08Fixture.Set(s.Run,"HighestResetDepth",150);session=new GameSession(s,f.Catalog);
@@ -114,21 +113,23 @@ namespace IBM.Tests.EditMode
             Assert.That(s.Run.Inventory.Count(x=>x.DefinitionId==Id(frag.contentId)),Is.EqualTo(2));Assert.That(s.Run.Inventory.Select(x=>x.InstanceId),Is.EqualTo(new ulong[]{1,2,3,4}));Assert.That(session.ReadPendingEquipment(f.Balance).Candidate.InstanceId,Is.EqualTo(4));
         }
         [TestCase(false)][TestCase(true)]
-        public void KnownInactiveClearedBuildChangeNeedsProductionReconciliationBeforeSchema7Save(bool collection)
+        public void CompletedEncounterBuildChangeRoundtripsBeforeStartingNextEncounter(bool collection)
         {
-            var s=f.Cleared(4);var session=new GameSession(s,f.Catalog);
-            if(collection)
-            {
-                s.Account.CollectionCounters[Id("C008")]=1;session=new GameSession(s,f.Catalog);
-                Assert.That(session.Execute(new ClaimCollectionCommand("inactive-claim",s.Revision,"C008",1),purchaseBalance:f.Balance,primaryStatTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
-            }
-            else
-            {
-                CE08Fixture.Pending(s,"warden-heart",1,260,"location-04");session=new GameSession(s,f.Catalog);
-                Assert.That(session.Execute(CE08Fixture.Decide(session,1,false,"inactive-equip"),equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
-            }
-            var error=Assert.Throws<InvalidOperationException>(()=>Reload(session.CaptureAtSafePoint()));
-            Assert.That(error.Message,Does.Contain("MaxHP disagrees")); // Known CE12/CE13 boundary, not a successful save claim.
+            var input=f.SeededDrop(f.Cleared(4),2);var hero=input.Combat.Actors.Single(a=>a.IsHero);hero.Hp=hero.MaxHp.Divide(N(4));hero.RegenAnchorHp=hero.Hp;
+            var session=new GameSession(input,f.Catalog);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.True);
+            var before=Reload(session.CaptureAtSafePoint());var oldHero=before.Combat.Actors.Single(a=>a.IsHero);var events=before.Combat.PendingEvents.ToArray();var paused=before.Combat.PausedEvents.ToArray();
+            GameCommand command=collection?(GameCommand)new ClaimCollectionCommand("completed-claim",before.Revision,"C008",1):CE08Fixture.Decide(session,2,false,"completed-equip");
+            var bytes=Encode(before);Assert.That(session.Execute(command,purchaseBalance:f.Balance).Reason,Is.EqualTo(collection?"LiveStatPolicyRequired":"LiveEquipmentPolicyRequired"));Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
+            Assert.That(session.Execute(command,equipmentTransition:f.Transition,purchaseBalance:f.Balance,primaryStatTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
+            var after=Reload(session.CaptureAtSafePoint());hero=after.Combat.Actors.Single(a=>a.IsHero);
+            Assert.That(after.Combat.Active,Is.False);Assert.That(after.Combat.EncounterRewardClaimed,Is.True);Assert.That(after.Combat.Actors.Count,Is.EqualTo(before.Combat.Actors.Count));Assert.That(hero.Life,Is.EqualTo(ActorLifeState.Alive));
+            Assert.That(hero.MaxHp,Is.EqualTo(f.Hero.Resolve(after).MaxHp));Assert.That(hero.Hp,Is.EqualTo(hero.MaxHp.Divide(N(4))));Assert.That(hero.MaxHp.CompareTo(oldHero.MaxHp),Is.GreaterThan(0));Assert.That(hero.RegenAnchorAt,Is.EqualTo(after.Combat.Time));Assert.That(hero.RegenAnchorHp,Is.EqualTo(hero.Hp));
+            Assert.That(after.Combat.PendingEvents,Is.EqualTo(events));Assert.That(after.Combat.PausedEvents,Is.EqualTo(paused));Assert.That(after.Combat.NextScheduleSequence,Is.EqualTo(before.Combat.NextScheduleSequence));Assert.That(hero.NextAttackAt,Is.EqualTo(oldHero.NextAttackAt));Assert.That(hero.AttackClockRevision,Is.EqualTo(oldHero.AttackClockRevision));
+            Assert.That(after.Combat.Time,Is.EqualTo(before.Combat.Time));Assert.That(after.Run.Exp,Is.EqualTo(before.Run.Exp));Assert.That(after.Run.NextItemSequence,Is.EqualTo(before.Run.NextItemSequence));Assert.That(after.Account.CollectionCounters,Is.EqualTo(before.Account.CollectionCounters));
+            Assert.That(after.Random.Combat.State,Is.EqualTo(before.Random.Combat.State));Assert.That(after.Random.Loot.State,Is.EqualTo(before.Random.Loot.State));Assert.That(after.Random.Offers.State,Is.EqualTo(before.Random.Offers.State));Assert.That(after.Random.Offline.State,Is.EqualTo(before.Random.Offline.State));
+            session=new GameSession(after,f.Catalog);bytes=Encode(after);Assert.That(session.Execute(command,equipmentTransition:f.Transition,purchaseBalance:f.Balance,primaryStatTransition:f.Transition).Status,Is.EqualTo(CommandStatus.AlreadyApplied));Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
+            var prepared=new CatalogEncounterFactory(f.Catalog,f.Balance,0,1).Prepare(after);session.BeginEncounter(prepared.Combat);var next=Reload(session.CaptureAtSafePoint());
+            Assert.That(next.Combat.Active,Is.True);Assert.That(next.Combat.Actors.Single(a=>a.IsHero).Hp,Is.EqualTo(hero.Hp));Assert.That(next.Combat.Actors.Single(a=>a.IsHero).MaxHp,Is.EqualTo(hero.MaxHp));Assert.That(next.Run.NextItemSequence,Is.EqualTo(after.Run.NextItemSequence));Assert.That(next.Account.CollectionCounters,Is.EqualTo(after.Account.CollectionCounters));Assert.That(next.Account.CollectionClaims,Is.EqualTo(after.Account.CollectionClaims));
         }
         [Test] public void I001StillUsesIndependentStage8NamedAndProceduralGroups()
         {
