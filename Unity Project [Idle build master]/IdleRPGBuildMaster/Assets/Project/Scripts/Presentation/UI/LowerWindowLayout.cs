@@ -17,6 +17,12 @@ namespace IBM.Presentation.UI
             var header=rect.GetComponentInParent<UnifiedCombatHeaderLayout>();
             if(header!=null)rect.offsetMax=new Vector2(0,-UnifiedCombatHeaderLayout.LowerInset*((RectTransform)header.transform).rect.width/1206);
             if (background != null) CopySkin(rect.GetComponent<Image>(), background);
+            var image=rect.GetComponent<Image>();
+            if(image!=null&&image.overrideSprite!=null&&image.overrideSprite.name==IntegratedPanelMesh.SpriteName)
+            {
+                if(rect.rect.width>0)image.pixelsPerUnitMultiplier=image.overrideSprite.rect.width/rect.rect.width/image.pixelsPerUnit;
+                if(rect.GetComponent<IntegratedPanelMesh>()==null)rect.gameObject.AddComponent<IntegratedPanelMesh>();
+            }
         }
 
         // Share Hero's effective skin, including 9-slice scale and palette-backed rendering.

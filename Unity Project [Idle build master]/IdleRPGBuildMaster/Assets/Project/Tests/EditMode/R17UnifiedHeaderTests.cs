@@ -42,7 +42,19 @@ namespace IBM.Tests.EditMode
                 Assert.That(layout.plaque.rect.width/shell.rect.width,Is.EqualTo(.60f).Within(.001));
                 Assert.That(v.location.fontSizeMax,Is.GreaterThanOrEqualTo(64));Assert.That(v.stage.fontSize,Is.GreaterThanOrEqualTo(44));
                 Assert.That(v.multiplier.fontSizeMin,Is.GreaterThanOrEqualTo(40));
-                Assert.That(layout.auto.Find("PanelSeam"),Is.Not.Null);
+                Assert.That(layout.auto.Find("PanelSeam").gameObject.activeSelf,Is.False);
+                Assert.That(layout.auto.GetComponent<UnityEngine.UI.Image>().color.a,Is.Zero);
+                Assert.That(layout.settings.Find("R17Icon").localScale.x,Is.EqualTo(.8f));
+                Assert.That(layout.collections.Find("R17Icon").localScale.x,Is.EqualTo(.8f));
+                Assert.That(v.GetComponent<HeaderRewardView>().icon.rectTransform.localScale.x,Is.EqualTo(.8f));
+                var background=v.panel.GetComponent<UnityEngine.UI.Image>();Assert.That(background.overrideSprite.name,Is.EqualTo(IntegratedPanelMesh.SpriteName));
+                using(var mesh=new UnityEngine.UI.VertexHelper())
+                {
+                    background.GetType().GetMethod("OnPopulateMesh",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UnityEngine.UI.VertexHelper)},null).Invoke(background,new object[]{mesh});
+                    v.panel.GetComponent<IntegratedPanelMesh>().ModifyMesh(mesh);
+                    float top=float.MinValue;var vertex=new UnityEngine.UIVertex();for(int i=0;i<mesh.currentVertCount;i++){mesh.PopulateUIVertex(ref vertex,i);top=Mathf.Max(top,vertex.position.y);}
+                    Assert.That(top,Is.EqualTo(background.GetPixelAdjustedRect().yMax+65/(background.pixelsPerUnit*background.pixelsPerUnitMultiplier)).Within(.01));
+                }
                 v.combatHeader.Refresh(10,3,true);foreach(var dot in v.combatHeader.dotsRoot.GetComponentsInChildren<UnityEngine.UI.Image>())Assert.That(dot.rectTransform.rect.width,Is.GreaterThan(30));
             }finally{UnityEngine.Object.DestroyImmediate(root);}
         }

@@ -40,9 +40,9 @@ namespace IBM.Presentation.UI
         public void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
-            icon.gameObject.SetActive(!done);icon.sprite=ready?crystal:clock;
+            icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(!done);icon.sprite=ready?crystal:clock;
             label.gameObject.SetActive(!ready);label.text=done?"✓":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
-            label.fontSizeMax=done?90:40;
+            label.fontSizeMax=done?72:40;
             label.color=done?new Color(.08f,.48f,.12f):catalog.ink;
             label.rectTransform.anchorMin=done?Vector2.zero:new Vector2(0,.05f);label.rectTransform.anchorMax=done?Vector2.one:new Vector2(1,.36f);
             icon.rectTransform.anchorMin=ready?new Vector2(.18f,.18f):new Vector2(.32f,.40f);icon.rectTransform.anchorMax=ready?new Vector2(.82f,.82f):new Vector2(.68f,.88f);

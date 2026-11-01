@@ -16,11 +16,11 @@ namespace IBM.Editor.UI
         public static void Apply()
         {
             AssetDatabase.Refresh();
-            foreach(string name in new[]{"location_01_plaque","button_beige","auto_tab","pip_complete","pip_pending","icon_clock","icon_crystal","icon_exp"})
+            foreach(string name in new[]{"location_01_plaque","button_beige","auto_tab","pip_complete","pip_pending","icon_clock","icon_crystal","icon_exp","Bottom_Back_Auto_Joined"})
             {
                 var imp=(TextureImporter)AssetImporter.GetAtPath(Art+name+".png");imp.textureType=TextureImporterType.Sprite;imp.spriteImportMode=SpriteImportMode.Single;
                 imp.alphaIsTransparency=true;imp.mipmapEnabled=false;imp.maxTextureSize=2048;imp.textureCompression=TextureImporterCompression.Uncompressed;
-                imp.spriteBorder=name=="button_beige"?Vector4.one*96:name=="auto_tab"?new Vector4(52,0,52,52):Vector4.zero;imp.SaveAndReimport();
+                imp.spriteBorder=name=="Bottom_Back_Auto_Joined"?new Vector4(30,30,238,95):name=="button_beige"?Vector4.one*96:name=="auto_tab"?new Vector4(52,0,52,52):Vector4.zero;imp.SaveAndReimport();
             }
             var root=PrefabUtility.LoadPrefabContents(Prefab);
             try{Configure(root.GetComponentInChildren<HeroScreenView>(true));PrefabUtility.SaveAsPrefabAsset(root,Prefab);}finally{PrefabUtility.UnloadPrefabContents(root);}
@@ -64,14 +64,17 @@ namespace IBM.Editor.UI
             Skin(rewards.button,"button_beige");rewards.clock=Sprite("icon_clock");rewards.crystal=Sprite("icon_crystal");rewards.icon.sprite=rewards.clock;
             Bounds(rewards.icon.rectTransform,.32f,.40f,.68f,.88f);Bounds(rewards.label.rectTransform,0,.05f,1,.36f);rewards.label.text="15:00";rewards.label.color=new Color(.09f,.11f,.22f);
             layout.reward=(RectTransform)rewards.button.transform;
+            rewards.icon.rectTransform.localScale=Vector3.one*.8f;
+            foreach(var button in new[]{v.settingsButton,h.collections}){var icon=button.transform.Find("R17Icon");if(icon!=null)icon.localScale=Vector3.one*.8f;}
+            var panel=v.panel.GetComponent<UiRoundedPanel>();var joined=Sprite("Bottom_Back_Auto_Joined");
+            panel.sprite=joined;panel.overrideSprite=joined;panel.palette=UiPanelPalette.Custom;panel.paletteSprites=new[]{joined};panel.type=Image.Type.Sliced;panel.color=Color.white;
             Skin(v.autoPushButton,"auto_tab");h.autoIcon.gameObject.SetActive(false);
             v.autoPush.gameObject.SetActive(true);v.autoPushState.gameObject.SetActive(true);Bounds(v.autoPush.rectTransform,.06f,.05f,.64f,.95f);Bounds(v.autoPushState.rectTransform,.64f,.05f,.96f,.95f);
             foreach(var t in new[]{v.autoPush,v.autoPushState}){t.enableAutoSizing=true;t.fontSizeMin=40;t.fontSizeMax=48;t.alignment=TextAlignmentOptions.Center;var loc=t.GetComponent<UiCatalogLabel>();if(loc!=null)Object.DestroyImmediate(loc);}
             v.autoPush.text="AUTO";v.autoPush.color=new Color(.09f,.11f,.22f);v.autoPushState.text="ON";v.autoPushState.color=new Color(.09f,.62f,.15f);
             v.autoPushButton.transform.SetSiblingIndex(v.dialog.transform.GetSiblingIndex()-1);
-            var seam=v.autoPushButton.transform.Find("PanelSeam") as RectTransform;if(seam==null)seam=Node("PanelSeam",v.autoPushButton.transform);
-            var seamImage=seam.GetComponent<Image>()??seam.gameObject.AddComponent<Image>();seamImage.color=new Color(232/255f,214/255f,190/255f);seamImage.raycastTarget=false;
-            Bounds(seam,.025f,0,.975f,0);seam.offsetMin=new Vector2(0,-10);seam.offsetMax=new Vector2(0,4);seam.SetAsFirstSibling();
+            var autoBackground=v.autoPushButton.GetComponent<UiRoundedPanel>();autoBackground.sprite=null;autoBackground.overrideSprite=null;autoBackground.paletteSprites=null;autoBackground.palette=UiPanelPalette.Custom;autoBackground.color=Color.clear;
+            var seam=v.autoPushButton.transform.Find("PanelSeam");if(seam!=null)seam.gameObject.SetActive(false);
             var purchase=v.panel.Find("Viewport/Content/PurchasePanel");v.expButton.transform.SetParent(purchase,false);Bounds((RectTransform)v.expButton.transform,.32f,.82f,.54f,.985f);
             foreach(var graphic in v.expButton.GetComponentsInChildren<Graphic>(true))if(graphic.gameObject!=v.expButton.gameObject)graphic.gameObject.SetActive(false);
             var expImage=v.expButton.GetComponent<Image>();expImage.color=Color.clear;
