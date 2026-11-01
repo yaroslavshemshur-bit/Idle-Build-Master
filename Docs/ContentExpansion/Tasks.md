@@ -421,7 +421,7 @@
 
 ## CE08 — Именные I002–I004: fixed effects + independent loot
 
-Фаза: B. Зависимости: CE02, CE04. Статус: ISSUED.
+Фаза: B. Зависимости: CE02, CE04. Статус: REWORK.
 
 Ветка: `feature/content-ce08`. Отчёт: `Docs/ContentExpansion/Reports/CE08.md`.
 
@@ -435,6 +435,8 @@
 - `Docs/Content/Collections.md`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 - `Docs/ContentExpansion/Staging/CE07/README.md`
+- `Docs/ContentExpansion/Reports/CE08_Review.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
 
 **ID / сущности.** I002=quarry-sigil (Accessory; MaxDamage +=2×DEX before max multipliers); I003=scout-charm (Accessory; Accuracy×2, Evasion×2); I004=warden-heart (Chest; MaxHP×1.5, Regen×2)
 
@@ -444,6 +446,7 @@
 - `Scripts/Application/ProceduralGearGenerator.cs (READ/if necessary narrow change)`
 - `GameContent.asset via CE12`
 - `Equipment/World presentation CE14–16`
+- `Scripts/Application/EquipmentDecisions.cs, CombatBuildTransition.cs, RelativeCombatClockAdjustment.cs, Collections.cs — узкое разрешение CE08 rework: согласование retained hero после завершения encounter; адресные EditMode tests`
 
 **Порядок работы.**
 
@@ -451,18 +454,21 @@
 2. Stage8 procedural 35% independent from named 5%; separate two grants if both roll
 3. Сохранить I001, 6 slots, no inventory/auto equip, queue newest-first и sell=ItemLevel EXP one-shot
 4. Проверить source Stage8 linkage and physical item identity vs first-discovery Collections
+5. Исправить stale MaxHP после equip I004 и claim C008 в завершённом inactive encounter с retained actors. Согласовать derived stats/HP ratio/anchors общей transition policy, не запускать бой и не создавать новые attack events.
+6. Заменить два expected-rejection repro успешными Schema7 encode/decode roundtrip tests после реального ResolveEncounterClear; проверить следующее encounter, отсутствие повторных grants/claims и атомарность отказа без обязательной policy.
+7. Проверить active, downed и empty-actor/new-run states; сохранить существующие clock/HP semantics. Не ослаблять Schema7 validation, не удалять actors/профили и не начинать следующий бой ради обхода ошибки.
 
 **Арт.** Три item icons + special effect icons if needed; C006–C008 используют те же item images.
 
 **Локализация.** RU/EN имена предметов и эффектов в equipment, world и C006–C008.
 
-**Сохранения.** Same equipped instance ID/affixes on carry; newly acquired item event one time; no extra claim/grant from load.
+**Сохранения.** Same equipped instance ID/affixes on carry; newly acquired item event one time; no extra claim/grant from load. После equip/claim на завершённом encounter Schema7 roundtrip обязан проходить; это блокер CE08, не отложенная CE12/CE13 интеграция.
 
-**Проверки.** Deterministic independent drops; dual-drop C004 counts two; I002/3 Accessory mutual exclusion; I004 HP ratio preserved; sale once.
+**Проверки.** Deterministic independent drops; dual-drop C004 counts two; I002/3 Accessory mutual exclusion; I004 HP ratio preserved; sale once. Обязательны успешные completed-encounter equip/claim roundtrips, active/downed/empty-state regression и отсутствие оживления/новых атак в inactive combat; targeted shared-transition regressions.
 
-**Критерии приёмки.** Все 3 ID есть, 5% independent and no affixes; gear/queue/reset guarantees R14 не изменены.
+**Критерии приёмки.** Все 3 ID есть, 5% independent and no affixes; gear/queue/reset guarantees R14 не изменены. Два known-rejection tests заменены проверкой корректного save/load завершённого encounter. Все затронутые адресные регрессии проходят; отказ загрузки легального состояния не считается PASS критерия.
 
-**Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат. Общие effect handlers уже принадлежат CE04; дополнительный механизм возвращается на адресную доработку CE04, не создаётся второй владелец.
+**Порядок исполнения.** Последовательно, только CE08 REWORK в существующей feature/content-ce08. Base dev 5e76475913c7fa0766bc106b1a811ae7495847ad, проверенная сдача a3c6f856ff14f1d980ac658ced260bbd4564a753; продолжить поверх управленческого review commit, не пересоздавать ветку. Узкое разрешение общих файлов закреплено в File_Ownership; прочие механизмы CE04 и production CE12/CE13 не расширять. Merge выполняет управляющий.
 
 **Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
 

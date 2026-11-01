@@ -49,7 +49,8 @@ namespace IBM.Tests.EditMode
             if(complete&&!stage.IsBossStage&&!state.Run.CompletedStages.Contains(stage.Id))
             {state.Run.CompletedStages.Add(stage.Id);state.Run.CompletedStageOrder.Add(stage.Id);state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;}
             var encounter=content.Encounters[stage.EncounterIds.Last()];
-            var actors=new List<ActorState>{new ActorState{InstanceId=1,IsHero=true,DefinitionId=new ContentId("hero"),Life=ActorLifeState.Alive}};
+            var heroStats=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(state);
+            var actors=new List<ActorState>{new ActorState{InstanceId=1,IsHero=true,DefinitionId=new ContentId("hero"),Life=ActorLifeState.Alive,MaxHp=heroStats.MaxHp,Hp=heroStats.MaxHp,RegenAnchorHp=heroStats.MaxHp}};
             ulong id=2;foreach(var enemy in encounter.EnemyIds)actors.Add(new ActorState{InstanceId=id++,DefinitionId=enemy,Life=ActorLifeState.Dead});
             return new GameSession(new GameState(state.Account,state.Run,new CombatState(encounter.Id,new SimTime(0),actors,false),versions,state.Random,state.Offline),content);
         }
@@ -224,7 +225,7 @@ namespace IBM.Tests.EditMode
         {
             var state=State();state.Account.CollectionCounters[new ContentId("C001")]=100005;var s=Cleared(state);s.ResolveEncounterClear(new Rewards());
             Assert.That(Row(s,"C001").Counter,Is.EqualTo(100006));Assert.That(Row(s,"C001").Earned,Is.EqualTo(5));Assert.That(Row(s,"C001").Complete,Is.False);
-            Assert.That(s.Execute(new ClaimCollectionCommand("complete",s.ReadView().Revision)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(s.Execute(new ClaimCollectionCommand("complete",s.ReadView().Revision),purchaseBalance:balance,primaryStatTransition:Transition()).Status,Is.EqualTo(CommandStatus.Applied));
             s=Reload(s);Assert.That(Row(s,"C001").Complete,Is.True);Assert.That(s.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,15)).Within(1e-12));
             s=Cleared(s.CaptureAtSafePoint());s.ResolveEncounterClear(new Rewards());Assert.That(Row(s,"C001").Counter,Is.EqualTo(100007));Assert.That(Row(s,"C001").Available,Is.Zero);
         }

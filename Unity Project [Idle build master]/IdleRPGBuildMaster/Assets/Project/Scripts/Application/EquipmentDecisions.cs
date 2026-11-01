@@ -45,6 +45,13 @@ namespace IBM.Application
             foreach(var actor in combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)return true;
             return false;
         }
+        // Completed encounters retain actors for saves even after their clocks stop.
+        internal static bool RequiresBuildTransition(CombatState combat)
+        {
+            if(HasBuildClock(combat))return true;
+            foreach(var actor in combat.Actors)if(actor.IsHero)return true;
+            return false;
+        }
         public PendingEquipmentData ReadPendingEquipment(BalanceCatalog balance)
         {
             if(balance==null)throw new ArgumentNullException(nameof(balance));
@@ -74,12 +81,12 @@ namespace IBM.Application
             }
             else
             {
-                if(HasBuildClock(draft.Combat)&&transition==null)return "LiveEquipmentPolicyRequired";
+                if(RequiresBuildTransition(draft.Combat)&&transition==null)return "LiveEquipmentPolicyRequired";
                 string slot=_catalog.Items[candidate.DefinitionId].Slot;
                 run.EquippedItems.TryGetValue(slot,out var oldId);
                 run.EquippedItems[slot]=candidate.InstanceId;
                 if(oldId!=0)run.Inventory.Remove(FindItem(run,oldId));
-                if(HasBuildClock(draft.Combat))transition.Apply(_state.Copy(),draft,slot);
+                if(RequiresBuildTransition(draft.Combat))transition.Apply(_state.Copy(),draft,slot);
             }
             run.PendingEquipment.Remove(command.CandidateId);
             return null;

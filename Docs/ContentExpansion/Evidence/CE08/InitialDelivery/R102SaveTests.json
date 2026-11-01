@@ -1,0 +1,110 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 0.59,
+    "summary": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"exp\")",
+        "Status": "Passed",
+        "Duration": 0.0154313,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"resetPoints\")",
+        "Status": "Passed",
+        "Duration": 0.0084686,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"hp\")",
+        "Status": "Passed",
+        "Duration": 0.0085492,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"maxHp\")",
+        "Status": "Passed",
+        "Duration": 0.0083979,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"anchor\")",
+        "Status": "Passed",
+        "Duration": 0.0099656,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"receiptReward\")",
+        "Status": "Passed",
+        "Duration": 0.0086268,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"receiptBalance\")",
+        "Status": "Passed",
+        "Duration": 0.0081918,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"exp\")",
+        "Status": "Passed",
+        "Duration": 0.0086917,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"resetPoints\")",
+        "Status": "Passed",
+        "Duration": 0.0085463,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"anchor\")",
+        "Status": "Passed",
+        "Duration": 0.0098655,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.NumericV2RoundTripPreservesNumbersCountersRngAndReceipt",
+        "Status": "Passed",
+        "Duration": 0.0174127,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.UnsupportedNumericVersionFailsWithoutWritingOrChangingSource(1)",
+        "Status": "Passed",
+        "Duration": 0.0567958,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R102SaveTests.UnsupportedNumericVersionFailsWithoutWritingOrChangingSource(3)",
+        "Status": "Passed",
+        "Duration": 0.0160241,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "utc": "2026-11-01T21:46:24.7623333Z",
+  "filter": "IBM.Tests.EditMode.R102SaveTests"
+}

@@ -1,0 +1,243 @@
+{
+  "includeExplicit": false,
+  "utc": "2026-11-01T22:01:50.8503863Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 5.06,
+    "summary": {
+      "total": 32,
+      "passed": 29,
+      "failed": 3,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"ru\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.853424,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.3448385,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"ru\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.2386876,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.2164409,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.BossReloadAndSameRunReentryCannotRepeatRewardButNextRunCan",
+        "Status": "Passed",
+        "Duration": 0.0368519,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CardPointerCannotOpenAnotherCollectionAfterFilterRebind",
+        "Status": "Passed",
+        "Duration": 0.2231806,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CompletionRequiresLastClaimAndLifetimeCountersContinuePastFinalThreshold",
+        "Status": "Failed",
+        "Duration": 0.0158063,
+        "Message": "  Expected: Applied\r\n  But was:  Rejected\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CollectionsIntegrationTests.CompletionRequiresLastClaimAndLifetimeCountersContinuePastFinalThreshold () [0x000a4] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:227\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ConfirmedResetConsumesPriorClaimsPreservesPendingAndDoesNotRediscoverRetainedGear",
+        "Status": "Passed",
+        "Duration": 0.0366936,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.stage-01\",1,0,0)",
+        "Status": "Passed",
+        "Duration": 0.0106914,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.stage-08\",1,1,0)",
+        "Status": "Passed",
+        "Duration": 0.0090344,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.boss\",0,0,1)",
+        "Status": "Passed",
+        "Duration": 0.0089399,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.DetailAndBulkPointerRejectChangedRewardSetButUnchangedPollingAllowsClaim",
+        "Status": "Passed",
+        "Duration": 0.2822059,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.EveryTierHasOneRewardAndGuardUnlockDoesNotGrantVitality",
+        "Status": "Passed",
+        "Duration": 0.011213,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.FutureSourcesStayUnavailableAndUncredited",
+        "Status": "Passed",
+        "Duration": 0.0095475,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.LiveVitClaimRebasesCombatAndProductionExpUsesOnlyClaimedFactors",
+        "Status": "Passed",
+        "Duration": 0.0205029,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.LostNamedCopyKeepsDiscoveryAndCanBeClaimedAfterConfirmedResetAndReload",
+        "Status": "Failed",
+        "Duration": 0.0125902,
+        "Message": "System.InvalidOperationException : Build stat provider disagrees with retained hero MaxHP.",
+        "StackTrace": "  at IBM.Application.CombatBuildTransition.Apply (IBM.Application.GameState before, IBM.Application.GameState after) [0x0013d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CombatBuildTransition.cs:53 \r\n  at IBM.Application.CombatBuildTransition.Apply (IBM.Application.GameState before, IBM.Application.GameState after, System.String changedSlot) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CombatBuildTransition.cs:29 \r\n  at IBM.Application.GameSession.ResolveEquipment (IBM.Application.GameState draft, IBM.Application.ResolveEquipmentCommand command, IBM.Application.IEquipmentTransitionPolicy transition) [0x0013f] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\EquipmentDecisions.cs:89 \r\n  at IBM.Application.GameSession.Apply (IBM.Application.GameState draft, IBM.Application.GameCommand command, IBM.Application.IEquipmentTransitionPolicy equipmentTransition, IBM.Domain.BalanceCatalog purchaseBalance, IBM.Application.IPrimaryStatTransitionPolicy primaryStatTransition) [0x000ce] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\GameSession.cs:935 \r\n  at IBM.Application.GameSession.Execute (IBM.Application.GameCommand command, IBM.Application.IEquipmentTransitionPolicy equipmentTransition, IBM.Domain.BalanceCatalog purchaseBalance, IBM.Application.IPrimaryStatTransitionPolicy primaryStatTransition) [0x000d5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\GameSession.cs:915 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.LostNamedCopyKeepsDiscoveryAndCanBeClaimedAfterConfirmedResetAndReload () [0x0003a] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:207 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ManualClaimsOrderReplayAndExactMultipliersSurviveCodec",
+        "Status": "Passed",
+        "Duration": 0.0106901,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OfflineAndRequiredChoiceRejectClaimWithoutChangingState",
+        "Status": "Passed",
+        "Duration": 0.017242,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OfflineSettlementFreezesPayoutCreditsActualInstancesAndCannotReplayAfterReload",
+        "Status": "Passed",
+        "Duration": 0.0436347,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OnlineAwardCountsClearAndBothInstancesBeforeAnyEquipmentDecision",
+        "Status": "Failed",
+        "Duration": 0.0131253,
+        "Message": "System.InvalidOperationException : Build stat provider disagrees with retained hero MaxHP.",
+        "StackTrace": "  at IBM.Application.CombatBuildTransition.Apply (IBM.Application.GameState before, IBM.Application.GameState after) [0x0013d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CombatBuildTransition.cs:53 \r\n  at IBM.Application.CombatBuildTransition.Apply (IBM.Application.GameState before, IBM.Application.GameState after, System.String changedSlot) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\CombatBuildTransition.cs:29 \r\n  at IBM.Application.GameSession.ResolveEquipment (IBM.Application.GameState draft, IBM.Application.ResolveEquipmentCommand command, IBM.Application.IEquipmentTransitionPolicy transition) [0x0013f] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\EquipmentDecisions.cs:89 \r\n  at IBM.Application.GameSession.Apply (IBM.Application.GameState draft, IBM.Application.GameCommand command, IBM.Application.IEquipmentTransitionPolicy equipmentTransition, IBM.Domain.BalanceCatalog purchaseBalance, IBM.Application.IPrimaryStatTransitionPolicy primaryStatTransition) [0x000ce] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\GameSession.cs:935 \r\n  at IBM.Application.GameSession.Execute (IBM.Application.GameCommand command, IBM.Application.IEquipmentTransitionPolicy equipmentTransition, IBM.Domain.BalanceCatalog purchaseBalance, IBM.Application.IPrimaryStatTransitionPolicy primaryStatTransition) [0x000d5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\GameSession.cs:915 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.OnlineAwardCountsClearAndBothInstancesBeforeAnyEquipmentDecision () [0x00151] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:71 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.PlayerCopyKeepsUnlockCardCompactAndDetailsFreeOfImplementationText(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.2446529,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.PlayerCopyKeepsUnlockCardCompactAndDetailsFreeOfImplementationText(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.2021697,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ProductionSeededLootMatchesCreditedInstancesAndQueueExactly",
+        "Status": "Passed",
+        "Duration": 0.0667061,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealCardAndDetailClaimsAreManualPersistedAndRepeatedOldTierIsSafe",
+        "Status": "Passed",
+        "Duration": 0.3623429,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealNavigationBadgeAndClaimAllCountIgnoreFilterAndSaveAllClaimsOnce",
+        "Status": "Passed",
+        "Duration": 0.2077439,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealPortUpdatesLiveVitHpAndHudWhileCollectionsContinueCombat",
+        "Status": "Passed",
+        "Duration": 0.3203423,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RebindingAndNavigationDoNotRecreditItemsAndPendingRewardsSurviveRestore",
+        "Status": "Passed",
+        "Duration": 0.2737602,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RejectedRewardTransactionCannotCreditCollectionsOrQueue",
+        "Status": "Passed",
+        "Duration": 0.025066,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RepeatNamedCopiesCountAsFindsButDiscoveryStaysOne",
+        "Status": "Passed",
+        "Duration": 0.0130956,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.2832974,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1872755,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.UnfinishedAndLostBattlesDoNotGrantClearOrDiscovery",
+        "Status": "Passed",
+        "Duration": 0.0195917,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CollectionsIntegrationTests"
+}

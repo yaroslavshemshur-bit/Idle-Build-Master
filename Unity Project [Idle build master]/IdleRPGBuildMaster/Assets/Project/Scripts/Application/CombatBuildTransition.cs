@@ -30,9 +30,9 @@ namespace IBM.Application
 
         private void Apply(GameState before, GameState after)
         {
-            if (before == null || after == null || !GameSession.HasBuildClock(before.Combat) || !GameSession.HasBuildClock(after.Combat) ||
+            if (before == null || after == null ||
                 before.Combat.Time.CompareTo(after.Combat.Time) != 0)
-                throw new InvalidOperationException("Build transition requires one combat/recovery safe point.");
+                throw new InvalidOperationException("Build transition requires one retained-actor safe point.");
             ActorState hero = null;
             foreach (var actor in after.Combat.Actors)
                 if (actor.IsHero)
@@ -44,7 +44,7 @@ namespace IBM.Application
             var previous = _stats.Resolve(before);
             var current = _stats.Resolve(after);
             if (hero.MaxHp.CompareTo(previous.MaxHp) != 0 || current.MaxHp.CompareTo(GameNumber.Zero) <= 0)
-                throw new InvalidOperationException("Build stat provider disagrees with active hero MaxHP.");
+                throw new InvalidOperationException("Build stat provider disagrees with retained hero MaxHP.");
             hero.Hp = CombatMath.RebaseCurrentHp(hero.Hp, hero.MaxHp, current.MaxHp);
             hero.MaxHp = current.MaxHp;
             hero.RegenAnchorAt = after.Combat.Time;

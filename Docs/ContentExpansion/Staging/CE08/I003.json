@@ -1,0 +1,459 @@
+{
+  "sourceContract": "Docs/Content/Items.md",
+  "section": "I003",
+  "contentId": "scout-charm",
+  "approvedId": "I003",
+  "effects": [
+    {
+      "id": "I003.acc",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Accuracy",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "I003.ev",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Evasion",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "item": {
+    "id": "scout-charm",
+    "slot": "Accessory",
+    "effectIds": [
+      "I003.acc",
+      "I003.ev"
+    ]
+  },
+  "powerExpModifiers": [],
+  "source": {
+    "locationId": "location-03",
+    "stageId": "location-03.stage-08",
+    "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-03.json",
+    "collectionId": "C007",
+    "chance": 0.05,
+    "independentFromProcedural": true,
+    "proceduralAffixes": false,
+    "itemLevel": "floor(sourceDepth)"
+  },
+  "localization": {
+    "ru": {
+      "name": "Талисман разведчика",
+      "description": "Точность ×2; уклонение ×2.",
+      "source": "Локация 3, стадия 8: независимый шанс 5% за завершённый бой."
+    },
+    "en": {
+      "name": "Scout Charm",
+      "description": "Accuracy ×2; Evasion ×2.",
+      "source": "Location 3, Stage 8: independent 5% chance per completed battle."
+    }
+  },
+  "lootTables": [
+    {
+      "id": "location-03.procedural",
+      "entries": [
+        {
+          "itemId": "procedural-weapon",
+          "weight": 1
+        },
+        {
+          "itemId": "procedural-head",
+          "weight": 1
+        },
+        {
+          "itemId": "procedural-chest",
+          "weight": 1
+        },
+        {
+          "itemId": "procedural-gloves",
+          "weight": 1
+        },
+        {
+          "itemId": "procedural-boots",
+          "weight": 1
+        },
+        {
+          "itemId": "procedural-accessory",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "location-03.named-elite",
+      "entries": [
+        {
+          "itemId": "scout-charm",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "sourceProfiles": [
+    {
+      "encounterId": "location-03.encounter-071",
+      "sourceDepth": 189.99,
+      "sourceSlot": 1,
+      "itemLevel": 189
+    },
+    {
+      "encounterId": "location-03.encounter-072",
+      "sourceDepth": 190.68,
+      "sourceSlot": 2,
+      "itemLevel": 190
+    },
+    {
+      "encounterId": "location-03.encounter-073",
+      "sourceDepth": 191.37,
+      "sourceSlot": 3,
+      "itemLevel": 191
+    },
+    {
+      "encounterId": "location-03.encounter-074",
+      "sourceDepth": 192.06,
+      "sourceSlot": 4,
+      "itemLevel": 192
+    },
+    {
+      "encounterId": "location-03.encounter-075",
+      "sourceDepth": 192.75,
+      "sourceSlot": 5,
+      "itemLevel": 192
+    },
+    {
+      "encounterId": "location-03.encounter-076",
+      "sourceDepth": 193.44,
+      "sourceSlot": 6,
+      "itemLevel": 193
+    },
+    {
+      "encounterId": "location-03.encounter-077",
+      "sourceDepth": 194.13,
+      "sourceSlot": 7,
+      "itemLevel": 194
+    },
+    {
+      "encounterId": "location-03.encounter-078",
+      "sourceDepth": 194.82,
+      "sourceSlot": 8,
+      "itemLevel": 194
+    },
+    {
+      "encounterId": "location-03.encounter-079",
+      "sourceDepth": 195.51,
+      "sourceSlot": 9,
+      "itemLevel": 195
+    },
+    {
+      "encounterId": "location-03.encounter-080",
+      "sourceDepth": 196.2,
+      "sourceSlot": 10,
+      "itemLevel": 196
+    }
+  ],
+  "encounterRewardProfiles": [
+    {
+      "encounterId": "location-03.encounter-071",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 189,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 189,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-072",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 190,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 190,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-073",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 191,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 191,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-074",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 192,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 192,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-075",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 192,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 192,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-076",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 193,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 193,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-077",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 194,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 194,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-078",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 194,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 194,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-079",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 195,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 195,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    },
+    {
+      "encounterId": "location-03.encounter-080",
+      "rolls": [
+        {
+          "lootTableId": "location-03.procedural",
+          "chance": 0.35,
+          "rollCount": 1,
+          "itemLevel": 196,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        },
+        {
+          "lootTableId": "location-03.named-elite",
+          "chance": 0.05,
+          "rollCount": 1,
+          "itemLevel": 196,
+          "procedural": false,
+          "rarityWeights": []
+        }
+      ]
+    }
+  ]
+}
