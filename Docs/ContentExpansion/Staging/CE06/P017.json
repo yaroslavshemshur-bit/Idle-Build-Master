@@ -1,0 +1,99 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P017",
+  "contentId": "P017",
+  "effects": [
+    {
+      "id": "P017.acc",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Accuracy",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P017.min",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "MinDamage",
+      "statKind": "Conversion",
+      "sourceStat": "Accuracy",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P017",
+    "effectIds": [
+      "P017.acc",
+      "P017.min"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P017",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P017",
+      "kind": "Integer",
+      "coefficient": "8",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P017",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "3"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.accuracy.1",
+    "stat": "Accuracy",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "3"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение точности I — 1000 полностью рассчитанной точности",
+      "en": "Accuracy Achievement I — 1000 fully resolved Accuracy"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Орлиный глаз",
+      "description": "Точность ×5. Минимальный урон дополнительно увеличивается на 20% полностью рассчитанной точности до собственных множителей минимального урона."
+    },
+    "en": {
+      "name": "Eagle Eye",
+      "description": "Accuracy ×5. Min Damage gains 20% of fully resolved Accuracy before Min Damage multipliers."
+    }
+  }
+}

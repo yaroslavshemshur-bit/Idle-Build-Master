@@ -1,0 +1,118 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P016",
+  "contentId": "P016",
+  "effects": [
+    {
+      "id": "P016.agi",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "3",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Agility",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P016.as",
+      "trigger": "OnHit",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 0.1,
+      "childEffectIds": [],
+      "statTarget": "AttackSpeedRating",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 1,
+      "cooldownSeconds": 0,
+      "recipient": "HitTarget",
+      "basis": "Authored"
+    },
+    {
+      "id": "P016.ev",
+      "trigger": "OnHit",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 0.1,
+      "childEffectIds": [],
+      "statTarget": "Evasion",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 1,
+      "cooldownSeconds": 0,
+      "recipient": "HitTarget",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P016",
+    "effectIds": [
+      "P016.agi",
+      "P016.as",
+      "P016.ev"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P016",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P016",
+      "kind": "Integer",
+      "coefficient": "2",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P016",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "3"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.agility.1",
+    "stat": "Agility",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "3"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение ловкости I — 1000 полностью рассчитанной ловкости",
+      "en": "Agility Achievement I — 1000 fully resolved Agility"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Паучий инстинкт",
+      "description": "Ловкость ×3. При попадании: независимо 10% снизить рейтинг скорости атаки цели вдвое на 1 с и 10% снизить её уклонение вдвое на 1 с. Каждый эффект имеет собственное время окончания."
+    },
+    "en": {
+      "name": "Spider Instinct",
+      "description": "Agility ×3. On hit: independent 10% chances to halve the target's Attack Speed Rating for 1 second and to halve its Evasion for 1 second. Each effect has its own expiry."
+    }
+  }
+}

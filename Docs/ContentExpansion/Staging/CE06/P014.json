@@ -1,0 +1,80 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P014",
+  "contentId": "P014",
+  "effects": [
+    {
+      "id": "P014.str",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "PrimaryMissingHp"
+    }
+  ],
+  "power": {
+    "id": "P014",
+    "effectIds": [
+      "P014.str"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P014",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P014",
+      "kind": "Integer",
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P014",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "3"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.strength.1",
+    "stat": "Strength",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "3"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение силы I — 1000 полностью рассчитанной силы",
+      "en": "Strength Achievement I — 1000 fully resolved Strength"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Инстинкт палача",
+      "description": "Сила ×(1 + 20m), где m — доля недостающего здоровья текущей ближайшей живой цели. Без живой цели множитель равен 1."
+    },
+    "en": {
+      "name": "Executioner's Instinct",
+      "description": "Strength ×(1 + 20m), where m is the missing-HP fraction of the current primary living target. With no living target the factor is 1."
+    }
+  }
+}

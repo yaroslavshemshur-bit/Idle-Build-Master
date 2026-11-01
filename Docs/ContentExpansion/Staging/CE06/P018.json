@@ -1,0 +1,156 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P018",
+  "contentId": "P018",
+  "effects": [
+    {
+      "id": "P018.str",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P018.block",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Block",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P018.as",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "AttackSpeedRating",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P018.ev",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Evasion",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P018.regen",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "25",
+        "exponent": "-2"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "RegenPerSecond",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P018",
+    "effectIds": [
+      "P018.str",
+      "P018.block",
+      "P018.as",
+      "P018.ev",
+      "P018.regen"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P018",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P018",
+      "kind": "Integer",
+      "coefficient": "7",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P018",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "3"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.block.1",
+    "stat": "Block",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "3"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение блока I — 1000 полностью рассчитанного блока",
+      "en": "Block Achievement I — 1000 fully resolved Block"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Каменная форма",
+      "description": "Сила ×2; блок ×5; рейтинг скорости атаки ×0,5; уклонение ×0,5; регенерация ×0,25. Рейтинг скорости атаки изменяется до пересчёта в атаки в секунду."
+    },
+    "en": {
+      "name": "Stone Form",
+      "description": "Strength ×2; Block ×5; Attack Speed Rating ×0.5; Evasion ×0.5; Regeneration ×0.25. Attack Speed Rating changes before conversion to attacks per second."
+    }
+  }
+}
