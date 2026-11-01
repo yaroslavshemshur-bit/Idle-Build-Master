@@ -1,0 +1,68 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 2.87,
+    "summary": {
+      "total": 7,
+      "passed": 3,
+      "failed": 4,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.CompletedActorSpeedChangeReconcilesWithoutReschedulingAttackClock",
+        "Status": "Passed",
+        "Duration": 0.3599732,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",False)",
+        "Status": "Failed",
+        "Duration": 0.422157,
+        "Message": "  Expected is <System.Byte[11044]>, actual is <System.Byte[11111]>\r\n  Values differ at index [73]\r\n  Expected: 50\r\n  But was:  54\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle (System.String kind, System.Boolean collection) [0x00166] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE08TransitionTests.cs:36\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",True)",
+        "Status": "Failed",
+        "Duration": 0.3315665,
+        "Message": "  Expected is <System.Byte[10894]>, actual is <System.Byte[10961]>\r\n  Values differ at index [74]\r\n  Expected: 50\r\n  But was:  53\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle (System.String kind, System.Boolean collection) [0x00166] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE08TransitionTests.cs:36\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",False)",
+        "Status": "Failed",
+        "Duration": 0.3821955,
+        "Message": "  Expected is <System.Byte[11042]>, actual is <System.Byte[11108]>\r\n  Values differ at index [74]\r\n  Expected: 57\r\n  But was:  50\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle (System.String kind, System.Boolean collection) [0x00166] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE08TransitionTests.cs:36\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",True)",
+        "Status": "Failed",
+        "Duration": 0.4009746,
+        "Message": "  Expected is <System.Byte[10892]>, actual is <System.Byte[10958]>\r\n  Values differ at index [73]\r\n  Expected: 57\r\n  But was:  51\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle (System.String kind, System.Boolean collection) [0x00166] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE08TransitionTests.cs:36\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",False)",
+        "Status": "Passed",
+        "Duration": 0.3363402,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",True)",
+        "Status": "Passed",
+        "Duration": 0.3275685,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.CE08TransitionTests",
+  "utc": "2026-11-01T22:00:38.8671232Z",
+  "mode": "EditMode"
+}
