@@ -1,0 +1,54 @@
+{
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 1.98,
+    "summary": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE09BossTests.BossRewardIsOncePerRunAndCompressionUnlockIsPermanentWithoutFreeLevel",
+        "Status": "Passed",
+        "Duration": 0.1775088,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09BossTests.DownedPausesBossClockAndRegenAcrossSaveWithoutRestart",
+        "Status": "Passed",
+        "Duration": 0.1666338,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09BossTests.MissDoesNotBreakSegment",
+        "Status": "Passed",
+        "Duration": 0.1227605,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09BossTests.ReflectionAndEnemySelfHitDoNotBreakButDirectCounterDoes",
+        "Status": "Passed",
+        "Duration": 0.1482213,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09BossTests.TwelveRealDirectHitsBreakFortifyAfterPreBreakDamageThenSixSecondExposure",
+        "Status": "Passed",
+        "Duration": 1.0631214,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE09BossTests",
+  "includeExplicit": false,
+  "utc": "2026-11-01T23:13:03.7405619Z"
+}

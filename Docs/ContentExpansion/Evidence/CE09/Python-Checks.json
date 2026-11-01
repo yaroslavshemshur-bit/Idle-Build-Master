@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-01T23:13:51.2414335Z",
+  "commands": [
+    "python -B -m unittest discover -s Tools/ContentExpansion -p ce09_package_test.py",
+    "python -B Tools/ContentExpansion/ce09_package.py --check"
+  ],
+  "unittestExit": 0,
+  "checkExit": 0,
+  "output": "......\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.135s\r\n\r\nOK\r\nCE09 package byte parity: PASS\r\n"
+}

@@ -822,6 +822,15 @@ namespace IBM.Application
                     draft.Run.SelectedStageId = location.StageIds[index + 1];
                     draft.Account.DiscoveredStages.Add(draft.Run.SelectedStageId);
                 }
+                else if(stage.IsBossStage)
+                {
+                    var next = AdjacentLocation(location.Id, true);
+                    if(next != null && IsAccessible(draft.Run, next.StageIds[0]))
+                    {
+                        draft.Run.SelectedStageId = next.StageIds[0];
+                        draft.Account.DiscoveredStages.Add(draft.Run.SelectedStageId);
+                    }
+                }
             }
             draft.Combat.EncounterRewardClaimed = true;
             draft.Revision = checked(draft.Revision + 1);
@@ -1083,12 +1092,34 @@ namespace IBM.Application
 
         private bool IsAccessible(RunState run, ContentId stageId)
         {
-            if (stageId == _catalog.StartingStageId || run.CompletedStages.Contains(stageId) ||
-                stageId == run.SelectedStageId) return true;
             var stage = _catalog.Stages[stageId];
             var location = _catalog.Locations[stage.LocationId];
+            var previous = AdjacentLocation(location.Id, false);
+            if(previous != null)
+            {
+                var boss = _catalog.Stages[previous.StageIds[previous.StageIds.Count - 1]];
+                // Account discovery/unlocks never substitute for the preceding Boss in this run.
+                if(!boss.IsBossStage || !run.CompletedStages.Contains(boss.Id))return false;
+            }
+            if (stageId == _catalog.StartingStageId || run.CompletedStages.Contains(stageId) ||
+                stageId == run.SelectedStageId) return true;
             int index = IndexOf(location.StageIds, stageId);
-            return index > 0 && run.CompletedStages.Contains(location.StageIds[index - 1]);
+            return index == 0 ? previous != null :
+                index > 0 && run.CompletedStages.Contains(location.StageIds[index - 1]);
+        }
+
+        // Stable ContentId order matches the existing world query (location-01..04).
+        private LocationDefinition AdjacentLocation(ContentId locationId, bool next)
+        {
+            LocationDefinition result = null;
+            foreach(var candidate in _catalog.Locations.Values)
+            {
+                int order = candidate.Id.CompareTo(locationId);
+                if(next ? order <= 0 : order >= 0)continue;
+                if(result == null || (next ? candidate.Id.CompareTo(result.Id) < 0 : candidate.Id.CompareTo(result.Id) > 0))
+                    result = candidate;
+            }
+            return result;
         }
 
         private static bool Contains(IReadOnlyList<ContentId> values, ContentId target) => IndexOf(values, target) >= 0;
