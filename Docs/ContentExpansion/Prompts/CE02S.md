@@ -8,7 +8,7 @@
 
 ## CE02S — Контракт сохранений новой версии без миграции старых профилей
 
-Фаза: A. Зависимости: CE01, CE02. Статус: ISSUED.
+Фаза: A. Зависимости: CE01, CE02. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce02s`. Отчёт: `Docs/ContentExpansion/Reports/CE02S.md`.
 

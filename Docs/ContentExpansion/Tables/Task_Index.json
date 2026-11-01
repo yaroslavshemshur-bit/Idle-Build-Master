@@ -92,7 +92,7 @@
       "CE01",
       "CE02"
     ],
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "scope": "По решению владельца совместимость старых/test сейвов не нужна. Зафиксировать версии/hash, сохранение и загрузку новой версии, атомарную запись/recovery и безопасное отклонение несовместимых данных. Только контракт и сценарии, без реализации и без изменения номеров версий в игре.",
     "sources": [
       "Docs/ContentExpansion/Contracts/Save_Scope.md",
@@ -144,6 +144,9 @@
     ],
     "scope": "Реализовать только отсутствующие из матрицы CE02 handler/event primitives для существующих P011–P025 и I002–I004 без расширения контентных коэффициентов. При возможности переиспользовать текущие каталожные политики.",
     "sources": [
+      "Docs/ContentExpansion/Contracts/Effect_Matrix.md",
+      "Docs/ContentExpansion/Contracts/File_Ownership.md",
+      "Docs/ContentExpansion/Reports/CE02S_Review.md",
       "Docs/ContentExpansion/Contracts/Save_Scope.md",
       "Docs/Content/Powers.md §P011–P025 и семантики",
       "Docs/Content/Items.md",
@@ -157,23 +160,27 @@
       "Scripts/Domain/{CombatEventProcessor,CombatStatResolver,ContentCatalog}.cs",
       "Scripts/Application/{Catalog*Policy,CombatTimeline,EffectLifetimeController,CombatBuildTransition}.cs",
       "Scripts/Authoring/GameContentAsset.cs (только согласованная schema extension, единый owner)",
-      "Tests/EditMode (new narrow cases)"
+      "Tests/EditMode (new narrow cases)",
+      "Scripts/Application/SaveSnapshotDto.cs (model/validators по CE02S; без legacy migration)"
     ],
     "steps": [
       "По матрице CE02 закрыть только реально отсутствующие event operations; не менять уже работающие P001–P010",
       "Сохранить deterministic RNG + order by IDs, reaction recursion guard, committed ResolvedDamage, target/source и HP ratio on stat change",
       "Гарантировать duration/cooldown/stack preserved & serialized где необходимо; отсутствие нового enum без оправданной потребности",
       "Подготовить scoped tests, не менять GameContent.asset до CE12",
-      "Зафиксировать окончательный формат staging/API. Сохраняемые поля и валидаторы реализовать только по принятому Save_Transition; если аудит выявил новый случай, сначала вернуть контракт на проверку."
+      "Зафиксировать окончательный формат staging/API. Сохраняемые поля и валидаторы реализовать только по принятому Save_Transition; если аудит выявил новый случай, сначала вернуть контракт на проверку.",
+      "Проверить fixture-каталог всех 18 сущностей через реальный compiler и handlers; GameContent.asset остаётся неизменным. Финальный формат fragment/API записать в Docs/ContentExpansion/Contracts/Effect_Implementation.md для CE05–CE08/CE12.",
+      "Целевой save contract: Schema7/Rules4/Numeric2/RNG1, content-expansion-v1; границы CE04/CE12 — Save_Transition и CE02S_Review. Каждый новый mechanical selector/basis включить в hash. Не сохранять partial causal actions и не добавлять миграцию.",
+      "Выполнить компиляцию и адресные автоматические проверки новых обработчиков, save/load эффектов и регрессий P001–P010/I001. Сохранить воспроизводимые команды, runner, точные counts/failures, commit/source/data hashes и NOT_RUN для оставшихся S-сценариев."
     ],
     "art": "Нет; не создавать эффекты отложенных Crit/DoT/AoE.",
     "localization": "Строки отображения ошибок/таймеров по существующим RU/EN rules; CE14 UI.",
     "save": "Поля новых эффектов/expiry и battle RNG сериализуются и валидируются по CE02S для новой версии. Миграция старого каталога не требуется; несовместимое отклоняется безопасно.",
-    "verification": "Unit tests on P014 change-target, P016 independent rolls, P020 live HP rebase, P023 cap, P025 no recursive proc, existing P005 cooldown; deterministic repeat.",
+    "verification": "Unit tests on P014 change-target, P016 independent rolls, P020 live HP rebase, P023 cap, P025 no recursive proc, existing P005 cooldown; deterministic repeat. Обязательно: независимые RNG draws P016, P013 stacks/expiry, P019/P025 recipient mitigation, P021 incoming-source target, fatal-hit eligibility, сохранность P007 и isolated new-effect roundtrip. Не запускать Play/native/device или массовую кампанию.",
     "accept": "Каждый новый handler имеет конкретный approved источник; P001–P010 outcomes не меняются; не возникает механики power levels/mastery/rarity.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ISSUED",
     "branch": "feature/content-ce04",
     "report": "Docs/ContentExpansion/Reports/CE04.md"
   },

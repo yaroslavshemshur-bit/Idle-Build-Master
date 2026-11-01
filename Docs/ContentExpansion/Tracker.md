@@ -1,13 +1,13 @@
 # Управленческий трекер расширения
 
-CE01 и CE02 приняты. CE02: feature `c9a6920`, merge `791194c`. По уточнению владельца миграция старых/test сейвов отменена (Contracts/Save_Scope.md). Единственная следующая выданная задача — сокращённая CE02S, ветка `feature/content-ce02s` от dev после фиксации этой приёмки. Точный base передаётся исполнителю; CE04 и другая реализация пока не выданы.
+CE01, CE02 и CE02S приняты. CE02S: feature `e6f38b2`, merge `78d25ea`; миграция старых/test сейвов не требуется. Единственная следующая выданная задача — CE04, ветка `feature/content-ce04` от dev после фиксации этой приёмки. Точный base передаётся исполнителю; остальные задачи не выданы.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
 | 1 | CE01 | ACCEPTED | Feature 3da1bdb; merge 922114f; Reports/CE01_Review.md |
 | 2 | CE02 | ACCEPTED | Feature c9a6920; merge 791194c; Reports/CE02_Review.md |
-| 3 | CE02S | ISSUED | Исправленный Prompts/CE02S.md; feature/content-ce02s; новая версия без legacy migration; результат пока отсутствует |
-| 4 | CE04 | NOT_ISSUED | — |
+| 3 | CE02S | ACCEPTED | Feature e6f38b2; merge 78d25ea; Reports/CE02S_Review.md |
+| 4 | CE04 | ISSUED | Prompts/CE04.md; feature/content-ce04; результат пока отсутствует |
 | 5 | CE03 | NOT_ISSUED | — |
 | 6 | CE05 | NOT_ISSUED | — |
 | 7 | CE06 | NOT_ISSUED | — |
