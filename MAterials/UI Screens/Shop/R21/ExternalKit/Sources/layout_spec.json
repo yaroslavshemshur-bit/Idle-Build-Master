@@ -1,0 +1,45 @@
+{
+  "task": "R21",
+  "design": "A / compact shop grid / owner-approved",
+  "status": "paper spec; Unity prefab not implemented",
+  "unity": {
+    "referenceResolution": [1206, 2622],
+    "canvasScalerMatch": "width",
+    "safeArea": "respect existing project SafeArea shell",
+    "windowAnchors": {"xMin": 0, "xMax": 1, "yMin": 0.097, "yMax": 0.525},
+    "headerFractionOfWindow": 0.125,
+    "windowSkin": "reuse LowerWindowLayout.Window + Hero's own effective skin, not a new global atlas",
+    "headerSkin": "reuse LowerWindowLayout.Header (R17), place balance separately",
+    "scroll": {"component": "ScrollRect", "mask": "RectMask2D", "vertical": true, "horizontal": false, "movement": "Clamped", "inertia": true, "separateHeader": true, "separateBottomTabs": true},
+    "atlasSubsprites": ["str", "vit", "agi", "dex", "crystal"],
+    "spriteImportType": "Sprite (2D and UI); Sliced for assets with a nonzero border"
+  },
+  "referencePixels1206": {
+    "window": {"top": "round(H*0.475)", "bottom": "round(H*0.903)"},
+    "header": {"x": 27, "topOffset": 7, "titleSize": 53, "walletX": 765, "walletY": 31, "walletW": 407, "walletH": 98},
+    "viewport": {"x": 30, "topOffsetFromWindow": 168, "width": 1146, "bottomInset": 27},
+    "content": {"width": 1206, "height": 1540, "leftContentPadding": 12},
+    "statGrid": {"firstCardY": 80, "cardWidth": 550, "cardHeight": 234, "columnPitch": 568, "rowPitch": 252, "columns": 2, "rows": 2},
+    "statCard": {"iconSocket": [17, 18, 98, 98], "icon": [22, 22, 88, 88], "namePos": [136, 26], "nameMaxWidth": 275, "levelChip": [446, 25, 82, 52], "effectY": 97, "button": [326, 158, 202, 68], "statusY": 176},
+    "offlineSection": {"headingY": 583, "wideCard": [12, 645, 1120, 196], "buyButton": [872, 748, 236, 72]},
+    "carrySection": {"headingY": 875, "wideCard": [12, 935, 1120, 230], "lockButton": [872, 1069, 236, 69]},
+    "bonusesSection": {"headingY": 1207, "offlineReward": [12, 1270, 1120, 106], "packages": [12, 1395, 1120, 118]},
+    "touchMinHeight": 60,
+    "autoLayer": "keep existing R17 upper-right AUTO protrusion; concept-only recreation in paper",
+    "bottomTabs": "keep existing tab hierarchy; paper screenshots show historical R17 lower nav context only"
+  },
+  "data": {
+    "noStaticEconomyInPrefab": true,
+    "source": "IShopScreenPort.QuoteShop + existing ShopCatalog asset",
+    "productIds": ["str", "vit", "agi", "dex", "offline", "carry"],
+    "displayVariants": ["purchasable", "insufficient", "locked", "max", "stale", "pending_ad", "unavailable_ad", "unavailable_iap", "save_failure"],
+    "notHardcodedInArt": ["names", "effects", "prices", "level", "balance", "shortfall", "localization", "feature gates"],
+    "quotes": "must re-fetch before confirm, let existing command reject stale quote"
+  },
+  "paper": {
+    "tested": [[1206, 2622], [1080, 1920]],
+    "fonts": "existing project fonts for preview only; no font redistribution",
+    "backdrop": "historical R17 paper reference; NOT a current Unity capture",
+    "knownLayoutLimit": "19-digit Int64 balance with space grouping requires 24px reference text in current 407px wallet chip; do not assume readable without alternate abbreviated header plus exact detail"
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "version": "R21-A assets 1.0",
+  "source_base_commit": "2dd962ebe177e6d14bbd4577e66c898c133a7517",
+  "source_of_truth": "R11/R13/R14; no currency or IAP policy changed",
+  "unity_import_path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop",
+  "sprites": {
+    "card_normal": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_normal.png",
+      "size": [
+        512,
+        256
+      ],
+      "border_px": {
+        "left": 30,
+        "bottom": 30,
+        "right": 30,
+        "top": 30
+      },
+      "unity_image_type": "Sliced",
+      "role": "stat / wide card background",
+      "notes": "9-slice also stretches horizontally for offline and carry rows",
+      "sha256": "89505f1e81441231c5d00c2e757f1d678a57435cd1bcf68c524181cdfd66ce86"
+    },
+    "card_muted": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_muted.png",
+      "size": [
+        512,
+        256
+      ],
+      "border_px": {
+        "left": 30,
+        "bottom": 30,
+        "right": 30,
+        "top": 30
+      },
+      "unity_image_type": "Sliced",
+      "role": "MAX / locked card background",
+      "notes": "Status must also be represented in text and button interactable state",
+      "sha256": "69eef59e5b7fe1eb86c3a072961d1992a8718e21362696c3e751449ccbc30250"
+    },
+    "card_reward_row": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_reward_row.png",
+      "size": [
+        512,
+        120
+      ],
+      "border_px": {
+        "left": 28,
+        "bottom": 28,
+        "right": 28,
+        "top": 28
+      },
+      "unity_image_type": "Sliced",
+      "role": "offline reward shortcut row",
+      "notes": "",
+      "sha256": "76b235bbb0e310d23b6b62af050fbbe3e4862d51e7245170c2a346c6d0cab69b"
+    },
+    "card_unavailable_row": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_unavailable_row.png",
+      "size": [
+        512,
+        120
+      ],
+      "border_px": {
+        "left": 28,
+        "bottom": 28,
+        "right": 28,
+        "top": 28
+      },
+      "unity_image_type": "Sliced",
+      "role": "unavailable IAP row",
+      "notes": "",
+      "sha256": "52d3c2404b4bc41f619633585f55b186d269eafe79d3f13bfe829fbda8f442d0"
+    },
+    "icon_socket": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_socket.png",
+      "size": [
+        136,
+        136
+      ],
+      "border_px": {
+        "left": 27,
+        "bottom": 27,
+        "right": 27,
+        "top": 27
+      },
+      "unity_image_type": "Sliced",
+      "role": "reusable backplate for icons",
+      "notes": "",
+      "sha256": "161b979dc6ea2dd8bac59d1ab853d55f60ca0e08c8bf6301a7382e29466cec4f"
+    },
+    "level_chip": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/level_chip.png",
+      "size": [
+        148,
+        70
+      ],
+      "border_px": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "unity_image_type": "Sliced",
+      "role": "numeric level pill; number TMP only",
+      "notes": "",
+      "sha256": "5914ecb598ba579e88f0cb87fe645f054a76baf998ca8f5bf1d70ef34b891fe2"
+    },
+    "wallet_chip": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/wallet_chip.png",
+      "size": [
+        440,
+        112
+      ],
+      "border_px": {
+        "left": 30,
+        "bottom": 30,
+        "right": 30,
+        "top": 30
+      },
+      "unity_image_type": "Sliced",
+      "role": "fixed header wallet; crystal icon and amount separate",
+      "notes": "",
+      "sha256": "13e1d6520e19c61aab990c7f85f487d444420ba5df88e02baad929be1b64dfb0"
+    },
+    "button_disabled": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_disabled.png",
+      "size": [
+        264,
+        90
+      ],
+      "border_px": {
+        "left": 23,
+        "bottom": 23,
+        "right": 23,
+        "top": 23
+      },
+      "unity_image_type": "Sliced",
+      "role": "disabled button for MAX/locked/unavailable",
+      "notes": "",
+      "sha256": "265f2d8b5d5bc2c447ffc51743e00de3eb6d68d645dc599842cff5462ed2e76a"
+    },
+    "button_outline": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_outline.png",
+      "size": [
+        264,
+        90
+      ],
+      "border_px": {
+        "left": 23,
+        "bottom": 23,
+        "right": 23,
+        "top": 23
+      },
+      "unity_image_type": "Sliced",
+      "role": "modal cancel / secondary button",
+      "notes": "",
+      "sha256": "b44663f5a88e062160ebee636dfe88d227c874c4945bb42ba0a7be78891e0cb8"
+    },
+    "status_warning": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_warning.png",
+      "size": [
+        320,
+        64
+      ],
+      "border_px": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "unity_image_type": "Sliced",
+      "role": "non-color-only warning text background",
+      "notes": "",
+      "sha256": "484d2a17ccc193c00b0243f26eff9d5bb191200bc96e2f2431442a129dfa371a"
+    },
+    "status_success": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_success.png",
+      "size": [
+        320,
+        64
+      ],
+      "border_px": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "unity_image_type": "Sliced",
+      "role": "non-color-only success status text background",
+      "notes": "",
+      "sha256": "45cfc96535f5c2e637ebcfaa55f8118fdce9a228f86373458e2aa6df885f7c79"
+    },
+    "status_locked": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_locked.png",
+      "size": [
+        320,
+        64
+      ],
+      "border_px": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "unity_image_type": "Sliced",
+      "role": "non-color-only lock status",
+      "notes": "",
+      "sha256": "b40ac9789ea353610bff8703990e9790b83303c78e7aeb3299d332b08ced5045"
+    },
+    "section_rule": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/section_rule.png",
+      "size": [
+        32,
+        8
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "optional section divider",
+      "notes": "",
+      "sha256": "80835c871afce3e0d769946286944bca71a969e7ecd23188adc3481ed6a876fc"
+    },
+    "modal_scrim": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/modal_scrim.png",
+      "size": [
+        8,
+        8
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "single opaque-color semi-transparent modal overlay, stretch full screen",
+      "notes": "",
+      "sha256": "556a9c1ed22ef9c26510060ffcc45b633a9656da05a8e8841f0359b4d9253636"
+    },
+    "icon_clock": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_clock.png",
+      "size": [
+        128,
+        128
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "offline limit and reward",
+      "notes": "",
+      "sha256": "fd1d0d0075fc442fa2fbae1d64eb98802d93fb8218fbb30a8c4b2ca4d9c6a57a"
+    },
+    "icon_bag": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_bag.png",
+      "size": [
+        128,
+        128
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "shop header",
+      "notes": "",
+      "sha256": "4aa8623d92fc125eb0471e846bc79ec90b3ab9c4e448cad5d65d674800347632"
+    },
+    "icon_carry": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_carry.png",
+      "size": [
+        128,
+        128
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "carryover upgrade",
+      "notes": "",
+      "sha256": "ea71033250f6dde17d6d9596bd8cfe88b4c60574a367af386df13ab142a18152"
+    },
+    "icon_lock": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_lock.png",
+      "size": [
+        80,
+        80
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "locked status",
+      "notes": "",
+      "sha256": "1712876f65a95759db0204f0d09bd894f5e277aaae4b4a8f6513396751b95d02"
+    },
+    "icon_check": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_check.png",
+      "size": [
+        72,
+        72
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "MAX/success",
+      "notes": "",
+      "sha256": "03242954b568b0bc15edf9f4f900f7ea132f0dc572c0bed5e9b490f912b059c4"
+    },
+    "icon_arrow": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_arrow.png",
+      "size": [
+        68,
+        48
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "before-to-after UI",
+      "notes": "",
+      "sha256": "f1ecb25f47b7ef9d4201b33771e56fa83966101620e9e39a498b530db62332b7"
+    },
+    "icon_alert": {
+      "file": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_alert.png",
+      "size": [
+        80,
+        80
+      ],
+      "border_px": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "unity_image_type": "Simple",
+      "role": "insufficient currency/errors",
+      "notes": "",
+      "sha256": "5ada7207600e1d137705dc5ad22a52c9b11ceb9164f4262e5b79e23bbd4161b7"
+    }
+  },
+  "reuse_existing": {
+    "source_panel": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/InfoPopup/panel_cream.png",
+      "sha256": "5e0ed7e04c54278e3af05248299fd87ac89527b7afe37420a09bdf9b06e88f6f"
+    },
+    "source_header": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/InfoPopup/header_blue.png",
+      "sha256": "ac076bf713672a8cd3d8ef32754ab025592d761c3e45b73214b77c2b0ef5899e"
+    },
+    "source_gold_button": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/InfoPopup/button_gold.png",
+      "sha256": "2b9fac0830107265b25bd01cdd00d6d8e62c0601b91e7dc2c907dc69a7aad617"
+    },
+    "source_close_button": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/InfoPopup/button_close.png",
+      "sha256": "510664208bc0de445ba99b02361cf6441e1de4a28abeb4a2965258dad903b04b"
+    },
+    "source_stats_atlas": {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "sha256": "e37d7eea8570b4cb2d4420a790d866dc69c650039652f6447f16f9ab12be858d"
+    },
+    "atlas_sprite_str": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "str",
+      "preview_only_crop": "Previews/IconReferences/str.png"
+    },
+    "atlas_sprite_vit": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "vit",
+      "preview_only_crop": "Previews/IconReferences/vit.png"
+    },
+    "atlas_sprite_agi": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "agi",
+      "preview_only_crop": "Previews/IconReferences/agi.png"
+    },
+    "atlas_sprite_dex": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "dex",
+      "preview_only_crop": "Previews/IconReferences/dex.png"
+    },
+    "atlas_sprite_crystal": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "crystal",
+      "preview_only_crop": "Previews/IconReferences/crystal.png"
+    },
+    "atlas_sprite_helmet": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "helmet",
+      "preview_only_crop": "Previews/IconReferences/helmet.png"
+    },
+    "atlas_sprite_armor": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "armor",
+      "preview_only_crop": "Previews/IconReferences/armor.png"
+    },
+    "atlas_sprite_collection": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "collection",
+      "preview_only_crop": "Previews/IconReferences/collection.png"
+    },
+    "atlas_sprite_exp": {
+      "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/CharactersAndIcons.png",
+      "subsprite": "exp",
+      "preview_only_crop": "Previews/IconReferences/exp.png"
+    }
+  },
+  "rendering": "flat 2-3 tone UI, alpha RGBA, no baked text, no baked prices, 9-sliced sprites all have declared Unity borders",
+  "source_script": "Sources/build_asset_kit.py"
+}

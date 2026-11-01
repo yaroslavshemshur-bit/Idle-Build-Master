@@ -1,5 +1,7 @@
 # Engineering instructions
 
+- R21 external visual kit preserved in MAterials/UI Screens/Shop/R21/ExternalKit; 21 PNGs and meta already in Assets/Project/Art/UI/R21_Shop. Integration is pending, not accepted. Current contract: Docs/Technical/R21_Shop_Visuals.md; task: Docs/Правки/Tasks/R21_Integration_Prompt.md. Fix long-wallet readability and reuse canonical Collection localization. Historical paper HUD is not authority to alter R17. Do not reread external reports unless investigating evidence.
+
 - R18 accepted by owner and management, merged as f1d0deb. Authoritative motion/effects: Docs/Technical/R18_Combat_Motion.md. Owner allows hero forward lunge of half visible width and brief overlap; HUD stays fixed; crescent slashes use at most five simultaneous effects. No idle motion or added hero hit reaction. Observer identity is presentation-only. Owner cancelled R23 on 2026-11-01: keep current HUD Collections and daily/online reward buttons; do not add another Rewards entry in this correction queue. R21 shop design remains; R10.6 and large bot campaigns are deferred.
 
 - R16/R17 accepted by owner and management, integrated into dev as 4e309d4. Current composition: hero x1.5, enemies x0.9; initial groups 1–3 use one row, 4–6 fill columns lower/upper; deaths leave gaps. Updated R15 and Docs/Technical/R16_R17_Implementation_Baseline.md are authoritative. R23 was subsequently cancelled by the owner; existing HUD navigation stays. R21 shop design and R10.6 remain separate. Management verification: 69 scoped EditMode passes, no Play/device/performance claim.

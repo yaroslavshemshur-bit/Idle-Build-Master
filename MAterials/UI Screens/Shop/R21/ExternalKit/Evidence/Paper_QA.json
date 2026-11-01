@@ -1,0 +1,1149 @@
+{
+  "schema": 1,
+  "label": "R21 A independent paper QA, NOT Unity or EditMode verification",
+  "variants": [
+    {
+      "filename": "R21_A_Paper_RU_1206x2622_Top.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "language": "RU",
+      "window_top": 1245,
+      "window_bottom": 2368,
+      "viewport": [
+        30,
+        1413,
+        1146,
+        928
+      ],
+      "max_scroll": 612,
+      "scroll_applied": 0,
+      "modal": null,
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_RU_1206x2622_Bottom.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "language": "RU",
+      "window_top": 1245,
+      "window_bottom": 2368,
+      "viewport": [
+        30,
+        1413,
+        1146,
+        928
+      ],
+      "max_scroll": 612,
+      "scroll_applied": 612,
+      "modal": null,
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_EN_1080x1920_Top.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "language": "EN",
+      "window_top": 912,
+      "window_bottom": 1734,
+      "viewport": [
+        27,
+        1062,
+        1026,
+        648
+      ],
+      "max_scroll": 731,
+      "scroll_applied": 0,
+      "modal": null,
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_EN_1080x1920_Bottom.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "language": "EN",
+      "window_top": 912,
+      "window_bottom": 1734,
+      "viewport": [
+        27,
+        1062,
+        1026,
+        648
+      ],
+      "max_scroll": 731,
+      "scroll_applied": 731,
+      "modal": null,
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_RU_1206x2622_Modal.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "language": "RU",
+      "window_top": 1245,
+      "window_bottom": 2368,
+      "viewport": [
+        30,
+        1413,
+        1146,
+        928
+      ],
+      "max_scroll": 612,
+      "scroll_applied": 0,
+      "modal": "purchase",
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_RU_1206x2622_AdUnavailable.png",
+      "size": [
+        1206,
+        2622
+      ],
+      "language": "RU",
+      "window_top": 1245,
+      "window_bottom": 2368,
+      "viewport": [
+        30,
+        1413,
+        1146,
+        928
+      ],
+      "max_scroll": 612,
+      "scroll_applied": 560,
+      "modal": "ad_unavailable",
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_EN_1080x1920_AdPending.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "language": "EN",
+      "window_top": 912,
+      "window_bottom": 1734,
+      "viewport": [
+        27,
+        1062,
+        1026,
+        648
+      ],
+      "max_scroll": 731,
+      "scroll_applied": 501,
+      "modal": "ad_pending",
+      "guides": false
+    },
+    {
+      "filename": "R21_A_Paper_1080x1920_Guides.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "language": "EN",
+      "window_top": 912,
+      "window_bottom": 1734,
+      "viewport": [
+        27,
+        1062,
+        1026,
+        648
+      ],
+      "max_scroll": 731,
+      "scroll_applied": 358,
+      "modal": null,
+      "guides": true
+    }
+  ],
+  "checks": [
+    {
+      "check": "section header/side note nonoverlap RU",
+      "pass": true,
+      "details": {
+        "title_end": 680,
+        "aside_start": 916
+      }
+    },
+    {
+      "check": "section side note within viewport RU",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "label fits str RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits str RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "card button min hit str",
+      "pass": true,
+      "details": {
+        "size_ref": [
+          202,
+          68
+        ]
+      }
+    },
+    {
+      "check": "status/button separation str RU",
+      "pass": true,
+      "details": {
+        "status": "Не хватает: 540"
+      }
+    },
+    {
+      "check": "label fits vit RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits vit RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "card button min hit vit",
+      "pass": true,
+      "details": {
+        "size_ref": [
+          202,
+          68
+        ]
+      }
+    },
+    {
+      "check": "status/button separation vit RU",
+      "pass": true,
+      "details": {
+        "status": "Постоянный бонус"
+      }
+    },
+    {
+      "check": "label fits agi RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "card button min hit agi",
+      "pass": true,
+      "details": {
+        "size_ref": [
+          202,
+          68
+        ]
+      }
+    },
+    {
+      "check": "status/button separation agi RU",
+      "pass": true,
+      "details": {
+        "status": "Максимум"
+      }
+    },
+    {
+      "check": "label fits dex RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits dex RU",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "card button min hit dex",
+      "pass": true,
+      "details": {
+        "size_ref": [
+          202,
+          68
+        ]
+      }
+    },
+    {
+      "check": "status/button separation dex RU",
+      "pass": true,
+      "details": {
+        "status": "Постоянный бонус"
+      }
+    },
+    {
+      "check": "offline button target",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "content last row within authored content",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "scroll range valid 1206x2622 scroll 0",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 612,
+        "applied": 0,
+        "viewport_h_px": 928
+      }
+    },
+    {
+      "check": "last row reachable 1206x2622",
+      "pass": true,
+      "details": {
+        "bottom_last_row_px": 1513,
+        "viewport_plus_scroll_px": 1540
+      }
+    },
+    {
+      "check": "no nav/window overlap 1206x2622",
+      "pass": true,
+      "details": {
+        "window_bottom": 2368,
+        "nav_start": 2373
+      }
+    },
+    {
+      "check": "header outside scroll 1206x2622",
+      "pass": true,
+      "details": {
+        "viewport_top": 1413,
+        "header_bottom": 1385
+      }
+    },
+    {
+      "check": "header fraction corresponds R17 1206x2622",
+      "pass": true,
+      "details": {
+        "header_px": 140,
+        "window_px": 1123
+      }
+    },
+    {
+      "check": "columns within viewport 1206x2622",
+      "pass": true,
+      "details": {
+        "column_extent": 1130,
+        "viewport_w": 1146
+      }
+    },
+    {
+      "check": "scroll range valid 1206x2622 scroll 980",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 612,
+        "applied": 612,
+        "viewport_h_px": 928
+      }
+    },
+    {
+      "check": "section header/side note nonoverlap EN",
+      "pass": true,
+      "details": {
+        "title_end": 391,
+        "aside_start": 952
+      }
+    },
+    {
+      "check": "section side note within viewport EN",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "label fits str EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits str EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "status/button separation str EN",
+      "pass": true,
+      "details": {
+        "status": "Missing: 540"
+      }
+    },
+    {
+      "check": "label fits vit EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits vit EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "status/button separation vit EN",
+      "pass": true,
+      "details": {
+        "status": "Permanent bonus"
+      }
+    },
+    {
+      "check": "label fits agi EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "status/button separation agi EN",
+      "pass": true,
+      "details": {
+        "status": "Maximum"
+      }
+    },
+    {
+      "check": "label fits dex EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 42
+      }
+    },
+    {
+      "check": "effect fits dex EN",
+      "pass": true,
+      "details": {
+        "font_px_ref": 33
+      }
+    },
+    {
+      "check": "status/button separation dex EN",
+      "pass": true,
+      "details": {
+        "status": "Permanent bonus"
+      }
+    },
+    {
+      "check": "scroll range valid 1080x1920 scroll 0",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 731,
+        "applied": 0,
+        "viewport_h_px": 648
+      }
+    },
+    {
+      "check": "last row reachable 1080x1920",
+      "pass": true,
+      "details": {
+        "bottom_last_row_px": 1355,
+        "viewport_plus_scroll_px": 1379
+      }
+    },
+    {
+      "check": "no nav/window overlap 1080x1920",
+      "pass": true,
+      "details": {
+        "window_bottom": 1734,
+        "nav_start": 1738
+      }
+    },
+    {
+      "check": "header outside scroll 1080x1920",
+      "pass": true,
+      "details": {
+        "viewport_top": 1062,
+        "header_bottom": 1015
+      }
+    },
+    {
+      "check": "header fraction corresponds R17 1080x1920",
+      "pass": true,
+      "details": {
+        "header_px": 103,
+        "window_px": 822
+      }
+    },
+    {
+      "check": "columns within viewport 1080x1920",
+      "pass": true,
+      "details": {
+        "column_extent": 1012,
+        "viewport_w": 1026
+      }
+    },
+    {
+      "check": "scroll range valid 1080x1920 scroll 980",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 731,
+        "applied": 731,
+        "viewport_h_px": 648
+      }
+    },
+    {
+      "check": "modal button tap size (1206, 2622)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "modal does not collide nav (1206, 2622)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "scroll range valid 1206x2622 scroll 560",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 612,
+        "applied": 560,
+        "viewport_h_px": 928
+      }
+    },
+    {
+      "check": "ad state distinct with explicit status (1206, 2622, 'ad_unavailable')",
+      "pass": true,
+      "details": {
+        "state": "ad_unavailable",
+        "no fake payout": true
+      }
+    },
+    {
+      "check": "scroll range valid 1080x1920 scroll 560",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 731,
+        "applied": 501,
+        "viewport_h_px": 648
+      }
+    },
+    {
+      "check": "ad state distinct with explicit status (1080, 1920, 'ad_pending')",
+      "pass": true,
+      "details": {
+        "state": "ad_pending",
+        "no fake payout": true
+      }
+    },
+    {
+      "check": "modal does not collide nav (1080, 1920)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "scroll range valid 1080x1920 scroll 400",
+      "pass": true,
+      "details": {
+        "max_scroll_px": 731,
+        "applied": 358,
+        "viewport_h_px": 648
+      }
+    },
+    {
+      "check": "wallet worst-case Long.MaxValue legible >=26 px",
+      "pass": false,
+      "details": {
+        "font_px_ref": 24,
+        "sample": "9 223 372 036 854 775 807"
+      }
+    },
+    {
+      "check": "alpha RGBA card_normal",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          512,
+          256
+        ]
+      }
+    },
+    {
+      "check": "import border room card_normal",
+      "pass": true,
+      "details": {
+        "borders": [
+          30,
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels card_normal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA card_muted",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          512,
+          256
+        ]
+      }
+    },
+    {
+      "check": "import border room card_muted",
+      "pass": true,
+      "details": {
+        "borders": [
+          30,
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels card_muted",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA card_reward_row",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          512,
+          120
+        ]
+      }
+    },
+    {
+      "check": "import border room card_reward_row",
+      "pass": true,
+      "details": {
+        "borders": [
+          28,
+          28,
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels card_reward_row",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA card_unavailable_row",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          512,
+          120
+        ]
+      }
+    },
+    {
+      "check": "import border room card_unavailable_row",
+      "pass": true,
+      "details": {
+        "borders": [
+          28,
+          28,
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels card_unavailable_row",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA icon_socket",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          136,
+          136
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_socket",
+      "pass": true,
+      "details": {
+        "borders": [
+          27,
+          27,
+          27,
+          27
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels icon_socket",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA level_chip",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          148,
+          70
+        ]
+      }
+    },
+    {
+      "check": "import border room level_chip",
+      "pass": true,
+      "details": {
+        "borders": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels level_chip",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA wallet_chip",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          440,
+          112
+        ]
+      }
+    },
+    {
+      "check": "import border room wallet_chip",
+      "pass": true,
+      "details": {
+        "borders": [
+          30,
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels wallet_chip",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA button_disabled",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          264,
+          90
+        ]
+      }
+    },
+    {
+      "check": "import border room button_disabled",
+      "pass": true,
+      "details": {
+        "borders": [
+          23,
+          23,
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels button_disabled",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA button_outline",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          264,
+          90
+        ]
+      }
+    },
+    {
+      "check": "import border room button_outline",
+      "pass": true,
+      "details": {
+        "borders": [
+          23,
+          23,
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels button_outline",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA status_warning",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          320,
+          64
+        ]
+      }
+    },
+    {
+      "check": "import border room status_warning",
+      "pass": true,
+      "details": {
+        "borders": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels status_warning",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA status_success",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          320,
+          64
+        ]
+      }
+    },
+    {
+      "check": "import border room status_success",
+      "pass": true,
+      "details": {
+        "borders": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels status_success",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA status_locked",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          320,
+          64
+        ]
+      }
+    },
+    {
+      "check": "import border room status_locked",
+      "pass": true,
+      "details": {
+        "borders": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "check": "9-slice corner pixels status_locked",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "alpha RGBA section_rule",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          32,
+          8
+        ]
+      }
+    },
+    {
+      "check": "import border room section_rule",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA modal_scrim",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "check": "import border room modal_scrim",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_clock",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_clock",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_bag",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_bag",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_carry",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_carry",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_lock",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          80,
+          80
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_lock",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_check",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          72,
+          72
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_check",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_arrow",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          68,
+          48
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_arrow",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "alpha RGBA icon_alert",
+      "pass": true,
+      "details": {
+        "mode": "RGBA",
+        "size": [
+          80,
+          80
+        ]
+      }
+    },
+    {
+      "check": "import border room icon_alert",
+      "pass": true,
+      "details": {
+        "borders": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "check": "all new meta GUIDs unique",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "no GUID conflicts with source",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "counts": {
+    "assets": 21,
+    "checks_total": 111,
+    "checks_pass": 110,
+    "checks_fail": 1
+  },
+  "warnings": [
+    {
+      "check": "wallet worst-case Long.MaxValue legible >=26 px",
+      "pass": false,
+      "details": {
+        "font_px_ref": 24,
+        "sample": "9 223 372 036 854 775 807"
+      }
+    }
+  ]
+}
