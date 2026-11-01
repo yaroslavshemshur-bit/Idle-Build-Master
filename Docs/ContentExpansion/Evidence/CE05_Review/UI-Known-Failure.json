@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 1.15,
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale",
+          "Status": "Failed",
+          "Duration": 0.8324115,
+          "Message": "Unhandled log message: '[Exception] UnassignedReferenceException: The variable worldCamera of HeroScreenPresenter has not been assigned.\nYou probably need to assign the worldCamera variable of the HeroScreenPresenter script in the inspector.'. Use UnityEngine.TestTools.LogAssert.Expect",
+          "StackTrace": "UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at <93e6391e4688454a985ab5dc6ed6bd98>:0)\r\nUnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <93e6391e4688454a985ab5dc6ed6bd98>:0)\r\nUnityEngine.Component.get_transform () (at <93e6391e4688454a985ab5dc6ed6bd98>:0)\r\nIBM.Presentation.UI.HeroScreenPresenter.LateUpdate () (at Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:632)\r\nIBM.Presentation.UI.HeroScreenPresenter.MotionCommitted (IBM.Application.CombatTimelineResult result) (at Assets/Project/Scripts/Presentation/UI/HeroCombatMotion.cs:60)\r\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:252)\r\nIBM.Presentation.GameRoot:Update() (at Assets/Project/Scripts/Presentation/GameRoot.cs:252)\r\nSystem.Reflection.MethodBase:Invoke(Object, Object[])\r\nIBM.Tests.EditMode.ResetConfirmationTests:Invoke(Object, String) (at Assets/Project/Tests/EditMode/ResetConfirmationUiTests.cs:24)\r\nIBM.Tests.EditMode.<>c:<PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale>b__30_0(HeroScreenPresenter, GameRoot, Store) (at Assets/Project/Tests/EditMode/ResetConfirmationUiTests.cs:79)\r\nIBM.Tests.EditMode.ResetConfirmationTests:WithFlow(Action`3, Int32, Int32, Int32) (at Assets/Project/Tests/EditMode/ResetConfirmationUiTests.cs:38)\r\nIBM.Tests.EditMode.ResetConfirmationTests:PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale() (at Assets/Project/Tests/EditMode/ResetConfirmationUiTests.cs:78)\r\nSystem.Reflection.MethodBase:Invoke(Object, Object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod(MethodInfo, Object, Object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke(Object, Object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod(ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod(ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute(ITestExecutionContext)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions()\r\n\r\n"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

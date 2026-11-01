@@ -272,7 +272,7 @@
 
 ## CE05 — Подключение P011–P013 как данных и world-unlocks
 
-Фаза: B. Зависимости: CE04. Статус: ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce05`. Отчёт: `Docs/ContentExpansion/Reports/CE05.md`.
 
@@ -322,7 +322,7 @@
 
 ## CE06 — P014–P019 + achievement gates
 
-Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ISSUED.
 
 Ветка: `feature/content-ce06`. Отчёт: `Docs/ContentExpansion/Reports/CE06.md`.
 
@@ -334,6 +334,7 @@
 - `Docs/GameDesign/04_Powers_Builds.md`
 - `Docs/GameDesign/03_Combat.md`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Staging/CE05/README.md`
 
 **ID / сущности.** P014–P019: total STR1000; AGI10000/1000 (P015/P016); Acc1000; Block1000/10000
 
@@ -620,6 +621,7 @@
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
+- `Docs/ContentExpansion/Staging/CE05/README.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 
@@ -976,6 +978,7 @@
 - `Docs/Technical/R16_R17_Implementation_Baseline.md`
 - `Docs/Technical/R18_Combat_Motion.md`
 - `Docs/Technical/R21_Shop_Visuals.md`
+- `Docs/ContentExpansion/Reports/CE05_Review.md`
 
 **ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
 
@@ -991,6 +994,7 @@
 2. Провести scoped EditMode проверки presenters/commands/stale contexts, сохранности R17/R18/R21 и непрерывного боя по действующим контрактам.
 3. Если CE16 изменил механику/сохранения, повторить затронутую часть CE18A; не считать ранний результат достаточным после новых изменений.
 4. Составить чек-лист владельцу для Safe Area, двух соотношений экрана, прокрутки, длинных подписей и новых противников. Указать NOT_RUN для невыполненных ручных проверок.
+5. Закрыть известный baseline-отказ ResetConfirmationTests.PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale: HeroScreenPresenter.worldCamera не назначена. Воспроизвести и проверить production wiring/test fixture, исправить причину и повторить затронутый набор; не скрывать исключение или исключать case. Evidence CE05/CE05_Review не является успешной UI-приёмкой.
 
 **Арт.** Visual owner check separate; may reuse art checklist CE15.
 

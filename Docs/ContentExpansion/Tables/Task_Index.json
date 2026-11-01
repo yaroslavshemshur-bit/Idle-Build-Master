@@ -258,7 +258,7 @@
     "accept": "3/3 ID трассируются в source; P011–013 не копируются в другой PowerID/Collection; source milestones проверяются.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce05",
     "report": "Docs/ContentExpansion/Reports/CE05.md"
   },
@@ -275,7 +275,8 @@
       "Docs/Content/Powers.md §Stat-achievement unlocks, §Effects for P014–P025",
       "Docs/GameDesign/04_Powers_Builds.md",
       "Docs/GameDesign/03_Combat.md",
-      "Docs/ContentExpansion/Contracts/Effect_Implementation.md"
+      "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
+      "Docs/ContentExpansion/Staging/CE05/README.md"
     ],
     "ids": "P014–P019: total STR1000; AGI10000/1000 (P015/P016); Acc1000; Block1000/10000",
     "targets": [
@@ -297,7 +298,7 @@
     "accept": "Пакет staged ready to CE12/CE13, no new skill families, unchanged accepted multipliers.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ISSUED",
     "branch": "feature/content-ce06",
     "report": "Docs/ContentExpansion/Reports/CE06.md"
   },
@@ -516,7 +517,8 @@
       "Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md",
       "Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)",
       "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
-      "Docs/ContentExpansion/Fixtures/CE03/README.md"
+      "Docs/ContentExpansion/Fixtures/CE03/README.md",
+      "Docs/ContentExpansion/Staging/CE05/README.md"
     ],
     "ids": "location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain",
     "targets": [
@@ -815,7 +817,8 @@
       "Docs/UI/00_UI_UX_Specification.md",
       "Docs/Technical/R16_R17_Implementation_Baseline.md",
       "Docs/Technical/R18_Combat_Motion.md",
-      "Docs/Technical/R21_Shop_Visuals.md"
+      "Docs/Technical/R21_Shop_Visuals.md",
+      "Docs/ContentExpansion/Reports/CE05_Review.md"
     ],
     "ids": "4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1",
     "targets": [
@@ -827,7 +830,8 @@
       "Проверить все новые content→presentation IDs, sprites, RU/EN keys и сериализованные prefab references; отсутствие неправильных fallback и потерянных .meta.",
       "Провести scoped EditMode проверки presenters/commands/stale contexts, сохранности R17/R18/R21 и непрерывного боя по действующим контрактам.",
       "Если CE16 изменил механику/сохранения, повторить затронутую часть CE18A; не считать ранний результат достаточным после новых изменений.",
-      "Составить чек-лист владельцу для Safe Area, двух соотношений экрана, прокрутки, длинных подписей и новых противников. Указать NOT_RUN для невыполненных ручных проверок."
+      "Составить чек-лист владельцу для Safe Area, двух соотношений экрана, прокрутки, длинных подписей и новых противников. Указать NOT_RUN для невыполненных ручных проверок.",
+      "Закрыть известный baseline-отказ ResetConfirmationTests.PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale: HeroScreenPresenter.worldCamera не назначена. Воспроизвести и проверить production wiring/test fixture, исправить причину и повторить затронутый набор; не скрывать исключение или исключать case. Evidence CE05/CE05_Review не является успешной UI-приёмкой."
     ],
     "art": "Visual owner check separate; may reuse art checklist CE15.",
     "localization": "RU/EN coverage tests and portrait fallback readability.",

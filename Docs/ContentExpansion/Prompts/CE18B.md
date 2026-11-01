@@ -20,6 +20,7 @@
 - `Docs/Technical/R16_R17_Implementation_Baseline.md`
 - `Docs/Technical/R18_Combat_Motion.md`
 - `Docs/Technical/R21_Shop_Visuals.md`
+- `Docs/ContentExpansion/Reports/CE05_Review.md`
 
 **ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
 
@@ -35,6 +36,7 @@
 2. Провести scoped EditMode проверки presenters/commands/stale contexts, сохранности R17/R18/R21 и непрерывного боя по действующим контрактам.
 3. Если CE16 изменил механику/сохранения, повторить затронутую часть CE18A; не считать ранний результат достаточным после новых изменений.
 4. Составить чек-лист владельцу для Safe Area, двух соотношений экрана, прокрутки, длинных подписей и новых противников. Указать NOT_RUN для невыполненных ручных проверок.
+5. Закрыть известный baseline-отказ ResetConfirmationTests.PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale: HeroScreenPresenter.worldCamera не назначена. Воспроизвести и проверить production wiring/test fixture, исправить причину и повторить затронутый набор; не скрывать исключение или исключать case. Evidence CE05/CE05_Review не является успешной UI-приёмкой.
 
 **Арт.** Visual owner check separate; may reuse art checklist CE15.
 
