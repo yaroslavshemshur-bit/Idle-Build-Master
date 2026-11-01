@@ -1,5 +1,7 @@
 # CE02 — аудит effect compiler и runtime
 
+Принято управляющим: feature c9a6920, merge 791194c. Управленческие уточнения ниже сохраняют действующие контракты; отчёт проверки — ../Reports/CE02_Review.md.
+
 База 6584d199918a7985eef4fdcfb223b321e5cf8cb1, feature/content-ce02. Только аудит; таблица не является реализацией или принятым контрактом миграции. CE01 ACCEPTED (922114f). Источники: [CE01 карта](Content_Map.md), [ownership](File_Ownership.md), [локализация/арт](Localization_Art_Map.md), [Powers](../../Content/Powers.md), [Items](../../Content/Items.md), [Combat](../../GameDesign/03_Combat.md), [decisions](../../Technical/02_Architecture_Decisions.md), [simulation](../../Technical/04_Simulation_Contracts.md), [numbers](../../Technical/R09_Large_Numbers_Contract.md). Числа ниже — утверждённые IBM определения этих документов, а не новые выводы о скрытой реализации IS.
 
 ## Граница компилятора
@@ -61,7 +63,9 @@ Stable Power ID → authored effect order; T группирует damage/stat/co
 
 Каждый timed proc отдельный multiplicative instance с собственной expiry, никаких refresh/cap без контракта. L создаёт instance и schedule; expiry удаляет только совпавшие instance/revision/definition. CarryHeroEffects переносит только hero-owned/self-sourced живые instances с оставшимся временем; enemy debuffs не переносятся на следующего enemy. После смерти buffs очищаются в действующем lifecycle; death snapshot обязан предшествовать cleanup.
 
-Offline не симулируется новым приблизительным handler в CE04. Если используется timeline, эффекты используют simulation microseconds и тот же порядок/RNG; если существующий offline adapter не вызывает новые механики, требуется явная capability диагностика и адресная проверка в CE18A. Wall-clock expiry вместо simulation expiry не вводить. Активная aggregation обязана сохранять ordering/RNG equivalence по Simulation Contracts, без пропуска событий ради скорости.
+Offline следует [действующему контракту](../../Economy/01_Offline_Farming.md): активный бой заморожен точно как сохранён, отдельно считаются виртуальные clears доступной завершённой обычной стадии и разрешённые награды. Офлайн не исполняет боевые hit/heal/debuff/death procs и не расходует их combat RNG; отсутствие такого dispatch не является capability gap. CE02S сохраняет эффектам/таймерам прежнюю семантику suspend/resume и не заменяет simulation expiry на wall-clock. Проверить roundtrip замороженного боя и отсутствие дополнительных боевых событий/достижений от виртуальных clears. Активная aggregation отдельно сохраняет ordering/RNG equivalence по Simulation Contracts, без пропуска событий ради скорости.
+
+Управленческая граница P007: обнаруженный direct-subtract путь не даёт разрешения изменить результаты ранее принятой силы. CE04 должен сопоставить её действующий контракт с новым recipient-mitigated packet для P019/P025 и сохранить существующее поведение, если контракт не требует коррекции. Неразрешённое противоречие вернуть управляющему до изменения; новая политика миграции не подменяет решение о механике.
 
 ## Staging и API для CE04
 

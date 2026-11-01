@@ -8,7 +8,7 @@
 
 ## CE02S — Контракт перехода сохранений при расширении контента
 
-Фаза: A. Зависимости: CE01, CE02. Статус: NOT_ISSUED.
+Фаза: A. Зависимости: CE01 и CE02 приняты (merges 922114f, 791194c). Статус: ISSUED. Использовать подготовленную feature/content-ce02s от базы, указанной управляющим в текущей выдаче.
 
 Ветка: `feature/content-ce02s`. Отчёт: `Docs/ContentExpansion/Reports/CE02S.md`.
 
@@ -16,6 +16,11 @@
 
 **Предметные источники.**
 
+- `Docs/ContentExpansion/Contracts/Content_Map.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
+- `Docs/ContentExpansion/Contracts/Effect_Matrix.md` (включая управленческие уточнения offline/P007)
+- `Docs/ContentExpansion/Reports/CE02_Review.md`
+- `Docs/Economy/01_Offline_Farming.md`
 - `Docs/Technical/00_Architecture_Requirements.md`
 - `Docs/Technical/05_Persistence_and_Services.md`
 - `Docs/Technical/R10_Implementation_Baseline.md`
