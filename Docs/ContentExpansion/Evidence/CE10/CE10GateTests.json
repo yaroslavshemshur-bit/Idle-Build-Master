@@ -1,0 +1,82 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 2.78,
+    "summary": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.Boss3ClearOpensNextLocationBoundaryWitness(False)",
+        "Status": "Passed",
+        "Duration": 0.3849669,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.Boss3ClearOpensNextLocationBoundaryWitness(True)",
+        "Status": "Passed",
+        "Duration": 0.2348845,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.LastCatalogBossKeepsTerminalSnapshotWithoutInventingNextLocation",
+        "Status": "Passed",
+        "Duration": 0.2420807,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.Location03EntryOpensAfterCurrentRunBoss2Clear(False)",
+        "Status": "Passed",
+        "Duration": 0.255164,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.Location03EntryOpensAfterCurrentRunBoss2Clear(True)",
+        "Status": "Passed",
+        "Duration": 0.2613397,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.ManualFarmEntryAndSavedAvailabilityUseTheSameBossGate(False)",
+        "Status": "Passed",
+        "Duration": 0.2461192,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.ManualFarmEntryAndSavedAvailabilityUseTheSameBossGate(True)",
+        "Status": "Passed",
+        "Duration": 0.2688456,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.PermanentDiscoveryDoesNotBypassCurrentRunBossBeforeOrAfterReset(False)",
+        "Status": "Passed",
+        "Duration": 0.2052303,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10GateTests.PermanentDiscoveryDoesNotBypassCurrentRunBossBeforeOrAfterReset(True)",
+        "Status": "Passed",
+        "Duration": 0.2732067,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-01T23:39:49.4798728Z",
+  "filter": "IBM.Tests.EditMode.CE10GateTests"
+}
