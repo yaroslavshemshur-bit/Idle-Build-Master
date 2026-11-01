@@ -1,0 +1,99 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P015",
+  "contentId": "P015",
+  "effects": [
+    {
+      "id": "P015.agi",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Agility",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P015.max",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "MaxDamage",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P015",
+    "effectIds": [
+      "P015.agi",
+      "P015.max"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P015",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P015",
+      "kind": "Integer",
+      "coefficient": "2",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P015",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "4"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.agility.2",
+    "stat": "Agility",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "4"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение ловкости II — 10000 полностью рассчитанной ловкости",
+      "en": "Agility Achievement II — 10000 fully resolved Agility"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Кошачья грация",
+      "description": "Ловкость ×5. Максимальный урон ×5. Множитель максимального урона применяется после зависимостей и преобразований."
+    },
+    "en": {
+      "name": "Feline Grace",
+      "description": "Agility ×5. Max Damage ×5. The Max Damage multiplier applies after stat dependencies and conversions."
+    }
+  }
+}

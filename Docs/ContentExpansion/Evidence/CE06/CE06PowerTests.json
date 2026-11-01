@@ -1,0 +1,215 @@
+{
+  "filter": "IBM.Tests.EditMode.CE06PowerTests",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 4.71,
+    "summary": {
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.CompiledStagingRecordsRealMechanicalHashAndApprovedCe04Dependency",
+        "Status": "Passed",
+        "Duration": 0.355023,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P014\")",
+        "Status": "Passed",
+        "Duration": 0.1477474,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P015\")",
+        "Status": "Passed",
+        "Duration": 0.124191,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P016\")",
+        "Status": "Passed",
+        "Duration": 0.1201201,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P017\")",
+        "Status": "Passed",
+        "Duration": 0.1281123,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P018\")",
+        "Status": "Passed",
+        "Duration": 0.2101353,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.DeliveredDefinitionCompilesWithApprovedGateLabelsAndNoOwnershipGrant(\"P019\")",
+        "Status": "Passed",
+        "Duration": 0.1051152,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P014EqualDistanceUsesLowerActorIdRatherThanListOrder",
+        "Status": "Passed",
+        "Duration": 0.1263779,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P014NextAttackUsesNewTargetHpButDoesNotRecalculateCommittedDamage",
+        "Status": "Passed",
+        "Duration": 0.1534437,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P014RecomputesCommittedHpMaxHpAndNearestLivingTargetWithoutAccumulation",
+        "Status": "Passed",
+        "Duration": 0.1737039,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P015ResolvesAgilityBeforeRateAndMaxDamageMultiplier",
+        "Status": "Passed",
+        "Duration": 0.104362,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016FatalConnectedHitConsumesBothDrawsWithoutDebuffingNextEnemy",
+        "Status": "Passed",
+        "Duration": 0.11259,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016MissConsumesOnlyOrdinaryHitDraw",
+        "Status": "Passed",
+        "Duration": 0.1052021,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016RealEnemyInstancesRescaleClockAndRoundtripThenExpireIndependently",
+        "Status": "Passed",
+        "Duration": 0.1491862,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016SeparateHitRollsKeepDifferentExpiriesAcrossReload",
+        "Status": "Passed",
+        "Duration": 0.156241,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016TakesTwoIndependentDrawsInAuthoredOrder(0.05d,0.9d,\"P016.as\")",
+        "Status": "Passed",
+        "Duration": 0.1024552,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016TakesTwoIndependentDrawsInAuthoredOrder(0.9d,0.05d,\"P016.ev\")",
+        "Status": "Passed",
+        "Duration": 0.1029871,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016TakesTwoIndependentDrawsInAuthoredOrder(0.05d,0.05d,\"P016.as,P016.ev\")",
+        "Status": "Passed",
+        "Duration": 0.0864134,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P016TakesTwoIndependentDrawsInAuthoredOrder(0.9d,0.9d,\"\")",
+        "Status": "Passed",
+        "Duration": 0.0923952,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P017CycleIsRejectedByActualStatGraph",
+        "Status": "Passed",
+        "Duration": 0.152686,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P017ReadsFullyResolvedAccuracyBeforeReceivingMinDamageMultiplier(False)",
+        "Status": "Passed",
+        "Duration": 0.229674,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P017ReadsFullyResolvedAccuracyBeforeReceivingMinDamageMultiplier(True)",
+        "Status": "Passed",
+        "Duration": 0.2900835,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P018UsesPrimaryAndDerivedLayersAndRatingBeforeLog",
+        "Status": "Passed",
+        "Duration": 0.1632638,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P019CoexistsWithUnchangedP007DirectSubtractSemantics",
+        "Status": "Passed",
+        "Duration": 0.1227987,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P019ProcBoundaryUsesResolvedDamageNotHpLost(0.499999d,1)",
+        "Status": "Passed",
+        "Duration": 0.1079273,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P019ProcBoundaryUsesResolvedDamageNotHpLost(0.5d,0)",
+        "Status": "Passed",
+        "Duration": 0.1063847,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P019RealPacketMitigatesIncomingSourceOnceAndDoesNotRecurse(False)",
+        "Status": "Passed",
+        "Duration": 0.1235192,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE06PowerTests.P019RealPacketMitigatesIncomingSourceOnceAndDoesNotRecurse(True)",
+        "Status": "Passed",
+        "Duration": 0.4120584,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-01T20:21:54.3681868Z",
+  "includeExplicit": false
+}

@@ -1,0 +1,80 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P019",
+  "contentId": "P019",
+  "effects": [
+    {
+      "id": "P019.reflect",
+      "trigger": "OnHitTaken",
+      "operation": "DealDamage",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 0.5,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Flat",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "IncomingSource",
+      "basis": "RecipientMitigatedDamage"
+    }
+  ],
+  "power": {
+    "id": "P019",
+    "effectIds": [
+      "P019.reflect"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P019",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P019",
+      "kind": "Integer",
+      "coefficient": "7",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P019",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "4"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.block.2",
+    "stat": "Block",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "4"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение блока II — 10000 полностью рассчитанного блока",
+      "en": "Block Achievement II — 10000 fully resolved Block"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Шипастая броня",
+      "description": "При попадании врага по герою с вероятностью 50% отражает в атакующего 50% рассчитанного урона до ограничения текущим здоровьем. Отражение один раз проходит блок получателя и не запускает повторные реакции."
+    },
+    "en": {
+      "name": "Spiked Armor",
+      "description": "When an enemy hits the hero, a 50% chance reflects 50% of ResolvedDamage before HP clamping to that attacker. Reflection passes through the recipient's mitigation once and starts no recursive reactions."
+    }
+  }
+}
