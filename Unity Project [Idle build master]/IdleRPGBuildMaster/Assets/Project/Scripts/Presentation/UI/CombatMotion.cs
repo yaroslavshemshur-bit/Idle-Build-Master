@@ -15,13 +15,15 @@ namespace IBM.Presentation.UI
         [Range(.02f,.15f)] public float slashSeconds = .065f;
         [Range(0,12)] public float slashJitterPixels = 6;
         [Range(0,30)] public float slashJitterDegrees = 18;
-        [Range(1,7)] public int effectBudget = 7;
+        [Range(1,5)] public int effectBudget = 5;
         [Range(48,200)] public float slashLengthPixels = 144;
         [Range(2,24)] public float slashThicknessPixels = 14;
         public Sprite slashSprite;
         public Sprite impactSprite;
         [Range(80,240)] public float impactSizePixels = 180;
-        [Range(0,1)] public float impactOpacity = .75f;
+        [Range(0,1)] public float impactOpacity = .95f;
+        [Range(.1f,.5f)] public float impactSeconds = .3f;
+        [Range(0,.15f)] public float impactHoldSeconds = .08f;
         public Color slashColor = new Color(1,.94f,.73f,.8f);
         public AnimationCurve returnCurve = AnimationCurve.EaseInOut(0,1,1,0);
     }

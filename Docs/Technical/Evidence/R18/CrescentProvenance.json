@@ -1,0 +1,16 @@
+{
+  "height": 1254,
+  "sampledAlphaMax": 254,
+  "baseCommit": "f35d4c1b89f780ed1fe802237a6c832af5769c13",
+  "width": 1254,
+  "sampledAlphaMin": 0,
+  "asset": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR18/sword_crescent_v1.png",
+  "sha256": "3417BFD5D3507FCE28D8BF8DF2B607C66A7E4A2354CCD89CE0AC77AF79A700F3",
+  "transparentSamples": 19993,
+  "generator": "built-in image_gen",
+  "promptSha256": "0E1474093E068EA748B04355BEADFC856645F6DC508D3A6F7E64AAC65BBB6E60",
+  "prompt": "MAterials/UI Screens/Combat/R18/SwordCrescent_Prompt.txt",
+  "transparentBackground": true,
+  "sampleStride": 8,
+  "source": "MAterials/UI Screens/Combat/R18/SwordCrescent_Source.png"
+}

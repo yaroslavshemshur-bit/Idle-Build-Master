@@ -62,8 +62,8 @@ namespace IBM.Tests.EditMode
             var c=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(Catalog);var s=c.combatMotion;
             Assert.That(s.enabled,Is.True);Assert.That(s.slashSprite,Is.Not.Null);
             Assert.That(s.returnCurve.Evaluate(0),Is.EqualTo(1));Assert.That(s.returnCurve.Evaluate(1),Is.Zero);
-            Assert.That(s.duration,Is.LessThan(.1));Assert.That(s.effectBudget,Is.InRange(1,7));
-            Assert.That(s.impactSprite,Is.Not.Null);Assert.That(s.impactOpacity,Is.InRange(.1f,.9f));
+            Assert.That(s.duration,Is.LessThan(.1));Assert.That(s.effectBudget,Is.InRange(1,5));
+            Assert.That(s.impactSprite,Is.Not.Null);Assert.That(s.impactOpacity,Is.InRange(.1f,1f));
         }
         [Test] public void HeroLungesHalfVisibleWidthAndReturnsExactlyToBase()
         {

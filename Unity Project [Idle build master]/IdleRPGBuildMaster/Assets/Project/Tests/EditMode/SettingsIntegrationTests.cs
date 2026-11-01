@@ -144,10 +144,14 @@ namespace IBM.Tests.EditMode
                 {
                     var fact=MotionFact(hero,game,1000+i);Invoke(hero,"MotionCommitted",fact);
                     var strokes=hero.worldRoot.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.name=="R18 Attack stroke").ToArray();
-                    Assert.That(strokes.Length,Is.EqualTo(1));positions.Add(strokes[0].transform.position);rotations.Add(strokes[0].transform.rotation);
+                    Assert.That(strokes.Length,Is.EqualTo(Math.Min(i,5)));
+                    var slots=((IList)Get(hero,"slashes")).Cast<object>().OrderBy(s=>(int)s.GetType().GetField("serial").GetValue(s)).ToArray();
+                    var newest=(SpriteRenderer)slots.Last().GetType().GetField("renderer").GetValue(slots.Last());
+                    Assert.That((int)slots[0].GetType().GetField("serial").GetValue(slots[0]),Is.EqualTo(Math.Max(1,i-4)),"Sixth replaces oldest, including same-frame bursts");
+                    positions.Add(newest.transform.position);rotations.Add(newest.transform.rotation);
                 }
                 Assert.That(positions.Count,Is.GreaterThan(990));Assert.That(rotations.Count,Is.GreaterThan(950));
-                Assert.That(((IList)Get(hero,"slashes")).Count,Is.LessThanOrEqualTo(7));
+                Assert.That(((IList)Get(hero,"slashes")).Count,Is.EqualTo(5));
                 var stale=MotionFact(hero,game,3000);Set(stale,"PresentationRunId","obsolete");int serial=MotionSerial(hero);
                 Invoke(hero,"MotionCommitted",stale);Assert.That(MotionSerial(hero),Is.EqualTo(serial));
                 var original=hero.catalog.combatMotion.enabled;
@@ -201,6 +205,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(stroke.sprite,Is.SameAs(hero.catalog.combatMotion.impactSprite));
                 Assert.That(stroke.transform.localScale.x,Is.EqualTo(stroke.transform.localScale.y).Within(.0001),"Impact art must preserve aspect ratio");
                 hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=false);Call(hero,"TickSlashes");float full=stroke.color.a;
+                var slot=((IList)Get(hero,"slashes"))[0];
+                Assert.That((float)slot.GetType().GetField("lifetime").GetValue(slot),Is.EqualTo(.3f).Within(.001));
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime-.06f);Call(hero,"TickSlashes");
+                Assert.That(stroke.color.a,Is.EqualTo(full).Within(.001),"Readable plateau before fading");
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime-.2f);Call(hero,"TickSlashes");
+                Assert.That(stroke.color.a,Is.GreaterThan(0).And.LessThan(full));
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime);
                 hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=true);Call(hero,"TickSlashes");Assert.That(stroke.color.a,Is.LessThan(full*.5f));
                 foreach(var body in hero.worldRoot.GetComponentsInChildren<CombatActorVisual>())body.transform.position+=Vector3.one*100;
                 Assert.That(stroke.transform.position,Is.EqualTo(position));

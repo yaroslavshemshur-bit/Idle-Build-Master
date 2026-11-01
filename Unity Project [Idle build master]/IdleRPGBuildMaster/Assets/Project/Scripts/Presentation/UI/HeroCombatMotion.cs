@@ -18,6 +18,7 @@ namespace IBM.Presentation.UI
             public float born,lifetime;
             public bool terminal;
             public bool impact;
+            public int serial;
         }
         readonly System.Collections.Generic.List<Slash> slashes=new System.Collections.Generic.List<Slash>();
         static void Retire(Slash slash)
@@ -76,16 +77,14 @@ namespace IBM.Presentation.UI
         void EmitSlash(ActorBinding target,ulong targetId,object encounter,bool hit,bool terminal,float cadence,float now)
         {
             Slash slot=null;
-            int budget=Mathf.Clamp(Motion.effectBudget,1,7);
-            foreach(var s in slashes)
-                if(s.renderer.gameObject.activeSelf && s.target==targetId && ReferenceEquals(s.encounter,encounter)){slot=s;break;}
+            int budget=Mathf.Clamp(Motion.effectBudget,1,5);
             if(slot==null)foreach(var s in slashes)if(!s.renderer.gameObject.activeSelf){slot=s;break;}
             if(slot==null && slashes.Count<budget)
             {
                 var go=new GameObject("R18 Attack stroke");go.transform.SetParent(worldRoot,false);
                 slot=new Slash{renderer=go.AddComponent<SpriteRenderer>()};slashes.Add(slot);
             }
-            if(slot==null){slot=slashes[0];foreach(var s in slashes)if(s.born<slot.born)slot=s;}
+            if(slot==null){slot=slashes[0];foreach(var s in slashes)if(s.serial<slot.serial)slot=s;}
             bool impact=hit && Motion.impactSprite!=null;
             var sprite=impact?Motion.impactSprite:Motion.slashSprite!=null?Motion.slashSprite:Resources.Load<Sprite>("CombatParticipant/Sprites/pixel_white");
             if(sprite==null)return;
@@ -94,6 +93,7 @@ namespace IBM.Presentation.UI
             Vector3 center=target.visual.transform.TransformPoint(new Vector3(bounds.center.x,bounds.yMin+bounds.height*.55f,0));
             float units=worldCamera.orthographicSize*2/worldCamera.pixelHeight;
             int serial=++slashSerial;
+            slot.serial=serial;
             float jitter=Mathf.Min(12,Motion.slashJitterPixels)*units;
             center+=new Vector3(CombatMotionGeometry.Variation(serial,1),CombatMotionGeometry.Variation(serial,2),0)*jitter;
             slot.renderer.sprite=sprite;slot.renderer.sortingOrder=22;
@@ -109,7 +109,7 @@ namespace IBM.Presentation.UI
             }
             slot.impact=impact;
             slot.target=targetId;slot.encounter=encounter;slot.born=now;slot.terminal=terminal;
-            slot.lifetime=Mathf.Clamp(Mathf.Min(Motion.slashSeconds,cadence*.55f),.016f,.15f);
+            slot.lifetime=impact?Mathf.Clamp(Motion.impactSeconds,.1f,.5f):Mathf.Clamp(Mathf.Min(Motion.slashSeconds,cadence*.55f),.016f,.15f);
             slot.renderer.gameObject.SetActive(true);
         }
         void TickSlashes()
@@ -120,7 +120,9 @@ namespace IBM.Presentation.UI
                 if(!s.renderer.gameObject.activeSelf)continue;
                 float age=(Time.unscaledTime-s.born)/s.lifetime;
                 if(!Motion.enabled || age>=1){Retire(s);continue;}
-                var color=s.impact?new Color(1,1,1,Motion.impactOpacity):Motion.slashColor;color.a*=Mathf.Clamp01(1-age)*(reduced?.4f:1);s.renderer.color=color;
+                float hold=s.impact?Mathf.Clamp(Motion.impactHoldSeconds,0,s.lifetime*.8f)/s.lifetime:0;
+                float fade=Mathf.Clamp01((1-age)/(1-hold));
+                var color=s.impact?new Color(1,1,1,Motion.impactOpacity):Motion.slashColor;color.a*=fade*(reduced?.4f:1);s.renderer.color=color;
             }
         }
         void ApplyMotion(ActorBinding actor,Rect visible,float pixelsPerUnit)

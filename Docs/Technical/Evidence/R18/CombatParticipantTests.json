@@ -2,7 +2,7 @@
     "filter":  "IBM.Tests.EditMode.CombatParticipantTests",
     "result":  {
                    "status":  "completed",
-                   "duration":  2.37,
+                   "duration":  2.46,
                    "summary":  {
                                    "total":  16,
                                    "passed":  16,
@@ -14,116 +14,116 @@
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.BossCycleNumbersAndTransitionsFollowAuthoredMechanics",
                                        "Status":  "Passed",
-                                       "Duration":  0.0250155,
+                                       "Duration":  0.026764,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.DefeatAndEndStopEffectsAndComparisonAndDoNotPersistInspection",
                                        "Status":  "Passed",
-                                       "Duration":  0.4121337,
+                                       "Duration":  0.4250031,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.DownedHeroUsesRealRecoveryAndFrozenEnemyTimers",
                                        "Status":  "Passed",
-                                       "Duration":  0.0126473,
+                                       "Duration":  0.0119928,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.EffectDetailsReturnToSameParticipantAndScrollWithoutRebuildingRows",
                                        "Status":  "Passed",
-                                       "Duration":  0.2777426,
+                                       "Duration":  0.2720066,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.ExpectedBlockBypassUsesActualPolicyOutcomesWithoutRng",
                                        "Status":  "Passed",
-                                       "Duration":  0.0134512,
+                                       "Duration":  0.0132455,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.NewFightWithSameIdsCannotReplaceSelectedParticipant",
                                        "Status":  "Passed",
-                                       "Duration":  0.1909357,
+                                       "Duration":  0.1785862,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"ru\",False)",
                                        "Status":  "Passed",
-                                       "Duration":  0.2773169,
+                                       "Duration":  0.2767232,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"en\",False)",
                                        "Status":  "Passed",
-                                       "Duration":  0.2739125,
+                                       "Duration":  0.3111954,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"en\",True)",
                                        "Status":  "Passed",
-                                       "Duration":  0.2583093,
+                                       "Duration":  0.2246969,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"ru\",True)",
                                        "Status":  "Passed",
-                                       "Duration":  0.221949,
+                                       "Duration":  0.2249031,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"str\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0168997,
+                                       "Duration":  0.0298055,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"vit\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0107547,
+                                       "Duration":  0.037391,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"agi\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0110255,
+                                       "Duration":  0.0136645,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"dex\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0108225,
+                                       "Duration":  0.0114178,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(False)",
                                        "Status":  "Passed",
-                                       "Duration":  0.0143244,
+                                       "Duration":  0.043123,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(True)",
                                        "Status":  "Passed",
-                                       "Duration":  0.0190315,
+                                       "Duration":  0.0362127,
                                        "Message":  null,
                                        "StackTrace":  null
                                    }
                                ]
                },
-    "commit":  "be2771e95bad78bf384d93c133beb94cd13f00a5"
+    "commit":  "f35d4c1b89f780ed1fe802237a6c832af5769c13"
 }
