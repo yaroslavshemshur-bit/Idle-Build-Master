@@ -1,0 +1,501 @@
+{
+  "baseline": "c92d52a",
+  "prefabChangedExistingIds": [
+    "1354236338493095337",
+    "3020611372775298635",
+    "545872035570953290",
+    "6904985251585962359",
+    "738953506822251109"
+  ],
+  "allowedChanges": "ShopPanel, authorized HeaderRewardView completionIcon, and affected parent child lists only; other existing serialized documents identical",
+  "prefabRemovedShopDocuments": 197,
+  "prefabAddedShopDocuments": 444,
+  "preservedFiles": 121,
+  "existingCatalogDataPreserved": true,
+  "supplyHashes": [
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/BASE_COMMIT.txt",
+      "sha256": "5447a57344c2bf72859b9c642b81c6634286fb0fde5c3acb8aca67cae1aee45c"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Docs/Technical/R21_Shop_Visuals.md",
+      "sha256": "b29b020c5f97749825ffdeea62b5392dc745525e56299989922b66b02fa9e0ac"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Docs/Правки/Reports/R21.md",
+      "sha256": "32d6972b9fb53d9633183ee9018b7fa9609a88a0a32a51460ce4be44d72818cf"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop.meta",
+      "sha256": "67adb46dac4ed6a2cea8075990019f5a7b3f5a7385ff5f86277da9fae87d7f13"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_disabled.png",
+      "sha256": "265f2d8b5d5bc2c447ffc51743e00de3eb6d68d645dc599842cff5462ed2e76a"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_disabled.png.meta",
+      "sha256": "0a14608670976544d4f688c54ee23c3d75a533612f9e37f8788a00c9076e50f1"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_outline.png",
+      "sha256": "b44663f5a88e062160ebee636dfe88d227c874c4945bb42ba0a7be78891e0cb8"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_outline.png.meta",
+      "sha256": "6c839618c3a4d7ad8c42bbfb3264b5d2423ff5807465c0618bd4c87a956624a2"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_muted.png",
+      "sha256": "69eef59e5b7fe1eb86c3a072961d1992a8718e21362696c3e751449ccbc30250"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_muted.png.meta",
+      "sha256": "025fbd8235ea615d28d405175fefc243569d38e26ec4f73e7d5a9119a92d1892"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_normal.png",
+      "sha256": "89505f1e81441231c5d00c2e757f1d678a57435cd1bcf68c524181cdfd66ce86"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_normal.png.meta",
+      "sha256": "adcfd76caaabfcae571ae491f7f7018a15e07274d0458d5c5cbdf889154a7e72"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_reward_row.png",
+      "sha256": "76b235bbb0e310d23b6b62af050fbbe3e4862d51e7245170c2a346c6d0cab69b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_reward_row.png.meta",
+      "sha256": "236a8dabe50eba2f29bf5a4e692bedad18764801bf5a249e4b218db72d76dd86"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_unavailable_row.png",
+      "sha256": "52d3c2404b4bc41f619633585f55b186d269eafe79d3f13bfe829fbda8f442d0"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_unavailable_row.png.meta",
+      "sha256": "26f44d462d2e8a875ea4b64714481c5576a75daa8d97781a7cbdfcc2b0b0e475"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_alert.png",
+      "sha256": "5ada7207600e1d137705dc5ad22a52c9b11ceb9164f4262e5b79e23bbd4161b7"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_alert.png.meta",
+      "sha256": "a8951e05bf36c8cb8695352dc5f7342958faab579d65904fae2b6a61f810a4f1"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_arrow.png",
+      "sha256": "f1ecb25f47b7ef9d4201b33771e56fa83966101620e9e39a498b530db62332b7"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_arrow.png.meta",
+      "sha256": "75c67f4b2c0f98e7ab097d3ff48d43301c56da51cce0910c3b28c3053107fd69"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_bag.png",
+      "sha256": "4aa8623d92fc125eb0471e846bc79ec90b3ab9c4e448cad5d65d674800347632"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_bag.png.meta",
+      "sha256": "f89386dc372de8227c91567b5c667c2341d6e5a3f83ee28190043f8bfa33c6f8"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_carry.png",
+      "sha256": "ea71033250f6dde17d6d9596bd8cfe88b4c60574a367af386df13ab142a18152"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_carry.png.meta",
+      "sha256": "d87595852824953abeb49067f49cd871a3480c5f8ebdf8b3c8e5468a370ee035"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_check.png",
+      "sha256": "03242954b568b0bc15edf9f4f900f7ea132f0dc572c0bed5e9b490f912b059c4"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_check.png.meta",
+      "sha256": "3ab92ec389544d0d39aadb0ae3d6d0963c66bb2eddf890f36d8e2edd661a92c9"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_clock.png",
+      "sha256": "fd1d0d0075fc442fa2fbae1d64eb98802d93fb8218fbb30a8c4b2ca4d9c6a57a"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_clock.png.meta",
+      "sha256": "81c8a9efc2e694c8babd626cb132a28c5b3a3675e33d22ad5c460cd5a4284ad1"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_lock.png",
+      "sha256": "1712876f65a95759db0204f0d09bd894f5e277aaae4b4a8f6513396751b95d02"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_lock.png.meta",
+      "sha256": "c951284ad605e9e7b5be946caab2e3d26b078854f8ab9f5099990fcd334a345c"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_socket.png",
+      "sha256": "161b979dc6ea2dd8bac59d1ab853d55f60ca0e08c8bf6301a7382e29466cec4f"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_socket.png.meta",
+      "sha256": "d79f46f3aa6ab8adf15d833a721213f0a8e178283a473de9b59693ddb0ec89d1"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/level_chip.png",
+      "sha256": "5914ecb598ba579e88f0cb87fe645f054a76baf998ca8f5bf1d70ef34b891fe2"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/level_chip.png.meta",
+      "sha256": "715a4970f806a92f1f1d1bf8abd964af5039047195a1c375f61004b4b3e0bacd"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/modal_scrim.png",
+      "sha256": "556a9c1ed22ef9c26510060ffcc45b633a9656da05a8e8841f0359b4d9253636"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/modal_scrim.png.meta",
+      "sha256": "471b68e90484ba2148f9b0ea0bbb8d03a3b6438f0dd6110b557005cd2c8fe1e0"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/section_rule.png",
+      "sha256": "80835c871afce3e0d769946286944bca71a969e7ecd23188adc3481ed6a876fc"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/section_rule.png.meta",
+      "sha256": "5a56f968dd0d4407bf26c25f18844ab31f74059490e9830e9ed3d2343dfe29cc"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_locked.png",
+      "sha256": "b40ac9789ea353610bff8703990e9790b83303c78e7aeb3299d332b08ced5045"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_locked.png.meta",
+      "sha256": "87487838225255171894ca3511c2d61f0deb59bd279899e46a05341feab86fd5"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_success.png",
+      "sha256": "45cfc96535f5c2e637ebcfaa55f8118fdce9a228f86373458e2aa6df885f7c79"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_success.png.meta",
+      "sha256": "8db88e03027fd8ac8eebb8984b80d2ed097eea8b786073e89be37fa8526f016e"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_warning.png",
+      "sha256": "484d2a17ccc193c00b0243f26eff9d5bb191200bc96e2f2431442a129dfa371a"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_warning.png.meta",
+      "sha256": "42bd0e486f3b36d3460c3d4e18a27cba1b352ab2e2f3f698e8daa61206da2c70"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/wallet_chip.png",
+      "sha256": "13e1d6520e19c61aab990c7f85f487d444420ba5df88e02baad929be1b64dfb0"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/ChangedFiles/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/wallet_chip.png.meta",
+      "sha256": "ea405b51f58838b24ef2e2c37247dd65e53e591b664d2aa869db12b6b6c84536"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/DeletedFiles.txt",
+      "sha256": "7601fde683f18be395a08e6d33e08b0d0c61525dd267de6a8a5187cf304bb0d4"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Docs/Technical/R21_Shop_Visuals.md",
+      "sha256": "b29b020c5f97749825ffdeea62b5392dc745525e56299989922b66b02fa9e0ac"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Docs/Правки/Reports/R21.md",
+      "sha256": "32d6972b9fb53d9633183ee9018b7fa9609a88a0a32a51460ce4be44d72818cf"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Evidence/Artifact_SHA256.json",
+      "sha256": "896dce7114f395298a72b273c1177499bfb0bc97319764947a0d026ed8c1f9a1"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Evidence/Paper_QA.json",
+      "sha256": "95edca6a53386b75419b3463fe383e7ee57cc23e2d298ffec3252f3fe3764924"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/Approved_Concept_A/R21_A_Offline_Unavailable.png",
+      "sha256": "1f6d915bc4c0c8dde0523f891bf92c2c100a39f0ee6c07b0b43fb714b4cb088a"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/Approved_Concept_A/R21_A_Purchase_Confirmation.png",
+      "sha256": "7bd55b3e3922a322106ea1cd8212cb6d3c8592026307dea62c9e437a97fc03cd"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/Approved_Concept_A/R21_A_Shop_Scrolled_1206x2622.png",
+      "sha256": "054483574a307b968f62ab42eb859e4027c99b9a42ae4d703f2455c2926498fb"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/Approved_Concept_A/R21_A_Shop_Top_1206x2622.png",
+      "sha256": "8b9f30ec826555fc2dcc6610fcaa5be3d22e0788c2b9b56c78a78d23d72d5e65"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/agi.png",
+      "sha256": "44659b7c7421df67ede15469e38e85a61a6ac1112daf8a3d653437f4b8f35617"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/armor.png",
+      "sha256": "32b2ecbfee92a25813a2ca5138d436c349a94fdbede245823cc5eb7dc95db632"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/collection.png",
+      "sha256": "7e1d4478d63c1ca4f7163c239cefd835ce74f1379edc5c546c1d320e849f452b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/crystal.png",
+      "sha256": "4b609d697086291c076e61187bc4ff39ea82814d50e77a0561318225762c5668"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/dex.png",
+      "sha256": "f6f63ebc96373ba935ae9abf10684595dcd8fc2556c87ad4b25920572336f10b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/exp.png",
+      "sha256": "1bf009ce5ae68c21625156e61aa9112d959f57573d8e072c347cf904309ac917"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/helmet.png",
+      "sha256": "64f11634d2465a8a3eae399f2925cb3febde759f1b30d3097c6ec867593e9d74"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/str.png",
+      "sha256": "cb47fe080da3b45b257acad137119c5ea769dfe463098b92ab871233ac10bfd0"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/IconReferences/vit.png",
+      "sha256": "bb90b42a4fd462e2f2f5e95a7b8ed430e4bad6829af419f7df3451ce9021c53b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_1080x1920_Guides.png",
+      "sha256": "af69d0d3d2c46e2f1e92d6f4b8e311ec79d5d4ab8acc52a111d166c075e264d5"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_EN_1080x1920_AdPending.png",
+      "sha256": "5fb30bdc5a5abc3aa1da91e533eb1f37a946d5ff6b386b12463baf5e293c20a9"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_EN_1080x1920_Bottom.png",
+      "sha256": "e1e2b090030f4303297459d0310ce29fbb798c8874c65d5a308ee439d08c127f"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_EN_1080x1920_Top.png",
+      "sha256": "a8f1ea689002c714b0db8605bc544f6f98ae3404cc851ceb287415738b1c7a9b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_RU_1206x2622_AdUnavailable.png",
+      "sha256": "94967ee8b52aaae3bf4467409f9f022865e6e71ead81601cbc95a26604aefb3b"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_RU_1206x2622_Bottom.png",
+      "sha256": "54e454f7b19dc2dbf93ba7482588594c52c8785d096bac42d5d04af29e052118"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_RU_1206x2622_Modal.png",
+      "sha256": "4ac8cff02f3d153332a23a42ed25341d1d8c5189aa62d84f0a9400fdb6dafc29"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_A_Paper_RU_1206x2622_Top.png",
+      "sha256": "31db1049499a5ff347c63ddb86ac7d84b619c34fbdf7cc34c382d895e5c872cf"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Previews/R21_Asset_ContactSheet.png",
+      "sha256": "0ba597b1a888ed1c67421ce8bcd0a02bceda77f62686d14353ea15dc531bab6e"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/README_HANDOFF.md",
+      "sha256": "4d7d3fceb4378e52921a7ed5405570a77f5fa3a8c693f2913179bc8df95f64a3"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Sources/Prompts_Used.txt",
+      "sha256": "5e974737d66eee3bc9e354ff009e0ec8e01d4127c3304d041395a0bab6557632"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Sources/asset_manifest.json",
+      "sha256": "d81e68816df8883017ec4b7154520f97660bf6756ae262e46a699d11d73ff4f3"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Sources/build_asset_kit.py",
+      "sha256": "05274b8d1c7e5f22ad1ded250458fd6d44f2c13c7bcce413eb0a232fde1062aa"
+    },
+    {
+      "path": "MAterials/UI Screens/Shop/R21/ExternalKit/Sources/layout_spec.json",
+      "sha256": "0917d7a68378be70f6febd7c2a68da292cc95b465ba977338ab93a921eb519a8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_disabled.png",
+      "sha256": "265f2d8b5d5bc2c447ffc51743e00de3eb6d68d645dc599842cff5462ed2e76a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_disabled.png.meta",
+      "sha256": "0a14608670976544d4f688c54ee23c3d75a533612f9e37f8788a00c9076e50f1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_outline.png",
+      "sha256": "b44663f5a88e062160ebee636dfe88d227c874c4945bb42ba0a7be78891e0cb8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/button_outline.png.meta",
+      "sha256": "6c839618c3a4d7ad8c42bbfb3264b5d2423ff5807465c0618bd4c87a956624a2"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_muted.png",
+      "sha256": "69eef59e5b7fe1eb86c3a072961d1992a8718e21362696c3e751449ccbc30250"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_muted.png.meta",
+      "sha256": "025fbd8235ea615d28d405175fefc243569d38e26ec4f73e7d5a9119a92d1892"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_normal.png",
+      "sha256": "89505f1e81441231c5d00c2e757f1d678a57435cd1bcf68c524181cdfd66ce86"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_normal.png.meta",
+      "sha256": "adcfd76caaabfcae571ae491f7f7018a15e07274d0458d5c5cbdf889154a7e72"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_reward_row.png",
+      "sha256": "76b235bbb0e310d23b6b62af050fbbe3e4862d51e7245170c2a346c6d0cab69b"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_reward_row.png.meta",
+      "sha256": "236a8dabe50eba2f29bf5a4e692bedad18764801bf5a249e4b218db72d76dd86"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_unavailable_row.png",
+      "sha256": "52d3c2404b4bc41f619633585f55b186d269eafe79d3f13bfe829fbda8f442d0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/card_unavailable_row.png.meta",
+      "sha256": "26f44d462d2e8a875ea4b64714481c5576a75daa8d97781a7cbdfcc2b0b0e475"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_alert.png",
+      "sha256": "5ada7207600e1d137705dc5ad22a52c9b11ceb9164f4262e5b79e23bbd4161b7"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_alert.png.meta",
+      "sha256": "a8951e05bf36c8cb8695352dc5f7342958faab579d65904fae2b6a61f810a4f1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_arrow.png",
+      "sha256": "f1ecb25f47b7ef9d4201b33771e56fa83966101620e9e39a498b530db62332b7"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_arrow.png.meta",
+      "sha256": "75c67f4b2c0f98e7ab097d3ff48d43301c56da51cce0910c3b28c3053107fd69"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_bag.png",
+      "sha256": "4aa8623d92fc125eb0471e846bc79ec90b3ab9c4e448cad5d65d674800347632"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_bag.png.meta",
+      "sha256": "f89386dc372de8227c91567b5c667c2341d6e5a3f83ee28190043f8bfa33c6f8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_carry.png",
+      "sha256": "ea71033250f6dde17d6d9596bd8cfe88b4c60574a367af386df13ab142a18152"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_carry.png.meta",
+      "sha256": "d87595852824953abeb49067f49cd871a3480c5f8ebdf8b3c8e5468a370ee035"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_check.png",
+      "sha256": "03242954b568b0bc15edf9f4f900f7ea132f0dc572c0bed5e9b490f912b059c4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_check.png.meta",
+      "sha256": "3ab92ec389544d0d39aadb0ae3d6d0963c66bb2eddf890f36d8e2edd661a92c9"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_clock.png",
+      "sha256": "fd1d0d0075fc442fa2fbae1d64eb98802d93fb8218fbb30a8c4b2ca4d9c6a57a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_clock.png.meta",
+      "sha256": "81c8a9efc2e694c8babd626cb132a28c5b3a3675e33d22ad5c460cd5a4284ad1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_lock.png",
+      "sha256": "1712876f65a95759db0204f0d09bd894f5e277aaae4b4a8f6513396751b95d02"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_lock.png.meta",
+      "sha256": "c951284ad605e9e7b5be946caab2e3d26b078854f8ab9f5099990fcd334a345c"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_socket.png",
+      "sha256": "161b979dc6ea2dd8bac59d1ab853d55f60ca0e08c8bf6301a7382e29466cec4f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/icon_socket.png.meta",
+      "sha256": "d79f46f3aa6ab8adf15d833a721213f0a8e178283a473de9b59693ddb0ec89d1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/level_chip.png",
+      "sha256": "5914ecb598ba579e88f0cb87fe645f054a76baf998ca8f5bf1d70ef34b891fe2"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/level_chip.png.meta",
+      "sha256": "715a4970f806a92f1f1d1bf8abd964af5039047195a1c375f61004b4b3e0bacd"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/modal_scrim.png",
+      "sha256": "556a9c1ed22ef9c26510060ffcc45b633a9656da05a8e8841f0359b4d9253636"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/modal_scrim.png.meta",
+      "sha256": "471b68e90484ba2148f9b0ea0bbb8d03a3b6438f0dd6110b557005cd2c8fe1e0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/section_rule.png",
+      "sha256": "80835c871afce3e0d769946286944bca71a969e7ecd23188adc3481ed6a876fc"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/section_rule.png.meta",
+      "sha256": "5a56f968dd0d4407bf26c25f18844ab31f74059490e9830e9ed3d2343dfe29cc"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_locked.png",
+      "sha256": "b40ac9789ea353610bff8703990e9790b83303c78e7aeb3299d332b08ced5045"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_locked.png.meta",
+      "sha256": "87487838225255171894ca3511c2d61f0deb59bd279899e46a05341feab86fd5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_success.png",
+      "sha256": "45cfc96535f5c2e637ebcfaa55f8118fdce9a228f86373458e2aa6df885f7c79"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_success.png.meta",
+      "sha256": "8db88e03027fd8ac8eebb8984b80d2ed097eea8b786073e89be37fa8526f016e"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_warning.png",
+      "sha256": "484d2a17ccc193c00b0243f26eff9d5bb191200bc96e2f2431442a129dfa371a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/status_warning.png.meta",
+      "sha256": "42bd0e486f3b36d3460c3d4e18a27cba1b352ab2e2f3f698e8daa61206da2c70"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/wallet_chip.png",
+      "sha256": "13e1d6520e19c61aab990c7f85f487d444420ba5df88e02baad929be1b64dfb0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/R21_Shop/wallet_chip.png.meta",
+      "sha256": "ea405b51f58838b24ef2e2c37247dd65e53e591b664d2aa869db12b6b6c84536"
+    }
+  ]
+}

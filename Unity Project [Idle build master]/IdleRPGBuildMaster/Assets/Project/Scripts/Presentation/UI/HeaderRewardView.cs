@@ -10,6 +10,7 @@ namespace IBM.Presentation.UI
     {
         public Button button;
         public Image icon;
+        public Graphic completionIcon;
         public Sprite clock,crystal;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
@@ -36,16 +37,35 @@ namespace IBM.Presentation.UI
             else body=T("Заходите каждый день и проводите в игре 15 минут, чтобы получать кристаллы. Время считается, пока игра открыта и активна.\n\nДо награды: ","Visit every day and spend 15 minutes in the game to earn crystals. Time counts while the game is open and active.\n\nTime remaining: ")+Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             return new InformationContent(T("Ежедневные награды","Daily rewards"),body,crystal);
         }
+        public void EnsureCompletionIcon()
+        {
+            if(!(completionIcon is RewardCompletionCheck))
+            {
+                if(completionIcon!=null)
+                {
+                    completionIcon.gameObject.SetActive(false);
+                    if(UnityEngine.Application.isPlaying)Destroy(completionIcon.gameObject);else DestroyImmediate(completionIcon.gameObject);
+                }
+                completionIcon=new GameObject("CompletionCheck",typeof(RectTransform),typeof(RewardCompletionCheck)).GetComponent<RewardCompletionCheck>();
+                completionIcon.transform.SetParent(icon.transform.parent,false);
+            }
+            completionIcon.color=new Color(.35f,.86f,.12f);completionIcon.raycastTarget=false;
+            completionIcon.rectTransform.anchorMin=new Vector2(.24f,.20f);completionIcon.rectTransform.anchorMax=new Vector2(.86f,.82f);
+            completionIcon.rectTransform.offsetMin=completionIcon.rectTransform.offsetMax=Vector2.zero;
+            completionIcon.gameObject.SetActive(false);
+        }
         void Update()=>Refresh();
         public void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
-            icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(!done);icon.sprite=ready?crystal:clock;
-            label.gameObject.SetActive(!ready);label.text=done?"✓":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
+            if(!(completionIcon is RewardCompletionCheck))EnsureCompletionIcon();
+            completionIcon.gameObject.SetActive(done);
+            icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=ready||done?crystal:clock;
+            label.gameObject.SetActive(!ready&&!done);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             label.fontSizeMax=done?72:40;
             label.color=done?new Color(.08f,.48f,.12f):catalog.ink;
             label.rectTransform.anchorMin=done?Vector2.zero:new Vector2(0,.05f);label.rectTransform.anchorMax=done?Vector2.one:new Vector2(1,.36f);
-            icon.rectTransform.anchorMin=ready?new Vector2(.18f,.18f):new Vector2(.32f,.40f);icon.rectTransform.anchorMax=ready?new Vector2(.82f,.82f):new Vector2(.68f,.88f);
+            icon.rectTransform.anchorMin=ready||done?new Vector2(.18f,.18f):new Vector2(.32f,.40f);icon.rectTransform.anchorMax=ready||done?new Vector2(.82f,.82f):new Vector2(.68f,.88f);
         }
     }
 }

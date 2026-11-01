@@ -24,6 +24,7 @@ namespace IBM.Application
 
     public sealed class ShopQuote
     {
+        public int Cap {get;}
         public string ProfileId {get;} public string Product {get;} public int Level {get;}
         public string CatalogSignature {get;} public long Price {get;} public long Balance {get;}
         public bool Unlocked {get;} public bool Max {get;}
@@ -33,7 +34,7 @@ namespace IBM.Application
         {
             ProfileId=s.Account.ProfileId;Product=product;Level=s.Account.Shop.Level(product);
             if(Level<0)throw new ArgumentException("Unknown shop product.");
-            CatalogSignature=catalog.Signature;Balance=s.Account.Rewards.Balance;
+            Cap=catalog.Cap(product);CatalogSignature=catalog.Signature;Balance=s.Account.Rewards.Balance;
             Unlocked=product!="carry"||CollectionRules.PortableEquipUnlocked(s.Account);Max=Level>=catalog.Cap(product);
             Price=Max?0:catalog.Price(product,Level);Before=catalog.Effect(product,Level);After=catalog.Effect(product,Max?Level:Level+1);
         }

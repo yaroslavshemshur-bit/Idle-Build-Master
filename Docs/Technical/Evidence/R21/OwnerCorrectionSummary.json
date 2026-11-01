@@ -1,0 +1,68 @@
+{
+  "baseCommit": "6e0ba0c",
+  "utc": "2026-11-01T15:06:05.893277+00:00",
+  "ownerRequest": "Explain equipment carryover slots; use green check sprite on crystal after rewards collected",
+  "runner": "Unity 6000.6.5f1 / Pipeline / EditMode, explicit=false; sequential class runs",
+  "classes": {
+    "R21ShopUiTests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R17UnifiedHeaderTests": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "passed": 21,
+  "failed": 0,
+  "compile": "recompile completed; failed=false, errors=[], warnings=[], summary 0/0. Raw compilationFailed flag retains previous failed attempt; successful tests used the compiled changed sources.",
+  "sourceHashes": [
+    {
+      "path": "Tools/Codex/Run-R21Checks.ps1",
+      "sha256": "a3fcf34918eef8a072f7b1a7649fe5ad444eb9ca8d4e7ef0e91cceb014e152dd"
+    },
+    {
+      "path": "Tools/Codex/Verify-R21Integration.py",
+      "sha256": "761f423139a1d9d7c9c11ec9456553c57a53c59580756b565f525a2846b96b23"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R17UnifiedHeaderAuthoring.cs",
+      "sha256": "92457e743f96e2835d3cdcc6dd108f783546186bad19aa8e10e5f4b121616b74"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/ShopScreenBuilder.cs",
+      "sha256": "0c83196ef5a5420f0e6611e94ba65540ac70f3b480ffb4dd2adfc14b13eb1cc1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "sha256": "2ace0f4f82bc537613c040816f5723358d90bbf1b515ab111d4d92e5592e285c"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeaderRewardView.cs",
+      "sha256": "3e8e2158885c33254300c9ddec29c836b2b63484724f5a460faa8c6ccdeb63c7"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.Visuals.cs",
+      "sha256": "e6df97881a18ba43c2a4ac0e247e6fa248ea7025acfd7347bf667e651529e317"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.cs",
+      "sha256": "4b781365a44658007929f2601b9f2ded56aa5e6b78588d5a56bd4187913fc8a0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R17UnifiedHeaderTests.cs",
+      "sha256": "06caea77db5de05ae198012a1b6b02a0039522cc1f74e8a3a39e06a5ffd777c6"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R21ShopUiTests.cs",
+      "sha256": "734ea7a49f1b7aebeb95fade4df2cf406c792c165674d3c4fb7b974138984d65"
+    }
+  ],
+  "limits": "No Play/native UI/device/performance/bots. Owner to verify the corrected two visuals."
+}

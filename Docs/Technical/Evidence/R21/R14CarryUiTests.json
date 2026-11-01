@@ -1,0 +1,33 @@
+{
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.R14CarryUiTests",
+  "utc": "2026-11-01T16:31:31.2591051Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 1.18,
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R14CarryUiTests.RealPreparationSelectsOnlyAfterSaveAndUsesShopConfirmation(\"ru\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.517473,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R14CarryUiTests.RealPreparationSelectsOnlyAfterSaveAndUsesShopConfirmation(\"en\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.252436,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}

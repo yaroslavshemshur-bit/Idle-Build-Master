@@ -1,0 +1,80 @@
+{
+  "baseCommit": "0fa6252",
+  "utc": "2026-11-01T15:49:04.174166+00:00",
+  "request": "Crystal Image on shop purchase buttons; bright green rounded casual completion check on reward crystal",
+  "implementation": "Serialized atlas Images for six prices and confirmation; RewardCompletionCheck MaskableGraphic draws rounded stroke, green outline and highlight. Runtime Ensure upgrades older authored R21.",
+  "compile": {
+    "success": true,
+    "command": "recompile",
+    "data": {
+      "status": "completed",
+      "compiling": false,
+      "failed": false,
+      "compilationFailed": false,
+      "errors": [],
+      "warnings": [],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "runner": "Unity 6000.6.5f1 / Pipeline EditMode; sequential filters, explicit=false",
+  "results": {
+    "R21ShopUiTests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R17UnifiedHeaderTests": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "passed": 21,
+  "failed": 0,
+  "sourceHashes": [
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R17UnifiedHeaderAuthoring.cs",
+      "sha256": "f66af72682537cc01d9c42c3a235e8a46964e738d1ca00448cf15d768d79ccc5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/ShopScreenBuilder.cs",
+      "sha256": "26649d0edf38af86f48dfc72f0fa2871711b5d30218c87b1dfc4ffd490102ff5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "sha256": "a4e410865344bdf06b3c1a93ae86b7bd6a04081d88ad8cb4dfb0a8d5d4522d93"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeaderRewardView.cs",
+      "sha256": "5ac901e070a0ffd913821aaf2e4aee27373c1db057dc8017622c4cbfbe65c023"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.Visuals.cs",
+      "sha256": "766db36c9f7f710257c57ef8cdf0826776e6d8fa4c9faec18bae5c9493952208"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.cs",
+      "sha256": "3c23dda0279b7d166c712f7a0f96582d63d3393c8c9a7a1c8ffbe2b79a6c208f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R17UnifiedHeaderTests.cs",
+      "sha256": "f0315a1591fee7f9b08d00ce10c5fe889ba2755c8d9c5a85006f3f67e5531cac"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R21ShopUiTests.cs",
+      "sha256": "7e448b02309571f74a570919e3281cbfea910d701d57034cdbeb44b20bd1ee16"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/RewardCompletionCheck.cs",
+      "sha256": "38a8262bb52a786f326ed2653ea29c97236fb42f8595bf086489cf9da6487236"
+    }
+  ],
+  "limits": "Visual acceptance remains with owner. No full suite, Play Mode, native UI, device, performance or bots."
+}

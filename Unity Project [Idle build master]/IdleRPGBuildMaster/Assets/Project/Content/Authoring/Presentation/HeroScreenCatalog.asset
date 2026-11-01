@@ -333,7 +333,7 @@ MonoBehaviour:
     text: 0
     sprite: {fileID: 0}
   - id: empty
-    text: 
+    text:
     sprite: {fileID: 0}
   - id: new
     text: NEW
@@ -1262,6 +1262,69 @@ MonoBehaviour:
   - id: location-01.chieftain
     text: Goblin Chieftain
     sprite: {fileID: 21300000, guid: 8a9867a3eb8615041ad688ab122bd4d7, type: 3}
+  - id: shop.button_disabled
+    text:
+    sprite: {fileID: 21300000, guid: 2237aa4e03335efcbbb41241961b13df, type: 3}
+  - id: shop.button_outline
+    text:
+    sprite: {fileID: 21300000, guid: fcd40bccd8405f019bc865eca76f349f, type: 3}
+  - id: shop.card_muted
+    text:
+    sprite: {fileID: 21300000, guid: a8bc3658342e5809bf5497626243c7ac, type: 3}
+  - id: shop.card_normal
+    text:
+    sprite: {fileID: 21300000, guid: 7acf0ff6070158a79f7d5fd270fbd0be, type: 3}
+  - id: shop.card_reward_row
+    text:
+    sprite: {fileID: 21300000, guid: 0e5584ea4bfb544896421e257240b166, type: 3}
+  - id: shop.card_unavailable_row
+    text:
+    sprite: {fileID: 21300000, guid: 3fcc69b0aa325cddbc74e5d1ab29b6d3, type: 3}
+  - id: shop.icon_alert
+    text:
+    sprite: {fileID: 21300000, guid: 30abb9756d205334b3ac2f3c80fb5f03, type: 3}
+  - id: shop.icon_arrow
+    text:
+    sprite: {fileID: 21300000, guid: 0d3e07aed9e4594f9405cc1712c61606, type: 3}
+  - id: shop.icon_bag
+    text:
+    sprite: {fileID: 21300000, guid: 3ce77247017a59728cb68d4e1fa053da, type: 3}
+  - id: shop.icon_carry
+    text:
+    sprite: {fileID: 21300000, guid: 20f95ae3b10850b98eb1e25c791fc76a, type: 3}
+  - id: shop.icon_check
+    text:
+    sprite: {fileID: 21300000, guid: ae2dbcf6a5f759babec326551119aa47, type: 3}
+  - id: shop.icon_clock
+    text:
+    sprite: {fileID: 21300000, guid: baf25adee1875e20a48286e75fb91c31, type: 3}
+  - id: shop.icon_lock
+    text:
+    sprite: {fileID: 21300000, guid: 616a36f765335890bbddfa15b365d447, type: 3}
+  - id: shop.icon_socket
+    text:
+    sprite: {fileID: 21300000, guid: 07e3a4201fb951bcb989afd1a796d100, type: 3}
+  - id: shop.level_chip
+    text:
+    sprite: {fileID: 21300000, guid: 87e7ea9a49eb5a30a754876f458d59cc, type: 3}
+  - id: shop.modal_scrim
+    text:
+    sprite: {fileID: 21300000, guid: 6f8bd63532c5562490e04af6023bfd1b, type: 3}
+  - id: shop.section_rule
+    text:
+    sprite: {fileID: 21300000, guid: b420c914eedb56069b014c1db3d2a499, type: 3}
+  - id: shop.status_locked
+    text:
+    sprite: {fileID: 21300000, guid: a97dcd008b245a6c95de0d5a9474ee29, type: 3}
+  - id: shop.status_success
+    text:
+    sprite: {fileID: 21300000, guid: 3ef6aafc2c8156da8bf90fe5c738f618, type: 3}
+  - id: shop.status_warning
+    text:
+    sprite: {fileID: 21300000, guid: 1214425b6af154a68d02c4f665c422a5, type: 3}
+  - id: shop.wallet_chip
+    text:
+    sprite: {fileID: 21300000, guid: efc51f65c486528e9e094015a5357e56, type: 3}
   actorBounds:
   - sprite: {fileID: 21300000, guid: 49e5becb2c4d129536146ba20bf022e0, type: 3}
     local:

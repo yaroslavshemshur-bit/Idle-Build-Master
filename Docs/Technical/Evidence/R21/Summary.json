@@ -1,0 +1,99 @@
+{
+  "implementationCommit": "1a88dc02ac6e36c2fc1f79bba12af127d3f667be",
+  "baseline": "c92d52a",
+  "branch": "feature/r21-shop-visual-integration",
+  "utc": "2026-11-01T14:33:04.353575+00:00",
+  "runner": "Unity 6000.6.5f1 / Unity Pipeline run_tests / EditMode; async_tests=true; include_explicit=false",
+  "classes": {
+    "R21ShopUiTests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R13ShopTests": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R13AdvertisementTests": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R14CarryUiTests": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "compileObservation": "Last actual recompilation completed with compilationFailed=false, 0 errors, 0 warnings. Saved final recompile response is up_to_date, 0 errors/0 warnings; see Compilation.json.",
+  "verificationScope": "R21 rerun after whitespace normalization and restoration of unchanged HUD serialized label/font caches. R13/R14 results from final full scoped run; repeated runs not summed.",
+  "notRun": [
+    "full suite",
+    "Play Mode",
+    "native UI",
+    "device",
+    "performance",
+    "bots"
+  ],
+  "acceptance": "Visual and gameplay acceptance remains with owner. No production ad/IAP providers; no fake grants.",
+  "sourceHashes": [
+    {
+      "path": "Tools/Codex/Run-R21Checks.ps1",
+      "sha256": "ef2505187972e8bdc144336084b24c357dc640a7cf259475e74419338590d859"
+    },
+    {
+      "path": "Tools/Codex/Verify-R21Integration.py",
+      "sha256": "ad55a24e365de5f986890e3087e8a09f4e44a83b8525a11a7f5d7b8c3a2c2083"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset",
+      "sha256": "acee6933dec480331cf2eaf5a99f31428d34d5124978a788b99e7da6384b1269"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/ShopScreenBuilder.cs",
+      "sha256": "1d9cd2010666dacb97452183bd44aac6164ae9731c176f54e2bbda6c609c446a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "sha256": "5063bf44b47511bb4fa0dd47f4f12fb17f3094598350b6f4928575f0dc5dc7ae"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ShopProgression.cs",
+      "sha256": "c26b7515e8f90f5e94e48814399d29b37024d6dd02ff8e1360771e7dacf853c1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.Visuals.cs",
+      "sha256": "23e02b80ab360e61ebb0122c01422e7bc978914ee86b02d91376001b7b8de867"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.Visuals.cs.meta",
+      "sha256": "a481bef8dfe4a476480904a18d625e259e94eaa45297b96f307ef43089d74b0b"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.cs",
+      "sha256": "b5acf832dce2b0a5ea84be32552fc6b7d8411be88c01ff669eb36e84d64f34ea"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R21ShopUiTests.cs",
+      "sha256": "72344d1dfa6b0ed5df8a78918f76cf99cab6bc04458752bdcf88bd2dc9470f13"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R21ShopUiTests.cs.meta",
+      "sha256": "7e5ff29f408ef93729bb1d1a2444e44979f4e01119f4f26e73d6540f5e2938d0"
+    }
+  ],
+  "ownerCorrection": "OwnerCorrectionSummary.json supersedes initial source snapshot for the owner follow-up; unchanged R13/R14 evidence remains initial.",
+  "currentOwnerCorrection": "CrystalCheckSummary.json supersedes initial and first owner-correction source snapshots for current UI. R13/R14 evidence remains initial."
+}
