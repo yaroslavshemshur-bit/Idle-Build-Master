@@ -16,6 +16,7 @@ foreach($class in $Classes){
         if($result.status -in @('error','cancelled','no_tests')){throw "Runner stopped: $class"}
         if([DateTime]::UtcNow -gt $deadline){throw "Timeout: $class"}
     }while($result.status -ne 'completed')
+    if(@($result.results | Where-Object { !$_.FullName.StartsWith("IBM.Tests.EditMode.$class.") -and !$_.FullName.StartsWith("IBM.Tests.EditMode.$class(") }).Count -gt 0){throw "Runner filter mismatch: $class"}
     @{utc=[DateTime]::UtcNow.ToString('o');filter="IBM.Tests.EditMode.$class";mode='EditMode';includeExplicit=$false;result=$result} | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $evidence "$class.json") -Encoding utf8
     Write-Output "$class : $($result.summary | ConvertTo-Json -Compress)"
     if($result.summary.total -eq 0 -or $result.summary.failed -gt 0){$result.results | Where-Object Status -eq Failed | Select-Object FullName,Message | Format-List;throw "Failed: $class"}

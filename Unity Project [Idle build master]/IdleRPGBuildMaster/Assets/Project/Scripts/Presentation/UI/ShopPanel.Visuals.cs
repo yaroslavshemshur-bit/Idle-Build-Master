@@ -100,9 +100,9 @@ namespace IBM.Presentation.UI
             {
                 var q=port.QuoteShop(IBM.Domain.ShopCatalog.Products[i]);if(q==null)continue;
                 balance.text=Wallet(q.Balance);productNames[i].text=Name(q.Product);levels[i].text=q.Level+"/"+q.Cap;
-                effects[i].text=Effect(q,q.Before)+(q.Max?"":" → "+Effect(q,q.After));
+                effects[i].text=q.Product=="carry"?T("Вещей после ресета: ","Items kept after Reset: ")+q.Before+(q.Max?"":" → "+q.After):Effect(q,q.Before)+(q.Max?"":" → "+Effect(q,q.After));
                 long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
-                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?ErrorText("ShopLocked"):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Постоянные места","Permanent slots"):T("Постоянный бонус","Permanent bonus");
+                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?ErrorText("ShopLocked"):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
                 statuses[i].color=q.Max?new Color(.12f,.46f,.3f):shortage>0&&q.Unlocked?new Color(.65f,.22f,.18f):catalog.ink;
                 rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price)+" ♦";
                 buyButtons[i].interactable=!q.Max&&q.Unlocked;

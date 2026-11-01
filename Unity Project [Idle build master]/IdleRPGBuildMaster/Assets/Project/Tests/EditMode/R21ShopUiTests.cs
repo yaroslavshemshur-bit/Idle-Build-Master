@@ -59,6 +59,8 @@ namespace IBM.Tests.EditMode
             foreach(var b in shop.buyButtons)Assert.That(((RectTransform)b.transform).rect.height,Is.GreaterThanOrEqualTo(60));
             var packages=shop.packagesLabel.GetComponentInParent<Button>();var r=(RectTransform)packages.transform;
             Assert.That(r.anchorMin.y,Is.GreaterThan(0));Assert.That(r.anchorMax.y,Is.LessThan(1));
+            Assert.That(shop.productNames[5].text,Is.EqualTo(ShopPanel.T("Перенос экипировки","Equipment carryover")));
+            Assert.That(shop.effects[5].text,Does.Contain(ShopPanel.T("Вещей после ресета:","Items kept after Reset:")));
             Assert.That(shop.statuses[5].text,Does.Contain(GameLocalization.Text("C002")));Assert.That(shop.buyButtons[5].interactable,Is.False);
             Assert.That(shop.confirmation.GetComponent<Image>().raycastTarget,Is.True);
             foreach(var text in shop.window.GetComponentsInChildren<TMP_Text>(true))Assert.That(text.raycastTarget,Is.False,text.name);

@@ -6,6 +6,7 @@ using IBM.Presentation.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 namespace IBM.Tests.EditMode
 {
     public sealed class R17UnifiedHeaderTests
@@ -90,7 +91,11 @@ namespace IBM.Tests.EditMode
                 var v=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var header=v.GetComponent<HeaderRewardView>();var port=new Port();header.Bind(v,p.catalog,port,()=>true);
                 header.Click();Assert.That(v.dialog.GetComponent<InformationPopup>(),Is.Not.Null);Assert.That(port.claim,Is.Zero);
                 port.rewards.LoginEligible=true;header.Click();Assert.That(port.claim,Is.EqualTo(1));port.claim=0;header.Click();Assert.That(port.claim,Is.Zero);
-                port.rewards.LoginClaimed=port.rewards.ActiveClaimed=true;header.Refresh();Assert.That(header.label.text,Is.EqualTo("✓"));Assert.That(header.icon.gameObject.activeSelf,Is.False);
+                port.rewards.LoginClaimed=port.rewards.ActiveClaimed=true;header.Refresh();Assert.That(header.label.gameObject.activeSelf,Is.False);Assert.That(header.icon.gameObject.activeSelf,Is.True);
+                Assert.That(header.icon.sprite,Is.EqualTo(header.crystal));Assert.That(header.completionIcon.gameObject.activeSelf,Is.True);
+                Assert.That(header.completionIcon.sprite,Is.EqualTo(p.catalog.Sprite("shop.icon_check")));Assert.That(header.completionIcon.raycastTarget,Is.False);
+                header.Bind(v,p.catalog,port,()=>true);Assert.That(header.button.transform.GetComponentsInChildren<Image>(true).Count(i=>i.name=="CompletionCheck"),Is.EqualTo(1));
+                port.rewards=new AccountRewards();header.Refresh();Assert.That(header.completionIcon.gameObject.activeSelf,Is.False);Assert.That(header.label.gameObject.activeSelf,Is.True);
             }finally{UnityEngine.Object.DestroyImmediate(root);}
         }
     }

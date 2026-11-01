@@ -108,7 +108,7 @@ namespace IBM.Presentation.UI
             catch(Exception e)when(e is System.IO.IOException||e is InvalidOperationException||e is UnauthorizedAccessException){error=e is SaveRecoveryRequiredException?"RecoveryRequired":"SaveUnavailable";}
             RefreshView(false);
         }
-        static string Name(string id)=>id=="offline"?T("Предел офлайна","Offline limit"):id=="carry"?T("Места переноса","Carryover slots"):GameLocalization.Text("stat."+(id=="str"?0:id=="vit"?1:id=="agi"?2:3));
+        static string Name(string id)=>id=="offline"?T("Предел офлайна","Offline limit"):id=="carry"?T("Перенос экипировки","Equipment carryover"):GameLocalization.Text("stat."+(id=="str"?0:id=="vit"?1:id=="agi"?2:3));
         static string Effect(ShopQuote q,string value)=>q.Product=="offline"?value+T(" ч"," h"):q.Product=="carry"?value:"×"+value;
         public static string ErrorText(string e)
         {

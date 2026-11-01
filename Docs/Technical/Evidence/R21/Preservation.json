@@ -2,12 +2,14 @@
   "baseline": "c92d52a",
   "prefabChangedExistingIds": [
     "1354236338493095337",
+    "3020611372775298635",
     "545872035570953290",
-    "6904985251585962359"
+    "6904985251585962359",
+    "738953506822251109"
   ],
-  "allowedChanges": "ShopPanel references and two parent child lists only; all other existing serialized documents identical",
+  "allowedChanges": "ShopPanel, authorized HeaderRewardView completionIcon, and affected parent child lists only; other existing serialized documents identical",
   "prefabRemovedShopDocuments": 197,
-  "prefabAddedShopDocuments": 413,
+  "prefabAddedShopDocuments": 417,
   "preservedFiles": 121,
   "existingCatalogDataPreserved": true,
   "supplyHashes": [
