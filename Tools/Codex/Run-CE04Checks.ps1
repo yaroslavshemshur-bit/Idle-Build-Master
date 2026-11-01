@@ -21,5 +21,3 @@ foreach($class in $Classes){
     Write-Output "$class : $($result.summary | ConvertTo-Json -Compress)"
     if($result.summary.total -eq 0 -or $result.summary.failed -gt 0){$result.results | Where-Object Status -eq Failed | Select-Object FullName,Message | Format-List;throw "Failed: $class"}
 }
-
-
