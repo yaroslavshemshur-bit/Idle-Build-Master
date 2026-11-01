@@ -1,10 +1,12 @@
 {
-  "utc": "2026-11-01T22:46:19.5190062Z",
+  "utc": "2026-11-01T23:14:22.6643120Z",
   "branch": "feature/content-ce09",
   "base": "94b06236daeaa6eff9bfb099aaa5eed8b60f3d14",
-  "testedSourceCommit": "566e12cb02e51a4d43f5b55438d2f7d459b683b6",
-  "testedSourceTree": "7778c359672c8d311266351a24b072df93fe2fc5",
-  "status": "STAGING_PREPARED; GATE_RUNTIME_APPROVAL_REQUIRED",
+  "resumedHead": "3743f6411fac3592660f3f8d440e9edd90d2fd0a",
+  "testedSourceCommit": "89c64dd0932ece00b495a0f3e08d30486622706a",
+  "testedSourceTree": "ee078fa7e94119ba829b20eb08a9588d17a632ad",
+  "runtimeChangeAuthorization": "Owner explicitly approved narrow GameSession.IsAccessible/inter-location Auto Push fix in CE09 follow-up",
+  "status": "STAGING_AND_SCOPED_GATE_CHECKS_COMPLETE",
   "hashScope": "Physical working-tree SHA256 source/data/dependency bytes",
   "files": [
     {
@@ -74,13 +76,13 @@
     },
     {
       "path": "Docs/ContentExpansion/Staging/CE09/README.md",
-      "bytes": 6912,
-      "sha256": "227a46e318d5c7a0edef322221404d9df2ba8541371810ddf73b9560407e44c5"
+      "bytes": 7595,
+      "sha256": "429f04fa78cf0323a07422fe8567110fd2cf2eeef706e0dece9b0730f72d68fb"
     },
     {
       "path": "Tools/Codex/Run-CE09Checks.ps1",
-      "bytes": 2008,
-      "sha256": "fb6dd1fcf644a58c525bc558290925699d4bf025b152e0f6236f0257fa15154d"
+      "bytes": 2052,
+      "sha256": "6e41d4797d0530bf5bc04560e3b69c01d2ec180e3071da4147f0d8b2a97ffe2e"
     },
     {
       "path": "Tools/ContentExpansion/ce09_package_test.py",
@@ -119,8 +121,8 @@
     },
     {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/GameSession.cs",
-      "bytes": 66195,
-      "sha256": "74157fbc23d9db9fa6262fb74d44fbc43fe97859f58a2024da0340852f0a6abe"
+      "bytes": 67759,
+      "sha256": "10743a13bc51c7169dd83fdfa5809d6b2efa66ef6bc509e00e2e26948f3dc1d5"
     },
     {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProceduralGearGenerator.cs",
@@ -214,25 +216,35 @@
     },
     {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09GateTests.cs",
-      "bytes": 2134,
-      "sha256": "6294ee03af81e3e66c68ede888be445a2e99312a0c9f1b1b10b03effcf9c532f"
+      "bytes": 8614,
+      "sha256": "cbdacb2012fd2a7ede5fb0df5df70295c4c97518471f359f06af1176d3a7679f"
     },
     {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09GateTests.cs.meta",
       "bytes": 62,
       "sha256": "60f1daa57975161e7a8dceb0e87d69c45ffbdc33e876e0a0e8b9916524a20108"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/WorldCommandTests.cs",
+      "bytes": 7154,
+      "sha256": "d02d1d7fba2c178b08b184abd1a76caea9a2a8968f8097cf69cb1f8e55a4f77a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/WorldIntegrationTests.cs",
+      "bytes": 23681,
+      "sha256": "9392fa617c9bb0b90041c34c80b70670ae617187b1322db867bf9954dd24ddd4"
     }
   ],
   "derivedArtifacts": [
     {
       "path": "Docs/ContentExpansion/Evidence/CE09/compiled-authoring.json",
-      "sha256": "347443e13b7f08c09b8d17fa5feaf325ffed1248bdbf60f751fc141b51ff2e7b",
-      "bytes": 395210
+      "bytes": 395210,
+      "sha256": "347443e13b7f08c09b8d17fa5feaf325ffed1248bdbf60f751fc141b51ff2e7b"
     },
     {
       "path": "Docs/ContentExpansion/Evidence/CE09/compiled-fixture.json",
-      "sha256": "7e718780216727c2520aacc23726a28c420dafddbac6134945fd5ad08f10edec",
-      "bytes": 390
+      "bytes": 390,
+      "sha256": "7e718780216727c2520aacc23726a28c420dafddbac6134945fd5ad08f10edec"
     }
   ]
 }

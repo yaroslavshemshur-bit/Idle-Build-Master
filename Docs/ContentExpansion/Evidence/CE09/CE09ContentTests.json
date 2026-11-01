@@ -1,10 +1,8 @@
 {
-  "filter": "IBM.Tests.EditMode.CE09ContentTests",
   "mode": "EditMode",
-  "utc": "2026-11-01T22:44:19.6482012Z",
   "result": {
     "status": "completed",
-    "duration": 4.01,
+    "duration": 5.17,
     "summary": {
       "total": 15,
       "passed": 15,
@@ -16,109 +14,111 @@
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.ApprovedBossCycleAndPrimaryInputsAreExactNotDisplayRounded",
         "Status": "Passed",
-        "Duration": 0.1250515,
+        "Duration": 0.1103977,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompleteStagingCompilesWithUniqueSourcesAndRealFallbackStats",
         "Status": "Passed",
-        "Duration": 0.1577849,
+        "Duration": 0.2291276,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(1)",
         "Status": "Passed",
-        "Duration": 0.3527699,
+        "Duration": 0.2381373,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(2)",
         "Status": "Passed",
-        "Duration": 0.1963092,
+        "Duration": 0.4688615,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(3)",
         "Status": "Passed",
-        "Duration": 0.2530653,
+        "Duration": 0.4927933,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(4)",
         "Status": "Passed",
-        "Duration": 0.2565405,
+        "Duration": 0.419071,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(5)",
         "Status": "Passed",
-        "Duration": 0.2884998,
+        "Duration": 0.5699312,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(6)",
         "Status": "Passed",
-        "Duration": 0.2764167,
+        "Duration": 0.3775585,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(7)",
         "Status": "Passed",
-        "Duration": 0.3006352,
+        "Duration": 0.3951441,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(8)",
         "Status": "Passed",
-        "Duration": 0.2948033,
+        "Duration": 0.3348079,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(9)",
         "Status": "Passed",
-        "Duration": 0.3178918,
+        "Duration": 0.3926255,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(10)",
         "Status": "Passed",
-        "Duration": 0.4024225,
+        "Duration": 0.3533248,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.FarmUsesSlotTenAndCannotReplayChoiceOrCompletedReward",
         "Status": "Passed",
-        "Duration": 0.100463,
+        "Duration": 0.1332332,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.MaterializedAuthoringEvidenceUsesRealCompilerAndResolverOutput",
         "Status": "Passed",
-        "Duration": 0.122136,
+        "Duration": 0.1930568,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE09ContentTests.Stage8UsesAcceptedI002RecordsWithoutDuplicatingAnyId",
         "Status": "Passed",
-        "Duration": 0.2550201,
+        "Duration": 0.1452942,
         "Message": null,
         "StackTrace": null
       }
     ]
   },
-  "includeExplicit": false
+  "filter": "IBM.Tests.EditMode.CE09ContentTests",
+  "includeExplicit": false,
+  "utc": "2026-11-01T23:12:57.4664040Z"
 }

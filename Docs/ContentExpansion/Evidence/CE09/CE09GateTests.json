@@ -1,33 +1,82 @@
 {
+  "mode": "EditMode",
   "result": {
     "status": "completed",
-    "duration": 0.52,
+    "duration": 1.55,
     "summary": {
-      "total": 2,
-      "passed": 0,
-      "failed": 2,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
       "skipped": 0,
       "inconclusive": 0
     },
     "results": [
       {
-        "FullName": "IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness",
-        "Status": "Failed",
-        "Duration": 0.0892429,
-        "Message": "  Boss2 clear must open the next location, no CE10 content is authored by this witness\r\n  Expected: Applied\r\n  But was:  Rejected\r\n",
-        "StackTrace": "at IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness () [0x0009e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE09GateTests.cs:26\r\n"
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness(False)",
+        "Status": "Passed",
+        "Duration": 0.1228496,
+        "Message": null,
+        "StackTrace": null
       },
       {
-        "FullName": "IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear",
-        "Status": "Failed",
-        "Duration": 0.1283512,
-        "Message": "  Boss1 clear must open Location02 in this run\r\n  Expected: Applied\r\n  But was:  Rejected\r\n",
-        "StackTrace": "at IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear () [0x000f9] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE09GateTests.cs:17\r\n"
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness(True)",
+        "Status": "Passed",
+        "Duration": 0.1174088,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.LastCatalogBossKeepsTerminalSnapshotWithoutInventingNextLocation",
+        "Status": "Passed",
+        "Duration": 0.1259792,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear(False)",
+        "Status": "Passed",
+        "Duration": 0.0731596,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear(True)",
+        "Status": "Passed",
+        "Duration": 0.1171183,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.ManualFarmEntryAndSavedAvailabilityUseTheSameBossGate(False)",
+        "Status": "Passed",
+        "Duration": 0.2305432,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.ManualFarmEntryAndSavedAvailabilityUseTheSameBossGate(True)",
+        "Status": "Passed",
+        "Duration": 0.1352418,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.PermanentDiscoveryDoesNotBypassCurrentRunBossBeforeOrAfterReset(False)",
+        "Status": "Passed",
+        "Duration": 0.0879662,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.PermanentDiscoveryDoesNotBypassCurrentRunBossBeforeOrAfterReset(True)",
+        "Status": "Passed",
+        "Duration": 0.1302164,
+        "Message": null,
+        "StackTrace": null
       }
     ]
   },
   "filter": "IBM.Tests.EditMode.CE09GateTests",
   "includeExplicit": false,
-  "mode": "EditMode",
-  "utc": "2026-11-01T22:45:51.3619075Z"
+  "utc": "2026-11-01T23:13:09.9059944Z"
 }
