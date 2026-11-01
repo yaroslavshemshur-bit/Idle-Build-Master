@@ -136,7 +136,9 @@ namespace IBM.Application
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
                 reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter);
+            draft.IsResolving = true;
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
+            draft.IsResolving = false;
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
             draft.PendingEvents.Clear();
@@ -178,6 +180,7 @@ namespace IBM.Application
             private readonly IOnHitControlPolicy _onHitControl;
             private readonly AccountState _account;
             private readonly bool _ordinary;
+            private ulong _executingAttacker;
             public GameNumber OverkillPacket;
             public bool HeroWasDowned;
             public bool StopRequested=>ResetRules.Level(_account,"overkill")>0&&!_combat.Active&&!HasDownedHero(_combat);
@@ -261,9 +264,7 @@ namespace IBM.Application
                     if (effectOwner != null)
                     {
                         var after = ResolveStats(_stats, effectOwner, _combat);
-                        RequireStableClocksAndHp(before, after);
-                        effectOwner.RegenAnchorAt = scheduler.Now;
-                        effectOwner.RegenAnchorHp = effectOwner.Hp;
+                        Transition(effectOwner, before, after);
                     }
                     return;
                 }
@@ -272,6 +273,7 @@ namespace IBM.Application
                     throw new NotSupportedException("The ordinary-attack slice does not handle " + scheduled.Kind + ".");
                 var attacker = Find(scheduled.Owner.Value);
                 if (attacker.Life != ActorLifeState.Alive || attacker.AttackClockRevision != scheduled.OwnerRevision) return;
+                _executingAttacker = attacker.InstanceId;
                 ulong targetId = _targets.ChooseTarget(attacker, _combat.Actors);
                 if (_attackModifiers != null)
                     targetId = _attackModifiers.ReplaceTarget(attacker, targetId, _random);
@@ -317,6 +319,8 @@ namespace IBM.Application
                         _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, target.InstanceId);
                     if (attacker.IsHero && _onHitControl != null && target.Life == ActorLifeState.Alive)
                         _onHitControl.OnHeroHit(_combat, scheduler, target, targetStats, _random, _attackPriority);
+                    if (attacker.IsHero && _hitTakenActions is ICommittedCombatEffectPolicy committed)
+                        ApplyCommittedHit(committed, attacker, target, attack.Damage);
                     if (_reactions != null && !attacker.IsHero && target.IsHero)
                         foreach (var reaction in _reactions.ResolveHitTaken(attacker, target, attack.Damage, _random))
                             ApplyReactiveDamage(reaction, attacker, target, scheduler);
@@ -348,21 +352,21 @@ namespace IBM.Application
                                     if (action.Priority != CombatEventPriority.DamageOrHealing ||
                                         action.Origin != CombatEventOrigin.Reactive)
                                         throw new InvalidOperationException("Reactive damage has an invalid event tier or origin.");
+                                    var packet = action.Damage;
+                                    if (_hitTakenActions is ICommittedCombatEffectPolicy packets && packets.Mitigates(action.EffectId))
+                                        packet = Mitigate(target, attacker, packet, false);
                                     ApplyReactiveDamage(new ReactiveDamageRecord(action.EffectId,
-                                        action.SourceActorId, action.TargetActorId, action.Damage),
+                                        action.SourceActorId, action.TargetActorId, packet),
                                         attacker, target, scheduler);
                                     break;
                                 case EffectOperation.ModifyStat:
                                     if (action.Priority != CombatEventPriority.Reaction ||
                                         action.Origin != CombatEventOrigin.StateTransition ||
                                         action.SourceActorId != target.InstanceId ||
-                                        action.TargetActorId != target.InstanceId ||
+                                        (action.TargetActorId != target.InstanceId && action.TargetActorId != attacker.InstanceId) ||
                                         !action.Damage.IsZero)
                                         throw new InvalidOperationException("Timed stat reaction has an invalid action context.");
-                                    var before = ResolveStats(_stats, target, _combat);
-                                    _effects.ApplyInPlace(_combat, scheduler, action.EffectId,
-                                        target.InstanceId, target.InstanceId);
-                                    RequireStableClocksAndHp(before, ResolveStats(_stats, target, _combat));
+                                    ApplyStat(action.EffectId, target, Find(action.TargetActorId));
                                     break;
                                 case EffectOperation.RepeatAttack:
                                     if (action.Priority != CombatEventPriority.Reaction ||
@@ -396,13 +400,89 @@ namespace IBM.Application
                 }
                 if (_combat.Active && attacker.Life == ActorLifeState.Alive &&
                     attacker.StunnedUntil.CompareTo(scheduler.Now) <= 0 &&
-                    attackerStats.AttacksPerSecond > 0d)
+                    ResolveStats(_stats, attacker, _combat).AttacksPerSecond > 0d)
                 {
+                    attackerStats = ResolveStats(_stats, attacker, _combat);
                     attacker.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(attackerStats));
                     _scheduler.Schedule(attacker.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
                         new InstanceId(attacker.InstanceId), attacker.AttackClockRevision, attacker.DefinitionId);
                 }
-                if (heroBecameDowned) EnterDowned(target, scheduler);
+                _executingAttacker = 0;
+                if (heroBecameDowned)
+                {
+                    if (_hitTakenActions is ICommittedCombatEffectPolicy death)
+                        foreach (var effect in death.Select(EffectTrigger.OnDeath, _random))
+                        {
+                            // The resolved build is captured before EnterDowned removes temporary buffs.
+                            var captured = ResolveStats(_stats, target, _combat).MaxDamage.Multiply(effect.Magnitude);
+                            ActorState primary = null;
+                            foreach (var actor in _combat.Actors)
+                                if (!actor.IsHero && actor.Life == ActorLifeState.Alive && !actor.Hp.IsZero &&
+                                    (primary == null || actor.DistanceFromHero < primary.DistanceFromHero ||
+                                    actor.DistanceFromHero == primary.DistanceFromHero && actor.InstanceId < primary.InstanceId)) primary = actor;
+                            if (primary != null) ApplyPacket(effect.Id, target, primary, captured);
+                        }
+                    EnterDowned(target, scheduler);
+                }
+            }
+
+            private GameNumber Mitigate(ActorState source, ActorState recipient, GameNumber damage, bool bypass)
+            {
+                var stats = ResolveStats(_stats, recipient, _combat);
+                var block = _bossCycle == null ? stats.Block : _bossCycle.EffectiveBlock(_combat, recipient, stats.Block);
+                if (bypass && _attackModifiers != null) block = _attackModifiers.ModifyBlock(source, recipient, block, _random);
+                return CombatMath.ApplyBlock(damage, block, _balance);
+            }
+
+            private void ApplyPacket(ContentId effectId, ActorState source, ActorState recipient, GameNumber damage)
+            {
+                var resolved = Mitigate(source, recipient, damage, true);
+                var lost = GameNumber.Min(recipient.Hp, resolved);
+                recipient.Hp = recipient.Hp.Subtract(lost);
+                recipient.RegenAnchorAt = _scheduler.Now;
+                recipient.RegenAnchorHp = recipient.Hp;
+                Reactions.Add(new ReactiveDamageRecord(effectId, source.InstanceId, recipient.InstanceId, resolved));
+                if (!lost.IsZero) Vitals.Add(new CombatVitalFact(recipient.InstanceId, lost, false, false, CombatEventOrigin.Reactive));
+                if (recipient.Hp.IsZero) recipient.Life = ActorLifeState.Dead;
+                bool living = false;
+                foreach (var actor in _combat.Actors) if (!actor.IsHero && actor.Life == ActorLifeState.Alive) living = true;
+                if (!living) _combat.Active = false;
+            }
+
+            private void ApplyCommittedHit(ICommittedCombatEffectPolicy policy, ActorState hero, ActorState target, DamageResolution damage)
+            {
+                // Eligibility is the connected committed hit; each roll happens even if its recipient died.
+                foreach (var effect in policy.Select(EffectTrigger.OnHit, _random))
+                {
+                    if (effect.Operation == EffectOperation.ModifyStat) ApplyStat(effect.Id, hero, target);
+                    else if (effect.Operation == EffectOperation.Heal && hero.Life == ActorLifeState.Alive)
+                    {
+                        var amount = GameNumber.Min(hero.MaxHp.Subtract(hero.Hp), damage.ResolvedDamage.Multiply(effect.Magnitude));
+                        hero.Hp = hero.Hp.Add(amount);
+                        hero.RegenAnchorAt = _scheduler.Now;
+                        hero.RegenAnchorHp = hero.Hp;
+                        if (!amount.IsZero) Vitals.Add(new CombatVitalFact(hero.InstanceId, amount, true, true, CombatEventOrigin.StateTransition));
+                    }
+                }
+            }
+
+            private void ApplyStat(ContentId effectId, ActorState source, ActorState owner)
+            {
+                if (owner.Life == ActorLifeState.Dead || owner.Hp.IsZero && !owner.IsHero) return;
+                var before = ResolveStats(_stats, owner, _combat);
+                _effects.ApplyInPlace(_combat, _scheduler, effectId, source.InstanceId, owner.InstanceId);
+                Transition(owner, before, ResolveStats(_stats, owner, _combat));
+            }
+
+            private void Transition(ActorState actor, DerivedStats before, DerivedStats after)
+            {
+                if (actor.MaxHp != after.MaxHp)
+                    actor.Hp = CombatMath.RebaseCurrentHp(actor.Hp, actor.MaxHp, after.MaxHp);
+                actor.MaxHp = after.MaxHp;
+                actor.RegenAnchorAt = _scheduler.Now;
+                actor.RegenAnchorHp = actor.Hp;
+                if (actor.InstanceId != _executingAttacker)
+                    RelativeCombatClockAdjustment.RescaleAttack(actor, _scheduler, before, after, _attackPriority);
             }
 
             private void ApplyReactiveDamage(ReactiveDamageRecord reaction, ActorState attacker,
@@ -415,7 +495,7 @@ namespace IBM.Application
                 Reactions.Add(reaction);
                 var priorHp=attacker.Hp;
                 attacker.Hp = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(reaction.Damage));
-                if(priorHp.CompareTo(attacker.Hp)>0)Vitals.Add(new CombatVitalFact(attacker.InstanceId,priorHp.Subtract(attacker.Hp),false,attacker.IsHero));
+                if(priorHp.CompareTo(attacker.Hp)>0)Vitals.Add(new CombatVitalFact(attacker.InstanceId,priorHp.Subtract(attacker.Hp),false,attacker.IsHero,CombatEventOrigin.Reactive));
                 attacker.RegenAnchorAt = scheduler.Now;
                 attacker.RegenAnchorHp = attacker.Hp;
             }

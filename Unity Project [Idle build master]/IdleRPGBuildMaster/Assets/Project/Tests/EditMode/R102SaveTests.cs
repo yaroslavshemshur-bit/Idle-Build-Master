@@ -28,7 +28,7 @@ namespace IBM.Tests.EditMode
         {
             Assert.That(GameNumber.NumericVersion,Is.EqualTo(2));
             var codec=new UnityJsonSaveCodec();var state=State();var bytes=codec.Encode(state,content);
-            var loaded=codec.Decode(bytes,content,new VersionStamp(3,ResetRules.RulesVersion,2,1,"first-location-v1"));
+            var loaded=codec.Decode(bytes,content,state.Versions);
             Assert.That(loaded.Run.Exp,Is.EqualTo(state.Run.Exp));
             Assert.That(loaded.Account.ResetPoints,Is.EqualTo(state.Account.ResetPoints));
             Assert.That(loaded.Combat.Actors[0].RegenAnchorHp,Is.EqualTo(state.Combat.Actors[0].RegenAnchorHp));

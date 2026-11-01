@@ -36,6 +36,7 @@ namespace IBM.Application
     [Serializable] public sealed partial class GameSnapshotDto
     {
         public const int CurrentSchemaVersion = 6;
+        public const int ExpansionSchemaVersion = 7; // CE12 binds the production stamp/catalog together.
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
         public string[] pendingEquipment;
@@ -385,6 +386,7 @@ namespace IBM.Application
             foreach (var effect in state.Combat.Effects)
                 if (!catalog.Effects.ContainsKey(effect.DefinitionId) || !actorIds.Contains(effect.OwnerActorId) || effect.Stacks <= 0)
                     throw new InvalidOperationException("Unknown or invalid effect in save.");
+            if (state.Versions.Schema == ExpansionSchemaVersion) ValidateExpansionEffects(state, catalog);
             if (!string.IsNullOrEmpty(state.Combat.Boss.PhaseId.Value))
             {
                 bool knownPhase = false;
@@ -415,6 +417,69 @@ namespace IBM.Application
                 throw new InvalidOperationException("Paused clocks require a downed hero.");
             decimal residual = decimal.Parse(state.Offline.Residual, NumberStyles.Float, CultureInfo.InvariantCulture);
             if (residual < 0 || residual >= 1) throw new InvalidOperationException("Invalid offline residual.");
+        }
+
+        private static void ValidateExpansionEffects(GameState state, ContentCatalog catalog)
+        {
+            var combat = state.Combat;
+            if (catalog.Balance == null) throw new InvalidOperationException("Schema7 validation requires the compiled balance.");
+            var stats = new CatalogCombatStatsProvider(state.Run, catalog, catalog.Balance,
+                new CatalogEnemyStatsProvider(catalog, catalog.Balance), state.Account);
+            var actors = new Dictionary<ulong, ActorState>();
+            foreach (var actor in combat.Actors)
+            {
+                if (actor.InstanceId == 0 || actor.InstanceId >= combat.NextActorSequence ||
+                    !Enum.IsDefined(typeof(ActorLifeState), actor.Life) || actor.MaxHp.CompareTo(GameNumber.Zero) <= 0)
+                    throw new InvalidOperationException("Invalid expansion actor/allocator.");
+                actors.Add(actor.InstanceId, actor);
+                if (actor.MaxHp != stats.Resolve(actor, combat).MaxHp)
+                    throw new InvalidOperationException("Expansion actor MaxHP disagrees with reconstructed effects/build.");
+            }
+            var events = new List<ScheduledEvent>(combat.PendingEvents);
+            events.AddRange(combat.PausedEvents);
+            var ownedEffects = new HashSet<ContentId>();
+            foreach (var powerId in state.Run.OwnedPowers)
+                foreach (var effectId in catalog.Powers[powerId].EffectIds) ownedEffects.Add(effectId);
+            var ids = new HashSet<ulong>();
+            foreach (var effect in combat.Effects)
+            {
+                if (!ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
+                    !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
+                    effect.Stacks != 1 || effect.Revision <= 0 || effect.CreatedAt.Microseconds < 0 ||
+                    effect.CreatedAt.CompareTo(combat.Time) > 0 || effect.ExpiresAt.CompareTo(effect.CreatedAt) <= 0)
+                    throw new InvalidOperationException("Invalid expansion effect identity/lifetime.");
+                var definition = catalog.Effects[effect.DefinitionId];
+                EffectCapabilities.Validate(definition);
+                var owner = actors[effect.OwnerActorId];
+                if (definition.Operation != EffectOperation.ModifyStat || definition.Duration.Microseconds <= 0 ||
+                    !actors[effect.SourceActorId].IsHero ||
+                    (definition.Recipient == EffectRecipient.HitTarget || definition.Recipient == EffectRecipient.IncomingSource) == owner.IsHero)
+                    throw new InvalidOperationException("Invalid expansion effect ownership/capability.");
+                if (combat.Active || combat.Actors.Exists(a => a.IsHero && a.Life == ActorLifeState.Downed))
+                {
+                    int matches = 0;
+                    foreach (var entry in events)
+                        if (entry.Kind == ScheduledEventKind.EffectExpire && entry.Owner.Value == effect.InstanceId &&
+                            entry.OwnerRevision == effect.Revision && entry.DefinitionId == effect.DefinitionId && entry.Due.Equals(effect.ExpiresAt)) matches++;
+                    if (matches != 1) throw new InvalidOperationException("Expansion effect needs exactly one matching expiry.");
+                }
+            }
+            foreach (var entry in events)
+            {
+                if (!Enum.IsDefined(typeof(ScheduledEventKind), entry.Kind)) throw new InvalidOperationException("Unknown expansion event.");
+                if (entry.Kind == ScheduledEventKind.EffectExpire)
+                {
+                    // Stale revisions remain harmless, but the owner and definition must still be known.
+                    if (!catalog.Effects.TryGetValue(entry.DefinitionId, out var definition) || definition.Duration.Microseconds <= 0 ||
+                        entry.Owner.Value == 0 || entry.Owner.Value >= combat.NextEffectSequence || entry.OwnerRevision <= 0)
+                        throw new InvalidOperationException("Invalid expansion expiry reference.");
+                }
+                else if (!actors.ContainsKey(entry.Owner.Value) || entry.DefinitionId != actors[entry.Owner.Value].DefinitionId)
+                    throw new InvalidOperationException("Invalid expansion event actor.");
+            }
+            foreach (var cooldown in combat.PowerCooldowns)
+                if (!ownedEffects.Contains(cooldown.Key) || catalog.Effects[cooldown.Key].Cooldown.Microseconds <= 0)
+                    throw new InvalidOperationException("Effect does not support cooldown.");
         }
 
         private static NumberDto N(GameNumber value) => new NumberDto { coefficient = S(value.Coefficient), exponent = S(value.Exponent) };

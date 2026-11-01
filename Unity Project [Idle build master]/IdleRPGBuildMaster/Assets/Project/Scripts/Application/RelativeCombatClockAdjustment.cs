@@ -36,24 +36,32 @@ namespace IBM.Application
             else if (hero.Life == ActorLifeState.Alive &&
                 previous.AttacksPerSecond != current.AttacksPerSecond)
             {
-                scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack &&
-                    e.Owner.Value == hero.InstanceId);
-                hero.AttackClockRevision = checked(hero.AttackClockRevision + 1);
-                if (current.AttacksPerSecond > 0d)
-                {
-                    long remaining = Math.Max(0, hero.NextAttackAt.Microseconds - scheduler.Now.Microseconds);
-                    long next = previous.AttacksPerSecond <= 0d
-                        ? CombatMath.AttackInterval(current).Microseconds
-                        : checked((long)Math.Round(remaining * previous.AttacksPerSecond /
-                            current.AttacksPerSecond, MidpointRounding.AwayFromZero));
-                    hero.NextAttackAt = new SimTime(checked(scheduler.Now.Microseconds + next));
-                    scheduler.Schedule(hero.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
-                        new InstanceId(hero.InstanceId), hero.AttackClockRevision, hero.DefinitionId);
-                }
+                RescaleAttack(hero, scheduler, previous, current, _attackPriority);
             }
             after.Combat.NextScheduleSequence = scheduler.NextSequence;
             after.Combat.PendingEvents.Clear();
             after.Combat.PendingEvents.AddRange(scheduler.CapturePending());
+        }
+
+        public static void RescaleAttack(ActorState actor, SimulationScheduler scheduler,
+            DerivedStats previous, DerivedStats current, int priority)
+        {
+            if (actor.Life != ActorLifeState.Alive || previous.AttacksPerSecond == current.AttacksPerSecond) return;
+            scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack && e.Owner.Value == actor.InstanceId);
+            actor.AttackClockRevision = checked(actor.AttackClockRevision + 1);
+            if (current.AttacksPerSecond <= 0) return;
+            long next;
+            if (actor.StunnedUntil.CompareTo(scheduler.Now) > 0)
+                next = checked(actor.StunnedUntil.Microseconds - scheduler.Now.Microseconds + CombatMath.AttackInterval(current).Microseconds);
+            else
+            {
+                long remaining = Math.Max(0, actor.NextAttackAt.Microseconds - scheduler.Now.Microseconds);
+                next = previous.AttacksPerSecond <= 0 ? CombatMath.AttackInterval(current).Microseconds :
+                    checked((long)Math.Round(remaining * previous.AttacksPerSecond / current.AttacksPerSecond, MidpointRounding.AwayFromZero));
+            }
+            actor.NextAttackAt = new SimTime(checked(scheduler.Now.Microseconds + next));
+            scheduler.Schedule(actor.NextAttackAt, priority, ScheduledEventKind.Attack,
+                new InstanceId(actor.InstanceId), actor.AttackClockRevision, actor.DefinitionId);
         }
 
         private static long FullHpDelay(GameNumber remaining, GameNumber rate, SimTime now)

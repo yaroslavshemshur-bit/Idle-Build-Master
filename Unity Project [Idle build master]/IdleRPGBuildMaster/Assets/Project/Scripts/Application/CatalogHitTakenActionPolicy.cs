@@ -29,10 +29,18 @@ namespace IBM.Application
             DamageResolution directDamage, IRandomStream random);
     }
 
+    public interface ICommittedCombatEffectPolicy
+    {
+        IReadOnlyList<EffectDefinition> Select(EffectTrigger trigger, IRandomStream random);
+        bool Mitigates(ContentId effectId);
+    }
+
     // Resolves the supported OnHitTaken operations in the documented priority tiers.
     // Power ID and authored effect order provide FIFO within each tier.
-    public sealed class CatalogHitTakenActionPolicy : IHitTakenActionPolicy
+    public sealed class CatalogHitTakenActionPolicy : IHitTakenActionPolicy, ICommittedCombatEffectPolicy
     {
+        private readonly List<EffectDefinition> _committed = new List<EffectDefinition>();
+        private readonly HashSet<ContentId> _mitigated = new HashSet<ContentId>();
         private readonly List<EffectDefinition> _damage = new List<EffectDefinition>();
         private readonly List<EffectDefinition> _stat = new List<EffectDefinition>();
         private readonly List<EffectDefinition> _counter = new List<EffectDefinition>();
@@ -49,6 +57,12 @@ namespace IBM.Application
                 foreach (var effectId in power.EffectIds)
                 {
                     var effect = catalog.Effects[effectId];
+                    if (effect.Trigger == EffectTrigger.OnHit || effect.Trigger == EffectTrigger.OnDeath)
+                    {
+                        EffectCapabilities.Validate(effect);
+                        if (effect.Operation != EffectOperation.ApplyStatus) _committed.Add(effect);
+                    }
+                    if (effect.Basis == EffectBasis.RecipientMitigatedDamage) _mitigated.Add(effect.Id);
                     if (effect.Trigger != EffectTrigger.OnHitTaken) continue;
                     switch (effect.Operation)
                     {
@@ -95,12 +109,22 @@ namespace IBM.Application
                 if (Proc(effect, random))
                     result.Add(new HitTakenAction(effect.Id, EffectOperation.ModifyStat,
                         CombatEventPriority.Reaction, CombatEventOrigin.StateTransition,
-                        defender.InstanceId, defender.InstanceId, GameNumber.Zero));
+                        defender.InstanceId, effect.Recipient == EffectRecipient.IncomingSource ? attacker.InstanceId : defender.InstanceId, GameNumber.Zero));
             foreach (var effect in _counter)
                 if (Proc(effect, random))
                     result.Add(new HitTakenAction(effect.Id, EffectOperation.RepeatAttack,
                         CombatEventPriority.Reaction, CombatEventOrigin.Reactive,
                         defender.InstanceId, attacker.InstanceId, GameNumber.Zero));
+            return result;
+        }
+
+        public bool Mitigates(ContentId effectId) => _mitigated.Contains(effectId);
+
+        public IReadOnlyList<EffectDefinition> Select(EffectTrigger trigger, IRandomStream random)
+        {
+            var result = new List<EffectDefinition>();
+            foreach (var effect in _committed)
+                if (effect.Trigger == trigger && Proc(effect, random)) result.Add(effect);
             return result;
         }
 
