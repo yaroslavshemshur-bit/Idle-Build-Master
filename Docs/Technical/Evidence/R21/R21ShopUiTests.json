@@ -1,82 +1,82 @@
-﻿{
-    "filter":  "IBM.Tests.EditMode.R21ShopUiTests",
-    "includeExplicit":  false,
-    "utc":  "2026-11-01T15:47:40.0585500Z",
-    "result":  {
-                   "status":  "completed",
-                   "duration":  6.76,
-                   "summary":  {
-                                   "total":  9,
-                                   "passed":  9,
-                                   "failed":  0,
-                                   "skipped":  0,
-                                   "inconclusive":  0
-                               },
-                   "results":  [
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1206,2622)",
-                                       "Status":  "Passed",
-                                       "Duration":  3.0589619,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1206,2622)",
-                                       "Status":  "Passed",
-                                       "Duration":  0.7573419,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1080,1920)",
-                                       "Status":  "Passed",
-                                       "Duration":  0.6640267,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1080,1920)",
-                                       "Status":  "Passed",
-                                       "Duration":  0.8583422,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"ru\")",
-                                       "Status":  "Passed",
-                                       "Duration":  0.1975649,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"en\")",
-                                       "Status":  "Passed",
-                                       "Duration":  0.1388794,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"ru\")",
-                                       "Status":  "Passed",
-                                       "Duration":  0.1457034,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"en\")",
-                                       "Status":  "Passed",
-                                       "Duration":  0.1502478,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   },
-                                   {
-                                       "FullName":  "IBM.Tests.EditMode.R21ShopUiTests.RuntimeRebuildRebindAndStaleQuoteUseProductionCommand",
-                                       "Status":  "Passed",
-                                       "Duration":  0.1614194,
-                                       "Message":  null,
-                                       "StackTrace":  null
-                                   }
-                               ]
-               },
-    "mode":  "EditMode"
+{
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.R21ShopUiTests",
+  "utc": "2026-11-01T16:31:12.6553599Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 8.43,
+    "summary": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 3.5955669,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 1.7778471,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.6625963,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 1.0473296,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.2088851,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1583051,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.2359782,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1420246,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RuntimeRebuildRebindAndStaleQuoteUseProductionCommand",
+        "Status": "Passed",
+        "Duration": 0.1807625,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
 }
