@@ -1,0 +1,152 @@
+{
+  "command": "python Tools/Bots/verify_summary.py",
+  "sourceFilesSha256": {
+    "Program.cs": "f67bac2dcb228e3c091383299d1441511d6d5cdf5dc54bc88f219106049131bd",
+    "ReportSummary.cs": "4fbc4ad0ab21815ee2b3267a200a6a58df87478868c57be23edcfb5b6ad622b8",
+    "verify_summary.py": "41f3f4a181a1344c184aaa7aa98a5c4b89cbcc0fecf0d784dcb1f1d7cb69335b"
+  },
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "early loading watchdog",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=1, completedHorizonOrWorld=0, interrupted=1\nbalanced/incomplete-report-1: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=incomplete; isolated report, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "error without milestones or digest",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=1, completedHorizonOrWorld=0, interrupted=1\nbalanced/611F6068CE82: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=confirmed, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "mixed successful and interrupted confirmed runs",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=2, completedHorizonOrWorld=1, interrupted=1\nbalanced/611F6068CE82: total=2, completedHorizonOrWorld=1, interrupted=1, provenance=confirmed, observationsUnknown=1\n  feature:reset: reached=1/2, unknownOrCensored=1, conditional median=394, range=[394,394] seconds; missing targets excluded\n  stage:location-01.stage-01: reached=1/2, unknownOrCensored=1, conditional median=38, range=[38,38] seconds; missing targets excluded\n  stage:location-01.stage-02: reached=1/2, unknownOrCensored=1, conditional median=79, range=[79,79] seconds; missing targets excluded\n  stage:location-01.stage-03: reached=1/2, unknownOrCensored=1, conditional median=133, range=[133,133] seconds; missing targets excluded\n  stage:location-01.stage-04: reached=1/2, unknownOrCensored=1, conditional median=236, range=[236,236] seconds; missing targets excluded\n  stage:location-01.stage-05: reached=1/2, unknownOrCensored=1, conditional median=286, range=[286,286] seconds; missing targets excluded\n  stage:location-01.stage-06: reached=1/2, unknownOrCensored=1, conditional median=337, range=[337,337] seconds; missing targets excluded\n  stage:location-01.stage-07: reached=1/2, unknownOrCensored=1, conditional median=378, range=[378,378] seconds; missing targets excluded\n  stage:location-01.stage-08: reached=1/2, unknownOrCensored=1, conditional median=477, range=[477,477] seconds; missing targets excluded\n  stage:location-01.stage-09: reached=1/2, unknownOrCensored=1, conditional median=543, range=[543,543] seconds; missing targets excluded\n  unlock:location-01.battle-insight-unlock: reached=1/2, unknownOrCensored=1, conditional median=515, range=[515,515] seconds; missing targets excluded\n  unlock:location-01.flame-ward-unlock: reached=1/2, unknownOrCensored=1, conditional median=322, range=[322,322] seconds; missing targets excluded\n  unlock:location-01.force-grip-unlock: reached=1/2, unknownOrCensored=1, conditional median=394, range=[394,394] seconds; missing targets excluded\n  unlock:location-01.gear-unlock: reached=1/2, unknownOrCensored=1, conditional median=53, range=[53,53] seconds; missing targets excluded\n  unlock:location-01.ghost-step-unlock: reached=1/2, unknownOrCensored=1, conditional median=255, range=[255,255] seconds; missing targets excluded\n  unlock:location-01.normal-choice: reached=1/2, unknownOrCensored=1, conditional median=404, range=[404,404] seconds; missing targets excluded\n  unlock:location-01.special-choice: reached=1/2, unknownOrCensored=1, conditional median=260, range=[260,260] seconds; missing targets excluded\n  unlock:location-01.starter-choice: reached=1/2, unknownOrCensored=1, conditional median=16, range=[16,16] seconds; missing targets excluded\n  unlock:location-01.stormbrand-unlock: reached=1/2, unknownOrCensored=1, conditional median=123, range=[123,123] seconds; missing targets excluded\n",
+      "stderr": ""
+    },
+    {
+      "name": "mixed early partial remains isolated",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=2, completedHorizonOrWorld=1, interrupted=1\nbalanced/611F6068CE82: total=1, completedHorizonOrWorld=1, interrupted=0, provenance=confirmed, observationsUnknown=0\n  feature:reset: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  stage:location-01.stage-01: reached=1/1, unknownOrCensored=0, conditional median=38, range=[38,38] seconds; missing targets excluded\n  stage:location-01.stage-02: reached=1/1, unknownOrCensored=0, conditional median=79, range=[79,79] seconds; missing targets excluded\n  stage:location-01.stage-03: reached=1/1, unknownOrCensored=0, conditional median=133, range=[133,133] seconds; missing targets excluded\n  stage:location-01.stage-04: reached=1/1, unknownOrCensored=0, conditional median=236, range=[236,236] seconds; missing targets excluded\n  stage:location-01.stage-05: reached=1/1, unknownOrCensored=0, conditional median=286, range=[286,286] seconds; missing targets excluded\n  stage:location-01.stage-06: reached=1/1, unknownOrCensored=0, conditional median=337, range=[337,337] seconds; missing targets excluded\n  stage:location-01.stage-07: reached=1/1, unknownOrCensored=0, conditional median=378, range=[378,378] seconds; missing targets excluded\n  stage:location-01.stage-08: reached=1/1, unknownOrCensored=0, conditional median=477, range=[477,477] seconds; missing targets excluded\n  stage:location-01.stage-09: reached=1/1, unknownOrCensored=0, conditional median=543, range=[543,543] seconds; missing targets excluded\n  unlock:location-01.battle-insight-unlock: reached=1/1, unknownOrCensored=0, conditional median=515, range=[515,515] seconds; missing targets excluded\n  unlock:location-01.flame-ward-unlock: reached=1/1, unknownOrCensored=0, conditional median=322, range=[322,322] seconds; missing targets excluded\n  unlock:location-01.force-grip-unlock: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  unlock:location-01.gear-unlock: reached=1/1, unknownOrCensored=0, conditional median=53, range=[53,53] seconds; missing targets excluded\n  unlock:location-01.ghost-step-unlock: reached=1/1, unknownOrCensored=0, conditional median=255, range=[255,255] seconds; missing targets excluded\n  unlock:location-01.normal-choice: reached=1/1, unknownOrCensored=0, conditional median=404, range=[404,404] seconds; missing targets excluded\n  unlock:location-01.special-choice: reached=1/1, unknownOrCensored=0, conditional median=260, range=[260,260] seconds; missing targets excluded\n  unlock:location-01.starter-choice: reached=1/1, unknownOrCensored=0, conditional median=16, range=[16,16] seconds; missing targets excluded\n  unlock:location-01.stormbrand-unlock: reached=1/1, unknownOrCensored=0, conditional median=123, range=[123,123] seconds; missing targets excluded\nbalanced/incomplete-report-2: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=incomplete; isolated report, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "observed watchdog checkpoint joins matching experiment",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=2, completedHorizonOrWorld=1, interrupted=1\nbalanced/611F6068CE82: total=2, completedHorizonOrWorld=1, interrupted=1, provenance=confirmed, observationsUnknown=0\n  feature:reset: reached=2/2, unknownOrCensored=0, conditional median=397, range=[394,400] seconds; missing targets excluded\n  stage:location-01.stage-01: reached=1/2, unknownOrCensored=1, conditional median=38, range=[38,38] seconds; missing targets excluded\n  stage:location-01.stage-02: reached=1/2, unknownOrCensored=1, conditional median=79, range=[79,79] seconds; missing targets excluded\n  stage:location-01.stage-03: reached=1/2, unknownOrCensored=1, conditional median=133, range=[133,133] seconds; missing targets excluded\n  stage:location-01.stage-04: reached=1/2, unknownOrCensored=1, conditional median=236, range=[236,236] seconds; missing targets excluded\n  stage:location-01.stage-05: reached=1/2, unknownOrCensored=1, conditional median=286, range=[286,286] seconds; missing targets excluded\n  stage:location-01.stage-06: reached=1/2, unknownOrCensored=1, conditional median=337, range=[337,337] seconds; missing targets excluded\n  stage:location-01.stage-07: reached=1/2, unknownOrCensored=1, conditional median=378, range=[378,378] seconds; missing targets excluded\n  stage:location-01.stage-08: reached=1/2, unknownOrCensored=1, conditional median=477, range=[477,477] seconds; missing targets excluded\n  stage:location-01.stage-09: reached=1/2, unknownOrCensored=1, conditional median=543, range=[543,543] seconds; missing targets excluded\n  unlock:location-01.battle-insight-unlock: reached=1/2, unknownOrCensored=1, conditional median=515, range=[515,515] seconds; missing targets excluded\n  unlock:location-01.flame-ward-unlock: reached=1/2, unknownOrCensored=1, conditional median=322, range=[322,322] seconds; missing targets excluded\n  unlock:location-01.force-grip-unlock: reached=1/2, unknownOrCensored=1, conditional median=394, range=[394,394] seconds; missing targets excluded\n  unlock:location-01.gear-unlock: reached=1/2, unknownOrCensored=1, conditional median=53, range=[53,53] seconds; missing targets excluded\n  unlock:location-01.ghost-step-unlock: reached=1/2, unknownOrCensored=1, conditional median=255, range=[255,255] seconds; missing targets excluded\n  unlock:location-01.normal-choice: reached=1/2, unknownOrCensored=1, conditional median=404, range=[404,404] seconds; missing targets excluded\n  unlock:location-01.special-choice: reached=1/2, unknownOrCensored=1, conditional median=260, range=[260,260] seconds; missing targets excluded\n  unlock:location-01.starter-choice: reached=1/2, unknownOrCensored=1, conditional median=16, range=[16,16] seconds; missing targets excluded\n  unlock:location-01.stormbrand-unlock: reached=1/2, unknownOrCensored=1, conditional median=123, range=[123,123] seconds; missing targets excluded\n",
+      "stderr": ""
+    },
+    {
+      "name": "incomplete versions do not pool even with each other",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=3, completedHorizonOrWorld=1, interrupted=2\nbalanced/611F6068CE82: total=1, completedHorizonOrWorld=1, interrupted=0, provenance=confirmed, observationsUnknown=0\n  feature:reset: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  stage:location-01.stage-01: reached=1/1, unknownOrCensored=0, conditional median=38, range=[38,38] seconds; missing targets excluded\n  stage:location-01.stage-02: reached=1/1, unknownOrCensored=0, conditional median=79, range=[79,79] seconds; missing targets excluded\n  stage:location-01.stage-03: reached=1/1, unknownOrCensored=0, conditional median=133, range=[133,133] seconds; missing targets excluded\n  stage:location-01.stage-04: reached=1/1, unknownOrCensored=0, conditional median=236, range=[236,236] seconds; missing targets excluded\n  stage:location-01.stage-05: reached=1/1, unknownOrCensored=0, conditional median=286, range=[286,286] seconds; missing targets excluded\n  stage:location-01.stage-06: reached=1/1, unknownOrCensored=0, conditional median=337, range=[337,337] seconds; missing targets excluded\n  stage:location-01.stage-07: reached=1/1, unknownOrCensored=0, conditional median=378, range=[378,378] seconds; missing targets excluded\n  stage:location-01.stage-08: reached=1/1, unknownOrCensored=0, conditional median=477, range=[477,477] seconds; missing targets excluded\n  stage:location-01.stage-09: reached=1/1, unknownOrCensored=0, conditional median=543, range=[543,543] seconds; missing targets excluded\n  unlock:location-01.battle-insight-unlock: reached=1/1, unknownOrCensored=0, conditional median=515, range=[515,515] seconds; missing targets excluded\n  unlock:location-01.flame-ward-unlock: reached=1/1, unknownOrCensored=0, conditional median=322, range=[322,322] seconds; missing targets excluded\n  unlock:location-01.force-grip-unlock: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  unlock:location-01.gear-unlock: reached=1/1, unknownOrCensored=0, conditional median=53, range=[53,53] seconds; missing targets excluded\n  unlock:location-01.ghost-step-unlock: reached=1/1, unknownOrCensored=0, conditional median=255, range=[255,255] seconds; missing targets excluded\n  unlock:location-01.normal-choice: reached=1/1, unknownOrCensored=0, conditional median=404, range=[404,404] seconds; missing targets excluded\n  unlock:location-01.special-choice: reached=1/1, unknownOrCensored=0, conditional median=260, range=[260,260] seconds; missing targets excluded\n  unlock:location-01.starter-choice: reached=1/1, unknownOrCensored=0, conditional median=16, range=[16,16] seconds; missing targets excluded\n  unlock:location-01.stormbrand-unlock: reached=1/1, unknownOrCensored=0, conditional median=123, range=[123,123] seconds; missing targets excluded\nbalanced/incomplete-report-2: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=incomplete; isolated report, observationsUnknown=1\nbalanced/incomplete-report-3: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=incomplete; isolated report, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "partial asset manifest stays isolated",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=2, completedHorizonOrWorld=1, interrupted=1\nbalanced/611F6068CE82: total=1, completedHorizonOrWorld=1, interrupted=0, provenance=confirmed, observationsUnknown=0\n  feature:reset: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  stage:location-01.stage-01: reached=1/1, unknownOrCensored=0, conditional median=38, range=[38,38] seconds; missing targets excluded\n  stage:location-01.stage-02: reached=1/1, unknownOrCensored=0, conditional median=79, range=[79,79] seconds; missing targets excluded\n  stage:location-01.stage-03: reached=1/1, unknownOrCensored=0, conditional median=133, range=[133,133] seconds; missing targets excluded\n  stage:location-01.stage-04: reached=1/1, unknownOrCensored=0, conditional median=236, range=[236,236] seconds; missing targets excluded\n  stage:location-01.stage-05: reached=1/1, unknownOrCensored=0, conditional median=286, range=[286,286] seconds; missing targets excluded\n  stage:location-01.stage-06: reached=1/1, unknownOrCensored=0, conditional median=337, range=[337,337] seconds; missing targets excluded\n  stage:location-01.stage-07: reached=1/1, unknownOrCensored=0, conditional median=378, range=[378,378] seconds; missing targets excluded\n  stage:location-01.stage-08: reached=1/1, unknownOrCensored=0, conditional median=477, range=[477,477] seconds; missing targets excluded\n  stage:location-01.stage-09: reached=1/1, unknownOrCensored=0, conditional median=543, range=[543,543] seconds; missing targets excluded\n  unlock:location-01.battle-insight-unlock: reached=1/1, unknownOrCensored=0, conditional median=515, range=[515,515] seconds; missing targets excluded\n  unlock:location-01.flame-ward-unlock: reached=1/1, unknownOrCensored=0, conditional median=322, range=[322,322] seconds; missing targets excluded\n  unlock:location-01.force-grip-unlock: reached=1/1, unknownOrCensored=0, conditional median=394, range=[394,394] seconds; missing targets excluded\n  unlock:location-01.gear-unlock: reached=1/1, unknownOrCensored=0, conditional median=53, range=[53,53] seconds; missing targets excluded\n  unlock:location-01.ghost-step-unlock: reached=1/1, unknownOrCensored=0, conditional median=255, range=[255,255] seconds; missing targets excluded\n  unlock:location-01.normal-choice: reached=1/1, unknownOrCensored=0, conditional median=404, range=[404,404] seconds; missing targets excluded\n  unlock:location-01.special-choice: reached=1/1, unknownOrCensored=0, conditional median=260, range=[260,260] seconds; missing targets excluded\n  unlock:location-01.starter-choice: reached=1/1, unknownOrCensored=0, conditional median=16, range=[16,16] seconds; missing targets excluded\n  unlock:location-01.stormbrand-unlock: reached=1/1, unknownOrCensored=0, conditional median=123, range=[123,123] seconds; missing targets excluded\nbalanced/incomplete-report-2: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=incomplete; isolated report, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "explicit null observations remain unknown",
+      "passed": true,
+      "exit": 0,
+      "stdout": "All reports: total=1, completedHorizonOrWorld=0, interrupted=1\nbalanced/611F6068CE82: total=1, completedHorizonOrWorld=0, interrupted=1, provenance=confirmed, observationsUnknown=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown stop",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\unknown-stop.json': Unknown result.Stop\n"
+    },
+    {
+      "name": "negative milestone",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\negative-milestone.json': Invalid milestone timestamp\n"
+    },
+    {
+      "name": "string observations",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\string-observations.json': Expected JSON object\n"
+    },
+    {
+      "name": "missing successful digest",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\missing-successful-digest.json': Completed report requires Milestones and deterministicDigest\n"
+    },
+    {
+      "name": "missing successful observations",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\missing-successful-observations.json': Completed report requires Milestones and deterministicDigest\n"
+    },
+    {
+      "name": "malformed version",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\malformed-version.json': The requested operation requires an element of type 'Number', but the target element has type 'String'.\n"
+    },
+    {
+      "name": "invalid source hash",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\invalid-source-hash.json': Invalid hash sourceHash\n"
+    },
+    {
+      "name": "invalid config",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\invalid-config.json': Invalid configuration (wall limit must be >0 and <=60 seconds).\n"
+    },
+    {
+      "name": "incomplete config",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\incomplete-config.json': Report configuration is incomplete; defaults cannot reconstruct an experiment\n"
+    },
+    {
+      "name": "missing observation time",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\missing-observation-time.json': Observed/completed report requires virtual time\n"
+    },
+    {
+      "name": "duplicate result rejected",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\duplicate.json': Duplicate field result\n"
+    },
+    {
+      "name": "broken JSON rejected",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Invalid report 'W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master-r22-bots\\Tools\\Bots\\results\\summary-check-fc5e9351c6fe4fb3a1aa29afea6437b0\\broken.json': Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 0 | BytePositionInLine: 10.\n"
+    }
+  ]
+}

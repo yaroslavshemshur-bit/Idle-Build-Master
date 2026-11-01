@@ -1,0 +1,1 @@
+Process checks: replay, real reset, overwrite refusal, deadline partial report, aggregation: 5/5 passed.

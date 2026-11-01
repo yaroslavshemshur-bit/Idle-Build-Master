@@ -1,0 +1,22 @@
+{
+  "Strategy": "balanced",
+  "Seed": 1,
+  "Activity": "continuous",
+  "ActiveSeconds": 60,
+  "CycleSeconds": 300,
+  "VirtualSeconds": 900,
+  "MaxActions": 10000,
+  "MaxEvents": 100000,
+  "MaxSteps": 100000,
+  "WallSeconds": 30,
+  "LogLimit": 1000,
+  "Specialty": "Strength",
+  "PurchaseIntervalSeconds": 1,
+  "ResetIntervalSeconds": 600,
+  "ReserveMultiple": 1,
+  "PowerPriority": [
+    "P001",
+    "P002",
+    "P003"
+  ]
+}

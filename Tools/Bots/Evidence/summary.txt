@@ -1,0 +1,36 @@
+balanced/987AA6388601: total=1, completedHorizonOrWorld=1, interrupted=0
+  feature:reset: reached=1/1, conditional median=394, range=[394,394] seconds; missing targets excluded
+  stage:location-01.stage-01: reached=1/1, conditional median=38, range=[38,38] seconds; missing targets excluded
+  stage:location-01.stage-02: reached=1/1, conditional median=79, range=[79,79] seconds; missing targets excluded
+  stage:location-01.stage-03: reached=1/1, conditional median=133, range=[133,133] seconds; missing targets excluded
+  stage:location-01.stage-04: reached=1/1, conditional median=236, range=[236,236] seconds; missing targets excluded
+  stage:location-01.stage-05: reached=1/1, conditional median=286, range=[286,286] seconds; missing targets excluded
+  stage:location-01.stage-06: reached=1/1, conditional median=337, range=[337,337] seconds; missing targets excluded
+  stage:location-01.stage-07: reached=1/1, conditional median=378, range=[378,378] seconds; missing targets excluded
+  stage:location-01.stage-08: reached=1/1, conditional median=477, range=[477,477] seconds; missing targets excluded
+  stage:location-01.stage-09: reached=1/1, conditional median=543, range=[543,543] seconds; missing targets excluded
+  unlock:location-01.battle-insight-unlock: reached=1/1, conditional median=515, range=[515,515] seconds; missing targets excluded
+  unlock:location-01.flame-ward-unlock: reached=1/1, conditional median=322, range=[322,322] seconds; missing targets excluded
+  unlock:location-01.force-grip-unlock: reached=1/1, conditional median=394, range=[394,394] seconds; missing targets excluded
+  unlock:location-01.gear-unlock: reached=1/1, conditional median=53, range=[53,53] seconds; missing targets excluded
+  unlock:location-01.ghost-step-unlock: reached=1/1, conditional median=255, range=[255,255] seconds; missing targets excluded
+  unlock:location-01.normal-choice: reached=1/1, conditional median=404, range=[404,404] seconds; missing targets excluded
+  unlock:location-01.special-choice: reached=1/1, conditional median=260, range=[260,260] seconds; missing targets excluded
+  unlock:location-01.starter-choice: reached=1/1, conditional median=16, range=[16,16] seconds; missing targets excluded
+  unlock:location-01.stormbrand-unlock: reached=1/1, conditional median=123, range=[123,123] seconds; missing targets excluded
+specialist/DE9E55071A41: total=1, completedHorizonOrWorld=1, interrupted=0
+  stage:location-01.stage-01: reached=1/1, conditional median=49, range=[49,49] seconds; missing targets excluded
+  stage:location-01.stage-02: reached=1/1, conditional median=109, range=[109,109] seconds; missing targets excluded
+  stage:location-01.stage-03: reached=1/1, conditional median=202, range=[202,202] seconds; missing targets excluded
+  stage:location-01.stage-04: reached=1/1, conditional median=275, range=[275,275] seconds; missing targets excluded
+  stage:location-01.stage-05: reached=1/1, conditional median=438, range=[438,438] seconds; missing targets excluded
+  unlock:location-01.gear-unlock: reached=1/1, conditional median=61, range=[61,61] seconds; missing targets excluded
+  unlock:location-01.ghost-step-unlock: reached=1/1, conditional median=327, range=[327,327] seconds; missing targets excluded
+  unlock:location-01.special-choice: reached=1/1, conditional median=332, range=[332,332] seconds; missing targets excluded
+  unlock:location-01.starter-choice: reached=1/1, conditional median=16, range=[16,16] seconds; missing targets excluded
+  unlock:location-01.stormbrand-unlock: reached=1/1, conditional median=169, range=[169,169] seconds; missing targets excluded
+saver/E13C7FA36355: total=1, completedHorizonOrWorld=1, interrupted=0
+  stage:location-01.stage-01: reached=1/1, conditional median=160, range=[160,160] seconds; missing targets excluded
+  stage:location-01.stage-02: reached=1/1, conditional median=460, range=[460,460] seconds; missing targets excluded
+  unlock:location-01.gear-unlock: reached=1/1, conditional median=265, range=[265,265] seconds; missing targets excluded
+  unlock:location-01.starter-choice: reached=1/1, conditional median=17, range=[17,17] seconds; missing targets excluded

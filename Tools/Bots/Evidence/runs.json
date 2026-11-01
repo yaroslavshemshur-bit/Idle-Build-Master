@@ -1,0 +1,72 @@
+[
+  {
+    "run": "balanced",
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "machineSeconds": 3.8559608,
+    "digest": "4E693A9AE3C40EA75E1629E3A84004370D540DA9673CA1B09879C07B2200D9C4",
+    "stop": "virtual_limit",
+    "virtualMicroseconds": 900000000,
+    "actions": 317,
+    "events": 3035,
+    "resets": 1,
+    "rejected": 0
+  },
+  {
+    "run": "specialist",
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "machineSeconds": 1.6395692,
+    "digest": "7684ADC25A4326DDFAF93FE375E265F383587DB8CCB907A58FE9013B33A133C3",
+    "stop": "virtual_limit",
+    "virtualMicroseconds": 600000000,
+    "actions": 58,
+    "events": 781,
+    "resets": 0,
+    "rejected": 0
+  },
+  {
+    "run": "saver",
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "machineSeconds": 1.4659858,
+    "digest": "F1DD9D078B81E9460CDFC1A58D4B73AE2C0FD9B39254E56A3FB34ED160E9E69E",
+    "stop": "virtual_limit",
+    "virtualMicroseconds": 600000000,
+    "actions": 14,
+    "events": 812,
+    "resets": 0,
+    "rejected": 0
+  },
+  {
+    "run": "balanced-repeat",
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "machineSeconds": 3.8160538,
+    "digest": "4E693A9AE3C40EA75E1629E3A84004370D540DA9673CA1B09879C07B2200D9C4",
+    "stop": "virtual_limit",
+    "virtualMicroseconds": 900000000,
+    "actions": 317,
+    "events": 3035,
+    "resets": 1,
+    "rejected": 0
+  },
+  {
+    "run": "deadline",
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "machineSeconds": null,
+    "digest": null,
+    "stop": "wall_limit",
+    "virtualMicroseconds": null,
+    "actions": null,
+    "events": null,
+    "resets": null,
+    "rejected": null
+  }
+]

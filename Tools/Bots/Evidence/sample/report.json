@@ -1,0 +1,2199 @@
+{
+  "config": {
+    "Strategy": "balanced",
+    "Seed": 1,
+    "Activity": "continuous",
+    "ActiveSeconds": 60,
+    "CycleSeconds": 300,
+    "VirtualSeconds": 900,
+    "MaxActions": 10000,
+    "MaxEvents": 100000,
+    "MaxSteps": 100000,
+    "WallSeconds": 30,
+    "LogLimit": 1000,
+    "Specialty": "Strength",
+    "PurchaseIntervalSeconds": 1,
+    "ResetIntervalSeconds": 600,
+    "ReserveMultiple": 1,
+    "PowerPriority": [
+      "P001",
+      "P002",
+      "P003"
+    ]
+  },
+  "provenance": {
+    "commit": "385f322a181788b322852634a96b90f1280e337f",
+    "dirty": "",
+    "sourceHash": "7D5EC4B273970A92F02322C9615E091836B50265E944582B792AC92F5C6E3C95",
+    "runtime": "9.0.1",
+    "labServices": "memory only; fixed epoch; no network/ad/payment/profile services"
+  },
+  "versions": {
+    "Schema": 6,
+    "Rules": 3,
+    "Numeric": 2,
+    "Rng": 1,
+    "Content": "first-location-v1"
+  },
+  "dataHashes": {
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset": "E2293FF610A9E0FD6698B02E7FA567099AE040093DA319E3A439580E2F44E10D",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset": "6FB479ABAA52694F2499CC26D9147B1F07D30704B31808C7B5536EEC7E2DA2EE",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ResetBalanceTuning.asset": "39E7BDA935747A1A94E5D616561799CB5D822007FA08C2E6FDB31CC0D5AA3BD4",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ShopCatalog.asset": "AABC8C728BC657E31338C84DF120508CBA166D5CBE8DD9903531B8C25A35DD28"
+  },
+  "authoredDefaults": [
+    "EffectRecord.cooldownSeconds"
+  ],
+  "contentHash": "f11725eaf76168aa11041f3b4c786a399dc56a6a12b5018c84948a9b7afd466f",
+  "balanceHash": "b37f540ee4fa89237098e15c22cc3f18e013f7377f3a551448192072b02b0033",
+  "machineSeconds": 3.8559608,
+  "startedUtc": "2026-10-31T20:50:50.3907504Z",
+  "deterministicDigest": "4E693A9AE3C40EA75E1629E3A84004370D540DA9673CA1B09879C07B2200D9C4",
+  "result": {
+    "Stop": "virtual_limit",
+    "Error": null,
+    "VirtualMicroseconds": 900000000,
+    "Actions": 317,
+    "Events": 3035,
+    "Steps": 1217,
+    "Rejected": 0,
+    "Deaths": 2,
+    "DeathMetric": "Slices containing a downing; lower bound if multiple downings occur within one slice",
+    "Resets": 1,
+    "OrdinaryKept": 0,
+    "OrdinaryLost": 6,
+    "CompletedFights": 142,
+    "ItemLifetimes": [
+      {
+        "Microseconds": 123000000,
+        "Kind": "ended",
+        "Detail": "4:19000000"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "ended",
+        "Detail": "3:34000000"
+      },
+      {
+        "Microseconds": 223000000,
+        "Kind": "ended",
+        "Detail": "6:90000000"
+      },
+      {
+        "Microseconds": 286000000,
+        "Kind": "ended",
+        "Detail": "7:63000000"
+      },
+      {
+        "Microseconds": 297000000,
+        "Kind": "ended",
+        "Detail": "5:174000000"
+      },
+      {
+        "Microseconds": 313000000,
+        "Kind": "ended",
+        "Detail": "8:27000000"
+      },
+      {
+        "Microseconds": 360000000,
+        "Kind": "ended",
+        "Detail": "1:281000000"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "ended",
+        "Detail": "11:34000000"
+      },
+      {
+        "Microseconds": 416000000,
+        "Kind": "ended",
+        "Detail": "9:119000000"
+      },
+      {
+        "Microseconds": 433000000,
+        "Kind": "ended",
+        "Detail": "13:17000000"
+      },
+      {
+        "Microseconds": 453000000,
+        "Kind": "ended",
+        "Detail": "14:20000000"
+      },
+      {
+        "Microseconds": 484000000,
+        "Kind": "ended",
+        "Detail": "16:31000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "12:206000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "2:507000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "10:287000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "17:116000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "15:156000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ended",
+        "Detail": "18:65000000"
+      },
+      {
+        "Microseconds": 689000000,
+        "Kind": "ended",
+        "Detail": "19:31000000"
+      },
+      {
+        "Microseconds": 900000000,
+        "Kind": "right_censored",
+        "Detail": "20:237000000"
+      },
+      {
+        "Microseconds": 900000000,
+        "Kind": "right_censored",
+        "Detail": "21:211000000"
+      },
+      {
+        "Microseconds": 900000000,
+        "Kind": "right_censored",
+        "Detail": "22:159000000"
+      },
+      {
+        "Microseconds": 900000000,
+        "Kind": "right_censored",
+        "Detail": "23:155000000"
+      }
+    ],
+    "LongestNoProgressMicroseconds": 357000000,
+    "ExpEarned": "170031152944659241e-12",
+    "ExpSpent": "167664e0",
+    "ExpDiscardedAtReset": "203718342616e-8",
+    "ResetPointsEarned": "21e0",
+    "ResetPointsSpent": "0e0",
+    "CrystalsEarned": "40",
+    "CrystalsSpent": "0",
+    "Final": {
+      "exp": "329969518499241e-12",
+      "resetPoints": "21e0",
+      "crystals": "40",
+      "stage": "location-01.stage-05",
+      "purchases": {
+        "primary.agility": "23",
+        "primary.dexterity": "23",
+        "primary.strength": "24",
+        "primary.vitality": "23"
+      }
+    },
+    "DecisionDigest": "78ABB03FB6FA7F836E5CD8BDBDC8F45C8FD0C8FEB058CB5D7CE7CFEA950EBD16",
+    "StateDigest": "2B6659F2DB03B093472080960C1722E3ABDFA14AD1D4DE75F734AB73B4085FFF",
+    "Journal": [
+      {
+        "Microseconds": 8000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 9000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 16000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.starter-choice"
+      },
+      {
+        "Microseconds": 16000000,
+        "Kind": "command",
+        "Detail": "power:P001:Applied:"
+      },
+      {
+        "Microseconds": 16000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 17000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 18000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 19000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 20000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 21000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 22000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 23000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 24000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 26000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 27000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 29000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 30000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 33000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 34000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 36000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 37000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 38000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-01"
+      },
+      {
+        "Microseconds": 38000000,
+        "Kind": "command",
+        "Detail": "collection::Applied:"
+      },
+      {
+        "Microseconds": 38000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 39000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 43000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 44000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 46000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 47000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 50000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 51000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 53000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.gear-unlock"
+      },
+      {
+        "Microseconds": 53000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 54000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 56000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 57000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 62000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 63000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 65000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 66000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 72000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 73000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 76000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 77000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 79000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-02"
+      },
+      {
+        "Microseconds": 79000000,
+        "Kind": "command",
+        "Detail": "equip:1:Applied:"
+      },
+      {
+        "Microseconds": 79000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 80000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 86000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 87000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 93000000,
+        "Kind": "command",
+        "Detail": "equip:2:Applied:"
+      },
+      {
+        "Microseconds": 93000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 94000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 99000000,
+        "Kind": "command",
+        "Detail": "equip:3:Applied:"
+      },
+      {
+        "Microseconds": 99000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 100000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 104000000,
+        "Kind": "command",
+        "Detail": "equip:4:Applied:"
+      },
+      {
+        "Microseconds": 104000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 105000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 108000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 109000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 113000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 114000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 118000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 119000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 123000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.stormbrand-unlock"
+      },
+      {
+        "Microseconds": 123000000,
+        "Kind": "command",
+        "Detail": "equip:5:Applied:"
+      },
+      {
+        "Microseconds": 123000000,
+        "Kind": "item_lifetime",
+        "Detail": "4:19000000"
+      },
+      {
+        "Microseconds": 123000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 124000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 128000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 129000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "death",
+        "Detail": "location-01.stage-04"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-03"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "command",
+        "Detail": "equip:6:Applied:"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "item_lifetime",
+        "Detail": "3:34000000"
+      },
+      {
+        "Microseconds": 133000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 134000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 197000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 198000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 200000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 204000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 205000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 208000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 209000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 213000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 214000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 219000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 220000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 223000000,
+        "Kind": "command",
+        "Detail": "equip:7:Applied:"
+      },
+      {
+        "Microseconds": 223000000,
+        "Kind": "item_lifetime",
+        "Detail": "6:90000000"
+      },
+      {
+        "Microseconds": 223000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 224000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 228000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 229000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 233000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 234000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 236000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-04"
+      },
+      {
+        "Microseconds": 236000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 237000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 241000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 242000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 248000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 249000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 255000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.ghost-step-unlock"
+      },
+      {
+        "Microseconds": 255000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 256000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 260000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.special-choice"
+      },
+      {
+        "Microseconds": 260000000,
+        "Kind": "command",
+        "Detail": "power:P002:Applied:"
+      },
+      {
+        "Microseconds": 260000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 261000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 265000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 266000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 270000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 271000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 274000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 275000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 278000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 279000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 282000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 283000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 286000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-05"
+      },
+      {
+        "Microseconds": 286000000,
+        "Kind": "command",
+        "Detail": "equip:8:Applied:"
+      },
+      {
+        "Microseconds": 286000000,
+        "Kind": "item_lifetime",
+        "Detail": "7:63000000"
+      },
+      {
+        "Microseconds": 286000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 287000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 291000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 292000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 297000000,
+        "Kind": "command",
+        "Detail": "equip:9:Applied:"
+      },
+      {
+        "Microseconds": 297000000,
+        "Kind": "item_lifetime",
+        "Detail": "5:174000000"
+      },
+      {
+        "Microseconds": 297000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 298000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 303000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 304000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 308000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 309000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 313000000,
+        "Kind": "command",
+        "Detail": "equip:10:Applied:"
+      },
+      {
+        "Microseconds": 313000000,
+        "Kind": "item_lifetime",
+        "Detail": "8:27000000"
+      },
+      {
+        "Microseconds": 313000000,
+        "Kind": "command",
+        "Detail": "collection::Applied:"
+      },
+      {
+        "Microseconds": 313000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 314000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 318000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 319000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 322000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.flame-ward-unlock"
+      },
+      {
+        "Microseconds": 322000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 323000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 326000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 327000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 331000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 332000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 337000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-06"
+      },
+      {
+        "Microseconds": 337000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 338000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 341000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 342000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 345000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 346000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 348000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 349000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 352000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 353000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 356000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 357000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 360000000,
+        "Kind": "command",
+        "Detail": "equip:11:Applied:"
+      },
+      {
+        "Microseconds": 360000000,
+        "Kind": "item_lifetime",
+        "Detail": "1:281000000"
+      },
+      {
+        "Microseconds": 360000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 361000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 364000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 365000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 369000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 370000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 374000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 375000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 378000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-07"
+      },
+      {
+        "Microseconds": 378000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 379000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 386000000,
+        "Kind": "command",
+        "Detail": "collection::Applied:"
+      },
+      {
+        "Microseconds": 386000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 387000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "milestone",
+        "Detail": "feature:reset"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.force-grip-unlock"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "command",
+        "Detail": "equip:12:Applied:"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "item_lifetime",
+        "Detail": "11:34000000"
+      },
+      {
+        "Microseconds": 394000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 395000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 404000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.normal-choice"
+      },
+      {
+        "Microseconds": 404000000,
+        "Kind": "command",
+        "Detail": "power:P005:Applied:"
+      },
+      {
+        "Microseconds": 404000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 405000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 416000000,
+        "Kind": "command",
+        "Detail": "equip:13:Applied:"
+      },
+      {
+        "Microseconds": 416000000,
+        "Kind": "item_lifetime",
+        "Detail": "9:119000000"
+      },
+      {
+        "Microseconds": 416000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 417000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 425000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 426000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 433000000,
+        "Kind": "command",
+        "Detail": "equip:14:Applied:"
+      },
+      {
+        "Microseconds": 433000000,
+        "Kind": "item_lifetime",
+        "Detail": "13:17000000"
+      },
+      {
+        "Microseconds": 433000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 434000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 444000000,
+        "Kind": "command",
+        "Detail": "equip:15:Applied:"
+      },
+      {
+        "Microseconds": 444000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 445000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 453000000,
+        "Kind": "command",
+        "Detail": "equip:16:Applied:"
+      },
+      {
+        "Microseconds": 453000000,
+        "Kind": "item_lifetime",
+        "Detail": "14:20000000"
+      },
+      {
+        "Microseconds": 453000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 454000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 464000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 465000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 477000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-08"
+      },
+      {
+        "Microseconds": 477000000,
+        "Kind": "command",
+        "Detail": "collection::Applied:"
+      },
+      {
+        "Microseconds": 477000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 478000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 484000000,
+        "Kind": "command",
+        "Detail": "equip:17:Applied:"
+      },
+      {
+        "Microseconds": 484000000,
+        "Kind": "item_lifetime",
+        "Detail": "16:31000000"
+      },
+      {
+        "Microseconds": 484000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 485000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 489000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 490000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 495000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 496000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 501000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 502000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 508000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 509000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 515000000,
+        "Kind": "milestone",
+        "Detail": "unlock:location-01.battle-insight-unlock"
+      },
+      {
+        "Microseconds": 515000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 516000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 523000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 524000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 529000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 530000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 535000000,
+        "Kind": "command",
+        "Detail": "equip:18:Applied:"
+      },
+      {
+        "Microseconds": 535000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 543000000,
+        "Kind": "milestone",
+        "Detail": "stage:location-01.stage-09"
+      },
+      {
+        "Microseconds": 543000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 544000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 551000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 552000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 559000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 560000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 568000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 569000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 576000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 577000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 585000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 586000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 595000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 596000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "command",
+        "Detail": "reset::Applied:"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Accessory:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Boots:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Chest:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Gloves:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Head:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "ordinary_carry",
+        "Detail": "Weapon:False"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "12:206000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "2:507000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "10:287000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "17:116000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "15:156000000"
+      },
+      {
+        "Microseconds": 600000000,
+        "Kind": "item_lifetime",
+        "Detail": "18:65000000"
+      },
+      {
+        "Microseconds": 608000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 609000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 617000000,
+        "Kind": "command",
+        "Detail": "power:P001:Applied:"
+      },
+      {
+        "Microseconds": 617000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 618000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 619000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 621000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 622000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 623000000,
+        "Kind": "command",
+        "Detail": "collection::Applied:"
+      },
+      {
+        "Microseconds": 623000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 624000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 627000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 628000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 629000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 630000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 635000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 636000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 637000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 638000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 640000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 641000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 644000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 645000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 648000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 649000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 650000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 651000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 653000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 654000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 656000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 657000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 658000000,
+        "Kind": "command",
+        "Detail": "equip:19:Applied:"
+      },
+      {
+        "Microseconds": 658000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 659000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 660000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 661000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 663000000,
+        "Kind": "command",
+        "Detail": "equip:20:Applied:"
+      },
+      {
+        "Microseconds": 663000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 664000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 667000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 668000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 669000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 670000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 672000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 673000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 677000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 678000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 684000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 685000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 689000000,
+        "Kind": "command",
+        "Detail": "equip:21:Applied:"
+      },
+      {
+        "Microseconds": 689000000,
+        "Kind": "item_lifetime",
+        "Detail": "19:31000000"
+      },
+      {
+        "Microseconds": 689000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 690000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 695000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 696000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 700000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 701000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 705000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 706000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 711000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 712000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 715000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 716000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 722000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 723000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 726000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 727000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 731000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 732000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 736000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 737000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 741000000,
+        "Kind": "command",
+        "Detail": "equip:22:Applied:"
+      },
+      {
+        "Microseconds": 741000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 742000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 745000000,
+        "Kind": "command",
+        "Detail": "equip:23:Applied:"
+      },
+      {
+        "Microseconds": 745000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 746000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 751000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 752000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 755000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 756000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 759000000,
+        "Kind": "death",
+        "Detail": "location-01.stage-04"
+      },
+      {
+        "Microseconds": 759000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 760000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 831000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 832000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 838000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 839000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 845000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 846000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 854000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 855000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 863000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 864000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 868000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 869000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 878000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 879000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      },
+      {
+        "Microseconds": 886000000,
+        "Kind": "command",
+        "Detail": "stat:Vitality:Applied:"
+      },
+      {
+        "Microseconds": 887000000,
+        "Kind": "command",
+        "Detail": "stat:Agility:Applied:"
+      },
+      {
+        "Microseconds": 894000000,
+        "Kind": "command",
+        "Detail": "stat:Dexterity:Applied:"
+      },
+      {
+        "Microseconds": 895000000,
+        "Kind": "command",
+        "Detail": "stat:Strength:Applied:"
+      }
+    ],
+    "OmittedRows": 0,
+    "Milestones": {
+      "feature:reset": 394000000,
+      "stage:location-01.stage-01": 38000000,
+      "stage:location-01.stage-02": 79000000,
+      "stage:location-01.stage-03": 133000000,
+      "stage:location-01.stage-04": 236000000,
+      "stage:location-01.stage-05": 286000000,
+      "stage:location-01.stage-06": 337000000,
+      "stage:location-01.stage-07": 378000000,
+      "stage:location-01.stage-08": 477000000,
+      "stage:location-01.stage-09": 543000000,
+      "unlock:location-01.battle-insight-unlock": 515000000,
+      "unlock:location-01.flame-ward-unlock": 322000000,
+      "unlock:location-01.force-grip-unlock": 394000000,
+      "unlock:location-01.gear-unlock": 53000000,
+      "unlock:location-01.ghost-step-unlock": 255000000,
+      "unlock:location-01.normal-choice": 404000000,
+      "unlock:location-01.special-choice": 260000000,
+      "unlock:location-01.starter-choice": 16000000,
+      "unlock:location-01.stormbrand-unlock": 123000000
+    },
+    "CompletedFightMicroseconds": [
+      7000000,
+      8000000,
+      3000000,
+      2000000,
+      2000000,
+      3000000,
+      3000000,
+      4000000,
+      3000000,
+      2000000,
+      5000000,
+      3000000,
+      4000000,
+      3000000,
+      3000000,
+      6000000,
+      3000000,
+      7000000,
+      4000000,
+      3000000,
+      7000000,
+      7000000,
+      6000000,
+      5000000,
+      4000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      5000000,
+      64000000,
+      3000000,
+      4000000,
+      4000000,
+      5000000,
+      6000000,
+      4000000,
+      5000000,
+      5000000,
+      3000000,
+      5000000,
+      7000000,
+      7000000,
+      5000000,
+      5000000,
+      5000000,
+      4000000,
+      4000000,
+      4000000,
+      4000000,
+      5000000,
+      6000000,
+      6000000,
+      5000000,
+      5000000,
+      5000000,
+      4000000,
+      4000000,
+      5000000,
+      6000000,
+      4000000,
+      4000000,
+      3000000,
+      4000000,
+      4000000,
+      4000000,
+      4000000,
+      5000000,
+      5000000,
+      4000000,
+      8000000,
+      8000000,
+      10000000,
+      12000000,
+      9000000,
+      8000000,
+      11000000,
+      9000000,
+      11000000,
+      13000000,
+      7000000,
+      5000000,
+      6000000,
+      6000000,
+      7000000,
+      7000000,
+      8000000,
+      6000000,
+      6000000,
+      8000000,
+      8000000,
+      8000000,
+      9000000,
+      8000000,
+      9000000,
+      10000000,
+      7000000,
+      9000000,
+      4000000,
+      2000000,
+      4000000,
+      2000000,
+      6000000,
+      2000000,
+      3000000,
+      4000000,
+      4000000,
+      2000000,
+      3000000,
+      3000000,
+      2000000,
+      2000000,
+      3000000,
+      4000000,
+      2000000,
+      3000000,
+      5000000,
+      7000000,
+      5000000,
+      6000000,
+      5000000,
+      5000000,
+      6000000,
+      4000000,
+      7000000,
+      4000000,
+      5000000,
+      5000000,
+      5000000,
+      4000000,
+      6000000,
+      4000000,
+      4000000,
+      72000000,
+      7000000,
+      7000000,
+      9000000,
+      9000000,
+      5000000,
+      10000000,
+      8000000,
+      8000000
+    ],
+    "CompletedRunMicroseconds": [
+      600000000
+    ],
+    "Unsupported": {
+      "offline": null,
+      "dailyRewards": null,
+      "guaranteedCarry": null,
+      "resetUpgradePurchases": null,
+      "shopPurchases": null
+    }
+  }
+}
