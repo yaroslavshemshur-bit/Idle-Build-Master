@@ -426,6 +426,35 @@ namespace IBM.Tests.EditMode
             finally{UnityEngine.Object.DestroyImmediate(copy);
             }
         }
+        [Test] public void Schema7BossCycleAndEnemyDebuffRestoreTogether()
+        {
+            Prepare("P020");
+            var boss=catalog.Enemies.Values.First(e=>!string.IsNullOrEmpty(e.BehaviorId.Value));
+            combat.Actors[1].DefinitionId=boss.Id;
+            combat.Actors.RemoveAt(2);
+            combat.Actors[1].MaxHp=stats.Resolve(combat.Actors[1],combat).MaxHp;
+            combat.Actors[1].Hp=combat.Actors[1].MaxHp;
+            var hit=Find(r=>r.Combat.Effects.Count==1);
+            var controller=new BossCycleController(catalog.BossCycles[boss.BehaviorId],2,3);
+            var initialized=controller.Initialize(hit.Combat);
+            var state=State(initialized,hit.Random);
+            var codec=new UnityJsonSaveCodec();
+            var bytes=codec.Encode(state,catalog);
+            var loaded=codec.Decode(bytes,catalog,state.Versions);
+            Assert.That(codec.Encode(loaded,catalog),Is.EqualTo(bytes));
+            Assert.That(loaded.Combat.PendingEvents.Count(e=>e.Kind==ScheduledEventKind.BossTransition),Is.EqualTo(1));
+            Assert.That(loaded.Combat.Effects.Count,Is.EqualTo(1));
+        }
+        [TestCase(ScheduledEventKind.PeriodicTick)][TestCase(ScheduledEventKind.Revive)]
+        public void Schema7RejectsEventsWithoutEligibleHandlerOrLifecycle(ScheduledEventKind kind)
+        {
+            Prepare("P020");
+            var state=State(combat,SessionRandomState.Create(1));
+            var dto=GameSnapshotDto.FromState(state,catalog.MechanicalHash);
+            dto.nextScheduleSequence="2";
+            dto.pendingEvents=new[]{new ScheduledEventDto{due="1",sequence="1",priority=1,kind=(int)kind,ownerId="2",ownerRevision="1",definitionId=combat.Actors[1].DefinitionId.Value}};
+            Assert.Throws<InvalidOperationException>(()=>dto.ToState(catalog,state.Versions));
+        }
         [Test] public void CaptureRejectsInFlightCausalTransaction()
         {Prepare("P025","P023");
             var state=State(combat,SessionRandomState.Create(1));

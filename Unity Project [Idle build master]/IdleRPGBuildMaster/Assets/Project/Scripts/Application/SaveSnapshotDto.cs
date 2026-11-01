@@ -474,8 +474,17 @@ namespace IBM.Application
                         entry.Owner.Value == 0 || entry.Owner.Value >= combat.NextEffectSequence || entry.OwnerRevision <= 0)
                         throw new InvalidOperationException("Invalid expansion expiry reference.");
                 }
-                else if (!actors.ContainsKey(entry.Owner.Value) || entry.DefinitionId != actors[entry.Owner.Value].DefinitionId)
-                    throw new InvalidOperationException("Invalid expansion event actor.");
+                else if (entry.Kind == ScheduledEventKind.BossTransition)
+                {
+                    if (!actors.TryGetValue(entry.Owner.Value, out var boss) || boss.IsHero ||
+                        !catalog.BossCycles.ContainsKey(entry.DefinitionId) ||
+                        catalog.Enemies[boss.DefinitionId].BehaviorId != entry.DefinitionId || entry.OwnerRevision <= 0)
+                        throw new InvalidOperationException("Invalid expansion Boss cycle event.");
+                }
+                else if (entry.Kind == ScheduledEventKind.PeriodicTick ||
+                    !actors.TryGetValue(entry.Owner.Value, out var actor) || entry.DefinitionId != actor.DefinitionId ||
+                    entry.OwnerRevision <= 0 || entry.Kind == ScheduledEventKind.Revive && (!actor.IsHero || actor.Life != ActorLifeState.Downed))
+                    throw new InvalidOperationException("Invalid expansion event actor/capability.");
             }
             foreach (var cooldown in combat.PowerCooldowns)
                 if (!ownedEffects.Contains(cooldown.Key) || catalog.Effects[cooldown.Key].Cooldown.Microseconds <= 0)
