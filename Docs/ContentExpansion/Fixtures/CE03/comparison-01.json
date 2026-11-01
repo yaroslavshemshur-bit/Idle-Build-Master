@@ -1,0 +1,400 @@
+{
+  "source": "Docs/Content/World_01_04_Ledger.json",
+  "baselineLocationId": "location-01",
+  "baselineAssetSha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d",
+  "changes": [
+    {
+      "locationId": "location-02",
+      "packageTask": "CE09",
+      "ordinaryProfiles": {
+        "baseline": 100,
+        "new": 100
+      },
+      "ordinaryActors": {
+        "baseline": 240,
+        "new": 240
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "baselineComposition": "B",
+          "composition": "AB",
+          "baselineEndDepth": 7.9,
+          "endDepth": 77.9
+        },
+        {
+          "stage": 2,
+          "baselineComposition": "B",
+          "composition": "A",
+          "baselineEndDepth": 14.8,
+          "endDepth": 84.8
+        },
+        {
+          "stage": 3,
+          "baselineComposition": "BB",
+          "composition": "ABF",
+          "baselineEndDepth": 21.7,
+          "endDepth": 91.7
+        },
+        {
+          "stage": 4,
+          "baselineComposition": "FF",
+          "composition": "AA",
+          "baselineEndDepth": 28.6,
+          "endDepth": 98.6
+        },
+        {
+          "stage": 5,
+          "baselineComposition": "A",
+          "composition": "FBB",
+          "baselineEndDepth": 35.5,
+          "endDepth": 105.5
+        },
+        {
+          "stage": 6,
+          "baselineComposition": "ABF",
+          "composition": "ABB",
+          "baselineEndDepth": 42.4,
+          "endDepth": 112.4
+        },
+        {
+          "stage": 7,
+          "baselineComposition": "SSSS",
+          "composition": "ASS",
+          "baselineEndDepth": 49.3,
+          "endDepth": 119.3
+        },
+        {
+          "stage": 8,
+          "baselineComposition": "E",
+          "composition": "E",
+          "baselineEndDepth": 56.2,
+          "endDepth": 126.2
+        },
+        {
+          "stage": 9,
+          "baselineComposition": "SSSSSS",
+          "composition": "AFF",
+          "baselineEndDepth": 63.1,
+          "endDepth": 133.1
+        },
+        {
+          "stage": 10,
+          "baselineComposition": "AFF",
+          "composition": "AAB",
+          "baselineEndDepth": 70,
+          "endDepth": 140
+        }
+      ],
+      "boss": {
+        "baseline": {
+          "depth": 70,
+          "stats": [
+            109,
+            238,
+            64,
+            89
+          ],
+          "normal": 6,
+          "fortify": 5,
+          "hits": 16,
+          "exposed": 6,
+          "exposedBlock": 0.25
+        },
+        "new": {
+          "name": "Quarry Overseer",
+          "ratios": [
+            1.1,
+            2.4,
+            0.8,
+            1.1
+          ],
+          "normal": 6,
+          "fortify": 3,
+          "hits": 12,
+          "exposed": 6,
+          "exposedBlock": 0.25,
+          "id": "location-02.boss",
+          "depth": 140,
+          "stats": [
+            2849.6998794137835,
+            6217.527009630072,
+            2072.5090032100243,
+            2849.6998794137835
+          ],
+          "baseExp": 19600,
+          "itemLevel": 140,
+          "stunDurationCoefficient": 0.2,
+          "proceduralChance": 1,
+          "rewardOncePerRun": true
+        }
+      },
+      "sameOrdinaryFormula": true,
+      "additionalLocationMultiplier": false,
+      "baselineIdsRenamed": [],
+      "fieldPrecision": "New primary/EXP inputs preserve ledger binary64 values as shortest decimal strings; existing Location01 six-decimal inputs are untouched."
+    },
+    {
+      "locationId": "location-03",
+      "packageTask": "CE10",
+      "ordinaryProfiles": {
+        "baseline": 100,
+        "new": 100
+      },
+      "ordinaryActors": {
+        "baseline": 240,
+        "new": 310
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "baselineComposition": "B",
+          "composition": "FF",
+          "baselineEndDepth": 7.9,
+          "endDepth": 147.9
+        },
+        {
+          "stage": 2,
+          "baselineComposition": "B",
+          "composition": "FB",
+          "baselineEndDepth": 14.8,
+          "endDepth": 154.8
+        },
+        {
+          "stage": 3,
+          "baselineComposition": "BB",
+          "composition": "SSSS",
+          "baselineEndDepth": 21.7,
+          "endDepth": 161.7
+        },
+        {
+          "stage": 4,
+          "baselineComposition": "FF",
+          "composition": "AFF",
+          "baselineEndDepth": 28.6,
+          "endDepth": 168.6
+        },
+        {
+          "stage": 5,
+          "baselineComposition": "A",
+          "composition": "FFF",
+          "baselineEndDepth": 35.5,
+          "endDepth": 175.5
+        },
+        {
+          "stage": 6,
+          "baselineComposition": "ABF",
+          "composition": "SSSSSS",
+          "baselineEndDepth": 42.4,
+          "endDepth": 182.4
+        },
+        {
+          "stage": 7,
+          "baselineComposition": "SSSS",
+          "composition": "ABF",
+          "baselineEndDepth": 49.3,
+          "endDepth": 189.3
+        },
+        {
+          "stage": 8,
+          "baselineComposition": "E",
+          "composition": "E",
+          "baselineEndDepth": 56.2,
+          "endDepth": 196.2
+        },
+        {
+          "stage": 9,
+          "baselineComposition": "SSSSSS",
+          "composition": "FFSS",
+          "baselineEndDepth": 63.1,
+          "endDepth": 203.1
+        },
+        {
+          "stage": 10,
+          "baselineComposition": "AFF",
+          "composition": "AFF",
+          "baselineEndDepth": 70,
+          "endDepth": 210
+        }
+      ],
+      "boss": {
+        "baseline": {
+          "depth": 70,
+          "stats": [
+            109,
+            238,
+            64,
+            89
+          ],
+          "normal": 6,
+          "fortify": 5,
+          "hits": 16,
+          "exposed": 6,
+          "exposedBlock": 0.25
+        },
+        "new": {
+          "name": "Raider Captain",
+          "ratios": [
+            1.3,
+            1.8,
+            1.4,
+            1.3
+          ],
+          "normal": 8,
+          "fortify": 2,
+          "hits": 10,
+          "exposed": 5,
+          "exposedBlock": 0.5,
+          "id": "location-03.boss",
+          "depth": 210,
+          "stats": [
+            84731.02201357712,
+            117319.87663418372,
+            91248.79293769844,
+            84731.02201357712
+          ],
+          "baseExp": 44100,
+          "itemLevel": 210,
+          "stunDurationCoefficient": 0.2,
+          "proceduralChance": 1,
+          "rewardOncePerRun": true
+        }
+      },
+      "sameOrdinaryFormula": true,
+      "additionalLocationMultiplier": false,
+      "baselineIdsRenamed": [],
+      "fieldPrecision": "New primary/EXP inputs preserve ledger binary64 values as shortest decimal strings; existing Location01 six-decimal inputs are untouched."
+    },
+    {
+      "locationId": "location-04",
+      "packageTask": "CE11",
+      "ordinaryProfiles": {
+        "baseline": 100,
+        "new": 100
+      },
+      "ordinaryActors": {
+        "baseline": 240,
+        "new": 360
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "baselineComposition": "B",
+          "composition": "AAB",
+          "baselineEndDepth": 7.9,
+          "endDepth": 217.9
+        },
+        {
+          "stage": 2,
+          "baselineComposition": "B",
+          "composition": "FFSS",
+          "baselineEndDepth": 14.8,
+          "endDepth": 224.8
+        },
+        {
+          "stage": 3,
+          "baselineComposition": "BB",
+          "composition": "AFF",
+          "baselineEndDepth": 21.7,
+          "endDepth": 231.7
+        },
+        {
+          "stage": 4,
+          "baselineComposition": "FF",
+          "composition": "SSSSSS",
+          "baselineEndDepth": 28.6,
+          "endDepth": 238.6
+        },
+        {
+          "stage": 5,
+          "baselineComposition": "A",
+          "composition": "AA",
+          "baselineEndDepth": 35.5,
+          "endDepth": 245.5
+        },
+        {
+          "stage": 6,
+          "baselineComposition": "ABF",
+          "composition": "ABFF",
+          "baselineEndDepth": 42.4,
+          "endDepth": 252.4
+        },
+        {
+          "stage": 7,
+          "baselineComposition": "SSSS",
+          "composition": "ASSS",
+          "baselineEndDepth": 49.3,
+          "endDepth": 259.3
+        },
+        {
+          "stage": 8,
+          "baselineComposition": "E",
+          "composition": "E",
+          "baselineEndDepth": 56.2,
+          "endDepth": 266.2
+        },
+        {
+          "stage": 9,
+          "baselineComposition": "SSSSSS",
+          "composition": "AAFF",
+          "baselineEndDepth": 63.1,
+          "endDepth": 273.1
+        },
+        {
+          "stage": 10,
+          "baselineComposition": "AFF",
+          "composition": "ABFSS",
+          "baselineEndDepth": 70,
+          "endDepth": 280
+        }
+      ],
+      "boss": {
+        "baseline": {
+          "depth": 70,
+          "stats": [
+            109,
+            238,
+            64,
+            89
+          ],
+          "normal": 6,
+          "fortify": 5,
+          "hits": 16,
+          "exposed": 6,
+          "exposedBlock": 0.25
+        },
+        "new": {
+          "name": "Citadel Warden",
+          "ratios": [
+            1.35,
+            2.5,
+            0.85,
+            1.25
+          ],
+          "normal": 6,
+          "fortify": 4,
+          "hits": 20,
+          "exposed": 8,
+          "exposedBlock": 0.2,
+          "id": "location-04.boss",
+          "depth": 280,
+          "stats": [
+            2210346.769705702,
+            4093234.758714263,
+            1391699.8179628493,
+            2046617.3793571314
+          ],
+          "baseExp": 78400,
+          "itemLevel": 280,
+          "stunDurationCoefficient": 0.2,
+          "proceduralChance": 1,
+          "rewardOncePerRun": true
+        }
+      },
+      "sameOrdinaryFormula": true,
+      "additionalLocationMultiplier": false,
+      "baselineIdsRenamed": [],
+      "fieldPrecision": "New primary/EXP inputs preserve ledger binary64 values as shortest decimal strings; existing Location01 six-decimal inputs are untouched."
+    }
+  ]
+}
