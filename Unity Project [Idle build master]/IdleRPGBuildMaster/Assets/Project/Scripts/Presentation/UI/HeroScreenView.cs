@@ -7,6 +7,7 @@ namespace IBM.Presentation.UI
     [DefaultExecutionOrder(-100)]
     public sealed class HeroScreenView : MonoBehaviour
     {
+        public CombatHeaderView combatHeader;
         private void Awake() => LowerWindowLayout.Apply(this);
         private void LateUpdate() => LowerWindowLayout.Apply(this);
         public EquipmentScreenPresenter equipment;

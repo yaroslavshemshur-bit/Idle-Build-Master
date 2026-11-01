@@ -1,0 +1,149 @@
+{
+  "implementationCommit": "89a5abc",
+  "files": [
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17.meta",
+      "sha256": "1b81659e568bef88ca5ebcb6444f4d1e6efa7b1c99d0aea1e68a3134c25499b9"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_off.png",
+      "sha256": "eae50845e3294efb0e9f9dfe9a08f297ee8fa3c199c20668386d0e5a88cfe9ae"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_off.png.meta",
+      "sha256": "d3666c0be3fbd2b54a15fae983446f9363fdedc4f7337de34f8d638a2801c24d"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_on.png",
+      "sha256": "77397197245c9aa231b81e3f91488c5b5d4230de29d4a31532327981b3b590d2"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/auto_on.png.meta",
+      "sha256": "ea2327476d3eeaa239c4e014878124ed8aa81574c4fab4d51e029873583962ca"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_complete.png",
+      "sha256": "343bdc709bd005785d5e725e2c58e905f341183121ab98f2229e703f97e91da6"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_complete.png.meta",
+      "sha256": "affc03a35765cc6615f38ad5ac0c54c257beb160fdeabed1f7286a1e5465d3f6"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_pending.png",
+      "sha256": "1bebeb599f793cb75faca0b4b604904809c03410c05afcb6432d13a46e54efbe"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/dot_pending.png.meta",
+      "sha256": "1046ccc0686d1d0e8a4ba1e1c62295f6b36eee9895fe0f344aff95ba6ee130a0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/location_01_green_fields_2560.png",
+      "sha256": "6a097dd737281681f1a3a53022689b92247b15c2dcbf2baed1550e383b6a5ebc"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/location_01_green_fields_2560.png.meta",
+      "sha256": "1ba3e2d78c3a6b91e6cf46e36a09e71474716ec7fce130b01889cbe41a5da9fa"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/readiness_fill.png",
+      "sha256": "dfa0e9e1c3ad531011b4c55cd3493a1b9a5ba015bc57e49240c293a480c757e3"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/CombatR16R17/readiness_fill.png.meta",
+      "sha256": "c3097a6b0080627d32646416192c3ecae34a92343639a20c160d68d7ad0d3d19"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset",
+      "sha256": "a7526f32c4f66fe5f3a3c666818fa33c54223ed377a0c2cfa61d1e1b534699ed"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/HeroScreenBuilder.cs",
+      "sha256": "cdcb3c3d6ce72d4d0e9e84eaa645954cb61267adf2169d6580c3325f7b22b7ad"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R16R17Authoring.cs",
+      "sha256": "69ef9c87866ae2fc132ce38f3cc1d31dedd8da280ebb9871f140e1b6e73019c4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/UI/R16R17Authoring.cs.meta",
+      "sha256": "e791364bdcb6917c5a385f05ad16112adf3f0f8478fdc022510746576288ea00"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/ActorHud.prefab",
+      "sha256": "55fd68e46d5429cdca33284cf5fa65878fe83d9794d77ee07a05cce38007c7aa"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab",
+      "sha256": "fd357a8926c062362b317db71c794ab370145b6bd881cc19ab9c608d07ffbaeb"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ActorHudView.cs",
+      "sha256": "ed9ffdabfb2d4e625a18cdb902be7e5e9d1bd051ad42a2f705c08a1cb9d435e8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/BattleBackdropLayout.cs",
+      "sha256": "dbac883069b81102113c05e6cbc3ec2434b542a828f05886e4ddfeb56a75e54b"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatComposition.cs",
+      "sha256": "4d4174c7184c9065b1e7f935454b0f8d08b8d760585a6192eba8ddb04ab23e15"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatComposition.cs.meta",
+      "sha256": "242945c862a431430ad523c537334a395218ebadec8d2f01466ab66a745781f4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatHeaderView.cs",
+      "sha256": "145b5886c7da0370a93a6882f4f83383ce7594f0590d1538d10a25ab942fbef1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatHeaderView.cs.meta",
+      "sha256": "04c97ad1ea59eb6f5f558e3f35e8eb92b8cc680f9bf1089cf0e45e2b5ddc977e"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenCatalog.cs",
+      "sha256": "bf5054024d44591d8c3b63c20c58754c2829aec79e33675d1faa2e0418ab0206"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs",
+      "sha256": "47c4791313fac0562a299854f3cd45492f278f6e72d9dcff96beabdef53fdc9a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenView.cs",
+      "sha256": "23bf47acb7b0598f84cc014f52e1881278b6f05b679e541fb620ea1a9d09a319"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ShopPanel.cs",
+      "sha256": "84779859b9c8b3f116bd442a80aa82f222d6becabd039a8125d1b13e6a07a2eb"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CollectionsIntegrationTests.cs",
+      "sha256": "7de177b7588f8b805326badd1ed1b5eb3ace3264c1026b6b81a4c15b690b8999"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CollectionsIntegrationUiTests.cs",
+      "sha256": "93ba64443d6be12555cbae28392b9184d9056d42260304f157ed73a35f8e4425"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/InformationPopupTests.cs",
+      "sha256": "fa4dc49944c2b353e0b4954902c44cd10650299bb8f10aba13a5cfff2dc8d641"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R16R17CombatLayoutTests.cs",
+      "sha256": "c1e19b5cfd1fbc884e65bf247f5da5f6ab5b7dc3d5eb3bc0602fdc35ba0fba6c"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R16R17CombatLayoutTests.cs.meta",
+      "sha256": "8bea6c8c1e864e0d36dec3cf1038e5c2b68d74005cc23069271e30ca829d97b1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/WorldIntegrationTests.cs",
+      "sha256": "9392fa617c9bb0b90041c34c80b70670ae617187b1322db867bf9954dd24ddd4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Scenes/HeroScreen.unity",
+      "sha256": "9acc25dd06011671a09b25525078aa89b37d30168159b60c6fc2dcf414203bd7"
+    }
+  ]
+}

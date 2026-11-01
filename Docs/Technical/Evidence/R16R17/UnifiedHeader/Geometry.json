@@ -1,0 +1,46 @@
+[
+  {
+    "width": 1206,
+    "height": 2622,
+    "safeTop": 180,
+    "safeBottom": 102,
+    "buttonSide": 156.04,
+    "upperFeetBelowGround": true,
+    "controlsClearUpperHUD": true,
+    "controlsClearBossHUD": true,
+    "lowerFeetAboveAuto": true
+  },
+  {
+    "width": 1080,
+    "height": 1920,
+    "safeTop": 72,
+    "safeBottom": 48,
+    "buttonSide": 118.26268656716417,
+    "upperFeetBelowGround": true,
+    "controlsClearUpperHUD": true,
+    "controlsClearBossHUD": true,
+    "lowerFeetAboveAuto": true
+  },
+  {
+    "width": 1206,
+    "height": 2622,
+    "safeTop": 0,
+    "safeBottom": 0,
+    "buttonSide": 176.532,
+    "upperFeetBelowGround": true,
+    "controlsClearUpperHUD": true,
+    "controlsClearBossHUD": true,
+    "lowerFeetAboveAuto": true
+  },
+  {
+    "width": 1080,
+    "height": 1920,
+    "safeTop": 144,
+    "safeBottom": 96,
+    "buttonSide": 109.54268656716418,
+    "upperFeetBelowGround": true,
+    "controlsClearUpperHUD": true,
+    "controlsClearBossHUD": true,
+    "lowerFeetAboveAuto": true
+  }
+]

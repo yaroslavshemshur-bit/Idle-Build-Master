@@ -1,0 +1,1124 @@
+{
+  "note": "Initial scoped run before correcting two stale test assertions; zero-test filters are not passes. Not final verification.",
+  "runs": [
+    {
+      "name": "R16R17CombatLayoutTests",
+      "status": "completed",
+      "duration": 0.65,
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.AuthoredHeaderUsesRequiredGroupsAndCurrentAutoState",
+          "Status": "Passed",
+          "Duration": 0.3002098,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.CompactPrefabKeepsInspectAndBakedAlphaBounds",
+          "Status": "Passed",
+          "Duration": 0.0043316,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,180,102)",
+          "Status": "Passed",
+          "Duration": 0.006838,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,72,48)",
+          "Status": "Passed",
+          "Duration": 0.0001356,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,0,0)",
+          "Status": "Passed",
+          "Duration": 0.0001219,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,144,96)",
+          "Status": "Passed",
+          "Duration": 0.0001148,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.SlotsSurviveRemovalAndResetForNewEncounter",
+          "Status": "Passed",
+          "Duration": 0.0020697,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Этап\",\"location-03\",2,\"Этап 3-2\")",
+          "Status": "Passed",
+          "Duration": 0.0007005,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Stage\",\"location-01\",6,\"Stage 1-6\")",
+          "Status": "Passed",
+          "Duration": 0.000085,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "CombatParticipantTests",
+      "status": "completed",
+      "duration": 3.09,
+      "summary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.BossCycleNumbersAndTransitionsFollowAuthoredMechanics",
+          "Status": "Passed",
+          "Duration": 0.2643023,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.DefeatAndEndStopEffectsAndComparisonAndDoNotPersistInspection",
+          "Status": "Passed",
+          "Duration": 0.7988663,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.DownedHeroUsesRealRecoveryAndFrozenEnemyTimers",
+          "Status": "Passed",
+          "Duration": 0.0124364,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.EffectDetailsReturnToSameParticipantAndScrollWithoutRebuildingRows",
+          "Status": "Passed",
+          "Duration": 0.2945703,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ExpectedBlockBypassUsesActualPolicyOutcomesWithoutRng",
+          "Status": "Passed",
+          "Duration": 0.0173364,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.NewFightWithSameIdsCannotReplaceSelectedParticipant",
+          "Status": "Passed",
+          "Duration": 0.1838775,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"ru\",False)",
+          "Status": "Passed",
+          "Duration": 0.2640955,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"en\",False)",
+          "Status": "Passed",
+          "Duration": 0.2959933,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"en\",True)",
+          "Status": "Passed",
+          "Duration": 0.2187036,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"ru\",True)",
+          "Status": "Passed",
+          "Duration": 0.2673112,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"str\")",
+          "Status": "Passed",
+          "Duration": 0.0155598,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"vit\")",
+          "Status": "Passed",
+          "Duration": 0.0129384,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"agi\")",
+          "Status": "Passed",
+          "Duration": 0.0158448,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"dex\")",
+          "Status": "Passed",
+          "Duration": 0.0144503,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(False)",
+          "Status": "Passed",
+          "Duration": 0.0338697,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(True)",
+          "Status": "Passed",
+          "Duration": 0.0432737,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "InformationPopupTests",
+      "status": "completed",
+      "duration": 1.36,
+      "summary": {
+        "total": 10,
+        "passed": 9,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.ApprovedHeaderUsesFullTransparentAssetAndTwentyPixelOverlap",
+          "Status": "Passed",
+          "Duration": 0.1363994,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.CloseRoutesOnlyClosePopupAndConsumeCancel",
+          "Status": "Passed",
+          "Duration": 0.0694223,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.EffectExpirationDoesNotSwitchToAnotherApplicationAndNeverCommandsGameplay",
+          "Status": "Failed",
+          "Duration": 0.1114061,
+          "Message": "  Expected: String containing \"1.2\"\r\n  But was:  \"1,2с\"\r\n",
+          "StackTrace": "at IBM.Tests.EditMode.InformationPopupTests.EffectExpirationDoesNotSwitchToAnotherApplicationAndNeverCommandsGameplay () [0x000c3] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\InformationPopupTests.cs:73\r\n"
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.EffectProjectionCopiesActualIdentityDurationAndSourceWithoutChangingSave",
+          "Status": "Passed",
+          "Duration": 0.0796626,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.InteriorClickDoesNotBubbleToDismissButton",
+          "Status": "Passed",
+          "Duration": 0.0713408,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.LongContentFitsSafeAreaAndLeavesCloseControlsOutsideScroll(1206,2622,\"ru\",False)",
+          "Status": "Passed",
+          "Duration": 0.1126583,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.LongContentFitsSafeAreaAndLeavesCloseControlsOutsideScroll(1080,1920,\"en\",False)",
+          "Status": "Passed",
+          "Duration": 0.1518062,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.LongContentFitsSafeAreaAndLeavesCloseControlsOutsideScroll(1206,2622,\"en\",True)",
+          "Status": "Passed",
+          "Duration": 0.113613,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.LongContentFitsSafeAreaAndLeavesCloseControlsOutsideScroll(1080,1920,\"ru\",True)",
+          "Status": "Passed",
+          "Duration": 0.1186137,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.InformationPopupTests.ReopenResetsOldDataAndScrollWhileLiveUpdatePreservesPosition",
+          "Status": "Passed",
+          "Duration": 0.0886447,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "LowerWindowLayoutTests",
+      "status": "completed",
+      "duration": 1.96,
+      "summary": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.AllWindowBackgroundsAndHeadersFollowHeroAsSingleSkinSource(1206,2622)",
+          "Status": "Passed",
+          "Duration": 0.1267911,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.AllWindowBackgroundsAndHeadersFollowHeroAsSingleSkinSource(1080,1920)",
+          "Status": "Passed",
+          "Duration": 0.0612123,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CandidateAndPreparationHeaderMeshMatchesHeroAtSamePlateSize(1206,2622,False)",
+          "Status": "Passed",
+          "Duration": 0.1084504,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CandidateAndPreparationHeaderMeshMatchesHeroAtSamePlateSize(1080,1920,False)",
+          "Status": "Passed",
+          "Duration": 0.0562822,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CandidateAndPreparationHeaderMeshMatchesHeroAtSamePlateSize(1206,2622,True)",
+          "Status": "Passed",
+          "Duration": 0.0554644,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CandidateAndPreparationHeaderMeshMatchesHeroAtSamePlateSize(1080,1920,True)",
+          "Status": "Passed",
+          "Duration": 0.0567749,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CurrentLocalizedTitlesFitTheirRealReservedZones(1206,2622,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0649623,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CurrentLocalizedTitlesFitTheirRealReservedZones(1080,1920,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0584601,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CurrentLocalizedTitlesFitTheirRealReservedZones(1206,2622,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0606101,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.CurrentLocalizedTitlesFitTheirRealReservedZones(1080,1920,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0983379,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.LongHeadingsExpandWithoutMovingLeftEdgeOrCoveringControls(1206,2622,\"Сравнение экипировки\")",
+          "Status": "Passed",
+          "Duration": 0.0579576,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.LongHeadingsExpandWithoutMovingLeftEdgeOrCoveringControls(1080,1920,\"Equipment comparison\")",
+          "Status": "Passed",
+          "Duration": 0.0587511,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.LongHeadingsExpandWithoutMovingLeftEdgeOrCoveringControls(1206,2622,\"Подготовка к ресету\")",
+          "Status": "Passed",
+          "Duration": 0.06336,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.LongHeadingsExpandWithoutMovingLeftEdgeOrCoveringControls(1080,1920,\"Permanent collection bonuses\")",
+          "Status": "Passed",
+          "Duration": 0.0635289,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ModalSurfacesAreExcludedAndDirectResetPreparationUsesStandardHeader",
+          "Status": "Passed",
+          "Duration": 0.0625616,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ProductionWindowsAndHeaderBaselinesMatchHero(1206,2622,False)",
+          "Status": "Passed",
+          "Duration": 0.0629507,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ProductionWindowsAndHeaderBaselinesMatchHero(1080,1920,False)",
+          "Status": "Passed",
+          "Duration": 0.0756507,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ProductionWindowsAndHeaderBaselinesMatchHero(1206,2622,True)",
+          "Status": "Passed",
+          "Duration": 0.1040831,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ProductionWindowsAndHeaderBaselinesMatchHero(1080,1920,True)",
+          "Status": "Passed",
+          "Duration": 0.0931355,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ReflowKeepsScrollBelowHeaderAndPreservesPositions(1206,2622)",
+          "Status": "Passed",
+          "Duration": 0.0666524,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.LowerWindowLayoutTests.ReflowKeepsScrollBelowHeaderAndPreservesPositions(1080,1920)",
+          "Status": "Passed",
+          "Duration": 0.0608676,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "WorldIntegrationTests",
+      "status": "completed",
+      "duration": 7.95,
+      "summary": {
+        "total": 35,
+        "passed": 34,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ActualResetDropsOldWorldSelectionAndRestoresRunStart",
+          "Status": "Passed",
+          "Duration": 0.5313405,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ActualRowButtonsBrowseWithoutFarmCommands",
+          "Status": "Passed",
+          "Duration": 0.1766486,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,False,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.217923,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,True,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.2742377,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,False,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.2169129,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,True,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.1892254,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,False,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.2937813,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1206,2622,True,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.1931356,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,False,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.1797681,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ApprovedWorldGeometrySupportsLongLabelsSafeAreaAndLastStage(1080,1920,True,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.2145617,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.AutoPushBadgeRefreshDoesNotChangeBrowsedStage",
+          "Status": "Passed",
+          "Duration": 0.3477524,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BackKeepsLocationsScrollWithScrollableFixture",
+          "Status": "Passed",
+          "Duration": 0.1975503,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BottomTabLeavesWorldNormally",
+          "Status": "Failed",
+          "Duration": 0.15852,
+          "Message": "  Expected: True\r\n  But was:  False\r\n",
+          "StackTrace": "at IBM.Tests.EditMode.WorldIntegrationTests+<>c.<BottomTabLeavesWorldNormally>b__19_0 (IBM.Presentation.UI.HeroScreenPresenter h, IBM.Presentation.GameRoot g, IBM.Tests.EditMode.WorldIntegrationTests+Saves s) [0x00028] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:76\r\nat IBM.Tests.EditMode.WorldIntegrationTests.WithUI (System.Action`3[T1,T2,T3] test) [0x001d8] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:67\r\nat IBM.Tests.EditMode.WorldIntegrationTests.BottomTabLeavesWorldNormally () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\WorldIntegrationTests.cs:76\r\n"
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.BrowseLockedStageDoesNotChangeFarmOrSave",
+          "Status": "Passed",
+          "Duration": 0.2409287,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CloseReturnsToPreviousEquipmentPanel",
+          "Status": "Passed",
+          "Duration": 0.1502705,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CloseReturnsToUnresolvedEquipmentCandidate",
+          "Status": "Passed",
+          "Duration": 0.1604627,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CollectionSourceOpensStageWithoutFarming",
+          "Status": "Passed",
+          "Duration": 0.2425483,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CombatTicksRetainRowsSelectionAndScroll",
+          "Status": "Passed",
+          "Duration": 0.2328084,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.CurrentCompletedLocationKeepsBothCurrentAndBossStatusesWithoutOverlap",
+          "Status": "Passed",
+          "Duration": 0.1602785,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.FailedSaveShowsReasonAndRollsBack",
+          "Status": "Passed",
+          "Duration": 0.1898414,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ImportedArtHasUsableSliceCentersAndSavedScreenReferences",
+          "Status": "Passed",
+          "Duration": 0.2044782,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LanguageUsesSharedTablesAndPreservesSelection",
+          "Status": "Passed",
+          "Duration": 0.1889378,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LargeLocationCountersGrowCardInsteadOfOverlappingProgress(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.1549222,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LargeLocationCountersGrowCardInsteadOfOverlappingProgress(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.1637518,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.LoadRemovesAccessAndInvalidatesPressedFarmButton",
+          "Status": "Passed",
+          "Duration": 0.2284505,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.MandatoryChoiceClosesWorldAndPreventsReopening",
+          "Status": "Passed",
+          "Duration": 0.1637121,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.NewRunClosesWorldAndInvalidatesOldSelection",
+          "Status": "Passed",
+          "Duration": 0.2067073,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OldPointerCannotFarmNewlySelectedStage",
+          "Status": "Passed",
+          "Duration": 0.2513429,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OnlyBrowsedStageHasBlueOutlineAndLocationNumberIsNotDuplicated",
+          "Status": "Passed",
+          "Duration": 0.1747084,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.OrdinaryHudButtonOpensWorldAndKeepsFiveTabsAndBattle",
+          "Status": "Passed",
+          "Duration": 0.1506779,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.RejectedFarmShowsReasonAndKeepsAutoPushCombatAndSave",
+          "Status": "Passed",
+          "Duration": 0.1944352,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ResetPreparationAllowsWorldBrowsingWithoutPauseOrMutation",
+          "Status": "Passed",
+          "Duration": 0.2729676,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ShortLayoutKeepsThreeLargeRowsAndUsesOuterScroll",
+          "Status": "Passed",
+          "Duration": 0.1895345,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.SuccessfulFarmRefreshesHudAndPersistsFreshBattle",
+          "Status": "Passed",
+          "Duration": 0.1911202,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.WorldIntegrationTests.ViewRoundTripRestoresWorldTargetAndStageScroll",
+          "Status": "Passed",
+          "Duration": 0.3170646,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "R12RewardsUiTests",
+      "status": "completed",
+      "duration": 0.64,
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.0010789,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.OfflineAndServiceErrorsHaveDistinctMessages(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0002069,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1206,2622)",
+          "Status": "Passed",
+          "Duration": 0.1765298,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R12RewardsUiTests.RewardsEntryKeepsWalletsAndSeparateClaims(1080,1920)",
+          "Status": "Passed",
+          "Duration": 0.0601338,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "R13ShopTests",
+      "status": "completed",
+      "duration": 1.36,
+      "summary": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.ActualRootNavigationAndPurchaseUiWaitForConfirmedSave",
+          "Status": "Passed",
+          "Duration": 0.2011951,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.AuthoredCatalogAndStatSourcesAgree",
+          "Status": "Passed",
+          "Duration": 0.0119762,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.CarryRequiresClaimAndCostsTwoHundredThenTwoThousand",
+          "Status": "Passed",
+          "Duration": 0.0086215,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.CatalogChangeRequiresReconfirmation",
+          "Status": "Passed",
+          "Duration": 0.0085873,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.DepartureFreezesCapAndRejectsPurchasesUntilSettlement",
+          "Status": "Passed",
+          "Duration": 0.0090067,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.EditableShopHasSixRowsAndNoAvailableProductionAd(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.1668242,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.EditableShopHasSixRowsAndNoAvailableProductionAd(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.0601901,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(49L,False)",
+          "Status": "Passed",
+          "Duration": 0.0093849,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(50L,True)",
+          "Status": "Passed",
+          "Duration": 0.0095725,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(long.MaxValue,True)",
+          "Status": "Passed",
+          "Duration": 0.008276,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.PurchaseAndAdRewardUseVerifiedGeneration(BeforePublish)",
+          "Status": "Passed",
+          "Duration": 0.1136345,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.PurchaseAndAdRewardUseVerifiedGeneration(AfterPublish)",
+          "Status": "Passed",
+          "Duration": 0.0694693,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(3,False)",
+          "Status": "Passed",
+          "Duration": 0.0115823,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(3,True)",
+          "Status": "Passed",
+          "Duration": 0.0089689,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(4,False)",
+          "Status": "Passed",
+          "Duration": 0.0090207,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(4,True)",
+          "Status": "Passed",
+          "Duration": 0.0090931,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.VitalityPurchasePreservesHpFractionAndCombatProgress",
+          "Status": "Passed",
+          "Duration": 0.0124028,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"str\")",
+          "Status": "Passed",
+          "Duration": 0.0833664,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"vit\")",
+          "Status": "Passed",
+          "Duration": 0.0373682,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"agi\")",
+          "Status": "Passed",
+          "Duration": 0.0765479,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"dex\")",
+          "Status": "Passed",
+          "Duration": 0.0344524,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"offline\")",
+          "Status": "Passed",
+          "Duration": 0.0748315,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "R14CarryUiTests",
+      "status": "completed",
+      "duration": 0.82,
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R14CarryUiTests.RealPreparationSelectsOnlyAfterSaveAndUsesShopConfirmation(\"ru\",1206,2622)",
+          "Status": "Passed",
+          "Duration": 0.320114,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R14CarryUiTests.RealPreparationSelectsOnlyAfterSaveAndUsesShopConfirmation(\"en\",1080,1920)",
+          "Status": "Passed",
+          "Duration": 0.1990648,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "SettingsIntegrationTests",
+      "status": "completed",
+      "duration": 4.97,
+      "summary": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.AccountStatesUseOnlyProviderProfileAndUnsubscribeOnClose",
+          "Status": "Passed",
+          "Duration": 0.3204803,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ConfirmedResetPreservesSettingsAndDropsPreviousCombatFeedback",
+          "Status": "Passed",
+          "Duration": 0.2704915,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DifferentRunDropsPendingNumbersAndRestoresCamera",
+          "Status": "Passed",
+          "Duration": 0.1659979,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.DisablingFeedbackDetachesPortAndReenableResubscribesExactlyOnce",
+          "Status": "Passed",
+          "Duration": 0.1876769,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess",
+          "Status": "Passed",
+          "Duration": 0.289402,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.GearReadsRealValuesAndEveryControlAppliesImmediatelyWithoutChangingGameState",
+          "Status": "Passed",
+          "Duration": 0.2355966,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.MandatoryChoiceClosesSettingsAndRejectsGearWithoutPausingCombat",
+          "Status": "Passed",
+          "Duration": 0.2813078,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.2533137,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.2197335,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.OppositePresentationPreferencesProduceIdenticalSeededBattleAndRng",
+          "Status": "Passed",
+          "Duration": 0.4655048,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealPlayerPrefsStoreRestoresAllPreferencesAndPreservesOriginalPlayerData",
+          "Status": "Passed",
+          "Duration": 0.0093931,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RealRootEventsDriveNumbersWhileSettingsRemainOpenWithoutDuplicateBinding",
+          "Status": "Passed",
+          "Duration": 0.2209293,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.RebindingOpenWindowDetachesThePreviousRuntime",
+          "Status": "Passed",
+          "Duration": 0.205278,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedFlashesChangesOnlyActorTintAndFloatingNumberBudgetIsBounded",
+          "Status": "Passed",
+          "Duration": 0.2810051,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReducedModeFlushesOnChangeAndFeedbackSwitchesApplyImmediately",
+          "Status": "Passed",
+          "Duration": 0.2482929,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{invalid\")",
+          "Status": "Passed",
+          "Duration": 0.0094164,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"version\\\":2,\\\"music\\\":0}\")",
+          "Status": "Passed",
+          "Duration": 0.0088056,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReloadPreservesDefaultsForMissingCorruptOrUnsupportedData(\"{\\\"music\\\":0.25}\")",
+          "Status": "Passed",
+          "Duration": 0.0081322,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.ReopeningAndClosingDoesNotAccumulateAccountOrPreferenceSubscriptions",
+          "Status": "Passed",
+          "Duration": 0.3661482,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.SettingsViewRestoresThroughExistingGameplayViewContract",
+          "Status": "Passed",
+          "Duration": 0.3280048,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.UnconfiguredAccountUsesRealServiceAndAuthoredAudioRemainsExplicitlySilent",
+          "Status": "Passed",
+          "Duration": 0.2706113,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    {
+      "name": "CollectionsIntegrationUiTests",
+      "status": "completed",
+      "duration": 0,
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": []
+    }
+  ]
+}

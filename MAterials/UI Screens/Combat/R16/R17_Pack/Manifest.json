@@ -1,0 +1,296 @@
+{
+  "reference": "R17_Generated/04_Auto_On.png",
+  "assets": [
+    {
+      "id": "button_dark",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Hud_button.png",
+      "sourceSha256": "51cf2694369aa2a9815bc1907f1dff6e563cb1dd6f00348337cd03bd15d74ce0",
+      "sha256": "3fbad349dd464d5ffa4953c49f895736d45f353cb27913a17b05b920b6cb554b",
+      "width": 325,
+      "height": 322,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "button_auto",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Yellow_Button.png",
+      "sourceSha256": "ac25d99e54d1d1f4e690cbdb7f23ae872b301092c00ea5e3d4216f068606f107",
+      "sha256": "8f26a5d52003546146548ba6a1e9a28d9053f251d63c5e37759f9c5a580ad25b",
+      "width": 197,
+      "height": 64,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "icon_settings",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Settings Icon.png",
+      "sourceSha256": "d73d4184b3bd10f15187817f2eb0c662dd23325b538925f6ec058f494a2d36b2",
+      "sha256": "108c8fb838bc48e14acea65271fa60d9dfc4dd89b4cd4ee499ec996fb9fae667",
+      "width": 168,
+      "height": 168,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "icon_collections",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Cards_Icon.png",
+      "sourceSha256": "db4c5fda659ed2ea7f12286dfa95d84465d33655e7dce4bb579a0396ff2d101a",
+      "sha256": "b37baf5e85214e720ee0c19126b4886f3d8fae30dc63fe34f460d8d58775e6f7",
+      "width": 192,
+      "height": 225,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "icon_world",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Map_Icon_nav.png",
+      "sourceSha256": "2ef8c52c2053ea25481e80261511b8d1477a1bb59c979aaa096506424aa4340f",
+      "sha256": "3bbe7c070eafc728b42a66c3379d2cc1e88719ca03ad3fa27012ab8515966f73",
+      "width": 81,
+      "height": 75,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "panel_stage",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Stage_Back.png",
+      "sourceSha256": "c106215d9d0cee9b64d343846866e2ee1fb539458fc96bc107b7cf30724916bb",
+      "sha256": "8e0d8e2a2d78b8787d425bc1b8911e1f3a08e2a2c57e1fbc41642a016c64b6c3",
+      "width": 240,
+      "height": 100,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "panel_exp",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/EXP_Back.png",
+      "sourceSha256": "c5fd85e5519bc5dfc08c8cb7f8eaf89fea797dc5d23a964f8f4b2e234d2a96c9",
+      "sha256": "5ceb8041c1243b1ce493bd465af882e8ba0788824155928468bbb812f27f1a57",
+      "width": 300,
+      "height": 120,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "icon_exp",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Exp_icon.png",
+      "sourceSha256": "bea24ce86574c74982a7def48ca78b460f7adb94b789d91570bfa30c30a916df",
+      "sha256": "ebdd75726bd1a21b3e5d30efe0ed43e331f9409158f4775093fe398a812f37b2",
+      "width": 70,
+      "height": 70,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "bar_back",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Combat_Bar_Back.png",
+      "sourceSha256": "f39e5655969e111c294be17ab666816aad12fcb558853bdc2d0aebd585c42938",
+      "sha256": "5cbce63ac6966bfa61b0668546cfff0bcee7041933f6ccd12ef52d9f9228c46f",
+      "width": 160,
+      "height": 26,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "hp_fill",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Combat_HP_Fill.png",
+      "sourceSha256": "c1bda8a5f899cd0d8c22af66a7e9e95796e874071e6ef0af63807611fa707aef",
+      "sha256": "44d8bdea94131839da698dc89e898848dfbad4c7852766a42f066ea97213b922",
+      "width": 154,
+      "height": 20,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "target",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Combat_Target.png",
+      "sourceSha256": "5fc938b6b8565b031da3475e2528073b87fa83badae949bb2696ad4484885072",
+      "sha256": "724d29cf928c0fc26c8f5703876fde7759fb4ef28f2a9e9747e1ef68e939e668",
+      "width": 48,
+      "height": 45,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "notification",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Red_Notification.png",
+      "sourceSha256": "d1ce738f5f888fe0cabbd758cfb4dd385d4c0606b3ba3fdd13f48a83c06d28e0",
+      "sha256": "325555f665579661c6689911280877a3247d2c4a46714bbf309bb83065c2fd5c",
+      "width": 30,
+      "height": 31,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "effect_sword",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Effect_Sword.png",
+      "sourceSha256": "50d5beb3d15a66696c33a2ab51db59dd03eba428cadee51eee92bfde8694b32d",
+      "sha256": "ff283933783df640c64aceb871d82ca02450b32bafb94b032019b8741631b740",
+      "width": 387,
+      "height": 394,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "effect_shield",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Effect_Shield.png",
+      "sourceSha256": "9eeeb16ed93555fa057d2bc04e3eb043395c624238c59c1c34052ca926082e7c",
+      "sha256": "c22d95ca48e4ef76567a878e1d9aaa02843bd42cca2bbbccd3f70571eae00383",
+      "width": 425,
+      "height": 392,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "effect_fire",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Effect_Fire.png",
+      "sourceSha256": "dfd7ddfe71e219c035447f4d0db93720592b2611dbacadd6abcc99809bbf709f",
+      "sha256": "2948f7385ffbe5ef48b331edbcead765651557d3249e3562333e50370115138c",
+      "width": 429,
+      "height": 569,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "effect_holder",
+      "source": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/Owner/Effect_Holder.png",
+      "sourceSha256": "4398889d74151834e96143aed67744a01f1ddcba44c64700accd4ecad0770190",
+      "sha256": "0476ef330618a02aae92f95e81915c9d04195806923dc9fe0d041e2a9b196da6",
+      "width": 61,
+      "height": 61,
+      "alpha": true,
+      "processing": "lossless PNG re-encode, pixels preserved"
+    },
+    {
+      "id": "auto_on",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Sources/auto_on.png",
+      "sourceSha256": "a2c98f94a71aacc5cf04ecf628243ac308898efe40e5443af13fe4442b071fab",
+      "sha256": "77397197245c9aa231b81e3f91488c5b5d4230de29d4a31532327981b3b590d2",
+      "width": 256,
+      "height": 175,
+      "alpha": true,
+      "processing": "trim transparent padding, uniform downsample"
+    },
+    {
+      "id": "auto_off",
+      "source": "MAterials/UI Screens/Combat/R16/R17_Pack/Sources/auto_off.png",
+      "sourceSha256": "0240683ce3093abd2152c367922ef7b9ccc52dd96eed1f659e2c6d9116978674",
+      "sha256": "eae50845e3294efb0e9f9dfe9a08f297ee8fa3c199c20668386d0e5a88cfe9ae",
+      "width": 256,
+      "height": 251,
+      "alpha": true,
+      "processing": "trim transparent padding, uniform downsample"
+    },
+    {
+      "id": "readiness_fill",
+      "source": "native UI vector primitive",
+      "width": 256,
+      "height": 20,
+      "sha256": "dfa0e9e1c3ad531011b4c55cd3493a1b9a5ba015bc57e49240c293a480c757e3",
+      "alpha": true,
+      "suggestedSliceBorder": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "id": "dot_complete",
+      "source": "native UI vector primitive",
+      "width": 40,
+      "height": 40,
+      "sha256": "343bdc709bd005785d5e725e2c58e905f341183121ab98f2229e703f97e91da6",
+      "alpha": true
+    },
+    {
+      "id": "dot_pending",
+      "source": "native UI vector primitive",
+      "width": 40,
+      "height": 40,
+      "sha256": "1bebeb599f793cb75faca0b4b604904809c03410c05afcb6432d13a46e54efbe",
+      "alpha": true
+    }
+  ],
+  "backgroundSha256": "6a097dd737281681f1a3a53022689b92247b15c2dcbf2baed1550e383b6a5ebc",
+  "checks": [
+    {
+      "name": "1206x2622_safe_6_on",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "green arrows",
+      "floorClear": true
+    },
+    {
+      "name": "1206x2622_safe_6_off",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "red square",
+      "floorClear": true
+    },
+    {
+      "name": "1206x2622_safe_boss_on",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "green arrows",
+      "floorClear": true
+    },
+    {
+      "name": "1206x2622_safe_boss_off",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "red square",
+      "floorClear": true
+    },
+    {
+      "name": "1080x1920_safe_6_on",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "green arrows",
+      "floorClear": true
+    },
+    {
+      "name": "1080x1920_safe_6_off",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "red square",
+      "floorClear": true
+    },
+    {
+      "name": "1080x1920_safe_boss_on",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "green arrows",
+      "floorClear": true
+    },
+    {
+      "name": "1080x1920_safe_boss_off",
+      "geometryEqual": true,
+      "geometryFailures": 0,
+      "stageDots": 10,
+      "completedDots": 6,
+      "auto": "red square",
+      "floorClear": true
+    }
+  ],
+  "limits": [
+    "Offline paper assembly, not Unity.",
+    "Lower window and navigation are reference image fragments, not runtime captures.",
+    "Existing sprites and R15 body geometry reused.",
+    "Suggested slice borders require importer validation."
+  ]
+}

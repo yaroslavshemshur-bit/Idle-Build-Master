@@ -11,7 +11,7 @@ namespace IBM.Presentation.UI
     public sealed class HeroCombatFeedback:MonoBehaviour
     {
         sealed class Emission{public ulong actor;public GameNumber amount;public bool healing;public Vector3? position;}
-        sealed class Floating{public TMP_Text text;public Vector2 origin;public float born;}
+        sealed class Floating{public ulong actor;public TMP_Text text;public Vector2 origin;public float born;}
         public SettingsRuntime runtime;
         public Action VibrateForTests;
         public int VibrationCount{get;private set;}public int ShakeCount{get;private set;}
@@ -66,7 +66,7 @@ namespace IBM.Presentation.UI
         public void Observe(ulong actor,GameNumber amount,bool healing,bool isHero)
         {
             if(numbers==null||amount.CompareTo(GameNumber.Zero)<=0)return;
-            numbers.Add(actor,amount,healing,Time.unscaledTime,runtime.Preferences.Current.reducedNumbers);
+            numbers.Add(actor,amount,healing,Time.unscaledTime,healing||runtime.Preferences.Current.reducedNumbers);
             if(!healing){hero.PulseActor(actor,C.flashSeconds);if(isHero)HeroHit(Time.unscaledTime);else runtime.audioManager.Play("hit");}
         }
         public void HeroHit(float now)
@@ -97,12 +97,15 @@ namespace IBM.Presentation.UI
             foreach(var e in queue)
             {
                 Vector3 p;if(e.position.HasValue)p=e.position.Value;else if(!hero.TryDamageAnchor(e.actor,out p))continue;
+                // Keep at most three readable labels at one actor, including ungrouped hits.
+                int count=0;for(int i=active.Count-1;i>=0;i--)if(active[i].actor==e.actor){if(++count>=3)Recycle(i);else active[i].origin+=Vector2.up*44;}
                 var text=pool.Count>0?pool.Pop():Instantiate(C.numberPrefab,hero.view.actorHudLayer);
                 if(active.Count>=Mathf.Max(1,C.numberBudget))Recycle(0);
                 var rect=(RectTransform)text.transform;rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.pivot=new Vector2(.5f,.5f);rect.sizeDelta=new Vector2(300,90);rect.localScale=Vector3.one;
                 rect.position=p;var origin=rect.anchoredPosition;origin.x+=(EmittedCount%3-1)*18;
+                text.enableAutoSizing=false;text.fontSize=40;text.outlineWidth=.2f;text.outlineColor=Color.black;
                 text.text=(e.healing?"+":"−")+UiNumber.Format(e.amount);text.color=e.healing?new Color(.2f,1,.3f):new Color(1,.86f,.3f);
-                text.gameObject.SetActive(true);active.Add(new Floating{text=text,origin=origin,born=Time.unscaledTime});
+                text.gameObject.SetActive(true);active.Add(new Floating{actor=e.actor,text=text,origin=origin,born=Time.unscaledTime});
                 EmittedCount++;NumberShown?.Invoke(e.actor,e.amount,e.healing);
             }
             queue.Clear();

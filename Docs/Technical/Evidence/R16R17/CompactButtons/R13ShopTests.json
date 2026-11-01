@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "duration": 1.99,
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.ActualRootNavigationAndPurchaseUiWaitForConfirmedSave",
+      "Status": "Passed",
+      "Duration": 0.6739497,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.AuthoredCatalogAndStatSourcesAgree",
+      "Status": "Passed",
+      "Duration": 0.014408,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.CarryRequiresClaimAndCostsTwoHundredThenTwoThousand",
+      "Status": "Passed",
+      "Duration": 0.0163795,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.CatalogChangeRequiresReconfirmation",
+      "Status": "Passed",
+      "Duration": 0.0105827,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.DepartureFreezesCapAndRejectsPurchasesUntilSettlement",
+      "Status": "Passed",
+      "Duration": 0.0105531,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.EditableShopHasSixRowsAndNoAvailableProductionAd(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.1334119,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.EditableShopHasSixRowsAndNoAvailableProductionAd(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.0821604,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(49L,False)",
+      "Status": "Passed",
+      "Duration": 0.0115435,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(50L,True)",
+      "Status": "Passed",
+      "Duration": 0.0111031,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.ExactLongBoundaryAndRollback(long.MaxValue,True)",
+      "Status": "Passed",
+      "Duration": 0.0147231,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.PurchaseAndAdRewardUseVerifiedGeneration(BeforePublish)",
+      "Status": "Passed",
+      "Duration": 0.1451425,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.PurchaseAndAdRewardUseVerifiedGeneration(AfterPublish)",
+      "Status": "Passed",
+      "Duration": 0.1144159,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(3,False)",
+      "Status": "Passed",
+      "Duration": 0.0127624,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(3,True)",
+      "Status": "Passed",
+      "Duration": 0.0101528,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(4,False)",
+      "Status": "Passed",
+      "Duration": 0.0137091,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(4,True)",
+      "Status": "Passed",
+      "Duration": 0.0104589,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.VitalityPurchasePreservesHpFractionAndCombatProgress",
+      "Status": "Passed",
+      "Duration": 0.0238003,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"str\")",
+      "Status": "Passed",
+      "Duration": 0.0675331,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"vit\")",
+      "Status": "Passed",
+      "Duration": 0.0768451,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"agi\")",
+      "Status": "Passed",
+      "Duration": 0.0936034,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"dex\")",
+      "Status": "Passed",
+      "Duration": 0.0374143,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R13ShopTests.WholeLinePricesAndDurableLevelReceipt(\"offline\")",
+      "Status": "Passed",
+      "Duration": 0.0711259,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

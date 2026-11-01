@@ -1,0 +1,38 @@
+{
+  "uniquePassed": 55,
+  "suites": {
+    "LowerWindowLayoutTests": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R13ShopTests": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R17UnifiedHeaderTests": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "playMode": false,
+  "nativeUI": false,
+  "composition": "existing PNGs; no generation",
+  "files": {
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Art\\UI\\HeroScreen\\Owner\\Bottom_Back_Simple.png": "366f955f01c9fd2e9c0b8ea16c8da6c8e44515e1e31dde8f6b104dce1bf88285",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Art\\UI\\CombatR17Unified\\Bottom_Back_Auto_Joined.png": "0e8a243247dbe2401fb341ae05536e6d22c81e2981c3e5ca4209c558a84a7c24",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Prefabs\\UI\\HeroScreen\\UiRoot.prefab": "ca4fe00a773ba3becbf48ea30334723cf1cbcbce088bc6dcbd7ea1a22bef5fc9",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\IntegratedPanelMesh.cs": "9aa63fb341235a0912c87582199d41f32914001bfda3e9ade685b5bf5cd964d2",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\LowerWindowLayout.cs": "6f553fe08eacc410b00f98ed1c2b00d189f5c3fe23fe6081b0d5fb4956b3e476",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\HeaderRewardView.cs": "1003ca960025213291bac86ae8b950437b24a38db31b1b73a538048d3d93a4bf",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Editor\\UI\\R17UnifiedHeaderAuthoring.cs": "7b208121353d57d84407d1e7266abdc0a377abeb4d67a0af8de27178af242f0a"
+  }
+}

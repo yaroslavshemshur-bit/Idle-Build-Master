@@ -1,26 +1,33 @@
 using UnityEngine;
-
 namespace IBM.Presentation.UI
 {
-    // Keep the same top-aligned world backdrop in Edit Mode and Play Mode.
-    [ExecuteAlways, RequireComponent(typeof(SpriteRenderer))]
-    public sealed class BattleBackdropLayout : MonoBehaviour
+    [ExecuteAlways,RequireComponent(typeof(SpriteRenderer))]
+    public sealed class BattleBackdropLayout:MonoBehaviour
     {
         public Camera worldCamera;
-        [Range(.4f,1f)] public float coveredScreenHeight=.56f;
-        [Range(1f,1.5f)] public float framingZoom=1.12f;
-        private void OnEnable()=>Apply();
-        private void LateUpdate()=>Apply();
+        public RectTransform safeArea;
+        [Range(0,1)] public float panelTop=.525f;
+        SpriteRenderer body;readonly Vector3[] corners=new Vector3[4];
+        void OnEnable(){body=GetComponent<SpriteRenderer>();Apply();}
+        void LateUpdate()=>Apply();
         public void Apply()
         {
-            var renderer=GetComponent<SpriteRenderer>();
-            if(worldCamera==null||renderer.sprite==null||!worldCamera.orthographic)return;
-            float height=worldCamera.orthographicSize*2;
-            var bounds=renderer.sprite.bounds;
-            float scale=Mathf.Max(height*worldCamera.aspect/bounds.size.x,height*coveredScreenHeight/bounds.size.y)*framingZoom;
+            if(body==null)body=GetComponent<SpriteRenderer>();
+            if(worldCamera==null||body.sprite==null||!worldCamera.orthographic)return;
+            var viewport=worldCamera.pixelRect;float bottom=viewport.y+viewport.height*panelTop;
+            if(safeArea!=null)
+            {
+                safeArea.GetWorldCorners(corners);var canvas=safeArea.GetComponentInParent<Canvas>();
+                var camera=canvas!=null&&canvas.renderMode!=RenderMode.ScreenSpaceOverlay?canvas.worldCamera:null;
+                var a=RectTransformUtility.WorldToScreenPoint(camera,corners[0]);var b=RectTransformUtility.WorldToScreenPoint(camera,corners[2]);
+                bottom=a.y+(b.y-a.y)*panelTop;
+                if(safeArea.GetComponentInChildren<UnifiedCombatHeaderLayout>(true)!=null)bottom-=UnifiedCombatHeaderLayout.LowerInset*(b.x-a.x)/1206;
+            }
+            var bounds=body.sprite.bounds;var cover=CombatComposition.Cover(viewport,bottom,bounds.size.x/bounds.size.y);
+            float scale=cover.width/worldCamera.pixelWidth*(2*worldCamera.orthographicSize*worldCamera.aspect)/bounds.size.x;
+            var p=worldCamera.ScreenToWorldPoint(new Vector3(cover.center.x,cover.yMin,-worldCamera.transform.position.z));
             transform.localScale=Vector3.one*scale;
-            transform.position=new Vector3(worldCamera.transform.position.x-bounds.center.x*scale,
-                worldCamera.transform.position.y+height*.5f-bounds.max.y*scale,1);
+            transform.position=new Vector3(p.x-bounds.center.x*scale,p.y-bounds.min.y*scale,1);
         }
     }
 }

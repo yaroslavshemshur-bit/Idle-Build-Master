@@ -18,6 +18,21 @@ namespace IBM.Presentation
         public bool Active=>focused&&!paused&&!advertisement;
         static long Mono()=>checked((long)((decimal)Stopwatch.GetTimestamp()*TimeSpan.TicksPerSecond/Stopwatch.Frequency));
         public AccountRewards Read()=>root.ReadConfirmedRewards();
+        // Visual interpolation only. Claim readiness still comes from the confirmed snapshot.
+        public long DisplayActiveTicks
+        {
+            get
+            {
+                var r=Read();long mono=Mono();
+                if(root.PersistenceRecoveryRequired||storageFailed||!Active||!segmentActive||startUtc==0||mono-lastMono>5*TimeSpan.TicksPerSecond||!clock.TryUtc(mono,out long utc))return r.ActiveTicks;
+                return DisplayTicks(r.ActiveTicks,r.Period,startUtc,utc);
+            }
+        }
+        public static long DisplayTicks(long saved,string period,long from,long to)
+        {
+            if(to<from||AccountRewards.Day(from)!=period||AccountRewards.Day(to)!=period)return saved;
+            return Math.Min(AccountRewards.RequiredTicks,saved+to-from);
+        }
         public void Initialize(GameRoot owner){root=owner;lastMono=Mono();RefreshTime();}
         public void RefreshTime(){if(!busy&&root!=null)StartCoroutine(Synchronize(0));}
         public void Claim(int kind){if(!busy&&Active&&(kind==1||kind==2))StartCoroutine(Synchronize(kind));}

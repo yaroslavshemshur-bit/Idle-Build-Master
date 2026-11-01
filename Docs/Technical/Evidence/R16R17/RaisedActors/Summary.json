@@ -1,0 +1,24 @@
+{
+  "passed": 29,
+  "suites": {
+    "CombatParticipantTests": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "R16R17CombatLayoutTests": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "playMode": false,
+  "files": {
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Presentation\\UI\\CombatComposition.cs": "4de90d097d167ece6ecac2613bbe4e7ef5031372c684f17251a30da34d85743d",
+    "Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R16R17CombatLayoutTests.cs": "c0965f26f20d51f8cab278bf4838d98487bdac51a4b557c0efb4359f4fd8ea7a"
+  }
+}
