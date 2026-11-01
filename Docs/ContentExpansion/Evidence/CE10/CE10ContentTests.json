@@ -1,0 +1,124 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 6.47,
+    "summary": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.ApprovedBossCycleAndPrimaryInputsAreExactNotDisplayRounded",
+        "Status": "Passed",
+        "Duration": 0.4469415,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompleteStagingCompilesWithUniqueSourcesAndRealFallbackStats",
+        "Status": "Passed",
+        "Duration": 0.4568618,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(1)",
+        "Status": "Passed",
+        "Duration": 0.4548311,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(2)",
+        "Status": "Passed",
+        "Duration": 0.3803968,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(3)",
+        "Status": "Passed",
+        "Duration": 0.3688202,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(4)",
+        "Status": "Passed",
+        "Duration": 0.4348323,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(5)",
+        "Status": "Passed",
+        "Duration": 0.4094736,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(6)",
+        "Status": "Passed",
+        "Duration": 0.4309687,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(7)",
+        "Status": "Passed",
+        "Duration": 0.5888931,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(8)",
+        "Status": "Passed",
+        "Duration": 0.4524489,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(9)",
+        "Status": "Passed",
+        "Duration": 0.4853163,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.CompressionPaysOnlySelectedSourcesAndKeepsMilestonesAndDepth(10)",
+        "Status": "Passed",
+        "Duration": 0.510576,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.FarmUsesSlotTenAndCannotReplayChoiceOrCompletedReward",
+        "Status": "Passed",
+        "Duration": 0.2426655,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.MaterializedAuthoringEvidenceUsesRealCompilerAndResolverOutput",
+        "Status": "Passed",
+        "Duration": 0.2235884,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10ContentTests.Stage8UsesAcceptedI003RecordsWithoutDuplicatingAnyId",
+        "Status": "Passed",
+        "Duration": 0.2449705,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-01T23:39:36.8247559Z",
+  "filter": "IBM.Tests.EditMode.CE10ContentTests"
+}

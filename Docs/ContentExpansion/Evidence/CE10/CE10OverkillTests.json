@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 1.05,
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE10OverkillTests.RealOverkillStopsBeforeMandatoryBossEvenWithPermanentRights(2)",
+        "Status": "Passed",
+        "Duration": 0.2858781,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10OverkillTests.RealOverkillStopsBeforeMandatoryBossEvenWithPermanentRights(3)",
+        "Status": "Passed",
+        "Duration": 0.3662682,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-01T23:39:55.7277154Z",
+  "filter": "IBM.Tests.EditMode.CE10OverkillTests"
+}

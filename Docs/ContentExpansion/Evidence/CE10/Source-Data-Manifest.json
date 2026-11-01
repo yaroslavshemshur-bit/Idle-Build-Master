@@ -1,0 +1,299 @@
+{
+  "utc": "2026-11-01T23:41:03.4761260Z",
+  "branch": "feature/content-ce10",
+  "base": "868ee4e5903630b94396f01343351083a17e027d",
+  "testedSourceCommit": "2ef719d09f0133ee3c4076e1477163bff4830a4b",
+  "testedSourceTree": "f6b6926740afb849a87e52c8598a9d889c3cc002",
+  "ce09Feature": "abb5bd1f5a48bad0fe9ddee38ba90406670a5249",
+  "ce08Feature": "e07ac84184ec9739beeb76e867602f7f05732419",
+  "hashScope": "Physical working-tree SHA256 source/data/dependency bytes",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22633,
+      "sha256": "07ea66842421eaad231a148ae842ea8a98c0f532631ac46b670e002ae1da487a"
+    },
+    {
+      "path": "Docs/Content/Locations_02_04.md",
+      "bytes": 12482,
+      "sha256": "9b19b4531143280f5409a06889f2450a4681fa5f42459fc85551a5f932b8915b"
+    },
+    {
+      "path": "Docs/Content/World_01_04_Ledger.json",
+      "bytes": 482888,
+      "sha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093"
+    },
+    {
+      "path": "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
+      "bytes": 10843,
+      "sha256": "cd6510fa1a78e53b102048b8e28c6318609e06ebc77d42ed047fe19372b22aad"
+    },
+    {
+      "path": "Docs/ContentExpansion/Contracts/File_Ownership.md",
+      "bytes": 5437,
+      "sha256": "dd74b999f292d40b87e268a02945c7e91b45d2351a8689bfb194d7475b23fac6"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+      "bytes": 351098,
+      "sha256": "743f8d92df2a6a03aef63ead0b2ed3dc02b521853d556333b9b5a7233feb331e"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-03.json",
+      "bytes": 413246,
+      "sha256": "5b6e850e84bb6e578131e99b365d8534f0c4f3a9673dfcc50bd944b5b4d20dfd"
+    },
+    {
+      "path": "Docs/ContentExpansion/Prompts/CE10.md",
+      "bytes": 6828,
+      "sha256": "f6dd359066c6fe69ae89c708af2d18d18d31895c1f3a23c4f24bfc13c89fb1a3"
+    },
+    {
+      "path": "Docs/ContentExpansion/Reports/CE09_Review.md",
+      "bytes": 5895,
+      "sha256": "6a4989eab4075fa70aea931769011d9a13cc27147b89576136aaa7618c8d37c3"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE05/P011.json",
+      "bytes": 1698,
+      "sha256": "f974ceaf0ab8e06ff28e120d8fe05eb3b42d3c7f5dcbcad051a7bc3073903b12"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE05/P012.json",
+      "bytes": 1882,
+      "sha256": "d83d31226583b50bbdf25aa73478fe7495af9926089bd99f3dab0eb3c6cf6534"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE05/P013.json",
+      "bytes": 1918,
+      "sha256": "152393e620bfe449f140409fdb2a27eeb9ecd9a86257f5866c18a92f2b6e99b7"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE08/I002.json",
+      "bytes": 10103,
+      "sha256": "48f2843629506bde5099af9cf365a699c2b901bb9ed6ca93cea465eae60026d3"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE08/I003.json",
+      "bytes": 10363,
+      "sha256": "975dff6d8d8dd7c7283504cca5389f6de5f4967af7948fe0209d803c3b6a31ad"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE09/Location02.json",
+      "bytes": 53321,
+      "sha256": "e82812366eac31a8fbe896541edcd9b7361f05d013f0b7f8913d49c5f9788e3b"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE10/.gitattributes",
+      "bytes": 19,
+      "sha256": "5c0ccd4346d40a9a257042b8a485544d843749688aee93ed1bcf52679a9a2441"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE10/Location03.json",
+      "bytes": 55672,
+      "sha256": "2cdcb4206abc173a78e56d477462e60078b86a1066d54130d7b3b038af867115"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE10/README.md",
+      "bytes": 6119,
+      "sha256": "d17739df4d36fc9b9c06a4b787a1d15f2f3baf4b555e46d32c44d22249592952"
+    },
+    {
+      "path": "Tools/Codex/Run-CE10Checks.ps1",
+      "bytes": 2106,
+      "sha256": "78e57fd08caab1ee406e1bfa52feb6b0a6585bf8ed506efb14c6dfb2fdc1271b"
+    },
+    {
+      "path": "Tools/ContentExpansion/ce10_package_test.py",
+      "bytes": 5156,
+      "sha256": "a16e270d3ade93a344e7817797188ad008ff7f583b1af59e6e98e0d33b0619c6"
+    },
+    {
+      "path": "Tools/ContentExpansion/ce10_package.py",
+      "bytes": 4013,
+      "sha256": "7467c25f3bf0290b46cc80633249e8420e9e375cbd96d47eb974ce9b3f6a7123"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset",
+      "bytes": 192694,
+      "sha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset.meta",
+      "bytes": 189,
+      "sha256": "8f1911694b60da9613c3e8909c75cc2974a6c37567f7aa800368039a40b38e4c"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset",
+      "bytes": 4374,
+      "sha256": "efde783d35c5dfc16d5d293adfb59d0ec7d9c8e3dd463cafc7bcb9030d2c4d7f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/BossCycleController.cs",
+      "bytes": 5469,
+      "sha256": "aae598e1c357c523f33a645b49ed0b423e14daa5f7c6e4e249c856c8d68b0a47"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEncounterRewardPolicy.cs",
+      "bytes": 4386,
+      "sha256": "538971375110c0bb697cf42e7bfdc92e906d3028f344659583eefe1a5f809777"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogGameplayLoop.cs",
+      "bytes": 7682,
+      "sha256": "4368187226ae29e915125615463c80b129ef803d762db61d93f61ebd7524de39"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/GameSession.cs",
+      "bytes": 67759,
+      "sha256": "10743a13bc51c7169dd83fdfa5809d6b2efa66ef6bc509e00e2e26948f3dc1d5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/OverkillDamage.cs",
+      "bytes": 3003,
+      "sha256": "bc0eb7f8677b101d2b59c972eb33d10a2a1cbf3d3b166f68e30f3cc6df12b960"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProceduralGearGenerator.cs",
+      "bytes": 4603,
+      "sha256": "2f9f663e19a91de3a15253dd2b85100d8eed4b7e273164ca6a7666b06816a625"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetProgression.cs",
+      "bytes": 18406,
+      "sha256": "dfd9ffa90ab13d4b9ece3309d7ddb249dd2f0505b7580293fb9690d8af8555a5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs",
+      "bytes": 42783,
+      "sha256": "fe4bd098d02ec542c1c2dbf0431cba2478377d6c829e4e427efffecd43b6fc3a"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StageTraversal.cs",
+      "bytes": 3054,
+      "sha256": "9bf5abfe4b3a82b1c61b6ea87596f79b37b8d3665d859730a602379254b1d555"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/WorldScreenQuery.cs",
+      "bytes": 5961,
+      "sha256": "2f9d9166ff601ea4f53b90c93bb6af2a0051e80b41cc582afa8e00cc5f77a0ae"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs",
+      "bytes": 13261,
+      "sha256": "14231703d91a5cde2e842d1ed15e93466b4e16f318be803b8b27b8686f2fa73d"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatMath.cs",
+      "bytes": 9021,
+      "sha256": "d24d751f325adc470ec8abd509c5d757d26fed764f9f7dbba84bf0ef8009aa87"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatStatResolver.cs",
+      "bytes": 5962,
+      "sha256": "8209f9917d01448fb7bf39f464e9f482fa7a65dc9b42167b6fc88c74eadf6708"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/LocationProgression.cs",
+      "bytes": 4753,
+      "sha256": "6de2da317f232352afc8df1a87a0250ea2b09c94d6537cbf9d64157d38670190"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Infrastructure/UnityJsonSaveCodec.cs",
+      "bytes": 3879,
+      "sha256": "f9c3f58f36c443780f627f6e3c9743629ef6006c754da486548e17d1f4b77662"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE05Fixture.cs",
+      "bytes": 13289,
+      "sha256": "cdc967498b315bbb4744ad442d977291b6a3778fbc665143cbe67aa817634f68"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE08Fixture.cs",
+      "bytes": 7460,
+      "sha256": "f0c64cac25675738c2d60d897d296257897bd09180f5ad848474b5ad9b511952"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09BossTests.cs",
+      "bytes": 8621,
+      "sha256": "600c304beaf9cc013a309a00cb41f7600321fc485b76bfd08410d7456357f330"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09ContentTests.cs",
+      "bytes": 9883,
+      "sha256": "eb1cf9119c12e7b58d773fdb9d659229e3a3e5aa9f99986cd359db15c394f1f0"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09Fixture.cs",
+      "bytes": 6016,
+      "sha256": "3b23a7447f48346178d37066bef355a814f0d6254b8a949329660facf0a2fd1f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE09GateTests.cs",
+      "bytes": 8614,
+      "sha256": "cbdacb2012fd2a7ede5fb0df5df70295c4c97518471f359f06af1176d3a7679f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10BossTests.cs",
+      "bytes": 8650,
+      "sha256": "0c0d89dcfa52d12edfa527b88159c8a07bd48ff5733377a7e11196d508b6377f"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10BossTests.cs.meta",
+      "bytes": 62,
+      "sha256": "ccec103889b5918030787e99b1a29aaf35fc95a9fa7adfcb38201aa44c38593d"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10ContentTests.cs",
+      "bytes": 9849,
+      "sha256": "0dd9b9d94883cae94fbea240565f3eb636fda4673c9452f8127200c6583748a1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10ContentTests.cs.meta",
+      "bytes": 62,
+      "sha256": "55844a85eddf4b5248751d190b0d0beccc77b199b8c8d2f09e48b23f7aedc2b8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10Fixture.cs",
+      "bytes": 8316,
+      "sha256": "73936d2647586d64f2bee3b48a70e344520156c28dcae682b50849af3b784dfb"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10Fixture.cs.meta",
+      "bytes": 62,
+      "sha256": "98e540e0da7b4d4e446392b08935c4d7c0f0335fcfaa78af167d0b15cc04e350"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10GateTests.cs",
+      "bytes": 8698,
+      "sha256": "ff491617afe533da3e8ed6b23ee15d286097c446e452ccfb05ace6798a31a983"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10GateTests.cs.meta",
+      "bytes": 62,
+      "sha256": "1faab4876468f3536c1c8e9169de83f5e28107bc2301ae822a2124b0358637e8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10OverkillTests.cs",
+      "bytes": 3590,
+      "sha256": "ca36c55fb7f7658c493258af6212d1da8343b6401da004b23b2f3971e7296c98"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE10OverkillTests.cs.meta",
+      "bytes": 62,
+      "sha256": "e9eddbf0bda7698de2a360de59506e67a3e42b3d98fadc507d1abb2fe8a42e4e"
+    }
+  ],
+  "derivedArtifacts": [
+    {
+      "path": "Docs/ContentExpansion/Evidence/CE10/compiled-authoring.json",
+      "bytes": 480065,
+      "sha256": "c029d56812c3fbf2cb2b7b6457de7110dd5e782aa9f849693098ff14f917120c"
+    },
+    {
+      "path": "Docs/ContentExpansion/Evidence/CE10/compiled-fixture.json",
+      "bytes": 423,
+      "sha256": "4f312948133c0ee93dd4c25ef22751f88af71ff282f1066b007381275911557e"
+    }
+  ]
+}
