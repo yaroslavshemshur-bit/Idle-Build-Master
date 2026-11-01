@@ -128,15 +128,9 @@ Schema6 / Rules3 / Numeric2 / RNG1; contentVersion=first-location-v1. GameSnapsh
 
 CE02S должен определить поддержку старого боя/эффектов/таймеров и RNG streams, сохранённых offers, ретроспективных открытий, claims/wallet/shop/carry/ad/offline и verified publication. Политику перехода CE01 не выбирает. Права и выплаты R12–R14 сохраняются; legacy positive equipment levels несовместимы по R14.
 
-## RU/EN: отсутствующие прямые ID-ключи
+## Локализация и арт
 
-ru: P011, P012, P013, P014, P015, P016, P017, P018, P019, P020, P021, P022, P023, P024, P025, location-02, location-03, location-04, quarry-sigil, scout-charm, warden-heart. Дубликатов ключей: 0.
-
-en: P011, P012, P013, P014, P015, P016, P017, P018, P019, P020, P021, P022, P023, P024, P025, location-02, location-03, location-04, quarry-sigil, scout-charm, warden-heart. Дубликатов ключей: 0.
-
-## Арт и gaps
-
-GameContent хранит механические ID; они не доказывают наличие sprite. Art bindings принадлежат presentation catalogs и CE15/CE16; назначения новых фонов и asset GUID не утверждаются CE01. Перечень существующих art-key bindings приведён в отдельном evidence. Недостающий арт/переводы/handlers — delivery gaps, не открытый геймдизайн.
+См. [фактическую карту](Localization_Art_Map.md). Проверка прямого Pxxx заменена инвентаризацией составных ключей и production/preview bindings.
 
 ## SHA256 входов
 
