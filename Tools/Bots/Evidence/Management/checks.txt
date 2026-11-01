@@ -1,0 +1,37 @@
+PASS real authored data compiled
+PASS smoke reaches virtual limit
+PASS same inputs reproduce full result
+PASS seeds produce separate RNG states
+PASS interleaved runs stay isolated
+PASS event budget
+PASS step budget
+PASS action budget
+PASS wall timeout
+PASS cancellation partial result
+PASS unfunded purchase rejected without mutation
+PASS carry access gate
+PASS exact independent integer oracle
+PASS bounded journal retains digest
+PASS periodic activity reproducible
+PASS unexpected failure retains partial state
+PASS failed lab commit rolls back
+PASS independent cost oracle Strength/1
+PASS independent cost oracle Strength/2
+PASS independent cost oracle Strength/10
+PASS independent cost oracle Vitality/1
+PASS independent cost oracle Vitality/2
+PASS independent cost oracle Vitality/10
+PASS independent cost oracle Agility/1
+PASS independent cost oracle Agility/2
+PASS independent cost oracle Agility/10
+PASS independent cost oracle Dexterity/1
+PASS independent cost oracle Dexterity/2
+PASS independent cost oracle Dexterity/10
+PASS loader rejects unknown-field
+PASS loader rejects duplicate-field
+PASS loader rejects missing-field
+PASS Unity packed int array decoded
+PASS balanced smoke no rejected commands
+PASS specialist smoke no rejected commands
+PASS saver smoke no rejected commands
+36/36 passed; standalone .NET checks, no Unity.

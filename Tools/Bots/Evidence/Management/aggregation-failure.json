@@ -1,0 +1,9 @@
+{
+  "output": "balanced/543CCE723D5F: total=1, completedHorizonOrWorld=0, interrupted=1\r\nThe given key was not present in the dictionary.\r\n",
+  "base": "537cc77805f993cc2d404e14afefe6f699656519",
+  "date": "2026-11-01",
+  "exitCode": 1,
+  "command": "dotnet Tools/Bots/bin/Debug/net9.0/Bots.dll summarize Tools/Bots/Evidence/Management/early-watchdog-report.json",
+  "expected": "Exit 0; interrupted=1; unknown milestones remain unavailable",
+  "feature": "8f6f6876716ef5c9a8f4db56b0a52ef179748354"
+}
