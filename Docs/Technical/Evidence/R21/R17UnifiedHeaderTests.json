@@ -1,10 +1,10 @@
 ﻿{
     "filter":  "IBM.Tests.EditMode.R17UnifiedHeaderTests",
     "includeExplicit":  false,
-    "utc":  "2026-11-01T15:04:06.7924446Z",
+    "utc":  "2026-11-01T15:48:08.9158498Z",
     "result":  {
                    "status":  "completed",
-                   "duration":  1.05,
+                   "duration":  1.15,
                    "summary":  {
                                    "total":  12,
                                    "passed":  12,
@@ -16,84 +16,84 @@
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.AuthoredControlsStaySquareAndAutoTouchesNativeWindow(1206,2340)",
                                        "Status":  "Passed",
-                                       "Duration":  0.2721592,
+                                       "Duration":  0.3324172,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.AuthoredControlsStaySquareAndAutoTouchesNativeWindow(1080,1800)",
                                        "Status":  "Passed",
-                                       "Duration":  0.0822514,
+                                       "Duration":  0.0803393,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.AuthoredControlsStaySquareAndAutoTouchesNativeWindow(1206,2622)",
                                        "Status":  "Passed",
-                                       "Duration":  0.073976,
+                                       "Duration":  0.0773246,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.AuthoredControlsStaySquareAndAutoTouchesNativeWindow(1080,1680)",
                                        "Status":  "Passed",
-                                       "Duration":  0.0712765,
+                                       "Duration":  0.0795265,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.CountdownRoundsUp(0,\"15:00\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0009839,
+                                       "Duration":  0.0006896,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.CountdownRoundsUp(1,\"15:00\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0001808,
+                                       "Duration":  0.0000705,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.CountdownRoundsUp(10000000,\"14:59\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0001238,
+                                       "Duration":  0.000051,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.CountdownRoundsUp(8999999999L,\"00:01\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0001128,
+                                       "Duration":  0.0000514,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.CountdownRoundsUp(9000000000L,\"00:00\")",
                                        "Status":  "Passed",
-                                       "Duration":  0.0001101,
+                                       "Duration":  0.0000492,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.DailyThenActivityThenCheckmarkAndNextDayUsesConfirmedRights",
                                        "Status":  "Passed",
-                                       "Duration":  0.0006789,
+                                       "Duration":  0.0006127,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.DisplayInterpolationCannotCrossDayOrAwardExtraTime",
                                        "Status":  "Passed",
-                                       "Duration":  0.0006215,
+                                       "Duration":  0.0005647,
                                        "Message":  null,
                                        "StackTrace":  null
                                    },
                                    {
                                        "FullName":  "IBM.Tests.EditMode.R17UnifiedHeaderTests.HeaderUsesExistingPopupAndDoesNotRepeatBusyClaim",
                                        "Status":  "Passed",
-                                       "Duration":  0.1370404,
+                                       "Duration":  0.1621223,
                                        "Message":  null,
                                        "StackTrace":  null
                                    }

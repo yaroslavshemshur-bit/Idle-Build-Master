@@ -13,7 +13,8 @@ namespace IBM.Presentation.UI
         public RectTransform shopContent;
         public Button walletButton;
         public TMP_Text[] productNames, levels, effects, statuses, sectionLabels;
-        public Image[] cards;
+        public Image[] cards,priceIcons;
+        public Image confirmCrystal;
         Sprite Art(string id)=>catalog.Sprite("shop."+id);
         public static string Exact(long value)=>value.ToString(CultureInfo.InvariantCulture);
         public static string Wallet(long value)=>UiNumber.Format(IBM.Domain.GameNumber.FromInt64(value));
@@ -40,6 +41,24 @@ namespace IBM.Presentation.UI
             var text=Label(parent,size);text.name=name;Box(text.rectTransform,x,y,w,h,pw,ph);
             text.alignment=TextAlignmentOptions.MidlineLeft;text.enableAutoSizing=true;text.fontSizeMax=size;text.fontSizeMin=26;
             text.textWrappingMode=TextWrappingModes.Normal;return text;
+        }
+        public void EnsurePriceIcons()
+        {
+            if(priceIcons==null||priceIcons.Length!=buyButtons.Length)priceIcons=new Image[buyButtons.Length];
+            for(int i=0;i<buyButtons.Length;i++)
+            {
+                if(priceIcons[i]==null)priceIcons[i]=Picture("PriceCrystal",buyButtons[i].transform,catalog.Sprite("crystal"));
+                LowerWindowLayout.Bounds(priceIcons[i].rectTransform,.68f,.16f,.91f,.84f);
+                LowerWindowLayout.Bounds(rowLabels[i].rectTransform,.08f,.08f,.67f,.92f);
+            }
+            EnsureConfirmCrystal();
+        }
+        void EnsureConfirmCrystal()
+        {
+            if(confirm==null)return;
+            if(confirmCrystal==null)confirmCrystal=Picture("PriceCrystal",confirm.transform,catalog.Sprite("crystal"));
+            LowerWindowLayout.Bounds(confirmCrystal.rectTransform,.76f,.24f,.89f,.76f);
+            LowerWindowLayout.Bounds(confirmLabel.rectTransform,.08f,.08f,.72f,.92f);
         }
         void BuildVisualContent()
         {
@@ -76,7 +95,7 @@ namespace IBM.Presentation.UI
             }
             var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,1270,1120,106,1146,1540);
             var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);packs.image.sprite=Art("card_unavailable_row");Box((RectTransform)packs.transform,12,1395,1120,118,1146,1540);
-            ReflowContent();
+            EnsurePriceIcons();ReflowContent();
         }
         TMP_Text ModalHeading(RectTransform card)
         {
@@ -104,7 +123,10 @@ namespace IBM.Presentation.UI
                 long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
                 statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?ErrorText("ShopLocked"):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
                 statuses[i].color=q.Max?new Color(.12f,.46f,.3f):shortage>0&&q.Unlocked?new Color(.65f,.22f,.18f):catalog.ink;
-                rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price)+" ♦";
+                rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price);
+                bool showPrice=!q.Max&&q.Unlocked;
+                priceIcons[i].gameObject.SetActive(showPrice);
+                LowerWindowLayout.Bounds(rowLabels[i].rectTransform,.08f,.08f,showPrice?.67f:.92f,.92f);
                 buyButtons[i].interactable=!q.Max&&q.Unlocked;
                 buyButtons[i].image.sprite=q.Max||!q.Unlocked?Art("button_disabled"):Resources.Load<Sprite>("InfoPopup/button_gold");
                 cards[i].sprite=q.Max||!q.Unlocked?Art("card_muted"):Art("card_normal");

@@ -9,7 +9,8 @@ namespace IBM.Presentation.UI
     public sealed class HeaderRewardView:MonoBehaviour
     {
         public Button button;
-        public Image icon,completionIcon;
+        public Image icon;
+        public Graphic completionIcon;
         public Sprite clock,crystal;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
@@ -36,14 +37,19 @@ namespace IBM.Presentation.UI
             else body=T("Заходите каждый день и проводите в игре 15 минут, чтобы получать кристаллы. Время считается, пока игра открыта и активна.\n\nДо награды: ","Visit every day and spend 15 minutes in the game to earn crystals. Time counts while the game is open and active.\n\nTime remaining: ")+Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             return new InformationContent(T("Ежедневные награды","Daily rewards"),body,crystal);
         }
-        public void EnsureCompletionIcon(Sprite checkmark)
+        public void EnsureCompletionIcon()
         {
-            if(completionIcon==null)
+            if(!(completionIcon is RewardCompletionCheck))
             {
-                completionIcon=new GameObject("CompletionCheck",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
+                if(completionIcon!=null)
+                {
+                    completionIcon.gameObject.SetActive(false);
+                    if(UnityEngine.Application.isPlaying)Destroy(completionIcon.gameObject);else DestroyImmediate(completionIcon.gameObject);
+                }
+                completionIcon=new GameObject("CompletionCheck",typeof(RectTransform),typeof(RewardCompletionCheck)).GetComponent<RewardCompletionCheck>();
                 completionIcon.transform.SetParent(icon.transform.parent,false);
             }
-            completionIcon.sprite=checkmark;completionIcon.preserveAspect=true;completionIcon.raycastTarget=false;
+            completionIcon.color=new Color(.35f,.86f,.12f);completionIcon.raycastTarget=false;
             completionIcon.rectTransform.anchorMin=new Vector2(.24f,.20f);completionIcon.rectTransform.anchorMax=new Vector2(.86f,.82f);
             completionIcon.rectTransform.offsetMin=completionIcon.rectTransform.offsetMax=Vector2.zero;
             completionIcon.gameObject.SetActive(false);
@@ -52,7 +58,7 @@ namespace IBM.Presentation.UI
         public void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
-            if(completionIcon==null)EnsureCompletionIcon(catalog.Sprite("shop.icon_check"));
+            if(!(completionIcon is RewardCompletionCheck))EnsureCompletionIcon();
             completionIcon.gameObject.SetActive(done);
             icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=ready||done?crystal:clock;
             label.gameObject.SetActive(!ready&&!done);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);

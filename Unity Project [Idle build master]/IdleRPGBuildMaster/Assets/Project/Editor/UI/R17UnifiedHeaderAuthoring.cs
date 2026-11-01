@@ -66,7 +66,7 @@ namespace IBM.Editor.UI
             }
             Skin(rewards.button,"button_beige");rewards.clock=Sprite("icon_clock");rewards.crystal=Sprite("icon_crystal");rewards.icon.sprite=rewards.clock;
             Bounds(rewards.icon.rectTransform,.32f,.40f,.68f,.88f);Bounds(rewards.label.rectTransform,0,.05f,1,.36f);rewards.label.text="15:00";rewards.label.color=new Color(.09f,.11f,.22f);
-            rewards.EnsureCompletionIcon(AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/R21_Shop/icon_check.png"));
+            rewards.EnsureCompletionIcon();
             layout.reward=(RectTransform)rewards.button.transform;
             rewards.icon.rectTransform.localScale=Vector3.one*.8f;
             foreach(var button in new[]{v.settingsButton,h.collections}){var icon=button.transform.Find("R17Icon");if(icon!=null)icon.localScale=Vector3.one*.8f;}

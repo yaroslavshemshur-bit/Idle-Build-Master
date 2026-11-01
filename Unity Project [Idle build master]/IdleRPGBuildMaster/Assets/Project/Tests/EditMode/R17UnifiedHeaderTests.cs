@@ -93,8 +93,8 @@ namespace IBM.Tests.EditMode
                 port.rewards.LoginEligible=true;header.Click();Assert.That(port.claim,Is.EqualTo(1));port.claim=0;header.Click();Assert.That(port.claim,Is.Zero);
                 port.rewards.LoginClaimed=port.rewards.ActiveClaimed=true;header.Refresh();Assert.That(header.label.gameObject.activeSelf,Is.False);Assert.That(header.icon.gameObject.activeSelf,Is.True);
                 Assert.That(header.icon.sprite,Is.EqualTo(header.crystal));Assert.That(header.completionIcon.gameObject.activeSelf,Is.True);
-                Assert.That(header.completionIcon.sprite,Is.EqualTo(p.catalog.Sprite("shop.icon_check")));Assert.That(header.completionIcon.raycastTarget,Is.False);
-                header.Bind(v,p.catalog,port,()=>true);Assert.That(header.button.transform.GetComponentsInChildren<Image>(true).Count(i=>i.name=="CompletionCheck"),Is.EqualTo(1));
+                Assert.That(header.completionIcon,Is.TypeOf<RewardCompletionCheck>());Assert.That(header.completionIcon.color.g,Is.GreaterThan(header.completionIcon.color.r));Assert.That(header.completionIcon.raycastTarget,Is.False);
+                header.Bind(v,p.catalog,port,()=>true);Assert.That(header.button.transform.GetComponentsInChildren<RewardCompletionCheck>(true).Count(i=>i.name=="CompletionCheck"),Is.EqualTo(1));
                 port.rewards=new AccountRewards();header.Refresh();Assert.That(header.completionIcon.gameObject.activeSelf,Is.False);Assert.That(header.label.gameObject.activeSelf,Is.True);
             }finally{UnityEngine.Object.DestroyImmediate(root);}
         }

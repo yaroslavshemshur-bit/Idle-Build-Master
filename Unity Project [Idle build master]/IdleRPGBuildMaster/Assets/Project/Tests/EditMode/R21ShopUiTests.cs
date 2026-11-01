@@ -56,6 +56,14 @@ namespace IBM.Tests.EditMode
             foreach(var card in shop.cards){Assert.That(card.sprite.border.x,Is.GreaterThan(0));Assert.That(card.type,Is.EqualTo(Image.Type.Sliced));}
             Assert.That(shop.cards[0].rectTransform.anchorMin.y,Is.EqualTo(shop.cards[1].rectTransform.anchorMin.y));
             Assert.That(shop.cards[2].rectTransform.anchorMax.y,Is.LessThan(shop.cards[0].rectTransform.anchorMin.y));
+            Assert.That(shop.priceIcons.Length,Is.EqualTo(6));
+            for(int i=0;i<6;i++)
+            {
+                Assert.That(shop.priceIcons[i].sprite,Is.EqualTo(catalog.Sprite("crystal")));
+                Assert.That(shop.priceIcons[i].raycastTarget,Is.False);
+                Assert.That(shop.rowLabels[i].text,Does.Not.Contain("♦"));
+                Assert.That(shop.priceIcons[i].gameObject.activeSelf,Is.EqualTo(i!=5));
+            }
             foreach(var b in shop.buyButtons)Assert.That(((RectTransform)b.transform).rect.height,Is.GreaterThanOrEqualTo(60));
             var packages=shop.packagesLabel.GetComponentInParent<Button>();var r=(RectTransform)packages.transform;
             Assert.That(r.anchorMin.y,Is.GreaterThan(0));Assert.That(r.anchorMax.y,Is.LessThan(1));

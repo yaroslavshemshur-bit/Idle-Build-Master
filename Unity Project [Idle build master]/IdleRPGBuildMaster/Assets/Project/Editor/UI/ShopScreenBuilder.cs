@@ -25,11 +25,11 @@ namespace IBM.Editor.UI
                     if(sprite!=null)entries.Add(new HeroScreenCatalog.Entry{id="shop."+sprite.name,sprite=sprite});
                 }
                 presenter.catalog.entries=entries.ToArray();EditorUtility.SetDirty(presenter.catalog);AssetDatabase.SaveAssets();
-                var shop=ShopPanel.Ensure(view,presenter.catalog);shop.Rebuild();shop.RefreshView(false);shop.CloseOverlays();shop.SetVisible(false);
+                var shop=ShopPanel.Ensure(view,presenter.catalog);shop.EnsurePriceIcons();shop.RefreshView(false);shop.CloseOverlays();shop.SetVisible(false);
                 var crystal=view.crystals.gameObject.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();crystal.targetGraphic=view.crystals;view.crystals.raycastTarget=true;
                 foreach(var label in view.tabs[4].GetComponentsInChildren<TMP_Text>(true))
                 {var localized=label.GetComponent<UiCatalogLabel>();if(localized!=null)UnityEngine.Object.DestroyImmediate(localized);label.text=ShopPanel.T("Магазин","Shop");}
-                view.GetComponent<HeaderRewardView>()?.EnsureCompletionIcon(presenter.catalog.Sprite("shop.icon_check"));
+                view.GetComponent<HeaderRewardView>()?.EnsureCompletionIcon();
                 PrefabUtility.SaveAsPrefabAsset(root,path);
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}

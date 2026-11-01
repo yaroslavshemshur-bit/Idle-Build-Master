@@ -9,7 +9,7 @@
   ],
   "allowedChanges": "ShopPanel, authorized HeaderRewardView completionIcon, and affected parent child lists only; other existing serialized documents identical",
   "prefabRemovedShopDocuments": 197,
-  "prefabAddedShopDocuments": 417,
+  "prefabAddedShopDocuments": 444,
   "preservedFiles": 121,
   "existingCatalogDataPreserved": true,
   "supplyHashes": [

@@ -47,7 +47,7 @@ namespace IBM.Presentation.UI
                 if(p.collections!=null&&p.collections!=view.combatHeader.collections)p.collections.gameObject.SetActive(false);
                 p.collections=view.combatHeader.collections;p.collectionsLabel=view.combatHeader.collectionsLabel;
             }
-            p.Wire();return p;
+            p.EnsurePriceIcons();p.Wire();return p;
         }
         public void Bind(IShopScreenPort value){port=value;RefreshView(false);}
         void Build()
@@ -72,7 +72,7 @@ namespace IBM.Presentation.UI
             if(view.combatHeader!=null){collections=view.combatHeader.collections;collectionsLabel=view.combatHeader.collectionsLabel;}
             else {collections=MakeButton("TopCollections",view.worldButton.transform.parent,out collectionsLabel);
             var cr=(RectTransform)collections.transform;cr.anchorMin=new Vector2(.72f,.535f);cr.anchorMax=new Vector2(.97f,.575f);cr.offsetMin=cr.offsetMax=Vector2.zero;collectionsLabel.fontSize=26;}
-            window.gameObject.SetActive(false);
+            EnsurePriceIcons();window.gameObject.SetActive(false);
         }
         void Wire()
         {
@@ -129,6 +129,8 @@ namespace IBM.Presentation.UI
             confirmationHeading.text=walletDetails?T("Кристаллы","Crystals"):packages?T("Пакеты кристаллов","Crystal packs"):abandonConfirmation?T("Отказ от награды","Abandon reward"):T("Подтвердить покупку","Confirm purchase");
             confirmLabel.text=abandonConfirmation?T("Отказаться","Abandon"):T("Купить","Buy");cancelLabel.text=T("Закрыть","Close");
             packShortcutLabel.text=T("Пакеты кристаллов","Crystal packs");packShortcut.gameObject.SetActive(false);
+            confirmCrystal.gameObject.SetActive(quoted!=null&&!walletDetails&&!packages&&!abandonConfirmation);
+            LowerWindowLayout.Bounds(confirmLabel.rectTransform,.08f,.08f,abandonConfirmation?.92f:.72f,.92f);
             if(port==null)return;
             RenderVisualContent();
             if(confirmation.gameObject.activeSelf)
