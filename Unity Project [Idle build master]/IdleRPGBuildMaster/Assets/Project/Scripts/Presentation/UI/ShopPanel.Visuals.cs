@@ -1,0 +1,114 @@
+using System;
+using System.Globalization;
+using IBM.Application;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace IBM.Presentation.UI
+{
+    public sealed partial class ShopPanel
+    {
+        [SerializeField] int visualVersion;
+        public RectTransform shopContent;
+        public Button walletButton;
+        public TMP_Text[] productNames, levels, effects, statuses, sectionLabels;
+        public Image[] cards;
+        Sprite Art(string id)=>catalog.Sprite("shop."+id);
+        public static string Exact(long value)=>value.ToString(CultureInfo.InvariantCulture);
+        public static string Wallet(long value)=>UiNumber.Format(IBM.Domain.GameNumber.FromInt64(value));
+        public void OpenWallet()
+        {
+            walletDetails=true;packages=false;abandonConfirmation=false;quoted=null;error=null;
+            confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);
+        }
+        public void Rebuild()
+        {
+            foreach(var rect in new[]{window,confirmation,offlineWindow})
+                if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
+            Build();visualVersion=21;Wire();
+        }
+        Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
+        {
+            var image=Node(name,parent).gameObject.AddComponent<Image>();image.sprite=sprite;
+            image.type=sliced?Image.Type.Sliced:Image.Type.Simple;image.preserveAspect=!sliced;image.raycastTarget=false;return image;
+        }
+        static void Box(RectTransform rect,float x,float y,float w,float h,float pw,float ph)
+            =>LowerWindowLayout.Bounds(rect,x/pw,1-(y+h)/ph,(x+w)/pw,1-y/ph);
+        TMP_Text TextBox(string name,Transform parent,int size,float x,float y,float w,float h,float pw,float ph)
+        {
+            var text=Label(parent,size);text.name=name;Box(text.rectTransform,x,y,w,h,pw,ph);
+            text.alignment=TextAlignmentOptions.MidlineLeft;text.enableAutoSizing=true;text.fontSizeMax=size;text.fontSizeMin=26;
+            text.textWrappingMode=TextWrappingModes.Normal;return text;
+        }
+        void BuildVisualContent()
+        {
+            var wallet=Picture("Wallet",window,Art("wallet_chip"),true);wallet.raycastTarget=true;
+            LowerWindowLayout.Bounds(wallet.rectTransform,.635f,.885f,.975f,.98f);
+            walletButton=wallet.gameObject.AddComponent<Button>();walletButton.targetGraphic=wallet;
+            var crystal=Picture("Crystal",wallet.transform,catalog.Sprite("crystal"));LowerWindowLayout.Bounds(crystal.rectTransform,.035f,.12f,.20f,.88f);
+            balance=Label(wallet.transform,44);balance.color=Color.white;LowerWindowLayout.Bounds(balance.rectTransform,.23f,.1f,.95f,.9f);
+            balance.enableAutoSizing=true;balance.fontSizeMin=30;balance.fontSizeMax=44;
+            var icon=Picture("ShopIcon",heading,Art("icon_bag"));
+            var viewport=Node("Viewport",window);LowerWindowLayout.Bounds(viewport,.025f,.025f,.975f,.85f);
+            viewport.gameObject.AddComponent<Image>().color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
+            shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,1540);
+            var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=shopContent;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
+            buyButtons=new Button[6];rowLabels=new TMP_Text[6];productNames=new TMP_Text[6];levels=new TMP_Text[6];effects=new TMP_Text[6];statuses=new TMP_Text[6];cards=new Image[6];
+            sectionLabels=new TMP_Text[4];
+            float[] sectionY={0,570,865,1200};
+            for(int i=0;i<4;i++)sectionLabels[i]=TextBox("Section_"+i,shopContent,36,12,sectionY[i],1120,64,1146,1540);
+            for(int i=0;i<6;i++)
+            {
+                bool small=i<4;float w=small?550:1120,h=i==4?196:234;
+                float x=small?12+(i%2)*568:12,y=small?80+(i/2)*252:i==4?645:935;
+                var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,y,w,h,1146,1540);
+                var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);Box(socket.rectTransform,17,18,small?98:114,small?98:h-36,w,h);
+                var picture=Picture("Icon",socket.transform,i<4?catalog.Sprite(IBM.Domain.ShopCatalog.Products[i]):Art(i==4?"icon_clock":"icon_carry"));LowerWindowLayout.Bounds(picture.rectTransform,.08f,.08f,.92f,.92f);
+                productNames[i]=TextBox("Name",card.transform,40,small?136:160,16,small?300:700,64,w,h);
+                if(small){var chip=Picture("LevelChip",card.transform,Art("level_chip"),true);Box(chip.rectTransform,446,25,82,52,w,h);levels[i]=Label(chip.transform,30);}
+                else levels[i]=TextBox("Level",card.transform,30,910,20,180,48,w,h);
+                effects[i]=TextBox("Effect",card.transform,36,small?136:160,86,small?390:680,60,w,h);
+                statuses[i]=TextBox("Status",card.transform,28,small?20:160,small?156:140,small?292:680,small?70:h-146,w,h);
+                buyButtons[i]=MakeButton("Buy_"+IBM.Domain.ShopCatalog.Products[i],card.transform,out rowLabels[i]);
+                Box((RectTransform)buyButtons[i].transform,small?326:872,h-80,small?202:236,68,w,h);
+                rowLabels[i].enableAutoSizing=true;rowLabels[i].fontSizeMax=34;rowLabels[i].fontSizeMin=26;
+            }
+            var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,1270,1120,106,1146,1540);
+            var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);packs.image.sprite=Art("card_unavailable_row");Box((RectTransform)packs.transform,12,1395,1120,118,1146,1540);
+            ReflowContent();
+        }
+        TMP_Text ModalHeading(RectTransform card)
+        {
+            var header=Picture("Header",card,Resources.Load<Sprite>("InfoPopup/header_blue"),true);
+            LowerWindowLayout.Bounds(header.rectTransform,.01f,.85f,.99f,.99f);
+            var text=Label(header.transform,44);text.color=Color.white;text.enableAutoSizing=true;text.fontSizeMin=30;text.fontSizeMax=44;
+            LowerWindowLayout.Bounds(text.rectTransform,.04f,.12f,.96f,.88f);return text;
+        }
+        public void ReflowContent()
+        {
+            if(shopContent==null)return;float width=((RectTransform)shopContent.parent).rect.width;
+            if(width>0)shopContent.sizeDelta=new Vector2(0,1540*width/1146);
+        }
+        void RenderVisualContent()
+        {
+            sectionLabels[0].text=T("ПОСТОЯННЫЕ ХАРАКТЕРИСТИКИ","PERMANENT STATS");
+            sectionLabels[1].text=T("ПОСТОЯННЫЕ УЛУЧШЕНИЯ","PERMANENT UPGRADES");
+            sectionLabels[2].text=T("ГАРАНТИРОВАННЫЙ ПЕРЕНОС","EQUIPMENT CARRYOVER");
+            sectionLabels[3].text=T("НАГРАДЫ И КРИСТАЛЛЫ","REWARDS AND CRYSTALS");
+            for(int i=0;i<6;i++)
+            {
+                var q=port.QuoteShop(IBM.Domain.ShopCatalog.Products[i]);if(q==null)continue;
+                balance.text=Wallet(q.Balance);productNames[i].text=Name(q.Product);levels[i].text=q.Level+"/"+q.Cap;
+                effects[i].text=Effect(q,q.Before)+(q.Max?"":" → "+Effect(q,q.After));
+                long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
+                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?ErrorText("ShopLocked"):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Постоянные места","Permanent slots"):T("Постоянный бонус","Permanent bonus");
+                statuses[i].color=q.Max?new Color(.12f,.46f,.3f):shortage>0&&q.Unlocked?new Color(.65f,.22f,.18f):catalog.ink;
+                rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price)+" ♦";
+                buyButtons[i].interactable=!q.Max&&q.Unlocked;
+                buyButtons[i].image.sprite=q.Max||!q.Unlocked?Art("button_disabled"):Resources.Load<Sprite>("InfoPopup/button_gold");
+                cards[i].sprite=q.Max||!q.Unlocked?Art("card_muted"):Art("card_normal");
+            }
+        }
+    }
+}

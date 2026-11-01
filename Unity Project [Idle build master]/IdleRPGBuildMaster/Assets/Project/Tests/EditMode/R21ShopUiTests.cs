@@ -1,0 +1,124 @@
+using System;
+using System.IO;
+using System.Linq;
+using IBM.Application;
+using IBM.Domain;
+using IBM.Presentation.UI;
+using NUnit.Framework;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+namespace IBM.Tests.EditMode
+{
+    public sealed class R21ShopUiTests
+    {
+        GameObject root;ShopPanel shop;HeroScreenView view;HeroScreenCatalog catalog;string language;
+        bool preferenceExisted;string preference;ContentCatalog content;BalanceCatalog balance;
+        [SetUp]public void Setup()
+        {
+            language=GameLocalization.Language;preferenceExisted=PlayerPrefs.HasKey(GameLocalization.PreferenceKey);preference=PlayerPrefs.GetString(GameLocalization.PreferenceKey,"");
+            root=PrefabUtility.LoadPrefabContents("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab");
+            view=root.GetComponentInChildren<HeroScreenView>(true);catalog=root.GetComponentInChildren<HeroScreenPresenter>(true).catalog;
+            shop=view.GetComponent<ShopPanel>();balance=R10Fixture.Balance();content=R10Fixture.Content(balance);
+        }
+        [TearDown]public void Cleanup()
+        {
+            PrefabUtility.UnloadPrefabContents(root);GameLocalization.SetLanguage(language);
+            if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
+        }
+        GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
+        sealed class Port:IShopScreenPort
+        {
+            public GameSession Session;public bool Fail;public int Calls;
+            public Port(GameSession session){Session=session;}
+            public ShopQuote QuoteShop(string id)=>Session.QuoteShop(id);
+            public CommandResult BuyShop(ShopQuote quote){Calls++;return Session.ExecutePersisted(new PurchaseShopCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,quote),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());}
+            public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>false;public string AdError=>null;
+            public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
+        }
+        [TestCase("ru",1206,2622)][TestCase("en",1206,2622)][TestCase("ru",1080,1920)][TestCase("en",1080,1920)]
+        public void AuthoredReferencesGridAndScrollStayInsideLowerWindow(string locale,int width,int height)
+        {
+            GameLocalization.SetLanguage(locale);
+            Assert.That(shop.shopContent,Is.Not.Null,"Authored R21 content must exist before Ensure");
+            root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(1206,height*1206f/width);
+            shop=ShopPanel.Ensure(view,catalog);shop.Bind(new Port(new GameSession(State(49),content)));shop.SetVisible(true);
+            shop.ReflowContent();Canvas.ForceUpdateCanvases();
+            var scroll=shop.shopContent.GetComponentInParent<ScrollRect>();
+            Assert.That(scroll.vertical&&!scroll.horizontal,Is.True);Assert.That(scroll.viewport.GetComponent<RectMask2D>(),Is.Not.Null);
+            Assert.That(shop.shopContent.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
+            Assert.That(shop.window.GetSiblingIndex(),Is.LessThan(view.autoPushButton.transform.GetSiblingIndex()));
+            Assert.That(shop.heading.IsChildOf(scroll.viewport),Is.False);Assert.That(shop.walletButton.transform.IsChildOf(scroll.viewport),Is.False);
+            Assert.That(shop.window.anchorMin.y,Is.EqualTo(LowerWindowLayout.Bottom));Assert.That(shop.window.anchorMax.y,Is.EqualTo(LowerWindowLayout.Top));
+            Assert.That(catalog.entries.Count(e=>e.id.StartsWith("shop.")),Is.EqualTo(21));
+            foreach(var entry in catalog.entries.Where(e=>e.id.StartsWith("shop.")))Assert.That(entry.sprite,Is.Not.Null,entry.id);
+            foreach(var card in shop.cards){Assert.That(card.sprite.border.x,Is.GreaterThan(0));Assert.That(card.type,Is.EqualTo(Image.Type.Sliced));}
+            Assert.That(shop.cards[0].rectTransform.anchorMin.y,Is.EqualTo(shop.cards[1].rectTransform.anchorMin.y));
+            Assert.That(shop.cards[2].rectTransform.anchorMax.y,Is.LessThan(shop.cards[0].rectTransform.anchorMin.y));
+            foreach(var b in shop.buyButtons)Assert.That(((RectTransform)b.transform).rect.height,Is.GreaterThanOrEqualTo(60));
+            var packages=shop.packagesLabel.GetComponentInParent<Button>();var r=(RectTransform)packages.transform;
+            Assert.That(r.anchorMin.y,Is.GreaterThan(0));Assert.That(r.anchorMax.y,Is.LessThan(1));
+            Assert.That(shop.statuses[5].text,Does.Contain(GameLocalization.Text("C002")));Assert.That(shop.buyButtons[5].interactable,Is.False);
+            Assert.That(shop.confirmation.GetComponent<Image>().raycastTarget,Is.True);
+            foreach(var text in shop.window.GetComponentsInChildren<TMP_Text>(true))Assert.That(text.raycastTarget,Is.False,text.name);
+            foreach(var component in root.GetComponentsInChildren<Component>(true))
+            {
+                Assert.That(component,Is.Not.Null,"Missing script");
+                var serialized=new SerializedObject(component);var property=serialized.GetIterator();
+                while(property.NextVisible(true))if(property.propertyType==SerializedPropertyType.ObjectReference)
+                    Assert.That(property.objectReferenceValue==null&&property.objectReferenceEntityIdValue!=default,Is.False,component.name+"."+property.propertyPath);
+            }
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void CompactWalletExactConfirmationAndRealPurchaseFailureRetry(string locale)
+        {
+            GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);var port=new Port(new GameSession(State(long.MaxValue),content));shop.Bind(port);
+            Assert.That(shop.balance.text,Is.EqualTo(UiNumber.Format(GameNumber.FromInt64(long.MaxValue))));
+            shop.walletButton.onClick.Invoke();Assert.That(shop.confirmationText.text,Does.Contain(long.MaxValue.ToString()));Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
+            shop.OpenPurchase("str");Assert.That(shop.confirmationText.text,Does.Contain(long.MaxValue.ToString()).And.Contain((long.MaxValue-50).ToString()));
+            port.Fail=true;shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.Zero);Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);
+            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.ErrorText("SaveUnavailable")));
+            port.Fail=false;shop.confirm.onClick.Invoke();shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.EqualTo(1));
+            Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(long.MaxValue-50));
+            var poor=new Port(new GameSession(State(49),content));shop.Bind(poor);shop.OpenPurchase("str");Assert.That(shop.confirm.interactable,Is.False);
+            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
+            Assert.That(shop.statuses[0].text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
+            var max=State(49);max.Account.Shop.Strength=5;shop.Bind(new Port(new GameSession(max,content)));Assert.That(shop.buyButtons[0].interactable,Is.False);Assert.That(shop.statuses[0].text,Is.EqualTo(ShopPanel.T("Максимум","Maximum")));
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void RealPendingAdStatesAndUnavailablePacksHaveNoGrant(string locale)
+        {
+            GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000);state.Account.Advertisements.SettlementSequence=1;
+            state.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=1,SettlementId="r21-offline",RunId=state.Run.RunId,AppliedCapSeconds=10800,Exp=GameNumber.FromInt64(40)};
+            var port=new Port(new GameSession(state,content));shop.Bind(port);shop.OpenOffline();
+            Assert.That(shop.offlineText.text,Does.Contain(ShopPanel.ErrorText("AdUnavailable")));Assert.That(shop.ad.interactable,Is.False);
+            port.Session.Execute(new StartAdvertisementCommand("r21-ad",port.Session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,"r21-offline",0));
+            shop.RefreshView(false);Assert.That(shop.ad.interactable||shop.check.interactable||shop.abandon.interactable,Is.False);
+            Assert.That(shop.offlineText.text,Does.Contain(ShopPanel.T("Проверяем награду","Checking reward")));
+            string id=port.Session.ReadAdvertisements().Attempt.Id;
+            port.Session.Execute(new AdvertisementCommand("r21-check",port.Session.ReadView().Revision,id,AdvertisementAction.BeginChecking));
+            port.Session.Execute(new AdvertisementCommand("r21-enable",port.Session.ReadView().Revision,id,AdvertisementAction.EnableAbandon));
+            shop.RefreshView(false);Assert.That(shop.check.interactable&&shop.abandon.interactable,Is.True);
+            shop.abandon.onClick.Invoke();Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirm.interactable,Is.True);
+            shop.packagesLabel.GetComponentInParent<Button>(true).onClick.Invoke();Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
+            Assert.That(shop.confirmationText.text,Does.Not.Contain("SDK"));shop.Confirm();
+            Assert.That(port.Session.ReadAdvertisements().Pending,Is.True);Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));
+            Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(1000));
+        }
+        [Test]public void RuntimeRebuildRebindAndStaleQuoteUseProductionCommand()
+        {
+            shop=ShopPanel.Ensure(view,catalog);var state=State(1000);var port=new Port(new GameSession(state,content));shop.Bind(port);
+            var old=shop.window;UnityEngine.Object.DestroyImmediate(old.gameObject);shop=ShopPanel.Ensure(view,catalog);
+            for(int i=0;i<3;i++)ShopPanel.Ensure(view,catalog).Bind(port);
+            Assert.That(view.panel.parent.GetComponentsInChildren<ScrollRect>(true).Count(s=>s.content==shop.shopContent),Is.EqualTo(1));
+            shop.buyButtons[0].onClick.Invoke();
+            var changed=new ShopCatalog("r21-stale",new long[]{60,100,200,400,800},new long[]{10,20,30,100,200},new long[]{200,2000},new[]{3,4,6,8,10,12},3,2);
+            port.Session=new GameSession(state,content,shopCatalog:changed);shop.confirm.onClick.Invoke();
+            Assert.That(port.Calls,Is.EqualTo(1));Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(port.Session.QuoteShop("str").Level,Is.Zero);
+            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.ErrorText("StaleShopQuote")).And.Contain("60"));
+            shop.confirm.onClick.Invoke();Assert.That(port.Calls,Is.EqualTo(2));Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(940));Assert.That(port.Session.QuoteShop("str").Level,Is.EqualTo(1));
+        }
+    }
+}
