@@ -1,5 +1,7 @@
 # CE09 — Location02 Iron Quarry
 
+Принято управляющим: feature abb5bd1, merge 646f73b; независимые 273/273 EditMode и 6/6 Python. См. [CE09_Review](../../Reports/CE09_Review.md).
+
 Пакет [Location02.json](Location02.json) — reference composition принятых inputs, не production loader и не второй источник определений. Авторитетные [Locations](../../../Content/Locations_02_04.md), [ledger](../../../Content/World_01_04_Ledger.json), [CE03](../../Fixtures/CE03/README.md), [CE05](../CE05/README.md), [CE08](../CE08/README.md) не изменены. Общий GameContent.asset, stamps/hash binding и production presentation остаются CE12–16.
 
 ## Состав и применение

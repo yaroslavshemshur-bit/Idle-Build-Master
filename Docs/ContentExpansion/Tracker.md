@@ -1,6 +1,6 @@
 # Управленческий трекер расширения
 
-CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07 и CE08 приняты. CE08: feature `e07ac84`, merge `6859e74`; независимые 337/337 scoped EditMode и compilation up_to_date 0/0. Блокер completed-encounter save/load закрыт; Reports/CE08_Recheck.md заменяет прежнее решение REWORK. Единственная следующая выданная задача — CE09, ветка `feature/content-ce09` от dev после фиксации приёмки; точный base в сообщении выдачи. Production catalog/binding остаются CE12/CE13; UI worldCamera — CE18B. Миграция старых/test сейвов не требуется.
+CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08 и CE09 приняты. CE09: feature `abb5bd1`, merge `646f73b`; независимые 273/273 EditMode, 6/6 Python, package byte parity и compilation up_to_date 0/0. Current-run gates и межлокационный Auto Push приняты; Reports/CE09_Review.md. Единственная следующая выданная задача — CE10, ветка `feature/content-ce10` от dev после фиксации приёмки; точный base в сообщении выдачи. Production catalog/binding остаются CE12/CE13; UI worldCamera — CE18B. Миграция старых/test сейвов не требуется.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -13,8 +13,8 @@ CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07 и CE08 приняты. CE08: fe
 | 7 | CE06 | ACCEPTED | Base eb50849; feature 8bfd24b; merge d5033e3; Reports/CE06_Review.md; 2026-11-01 |
 | 8 | CE07 | ACCEPTED | Base fe656b8; feature 92d4125; merge a369db2; Reports/CE07_Review.md; 2026-11-02 |
 | 9 | CE08 | ACCEPTED | Base 5e76475; feature e07ac84; merge 6859e74; Reports/CE08_Recheck.md; 2026-11-02 |
-| 10 | CE09 | ISSUED | Prompts/CE09.md; feature/content-ce09 от dev после приёмки CE08; точный base в сообщении выдачи; 2026-11-02 |
-| 11 | CE10 | NOT_ISSUED | — |
+| 10 | CE09 | ACCEPTED | Base 94b0623; feature abb5bd1; merge 646f73b; Reports/CE09_Review.md; 2026-11-02 |
+| 11 | CE10 | ISSUED | Prompts/CE10.md; feature/content-ce10 от dev после приёмки CE09; точный base в сообщении выдачи; 2026-11-02 |
 | 12 | CE11 | NOT_ISSUED | — |
 | 13 | CE12 | NOT_ISSUED | — |
 | 14 | CE13 | NOT_ISSUED | — |

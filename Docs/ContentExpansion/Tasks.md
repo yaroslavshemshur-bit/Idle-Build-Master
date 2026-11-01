@@ -477,7 +477,7 @@
 
 ## CE09 — Подготовить Location 02 Iron Quarry
 
-Фаза: B. Зависимости: CE03, CE05, CE08. Статус: ISSUED.
+Фаза: B. Зависимости: CE03, CE05, CE08. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce09`. Отчёт: `Docs/ContentExpansion/Reports/CE09.md`.
 
@@ -500,6 +500,7 @@
 - `Staging location02 records; owner not GameContent.asset`
 - `BossCycle/RewardRecord proposals based on selected tables`
 - `Boss/ordinary UI asset index`
+- `Scripts/Application/GameSession.cs — принятый узкий current-run gate / cross-location Auto Push fix; Reports/CE09_Review.md`
 
 **Порядок работы.**
 
@@ -529,17 +530,21 @@
 
 ## CE10 — Подготовить Location 03 Raider Pass
 
-Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE03, CE08, CE09. Статус: ISSUED.
 
 Ветка: `feature/content-ce10`. Отчёт: `Docs/ContentExpansion/Reports/CE10.md`.
 
-**Цель и объём.** Полный staged пакет location-03: 10 ordinary stages + boss, 100 ordinary profiles, 310 ordinary enemy instances, boss3 and Overkill unlock.
+**Цель и объём.** Полный staged пакет location-03: 10 ordinary stages + boss, 100 ordinary profiles, 310 ordinary enemy actor records, boss3 and Overkill unlock.
 
 **Предметные источники.**
 
 - `Docs/Content/Locations_02_04.md §Location3, Boss3`
 - `Docs/Content/World_01_04_Ledger.json location-03`
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
+- `Docs/ContentExpansion/Staging/CE08/README.md`
+- `Docs/ContentExpansion/Staging/CE09/README.md`
+- `Docs/ContentExpansion/Reports/CE09_Review.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
 
 **ID / сущности.** location-03.stage-01..10, location-03.boss at D210; Stage8 I003; C007 source; boss3 Overkill
 
@@ -554,6 +559,9 @@
 2. Boss3 ratios 1.3/1.8/1.4/1.3, 8s/×2/10 hits/5s/×0.5 and stun0.2
 3. Ordinary EXP L², enemy /sqrt(N), on-farm slot10; milestones D151/201 choices
 4. Only Boss2 clear this run permits Location03; Boss3 opens Location04/Overkill
+5. Использовать CE03 location-03 и CE08 I003/Stage8 snippets без дублей и смены source IDs. Взять CE09 reference-composed package/compiler adapter как образец; fallback stats вычислять настоящими CombatStatResolver/CombatMath, не копировать формулы или display-only числа.
+6. Проверить Boss2→Location03 и Boss3→следующий endpoint при Auto Push ON/OFF, после reset/reload; использовать принятый общий GameSession gate, не переизобретать его. Для следующей границы допустим явно помеченный synthetic witness, не поставка CE11.
+7. Overkill access открывается после Boss3 без бесплатного уровня; проверить остановку на обязательном боссе и отсутствие повторных наград. RU/EN и art index передать CE14/CE15; production binding остаётся CE12/CE13.
 
 **Арт.** Raider roles and boss distinctive but within existing style.
 
@@ -561,13 +569,13 @@
 
 **Сохранения.** No current-run Boss2 skip from permanent unlock; no duplicate boss reward on revisit.
 
-**Проверки.** Ledger parity 100/310; Overkill not jumping across mandatory Boss; no C003 for Boss3.
+**Проверки.** Ledger parity 100/310; Overkill not jumping across mandatory Boss; no C003 for Boss3. Staged compile; fallback/source parity; .35/.05 Stage8 independent drops from CE08; current-run gates/reset/reload and Auto Push ON/OFF; Boss3 timeline and no duplicate rewards.
 
 **Критерии приёмки.** Location03 staged, no invented PvP/Rogue/Slayer actions.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Только Location03 staging/tests/adapters. Не менять общий GameContent.asset, ledger, generator, баланс, production wiring или shared runtime без адресного решения управляющего. Не начинать Location04. Реальная проходимость/темп и Play/device/боты не входят в выдачу.
 
 
 ---
