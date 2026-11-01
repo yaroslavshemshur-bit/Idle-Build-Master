@@ -29,6 +29,7 @@
 - `Docs/Content/Collections.md`
 - `Docs/Content/Items.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+- `Docs/ContentExpansion/Staging/CE07/README.md`
 
 **ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
 
@@ -47,6 +48,7 @@
 5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
 6. Проверить профиль новой версии через production codec/store в изолированной тестовой директории: roundtrip, rollback/readback, повтор записи после сбоя, поля CE02S, три совместимых поколения. Старые→новые миграции не требуются; не открывать профиль игрока и не подменять файловые тесты in-memory ботом.
 7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
+8. Проверить cumulativeDamageTaken Schema7 из CE07 в файловом roundtrip/recovery: partial sum до порога, threshold crossing, reset/reload, crash/fault и отсутствие повторного начисления завершённого incoming action; missing/negative aggregate отклоняется.
 
 **Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
 

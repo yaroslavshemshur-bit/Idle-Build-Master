@@ -1,0 +1,350 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 8.3,
+      "summary": {
+        "total": 46,
+        "passed": 46,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.AchievementSelectorsAndThresholdsAffectHashAndRejectUnapprovedChange(\"stat\")",
+          "Status": "Passed",
+          "Duration": 0.1692102,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.AchievementSelectorsAndThresholdsAffectHashAndRejectUnapprovedChange(\"threshold\")",
+          "Status": "Passed",
+          "Duration": 0.1096266,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.DormantCreditBecomesEligibleWithoutNewCreditOrAutomaticOwnership",
+          "Status": "Passed",
+          "Duration": 0.1297206,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P014\",-1)",
+          "Status": "Passed",
+          "Duration": 0.1587727,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P014\",0)",
+          "Status": "Passed",
+          "Duration": 0.0906128,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P014\",1)",
+          "Status": "Passed",
+          "Duration": 0.1662603,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P015\",-1)",
+          "Status": "Passed",
+          "Duration": 0.1125521,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P015\",0)",
+          "Status": "Passed",
+          "Duration": 0.3023499,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P015\",1)",
+          "Status": "Passed",
+          "Duration": 0.187767,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P016\",-1)",
+          "Status": "Passed",
+          "Duration": 0.1175935,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P016\",0)",
+          "Status": "Passed",
+          "Duration": 0.1932572,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P016\",1)",
+          "Status": "Passed",
+          "Duration": 0.1605032,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P017\",-1)",
+          "Status": "Passed",
+          "Duration": 0.1099828,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P017\",0)",
+          "Status": "Passed",
+          "Duration": 0.1498879,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P017\",1)",
+          "Status": "Passed",
+          "Duration": 0.1487865,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P018\",-1)",
+          "Status": "Passed",
+          "Duration": 0.0907946,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P018\",0)",
+          "Status": "Passed",
+          "Duration": 0.1622574,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P018\",1)",
+          "Status": "Passed",
+          "Duration": 0.1304327,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P019\",-1)",
+          "Status": "Passed",
+          "Duration": 0.1518999,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P019\",0)",
+          "Status": "Passed",
+          "Duration": 0.1886893,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EachApprovedThresholdUsesResolvedMetricAndUnlocksOnlyAtOrAboveBoundary(\"P019\",1)",
+          "Status": "Passed",
+          "Duration": 0.1241835,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.EquippedProceduralAgilityCountsAndRemovingGearDoesNotRevokeUnlock",
+          "Status": "Passed",
+          "Duration": 0.1671256,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.FutureOfferUsesNewUnlocksWhileOldOfferConsumesOnlyOneCredit",
+          "Status": "Passed",
+          "Duration": 0.1691756,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.InFlightSnapshotCannotUnlockAndAnotherCatalogCannotPublishIntoSession",
+          "Status": "Passed",
+          "Duration": 0.2792614,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PassiveMultiplierCountsRatherThanOnlyPurchasedPrimary(\"P014\",\"P001\",100)",
+          "Status": "Passed",
+          "Duration": 0.0912571,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PassiveMultiplierCountsRatherThanOnlyPurchasedPrimary(\"P015\",\"P002\",1000)",
+          "Status": "Passed",
+          "Duration": 0.1664252,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PassiveMultiplierCountsRatherThanOnlyPurchasedPrimary(\"P016\",\"P002\",100)",
+          "Status": "Passed",
+          "Duration": 0.0959252,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P014\")",
+          "Status": "Passed",
+          "Duration": 0.1715386,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P015\")",
+          "Status": "Passed",
+          "Duration": 0.1059719,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P016\")",
+          "Status": "Passed",
+          "Duration": 0.1902681,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P017\")",
+          "Status": "Passed",
+          "Duration": 0.1382471,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P018\")",
+          "Status": "Passed",
+          "Duration": 0.2952443,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PermanentUnlockSurvivesRealResetWithoutOwnershipOrReplay(\"P019\")",
+          "Status": "Passed",
+          "Duration": 0.1843351,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P014\")",
+          "Status": "Passed",
+          "Duration": 0.1358123,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P015\")",
+          "Status": "Passed",
+          "Duration": 0.3086919,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P016\")",
+          "Status": "Passed",
+          "Duration": 0.1915341,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P017\")",
+          "Status": "Passed",
+          "Duration": 0.13293,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P018\")",
+          "Status": "Passed",
+          "Duration": 0.2216485,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.PurchaseThenUnlockPreservesExistingOfferAndNoExtraGrantAfterLoad(\"P019\")",
+          "Status": "Passed",
+          "Duration": 0.1545699,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.ResetAttemptWithFormedOfferIsRejectedWithoutRerollOrGrant",
+          "Status": "Passed",
+          "Duration": 0.1737212,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P014\")",
+          "Status": "Passed",
+          "Duration": 0.1969081,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P015\")",
+          "Status": "Passed",
+          "Duration": 0.2656565,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P016\")",
+          "Status": "Passed",
+          "Duration": 0.2584545,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P017\")",
+          "Status": "Passed",
+          "Duration": 0.3124636,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P018\")",
+          "Status": "Passed",
+          "Duration": 0.1197981,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE06AchievementTests.TemporaryCommittedPeakUnlocksPermanentlyBeforeExpiryAndSurvivesReload(\"P019\")",
+          "Status": "Passed",
+          "Duration": 0.1804804,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

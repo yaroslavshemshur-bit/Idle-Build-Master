@@ -1,0 +1,119 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 0.62,
+      "summary": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"exp\")",
+          "Status": "Passed",
+          "Duration": 0.0210875,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"resetPoints\")",
+          "Status": "Passed",
+          "Duration": 0.0106843,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"hp\")",
+          "Status": "Passed",
+          "Duration": 0.0102576,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"maxHp\")",
+          "Status": "Passed",
+          "Duration": 0.0141384,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"anchor\")",
+          "Status": "Passed",
+          "Duration": 0.0127874,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"receiptReward\")",
+          "Status": "Passed",
+          "Duration": 0.009494,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.EverySavedGameNumberRejectsNoncanonicalInput(\"receiptBalance\")",
+          "Status": "Passed",
+          "Duration": 0.0142505,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"exp\")",
+          "Status": "Passed",
+          "Duration": 0.0146221,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"resetPoints\")",
+          "Status": "Passed",
+          "Duration": 0.0104699,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.MissingCurrentNumberIsNotSilentlyDefaulted(\"anchor\")",
+          "Status": "Passed",
+          "Duration": 0.01231,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.NumericV2RoundTripPreservesNumbersCountersRngAndReceipt",
+          "Status": "Passed",
+          "Duration": 0.0159576,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.UnsupportedNumericVersionFailsWithoutWritingOrChangingSource(1)",
+          "Status": "Passed",
+          "Duration": 0.0217634,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.R102SaveTests.UnsupportedNumericVersionFailsWithoutWritingOrChangingSource(3)",
+          "Status": "Passed",
+          "Duration": 0.0362391,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

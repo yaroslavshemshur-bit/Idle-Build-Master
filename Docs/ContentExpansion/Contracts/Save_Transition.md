@@ -34,6 +34,8 @@ Unknown content ID/support tuple при совпавшем stamp — струк�
 
 ## Полный roundtrip новой версии
 
+Уточнение при приёмке CE07 (2026-11-02, Reports/CE07_Review.md): для уже утверждённого P025 Schema7 дополнена обязательным `cumulativeDamageTaken: NumberDto` → `AccountState.CumulativeDamageTaken`. Начальное значение 0; неотрицательный GameNumber в канонических coefficient/exponent, сохраняется при copy/reset/reload. Накопление incoming committed ResolvedDamage публикуется вместе с scheduler/RNG/combat, без повторного ingestion при decode; miss, outgoing/self-redirect и HP rebase не начисляют урон. Missing/negative поле отклоняется, writer schema<7 не может потерять nonzero aggregate. Это узкое расширение account progression, не persistent action payload; stamp Schema7/Rules4/Numeric2/RNG1 и envelope не меняются. Прежние test-only Schema7 bytes без поля не мигрируются. CE12 включает поле в итоговую strict поставку; CE13 подключает accounting и per-action observation; CE18A проверяет файловый roundtrip/recovery вместе с этим aggregate.
+
 После encode/decode без игрового действия состояние логически идентично; порядок ordered списков и sequences сохраняется, unordered sets могут канонически сортироваться. Derived caches/VFX не сохраняются. Статистика восстанавливается тем же immutable catalog, без повторного применения покупки/проца. Числа GameNumber сохраняются coefficient/exponent каноническими строками; long/ulong counters и RNG words — точные строки. Все дискретные identity/claim/receipt counters точные; никакого double вместо них.
 
 | Владелец | Обязательные поля и инварианты |

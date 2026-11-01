@@ -6,6 +6,7 @@
 |---|---|---|
 | Content/Authoring/GameContent.asset и meta | CE12 | CE05–CE11 передают фрагменты |
 | Authoring schema, эффекты, DTO и валидаторы | CE04 | по принятому CE02S; CE03 готовит world fixtures и читает схему |
+| Account cumulativeDamageTaken и его Schema7 DTO/validation | CE07 — узкое исключение принято управляющим 2026-11-02 | Только aggregate для P025; Save_Transition уточнён. Production binding CE12/CE13, файловая проверка CE18A; это не передача общего владения effect model/codec |
 | Scripts/Domain/ContentCatalog: расширение модели эффектов | CE04 | после принятого CE02S; CE03 только читает схему |
 | Scripts/Domain/ContentCatalog: итоговая сборка каталога и hash | CE12 | последовательная передача владения после CE04; интеграция проверенных фрагментов |
 | Tools/Bots reader лаборатории | CE17 | не переавторивает игровой каталог |

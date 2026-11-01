@@ -371,7 +371,7 @@
 
 ## CE07 — P020–P025 + achievement gates
 
-Фаза: B. Зависимости: CE04. Статус: ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce07`. Отчёт: `Docs/ContentExpansion/Reports/CE07.md`.
 
@@ -421,7 +421,7 @@
 
 ## CE08 — Именные I002–I004: fixed effects + independent loot
 
-Фаза: B. Зависимости: CE02, CE04. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE02, CE04. Статус: ISSUED.
 
 Ветка: `feature/content-ce08`. Отчёт: `Docs/ContentExpansion/Reports/CE08.md`.
 
@@ -434,6 +434,7 @@
 - `Docs/GameDesign/05_Gear.md (2026-10-28/29)`
 - `Docs/Content/Collections.md`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Staging/CE07/README.md`
 
 **ID / сущности.** I002=quarry-sigil (Accessory; MaxDamage +=2×DEX before max multipliers); I003=scout-charm (Accessory; Accuracy×2, Evasion×2); I004=warden-heart (Chest; MaxHP×1.5, Regen×2)
 
@@ -624,6 +625,7 @@
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
 - `Docs/ContentExpansion/Staging/CE05/README.md`
 - `Docs/ContentExpansion/Staging/CE06/README.md`
+- `Docs/ContentExpansion/Staging/CE07/README.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 
@@ -645,6 +647,7 @@
 5. Подключить новую версию каталога и версии/validators по CE02S. Проверить new-save roundtrip и безопасный отказ для несовместимых файлов. Не реализовывать перенос старого профиля, legacy chain или молчаливую подмену hash.
 6. Исправить исходные P005.block-bypass/P007.block-bypass: operation=7 означает Revive, утверждённый IgnoreBlock имеет ordinal 6. Использовать enum mapping CE04, проверить реальный bypass обеих сил и полный capability validation итогового каталога; in-memory исправление CE04 fixture не является production исправлением.
 7. Исправить исходный P009.accuracy statTarget=7 (Block) на утверждённый CombatStat.Accuracy=8 без изменения множителя x5. Проверить P009 и synergy P017 через production compiled catalog; memory correction CE06 не является исправлением asset.
+8. Включить принятый CE07 account aggregate cumulativeDamageTaken в итоговую Schema7 strict поставку по Save_Transition; missing/negative поле не подменять нулём, старые test bytes не мигрировать.
 
 **Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
 
@@ -680,6 +683,7 @@
 - `Docs/Technical/R14_Implementation_Baseline.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
 - `Docs/ContentExpansion/Staging/CE06/README.md`
+- `Docs/ContentExpansion/Staging/CE07/README.md`
 
 **ID / сущности.** P011–P025 eligibility; C006/C007/C008; boss2→compression, boss3→overkill(+limit after purchase), boss4→amp.str/vit/agi/dex; C002/3→equipment
 
@@ -699,6 +703,7 @@
 5. Verify save/race/no duplicate after repeated navigation/offline and reset
 6. Проверить обычные открытия в профиле новой версии: below/equal/above threshold, временный пик статов, reload, неизменность generated offer и отсутствие повторной выплаты. Ретроспективные открытия из старого каталога исключены.
 7. Подключить принятый achievement API после committed action/stat transition до потери temporary peak и до нового offer. Проверить применение баффа и expiry внутри одного длинного batch против раздельного advance: unlock должен сохраниться в обоих случаях, включая reload/reset, без mutation готового offer. Единственного end-frame snapshot недостаточно; CE06 пока содержит только явный API.
+8. Подключить CE07 opt-in cumulative incoming ResolvedDamage accounting вместе с combat/scheduler/RNG commit; проверить fatal hit, miss, self-redirect, несколько действий в batch, reload/reset и отсутствие повторного ingestion. Final-batch stat observation не заменяет требование учитывать промежуточные temporary peaks.
 
 **Арт.** Reusing I002–I004 item icons for C006–C008; no new reward panels.
 
@@ -793,6 +798,7 @@
 - `Docs/Content/Collections.md`
 - `Docs/Content/Items.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+- `Docs/ContentExpansion/Staging/CE07/README.md`
 
 **ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
 
@@ -811,6 +817,7 @@
 5. Record concrete commands, commits/data hashes, counted cases and unresolved blockers
 6. Проверить профиль новой версии через production codec/store в изолированной тестовой директории: roundtrip, rollback/readback, повтор записи после сбоя, поля CE02S, три совместимых поколения. Старые→новые миграции не требуются; не открывать профиль игрока и не подменять файловые тесты in-memory ботом.
 7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
+8. Проверить cumulativeDamageTaken Schema7 из CE07 в файловом roundtrip/recovery: partial sum до порога, threshold crossing, reset/reload, crash/fault и отсутствие повторного начисления завершённого incoming action; missing/negative aggregate отклоняется.
 
 **Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
 
