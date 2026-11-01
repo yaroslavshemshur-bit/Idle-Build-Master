@@ -621,6 +621,7 @@ namespace IBM.Presentation.UI
                 var sprite=a.visual.body.sprite;if(sprite==null)continue;
                 var visible=catalog.VisibleBounds(sprite);
                 float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:.17f)/visible.width,maxHeight/visible.height);
+                pixelsPerUnit*=a.data.Hero?1.5f:.9f;
                 float bodyHeight=visible.height*pixelsPerUnit;
                 var origin=foot-new Vector2(visible.center.x,visible.yMin)*pixelsPerUnit;
                 var pos=worldCamera.ScreenToWorldPoint(new Vector3(origin.x,origin.y,-worldCamera.transform.position.z));pos.z=0;
