@@ -11,6 +11,42 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: df712385246eaa14db0d5298f0726886, type: 3}
   m_Name: HeroScreenCatalog
+  combatMotion:
+    enabled: 1
+    duration: 0.085
+    squash: 0.025
+    leanDegrees: 1.2
+    shiftPixels: 3
+    slashSeconds: 0.065
+    slashJitterPixels: 6
+    slashJitterDegrees: 18
+    effectBudget: 7
+    slashSprite: {fileID: 21300000, guid: dc5a25658110a3263c1e776c72ab872a, type: 3}
+    slashColor: {r: 1, g: 0.94, b: 0.73, a: 0.8}
+    returnCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HeroScreenCatalog
   entries:
   - id: str

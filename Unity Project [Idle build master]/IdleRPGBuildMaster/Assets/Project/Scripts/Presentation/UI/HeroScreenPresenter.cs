@@ -50,7 +50,7 @@ namespace IBM.Presentation.UI
         private readonly Dictionary<ulong,ActorBinding> actors=new Dictionary<ulong,ActorBinding>();
         private readonly Stack<ActorBinding> pool=new Stack<ActorBinding>();
         private readonly List<ulong> removals=new List<ulong>();
-        private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot; }
+        private sealed class ActorBinding { public CombatActorVisual visual;public ActorHudView hud;public ActorData data;public GameNumber oldHp;public float flash;public int slot;public readonly CombatMotionPulse motion=new CombatMotionPulse(),hitMotion=new CombatMotionPulse(); }
 
         public void Bind(IHeroScreenPort value)
         {
@@ -69,6 +69,7 @@ namespace IBM.Presentation.UI
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
             if(combatFeedback!=null)combatFeedback.Bind(this,value as ICombatFeedbackPort);
+            BindMotion(value as ICombatFeedbackPort);
             view.equipment?.Bind(value as IEquipmentScreenPort);view.collections?.Bind(value as ICollectionsScreenPort);
             view.powersBrowser?.BindPort(value as IPowersBrowserScreenPort);
             view.reset?.BindPort(value as IResetScreenPort);
@@ -214,8 +215,8 @@ namespace IBM.Presentation.UI
             }
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
-        private void OnEnable() => GameLocalization.Changed+=LanguageChanged;
-        private void OnDisable() => GameLocalization.Changed-=LanguageChanged;
+        private void OnEnable() {GameLocalization.Changed+=LanguageChanged;EnableMotion();}
+        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();}
         private void LanguageChanged()
         {
             // Static catalog labels update in the same event. Refresh dynamic fields
@@ -566,10 +567,11 @@ namespace IBM.Presentation.UI
         private readonly Vector3[] combatCorners=new Vector3[4];
         private void SyncActors()
         {
+            SyncMotionContext();
             int initialCount=0;foreach(var actor in model.Actors)if(!actor.Hero)initialCount++;
             combatSlots.Begin(model.RunId,model.EncounterToken,initialCount);
             removals.Clear();foreach(var pair in actors){bool found=false;foreach(var a in model.Actors)if(a.Id==pair.Key){found=true;break;}if(!found)removals.Add(pair.Key);}
-            foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
+            foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];ResetMotion(a);a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
             foreach(var data in model.Actors)
             {
                 if(!actors.TryGetValue(data.Id,out var a))
@@ -578,6 +580,7 @@ namespace IBM.Presentation.UI
                  a.hud.inspect.onClick.AddListener(()=>ShowActorInformation(binding.data));
                  HookEffectInformation(a.hud);}
                 a.data=data;a.slot=data.Hero?-1:combatSlots.Get(data.Id);
+                if(data.Life!=ActorLifeState.Alive)ResetMotion(a);
                 a.visual.gameObject.SetActive(data.Life!=ActorLifeState.Dead);a.hud.gameObject.SetActive(data.Life!=ActorLifeState.Dead);
                 string icon=data.Hero?"hero":catalog.Sprite(data.DefinitionId)!=null?data.DefinitionId:"goblin";
                 a.visual.body.sprite=catalog.Sprite(icon);
@@ -602,6 +605,7 @@ namespace IBM.Presentation.UI
         }
         private void LateUpdate()
         {
+            TickSlashes();
             combatFeedback?.RestoreCamera();
             view.navigation.anchorMax=new Vector2(1,catalog.navigationHeight);
             if(view.powerChoice!=null)((RectTransform)view.powerChoice.transform).anchorMax=new Vector2(1,catalog.panelTop);
@@ -628,6 +632,7 @@ namespace IBM.Presentation.UI
                 var pos=worldCamera.ScreenToWorldPoint(new Vector3(origin.x,origin.y,-worldCamera.transform.position.z));pos.z=0;
                 a.visual.transform.position=pos;
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
+                ApplyMotion(a,visible,pixelsPerUnit);
                 a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
                 float hudTop=foot.y+bodyHeight+62*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
@@ -643,6 +648,6 @@ namespace IBM.Presentation.UI
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
         public bool TryDamageAnchor(ulong id,out Vector3 point){if(actors.TryGetValue(id,out var a)){point=a.hud.damage.transform.position;return true;}point=Vector3.zero;return false;}
-        private void OnDestroy(){if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
+        private void OnDestroy(){DestroyMotion();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }

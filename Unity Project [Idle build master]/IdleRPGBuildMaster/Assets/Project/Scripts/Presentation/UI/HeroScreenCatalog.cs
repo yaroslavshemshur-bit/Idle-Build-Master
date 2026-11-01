@@ -9,6 +9,7 @@ namespace IBM.Presentation.UI
     {
         [Serializable] public struct Entry { public string id; public string text; public Sprite sprite; }
         public Entry[] entries=Array.Empty<Entry>();
+        public CombatMotionSettings combatMotion = new CombatMotionSettings();
         [Serializable] public struct ActorBounds { public Sprite sprite; public Rect local; }
         public ActorBounds[] actorBounds=Array.Empty<ActorBounds>();
         public Rect VisibleBounds(Sprite sprite)
