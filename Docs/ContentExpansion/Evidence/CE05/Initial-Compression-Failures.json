@@ -1,0 +1,271 @@
+{
+  "utc": "2026-11-01T19:25:55.7013973Z",
+  "filter": "IBM.Tests.EditMode.CE05PowerTests",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 4.19,
+    "summary": {
+      "total": 36,
+      "passed": 30,
+      "failed": 6,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.CompiledFixtureIsDeterministicAndRecordsRealMechanicalHash",
+        "Status": "Passed",
+        "Duration": 0.3707931,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.CompilerRejectsWrongNewTupleRatherThanSilentlySkippingIt",
+        "Status": "Passed",
+        "Duration": 0.1029599,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ConfirmResetKeepsUnlocksAndOnlyExplicitCarriedOwnershipAcrossReload(False)",
+        "Status": "Passed",
+        "Duration": 0.1869375,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ConfirmResetKeepsUnlocksAndOnlyExplicitCarriedOwnershipAcrossReload(True)",
+        "Status": "Passed",
+        "Duration": 0.0870128,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P011\",80,14)",
+        "Status": "Passed",
+        "Duration": 0.0790228,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P012\",90,28)",
+        "Status": "Passed",
+        "Duration": 0.0738173,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.DeliveredFragmentCompilesWithExactWorldMilestoneAndFullRuEn(\"P013\",100,43)",
+        "Status": "Passed",
+        "Duration": 0.0721111,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(1)",
+        "Status": "Passed",
+        "Duration": 0.1206339,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(2)",
+        "Status": "Passed",
+        "Duration": 0.0982233,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(3)",
+        "Status": "Failed",
+        "Duration": 0.0831968,
+        "Message": "  P011 R=3 source P=14\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(4)",
+        "Status": "Failed",
+        "Duration": 0.093327,
+        "Message": "  P012 R=4 source P=28\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(5)",
+        "Status": "Passed",
+        "Duration": 0.1058364,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(6)",
+        "Status": "Failed",
+        "Duration": 0.084931,
+        "Message": "  P011 R=6 source P=14\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(7)",
+        "Status": "Failed",
+        "Duration": 0.0924975,
+        "Message": "  P012 R=7 source P=28\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(8)",
+        "Status": "Failed",
+        "Duration": 0.1080316,
+        "Message": "  P011 R=8 source P=14\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(9)",
+        "Status": "Failed",
+        "Duration": 0.2182562,
+        "Message": "  P011 R=9 source P=14\r\n  Expected: True\r\n  But was:  False\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership (System.Int32 required) [0x00146] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE05PowerTests.cs:200\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.EveryCompressionRequirementUnlocksAtSelectedSourceThresholdWithoutGrantingOwnership(10)",
+        "Status": "Passed",
+        "Duration": 0.1236984,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.ExistingGeneratedOfferSurvivesAllUnlocksCompressionAndReloadUnchanged",
+        "Status": "Passed",
+        "Duration": 0.256513,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P011\")",
+        "Status": "Passed",
+        "Duration": 0.1040047,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P012\")",
+        "Status": "Passed",
+        "Duration": 0.08804,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.FutureOfferCanGrantEachUnlockedPowerExactlyOnce(\"P013\")",
+        "Status": "Passed",
+        "Duration": 0.0887319,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011ComposesWithP005AndP007ByIdWithoutExtraGuaranteedDraw",
+        "Status": "Passed",
+        "Duration": 0.0783032,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011RealTimelineUsesReducedRecipientBlockAndSameRngDrawOrder",
+        "Status": "Passed",
+        "Duration": 0.086863,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011UsesIndependentHalfChanceAndIgnoresSeventyPercentOfBlock(0.499999d,30)",
+        "Status": "Passed",
+        "Duration": 0.0662954,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P011UsesIndependentHalfChanceAndIgnoresSeventyPercentOfBlock(0.5d,100)",
+        "Status": "Passed",
+        "Duration": 0.0747941,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(False,False,1)",
+        "Status": "Passed",
+        "Duration": 0.0767058,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(True,False,1)",
+        "Status": "Passed",
+        "Duration": 0.0792889,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012ExpRequiresOwnershipAndUsesSeparateCatalogRewardModifier(True,True,10)",
+        "Status": "Passed",
+        "Duration": 0.0593214,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012FirstSuccessCompositionWithP010StopsLaterDraws(0.05d,1)",
+        "Status": "Passed",
+        "Duration": 0.0779911,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012FirstSuccessCompositionWithP010StopsLaterDraws(0.2d,2)",
+        "Status": "Passed",
+        "Duration": 0.0791484,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RealSelfHitUsesIncomingActorAndDoesNotTriggerP013",
+        "Status": "Passed",
+        "Duration": 0.0822238,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RedirectsOnlyIncomingSourceWithThirtyPercentChance(0.299999d,True)",
+        "Status": "Passed",
+        "Duration": 0.0551568,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P012RedirectsOnlyIncomingSourceWithThirtyPercentChance(0.3d,False)",
+        "Status": "Passed",
+        "Duration": 0.075415,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013GroupHitsCreateThreeIndependentMultipliersAndNoProcDraws",
+        "Status": "Passed",
+        "Duration": 0.1010449,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013MissDoesNotCreateTimedInstance",
+        "Status": "Passed",
+        "Duration": 0.1030355,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE05PowerTests.P013StaggeredStacksExpireAtFiveAndSixSecondsAfterSaveWithoutReroll",
+        "Status": "Passed",
+        "Duration": 0.1172486,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}

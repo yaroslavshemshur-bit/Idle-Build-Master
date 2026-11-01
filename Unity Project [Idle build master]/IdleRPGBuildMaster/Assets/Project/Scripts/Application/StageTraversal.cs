@@ -32,7 +32,10 @@ namespace IBM.Application
             string id=stage.LocationId.Value;
             if(!id.StartsWith("location-",StringComparison.Ordinal)||!int.TryParse(id.Substring(9),out locationIndex)||locationIndex<1)return;
             int index=0;for(int i=0;i<location.StageIds.Count;i++)if(location.StageIds[i]==stage.Id)index=i;
-            double progress=100d*(index+(double)cleared/required)/location.ProgressStageCount;
+            double fraction=(double)cleared/required;
+            if(!stage.IsBossStage && cleared>0 && stage.EncounterIds.Count==stage.BaseRequiredEncounters)
+                fraction=(StageTraversal.SourceIndex(stage,required,cleared-1)+1d)/stage.EncounterIds.Count;
+            double progress=100d*(index+fraction)/location.ProgressStageCount;
             int depth=70*(locationIndex-1)+(int)Math.Floor(1+69*Math.Min(100,progress)/100);
             s.Run.HighestResetDepth=Math.Max(s.Run.HighestResetDepth,depth);
             s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
