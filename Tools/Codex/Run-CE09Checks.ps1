@@ -1,4 +1,4 @@
-param([string[]]$Classes=@('CE09ContentTests','CE09BossTests','CE09GateTests','CE05PowerTests','CE08ItemTests','CE08LootTests','ArchitectureTests','ResetUpgradeIntegrationTests'))
+param([string[]]$Classes=@('CE09ContentTests','CE09BossTests','CE09GateTests','WorldCommandTests','WorldIntegrationTests','CE05PowerTests','CE08ItemTests','CE08LootTests','ArchitectureTests','ResetUpgradeIntegrationTests'))
 $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $project=Join-Path $repo 'Unity Project [Idle build master]/IdleRPGBuildMaster'
