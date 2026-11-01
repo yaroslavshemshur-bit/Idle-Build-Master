@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: Unmodified accepted generator reproduces ledger bytes in isolation
+ok 1 - Unmodified accepted generator reproduces ledger bytes in isolation
+  ---
+  duration_ms: 109.3473
+  type: 'test'
+  ...
+# Subtest: Document equations and role coefficients are the independent oracle
+ok 2 - Document equations and role coefficients are the independent oracle
+  ---
+  duration_ms: 0.6507
+  type: 'test'
+  ...
+# Subtest: location-02: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+ok 3 - location-02: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+  ---
+  duration_ms: 3.3203
+  type: 'test'
+  ...
+# Subtest: location-02: all R, farm source10, Stage8 E and independent loot hints
+ok 4 - location-02: all R, farm source10, Stage8 E and independent loot hints
+  ---
+  duration_ms: 0.5213
+  type: 'test'
+  ...
+# Subtest: location-02: exact boss stats/phases/gates and terminal ordinary distinction
+ok 5 - location-02: exact boss stats/phases/gates and terminal ordinary distinction
+  ---
+  duration_ms: 0.3944
+  type: 'test'
+  ...
+# Subtest: location-03: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+ok 6 - location-03: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+  ---
+  duration_ms: 4.1137
+  type: 'test'
+  ...
+# Subtest: location-03: all R, farm source10, Stage8 E and independent loot hints
+ok 7 - location-03: all R, farm source10, Stage8 E and independent loot hints
+  ---
+  duration_ms: 0.3652
+  type: 'test'
+  ...
+# Subtest: location-03: exact boss stats/phases/gates and terminal ordinary distinction
+ok 8 - location-03: exact boss stats/phases/gates and terminal ordinary distinction
+  ---
+  duration_ms: 0.2348
+  type: 'test'
+  ...
+# Subtest: location-04: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+ok 9 - location-04: exact doc/ledger counts, P/L/stat/EXP/ItemLevel parity
+  ---
+  duration_ms: 4.9607
+  type: 'test'
+  ...
+# Subtest: location-04: all R, farm source10, Stage8 E and independent loot hints
+ok 10 - location-04: all R, farm source10, Stage8 E and independent loot hints
+  ---
+  duration_ms: 0.3517
+  type: 'test'
+  ...
+# Subtest: location-04: exact boss stats/phases/gates and terminal ordinary distinction
+ok 11 - location-04: exact boss stats/phases/gates and terminal ordinary distinction
+  ---
+  duration_ms: 0.3982
+  type: 'test'
+  ...
+# Subtest: Milestones: exact unlocks/choices, 21 later Progress tiers, terminal BossAccess
+ok 12 - Milestones: exact unlocks/choices, 21 later Progress tiers, terminal BossAccess
+  ---
+  duration_ms: 1.5222
+  type: 'test'
+  ...
+# Subtest: Compression crossing retains milestone order without treating Stage10 as boss victory
+ok 13 - Compression crossing retains milestone order without treating Stage10 as boss victory
+  ---
+  duration_ms: 2.3003
+  type: 'test'
+  ...
+# Subtest: All runtime IDs/source references are explicit, unique, resolvable and ordered
+ok 14 - All runtime IDs/source references are explicit, unique, resolvable and ordered
+  ---
+  duration_ms: 8.7914
+  type: 'test'
+  ...
+# Subtest: Location01 IDs/100 source mappings and existing six-decimal differences preserved
+ok 15 - Location01 IDs/100 source mappings and existing six-decimal differences preserved
+  ---
+  duration_ms: 1.4412
+  type: 'test'
+  ...
+# Subtest: CE14 labels: 3 locations / 15 roles / 3 bosses; no invented background mapping
+ok 16 - CE14 labels: 3 locations / 15 roles / 3 bosses; no invented background mapping
+  ---
+  duration_ms: 0.2303
+  type: 'test'
+  ...
+# Subtest: AuthoredNumber preserves shortest ledger doubles without six-decimal rounding
+ok 17 - AuthoredNumber preserves shortest ledger doubles without six-decimal rounding
+  ---
+  duration_ms: 14.6254
+  type: 'test'
+  ...
+# Subtest: Rejects duplicate ID
+ok 18 - Rejects duplicate ID
+  ---
+  duration_ms: 12.2797
+  type: 'test'
+  ...
+# Subtest: Rejects collision with preserved Location01 ID
+ok 19 - Rejects collision with preserved Location01 ID
+  ---
+  duration_ms: 12.1035
+  type: 'test'
+  ...
+# Subtest: Rejects unknown saved enemy reference
+ok 20 - Rejects unknown saved enemy reference
+  ---
+  duration_ms: 11.2357
+  type: 'test'
+  ...
+# Subtest: Rejects unknown saved encounter reference
+ok 21 - Rejects unknown saved encounter reference
+  ---
+  duration_ms: 14.0243
+  type: 'test'
+  ...
+# Subtest: Rejects wrong farm source
+ok 22 - Rejects wrong farm source
+  ---
+  duration_ms: 11.3317
+  type: 'test'
+  ...
+# Subtest: Rejects compression final slot
+ok 23 - Rejects compression final slot
+  ---
+  duration_ms: 11.0044
+  type: 'test'
+  ...
+# Subtest: Rejects gate skip
+ok 24 - Rejects gate skip
+  ---
+  duration_ms: 14.5647
+  type: 'test'
+  ...
+# Subtest: Outputs regenerate byte-identically; all checked-in packets match the generator
+ok 25 - Outputs regenerate byte-identically; all checked-in packets match the generator
+  ---
+  duration_ms: 72.2946
+  type: 'test'
+  ...
+# Subtest: Source hashes are stable across Windows CRLF and LF checkouts
+ok 26 - Source hashes are stable across Windows CRLF and LF checkouts
+  ---
+  duration_ms: 0.7712
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 497.1912

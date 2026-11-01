@@ -1,0 +1,159 @@
+{
+  "mode": "--check",
+  "node": "v24.17.0",
+  "counts": [
+    {
+      "locationId": "location-02",
+      "ordinaryProfiles": 100,
+      "ordinaryActors": 240,
+      "bosses": 1
+    },
+    {
+      "locationId": "location-03",
+      "ordinaryProfiles": 100,
+      "ordinaryActors": 310,
+      "bosses": 1
+    },
+    {
+      "locationId": "location-04",
+      "ordinaryProfiles": 100,
+      "ordinaryActors": 360,
+      "bosses": 1
+    }
+  ],
+  "reproduction": {
+    "generatorSha256": "a39cb0d2db63f73a87e30bb85577c8b9e377ca8f183db372a6e64ce5adbc653d",
+    "committedLedgerSha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093",
+    "generatedLedgerSha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093",
+    "byteEqual": true,
+    "canonicalLfEqual": true,
+    "jsonEqual": true,
+    "generatorSummary": {
+      "checks": 1247,
+      "normalProfiles": 400,
+      "bossSummary": [
+        {
+          "location": "location-01",
+          "depth": 70,
+          "stats": [
+            109,
+            238,
+            64,
+            89
+          ],
+          "baseExp": 4900,
+          "resetBase": 25,
+          "progressExpFactor": 1.3142290163184
+        },
+        {
+          "location": "location-02",
+          "depth": 140,
+          "stats": [
+            2850,
+            6218,
+            2073,
+            2850
+          ],
+          "baseExp": 19600,
+          "resetBase": 630,
+          "progressExpFactor": 2.725450422877121
+        },
+        {
+          "location": "location-03",
+          "depth": 210,
+          "stats": [
+            84731,
+            117320,
+            91249,
+            84731
+          ],
+          "baseExp": 44100,
+          "resetBase": 15848,
+          "progressExpFactor": 8.673124144989291
+        },
+        {
+          "location": "location-04",
+          "depth": 280,
+          "stats": [
+            2210347,
+            4093235,
+            1391700,
+            2046617
+          ],
+          "baseExp": 78400,
+          "resetBase": 398107,
+          "progressExpFactor": 41.31963141634102
+        }
+      ],
+      "choiceMilestones": [
+        {
+          "location": "location-01",
+          "choices": [
+            {
+              "kind": "powerChoice",
+              "progress": 2,
+              "fixed": [
+                "P001",
+                "P002",
+                "P003"
+              ]
+            },
+            {
+              "kind": "powerChoice",
+              "progress": 44,
+              "firstRunOnly": true
+            },
+            {
+              "kind": "powerChoice",
+              "depth": 51,
+              "progress": 73
+            }
+          ]
+        },
+        {
+          "location": "location-02",
+          "choices": [
+            {
+              "kind": "powerChoice",
+              "depth": 101,
+              "progress": 44
+            }
+          ]
+        },
+        {
+          "location": "location-03",
+          "choices": [
+            {
+              "kind": "powerChoice",
+              "depth": 151,
+              "progress": 15
+            },
+            {
+              "kind": "powerChoice",
+              "depth": 201,
+              "progress": 87
+            }
+          ]
+        },
+        {
+          "location": "location-04",
+          "choices": [
+            {
+              "kind": "powerChoice",
+              "depth": 251,
+              "progress": 58
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "files": {
+    "Docs/ContentExpansion/Fixtures/CE03/location-02.json": "743f8d92df2a6a03aef63ead0b2ed3dc02b521853d556333b9b5a7233feb331e",
+    "Docs/ContentExpansion/Fixtures/CE03/location-03.json": "5b6e850e84bb6e578131e99b365d8534f0c4f3a9673dfcc50bd944b5b4d20dfd",
+    "Docs/ContentExpansion/Fixtures/CE03/location-04.json": "562d870e6d05742ed32efe8942689b8b8444015aee7598ff9dcb01a82e406db9",
+    "Docs/ContentExpansion/Fixtures/CE03/baseline-01.json": "9c881a35123b5262fd97cfc260fe6aa219614e5af72d8a300eab3ead7877652f",
+    "Docs/ContentExpansion/Fixtures/CE03/comparison-01.json": "c1867af93fe9bdc02406df2d27cafebf9d0eea170437e0bd100032ff9d0ef1ea",
+    "Docs/ContentExpansion/Fixtures/CE03/index.json": "6a29d69bc2b81fec001f284e76f6069ab0aaa21fa672d5e87949a5337e6654df"
+  }
+}

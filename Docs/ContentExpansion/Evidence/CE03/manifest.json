@@ -1,0 +1,79 @@
+{
+  "syntaxChecks": {
+    "generator": "passed",
+    "tests": "passed"
+  },
+  "base": "5a394805d462ddcc40240aced2243d16c39c3ed5",
+  "files": [
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/.gitattributes",
+      "sha256": "8b6bb6bcb9ba3a682e10de1303de9dd9e27841641bc478a8114426e97531722b"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/README.md",
+      "sha256": "ee4dee8065f49e376aa6dd52b2feacf95eab849f3c90a7991e2b0e876fb6790e"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/baseline-01.json",
+      "sha256": "9c881a35123b5262fd97cfc260fe6aa219614e5af72d8a300eab3ead7877652f"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/comparison-01.json",
+      "sha256": "c1867af93fe9bdc02406df2d27cafebf9d0eea170437e0bd100032ff9d0ef1ea"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/index.json",
+      "sha256": "6a29d69bc2b81fec001f284e76f6069ab0aaa21fa672d5e87949a5337e6654df"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+      "sha256": "743f8d92df2a6a03aef63ead0b2ed3dc02b521853d556333b9b5a7233feb331e"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-03.json",
+      "sha256": "5b6e850e84bb6e578131e99b365d8534f0c4f3a9673dfcc50bd944b5b4d20dfd"
+    },
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-04.json",
+      "sha256": "562d870e6d05742ed32efe8942689b8b8444015aee7598ff9dcb01a82e406db9"
+    },
+    {
+      "path": "Tools/ContentExpansion/world_fixtures.mjs",
+      "sha256": "91895ac2e90e9925033c8a1f35527a283a7b172f3dd7024bee44e60547233d72"
+    },
+    {
+      "path": "Tools/ContentExpansion/world_fixtures.test.mjs",
+      "sha256": "913c5fbc15403c38dcb9809b4c0387711d6b54e3a6cfeb25a6392d11687903ad"
+    },
+    {
+      "path": "Docs/Content/World_01_04_Ledger.json",
+      "sha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093"
+    },
+    {
+      "path": "Docs/Content/Tools/world_baseline.mjs",
+      "sha256": "a39cb0d2db63f73a87e30bb85577c8b9e377ca8f183db372a6e64ce5adbc653d"
+    },
+    {
+      "path": "Docs/Content/Locations_02_04.md",
+      "sha256": "9b19b4531143280f5409a06889f2450a4681fa5f42459fc85551a5f932b8915b"
+    },
+    {
+      "path": "Docs/GameDesign/06_World_and_First_Version.md",
+      "sha256": "ec8033e23d44c1f06c03c01574add3ca86d7df345ce84c34ea7b389b3692990b"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset",
+      "sha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs",
+      "sha256": "14231703d91a5cde2e842d1ed15e93466b4e16f318be803b8b27b8686f2fa73d"
+    }
+  ],
+  "sourceTree": "efa5508a190368410a9576e7df5c05edd70b5c76",
+  "sourceCommit": "bad6c011fe4c4014ca35a525fb85de2dffb37199",
+  "branch": "feature/content-ce03",
+  "node": "v24.17.0",
+  "utc": "2026-11-01T18:54:45.6026278Z",
+  "hashKind": "SHA256 of physical working-tree bytes; fixture index separately uses UTF8/LF canonical source hashes"
+}

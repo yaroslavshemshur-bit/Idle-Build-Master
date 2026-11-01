@@ -1,0 +1,1462 @@
+{
+  "assetSha256": "1d7c2a20a05c0c69645f5aad06f4c6b3f722bb999e622a90fee3d6e66103c1b0",
+  "hashNormalization": "UTF8 text with CRLF normalized to LF; physical input SHA256 belongs to verification evidence",
+  "existingIds": {
+    "locations": [
+      "location-01"
+    ],
+    "stages": [
+      "location-01.stage-01",
+      "location-01.stage-02",
+      "location-01.stage-03",
+      "location-01.stage-04",
+      "location-01.stage-05",
+      "location-01.stage-06",
+      "location-01.stage-07",
+      "location-01.stage-08",
+      "location-01.stage-09",
+      "location-01.stage-10",
+      "location-01.boss"
+    ],
+    "encounters": [
+      "location-01.encounter-001",
+      "location-01.encounter-002",
+      "location-01.encounter-003",
+      "location-01.encounter-004",
+      "location-01.encounter-005",
+      "location-01.encounter-006",
+      "location-01.encounter-007",
+      "location-01.encounter-008",
+      "location-01.encounter-009",
+      "location-01.encounter-010",
+      "location-01.encounter-011",
+      "location-01.encounter-012",
+      "location-01.encounter-013",
+      "location-01.encounter-014",
+      "location-01.encounter-015",
+      "location-01.encounter-016",
+      "location-01.encounter-017",
+      "location-01.encounter-018",
+      "location-01.encounter-019",
+      "location-01.encounter-020",
+      "location-01.encounter-021",
+      "location-01.encounter-022",
+      "location-01.encounter-023",
+      "location-01.encounter-024",
+      "location-01.encounter-025",
+      "location-01.encounter-026",
+      "location-01.encounter-027",
+      "location-01.encounter-028",
+      "location-01.encounter-029",
+      "location-01.encounter-030",
+      "location-01.encounter-031",
+      "location-01.encounter-032",
+      "location-01.encounter-033",
+      "location-01.encounter-034",
+      "location-01.encounter-035",
+      "location-01.encounter-036",
+      "location-01.encounter-037",
+      "location-01.encounter-038",
+      "location-01.encounter-039",
+      "location-01.encounter-040",
+      "location-01.encounter-041",
+      "location-01.encounter-042",
+      "location-01.encounter-043",
+      "location-01.encounter-044",
+      "location-01.encounter-045",
+      "location-01.encounter-046",
+      "location-01.encounter-047",
+      "location-01.encounter-048",
+      "location-01.encounter-049",
+      "location-01.encounter-050",
+      "location-01.encounter-051",
+      "location-01.encounter-052",
+      "location-01.encounter-053",
+      "location-01.encounter-054",
+      "location-01.encounter-055",
+      "location-01.encounter-056",
+      "location-01.encounter-057",
+      "location-01.encounter-058",
+      "location-01.encounter-059",
+      "location-01.encounter-060",
+      "location-01.encounter-061",
+      "location-01.encounter-062",
+      "location-01.encounter-063",
+      "location-01.encounter-064",
+      "location-01.encounter-065",
+      "location-01.encounter-066",
+      "location-01.encounter-067",
+      "location-01.encounter-068",
+      "location-01.encounter-069",
+      "location-01.encounter-070",
+      "location-01.encounter-071",
+      "location-01.encounter-072",
+      "location-01.encounter-073",
+      "location-01.encounter-074",
+      "location-01.encounter-075",
+      "location-01.encounter-076",
+      "location-01.encounter-077",
+      "location-01.encounter-078",
+      "location-01.encounter-079",
+      "location-01.encounter-080",
+      "location-01.encounter-081",
+      "location-01.encounter-082",
+      "location-01.encounter-083",
+      "location-01.encounter-084",
+      "location-01.encounter-085",
+      "location-01.encounter-086",
+      "location-01.encounter-087",
+      "location-01.encounter-088",
+      "location-01.encounter-089",
+      "location-01.encounter-090",
+      "location-01.encounter-091",
+      "location-01.encounter-092",
+      "location-01.encounter-093",
+      "location-01.encounter-094",
+      "location-01.encounter-095",
+      "location-01.encounter-096",
+      "location-01.encounter-097",
+      "location-01.encounter-098",
+      "location-01.encounter-099",
+      "location-01.encounter-100",
+      "location-01.boss-encounter"
+    ],
+    "enemies": [
+      "location-01.slot-001.grunt-1",
+      "location-01.slot-002.grunt-1",
+      "location-01.slot-003.grunt-1",
+      "location-01.slot-004.grunt-1",
+      "location-01.slot-005.grunt-1",
+      "location-01.slot-006.grunt-1",
+      "location-01.slot-007.grunt-1",
+      "location-01.slot-008.grunt-1",
+      "location-01.slot-009.grunt-1",
+      "location-01.slot-010.grunt-1",
+      "location-01.slot-011.grunt-1",
+      "location-01.slot-012.grunt-1",
+      "location-01.slot-013.grunt-1",
+      "location-01.slot-014.grunt-1",
+      "location-01.slot-015.grunt-1",
+      "location-01.slot-016.grunt-1",
+      "location-01.slot-017.grunt-1",
+      "location-01.slot-018.grunt-1",
+      "location-01.slot-019.grunt-1",
+      "location-01.slot-020.grunt-1",
+      "location-01.slot-021.grunt-1",
+      "location-01.slot-021.grunt-2",
+      "location-01.slot-022.grunt-1",
+      "location-01.slot-022.grunt-2",
+      "location-01.slot-023.grunt-1",
+      "location-01.slot-023.grunt-2",
+      "location-01.slot-024.grunt-1",
+      "location-01.slot-024.grunt-2",
+      "location-01.slot-025.grunt-1",
+      "location-01.slot-025.grunt-2",
+      "location-01.slot-026.grunt-1",
+      "location-01.slot-026.grunt-2",
+      "location-01.slot-027.grunt-1",
+      "location-01.slot-027.grunt-2",
+      "location-01.slot-028.grunt-1",
+      "location-01.slot-028.grunt-2",
+      "location-01.slot-029.grunt-1",
+      "location-01.slot-029.grunt-2",
+      "location-01.slot-030.grunt-1",
+      "location-01.slot-030.grunt-2",
+      "location-01.slot-031.scout-1",
+      "location-01.slot-031.scout-2",
+      "location-01.slot-032.scout-1",
+      "location-01.slot-032.scout-2",
+      "location-01.slot-033.scout-1",
+      "location-01.slot-033.scout-2",
+      "location-01.slot-034.scout-1",
+      "location-01.slot-034.scout-2",
+      "location-01.slot-035.scout-1",
+      "location-01.slot-035.scout-2",
+      "location-01.slot-036.scout-1",
+      "location-01.slot-036.scout-2",
+      "location-01.slot-037.scout-1",
+      "location-01.slot-037.scout-2",
+      "location-01.slot-038.scout-1",
+      "location-01.slot-038.scout-2",
+      "location-01.slot-039.scout-1",
+      "location-01.slot-039.scout-2",
+      "location-01.slot-040.scout-1",
+      "location-01.slot-040.scout-2",
+      "location-01.slot-041.guard-1",
+      "location-01.slot-042.guard-1",
+      "location-01.slot-043.guard-1",
+      "location-01.slot-044.guard-1",
+      "location-01.slot-045.guard-1",
+      "location-01.slot-046.guard-1",
+      "location-01.slot-047.guard-1",
+      "location-01.slot-048.guard-1",
+      "location-01.slot-049.guard-1",
+      "location-01.slot-050.guard-1",
+      "location-01.slot-051.guard-1",
+      "location-01.slot-051.grunt-2",
+      "location-01.slot-051.scout-3",
+      "location-01.slot-052.guard-1",
+      "location-01.slot-052.grunt-2",
+      "location-01.slot-052.scout-3",
+      "location-01.slot-053.guard-1",
+      "location-01.slot-053.grunt-2",
+      "location-01.slot-053.scout-3",
+      "location-01.slot-054.guard-1",
+      "location-01.slot-054.grunt-2",
+      "location-01.slot-054.scout-3",
+      "location-01.slot-055.guard-1",
+      "location-01.slot-055.grunt-2",
+      "location-01.slot-055.scout-3",
+      "location-01.slot-056.guard-1",
+      "location-01.slot-056.grunt-2",
+      "location-01.slot-056.scout-3",
+      "location-01.slot-057.guard-1",
+      "location-01.slot-057.grunt-2",
+      "location-01.slot-057.scout-3",
+      "location-01.slot-058.guard-1",
+      "location-01.slot-058.grunt-2",
+      "location-01.slot-058.scout-3",
+      "location-01.slot-059.guard-1",
+      "location-01.slot-059.grunt-2",
+      "location-01.slot-059.scout-3",
+      "location-01.slot-060.guard-1",
+      "location-01.slot-060.grunt-2",
+      "location-01.slot-060.scout-3",
+      "location-01.slot-061.runt-1",
+      "location-01.slot-061.runt-2",
+      "location-01.slot-061.runt-3",
+      "location-01.slot-061.runt-4",
+      "location-01.slot-062.runt-1",
+      "location-01.slot-062.runt-2",
+      "location-01.slot-062.runt-3",
+      "location-01.slot-062.runt-4",
+      "location-01.slot-063.runt-1",
+      "location-01.slot-063.runt-2",
+      "location-01.slot-063.runt-3",
+      "location-01.slot-063.runt-4",
+      "location-01.slot-064.runt-1",
+      "location-01.slot-064.runt-2",
+      "location-01.slot-064.runt-3",
+      "location-01.slot-064.runt-4",
+      "location-01.slot-065.runt-1",
+      "location-01.slot-065.runt-2",
+      "location-01.slot-065.runt-3",
+      "location-01.slot-065.runt-4",
+      "location-01.slot-066.runt-1",
+      "location-01.slot-066.runt-2",
+      "location-01.slot-066.runt-3",
+      "location-01.slot-066.runt-4",
+      "location-01.slot-067.runt-1",
+      "location-01.slot-067.runt-2",
+      "location-01.slot-067.runt-3",
+      "location-01.slot-067.runt-4",
+      "location-01.slot-068.runt-1",
+      "location-01.slot-068.runt-2",
+      "location-01.slot-068.runt-3",
+      "location-01.slot-068.runt-4",
+      "location-01.slot-069.runt-1",
+      "location-01.slot-069.runt-2",
+      "location-01.slot-069.runt-3",
+      "location-01.slot-069.runt-4",
+      "location-01.slot-070.runt-1",
+      "location-01.slot-070.runt-2",
+      "location-01.slot-070.runt-3",
+      "location-01.slot-070.runt-4",
+      "location-01.slot-071.hobgoblin-1",
+      "location-01.slot-072.hobgoblin-1",
+      "location-01.slot-073.hobgoblin-1",
+      "location-01.slot-074.hobgoblin-1",
+      "location-01.slot-075.hobgoblin-1",
+      "location-01.slot-076.hobgoblin-1",
+      "location-01.slot-077.hobgoblin-1",
+      "location-01.slot-078.hobgoblin-1",
+      "location-01.slot-079.hobgoblin-1",
+      "location-01.slot-080.hobgoblin-1",
+      "location-01.slot-081.runt-1",
+      "location-01.slot-081.runt-2",
+      "location-01.slot-081.runt-3",
+      "location-01.slot-081.runt-4",
+      "location-01.slot-081.runt-5",
+      "location-01.slot-081.runt-6",
+      "location-01.slot-082.runt-1",
+      "location-01.slot-082.runt-2",
+      "location-01.slot-082.runt-3",
+      "location-01.slot-082.runt-4",
+      "location-01.slot-082.runt-5",
+      "location-01.slot-082.runt-6",
+      "location-01.slot-083.runt-1",
+      "location-01.slot-083.runt-2",
+      "location-01.slot-083.runt-3",
+      "location-01.slot-083.runt-4",
+      "location-01.slot-083.runt-5",
+      "location-01.slot-083.runt-6",
+      "location-01.slot-084.runt-1",
+      "location-01.slot-084.runt-2",
+      "location-01.slot-084.runt-3",
+      "location-01.slot-084.runt-4",
+      "location-01.slot-084.runt-5",
+      "location-01.slot-084.runt-6",
+      "location-01.slot-085.runt-1",
+      "location-01.slot-085.runt-2",
+      "location-01.slot-085.runt-3",
+      "location-01.slot-085.runt-4",
+      "location-01.slot-085.runt-5",
+      "location-01.slot-085.runt-6",
+      "location-01.slot-086.runt-1",
+      "location-01.slot-086.runt-2",
+      "location-01.slot-086.runt-3",
+      "location-01.slot-086.runt-4",
+      "location-01.slot-086.runt-5",
+      "location-01.slot-086.runt-6",
+      "location-01.slot-087.runt-1",
+      "location-01.slot-087.runt-2",
+      "location-01.slot-087.runt-3",
+      "location-01.slot-087.runt-4",
+      "location-01.slot-087.runt-5",
+      "location-01.slot-087.runt-6",
+      "location-01.slot-088.runt-1",
+      "location-01.slot-088.runt-2",
+      "location-01.slot-088.runt-3",
+      "location-01.slot-088.runt-4",
+      "location-01.slot-088.runt-5",
+      "location-01.slot-088.runt-6",
+      "location-01.slot-089.runt-1",
+      "location-01.slot-089.runt-2",
+      "location-01.slot-089.runt-3",
+      "location-01.slot-089.runt-4",
+      "location-01.slot-089.runt-5",
+      "location-01.slot-089.runt-6",
+      "location-01.slot-090.runt-1",
+      "location-01.slot-090.runt-2",
+      "location-01.slot-090.runt-3",
+      "location-01.slot-090.runt-4",
+      "location-01.slot-090.runt-5",
+      "location-01.slot-090.runt-6",
+      "location-01.slot-091.guard-1",
+      "location-01.slot-091.scout-2",
+      "location-01.slot-091.scout-3",
+      "location-01.slot-092.guard-1",
+      "location-01.slot-092.scout-2",
+      "location-01.slot-092.scout-3",
+      "location-01.slot-093.guard-1",
+      "location-01.slot-093.scout-2",
+      "location-01.slot-093.scout-3",
+      "location-01.slot-094.guard-1",
+      "location-01.slot-094.scout-2",
+      "location-01.slot-094.scout-3",
+      "location-01.slot-095.guard-1",
+      "location-01.slot-095.scout-2",
+      "location-01.slot-095.scout-3",
+      "location-01.slot-096.guard-1",
+      "location-01.slot-096.scout-2",
+      "location-01.slot-096.scout-3",
+      "location-01.slot-097.guard-1",
+      "location-01.slot-097.scout-2",
+      "location-01.slot-097.scout-3",
+      "location-01.slot-098.guard-1",
+      "location-01.slot-098.scout-2",
+      "location-01.slot-098.scout-3",
+      "location-01.slot-099.guard-1",
+      "location-01.slot-099.scout-2",
+      "location-01.slot-099.scout-3",
+      "location-01.slot-100.guard-1",
+      "location-01.slot-100.scout-2",
+      "location-01.slot-100.scout-3",
+      "location-01.chieftain"
+    ],
+    "effects": [
+      "P001.strength",
+      "P002.agility",
+      "P003.dexterity",
+      "P004.vitality",
+      "P005.block-bypass",
+      "P005.stun",
+      "P006.counter",
+      "P006.initiative",
+      "P007.reflect",
+      "P007.block-bypass",
+      "P008.max-damage",
+      "P009.accuracy",
+      "P010.self-attack",
+      "P010.initiative",
+      "item.hobgoblin-bulwark"
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010"
+    ],
+    "items": [
+      "hobgoblin-bulwark",
+      "procedural-weapon",
+      "procedural-head",
+      "procedural-chest",
+      "procedural-gloves",
+      "procedural-boots",
+      "procedural-accessory"
+    ],
+    "lootTables": [
+      "location-01.named-elite",
+      "location-01.procedural"
+    ],
+    "bossCycles": [
+      "location-01.chieftain-cycle"
+    ],
+    "rewardProfiles": [
+      "location-01.encounter-014",
+      "location-01.encounter-015",
+      "location-01.encounter-016",
+      "location-01.encounter-017",
+      "location-01.encounter-018",
+      "location-01.encounter-019",
+      "location-01.encounter-020",
+      "location-01.encounter-021",
+      "location-01.encounter-022",
+      "location-01.encounter-023",
+      "location-01.encounter-024",
+      "location-01.encounter-025",
+      "location-01.encounter-026",
+      "location-01.encounter-027",
+      "location-01.encounter-028",
+      "location-01.encounter-029",
+      "location-01.encounter-030",
+      "location-01.encounter-031",
+      "location-01.encounter-032",
+      "location-01.encounter-033",
+      "location-01.encounter-034",
+      "location-01.encounter-035",
+      "location-01.encounter-036",
+      "location-01.encounter-037",
+      "location-01.encounter-038",
+      "location-01.encounter-039",
+      "location-01.encounter-040",
+      "location-01.encounter-041",
+      "location-01.encounter-042",
+      "location-01.encounter-043",
+      "location-01.encounter-044",
+      "location-01.encounter-045",
+      "location-01.encounter-046",
+      "location-01.encounter-047",
+      "location-01.encounter-048",
+      "location-01.encounter-049",
+      "location-01.encounter-050",
+      "location-01.encounter-051",
+      "location-01.encounter-052",
+      "location-01.encounter-053",
+      "location-01.encounter-054",
+      "location-01.encounter-055",
+      "location-01.encounter-056",
+      "location-01.encounter-057",
+      "location-01.encounter-058",
+      "location-01.encounter-059",
+      "location-01.encounter-060",
+      "location-01.encounter-061",
+      "location-01.encounter-062",
+      "location-01.encounter-063",
+      "location-01.encounter-064",
+      "location-01.encounter-065",
+      "location-01.encounter-066",
+      "location-01.encounter-067",
+      "location-01.encounter-068",
+      "location-01.encounter-069",
+      "location-01.encounter-070",
+      "location-01.encounter-071",
+      "location-01.encounter-072",
+      "location-01.encounter-073",
+      "location-01.encounter-074",
+      "location-01.encounter-075",
+      "location-01.encounter-076",
+      "location-01.encounter-077",
+      "location-01.encounter-078",
+      "location-01.encounter-079",
+      "location-01.encounter-080",
+      "location-01.encounter-081",
+      "location-01.encounter-082",
+      "location-01.encounter-083",
+      "location-01.encounter-084",
+      "location-01.encounter-085",
+      "location-01.encounter-086",
+      "location-01.encounter-087",
+      "location-01.encounter-088",
+      "location-01.encounter-089",
+      "location-01.encounter-090",
+      "location-01.encounter-091",
+      "location-01.encounter-092",
+      "location-01.encounter-093",
+      "location-01.encounter-094",
+      "location-01.encounter-095",
+      "location-01.encounter-096",
+      "location-01.encounter-097",
+      "location-01.encounter-098",
+      "location-01.encounter-099",
+      "location-01.encounter-100",
+      "location-01.boss-encounter"
+    ],
+    "affixes": [
+      "affix.strength",
+      "affix.vitality",
+      "affix.agility",
+      "affix.dexterity",
+      "affix.min-damage",
+      "affix.max-damage",
+      "affix.max-hp",
+      "affix.regen",
+      "affix.accuracy",
+      "affix.evasion",
+      "affix.block",
+      "affix.attack-speed"
+    ]
+  },
+  "sourceProfileMappings": [
+    {
+      "sourceProfileId": "location-01.stage-01.profile-01",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-001",
+      "enemyIds": [
+        "location-01.slot-001.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-02",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-002",
+      "enemyIds": [
+        "location-01.slot-002.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-03",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-003",
+      "enemyIds": [
+        "location-01.slot-003.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-04",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-004",
+      "enemyIds": [
+        "location-01.slot-004.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-05",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-005",
+      "enemyIds": [
+        "location-01.slot-005.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-06",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-006",
+      "enemyIds": [
+        "location-01.slot-006.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-07",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-007",
+      "enemyIds": [
+        "location-01.slot-007.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-08",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-008",
+      "enemyIds": [
+        "location-01.slot-008.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-09",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-009",
+      "enemyIds": [
+        "location-01.slot-009.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-10",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-010",
+      "enemyIds": [
+        "location-01.slot-010.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-01",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-011",
+      "enemyIds": [
+        "location-01.slot-011.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-02",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-012",
+      "enemyIds": [
+        "location-01.slot-012.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-03",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-013",
+      "enemyIds": [
+        "location-01.slot-013.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-04",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-014",
+      "enemyIds": [
+        "location-01.slot-014.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-05",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-015",
+      "enemyIds": [
+        "location-01.slot-015.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-06",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-016",
+      "enemyIds": [
+        "location-01.slot-016.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-07",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-017",
+      "enemyIds": [
+        "location-01.slot-017.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-08",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-018",
+      "enemyIds": [
+        "location-01.slot-018.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-09",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-019",
+      "enemyIds": [
+        "location-01.slot-019.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-10",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-020",
+      "enemyIds": [
+        "location-01.slot-020.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-01",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-021",
+      "enemyIds": [
+        "location-01.slot-021.grunt-1",
+        "location-01.slot-021.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-02",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-022",
+      "enemyIds": [
+        "location-01.slot-022.grunt-1",
+        "location-01.slot-022.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-03",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-023",
+      "enemyIds": [
+        "location-01.slot-023.grunt-1",
+        "location-01.slot-023.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-04",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-024",
+      "enemyIds": [
+        "location-01.slot-024.grunt-1",
+        "location-01.slot-024.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-05",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-025",
+      "enemyIds": [
+        "location-01.slot-025.grunt-1",
+        "location-01.slot-025.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-06",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-026",
+      "enemyIds": [
+        "location-01.slot-026.grunt-1",
+        "location-01.slot-026.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-07",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-027",
+      "enemyIds": [
+        "location-01.slot-027.grunt-1",
+        "location-01.slot-027.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-08",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-028",
+      "enemyIds": [
+        "location-01.slot-028.grunt-1",
+        "location-01.slot-028.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-09",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-029",
+      "enemyIds": [
+        "location-01.slot-029.grunt-1",
+        "location-01.slot-029.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-10",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-030",
+      "enemyIds": [
+        "location-01.slot-030.grunt-1",
+        "location-01.slot-030.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-01",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-031",
+      "enemyIds": [
+        "location-01.slot-031.scout-1",
+        "location-01.slot-031.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-02",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-032",
+      "enemyIds": [
+        "location-01.slot-032.scout-1",
+        "location-01.slot-032.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-03",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-033",
+      "enemyIds": [
+        "location-01.slot-033.scout-1",
+        "location-01.slot-033.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-04",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-034",
+      "enemyIds": [
+        "location-01.slot-034.scout-1",
+        "location-01.slot-034.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-05",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-035",
+      "enemyIds": [
+        "location-01.slot-035.scout-1",
+        "location-01.slot-035.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-06",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-036",
+      "enemyIds": [
+        "location-01.slot-036.scout-1",
+        "location-01.slot-036.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-07",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-037",
+      "enemyIds": [
+        "location-01.slot-037.scout-1",
+        "location-01.slot-037.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-08",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-038",
+      "enemyIds": [
+        "location-01.slot-038.scout-1",
+        "location-01.slot-038.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-09",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-039",
+      "enemyIds": [
+        "location-01.slot-039.scout-1",
+        "location-01.slot-039.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-10",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-040",
+      "enemyIds": [
+        "location-01.slot-040.scout-1",
+        "location-01.slot-040.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-01",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-041",
+      "enemyIds": [
+        "location-01.slot-041.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-02",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-042",
+      "enemyIds": [
+        "location-01.slot-042.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-03",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-043",
+      "enemyIds": [
+        "location-01.slot-043.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-04",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-044",
+      "enemyIds": [
+        "location-01.slot-044.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-05",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-045",
+      "enemyIds": [
+        "location-01.slot-045.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-06",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-046",
+      "enemyIds": [
+        "location-01.slot-046.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-07",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-047",
+      "enemyIds": [
+        "location-01.slot-047.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-08",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-048",
+      "enemyIds": [
+        "location-01.slot-048.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-09",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-049",
+      "enemyIds": [
+        "location-01.slot-049.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-10",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-050",
+      "enemyIds": [
+        "location-01.slot-050.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-01",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-051",
+      "enemyIds": [
+        "location-01.slot-051.guard-1",
+        "location-01.slot-051.grunt-2",
+        "location-01.slot-051.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-02",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-052",
+      "enemyIds": [
+        "location-01.slot-052.guard-1",
+        "location-01.slot-052.grunt-2",
+        "location-01.slot-052.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-03",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-053",
+      "enemyIds": [
+        "location-01.slot-053.guard-1",
+        "location-01.slot-053.grunt-2",
+        "location-01.slot-053.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-04",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-054",
+      "enemyIds": [
+        "location-01.slot-054.guard-1",
+        "location-01.slot-054.grunt-2",
+        "location-01.slot-054.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-05",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-055",
+      "enemyIds": [
+        "location-01.slot-055.guard-1",
+        "location-01.slot-055.grunt-2",
+        "location-01.slot-055.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-06",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-056",
+      "enemyIds": [
+        "location-01.slot-056.guard-1",
+        "location-01.slot-056.grunt-2",
+        "location-01.slot-056.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-07",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-057",
+      "enemyIds": [
+        "location-01.slot-057.guard-1",
+        "location-01.slot-057.grunt-2",
+        "location-01.slot-057.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-08",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-058",
+      "enemyIds": [
+        "location-01.slot-058.guard-1",
+        "location-01.slot-058.grunt-2",
+        "location-01.slot-058.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-09",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-059",
+      "enemyIds": [
+        "location-01.slot-059.guard-1",
+        "location-01.slot-059.grunt-2",
+        "location-01.slot-059.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-10",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-060",
+      "enemyIds": [
+        "location-01.slot-060.guard-1",
+        "location-01.slot-060.grunt-2",
+        "location-01.slot-060.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-01",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-061",
+      "enemyIds": [
+        "location-01.slot-061.runt-1",
+        "location-01.slot-061.runt-2",
+        "location-01.slot-061.runt-3",
+        "location-01.slot-061.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-02",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-062",
+      "enemyIds": [
+        "location-01.slot-062.runt-1",
+        "location-01.slot-062.runt-2",
+        "location-01.slot-062.runt-3",
+        "location-01.slot-062.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-03",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-063",
+      "enemyIds": [
+        "location-01.slot-063.runt-1",
+        "location-01.slot-063.runt-2",
+        "location-01.slot-063.runt-3",
+        "location-01.slot-063.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-04",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-064",
+      "enemyIds": [
+        "location-01.slot-064.runt-1",
+        "location-01.slot-064.runt-2",
+        "location-01.slot-064.runt-3",
+        "location-01.slot-064.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-05",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-065",
+      "enemyIds": [
+        "location-01.slot-065.runt-1",
+        "location-01.slot-065.runt-2",
+        "location-01.slot-065.runt-3",
+        "location-01.slot-065.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-06",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-066",
+      "enemyIds": [
+        "location-01.slot-066.runt-1",
+        "location-01.slot-066.runt-2",
+        "location-01.slot-066.runt-3",
+        "location-01.slot-066.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-07",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-067",
+      "enemyIds": [
+        "location-01.slot-067.runt-1",
+        "location-01.slot-067.runt-2",
+        "location-01.slot-067.runt-3",
+        "location-01.slot-067.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-08",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-068",
+      "enemyIds": [
+        "location-01.slot-068.runt-1",
+        "location-01.slot-068.runt-2",
+        "location-01.slot-068.runt-3",
+        "location-01.slot-068.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-09",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-069",
+      "enemyIds": [
+        "location-01.slot-069.runt-1",
+        "location-01.slot-069.runt-2",
+        "location-01.slot-069.runt-3",
+        "location-01.slot-069.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-10",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-070",
+      "enemyIds": [
+        "location-01.slot-070.runt-1",
+        "location-01.slot-070.runt-2",
+        "location-01.slot-070.runt-3",
+        "location-01.slot-070.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-01",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-071",
+      "enemyIds": [
+        "location-01.slot-071.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-02",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-072",
+      "enemyIds": [
+        "location-01.slot-072.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-03",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-073",
+      "enemyIds": [
+        "location-01.slot-073.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-04",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-074",
+      "enemyIds": [
+        "location-01.slot-074.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-05",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-075",
+      "enemyIds": [
+        "location-01.slot-075.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-06",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-076",
+      "enemyIds": [
+        "location-01.slot-076.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-07",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-077",
+      "enemyIds": [
+        "location-01.slot-077.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-08",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-078",
+      "enemyIds": [
+        "location-01.slot-078.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-09",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-079",
+      "enemyIds": [
+        "location-01.slot-079.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-10",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-080",
+      "enemyIds": [
+        "location-01.slot-080.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-01",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-081",
+      "enemyIds": [
+        "location-01.slot-081.runt-1",
+        "location-01.slot-081.runt-2",
+        "location-01.slot-081.runt-3",
+        "location-01.slot-081.runt-4",
+        "location-01.slot-081.runt-5",
+        "location-01.slot-081.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-02",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-082",
+      "enemyIds": [
+        "location-01.slot-082.runt-1",
+        "location-01.slot-082.runt-2",
+        "location-01.slot-082.runt-3",
+        "location-01.slot-082.runt-4",
+        "location-01.slot-082.runt-5",
+        "location-01.slot-082.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-03",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-083",
+      "enemyIds": [
+        "location-01.slot-083.runt-1",
+        "location-01.slot-083.runt-2",
+        "location-01.slot-083.runt-3",
+        "location-01.slot-083.runt-4",
+        "location-01.slot-083.runt-5",
+        "location-01.slot-083.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-04",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-084",
+      "enemyIds": [
+        "location-01.slot-084.runt-1",
+        "location-01.slot-084.runt-2",
+        "location-01.slot-084.runt-3",
+        "location-01.slot-084.runt-4",
+        "location-01.slot-084.runt-5",
+        "location-01.slot-084.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-05",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-085",
+      "enemyIds": [
+        "location-01.slot-085.runt-1",
+        "location-01.slot-085.runt-2",
+        "location-01.slot-085.runt-3",
+        "location-01.slot-085.runt-4",
+        "location-01.slot-085.runt-5",
+        "location-01.slot-085.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-06",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-086",
+      "enemyIds": [
+        "location-01.slot-086.runt-1",
+        "location-01.slot-086.runt-2",
+        "location-01.slot-086.runt-3",
+        "location-01.slot-086.runt-4",
+        "location-01.slot-086.runt-5",
+        "location-01.slot-086.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-07",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-087",
+      "enemyIds": [
+        "location-01.slot-087.runt-1",
+        "location-01.slot-087.runt-2",
+        "location-01.slot-087.runt-3",
+        "location-01.slot-087.runt-4",
+        "location-01.slot-087.runt-5",
+        "location-01.slot-087.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-08",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-088",
+      "enemyIds": [
+        "location-01.slot-088.runt-1",
+        "location-01.slot-088.runt-2",
+        "location-01.slot-088.runt-3",
+        "location-01.slot-088.runt-4",
+        "location-01.slot-088.runt-5",
+        "location-01.slot-088.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-09",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-089",
+      "enemyIds": [
+        "location-01.slot-089.runt-1",
+        "location-01.slot-089.runt-2",
+        "location-01.slot-089.runt-3",
+        "location-01.slot-089.runt-4",
+        "location-01.slot-089.runt-5",
+        "location-01.slot-089.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-10",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-090",
+      "enemyIds": [
+        "location-01.slot-090.runt-1",
+        "location-01.slot-090.runt-2",
+        "location-01.slot-090.runt-3",
+        "location-01.slot-090.runt-4",
+        "location-01.slot-090.runt-5",
+        "location-01.slot-090.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-01",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-091",
+      "enemyIds": [
+        "location-01.slot-091.guard-1",
+        "location-01.slot-091.scout-2",
+        "location-01.slot-091.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-02",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-092",
+      "enemyIds": [
+        "location-01.slot-092.guard-1",
+        "location-01.slot-092.scout-2",
+        "location-01.slot-092.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-03",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-093",
+      "enemyIds": [
+        "location-01.slot-093.guard-1",
+        "location-01.slot-093.scout-2",
+        "location-01.slot-093.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-04",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-094",
+      "enemyIds": [
+        "location-01.slot-094.guard-1",
+        "location-01.slot-094.scout-2",
+        "location-01.slot-094.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-05",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-095",
+      "enemyIds": [
+        "location-01.slot-095.guard-1",
+        "location-01.slot-095.scout-2",
+        "location-01.slot-095.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-06",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-096",
+      "enemyIds": [
+        "location-01.slot-096.guard-1",
+        "location-01.slot-096.scout-2",
+        "location-01.slot-096.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-07",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-097",
+      "enemyIds": [
+        "location-01.slot-097.guard-1",
+        "location-01.slot-097.scout-2",
+        "location-01.slot-097.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-08",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-098",
+      "enemyIds": [
+        "location-01.slot-098.guard-1",
+        "location-01.slot-098.scout-2",
+        "location-01.slot-098.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-09",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-099",
+      "enemyIds": [
+        "location-01.slot-099.guard-1",
+        "location-01.slot-099.scout-2",
+        "location-01.slot-099.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-10",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-100",
+      "enemyIds": [
+        "location-01.slot-100.guard-1",
+        "location-01.slot-100.scout-2",
+        "location-01.slot-100.scout-3"
+      ]
+    }
+  ],
+  "maxPrimaryAbsoluteDifference": 4.98840734053374e-7,
+  "maxExpAbsoluteDifference": 9.094947017729282e-13,
+  "interpretation": "Location01 asset is immutable; recorded differences are its existing decimal rounding, never a request to regenerate it."
+}
