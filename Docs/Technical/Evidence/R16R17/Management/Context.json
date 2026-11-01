@@ -1,0 +1,13 @@
+{
+  "workingTree": [
+    "?? Docs/Technical/Evidence/R16R17/Management/",
+    "?? \"MAterials/UI Screens/Hud/\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/DeleteGameSaves.cs\"",
+    "?? \"Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/DeleteGameSaves.cs.meta\""
+  ],
+  "commit": "0133e39fe18d3de6c678a74c6e12d66a6082dde6",
+  "compilation": "up_to_date; 0 errors, 0 warnings",
+  "sourceSha256": "0185D47AF84706D7168731EF4A5059885807A55FEC116AE2B6DE4EB77C017E2C",
+  "scope": "EditMode only; no Play/device/performance",
+  "utc": "2026-11-01T03:47:21.7841628Z"
+}
