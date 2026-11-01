@@ -283,28 +283,7 @@ internal static class Program
     }
     static int Summarize(string[] files)
     {
-        if (files.Length == 0) throw new ArgumentException("summarize report.json ...");
-        var runs = files.Select(x => JsonDocument.Parse(File.ReadAllText(x)).RootElement.Clone()).ToArray();
-        // Never pool incompatible configurations, data, or engine revisions as one experiment.
-        var groups = runs.GroupBy(x =>
-        {
-            var config = JsonSerializer.Deserialize<Config>(x.GetProperty("config").GetRawText(), Json) with { Seed = 0 };
-            string signature = JsonSerializer.Serialize(config, Compact) + x.GetProperty("provenance").GetProperty("sourceHash").GetString();
-            foreach (string key in new[] { "dataHashes", "versions", "contentHash", "balanceHash" })
-                signature += x.TryGetProperty(key, out var value) ? value.GetRawText() : "unavailable";
-            return config.Strategy + "/" + Hash(signature)[..12];
-        });
-        foreach (var group in groups)
-        {
-            var targets = group.SelectMany(x => x.GetProperty("result").GetProperty("Milestones").EnumerateObject().Select(p => p.Name)).Distinct().Order();
-            Console.WriteLine($"{group.Key}: total={group.Count()}, completedHorizonOrWorld={group.Count(x => x.GetProperty("result").GetProperty("Stop").GetString() is "authored_world_complete" or "virtual_limit")}, interrupted={group.Count(x => x.GetProperty("result").GetProperty("Stop").GetString() is not ("authored_world_complete" or "virtual_limit"))}");
-            foreach (string target in targets)
-            {
-                var values = group.Where(x => x.GetProperty("result").GetProperty("Milestones").TryGetProperty(target, out _)).Select(x => x.GetProperty("result").GetProperty("Milestones").GetProperty(target).GetInt64() / 1e6).Order().ToArray();
-                double median = (values[(values.Length - 1) / 2] + values[values.Length / 2]) / 2;
-                Console.WriteLine($"  {target}: reached={values.Length}/{group.Count()}, conditional median={median}, range=[{values[0]},{values[^1]}] seconds; missing targets excluded");
-            }
-        }
+        Console.Write(ReportSummary.Render(files));
         return 0;
     }
 }
