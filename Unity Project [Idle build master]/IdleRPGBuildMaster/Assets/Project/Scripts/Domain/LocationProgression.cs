@@ -41,12 +41,25 @@ namespace IBM.Domain
             if (stageIndex < 0 || stageIndex >= location.ProgressStageCount || requiredEncounters <= 0 ||
                 completedEncounter <= 0 || completedEncounter > requiredEncounters)
                 throw new ArgumentOutOfRangeException(nameof(completedEncounter));
+            return CrossedSourceSlots(location, stageIndex, requiredEncounters,
+                completedEncounter - 1, completedEncounter, firstRun);
+        }
+
+        // Compression credits the selected authored source slots, including every milestone skipped
+        // between them. The caller supplies the same ceil-selected slots used for the encounter.
+        public static ProgressMilestone[] CrossedSourceSlots(LocationDefinition location, int stageIndex,
+            int sourceProfileCount, int previousSourceSlot, int currentSourceSlot, bool firstRun)
+        {
+            if (location == null) throw new ArgumentNullException(nameof(location));
+            if (stageIndex < 0 || stageIndex >= location.ProgressStageCount || sourceProfileCount <= 0 ||
+                previousSourceSlot < 0 || previousSourceSlot >= currentSourceSlot || currentSourceSlot > sourceProfileCount)
+                throw new ArgumentOutOfRangeException(nameof(currentSourceSlot));
             var crossed = new List<ProgressMilestone>();
-            BigInteger denominator = new BigInteger(location.ProgressStageCount) * requiredEncounters;
+            BigInteger denominator = new BigInteger(location.ProgressStageCount) * sourceProfileCount;
             BigInteger previous = new BigInteger(location.ProgressUnits) *
-                (new BigInteger(stageIndex) * requiredEncounters + completedEncounter - 1);
+                (new BigInteger(stageIndex) * sourceProfileCount + previousSourceSlot);
             BigInteger current = new BigInteger(location.ProgressUnits) *
-                (new BigInteger(stageIndex) * requiredEncounters + completedEncounter);
+                (new BigInteger(stageIndex) * sourceProfileCount + currentSourceSlot);
             foreach (var milestone in location.Milestones)
             {
                 if (milestone.FirstRunOnly && !firstRun) continue;

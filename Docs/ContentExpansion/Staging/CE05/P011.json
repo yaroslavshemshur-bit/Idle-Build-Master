@@ -1,0 +1,67 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P011",
+  "contentId": "P011",
+  "effects": [
+    {
+      "id": "P011.bypass",
+      "trigger": "OnAttack",
+      "operation": "IgnoreBlock",
+      "magnitude": {
+        "coefficient": "7",
+        "exponent": "-1"
+      },
+      "probability": 0.5,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Flat",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "HitTarget",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P011",
+    "effectIds": [
+      "P011.bypass"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P011",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    }
+  ],
+  "unlock": {
+    "sourceContract": "Docs/Content/Locations_02_04.md",
+    "section": "Milestones and Power access",
+    "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+    "locationId": "location-02",
+    "depth": 80,
+    "milestone": {
+      "id": "location-02.unlock-P011",
+      "point": 14,
+      "kind": "UnlockPower",
+      "rewardId": "P011",
+      "firstRunOnly": false,
+      "fixedOfferOptionIds": []
+    },
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false
+  },
+  "localization": {
+    "ru": {
+      "name": "Дыхание дракона",
+      "description": "Каждая атака с вероятностью 50% игнорирует 70% блока текущей цели."
+    },
+    "en": {
+      "name": "Dragon Breath",
+      "description": "Each attack has a 50% chance to ignore 70% of its target's Block."
+    }
+  }
+}

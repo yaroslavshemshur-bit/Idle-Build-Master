@@ -1,0 +1,67 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P013",
+  "contentId": "P013",
+  "effects": [
+    {
+      "id": "P013.str",
+      "trigger": "OnHitTaken",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "11",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 5,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P013",
+    "effectIds": [
+      "P013.str"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P013",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    }
+  ],
+  "unlock": {
+    "sourceContract": "Docs/Content/Locations_02_04.md",
+    "section": "Milestones and Power access",
+    "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+    "locationId": "location-02",
+    "depth": 100,
+    "milestone": {
+      "id": "location-02.unlock-P013",
+      "point": 43,
+      "kind": "UnlockPower",
+      "rewardId": "P013",
+      "firstRunOnly": false,
+      "fixedOfferOptionIds": []
+    },
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false
+  },
+  "localization": {
+    "ru": {
+      "name": "Сила сквозь боль",
+      "description": "Каждое успешное попадание врага по герою умножает силу на 1,1 на 5 секунд. Каждый эффект — независимый множитель со своим временем окончания."
+    },
+    "en": {
+      "name": "Pain-Forged Strength",
+      "description": "Each successful enemy hit on the hero multiplies Strength by 1.1 for 5 seconds. Each effect is an independent multiplier with its own expiry."
+    }
+  }
+}

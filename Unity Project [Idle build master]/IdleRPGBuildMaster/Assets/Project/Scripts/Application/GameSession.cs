@@ -769,8 +769,15 @@ namespace IBM.Application
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (index < 0) throw new InvalidOperationException("Stage is absent from its Location order.");
-                foreach (var milestone in LocationProgression.Crossed(location, index,
-                    required, checked((int)next), draft.Account.CompletedRunCount == 0))
+                bool firstRun = draft.Account.CompletedRunCount == 0;
+                // Full source catalogs use the very same selection as Prepare/BeginEncounter.
+                // Shared-profile synthetic stages retain their original fractional progression.
+                var crossed = stage.EncounterIds.Count == stage.BaseRequiredEncounters
+                    ? LocationProgression.CrossedSourceSlots(location, index, stage.EncounterIds.Count,
+                        previous == 0 ? 0 : StageTraversal.SourceIndex(stage, required, previous - 1) + 1,
+                        StageTraversal.SourceIndex(stage, required, previous) + 1, firstRun)
+                    : LocationProgression.Crossed(location, index, required, checked((int)next), firstRun);
+                foreach (var milestone in crossed)
                 {
                     if (!draft.Run.TriggeredMilestones.Add(milestone.Id)) continue;
                     milestones.Add(milestone);

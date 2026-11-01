@@ -1,0 +1,75 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P012",
+  "contentId": "P012",
+  "effects": [
+    {
+      "id": "P012.redirect",
+      "trigger": "OnIncomingAttack",
+      "operation": "RedirectAttack",
+      "magnitude": {
+        "coefficient": "1",
+        "exponent": "0"
+      },
+      "probability": 0.3,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Flat",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "IncomingSource",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P012",
+    "effectIds": [
+      "P012.redirect"
+    ]
+  },
+  "powerExpModifiers": [
+    {
+      "powerId": "P012",
+      "multiplier": {
+        "coefficient": "1",
+        "exponent": "1"
+      }
+    }
+  ],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P012",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    }
+  ],
+  "unlock": {
+    "sourceContract": "Docs/Content/Locations_02_04.md",
+    "section": "Milestones and Power access",
+    "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+    "locationId": "location-02",
+    "depth": 90,
+    "milestone": {
+      "id": "location-02.unlock-P012",
+      "point": 28,
+      "kind": "UnlockPower",
+      "rewardId": "P012",
+      "firstRunOnly": false,
+      "fixedOfferOptionIds": []
+    },
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false
+  },
+  "localization": {
+    "ru": {
+      "name": "Подчинение",
+      "description": "С вероятностью 30% атакующий враг перенаправляет атаку на себя. Получаемый опыт ×10."
+    },
+    "en": {
+      "name": "Domination",
+      "description": "An attacking enemy has a 30% chance to redirect its attack to itself. EXP gained ×10."
+    }
+  }
+}
