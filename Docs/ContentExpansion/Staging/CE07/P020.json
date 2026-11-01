@@ -1,0 +1,118 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P020",
+  "contentId": "P020",
+  "effects": [
+    {
+      "id": "P020.acc",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "3",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Accuracy",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P020.vit",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Vitality",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P020.debuff",
+      "trigger": "OnHit",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "75",
+        "exponent": "-2"
+      },
+      "probability": 0.5,
+      "childEffectIds": [],
+      "statTarget": "Vitality",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 3,
+      "cooldownSeconds": 0,
+      "recipient": "HitTarget",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P020",
+    "effectIds": [
+      "P020.acc",
+      "P020.vit",
+      "P020.debuff"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P020",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P020",
+      "kind": "Integer",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P020",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "3"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.vitality.1",
+    "stat": "Vitality",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "3"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Живучесть I — 1000 полностью рассчитанной живучести",
+      "en": "Vitality I Achievement — 1000 fully resolved Vitality"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Подавляющее присутствие",
+      "description": "Точность ×3, живучесть ×0,5. При попадании: 50% снизить живучесть поражённой цели до 75% на 3 с. Эффекты независимы; при изменении максимального HP сохраняется процент текущего HP."
+    },
+    "en": {
+      "name": "Crippling Presence",
+      "description": "Accuracy ×3, Vitality ×0.5. On hit: 50% chance to multiply the hit target’s Vitality by 0.75 for 3 seconds. Instances are independent; changes to Max HP preserve current HP percentage."
+    }
+  }
+}

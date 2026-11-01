@@ -17,6 +17,7 @@ namespace IBM.Application
         public Dictionary<ContentId, long> CollectionCounters { get; }
         public Dictionary<ContentId, long> CollectionClaims { get; }
         public long CompletedRunCount { get; internal set; }
+        public GameNumber CumulativeDamageTaken { get; internal set; }
         public GameNumber ResetPoints { get; internal set; }
         public Dictionary<ContentId,long> ResetUpgrades { get; } = new Dictionary<ContentId,long>();
         public HashSet<ContentId> DefeatedBosses { get; } = new HashSet<ContentId>();
@@ -39,6 +40,7 @@ namespace IBM.Application
         {
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
+            CumulativeDamageTaken=other.CumulativeDamageTaken;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
             HighestResetDepth=other.HighestResetDepth;LastReset=other.LastReset;
@@ -673,8 +675,13 @@ namespace IBM.Application
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
             ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
-            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null)
+            IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null,
+            StatAchievementUnlockPolicy achievements = null)
         {
+            if(achievements!=null && (PersistenceRecoveryRequired || !ReferenceEquals(achievements.Catalog,_catalog)))
+                throw new InvalidOperationException("Achievement advance requires a recovered session and its own catalog.");
+            if(achievements!=null && achievements.IncludesCe07 && _state.Versions.Schema<7)
+                throw new InvalidOperationException("Cumulative damage requires expansion save schema.");
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
@@ -687,6 +694,18 @@ namespace IBM.Application
             draft.Random = result.Random;
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
             foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
+            if(achievements!=null)
+            {
+                // Commit accounting with the scheduler/RNG, never ingest observer facts on decode.
+                if(achievements.IncludesCe07)
+                    foreach(var attack in result.Attacks)
+                        if(attack.Result.Hit && draft.Combat.Actors.Exists(a=>a.IsHero && a.InstanceId==attack.TargetId))
+                            draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(attack.Result.Damage.ResolvedDamage);
+                var eligible=achievements.NewlyEligible(draft);
+                foreach(var id in eligible)draft.Account.UnlockedPowers.Add(id);
+                if(eligible.Count>0 || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
+                    draft.Revision=checked(draft.Revision+1);
+            }
             _state = draft;
             return result;
         }

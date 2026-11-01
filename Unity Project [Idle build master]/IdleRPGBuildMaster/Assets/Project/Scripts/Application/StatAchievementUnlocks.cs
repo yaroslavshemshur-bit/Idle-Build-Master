@@ -13,7 +13,7 @@ namespace IBM.Application
         { PowerId=new ContentId(power);Stat=stat;Threshold=GameNumber.FromInt64(threshold); }
     }
 
-    // Approved CE06 subset only. No production binding until CE12/CE13 publishes these Powers.
+    // Approved CE06/CE07 subsets only. No production binding until CE12/CE13 publishes these Powers.
     public static class PowerStatAchievementRules
     {
         public static IReadOnlyList<StatAchievementDefinition> Ce06 { get; } = Array.AsReadOnly(new[] {
@@ -24,18 +24,30 @@ namespace IBM.Application
             new StatAchievementDefinition("P018",CombatStat.Block,1000),
             new StatAchievementDefinition("P019",CombatStat.Block,10000)
         });
+        public static IReadOnlyList<StatAchievementDefinition> Ce07 { get; } = Array.AsReadOnly(new[] {
+            new StatAchievementDefinition("P020",CombatStat.Vitality,1000),
+            new StatAchievementDefinition("P021",CombatStat.Vitality,10000),
+            new StatAchievementDefinition("P022",CombatStat.RegenPerSecond,100000),
+            new StatAchievementDefinition("P023",CombatStat.Dexterity,1000000),
+            new StatAchievementDefinition("P024",CombatStat.Evasion,100000)
+        });
     }
 
     public sealed class StatAchievementUnlockPolicy
     {
         internal ContentCatalog Catalog { get; }
         private readonly CatalogHeroStatSnapshotProvider _stats;
-        public StatAchievementUnlockPolicy(ContentCatalog catalog, BalanceCatalog balance)
+        private readonly List<StatAchievementDefinition> _rules;
+        public bool IncludesCe07 { get; }
+        public StatAchievementUnlockPolicy(ContentCatalog catalog, BalanceCatalog balance, bool includeCe07 = false)
         {
             Catalog=catalog??throw new ArgumentNullException(nameof(catalog));
             if(balance==null || !ReferenceEquals(catalog.Balance,balance))
                 throw new ArgumentException("Achievement evaluation requires the catalog's compiled balance.");
-            foreach(var rule in PowerStatAchievementRules.Ce06)
+            IncludesCe07=includeCe07;
+            _rules=new List<StatAchievementDefinition>(PowerStatAchievementRules.Ce06);
+            if(includeCe07)_rules.AddRange(PowerStatAchievementRules.Ce07);
+            foreach(var rule in _rules)
             {
                 if(!catalog.Powers.ContainsKey(rule.PowerId))
                     throw new InvalidOperationException("Achievement Power is absent from this catalog: "+rule.PowerId);
@@ -43,8 +55,12 @@ namespace IBM.Application
                 var selector=balance.Require(new ContentId("power.achievement.stat."+rule.PowerId.Value),BalanceValueKind.Integer).Number;
                 var threshold=balance.Require(new ContentId("power.achievement.threshold."+rule.PowerId.Value),BalanceValueKind.Number).Number;
                 if(selector!=GameNumber.FromInt64((int)rule.Stat) || threshold!=rule.Threshold)
-                    throw new InvalidOperationException("Achievement gate differs from the approved CE06 contract: "+rule.PowerId);
+                    throw new InvalidOperationException("Achievement gate differs from the approved CE06/CE07 contract: "+rule.PowerId);
             }
+            if(includeCe07 && (!catalog.Powers.ContainsKey(new ContentId("P025")) ||
+                balance.Require(new ContentId("power.achievement.metric.P025"),BalanceValueKind.Integer).Number!=GameNumber.One ||
+                balance.Require(new ContentId("power.achievement.threshold.P025"),BalanceValueKind.Number).Number!=GameNumber.FromInt64(10000)))
+                throw new InvalidOperationException("Invalid approved cumulative ResolvedDamage gate P025.");
             _stats=new CatalogHeroStatSnapshotProvider(catalog,balance);
         }
         public IReadOnlyList<ContentId> NewlyEligible(GameState committed)
@@ -55,7 +71,7 @@ namespace IBM.Application
             var strength=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Strength,committed.Account);
             var agility=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Agility,committed.Account);
             var result=new List<ContentId>();
-            foreach(var rule in PowerStatAchievementRules.Ce06)
+            foreach(var rule in _rules)
             {
                 if(committed.Account.UnlockedPowers.Contains(rule.PowerId))continue;
                 GameNumber value;
@@ -65,10 +81,17 @@ namespace IBM.Application
                     case CombatStat.Agility:value=agility;break;
                     case CombatStat.Accuracy:value=derived.Accuracy;break;
                     case CombatStat.Block:value=derived.Block;break;
-                    default:throw new NotSupportedException("No approved CE06 achievement metric: "+rule.Stat);
+                    case CombatStat.Vitality:value=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Vitality,committed.Account);break;
+                    case CombatStat.Dexterity:value=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Dexterity,committed.Account);break;
+                    case CombatStat.RegenPerSecond:value=derived.RegenPerSecond;break;
+                    case CombatStat.Evasion:value=derived.Evasion;break;
+                    default:throw new NotSupportedException("No approved achievement metric: "+rule.Stat);
                 }
                 if(value.CompareTo(rule.Threshold)>=0)result.Add(rule.PowerId);
             }
+            var radiation=new ContentId("P025");
+            if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&
+                committed.Account.CumulativeDamageTaken.CompareTo(GameNumber.FromInt64(10000))>=0)result.Add(radiation);
             return result.AsReadOnly();
         }
     }

@@ -1,0 +1,99 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P021",
+  "contentId": "P021",
+  "effects": [
+    {
+      "id": "P021.vit",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "2",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Vitality",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P021.as",
+      "trigger": "OnHitTaken",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 0.5,
+      "childEffectIds": [],
+      "statTarget": "AttackSpeedRating",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 1,
+      "cooldownSeconds": 0,
+      "recipient": "IncomingSource",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P021",
+    "effectIds": [
+      "P021.vit",
+      "P021.as"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P021",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P021",
+      "kind": "Integer",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P021",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "4"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.vitality.2",
+    "stat": "Vitality",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "4"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Живучесть II — 10000 полностью рассчитанной живучести",
+      "en": "Vitality II Achievement — 10000 fully resolved Vitality"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Спокойный страж",
+      "description": "Живучесть ×2. При получении попадания: 50% снизить рейтинг скорости атаки именно атакующего врага вдвое на 1 с. Каждый эффект имеет собственный срок."
+    },
+    "en": {
+      "name": "Calm Guard",
+      "description": "Vitality ×2. On taking a hit: 50% chance to halve the attacking enemy’s Attack Speed Rating for 1 second. Each instance has its own expiry."
+    }
+  }
+}

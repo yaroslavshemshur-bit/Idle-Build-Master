@@ -1,0 +1,137 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P022",
+  "contentId": "P022",
+  "effects": [
+    {
+      "id": "P022.vit",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Vitality",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P022.regen",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "10",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "RegenPerSecond",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P022.min",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "MinDamage",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P022.max",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "-1"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "MaxDamage",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P022",
+    "effectIds": [
+      "P022.vit",
+      "P022.regen",
+      "P022.min",
+      "P022.max"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P022",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P022",
+      "kind": "Integer",
+      "coefficient": "11",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P022",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "5"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.regeneration.3",
+    "stat": "RegenPerSecond",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "5"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Регенерация III — 100000 полностью рассчитанной регенерации",
+      "en": "Regeneration III Achievement — 100000 fully resolved RegenPerSecond"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Средоточие исцеления",
+      "description": "Живучесть ×5, регенерация ×10. Минимальный и максимальный урон ×0,5."
+    },
+    "en": {
+      "name": "Healing Focus",
+      "description": "Vitality ×5, Regeneration ×10. Min Damage and Max Damage ×0.5."
+    }
+  }
+}

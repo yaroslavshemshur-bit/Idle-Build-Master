@@ -1,0 +1,99 @@
+{
+  "sourceContract": "Docs/Content/Powers.md",
+  "section": "P024",
+  "contentId": "P024",
+  "effects": [
+    {
+      "id": "P024.ev",
+      "trigger": "Passive",
+      "operation": "ModifyStat",
+      "magnitude": {
+        "coefficient": "5",
+        "exponent": "0"
+      },
+      "probability": 1,
+      "childEffectIds": [],
+      "statTarget": "Evasion",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "Hero",
+      "basis": "Authored"
+    },
+    {
+      "id": "P024.redirect",
+      "trigger": "OnIncomingAttack",
+      "operation": "RedirectAttack",
+      "magnitude": {
+        "coefficient": "1",
+        "exponent": "0"
+      },
+      "probability": 0.1,
+      "childEffectIds": [],
+      "statTarget": "Strength",
+      "statKind": "Multiplier",
+      "sourceStat": "Strength",
+      "durationSeconds": 0,
+      "cooldownSeconds": 0,
+      "recipient": "IncomingSource",
+      "basis": "Authored"
+    }
+  ],
+  "power": {
+    "id": "P024",
+    "effectIds": [
+      "P024.ev",
+      "P024.redirect"
+    ]
+  },
+  "powerExpModifiers": [],
+  "balanceParameters": [
+    {
+      "id": "power.offer.weight.P024",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.stat.P024",
+      "kind": "Integer",
+      "coefficient": "9",
+      "exponent": "0"
+    },
+    {
+      "id": "power.achievement.threshold.P024",
+      "kind": "Number",
+      "coefficient": "1",
+      "exponent": "5"
+    }
+  ],
+  "achievement": {
+    "id": "achievement.evasion.3",
+    "stat": "Evasion",
+    "threshold": {
+      "coefficient": "1",
+      "exponent": "5"
+    },
+    "measurement": "FullyResolvedCommittedStat",
+    "permanent": true,
+    "grantsOwnership": false,
+    "mutatesExistingOffer": false,
+    "sourceContract": "Docs/Content/Powers.md",
+    "section": "Stat-achievement unlocks; Measurement semantics",
+    "labels": {
+      "ru": "Достижение: Уклонение III — 100000 полностью рассчитанной уклонения",
+      "en": "Evasion III Achievement — 100000 fully resolved Evasion"
+    }
+  },
+  "localization": {
+    "ru": {
+      "name": "Зеркальная вуаль",
+      "description": "Уклонение ×5. При входящей атаке: 10% перенаправить удар атакующего врага на него самого. С другими перенаправлениями действует первое успешное по порядку ID сил."
+    },
+    "en": {
+      "name": "Mirror Veil",
+      "description": "Evasion ×5. On an incoming attack: 10% chance to redirect the attacking enemy’s attack onto itself. With other redirects, the first success in Power ID order wins."
+    }
+  }
+}
