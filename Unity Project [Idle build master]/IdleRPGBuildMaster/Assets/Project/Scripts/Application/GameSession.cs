@@ -667,6 +667,7 @@ namespace IBM.Application
             return new PowerOfferResult(true, draft.Revision, milestone.Id, draft.Run.PendingPowerOffer.ToArray());
         }
 
+        private long combatPresentationSequence;
         public CombatTimelineResult AdvanceCombat(SimTime target, int maxEvents, ICombatStatsProvider stats,
             ICombatTargetPolicy targets, BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
@@ -680,6 +681,8 @@ namespace IBM.Application
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
                 bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
                 onHitControl,draft.Account,!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage);
+            result.PresentationRunId = draft.Run.RunId;
+            result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
             draft.Random = result.Random;
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
