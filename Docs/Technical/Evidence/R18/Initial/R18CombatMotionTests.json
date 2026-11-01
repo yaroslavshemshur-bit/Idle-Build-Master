@@ -1,0 +1,143 @@
+﻿{
+    "filter":  "IBM.Tests.EditMode.R18CombatMotionTests",
+    "result":  {
+                   "status":  "completed",
+                   "duration":  0.75,
+                   "summary":  {
+                                   "total":  18,
+                                   "passed":  18,
+                                   "failed":  0,
+                                   "skipped":  0,
+                                   "inconclusive":  0
+                               },
+                   "results":  [
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.AuthoredParametersAndReusableSpriteArePresent",
+                                       "Status":  "Passed",
+                                       "Duration":  0.280593,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.BurstOfTenThousandEventsUsesOneStateAndDoesNotFreezePhase",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0018818,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1206,2622,180,102)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0342781,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1080,1920,72,48)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0181976,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1206,2622,0,0)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0170891,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1080,1920,144,96)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0168784,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.GateRejectsDuplicateOutOfOrderRunAndEncounter",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0006174,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(5,30)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0024347,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(10,30)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0011255,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(20,30)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0011877,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(60,30)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0008372,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(120,30)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0008593,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(5,60)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0019305,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(10,60)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0013732,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(20,60)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0020478,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(60,60)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0013523,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.SustainedAttacksKeepMovingWithoutQueueAndSettle(120,60)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0015409,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R18CombatMotionTests.VariationChangesEachStrokeWithoutTouchingUnityRandom",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0128506,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   }
+                               ]
+               },
+    "commit":  "6ac474c41a9d1a5e87778edf36591aefe56e7417"
+}

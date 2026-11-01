@@ -1,0 +1,129 @@
+using System;
+using System.Collections.Generic;
+using IBM.Presentation.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace IBM.Tests.EditMode
+{
+    public sealed class R18CombatMotionTests
+    {
+        const string Catalog="Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset";
+        [TestCase(5,30)][TestCase(10,30)][TestCase(20,30)][TestCase(60,30)][TestCase(120,30)]
+        [TestCase(5,60)][TestCase(10,60)][TestCase(20,60)][TestCase(60,60)][TestCase(120,60)]
+        public void SustainedAttacksKeepMovingWithoutQueueAndSettle(int attacks,int fps)
+        {
+            var p=new CombatMotionPulse();var settings=new CombatMotionSettings();
+            int next=0;float min=1,max=-1;int changes=0;float prior=0;
+            for(int frame=0;frame<fps*8;frame++)
+            {
+                float now=(float)frame/fps;
+                while((float)next/attacks<=now){p.Trigger(now,settings.duration);next++;}
+                float v=p.Sample(now,settings.returnCurve);
+                Assert.That(float.IsNaN(v),Is.False);Assert.That(Mathf.Abs(v),Is.LessThanOrEqualTo(1));
+                if(frame>fps){min=Mathf.Min(min,v);max=Mathf.Max(max,v);if(Mathf.Abs(v-prior)>.05f)changes++;}prior=v;
+            }
+            Assert.That(max-min,Is.GreaterThan(.5f));Assert.That(changes,Is.GreaterThan(fps));
+            Assert.That(p.Count,Is.EqualTo(next));Assert.That(p.Sample(9,settings.returnCurve),Is.Zero);
+            p.Clear();Assert.That(p.Count,Is.Zero);Assert.That(p.Sample(0,settings.returnCurve),Is.Zero);
+        }
+        [Test] public void BurstOfTenThousandEventsUsesOneStateAndDoesNotFreezePhase()
+        {
+            var pulse=new CombatMotionPulse();var settings=new CombatMotionSettings();
+            for(int i=0;i<10000;i++)pulse.Trigger(1,settings.duration);
+            Assert.That(pulse.Count,Is.EqualTo(10000));
+            Assert.That(pulse.Sample(1.012f,settings.returnCurve),Is.Not.EqualTo(pulse.Sample(1.025f,settings.returnCurve)));
+            Assert.That(pulse.Sample(2,settings.returnCurve),Is.Zero);
+        }
+        [Test] public void GateRejectsDuplicateOutOfOrderRunAndEncounter()
+        {
+            var gate=new CombatMotionGate();var a=new object();var b=new object();gate.Context("a",a);
+            Assert.That(gate.Accept("a",a,1),Is.True);Assert.That(gate.Accept("a",a,1),Is.False);
+            Assert.That(gate.Accept("a",a,3),Is.True);Assert.That(gate.Accept("a",a,2),Is.False);
+            Assert.That(gate.Accept("b",a,4),Is.False);Assert.That(gate.Accept("a",b,4),Is.False);
+            gate.Context("a",b);Assert.That(gate.Accept("a",a,5),Is.False);Assert.That(gate.Accept("a",b,5),Is.True);
+            gate.Context("b",a);Assert.That(gate.Accept("a",a,6),Is.False);Assert.That(gate.Accept("b",a,1),Is.True);
+        }
+        [Test] public void VariationChangesEachStrokeWithoutTouchingUnityRandom()
+        {
+            var state=UnityEngine.Random.state;var positions=new HashSet<Vector2>();var angles=new HashSet<float>();
+            for(int i=1;i<=1000;i++)
+            {
+                var p=new Vector2(CombatMotionGeometry.Variation(i,1),CombatMotionGeometry.Variation(i,2));
+                Assert.That(Mathf.Abs(p.x),Is.LessThanOrEqualTo(1));Assert.That(Mathf.Abs(p.y),Is.LessThanOrEqualTo(1));
+                positions.Add(p);angles.Add(CombatMotionGeometry.Variation(i,3));
+            }
+            Assert.That(positions.Count,Is.GreaterThan(990));Assert.That(angles.Count,Is.GreaterThan(950));
+            Assert.That(JsonUtility.ToJson(UnityEngine.Random.state),Is.EqualTo(JsonUtility.ToJson(state)));
+        }
+        [Test] public void AuthoredParametersAndReusableSpriteArePresent()
+        {
+            var c=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(Catalog);var s=c.combatMotion;
+            Assert.That(s.enabled,Is.True);Assert.That(s.slashSprite,Is.Not.Null);
+            Assert.That(s.returnCurve.Evaluate(0),Is.EqualTo(1));Assert.That(s.returnCurve.Evaluate(1),Is.Zero);
+            Assert.That(s.duration,Is.LessThan(.1));Assert.That(s.effectBudget,Is.InRange(1,5));
+            Assert.That(s.impactSprite,Is.Not.Null);Assert.That(s.impactOpacity,Is.InRange(.1f,1f));
+        }
+        [Test] public void HeroLungesHalfVisibleWidthAndReturnsExactlyToBase()
+        {
+            var settings=new CombatMotionSettings();var visible=new Rect(-1,-1,2,3);
+            var pivot=new Vector3(visible.center.x,visible.yMin,0);
+            var peak=Quaternion.Euler(0,0,-settings.leanDegrees)*Vector3.Scale(pivot,new Vector3(1+settings.squash,1-settings.squash,1))+CombatMotionGeometry.Offset(visible,1,settings,100,true);
+            Assert.That(peak.x-pivot.x,Is.EqualTo(visible.width*.5f).Within(.0001));
+            Assert.That(peak.y,Is.EqualTo(pivot.y).Within(.0001));
+            Assert.That(CombatMotionGeometry.Offset(visible,0,settings,100,true),Is.EqualTo(Vector3.zero));
+            var pulse=new CombatMotionPulse();pulse.Trigger(1,settings.duration);
+            Assert.That(pulse.Sample(1,settings.returnCurve),Is.EqualTo(1));
+            Assert.That(pulse.Sample(1.09f,settings.returnCurve),Is.Zero);
+            for(int i=1;i<100;i++){pulse.Trigger(1+i*.02f,settings.duration);Assert.That(pulse.Sample(1+i*.02f,settings.returnCurve),Is.InRange(0,1));}
+        }
+        [TestCase(1206,2622,180,102)][TestCase(1080,1920,72,48)]
+        [TestCase(1206,2622,0,0)][TestCase(1080,1920,144,96)]
+        public void CurrentScaledFormationMotionClearsBodiesHudAndAuto(int w,int h,int top,int bottom)
+        {
+            var c=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(Catalog);
+            var safe=new Rect(0,bottom,w,h-top-bottom);float s=w/1206f;
+            var wide=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EnemySprites/enemy_hobgoblin_guard.png");
+            var boss=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/EnemySprites/enemy_goblin_chieftain.png");
+            foreach(var enemy in new[]{c.Sprite("goblin"),c.Sprite("archer"),wide,boss})
+            for(int count=1;count<=(enemy==boss?1:6);count++)
+            for(int missing=-1;missing<count;missing++)
+            {
+                var envelopes=new List<Rect>();var hud=new List<Rect>();
+                for(int slot=-1;slot<count;slot++)
+                {
+                    if(slot>=0 && slot==missing)continue;
+                    bool hero=slot<0,isBoss=!hero && enemy==boss;
+                    var visible=c.VisibleBounds(hero?c.Sprite("hero"):enemy);
+                    var foot=CombatComposition.Foot(safe,slot,isBoss,out float maxHeight,count);
+                    float ppu=Mathf.Min(w*(isBoss?.38f:.17f)/visible.width,maxHeight/visible.height)*(hero?1.5f:.9f);
+                    var envelope=new Rect(foot,Vector2.zero);
+                    for(int step=0;step<=40;step++)
+                    {
+                        float value=hero?step*.025f:-1+step*.05f;
+                        var scale=new Vector3(1+Mathf.Abs(value)*c.combatMotion.squash,1-Mathf.Abs(value)*c.combatMotion.squash,1);
+                        var rotation=Quaternion.Euler(0,0,(hero?-1:1)*value*c.combatMotion.leanDegrees);
+                        var offset=CombatMotionGeometry.Offset(visible,value,c.combatMotion,ppu,hero);
+                        foreach(var corner in new[]{visible.min,visible.max,new Vector2(visible.xMin,visible.yMax),new Vector2(visible.xMax,visible.yMin)})
+                        {
+                            var local=(Vector2)(rotation*Vector3.Scale(corner,scale)+offset);
+                            var p=foot+(local-new Vector2(visible.center.x,visible.yMin))*ppu;
+                            envelope=Rect.MinMaxRect(Mathf.Min(envelope.xMin,p.x),Mathf.Min(envelope.yMin,p.y),Mathf.Max(envelope.xMax,p.x),Mathf.Max(envelope.yMax,p.y));
+                        }
+                    }
+                    Assert.That(envelope.xMin,Is.GreaterThanOrEqualTo(safe.xMin));Assert.That(envelope.xMax,Is.LessThanOrEqualTo(safe.xMax));
+                    Assert.That(envelope.yMin,Is.GreaterThan(safe.y+safe.height*.525f+92*s),"AUTO clearance");
+                    envelopes.Add(envelope);hud.Add(new Rect(foot.x-102.5f*s,foot.y+visible.height*ppu+4*s,205*s,58*s));
+                }
+                for(int i=0;i<envelopes.Count;i++)
+                {
+                    // Owner approved the hero crossing a target silhouette during the lunge.
+                    // Screen-space HUD stays fixed above world sprites; only the hero may pass behind it.
+                    for(int j=i+1;j<envelopes.Count;j++)if(i!=0)Assert.That(envelopes[i].Overlaps(envelopes[j]),Is.False,"Bodies "+count+"/"+missing);
+                    for(int j=0;j<hud.Count;j++)if(i!=0 || j==0)Assert.That(envelopes[i].Overlaps(hud[j]),Is.False,"HUD "+count+"/"+missing);
+                }
+            }
+        }
+    }
+}

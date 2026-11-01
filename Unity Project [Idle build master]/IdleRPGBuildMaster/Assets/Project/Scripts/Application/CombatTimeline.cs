@@ -41,6 +41,10 @@ namespace IBM.Application
     }
     public sealed class CombatTimelineResult
     {
+        // Observer-only identity; never persisted and never consumed by combat rules.
+        public string PresentationRunId { get; internal set; }
+        public long PresentationSequence { get; internal set; }
+        public object EncounterToken => Combat.InspectionIdentity;
         public CombatState Combat { get; }
         public SessionRandomState Random { get; }
         public AdvanceResult Advance { get; }

@@ -1,0 +1,80 @@
+﻿{
+    "filter":  "IBM.Tests.EditMode.SettingsTests",
+    "result":  {
+                   "status":  "completed",
+                   "duration":  0.43,
+                   "summary":  {
+                                   "total":  9,
+                                   "passed":  9,
+                                   "failed":  0,
+                                   "skipped":  0,
+                                   "inconclusive":  0
+                               },
+                   "results":  [
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.DeathFlushesOnlyThatTargetAndDoesNotRepeat",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0017538,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.FirstLaunchLanguageUsesDeviceThenEnglishAndPreservesChoice",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0138795,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.FirstOpenUsesApprovedDefaultsWithoutWriting",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0003998,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.FullNumbersAreImmediateAndResetDropsOldEncounterBuckets",
+                                       "Status":  "Passed",
+                                       "Duration":  0.000446,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.PreferencesPersistAndSnapshotsCannotMutateTheService",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0007235,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.ReducedNumbersSeparateTargetsDamageAndHealingAtHalfSecond",
+                                       "Status":  "Passed",
+                                       "Duration":  0.001022,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.SavedPrefabContainsRealControlsAndCatalogArt",
+                                       "Status":  "Passed",
+                                       "Duration":  0.1042235,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.UnchangedValuesDoNotSaveAndInvalidVolumesCannotEscape",
+                                       "Status":  "Passed",
+                                       "Duration":  0.000611,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.SettingsTests.UnconfiguredGoogleCannotReportSuccess",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0002954,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   }
+                               ]
+               },
+    "commit":  "be2771e95bad78bf384d93c133beb94cd13f00a5"
+}

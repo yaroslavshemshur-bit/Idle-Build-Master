@@ -108,6 +108,162 @@ namespace IBM.Tests.EditMode
         }
         static void Close(SettingsWindowPresenter window){window.Close();Call(window,"OnDisable");}
         static void Advance(GameRoot game,long micros){Field(game,"_pendingMicroseconds",micros);Call(game,"Update");}
+        static object Invoke(object target,string method,params object[] args)=>target.GetType().GetMethod(method,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(target,args);
+        static int MotionSerial(HeroScreenPresenter hero)=>(int)Get(hero,"slashSerial");
+        static CombatTimelineResult MotionFact(HeroScreenPresenter hero,GameRoot game,long sequence,bool hit=true,bool terminal=false)
+        {
+            var state=game.Session.CaptureAtSafePoint();var model=(HeroScreenData)Get(hero,"model");
+            var attacker=model.Actors.First(a=>a.Hero);var target=model.Actors.First(a=>!a.Hero && a.Life==ActorLifeState.Alive);
+            var result=new CombatTimelineResult(state.Combat,state.Random,default,
+                new[]{new CombatAttackRecord(state.Combat.Time,attacker.Id,target.Id,new BasicAttackResult(hit,1,default))},
+                Array.Empty<ReactiveDamageRecord>(),Array.Empty<HitTakenAction>());
+            Set(result,"PresentationRunId",model.RunId);Set(result,"PresentationSequence",sequence);
+            if(terminal)Set(result.Combat,"Active",false);
+            return result;
+        }
+        [Test] public void R18RealEventsDeduplicateAndPresentationCannotMutateSimulationOrRng()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                var results=new List<CombatTimelineResult>();game.CombatPresented+=results.Add;
+                for(int i=0;i<20 && !results.Any(r=>r.Attacks.Count>0);i++){Advance(game,100000);Call(hero,"Refresh");Call(hero,"LateUpdate");}
+                Assert.That(results.Any(r=>r.Attacks.Count>0),Is.True);
+                var before=Encode(game.Session);int serial=MotionSerial(hero);
+                foreach(var result in results)Invoke(hero,"MotionCommitted",result);
+                Assert.That(MotionSerial(hero),Is.EqualTo(serial),"Already delivered real slices must not replay");
+                Assert.That(Encode(game.Session),Is.EqualTo(before),"Includes all saved RNG streams");
+            });
+        }
+        [Test] public void R18BoundedBurstVariesStrokeAndRejectsStaleContextsWithoutChangingSave()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                var before=Encode(game.Session);var positions=new HashSet<Vector3>();var rotations=new HashSet<Quaternion>();
+                for(int i=1;i<=1000;i++)
+                {
+                    var fact=MotionFact(hero,game,1000+i);Invoke(hero,"MotionCommitted",fact);
+                    var strokes=hero.worldRoot.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.name=="R18 Attack stroke").ToArray();
+                    Assert.That(strokes.Length,Is.EqualTo(Math.Min(i,5)));
+                    var slots=((IList)Get(hero,"slashes")).Cast<object>().OrderBy(s=>(int)s.GetType().GetField("serial").GetValue(s)).ToArray();
+                    var newest=(SpriteRenderer)slots.Last().GetType().GetField("renderer").GetValue(slots.Last());
+                    Assert.That((int)slots[0].GetType().GetField("serial").GetValue(slots[0]),Is.EqualTo(Math.Max(1,i-4)),"Sixth replaces oldest, including same-frame bursts");
+                    positions.Add(newest.transform.position);rotations.Add(newest.transform.rotation);
+                }
+                Assert.That(positions.Count,Is.GreaterThan(990));Assert.That(rotations.Count,Is.GreaterThan(950));
+                Assert.That(((IList)Get(hero,"slashes")).Count,Is.EqualTo(5));
+                var stale=MotionFact(hero,game,3000);Set(stale,"PresentationRunId","obsolete");int serial=MotionSerial(hero);
+                Invoke(hero,"MotionCommitted",stale);Assert.That(MotionSerial(hero),Is.EqualTo(serial));
+                var original=hero.catalog.combatMotion.enabled;
+                try{hero.catalog.combatMotion.enabled=false;Invoke(hero,"MotionCommitted",MotionFact(hero,game,4000));Call(hero,"LateUpdate");Assert.That(MotionSerial(hero),Is.EqualTo(serial));}
+                finally{hero.catalog.combatMotion.enabled=original;}
+                Assert.That(Encode(game.Session),Is.EqualTo(before));
+            });
+        }
+        [Test] public void R18LifecycleRestoresPoseAndSubscriptionsRemainBounded()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                var port=new FeedbackPort();Invoke(hero,"BindMotion",port);Call(hero,"SyncMotionContext");
+                for(int i=0;i<20;i++){Invoke(hero,"BindMotion",port);Call(hero,"SyncMotionContext");Assert.That(port.Listeners,Is.EqualTo(1));Call(hero,"DisableMotion");Assert.That(port.Listeners,Is.Zero);Call(hero,"EnableMotion");Assert.That(port.Listeners,Is.EqualTo(1));}
+                port.Emit(MotionFact(hero,game,1000));Call(hero,"LateUpdate");Call(hero,"DisableMotion");
+                Assert.That(port.Listeners,Is.Zero);
+                foreach(var body in hero.worldRoot.GetComponentsInChildren<CombatActorVisual>(true))
+                {Assert.That(body.body.transform.localPosition,Is.EqualTo(Vector3.zero));Assert.That(body.body.transform.localRotation,Is.EqualTo(Quaternion.identity));Assert.That(body.body.transform.localScale,Is.EqualTo(Vector3.one));}
+                Assert.That(hero.worldRoot.GetComponentsInChildren<SpriteRenderer>().Any(r=>r.name=="R18 Attack stroke"),Is.False);
+                Call(hero,"EnableMotion");port.Emit(MotionFact(hero,game,1001));Assert.That(MotionSerial(hero),Is.EqualTo(2));
+            });
+        }
+        [Test] public void R18MissHasNoEnemyRecoilAndHitNeverReactsOnHero()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                Invoke(hero,"MotionCommitted",MotionFact(hero,game,1000,false));
+                var bindings=(IDictionary)Get(hero,"actors");
+                foreach(DictionaryEntry pair in bindings)
+                {
+                    var hit=(CombatMotionPulse)pair.Value.GetType().GetField("hitMotion").GetValue(pair.Value);Assert.That(hit.Count,Is.Zero);
+                }
+                Invoke(hero,"MotionCommitted",MotionFact(hero,game,1001));
+                foreach(DictionaryEntry pair in bindings)
+                {
+                    var data=(ActorData)pair.Value.GetType().GetField("data").GetValue(pair.Value);
+                    var hit=(CombatMotionPulse)pair.Value.GetType().GetField("hitMotion").GetValue(pair.Value);
+                    if(data.Hero)Assert.That(hit.Count,Is.Zero);else if(data.Id==MotionFact(hero,game,1002).Attacks[0].TargetId)Assert.That(hit.Count,Is.EqualTo(1));
+                }
+            });
+        }
+        [Test] public void R18TerminalStrokeKeepsSnapshotAndReducedFlashesLowerOpacity()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                Invoke(hero,"MotionCommitted",MotionFact(hero,game,1000,true,true));
+                var stroke=hero.worldRoot.GetComponentsInChildren<SpriteRenderer>().Single(r=>r.name=="R18 Attack stroke");var position=stroke.transform.position;
+                Assert.That(stroke.sprite,Is.SameAs(hero.catalog.combatMotion.impactSprite));
+                Assert.That(stroke.transform.localScale.x,Is.EqualTo(stroke.transform.localScale.y).Within(.0001),"Impact art must preserve aspect ratio");
+                hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=false);Call(hero,"TickSlashes");float full=stroke.color.a;
+                var slot=((IList)Get(hero,"slashes"))[0];
+                Assert.That((float)slot.GetType().GetField("lifetime").GetValue(slot),Is.EqualTo(.3f).Within(.001));
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime-.06f);Call(hero,"TickSlashes");
+                Assert.That(stroke.color.a,Is.EqualTo(full).Within(.001),"Readable plateau before fading");
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime-.2f);Call(hero,"TickSlashes");
+                Assert.That(stroke.color.a,Is.GreaterThan(0).And.LessThan(full));
+                slot.GetType().GetField("born").SetValue(slot,Time.unscaledTime);
+                hero.settingsRuntime.Preferences.Update(s=>s.reduceFlashes=true);Call(hero,"TickSlashes");Assert.That(stroke.color.a,Is.LessThan(full*.5f));
+                foreach(var body in hero.worldRoot.GetComponentsInChildren<CombatActorVisual>())body.transform.position+=Vector3.one*100;
+                Assert.That(stroke.transform.position,Is.EqualTo(position));
+                var model=(HeroScreenData)Get(hero,"model");Set(model,"EncounterToken",new object());Call(hero,"SyncMotionContext");
+                Assert.That(stroke.gameObject.activeSelf,Is.True,"Terminal snapshot may finish at old position");
+                Set(model,"RunId","reset");Call(hero,"SyncMotionContext");Assert.That(stroke.gameObject.activeSelf,Is.False);
+            });
+        }
+        [Test] public void R18DeathRevivePoolReuseAndExpiryClearTransientState()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                var fact=MotionFact(hero,game,1000);Invoke(hero,"MotionCommitted",fact);
+                var model=(HeroScreenData)Get(hero,"model");var original=model.Actors.ToList();
+                var bindings=(IDictionary)Get(hero,"actors");ulong id=fact.Attacks[0].TargetId;
+                var oldBinding=bindings[id];var oldVisual=oldBinding.GetType().GetField("visual").GetValue(oldBinding);
+                var state=game.Session.CaptureAtSafePoint();var target=state.Combat.Actors.First(a=>a.InstanceId==id).Copy();
+                target.Life=ActorLifeState.Dead;
+                Set(model,"Actors",original.Select(a=>a.Id==id?new ActorData(target,false,0,new List<EffectData>()):a).ToList());Call(hero,"SyncActors");
+                Assert.That(((CombatMotionPulse)oldBinding.GetType().GetField("hitMotion").GetValue(oldBinding)).Count,Is.Zero);
+                Set(model,"Actors",original.Where(a=>a.Id!=id).ToList());Call(hero,"SyncActors");
+                target.InstanceId=999;target.Life=ActorLifeState.Alive;
+                Set(model,"Actors",original.Where(a=>a.Id!=id).Concat(new[]{new ActorData(target,false,0,new List<EffectData>())}).ToList());Call(hero,"SyncActors");
+                Assert.That(bindings[999UL].GetType().GetField("visual").GetValue(bindings[999UL]),Is.SameAs(oldVisual));
+                Assert.That(((CombatActorVisual)oldVisual).body.transform.localScale,Is.EqualTo(Vector3.one));
+                var heroState=state.Combat.Actors.First(a=>a.IsHero).Copy();heroState.Life=ActorLifeState.Downed;
+                Set(model,"Actors",model.Actors.Select(a=>a.Hero?new ActorData(heroState,false,0,new List<EffectData>()):a).ToList());Call(hero,"SyncActors");
+                var heroBinding=bindings[heroState.InstanceId];var pulse=(CombatMotionPulse)heroBinding.GetType().GetField("motion").GetValue(heroBinding);Assert.That(pulse.Count,Is.Zero);
+                heroState.Life=ActorLifeState.Alive;Set(model,"Actors",model.Actors.Select(a=>a.Hero?new ActorData(heroState,false,0,new List<EffectData>()):a).ToList());Call(hero,"SyncActors");Assert.That(pulse.Count,Is.Zero);
+                foreach(var slash in (IList)Get(hero,"slashes"))slash.GetType().GetField("born").SetValue(slash,-100f);
+                Call(hero,"TickSlashes");
+                foreach(var slash in (IList)Get(hero,"slashes")){Assert.That(slash.GetType().GetField("encounter").GetValue(slash),Is.Null);Assert.That((ulong)slash.GetType().GetField("target").GetValue(slash),Is.Zero);}
+            });
+        }
+        [Test] public void R18PeriodicDamageAndIncomingAttackDoNotAnimateHeroHit()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1000);Call(hero,"Refresh");Call(hero,"LateUpdate");
+                var source=MotionFact(hero,game,1000);var a=source.Attacks[0];
+                var incoming=new CombatTimelineResult(source.Combat,source.Random,default,
+                    new[]{new CombatAttackRecord(a.Time,a.TargetId,a.AttackerId,new BasicAttackResult(true,1,default))},Array.Empty<ReactiveDamageRecord>(),Array.Empty<HitTakenAction>());
+                Set(incoming,"PresentationRunId",source.PresentationRunId);Set(incoming,"PresentationSequence",1000L);Invoke(hero,"MotionCommitted",incoming);
+                var periodic=new CombatTimelineResult(source.Combat,source.Random,default,Array.Empty<CombatAttackRecord>(),Array.Empty<ReactiveDamageRecord>(),Array.Empty<HitTakenAction>(),new[]{new CombatVitalFact(a.AttackerId,GameNumber.One,false,true,CombatEventOrigin.Periodic)});
+                Set(periodic,"PresentationRunId",source.PresentationRunId);Set(periodic,"PresentationSequence",1001L);Invoke(hero,"MotionCommitted",periodic);
+                var bindings=(IDictionary)Get(hero,"actors");var heroBinding=bindings[a.AttackerId];
+                Assert.That(((CombatMotionPulse)heroBinding.GetType().GetField("motion").GetValue(heroBinding)).Count,Is.Zero);
+                Assert.That(((CombatMotionPulse)heroBinding.GetType().GetField("hitMotion").GetValue(heroBinding)).Count,Is.Zero);
+                Assert.That(MotionSerial(hero),Is.Zero);
+            });
+        }
         [Test] public void GearReadsRealValuesAndEveryControlAppliesImmediatelyWithoutChangingGameState()
         {
             WithUI((hero,game,store,account,saves)=>

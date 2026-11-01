@@ -1,0 +1,8 @@
+{
+  "reason": "Unity Pipeline run_tests returned HTTP 400 Bad Request twice; Editor status ready; compile succeeded",
+  "command": "unity command --project-path <UnityProject> run_tests --mode EditMode --filter IBM.Tests.EditMode.R18CombatMotionTests --include_explicit false --async_tests true --json",
+  "previousPassed": 91,
+  "previousEvidence": "Initial/Summary.json",
+  "currentTestsRun": 0,
+  "status": "blocked"
+}
