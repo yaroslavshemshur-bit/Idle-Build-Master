@@ -1,0 +1,68 @@
+{
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.CE08TransitionTests",
+  "result": {
+    "status": "completed",
+    "duration": 3.88,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.CompletedActorSpeedChangeReconcilesWithoutReschedulingAttackClock",
+        "Status": "Passed",
+        "Duration": 0.4839387,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",False)",
+        "Status": "Passed",
+        "Duration": 0.3767432,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",True)",
+        "Status": "Passed",
+        "Duration": 0.3719899,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",False)",
+        "Status": "Passed",
+        "Duration": 0.6664747,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",True)",
+        "Status": "Passed",
+        "Duration": 0.6267454,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",False)",
+        "Status": "Passed",
+        "Duration": 0.5774058,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",True)",
+        "Status": "Passed",
+        "Duration": 0.4664251,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false,
+  "utc": "2026-11-01T22:30:27.9906992Z"
+}

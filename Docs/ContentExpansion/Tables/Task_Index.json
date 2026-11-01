@@ -387,7 +387,7 @@
     "accept": "Все 3 ID есть, 5% independent and no affixes; gear/queue/reset guarantees R14 не изменены. Два known-rejection tests заменены проверкой корректного save/load завершённого encounter. Все затронутые адресные регрессии проходят; отказ загрузки легального состояния не считается PASS критерия.",
     "parallel": "Последовательно, только CE08 REWORK в существующей feature/content-ce08. Base dev 5e76475913c7fa0766bc106b1a811ae7495847ad, проверенная сдача a3c6f856ff14f1d980ac658ced260bbd4564a753; продолжить поверх управленческого review commit, не пересоздавать ветку. Узкое разрешение общих файлов закреплено в File_Ownership; прочие механизмы CE04 и production CE12/CE13 не расширять. Merge выполняет управляющий.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "REWORK",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce08",
     "report": "Docs/ContentExpansion/Reports/CE08.md"
   },
@@ -397,13 +397,19 @@
     "stage": "B",
     "stream": "world pack",
     "deps": [
-      "CE03"
+      "CE03",
+      "CE05",
+      "CE08"
     ],
     "scope": "Полный staged пакет location-02: 10 ordinary stages (10 source profiles каждая) + boss; 240 ordinary enemy actors; Boss2 Quarry Overseer с утверждёнными фазами, rewards, unlock.",
     "sources": [
       "Docs/Content/Locations_02_04.md §Role/Stage/Boss/Milestones",
       "Docs/Content/World_01_04_Ledger.json location-02",
-      "Docs/ContentExpansion/Fixtures/CE03/README.md"
+      "Docs/ContentExpansion/Fixtures/CE03/README.md",
+      "Docs/ContentExpansion/Staging/CE05/README.md",
+      "Docs/ContentExpansion/Staging/CE08/README.md",
+      "Docs/ContentExpansion/Contracts/Effect_Implementation.md",
+      "Docs/ContentExpansion/Contracts/File_Ownership.md"
     ],
     "ids": "location-02.stage-01..10, location-02.boss, boss D140; Stage8 I002; C006 source; unlock Compression and Location03 after boss2",
     "targets": [
@@ -415,16 +421,18 @@
       "Записать AB.. compositions exact ledger, role B/F/A/S/E and distances near→far",
       "Boss2 STR/VIT/AGI/DEX ratios and 6s/×3/12/6s/×0.25, stun0.2",
       "100 ordinary profiles and 240 actors; EXP per battle L², /N per actor, guaranteed boss item",
-      "World milestone P011–13 and D101 choice; compression source slots reach 10"
+      "World milestone P011–13 and D101 choice; compression source slots reach 10",
+      "Использовать принятые CE03 location-02 fixture и CE08 I002/Stage8 reward snippets; не дублировать их определения или менять source IDs. Fallback stats получать настоящими CombatStatResolver/CombatMath с compiled BalanceCatalog, не копировать формулы и не подставлять display-only числа.",
+      "Проверить staged compile, source linkage, реальные reward/clear transactions и boss cycle; permanent discovery не обходит current-run boss gate. Подготовить RU/EN labels и art index для CE14/CE15, без production presentation integration."
     ],
     "art": "Quarry role palettes/enemy silhouettes and one boss from CE15; reuse when possible.",
     "localization": "Quarry Worker/Tunnel Runner/Quarry Guard/Tunnel Runt/Quarry Enforcer + boss RU/EN.",
     "save": "IDs immutable, permanent Boss2 access once; no reset skip on discovery.",
-    "verification": "Ledger parity 100/240; boss rewarded once per run, no C003 credit; gate L03 after boss2.",
+    "verification": "Ledger parity 100/240; boss rewarded once per run, no C003 credit; gate L03 after boss2. Независимые Stage8 .35/.05 брать из CE08; проверить compression selected source и no skipped rewards, отсутствие обхода current-run gates после reset, отсутствие повторной награды за повторную обработку одного clear.",
     "accept": "Location02 staged fully without changed balance or GameContent merge; ready for CE12.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Только Location02 staging и адресные tests/adapters; общий GameContent.asset, stamp/hash binding и production integration остаются CE12/CE13. Не начинать Location03/04, не менять ledger, generator, баланс или shared runtime без адресного решения управляющего.",
+    "status": "ISSUED",
     "branch": "feature/content-ce09",
     "report": "Docs/ContentExpansion/Reports/CE09.md"
   },

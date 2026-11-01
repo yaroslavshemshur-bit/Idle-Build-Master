@@ -24,3 +24,5 @@ Unity-пути отсчитываются от Unity Project [Idle build master]
 ## CE08: узкое разрешение на доработку, 2026-11-02
 
 Управляющий возвращает CE08 (a3c6f85) на REWORK и разрешает её исполнителю адресные изменения Scripts/Application/EquipmentDecisions.cs, CombatBuildTransition.cs, RelativeCombatClockAdjustment.cs и Collections.cs, а также соответствующие EditMode tests. Единственная цель — согласовать сохранённого героя после equip I004 / claim C008 на завершённом encounter и обеспечить успешный Schema7 roundtrip. Разделить пересчёт retained actor stats и обслуживание live clocks; не оживлять бой, не планировать новые атаки inactive героя. Проверить active/downed и отсутствие actors. Не менять validation для сокрытия ошибки, каталог, баланс, reset economy или production wiring. Это исключение для текущей CE08, а не передача общего владения CE04/CE13. Прежний запрет и отсрочка этого дефекта в CE12/CE13 заменены настоящим решением. См. Reports/CE08_Review.md.
+
+CE08 rework принят: feature e07ac84, merge 6859e74, Reports/CE08_Recheck.md. Узкое разрешение исполнено и закрыто; это не разрешение CE09 менять общие runtime transitions.

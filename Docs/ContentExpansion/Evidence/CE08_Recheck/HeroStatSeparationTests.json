@@ -1,0 +1,187 @@
+{
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.HeroStatSeparationTests",
+  "result": {
+    "status": "completed",
+    "duration": 1.93,
+    "summary": {
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.ContentReflowsIntoSixRowsAndKeepsR01Geometry(1206,2622,\"ru\",False)",
+        "Status": "Passed",
+        "Duration": 0.2814003,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.ContentReflowsIntoSixRowsAndKeepsR01Geometry(1206,2622,\"en\",True)",
+        "Status": "Passed",
+        "Duration": 0.2252822,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.ContentReflowsIntoSixRowsAndKeepsR01Geometry(1080,1920,\"ru\",True)",
+        "Status": "Passed",
+        "Duration": 0.1423407,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.ContentReflowsIntoSixRowsAndKeepsR01Geometry(1080,1920,\"en\",False)",
+        "Status": "Passed",
+        "Duration": 0.138691,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.InformationExplainsPurchaseAndShowsLiveModifierSources(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.1659671,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.InformationExplainsPurchaseAndShowsLiveModifierSources(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1611448,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.MaxWithoutExpAndCounterLimitHaveZeroGain",
+        "Status": "Passed",
+        "Duration": 0.0224363,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.ModifiersLeavePurchasesUnchangedAndTotalsMatchR20WithoutMutation",
+        "Status": "Passed",
+        "Duration": 0.0573267,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.NoInvestmentIsZeroEvenWithStartingValuesAndBonuses(0)",
+        "Status": "Passed",
+        "Duration": 0.0160564,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.NoInvestmentIsZeroEvenWithStartingValuesAndBonuses(1)",
+        "Status": "Passed",
+        "Duration": 0.0112859,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.NoInvestmentIsZeroEvenWithStartingValuesAndBonuses(2)",
+        "Status": "Passed",
+        "Duration": 0.0111807,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.NoInvestmentIsZeroEvenWithStartingValuesAndBonuses(3)",
+        "Status": "Passed",
+        "Duration": 0.0099302,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(1,0)",
+        "Status": "Passed",
+        "Duration": 0.015284,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(10,0)",
+        "Status": "Passed",
+        "Duration": 0.0140697,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(0,0)",
+        "Status": "Passed",
+        "Duration": 0.0193548,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(1,1)",
+        "Status": "Passed",
+        "Duration": 0.0138559,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(10,1)",
+        "Status": "Passed",
+        "Duration": 0.0144974,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(0,1)",
+        "Status": "Passed",
+        "Duration": 0.0149424,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(1,2)",
+        "Status": "Passed",
+        "Duration": 0.014508,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(10,2)",
+        "Status": "Passed",
+        "Duration": 0.0202616,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(0,2)",
+        "Status": "Passed",
+        "Duration": 0.0186329,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(1,3)",
+        "Status": "Passed",
+        "Duration": 0.0147439,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(10,3)",
+        "Status": "Passed",
+        "Duration": 0.016362,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.HeroStatSeparationTests.PurchaseModesDebitOriginalQuoteAndUpdateBothProjections(0,3)",
+        "Status": "Passed",
+        "Duration": 0.0214579,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false,
+  "utc": "2026-11-01T22:31:20.5502701Z"
+}

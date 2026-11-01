@@ -1,6 +1,6 @@
 # Управленческий трекер расширения
 
-CE01, CE02, CE02S, CE04, CE03, CE05, CE06 и CE07 приняты. CE07: feature `92d4125`, merge `a369db2`, независимые 421/421 scoped EditMode. CE08 возвращена на REWORK: сдача `a3c6f85`, ветка `feature/content-ce08`, base/dev `5e76475`; merge не выполнен. Блокер — stale MaxHP и отказ Schema7 roundtrip после equip I004 / claim C008 в завершённом encounter. Узкая доработка общих transitions разрешена в File_Ownership. Независимые 51/51 включают два expected-rejection repro; Reports/CE08_Review.md. CE09 и остальные задачи не выданы. Миграция старых/test сейвов не требуется. Schema7 aggregate cumulativeDamageTaken закреплён в Save_Transition. UI worldCamera остаётся CE18B; P009 selector — CE12; production accounting/observation временных пиков — CE13.
+CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07 и CE08 приняты. CE08: feature `e07ac84`, merge `6859e74`; независимые 337/337 scoped EditMode и compilation up_to_date 0/0. Блокер completed-encounter save/load закрыт; Reports/CE08_Recheck.md заменяет прежнее решение REWORK. Единственная следующая выданная задача — CE09, ветка `feature/content-ce09` от dev после фиксации приёмки; точный base в сообщении выдачи. Production catalog/binding остаются CE12/CE13; UI worldCamera — CE18B. Миграция старых/test сейвов не требуется.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -12,8 +12,8 @@ CE01, CE02, CE02S, CE04, CE03, CE05, CE06 и CE07 приняты. CE07: feature 
 | 6 | CE05 | ACCEPTED | Base fa58c86; feature ee3f483; merge c8203ce; Reports/CE05_Review.md; 2026-11-01 |
 | 7 | CE06 | ACCEPTED | Base eb50849; feature 8bfd24b; merge d5033e3; Reports/CE06_Review.md; 2026-11-01 |
 | 8 | CE07 | ACCEPTED | Base fe656b8; feature 92d4125; merge a369db2; Reports/CE07_Review.md; 2026-11-02 |
-| 9 | CE08 | REWORK | Base/dev 5e76475; feature a3c6f85; Reports/CE08_Review.md; Prompts/CE08.md; 2026-11-02 |
-| 10 | CE09 | NOT_ISSUED | — |
+| 9 | CE08 | ACCEPTED | Base 5e76475; feature e07ac84; merge 6859e74; Reports/CE08_Recheck.md; 2026-11-02 |
+| 10 | CE09 | ISSUED | Prompts/CE09.md; feature/content-ce09 от dev после приёмки CE08; точный base в сообщении выдачи; 2026-11-02 |
 | 11 | CE10 | NOT_ISSUED | — |
 | 12 | CE11 | NOT_ISSUED | — |
 | 13 | CE12 | NOT_ISSUED | — |

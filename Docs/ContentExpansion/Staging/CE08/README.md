@@ -1,5 +1,7 @@
 # CE08 — named gear / independent Stage8 rewards
 
+Принято управляющим после rework: feature e07ac84, merge 6859e74; независимые 337/337 EditMode. [Повторная проверка](../../Reports/CE08_Recheck.md) закрывает прежний REWORK.
+
 Источники: [Items](../../../Content/Items.md), [Locations / Loot](../../../Content/Locations_02_04.md), [Gear / owner revisions 2026-10-28–29](../../../GameDesign/05_Gear.md), [Collections](../../../Content/Collections.md), принятые [CE04 API](../../Contracts/Effect_Implementation.md), [CE07 handoff](../CE07/README.md). Общий каталог — CE12; production Collections — CE13; тексты/арт/presentation — CE14–16.
 
 | Fragment / runtime ID | Slot / fixed effects | Source / discovery |

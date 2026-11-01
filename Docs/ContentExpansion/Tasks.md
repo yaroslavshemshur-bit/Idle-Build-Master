@@ -421,7 +421,7 @@
 
 ## CE08 — Именные I002–I004: fixed effects + independent loot
 
-Фаза: B. Зависимости: CE02, CE04. Статус: REWORK.
+Фаза: B. Зависимости: CE02, CE04. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce08`. Отчёт: `Docs/ContentExpansion/Reports/CE08.md`.
 
@@ -477,7 +477,7 @@
 
 ## CE09 — Подготовить Location 02 Iron Quarry
 
-Фаза: B. Зависимости: CE03. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE03, CE05, CE08. Статус: ISSUED.
 
 Ветка: `feature/content-ce09`. Отчёт: `Docs/ContentExpansion/Reports/CE09.md`.
 
@@ -488,6 +488,10 @@
 - `Docs/Content/Locations_02_04.md §Role/Stage/Boss/Milestones`
 - `Docs/Content/World_01_04_Ledger.json location-02`
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
+- `Docs/ContentExpansion/Staging/CE05/README.md`
+- `Docs/ContentExpansion/Staging/CE08/README.md`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
 
 **ID / сущности.** location-02.stage-01..10, location-02.boss, boss D140; Stage8 I002; C006 source; unlock Compression and Location03 after boss2
 
@@ -503,6 +507,8 @@
 2. Boss2 STR/VIT/AGI/DEX ratios and 6s/×3/12/6s/×0.25, stun0.2
 3. 100 ordinary profiles and 240 actors; EXP per battle L², /N per actor, guaranteed boss item
 4. World milestone P011–13 and D101 choice; compression source slots reach 10
+5. Использовать принятые CE03 location-02 fixture и CE08 I002/Stage8 reward snippets; не дублировать их определения или менять source IDs. Fallback stats получать настоящими CombatStatResolver/CombatMath с compiled BalanceCatalog, не копировать формулы и не подставлять display-only числа.
+6. Проверить staged compile, source linkage, реальные reward/clear transactions и boss cycle; permanent discovery не обходит current-run boss gate. Подготовить RU/EN labels и art index для CE14/CE15, без production presentation integration.
 
 **Арт.** Quarry role palettes/enemy silhouettes and one boss from CE15; reuse when possible.
 
@@ -510,13 +516,13 @@
 
 **Сохранения.** IDs immutable, permanent Boss2 access once; no reset skip on discovery.
 
-**Проверки.** Ledger parity 100/240; boss rewarded once per run, no C003 credit; gate L03 after boss2.
+**Проверки.** Ledger parity 100/240; boss rewarded once per run, no C003 credit; gate L03 after boss2. Независимые Stage8 .35/.05 брать из CE08; проверить compression selected source и no skipped rewards, отсутствие обхода current-run gates после reset, отсутствие повторной награды за повторную обработку одного clear.
 
 **Критерии приёмки.** Location02 staged fully without changed balance or GameContent merge; ready for CE12.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Только Location02 staging и адресные tests/adapters; общий GameContent.asset, stamp/hash binding и production integration остаются CE12/CE13. Не начинать Location03/04, не менять ledger, generator, баланс или shared runtime без адресного решения управляющего.
 
 
 ---
