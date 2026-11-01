@@ -1,0 +1,1121 @@
+LOCALIZATION | ID | existing RU/EN | absent RU/EN
+P011 ru: present=powers.browser.sample.P011.name,powers.browser.sample.P011.description; absent=P011,P011.description | en: present=powers.browser.sample.P011.name,powers.browser.sample.P011.description; absent=P011,P011.description
+P012 ru: present=powers.browser.sample.P012.name,powers.browser.sample.P012.description; absent=P012,P012.description | en: present=powers.browser.sample.P012.name,powers.browser.sample.P012.description; absent=P012,P012.description
+P013 ru: present=powers.browser.sample.P013.name,powers.browser.sample.P013.description; absent=P013,P013.description | en: present=powers.browser.sample.P013.name,powers.browser.sample.P013.description; absent=P013,P013.description
+P014 ru: present=powers.browser.sample.P014.name,powers.browser.sample.P014.description; absent=P014,P014.description | en: present=powers.browser.sample.P014.name,powers.browser.sample.P014.description; absent=P014,P014.description
+P015 ru: present=powers.browser.sample.P015.name,powers.browser.sample.P015.description; absent=P015,P015.description | en: present=powers.browser.sample.P015.name,powers.browser.sample.P015.description; absent=P015,P015.description
+P016 ru: present=powers.browser.sample.P016.name,powers.browser.sample.P016.description; absent=P016,P016.description | en: present=powers.browser.sample.P016.name,powers.browser.sample.P016.description; absent=P016,P016.description
+P017 ru: present=powers.browser.sample.P017.name,powers.browser.sample.P017.description; absent=P017,P017.description | en: present=powers.browser.sample.P017.name,powers.browser.sample.P017.description; absent=P017,P017.description
+P018 ru: present=powers.browser.sample.P018.name,powers.browser.sample.P018.description; absent=P018,P018.description | en: present=powers.browser.sample.P018.name,powers.browser.sample.P018.description; absent=P018,P018.description
+P019 ru: present=powers.browser.sample.P019.name,powers.browser.sample.P019.description; absent=P019,P019.description | en: present=powers.browser.sample.P019.name,powers.browser.sample.P019.description; absent=P019,P019.description
+P020 ru: present=powers.browser.sample.P020.name,powers.browser.sample.P020.description; absent=P020,P020.description | en: present=powers.browser.sample.P020.name,powers.browser.sample.P020.description; absent=P020,P020.description
+P021 ru: present=powers.browser.sample.P021.name,powers.browser.sample.P021.description; absent=P021,P021.description | en: present=powers.browser.sample.P021.name,powers.browser.sample.P021.description; absent=P021,P021.description
+P022 ru: present=powers.browser.sample.P022.name,powers.browser.sample.P022.description; absent=P022,P022.description | en: present=powers.browser.sample.P022.name,powers.browser.sample.P022.description; absent=P022,P022.description
+P023 ru: present=powers.browser.sample.P023.name,powers.browser.sample.P023.description; absent=P023,P023.description | en: present=powers.browser.sample.P023.name,powers.browser.sample.P023.description; absent=P023,P023.description
+P024 ru: present=powers.browser.sample.P024.name,powers.browser.sample.P024.description; absent=P024,P024.description | en: present=powers.browser.sample.P024.name,powers.browser.sample.P024.description; absent=P024,P024.description
+P025 ru: present=powers.browser.sample.P025.name,powers.browser.sample.P025.description; absent=P025,P025.description | en: present=powers.browser.sample.P025.name,powers.browser.sample.P025.description; absent=P025,P025.description
+quarry-sigil ru: present=; absent=quarry-sigil | en: present=; absent=quarry-sigil
+scout-charm ru: present=; absent=scout-charm | en: present=; absent=scout-charm
+warden-heart ru: present=; absent=warden-heart | en: present=; absent=warden-heart
+C006 ru: present=C006,C006.source,C006.rule,C006.effect; absent= | en: present=C006,C006.source,C006.rule,C006.effect; absent=
+C007 ru: present=C007,C007.source,C007.rule,C007.effect; absent= | en: present=C007,C007.source,C007.rule,C007.effect; absent=
+C008 ru: present=C008,C008.source,C008.rule,C008.effect; absent= | en: present=C008,C008.source,C008.rule,C008.effect; absent=
+location-02 ru: present=; absent=location-02 | en: present=; absent=location-02
+location-03 ru: present=; absent=location-03 | en: present=; absent=location-03
+location-04 ru: present=; absent=location-04 | en: present=; absent=location-04
+ART | catalog | section | content/key | field | binding
+CollectionsCatalog.asset | entries | C001 | icon | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+CollectionsCatalog.asset | entries | C002 | icon | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+CollectionsCatalog.asset | entries | C003 | icon | {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+CollectionsCatalog.asset | entries | C004 | icon | {fileID: 21300000, guid: fb2758f2781436c4dbcf324f2f1f66f8, type: 3}
+CollectionsCatalog.asset | entries | C005 | icon | {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+CollectionsCatalog.asset | entries | C006 | icon | {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+CollectionsCatalog.asset | entries | C007 | icon | {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+CollectionsCatalog.asset | entries | C008 | icon | {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-weapon | sprite | {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-head | sprite | {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-chest | sprite | {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-gloves | sprite | {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-boots | sprite | {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | procedural-accessory | sprite | {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+EquipmentScreenCatalog.asset | itemIcons | hobgoblin-bulwark | sprite | {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+EquipmentScreenCatalog.asset | effectIcons | item.hobgoblin-bulwark | sprite | {fileID: 21300000, guid: eaa5d93ecca17b347a478fb34db4fc8e, type: 3}
+HeroScreenCatalog.asset | entries | str | sprite | {fileID: 21300000, guid: 49e5becb2c4d129536146ba20bf022e0, type: 3}
+HeroScreenCatalog.asset | entries | agi | sprite | {fileID: 21300000, guid: 853a2310f2a348363d710a2fc927a690, type: 3}
+HeroScreenCatalog.asset | entries | vit | sprite | {fileID: 21300000, guid: d930194ba71ccef2de7d309bc53f668b, type: 3}
+HeroScreenCatalog.asset | entries | dex | sprite | {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
+HeroScreenCatalog.asset | entries | archer | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | goblin | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | guard | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | hero | sprite | {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | skin.wood | sprite | {fileID: 550023655, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | skin.gold | sprite | {fileID: 1168294190, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | skin.inset | sprite | {fileID: 207097335, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | skin.navy | sprite | {fileID: -1086561412, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | skin.blue | sprite | {fileID: -1720791957, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | skin.cream | sprite | {fileID: 904745492, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+HeroScreenCatalog.asset | entries | paint.cream | sprite | {fileID: 1638660745, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | paint.inset | sprite | {fileID: 922647738, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | paint.navy | sprite | {fileID: 566767129, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | paint.blue | sprite | {fileID: -1792316788, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | paint.gold | sprite | {fileID: 368217696, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | paint.mode | sprite | {fileID: 503751965, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+HeroScreenCatalog.asset | entries | hero.portrait | sprite | {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
+HeroScreenCatalog.asset | entries | hud.boss | sprite | {fileID: 1189648848, guid: 95f765d8aca06cc4a8890b00f42bda09, type: 3}
+HeroScreenCatalog.asset | entries | P001.strength | sprite | {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+HeroScreenCatalog.asset | entries | P002.agility | sprite | {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+HeroScreenCatalog.asset | entries | P003.dexterity | sprite | {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
+HeroScreenCatalog.asset | entries | P004.vitality | sprite | {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+HeroScreenCatalog.asset | entries | P005.stun | sprite | {fileID: 21300000, guid: 323a638a6c3583f40b394d1ddf682cfc, type: 3}
+HeroScreenCatalog.asset | entries | owner.cream | sprite | {fileID: 21300000, guid: 295f66b6f470cf5418f2845029f9d752, type: 3}
+HeroScreenCatalog.asset | entries | owner.inset | sprite | {fileID: 21300000, guid: 3a9013356e7dc6f44aeac58eccfc7784, type: 3}
+HeroScreenCatalog.asset | entries | owner.header | sprite | {fileID: 21300000, guid: 17d4efc98aaa03b49ab3fe2148b96c64, type: 3}
+HeroScreenCatalog.asset | entries | owner.gold | sprite | {fileID: 21300000, guid: 166b146448f59ef49bc93b16613e3f33, type: 3}
+HeroScreenCatalog.asset | entries | owner.mode | sprite | {fileID: 21300000, guid: 45e6e20655bb5e64f8312af86aa32e2a, type: 3}
+HeroScreenCatalog.asset | entries | owner.selected | sprite | {fileID: 21300000, guid: 78e2f08a1f0af25459656f27c7e3b00c, type: 3}
+HeroScreenCatalog.asset | entries | owner.nav | sprite | {fileID: 21300000, guid: 2b6869dda21a74b44839d913e304403c, type: 3}
+HeroScreenCatalog.asset | entries | owner.nav.selected | sprite | {fileID: 21300000, guid: 42115353f1d0a0d459c9c59a009bf37a, type: 3}
+HeroScreenCatalog.asset | entries | owner.nav.back | sprite | {fileID: 21300000, guid: 31a9e7489f8c2ae46a78d0df149f5c75, type: 3}
+HeroScreenCatalog.asset | entries | owner.wallet | sprite | {fileID: 21300000, guid: 736cb822d636b054aa0acb5df2acc86f, type: 3}
+HeroScreenCatalog.asset | entries | owner.gain | sprite | {fileID: 21300000, guid: 3eb0f937802c13443aac676ff6cb9f37, type: 3}
+HeroScreenCatalog.asset | entries | owner.portrait | sprite | {fileID: 21300000, guid: 65381409e865fb84a870f8070549a822, type: 3}
+HeroScreenCatalog.asset | entries | owner.effect | sprite | {fileID: 21300000, guid: 9ac95ff458a61e24ba9577cd0694eb8b, type: 3}
+HeroScreenCatalog.asset | entries | owner.hud | sprite | {fileID: 21300000, guid: cdcd616dba5915b44b0a6c5b2381ec01, type: 3}
+HeroScreenCatalog.asset | entries | owner.auto | sprite | {fileID: 21300000, guid: 3c7cd4a7ab73c824eac77e80488b362c, type: 3}
+HeroScreenCatalog.asset | entries | owner.red | sprite | {fileID: 21300000, guid: 1aeba59218887264f8e9b2f2cf4ecf68, type: 3}
+HeroScreenCatalog.asset | entries | owner.new | sprite | {fileID: 21300000, guid: 8740b8bd8f3c84047bd69cbf7661d626, type: 3}
+HeroScreenCatalog.asset | entries | owner.stage | sprite | {fileID: 21300000, guid: 33ffd57f3a4367642955bc6fa134145e, type: 3}
+HeroScreenCatalog.asset | entries | owner.expback | sprite | {fileID: 21300000, guid: 65851c4733f458448ac1b748799183e8, type: 3}
+HeroScreenCatalog.asset | entries | helmet | sprite | {fileID: 21300000, guid: 3db1df6766ad8794c9933d798864b0be, type: 3}
+HeroScreenCatalog.asset | entries | armor | sprite | {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+HeroScreenCatalog.asset | entries | map | sprite | {fileID: 21300000, guid: d8ca4a525de55d645bf184ed821f8c31, type: 3}
+HeroScreenCatalog.asset | entries | reset | sprite | {fileID: 21300000, guid: 67275b50ee203af4f8e36a79211691c4, type: 3}
+HeroScreenCatalog.asset | entries | collection | sprite | {fileID: 21300000, guid: 6d4ff68165a803e47a042204fc4e1fdb, type: 3}
+HeroScreenCatalog.asset | entries | settings | sprite | {fileID: 21300000, guid: 5af77465e6551f64e96c756212a72aad, type: 3}
+HeroScreenCatalog.asset | entries | hud.lightning | sprite | {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+HeroScreenCatalog.asset | entries | owner.play | sprite | {fileID: 21300000, guid: 034cd8bb305387a479c6d336341b2189, type: 3}
+HeroScreenCatalog.asset | entries | exp | sprite | {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+HeroScreenCatalog.asset | entries | owner.exp | sprite | {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+HeroScreenCatalog.asset | entries | crystal | sprite | {fileID: 21300000, guid: 5850b448b3dc2ad46a89670c94be9aee, type: 3}
+HeroScreenCatalog.asset | entries | combat.back | sprite | {fileID: 21300000, guid: 0aeb2f10b9709074b95a91368487cfa0, type: 3}
+HeroScreenCatalog.asset | entries | combat.hp | sprite | {fileID: 21300000, guid: b80a08a81ad587b44836166745c53ec3, type: 3}
+HeroScreenCatalog.asset | entries | combat.ready | sprite | {fileID: 21300000, guid: ff00ccb06f2e3c949bda075605298823, type: 3}
+HeroScreenCatalog.asset | entries | combat.target | sprite | {fileID: 21300000, guid: 3ad668f510e39ba44953ca0670c4a992, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Chart | sprite | {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Sword | sprite | {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Heart | sprite | {fileID: 21300000, guid: 17fcbcfc9d567d447b044dd6264a86e2, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Regen | sprite | {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Shield | sprite | {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Accuracy | sprite | {fileID: 21300000, guid: 65a8a2d2a4e66e44d889d3671a175774, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.Evasion | sprite | {fileID: 21300000, guid: 1eb8875d0e59dad4395af177a29cab38, type: 3}
+HeroScreenCatalog.asset | entries | derived.icon.AttackSpeed | sprite | {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+HeroScreenCatalog.asset | entries | effect.Sword | sprite | {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+HeroScreenCatalog.asset | entries | effect.Heart | sprite | {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+HeroScreenCatalog.asset | entries | effect.Shield | sprite | {fileID: 21300000, guid: 00e12568d40776440ac558c508ec0bcf, type: 3}
+HeroScreenCatalog.asset | entries | effect.Fire | sprite | {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
+HeroScreenCatalog.asset | entries | effect.Boot | sprite | {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+HeroScreenCatalog.asset | entries | exp.symbol | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | auto.title | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | location-01 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stage | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | boss | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | boss.normal | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | boss.fortify | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | boss.exposed | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | boss. | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | battles | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | exp.multiplier | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | powers | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | power.symbol | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | auto.push | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | on | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | off | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | zero | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | empty | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | new | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | currency.pending | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | target | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | recovering | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | tab.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | tab.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | tab.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | tab.3 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | tab.4 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.3 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.info.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.info.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.info.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | stat.info.3 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.3 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.4 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.5 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.6 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.7 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.3 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.4 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.5 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.6 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | derived.info.7 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | exp.info | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | need | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | no.purchases | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | mode.0 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | mode.1 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | mode.2 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | close | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | confirm | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | choose.power | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | choose.info | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | error | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | next.phase | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | world.info | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | settings.info | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P001 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P001.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P002 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P002.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P003 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P003.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P004 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P004.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P005 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P005.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P006 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P006.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P007 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P007.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P008 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P008.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P009 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P009.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P010 | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | P010.description | sprite | {fileID: 0}
+HeroScreenCatalog.asset | entries | location-01.slot-001.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-002.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-003.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-004.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-005.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-006.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-007.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-008.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-009.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-010.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-011.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-012.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-013.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-014.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-015.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-016.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-017.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-018.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-019.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-020.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-021.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-021.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-022.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-022.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-023.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-023.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-024.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-024.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-025.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-025.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-026.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-026.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-027.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-027.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-028.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-028.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-029.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-029.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-030.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-030.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-031.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-031.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-032.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-032.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-033.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-033.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-034.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-034.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-035.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-035.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-036.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-036.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-037.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-037.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-038.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-038.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-039.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-039.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-040.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-040.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-041.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-042.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-043.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-044.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-045.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-046.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-047.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-048.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-049.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-050.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-051.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-051.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-051.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-052.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-052.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-052.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-053.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-053.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-053.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-054.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-054.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-054.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-055.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-055.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-055.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-056.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-056.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-056.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-057.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-057.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-057.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-058.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-058.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-058.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-059.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-059.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-059.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-060.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-060.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-060.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-061.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-061.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-061.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-061.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-062.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-062.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-062.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-062.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-063.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-063.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-063.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-063.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-064.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-064.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-064.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-064.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-065.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-065.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-065.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-065.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-066.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-066.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-066.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-066.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-067.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-067.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-067.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-067.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-068.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-068.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-068.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-068.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-069.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-069.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-069.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-069.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-070.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-070.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-070.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-070.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-071.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-072.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-073.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-074.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-075.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-076.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-077.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-078.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-079.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-080.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-081.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-082.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-083.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-084.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-085.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-086.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-087.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-088.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-089.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-090.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-091.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-091.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-091.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-092.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-092.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-092.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-093.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-093.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-093.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-094.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-094.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-094.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-095.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-095.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-095.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-096.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-096.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-096.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-097.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-097.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-097.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-098.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-098.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-098.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-099.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-099.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-099.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-100.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-100.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.slot-100.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+HeroScreenCatalog.asset | entries | location-01.chieftain | sprite | {fileID: 21300000, guid: 8a9867a3eb8615041ad688ab122bd4d7, type: 3}
+HeroScreenCatalog.asset | entries | shop.button_disabled | sprite | {fileID: 21300000, guid: 2237aa4e03335efcbbb41241961b13df, type: 3}
+HeroScreenCatalog.asset | entries | shop.button_outline | sprite | {fileID: 21300000, guid: fcd40bccd8405f019bc865eca76f349f, type: 3}
+HeroScreenCatalog.asset | entries | shop.card_muted | sprite | {fileID: 21300000, guid: a8bc3658342e5809bf5497626243c7ac, type: 3}
+HeroScreenCatalog.asset | entries | shop.card_normal | sprite | {fileID: 21300000, guid: 7acf0ff6070158a79f7d5fd270fbd0be, type: 3}
+HeroScreenCatalog.asset | entries | shop.card_reward_row | sprite | {fileID: 21300000, guid: 0e5584ea4bfb544896421e257240b166, type: 3}
+HeroScreenCatalog.asset | entries | shop.card_unavailable_row | sprite | {fileID: 21300000, guid: 3fcc69b0aa325cddbc74e5d1ab29b6d3, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_alert | sprite | {fileID: 21300000, guid: 30abb9756d205334b3ac2f3c80fb5f03, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_arrow | sprite | {fileID: 21300000, guid: 0d3e07aed9e4594f9405cc1712c61606, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_bag | sprite | {fileID: 21300000, guid: 3ce77247017a59728cb68d4e1fa053da, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_carry | sprite | {fileID: 21300000, guid: 20f95ae3b10850b98eb1e25c791fc76a, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_check | sprite | {fileID: 21300000, guid: ae2dbcf6a5f759babec326551119aa47, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_clock | sprite | {fileID: 21300000, guid: baf25adee1875e20a48286e75fb91c31, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_lock | sprite | {fileID: 21300000, guid: 616a36f765335890bbddfa15b365d447, type: 3}
+HeroScreenCatalog.asset | entries | shop.icon_socket | sprite | {fileID: 21300000, guid: 07e3a4201fb951bcb989afd1a796d100, type: 3}
+HeroScreenCatalog.asset | entries | shop.level_chip | sprite | {fileID: 21300000, guid: 87e7ea9a49eb5a30a754876f458d59cc, type: 3}
+HeroScreenCatalog.asset | entries | shop.modal_scrim | sprite | {fileID: 21300000, guid: 6f8bd63532c5562490e04af6023bfd1b, type: 3}
+HeroScreenCatalog.asset | entries | shop.section_rule | sprite | {fileID: 21300000, guid: b420c914eedb56069b014c1db3d2a499, type: 3}
+HeroScreenCatalog.asset | entries | shop.status_locked | sprite | {fileID: 21300000, guid: a97dcd008b245a6c95de0d5a9474ee29, type: 3}
+HeroScreenCatalog.asset | entries | shop.status_success | sprite | {fileID: 21300000, guid: 3ef6aafc2c8156da8bf90fe5c738f618, type: 3}
+HeroScreenCatalog.asset | entries | shop.status_warning | sprite | {fileID: 21300000, guid: 1214425b6af154a68d02c4f665c422a5, type: 3}
+HeroScreenCatalog.asset | entries | shop.wallet_chip | sprite | {fileID: 21300000, guid: efc51f65c486528e9e094015a5357e56, type: 3}
+HeroScreenCatalog.asset | locationBackdrops | location-01 | sprite | {fileID: 21300000, guid: 3f6c23fee1c10214a809bf117f17cfa6, type: 3}
+HeroScreenCatalog.asset | fallback | * | backdrop | {fileID: 21300000, guid: 3f6c23fee1c10214a809bf117f17cfa6, type: 3}
+PowerChoiceCatalog.asset | icons | whirlwind | sprite | {fileID: 21300000, guid: 92821cdb5fa6d9849ab4b3a4c995e8e7, type: 3}
+PowerChoiceCatalog.asset | icons | vigor | sprite | {fileID: 21300000, guid: 716a76d54583143468ef4f7f92c5f861, type: 3}
+PowerChoiceCatalog.asset | icons | blades | sprite | {fileID: 21300000, guid: 203c089b1336fd74b93b2b3a8a6e35fb, type: 3}
+PowerChoicePresentation.asset | fallback | * | fallbackIcon | {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+PowerChoicePresentation.asset | entries | P001 | icon | {fileID: 21300000, guid: ecc275f76de3e2241b5d9e8531348668, type: 3}
+PowerChoicePresentation.asset | entries | P002 | icon | {fileID: 21300000, guid: 318636e5c4133534a82eccab7df3e26a, type: 3}
+PowerChoicePresentation.asset | entries | P003 | icon | {fileID: 21300000, guid: b999d8226fdfa1e4cb793e8e93a30458, type: 3}
+PowerChoicePresentation.asset | entries | P004 | icon | {fileID: 21300000, guid: f1f37f07da8254f49b03b124df66c2d6, type: 3}
+PowerChoicePresentation.asset | entries | P005 | icon | {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+PowerChoicePresentation.asset | entries | P006 | icon | {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+PowerChoicePresentation.asset | entries | P007 | icon | {fileID: 21300000, guid: 60c6b1f31f232014fa93ff8fd70cdbec, type: 3}
+PowerChoicePresentation.asset | entries | P008 | icon | {fileID: 21300000, guid: be3a548f6d9c2e54babccba31822f932, type: 3}
+PowerChoicePresentation.asset | entries | P009 | icon | {fileID: 21300000, guid: 2edf20a0a5423b849925825dc9aa2b1e, type: 3}
+PowerChoicePresentation.asset | entries | P010 | icon | {fileID: 21300000, guid: f31c6e9e31467b042b981f29ea016ac0, type: 3}
+PowersBrowserCardStyle.asset | icons | whirlwind | sprite | {fileID: 21300000, guid: 92821cdb5fa6d9849ab4b3a4c995e8e7, type: 3}
+PowersBrowserCardStyle.asset | icons | vigor | sprite | {fileID: 21300000, guid: 716a76d54583143468ef4f7f92c5f861, type: 3}
+PowersBrowserCardStyle.asset | icons | blades | sprite | {fileID: 21300000, guid: 203c089b1336fd74b93b2b3a8a6e35fb, type: 3}
+PowersBrowserCardStyle.asset | icons | crystal | sprite | {fileID: 21300000, guid: 5850b448b3dc2ad46a89670c94be9aee, type: 3}
+PowersBrowserCardStyle.asset | icons | sword | sprite | {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+PowersBrowserCardStyle.asset | icons | heart | sprite | {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+PowersBrowserCardStyle.asset | icons | shield | sprite | {fileID: 21300000, guid: 00e12568d40776440ac558c508ec0bcf, type: 3}
+PowersBrowserCardStyle.asset | icons | boot | sprite | {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+PowersBrowserCardStyle.asset | icons | fire | sprite | {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
+PowersBrowserPresentation.asset | fallback | * | fallbackIcon | {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+PowersBrowserPresentation.asset | entries | P001 | icon | {fileID: 21300000, guid: ecc275f76de3e2241b5d9e8531348668, type: 3}
+PowersBrowserPresentation.asset | entries | P002 | icon | {fileID: 21300000, guid: 318636e5c4133534a82eccab7df3e26a, type: 3}
+PowersBrowserPresentation.asset | entries | P003 | icon | {fileID: 21300000, guid: b999d8226fdfa1e4cb793e8e93a30458, type: 3}
+PowersBrowserPresentation.asset | entries | P004 | icon | {fileID: 21300000, guid: f1f37f07da8254f49b03b124df66c2d6, type: 3}
+PowersBrowserPresentation.asset | entries | P005 | icon | {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+PowersBrowserPresentation.asset | entries | P006 | icon | {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+PowersBrowserPresentation.asset | entries | P007 | icon | {fileID: 21300000, guid: 60c6b1f31f232014fa93ff8fd70cdbec, type: 3}
+PowersBrowserPresentation.asset | entries | P008 | icon | {fileID: 21300000, guid: be3a548f6d9c2e54babccba31822f932, type: 3}
+PowersBrowserPresentation.asset | entries | P009 | icon | {fileID: 21300000, guid: 2edf20a0a5423b849925825dc9aa2b1e, type: 3}
+PowersBrowserPresentation.asset | entries | P010 | icon | {fileID: 21300000, guid: f31c6e9e31467b042b981f29ea016ac0, type: 3}
+ResetScreenCatalog.asset | icons | exp | sprite | {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+ResetScreenCatalog.asset | icons | str | sprite | {fileID: 9204230801544717642, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+ResetScreenCatalog.asset | icons | vit | sprite | {fileID: -3291377056357040535, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+ResetScreenCatalog.asset | icons | agi | sprite | {fileID: -7897601467819091056, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+ResetScreenCatalog.asset | icons | dex | sprite | {fileID: -5747993312841894129, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+ResetScreenCatalog.asset | icons | powers | sprite | {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+ResetScreenCatalog.asset | icons | lock | sprite | {fileID: 21300000, guid: 25ae03277baf4e649bd4125c90c8f135, type: 3}
+ResetScreenCatalog.asset | icons | stage | sprite | {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+ResetScreenCatalog.asset | icons | equipment | sprite | {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+ResetScreenCatalog.asset | icons | regen | sprite | {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+ResetScreenCatalog.asset | icons | overkill | sprite | {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+ResetScreenCatalog.asset | icons | limit | sprite | {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+SettingsScreenCatalog.asset | art | row_inset | sprite | {fileID: 21300000, guid: 3d60b9879e15f5c408329d1e8dccaddb, type: 3}
+SettingsScreenCatalog.asset | art | close_red_base | sprite | {fileID: 21300000, guid: 27b7615ddcfbaec4687bed2103ae61d8, type: 3}
+SettingsScreenCatalog.asset | art | close_cross | sprite | {fileID: 21300000, guid: bf5662b6877c4234eb81772899f3a8a0, type: 3}
+SettingsScreenCatalog.asset | art | icon_account | sprite | {fileID: 21300000, guid: 42b977549acbc0d46b25539289c8c813, type: 3}
+SettingsScreenCatalog.asset | art | icon_language_header | sprite | {fileID: 21300000, guid: 3723eb3373e208d4f9ba9cea6d813d24, type: 3}
+SettingsScreenCatalog.asset | art | connected_check | sprite | {fileID: 21300000, guid: 080aa217f1444a649b8dcf272bc9d482, type: 3}
+SettingsScreenCatalog.asset | art | arrow_right | sprite | {fileID: 21300000, guid: 60dec19738b930d4683248632efc3e1d, type: 3}
+SettingsScreenCatalog.asset | art | avatar_frame | sprite | {fileID: 21300000, guid: 9bc9b5a914926f54f83566f764397598, type: 3}
+SettingsScreenCatalog.asset | art | avatar_placeholder | sprite | {fileID: 21300000, guid: 53224db63eda21d408f41c6bf0d60825, type: 3}
+SettingsScreenCatalog.asset | art | slider_track | sprite | {fileID: 21300000, guid: 35281f92ca9da164f808edf5919b3ee9, type: 3}
+SettingsScreenCatalog.asset | art | slider_fill | sprite | {fileID: 21300000, guid: 9a6dc04733f7ae444a609092b5127e16, type: 3}
+SettingsScreenCatalog.asset | art | slider_thumb | sprite | {fileID: 21300000, guid: 6704cbd50744a4143b8b0842fbc87c5b, type: 3}
+SettingsScreenCatalog.asset | art | toggle_on_base | sprite | {fileID: 21300000, guid: a1538db69593a5f40bf878374a5133be, type: 3}
+SettingsScreenCatalog.asset | art | toggle_off_base | sprite | {fileID: 21300000, guid: 34867b6227d622547b6dc91f349b5d6b, type: 3}
+SettingsScreenCatalog.asset | art | toggle_thumb | sprite | {fileID: 21300000, guid: 2ef4f4aea579bcc479bbcc5a5467602d, type: 3}
+SettingsScreenCatalog.asset | art | window_panel | sprite | {fileID: 21300000, guid: b01800c037f33954591213e08b78180c, type: 3}
+SettingsScreenCatalog.asset | art | section_panel | sprite | {fileID: 21300000, guid: de709ba008f48d242b06fb379cc70bd3, type: 3}
+SettingsScreenCatalog.asset | art | header_blue | sprite | {fileID: 21300000, guid: 273e0924a5f623e4db11b4b06f5eecfb, type: 3}
+SettingsScreenCatalog.asset | art | close_yellow_base | sprite | {fileID: 21300000, guid: 285bbdc313353e348a5d1079cae85a99, type: 3}
+SettingsScreenCatalog.asset | art | segment_selected | sprite | {fileID: 21300000, guid: 8e2f16cb1ad6e9442ad019c5bd36cbe3, type: 3}
+SettingsScreenCatalog.asset | art | segment_unselected | sprite | {fileID: 21300000, guid: 873efd8f02fe92f49b2564808d700056, type: 3}
+SettingsScreenCatalog.asset | art | icon_gear | sprite | {fileID: 21300000, guid: 64bc5f49af666324cb10b03c6f928331, type: 3}
+SettingsScreenCatalog.asset | art | icon_language | sprite | {fileID: 21300000, guid: 4b696a9a99c6d29498c73ad6ecd1402c, type: 3}
+SettingsScreenCatalog.asset | art | icon_music | sprite | {fileID: 21300000, guid: 73574206c734e24428e63e6c647f11da, type: 3}
+SettingsScreenCatalog.asset | art | icon_sound | sprite | {fileID: 21300000, guid: 0f7d8a809b443e64fa5adb49474af804, type: 3}
+SettingsScreenCatalog.asset | art | icon_vibration | sprite | {fileID: 21300000, guid: 7be143fcd01997644a490b2a5cbbb737, type: 3}
+SettingsScreenCatalog.asset | art | icon_screen_shake | sprite | {fileID: 21300000, guid: 4d77f261a8e54b244a435fd7d95132b4, type: 3}
+SettingsScreenCatalog.asset | art | icon_reduce_flashes | sprite | {fileID: 21300000, guid: 493191d758e6e6544b7579cd9ea1645f, type: 3}
+SettingsScreenCatalog.asset | art | icon_damage_numbers | sprite | {fileID: 21300000, guid: 2ce03098440811d4daef1acfbd2979b1, type: 3}
+SettingsScreenCatalog.asset | art | google_play_games_official | sprite | {fileID: 21300000, guid: 901df2de67ef3694889b974406d59b5f, type: 3}
+WorldScreenCatalog.asset | art | button_gold | sprite | {fileID: 21300000, guid: a71a4f5dedddb93448cf4ae193929f97, type: 3}
+WorldScreenCatalog.asset | art | button_disabled | sprite | {fileID: 21300000, guid: d8fecd77bb41cc646856244e01d6b715, type: 3}
+WorldScreenCatalog.asset | art | button_gold_wide | sprite | {fileID: 21300000, guid: 439924471675e544eb0781eb6c53a58d, type: 3}
+WorldScreenCatalog.asset | art | location_thumbnail_socket | sprite | {fileID: 21300000, guid: e588dfdec156eb44bb268659d3bceee3, type: 3}
+WorldScreenCatalog.asset | art | stage_thumbnail_socket | sprite | {fileID: 21300000, guid: 53d23f031209caf488ee5d6cbf2bf981, type: 3}
+WorldScreenCatalog.asset | art | item_socket | sprite | {fileID: 21300000, guid: 063d1ca74c325104ba7c4ba78b727617, type: 3}
+WorldScreenCatalog.asset | art | divider_vertical | sprite | {fileID: 21300000, guid: bc879a2ad7b7882479db850342c9d2d1, type: 3}
+WorldScreenCatalog.asset | art | location_row | sprite | {fileID: 21300000, guid: 8e6d60040b2583544a61bade4e72f990, type: 3}
+WorldScreenCatalog.asset | art | stage_row | sprite | {fileID: 21300000, guid: 7903ac8b511cb354284f78df0e26e568, type: 3}
+WorldScreenCatalog.asset | art | panel_cream | sprite | {fileID: 21300000, guid: 4e5965ae19f5f9741a77a032da60ffdc, type: 3}
+WorldScreenCatalog.asset | art | details_panel_with_header | sprite | {fileID: 21300000, guid: 1ba9853e6378bb94fa044c49df744c3c, type: 3}
+WorldScreenCatalog.asset | art | header_blue | sprite | {fileID: 21300000, guid: db0ba11c4dc9a7649b535e860bb0d1bb, type: 3}
+WorldScreenCatalog.asset | art | location-01 | sprite | {fileID: 1530649402597560207, guid: 29b14fb4e8865b242a961079fed872a8, type: 3}
+WorldScreenCatalog.asset | art | procedural-weapon | sprite | {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+WorldScreenCatalog.asset | art | procedural-head | sprite | {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+WorldScreenCatalog.asset | art | procedural-chest | sprite | {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+WorldScreenCatalog.asset | art | procedural-gloves | sprite | {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+WorldScreenCatalog.asset | art | procedural-boots | sprite | {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+WorldScreenCatalog.asset | art | procedural-accessory | sprite | {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+WorldScreenCatalog.asset | art | hobgoblin-bulwark | sprite | {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+WorldScreenCatalog.asset | art | world.lock | sprite | {fileID: 21300000, guid: 25ae03277baf4e649bd4125c90c8f135, type: 3}
+WorldScreenCatalog.asset | art | str | sprite | {fileID: 21300000, guid: 49e5becb2c4d129536146ba20bf022e0, type: 3}
+WorldScreenCatalog.asset | art | agi | sprite | {fileID: 21300000, guid: 853a2310f2a348363d710a2fc927a690, type: 3}
+WorldScreenCatalog.asset | art | vit | sprite | {fileID: 21300000, guid: d930194ba71ccef2de7d309bc53f668b, type: 3}
+WorldScreenCatalog.asset | art | dex | sprite | {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
+WorldScreenCatalog.asset | art | archer | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | goblin | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | guard | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | hero | sprite | {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | skin.wood | sprite | {fileID: 550023655, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | skin.gold | sprite | {fileID: 1168294190, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | skin.inset | sprite | {fileID: 207097335, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | skin.navy | sprite | {fileID: -1086561412, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | skin.blue | sprite | {fileID: -1720791957, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | skin.cream | sprite | {fileID: 904745492, guid: 928c0732136be024e9caa0f2c96f518b, type: 3}
+WorldScreenCatalog.asset | art | paint.cream | sprite | {fileID: 1638660745, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | paint.inset | sprite | {fileID: 922647738, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | paint.navy | sprite | {fileID: 566767129, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | paint.blue | sprite | {fileID: -1792316788, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | paint.gold | sprite | {fileID: 368217696, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | paint.mode | sprite | {fileID: 503751965, guid: 4d1a982f576d99649a5f617682ffc459, type: 3}
+WorldScreenCatalog.asset | art | hero.portrait | sprite | {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
+WorldScreenCatalog.asset | art | hud.boss | sprite | {fileID: 1189648848, guid: 95f765d8aca06cc4a8890b00f42bda09, type: 3}
+WorldScreenCatalog.asset | art | P001.strength | sprite | {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+WorldScreenCatalog.asset | art | P002.agility | sprite | {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+WorldScreenCatalog.asset | art | P003.dexterity | sprite | {fileID: 21300000, guid: d2e9ce5b03a03dc0b759db7fc6914246, type: 3}
+WorldScreenCatalog.asset | art | P004.vitality | sprite | {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+WorldScreenCatalog.asset | art | P005.stun | sprite | {fileID: 21300000, guid: 323a638a6c3583f40b394d1ddf682cfc, type: 3}
+WorldScreenCatalog.asset | art | owner.cream | sprite | {fileID: 21300000, guid: 295f66b6f470cf5418f2845029f9d752, type: 3}
+WorldScreenCatalog.asset | art | owner.inset | sprite | {fileID: 21300000, guid: 3a9013356e7dc6f44aeac58eccfc7784, type: 3}
+WorldScreenCatalog.asset | art | owner.header | sprite | {fileID: 21300000, guid: 17d4efc98aaa03b49ab3fe2148b96c64, type: 3}
+WorldScreenCatalog.asset | art | owner.gold | sprite | {fileID: 21300000, guid: 166b146448f59ef49bc93b16613e3f33, type: 3}
+WorldScreenCatalog.asset | art | owner.mode | sprite | {fileID: 21300000, guid: 45e6e20655bb5e64f8312af86aa32e2a, type: 3}
+WorldScreenCatalog.asset | art | owner.selected | sprite | {fileID: 21300000, guid: 78e2f08a1f0af25459656f27c7e3b00c, type: 3}
+WorldScreenCatalog.asset | art | owner.nav | sprite | {fileID: 21300000, guid: 2b6869dda21a74b44839d913e304403c, type: 3}
+WorldScreenCatalog.asset | art | owner.nav.selected | sprite | {fileID: 21300000, guid: 42115353f1d0a0d459c9c59a009bf37a, type: 3}
+WorldScreenCatalog.asset | art | owner.nav.back | sprite | {fileID: 21300000, guid: 31a9e7489f8c2ae46a78d0df149f5c75, type: 3}
+WorldScreenCatalog.asset | art | owner.wallet | sprite | {fileID: 21300000, guid: 736cb822d636b054aa0acb5df2acc86f, type: 3}
+WorldScreenCatalog.asset | art | owner.gain | sprite | {fileID: 21300000, guid: 3eb0f937802c13443aac676ff6cb9f37, type: 3}
+WorldScreenCatalog.asset | art | owner.portrait | sprite | {fileID: 21300000, guid: 65381409e865fb84a870f8070549a822, type: 3}
+WorldScreenCatalog.asset | art | owner.effect | sprite | {fileID: 21300000, guid: 9ac95ff458a61e24ba9577cd0694eb8b, type: 3}
+WorldScreenCatalog.asset | art | owner.hud | sprite | {fileID: 21300000, guid: cdcd616dba5915b44b0a6c5b2381ec01, type: 3}
+WorldScreenCatalog.asset | art | owner.auto | sprite | {fileID: 21300000, guid: 3c7cd4a7ab73c824eac77e80488b362c, type: 3}
+WorldScreenCatalog.asset | art | owner.red | sprite | {fileID: 21300000, guid: 1aeba59218887264f8e9b2f2cf4ecf68, type: 3}
+WorldScreenCatalog.asset | art | owner.new | sprite | {fileID: 21300000, guid: 8740b8bd8f3c84047bd69cbf7661d626, type: 3}
+WorldScreenCatalog.asset | art | owner.stage | sprite | {fileID: 21300000, guid: 33ffd57f3a4367642955bc6fa134145e, type: 3}
+WorldScreenCatalog.asset | art | owner.expback | sprite | {fileID: 21300000, guid: 65851c4733f458448ac1b748799183e8, type: 3}
+WorldScreenCatalog.asset | art | helmet | sprite | {fileID: 21300000, guid: 3db1df6766ad8794c9933d798864b0be, type: 3}
+WorldScreenCatalog.asset | art | armor | sprite | {fileID: 21300000, guid: 515ec2ef6fcfdf74784ad74fe182f003, type: 3}
+WorldScreenCatalog.asset | art | map | sprite | {fileID: 21300000, guid: d8ca4a525de55d645bf184ed821f8c31, type: 3}
+WorldScreenCatalog.asset | art | reset | sprite | {fileID: 21300000, guid: 67275b50ee203af4f8e36a79211691c4, type: 3}
+WorldScreenCatalog.asset | art | collection | sprite | {fileID: 21300000, guid: 6d4ff68165a803e47a042204fc4e1fdb, type: 3}
+WorldScreenCatalog.asset | art | settings | sprite | {fileID: 21300000, guid: 5af77465e6551f64e96c756212a72aad, type: 3}
+WorldScreenCatalog.asset | art | hud.lightning | sprite | {fileID: 21300000, guid: a77d8e58a2fd7674289710b2c526cd08, type: 3}
+WorldScreenCatalog.asset | art | owner.play | sprite | {fileID: 21300000, guid: 034cd8bb305387a479c6d336341b2189, type: 3}
+WorldScreenCatalog.asset | art | exp | sprite | {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+WorldScreenCatalog.asset | art | owner.exp | sprite | {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+WorldScreenCatalog.asset | art | crystal | sprite | {fileID: 21300000, guid: 5850b448b3dc2ad46a89670c94be9aee, type: 3}
+WorldScreenCatalog.asset | art | combat.back | sprite | {fileID: 21300000, guid: 0aeb2f10b9709074b95a91368487cfa0, type: 3}
+WorldScreenCatalog.asset | art | combat.hp | sprite | {fileID: 21300000, guid: b80a08a81ad587b44836166745c53ec3, type: 3}
+WorldScreenCatalog.asset | art | combat.ready | sprite | {fileID: 21300000, guid: ff00ccb06f2e3c949bda075605298823, type: 3}
+WorldScreenCatalog.asset | art | combat.target | sprite | {fileID: 21300000, guid: 3ad668f510e39ba44953ca0670c4a992, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Chart | sprite | {fileID: 21300000, guid: 1af652b8890569a4da08b0eb1703144e, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Sword | sprite | {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Heart | sprite | {fileID: 21300000, guid: 17fcbcfc9d567d447b044dd6264a86e2, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Regen | sprite | {fileID: 21300000, guid: 5f397f6efd7a6cc4a9ed779f1c2ae6c4, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Shield | sprite | {fileID: 21300000, guid: eb817b11ac43aae41b64e60ff099cd89, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Accuracy | sprite | {fileID: 21300000, guid: 65a8a2d2a4e66e44d889d3671a175774, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.Evasion | sprite | {fileID: 21300000, guid: 1eb8875d0e59dad4395af177a29cab38, type: 3}
+WorldScreenCatalog.asset | art | derived.icon.AttackSpeed | sprite | {fileID: 21300000, guid: d95996ec5c6da284c95de2275dd0661c, type: 3}
+WorldScreenCatalog.asset | art | effect.Sword | sprite | {fileID: 21300000, guid: 6caddcd32c87051428ba59d98323fc6d, type: 3}
+WorldScreenCatalog.asset | art | effect.Heart | sprite | {fileID: 21300000, guid: ecd42908c776f124ba4f96f0d204192d, type: 3}
+WorldScreenCatalog.asset | art | effect.Shield | sprite | {fileID: 21300000, guid: 00e12568d40776440ac558c508ec0bcf, type: 3}
+WorldScreenCatalog.asset | art | effect.Fire | sprite | {fileID: 21300000, guid: 5e38e2e23be34f84a8baaf4be8cdccca, type: 3}
+WorldScreenCatalog.asset | art | effect.Boot | sprite | {fileID: 21300000, guid: 604e67fb5a23a6b47b26628d08b60463, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-001.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-002.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-003.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-004.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-005.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-006.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-007.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-008.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-009.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-010.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-011.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-012.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-013.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-014.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-015.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-016.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-017.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-018.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-019.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-020.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-021.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-021.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-022.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-022.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-023.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-023.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-024.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-024.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-025.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-025.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-026.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-026.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-027.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-027.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-028.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-028.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-029.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-029.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-030.grunt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-030.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-031.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-031.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-032.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-032.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-033.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-033.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-034.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-034.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-035.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-035.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-036.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-036.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-037.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-037.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-038.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-038.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-039.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-039.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-040.scout-1 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-040.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-041.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-042.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-043.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-044.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-045.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-046.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-047.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-048.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-049.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-050.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-051.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-051.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-051.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-052.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-052.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-052.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-053.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-053.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-053.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-054.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-054.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-054.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-055.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-055.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-055.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-056.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-056.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-056.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-057.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-057.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-057.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-058.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-058.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-058.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-059.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-059.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-059.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-060.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-060.grunt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-060.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-061.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-061.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-061.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-061.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-062.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-062.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-062.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-062.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-063.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-063.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-063.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-063.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-064.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-064.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-064.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-064.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-065.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-065.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-065.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-065.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-066.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-066.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-066.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-066.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-067.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-067.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-067.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-067.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-068.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-068.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-068.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-068.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-069.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-069.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-069.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-069.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-070.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-070.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-070.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-070.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-071.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-072.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-073.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-074.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-075.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-076.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-077.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-078.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-079.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-080.hobgoblin-1 | sprite | {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-081.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-082.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-083.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-084.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-085.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-086.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-087.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-088.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-089.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-1 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-2 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-3 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-4 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-5 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-090.runt-6 | sprite | {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-091.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-091.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-091.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-092.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-092.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-092.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-093.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-093.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-093.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-094.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-094.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-094.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-095.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-095.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-095.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-096.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-096.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-096.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-097.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-097.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-097.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-098.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-098.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-098.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-099.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-099.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-099.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-100.guard-1 | sprite | {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-100.scout-2 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.slot-100.scout-3 | sprite | {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+WorldScreenCatalog.asset | art | location-01.chieftain | sprite | {fileID: 21300000, guid: 8a9867a3eb8615041ad688ab122bd4d7, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-001.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-002.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-003.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-004.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-005.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-006.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-007.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-008.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-009.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-010.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-011.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-012.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-013.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-014.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-015.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-016.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-017.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-018.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-019.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-020.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-021.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-021.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-022.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-022.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-023.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-023.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-024.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-024.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-025.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-025.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-026.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-026.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-027.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-027.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-028.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-028.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-029.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-029.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-030.grunt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-030.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-031.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-031.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-032.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-032.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-033.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-033.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-034.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-034.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-035.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-035.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-036.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-036.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-037.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-037.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-038.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-038.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-039.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-039.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-040.scout-1 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-040.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-041.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-042.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-043.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-044.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-045.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-046.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-047.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-048.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-049.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-050.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-051.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-051.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-051.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-052.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-052.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-052.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-053.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-053.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-053.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-054.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-054.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-054.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-055.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-055.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-055.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-056.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-056.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-056.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-057.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-057.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-057.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-058.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-058.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-058.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-059.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-059.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-059.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-060.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-060.grunt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-060.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-061.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-061.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-061.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-061.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-062.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-062.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-062.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-062.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-063.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-063.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-063.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-063.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-064.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-064.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-064.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-064.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-065.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-065.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-065.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-065.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-066.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-066.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-066.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-066.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-067.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-067.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-067.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-067.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-068.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-068.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-068.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-068.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-069.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-069.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-069.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-069.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-070.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-070.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-070.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-070.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-071.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-072.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-073.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-074.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-075.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-076.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-077.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-078.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-079.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-080.hobgoblin-1 | sprite | {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-081.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-082.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-083.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-084.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-085.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-086.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-087.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-088.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-089.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-1 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-2 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-3 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-4 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-5 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-090.runt-6 | sprite | {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-091.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-091.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-091.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-092.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-092.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-092.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-093.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-093.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-093.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-094.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-094.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-094.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-095.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-095.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-095.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-096.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-096.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-096.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-097.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-097.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-097.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-098.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-098.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-098.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-099.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-099.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-099.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-100.guard-1 | sprite | {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-100.scout-2 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.slot-100.scout-3 | sprite | {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
+WorldScreenCatalog.asset | art | portrait.location-01.chieftain | sprite | {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
+WorldScreenCatalog.asset | art | location.thumbnail.location-01 | sprite | {fileID: 21300000, guid: aff0770a22e7d0c47910648c9a632992, type: 3}
+WorldScreenCatalog.asset | art | location.stage.location-01 | sprite | {fileID: 21300000, guid: 434e6a8813c0b854b968437bef9c6709, type: 3}
