@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using IBM.Application;
 using IBM.Presentation;
 using IBM.Presentation.UI;
@@ -36,6 +37,8 @@ namespace IBM.Tests.EditMode
                 Assert.That(v.stage.transform.parent,Is.EqualTo(v.locationButton.transform));Assert.That(v.expButton.transform.parent.name,Is.EqualTo("PurchasePanel"));
                 Assert.That(v.autoPush.gameObject.activeSelf,Is.True);Assert.That(v.autoPushState.gameObject.activeSelf,Is.True);
                 Assert.That(v.panel.localScale,Is.EqualTo(Vector3.one));
+                Assert.That(v.GetComponentsInChildren<UnityEngine.UI.Button>(true).Count(b=>b.name=="TopCollections"&&b.gameObject.activeSelf),Is.EqualTo(1));
+                Assert.That(layout.settings.rect.width,Is.EqualTo(.8f*Mathf.Min(shell.rect.width*.155f,(shell.rect.height*.218f-42*shell.rect.width/1206)/3)).Within(.01));
                 Assert.That(layout.plaque.rect.width/shell.rect.width,Is.EqualTo(.60f).Within(.001));
                 Assert.That(v.location.fontSizeMax,Is.GreaterThanOrEqualTo(64));Assert.That(v.stage.fontSize,Is.GreaterThanOrEqualTo(44));
                 Assert.That(v.multiplier.fontSizeMin,Is.GreaterThanOrEqualTo(40));

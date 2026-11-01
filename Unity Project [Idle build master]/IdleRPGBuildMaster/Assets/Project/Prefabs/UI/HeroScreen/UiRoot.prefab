@@ -20389,7 +20389,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3015111793268676501
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21631,12 +21631,12 @@ MonoBehaviour:
   closeLabel: {fileID: 6007209029115045919}
   offlineOpenLabel: {fileID: 6849170930656893626}
   packagesLabel: {fileID: 4975026721696251944}
-  collectionsLabel: {fileID: 7623403342331914174}
+  collectionsLabel: {fileID: 7008205161306787804}
   confirm: {fileID: 4097609945188320156}
   ad: {fileID: 7785827440185489341}
   check: {fileID: 7294902524875884475}
   abandon: {fileID: 143061772924090995}
-  collections: {fileID: 7167367403622025992}
+  collections: {fileID: 5062358560322754700}
   packShortcut: {fileID: 8679155171726085180}
   packShortcutLabel: {fileID: 5873827304049261108}
   buyButtons:

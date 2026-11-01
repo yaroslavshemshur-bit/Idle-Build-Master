@@ -50,6 +50,9 @@ namespace IBM.Editor.UI
             h.dotsRoot.SetParent(v.locationButton.transform,false);h.dotsRoot.gameObject.SetActive(true);Bounds(h.dotsRoot,.12f,.08f,.88f,.27f);h.complete=Sprite("pip_complete");h.pending=Sprite("pip_pending");
             v.stageButton.gameObject.SetActive(false);v.worldButton.gameObject.SetActive(false);
             Skin(v.settingsButton,"button_beige");Skin(h.collections,"button_beige");
+            foreach(var duplicate in v.GetComponentsInChildren<Button>(true))
+                if(duplicate.name=="TopCollections"&&duplicate!=h.collections)duplicate.gameObject.SetActive(false);
+            var shop=v.GetComponent<ShopPanel>();if(shop!=null){shop.collections=h.collections;shop.collectionsLabel=h.collectionsLabel;}
             var rewards=v.GetComponent<HeaderRewardView>()??v.gameObject.AddComponent<HeaderRewardView>();
             if(rewards.button==null)
             {

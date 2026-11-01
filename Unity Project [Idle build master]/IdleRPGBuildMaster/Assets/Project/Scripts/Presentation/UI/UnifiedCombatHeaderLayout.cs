@@ -6,7 +6,7 @@ namespace IBM.Presentation.UI
     {
         public const float LowerInset=140;
         public RectTransform plaque,settings,collections,reward,auto;
-        public static float ButtonSide(float width,float height)=>Mathf.Min(width*.155f,(height*.218f-42*width/1206)/3);
+        public static float ButtonSide(float width,float height)=>.8f*Mathf.Min(width*.155f,(height*.218f-42*width/1206)/3);
         public void Apply()
         {
             var shell=(RectTransform)transform;float w=shell.rect.width,h=shell.rect.height,s=w/1206;
