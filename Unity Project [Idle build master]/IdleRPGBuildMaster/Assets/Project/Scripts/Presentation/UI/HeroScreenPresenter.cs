@@ -566,7 +566,8 @@ namespace IBM.Presentation.UI
         private readonly Vector3[] combatCorners=new Vector3[4];
         private void SyncActors()
         {
-            combatSlots.Begin(model.RunId,model.EncounterToken);
+            int initialCount=0;foreach(var actor in model.Actors)if(!actor.Hero)initialCount++;
+            combatSlots.Begin(model.RunId,model.EncounterToken,initialCount);
             removals.Clear();foreach(var pair in actors){bool found=false;foreach(var a in model.Actors)if(a.Id==pair.Key){found=true;break;}if(!found)removals.Add(pair.Key);}
             foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
             foreach(var data in model.Actors)
@@ -617,7 +618,7 @@ namespace IBM.Presentation.UI
             foreach(var pair in actors)
             {
                 var a=pair.Value;bool boss=model!=null&&model.IsBoss&&!a.data.Hero;
-                Vector2 foot=CombatComposition.Foot(rect,a.slot,boss,out float maxHeight);
+                Vector2 foot=CombatComposition.Foot(rect,a.slot,boss,out float maxHeight,combatSlots.InitialEnemyCount);
                 var sprite=a.visual.body.sprite;if(sprite==null)continue;
                 var visible=catalog.VisibleBounds(sprite);
                 float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:.17f)/visible.width,maxHeight/visible.height);
@@ -627,7 +628,7 @@ namespace IBM.Presentation.UI
                 var pos=worldCamera.ScreenToWorldPoint(new Vector3(origin.x,origin.y,-worldCamera.transform.position.z));pos.z=0;
                 a.visual.transform.position=pos;
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
-                a.visual.body.sortingOrder=a.slot>=3?19:20;
+                a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
                 float hudTop=foot.y+bodyHeight+62*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);

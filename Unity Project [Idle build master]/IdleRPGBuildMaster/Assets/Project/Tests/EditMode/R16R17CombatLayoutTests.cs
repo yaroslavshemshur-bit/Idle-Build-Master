@@ -36,6 +36,26 @@ namespace IBM.Tests.EditMode
             float oldSize=Mathf.Min(.085f*height,(oldLower-.218f*height-16*s-116*s-8*width/360f)/2);
             Assert.That(size,Is.EqualTo(oldSize).Within(.01));Assert.That(upperSize,Is.EqualTo(size));
         }
+        [TestCase(1)][TestCase(2)][TestCase(3)][TestCase(4)][TestCase(5)][TestCase(6)]
+        public void FormationUsesInitialCountAndFillsColumns(int count)
+        {
+            var safe=new Rect(0,0,1206,2340);var hero=CombatComposition.Foot(safe,-1,false,out _,count);
+            for(int i=0;i<count;i++)
+            {
+                var foot=CombatComposition.Foot(safe,i,false,out _,count);int column=count<=3?i:i/2;
+                Assert.That(foot.x,Is.EqualTo(new[]{.45f,.66f,.86f}[column]*safe.width).Within(.01));
+                if(count<=3)Assert.That(foot.y,Is.EqualTo(hero.y));
+                else if(i%2==0)Assert.That(foot.y,Is.LessThan(hero.y));else Assert.That(foot.y,Is.GreaterThan(hero.y));
+                Assert.That(CombatComposition.UpperRow(i,count),Is.EqualTo(count>3&&i%2==1));
+            }
+        }
+        [Test] public void DeathDoesNotCollapseTwoRowsAndNewEncounterSelectsOneRow()
+        {
+            var slots=new CombatSlots();var token=new object();slots.Begin("run",token,6);
+            for(ulong i=1;i<=6;i++)Assert.That(slots.Get(i),Is.EqualTo((int)i-1));
+            slots.Begin("run",token,2);Assert.That(slots.InitialEnemyCount,Is.EqualTo(6));Assert.That(slots.Get(6),Is.EqualTo(5));
+            slots.Begin("run",new object(),2);Assert.That(slots.InitialEnemyCount,Is.EqualTo(2));Assert.That(slots.Get(6),Is.Zero);
+        }
         [Test] public void SlotsSurviveRemovalAndResetForNewEncounter()
         {var slots=new CombatSlots();var token=new object();slots.Begin("run",token);Assert.That(slots.Get(10),Is.EqualTo(0));Assert.That(slots.Get(20),Is.EqualTo(1));slots.Begin("run",token);Assert.That(slots.Get(20),Is.EqualTo(1));Assert.That(slots.Get(30),Is.EqualTo(2));slots.Begin("run",new object());Assert.That(slots.Get(20),Is.EqualTo(0));slots.Begin("new run",token);Assert.That(slots.Get(30),Is.EqualTo(0));}
         [TestCase("Этап","location-03",2,"Этап 3-2")]
