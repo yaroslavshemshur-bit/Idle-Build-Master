@@ -65,7 +65,7 @@ namespace IBM.Application
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 int start=modifiers.Count;
-                AddPassive(power.EffectIds, modifiers);
+                AddPassive(power.EffectIds, modifiers, combat);
                 Trace(sources,"power",powerId.Value,modifiers,start);
             }
             var itemIds = new List<ulong>(run.EquippedItems.Values);
@@ -79,7 +79,7 @@ namespace IBM.Application
                 if (item == null || !_catalog.Items.TryGetValue(item.DefinitionId, out var definition))
                     throw new InvalidOperationException("Equipped item is absent from inventory or catalog.");
                 int start=modifiers.Count;
-                AddPassive(definition.EffectIds, modifiers);
+                AddPassive(definition.EffectIds, modifiers, combat);
                 Trace(sources,"equipment",definition.Id.Value,modifiers,start);
                 if (item.Procedural)
                 {
@@ -116,7 +116,7 @@ namespace IBM.Application
                     sources.Add(new HeroStatSource(category,id,modifiers[i]));
         }
 
-        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers)
+        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat)
         {
             foreach (var id in effectIds)
             {
@@ -124,8 +124,20 @@ namespace IBM.Application
                 if (effect.Trigger != EffectTrigger.Passive) continue;
                 if (effect.Operation != EffectOperation.ModifyStat || effect.Probability != 1d)
                     throw new NotSupportedException("Unsupported passive effect operation: " + id);
+                var magnitude = effect.Magnitude;
+                if (effect.Basis == EffectBasis.PrimaryMissingHp)
+                {
+                    ActorState target = null;
+                    foreach (var actor in combat.Actors)
+                        if (!actor.IsHero && actor.Life == ActorLifeState.Alive &&
+                            (target == null || actor.DistanceFromHero < target.DistanceFromHero ||
+                             actor.DistanceFromHero == target.DistanceFromHero && actor.InstanceId < target.InstanceId)) target = actor;
+                    var missing = target == null ? GameNumber.Zero : GameNumber.Max(GameNumber.Zero,
+                        GameNumber.Min(GameNumber.One, GameNumber.One.Subtract(target.Hp.Divide(target.MaxHp))));
+                    magnitude = GameNumber.One.Add(magnitude.Multiply(missing));
+                }
                 modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
-                    effect.Magnitude, effect.SourceStat));
+                    magnitude, effect.SourceStat));
             }
         }
 

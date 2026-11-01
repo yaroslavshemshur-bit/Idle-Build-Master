@@ -26,7 +26,7 @@ namespace IBM.Application
         public EffectInstanceState ApplyInPlace(CombatState draft, SimulationScheduler scheduler,
             ContentId effectId, ulong sourceActorId, ulong ownerActorId)
         {
-            if (draft == null || scheduler == null || !draft.Active ||
+            if (draft == null || scheduler == null || (!draft.Active && !draft.IsResolving) ||
                 !_catalog.Effects.TryGetValue(effectId, out var definition) ||
                 definition.Duration.Microseconds <= 0)
                 throw new InvalidOperationException("Timed effect has no authored positive duration.");

@@ -99,8 +99,13 @@ namespace IBM.Domain
     public enum EffectOperation { ModifyStat, DealDamage, Heal, ApplyStatus, DelayAttack, RepeatAttack, IgnoreBlock, Revive, SpawnEnemy, ModifyReward, RedirectAttack }
     public enum EffectTrigger { Passive, OnAttack, OnHit, OnMiss, OnCrit, OnKill, OnDamageDealt, OnIncomingAttack, OnHitTaken, OnBlock, OnEvade, OnDamageTaken, OnDeath, OnRevive, OnEncounterStart, OnEnemyDeath, OnEncounterWin }
 
+    public enum EffectRecipient { Legacy, Hero, HitTarget, IncomingSource, PrimaryEnemy }
+    public enum EffectBasis { Authored, PrimaryMissingHp, ResolvedDamage, RecipientMitigatedDamage, MaxDamage }
+
     public sealed class EffectDefinition
     {
+        public EffectRecipient Recipient { get; }
+        public EffectBasis Basis { get; }
         public ContentId Id { get; }
         public EffectTrigger Trigger { get; }
         public EffectOperation Operation { get; }
@@ -115,7 +120,8 @@ namespace IBM.Domain
         public EffectDefinition(ContentId id, EffectTrigger trigger, EffectOperation operation, GameNumber magnitude,
             double probability, IReadOnlyList<ContentId> childEffectIds, CombatStat statTarget = default,
             StatModifierKind statKind = StatModifierKind.Flat, CombatStat sourceStat = default,
-            SimDuration duration = default, SimDuration cooldown = default)
+            SimDuration duration = default, SimDuration cooldown = default,
+            EffectRecipient recipient = EffectRecipient.Legacy, EffectBasis basis = EffectBasis.Authored)
         {
             if (!Enum.IsDefined(typeof(EffectTrigger), trigger) || !Enum.IsDefined(typeof(EffectOperation), operation) ||
                 double.IsNaN(probability) || double.IsInfinity(probability) || probability < 0 || probability > 1)
@@ -129,6 +135,9 @@ namespace IBM.Domain
             StatTarget = statTarget; StatKind = statKind; SourceStat = sourceStat;
             Duration = duration;
             Cooldown = cooldown;
+            if (!Enum.IsDefined(typeof(EffectRecipient), recipient) || !Enum.IsDefined(typeof(EffectBasis), basis))
+                throw new ArgumentException("Unknown effect recipient or basis.");
+            Recipient = recipient; Basis = basis;
         }
     }
 
@@ -186,6 +195,7 @@ namespace IBM.Domain
         public AffixRepeatPolicy AffixRepeatPolicy { get; }
         public string MechanicalHash { get; }
         public string BalanceHash { get; }
+        public BalanceCatalog Balance { get; }
         public ContentId StartingStageId { get; }
 
         public ContentCatalog(IEnumerable<LocationDefinition> locations, IEnumerable<StageDefinition> stages,
@@ -201,6 +211,7 @@ namespace IBM.Domain
         {
             if (string.IsNullOrEmpty(startingStageId.Value)) throw new ArgumentException("Starting Stage is required.", nameof(startingStageId));
             StartingStageId = startingStageId;
+            Balance = balance;
             Locations = Map(locations, x => x.Id, "location"); Stages = Map(stages, x => x.Id, "stage");
             Encounters = Map(encounters, x => x.Id, "encounter"); Enemies = Map(enemies, x => x.Id, "enemy");
             Effects = Map(effects, x => x.Id, "effect"); Powers = Map(powers, x => x.Id, "power");
@@ -345,7 +356,7 @@ namespace IBM.Domain
             foreach (var value in Stages.Values) { text.Append("S|").Append(value.Id).Append('|').Append(value.LocationId).Append('|').Append(value.BaseRequiredEncounters).Append('|').Append(value.IsBossStage); foreach (var id in value.EncounterIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Encounters.Values) { text.Append("C|").Append(value.Id).Append('|').Append(value.ExpBudget).Append('|').Append(value.LootTableId); foreach (var id in value.EnemyIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Enemies.Values) { text.Append("N|").Append(value.Id).Append('|').Append(value.MaxHp).Append('|').Append(value.MinDamage).Append('|').Append(value.MaxDamage).Append('|').Append(value.AttackInterval.Microseconds).Append('|').Append(value.BehaviorId).Append('|').Append(value.DistanceFromHero.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append(value.StunDurationMultiplier.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); foreach (var tag in value.Tags) text.Append('|').Append(tag); if (value.Primary.HasValue) { var p = value.Primary.Value; text.Append("|P|").Append(p.Strength).Append('|').Append(p.Vitality).Append('|').Append(p.Agility).Append('|').Append(p.Dexterity); } text.Append('\n'); }
-            foreach (var value in Effects.Values) { text.Append("F|").Append(value.Id).Append('|').Append((int)value.Trigger).Append('|').Append((int)value.Operation).Append('|').Append(value.Magnitude).Append('|').Append(value.Probability.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append((int)value.StatTarget).Append('|').Append((int)value.StatKind).Append('|').Append((int)value.SourceStat).Append('|').Append(value.Duration.Microseconds).Append('|').Append(value.Cooldown.Microseconds); foreach (var id in value.ChildEffectIds) text.Append('|').Append(id); text.Append('\n'); }
+            foreach (var value in Effects.Values) { text.Append("F|").Append(value.Id).Append('|').Append((int)value.Trigger).Append('|').Append((int)value.Operation).Append('|').Append(value.Magnitude).Append('|').Append(value.Probability.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append((int)value.StatTarget).Append('|').Append((int)value.StatKind).Append('|').Append((int)value.SourceStat).Append('|').Append(value.Duration.Microseconds).Append('|').Append(value.Cooldown.Microseconds); if (value.Recipient != EffectRecipient.Legacy || value.Basis != EffectBasis.Authored) text.Append("|context|").Append((int)value.Recipient).Append('|').Append((int)value.Basis); foreach (var id in value.ChildEffectIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Powers.Values) { text.Append("P|").Append(value.Id); foreach (var id in value.EffectIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Items.Values) { text.Append("I|").Append(value.Id).Append('|').Append(value.Slot); foreach (var id in value.EffectIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in LootTables.Values) { text.Append("T|").Append(value.Id); foreach (var entry in value.Entries) text.Append('|').Append(entry.ItemId).Append(':').Append(entry.Weight.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); text.Append('\n'); }

@@ -30,7 +30,7 @@ namespace IBM.Application
         public DerivedStats Resolve(ActorState actor, CombatState combat)
         {
             if (actor == null || combat == null) throw new ArgumentNullException();
-            return actor.IsHero ? _hero.Resolve(_run, combat,_account) : _enemy.Resolve(actor);
+            return actor.IsHero ? _hero.Resolve(_run, combat,_account) : _enemy is ICombatStateStatsProvider live ? live.Resolve(actor, combat) : _enemy.Resolve(actor);
         }
     }
 }

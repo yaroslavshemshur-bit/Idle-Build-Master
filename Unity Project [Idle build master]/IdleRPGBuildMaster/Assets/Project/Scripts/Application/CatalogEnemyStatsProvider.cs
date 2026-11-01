@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 using IBM.Domain;
 
 namespace IBM.Application
 {
     // Enemy primary attributes are authored per encounter profile, then resolved by the same
     // balance graph as the hero. Old synthetic content can still use its direct stat snapshot.
-    public sealed class CatalogEnemyStatsProvider : ICombatStatsProvider
+    public sealed class CatalogEnemyStatsProvider : ICombatStatsProvider, ICombatStateStatsProvider
     {
         private readonly ContentCatalog _content;
         private readonly BalanceCatalog _balance;
@@ -14,6 +15,23 @@ namespace IBM.Application
         {
             _content = content ?? throw new ArgumentNullException(nameof(content));
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
+        }
+
+        public DerivedStats Resolve(ActorState actor, CombatState combat)
+        {
+            var modifiers = new List<StatModifier>();
+            foreach (var active in combat.Effects)
+                if (active.OwnerActorId == actor.InstanceId)
+                {
+                    var effect = _content.Effects[active.DefinitionId];
+                    if (effect.Operation != EffectOperation.ModifyStat) throw new NotSupportedException("Enemy effect is not a stat modifier.");
+                    for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
+                        effect.StatKind, effect.Magnitude, effect.SourceStat));
+                }
+            if (modifiers.Count == 0) return Resolve(actor);
+            if (!_content.Enemies[actor.DefinitionId].Primary.HasValue)
+                throw new NotSupportedException("Timed enemy stats require authored primary attributes.");
+            return new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers).ResolveDerived();
         }
 
         public DerivedStats Resolve(ActorState actor)

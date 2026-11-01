@@ -58,6 +58,8 @@ namespace IBM.Authoring
     [Serializable] public sealed class EffectRecord
     {
         public string id;
+        public EffectRecipient recipient;
+        public EffectBasis basis;
         public EffectTrigger trigger;
         public EffectOperation operation;
         public AuthoredNumber magnitude = new AuthoredNumber();
@@ -151,9 +153,18 @@ namespace IBM.Authoring
             var effectDefs = Convert(effects, "effect", x => new EffectDefinition(Id(x.id), x.trigger,
                 x.operation, x.magnitude.Compile(), x.probability, Ids(x.childEffectIds),
                 x.statTarget, x.statKind, x.sourceStat, SimDuration.FromSeconds(x.durationSeconds),
-                SimDuration.FromSeconds(x.cooldownSeconds)));
+                SimDuration.FromSeconds(x.cooldownSeconds), x.recipient, x.basis));
+            foreach (var effect in effectDefs)
+                if (contentVersion == "content-expansion-v1" || effect.Recipient != EffectRecipient.Legacy || effect.Basis != EffectBasis.Authored)
+                    EffectCapabilities.Validate(effect);
             var powerDefs = Convert(powers, "power", x => new PowerDefinition(Id(x.id), Ids(x.effectIds)));
             var itemDefs = Convert(items, "item", x => new ItemDefinition(Id(x.id), x.slot, Ids(x.effectIds)));
+            if (contentVersion == "content-expansion-v1")
+                foreach (var item in itemDefs)
+                    foreach (var id in item.EffectIds)
+                        foreach (var effect in effectDefs)
+                            if (effect.Id == id && effect.Trigger != EffectTrigger.Passive)
+                                throw new NotSupportedException("Equipped items support passive effects only: " + item.Id);
             var lootDefs = Convert(lootTables, "loot table", x => new LootTableDefinition(Id(x.id), Convert(x.entries, "loot entry", e => new LootEntry(Id(e.itemId), e.weight))));
             var bossDefs = Convert(bossCycles, "boss cycle", x => new BossCycleDefinition(Id(x.id),
                 Id(x.normalPhaseId), Id(x.fortifyPhaseId), Id(x.exposedPhaseId),

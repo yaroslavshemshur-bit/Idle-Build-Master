@@ -1,0 +1,90 @@
+{
+  "base": "2552dc7549eeed776a7aaee679a07d4ce8ea08af",
+  "files": [
+    {
+      "sha256": "cd6510fa1a78e53b102048b8e28c6318609e06ebc77d42ed047fe19372b22aad",
+      "path": "Docs/ContentExpansion/Contracts/Effect_Implementation.md"
+    },
+    {
+      "sha256": "a6684de4d953d71e106a4ba59c7d5fcac9bc070d7a16467b06701ed5e10119d1",
+      "path": "Tools/Codex/Run-CE04Checks.ps1"
+    },
+    {
+      "sha256": "28351ac66b50e190975cc431e84d75649b748511509395521536afacf4172dbd",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogCombatStatsProvider.cs"
+    },
+    {
+      "sha256": "511656c2cd879cd90dea31ac2b4fc6d94632cae39651b523b0293dad8a45af59",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEnemyStatsProvider.cs"
+    },
+    {
+      "sha256": "d1c0cd9b0e82268d7db9410487b6d2675c5a95cf5cd13d2753169575f1fc2029",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHeroStatSnapshotProvider.cs"
+    },
+    {
+      "sha256": "a02616b3737ed28b06619efb3c7b04cffe10e5aaf471e1a8e1d691268072d300",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHitTakenActionPolicy.cs"
+    },
+    {
+      "sha256": "864370296f47e2e1ce3ec789efe018ec1354d1872664f0ef2432d0e12c8a6c9a",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatTimeline.cs"
+    },
+    {
+      "sha256": "ddbb3e2f97e5fc94b7687140a1b1d46366a386240c7492401c6af7cc7e3b7846",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EffectLifetimeController.cs"
+    },
+    {
+      "sha256": "5e7d0b5ea38c1efd93cf3e0237df81f6dd48b5af528b554d3751acef35381803",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RelativeCombatClockAdjustment.cs"
+    },
+    {
+      "sha256": "c64fc85e23b060f95d809f9979b46c438cc7a79582de969ae45970661e3b788d",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs"
+    },
+    {
+      "sha256": "14231703d91a5cde2e842d1ed15e93466b4e16f318be803b8b27b8686f2fa73d",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs"
+    },
+    {
+      "sha256": "a258afe074daeb3bcda0a30c2474894a363d4f45c730a1d52c011fea5b98cb16",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ContentCatalog.cs"
+    },
+    {
+      "sha256": "3a72b28a2e666b07802ee42d759951b43b17159f2068555d3c8b68c23a2fc5bc",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/EffectCapabilities.cs"
+    },
+    {
+      "sha256": "80b6835e898609daff6e52565911e3c481440b4c0e2b97dd8005b8c1c03ea9da",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/EffectCapabilities.cs.meta"
+    },
+    {
+      "sha256": "60d3b231c7f20d2214f4a6da48db14f0e42df499c7dc50d31e97e2a41f64b725",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE04EffectTests.cs"
+    },
+    {
+      "sha256": "8636e069f312df1c5d4aa334255a3d9e7fe5df1384b2808d3688ce69baf9beba",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/CE04EffectTests.cs.meta"
+    },
+    {
+      "sha256": "c138a4f4faf983fd7241cebe1cad6c32666f8133e26a8fd73dbbb95a4082be0e",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/R102SaveTests.cs"
+    },
+    {
+      "sha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset"
+    },
+    {
+      "sha256": "8f1911694b60da9613c3e8909c75cc2974a6c37567f7aa800368039a40b38e4c",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset.meta"
+    },
+    {
+      "sha256": "efde783d35c5dfc16d5d293adfb59d0ec7d9c8e3dd463cafc7bcb9030d2c4d7f",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset"
+    }
+  ],
+  "sourceTree": "ddb20eef8e24f296e69091ef0c46eaceec2a5965",
+  "sourceCommit": "d4fa692b817533dce548e09c24435860e71a3642",
+  "utc": "2026-11-01T18:20:55.4788141Z",
+  "branch": "feature/content-ce04",
+  "postVerificationChange": "Runner EOF/BOM normalization only; compiled source/tests/data remain identical to sourceCommit."
+}
