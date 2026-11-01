@@ -1,0 +1,271 @@
+{
+  "filter": "IBM.Tests.EditMode.CE08LootTests",
+  "mode": "EditMode",
+  "utc": "2026-11-01T22:45:03.1530872Z",
+  "result": {
+    "status": "completed",
+    "duration": 13.44,
+    "summary": {
+      "total": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.CompletedEncounterBuildChangeRoundtripsBeforeStartingNextEncounter(False)",
+        "Status": "Passed",
+        "Duration": 0.4007415,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.CompletedEncounterBuildChangeRoundtripsBeforeStartingNextEncounter(True)",
+        "Status": "Passed",
+        "Duration": 0.3964094,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(2)",
+        "Status": "Passed",
+        "Duration": 0.3440402,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(3)",
+        "Status": "Passed",
+        "Duration": 0.3130913,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(4)",
+        "Status": "Passed",
+        "Duration": 0.4253914,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(2)",
+        "Status": "Passed",
+        "Duration": 0.3635976,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(3)",
+        "Status": "Passed",
+        "Duration": 0.3949862,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(4)",
+        "Status": "Passed",
+        "Duration": 0.4036476,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(2)",
+        "Status": "Passed",
+        "Duration": 0.4373546,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(3)",
+        "Status": "Passed",
+        "Duration": 0.4075472,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(4)",
+        "Status": "Passed",
+        "Duration": 0.3594342,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(2)",
+        "Status": "Passed",
+        "Duration": 0.3186954,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(3)",
+        "Status": "Passed",
+        "Duration": 0.4578741,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(4)",
+        "Status": "Passed",
+        "Duration": 0.312622,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(2)",
+        "Status": "Passed",
+        "Duration": 0.3549108,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(3)",
+        "Status": "Passed",
+        "Duration": 0.3252898,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(4)",
+        "Status": "Passed",
+        "Duration": 0.3539301,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.I001StillUsesIndependentStage8NamedAndProceduralGroups",
+        "Status": "Passed",
+        "Duration": 0.3097275,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsNewestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(2)",
+        "Status": "Passed",
+        "Duration": 0.3737698,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsNewestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(3)",
+        "Status": "Passed",
+        "Duration": 0.3349811,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsNewestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(4)",
+        "Status": "Passed",
+        "Duration": 0.4322614,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(2)",
+        "Status": "Passed",
+        "Duration": 0.3671088,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(3)",
+        "Status": "Passed",
+        "Duration": 0.3381791,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(4)",
+        "Status": "Passed",
+        "Duration": 0.4027856,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,False,False)",
+        "Status": "Passed",
+        "Duration": 0.3737423,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,False,True)",
+        "Status": "Passed",
+        "Duration": 0.318822,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,True,False)",
+        "Status": "Passed",
+        "Duration": 0.3095789,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,True,True)",
+        "Status": "Passed",
+        "Duration": 0.3102528,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,False,False)",
+        "Status": "Passed",
+        "Duration": 0.3833023,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,False,True)",
+        "Status": "Passed",
+        "Duration": 0.3763994,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,True,False)",
+        "Status": "Passed",
+        "Duration": 0.358587,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,True,True)",
+        "Status": "Passed",
+        "Duration": 0.3267379,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,False,False)",
+        "Status": "Passed",
+        "Duration": 0.36119,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,False,True)",
+        "Status": "Passed",
+        "Duration": 0.3267813,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,True,False)",
+        "Status": "Passed",
+        "Duration": 0.3092611,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,True,True)",
+        "Status": "Passed",
+        "Duration": 0.3238276,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false
+}

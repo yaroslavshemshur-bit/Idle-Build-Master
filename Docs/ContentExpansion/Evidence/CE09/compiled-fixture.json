@@ -1,0 +1,11 @@
+{
+    "mechanicalHash": "34b286560585ba62892d982231ae81bc8663ce6f009712c46d074e5fdeb51f16",
+    "balanceHash": "78370c76bba2defe98c8e78cc0e43fd58b24a705dfaacd2d164f3938cf2e9784",
+    "ce03Feature": "e00de4f",
+    "ce05Feature": "ee3f483",
+    "ce08Feature": "e07ac84184ec9739beeb76e867602f7f05732419",
+    "stages": 11,
+    "encounters": 101,
+    "enemies": 241,
+    "rewardProfiles": 101
+}

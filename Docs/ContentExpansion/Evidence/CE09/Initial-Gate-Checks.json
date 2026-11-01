@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 0.94,
+    "summary": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness",
+        "Status": "Failed",
+        "Duration": 0.4457985,
+        "Message": "  Boss2 clear must open the next location, no CE10 content is authored by this witness\r\n  Expected: Applied\r\n  But was:  Rejected\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE09GateTests.Boss2ClearOpensNextLocationBoundaryWitness () [0x0009e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE09GateTests.cs:26\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear",
+        "Status": "Failed",
+        "Duration": 0.1688964,
+        "Message": "  Boss1 clear must open Location02 in this run\r\n  Expected: Applied\r\n  But was:  Rejected\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE09GateTests.Location02EntryOpensAfterCurrentRunBoss1Clear () [0x000f9] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE09GateTests.cs:17\r\n"
+      }
+    ]
+  },
+  "utc": "2026-11-01T22:38:49.2639479Z",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.CE09GateTests"
+}
