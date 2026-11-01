@@ -1,7 +1,7 @@
 {
   "source": "Docs/Content/World_01_04_Ledger.json",
   "baselineLocationId": "location-01",
-  "baselineAssetSha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d",
+  "baselineAssetSha256": "1d7c2a20a05c0c69645f5aad06f4c6b3f722bb999e622a90fee3d6e66103c1b0",
   "changes": [
     {
       "locationId": "location-02",

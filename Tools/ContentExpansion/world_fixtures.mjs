@@ -19,6 +19,7 @@ export const paths = {
 export const outputDir = 'Docs/ContentExpansion/Fixtures/CE03';
 export const read = path => readFileSync(join(repo, path), 'utf8');
 export const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+export const canonicalSha = text => sha(String(text).replace(/\r\n/g, '\n'));
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const pad = (n, length=2) => String(n).padStart(length, '0');
 const roles = { B:'basic', F:'fast', A:'armored', S:'swarm', E:'elite-armored' };
@@ -58,7 +59,7 @@ export function reproduceLedger() {
     assert.deepEqual(JSON.parse(generated), JSON.parse(before), 'Accepted ledger must reproduce exactly as JSON values');
     assert.equal(sha(readFileSync(join(repo, paths.ledger))), sha(before));
     return { generatorSha256:sha(original), committedLedgerSha256:sha(before), generatedLedgerSha256:sha(generated),
-      byteEqual:before.equals(generated), jsonEqual:true, generatorSummary:JSON.parse(result.stdout) };
+      byteEqual:before.equals(generated), canonicalLfEqual:canonicalSha(before)===canonicalSha(generated), jsonEqual:true, generatorSummary:JSON.parse(result.stdout) };
   } finally {
     // Delete only the exact temporary directory created above, checked against the explicit temp parent.
     const target = realpathSync(temporary);
@@ -192,7 +193,7 @@ function buildLocation(location, locationIndex) {
 export function buildFixtures() {
   const ledger=JSON.parse(read(paths.ledger));
   const rows=baselineRows();
-  const baseline={assetSha256:sha(readFileSync(join(repo,paths.asset))),
+  const baseline={assetSha256:canonicalSha(read(paths.asset)),hashNormalization:"UTF8 text with CRLF normalized to LF; physical input SHA256 belongs to verification evidence",
     existingIds:Object.fromEntries([...rows].map(([kind,values])=>[kind,values.map(v=>v.id)])),
     sourceProfileMappings:[],maxPrimaryAbsoluteDifference:0,maxExpAbsoluteDifference:0,
     interpretation:'Location01 asset is immutable; recorded differences are its existing decimal rounding, never a request to regenerate it.'};
@@ -212,7 +213,7 @@ export function buildFixtures() {
     }
   }
   const packages=ledger.locations.slice(1).map((location,i)=>buildLocation(location,i+1));
-  return {packages,baseline,sourceHashes:Object.fromEntries(Object.entries(paths).map(([key,path])=>[key,{path,sha256:sha(readFileSync(join(repo,path)))}]))};
+  return {packages,baseline,sourceHashes:Object.fromEntries(Object.entries(paths).map(([key,path])=>[key,{path,sha256:canonicalSha(read(path)),normalization:"UTF8/LF"}]))};
 }
 
 export function validate(fixtures) {

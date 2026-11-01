@@ -1,5 +1,6 @@
 {
-  "assetSha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d",
+  "assetSha256": "1d7c2a20a05c0c69645f5aad06f4c6b3f722bb999e622a90fee3d6e66103c1b0",
+  "hashNormalization": "UTF8 text with CRLF normalized to LF; physical input SHA256 belongs to verification evidence",
   "existingIds": {
     "locations": [
       "location-01"

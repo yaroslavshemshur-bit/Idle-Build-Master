@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { repo, paths, read, outputDir, authored, number, sourceSlots, reproduceLedger,
-  buildFixtures, generatedFiles, validate, baselineRows } from './world_fixtures.mjs';
+  buildFixtures, generatedFiles, validate, baselineRows, canonicalSha } from './world_fixtures.mjs';
 
 const ledger=JSON.parse(read(paths.ledger));
 const fixtures=buildFixtures();
@@ -21,7 +21,7 @@ const pointer=source=>{
 };
 
 test('Unmodified accepted generator reproduces ledger bytes in isolation',()=>{
-  const r=reproduceLedger();assert.equal(r.byteEqual,true);assert.equal(r.jsonEqual,true);
+  const r=reproduceLedger();assert.equal(r.canonicalLfEqual,true);assert.equal(r.jsonEqual,true);
   assert.equal(r.generatorSummary.checks,1247);assert.equal(r.generatorSummary.normalProfiles,400);
 });
 
@@ -179,4 +179,9 @@ test('Outputs regenerate byte-identically; all checked-in packets match the gene
   const first=generatedFiles(fixtures),second=generatedFiles(buildFixtures());
   assert.deepEqual(first,second);
   for(const [path,bytes] of first)assert.equal(readFileSync(join(repo,outputDir,path),'utf8'),bytes);
+});
+
+test('Source hashes are stable across Windows CRLF and LF checkouts',()=>{
+  const text=read(paths.generator).replace(/\r\n/g,'\n');
+  assert.equal(canonicalSha(text),canonicalSha(text.replace(/\n/g,'\r\n')));
 });

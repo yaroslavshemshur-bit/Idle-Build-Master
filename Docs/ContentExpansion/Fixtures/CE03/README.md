@@ -26,7 +26,7 @@ node Tools/ContentExpansion/world_fixtures.mjs --check
 node --test Tools/ContentExpansion/world_fixtures.test.mjs
 ```
 
-`--write` пишет только шесть generated JSON в этой папке. README не генерируется. `--check` сравнивает все fixture bytes с вновь построенными данными без записи. Оба режима запускают точную копию исходного world_baseline.mjs в отдельной временной директории, проверяют ledger JSON и SHA256/byte parity, затем удаляют только созданную/проверенную temp directory. Исходный ledger не перезаписывается. Встроенные 1247 checks генератора — отдельный структурный результат, не 1247 симуляций и не дополнительные node:test cases.
+`--write` пишет только шесть generated JSON в этой папке. README не генерируется. `--check` сравнивает все fixture bytes с вновь построенными данными без записи. Оба режима запускают точную копию исходного world_baseline.mjs в отдельной временной директории, проверяют ledger JSON и SHA256/byte parity (canonical LF при CRLF checkout), затем удаляют только созданную/проверенную temp directory. Исходный ledger не перезаписывается. Встроенные 1247 checks генератора — отдельный структурный результат, не 1247 симуляций и не дополнительные node:test cases.
 
 ## Формат и числовая точность
 
@@ -65,7 +65,7 @@ Location01 source asset уже содержит primary, округлённые 
 | navigation / permanent gate / terminal boundary | World access chain; requires previous Boss **current run**, permanent discovery не обходит; Boss2→Compression+L03, Boss3→Overkill+L04, Boss4→four amps и остановка Auto Push без пятой destination. Это спецификация к последующей интеграции, не выполнение переходов |
 | labels/art | Locations working titles, local role table, boss table и scope/reuse; не утверждённая финальная localization key/asset publication |
 
-Каждая profile/enemy/encounter/stage/boss запись содержит source reference `Docs/Content/World_01_04_Ledger.json#/…`; `idManifest` даёт kind/id/source для всех новых reserved IDs. `index.sourceHashes` закрепляет документы, ledger, generator, authoring asset/schema. Stable source IDs не выводятся из позиции будущего каталога; JSON pointers указывают положение только в неизменном source ledger. Ссылки на P011–P013 и named items остаются external dependencies, определения не дублируются здесь.
+Каждая profile/enemy/encounter/stage/boss запись содержит source reference `Docs/Content/World_01_04_Ledger.json#/…`; `idManifest` даёт kind/id/source для всех новых reserved IDs. `index.sourceHashes` закрепляет документы, ledger, generator, authoring asset/schema по UTF8/LF canonical SHA256; baseline.assetSha256 использует ту же нормализацию. Physical input SHA256 фиксируется отдельно в evidence. Scoped .gitattributes удерживает generated JSON в LF, поэтому --check воспроизводим при Windows core.autocrlf=true. Stable source IDs не выводятся из позиции будущего каталога; JSON pointers указывают положение только в неизменном source ledger. Ссылки на P011–P013 и named items остаются external dependencies, определения не дублируются здесь.
 
 ## Семантические границы
 

@@ -3,27 +3,33 @@
   "sourceHashes": {
     "ledger": {
       "path": "Docs/Content/World_01_04_Ledger.json",
-      "sha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093"
+      "sha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093",
+      "normalization": "UTF8/LF"
     },
     "generator": {
       "path": "Docs/Content/Tools/world_baseline.mjs",
-      "sha256": "a39cb0d2db63f73a87e30bb85577c8b9e377ca8f183db372a6e64ce5adbc653d"
+      "sha256": "a39cb0d2db63f73a87e30bb85577c8b9e377ca8f183db372a6e64ce5adbc653d",
+      "normalization": "UTF8/LF"
     },
     "design": {
       "path": "Docs/Content/Locations_02_04.md",
-      "sha256": "9b19b4531143280f5409a06889f2450a4681fa5f42459fc85551a5f932b8915b"
+      "sha256": "9b19b4531143280f5409a06889f2450a4681fa5f42459fc85551a5f932b8915b",
+      "normalization": "UTF8/LF"
     },
     "world": {
       "path": "Docs/GameDesign/06_World_and_First_Version.md",
-      "sha256": "ec8033e23d44c1f06c03c01574add3ca86d7df345ce84c34ea7b389b3692990b"
+      "sha256": "5e9d467b80fc2a04a758e761166d357e5ec0de987e472934368857d19f32e3d0",
+      "normalization": "UTF8/LF"
     },
     "asset": {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset",
-      "sha256": "e2293ff610a9e0fd6698b02e7fa567099ae040093da319e3a439580e2f44e10d"
+      "sha256": "1d7c2a20a05c0c69645f5aad06f4c6b3f722bb999e622a90fee3d6e66103c1b0",
+      "normalization": "UTF8/LF"
     },
     "schema": {
       "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs",
-      "sha256": "14231703d91a5cde2e842d1ed15e93466b4e16f318be803b8b27b8686f2fa73d"
+      "sha256": "e091c794188849980e4a9984e7b355c7efefdcbde786c6f5ccd3cff7313bbcf4",
+      "normalization": "UTF8/LF"
     }
   },
   "counts": [
