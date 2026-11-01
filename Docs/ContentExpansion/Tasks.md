@@ -167,7 +167,7 @@
 
 ## CE04 — Минимальная реализация approved effect primitives
 
-Фаза: B. Зависимости: CE02S. Статус: ISSUED.
+Фаза: B. Зависимости: CE02S. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce04`. Отчёт: `Docs/ContentExpansion/Reports/CE04.md`.
 
@@ -226,7 +226,7 @@
 
 ## CE03 — Воспроизводимые data-fixtures мира 02–04
 
-Фаза: A–B. Зависимости: CE01. Статус: NOT_ISSUED.
+Фаза: A–B. Зависимости: CE01. Статус: ISSUED.
 
 Ветка: `feature/content-ce03`. Отчёт: `Docs/ContentExpansion/Reports/CE03.md`.
 
@@ -283,6 +283,7 @@
 - `Docs/Content/Powers.md §P011–P013`
 - `Docs/Content/Locations_02_04.md §Milestones`
 - `Docs/GameDesign/06_World_and_First_Version.md`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 
 **ID / сущности.** P011,P012,P013; D80/D90/D100; локация02 P14/28/43 (normalized)
 
@@ -330,6 +331,7 @@
 - `Docs/Content/Powers.md §Stat-achievement unlocks, §Effects for P014–P025`
 - `Docs/GameDesign/04_Powers_Builds.md`
 - `Docs/GameDesign/03_Combat.md`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 
 **ID / сущности.** P014–P019: total STR1000; AGI10000/1000 (P015/P016); Acc1000; Block1000/10000
 
@@ -377,6 +379,7 @@
 - `Docs/Content/Powers.md §P020–P025 + §Project event and stat semantics`
 - `Docs/GameDesign/03_Combat.md`
 - `Docs/GameDesign/06_World_and_First_Version.md`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 
 **ID / сущности.** P020 VIT1000; P021 VIT10000; P022 Regen100000; P023 DEX1000000; P024 Evasion100000; P025 DamageTaken10000
 
@@ -426,6 +429,7 @@
 - `Docs/Content/Locations_02_04.md §Loot`
 - `Docs/GameDesign/05_Gear.md (2026-10-28/29)`
 - `Docs/Content/Collections.md`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 
 **ID / сущности.** I002=quarry-sigil (Accessory; MaxDamage +=2×DEX before max multipliers); I003=scout-charm (Accessory; Accuracy×2, Evasion×2); I004=warden-heart (Chest; MaxHP×1.5, Regen×2)
 
@@ -609,6 +613,7 @@
 - `Docs/GameDesign/06_World_and_First_Version.md`
 - `Docs/Technical/{R10_Implementation_Baseline,R12_Implementation_Baseline,R14_Implementation_Baseline}.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+- `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 
@@ -628,6 +633,7 @@
 3. Finish progression to D280 with all original choice credits, 1st-run special and saved offers without double credit
 4. Compile and validate cross-references, missing/duplicate IDs, no negative/NaN/prob sum and deterministic RNG/time
 5. Подключить новую версию каталога и версии/validators по CE02S. Проверить new-save roundtrip и безопасный отказ для несовместимых файлов. Не реализовывать перенос старого профиля, legacy chain или молчаливую подмену hash.
+6. Исправить исходные P005.block-bypass/P007.block-bypass: operation=7 означает Revive, утверждённый IgnoreBlock имеет ordinal 6. Использовать enum mapping CE04, проверить реальный bypass обеих сил и полный capability validation итогового каталога; in-memory исправление CE04 fixture не является production исправлением.
 
 **Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
 
