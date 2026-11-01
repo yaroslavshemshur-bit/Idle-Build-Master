@@ -1,0 +1,157 @@
+﻿{
+    "filter":  "IBM.Tests.EditMode.R16R17CombatLayoutTests",
+    "result":  {
+                   "status":  "completed",
+                   "duration":  0.87,
+                   "summary":  {
+                                   "total":  20,
+                                   "passed":  20,
+                                   "failed":  0,
+                                   "skipped":  0,
+                                   "inconclusive":  0
+                               },
+                   "results":  [
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.AuthoredHeaderUsesRequiredGroupsAndCurrentAutoState",
+                                       "Status":  "Passed",
+                                       "Duration":  0.4392168,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.CompactPrefabKeepsInspectAndBakedAlphaBounds",
+                                       "Status":  "Passed",
+                                       "Duration":  0.003633,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.DeathDoesNotCollapseTwoRowsAndNewEncounterSelectsOneRow",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0009388,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,180,102)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0016314,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,72,48)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001337,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1206,2622,0,0)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001149,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FeetStayOnRevision04GroundAndAbovePanel(1080,1920,144,96)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001091,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(1)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0012448,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(2)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0002094,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(3)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001957,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(4)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001981,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(5)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001635,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.FormationUsesInitialCountAndFillsColumns(6)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0002152,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.RowsClearAutoTabAndLowerHealthBarWithoutResizing(1206,2340)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0008663,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.RowsClearAutoTabAndLowerHealthBarWithoutResizing(1080,1800)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001385,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.RowsClearAutoTabAndLowerHealthBarWithoutResizing(1206,2622)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001315,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.RowsClearAutoTabAndLowerHealthBarWithoutResizing(1080,1680)",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0001087,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.SlotsSurviveRemovalAndResetForNewEncounter",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0007448,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Этап\",\"location-03\",2,\"Этап 3-2\")",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0004111,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.R16R17CombatLayoutTests.StageUsesLocationAndStage(\"Stage\",\"location-01\",6,\"Stage 1-6\")",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0000749,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   }
+                               ]
+               },
+    "commit":  "6ac474c41a9d1a5e87778edf36591aefe56e7417"
+}

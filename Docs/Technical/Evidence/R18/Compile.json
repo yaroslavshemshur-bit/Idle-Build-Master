@@ -2,10 +2,10 @@
   "success": true,
   "command": "recompile",
   "data": {
-    "status": "up_to_date",
+    "status": "completed",
     "compiling": false,
     "failed": false,
-    "compilationFailed": null,
+    "compilationFailed": false,
     "errors": [],
     "warnings": [],
     "summary": {

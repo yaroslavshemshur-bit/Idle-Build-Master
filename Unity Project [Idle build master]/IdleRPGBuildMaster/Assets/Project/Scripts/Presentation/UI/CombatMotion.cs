@@ -8,13 +8,15 @@ namespace IBM.Presentation.UI
     {
         public bool enabled = true;
         [Range(.02f,.2f)] public float duration = .085f;
-        [Range(0,.04f)] public float squash = .025f;
-        [Range(0,3)] public float leanDegrees = 1.2f;
-        [Range(0,8)] public float shiftPixels = 3f;
+        [Range(0,.04f)] public float squash = .032f;
+        [Range(0,3)] public float leanDegrees = 1.8f;
+        [Range(0,8)] public float shiftPixels = 6f;
         [Range(.02f,.15f)] public float slashSeconds = .065f;
         [Range(0,12)] public float slashJitterPixels = 6;
         [Range(0,30)] public float slashJitterDegrees = 18;
         [Range(1,7)] public int effectBudget = 7;
+        [Range(48,200)] public float slashLengthPixels = 144;
+        [Range(2,24)] public float slashThicknessPixels = 14;
         public Sprite slashSprite;
         public Color slashColor = new Color(1,.94f,.73f,.8f);
         public AnimationCurve returnCurve = AnimationCurve.EaseInOut(0,1,1,0);

@@ -97,8 +97,8 @@ namespace IBM.Presentation.UI
             slot.renderer.sprite=sprite;slot.renderer.sortingOrder=22;
             slot.renderer.transform.position=center;
             slot.renderer.transform.rotation=Quaternion.Euler(0,0,45+CombatMotionGeometry.Variation(serial,3)*Mathf.Min(30,Motion.slashJitterDegrees));
-            float length=Mathf.Min(48*units,bounds.height*target.visual.transform.lossyScale.y*.42f);
-            slot.renderer.transform.localScale=new Vector3(length/sprite.bounds.size.x,(hit?5:2)*units/sprite.bounds.size.y,1);
+            float length=Mathf.Min(Mathf.Clamp(Motion.slashLengthPixels,48,200)*units,bounds.height*target.visual.transform.lossyScale.y*.9f);
+            slot.renderer.transform.localScale=new Vector3(length/sprite.bounds.size.x,Mathf.Clamp(Motion.slashThicknessPixels,2,24)*(hit?1:.43f)*units/sprite.bounds.size.y,1);
             slot.target=targetId;slot.encounter=encounter;slot.born=now;slot.terminal=terminal;
             slot.lifetime=Mathf.Clamp(Mathf.Min(Motion.slashSeconds,cadence*.55f),.016f,.15f);
             slot.renderer.gameObject.SetActive(true);
