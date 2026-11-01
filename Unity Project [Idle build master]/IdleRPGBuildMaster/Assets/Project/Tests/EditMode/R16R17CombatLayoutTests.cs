@@ -24,6 +24,18 @@ namespace IBM.Tests.EditMode
             var boss=CombatComposition.Foot(safe,0,true,out float bossHeight);Assert.That(boss.y,Is.EqualTo(hero.y));Assert.That(bossHeight,Is.EqualTo(safe.height*.16f).Within(.01));
             Assert.That(cover.yMin,Is.EqualTo(panel));Assert.That(cover.center.x,Is.EqualTo(w/2f));
         }
+        [TestCase(1206,2340)][TestCase(1080,1800)][TestCase(1206,2622)][TestCase(1080,1680)]
+        public void RowsClearAutoTabAndLowerHealthBarWithoutResizing(int width,int height)
+        {
+            var safe=new Rect(0,0,width,height);float s=width/1206f;
+            var lower=CombatComposition.Foot(safe,0,false,out float size);
+            var upper=CombatComposition.Foot(safe,3,false,out float upperSize);
+            Assert.That(lower.y-(height*.525f+92*s),Is.EqualTo(12*s).Within(.01));
+            Assert.That(upper.y-(lower.y+size+62*s),Is.EqualTo(12*s).Within(.01));
+            float oldLower=.475f*height-10*s;
+            float oldSize=Mathf.Min(.085f*height,(oldLower-.218f*height-16*s-116*s-8*width/360f)/2);
+            Assert.That(size,Is.EqualTo(oldSize).Within(.01));Assert.That(upperSize,Is.EqualTo(size));
+        }
         [Test] public void SlotsSurviveRemovalAndResetForNewEncounter()
         {var slots=new CombatSlots();var token=new object();slots.Begin("run",token);Assert.That(slots.Get(10),Is.EqualTo(0));Assert.That(slots.Get(20),Is.EqualTo(1));slots.Begin("run",token);Assert.That(slots.Get(20),Is.EqualTo(1));Assert.That(slots.Get(30),Is.EqualTo(2));slots.Begin("run",new object());Assert.That(slots.Get(20),Is.EqualTo(0));slots.Begin("new run",token);Assert.That(slots.Get(30),Is.EqualTo(0));}
         [TestCase("Этап","location-03",2,"Этап 3-2")]

@@ -10,7 +10,9 @@ namespace IBM.Presentation.UI
             float s=safe.width/1206f,g=8*safe.width/360f,c=58*s;
             float lower=.475f*safe.height-10*s;
             maxHeight=Mathf.Min(.085f*safe.height,(lower-.218f*safe.height-16*s-2*c-g)/2);
-            float upper=Mathf.Min(.340f*safe.height,lower-maxHeight-c-4*s-g);
+            // Keep the established body size; move feet above the Auto tab and separate rows by the complete HUD.
+            lower=.475f*safe.height-(92+12)*s;
+            float upper=lower-maxHeight-(62+12)*s;
             float y=slot<0||boss?(upper+lower)/2:slot<3?lower:upper;
             float x=slot<0?.20f:boss?.66f:slot%3==0?.45f:slot%3==1?.66f:.86f;
             if(boss)maxHeight=.16f*safe.height;
