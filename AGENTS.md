@@ -1,5 +1,7 @@
 # Engineering instructions
 
+- R18 accepted by owner and management, merged as f1d0deb. Authoritative motion/effects: Docs/Technical/R18_Combat_Motion.md. Owner allows hero forward lunge of half visible width and brief overlap; HUD stays fixed; crescent slashes use at most five simultaneous effects. No idle motion or added hero hit reaction. Observer identity is presentation-only. R23 rewards navigation and R21 shop design remain; R10.6 and large bot campaigns are deferred.
+
 - R16/R17 accepted by owner and management, integrated into dev as 4e309d4. Current composition: hero x1.5, enemies x0.9; initial groups 1–3 use one row, 4–6 fill columns lower/upper; deaths leave gaps. Updated R15 and Docs/Technical/R16_R17_Implementation_Baseline.md are authoritative. Remaining Rewards access/Collections placement is R23; R21 shop design and R10.6 remain separate. Management verification: 69 scoped EditMode passes, no Play/device/performance claim.
 
 - R14 implementation accepted by management and merged into dev as f8e342a: Schema6 / Rules3 / Numeric2 / RNG1. Legacy equipment levels greater than zero are incompatible without deletion/replacement; zero-level Schema3–5 profiles retain R12/R13 migration and rights. Current selection/ad/reset ownership and verification: Docs/Technical/R14_Implementation_Baseline.md. Real providers remain unavailable; R21 shop design is separate.
