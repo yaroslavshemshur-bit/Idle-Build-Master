@@ -1,11 +1,11 @@
 # Управленческий трекер расширения
 
-Первая и единственная выданная задача: CE01. Проверен commit `1fcb3bf` в `feature/content-ce01`, база `e6dbb98`; возвращена на доработку по Reports/CE01_Review.md. Merge не выполнен. Остальные задачи, включая CE02, не выданы.
+CE01 принята после доработки: feature `3da1bdb`, merge `922114f`. Единственная следующая выданная задача — CE02, ветка `feature/content-ce02` от dev после фиксации этой приёмки. Точный base передаётся исполнителю; CE02S и реализация пока не выданы.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
-| 1 | CE01 | REWORK | Проверен 1fcb3bf; замечания: Reports/CE01_Review.md; merge отсутствует |
-| 2 | CE02 | NOT_ISSUED | — |
+| 1 | CE01 | ACCEPTED | Feature 3da1bdb; merge 922114f; Reports/CE01_Review.md |
+| 2 | CE02 | ISSUED | Prompts/CE02.md; feature/content-ce02; результат пока отсутствует |
 | 3 | CE02S | NOT_ISSUED | — |
 | 4 | CE04 | NOT_ISSUED | — |
 | 5 | CE03 | NOT_ISSUED | — |

@@ -6,7 +6,8 @@
 |---|---|---|
 | Content/Authoring/GameContent.asset и meta | CE12 | CE05–CE11 передают фрагменты |
 | Authoring schema, эффекты, DTO и валидаторы | CE04 | по принятому CE02S; CE03 готовит world fixtures и читает схему |
-| Domain/ContentCatalog, сборка каталога и hash | CE12 | интеграция проверенных фрагментов |
+| Scripts/Domain/ContentCatalog: расширение модели эффектов | CE04 | после принятого CE02S; CE03 только читает схему |
+| Scripts/Domain/ContentCatalog: итоговая сборка каталога и hash | CE12 | последовательная передача владения после CE04; интеграция проверенных фрагментов |
 | Tools/Bots reader лаборатории | CE17 | не переавторивает игровой каталог |
 | compatibility, codec, publication | CE12 | по принятому CE02S; CE13 meta, CE18A проверки |
 | Scripts/Application/Collections.cs, ResetProgression.cs и reset tuning | CE13 | C001–C008, 16 reset lines и текущая экономика сохраняются |

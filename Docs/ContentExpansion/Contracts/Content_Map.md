@@ -1,6 +1,6 @@
 # CE01 — current-dev ↔ approved-v1
 
-База: e6dbb98b4bfe595f16e91e122399cfbee0339263. Статическая инвентаризация 2026-11-01; ожидает приёмки управляющим. Никаких переименований ID. P026+ и location-05+ исключены.
+База: e6dbb98b4bfe595f16e91e122399cfbee0339263. Статическая инвентаризация 2026-11-01; принята управляющим после доработки через feature 3da1bdb / merge 922114f. Никаких переименований ID. P026+ и location-05+ исключены.
 
 Источники: [Powers](../../Content/Powers.md), [Locations](../../Content/Locations_02_04.md), [Items](../../Content/Items.md), [Collections](../../Content/Collections.md), [ledger](../../Content/World_01_04_Ledger.json), [R14](../../Technical/R14_Implementation_Baseline.md), [R21](../../Technical/R21_Shop_Visuals.md).
 
