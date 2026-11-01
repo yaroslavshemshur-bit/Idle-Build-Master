@@ -322,7 +322,7 @@
 
 ## CE06 — P014–P019 + achievement gates
 
-Фаза: B. Зависимости: CE04. Статус: ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce06`. Отчёт: `Docs/ContentExpansion/Reports/CE06.md`.
 
@@ -371,7 +371,7 @@
 
 ## CE07 — P020–P025 + achievement gates
 
-Фаза: B. Зависимости: CE04. Статус: NOT_ISSUED.
+Фаза: B. Зависимости: CE04. Статус: ISSUED.
 
 Ветка: `feature/content-ce07`. Отчёт: `Docs/ContentExpansion/Reports/CE07.md`.
 
@@ -383,6 +383,7 @@
 - `Docs/GameDesign/03_Combat.md`
 - `Docs/GameDesign/06_World_and_First_Version.md`
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
+- `Docs/ContentExpansion/Staging/CE06/README.md`
 
 **ID / сущности.** P020 VIT1000; P021 VIT10000; P022 Regen100000; P023 DEX1000000; P024 Evasion100000; P025 DamageTaken10000
 
@@ -622,6 +623,7 @@
 - `Docs/ContentExpansion/Contracts/Effect_Implementation.md`
 - `Docs/ContentExpansion/Fixtures/CE03/README.md`
 - `Docs/ContentExpansion/Staging/CE05/README.md`
+- `Docs/ContentExpansion/Staging/CE06/README.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 
@@ -642,6 +644,7 @@
 4. Compile and validate cross-references, missing/duplicate IDs, no negative/NaN/prob sum and deterministic RNG/time
 5. Подключить новую версию каталога и версии/validators по CE02S. Проверить new-save roundtrip и безопасный отказ для несовместимых файлов. Не реализовывать перенос старого профиля, legacy chain или молчаливую подмену hash.
 6. Исправить исходные P005.block-bypass/P007.block-bypass: operation=7 означает Revive, утверждённый IgnoreBlock имеет ordinal 6. Использовать enum mapping CE04, проверить реальный bypass обеих сил и полный capability validation итогового каталога; in-memory исправление CE04 fixture не является production исправлением.
+7. Исправить исходный P009.accuracy statTarget=7 (Block) на утверждённый CombatStat.Accuracy=8 без изменения множителя x5. Проверить P009 и synergy P017 через production compiled catalog; memory correction CE06 не является исправлением asset.
 
 **Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
 
@@ -676,6 +679,7 @@
 - `Docs/Economy/03_Reset_Formulas_and_Forecast.md (с R14 overrides)`
 - `Docs/Technical/R14_Implementation_Baseline.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
+- `Docs/ContentExpansion/Staging/CE06/README.md`
 
 **ID / сущности.** P011–P025 eligibility; C006/C007/C008; boss2→compression, boss3→overkill(+limit after purchase), boss4→amp.str/vit/agi/dex; C002/3→equipment
 
@@ -694,6 +698,7 @@
 4. Retain existing C002 tier3 no VIT, C003 boss1-only, manual claims, unlock gates without free purchase
 5. Verify save/race/no duplicate after repeated navigation/offline and reset
 6. Проверить обычные открытия в профиле новой версии: below/equal/above threshold, временный пик статов, reload, неизменность generated offer и отсутствие повторной выплаты. Ретроспективные открытия из старого каталога исключены.
+7. Подключить принятый achievement API после committed action/stat transition до потери temporary peak и до нового offer. Проверить применение баффа и expiry внутри одного длинного batch против раздельного advance: unlock должен сохраниться в обоих случаях, включая reload/reset, без mutation готового offer. Единственного end-frame snapshot недостаточно; CE06 пока содержит только явный API.
 
 **Арт.** Reusing I002–I004 item icons for C006–C008; no new reward panels.
 

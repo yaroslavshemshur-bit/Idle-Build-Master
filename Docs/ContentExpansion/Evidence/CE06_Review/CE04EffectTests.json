@@ -1,0 +1,427 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 1.72,
+      "summary": {
+        "total": 57,
+        "passed": 57,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P011\")",
+          "Status": "Passed",
+          "Duration": 0.0179584,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P012\")",
+          "Status": "Passed",
+          "Duration": 0.0137504,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P013\")",
+          "Status": "Passed",
+          "Duration": 0.0130586,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P014\")",
+          "Status": "Passed",
+          "Duration": 0.013847,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P015\")",
+          "Status": "Passed",
+          "Duration": 0.015404,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P016\")",
+          "Status": "Passed",
+          "Duration": 0.0155416,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P017\")",
+          "Status": "Passed",
+          "Duration": 0.0204968,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P018\")",
+          "Status": "Passed",
+          "Duration": 0.0209839,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P019\")",
+          "Status": "Passed",
+          "Duration": 0.0181015,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P020\")",
+          "Status": "Passed",
+          "Duration": 0.0150629,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P021\")",
+          "Status": "Passed",
+          "Duration": 0.0149858,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P022\")",
+          "Status": "Passed",
+          "Duration": 0.0322959,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P023\")",
+          "Status": "Passed",
+          "Duration": 0.0421471,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P024\")",
+          "Status": "Passed",
+          "Duration": 0.0158766,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ApprovedPowerCompilesAndRunsThroughRealPolicies(\"P025\")",
+          "Status": "Passed",
+          "Duration": 0.0127301,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.CaptureRejectsInFlightCausalTransaction",
+          "Status": "Passed",
+          "Duration": 0.0130128,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.FatalHitStillConsumesBothP016DrawsAndDoesNotDebuffNextTarget",
+          "Status": "Passed",
+          "Duration": 0.0124466,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.FrozenSnapshotRetainsCombatTimeEffectsAndEveryRngStream",
+          "Status": "Passed",
+          "Duration": 0.0181312,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.MechanicalSelectorsChangeHashAndUnsupportedTupleFailsCompiler",
+          "Status": "Passed",
+          "Duration": 0.0247752,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.NamedItemUsesEquippedInstanceAndSharedTransition(\"I002\",\"Accessory\")",
+          "Status": "Passed",
+          "Duration": 0.019632,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.NamedItemUsesEquippedInstanceAndSharedTransition(\"I003\",\"Accessory\")",
+          "Status": "Passed",
+          "Duration": 0.0142973,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.NamedItemUsesEquippedInstanceAndSharedTransition(\"I004\",\"Chest\")",
+          "Status": "Passed",
+          "Duration": 0.0199159,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.NewContextDoesNotChangeLegacyCatalogHash",
+          "Status": "Passed",
+          "Duration": 0.0339817,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.OverlapExpiryAndStaleRevisionAffectOnlyTheirOwnInstance(\"P013.str\",1UL)",
+          "Status": "Passed",
+          "Duration": 0.0212491,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.OverlapExpiryAndStaleRevisionAffectOnlyTheirOwnInstance(\"P020.debuff\",2UL)",
+          "Status": "Passed",
+          "Duration": 0.0520806,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.OverlapExpiryAndStaleRevisionAffectOnlyTheirOwnInstance(\"P021.as\",3UL)",
+          "Status": "Passed",
+          "Duration": 0.0185489,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P005CooldownIsSharedAcrossTargetsAndRestoresWithoutDraw",
+          "Status": "Passed",
+          "Duration": 0.0140856,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P012ExpMultiplierUsesExistingRewardPolicy",
+          "Status": "Passed",
+          "Duration": 0.0146654,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P013GuaranteedReactionConsumesNoProcDraw",
+          "Status": "Passed",
+          "Duration": 0.0168053,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P013StacksWithoutDrawAndKeepsSeparateExpiry",
+          "Status": "Passed",
+          "Duration": 0.0393997,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P014UsesCommittedPrimaryHpAndSwitchesWithoutAccumulation",
+          "Status": "Passed",
+          "Duration": 0.0137619,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P016EnemyLayerAndCooldownRoundtripUseRealHandlers",
+          "Status": "Passed",
+          "Duration": 0.0987991,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P016RollsIndependentlyInAuthoredOrder(0.05d,0.9d,\"P016.as\")",
+          "Status": "Passed",
+          "Duration": 0.0562098,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P016RollsIndependentlyInAuthoredOrder(0.9d,0.05d,\"P016.ev\")",
+          "Status": "Passed",
+          "Duration": 0.0127003,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P016RollsIndependentlyInAuthoredOrder(0.05d,0.05d,\"P016.as,P016.ev\")",
+          "Status": "Passed",
+          "Duration": 0.0120151,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P016RollsIndependentlyInAuthoredOrder(0.9d,0.9d,\"\")",
+          "Status": "Passed",
+          "Duration": 0.0132016,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P020RebasesCommittedHpAndRestoresIndependentExpiries",
+          "Status": "Passed",
+          "Duration": 0.0344154,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P021DebuffsIncomingSourceRatherThanPrimary",
+          "Status": "Passed",
+          "Duration": 0.040031,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P021FatalIncomingHitPausesEnemyEffectAndRoundtrips",
+          "Status": "Passed",
+          "Duration": 0.031062,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P023HealsOnlyMissingHpOnFatalConnectedHit",
+          "Status": "Passed",
+          "Duration": 0.0158584,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.P025DeathCapturesBuffedDamageBeforeCleanupAndCannotRecurse",
+          "Status": "Passed",
+          "Duration": 0.0294843,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ReflectUsesExplicitPacketBasisAndPreservesP007(\"P019\")",
+          "Status": "Passed",
+          "Duration": 0.0158131,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ReflectUsesExplicitPacketBasisAndPreservesP007(\"P025\")",
+          "Status": "Passed",
+          "Duration": 0.0127416,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.ReflectUsesExplicitPacketBasisAndPreservesP007(\"P007\")",
+          "Status": "Passed",
+          "Duration": 0.0262083,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7BossCycleAndEnemyDebuffRestoreTogether",
+          "Status": "Passed",
+          "Duration": 0.0565192,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7MismatchRejectsWithoutCompatibilityTransform",
+          "Status": "Passed",
+          "Duration": 0.0237015,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsEventsWithoutEligibleHandlerOrLifecycle(PeriodicTick)",
+          "Status": "Passed",
+          "Duration": 0.013105,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsEventsWithoutEligibleHandlerOrLifecycle(Revive)",
+          "Status": "Passed",
+          "Duration": 0.012551,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidEffectState(\"source\")",
+          "Status": "Passed",
+          "Duration": 0.0136237,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidEffectState(\"allocator\")",
+          "Status": "Passed",
+          "Duration": 0.012884,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidEffectState(\"expiry\")",
+          "Status": "Passed",
+          "Duration": 0.017804,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidEffectState(\"duplicate\")",
+          "Status": "Passed",
+          "Duration": 0.019779,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidEffectState(\"stacks\")",
+          "Status": "Passed",
+          "Duration": 0.0192868,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidReconstructionAndReferences(\"maxhp\")",
+          "Status": "Passed",
+          "Duration": 0.0222379,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidReconstructionAndReferences(\"owner\")",
+          "Status": "Passed",
+          "Duration": 0.0194667,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidReconstructionAndReferences(\"cooldown\")",
+          "Status": "Passed",
+          "Duration": 0.0124022,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE04EffectTests.Schema7RejectsInvalidReconstructionAndReferences(\"unknown\")",
+          "Status": "Passed",
+          "Duration": 0.0151937,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
