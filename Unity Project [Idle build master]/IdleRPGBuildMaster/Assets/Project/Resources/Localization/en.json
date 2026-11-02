@@ -2898,6 +2898,11 @@
     {"key": "location-04.slot-072.elite-armored-1", "text": "Inner Guard"},
     {"key": "location-04.slot-075.elite-armored-1", "text": "Inner Guard"},
     {"key": "location-04.slot-076.elite-armored-1", "text": "Inner Guard"},
-    {"key": "location-04.slot-079.elite-armored-1", "text": "Inner Guard"}
+    {"key": "location-04.slot-079.elite-armored-1", "text": "Inner Guard"},
+    {"key": "P013.str", "text": "Strength"},
+    {"key": "P016.as", "text": "Attack Speed Rating"},
+    {"key": "P016.ev", "text": "Evasion"},
+    {"key": "P020.debuff", "text": "Vitality"},
+    {"key": "P021.as", "text": "Attack Speed Rating"}
   ]
 }

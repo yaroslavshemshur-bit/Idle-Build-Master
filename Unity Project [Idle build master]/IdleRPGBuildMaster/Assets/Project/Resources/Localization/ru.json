@@ -2898,6 +2898,11 @@
     {"key": "location-04.slot-072.elite-armored-1", "text": "Внутренний страж"},
     {"key": "location-04.slot-075.elite-armored-1", "text": "Внутренний страж"},
     {"key": "location-04.slot-076.elite-armored-1", "text": "Внутренний страж"},
-    {"key": "location-04.slot-079.elite-armored-1", "text": "Внутренний страж"}
+    {"key": "location-04.slot-079.elite-armored-1", "text": "Внутренний страж"},
+    {"key": "P013.str", "text": "Сила"},
+    {"key": "P016.as", "text": "Рейтинг скорости атаки"},
+    {"key": "P016.ev", "text": "Уклонение"},
+    {"key": "P020.debuff", "text": "Живучесть"},
+    {"key": "P021.as", "text": "Рейтинг скорости атаки"}
   ]
 }

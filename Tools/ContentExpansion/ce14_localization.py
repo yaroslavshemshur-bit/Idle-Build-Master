@@ -53,6 +53,8 @@ def additions(lang):
                     assert effect['operation']=='ModifyStat' and effect['durationSeconds']==0 and effect['statKind']=='Multiplier', eid
                     template = STATS[effect['statTarget']][index]+' ×{magnitude}.'
                 out[eid+'.format'] = template
+                if effect['durationSeconds'] > 0:
+                    out[eid] = STATS[effect['statTarget']][index]
     for path in sorted((STAGING/'CE08').glob('I*.json')):
         data=json.loads(path.read_text(encoding='utf-8-sig')); iid=data['contentId']; loc=data['localization'][lang]
         out[iid]=out['item.'+iid]=loc['name']
@@ -95,7 +97,8 @@ def main():
                     text,count=re.subn(pattern, lambda m:m[1]+json.dumps(value,ensure_ascii=False),text)
                     assert count==1, key
             missing=[{'key':k,'text':v} for k,v in expected.items() if k not in table]
-            at=text.rfind(']'); text=text[:at].rstrip()+',\n'+',\n'.join('    '+json.dumps(e,ensure_ascii=False) for e in missing)+'\n  '+text[at:]
+            if missing:
+                at=text.rfind(']'); text=text[:at].rstrip()+',\n'+',\n'.join('    '+json.dumps(e,ensure_ascii=False) for e in missing)+'\n  '+text[at:]
             path.write_text(text,encoding='utf-8')
             table={e['key']:e['text'] for e in json.loads(text)['entries']}
         assert all(table.get(k)==v for k,v in expected.items()), lang+' has stale/missing CE14 keys'
