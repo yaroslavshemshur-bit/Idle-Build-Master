@@ -7,6 +7,15 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace IBM.Presentation.UI
 {
+    public interface INoAdsStorePort
+    {
+        bool OwnsNoAds {get;}
+        bool CanBuyNoAds {get;}
+        bool CanRestoreNoAds {get;}
+        string NoAdsError {get;}
+        void BuyNoAds();
+        void RestoreNoAds();
+    }
     public interface IShopScreenPort
     {
         ShopQuote QuoteShop(string id);CommandResult BuyShop(ShopQuote quote);
@@ -15,6 +24,13 @@ namespace IBM.Presentation.UI
     }
     public sealed partial class ShopPanel:MonoBehaviour
     {
+        INoAdsStorePort BillingPort=>port as INoAdsStorePort;
+        bool OwnsNoAds=>BillingPort?.OwnsNoAds==true;
+        bool CanBuyNoAds=>BillingPort?.CanBuyNoAds==true;
+        bool CanRestoreNoAds=>BillingPort?.CanRestoreNoAds==true;
+        string NoAdsStatus=>string.IsNullOrEmpty(BillingPort?.NoAdsError)?"":T("Попробуйте восстановить покупку.","Try restoring your purchase.");
+        void BuyNoAds()=>BillingPort?.BuyNoAds();
+        void RestoreNoAds()=>BillingPort?.RestoreNoAds();
         public RectTransform window,heading,confirmation,offlineWindow;
         public TMP_Text title,balance,confirmationText,confirmLabel,cancelLabel,offlineText,offlineHeading,adLabel,checkLabel,abandonLabel,closeLabel,offlineOpenLabel,packagesLabel,collectionsLabel;
         public Button confirm,ad,check,abandon,collections,packShortcut;
@@ -146,6 +162,7 @@ namespace IBM.Presentation.UI
         public void RefreshView(bool allowAutomatic=true)
         {
             if(window==null)return;
+            if(storefront!=null && storefront.gameObject.activeSelf)RefreshNoAdsOffer();
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
             offlineOpenLabel.text=T("Офлайн-награда • Открыть","Offline reward • Open");packagesLabel.text=T("Сокровищница","Treasury");
             confirmationHeading.text=walletDetails?T("Кристаллы","Crystals"):packages?T("Пакеты кристаллов","Crystal packs"):abandonConfirmation?T("Отказ от награды","Abandon reward"):T("Подтвердить покупку","Confirm purchase");
@@ -185,11 +202,11 @@ namespace IBM.Presentation.UI
             if(allowAutomatic&&!HasOpenOverlay&&port.AdAvailable&&ads.Offer!=null&&ads.Offer.Sequence!=observedOffer){observedOffer=ads.Offer.Sequence;OpenOffline();}
             offlineHeading.text=T("Офлайн-награда","Offline reward");
             offlineText.text=offer==null?T("Здесь появится опыт, накопленный за время отдыха.","Your resting EXP will appear here."):
-                T("Опыт за отдых  +","Resting EXP  +")+UiNumber.Format(offer.Exp)+(port.AdAvailable?"\n"+T("Бонус за просмотр  +","Viewing bonus  +")+UiNumber.Format(offer.Exp):"");
+                T("Опыт за отдых  +","Resting EXP  +")+UiNumber.Format(offer.Exp)+(port.AdAvailable?"\n"+(OwnsNoAds?T("Бонус за отдых  +","Rest bonus  +"):T("Бонус за просмотр  +","Viewing bonus  +"))+UiNumber.Format(offer.Exp):"");
             offlineText.text+="\n"+(ads.Pending?T("Проверяем награду. Ресет временно недоступен.","Checking reward. Reset is temporarily unavailable."):!port.AdAvailable?ErrorText("AdUnavailable"):ErrorText(port.AdError));
             ad.gameObject.SetActive(port.AdAvailable&&!ads.Pending&&offer!=null);
             check.gameObject.SetActive(ads.Pending);abandon.gameObject.SetActive(ads.Pending);
-            adLabel.text=T("Удвоить EXP за рекламу","Double EXP with an ad");ad.interactable=offer!=null&&!ads.Pending&&port.AdAvailable;
+            adLabel.text=OwnsNoAds?T("Удвоить опыт","Double EXP"):T("Удвоить EXP за рекламу","Double EXP with an ad");ad.interactable=offer!=null&&!ads.Pending&&port.AdAvailable;
             checkLabel.text=T("Повторить проверку","Check again");check.interactable=ads.Pending&&attempt.CanAbandon;
             abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=ads.Pending&&attempt.CanAbandon;
             closeLabel.text=T("Закрыть","Close");

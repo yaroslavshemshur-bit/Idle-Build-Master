@@ -6,6 +6,13 @@ namespace IBM.Presentation
     public sealed partial class GameRoot
     {
         GameState confirmedShopSnapshot;
+        public bool OwnsNoAds=>confirmedShopSnapshot?.Account.Shop.NoAdsOwned==true;
+        public NoAdsBilling Billing {get;private set;}
+        public void InitializeNoAdsBilling(INoAdsBillingProvider provider)
+        {
+            Billing=provider==null?null:new NoAdsBilling(provider,()=>confirmedShopSnapshot?.Account.ProfileId,
+                ()=>OwnsNoAds,()=>Session.ReadView().Revision,Execute);
+        }
         public AdvertisementRuntime Advertisements {get;private set;}
         void ConfirmShopSnapshot(GameState snapshot)=>confirmedShopSnapshot=snapshot;
         public ShopQuote ReadConfirmedShopQuote(string product)=>confirmedShopSnapshot==null?null:new ShopQuote(confirmedShopSnapshot,confirmedShopSnapshot.Account.ShopCatalog,product);
@@ -13,7 +20,7 @@ namespace IBM.Presentation
         public void InitializeAdvertisements(IAdvertisementProvider provider=null)
         {
             Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>Session.ReadView().Revision,
-                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider);
+                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();
         }
         public CommandResult BuyShop(ShopQuote quote)
