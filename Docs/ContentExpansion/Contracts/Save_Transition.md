@@ -1,5 +1,7 @@
 # CE02S — сохранения новой поставки
 
+CE13 принят управляющим: feature 3edefc7, merge 526888b. Обязательный progressExpTier и правила ниже действуют в production; независимые проверки — Reports/CE13_Review.md.
+
 ## CE13 — production account awards and observation
 
 Решение владельца 2026-11-02: [World / Progress EXP](../../GameDesign/06_World_and_First_Version.md) автоматически применяет D10–280 после triggering battle payout. В Schema7 добавлено обязательное строковое поле `progressExpTier`: каноническое целое `0..28` без знака, пробелов и ведущих нулей. В account это `ProgressExpTier`; оно кодирует непрерывный префикс уже выданных tiers 1..N. Награда не является spendable EXP: её постоянный фактор равен произведению `(100+t)/100` в порядке t=1..N. Отдельного изменяемого накопленного множителя, pending entitlement или ручного Progress claim нет. Copy/reset сохраняют маркер; writer и strict reader отвергают неверный диапазон, reader также отвергает отсутствующий/неканонический marker. Schema<7 не может записать ненулевые Progress awards. Ранее созданный Schema7 без marker несовместим с этим DTO; миграция, подмена и удаление не добавлены.

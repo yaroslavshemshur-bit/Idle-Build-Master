@@ -655,7 +655,7 @@
     "accept": "Existing 16 permanent upgrades unchanged in price/cap, formerly unreachable gates become obtainable; no duplicated collection/stat reward. Все 28 Progress tiers D10–280 автоматически применяются после triggering payout once per account по решению владельца; ручные claims коллекций не меняются.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Production asset/stamp принят CE12. Не менять GameContent.asset/BalanceTuning, коэффициенты/цены/лимиты и 16 reset lines ради тестов. Не расширять visual/localization/art scope и не начинать CE14/CE17/CE18. Новое неразрешённое игровое решение вернуть управляющему одним конкретным вопросом. Уточнение владельца 2026-11-02 снимает вопрос о способе claim: только автоматический Progress. Продолжать существующую feature/content-ce13 поверх документационного уточнения, сохранив текущие рабочие изменения; ветку не пересоздавать.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce13",
     "report": "Docs/ContentExpansion/Reports/CE13.md"
   },
@@ -673,7 +673,12 @@
       "Docs/Technical/R22_Bot_Harness.md",
       "Docs/GameDesign/R11_Crystals_And_Shop_Contract.md §8",
       "Docs/Economy/01_Offline_Farming.md",
-      "Docs/Technical/{R12,R13,R14}_Implementation_Baseline.md"
+      "Docs/Technical/{R12,R13,R14}_Implementation_Baseline.md",
+      "Docs/ContentExpansion/Reports/CE12_Review.md",
+      "Docs/ContentExpansion/Reports/CE13_Review.md",
+      "Docs/ContentExpansion/Reports/CE13.md",
+      "Docs/ContentExpansion/Contracts/Save_Transition.md",
+      "Docs/GameDesign/06_World_and_First_Version.md §Progress EXP / After Boss4"
     ],
     "ids": "R22 existing baseline; metrics for P011–P025, Boss2–4, C002/3, C006–8, later seeds; shop prices untouched",
     "targets": [
@@ -691,7 +696,11 @@
       "Write address-only tests/oracles for adapter; smoke not presented as 1–2-month audience evidence",
       "Добавить явный параметр цели кампании: первое завершение мира либо развитие аккаунта. Для первого оставить остановку authored_world_complete; для второго наблюдать Boss4 и продолжать реальные команды фарма/ресета/покупок. Не изменять gameplay completion и не телепортировать героя.",
       "Проверить отсутствие busy loop, остановленного virtual time и cannot_advance при удержании завершённого Boss4, отсутствии доступного действия и ожидании следующего решения/офлайн-цикла; ограниченные детерминированные шаги и причины остановки должны сохраняться.",
-      "После интеграции CE12/13 обязательно пересобрать reader, проверить все новые fields/enums и source/data hashes; провести короткие сценарии Boss4→farm→reset→повторный проход и сохранения Amplifier gate. Это проверка сценария, не естественного темпа прокачки."
+      "После интеграции CE12/13 обязательно пересобрать reader, проверить все новые fields/enums и source/data hashes; провести короткие сценарии Boss4→farm→reset→повторный проход и сохранения Amplifier gate. Это проверка сценария, не естественного темпа прокачки.",
+      "Адаптировать standalone composition к принятому CE13: та же GameSession achievement policy (включая CE07), progressExpAwards=true, новые production versions/hash и обязательный ProgressExpTier. Не обходить политики ради скорости и не копировать их формулы в лабораторию; Unity Presentation не требуется standalone runner-у.",
+      "Проверить reader на реальном CE12 GameContent/Balance assets: 4/44/404, P001–P025, четыре named items, approved selectors/parameters без silent defaults. Сравнить compiled hashes с production evidence; новые account markers/Progress factor/damage/temporary peaks должны участвовать в state digest и проверках детерминизма согласно их смыслу.",
+      "Разрешены build, unit/adapter/oracle checks и только ограниченные детерминированные smoke-сценарии для проверки инструментов. Массовые seed grids, балансные кампании и утверждения о длительности/проходимости не входят в CE17; не запускать их автоматически после тестов.",
+      "После Boss4 использовать реальные farm/reset/purchase команды в account-lifecycle режиме; не включать AutoPush или продолжать бой через прямую правку state. Проверить сохранение Progress и запрет повторных Boss/Progress rewards. Test service stubs изолированы в лаборатории, production providers/награды ими не подменять."
     ],
     "art": "No assets.",
     "localization": "Metrics/labels can be machine-readable; translations not required for bot logic.",
@@ -699,8 +708,8 @@
     "verification": "Repeat determinism+digest, config rejection, offline once, no-daily grant without HTTPS, zero vs unknown metric, paid-right gate, source-hash checking, censored aggregator. Два режима завершения, отсутствие повтора Boss4 reward, продолжение времени и команд после Boss4, тесты reader на итоговом каталоге обязательны.",
     "accept": "Bot can exercise same commands across all future approved content without granting own rewards; extended bot policies independent of balance tuning. Реализованы и проверены оба режима завершения; сценарий после Boss4 не завершается автоматически в account-lifecycle режиме.",
     "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Только инфраструктура R22 и её адресная верификация. Runtime/catalog/balance CE12/CE13 не менять для удобства бота; обнаруженный gameplay blocker вернуть управляющему. Missing P011–P025 icons остаются CE15/CE16/CE18B и не исправляются в лаборатории.",
+    "status": "ISSUED",
     "branch": "feature/content-ce17",
     "report": "Docs/ContentExpansion/Reports/CE17.md"
   },

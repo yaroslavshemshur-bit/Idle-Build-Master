@@ -44,3 +44,5 @@ CE12 получает запись общего GameContent.asset с сохра�
 ## CE12 принят, выдана CE13
 
 Production binding принят: feature 831f582, merge 592c887. CE13 получает адресные production hooks в GameRoot/CatalogGameplayLoop/domain commit path для achievement observation и atomic damage ingestion, account Progress D10–280 и discovery/claim verification. Минимальное persistent account/DTO расширение Progress допустимо с явной записью в Save_Transition и negative/roundtrip tests; это не передача владения общим каталогом/балансом и не разрешение миграции. Ранние D10–70 проверить по коду и сохранить их правила, без дубля уже существующих выплат.
+
+CE13 принят: feature 3edefc7, merge 526888b, Reports/CE13_Review.md. CE17 получает только Tools/Bots и инфраструктурные adapter/checks; использует принятые runtime policies и catalog без самостоятельных изменений gameplay/коэффициентов. Missing power icons остаются CE15/CE16, проверка CE18B.

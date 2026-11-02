@@ -1,8 +1,8 @@
 # Управленческий трекер расширения
 
-CE01–CE12 по принятой очереди (включая CE02S) приняты. CE12: feature `831f582`, merge `592c887`; независимо 221/221 scoped EditMode, publication 1/1 и byte parity обоих assets, Python 5/5, compilation up_to_date 0/0. Исполнитель 555/555 — не полный независимый повтор. Production каталог и Schema7 strict binding подключены. Единственная следующая задача — CE13 в `feature/content-ce13` от dev после commit приёмки; точный base в сообщении выдачи. CE13 завершает production observation/damage/Progress D10–280 и meta verification. UI worldCamera — CE18B; миграция старых сейвов не требуется.
+CE01–CE13 по принятой очереди (включая CE02S) приняты. CE13: feature `3edefc7`, merge `526888b`; независимо 291/291 scoped EditMode, Python 5/5 и compilation up_to_date 0/0. Исполнитель: 651/651 плюс отдельные 28/29 presentation, не полный независимый повтор. Missing P011–P025 icons — CE15/CE16/CE18B; baseline подтверждён по tree, Unity baseline NOT_RUN. Review: Reports/CE13_Review.md. Следующая по очереди и единственная выданная задача — CE17, `feature/content-ce17` от dev после commit приёмки; точный base в сообщении выдачи. Только инфраструктура/адресные проверки, не массовые кампании.
 
-Уточнение CE13 от 2026-11-02: владелец утвердил автоматический Progress EXP D10–280 после triggering payout, без ручного claim. Ранний путь в базе отсутствует; реализуется весь диапазон с прежними утверждёнными факторами. Задача остаётся ISSUED, приёмка CE13 не выполнялась.
+Уточнение CE13 от 2026-11-02: владелец утвердил автоматический Progress EXP D10–280 после triggering payout, без ручного claim. Ранний путь в базе отсутствует; реализуется весь диапазон с прежними утверждёнными факторами. Решение реализовано и принято в CE13; см. Reports/CE13_Review.md.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -19,8 +19,8 @@ CE01–CE12 по принятой очереди (включая CE02S) прин
 | 11 | CE10 | ACCEPTED | Base 868ee4e; feature 99905da; merge e1fa939; Reports/CE10_Review.md; 2026-11-02 |
 | 12 | CE11 | ACCEPTED | Base 3c952c1; feature 7d7e181; merge 62f8279; Reports/CE11_Review.md; 2026-11-02 |
 | 13 | CE12 | ACCEPTED | Base 3aa2a0c; feature 831f582; merge 592c887; Reports/CE12_Review.md; 2026-11-02 |
-| 14 | CE13 | ISSUED | Prompts/CE13.md; feature/content-ce13 от dev после CE12; точный base в сообщении выдачи; 2026-11-02 |
-| 15 | CE17 | NOT_ISSUED | — |
+| 14 | CE13 | ACCEPTED | Base 33357c7; owner decision ebd41f1; feature 3edefc7; merge 526888b; Reports/CE13_Review.md; 2026-11-02 |
+| 15 | CE17 | ISSUED | Prompts/CE17.md; feature/content-ce17 от dev после CE13; точный base в сообщении выдачи; 2026-11-02 |
 | 16 | CE18A | NOT_ISSUED | — |
 | 17 | CE14 | NOT_ISSUED | — |
 | 18 | CE15 | NOT_ISSUED | — |

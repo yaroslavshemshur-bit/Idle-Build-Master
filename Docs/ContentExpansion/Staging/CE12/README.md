@@ -12,6 +12,8 @@ Production P005/P007 теперь имеют IgnoreBlock=6, P009.accuracy — Ac
 
 ## Граница CE13
 
+**Текущий статус после CE13:** feature 3edefc7, merge 526888b. Observation/damage ingestion и автоматический Progress D10–280 подключены; Schema7 требует progressExpTier. Нижеследующий список описывает handoff на момент сдачи CE12, а не оставшийся сейчас объём. Актуальные поведение/ограничения — Reports/CE13.md и Reports/CE13_Review.md.
+
 Уточнение владельца 2026-11-02: Progress D10–280 применяется автоматически после triggering payout, без ручного claim. Нормативное правило — World §Progress EXP; CE13_Handoff.json остаётся mapping исходных tiers, а не признаком ручной выдачи. Раннего account/grant/factor path в базе 33357c77 нет: CE13 реализует весь диапазон с сохранением утверждённых ранних значений.
 
 [CE13_Handoff.json](CE13_Handoff.json) — данные, **не runtime binding**:
