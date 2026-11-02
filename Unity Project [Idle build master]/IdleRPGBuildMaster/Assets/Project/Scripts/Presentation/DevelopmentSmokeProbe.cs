@@ -12,7 +12,8 @@ namespace IBM.Presentation
         [Serializable] sealed class Report
         {
             public bool sessionReady, recoveryRequired;
-            public int frames, errorCount, audioSources, audioListeners;
+            public int frames, errorCount, audioSources, audioListeners, targetFrameRate, vSyncCount;
+            public float sampledFramesPerSecond;
             public string scene, saveDirectory, screenshot;
         }
         string destination;
@@ -42,6 +43,8 @@ namespace IBM.Presentation
         { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++; }
         IEnumerator Start()
         {
+            int initialFrame = Time.frameCount;
+            float initialTime = Time.realtimeSinceStartup;
             yield return new WaitForSecondsRealtime(8);
             var root = FindAnyObjectByType<GameRoot>();
             var audio = FindAnyObjectByType<IBM.Presentation.UI.GameAudioManager>();
@@ -49,6 +52,9 @@ namespace IBM.Presentation
                 sessionReady = root != null && root.Session != null,
                 recoveryRequired = root != null && root.PersistenceRecoveryRequired,
                 frames = Time.frameCount,
+                targetFrameRate = UnityEngine.Application.targetFrameRate,
+                vSyncCount = QualitySettings.vSyncCount,
+                sampledFramesPerSecond = (Time.frameCount - initialFrame) / Mathf.Max(.001f, Time.realtimeSinceStartup - initialTime),
                 audioSources = audio == null ? 0 : audio.GetComponents<AudioSource>().Length,
                 audioListeners = FindObjectsByType<AudioListener>().Length,
                 scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,

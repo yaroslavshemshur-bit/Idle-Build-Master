@@ -38,6 +38,9 @@ namespace IBM.Presentation.UI
             var safe = value.view.GetComponentInParent<SafeAreaRoot>();
             if (safe != null) value.view.dialog.transform.SetParent(safe.transform, false);
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // This small idle window should not render hundreds of frames per second.
+            QualitySettings.vSyncCount = 0;
+            UnityEngine.Application.targetFrameRate = 60;
             var work = Screen.mainWindowDisplayInfo.workArea;
             var size = FitWindow(work.width - 48, work.height - 96);
             Screen.SetResolution(size.x, size.y, FullScreenMode.Windowed);
