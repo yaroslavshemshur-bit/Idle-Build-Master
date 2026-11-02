@@ -37,7 +37,19 @@ namespace IBM.Presentation.UI
         public int Level { get; }
         public IBM.Application.PowerDescriptionData Power { get; }
         public string StatusKey {get;}
-        public string Description=>(StatusKey==null?"":GameLocalization.Text(StatusKey)+"\n")+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
+        public string Description
+        {
+            get
+            {
+                string header=StatusKey==null?"":GameLocalization.Text(StatusKey)+"\n";
+                if(StatusKey=="powers.browser.locked")
+                {
+                    string condition=GameLocalization.Text(Id+".unlock","");
+                    if(condition.Length>0)header+=GameLocalization.Text("power.unlock.format").Replace("{condition}",condition)+"\n";
+                }
+                return header+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
+            }
+        }
         public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))

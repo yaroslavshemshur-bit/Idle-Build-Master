@@ -41,11 +41,23 @@ LOCATIONS = {
 def additions(lang):
     index = 0 if lang == 'en' else 1
     out = {}
+    out['power.unlock.format'] = ('Unlock: {condition}' if lang == 'en' else 'Открытие: {condition}')
+    for number in (1,2,3):
+        out[f'P{number:03}.unlock'] = ('Available in the first Power choice.' if lang == 'en' else 'Доступна при первом выборе силы.')
+    out['P004.unlock'] = ('Perform your first reset.' if lang == 'en' else 'Выполните первый сброс.')
+    for number in range(5,11):
+        depth=(number-3)*10
+        out[f'P{number:03}.unlock'] = (f'Reach the depth {depth} milestone.' if lang == 'en' else f'Достигните рубежа глубины {depth}.')
     for chapter in ('CE05','CE06','CE07'):
         for path in sorted((STAGING/chapter).glob('P*.json')):
             data = json.loads(path.read_text(encoding='utf-8-sig'))
             pid = data['contentId']; loc = data['localization'][lang]
             out[pid] = loc['name']; out[pid+'.description'] = loc['description']
+            if 'achievement' in data:
+                out[pid+'.unlock'] = data['achievement']['labels'][lang]
+            else:
+                depth=data['unlock']['depth']
+                out[pid+'.unlock'] = (f'Reach the depth {depth} milestone in Iron Quarry.' if lang == 'en' else f'Достигните рубежа глубины {depth} в Железном карьере.')
             for effect in data['effects']:
                 eid = effect['id']
                 if eid in SPECIAL: template = SPECIAL[eid][index]
