@@ -34,3 +34,9 @@ Feature abb5bd1, merge 646f73b: управляющий принимает GameSe
 ## CE11: адресное разрешение владельца на terminal Auto Push
 
 2026-11-02, после сдачи afb45bb: владелец разрешил узкий fix terminal Auto Push после Boss4 в feature/content-ce11. Разрешено в GameSession.ResolveEncounterClear выключать Auto Push при completed final Boss без следующей Location, сохраняя completed snapshot и однократность наград; повторить затронутые EditMode-регрессии. Баланс, production wiring, merge/push и CE12 исключены. Это адресное исключение, а не передача общего владения runtime.
+
+CE11 terminal fix принят управляющим: feature 7d7e181, merge 62f8279, Reports/CE11_Review.md. Узкое исключение закрыто приёмкой.
+
+## Выдача CE12 после CE11
+
+CE12 получает запись общего GameContent.asset с сохранением GUID, production compiler/bootstrap/version binding и strict codec по CE02S. Это включает исправление исходных P005/P007/P009 selector/operation, не перекалибровку баланса. CE12 собирает данные и mapping account Progress EXP D10..280; CE13 подключает once-only grants D80..280 и сохраняет владение achievement/temporary-peak observation, opt-in cumulativeDamageTaken ingestion и meta integration. Не выдавать эти CE13 проверки за выполненные при приёмке одного каталога. Детальные задания — Prompts/CE12.md и CE13.md.

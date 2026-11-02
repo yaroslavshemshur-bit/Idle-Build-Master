@@ -1,0 +1,26 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 1.01,
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE11OverkillTests.RealOverkillStopsBeforeMandatoryBossEvenWithPermanentRights(4)",
+        "Status": "Passed",
+        "Duration": 0.6030706,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE11OverkillTests",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "utc": "2026-11-02T00:07:14.0241263Z"
+}

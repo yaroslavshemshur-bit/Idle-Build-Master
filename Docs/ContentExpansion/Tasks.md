@@ -582,7 +582,7 @@
 
 ## CE11 — Подготовить Location 04 Ash Citadel
 
-Фаза: B. Зависимости: CE03, CE08, CE10. Статус: ISSUED.
+Фаза: B. Зависимости: CE03, CE08, CE10. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce11`. Отчёт: `Docs/ContentExpansion/Reports/CE11.md`.
 
@@ -605,6 +605,7 @@
 
 - `Staging location04 records; no shared SO`
 - `Existing Boss4/World end-boundary logic queries`
+- `Scripts/Application/GameSession.cs — принятый terminal AutoPush=false fix; Reports/CE11_Review.md`
 
 **Порядок работы.**
 
@@ -636,7 +637,7 @@
 
 ## CE12 — Единая компиляция GameContent и world traversal до D280
 
-Фаза: C. Зависимости: CE04, CE05, CE06, CE07, CE08, CE09, CE10, CE11, CE02S. Статус: NOT_ISSUED.
+Фаза: C. Зависимости: CE04, CE05, CE06, CE07, CE08, CE09, CE10, CE11, CE02S. Статус: ISSUED.
 
 Ветка: `feature/content-ce12`. Отчёт: `Docs/ContentExpansion/Reports/CE12.md`.
 
@@ -654,6 +655,12 @@
 - `Docs/ContentExpansion/Staging/CE05/README.md`
 - `Docs/ContentExpansion/Staging/CE06/README.md`
 - `Docs/ContentExpansion/Staging/CE07/README.md`
+- `Docs/ContentExpansion/Staging/CE08/README.md`
+- `Docs/ContentExpansion/Staging/CE09/README.md`
+- `Docs/ContentExpansion/Staging/CE10/README.md`
+- `Docs/ContentExpansion/Staging/CE11/README.md`
+- `Docs/ContentExpansion/Reports/CE11_Review.md`
+- `Docs/ContentExpansion/Contracts/File_Ownership.md`
 
 **ID / сущности.** location01..04, P001..025, I001..004/runtime, all referenced bossCycles/loot/rewardProfiles, 16 reset lines remain
 
@@ -665,31 +672,37 @@
 - `Scripts/Application/{StageTraversal,CatalogGameplayLoop}.cs`
 - `Tests/EditMode`
 - `Scripts/Infrastructure/UnityJsonSaveCodec.cs и существующий compatibility/store путь (только по CE02S)`
+- `Фактический production bootstrap/composition root и VersionStamp binding — только атомарное подключение compiled expansion catalog и strict codec по CE02S`
 
 **Порядок работы.**
 
 1. Merge CE09/10/11 world once, CE05–07 power definitions and CE08 items/reward rolls, ensure unique stable IDs
-2. Author boss cycles and 3 mandatory boss gates, 28 account Progress EXP milestones D10..280; preserve existing milestones
+2. Собрать boss cycles и 3 новых mandatory boss gates; сохранить исходные milestones Location01. Подготовить точные данные/сопоставление 28 account Progress EXP milestones D10..280 для CE13; сами once-only grants и observation wiring относятся CE13, не вводить выдуманный enum ordinal.
 3. Finish progression to D280 with all original choice credits, 1st-run special and saved offers without double credit
 4. Compile and validate cross-references, missing/duplicate IDs, no negative/NaN/prob sum and deterministic RNG/time
 5. Подключить новую версию каталога и версии/validators по CE02S. Проверить new-save roundtrip и безопасный отказ для несовместимых файлов. Не реализовывать перенос старого профиля, legacy chain или молчаливую подмену hash.
 6. Исправить исходные P005.block-bypass/P007.block-bypass: operation=7 означает Revive, утверждённый IgnoreBlock имеет ordinal 6. Использовать enum mapping CE04, проверить реальный bypass обеих сил и полный capability validation итогового каталога; in-memory исправление CE04 fixture не является production исправлением.
 7. Исправить исходный P009.accuracy statTarget=7 (Block) на утверждённый CombatStat.Accuracy=8 без изменения множителя x5. Проверить P009 и synergy P017 через production compiled catalog; memory correction CE06 не является исправлением asset.
 8. Включить принятый CE07 account aggregate cumulativeDamageTaken в итоговую Schema7 strict поставку по Save_Transition; missing/negative поле не подменять нулём, старые test bytes не мигрировать.
+9. Использовать принятые CE08–CE11 reference-composed packages и compiler adapters/exports как входы, не импортировать synthetic witnesses или fixture-only исправления вместо production asset corrections. Проверить итоговый GameContent.asset настоящим production compile/load path, без in-memory подмены эффектов/selector-ов.
+10. Сохранить принятые CE08 completed-build reconciliation, CE09 current-run gates и CE11 terminal AutoPush=false; проверить их на итоговом каталоге, включая reset/reload, Overkill stop и отсутствие повторных boss rewards.
+11. Атомарно подключить Schema7/Rules4/Numeric2/RNG1, content-expansion-v1, CollectionRules2 и compiled MechanicalHash к writer/reader/bootstrap. Проверить strict roundtrip, несовместимость без Transform и сохранность bytes. GameContent SO schemaVersion не путать с save Schema7.
+12. Проверить новые effect capabilities/recipient/basis и целевые primary enemy records на итоговом каталоге. Location01 сохранить по контракту; необходимое заполнение primary/fallback для поддержки новых debuffs брать из принятого ledger/resolver без изменения коэффициентов и silent rounding.
+13. Оставить CE13 production achievement observation (включая temporary peaks), opt-in cumulative damage accounting, Progress EXP once-only grants и проверки discovery/claim integration. Передать точный список уже подключённого и оставшегося; не заявлять полную игровую интеграцию или проходимость по staged/transaction tests.
 
 **Арт.** Content IDs map to symbols/prefabs, art can be placeholders only as approved fallback with no wrong meaning, CE16 attaches final.
 
 **Локализация.** Content authoring IDs matched by localized keys, CE14 supplies finished tables.
 
-**Сохранения.** Текущая база Schema6/Rules3/Numeric2/RNG1; новые номера обосновывает CE02S. GameContent SO schemaVersion — отдельное поле. Три поколения и verified persistence сохраняются; старый каталог не мигрируется.
+**Сохранения.** Целевая поставка: Schema7/Rules4/Numeric2/RNG1, content-expansion-v1, CollectionRules2, прежний IBM.LocalSave.JSON.v1 envelope. Compiled MechanicalHash и resetTuningHash проверяются по Save_Transition. Без миграции/Transform старого каталога; несовместимые bytes не удалять/перезаписывать/подменять новым профилем. Сохранить три поколения и existing recovery; полный fault-suite CE18A.
 
-**Проверки.** Scoped authoring compile; world 4×(10+1), 400+4 encounters, no missing references; no skipped Boss/loot/Progress; no P-ID duplicate; current L01 smoke unaffected.
+**Проверки.** Scoped authoring compile; world 4×(10+1), 400+4 encounters, no missing references; no skipped Boss/loot/Progress; no P-ID duplicate; current L01 smoke unaffected. Проверки на фактически загруженном production asset: P005/P007 IgnoreBlock, P009 Accuracy×5/P017 synergy, 25 Powers/4 named items, current-run gate chain и terminal Boss4 idle. Разделять каталог/транзакционное прохождение и доказательство реального баланса.
 
 **Критерии приёмки.** Каталог содержит утверждённую цепочку, переходы Boss1→Boss4 проверены управляемыми сценариями (не доказательство баланса). Сохранения новой версии и отказ для несовместимой версии/hash соответствуют CE02S; адресные проверки проходят.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. В CE12 разрешено подключение общего production каталога/версий/strict codec; баланс не перекалибровывать. CE13/CE14–16 и CE18A не начинать. Ledger/generator не изменять, GUID сохранять. Зависимые runtime blockers вне выданной интеграции возвращать управляющему.
 
 
 ---

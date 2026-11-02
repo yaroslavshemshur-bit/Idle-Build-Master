@@ -1,6 +1,6 @@
 # Управленческий трекер расширения
 
-CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08, CE09 и CE10 приняты. CE10: feature `99905da`, merge `e1fa939`; независимо 31/31 новых CE10 EditMode, 6/6 Python, byte parity и compilation up_to_date 0/0. Исполнитель: 262/262 scoped EditMode; не выдавать их за независимый повтор. Reports/CE10_Review.md. Единственная следующая задача — CE11 в `feature/content-ce11` от dev после фиксации приёмки; точный base в сообщении выдачи. Production catalog/binding остаются CE12/CE13; UI worldCamera — CE18B. Миграция старых сейвов не требуется.
+CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08, CE09, CE10 и CE11 приняты. CE11: feature `7d7e181`, merge `62f8279`; независимо 94/94 scoped EditMode, 7/7 Python, byte parity и compilation up_to_date 0/0. Исполнитель: 269/269, не полный независимый повтор. Reports/CE11_Review.md. Единственная следующая задача — CE12 в `feature/content-ce12` от dev после фиксации приёмки; точный base в сообщении выдачи. CE12 подключает production каталог/версии/strict codec; CE13 сохраняет свою область meta/observation/Progress grants. UI worldCamera остаётся CE18B; миграция старых сейвов не требуется.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -15,8 +15,8 @@ CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08, CE09 и CE10 принят
 | 9 | CE08 | ACCEPTED | Base 5e76475; feature e07ac84; merge 6859e74; Reports/CE08_Recheck.md; 2026-11-02 |
 | 10 | CE09 | ACCEPTED | Base 94b0623; feature abb5bd1; merge 646f73b; Reports/CE09_Review.md; 2026-11-02 |
 | 11 | CE10 | ACCEPTED | Base 868ee4e; feature 99905da; merge e1fa939; Reports/CE10_Review.md; 2026-11-02 |
-| 12 | CE11 | ISSUED | Prompts/CE11.md; feature/content-ce11 от dev после приёмки CE10; точный base в сообщении выдачи; 2026-11-02 |
-| 13 | CE12 | NOT_ISSUED | — |
+| 12 | CE11 | ACCEPTED | Base 3c952c1; feature 7d7e181; merge 62f8279; Reports/CE11_Review.md; 2026-11-02 |
+| 13 | CE12 | ISSUED | Prompts/CE12.md; feature/content-ce12 от dev после приёмки CE11; точный base в сообщении выдачи; 2026-11-02 |
 | 14 | CE13 | NOT_ISSUED | — |
 | 15 | CE17 | NOT_ISSUED | — |
 | 16 | CE18A | NOT_ISSUED | — |

@@ -1,5 +1,7 @@
 # CE11 — Location04 Ash Citadel staging
 
+Принято управляющим: feature 7d7e181, merge 62f8279; независимо 94/94 scoped EditMode и 7/7 Python. [Проверка](../../Reports/CE11_Review.md). Terminal Auto Push blocker закрыт.
+
 [Location04.json](Location04.json) — reference-composed пакет по [принятому CE10](../CE10/README.md), не production loader/второй источник определений. Источники: [Locations](../../../Content/Locations_02_04.md), [ledger](../../../Content/World_01_04_Ledger.json), [After Boss4](../../../GameDesign/06_World_and_First_Version.md), [CE03](../../Fixtures/CE03/README.md), [I004 CE08](../CE08/I004.json). Production catalog/stamp/binding — CE12/CE13, presentation — CE14–16.
 
 ## Состав и воспроизведение

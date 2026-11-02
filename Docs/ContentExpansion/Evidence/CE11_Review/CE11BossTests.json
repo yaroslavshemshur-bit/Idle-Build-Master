@@ -1,0 +1,54 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 4.43,
+    "summary": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE11BossTests.BossRewardAndFourAmplifierAccessAreOnceOnlyWithoutFreeLevels",
+        "Status": "Passed",
+        "Duration": 0.4520219,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11BossTests.DownedPausesBossClockAndRegenAcrossSaveWithoutRestart",
+        "Status": "Passed",
+        "Duration": 0.4313127,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11BossTests.MissDoesNotBreakSegment",
+        "Status": "Passed",
+        "Duration": 0.4853669,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11BossTests.ReflectionAndEnemySelfHitDoNotBreakButDirectCounterDoes",
+        "Status": "Passed",
+        "Duration": 0.4569691,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11BossTests.TwentyRealDirectHitsBreakFortifyAfterPreBreakDamageThenEightSecondExposure",
+        "Status": "Passed",
+        "Duration": 2.3052369,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE11BossTests",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "utc": "2026-11-02T00:07:07.7832540Z"
+}
