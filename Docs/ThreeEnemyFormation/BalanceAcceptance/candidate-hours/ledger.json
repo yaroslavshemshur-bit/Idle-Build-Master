@@ -1,0 +1,245 @@
+[
+  {
+    "name": "candidate-attack-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.1964782,
+    "stage": "location-01.stage-03",
+    "stateDigest": "444904CC8A0E5E2993891BAEBD549D3A08EA43B7E5AD81D2BBF9770114BD127B"
+  },
+  {
+    "name": "candidate-attack-17-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 20.2447404,
+    "stage": "location-02.stage-03",
+    "stateDigest": "67BF16DC13E0AEB43E1C2A144D4BC7DBF730452375803F3E981D90302FBA9C16"
+  },
+  {
+    "name": "candidate-attack-17-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 26.1482267,
+    "stage": "location-01.stage-10",
+    "stateDigest": "B696A45E94555393637837CB984F3AEB1BE4759422EABC0DDFD777BA458DB3ED"
+  },
+  {
+    "name": "candidate-attack-41-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.081989,
+    "stage": "location-02.stage-01",
+    "stateDigest": "15356E3CDFB4A507654FEEABFD2C4BF77939305AF105F343DAEA7AF662565090"
+  },
+  {
+    "name": "candidate-attack-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.7742936,
+    "stage": "location-01.stage-06",
+    "stateDigest": "F79CD2D466A6382B29C52B2AB113B3BBF76FEFEB53D913CA3C56280416D322EA"
+  },
+  {
+    "name": "candidate-attack-41-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.4060511,
+    "stage": "location-01.stage-10",
+    "stateDigest": "B06196001F94CE8D4A9B33EF24A30A3F48882A44F999BB2C2FA924DC2A69B59C"
+  },
+  {
+    "name": "candidate-attack-83-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.9689152,
+    "stage": "location-02.stage-01",
+    "stateDigest": "0BC7D0FEC13588FE9B7F19E91C0D5593F89BFDAABA6A8D495A7DDF18C77DB612"
+  },
+  {
+    "name": "candidate-attack-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.0368861,
+    "stage": "location-01.stage-03",
+    "stateDigest": "E04EFED5BF7F6C01B523E1DD0B2E0BA3D11812E8FFCEFC0FF6479FDB45668ED7"
+  },
+  {
+    "name": "candidate-attack-83-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 17.0225991,
+    "stage": "location-01.stage-10",
+    "stateDigest": "BE32557038A37C19C4FE32F5C64DA02D788FDF2B12F50DACC6E032E45678C4FB"
+  },
+  {
+    "name": "candidate-guard-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 27.9428714,
+    "stage": "location-01.stage-06",
+    "stateDigest": "52CEC2C1CFD7A44D70B7B3CC1BF05D1CC9276AEAC4AE523037B479AC681528DE"
+  },
+  {
+    "name": "candidate-guard-17-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 34.9770601,
+    "stage": "location-02.stage-04",
+    "stateDigest": "A6700983BE53BBC73844F2B521175E8BB40A7AAEA7BE437F6D474AF2EC636843"
+  },
+  {
+    "name": "candidate-guard-17-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 43.0067351,
+    "stage": "location-01.stage-10",
+    "stateDigest": "A98F466A1DC0892E8212517F85E60317D7B4E47A5AEB7A3BE469E01AF1CA9FB8"
+  },
+  {
+    "name": "candidate-guard-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 29.8698853,
+    "stage": "location-01.stage-06",
+    "stateDigest": "88706E128466620145F2127DA8110314BC27044B9575595EA51DC81889BE060F"
+  },
+  {
+    "name": "candidate-guard-41-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 33.296017,
+    "stage": "location-02.stage-01",
+    "stateDigest": "C756676D497F01F4A384832F2A1EA2497EB0278238C6A0D57B99E595B8D9BD85"
+  },
+  {
+    "name": "candidate-guard-41-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 35.1776403,
+    "stage": "location-01.stage-10",
+    "stateDigest": "377A1864419DD99D408800D57EF7582944F421A6E8CD2C14971653BAA5C914E5"
+  },
+  {
+    "name": "candidate-guard-83-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 27.6886559,
+    "stage": "location-02.stage-05",
+    "stateDigest": "917509F0602D3D9B5DACCE0D025C41B2362A4A168A2D7E4C2B9F235EA0DB9E8B"
+  },
+  {
+    "name": "candidate-guard-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 28.2128018,
+    "stage": "location-01.stage-01",
+    "stateDigest": "1BC31FC2A3467A42C3FD2DA23FEA8AC916F145BD442D64CB959D88C5368B465A"
+  },
+  {
+    "name": "candidate-defense-17-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 18.1253921,
+    "stage": "location-01.stage-08",
+    "stateDigest": "88B928CF7C6A2ADD89EDDCE373930789F22610EE138909C63F220501075F3D28"
+  },
+  {
+    "name": "candidate-defense-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 17.8950234,
+    "stage": "location-01.stage-01",
+    "stateDigest": "9E75B6C330725D1C8DA4CAEC07C02BB7B49B7D1E6E2C66CF7CB60967AF85955F"
+  },
+  {
+    "name": "candidate-defense-41-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.5759537,
+    "stage": "location-01.stage-05",
+    "stateDigest": "2816C77DE44D722B6D8216C6B7D77826820966F0599402CE9B790E9A439C28CD"
+  },
+  {
+    "name": "candidate-defense-17-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 18.3150103,
+    "stage": "location-01.stage-08",
+    "stateDigest": "88B928CF7C6A2ADD89EDDCE373930789F22610EE138909C63F220501075F3D28"
+  },
+  {
+    "name": "candidate-guard-83-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 47.6461297,
+    "stage": "location-01.stage-10",
+    "stateDigest": "6780C4B6A75E0C75C8D845640FE1454558721125416C61EEB3872818F6DBEC50"
+  },
+  {
+    "name": "candidate-defense-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.4471925,
+    "stage": "location-01.stage-05",
+    "stateDigest": "2816C77DE44D722B6D8216C6B7D77826820966F0599402CE9B790E9A439C28CD"
+  },
+  {
+    "name": "candidate-defense-41-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.684307,
+    "stage": "location-01.stage-05",
+    "stateDigest": "2816C77DE44D722B6D8216C6B7D77826820966F0599402CE9B790E9A439C28CD"
+  },
+  {
+    "name": "candidate-defense-83-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 18.5473587,
+    "stage": "location-01.stage-06",
+    "stateDigest": "EC7A8C0437A06D8FF57874887AD90A3A39B844C3AFFCEB796EDF68BC89B25EF1"
+  },
+  {
+    "name": "candidate-defense-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 18.2731382,
+    "stage": "location-01.stage-06",
+    "stateDigest": "EC7A8C0437A06D8FF57874887AD90A3A39B844C3AFFCEB796EDF68BC89B25EF1"
+  },
+  {
+    "name": "candidate-defense-83-farm",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 18.2062214,
+    "stage": "location-01.stage-06",
+    "stateDigest": "EC7A8C0437A06D8FF57874887AD90A3A39B844C3AFFCEB796EDF68BC89B25EF1"
+  }
+]

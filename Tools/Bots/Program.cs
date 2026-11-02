@@ -37,14 +37,16 @@ internal sealed record Config
     public string FarmStage { get; init; } = "";
     public string[] ShopPriority { get; init; } = [];
     public string[] ResetUpgradePriority { get; init; } = [];
+    public int StalledFarmAfterSeconds { get; init; }
+    public int StalledFarmSeconds { get; init; } = 600;
     public void Validate()
     {
         if (!new[] { "balanced", "specialist", "saver" }.Contains(Strategy) || !new[] { "continuous", "periodic", "offline" }.Contains(Activity)
             || !Enum.GetNames<PrimaryStatKind>().Contains(Specialty) || ActiveSeconds <= 0 || CycleSeconds < ActiveSeconds
             || VirtualSeconds <= 0 || VirtualSeconds > 31536000 || MaxActions <= 0 || MaxEvents <= 0 || MaxSteps <= 0
-            || !double.IsFinite(WallSeconds) || WallSeconds <= 0 || WallSeconds > 60 || LogLimit < 0 || LogLimit > 100000
-            || PurchaseIntervalSeconds < 0 || ResetIntervalSeconds <= 0 || ReserveMultiple < 1)
-            throw new ArgumentException("Invalid configuration (wall limit must be >0 and <=60 seconds).");
+            || !double.IsFinite(WallSeconds) || WallSeconds <= 0 || WallSeconds > 3600 || LogLimit < 0 || LogLimit > 100000
+            || PurchaseIntervalSeconds < 0 || ResetIntervalSeconds <= 0 || ReserveMultiple < 1 || StalledFarmAfterSeconds<0 || StalledFarmSeconds<=0)
+            throw new ArgumentException("Invalid configuration (wall limit must be >0 and <=3600 seconds).");
         if (!new[] { "first_world_complete", "account_lifecycle" }.Contains(CampaignGoal)
             || !new[] { "farm_reset", "wait" }.Contains(PostWorldAction)
             || !new[] { "unavailable", "verified_stub" }.Contains(TimeService)
@@ -97,6 +99,8 @@ internal sealed class RunResult
     public List<object> CombatSamples { get; set; } = [];
     public List<object> RouteSamples { get; set; } = [];
     public List<object> PayoutSamples { get; set; } = [];
+    public List<object> StageSamples { get; set; } = [];
+    public SortedDictionary<string,int> BossDowns { get; set; } = new(StringComparer.Ordinal);
     public object FarmObservation { get; set; }
     public int ItemsGenerated { get; set; }
     public GameSnapshotDto FinalSnapshot { get; set; }
@@ -165,7 +169,7 @@ internal static class Program
                 if(options.TryGetValue("--expect-content",out var expectedContent)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedContent,engine.Content.MechanicalHash))throw new ArgumentException("Content hash mismatch; replay refused");
                 if(options.TryGetValue("--expect-balance",out var expectedBalance)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedBalance,engine.Balance.MechanicalHash))throw new ArgumentException("Balance hash mismatch; replay refused");
                 var initial=options.TryGetValue("--initial",out var initialPath)?JsonSerializer.Deserialize<GameSnapshotDto>(File.ReadAllText(initialPath),Json).ToState(engine.Content,engine.Versions):null;
-                result = Simulate(engine, config, watch, () => cancelled,initial==null?null:engine.Restore(initial));
+                result = Simulate(engine, config, watch, () => cancelled,initial==null?null:engine.Restore(initial), progress=>File.WriteAllText(Path.Combine(output,"progress.json"),progress));
             }
             catch (Exception ex) { result = new RunResult { Stop = "error", Error = ex.ToString() }; }
             if (Interlocked.CompareExchange(ref finished, 1, 0) != 0) { Thread.Sleep(100); return 2; }
@@ -186,7 +190,7 @@ internal static class Program
         }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
     }
-    internal static RunResult Simulate(Engine engine, Config c, Stopwatch watch, Func<bool> cancel, GameSession initial = null)
+    internal static RunResult Simulate(Engine engine, Config c, Stopwatch watch, Func<bool> cancel, GameSession initial = null, Action<string> progressSink=null)
     {
         c.Validate();
         if (c.FarmStage.Length > 0 && (!engine.Content.Stages.TryGetValue(new ContentId(c.FarmStage), out var farm) || farm.IsBossStage)) throw new ArgumentException("Unknown or Boss farm target");
@@ -204,6 +208,8 @@ internal static class Program
         var earned = GameNumber.Zero; var spent = GameNumber.Zero; var discarded = GameNumber.Zero; var resetEarned = GameNumber.Zero;
         long crystalEarned = 0, crystalSpent = 0;
         var resetSpent = GameNumber.Zero;
+        var gameplay=engine.Loop(session,c.MaxEvents);
+        double lastProgressWall=-30;
         using var decisions = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         void Log(string kind, string detail)
         {
@@ -235,7 +241,7 @@ internal static class Program
             int newItems=after.Run.Inventory.Count(x=>!before.Run.Inventory.Any(y=>y.InstanceId==x.InstanceId));
             r.ItemsGenerated+=newItems;
             if(!reset&&!before.Combat.Active&&!before.Combat.EncounterRewardClaimed&&!string.IsNullOrEmpty(before.Combat.EncounterId.Value)&&delta.CompareTo(GameNumber.Zero)>0)
-                r.PayoutSamples.Add(new{time=now,encounter=before.Combat.EncounterId.Value,exp=Number(delta),items=newItems});
+                r.PayoutSamples.Add(new{time=now,run=before.Run.RunId,stage=before.Run.SelectedStageId.Value,encounter=before.Combat.EncounterId.Value,exp=Number(delta),items=newItems,farm=!before.Run.AutoPush});
             if(reset&&firstResetDepth<0)firstResetDepth=before.Run.HighestResetDepth;
             if(firstResetDepth>=0&&!returned&&!reset&&after.Run.HighestResetDepth>=firstResetDepth)
             {returned=true;r.RouteSamples.Add(new{kind="return-depth",time=now,snapshot=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash)});}
@@ -260,6 +266,8 @@ internal static class Program
                 }
             }
             foreach (ulong id in after.Run.EquippedItems.Values) equippedSince.TryAdd(id, now);
+            foreach(var stage in after.Run.CompletedStages.Except(before.Run.CompletedStages))
+                r.StageSamples.Add(new{time=now,run=after.Run.RunId,stage=stage.Value,expEarned=Number(earned),items=r.ItemsGenerated,deaths=r.Deaths,completedFights=r.CompletedFights,highestDepth=after.Run.HighestResetDepth});
             var marks = after.Run.CompletedStages.Select(x => "stage:" + x.Value)
                 .Concat(after.Run.TriggeredMilestones.Select(x => "unlock:" + x.Value))
                 .Concat(after.Account.UnlockedPowers.Select(x => "power-eligible:" + x.Value))
@@ -288,10 +296,14 @@ internal static class Program
         {
             while (true)
             {
-                Volatile.Write(ref progressJson, JsonSerializer.Serialize(new { Stop = "wall_limit", MetricsObserved=true, VirtualMicroseconds = now, r.Actions, r.Events, r.Steps,
-                    r.Resets, r.Rejected, r.Deaths, Milestones = new SortedDictionary<string, long>(r.Milestones), Final = (string)null, StateDigest = (string)null }, Compact));
+                if(r.Steps%250==0){
+                    var progress=JsonSerializer.Serialize(new { Stop = "wall_limit", MetricsObserved=true, VirtualMicroseconds = now, r.Actions, r.Events, r.Steps,
+                        r.Resets, r.Rejected, r.Deaths,stage=session.ReadView().SelectedStageId.Value, Milestones = new SortedDictionary<string, long>(r.Milestones), Final = (string)null, StateDigest = (string)null }, Compact);
+                    Volatile.Write(ref progressJson,progress);
+                    if(watch.Elapsed.TotalSeconds-lastProgressWall>=30){progressSink?.Invoke(progress);lastProgressWall=watch.Elapsed.TotalSeconds;}
+                }
                 if (cancel()) { r.Stop = "cancelled"; break; }
-                if (watch.Elapsed.TotalSeconds >= c.WallSeconds) { r.Stop = "wall_limit"; break; }
+                if (watch.Elapsed.TotalSeconds >= Math.Max(c.WallSeconds*.95,c.WallSeconds-5)) { r.Stop = "wall_limit"; break; }
                 if (now >= c.VirtualSeconds * 1_000_000L) { r.Stop = "virtual_limit"; break; }
                 if (r.Actions >= c.MaxActions) { r.Stop = "action_limit"; break; }
                 if (r.Events >= c.MaxEvents) { r.Stop = "event_limit"; break; }
@@ -332,6 +344,7 @@ internal static class Program
                             "reset-upgrade" => new PurchaseResetUpgradeCommand(op,rev,o.Hero.RunId,intent.Target,1,o.Upgrades.Upgrades.Single(x=>x.Definition.Id==intent.Target).Level),
                             "carry-select" => new CarrySelectionCommand(op,rev,o.Hero.RunId,ulong.Parse(intent.Target),true),
                             "farm" => new FarmStageCommand(op,rev,o.World.RunId,o.World.CurrentStageId,new ContentId(intent.Target)),
+                            "autopush" => new SetAutoPushCommand(op,rev,true),
                             "reset" => new ConfirmResetCommand(op, rev, o.Reset.RunId, o.Reset.ContextId,
                                 o.Reset.Powers.OrderBy(x => Array.IndexOf(c.PowerPriority, x.Id) < 0 ? int.MaxValue : Array.IndexOf(c.PowerPriority, x.Id)).ThenBy(x => x.Id, StringComparer.Ordinal).Take(o.Reset.Capacity).Select(x => new ContentId(x.Id)),
                                 "run-" + (r.Resets + 1), unchecked(c.Seed + (ulong)r.Resets + 1), Engine.Epoch.AddTicks(now * 10)),
@@ -346,6 +359,7 @@ internal static class Program
                         if (intent.Kind == "reset-upgrade") r.ResetUpgradePurchases++;
                         if (intent.Kind == "carry-select") r.GuaranteedSelected++;
                         if (intent.Kind == "farm") {r.FarmCommands++;inFight=false;if(farmStart<0){farmStart=now;farmExpStart=earned;farmItemsStart=r.ItemsGenerated;}}
+                        if(intent.Kind is "farm" or "autopush")r.RouteSamples.Add(new{kind=intent.Kind=="farm"?"farm-start":"farm-end",time=now,snapshot=GameSnapshotDto.FromState(before,engine.Content.MechanicalHash)});
                         if (intent.Kind == "reset")
                         {
                             r.Resets++; if (r.CompletedRunMicroseconds.Count < c.LogLimit) r.CompletedRunMicroseconds.Add(now - lastReset);
@@ -357,7 +371,8 @@ internal static class Program
                         continue;
                     }
                 }
-                var step = engine.Loop(session, c.MaxEvents - r.Events).Advance(new SimDuration(Math.Min(1_000_000, c.VirtualSeconds * 1_000_000L - now)));
+                var loop=c.MaxEvents-r.Events>=engine.Integer("gameplay.max_events_per_frame")?gameplay:engine.Loop(session,c.MaxEvents-r.Events);
+                var step = loop.Advance(new SimDuration(Math.Min(1_000_000, c.VirtualSeconds * 1_000_000L - now)));
                 var after = session.CaptureAtSafePoint();
                 if(step!=null&&!inFight){fightStart=now;inFight=true;}
                 if (step == null)
@@ -370,7 +385,7 @@ internal static class Program
                 long elapsed = after.Combat.Time.Microseconds - before.Combat.Time.Microseconds;
                 if (elapsed < 0) throw new InvalidOperationException("Combat clock moved backwards");
                 now += elapsed; r.Events += step.Advance.ProcessedEvents;
-                if (step.HeroWasDowned) { r.Deaths++; Log("death", after.Run.SelectedStageId.Value); }
+                if (step.HeroWasDowned) { r.Deaths++; Log("death", after.Run.SelectedStageId.Value);if(engine.Content.Stages[after.Run.SelectedStageId].IsBossStage)r.BossDowns[after.Run.SelectedStageId.Value]=r.BossDowns.GetValueOrDefault(after.Run.SelectedStageId.Value)+1; }
                 Observe(before, after, false,true);
                 if (step.Advance.Status == AdvanceStatus.Faulted) { r.Stop = "scheduler_fault"; r.Error = step.Advance.Diagnostic; break; }
                 if (elapsed == 0 && step.Advance.ProcessedEvents == 0 && before.Revision == after.Revision) { r.Stop = "cannot_advance"; break; }

@@ -1,0 +1,3084 @@
+[
+  {
+    "profile": "before-attack-17-push",
+    "series": "late-before",
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "finalStage": "location-02.stage-06",
+    "milestones": {
+      "collection:C001": 8000000,
+      "collection:C002": 839000000,
+      "collection:C003": 1473000000,
+      "collection:C004": 65000000,
+      "collection:C009": 1487000000,
+      "feature:reset": 849000000,
+      "gate:agi": 1473000000,
+      "gate:choices": 1473000000,
+      "gate:dex": 1473000000,
+      "gate:str": 1473000000,
+      "gate:vit": 1473000000,
+      "power-eligible:P001": 0,
+      "power-eligible:P002": 0,
+      "power-eligible:P003": 0,
+      "power-eligible:P005": 158000000,
+      "power-eligible:P006": 287000000,
+      "power-eligible:P007": 460000000,
+      "power-eligible:P008": 849000000,
+      "power-eligible:P009": 1089000000,
+      "power-eligible:P010": 1437000000,
+      "power-eligible:P011": 1995000000,
+      "power-eligible:P012": 3461000000,
+      "power-eligible:P013": 9609000000,
+      "power-eligible:P014": 1089000000,
+      "power-eligible:P025": 955000000,
+      "power-eligible:P026": 16000000,
+      "power-eligible:P027": 27000000,
+      "power-eligible:P028": 51000000,
+      "power-eligible:P029": 59000000,
+      "power-eligible:P030": 90000000,
+      "power-eligible:P031": 90000000,
+      "power-eligible:P032": 174000000,
+      "power-eligible:P033": 174000000,
+      "power-eligible:P034": 247000000,
+      "power-eligible:P035": 247000000,
+      "power-eligible:P036": 358000000,
+      "power-eligible:P037": 358000000,
+      "power-eligible:P038": 529000000,
+      "power-eligible:P039": 529000000,
+      "power-eligible:P040": 758000000,
+      "power-eligible:P041": 1238000000,
+      "power-eligible:P056": 11628000000,
+      "power-eligible:P057": 55580000000,
+      "power-owned:P001": 16000000,
+      "power-owned:P002": 293000000,
+      "power-owned:P005": 862000000,
+      "power-owned:P008": 10836000000,
+      "progress:D10": 63000000,
+      "progress:D100": 9609000000,
+      "progress:D110": 14633000000,
+      "progress:D20": 158000000,
+      "progress:D30": 287000000,
+      "progress:D40": 460000000,
+      "progress:D50": 849000000,
+      "progress:D60": 1089000000,
+      "progress:D70": 1437000000,
+      "progress:D80": 1995000000,
+      "progress:D90": 3461000000,
+      "stage:location-01.boss": 1473000000,
+      "stage:location-01.stage-01": 51000000,
+      "stage:location-01.stage-02": 90000000,
+      "stage:location-01.stage-03": 174000000,
+      "stage:location-01.stage-04": 247000000,
+      "stage:location-01.stage-05": 358000000,
+      "stage:location-01.stage-06": 529000000,
+      "stage:location-01.stage-07": 758000000,
+      "stage:location-01.stage-08": 996000000,
+      "stage:location-01.stage-09": 1135000000,
+      "stage:location-01.stage-10": 1437000000,
+      "stage:location-02.stage-01": 1766000000,
+      "stage:location-02.stage-02": 2310000000,
+      "stage:location-02.stage-03": 3857000000,
+      "stage:location-02.stage-04": 6722000000,
+      "stage:location-02.stage-05": 11628000000,
+      "stage:location-02.stage-06": 17404000000,
+      "unlock:location-01.battle-insight-unlock": 1089000000,
+      "unlock:location-01.boss-access": 1437000000,
+      "unlock:location-01.flame-ward-unlock": 460000000,
+      "unlock:location-01.force-grip-unlock": 849000000,
+      "unlock:location-01.gear-unlock": 63000000,
+      "unlock:location-01.ghost-step-unlock": 287000000,
+      "unlock:location-01.normal-choice": 862000000,
+      "unlock:location-01.special-choice": 293000000,
+      "unlock:location-01.starter-choice": 16000000,
+      "unlock:location-01.stormbrand-unlock": 158000000,
+      "unlock:location-01.trickster-unlock": 1437000000,
+      "unlock:location-02.choice-depth-101": 10836000000,
+      "unlock:location-02.unlock-P011": 1995000000,
+      "unlock:location-02.unlock-P012": 3461000000,
+      "unlock:location-02.unlock-P013": 9609000000
+    },
+    "farmWindows": [
+      {
+        "start": 28660.0,
+        "end": 29260.0,
+        "stalledStage": "location-02.stage-07",
+        "targetHp": [
+          {
+            "id": "location-02.slot-069.armored-1",
+            "hp": "0e0",
+            "maxHp": "9748995972710544e-11"
+          },
+          {
+            "id": "location-02.slot-069.swarm-2",
+            "hp": "0e0",
+            "maxHp": "36223127898639167e-12"
+          },
+          {
+            "id": "location-02.slot-069.swarm-3",
+            "hp": "198142276643143263486446817430858e-28",
+            "maxHp": "36223127898639167e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 31060.0,
+        "end": 31660.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2423444481158984416301736581040595e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 33460.0,
+        "end": 34060.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "601296126945141566599132739240461e-28",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 35860.0,
+        "end": 36460.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "3018120624634322921709276751636484e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 38260.0,
+        "end": 38860.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "5802259296490394238018836234314288e-30",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 40660.0,
+        "end": 41260.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "882203453935494904655755492785385e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 43060.0,
+        "end": 43660.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "7313869973381866e-11",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 45460.0,
+        "end": 46060.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "8373814546644222936582994970818822e-30",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 47860.0,
+        "end": 48460.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "2275626748002874168648754455366776e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 50260.0,
+        "end": 50860.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "1229652443886531948392798590911099e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 52660.0,
+        "end": 53260.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "296292956778922214870986089097619e-28",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 55060.0,
+        "end": 55660.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 1
+      },
+      {
+        "start": 57460.0,
+        "end": 58060.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 59860.0,
+        "end": 60460.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "636300163814348796126817158541336e-28",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 1
+      },
+      {
+        "start": 62260.0,
+        "end": 62860.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "736217190371776923479231464324927e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 64660.0,
+        "end": 65260.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 67060.0,
+        "end": 67660.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "1946629524679677704454557322395242e-30",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 69460.0,
+        "end": 70060.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "5910670374397715069705193419350373e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 71860.0,
+        "end": 72460.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2687966455979885343929764724337507e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 74260.0,
+        "end": 74860.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "1711468865326088085978720944586213e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 76660.0,
+        "end": 77260.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2362575919807779014961869550371802e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 79060.0,
+        "end": 79660.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "218106167534227626750496782664478e-28",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 81460.0,
+        "end": 82060.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2741772652266288134341712550063242e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 83860.0,
+        "end": 84460.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "8949949031059837885850289435962666e-30",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 86260.0,
+        "end": 86400.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "555342124794862386860503726469742e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      }
+    ],
+    "expMin": 2441.3027516459233,
+    "itemsMin": 0.03958333333333333,
+    "resets": 0,
+    "resetPoints": "0e0",
+    "bossDowns": {}
+  },
+  {
+    "profile": "before-attack-41-push",
+    "series": "late-before",
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "finalStage": "location-02.stage-03",
+    "milestones": {
+      "collection:C001": 8000000,
+      "collection:C002": 791000000,
+      "collection:C003": 2962000000,
+      "collection:C004": 65000000,
+      "collection:C005": 791000000,
+      "collection:C009": 3093000000,
+      "feature:reset": 805000000,
+      "gate:agi": 2962000000,
+      "gate:choices": 2962000000,
+      "gate:dex": 2962000000,
+      "gate:str": 2962000000,
+      "gate:vit": 2962000000,
+      "power-eligible:P001": 0,
+      "power-eligible:P002": 0,
+      "power-eligible:P003": 0,
+      "power-eligible:P005": 180000000,
+      "power-eligible:P006": 345000000,
+      "power-eligible:P007": 497000000,
+      "power-eligible:P008": 805000000,
+      "power-eligible:P009": 1475000000,
+      "power-eligible:P010": 2559000000,
+      "power-eligible:P011": 6424000000,
+      "power-eligible:P012": 15992000000,
+      "power-eligible:P014": 1547000000,
+      "power-eligible:P025": 872000000,
+      "power-eligible:P026": 15000000,
+      "power-eligible:P027": 27000000,
+      "power-eligible:P028": 53000000,
+      "power-eligible:P029": 60000000,
+      "power-eligible:P030": 95000000,
+      "power-eligible:P031": 95000000,
+      "power-eligible:P032": 226000000,
+      "power-eligible:P033": 226000000,
+      "power-eligible:P034": 265000000,
+      "power-eligible:P035": 265000000,
+      "power-eligible:P036": 400000000,
+      "power-eligible:P037": 400000000,
+      "power-eligible:P038": 580000000,
+      "power-eligible:P039": 580000000,
+      "power-eligible:P040": 709000000,
+      "power-eligible:P041": 25207000000,
+      "power-owned:P001": 15000000,
+      "power-owned:P006": 356000000,
+      "power-owned:P007": 881000000,
+      "progress:D10": 65000000,
+      "progress:D20": 180000000,
+      "progress:D30": 345000000,
+      "progress:D40": 497000000,
+      "progress:D50": 805000000,
+      "progress:D60": 1475000000,
+      "progress:D70": 2559000000,
+      "progress:D80": 6424000000,
+      "progress:D90": 15992000000,
+      "stage:location-01.boss": 2962000000,
+      "stage:location-01.stage-01": 53000000,
+      "stage:location-01.stage-02": 95000000,
+      "stage:location-01.stage-03": 226000000,
+      "stage:location-01.stage-04": 265000000,
+      "stage:location-01.stage-05": 400000000,
+      "stage:location-01.stage-06": 580000000,
+      "stage:location-01.stage-07": 709000000,
+      "stage:location-01.stage-08": 1254000000,
+      "stage:location-01.stage-09": 1623000000,
+      "stage:location-01.stage-10": 2559000000,
+      "stage:location-02.stage-01": 5259000000,
+      "stage:location-02.stage-02": 9492000000,
+      "stage:location-02.stage-03": 17947000000,
+      "unlock:location-01.battle-insight-unlock": 1475000000,
+      "unlock:location-01.boss-access": 2559000000,
+      "unlock:location-01.flame-ward-unlock": 497000000,
+      "unlock:location-01.force-grip-unlock": 805000000,
+      "unlock:location-01.gear-unlock": 65000000,
+      "unlock:location-01.ghost-step-unlock": 345000000,
+      "unlock:location-01.normal-choice": 881000000,
+      "unlock:location-01.special-choice": 356000000,
+      "unlock:location-01.starter-choice": 15000000,
+      "unlock:location-01.stormbrand-unlock": 180000000,
+      "unlock:location-01.trickster-unlock": 2559000000,
+      "unlock:location-02.unlock-P011": 6424000000,
+      "unlock:location-02.unlock-P012": 15992000000
+    },
+    "farmWindows": [
+      {
+        "start": 23006.0,
+        "end": 23606.0,
+        "stalledStage": "location-02.stage-04",
+        "targetHp": [
+          {
+            "id": "location-02.slot-033.armored-1",
+            "hp": "0e0",
+            "maxHp": "37685992050488427e-12"
+          },
+          {
+            "id": "location-02.slot-033.armored-2",
+            "hp": "6332199546979885093873716929880468e-30",
+            "maxHp": "37685992050488427e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 25406.0,
+        "end": 26006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1511092510440540903715222056553137e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "144884162346959577374880699384806e-28",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "9545431803259892718918126035685103e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14509.998265903636,
+        "items": 0
+      },
+      {
+        "start": 27806.0,
+        "end": 28406.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2793828799370526e-11",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1594725069946730727722172228783218e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1037720421295089604958941571919961e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 30206.0,
+        "end": 30806.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1832425904264503742789994667374676e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1332710636689341689821302915164545e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "8233129696422798310587624790031904e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14509.998265903636,
+        "items": 0
+      },
+      {
+        "start": 32606.0,
+        "end": 33206.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "6189282366869416534643889265243952e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1156052807096821500134652270224794e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "4148748524735750260463325332458072e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14509.998265903636,
+        "items": 1
+      },
+      {
+        "start": 35006.0,
+        "end": 35606.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2225087838040073231005476496890146e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1439063057870813276170308911377163e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "9814644513851394741613051941886303e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 37406.0,
+        "end": 38006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2671741748407927815486765987863555e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1037217490236405921701796131810813e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 39806.0,
+        "end": 40406.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2262793349289538865937210613107644e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1587944900498363953728180763157803e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1023876738996054461371688436559194e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 42206.0,
+        "end": 42806.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1588960149270142012221304741470597e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1000999188072487163847156358675881e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "6832239047726977855531700589326295e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 44606.0,
+        "end": 45206.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2655600117103060949704405825673573e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1595261845347369757505666630067346e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1032909321057532293859491415061669e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 47006.0,
+        "end": 47606.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2190095952278229542570967009617843e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1186985020742474068883327742227835e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1024306020792699078244403569725629e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 49406.0,
+        "end": 50006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "4565769894431564854836856006376033e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 51806.0,
+        "end": 52406.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2217230409106986430133836498204525e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1591780897655551482077415258236885e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1033638751913655180596278770401999e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 54206.0,
+        "end": 54806.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "8011250430149523082438558738328766e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1583949456241557394885511652055212e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "8572089538908418313023666841866658e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 56606.0,
+        "end": 57206.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1925689608859117068336377283034535e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1587031629603837703940945871487562e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "865400321962742668266515398273378e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 59006.0,
+        "end": 59606.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "7317313187189612631783719224347535e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "7796512727370982887848431112317876e-31",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 61406.0,
+        "end": 62006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "8887384249073679209232865666958259e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "7008492347724952068856493719829263e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 63806.0,
+        "end": 64406.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2563445165906682226037587658438309e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "159055636302803932106362649078712e-28",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10349730190732772338199338314474e-27",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 66206.0,
+        "end": 66806.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "9069316740581594578510871702249837e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "121151975997884303488667064307754e-28",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "6201424665278121770360294628303871e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 68606.0,
+        "end": 69206.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2697725314037403414069361379126365e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1595358368491033955252878495841767e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "1038321787038374042986448129123574e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 71006.0,
+        "end": 71606.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "9505334745342393640410105210647295e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1120654667827775353240140537033342e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "2552291078184585165460398259926547e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 0
+      },
+      {
+        "start": 73406.0,
+        "end": 74006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "7687206485926033096384097963027038e-32",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 75806.0,
+        "end": 76406.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "958801620689619540096472720631417e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1046308096548265531669851201571697e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "6404353291671910567606001108591039e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 78206.0,
+        "end": 78806.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "8357758678619990666772764639762986e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1546406265488557875110384943941865e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "9439872326988790734177166272847045e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 0
+      },
+      {
+        "start": 80606.0,
+        "end": 81206.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1497846020973829121365769782714494e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1274214885278764357038101993945631e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "3513419843568832317802672469829666e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 83006.0,
+        "end": 83606.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "155268177249849833432269285595832e-28",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1585160239425255126380659834368786e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "5628056675912679017498457786800045e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 1
+      },
+      {
+        "start": 85406.0,
+        "end": 86006.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "4705497544779901742459098564804023e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1578811736283607513597607000540279e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "6832553690155368069288776280597982e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 2,
+        "exp": 29603.298462096598,
+        "items": 0
+      }
+    ],
+    "expMin": 1922.5090764036613,
+    "itemsMin": 0.043055555555555555,
+    "resets": 0,
+    "resetPoints": "0e0",
+    "bossDowns": {
+      "location-01.boss": 6
+    }
+  },
+  {
+    "profile": "before-attack-83-push",
+    "series": "late-before",
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "finalStage": "location-02.stage-03",
+    "milestones": {
+      "collection:C001": 7000000,
+      "collection:C002": 931000000,
+      "collection:C003": 2778000000,
+      "collection:C004": 88000000,
+      "collection:C009": 2875000000,
+      "feature:reset": 996000000,
+      "gate:agi": 2778000000,
+      "gate:choices": 2778000000,
+      "gate:dex": 2778000000,
+      "gate:str": 2778000000,
+      "gate:vit": 2778000000,
+      "power-eligible:P001": 0,
+      "power-eligible:P002": 0,
+      "power-eligible:P003": 0,
+      "power-eligible:P005": 167000000,
+      "power-eligible:P006": 315000000,
+      "power-eligible:P007": 584000000,
+      "power-eligible:P008": 996000000,
+      "power-eligible:P009": 1526000000,
+      "power-eligible:P010": 2515000000,
+      "power-eligible:P011": 4945000000,
+      "power-eligible:P012": 14147000000,
+      "power-eligible:P014": 1444000000,
+      "power-eligible:P025": 987000000,
+      "power-eligible:P026": 16000000,
+      "power-eligible:P027": 29000000,
+      "power-eligible:P028": 50000000,
+      "power-eligible:P029": 56000000,
+      "power-eligible:P030": 93000000,
+      "power-eligible:P031": 93000000,
+      "power-eligible:P032": 189000000,
+      "power-eligible:P033": 189000000,
+      "power-eligible:P034": 268000000,
+      "power-eligible:P035": 268000000,
+      "power-eligible:P036": 403000000,
+      "power-eligible:P037": 403000000,
+      "power-eligible:P038": 691000000,
+      "power-eligible:P039": 691000000,
+      "power-eligible:P040": 913000000,
+      "power-eligible:P041": 70862000000,
+      "power-owned:P001": 16000000,
+      "power-owned:P002": 1011000000,
+      "power-owned:P005": 332000000,
+      "progress:D10": 58000000,
+      "progress:D20": 167000000,
+      "progress:D30": 315000000,
+      "progress:D40": 584000000,
+      "progress:D50": 996000000,
+      "progress:D60": 1526000000,
+      "progress:D70": 2515000000,
+      "progress:D80": 4945000000,
+      "progress:D90": 14147000000,
+      "stage:location-01.boss": 2778000000,
+      "stage:location-01.stage-01": 50000000,
+      "stage:location-01.stage-02": 93000000,
+      "stage:location-01.stage-03": 189000000,
+      "stage:location-01.stage-04": 268000000,
+      "stage:location-01.stage-05": 403000000,
+      "stage:location-01.stage-06": 691000000,
+      "stage:location-01.stage-07": 913000000,
+      "stage:location-01.stage-08": 1248000000,
+      "stage:location-01.stage-09": 1713000000,
+      "stage:location-01.stage-10": 2515000000,
+      "stage:location-02.stage-01": 4262000000,
+      "stage:location-02.stage-02": 7008000000,
+      "stage:location-02.stage-03": 17246000000,
+      "unlock:location-01.battle-insight-unlock": 1526000000,
+      "unlock:location-01.boss-access": 2515000000,
+      "unlock:location-01.flame-ward-unlock": 584000000,
+      "unlock:location-01.force-grip-unlock": 996000000,
+      "unlock:location-01.gear-unlock": 58000000,
+      "unlock:location-01.ghost-step-unlock": 315000000,
+      "unlock:location-01.normal-choice": 1011000000,
+      "unlock:location-01.special-choice": 332000000,
+      "unlock:location-01.starter-choice": 16000000,
+      "unlock:location-01.stormbrand-unlock": 167000000,
+      "unlock:location-01.trickster-unlock": 2515000000,
+      "unlock:location-02.unlock-P011": 4945000000,
+      "unlock:location-02.unlock-P012": 14147000000
+    },
+    "farmWindows": [
+      {
+        "start": 22190.0,
+        "end": 22790.0,
+        "stalledStage": "location-02.stage-04",
+        "targetHp": [
+          {
+            "id": "location-02.slot-033.armored-1",
+            "hp": "0e0",
+            "maxHp": "37685992050488427e-12"
+          },
+          {
+            "id": "location-02.slot-033.armored-2",
+            "hp": "5699260085695700463261147247062306e-30",
+            "maxHp": "37685992050488427e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 24590.0,
+        "end": 25190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1007252506003485926647586891058155e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 26990.0,
+        "end": 27590.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "532708452495453546131932407405805e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 29390.0,
+        "end": 29990.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "8840030307320078365255106423832323e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 31790.0,
+        "end": 32390.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "80205978026623473236213686919911e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 34190.0,
+        "end": 34790.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1515816047453352005253746256478955e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 36590.0,
+        "end": 37190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1138699581048605954566943797310081e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 38990.0,
+        "end": 39590.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "9143205064518663221458128900966357e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 41390.0,
+        "end": 41990.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "3255202813751446029043779625323787e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 43790.0,
+        "end": 44390.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "238211506588185173514151830692026e-28",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 46190.0,
+        "end": 46790.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "750916314180208552574173335301046e-29",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 48590.0,
+        "end": 49190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2466589160568026720870785349214808e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 50990.0,
+        "end": 51590.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "907549973747560289678139884701206e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 53390.0,
+        "end": 53990.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "1492746923099442675166867518454725e-29",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 55790.0,
+        "end": 56390.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "8152754484957824076784365040540548e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14509.998265903636,
+        "items": 0
+      },
+      {
+        "start": 58190.0,
+        "end": 58790.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1212462735955901784116421805884076e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 60590.0,
+        "end": 61190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "6089300838398194514280039373226678e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 62990.0,
+        "end": 63590.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1122065456404743456663343835394078e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 1
+      },
+      {
+        "start": 65390.0,
+        "end": 65990.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "7871806432754034910274026284984488e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 67790.0,
+        "end": 68390.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "2793828799370526e-11",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 70190.0,
+        "end": 70790.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "5014449698635896727440939098484863e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 1,
+        "exp": 14801.649231048299,
+        "items": 0
+      },
+      {
+        "start": 72590.0,
+        "end": 73190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "2600579750642262394332761576238286e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 3,
+        "exp": 44404.947693144895,
+        "items": 1
+      },
+      {
+        "start": 74990.0,
+        "end": 75590.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1897665017843110421291863642125746e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 3,
+        "exp": 44404.947693144895,
+        "items": 0
+      },
+      {
+        "start": 77390.0,
+        "end": 77990.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "6927592868105645080948381072475265e-30",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 4,
+        "exp": 59206.596924193196,
+        "items": 0
+      },
+      {
+        "start": 79790.0,
+        "end": 80390.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "1917460062901155751491312949182795e-29",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 3,
+        "exp": 44404.947693144895,
+        "items": 0
+      },
+      {
+        "start": 82190.0,
+        "end": 82790.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "0e0",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "0e0",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "3288369761544023210400856751492201e-30",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 4,
+        "exp": 59206.596924193196,
+        "items": 2
+      },
+      {
+        "start": 84590.0,
+        "end": 85190.0,
+        "stalledStage": "location-02.stage-03",
+        "targetHp": [
+          {
+            "id": "location-02.slot-030.armored-1",
+            "hp": "7313019291609941720130886917142596e-30",
+            "maxHp": "2793828799370526e-11"
+          },
+          {
+            "id": "location-02.slot-030.basic-2",
+            "hp": "15973307424974432e-12",
+            "maxHp": "15973307424974432e-12"
+          },
+          {
+            "id": "location-02.slot-030.fast-3",
+            "hp": "10389649826233382e-12",
+            "maxHp": "10389649826233382e-12"
+          }
+        ],
+        "wins": 5,
+        "exp": 74008.24615524149,
+        "items": 1
+      }
+    ],
+    "expMin": 1932.674985417066,
+    "itemsMin": 0.03194444444444445,
+    "resets": 0,
+    "resetPoints": "0e0",
+    "bossDowns": {
+      "location-01.boss": 3
+    }
+  },
+  {
+    "profile": "before-guard-83-push",
+    "series": "late-before",
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "finalStage": "location-02.stage-06",
+    "milestones": {
+      "collection:C001": 7000000,
+      "collection:C002": 839000000,
+      "collection:C003": 1049000000,
+      "collection:C004": 236000000,
+      "collection:C009": 1060000000,
+      "feature:reset": 855000000,
+      "gate:agi": 1049000000,
+      "gate:choices": 1049000000,
+      "gate:dex": 1049000000,
+      "gate:str": 1049000000,
+      "gate:vit": 1049000000,
+      "power-eligible:P001": 0,
+      "power-eligible:P002": 0,
+      "power-eligible:P003": 0,
+      "power-eligible:P005": 362000000,
+      "power-eligible:P006": 548000000,
+      "power-eligible:P007": 650000000,
+      "power-eligible:P008": 855000000,
+      "power-eligible:P009": 949000000,
+      "power-eligible:P010": 1034000000,
+      "power-eligible:P011": 1323000000,
+      "power-eligible:P012": 1752000000,
+      "power-eligible:P013": 2772000000,
+      "power-eligible:P014": 1565000000,
+      "power-eligible:P016": 3766000000,
+      "power-eligible:P017": 2350000000,
+      "power-eligible:P025": 1055000000,
+      "power-eligible:P026": 568000000,
+      "power-eligible:P027": 839000000,
+      "power-eligible:P028": 871000000,
+      "power-eligible:P029": 871000000,
+      "power-eligible:P030": 871000000,
+      "power-eligible:P031": 568000000,
+      "power-eligible:P032": 839000000,
+      "power-eligible:P033": 871000000,
+      "power-eligible:P034": 871000000,
+      "power-eligible:P035": 871000000,
+      "power-eligible:P036": 603000000,
+      "power-eligible:P037": 839000000,
+      "power-eligible:P038": 871000000,
+      "power-eligible:P039": 871000000,
+      "power-eligible:P040": 871000000,
+      "power-eligible:P041": 738000000,
+      "power-eligible:P042": 921000000,
+      "power-eligible:P043": 1341000000,
+      "power-eligible:P044": 12389000000,
+      "power-eligible:P045": 39141000000,
+      "power-eligible:P046": 82974000000,
+      "power-eligible:P051": 82974000000,
+      "power-eligible:P056": 4250000000,
+      "power-eligible:P057": 4250000000,
+      "power-eligible:P058": 12387000000,
+      "power-eligible:P059": 12387000000,
+      "power-owned:P001": 871000000,
+      "power-owned:P002": 16000000,
+      "power-owned:P003": 568000000,
+      "power-owned:P025": 2794000000,
+      "progress:D10": 178000000,
+      "progress:D100": 2772000000,
+      "progress:D110": 9022000000,
+      "progress:D20": 362000000,
+      "progress:D30": 548000000,
+      "progress:D40": 650000000,
+      "progress:D50": 855000000,
+      "progress:D60": 949000000,
+      "progress:D70": 1034000000,
+      "progress:D80": 1323000000,
+      "progress:D90": 1752000000,
+      "stage:location-01.boss": 1049000000,
+      "stage:location-01.stage-01": 89000000,
+      "stage:location-01.stage-02": 246000000,
+      "stage:location-01.stage-03": 392000000,
+      "stage:location-01.stage-04": 487000000,
+      "stage:location-01.stage-05": 603000000,
+      "stage:location-01.stage-06": 674000000,
+      "stage:location-01.stage-07": 738000000,
+      "stage:location-01.stage-08": 921000000,
+      "stage:location-01.stage-09": 970000000,
+      "stage:location-01.stage-10": 1034000000,
+      "stage:location-02.stage-01": 1162000000,
+      "stage:location-02.stage-02": 1439000000,
+      "stage:location-02.stage-03": 1787000000,
+      "stage:location-02.stage-04": 2529000000,
+      "stage:location-02.stage-05": 4250000000,
+      "stage:location-02.stage-06": 12387000000,
+      "unlock:location-01.battle-insight-unlock": 949000000,
+      "unlock:location-01.boss-access": 1034000000,
+      "unlock:location-01.flame-ward-unlock": 650000000,
+      "unlock:location-01.force-grip-unlock": 855000000,
+      "unlock:location-01.gear-unlock": 178000000,
+      "unlock:location-01.ghost-step-unlock": 548000000,
+      "unlock:location-01.normal-choice": 871000000,
+      "unlock:location-01.special-choice": 568000000,
+      "unlock:location-01.starter-choice": 16000000,
+      "unlock:location-01.stormbrand-unlock": 362000000,
+      "unlock:location-01.trickster-unlock": 1034000000,
+      "unlock:location-02.choice-depth-101": 2794000000,
+      "unlock:location-02.unlock-P011": 1323000000,
+      "unlock:location-02.unlock-P012": 1752000000,
+      "unlock:location-02.unlock-P013": 2772000000
+    },
+    "farmWindows": [
+      {
+        "start": 19439.0,
+        "end": 20039.0,
+        "stalledStage": "location-02.stage-07",
+        "targetHp": [
+          {
+            "id": "location-02.slot-065.armored-1",
+            "hp": "0e0",
+            "maxHp": "858043259483004e-10"
+          },
+          {
+            "id": "location-02.slot-065.swarm-2",
+            "hp": "0e0",
+            "maxHp": "3188274963794015e-11"
+          },
+          {
+            "id": "location-02.slot-065.swarm-3",
+            "hp": "139283505033245430754595453343591e-28",
+            "maxHp": "3188274963794015e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 21839.0,
+        "end": 22439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "5510188362197903605950255196777077e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4175652333446431358492251350381102e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4172525661134862180385356663787631e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 24239.0,
+        "end": 24839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2398793305489184131093532118163957e-30",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "417474182788205218568103202637421e-28",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4170939137391106253048084589895712e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 0,
+        "exp": 0,
+        "items": 0
+      },
+      {
+        "start": 26639.0,
+        "end": 27239.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2919640511432892779448490151298855e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4172446950164929100963449603763797e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4171915322355239375622176019996808e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 29039.0,
+        "end": 29639.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "8314451362760460288774724084165319e-30",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180180893756701072901809306960954e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 1
+      },
+      {
+        "start": 31439.0,
+        "end": 32039.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "5757903339263664070878834295861683e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4176727643268170730015703571162871e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4179505346410935060354630130194699e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 33839.0,
+        "end": 34439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "1824383502116419722291609595901967e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4178315861199212211070726139725927e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 36239.0,
+        "end": 36839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "6050550697221984698778399064944188e-30",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4175277253388293253085905517267852e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 0
+      },
+      {
+        "start": 38639.0,
+        "end": 39239.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2406614621347985168043158169497283e-30",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4169269827316430571052786930169687e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 1
+      },
+      {
+        "start": 41039.0,
+        "end": 41639.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "416545264776562072237858062527665e-28",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 1,
+        "exp": 27153.119014622946,
+        "items": 1
+      },
+      {
+        "start": 43439.0,
+        "end": 44039.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2476358924370083984868484729608509e-30",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4177003975946543121340607272791166e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 2,
+        "exp": 54306.23802924589,
+        "items": 0
+      },
+      {
+        "start": 45839.0,
+        "end": 46439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "4619267511376751655574088717858603e-30",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4179970931219510072357605345253772e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "417564278800285233864721536909151e-28",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 2,
+        "exp": 54306.23802924589,
+        "items": 0
+      },
+      {
+        "start": 48239.0,
+        "end": 48839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "3713086426792802893389313288483554e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4179319561426602346106443110776053e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 2,
+        "exp": 54306.23802924589,
+        "items": 0
+      },
+      {
+        "start": 50639.0,
+        "end": 51239.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "5820821565787730716426360692849434e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4179003893142782067977253047981268e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 2,
+        "exp": 54306.23802924589,
+        "items": 0
+      },
+      {
+        "start": 53039.0,
+        "end": 53639.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "1796976334240561877976382115604638e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4178198959581346848420283264178957e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 3,
+        "exp": 81459.35704386883,
+        "items": 0
+      },
+      {
+        "start": 55439.0,
+        "end": 56039.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "5352021012394170190858735147349498e-30",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4177715494553229391787639475954451e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 3,
+        "exp": 81459.35704386883,
+        "items": 0
+      },
+      {
+        "start": 57839.0,
+        "end": 58439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "3351551945958800464366085313345113e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4177233433210012087610599667493951e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 3,
+        "exp": 81459.35704386883,
+        "items": 1
+      },
+      {
+        "start": 60239.0,
+        "end": 60839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "0e0",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "3334397666897246089790961552930683e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 3,
+        "exp": 81459.35704386883,
+        "items": 0
+      },
+      {
+        "start": 62639.0,
+        "end": 63239.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2284833019691952756640288100007149e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4176308034443533031085422762471162e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 3,
+        "exp": 81459.35704386883,
+        "items": 1
+      },
+      {
+        "start": 65039.0,
+        "end": 65639.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2001088524460614750579704786548846e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4178391951017442514787558542634825e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 4,
+        "exp": 108612.47605849178,
+        "items": 0
+      },
+      {
+        "start": 67439.0,
+        "end": 68039.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "6261500633816640486279201517626582e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4177516689820787355588869533772859e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 4,
+        "exp": 108612.47605849178,
+        "items": 0
+      },
+      {
+        "start": 69839.0,
+        "end": 70439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "273466379778593576472910445153752e-28",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4175713768469438722023773304523432e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 4,
+        "exp": 108612.47605849178,
+        "items": 0
+      },
+      {
+        "start": 72239.0,
+        "end": 72839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "2758373862049823852286035462229876e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4173089566990672424207580666616845e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 5,
+        "exp": 135765.59507311473,
+        "items": 1
+      },
+      {
+        "start": 74639.0,
+        "end": 75239.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "0e0",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "2089026755595103999779684702562923e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4178733796506307903761421312091947e-29",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 4,
+        "exp": 111903.54269554015,
+        "items": 1
+      },
+      {
+        "start": 77039.0,
+        "end": 77639.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "4486468469546320290837924968862785e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4177213941279005490254648223433715e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 5,
+        "exp": 139879.42836942518,
+        "items": 2
+      },
+      {
+        "start": 79439.0,
+        "end": 80039.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "4546412008092376762537995071159984e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4177376753015072043172830399594984e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 5,
+        "exp": 139879.42836942518,
+        "items": 3
+      },
+      {
+        "start": 81839.0,
+        "end": 82439.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "5212925341715858218792403593825376e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4178791597478491740537596979883836e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 5,
+        "exp": 139879.42836942518,
+        "items": 1
+      },
+      {
+        "start": 84239.0,
+        "end": 84839.0,
+        "stalledStage": "location-02.stage-06",
+        "targetHp": [
+          {
+            "id": "location-02.slot-060.armored-1",
+            "hp": "3190246187989340578380067900917927e-29",
+            "maxHp": "7313869973381866e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-2",
+            "hp": "4177263919437421215735572886289079e-29",
+            "maxHp": "4180211413361066e-11"
+          },
+          {
+            "id": "location-02.slot-060.basic-3",
+            "hp": "4180211413361066e-11",
+            "maxHp": "4180211413361066e-11"
+          }
+        ],
+        "wins": 5,
+        "exp": 139879.42836942518,
+        "items": 0
+      }
+    ],
+    "expMin": 5301.5614640582835,
+    "itemsMin": 0.05,
+    "resets": 0,
+    "resetPoints": "0e0",
+    "bossDowns": {}
+  }
+]

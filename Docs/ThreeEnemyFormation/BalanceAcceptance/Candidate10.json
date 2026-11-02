@@ -1,0 +1,132 @@
+[
+  {
+    "encounter": "location-01.encounter-061",
+    "ids": [
+      "location-01.slot-061.runt-1",
+      "location-01.slot-070.runt-2",
+      "location-01.slot-070.runt-3"
+    ],
+    "hpBefore": 3409.447976,
+    "hpCandidate": 3200.89547,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 62.37056226170942,
+    "candidateDamage": 56.68553087953731
+  },
+  {
+    "encounter": "location-01.encounter-062",
+    "ids": [
+      "location-01.slot-062.runt-1",
+      "location-01.slot-081.runt-2",
+      "location-01.slot-081.runt-3"
+    ],
+    "hpBefore": 3535.01748,
+    "hpCandidate": 3692.947558,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 64.225708769434,
+    "candidateDamage": 64.75246013378076
+  },
+  {
+    "encounter": "location-01.encounter-063",
+    "ids": [
+      "location-01.slot-063.runt-1",
+      "location-01.slot-081.runt-2",
+      "location-01.slot-081.runt-3"
+    ],
+    "hpBefore": 3664.641112,
+    "hpCandidate": 3725.3534659999996,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 66.15876736322124,
+    "candidateDamage": 65.23572478222758
+  },
+  {
+    "encounter": "location-01.encounter-064",
+    "ids": [
+      "location-01.slot-064.runt-1",
+      "location-01.slot-081.runt-2",
+      "location-01.slot-081.runt-3"
+    ],
+    "hpBefore": 3798.44976,
+    "hpCandidate": 3758.8056279999996,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 68.1730632908782,
+    "candidateDamage": 65.73929876414181
+  },
+  {
+    "encounter": "location-01.encounter-065",
+    "ids": [
+      "location-01.slot-065.runt-1",
+      "location-01.slot-082.runt-2",
+      "location-01.slot-082.runt-3"
+    ],
+    "hpBefore": 3936.578544,
+    "hpCandidate": 3890.1229359999998,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 70.27243415354368,
+    "candidateDamage": 67.9132816347531
+  },
+  {
+    "encounter": "location-01.encounter-066",
+    "ids": [
+      "location-01.slot-066.runt-1",
+      "location-01.slot-084.runt-2",
+      "location-01.slot-084.runt-3"
+    ],
+    "hpBefore": 4079.1669399999996,
+    "hpCandidate": 4128.815535,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 72.46064123919349,
+    "candidateDamage": 71.97661902825455
+  },
+  {
+    "encounter": "location-01.encounter-067",
+    "ids": [
+      "location-01.slot-067.runt-1",
+      "location-01.slot-085.runt-2",
+      "location-01.slot-085.runt-3"
+    ],
+    "hpBefore": 4226.358936,
+    "hpCandidate": 4272.07895,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 74.74170816102624,
+    "candidateDamage": 74.42076264450809
+  },
+  {
+    "encounter": "location-01.encounter-068",
+    "ids": [
+      "location-01.slot-068.runt-1",
+      "location-01.slot-086.runt-2",
+      "location-01.slot-086.runt-3"
+    ],
+    "hpBefore": 4378.303156,
+    "hpCandidate": 4419.967755,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 77.11997809614569,
+    "candidateDamage": 76.97106005567981
+  },
+  {
+    "encounter": "location-01.encounter-069",
+    "ids": [
+      "location-01.slot-069.runt-1",
+      "location-01.slot-087.runt-2",
+      "location-01.slot-087.runt-3"
+    ],
+    "hpBefore": 4535.153032,
+    "hpCandidate": 4572.631286,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 79.59978080606025,
+    "candidateDamage": 79.63232440750221
+  },
+  {
+    "encounter": "location-01.encounter-070",
+    "ids": [
+      "location-01.slot-070.runt-1",
+      "location-01.slot-088.runt-2",
+      "location-01.slot-088.runt-3"
+    ],
+    "hpBefore": 4697.066952,
+    "hpCandidate": 4730.223696,
+    "firstTargetHpUnchanged": true,
+    "oldDamage": 82.18578062821992,
+    "candidateDamage": 82.40961761153736
+  }
+]

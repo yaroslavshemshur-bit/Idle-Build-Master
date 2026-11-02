@@ -33,11 +33,12 @@ internal sealed class Engine
             var bytes=File.ReadAllBytes(archivedCatalog);
             Hashes[Path.GetFullPath(archivedCatalog)]=Convert.ToHexString(SHA256.HashData(bytes));
             authored=AssetReader.Parse<GameContentAsset>(System.Text.Encoding.UTF8.GetString(bytes));
+            bool legacy=authored.encounters.Any(x=>x.enemyIds.Length>3);
             var encounters=authored.encounters.Select(x=>new EncounterDefinition(new ContentId(x.id),x.enemyIds.Select(id=>new ContentId(id)).ToArray(),x.expBudget.Compile(),string.IsNullOrEmpty(x.lootTableId)?default:new ContentId(x.lootTableId))).ToArray();
-            ThreeEnemyCatalog.Apply(authored);
+            if(legacy)ThreeEnemyCatalog.Apply(authored);
             var c=authored.Compile(Enum.GetValues<EffectOperation>().ToHashSet(),Balance);
             Content=new ContentCatalog(c.Locations.Values,c.Stages.Values,encounters,c.Enemies.Values,c.Effects.Values,c.Powers.Values,c.Items.Values,c.LootTables.Values,c.StartingStageId,Balance,c.BossCycles.Values,c.RewardProfiles.Values,c.PowerExpModifiers.Values,c.Affixes.Values,c.AffixRepeatPolicy);
-            if(Content.MechanicalHash!="479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23")throw new InvalidOperationException("Archived replay accepts only the measured predecessor");
+            if(legacy&&Content.MechanicalHash!="479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23")throw new InvalidOperationException("Legacy replay accepts only the measured predecessor");
         }
         Reset = ResetTuning.Compile(Load<BalanceTuningAsset>("Resources/ResetBalanceTuning.asset").Compile());
         Shop = Load<ShopCatalogAsset>("Resources/ShopCatalog.asset").Compile();

@@ -1,0 +1,68 @@
+[
+  {
+    "build": "attack",
+    "seed": 17,
+    "index": 60,
+    "encounter": "location-01.encounter-061",
+    "beforeTime": 578.0,
+    "currentTime": 533.0,
+    "beforeInterval": 49.0,
+    "currentInterval": 4.0,
+    "allPriorPayoutsIdentical": true
+  },
+  {
+    "build": "attack",
+    "seed": 41,
+    "index": 60,
+    "encounter": "location-01.encounter-061",
+    "beforeTime": 586.0,
+    "currentTime": 585.0,
+    "beforeInterval": 6.0,
+    "currentInterval": 5.0,
+    "allPriorPayoutsIdentical": true
+  },
+  {
+    "build": "attack",
+    "seed": 83,
+    "index": 60,
+    "encounter": "location-01.encounter-061",
+    "beforeTime": 701.0,
+    "currentTime": 699.0,
+    "beforeInterval": 10.0,
+    "currentInterval": 8.0,
+    "allPriorPayoutsIdentical": true
+  },
+  {
+    "build": "guard",
+    "seed": 17,
+    "index": 61,
+    "encounter": "location-01.encounter-062",
+    "beforeTime": 966.0,
+    "currentTime": 963.0,
+    "beforeInterval": 16.0,
+    "currentInterval": 13.0,
+    "allPriorPayoutsIdentical": true
+  },
+  {
+    "build": "guard",
+    "seed": 41,
+    "index": 60,
+    "encounter": "location-01.encounter-061",
+    "beforeTime": 1109.0,
+    "currentTime": 1104.0,
+    "beforeInterval": 22.0,
+    "currentInterval": 17.0,
+    "allPriorPayoutsIdentical": true
+  },
+  {
+    "build": "guard",
+    "seed": 83,
+    "index": 60,
+    "encounter": "location-01.encounter-061",
+    "beforeTime": 680.0,
+    "currentTime": 678.0,
+    "beforeInterval": 6.0,
+    "currentInterval": 4.0,
+    "allPriorPayoutsIdentical": true
+  }
+]

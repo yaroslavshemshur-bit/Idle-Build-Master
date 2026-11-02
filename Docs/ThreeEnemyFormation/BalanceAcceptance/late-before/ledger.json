@@ -1,0 +1,38 @@
+[
+  {
+    "name": "before-attack-17-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "wall": 326.4855927,
+    "stage": "location-02.stage-06",
+    "stateDigest": "B0A48812FE5FFA183BD6D76F3F3E699B3A85DF8FB6685479D0AC0AE51A7C1AE6"
+  },
+  {
+    "name": "before-attack-83-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "wall": 337.1059785,
+    "stage": "location-02.stage-03",
+    "stateDigest": "1B78BF58C77F55554211AC59DE9C3E867DE65E3D817D724C1CEFB53DBA321DC0"
+  },
+  {
+    "name": "before-attack-41-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "wall": 345.5846398,
+    "stage": "location-02.stage-03",
+    "stateDigest": "2D11416DC32AC0EE106026462B2F19CB270781152E85A4EFADCD78AAA5ABFBCD"
+  },
+  {
+    "name": "before-guard-83-push",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 86400.0,
+    "wall": 449.069378,
+    "stage": "location-02.stage-06",
+    "stateDigest": "720F5DA7377E4EC7E89E93E0A38F483214908DC54C86DDB4C93A246C13F525E8"
+  }
+]

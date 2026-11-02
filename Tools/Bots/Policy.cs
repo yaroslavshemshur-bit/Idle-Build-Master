@@ -8,6 +8,7 @@ internal record Observation(HeroScreenData Hero, PendingEquipmentData Gear, Rese
 internal record Intent(string Kind, string Target = "");
 internal sealed class Policy(Config config)
 {
+    string observedRun,observedStage;long observedClears=-1,lastStageProgress,farmUntil;bool recovering;
     public Intent Decide(Observation o, long time, long lastPurchase, long lastReset)
     {
         var h = o.Hero;
@@ -24,6 +25,17 @@ internal sealed class Policy(Config config)
             return new(equip ? "equip" : "sell", c.InstanceId.ToString());
         }
         if (o.Collections.Available > 0) return new("collection");
+        if(config.StalledFarmAfterSeconds>0)
+        {
+            if(observedRun!=h.RunId||observedStage!=o.World.CurrentStageId||observedClears!=h.Clears)
+            {observedRun=h.RunId;observedStage=o.World.CurrentStageId;observedClears=h.Clears;lastStageProgress=time;}
+            if(recovering&&time>=farmUntil){recovering=false;lastStageProgress=time;return new("autopush");}
+            if(!recovering&&time-lastStageProgress>=config.StalledFarmAfterSeconds*1_000_000L&&!o.WorldComplete)
+            {
+                var target=o.World.Locations.SelectMany(x=>x.Stages).LastOrDefault(x=>!x.Boss&&x.Completed&&x.Accessible);
+                if(target!=null){recovering=true;farmUntil=time+config.StalledFarmSeconds*1_000_000L;return new("farm",target.Id);}
+            }
+        }
         // Exit the retained terminal snapshot through the same manual farm command as the player.
         if (o.WorldComplete && config.CampaignGoal == "account_lifecycle" && o.World.Locations.SelectMany(x => x.Stages).Any(x => x.Current && x.Boss))
         {
