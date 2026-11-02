@@ -110,3 +110,7 @@ CE04: Schema7 DTO validation, capability fields в hash, complete causal safe po
 | S16 | NewGame путь с incompatible artifacts и историческим schema marker | NewGame и PrepareDevelopmentSchema не вызываются; отказ сохраняет все bytes |
 
 Для S08–S16 использовать только искусственные файлы из нового fixture в изолированном temporary directory, фиксировать runner/seed/state/expected bytes и fault stage. Реальные профили не открывать. CE02S выполняет только документальную сверку, ни один сценарий не выдаётся за выполненный файловый тест.
+
+## CE13: автоматический Progress — решение владельца 2026-11-02
+
+World §Progress EXP определяет автоматическое применение всех D10–280 после triggering payout. Долговечные account-маркеры выданных tiers и соответствующие бонусы фиксируются атомарно с clear/payout; новые бонусы не пересчитывают прошлую выплату. Reset сохраняет их, decode не начисляет tiers повторно. Pending manual Progress claim не требуется; ручные Collection claims сохраняются. Точный формат полей/strict validation и негативные сценарии документирует исполнитель CE13 при реализации. Старые/test профили не мигрируются и не подменяются.

@@ -2,6 +2,8 @@
 
 CE01–CE12 по принятой очереди (включая CE02S) приняты. CE12: feature `831f582`, merge `592c887`; независимо 221/221 scoped EditMode, publication 1/1 и byte parity обоих assets, Python 5/5, compilation up_to_date 0/0. Исполнитель 555/555 — не полный независимый повтор. Production каталог и Schema7 strict binding подключены. Единственная следующая задача — CE13 в `feature/content-ce13` от dev после commit приёмки; точный base в сообщении выдачи. CE13 завершает production observation/damage/Progress D10–280 и meta verification. UI worldCamera — CE18B; миграция старых сейвов не требуется.
 
+Уточнение CE13 от 2026-11-02: владелец утвердил автоматический Progress EXP D10–280 после triggering payout, без ручного claim. Ранний путь в базе отсутствует; реализуется весь диапазон с прежними утверждёнными факторами. Задача остаётся ISSUED, приёмка CE13 не выполнялась.
+
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
 | 1 | CE01 | ACCEPTED | Feature 3da1bdb; merge 922114f; Reports/CE01_Review.md |

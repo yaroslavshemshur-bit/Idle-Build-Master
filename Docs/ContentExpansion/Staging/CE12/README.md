@@ -12,6 +12,8 @@ Production P005/P007 теперь имеют IgnoreBlock=6, P009.accuracy — Ac
 
 ## Граница CE13
 
+Уточнение владельца 2026-11-02: Progress D10–280 применяется автоматически после triggering payout, без ручного claim. Нормативное правило — World §Progress EXP; CE13_Handoff.json остаётся mapping исходных tiers, а не признаком ручной выдачи. Раннего account/grant/factor path в базе 33357c77 нет: CE13 реализует весь диапазон с сохранением утверждённых ранних значений.
+
 [CE13_Handoff.json](CE13_Handoff.json) — данные, **не runtime binding**:
 
 - 28 account Progress EXP milestones D10…280: ledger pointer, location/point/stage, exact approved factor, исходный binary64 ledger factor отдельно, unlock dependency и selected source encounter для каждого R=1…10. `metadataKey` — ключ mapping, не новый runtime enum/событие.
