@@ -49,7 +49,7 @@ namespace IBM.Presentation
             Balance = binding.Balance;
             Content = binding.Content;
             var versions = binding.Versions;
-            var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
+            var store = new FileSaveStore(LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
             _saves = binding.CreateSaves(store);
             bool restoring = _saves.HasExistingProfile;
