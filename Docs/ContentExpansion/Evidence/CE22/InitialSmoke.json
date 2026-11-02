@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-02",
+  "base": "074efc2",
+  "type": "actual Editor Play, production HeroScreen scene; interim before CE16 art wiring",
+  "profile": "Builds/CE22-Smoke/20261102-021426",
+  "existingPlayerSavesTouched": false,
+  "startup": {
+    "root": true,
+    "session": true,
+    "recoveryRequired": false,
+    "audioSources": 5,
+    "audioListeners": 1
+  },
+  "actions": [
+    "Selected P001 using production PowerChoicePanelPresenter.SelectId and confirm.onClick",
+    "Opened actual settings after mandatory choice",
+    "Focused GameView and requested ui.confirm; AudioSource.isPlaying true",
+    "Sampled 300 actual frames and mixed audio output",
+    "Stopped Play and restored prior test override environment"
+  ],
+  "audio": {
+    "volume": 0.33,
+    "mixedPeak": 0.0482296980917454,
+    "subjectiveListening": "NOT_RUN",
+    "unfocusedSuppression": "observed zero output and Play refused while unfocused; resumed when focused"
+  },
+  "performance": {
+    "medianMs": 10.6997024267912,
+    "p95Ms": 21.737003698945,
+    "context": "Editor, initial one-enemy battle, sampled frame delta; not CPU profiler/device/worst-case evidence"
+  },
+  "visualFinding": "AUTO ON drawn over settings modal; assigned CE18B",
+  "screenshots": [
+    "initial-gameview.png",
+    "settings-gameview.png"
+  ],
+  "toolCaveats": [
+    "screenshot command captures world camera without overlay UI; actual UI captured via ScreenCapture.CaptureScreenshot",
+    "initial eval timeout5000ms; retry after startup succeeded",
+    "initial sample helper delegate type fixed before execution"
+  ],
+  "status": "startup/command/audio smoke PASS; modal sorting needs fix"
+}
