@@ -1,0 +1,14 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 114,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 29.173372268676758,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-pair-2c393d1044d34a3f96c643e3e4bfa8a1",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\Windows\\L2-pair\\report.png"
+}

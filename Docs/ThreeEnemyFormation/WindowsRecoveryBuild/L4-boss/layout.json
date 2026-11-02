@@ -1,0 +1,33 @@
+{
+    "width": 436,
+    "height": 944,
+    "safeArea": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 436.0,
+        "height": 944.0
+    },
+    "bodies": [
+        {
+            "sprite": "hero",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 18.631528854370117,
+                "y": 586.6592407226563,
+                "width": 111.18000793457031,
+                "height": 96.35076904296875
+            }
+        },
+        {
+            "sprite": "enemy_boss4",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 210.88653564453125,
+                "y": 586.0201416015625,
+                "width": 149.35324096679688,
+                "height": 124.06451416015625
+            }
+        }
+    ]
+}

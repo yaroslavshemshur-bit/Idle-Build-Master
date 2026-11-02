@@ -1,0 +1,53 @@
+{
+    "width": 436,
+    "height": 944,
+    "safeArea": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 436.0,
+        "height": 944.0
+    },
+    "bodies": [
+        {
+            "sprite": "hero",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 18.631528854370117,
+                "y": 586.6592407226563,
+                "width": 111.18000793457031,
+                "height": 96.35076904296875
+            }
+        },
+        {
+            "sprite": "guard",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 232.947509765625,
+                "y": 586.6592407226563,
+                "width": 83.38497924804688,
+                "height": 81.1114501953125
+            }
+        },
+        {
+            "sprite": "goblin",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 311.37200927734375,
+                "y": 640.1461791992188,
+                "width": 83.385009765625,
+                "height": 83.659423828125
+            }
+        },
+        {
+            "sprite": "archer",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 311.37213134765625,
+                "y": 533.172119140625,
+                "width": 83.38497924804688,
+                "height": 86.14544677734375
+            }
+        }
+    ]
+}

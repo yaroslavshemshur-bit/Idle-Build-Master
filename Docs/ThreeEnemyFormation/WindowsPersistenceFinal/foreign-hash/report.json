@@ -1,0 +1,14 @@
+{
+    "sessionReady": false,
+    "recoveryRequired": true,
+    "frames": 423,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 52.724517822265625,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-Foreign-2259cdef6f2c49a29c03fdc89229e623",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsPersistenceFinal\\foreign-hash\\report.png"
+}

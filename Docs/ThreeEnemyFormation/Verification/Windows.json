@@ -1,0 +1,1565 @@
+{
+  "scenarios": [
+    {
+      "scenario": "L1-action",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 57,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 20.98073959350586,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L1-action-71e93c96798f4c8bb7188475cc7232d3",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L1-action\\report.png"
+    },
+    {
+      "scenario": "L1-boss",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 95,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 22.377912521362305,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L1-boss-b1d282cc5e734c80bb041b567319dc9c",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L1-boss\\report.png"
+    },
+    {
+      "scenario": "L1-group",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 115,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 26.700084686279297,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L1-group-a05a09c70a1749128e0b519ebf2f37c3",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L1-group\\report.png"
+    },
+    {
+      "scenario": "L1-pair",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 121,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 29.932592391967773,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L1-pair-d617b32b43be4e8fa0634d86d465c827",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L1-pair\\report.png"
+    },
+    {
+      "scenario": "L1-single",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 121,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 29.143423080444336,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L1-single-7813cc26b0744558be93acab85c0ff52",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L1-single\\report.png"
+    },
+    {
+      "scenario": "L2-action",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 55,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 20.094972610473633,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-action-08dd02936e8d4177b3155ba115270896",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-action\\report.png"
+    },
+    {
+      "scenario": "L2-armored",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 117,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 29.564485549926758,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-armored-ea3a15019f6e4076885eaaafa39bfc92",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-armored\\report.png"
+    },
+    {
+      "scenario": "L2-boss",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 95,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 22.450639724731445,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-boss-84172d0d14434660be96e93f79a456a5",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-boss\\report.png"
+    },
+    {
+      "scenario": "L2-elite",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 114,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 29.262821197509766,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-elite-f16a1cf3591142c3b0a97f20012773cd",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-elite\\report.png"
+    },
+    {
+      "scenario": "L2-fast",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 105,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 27.062761306762695,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-fast-c9ccb0fe5166441d8c51abf998e84164",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-fast\\report.png"
+    },
+    {
+      "scenario": "L2-group",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 104,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 26.463726043701172,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-group-b965b9ab9c7546479f701ce44416bd11",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-group\\report.png"
+    },
+    {
+      "scenario": "L2-pair",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 112,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 28.00360107421875,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-pair-af8c179542404d74921509e756576200",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-pair\\report.png"
+    },
+    {
+      "scenario": "L2-pilot",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 117,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 29.441152572631836,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-pilot-16f31dc81c10449f8d892a25a474bd4f",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-pilot\\report.png"
+    },
+    {
+      "scenario": "L2-single",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 120,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 31.114391326904297,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-single-ebb776a264854ef39e74b83ac9e03f2d",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-single\\report.png"
+    },
+    {
+      "scenario": "L2-swarm",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 106,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 26.271968841552734,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L2-swarm-4412b9fd49b34b89978ad38c401a6e7c",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L2-swarm\\report.png"
+    },
+    {
+      "scenario": "L3-action",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 35,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 12.653172492980957,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-action-bf1c3a47b58241088fc9b363721be0e7",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-action\\report.png"
+    },
+    {
+      "scenario": "L3-armored",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 88,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 22.23967933654785,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-armored-dd71a9896fb14ff69bc9e174a867d423",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-armored\\report.png"
+    },
+    {
+      "scenario": "L3-boss",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 82,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 19.869403839111328,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-boss-b5cd3eae493b4a7288157ad39fcf3b91",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-boss\\report.png"
+    },
+    {
+      "scenario": "L3-elite",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 106,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 25.682466506958008,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-elite-d46c2c2806454180a443cc2e99d9e9e7",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-elite\\report.png"
+    },
+    {
+      "scenario": "L3-fast",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 105,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 25.787883758544922,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-fast-2d73f0c6e5d84854b2929c7a13b842bc",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-fast\\report.png"
+    },
+    {
+      "scenario": "L3-group",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 71,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 16.10961151123047,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-group-71167b0da6834f559340f0cad0b910a3",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-group\\report.png"
+    },
+    {
+      "scenario": "L3-pair",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 104,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 26.57211685180664,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-pair-4de75eb441bd45539f6343646ba9b154",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-pair\\report.png"
+    },
+    {
+      "scenario": "L3-pilot",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 92,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 22.733219146728516,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-pilot-301d3f01cc244451bc7befb644d1b0ef",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-pilot\\report.png"
+    },
+    {
+      "scenario": "L3-single",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 108,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 25.94112777709961,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-single-dd9f2b39bcec4639ba9a806eecb03b6a",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-single\\report.png"
+    },
+    {
+      "scenario": "L3-swarm",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 101,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 25.305015563964844,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-swarm-8fa8caa4d30845ebb650eae28cfb6d45",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L3-swarm\\report.png"
+    },
+    {
+      "scenario": "L4-action",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 27,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 9.723804473876953,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-action-daf184e57d37407d99fd40cf243e3412",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-action\\report.png"
+    },
+    {
+      "scenario": "L4-armored",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 72,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 18.095108032226562,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-armored-3fa3e4812e90442c97c90392c977b001",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-armored\\report.png"
+    },
+    {
+      "scenario": "L4-boss",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 66,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 15.936383247375488,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-boss-86bca29f37e940fa99207694a2e60a4d",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-boss\\report.png"
+    },
+    {
+      "scenario": "L4-elite",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 90,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 23.074670791625977,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-elite-3dd56b00155a4e7980057350cead0d4b",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-elite\\report.png"
+    },
+    {
+      "scenario": "L4-fast",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 63,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 15.173020362854004,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-fast-c34491f509804e5c941917e914448f61",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-fast\\report.png"
+    },
+    {
+      "scenario": "L4-group",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 53,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 12.959239959716797,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-group-655281ff02554c099b5ff17c11454e39",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-group\\report.png"
+    },
+    {
+      "scenario": "L4-pair",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 93,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 23.032060623168945,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-pair-54b902fc045d46c8bf9a1381041bbecf",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-pair\\report.png"
+    },
+    {
+      "scenario": "L4-pilot",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 72,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 17.814109802246094,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-pilot-0e55aca4c3ef4d1ca4698aad436837a3",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-pilot\\report.png"
+    },
+    {
+      "scenario": "L4-single",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 91,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 22.26256561279297,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-single-2db88bc90a2047419be2bfb36796e736",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-single\\report.png"
+    },
+    {
+      "scenario": "L4-swarm",
+      "sessionReady": true,
+      "recoveryRequired": false,
+      "frames": 84,
+      "errorCount": 0,
+      "audioSources": 5,
+      "audioListeners": 1,
+      "targetFrameRate": 60,
+      "vSyncCount": 0,
+      "sampledFramesPerSecond": 20.92473030090332,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L4-swarm-84a2d465ae314b6c95c363d7c07aeb10",
+      "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsFinal\\L4-swarm\\report.png"
+    }
+  ],
+  "visibleBounds": [
+    {
+      "scenario": "L1-boss",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L1-boss",
+      "sprite": "enemy_goblin_chieftain",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 213.15478515625,
+        "y": 586.6591796875,
+        "width": 149.11199951171875,
+        "height": 123.5625
+      }
+    },
+    {
+      "scenario": "L1-group",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L1-group",
+      "sprite": "guard",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6592407226562,
+        "width": 83.38497924804688,
+        "height": 81.1114501953125
+      }
+    },
+    {
+      "scenario": "L1-group",
+      "sprite": "goblin",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37200927734375,
+        "y": 640.1461791992188,
+        "width": 83.385009765625,
+        "height": 83.659423828125
+      }
+    },
+    {
+      "scenario": "L1-group",
+      "sprite": "archer",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 86.14544677734375
+      }
+    },
+    {
+      "scenario": "L1-pair",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L1-pair",
+      "sprite": "goblin",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.94740295410156,
+        "y": 586.6591796875,
+        "width": 83.38499450683594,
+        "height": 83.65948486328125
+      }
+    },
+    {
+      "scenario": "L1-pair",
+      "sprite": "goblin",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37200927734375,
+        "y": 640.1461791992188,
+        "width": 83.385009765625,
+        "height": 83.659423828125
+      }
+    },
+    {
+      "scenario": "L1-single",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L1-single",
+      "sprite": "goblin",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.94740295410156,
+        "y": 586.6591796875,
+        "width": 83.38499450683594,
+        "height": 83.65948486328125
+      }
+    },
+    {
+      "scenario": "L2-armored",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-armored",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 76.57440185546875
+      }
+    },
+    {
+      "scenario": "L2-armored",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-boss",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-boss",
+      "sprite": "enemy_boss2",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 213.15512084960938,
+        "y": 586.6592407226562,
+        "width": 149.11196899414062,
+        "height": 119.41998291015625
+      }
+    },
+    {
+      "scenario": "L2-elite",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-elite",
+      "sprite": "enemy_l02_elite_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 233.8470001220703,
+        "y": 586.6591796875,
+        "width": 81.58601379394531,
+        "height": 90.26995849609375
+      }
+    },
+    {
+      "scenario": "L2-fast",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-fast",
+      "sprite": "enemy_l02_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 83.9901123046875
+      }
+    },
+    {
+      "scenario": "L2-fast",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-fast",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-group",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-group",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.4890594482422,
+        "y": 586.5772094726562,
+        "width": 83.40144348144531,
+        "height": 76.5850830078125
+      }
+    },
+    {
+      "scenario": "L2-group",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-group",
+      "sprite": "enemy_l02_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 83.9901123046875
+      }
+    },
+    {
+      "scenario": "L2-pair",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-pair",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 76.57440185546875
+      }
+    },
+    {
+      "scenario": "L2-pair",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-pilot",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-pilot",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 76.57440185546875
+      }
+    },
+    {
+      "scenario": "L2-pilot",
+      "sprite": "enemy_l02_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 52.861083984375
+      }
+    },
+    {
+      "scenario": "L2-single",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-single",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 76.57440185546875
+      }
+    },
+    {
+      "scenario": "L2-swarm",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L2-swarm",
+      "sprite": "enemy_l02_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 76.57440185546875
+      }
+    },
+    {
+      "scenario": "L2-swarm",
+      "sprite": "enemy_l02_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461181640625,
+        "width": 83.38497924804688,
+        "height": 49.89691162109375
+      }
+    },
+    {
+      "scenario": "L2-swarm",
+      "sprite": "enemy_l02_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.1720581054688,
+        "width": 83.38497924804688,
+        "height": 49.89697265625
+      }
+    },
+    {
+      "scenario": "L3-armored",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-armored",
+      "sprite": "enemy_l03_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 74.5982666015625
+      }
+    },
+    {
+      "scenario": "L3-armored",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 307.0863952636719,
+        "y": 639.3662109375,
+        "width": 83.85879516601562,
+        "height": 59.8853759765625
+      }
+    },
+    {
+      "scenario": "L3-armored",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 307.0863952636719,
+        "y": 532.3921508789062,
+        "width": 83.85879516601562,
+        "height": 59.8853759765625
+      }
+    },
+    {
+      "scenario": "L3-boss",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-boss",
+      "sprite": "enemy_boss3",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 213.15586853027344,
+        "y": 586.6591796875,
+        "width": 149.1119842529297,
+        "height": 133.9808349609375
+      }
+    },
+    {
+      "scenario": "L3-elite",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-elite",
+      "sprite": "enemy_l03_elite_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 67.5172119140625
+      }
+    },
+    {
+      "scenario": "L3-fast",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-fast",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 59.44805908203125
+      }
+    },
+    {
+      "scenario": "L3-fast",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 59.4481201171875
+      }
+    },
+    {
+      "scenario": "L3-group",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-group",
+      "sprite": "enemy_l03_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 74.5982666015625
+      }
+    },
+    {
+      "scenario": "L3-group",
+      "sprite": "enemy_l03_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 56.81329345703125
+      }
+    },
+    {
+      "scenario": "L3-group",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 310.2860412597656,
+        "y": 532.9773559570312,
+        "width": 83.50375366210938,
+        "height": 59.5552978515625
+      }
+    },
+    {
+      "scenario": "L3-pair",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-pair",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 59.44805908203125
+      }
+    },
+    {
+      "scenario": "L3-pair",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 59.4481201171875
+      }
+    },
+    {
+      "scenario": "L3-pilot",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-pilot",
+      "sprite": "enemy_l03_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 59.44805908203125
+      }
+    },
+    {
+      "scenario": "L3-pilot",
+      "sprite": "enemy_l03_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 306.9569091796875,
+        "y": 639.3421630859375,
+        "width": 83.92230224609375,
+        "height": 57.31561279296875
+      }
+    },
+    {
+      "scenario": "L3-single",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-single",
+      "sprite": "enemy_l03_elite_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 67.5172119140625
+      }
+    },
+    {
+      "scenario": "L3-swarm",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L3-swarm",
+      "sprite": "enemy_l03_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6591796875,
+        "width": 83.38497924804688,
+        "height": 67.3525390625
+      }
+    },
+    {
+      "scenario": "L3-swarm",
+      "sprite": "enemy_l03_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 67.35260009765625
+      }
+    },
+    {
+      "scenario": "L3-swarm",
+      "sprite": "enemy_l03_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 67.35260009765625
+      }
+    },
+    {
+      "scenario": "L4-armored",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-armored",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6592407226562,
+        "width": 83.38497924804688,
+        "height": 77.20892333984375
+      }
+    },
+    {
+      "scenario": "L4-armored",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 77.208984375
+      }
+    },
+    {
+      "scenario": "L4-armored",
+      "sprite": "enemy_l04_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 56.21209716796875
+      }
+    },
+    {
+      "scenario": "L4-boss",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-boss",
+      "sprite": "enemy_boss4",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 204.80397033691406,
+        "y": 584.2444458007812,
+        "width": 150.03871154785156,
+        "height": 124.67108154296875
+      }
+    },
+    {
+      "scenario": "L4-elite",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-elite",
+      "sprite": "enemy_l04_elite_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 235.7462921142578,
+        "y": 586.6591796875,
+        "width": 77.78739929199219,
+        "height": 90.26995849609375
+      }
+    },
+    {
+      "scenario": "L4-fast",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-fast",
+      "sprite": "enemy_l04_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6592407226562,
+        "width": 83.38497924804688,
+        "height": 54.5587158203125
+      }
+    },
+    {
+      "scenario": "L4-fast",
+      "sprite": "enemy_l04_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 54.55877685546875
+      }
+    },
+    {
+      "scenario": "L4-fast",
+      "sprite": "enemy_l04_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 67.619873046875
+      }
+    },
+    {
+      "scenario": "L4-group",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-group",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 225.6303253173828,
+        "y": 585.3086547851562,
+        "width": 83.66163635253906,
+        "height": 77.4024658203125
+      }
+    },
+    {
+      "scenario": "L4-group",
+      "sprite": "enemy_l04_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 304.0549621582031,
+        "y": 638.795654296875,
+        "width": 84.30047607421875,
+        "height": 57.0875244140625
+      }
+    },
+    {
+      "scenario": "L4-group",
+      "sprite": "enemy_l04_fast",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.1721801757812,
+        "width": 83.38497924804688,
+        "height": 54.55877685546875
+      }
+    },
+    {
+      "scenario": "L4-pair",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-pair",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.18154907226562,
+        "y": 586.5220947265625,
+        "width": 83.41058349609375,
+        "height": 77.22479248046875
+      }
+    },
+    {
+      "scenario": "L4-pair",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 310.6061706542969,
+        "y": 640.0090942382812,
+        "width": 83.41058349609375,
+        "height": 77.224853515625
+      }
+    },
+    {
+      "scenario": "L4-pilot",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-pilot",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6592407226562,
+        "width": 83.38497924804688,
+        "height": 77.20892333984375
+      }
+    },
+    {
+      "scenario": "L4-pilot",
+      "sprite": "enemy_l04_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 77.208984375
+      }
+    },
+    {
+      "scenario": "L4-pilot",
+      "sprite": "enemy_l04_basic",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 56.21209716796875
+      }
+    },
+    {
+      "scenario": "L4-single",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-single",
+      "sprite": "enemy_l04_elite_armored",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 235.7462921142578,
+        "y": 586.6591796875,
+        "width": 77.78739929199219,
+        "height": 90.26995849609375
+      }
+    },
+    {
+      "scenario": "L4-swarm",
+      "sprite": "hero",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 18.631528854370117,
+        "y": 586.6592407226562,
+        "width": 111.18000793457031,
+        "height": 96.35076904296875
+      }
+    },
+    {
+      "scenario": "L4-swarm",
+      "sprite": "enemy_l04_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 232.947509765625,
+        "y": 586.6592407226562,
+        "width": 83.38497924804688,
+        "height": 67.61981201171875
+      }
+    },
+    {
+      "scenario": "L4-swarm",
+      "sprite": "enemy_l04_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 640.1461791992188,
+        "width": 83.38497924804688,
+        "height": 67.619873046875
+      }
+    },
+    {
+      "scenario": "L4-swarm",
+      "sprite": "enemy_l04_swarm",
+      "visible": {
+        "serializedVersion": "2",
+        "x": 311.37213134765625,
+        "y": 533.172119140625,
+        "width": 83.38497924804688,
+        "height": 67.619873046875
+      }
+    }
+  ]
+}

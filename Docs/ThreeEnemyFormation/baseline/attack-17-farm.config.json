@@ -1,0 +1,21 @@
+{
+  "Strategy": "specialist",
+  "Seed": 17,
+  "VirtualSeconds": 3600,
+  "WallSeconds": 60,
+  "MaxActions": 1000000,
+  "MaxEvents": 10000000,
+  "MaxSteps": 1000000,
+  "LogLimit": 10000,
+  "CampaignGoal": "account_lifecycle",
+  "TimeService": "verified_stub",
+  "DailyClaims": true,
+  "PowerPriority": [
+    "P001",
+    "P003",
+    "P002"
+  ],
+  "ResetIntervalSeconds": 1000000,
+  "FarmStage": "location-01.stage-10",
+  "Specialty": "Strength"
+}

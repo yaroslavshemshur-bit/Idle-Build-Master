@@ -102,7 +102,10 @@ old=json.loads((out/'before-catalog.json').read_text());new=json.loads((out/'aft
 enemies={x['id']:x for x in old['enemies']};newenc={x['id']:x for x in new['encounters']}
 audit=[]
 def role(id):return '/'.join(enemies[id]['tags']) or id.split('.')[-1].rsplit('-',1)[0]
-def budget(ids):return {key:sum(number(enemies[id][key]) for id in ids) for key in ['maxHp','minDamage','maxDamage']}
+def budget(ids):
+ result={key:sum(number(enemies[id][key]) for id in ids) for key in ['maxHp','minDamage','maxDamage']}
+ result.update({key+'PerSecond':sum(number(enemies[id][key])/enemies[id]['attackIntervalSeconds'] for id in ids) for key in ['minDamage','maxDamage']})
+ return result
 for e in old['encounters']:
  n=newenc[e['id']];ids=e['enemyIds'];nids=n['enemyIds'];b=budget(ids);a=budget(nids)
  audit.append(dict(id=e['id'],before=ids,after=nids,rolesBefore=[role(id) for id in ids],rolesAfter=[role(id) for id in nids],budgetBefore=b,budgetAfter=a,expBefore=e['expBudget'],expAfter=n['expBudget'],changed=ids!=nids))

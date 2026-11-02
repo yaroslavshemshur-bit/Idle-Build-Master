@@ -1,0 +1,1300 @@
+{
+  "after": {
+    "shop": {
+      "str": 0,
+      "vit": 0,
+      "agi": 0,
+      "dex": 0,
+      "offline": 0,
+      "carry": 0,
+      "frozenCap": 10800,
+      "appearance": 0,
+      "rare": 0,
+      "epic": 0,
+      "legendary": 0,
+      "autoPower": 0,
+      "instantReset": 0,
+      "recallChanges": 0,
+      "lastPower": "",
+      "bestResetCoefficient": "0",
+      "bestResetExponent": "0",
+      "settlements": "1",
+      "attempts": "0",
+      "paid": "0",
+      "hasOffer": false,
+      "hasAttempt": false,
+      "canAbandon": false,
+      "noAdsOwned": false,
+      "offer": {
+        "sequence": "",
+        "id": "",
+        "run": "",
+        "coefficient": "",
+        "exponent": "",
+        "cap": 0
+      },
+      "reward": {
+        "sequence": "",
+        "id": "",
+        "run": "",
+        "coefficient": "",
+        "exponent": "",
+        "cap": 0
+      },
+      "attemptId": "",
+      "profile": "",
+      "placement": "",
+      "run": "",
+      "target": "",
+      "state": 0
+    },
+    "carry": {
+      "temporary": false,
+      "selected": []
+    },
+    "rewards": {
+      "balance": "0",
+      "resets": "0",
+      "bosses": "0",
+      "days": "0",
+      "collections": "0",
+      "paidResets": "0",
+      "paidBosses": "0",
+      "paidDays": "0",
+      "paidCollections": "0",
+      "bossRunId": "",
+      "period": "",
+      "activeTicks": "0",
+      "lastHttpsTicks": "0",
+      "activityThrough": "0",
+      "initialized": true,
+      "loginEligible": false,
+      "loginClaimed": false,
+      "activeClaimed": false,
+      "activeCompleted": false
+    },
+    "pendingEquipment": [],
+    "profileId": "ce12-profile",
+    "runId": "ce12-run",
+    "stateRevision": "47",
+    "contentVersion": "content-expansion-v1",
+    "mechanicalHash": "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7",
+    "completedRunCount": "0",
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "cumulativeDamageTaken": {
+      "coefficient": "8134081929467246689182398942781781",
+      "exponent": "-41"
+    },
+    "progressExpTier": "0",
+    "resetUpgrades": [],
+    "stageEncounterRequirements": [
+      {
+        "id": "location-01.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-10",
+        "value": "10"
+      }
+    ],
+    "defeatedBosses": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "heroWasDowned": false,
+    "resetUnlocked": true,
+    "highestResetDepth": 210,
+    "resetTuningHash": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+    "highestAccountResetDepth": 210,
+    "lastReset": {
+      "operationId": "",
+      "previousRunId": "",
+      "newRunId": "",
+      "reward": {
+        "coefficient": "",
+        "exponent": ""
+      },
+      "balanceAfter": {
+        "coefficient": "",
+        "exponent": ""
+      },
+      "retention": 0.0,
+      "powers": [],
+      "slots": [],
+      "equipment": [],
+      "kept": [],
+      "pendingDiscarded": 0,
+      "unlockedIronConstitution": false,
+      "acknowledged": false
+    },
+    "hasResetReceipt": false,
+    "nextItemSequence": "1",
+    "schemaVersion": 7,
+    "rulesVersion": 4,
+    "numericVersion": 2,
+    "rngVersion": 1,
+    "discoveredStages": [
+      "location-03.boss",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-03",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "unlockedPowers": [
+      "P001",
+      "P002",
+      "P003",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022"
+    ],
+    "completedStages": [
+      "location-01.boss",
+      "location-01.stage-01",
+      "location-01.stage-02",
+      "location-01.stage-03",
+      "location-01.stage-04",
+      "location-01.stage-05",
+      "location-01.stage-06",
+      "location-01.stage-07",
+      "location-01.stage-08",
+      "location-01.stage-09",
+      "location-01.stage-10",
+      "location-02.boss",
+      "location-02.stage-01",
+      "location-02.stage-02",
+      "location-02.stage-03",
+      "location-02.stage-04",
+      "location-02.stage-05",
+      "location-02.stage-06",
+      "location-02.stage-07",
+      "location-02.stage-08",
+      "location-02.stage-09",
+      "location-02.stage-10",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "completedStageOrder": [
+      "location-01.stage-01",
+      "location-01.stage-02",
+      "location-01.stage-03",
+      "location-01.stage-04",
+      "location-01.stage-05",
+      "location-01.stage-06",
+      "location-01.stage-07",
+      "location-01.stage-08",
+      "location-01.stage-09",
+      "location-01.stage-10",
+      "location-01.boss",
+      "location-02.stage-01",
+      "location-02.stage-02",
+      "location-02.stage-03",
+      "location-02.stage-04",
+      "location-02.stage-05",
+      "location-02.stage-06",
+      "location-02.stage-07",
+      "location-02.stage-08",
+      "location-02.stage-09",
+      "location-02.stage-10",
+      "location-02.boss",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "ownedPowers": [],
+    "pendingPowerOffer": [],
+    "triggeredMilestones": [],
+    "pendingPowerChoiceMilestones": [],
+    "activePowerOfferMilestoneId": "",
+    "recentOperationIds": [],
+    "collectionCounters": [
+      {
+        "id": "C004",
+        "value": "0"
+      },
+      {
+        "id": "C010",
+        "value": "0"
+      }
+    ],
+    "purchasedStats": [
+      {
+        "id": "primary.vitality",
+        "value": "999999999999999"
+      }
+    ],
+    "stageRequiredClears": [
+      {
+        "id": "location-01.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-03",
+        "value": "0"
+      },
+      {
+        "id": "location-03.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-10",
+        "value": "10"
+      }
+    ],
+    "collectionClaims": [],
+    "collectionRulesVersion": 2,
+    "selectedStageId": "location-03.stage-03",
+    "offlineTargetStageId": "",
+    "autoPush": false,
+    "exp": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "inventory": [],
+    "equippedItems": [],
+    "encounterId": "location-03.encounter-021",
+    "combatTime": "6738956",
+    "nextScheduleSequence": "140",
+    "nextActorSequence": "5",
+    "nextEffectSequence": "1",
+    "combatActive": true,
+    "encounterRewardClaimed": false,
+    "actors": [
+      {
+        "instanceId": "1",
+        "definitionId": "hero",
+        "hpCoefficient": "10000000000000002",
+        "hpExponent": "1",
+        "maxHpCoefficient": "10000000000000002",
+        "maxHpExponent": "1",
+        "isHero": true,
+        "distanceFromHero": 0.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "6900936",
+        "regenAnchorAt": "6726490",
+        "regenAnchorHpCoefficient": "1000000000000000199999999981601143",
+        "regenAnchorHpExponent": "-16"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "location-03.slot-021.swarm-1",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 1.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "6882920",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      },
+      {
+        "instanceId": "3",
+        "definitionId": "location-03.slot-021.swarm-2",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 2.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "6882920",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      },
+      {
+        "instanceId": "4",
+        "definitionId": "location-03.slot-021.swarm-3",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 3.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "6882920",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      }
+    ],
+    "effects": [],
+    "powerCooldowns": [],
+    "pendingEvents": [
+      {
+        "due": "6882920",
+        "sequence": "137",
+        "ownerId": "2",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-1",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "6882920",
+        "sequence": "138",
+        "ownerId": "3",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-2",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "6882920",
+        "sequence": "139",
+        "ownerId": "4",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-3",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "6900936",
+        "sequence": "121",
+        "ownerId": "1",
+        "ownerRevision": "1",
+        "definitionId": "hero",
+        "priority": 100,
+        "kind": 0
+      }
+    ],
+    "pausedEvents": [],
+    "downedStartedAt": "0",
+    "downedAttackPolicy": 0,
+    "bossPhaseId": "",
+    "bossEnteredAt": "0",
+    "bossCounter": "0",
+    "bossTransitionRevision": "0",
+    "rootSeed": "1212",
+    "combatRng": {
+      "state": "13936706862013853217",
+      "increment": "6550228469869656865"
+    },
+    "lootRng": {
+      "state": "8699810486843233201",
+      "increment": "16361781391268797877"
+    },
+    "offersRng": {
+      "state": "15203555953068266316",
+      "increment": "16422283012518820899"
+    },
+    "offlineRng": {
+      "state": "1134118426969585994",
+      "increment": "8032106527437665527"
+    },
+    "offlineAccountedThroughUtc": "2026-11-02T18:19:17.1267836Z",
+    "offlineResidual": "0.042375555",
+    "offlineLastOperationId": "offline:639292403461793490:639292403512644156",
+    "offlineSuspended": true
+  },
+  "before": {
+    "shop": {
+      "str": 0,
+      "vit": 0,
+      "agi": 0,
+      "dex": 0,
+      "offline": 0,
+      "carry": 0,
+      "frozenCap": 10800,
+      "appearance": 0,
+      "rare": 0,
+      "epic": 0,
+      "legendary": 0,
+      "autoPower": 0,
+      "instantReset": 0,
+      "recallChanges": 0,
+      "lastPower": "",
+      "bestResetCoefficient": "0",
+      "bestResetExponent": "0",
+      "settlements": "0",
+      "attempts": "0",
+      "paid": "0",
+      "hasOffer": false,
+      "hasAttempt": false,
+      "canAbandon": false,
+      "noAdsOwned": false,
+      "offer": {
+        "sequence": "",
+        "id": "",
+        "run": "",
+        "coefficient": "",
+        "exponent": "",
+        "cap": 0
+      },
+      "reward": {
+        "sequence": "",
+        "id": "",
+        "run": "",
+        "coefficient": "",
+        "exponent": "",
+        "cap": 0
+      },
+      "attemptId": "",
+      "profile": "",
+      "placement": "",
+      "run": "",
+      "target": "",
+      "state": 0
+    },
+    "carry": {
+      "temporary": false,
+      "selected": []
+    },
+    "rewards": {
+      "balance": "0",
+      "resets": "0",
+      "bosses": "0",
+      "days": "0",
+      "collections": "0",
+      "paidResets": "0",
+      "paidBosses": "0",
+      "paidDays": "0",
+      "paidCollections": "0",
+      "bossRunId": "",
+      "period": "",
+      "activeTicks": "0",
+      "lastHttpsTicks": "0",
+      "activityThrough": "0",
+      "initialized": true,
+      "loginEligible": false,
+      "loginClaimed": false,
+      "activeClaimed": false,
+      "activeCompleted": false
+    },
+    "pendingEquipment": [],
+    "profileId": "ce12-profile",
+    "runId": "ce12-run",
+    "stateRevision": "23",
+    "contentVersion": "content-expansion-v1",
+    "mechanicalHash": "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7",
+    "completedRunCount": "0",
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "cumulativeDamageTaken": {
+      "coefficient": "4007823733681457700940729333600883",
+      "exponent": "-41"
+    },
+    "progressExpTier": "0",
+    "resetUpgrades": [],
+    "stageEncounterRequirements": [
+      {
+        "id": "location-01.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-10",
+        "value": "10"
+      }
+    ],
+    "defeatedBosses": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "heroWasDowned": false,
+    "resetUnlocked": true,
+    "highestResetDepth": 210,
+    "resetTuningHash": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+    "highestAccountResetDepth": 210,
+    "lastReset": {
+      "operationId": "",
+      "previousRunId": "",
+      "newRunId": "",
+      "reward": {
+        "coefficient": "",
+        "exponent": ""
+      },
+      "balanceAfter": {
+        "coefficient": "",
+        "exponent": ""
+      },
+      "retention": 0.0,
+      "powers": [],
+      "slots": [],
+      "equipment": [],
+      "kept": [],
+      "pendingDiscarded": 0,
+      "unlockedIronConstitution": false,
+      "acknowledged": false
+    },
+    "hasResetReceipt": false,
+    "nextItemSequence": "1",
+    "schemaVersion": 7,
+    "rulesVersion": 4,
+    "numericVersion": 2,
+    "rngVersion": 1,
+    "discoveredStages": [
+      "location-03.boss",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-03",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "unlockedPowers": [
+      "P001",
+      "P002",
+      "P003",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022"
+    ],
+    "completedStages": [
+      "location-01.boss",
+      "location-01.stage-01",
+      "location-01.stage-02",
+      "location-01.stage-03",
+      "location-01.stage-04",
+      "location-01.stage-05",
+      "location-01.stage-06",
+      "location-01.stage-07",
+      "location-01.stage-08",
+      "location-01.stage-09",
+      "location-01.stage-10",
+      "location-02.boss",
+      "location-02.stage-01",
+      "location-02.stage-02",
+      "location-02.stage-03",
+      "location-02.stage-04",
+      "location-02.stage-05",
+      "location-02.stage-06",
+      "location-02.stage-07",
+      "location-02.stage-08",
+      "location-02.stage-09",
+      "location-02.stage-10",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "completedStageOrder": [
+      "location-01.stage-01",
+      "location-01.stage-02",
+      "location-01.stage-03",
+      "location-01.stage-04",
+      "location-01.stage-05",
+      "location-01.stage-06",
+      "location-01.stage-07",
+      "location-01.stage-08",
+      "location-01.stage-09",
+      "location-01.stage-10",
+      "location-01.boss",
+      "location-02.stage-01",
+      "location-02.stage-02",
+      "location-02.stage-03",
+      "location-02.stage-04",
+      "location-02.stage-05",
+      "location-02.stage-06",
+      "location-02.stage-07",
+      "location-02.stage-08",
+      "location-02.stage-09",
+      "location-02.stage-10",
+      "location-02.boss",
+      "location-03.stage-01",
+      "location-03.stage-02",
+      "location-03.stage-04",
+      "location-03.stage-05",
+      "location-03.stage-06",
+      "location-03.stage-07",
+      "location-03.stage-08",
+      "location-03.stage-09",
+      "location-03.stage-10"
+    ],
+    "ownedPowers": [],
+    "pendingPowerOffer": [],
+    "triggeredMilestones": [],
+    "pendingPowerChoiceMilestones": [],
+    "activePowerOfferMilestoneId": "",
+    "recentOperationIds": [],
+    "collectionCounters": [],
+    "purchasedStats": [
+      {
+        "id": "primary.vitality",
+        "value": "999999999999999"
+      }
+    ],
+    "stageRequiredClears": [
+      {
+        "id": "location-01.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-01.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-03",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-02.stage-10",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-01",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-02",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-03",
+        "value": "0"
+      },
+      {
+        "id": "location-03.stage-04",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-05",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-06",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-07",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-08",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-09",
+        "value": "10"
+      },
+      {
+        "id": "location-03.stage-10",
+        "value": "10"
+      }
+    ],
+    "collectionClaims": [],
+    "collectionRulesVersion": 2,
+    "selectedStageId": "location-03.stage-03",
+    "offlineTargetStageId": "",
+    "autoPush": false,
+    "exp": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "inventory": [],
+    "equippedItems": [],
+    "encounterId": "location-03.encounter-021",
+    "combatTime": "3423307",
+    "nextScheduleSequence": "71",
+    "nextActorSequence": "5",
+    "nextEffectSequence": "1",
+    "combatActive": true,
+    "encounterRewardClaimed": false,
+    "actors": [
+      {
+        "instanceId": "1",
+        "definitionId": "hero",
+        "hpCoefficient": "10000000000000002",
+        "hpExponent": "1",
+        "maxHpCoefficient": "10000000000000002",
+        "maxHpExponent": "1",
+        "isHero": true,
+        "distanceFromHero": 0.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "3943392",
+        "regenAnchorAt": "3285030",
+        "regenAnchorHpCoefficient": "1000000000000000199999999976705047",
+        "regenAnchorHpExponent": "-16"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "location-03.slot-021.swarm-1",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 1.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "3441460",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      },
+      {
+        "instanceId": "3",
+        "definitionId": "location-03.slot-021.swarm-2",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 2.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "3441460",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      },
+      {
+        "instanceId": "4",
+        "definitionId": "location-03.slot-021.swarm-3",
+        "hpCoefficient": "17199203637824855",
+        "hpExponent": "-11",
+        "maxHpCoefficient": "17199203637824855",
+        "maxHpExponent": "-11",
+        "isHero": false,
+        "distanceFromHero": 3.0,
+        "stunnedUntil": "0",
+        "life": 0,
+        "attackClockRevision": "1",
+        "nextAttackAt": "3441460",
+        "regenAnchorAt": "0",
+        "regenAnchorHpCoefficient": "17199203637824855",
+        "regenAnchorHpExponent": "-11"
+      }
+    ],
+    "effects": [],
+    "powerCooldowns": [],
+    "pendingEvents": [
+      {
+        "due": "3441460",
+        "sequence": "68",
+        "ownerId": "2",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-1",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "3441460",
+        "sequence": "69",
+        "ownerId": "3",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-2",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "3441460",
+        "sequence": "70",
+        "ownerId": "4",
+        "ownerRevision": "1",
+        "definitionId": "location-03.slot-021.swarm-3",
+        "priority": 100,
+        "kind": 0
+      },
+      {
+        "due": "3943392",
+        "sequence": "61",
+        "ownerId": "1",
+        "ownerRevision": "1",
+        "definitionId": "hero",
+        "priority": 100,
+        "kind": 0
+      }
+    ],
+    "pausedEvents": [],
+    "downedStartedAt": "0",
+    "downedAttackPolicy": 0,
+    "bossPhaseId": "",
+    "bossEnteredAt": "0",
+    "bossCounter": "0",
+    "bossTransitionRevision": "0",
+    "rootSeed": "1212",
+    "combatRng": {
+      "state": "3838547167814185154",
+      "increment": "6550228469869656865"
+    },
+    "lootRng": {
+      "state": "8699810486843233201",
+      "increment": "16361781391268797877"
+    },
+    "offersRng": {
+      "state": "15203555953068266316",
+      "increment": "16422283012518820899"
+    },
+    "offlineRng": {
+      "state": "1134118426969585994",
+      "increment": "8032106527437665527"
+    },
+    "offlineAccountedThroughUtc": "2026-11-02T18:19:06.179349Z",
+    "offlineResidual": "0",
+    "offlineLastOperationId": "",
+    "offlineSuspended": true
+  },
+  "first": {
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 95,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 22.384218215942383,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-Reload-c684e4ddce5548dc9c594e2282f78920",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsPersistenceFinal\\first\\report.png"
+  },
+  "reload": {
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 91,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 21.38042449951172,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-Reload-c684e4ddce5548dc9c594e2282f78920",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsPersistenceFinal\\reload\\report.png"
+  },
+  "profile": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-Reload-c684e4ddce5548dc9c594e2282f78920"
+}

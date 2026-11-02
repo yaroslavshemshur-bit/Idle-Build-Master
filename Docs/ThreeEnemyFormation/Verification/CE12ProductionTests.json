@@ -1,0 +1,216 @@
+{
+  "status": "completed",
+  "duration": 4.28,
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.AllStagedPowerEffectsAndApprovedBalanceParametersArePublishedExactly",
+      "Status": "Passed",
+      "Duration": 0.4300408,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.AppearanceAdvancesTheBattlePaletteAndResetEchoUsesTheRecordedBest",
+      "Status": "Passed",
+      "Duration": 0.1663066,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(1,\"hobgoblin-bulwark\")",
+      "Status": "Passed",
+      "Duration": 0.1280894,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(2,\"quarry-sigil\")",
+      "Status": "Passed",
+      "Duration": 0.0667653,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(3,\"scout-charm\")",
+      "Status": "Passed",
+      "Duration": 0.0647865,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(4,\"warden-heart\")",
+      "Status": "Passed",
+      "Duration": 0.2415764,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"duplicate\")",
+      "Status": "Passed",
+      "Duration": 0.1388278,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"missing-reference\")",
+      "Status": "Passed",
+      "Duration": 0.1785801,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"negative-chance\")",
+      "Status": "Passed",
+      "Duration": 0.1825324,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"nan-chance\")",
+      "Status": "Passed",
+      "Duration": 0.1499491,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"unsupported-tuple\")",
+      "Status": "Passed",
+      "Duration": 0.1480434,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.LoadedProductionCatalogHasCompleteUniqueGraphAndExactStamp",
+      "Status": "Passed",
+      "Duration": 0.1372972,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.Location01DataAndBothAssetGuidsSurvivePublication",
+      "Status": "Passed",
+      "Duration": 0.1228466,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.PriorShopAndCollectionReceiptsSurviveMissingExpansionFields",
+      "Status": "Passed",
+      "Duration": 0.137517,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionBypassActuallyReducesEnemyBlock(\"P005\",\"P005.block-bypass\")",
+      "Status": "Passed",
+      "Duration": 0.084064,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionBypassActuallyReducesEnemyBlock(\"P007\",\"P007.block-bypass\")",
+      "Status": "Passed",
+      "Duration": 0.0628497,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"quarry-sigil\")",
+      "Status": "Passed",
+      "Duration": 0.1405127,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"scout-charm\")",
+      "Status": "Passed",
+      "Duration": 0.0696208,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"warden-heart\")",
+      "Status": "Passed",
+      "Duration": 0.0699777,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionP009AccuracyFiveFeedsP017ConversionWithoutBlockMultiplier",
+      "Status": "Passed",
+      "Duration": 0.1362619,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(2,240)",
+      "Status": "Passed",
+      "Duration": 0.1252178,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(3,310)",
+      "Status": "Passed",
+      "Duration": 0.1976505,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(4,360)",
+      "Status": "Passed",
+      "Duration": 0.1990378,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.PurchasedLootWeightChangesTheRealRarityDraw(\"rare\",0.3d,Rare)",
+      "Status": "Passed",
+      "Duration": 0.0713069,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.PurchasedLootWeightChangesTheRealRarityDraw(\"epic\",0.45d,Epic)",
+      "Status": "Passed",
+      "Duration": 0.0664247,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.PurchasedLootWeightChangesTheRealRarityDraw(\"legendary\",0.6d,Legendary)",
+      "Status": "Passed",
+      "Duration": 0.1242762,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.RecallOnlyConsumesOffersContainingTheLastChosenPower(\"P001\",True)",
+      "Status": "Passed",
+      "Duration": 0.0883829,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.RecallOnlyConsumesOffersContainingTheLastChosenPower(\"P025\",False)",
+      "Status": "Passed",
+      "Duration": 0.1303492,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE12ProductionTests.TakingVitalityPowerBetweenBattlesUpdatesRetainedHeroBeforeSaving",
+      "Status": "Passed",
+      "Duration": 0.073684,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
