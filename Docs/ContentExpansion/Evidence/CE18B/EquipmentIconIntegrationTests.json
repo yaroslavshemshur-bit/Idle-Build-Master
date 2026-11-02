@@ -1,0 +1,82 @@
+{
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.13,
+    "summary": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.NamedAccessorySharesArtAcrossEquipmentQueueWorldAndCollection",
+        "Status": "Passed",
+        "Duration": 0.0484686,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-weapon\",\"Weapon\",\"item_procedural_weapon\")",
+        "Status": "Passed",
+        "Duration": 0.0183913,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-head\",\"Head\",\"item_procedural_head\")",
+        "Status": "Passed",
+        "Duration": 0.0070351,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-chest\",\"Chest\",\"item_procedural_chest\")",
+        "Status": "Passed",
+        "Duration": 0.0069854,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-gloves\",\"Gloves\",\"item_procedural_gloves\")",
+        "Status": "Passed",
+        "Duration": 0.006816,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-boots\",\"Boots\",\"item_procedural_boots\")",
+        "Status": "Passed",
+        "Duration": 0.0061388,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"procedural-accessory\",\"Accessory\",\"item_procedural_accessory\")",
+        "Status": "Passed",
+        "Duration": 0.0065034,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.RealCardUsesDedicatedImportedItemArt(\"hobgoblin-bulwark\",\"Accessory\",\"item_hobgoblin_bulwark\")",
+        "Status": "Passed",
+        "Duration": 0.0055263,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIconIntegrationTests.UnknownAndEmptyItemsKeepTheCorrectSlotFallback",
+        "Status": "Passed",
+        "Duration": 0.0061196,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.EquipmentIconIntegrationTests",
+  "utc": "2026-11-02T02:30:20.3610582Z",
+  "includeExplicit": false
+}

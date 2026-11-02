@@ -643,7 +643,7 @@ namespace IBM.Presentation.UI
                 if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);}
                 a.hud.damage.gameObject.SetActive(false);
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
-                a.visual.body.color=Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white;
+                a.visual.body.color=catalog.ActorTint(a.data.DefinitionId)*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);
             }
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}

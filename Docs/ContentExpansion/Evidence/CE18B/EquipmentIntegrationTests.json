@@ -1,0 +1,47 @@
+{
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.39,
+    "summary": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIntegrationTests.CurrentNewRunCommandClearsSlotsWithoutChangingOldProjection",
+        "Status": "Passed",
+        "Duration": 0.0851861,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIntegrationTests.EquipmentCommandUpdatesSlotAndHeroStatsAndSurvivesSaveLoad",
+        "Status": "Passed",
+        "Duration": 0.1151113,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIntegrationTests.NamedItemUsesAuthoredEffectSeparatelyFromProceduralStats",
+        "Status": "Passed",
+        "Duration": 0.0631657,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.EquipmentIntegrationTests.ProjectionIsEquippedOnlyImmutableAndPreservesAllAffixes",
+        "Status": "Passed",
+        "Duration": 0.1105202,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.EquipmentIntegrationTests",
+  "utc": "2026-11-02T02:30:23.7482414Z",
+  "includeExplicit": false
+}

@@ -33,6 +33,9 @@ namespace IBM.Tests.EditMode
                 var store=new Store();Field(game,"_saves",new SaveCoordinator(new UnityJsonSaveCodec(),store,content,versions));game.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));
                 var hero=root.GetComponentInChildren<HeroScreenPresenter>(true);hero.combatFeedback=null;hero.settingsRuntime=null;
                 var world=new GameObject("IsolatedCombatVisuals");world.transform.SetParent(root.transform,false);hero.worldRoot=world.transform;
+                // The production scene supplies its camera externally to UiRoot; isolated prefab tests must do the same.
+                var cameraObject=new GameObject("IsolatedResetCamera");cameraObject.transform.SetParent(root.transform,false);
+                hero.worldCamera=cameraObject.AddComponent<Camera>();hero.worldCamera.orthographic=true;canvas.worldCamera=hero.worldCamera;
                 Invoke(hero,"Awake");Invoke(hero.view.reset,"Awake");
                 var port=(IHeroScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});hero.Bind(port);
                 test(hero,game,store);

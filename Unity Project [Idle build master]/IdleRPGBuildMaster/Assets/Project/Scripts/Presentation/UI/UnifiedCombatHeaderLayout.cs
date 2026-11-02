@@ -16,7 +16,7 @@ namespace IBM.Presentation.UI
             Place(settings,.98f*w-side,top,side,side);
             Place(collections,.98f*w-side,top+side+gap,side,side);
             Place(reward,.98f*w-side,top+2*(side+gap),side,side);
-            if(auto!=null&&auto.parent==transform&&auto.GetSiblingIndex()!=transform.childCount-1)auto.SetAsLastSibling();
+            // Authoring and lower-window builders place AUTO above panels. Never raise it over an opened modal here.
             Place(auto,.72f*w,(1-LowerWindowLayout.Top)*h+(LowerInset-92)*s,.28f*w,94*s);
         }
         void LateUpdate()=>Apply();

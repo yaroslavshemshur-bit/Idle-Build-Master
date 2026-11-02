@@ -163,7 +163,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.scroll.verticalScrollbarVisibility,Is.EqualTo(UnityEngine.UI.ScrollRect.ScrollbarVisibility.Permanent));
                 Assert.That(panel.scroll.verticalScrollbar.gameObject.activeSelf,Is.True);
                 panel.SelectTab(1);panel.Reflow();
-                Assert.That(panel.VisibleCount,Is.EqualTo(10));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("powers.browser.locked")));
+                Assert.That(panel.VisibleCount,Is.EqualTo(25));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("powers.browser.locked")));
                 Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").Data.Power.Effects,Is.Not.Empty);Assert.That(port.commands,Is.Zero);
             },0);
         }
@@ -178,7 +178,7 @@ namespace IBM.Tests.EditMode
                 panel.libraryTab.onClick.Invoke();panel.Reflow();panel.scroll.verticalNormalizedPosition=.2f;
                 panel.currentTab.onClick.Invoke();panel.Reflow();Assert.That(panel.scroll.verticalNormalizedPosition,Is.EqualTo(.45f).Within(.01));
                 panel.libraryTab.onClick.Invoke();panel.Reflow();Assert.That(panel.scroll.verticalNormalizedPosition,Is.EqualTo(.2f).Within(.01));
-                Assert.That(panel.Rows.Count,Is.EqualTo(10));Assert.That(rows.All(x=>panel.Rows.Contains(x)),Is.True);
+                Assert.That(panel.Rows.Count,Is.EqualTo(25));Assert.That(rows.All(x=>panel.Rows.Contains(x)),Is.True);
             });
         }
         [Test] public void ChangedMembershipKeepsVisibleStableIdInsteadOfJumpingToStart()
@@ -272,7 +272,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.scroll.viewport.rect.height,Is.GreaterThan(100));
                 Assert.That(((RectTransform)panel.scroll.verticalScrollbar.transform).rect.width,Is.EqualTo(48));
                 Assert.That(panel.scroll.verticalScrollbar.gameObject.activeSelf,Is.True);panel.scroll.verticalNormalizedPosition=0;
-                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.Rows[9].transform);
+                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.Rows[24].transform);
                 Assert.That(bounds.min.y,Is.EqualTo(panel.scroll.viewport.rect.yMin).Within(1));Assert.That(port.commands,Is.Zero);
             });
         }

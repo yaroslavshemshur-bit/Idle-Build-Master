@@ -14,6 +14,15 @@ namespace IBM.Presentation.UI
         public ActorBounds[] actorBounds=Array.Empty<ActorBounds>();
         public Rect VisibleBounds(Sprite sprite)
         {foreach(var item in actorBounds)if(item.sprite==sprite)return item.local;return new Rect(sprite.bounds.min,sprite.bounds.size);}
+        [Serializable] public struct ActorPalette { public string locationId; public Color tint; }
+        public ActorPalette[] actorPalettes=Array.Empty<ActorPalette>();
+        public Color ActorTint(string definitionId)
+        {
+            if(string.IsNullOrEmpty(definitionId)||!definitionId.Contains(".slot-"))return Color.white;
+            foreach(var entry in actorPalettes)
+                if(definitionId.StartsWith(entry.locationId+".",StringComparison.Ordinal)&&entry.tint.a>0)return entry.tint;
+            return Color.white;
+        }
         public TMP_FontAsset font;
         [Serializable] public struct LocationBackdrop { public string locationId; public Sprite sprite; }
         public LocationBackdrop[] locationBackdrops=Array.Empty<LocationBackdrop>();

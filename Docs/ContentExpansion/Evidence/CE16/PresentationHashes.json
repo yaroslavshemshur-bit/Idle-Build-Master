@@ -1,0 +1,16 @@
+{
+  "ordinaryActors": 910,
+  "bosses": 3,
+  "powers": 25,
+  "namedItems": 4,
+  "timedStatusAliases": 5,
+  "catalogs": {
+    "PowerChoicePresentation.asset": "fa9cd1c6d7335a79c7acbc0c1fe51cc70a81bad1702b6a63fd591580030f5ff6",
+    "PowersBrowserPresentation.asset": "6583b3f8c5f9ab3c9f588664b0ed04e0098caf5fe9f2747f397cbfa42f79c3c3",
+    "HeroScreenCatalog.asset": "c049a2a678cae7f9fe557c7aa852b5174e967475cadebc2c5b709fa8b3a42336",
+    "EquipmentScreenCatalog.asset": "bb9e1a3099de22d55b315d398fdb25f5c43a897a4ec259c825a390c5593b135f",
+    "CollectionsCatalog.asset": "6bb3de923a7b7329484b16ad42c3365264d2e25d92b6e0f8bb38a3aec96c76eb",
+    "WorldScreenCatalog.asset": "4392920729cf73cb288b7d0bc8a0af658057379aeb4d160afde45bb9896e0b02",
+    "../../../Resources/CombatParticipant/ArtBounds.asset": "edc63c7fe7130532f0ec7eddb2e6e5eacef5fcd4a607473672de4387db83e76f"
+  }
+}

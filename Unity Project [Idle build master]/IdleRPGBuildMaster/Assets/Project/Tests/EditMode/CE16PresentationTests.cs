@@ -1,0 +1,134 @@
+using System;
+using System.Linq;
+using IBM.Authoring;
+using IBM.Presentation.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace IBM.Tests.EditMode
+{
+    public sealed class CE16PresentationTests
+    {
+        const string Root = "Assets/Project/Content/Authoring/Presentation/";
+        static T Load<T>(string name) where T : UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(Root+name+".asset");
+        static GameContentAsset Content => AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
+        [Test] public void AllTwentyFivePowersUseTheSameExplicitIconsInChoiceAndBrowser()
+        {
+            var choice=Load<PowerPresentationCatalog>("PowerChoicePresentation");
+            var browser=Load<PowerPresentationCatalog>("PowersBrowserPresentation");
+            Assert.That(Content.powers.Length,Is.EqualTo(25));
+            Assert.That(choice.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(25));
+            Assert.That(browser.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(25));
+            foreach(var power in Content.powers)
+            {
+                Assert.That(choice.Find(power.id),Is.Not.Null,power.id);
+                Assert.That(choice.Find(power.id).icon,Is.Not.Null,power.id);
+                Assert.That(browser.Find(power.id).icon,Is.SameAs(choice.Find(power.id).icon),power.id);
+                Assert.That(choice.Find(power.id).icon,Is.Not.SameAs(choice.fallbackIcon),power.id);
+            }
+        }
+        [Test] public void EveryProductionEnemyHasExactBattleAndPortraitBindings()
+        {
+            var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");var world=Load<WorldScreenCatalog>("WorldScreenCatalog");
+            Assert.That(Content.enemies.Length,Is.EqualTo(1154));
+            foreach(var enemy in Content.enemies)
+            {
+                Assert.That(hero.Sprite(enemy.id),Is.Not.Null,enemy.id);
+                Assert.That(world.art.Any(a=>a.id=="portrait."+enemy.id&&a.sprite!=null),Is.True,enemy.id);
+                var visible=hero.VisibleBounds(hero.Sprite(enemy.id));Assert.That(visible.width,Is.GreaterThan(0));Assert.That(visible.height,Is.GreaterThan(0));
+            }
+            Assert.That(hero.entries.GroupBy(e=>e.id).All(g=>g.Count()==1),Is.True);
+            Assert.That(world.art.GroupBy(e=>e.id).All(g=>g.Count()==1),Is.True);
+        }
+        [TestCase("location-02")] [TestCase("location-03")] [TestCase("location-04")]
+        public void EachExpansionLocationHasDistinctRoleSilhouettesAndAnAuthoredBackground(string location)
+        {
+            var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");var world=Load<WorldScreenCatalog>("WorldScreenCatalog");
+            var ids=Content.enemies.Where(e=>e.id.StartsWith(location+".slot-",StringComparison.Ordinal)).Select(e=>e.id).ToArray();
+            Assert.That(ids.Select(hero.Sprite).Distinct().Count(),Is.GreaterThanOrEqualTo(3));
+            Assert.That(hero.Backdrop(location),Is.Not.Null);Assert.That(hero.Backdrop(location),Is.Not.SameAs(hero.backdrop));
+            Assert.That(world.LocationThumbnail(location),Is.Not.Null);Assert.That(world.LocationThumbnail(location),Is.Not.SameAs(hero.backdrop));
+            Assert.That(AssetDatabase.GetAssetPath(world.LocationThumbnail(location)),Does.Contain("thumbnail"));
+            Assert.That(hero.ActorTint(ids[0]),Is.Not.EqualTo(Color.white));
+            Assert.That(hero.ActorTint("location-01.slot-001.grunt-1"),Is.EqualTo(Color.white));
+        }
+        [TestCase("location-02.quarry-overseer")] [TestCase("location-03.raider-captain")] [TestCase("location-04.citadel-warden")]
+        public void BossesUseDedicatedSpritesWithVisibleBounds(string id)
+        {
+            var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");var sprite=hero.Sprite(id);
+            Assert.That(sprite,Is.Not.Null);Assert.That(AssetDatabase.GetAssetPath(sprite),Does.Contain("enemy_boss"));
+            Assert.That(hero.actorBounds.Any(a=>a.sprite==sprite&&a.local.width>0),Is.True);
+            Assert.That(hero.ActorTint(id),Is.EqualTo(Color.white));
+            var portrait=Load<WorldScreenCatalog>("WorldScreenCatalog").EnemyPortrait(id);
+            var crop=Resources.Load<CombatParticipantArt>("CombatParticipant/ArtBounds").Bounds(portrait);
+            Assert.That(crop.width,Is.GreaterThan(0).And.LessThanOrEqualTo(1));Assert.That(crop.height,Is.GreaterThan(0).And.LessThan(1));
+            Assert.That(crop.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(crop.yMax,Is.LessThanOrEqualTo(1));
+        }
+        [TestCase("quarry-sigil","C006")] [TestCase("scout-charm","C007")] [TestCase("warden-heart","C008")]
+        public void NamedItemCollectionsAndWorldUseOneImageAndEveryEffectHasAnIcon(string id,string collection)
+        {
+            var equipment=Load<EquipmentScreenCatalog>("EquipmentScreenCatalog");var collections=Load<CollectionsCatalog>("CollectionsCatalog");
+            var world=Load<WorldScreenCatalog>("WorldScreenCatalog");var icon=equipment.ItemSprite(id);
+            Assert.That(icon,Is.Not.Null);Assert.That(collections.Icon(collection),Is.SameAs(icon));Assert.That(world.Sprite(id),Is.SameAs(icon));
+            foreach(var effect in Content.items.Single(i=>i.id==id).effectIds)Assert.That(equipment.EffectSprite(effect),Is.Not.Null,effect);
+        }
+        [Test] public void TimedStatusesHaveIconsInsteadOfExperienceFallback()
+        {
+            var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");
+            foreach(var id in new[]{"P013.str","P016.as","P016.ev","P020.debuff","P021.as"})
+            {Assert.That(hero.Sprite(id),Is.Not.Null,id);Assert.That(hero.Sprite(id),Is.Not.SameAs(hero.Sprite("exp")),id);}
+        }
+        [UnityEngine.TestTools.UnityTest] public System.Collections.IEnumerator ModalRaycastsBlockAutoAndClosingRestoresItsHitTarget()
+        {
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
+            var eventObject=new GameObject("IsolatedRaycastEvents");
+            try
+            {
+                var events=eventObject.AddComponent<UnityEngine.EventSystems.EventSystem>();
+                var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;
+                var view=root.GetComponentInChildren<HeroScreenView>(true);var layout=view.GetComponent<UnifiedCombatHeaderLayout>();
+                var raycaster=root.GetComponent<UnityEngine.UI.GraphicRaycaster>();
+                Canvas.ForceUpdateCanvases();layout.Apply();Canvas.ForceUpdateCanvases();
+                foreach(var modal in new[]{view.settings.transform,view.dialog.transform})
+                {
+                    modal.gameObject.SetActive(true);modal.SetAsLastSibling();
+                    if(modal==view.settings.transform)view.settings.Reflow();
+                    layout.Apply();Canvas.ForceUpdateCanvases();yield return null;
+                    var pointer=new UnityEngine.EventSystems.PointerEventData(events){position=RectTransformUtility.WorldToScreenPoint(null,layout.auto.TransformPoint(layout.auto.rect.center))};
+                    var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();raycaster.Raycast(pointer,hits);
+                    Assert.That(hits.Count,Is.GreaterThan(0),"point="+pointer.position+" screen="+Screen.width+"x"+Screen.height+" canvas="+canvas.pixelRect+" auto="+layout.auto.rect+" registered="+UnityEngine.UI.GraphicRegistry.GetGraphicsForCanvas(canvas).Count);Assert.That(hits[0].gameObject.transform.IsChildOf(modal),Is.True,hits[0].gameObject.name);
+                    modal.gameObject.SetActive(false);layout.Apply();Canvas.ForceUpdateCanvases();yield return null;hits.Clear();raycaster.Raycast(pointer,hits);
+                    Assert.That(hits.Count,Is.GreaterThan(0));Assert.That(hits[0].gameObject.transform.IsChildOf(layout.auto),Is.True,hits[0].gameObject.name);
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(eventObject);}
+        }
+        [TestCase(1206,2622)] [TestCase(1080,1800)]
+        public void HeaderLayoutKeepsAutoBelowOpenedModalWithoutMovingOrDisablingIt(int width,int height)
+        {
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
+            try
+            {
+                root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(width,height);
+                var view=root.GetComponentInChildren<HeroScreenView>(true);var layout=view.GetComponent<UnifiedCombatHeaderLayout>();
+                Canvas.ForceUpdateCanvases();layout.Apply();var position=layout.auto.anchoredPosition;
+                foreach(var modal in new[]{view.settings.transform,view.dialog.transform})
+                {
+                    modal.gameObject.SetActive(true);modal.SetAsLastSibling();
+                    for(int i=0;i<10;i++)layout.Apply();
+                    var common=layout.auto.parent;
+                    while(!modal.IsChildOf(common))common=common.parent;
+                    Transform autoBranch=layout.auto,modalBranch=modal;
+                    while(autoBranch.parent!=common)autoBranch=autoBranch.parent;
+                    while(modalBranch.parent!=common)modalBranch=modalBranch.parent;
+                    Assert.That(autoBranch.GetSiblingIndex(),Is.LessThan(modalBranch.GetSiblingIndex()));
+                    Assert.That(layout.auto.anchoredPosition,Is.EqualTo(position));Assert.That(layout.auto.gameObject.activeSelf,Is.True);
+                    modal.gameObject.SetActive(false);
+                }
+                layout.Apply();Assert.That(layout.auto.GetSiblingIndex(),Is.GreaterThan(view.panel.GetSiblingIndex()));
+            }
+            finally{UnityEngine.Object.DestroyImmediate(root);}
+        }
+    }
+}
