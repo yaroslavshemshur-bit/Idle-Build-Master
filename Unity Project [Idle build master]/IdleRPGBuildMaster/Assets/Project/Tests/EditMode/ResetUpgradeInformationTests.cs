@@ -39,9 +39,9 @@ namespace IBM.Tests.EditMode
             var state=State(82);state.Account.DefeatedBosses.Clear();var session=new GameSession(state,content);
             var before=Encode(session);var snapshot=session.ReadResetScreen();
             var partial=ResetScreenProjection.Information(snapshot,"exp",1,null);
-            Assert.That(Parameter(partial,"r05.batch"),Is.EqualTo("~4"));
-            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("~82"));
-            Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo("~"+string.Format(GameLocalization.Text("r05.level"),4)));
+            Assert.That(Parameter(partial,"r05.batch"),Is.EqualTo("4"));
+            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("82"));
+            Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo(string.Format(GameLocalization.Text("r05.level"),4)));
             var locked=ResetScreenProjection.Information(snapshot,"compression",0,null);
             Assert.That(Parameter(locked,"r05.status"),Is.EqualTo(GameLocalization.Text("r05.locked")));
             Assert.That(Parameter(locked,"r05.unlock"),Is.EqualTo(GameLocalization.Text("reset.gate.boss2")));
@@ -147,7 +147,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(popup.Scroll.verticalNormalizedPosition,Is.EqualTo(.4f).Within(.01));
                 panel.SelectMode(1);GameLocalization.SetLanguage("ru");popup.RefreshContent();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.exp.name")));
-                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("~10"));
+                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("10"));
                 panel.Rows.Single(r=>r.Data.Id=="equipment").info.onClick.Invoke();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.equipment.name")));
                 Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo("0%"));

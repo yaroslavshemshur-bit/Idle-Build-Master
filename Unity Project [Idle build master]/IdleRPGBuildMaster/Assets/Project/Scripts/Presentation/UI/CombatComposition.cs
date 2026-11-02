@@ -35,6 +35,13 @@ namespace IBM.Presentation.UI
             float h=viewport.yMax-bottom,w=Mathf.Max(viewport.width,h*aspect);h=w/aspect;
             return new Rect(viewport.center.x-w/2,bottom,w,h);
         }
+        public static float HudOffset(Rect safe,int slot,int initialCount)
+        {
+            if(initialCount>3||slot!=1)return 0;
+            float s=safe.width/1206f;
+            // The upper rear bar must end before the fixed chest column.
+            return Mathf.Min(0,.86f*safe.width-8*s-(.81f*safe.width+205*s/2));
+        }
     }
     public sealed class CombatSlots
     {

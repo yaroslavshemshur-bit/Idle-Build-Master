@@ -96,6 +96,10 @@ internal sealed class RunResult
     public object Final { get; set; }
     public List<object> CombatSamples { get; set; } = [];
     public List<object> RouteSamples { get; set; } = [];
+    public List<object> PayoutSamples { get; set; } = [];
+    public object FarmObservation { get; set; }
+    public int ItemsGenerated { get; set; }
+    public GameSnapshotDto FinalSnapshot { get; set; }
     public string DecisionDigest { get; set; }
     public string StateDigest { get; set; }
     public List<Row> Journal { get; set; } = [];
@@ -128,7 +132,7 @@ internal static class Program
             {
                 if (i + 1 == args.Length || !args[i].StartsWith("--") || !options.TryAdd(args[i], args[i + 1])) throw new ArgumentException("Use --config file --out new-directory");
             }
-            if (options.Keys.Any(x => !new[]{"--config","--out","--expect-source","--expect-content","--expect-balance"}.Contains(x))) throw new ArgumentException("Unknown argument");
+            if (options.Keys.Any(x => !new[]{"--config","--out","--expect-source","--expect-content","--expect-balance","--catalog","--initial"}.Contains(x))) throw new ArgumentException("Unknown argument");
             var config = options.TryGetValue("--config", out var file) ? ReadConfig(File.ReadAllText(file)) : new Config();
             config.Validate();
             if(options.TryGetValue("--expect-source",out var expectedSource)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedSource,SourceHash(root)))throw new ArgumentException("Source hash mismatch; replay refused");
@@ -155,12 +159,13 @@ internal static class Program
             RunResult result; Engine engine = null;
             try
             {
-                engine = new Engine(root);
+                engine = new Engine(root,options.GetValueOrDefault("--catalog"));
                 Volatile.Write(ref dataProvenance, JsonSerializer.Serialize(new { engine.Versions, engine.Hashes, contentHash = engine.Content.MechanicalHash, balanceHash = engine.Balance.MechanicalHash,
                     collectionRules = CollectionRules.Version, resetTuningHash = engine.Reset.Hash, shopSignature = engine.Shop.Signature, shopSignatureHash=Hash(engine.Shop.Signature), catalogTargets=engine.Targets }, Compact));
                 if(options.TryGetValue("--expect-content",out var expectedContent)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedContent,engine.Content.MechanicalHash))throw new ArgumentException("Content hash mismatch; replay refused");
                 if(options.TryGetValue("--expect-balance",out var expectedBalance)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedBalance,engine.Balance.MechanicalHash))throw new ArgumentException("Balance hash mismatch; replay refused");
-                result = Simulate(engine, config, watch, () => cancelled);
+                var initial=options.TryGetValue("--initial",out var initialPath)?JsonSerializer.Deserialize<GameSnapshotDto>(File.ReadAllText(initialPath),Json).ToState(engine.Content,engine.Versions):null;
+                result = Simulate(engine, config, watch, () => cancelled,initial==null?null:engine.Restore(initial));
             }
             catch (Exception ex) { result = new RunResult { Stop = "error", Error = ex.ToString() }; }
             if (Interlocked.CompareExchange(ref finished, 1, 0) != 0) { Thread.Sleep(100); return 2; }
@@ -193,6 +198,8 @@ internal static class Program
         string sampledEncounter = ""; long sampleStart = 0, firstKill = -1; int sampleKills = 0;
         GameNumber sampleDamage = GameNumber.Zero;
         var bossEntries = new HashSet<string>();
+        int firstResetDepth=-1;bool returned=false;
+        long farmStart=-1;GameNumber farmExpStart=GameNumber.Zero;int farmItemsStart=0;
         var equippedSince = new Dictionary<ulong, long>();
         var earned = GameNumber.Zero; var spent = GameNumber.Zero; var discarded = GameNumber.Zero; var resetEarned = GameNumber.Zero;
         long crystalEarned = 0, crystalSpent = 0;
@@ -204,16 +211,16 @@ internal static class Program
             decisions.AppendData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(row, Compact) + "\n"));
             if (r.Journal.Count < c.LogLimit) r.Journal.Add(row); else r.OmittedRows++;
         }
-        void Observe(GameState before, GameState after, bool reset)
+        void Observe(GameState before, GameState after, bool reset, bool advance=false)
         {
             string key = after.Run.RunId + ":" + after.Combat.EncounterId.Value + ":" + after.Combat.NextActorSequence;
-            if (after.Combat.Active && key != sampledEncounter)
+            if ((after.Combat.Active && key != sampledEncounter) || (advance&&!before.Combat.Active&&after.Combat.Actors.Count>0))
             {
-                sampledEncounter = key; sampleStart = now; firstKill = -1; sampleKills = 0; sampleDamage = GameNumber.Zero;
+                sampledEncounter = key; sampleStart = now-(advance?after.Combat.Time.Microseconds-before.Combat.Time.Microseconds:0); firstKill = -1; sampleKills = 0; sampleDamage = GameNumber.Zero;
                 if (engine.Content.Stages[after.Run.SelectedStageId].IsBossStage && bossEntries.Add(after.Run.RunId+":"+after.Run.SelectedStageId.Value))
                     r.RouteSamples.Add(new { kind="boss-entry", time=now, snapshot=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash) });
             }
-            if (before.Combat.Active)
+            if (advance)
             {
                 int kills = after.Combat.Actors.Count(x=>!x.IsHero && x.Life==ActorLifeState.Dead);
                 if(kills>sampleKills && firstKill<0) firstKill=now-sampleStart;
@@ -225,6 +232,13 @@ internal static class Program
             if(reset || after.Run.CompletedStages.Except(before.Run.CompletedStages).Any(x=>engine.Content.Stages[x].IsBossStage))
                 r.RouteSamples.Add(new { kind=reset?"reset":"boss-win", time=now, snapshot=GameSnapshotDto.FromState(reset?before:after,engine.Content.MechanicalHash) });
             var delta = after.Run.Exp.Subtract(before.Run.Exp);
+            int newItems=after.Run.Inventory.Count(x=>!before.Run.Inventory.Any(y=>y.InstanceId==x.InstanceId));
+            r.ItemsGenerated+=newItems;
+            if(!reset&&!before.Combat.Active&&!before.Combat.EncounterRewardClaimed&&!string.IsNullOrEmpty(before.Combat.EncounterId.Value)&&delta.CompareTo(GameNumber.Zero)>0)
+                r.PayoutSamples.Add(new{time=now,encounter=before.Combat.EncounterId.Value,exp=Number(delta),items=newItems});
+            if(reset&&firstResetDepth<0)firstResetDepth=before.Run.HighestResetDepth;
+            if(firstResetDepth>=0&&!returned&&!reset&&after.Run.HighestResetDepth>=firstResetDepth)
+            {returned=true;r.RouteSamples.Add(new{kind="return-depth",time=now,snapshot=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash)});}
             if (reset) discarded = discarded.Add(before.Run.Exp);
             else if (delta.CompareTo(GameNumber.Zero) > 0) earned = earned.Add(delta);
             else spent = spent.Add(GameNumber.Zero.Subtract(delta));
@@ -331,7 +345,7 @@ internal static class Program
                         if (intent.Kind == "shop") r.ShopPurchases++;
                         if (intent.Kind == "reset-upgrade") r.ResetUpgradePurchases++;
                         if (intent.Kind == "carry-select") r.GuaranteedSelected++;
-                        if (intent.Kind == "farm") {r.FarmCommands++;inFight=false;}
+                        if (intent.Kind == "farm") {r.FarmCommands++;inFight=false;if(farmStart<0){farmStart=now;farmExpStart=earned;farmItemsStart=r.ItemsGenerated;}}
                         if (intent.Kind == "reset")
                         {
                             r.Resets++; if (r.CompletedRunMicroseconds.Count < c.LogLimit) r.CompletedRunMicroseconds.Add(now - lastReset);
@@ -357,7 +371,7 @@ internal static class Program
                 if (elapsed < 0) throw new InvalidOperationException("Combat clock moved backwards");
                 now += elapsed; r.Events += step.Advance.ProcessedEvents;
                 if (step.HeroWasDowned) { r.Deaths++; Log("death", after.Run.SelectedStageId.Value); }
-                Observe(before, after, false);
+                Observe(before, after, false,true);
                 if (step.Advance.Status == AdvanceStatus.Faulted) { r.Stop = "scheduler_fault"; r.Error = step.Advance.Diagnostic; break; }
                 if (elapsed == 0 && step.Advance.ProcessedEvents == 0 && before.Revision == after.Revision) { r.Stop = "cannot_advance"; break; }
             }
@@ -374,6 +388,8 @@ internal static class Program
             dailyClaims=c.TimeService=="verified_stub"?(int?)services.DailyClaims:null,timeCommands=c.TimeService=="verified_stub"?(int?)services.TimeCommands:null,
             verifiedLabAds=c.AdService=="verified_stub"?(int?)services.AdGrants:null};
         var final = session.CaptureAtSafePoint();
+        r.FinalSnapshot=GameSnapshotDto.FromState(final,engine.Content.MechanicalHash);
+        if(farmStart>=0)r.FarmObservation=new{start=farmStart,duration=now-farmStart,exp=Number(earned.Subtract(farmExpStart)),items=r.ItemsGenerated-farmItemsStart};
         r.Final = new { exp = Number(final.Run.Exp), resetPoints = Number(final.Account.ResetPoints), crystals = final.Account.Rewards.Balance.ToString(), stage = final.Run.SelectedStageId.Value,
             progressExpTier=final.Account.ProgressExpTier,progressExpFactor=Number(ProgressExpRules.Factor(final.Account)),cumulativeDamageTaken=Number(final.Account.CumulativeDamageTaken),
             eligiblePowers=final.Account.UnlockedPowers.Order().Select(x=>x.Value).ToArray(),ownedPowers=final.Run.OwnedPowers.Order().Select(x=>x.Value).ToArray(),

@@ -440,7 +440,7 @@ namespace IBM.Presentation.UI
         }
         private void PrepareReset()
         {
-            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
+            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset||port.Read(mode).PowerOffer.Count>0)return;
             if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();return;}
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
@@ -654,7 +654,8 @@ namespace IBM.Presentation.UI
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x+clickWidth/2,hudTop),uiCamera,out var localTop);
                 var root=(RectTransform)a.hud.transform;root.anchorMin=root.anchorMax=Vector2.one*.5f;root.pivot=new Vector2(.5f,0);
                 root.anchoredPosition=localFoot;root.sizeDelta=new Vector2((localTop.x-localFoot.x)*2,localTop.y-localFoot.y);
-                if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);}
+                if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);
+                    var anchored=a.hud.compactRoot.anchoredPosition;anchored.x=CombatComposition.HudOffset(rect,a.slot,combatSlots.InitialEnemyCount)*units;a.hud.compactRoot.anchoredPosition=anchored;}
                 a.hud.damage.gameObject.SetActive(false);
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=(a.data.Hero ? HeroPalettes[model.Appearance] : catalog.ActorTint(a.data.DefinitionId))*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);

@@ -75,6 +75,8 @@ namespace IBM.Tests.EditMode
             Assert.That(upper.x,Is.EqualTo(.81f*width).Within(.01));Assert.That(lower.x,Is.EqualTo(upper.x));
             Assert.That(front.y,Is.EqualTo(hero.y));Assert.That(upper.y-hero.y,Is.EqualTo(hero.y-lower.y).Within(.01));
             Assert.That(lower.y,Is.GreaterThan(safe.y+.525f*safe.height+92*width/1206f));
+            float barRight=upper.x+CombatComposition.HudOffset(safe,1,3)+205*width/1206f/2;
+            Assert.That(barRight,Is.LessThan(safe.x+.86f*width));
             for(int count=1;count<=3;count++)for(int slot=0;slot<count;slot++)
                 Assert.That(CombatComposition.Foot(safe,slot,false,out _,count),Is.EqualTo(CombatComposition.Foot(safe,slot,false,out _,3)));
         }

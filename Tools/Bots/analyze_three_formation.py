@@ -44,6 +44,19 @@ def metrics(report):
   values['предметы (разобраны игроком)']=items
   values['предметы/мин']=items/max(1,seconds)*60
  if r.get('CompletedFights',0):values['EXP/наблюдённую победу (граница ±1 выплаты)']=number(r['ExpEarned'])/r['CompletedFights']
+ if 'PayoutSamples' in r:
+  payouts=r['PayoutSamples'];values['победы с выплатой']=len(payouts)
+  values['предметы выданы']=r['ItemsGenerated'];values['предметы/мин']=r['ItemsGenerated']/max(1,seconds)*60
+  if payouts:values['EXP/победу с выплатой']=sum(number(x['exp']) for x in payouts)/len(payouts)
+  farm=r.get('FarmObservation')
+  if farm and farm['duration']>=600e6:
+   window=[x for x in payouts if farm['start']<x['time']<=farm['start']+600e6]
+   values['фарм, первые 600с: победы']=len(window)
+   values['фарм, первые 600с: EXP/мин']=sum(number(x['exp']) for x in window)/10
+   values['фарм, первые 600с: предметы/мин']=sum(x['items'] for x in window)/10
+  resets=[x for x in r.get('RouteSamples',[]) if x['kind']=='reset']
+  returns=[x for x in r.get('RouteSamples',[]) if x['kind']=='return-depth']
+  if resets and returns:values['возврат после первого сброса, сек']=(returns[0]['time']-resets[0]['time'])/1e6
  for route in r.get('RouteSamples',[]):
   snap=route['snapshot']; name=route['kind']+':'+snap['selectedStageId']
   values.setdefault(name+', сек',route['time']/1e6)
@@ -68,6 +81,11 @@ if sys.argv[1]=='ranges':
  (out/'BaselineRanges.json').write_text(json.dumps(ranges,ensure_ascii=False,indent=2),encoding='utf-8')
  print('Recorded pre-tuning ranges',len(before));sys.exit()
 after=reports('after')|reports('after-guard')
+for path in (out/'refined').glob('*.json'):
+ if path.name.endswith('config.json') or path.name=='ledger.json':continue
+ report=json.loads(path.read_text(encoding='utf-8-sig'))
+ phase,name=path.stem.split('-',1)
+ (before if phase=='before' else after)[name]=report
 rows=[]
 for name,b in before.items():
  if name not in after:continue
