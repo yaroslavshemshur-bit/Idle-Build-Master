@@ -11,6 +11,7 @@ namespace IBM.Application
         public int Strength, Vitality, Agility, Dexterity, Offline, Carry;
         public int Appearance, Rare, Epic, Legendary, AutoPower, InstantReset;
         public int RecallChanges;
+        public bool NoAdsOwned {get; internal set;}
         public bool RecallEnabled=>AutoPower>0 && (RecallChanges&1)==0;
         public string LastPower;
         public GameNumber BestResetReward;

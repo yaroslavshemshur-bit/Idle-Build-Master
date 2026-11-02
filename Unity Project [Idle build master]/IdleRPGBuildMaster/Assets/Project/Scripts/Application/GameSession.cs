@@ -974,6 +974,13 @@ namespace IBM.Application
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
+            if(command is ActivateNoAdsCommand noAds)
+            {
+                if(noAds.Entitlement.ProfileId!=draft.Account.ProfileId || noAds.Entitlement.ProductId!=NoAdsBilling.ProductId)return "PurchaseMismatch";
+                if(draft.Account.Shop.NoAdsOwned)return "AlreadyOwned";
+                draft.Account.Shop.NoAdsOwned=true;
+                return null;
+            }
             if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
             if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);

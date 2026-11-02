@@ -11,15 +11,16 @@ namespace IBM.Application
         readonly Func<double> seconds;
         readonly Action<bool> showing;
         readonly IAdvertisementProvider provider;
+        readonly Func<bool> ownsNoAds;
         string timerAttempt,queuedAttempt;double checkStarted;
         AdvertisementOutcome? queuedResult;
         bool video,request;
         public string Error {get;private set;}
-        public bool Available=>provider.Available;
+        public bool Available=>ownsNoAds() || provider.Available;
         public bool Busy=>video||request;
         public AdvertisementRuntime(Func<AdvertisementRewards> read,Func<GameCommand,CommandResult> execute,Func<long> revision,
-            Func<double> seconds,Action<bool> showing,IAdvertisementProvider provider=null)
-        {this.read=read;this.execute=execute;this.revision=revision;this.seconds=seconds;this.showing=showing;this.provider=provider??new UnavailableAdvertisementProvider();}
+            Func<double> seconds,Action<bool> showing,IAdvertisementProvider provider=null,Func<bool> ownsNoAds=null)
+        {this.read=read;this.execute=execute;this.revision=revision;this.seconds=seconds;this.showing=showing;this.provider=provider??new UnavailableAdvertisementProvider();this.ownsNoAds=ownsNoAds??(()=>false);}
         string Op()=>Guid.NewGuid().ToString("N");
         bool Send(string id,AdvertisementAction action,AdvertisementOutcome result=AdvertisementOutcome.Unknown)
         {
@@ -42,10 +43,12 @@ namespace IBM.Application
             if(!Available){Error="AdUnavailable";return;}
             var a=read();if(a.Pending||Busy){Error="AdPending";return;}
             if(placement=="offline.exp"&&a.Offer==null){Error="OfflineOfferExpired";return;}
+            bool withoutVideo=ownsNoAds();
             CommandResult r;
-            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="reset.carry"?run:a.Offer?.SettlementId,a.AttemptSequence,placement));}
+            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="reset.carry"?run:a.Offer?.SettlementId,a.AttemptSequence,placement,withoutVideo));}
             catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException){Error="SaveUnavailable";return;}
             if(r.Status!=CommandStatus.Applied){Error=r.Reason;return;}
+            if(withoutVideo){Error=null;return;}
             var attempt=read().Attempt;
             video=true;showing(true);
             AdvertisementOutcome outcome=AdvertisementOutcome.Unknown;
