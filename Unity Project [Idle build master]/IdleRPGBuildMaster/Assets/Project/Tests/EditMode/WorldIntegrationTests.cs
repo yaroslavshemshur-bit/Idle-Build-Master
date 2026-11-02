@@ -128,7 +128,7 @@ namespace IBM.Tests.EditMode
                 LowerWindowLayout.Apply(h.view);Canvas.ForceUpdateCanvases();
                 var card=w.LocationRows[0];card.title.text=lang=="ru"?"1. Очень длинное название локации у дальнего каменного перевала":"1. A very long location name beyond the distant mountain crossing";
                 card.SizeLocationTitle();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.locationsScroll.content);Canvas.ForceUpdateCanvases();card.title.ForceMeshUpdate(true,true);
-                Assert.That(card.title.rectTransform.rect.height,Is.GreaterThanOrEqualTo(card.title.preferredHeight-.5f));
+                Assert.That(card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.EqualTo(260));
                 Assert.That(card.title.textInfo.characterCount,Is.GreaterThan(10));
                 Assert.That(card.illustration.GetComponentInParent<UnityEngine.UI.Mask>().showMaskGraphic,Is.False);
                 w.OpenSource("location-01.boss");Canvas.ForceUpdateCanvases();
@@ -143,7 +143,7 @@ namespace IBM.Tests.EditMode
             });
         }
         [TestCase("ru")] [TestCase("en")]
-        public void LargeLocationCountersGrowCardInsteadOfOverlappingProgress(string lang)
+        public void LargeLocationCountersKeepUniformCardHeight(string lang)
         {
             WithUI((h,g,s)=>
             {
@@ -151,7 +151,7 @@ namespace IBM.Tests.EditMode
                 var w=h.view.world;w.BindPort(new WorldFixture{Snapshot=data});h.OpenWorld();Canvas.ForceUpdateCanvases();
                 var row=w.LocationRows[0];row.SizeLocationTitle();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.locationsScroll.content);Canvas.ForceUpdateCanvases();
                 Assert.That(row.description.rectTransform.rect.height,Is.GreaterThanOrEqualTo(row.description.preferredHeight-.5f));
-                Assert.That(row.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.GreaterThan(260));Assert.IsEmpty(s.Bytes);
+                Assert.That(row.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.EqualTo(260));Assert.IsEmpty(s.Bytes);
             });
         }
         [Test] public void CurrentCompletedLocationKeepsBothCurrentAndBossStatusesWithoutOverlap()

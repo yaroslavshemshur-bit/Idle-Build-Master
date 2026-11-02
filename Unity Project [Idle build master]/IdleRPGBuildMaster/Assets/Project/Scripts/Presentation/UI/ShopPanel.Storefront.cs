@@ -94,6 +94,13 @@ namespace IBM.Presentation.UI
 
         void ShowOffers(bool bundles)
         {
+            var card=(RectTransform)storeRows.parent;
+            var available=storefront.rect;
+            if(available.height>0)
+            {
+                float fraction=Mathf.Min(.88f,available.width*(bundles?1.45f:2.12f)/available.height);
+                LowerWindowLayout.Bounds(card,.035f,(1-fraction)*.5f,.965f,(1+fraction)*.5f);
+            }
             storeHeading.text = T("Сокровищница","Treasury");
             gemsTabLabel.text = T("Кристаллы","Crystals"); bundlesTabLabel.text = T("Наборы","Bundles");
             gemsTabLabel.GetComponentInParent<Button>().image.sprite = Resources.Load<Sprite>(bundles ? "InfoPopup/panel_cream" : "InfoPopup/button_gold");
@@ -113,19 +120,21 @@ namespace IBM.Presentation.UI
                 field.color = OfferColors[bundles ? i+1 : i]; LowerWindowLayout.Bounds(field.rectTransform,.011f,.045f,.989f,.955f);
                 var illustration = Picture("Art",row.transform,StoreArt(offer.art));
                 LowerWindowLayout.Bounds(illustration.rectTransform,.025f,.11f,.26f,.89f);
-                StoreText(row.transform,T(offer.ru,offer.en),40,.285f,.62f,.95f,.92f,Color.white,true);
+                StoreText(row.transform,T(offer.ru,offer.en),54,.27f,.59f,.975f,.94f,Color.white,true);
                 var quantity = offer.crystals.ToString("N0",System.Globalization.CultureInfo.InvariantCulture).Replace(',', ' ');
-                StoreText(row.transform,quantity + T(" кристаллов"," crystals"),36,.285f,.32f,.76f,.62f,new Color(1,.88f,.54f),true);
-                StoreText(row.transform,T(offer.ruDetail,offer.enDetail),28,.285f,.08f,.77f,.32f,Color.white,false);
+                StoreText(row.transform,quantity + T(" кристаллов"," crystals"),46,.27f,.33f,.76f,.59f,new Color(1,.88f,.54f),true);
+                StoreText(row.transform,T(offer.ruDetail,offer.enDetail),36,.27f,.07f,.74f,.33f,Color.white,false);
                 var tag = Picture("Price",row.transform,Resources.Load<Sprite>("InfoPopup/button_gold"),true);
-                LowerWindowLayout.Bounds(tag.rectTransform,.775f,.16f,.966f,.55f);
-                var price = Label(tag.transform,36); price.text = "$" + offer.dollars; DisplayTypography.Apply(price,false);
+                LowerWindowLayout.Bounds(tag.rectTransform,.755f,.14f,.968f,.59f);
+                var fit=tag.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;fit.aspectRatio=2.25f;
+                var price = Label(tag.transform,48); price.text = "$" + offer.dollars; DisplayTypography.Apply(price,false);
             }
         }
         void StoreText(Transform parent,string value,int size,float x0,float y0,float x1,float y1,Color color,bool bold)
         {
             var text = Label(parent,size); LowerWindowLayout.Bounds(text.rectTransform,x0,y0,x1,y1);
-            text.text = value; text.color = color; text.enableAutoSizing = true; text.fontSizeMax = size; text.fontSizeMin = 21;
+            text.text = value; text.color = color; text.enableAutoSizing = true; text.fontSizeMax = size; text.fontSizeMin = 30;
             text.alignment = TextAlignmentOptions.MidlineLeft; if (bold) DisplayTypography.Apply(text,true);
         }
     }

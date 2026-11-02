@@ -1833,6 +1833,7 @@
     {"key":"world.stages","text":"Stages"},
     {"key":"world.preview","text":"Browsing does not change combat"},
     {"key":"world.farm","text":"Farm here"},
+    {"key":"world.boss.gate","text":"Defeat the boss of region {0}"},
     {"key":"world.progress","text":"Stages completed:"},
     {"key":"world.here","text":"You are here"},
     {"key":"world.boss.defeated","text":"Boss defeated"},

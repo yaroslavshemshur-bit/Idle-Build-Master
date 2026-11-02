@@ -103,7 +103,8 @@ namespace IBM.Presentation.UI
             {
                 var row=Row(locations,i++,locationPrefab,locationsScroll.content,OpenLocation);row.Bind(l.Id,Data.RunId);
                 row.title.text=LocationName(l);row.SetThumbnail(catalog.LocationThumbnail(l.Id));
-                row.description.text=l.Accessible?T("progress")+" "+l.Completed+" / "+l.Total:Reason(l.Stages[0]);
+                row.description.text=l.Accessible?T("stages")+" "+UiNumber.Format(IBM.Domain.GameNumber.FromInt64(l.Completed))+" / "+UiNumber.Format(IBM.Domain.GameNumber.FromInt64(l.Total)):
+                    l.Number>1?string.Format(T("boss.gate"),l.Number-1):Reason(l.Stages[0]);
                 row.status.text=l.BossDefeated?T("boss.defeated"):l.Current?"":l.Accessible?T("location.available"):T("location.locked");
                 row.status.color=l.BossDefeated?catalog.completed:catalog.shared.ink;
                 if(row.statusBadge!=null)row.statusBadge.SetActive(l.Current);
