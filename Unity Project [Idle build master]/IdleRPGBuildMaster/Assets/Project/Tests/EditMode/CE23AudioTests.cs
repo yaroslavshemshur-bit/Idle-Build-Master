@@ -110,6 +110,18 @@ namespace IBM.Tests.EditMode
             }
             finally { Object.DestroyImmediate(root); }
         }
+        [Test] public void DisabledSelectableDoesNotRespondEvenWhenInteractableIsTrue()
+        {
+            var root=new GameObject("DisabledAudioControl",typeof(RectTransform),typeof(Button));
+            try
+            {
+                var audio=root.AddComponent<GameAudioManager>();var button=root.GetComponent<Button>();var cue=root.AddComponent<UiAudioClick>();cue.Bind(button,audio);
+                Assert.That(cue.CanRespond,Is.True);button.enabled=false;
+                Assert.That(button.interactable,Is.True);Assert.That(cue.CanRespond,Is.False);
+                button.enabled=true;button.interactable=false;Assert.That(cue.CanRespond,Is.False);
+            }
+            finally{Object.DestroyImmediate(root);}
+        }
         [Test] public void ProductionCatalogHasAllFiveShortMonoCues()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<SettingsScreenCatalog>("Assets/Project/Content/Authoring/Presentation/SettingsScreenCatalog.asset");

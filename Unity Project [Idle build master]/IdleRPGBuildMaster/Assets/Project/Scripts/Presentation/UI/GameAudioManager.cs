@@ -14,6 +14,7 @@ namespace IBM.Presentation.UI
         readonly List<AudioSource> ownedSources = new List<AudioSource>();
         readonly AudioCueLimiter limiter = new AudioCueLimiter();
         bool paused, unfocused;
+        float soundVolume;
         AudioListener ownedListener;
         UiAudioBindings bindings;
         bool ownsBindings;
@@ -52,7 +53,7 @@ namespace IBM.Presentation.UI
         }
         public void Play(string id)
         {
-            if (!isActiveAndEnabled || paused || unfocused || settings == null || settings.Current.sound <= 0) return;
+            if (!isActiveAndEnabled || paused || unfocused || settings == null || soundVolume <= 0) return;
             var clip = catalog == null ? null : catalog.Sound(id);
             if (clip == null) return;
             int slot = limiter.Acquire(id, Time.unscaledTimeAsDouble, clip.length);
@@ -64,6 +65,7 @@ namespace IBM.Presentation.UI
         {
             if (settings == null) return;
             var value = settings.Current;
+            soundVolume = value.sound;
             foreach (var source in voices) if (source != null) source.volume = value.sound;
             if (soundSource != null) soundSource.volume = value.sound;
             if (value.sound <= 0) StopEffects();

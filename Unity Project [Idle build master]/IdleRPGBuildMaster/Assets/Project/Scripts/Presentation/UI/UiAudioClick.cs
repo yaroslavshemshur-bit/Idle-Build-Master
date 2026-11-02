@@ -10,7 +10,8 @@ namespace IBM.Presentation.UI
         Selectable button;
         GameAudioManager audioManager;
         public void Bind(Selectable control, GameAudioManager manager) { button = control; audioManager = manager; }
-        void Play() { if (isActiveAndEnabled && button != null && button.IsInteractable() && audioManager != null) audioManager.Play("ui.click"); }
+        public bool CanRespond => isActiveAndEnabled && button != null && button.isActiveAndEnabled && button.IsInteractable() && audioManager != null;
+        void Play() { if (CanRespond) audioManager.Play("ui.click"); }
         public void OnPointerDown(PointerEventData data) { if (data.button == PointerEventData.InputButton.Left) Play(); }
         public void OnSubmit(BaseEventData data) { Play(); }
     }
