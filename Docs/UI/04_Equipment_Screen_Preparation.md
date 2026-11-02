@@ -42,7 +42,7 @@ Git: `feature/equipment-game-integration` создана от `dev` / `ea57903`;
 - Генератор дропа, старое внутреннее хранение экземпляров, save migration и экран replace/discard в этой задаче не изменялись. Правило новых количеств аффиксов пока является утверждённым дизайном, а не миграцией старого генератора.
 - Проверены реальные callbacks вкладок, осмотра и справки; read-only проекция и значение аффикса; RU/EN (391 ключ, совпадение/уникальность); пустые слоты, именованный предмет без процедурных статов, 1/2/3 свойства, длинные названия/эффекты, большое число, сетки 3/2/1 колонок. В узких карточках подписи ограниченно масштабируются до 18, числа — 18–24; заголовок и особое свойство увеличивают высоту, панель прокручивается.
 - Unity 6000.6.5f1: компиляция без ошибок/предупреждений. Game View 1206×2622 и 1080×1920 с Safe Area; при коротком экране content 902, viewport около 718.56. Отчёт: [Equipment-Layout-Checks.json](Verification/Equipment-Layout-Checks.json). Это интеграционные/editor-проверки; новый прогон NUnit Test Runner и device build не заявляются.
-- Скриншоты в `Assets/Screenshots/`: `Equipment-RU-1206.png`, `Equipment-EN-1206.png`, `Equipment-Short-Safe.png`, `Equipment-Long-Text.png`, `Equipment-Empty.png`. Все предметы/бой на этих кадрах — временные QA-данные.
+- Скриншоты в `Docs/UI/Verification/Screenshots/`: `Equipment-RU-1206.png`, `Equipment-EN-1206.png`, `Equipment-Short-Safe.png`, `Equipment-Long-Text.png`, `Equipment-Empty.png`. Все предметы/бой на этих кадрах — временные QA-данные.
 - Ветка экрана: `feature/equipment-screen`, база `52b49a5`, целевая ветка `dev`. Точные коммиты и merge отображаются в Git.
 
 ## Результат и границы
@@ -73,7 +73,7 @@ Git: `feature/equipment-game-integration` создана от `dev` / `ea57903`;
 
 ## Что уже есть и повторно нарезать не нужно
 
-Проверены исходники `HeroScreenBuilder`, `HeroScreenFinalArt`, `HeroScreenCatalog`, обработчик вкладок `HeroScreenPresenter`, каталог ресурсов и сохранённый [скриншот готового главного экрана](<../../Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Screenshots/Hero-Reference-Refinement.png>). Вкладка Equipment сейчас открывает сообщение следующего этапа, а не собранную панель экипировки. Просмотр сохранённого скриншота не является новой проверкой в Play Mode.
+Проверены исходники `HeroScreenBuilder`, `HeroScreenFinalArt`, `HeroScreenCatalog`, обработчик вкладок `HeroScreenPresenter`, каталог ресурсов и сохранённый [скриншот готового главного экрана](<Verification/Screenshots/Hero-Reference-Refinement.png>). Вкладка Equipment сейчас открывает сообщение следующего этапа, а не собранную панель экипировки. Просмотр сохранённого скриншота не является новой проверкой в Play Mode.
 
 Текущая база Unity: `Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/`.
 

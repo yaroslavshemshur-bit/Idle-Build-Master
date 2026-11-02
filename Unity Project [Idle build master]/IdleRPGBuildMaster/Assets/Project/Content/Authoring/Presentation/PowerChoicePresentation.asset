@@ -116,3 +116,303 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
     style: 1
     displayedLevel: 1
+  - powerId: P026
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P027
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P028
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P029
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P030
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P031
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P032
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P033
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P034
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P035
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P036
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P037
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P038
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P039
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P040
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 2
+    displayedLevel: 1
+  - powerId: P041
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P042
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P043
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P044
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P045
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P046
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P047
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P048
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P049
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P050
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P051
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P052
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P053
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P054
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P055
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 3
+    displayedLevel: 1
+  - powerId: P056
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P057
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P058
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P059
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P060
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P061
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P062
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P063
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P064
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P065
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P066
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P067
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P068
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P069
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P070
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 4
+    displayedLevel: 1
+  - powerId: P071
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P072
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P073
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P074
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P075
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P076
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P077
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P078
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P079
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P080
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P081
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P082
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P083
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P084
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P085
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 5
+    displayedLevel: 1
+  - powerId: P086
+    icon: {fileID: 21300000, guid: 4ddf9229dc3313d42a1b993a108abe31, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P087
+    icon: {fileID: 21300000, guid: b040a9f2c5e37354a8266f906fdbb4d3, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P088
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P089
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P090
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P091
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P092
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P093
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P094
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P095
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P096
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P097
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P098
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P099
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 6
+    displayedLevel: 1
+  - powerId: P100
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 6
+    displayedLevel: 1

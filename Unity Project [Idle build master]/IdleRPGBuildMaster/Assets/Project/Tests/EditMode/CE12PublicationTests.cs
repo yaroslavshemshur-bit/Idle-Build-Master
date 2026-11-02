@@ -45,6 +45,9 @@ namespace IBM.Tests.EditMode
             try
             {
                 // Idempotent composition from the preserved Location01/procedural base.
+                var laterPowers=asset.powers.Where(p=>string.CompareOrdinal(p.id,"P025")>0).ToArray();
+                var laterEffectIds=new HashSet<string>(laterPowers.SelectMany(p=>p.effectIds));
+                var laterEffects=asset.effects.Where(e=>laterEffectIds.Contains(e.id)).ToArray();
                 SliceFirstLocation(asset);
                 var fragments=Enumerable.Range(11,15).Select(i=>Read<CE05Fixture.Fragment>(
                     "Docs/ContentExpansion/Staging/CE"+(i<=13?"05":i<=19?"06":"07")+"/P"+i.ToString("000")+".json")).ToArray();
@@ -81,6 +84,8 @@ namespace IBM.Tests.EditMode
                     asset.lootTables=asset.lootTables.Concat(item.lootTables).ToArray();
                     asset.rewardProfiles=asset.rewardProfiles.Concat(item.encounterRewardProfiles).Concat(package.encounterRewardProfiles).ToArray();
                 }
+                asset.powers=asset.powers.Concat(laterPowers).ToArray();
+                asset.effects=asset.effects.Concat(laterEffects).ToArray();
                 var binding=new ProductionCatalogBinding(asset,balanceAsset);
                 Assert.That(Sha(Location01(asset)),Is.EqualTo(before),"Location01 authoring must remain exact");
                 Assert.That(binding.Content.Encounters.Count,Is.EqualTo(404));

@@ -25,9 +25,9 @@ namespace IBM.Presentation.UI
         }
         public void Rebuild()
         {
-            foreach(var rect in new[]{window,confirmation,offlineWindow})
+            foreach(var rect in new[]{window,confirmation,offlineWindow,storefront})
                 if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
-            Build();visualVersion=21;Wire();
+            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=22;Wire();
         }
         Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
         {
@@ -44,6 +44,7 @@ namespace IBM.Presentation.UI
         }
         public void EnsurePriceIcons()
         {
+            if(buyButtons==null)return;
             if(priceIcons==null||priceIcons.Length!=buyButtons.Length)priceIcons=new Image[buyButtons.Length];
             for(int i=0;i<buyButtons.Length;i++)
             {
@@ -60,6 +61,23 @@ namespace IBM.Presentation.UI
             LowerWindowLayout.Bounds(confirmCrystal.rectTransform,.76f,.24f,.89f,.76f);
             LowerWindowLayout.Bounds(confirmLabel.rectTransform,.08f,.08f,.72f,.92f);
         }
+        static int ProductCount => IBM.Domain.ShopCatalog.Products.Count;
+        static float ContentHeight => 1540 + (ProductCount>6?76:0) + (ProductCount-6)*248;
+        Sprite ProductIcon(string id)
+        {
+            switch(id)
+            {
+                case "offline": return Art("icon_clock");
+                case "carry": return Art("icon_carry");
+                case "appearance": return StoreArt("upgrade");
+                case "rare": return StoreArt("shards");
+                case "epic": return StoreArt("sack");
+                case "legendary": return StoreArt("coffer");
+                case "auto-power": return Art("icon_check");
+                case "instant-reset": return catalog.Sprite("reset");
+                default: return catalog.Sprite(id);
+            }
+        }
         void BuildVisualContent()
         {
             var wallet=Picture("Wallet",window,Art("wallet_chip"),true);wallet.raycastTarget=true;
@@ -68,68 +86,75 @@ namespace IBM.Presentation.UI
             var crystal=Picture("Crystal",wallet.transform,catalog.Sprite("crystal"));LowerWindowLayout.Bounds(crystal.rectTransform,.035f,.12f,.20f,.88f);
             balance=Label(wallet.transform,44);balance.color=Color.white;LowerWindowLayout.Bounds(balance.rectTransform,.23f,.1f,.95f,.9f);
             balance.enableAutoSizing=true;balance.fontSizeMin=30;balance.fontSizeMax=44;
-            var icon=Picture("ShopIcon",heading,Art("icon_bag"));
+            var icon=Picture("ShopIcon",heading,StoreArt("upgrade"));
             var viewport=Node("Viewport",window);LowerWindowLayout.Bounds(viewport,.025f,.025f,.975f,.85f);
             viewport.gameObject.AddComponent<Image>().color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
-            shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,1540);
+            shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,ContentHeight);
             var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=shopContent;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
-            buyButtons=new Button[6];rowLabels=new TMP_Text[6];productNames=new TMP_Text[6];levels=new TMP_Text[6];effects=new TMP_Text[6];statuses=new TMP_Text[6];cards=new Image[6];
-            sectionLabels=new TMP_Text[4];
-            float[] sectionY={0,570,865,1200};
-            for(int i=0;i<4;i++)sectionLabels[i]=TextBox("Section_"+i,shopContent,36,12,sectionY[i],1120,64,1146,1540);
-            for(int i=0;i<6;i++)
+            buyButtons=new Button[ProductCount];rowLabels=new TMP_Text[ProductCount];productNames=new TMP_Text[ProductCount];levels=new TMP_Text[ProductCount];effects=new TMP_Text[ProductCount];statuses=new TMP_Text[ProductCount];cards=new Image[ProductCount];
+            float[] sectionY=ProductCount>6?new[]{0f,570,865,1190,ContentHeight-340}:new[]{0f,570,865,ContentHeight-340};
+            sectionLabels=new TMP_Text[sectionY.Length];
+            for(int i=0;i<sectionY.Length;i++)sectionLabels[i]=TextBox("Section_"+i,shopContent,36,12,sectionY[i],1120,64,1146,ContentHeight);
+            for(int i=0;i<ProductCount;i++)
             {
                 bool small=i<4;float w=small?550:1120,h=i==4?196:234;
-                float x=small?12+(i%2)*568:12,y=small?80+(i/2)*252:i==4?645:935;
-                var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,y,w,h,1146,1540);
-                var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);Box(socket.rectTransform,17,18,small?98:114,small?98:h-36,w,h);
-                var picture=Picture("Icon",socket.transform,i<4?catalog.Sprite(IBM.Domain.ShopCatalog.Products[i]):Art(i==4?"icon_clock":"icon_carry"));LowerWindowLayout.Bounds(picture.rectTransform,.08f,.08f,.92f,.92f);
-                productNames[i]=TextBox("Name",card.transform,40,small?136:160,16,small?300:700,64,w,h);
+                float x=small?12+(i%2)*568:12,y=small?80+(i/2)*252:i==4?645:i==5?935:1266+(i-6)*248;
+                var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,y,w,h,1146,ContentHeight);
+                var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);Box(socket.rectTransform,17,16,small?128:114,small?138:h-32,w,h);
+                var picture=Picture("Icon",socket.transform,ProductIcon(IBM.Domain.ShopCatalog.Products[i]));LowerWindowLayout.Bounds(picture.rectTransform,.08f,.08f,.92f,.92f);
+                productNames[i]=TextBox("Name",card.transform,40,small?155:160,16,small?285:735,64,w,h);
+                DisplayTypography.Apply(productNames[i],false);
                 if(small){var chip=Picture("LevelChip",card.transform,Art("level_chip"),true);Box(chip.rectTransform,446,25,82,52,w,h);levels[i]=Label(chip.transform,30);}
                 else levels[i]=TextBox("Level",card.transform,30,910,20,180,48,w,h);
-                effects[i]=TextBox("Effect",card.transform,36,small?136:160,86,small?390:680,60,w,h);
-                statuses[i]=TextBox("Status",card.transform,28,small?20:160,small?156:140,small?292:680,small?70:h-146,w,h);
+                effects[i]=TextBox("Effect",card.transform,36,small?155:160,small?86:76,small?380:680,small?60:48,w,h);
+                statuses[i]=TextBox("Status",card.transform,28,small?20:160,small?156:128,small?292:680,small?70:h-146,w,h);
                 buyButtons[i]=MakeButton("Buy_"+IBM.Domain.ShopCatalog.Products[i],card.transform,out rowLabels[i]);
                 Box((RectTransform)buyButtons[i].transform,small?326:872,h-80,small?202:236,68,w,h);
                 rowLabels[i].enableAutoSizing=true;rowLabels[i].fontSizeMax=34;rowLabels[i].fontSizeMin=26;
             }
-            var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,1270,1120,106,1146,1540);
-            var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);packs.image.sprite=Art("card_unavailable_row");Box((RectTransform)packs.transform,12,1395,1120,118,1146,1540);
-            EnsurePriceIcons();ReflowContent();
+            var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,ContentHeight-270,1120,106,1146,ContentHeight);
+            var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);packs.image.sprite=Art("card_reward_row");Box((RectTransform)packs.transform,12,ContentHeight-145,1120,118,1146,ContentHeight);
+            ReflowContent();
         }
         TMP_Text ModalHeading(RectTransform card)
         {
             var header=Picture("Header",card,Resources.Load<Sprite>("InfoPopup/header_blue"),true);
             LowerWindowLayout.Bounds(header.rectTransform,.01f,.85f,.99f,.99f);
-            var text=Label(header.transform,44);text.color=Color.white;text.enableAutoSizing=true;text.fontSizeMin=30;text.fontSizeMax=44;
+            var text=Label(header.transform,44);text.color=Color.white;DisplayTypography.Apply(text,true);text.enableAutoSizing=true;text.fontSizeMin=30;text.fontSizeMax=44;
             LowerWindowLayout.Bounds(text.rectTransform,.04f,.12f,.96f,.88f);return text;
         }
         public void ReflowContent()
         {
             if(shopContent==null)return;float width=((RectTransform)shopContent.parent).rect.width;
-            if(width>0)shopContent.sizeDelta=new Vector2(0,1540*width/1146);
+            if(width>0&&!Mathf.Approximately(shopContent.sizeDelta.y,ContentHeight*width/1146))shopContent.sizeDelta=new Vector2(0,ContentHeight*width/1146);
         }
         void RenderVisualContent()
         {
             sectionLabels[0].text=T("ПОСТОЯННЫЕ ХАРАКТЕРИСТИКИ","PERMANENT STATS");
             sectionLabels[1].text=T("ПОСТОЯННЫЕ УЛУЧШЕНИЯ","PERMANENT UPGRADES");
             sectionLabels[2].text=T("ГАРАНТИРОВАННЫЙ ПЕРЕНОС","EQUIPMENT CARRYOVER");
-            sectionLabels[3].text=T("НАГРАДЫ И КРИСТАЛЛЫ","REWARDS AND CRYSTALS");
-            for(int i=0;i<6;i++)
+            if(ProductCount>6)sectionLabels[3].text=T("УДАЧА И ПРИКЛЮЧЕНИЯ","FORTUNE AND ADVENTURE");
+            sectionLabels[sectionLabels.Length-1].text=T("НАГРАДЫ И КРИСТАЛЛЫ","REWARDS AND CRYSTALS");
+            for(int i=0;i<ProductCount;i++)
             {
                 var q=port.QuoteShop(IBM.Domain.ShopCatalog.Products[i]);if(q==null)continue;
-                balance.text=Wallet(q.Balance);productNames[i].text=Name(q.Product);levels[i].text=q.Level+"/"+q.Cap;
-                effects[i].text=q.Product=="carry"?T("Вещей после ресета: ","Items kept after Reset: ")+q.Before+(q.Max?"":" → "+q.After):Effect(q,q.Before)+(q.Max?"":" → "+Effect(q,q.After));
+                balance.text=Wallet(q.Balance);productNames[i].text=Name(q.Product);levels[i].text=q.Cap==int.MaxValue?"":q.Level+"/"+q.Cap;
+                effects[i].text=UpgradeEffect(q);
                 long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
-                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?ErrorText("ShopLocked"):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
+                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?LockedHint(q.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
+                if(NewProduct(q.Product)&&q.Unlocked&&!q.Max&&shortage==0)
+                    statuses[i].text=GameLocalization.Text("shop.product."+q.Product+".description");
+                statuses[i].fontSizeMin=22;
                 statuses[i].color=q.Max?new Color(.12f,.46f,.3f):shortage>0&&q.Unlocked?new Color(.65f,.22f,.18f):catalog.ink;
                 rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price);
+                bool recallSwitch=IsRecallSwitch(q);
+                if(recallSwitch){rowLabels[i].text=RecallAction(q);statuses[i].text=T("Можно переключать бесплатно","Switch at any time");}
                 bool showPrice=!q.Max&&q.Unlocked;
                 priceIcons[i].gameObject.SetActive(showPrice);
                 LowerWindowLayout.Bounds(rowLabels[i].rectTransform,.08f,.08f,showPrice?.67f:.92f,.92f);
-                buyButtons[i].interactable=!q.Max&&q.Unlocked;
-                buyButtons[i].image.sprite=q.Max||!q.Unlocked?Art("button_disabled"):Resources.Load<Sprite>("InfoPopup/button_gold");
-                cards[i].sprite=q.Max||!q.Unlocked?Art("card_muted"):Art("card_normal");
+                buyButtons[i].interactable=(!q.Max||recallSwitch)&&q.Unlocked;
+                buyButtons[i].image.sprite=!buyButtons[i].interactable?Art("button_disabled"):Resources.Load<Sprite>("InfoPopup/button_gold");
+                cards[i].sprite=!buyButtons[i].interactable?Art("card_muted"):Art("card_normal");
             }
         }
     }

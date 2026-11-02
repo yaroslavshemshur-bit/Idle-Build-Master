@@ -74,7 +74,7 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
-        [Test] public void R19MyPowersReturnsToSameCandidateAndScrollAndDoesNotUnlockOtherNavigation()
+        [Test] public void R19MyPowersAndNavigationReturnToSameCandidateAndScroll()
         {
             WithHero((hero,port)=>
             {
@@ -85,8 +85,9 @@ namespace IBM.Tests.EditMode
                 Assert.That(browser.gameObject.activeSelf,Is.True);Assert.That(choice.gameObject.activeSelf,Is.False);
                 Assert.That(browser.ActiveTab,Is.Zero);Assert.That(browser.Data.Current.Single().Id,Is.EqualTo("P010"));
                 Call(hero,"Refresh");Assert.That(browser.gameObject.activeSelf,Is.True);
-                hero.view.tabs[0].onClick.Invoke();hero.view.worldButton.onClick.Invoke();
-                Assert.That(hero.view.panel.gameObject.activeSelf,Is.False);Assert.That(hero.WorldOpen,Is.False);
+                hero.view.tabs[0].onClick.Invoke();
+                Assert.That(hero.view.panel.gameObject.activeSelf,Is.True);hero.view.tabs[2].onClick.Invoke();
+                choice.myPowers.onClick.Invoke();
                 browser.libraryTab.onClick.Invoke();Assert.That(browser.ActiveTab,Is.EqualTo(1));browser.close.onClick.Invoke();
                 Assert.That(choice.gameObject.activeSelf,Is.True);Assert.That(choice.SelectedId,Is.EqualTo(selected));
                 choice.Reflow();Assert.That(choice.scroll.verticalNormalizedPosition,Is.EqualTo(position).Within(.01));

@@ -82,6 +82,8 @@ namespace IBM.Presentation.UI
             foreach(var entry in texts.slots)if(entry.id==slotId){slot=entry;break;}
             if(slot==null)throw new InvalidOperationException("Unknown equipment slot: "+slotId);
             currentCard.Bind(texts,slot,Data?.Current);newCard.Bind(texts,slot,Data?.Candidate);
+            currentCard.CompareWith(Data?.Candidate,true);
+            newCard.CompareWith(Data?.Current);
             RefreshButtons();dirty=true;
         }
         void RefreshButtons()

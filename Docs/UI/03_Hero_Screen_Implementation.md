@@ -88,7 +88,7 @@
 - Play Mode через реальные UI callbacks: VIT 1 → 2, EXP 78.3051 → 77.3051; режим 10 показал 505 EXP и недостающий баланс, Max — 54 EXP. Auto Push переключён и возвращён. Проверка выполняла настоящую покупку в локальной тестовой сессии.
 - Выбор силы: до выбора 0, после выбора варианта 0, после Confirm 1. Одного выбора карточки недостаточно для выдачи.
 - Проверены портрет 1206×2622, короткий 1080×1920 и планшет 1600×2560; шесть врагов и Safe Area с отступами. На коротких экранах часть Derived Stats уходит в штатный ScrollRect; прокрутка до конца открывает последние строки.
-- Снимки из Game View находятся в `Assets/Screenshots/`: `HeroScreen-review.png`, `HeroScreen-six-safe.png`, `HeroScreen-short-safe.png`, `HeroScreen-short-scroll.png`, `HeroScreen-tablet.png`. Кадры с шестью врагами используют визуальный fixture, остальные — текущую сессию. Ранние проверочные снимки могут содержать предыдущий вариант оформления.
+- Снимки из Game View находятся в `Docs/UI/Verification/Screenshots/`: `HeroScreen-review.png`, `HeroScreen-six-safe.png`, `HeroScreen-short-safe.png`, `HeroScreen-short-scroll.png`, `HeroScreen-tablet.png`. Кадры с шестью врагами используют визуальный fixture, остальные — текущую сессию. Ранние проверочные снимки могут содержать предыдущий вариант оформления.
 - Один вызов Pipeline получил main-thread timeout 5s; после повторного вызова с 50s проверка выполнена. Это инструментальная ошибка; ошибок runtime-компонентов экрана в просмотренной консоли не обнаружено.
 
 ## Границы этой версии
@@ -105,7 +105,7 @@ Git: изменения не закоммичены; base HEAD `0e4a8ab`, вет
 
 В первом блоке увеличены базовые размеры текста на 25%, высота кошельков и кнопок покупки, портрет укрупнён. Высоты PurchasePanel и DerivedStats изменены на 530 и 390 единиц; большая пустая полоса внизу устранена. Название локации остаётся в одну строку с autosize. Отдельный ExecuteAlways-компонент BattleBackdropLayout позиционирует фон одинаково в Edit/Play Mode; раньше раскладка фона существовала только в runtime Presenter.
 
-Повторный скриншот владельца показал недостаточный масштаб текста. Проверка сериализованных TMP-полей не обнаружила сброса размера шрифта. Во второй итерации блока 1 множитель базовых размеров поднят с 1.25 до 1.5 (ещё 20%); для однострочного названия локации оставлен 1.25 с autosize. Проверен и сохранён кадр непосредственно в 410×894: `Assets/Screenshots/HeroScreen-block1-v2-410.png`. Компиляция без ошибок. Сцена и префабы пересобраны, Play остановлен. Блок 1 всё ещё ожидает одобрения; блоки 2–3 не начаты.
+Повторный скриншот владельца показал недостаточный масштаб текста. Проверка сериализованных TMP-полей не обнаружила сброса размера шрифта. Во второй итерации блока 1 множитель базовых размеров поднят с 1.25 до 1.5 (ещё 20%); для однострочного названия локации оставлен 1.25 с autosize. Проверен и сохранён кадр непосредственно в 410×894: `Docs/UI/Verification/Screenshots/HeroScreen-block1-v2-410.png`. Компиляция без ошибок. Сцена и префабы пересобраны, Play остановлен. Блок 1 всё ещё ожидает одобрения; блоки 2–3 не начаты.
 
 ## Визуальная корректировка: блок 2 — 2026-10-11
 
@@ -117,9 +117,9 @@ Git: изменения не закоммичены; base HEAD `0e4a8ab`, вет
 
 Проверка: Unity-компиляция без ошибок; новая сцена запущена после пересборки; все 14 активных UiGlyphGraphic имеют CanvasRenderer. Первоначальная ошибка отсутствующего CanvasRenderer исправлена обязательным компонентом; после новой сборки groundTruth консоли показывает 0 ошибок/предупреждений. Callback-проверки: режим 10 выделяется синим, Derived Stats скрывает содержимое вместе с разделителем и раскрывается обратно, подсказка EXP открывается/закрывается. Проверены кадры 1206×2622 и 410×894; после изменения размера выполнен ForceMeshUpdate TMP для актуального SDF-масштаба. Игровая логика не менялась; набор экономических тестов повторно не запускался.
 
-Кадры: `Assets/Screenshots/HeroScreen-block2-review.png` и `HeroScreen-block2-410.png`. Использованы три врага из временного визуального fixture, без изменения сохранённой формации. Новые монохромные значки являются редактируемой геометрией uGUI, а не точным извлечением оригинального арта. Блок 2 ожидает визуальной приёмки. Блок 3 — заполненный Edit Mode preview, состояния и полная адаптивная проверка — ещё не начат. Изменения не закоммичены.
+Кадры: `Docs/UI/Verification/Screenshots/HeroScreen-block2-review.png` и `HeroScreen-block2-410.png`. Использованы три врага из временного визуального fixture, без изменения сохранённой формации. Новые монохромные значки являются редактируемой геометрией uGUI, а не точным извлечением оригинального арта. Блок 2 ожидает визуальной приёмки. Блок 3 — заполненный Edit Mode preview, состояния и полная адаптивная проверка — ещё не начат. Изменения не закоммичены.
 
-Unity-компиляция прошла без ошибок; новый кадр Game View: `Assets/Screenshots/HeroScreen-block1-review.png`. Для сопоставимости кадр использует временный fixture с тремя врагами; формация на шесть мест сохранена. Значения не копируют макет и не являются предметом визуальной приёмки. Материалы и детали HUD ещё не исправлялись в этом блоке. Во время автоматического обновления сборок после выхода из Play соединение CLI оборвалось; проверка ready и повторная проверка компиляции успешны. Изменения не закоммичены.
+Unity-компиляция прошла без ошибок; новый кадр Game View: `Docs/UI/Verification/Screenshots/HeroScreen-block1-review.png`. Для сопоставимости кадр использует временный fixture с тремя врагами; формация на шесть мест сохранена. Значения не копируют макет и не являются предметом визуальной приёмки. Материалы и детали HUD ещё не исправлялись в этом блоке. Во время автоматического обновления сборок после выхода из Play соединение CLI оборвалось; проверка ready и повторная проверка компиляции успешны. Изменения не закоммичены.
 
 
 ### 2026-10-11 — block 2, depth correction (awaiting visual review)
@@ -127,7 +127,7 @@ Unity-компиляция прошла без ошибок; новый кадр
 - Portrait crop shifted up/right; wallet and derived-stat icons enlarged. Mode 1 has selected styling in the generated prefab before runtime binding.
 - Added transparent HudSymbols.png with separately imported hud.lightning/hud.boss sprites, replacing the simplified native glyphs. Source generated with built-in imagegen using the approved mockup as style reference; atlas lives inside Assets. Stable sprite IDs retained on rebuild.
 - Rebuilt UiRoot, StatPurchaseRow, catalog and HeroScreen scene through HeroScreenBuilder (no YAML edits). No gameplay-rule changes. Existing dirty working tree preserved; no commit.
-- Checks: Unity recompile returned 0 errors / 0 warnings; Play Mode mode-10 selection callback returned true. Inspected final 410x894 Play Mode capture Assets/Screenshots/HeroScreen-block2-depth.png with the six-enemy visual fixture. Currency placeholder verified as U+2014 after correcting an intermediate source-encoding error. Current console sample reported 0 errors / 0 warnings (historical CS0618 warnings in preview helper remain in log).
+- Checks: Unity recompile returned 0 errors / 0 warnings; Play Mode mode-10 selection callback returned true. Inspected final 410x894 Play Mode capture Docs/UI/Verification/Screenshots/HeroScreen-block2-depth.png with the six-enemy visual fixture. Currency placeholder verified as U+2014 after correcting an intermediate source-encoding error. Current console sample reported 0 errors / 0 warnings (historical CS0618 warnings in preview helper remain in log).
 - CLI Edit Mode screen capture returned only the camera background even though Canvas and SafeArea were enabled and had valid dimensions; it is not evidence of the final UI. Use the verified Play Mode capture. The similarly named depth-editor capture is diagnostic only.
 - Play Mode stopped after verification. Full reference fidelity is not claimed: scenery/character art and combat presentation remain different. Block 3 not started; block 2 awaits owner review.
 
@@ -153,7 +153,7 @@ Unity-компиляция прошла без ошибок; новый кадр
 
 ### 2026-10-13 — Hub launch resumed; generated assets rebuilt
 - Hub-launched Unity is reachable; licensing blocker resolved. Unity compilation returned 0 errors/0 warnings. HeroScreenBuilder.Build completed and saved scene, UiRoot, nested prefabs, owner-art catalog and TMP assets.
-- Play fixture confirmed derivedContent active, derivedToggle null, NunitoSans-800 bound. Initial full screenshot: Assets/Screenshots/HeroScreen-owner-final.png (INTERMEDIATE: before HP fitting fix, not final proof).
+- Play fixture confirmed derivedContent active, derivedToggle null, NunitoSans-800 bound. Initial full screenshot: Docs/UI/Verification/Screenshots/HeroScreen-owner-final.png (INTERMEDIATE: before HP fitting fix, not final proof).
 - Fixed HP label invisible with new font due too-small height/ellipsis: no wrap, autosize range 18..36. Reduced header/wallet icons to prevent text collision. Recompiled and rebuilt afterward successfully. Final visual recheck pending.
 - Added Editor-only HeroScreenChecks.Purchases: invokes UI callbacks for 1/10/Max against GameSession copies, verifies debit and unchanged live EXP, then restores six-enemy fixture. It has compiled but has NOT yet run.
 - Running StatPurchaseQuoteTests through synchronous Pipeline run_tests timed out (3 tests selected, no pass results). Editor stopped responding to eval/test_status/set_autotick/cancel_tests; status heartbeat still ready. Owner asked to restart via Hub. Do NOT report those tests as passed. Avoid synchronous test-runner retry; continue Play Mode QA after restart.
@@ -165,7 +165,7 @@ Unity-компиляция прошла без ошибок; новый кадр
 - All seven actor HP labels render nine characters. Six enemies use a transient 3-column x 2-row fixture; the screenshot is a visual fixture, not a persisted combat state.
 - Verified 1080x1920 with simulated Safe Area anchors (0,.03)..(1,.96). ScrollRect content 932 vs viewport 714.29; scrolled to bottom and visually checked all derived stats and navigation. Fixed Auto Push autosize: title not truncated; ON renders both characters.
 - Derived content remains active; derivedToggle null; no collapse arrow. Snapshot fixture now selects mode 1 to match its mode-1 purchase DTO.
-- Screenshots: Assets/Screenshots/Hero-Final-1206.png and Hero-Final-Short-Safe.png. Short screenshot intentionally shows the bottom scroll position.
+- Screenshots: Docs/UI/Verification/Screenshots/Hero-Final-1206.png and Hero-Final-Short-Safe.png. Short screenshot intentionally shows the bottom scroll position.
 - Limitations: no mobile device/build verification; timed-out Test Runner results are not passes. Other tabs remain placeholders; final hero/portrait, full combat animation and crystal economy remain separate scope. Unknown status icons still use catalog fallback. Visual approval belongs to the owner.
 - Working tree retains existing changes and new UI assets; no commit created.
 
@@ -175,5 +175,5 @@ Unity-компиляция прошла без ошибок; новый кадр
 - Added visible alternating purchase row tints and derived row/column dividers. Derived Stats stays expanded, no arrow.
 - InlineTextIcon follows multiplier preferred width with a right boundary, instead of fixed distant info icon. Actor title/HP use persisted TMP outline materials with white face dilation for readability.
 - Unity compile 0 errors/0 warnings; Builder completed. Play visual QA at 1206x2622 and 1080x1920 with simulated safe insets; Auto Push not truncated, all five navigation labels have complete character counts and no truncation. Verified scroll-bottom derived content visually. Fixed short-screen navigation text disappearing by lowering autosize minimum to 16.
-- Review images: Assets/Screenshots/Hero-Reference-Refinement.png and Hero-Reference-Short.png (latter at scroll bottom). Six-enemy fixture only; runtime economy unchanged. Play stopped, GameView restored 1206x2622. No device validation or new gameplay test run needed for this visual pass.
+- Review images: Docs/UI/Verification/Screenshots/Hero-Reference-Refinement.png and Hero-Reference-Short.png (latter at scroll bottom). Six-enemy fixture only; runtime economy unchanged. Play stopped, GameView restored 1206x2622. No device validation or new gameplay test run needed for this visual pass.
 - Remaining visual limitations: temporary hero/portrait/scenery; per-actor effects rather than a copied decorative global strip; source art and fonts do not provide pixel-identical mockup reproduction. Existing dirty tree retained, no commit.

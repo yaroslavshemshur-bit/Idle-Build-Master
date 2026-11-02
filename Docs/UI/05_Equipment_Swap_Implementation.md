@@ -49,6 +49,6 @@
 - **Размеры:** на 1206×2622 и 1080×1920 с проверенной Safe Area обычные карточки видны целиком. Длинное свойство увеличивает высоту; при переполнении прокручиваются карточки, кнопки остаются видимыми. Узкая область сравнения перестраивается в одну колонку.
 - **Редактирование:** `Assets/Project/Prefabs/UI/EquipmentSwap/EquipmentSwapPanel.prefab`; настройки — `Content/Authoring/Presentation/EquipmentSwapCatalog.asset`. Оба пути внутри Unity-проекта. Пересборка: `IBM → UI → Build Equipment Swap Screen`; сборщики Equipment и Hero также подключают экран.
 - **Проверено:** компиляция 0 ошибок/предупреждений; RU/EN, пустой слот, именованный предмет, длинный текст/большое число, две/одна колонка, кнопки/осмотр/возврат/повторное нажатие; регрессия панели экипировки. [Отчёт](Verification/Equipment-Swap-Checks.json). Проверка устройства и новый NUnit-прогон не заявляются. Узкий тест относится к панели сравнения, не к адаптации всего HUD.
-- **Кадры:** `Assets/Screenshots/Equipment-Swap-*.png` (RU, EN, Short-Safe, Long-Text, Narrow, Named-Empty).
+- **Кадры:** `Docs/UI/Verification/Screenshots/Equipment-Swap-*.png` (RU, EN, Short-Safe, Long-Text, Narrow, Named-Empty).
 - **Следующий этап:** формула EXP от локации находки, доставка нескольких/офлайн-предметов, пауза, сохранение выбора и миграция старого runtime. Правила не додумывались.
 - **Git:** отдельная `feature/equipment-swap-screen` от `dev`, затем merge после проверки. Конкретные коммиты — в истории Git.

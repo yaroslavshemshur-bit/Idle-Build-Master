@@ -347,6 +347,15 @@ namespace IBM.Application
         public UnequipItemCommand(string operationId, long expectedRevision, string slot)
             : base(operationId, expectedRevision) => Slot = slot;
     }
+#if UNITY_EDITOR || DEBUG
+    public sealed class DevelopmentGrantCommand : GameCommand
+    {
+        public bool Crystals { get; }
+        public long Amount { get; }
+        public DevelopmentGrantCommand(string operationId,long revision,bool crystals,long amount)
+            : base(operationId,revision){Crystals=crystals;Amount=amount;}
+    }
+#endif
     public sealed class BuyStatUpgradeCommand : GameCommand
     {
         public PrimaryStatKind Stat { get; }
@@ -1023,20 +1032,34 @@ namespace IBM.Application
                     !draft.Run.PendingPowerChoiceMilestones.Contains(draft.Run.ActivePowerOfferMilestoneId))
                     return "NoActivePowerOffer";
                 if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
-                if(HasBuildClock(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
+                if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
+                draft.Account.Shop.LastPower=choice.PowerId.Value;
                 draft.Run.PendingPowerChoiceMilestones.Remove(draft.Run.ActivePowerOfferMilestoneId);
                 draft.Run.PendingPowerOffer.Clear();
                 draft.Run.ActivePowerOfferMilestoneId = default;
-                if(HasBuildClock(draft.Combat))equipmentTransition.Apply(_state.Copy(),draft,"power");
+                if(RequiresBuildTransition(draft.Combat))equipmentTransition.Apply(_state.Copy(),draft,"power");
                 return null;
             }
             if (command is SetItemLockCommand)return "ItemLockUnavailable";
+#if UNITY_EDITOR || DEBUG
+            if(command is DevelopmentGrantCommand grant)
+            {
+                if(grant.Amount<=0)return "InvalidAmount";
+                if(grant.Crystals)
+                {
+                    if(grant.Amount>long.MaxValue-draft.Account.Rewards.Balance)return "InvalidAmount";
+                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,grant.Amount);
+                }
+                else draft.Run.Exp=draft.Run.Exp.Add(GameNumber.FromInt64(grant.Amount));
+                return null;
+            }
+#endif
             if (command is BuyStatUpgradeCommand buy)
             {
                 if (!Enum.IsDefined(typeof(PrimaryStatKind), buy.Stat)) return "UnknownPrimaryStat";
                 if (purchaseBalance == null) return "StatBalanceRequired";
-                if (HasBuildClock(draft.Combat) && primaryStatTransition == null) return "LiveStatPolicyRequired";
+                if (RequiresBuildTransition(draft.Combat) && primaryStatTransition == null) return "LiveStatPolicyRequired";
                 var id = PrimaryStatProgression.Id(buy.Stat);
                 draft.Run.PurchasedStats.TryGetValue(id, out long previous);
                 if (previous < 0 || buy.Count <= 0 || buy.Count > long.MaxValue - previous) return "StatPurchaseLimit";
@@ -1049,7 +1072,7 @@ namespace IBM.Application
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;
-                if (HasBuildClock(draft.Combat)) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);
+                if (RequiresBuildTransition(draft.Combat)) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);
                 return null;
             }
             if (command is EquipItemCommand equip)
@@ -1059,9 +1082,9 @@ namespace IBM.Application
                 if (item == null) return "ItemNotOwned";
                 if (!_catalog.Items.TryGetValue(item.DefinitionId, out var definition)) return "UnknownItemDefinition";
                 string slot = definition.Slot;
-                if (HasBuildClock(draft.Combat) && equipmentTransition == null) return "LiveEquipmentPolicyRequired";
+                if (RequiresBuildTransition(draft.Combat) && equipmentTransition == null) return "LiveEquipmentPolicyRequired";
                 draft.Run.EquippedItems[slot] = item.InstanceId;
-                if (HasBuildClock(draft.Combat)) equipmentTransition.Apply(_state.Copy(), draft, slot);
+                if (RequiresBuildTransition(draft.Combat)) equipmentTransition.Apply(_state.Copy(), draft, slot);
                 return null;
             }
             if (command is UnequipItemCommand)return "UnequipStorageUnavailable";

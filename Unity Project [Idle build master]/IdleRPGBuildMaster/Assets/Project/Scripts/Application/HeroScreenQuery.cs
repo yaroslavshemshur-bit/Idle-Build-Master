@@ -17,6 +17,7 @@ namespace IBM.Application
         public long Revision { get; internal set; }
         public string LocationId { get; internal set; }
         public int Stage { get; internal set; }
+        public int Appearance { get; internal set; }
         public int StageCount { get; internal set; }
         public long Clears { get; internal set; }
         public int Required { get; internal set; }
@@ -110,10 +111,12 @@ namespace IBM.Application
                 var stat=(PrimaryStatKind)i; var id=PrimaryStatProgression.Id(stat);
                 run.PurchasedStats.TryGetValue(id,out long owned);
                 long count=buyMode==0?StatPurchaseQuote.PreviewCount(stat,owned,run.Exp,balance):Math.Min(buyMode,long.MaxValue-owned);
-                var cost=StatPurchaseQuote.PreviewCost(stat,owned,count,balance);
+                long displayCount=count==0 && owned<long.MaxValue?1:count;
+                var cost=buyMode==0 && displayCount>10?StatPurchaseQuote.PreviewCost(stat,owned,displayCount,balance):
+                    displayCount==1?PrimaryStatProgression.Cost(stat,owned+1,balance):StatPurchaseQuote.TotalCost(stat,owned,displayCount,balance);
                 var value=GameNumber.FromInt64(owned);
                 var gain=GameNumber.FromInt64(count);
-                purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&run.Exp.CompareTo(PrimaryStatProgression.Cost(stat,owned+1,balance))>=0));
+                purchases.Add(new PurchaseData(stat,value,gain,cost,count,count>0&&(buyMode==0||run.Exp.CompareTo(cost)>=0)));
             }
             ActorState target=null;
             foreach(var actor in combat.Actors)
@@ -163,7 +166,7 @@ namespace IBM.Application
                 if(milestone.Id==run.ActivePowerOfferMilestoneId)offerPoint=milestone.Point;
             return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
-                Revision=_state.Revision, LocationId=stage.LocationId.Value,
+                Appearance=_state.Account.Shop.Appearance%5, Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,

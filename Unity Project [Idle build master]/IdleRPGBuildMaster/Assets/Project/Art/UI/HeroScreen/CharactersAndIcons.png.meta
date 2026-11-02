@@ -208,10 +208,10 @@ TextureImporter:
       name: hero
       rect:
         serializedVersion: 2
-        x: 0
-        y: 881.71875
-        width: 367.3828
-        height: 335.05313
+        x: 4
+        y: 881
+        width: 356
+        height: 309
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -230,10 +230,10 @@ TextureImporter:
       name: goblin
       rect:
         serializedVersion: 2
-        x: 367.3828
-        y: 881.71875
-        width: 267.45468
-        height: 335.05313
+        x: 365
+        y: 881
+        width: 251
+        height: 253
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -252,10 +252,10 @@ TextureImporter:
       name: guard
       rect:
         serializedVersion: 2
-        x: 634.8375
-        y: 881.71875
-        width: 320.35782
-        height: 335.05313
+        x: 621
+        y: 881
+        width: 303
+        height: 295
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -274,10 +274,10 @@ TextureImporter:
       name: archer
       rect:
         serializedVersion: 2
-        x: 955.1953
-        y: 881.71875
-        width: 298.8047
-        height: 335.05313
+        x: 929
+        y: 881
+        width: 268
+        height: 277
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

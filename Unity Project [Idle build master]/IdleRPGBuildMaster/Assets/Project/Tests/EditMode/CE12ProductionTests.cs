@@ -20,15 +20,104 @@ namespace IBM.Tests.EditMode
             Assert.That(AssetDatabase.GetAssetPath(f.Asset),Is.EqualTo(CE12PublicationTests.AssetPath));
             Assert.That(f.Catalog.Locations.Count,Is.EqualTo(4));Assert.That(f.Catalog.Stages.Count,Is.EqualTo(44));Assert.That(f.Catalog.Stages.Values.Count(s=>s.IsBossStage),Is.EqualTo(4));
             Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(404));Assert.That(f.Catalog.RewardProfiles.Count,Is.EqualTo(391));Assert.That(f.Catalog.BossCycles.Count,Is.EqualTo(4));
-            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo(Enumerable.Range(1,25).Select(i=>"P"+i.ToString("000"))));
+            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo(Enumerable.Range(1,100).Select(i=>"P"+i.ToString("000"))));
             Assert.That(f.Catalog.Items.Keys.Where(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)).Select(x=>x.Value),Is.EquivalentTo(new[]{"hobgoblin-bulwark","quarry-sigil","scout-charm","warden-heart"}));
-            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(55));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
+            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(205));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
             Assert.That(f.Versions,Is.EqualTo(new VersionStamp(7,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(2));
             foreach(var e in f.Catalog.Effects.Values)EffectCapabilities.Validate(e);
             new WeightedPowerOfferPolicy(f.Catalog,f.Balance);new StatAchievementUnlockPolicy(f.Catalog,f.Balance,true);
             Assert.That(f.Catalog.Powers.Keys.Any(x=>x.Value.StartsWith("fixture.",StringComparison.Ordinal)),Is.False);
-            CE12PublicationTests.Write("Compiled-Catalog.json",new Compiled{mechanicalHash=f.Catalog.MechanicalHash,balanceHash=f.Balance.MechanicalHash,resetTuningHash=f.Binding.ResetTuning.Hash,locations=f.Catalog.Locations.Count,stages=f.Catalog.Stages.Count,encounters=f.Catalog.Encounters.Count,enemies=f.Catalog.Enemies.Count,effects=f.Catalog.Effects.Count,powers=f.Catalog.Powers.Count,items=f.Catalog.Items.Count,rewardProfiles=f.Catalog.RewardProfiles.Count});
+            CE12PublicationTests.Write("Compiled-Catalog-100.json",new Compiled{mechanicalHash=f.Catalog.MechanicalHash,balanceHash=f.Balance.MechanicalHash,resetTuningHash=f.Binding.ResetTuning.Hash,locations=f.Catalog.Locations.Count,stages=f.Catalog.Stages.Count,encounters=f.Catalog.Encounters.Count,enemies=f.Catalog.Enemies.Count,effects=f.Catalog.Effects.Count,powers=f.Catalog.Powers.Count,items=f.Catalog.Items.Count,rewardProfiles=f.Catalog.RewardProfiles.Count});
         }
+        [TestCase("rare",.30,ItemRarity.Rare)][TestCase("epic",.45,ItemRarity.Epic)][TestCase("legendary",.60,ItemRarity.Legendary)]
+        public void PurchasedLootWeightChangesTheRealRarityDraw(string id,double draw,ItemRarity expected)
+        {
+            var state=f.State();state.Account.Rewards.Balance=2000;
+            var session=f.Binding.CreateSession(state);var quote=session.QuoteShop(id);
+            Assert.That(session.Execute(new PurchaseShopCommand("weight",0,quote)).Status,Is.EqualTo(CommandStatus.Applied));
+            var roll=new RewardRollDefinition(Id("test-loot"),1,1,1,true,new[]{1d,1,1,1,1,1});
+            var gear=new ProceduralGearGenerator(f.Catalog,f.Balance);
+            var baseline=gear.Generate(Id("procedural-weapon"),roll,new FixedDraw(draw));
+            var after=gear.Generate(Id("procedural-weapon"),roll,new FixedDraw(draw),f.Reload(session.CaptureAtSafePoint()).Account.Shop);
+            Assert.That(after.Rarity,Is.EqualTo(expected));Assert.That(after.Rarity,Is.Not.EqualTo(baseline.Rarity));
+        }
+        sealed class FixedDraw:IRandomStream
+        {
+            readonly double unit;
+            public FixedDraw(double unit){this.unit=unit;}
+            public uint NextUInt32()=>0;
+            public uint NextBounded(uint bound)=>0;
+            public double NextUnitDouble()=>unit;
+        }
+        [Test] public void AppearanceAdvancesTheBattlePaletteAndResetEchoUsesTheRecordedBest()
+        {
+            var state=f.State();state.Account.Rewards.Balance=1000;
+            var session=f.Binding.CreateSession(state);
+            Assert.That(session.QuoteShop("instant-reset").Unlocked,Is.False);
+            Assert.That(session.Execute(new PurchaseShopCommand("dye",0,session.QuoteShop("appearance"))).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadHeroScreen(f.Balance,1).Appearance,Is.EqualTo(1));
+            state=f.Reload(session.CaptureAtSafePoint());
+            state.Account.Shop.BestResetReward=CE12Fixture.N(400);
+            session=f.Binding.CreateSession(state);
+            var quote=session.QuoteShop("instant-reset");
+            Assert.That(quote.Unlocked,Is.True);Assert.That(quote.ResetAward,Is.EqualTo(CE12Fixture.N(400)));
+            Assert.That(session.Execute(new PurchaseShopCommand("echo",state.Revision,quote)).Status,Is.EqualTo(CommandStatus.Applied));
+            state=f.Reload(session.CaptureAtSafePoint());Assert.That(state.Account.Shop.InstantReset,Is.EqualTo(1));
+            Assert.That(state.Account.ResetPoints,Is.EqualTo(CE12Fixture.N(400)));Assert.That(state.Account.Rewards.Balance,Is.EqualTo(797));
+        }
+        [TestCase("P001",true)][TestCase("P025",false)]
+        public void RecallOnlyConsumesOffersContainingTheLastChosenPower(string previous,bool repeats)
+        {
+            var state=f.State();state.Account.Shop.AutoPower=1;state.Account.Shop.LastPower=previous;
+            state.Account.UnlockedPowers.Add(Id(previous));
+            var mark=Id("location-01.starter-choice");
+            state.Run.TriggeredMilestones.Add(mark);state.Run.PendingPowerChoiceMilestones.Add(mark);
+            var session=f.Binding.CreateSession(state);
+            f.Loop(session).Advance(SimDuration.FromSeconds(0));
+            var result=f.Reload(session.CaptureAtSafePoint());
+            Assert.That(result.Run.OwnedPowers.Contains(Id(previous)),Is.EqualTo(repeats));
+            Assert.That(result.Run.PendingPowerOffer.Count==0,Is.EqualTo(repeats));
+        }
+
+        [Test] public void PriorShopAndCollectionReceiptsSurviveMissingExpansionFields()
+        {
+            var original=f.State();
+            original.Account.CollectionCounters.Add(Id("C001"),10);
+            original.Account.CollectionClaims.Add(Id("C001"),1);
+            original.Account.Rewards.CollectionTiers=1;original.Account.Rewards.PaidCollections=1;
+            original.Account.Rewards.Balance=173;original.Account.Shop.Strength=2;
+            var dto=GameSnapshotDto.FromState(original,f.Catalog.MechanicalHash);
+            // Old shop payloads lack these fields. Missing optional numeric fields deserialize to zero.
+            dto.shop.bestResetCoefficient=null;dto.shop.bestResetExponent=null;dto.shop.lastPower=null;
+            var restored=f.Reload(dto.ToState(f.Catalog,f.Versions));
+            Assert.That(restored.Account.Shop.Strength,Is.EqualTo(2));
+            Assert.That(restored.Account.Shop.AutoPower,Is.Zero);
+            Assert.That(restored.Account.Shop.InstantReset,Is.Zero);
+            Assert.That(restored.Account.Shop.BestResetReward.IsZero,Is.True);
+            Assert.That(restored.Account.Rewards.Balance,Is.EqualTo(173));
+            Assert.That(restored.Account.Rewards.CollectionTiers,Is.EqualTo(1));
+            Assert.That(CollectionRules.Claimed(restored.Account,"C001"),Is.EqualTo(1));
+            Assert.That(CollectionRules.Claimed(restored.Account,"C012"),Is.Zero);
+            Assert.That(CollectionRules.Counter(restored.Account,"C012"),Is.EqualTo(3));
+        }
+
+        [Test] public void TakingVitalityPowerBetweenBattlesUpdatesRetainedHeroBeforeSaving()
+        {
+            var state=f.Cleared(f.Prepare(f.State()));
+            var offer=Id("location-01.normal-choice");var bearThunder=Id("P041");
+            state.Account.UnlockedPowers.Add(bearThunder);
+            state.Run.TriggeredMilestones.Add(offer);state.Run.PendingPowerChoiceMilestones.Add(offer);
+            CE12Fixture.Set(state.Run,"ActivePowerOfferMilestoneId",offer);state.Run.PendingPowerOffer.Add(bearThunder);
+            var session=f.Binding.CreateSession(state);
+            var before=state.Combat.Actors.Single(a=>a.IsHero).MaxHp;
+            var choice=new ChoosePowerCommand("bear",state.Revision,bearThunder);
+            Assert.That(session.Execute(choice,f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
+            var restored=f.Reload(session.CaptureAtSafePoint());
+            var hp=restored.Combat.Actors.Single(a=>a.IsHero).MaxHp;
+            Assert.That(hp,Is.EqualTo(f.Hero.Resolve(restored).MaxHp));
+            Assert.That(hp.CompareTo(before),Is.GreaterThan(0));
+        }
+
         [Test] public void Location01DataAndBothAssetGuidsSurvivePublication()
         {
             var p=JsonUtility.FromJson<CE12PublicationTests.Publication>(File.ReadAllText(Path.Combine(CE12PublicationTests.Evidence,"Publication.json")));

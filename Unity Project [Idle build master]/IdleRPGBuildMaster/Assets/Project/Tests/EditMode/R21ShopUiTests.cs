@@ -56,7 +56,7 @@ namespace IBM.Tests.EditMode
             foreach(var card in shop.cards){Assert.That(card.sprite.border.x,Is.GreaterThan(0));Assert.That(card.type,Is.EqualTo(Image.Type.Sliced));}
             Assert.That(shop.cards[0].rectTransform.anchorMin.y,Is.EqualTo(shop.cards[1].rectTransform.anchorMin.y));
             Assert.That(shop.cards[2].rectTransform.anchorMax.y,Is.LessThan(shop.cards[0].rectTransform.anchorMin.y));
-            Assert.That(shop.priceIcons.Length,Is.EqualTo(6));
+            Assert.That(shop.priceIcons.Length,Is.EqualTo(ShopCatalog.Products.Count));
             for(int i=0;i<6;i++)
             {
                 Assert.That(shop.priceIcons[i].sprite,Is.EqualTo(catalog.Sprite("crystal")));
@@ -103,7 +103,7 @@ namespace IBM.Tests.EditMode
             var state=State(1000);state.Account.Advertisements.SettlementSequence=1;
             state.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=1,SettlementId="r21-offline",RunId=state.Run.RunId,AppliedCapSeconds=10800,Exp=GameNumber.FromInt64(40)};
             var port=new Port(new GameSession(state,content));shop.Bind(port);shop.OpenOffline();
-            Assert.That(shop.offlineText.text,Does.Contain(ShopPanel.ErrorText("AdUnavailable")));Assert.That(shop.ad.interactable,Is.False);
+            Assert.That(shop.offlineText.text,Does.Contain("40"));Assert.That(shop.ad.gameObject.activeSelf,Is.False);Assert.That(shop.ad.interactable,Is.False);
             port.Session.Execute(new StartAdvertisementCommand("r21-ad",port.Session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,"r21-offline",0));
             shop.RefreshView(false);Assert.That(shop.ad.interactable||shop.check.interactable||shop.abandon.interactable,Is.False);
             Assert.That(shop.offlineText.text,Does.Contain(ShopPanel.T("Проверяем награду","Checking reward")));
@@ -113,9 +113,29 @@ namespace IBM.Tests.EditMode
             shop.RefreshView(false);Assert.That(shop.check.interactable&&shop.abandon.interactable,Is.True);
             shop.abandon.onClick.Invoke();Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirm.interactable,Is.True);
             shop.packagesLabel.GetComponentInParent<Button>(true).onClick.Invoke();Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
-            Assert.That(shop.confirmationText.text,Does.Not.Contain("SDK"));shop.Confirm();
+            Assert.That(shop.storefront.gameObject.activeSelf,Is.True);Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(text=>text.text=="$5"),Is.True);shop.Confirm();
             Assert.That(port.Session.ReadAdvertisements().Pending,Is.True);Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));
             Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(1000));
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void TreasuryDisplaysApprovedPricesAndClosesWithoutChangingWallet(string locale)
+        {
+            GameLocalization.SetLanguage(locale);
+            shop=ShopPanel.Ensure(view,catalog);
+            var port=new Port(new GameSession(State(1234),content));shop.Bind(port);
+            var entry=view.GetComponent<UnifiedCombatHeaderLayout>().chest;
+            Assert.That(entry.GetComponentInChildren<Image>().sprite,Is.Not.Null);
+            entry.GetComponent<Button>().onClick.Invoke();
+            Assert.That(shop.HasOpenOverlay,Is.True);
+            var labels=shop.storefront.GetComponentsInChildren<TMP_Text>().Select(label=>label.text).ToArray();
+            foreach(var price in new[]{"$5","$10","$20","$50","$100"})Assert.That(labels,Does.Contain(price));
+            Assert.That(shop.confirmCrystal.transform.parent,Is.SameAs(shop.confirm.transform));
+            var controls=shop.storefront.GetComponentsInChildren<Button>(true);
+            controls.Single(button=>button.name=="BundleOffers").onClick.Invoke();
+            Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(label=>label.text=="$40"),Is.True);
+            controls.Single(button=>button.name=="CloseStore").onClick.Invoke();
+            Assert.That(shop.HasOpenOverlay,Is.False);
+            Assert.That(port.Calls,Is.Zero);Assert.That(port.QuoteShop("str").Balance,Is.EqualTo(1234));
         }
         [Test]public void RuntimeRebuildRebindAndStaleQuoteUseProductionCommand()
         {

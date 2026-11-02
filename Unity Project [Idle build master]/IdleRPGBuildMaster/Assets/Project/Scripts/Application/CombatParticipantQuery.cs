@@ -9,6 +9,7 @@ namespace IBM.Application
         public ulong OpponentId {get;internal set;}
         public string OpponentDefinitionId {get;internal set;}
         public double HeroHitChance {get;internal set;}
+        public double HeroBlockReduction {get;internal set;}
         public double EnemyHitChance {get;internal set;}
         public double OrdinaryReduction {get;internal set;}
         public double EffectiveReduction {get;internal set;}
@@ -92,6 +93,7 @@ namespace IBM.Application
                 var stats=result[enemy.InstanceId].Stats;var hs=result[hero.InstanceId].Stats;
                 result[actor.InstanceId].Comparison=new CombatComparisonData{OpponentId=actor.IsHero?enemy.InstanceId:hero.InstanceId,
                     OpponentDefinitionId=actor.IsHero?enemy.DefinitionId.Value:"hero",HeroHitChance=CombatMath.HitChance(hs,stats,balance),
+                    HeroBlockReduction=CombatMath.PreviewBlockReduction(hs.Block,balance),
                     EnemyHitChance=CombatMath.HitChance(stats,hs,balance),OrdinaryReduction=CombatMath.PreviewBlockReduction(stats.Block,balance),
                     EffectiveReduction=attackPolicy.PreviewReduction(stats.Block,balance)};
             }

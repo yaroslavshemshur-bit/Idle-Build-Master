@@ -1,0 +1,103 @@
+{
+  "mode": "Unity Editor Play, 1206x2622, RU",
+  "fixture": "Fresh isolated CE16ShowcaseProfiles.Create(swarm), high VIT, named items",
+  "captures": [
+    {
+      "png": "accuracy.png",
+      "frame": 68,
+      "identity": "derived:5",
+      "provider": -741828224,
+      "title": "Точность",
+      "stage": 4,
+      "id": 2,
+      "definition": "location-04.slot-031.swarm-1",
+      "predictedLabel": "Пепельный коротыш",
+      "predictedPercent": "5%",
+      "visibleLabel": "Пепельный коротыш",
+      "visiblePercent": "5%",
+      "renderedLabel": true,
+      "renderedPercent": true,
+      "matches": true
+    },
+    {
+      "png": "evasion.png",
+      "frame": 1396,
+      "identity": "derived:6",
+      "provider": -1906371840,
+      "title": "Уклонение",
+      "stage": 1,
+      "id": 2,
+      "definition": "location-01.slot-010.grunt-1",
+      "predictedLabel": "Гоблин",
+      "predictedPercent": "5%",
+      "visibleLabel": "Гоблин",
+      "visiblePercent": "5%",
+      "renderedLabel": true,
+      "renderedPercent": true,
+      "matches": true
+    },
+    {
+      "png": "block.png",
+      "frame": 1917,
+      "identity": "derived:4",
+      "provider": 15133696,
+      "title": "Блок",
+      "stage": 1,
+      "id": 2,
+      "definition": "location-01.slot-010.grunt-1",
+      "predictedLabel": "Гоблин",
+      "predictedPercent": "100%",
+      "visibleLabel": "Гоблин",
+      "visiblePercent": "100%",
+      "renderedLabel": true,
+      "renderedPercent": true,
+      "matches": true
+    }
+  ],
+  "liveTargetChange": {
+    "action": "Production GameRoot.FarmStage(location-01.stage-01) returned Applied while the accuracy popup remained open.",
+    "before": {
+      "frame": 68,
+      "identity": "derived:5",
+      "provider": -741828224,
+      "title": "Точность",
+      "stage": 4,
+      "id": 2,
+      "definition": "location-04.slot-031.swarm-1",
+      "predictedLabel": "Пепельный коротыш",
+      "predictedPercent": "5%",
+      "visibleLabel": "Пепельный коротыш",
+      "visiblePercent": "5%",
+      "renderedLabel": true,
+      "renderedPercent": true,
+      "matches": true
+    },
+    "after": {
+      "frame": 569,
+      "identity": "derived:5",
+      "provider": -741828224,
+      "title": "Точность",
+      "stage": 1,
+      "id": 2,
+      "definition": "location-01.slot-010.grunt-1",
+      "predictedLabel": "Гоблин",
+      "predictedPercent": "95%",
+      "visibleLabel": "Гоблин",
+      "visiblePercent": "95%",
+      "renderedLabel": true,
+      "renderedPercent": true,
+      "matches": true
+    },
+    "sameProvider": true
+  },
+  "f8": {
+    "input": "Windows WScript.Shell.SendKeys to focused Game View, real key input through OnGUI",
+    "observed": [
+      false,
+      true,
+      false
+    ]
+  },
+  "editorStopped": true,
+  "profileOverrideRestored": true
+}

@@ -28,7 +28,7 @@ namespace IBM.Editor.UI
                 var shop=ShopPanel.Ensure(view,presenter.catalog);shop.EnsurePriceIcons();shop.RefreshView(false);shop.CloseOverlays();shop.SetVisible(false);
                 var crystal=view.crystals.gameObject.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();crystal.targetGraphic=view.crystals;view.crystals.raycastTarget=true;
                 foreach(var label in view.tabs[4].GetComponentsInChildren<TMP_Text>(true))
-                {var localized=label.GetComponent<UiCatalogLabel>();if(localized!=null)UnityEngine.Object.DestroyImmediate(localized);label.text=ShopPanel.T("Магазин","Shop");}
+                {var localized=label.GetComponent<UiCatalogLabel>();if(localized!=null)UnityEngine.Object.DestroyImmediate(localized);label.text=ShopPanel.T("Улучшения","Upgrades");}
                 view.GetComponent<HeaderRewardView>()?.EnsureCompletionIcon();
                 PrefabUtility.SaveAsPrefabAsset(root,path);
             }

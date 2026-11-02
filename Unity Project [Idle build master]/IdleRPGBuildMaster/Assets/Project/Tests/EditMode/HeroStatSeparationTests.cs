@@ -53,10 +53,13 @@ namespace IBM.Tests.EditMode
             state.Account.UnlockedPowers.Add(power.Id);
             state.Run.Inventory.Add(new ItemInstanceState{InstanceId=100,DefinitionId=new ContentId("procedural-weapon"),ItemLevel=70,Procedural=true,Rarity=ItemRarity.Common,AffixIds=new[]{new ContentId("affix.strength")}});
             state.Run.EquippedItems["Weapon"]=100;state.Run.NextItemSequence=101;
-            var effect=content.Effects[power.EffectIds.First(id=>content.Effects[id].Operation==EffectOperation.ModifyStat&&(int)content.Effects[id].StatTarget<4)];
-            var hero=state.Combat.Actors.Single(a=>a.IsHero);
-            state.Combat.Effects.Add(new EffectInstanceState{InstanceId=77,DefinitionId=effect.Id,OwnerActorId=hero.InstanceId,SourceActorId=hero.InstanceId,Stacks=2,CreatedAt=new SimTime(0),ExpiresAt=new SimTime(10000000)});
-            Set(state.Combat,"NextEffectSequence",78UL);
+            var timedPower=new ContentId("P013");
+            state.Run.OwnedPowers.Add(timedPower);
+            state.Account.UnlockedPowers.Add(timedPower);
+            var prepared=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
+            var hero=prepared.Actors.Single(a=>a.IsHero);
+            var lifetime=new EffectLifetimeController(content,2);
+            Set(state,"Combat",lifetime.Apply(prepared,new ContentId("P013.str"),hero.InstanceId,hero.InstanceId));
         }
         HeroScreenData Read(GameState state,int mode=1)=>new GameSession(state,content).ReadHeroScreen(balance,mode);
         static GameNumber[] Primary(PrimaryAttributes p)=>new[]{p.Strength,p.Vitality,p.Agility,p.Dexterity};

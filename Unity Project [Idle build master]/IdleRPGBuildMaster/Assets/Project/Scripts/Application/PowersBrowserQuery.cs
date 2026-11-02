@@ -20,10 +20,17 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        PowersBrowserScreenData cachedBrowser;
+        readonly HashSet<IBM.Domain.ContentId> cachedOwnedPowers=new HashSet<IBM.Domain.ContentId>();
+        readonly HashSet<IBM.Domain.ContentId> cachedUnlockedPowers=new HashSet<IBM.Domain.ContentId>();
+
         // Membership/content identity excludes combat time, HP, currency and revision.
         // This is a read-only projection, not a new unlock or ownership policy.
         public PowersBrowserScreenData ReadPowersBrowser()
         {
+            if(cachedBrowser!=null && cachedBrowser.RunId==_state.Run.RunId &&
+                cachedOwnedPowers.SetEquals(_state.Run.OwnedPowers) && cachedUnlockedPowers.SetEquals(_state.Account.UnlockedPowers))
+                return cachedBrowser;
             var current=new List<PowerDescriptionData>();var library=new List<PowerLibraryEntryData>();
             var ids=new List<IBM.Domain.ContentId>(_catalog.Powers.Keys);ids.Sort();
             var context=new System.Text.StringBuilder();
@@ -37,7 +44,9 @@ namespace IBM.Application
                 library.Add(new PowerLibraryEntryData(power,unlocked));
                 append(id.Value);append(owned?"owned":"absent");append(unlocked?"unlocked":"locked");
             }
-            return new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library);
+            cachedOwnedPowers.Clear();cachedOwnedPowers.UnionWith(_state.Run.OwnedPowers);
+            cachedUnlockedPowers.Clear();cachedUnlockedPowers.UnionWith(_state.Account.UnlockedPowers);
+            return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library);
         }
     }
 }

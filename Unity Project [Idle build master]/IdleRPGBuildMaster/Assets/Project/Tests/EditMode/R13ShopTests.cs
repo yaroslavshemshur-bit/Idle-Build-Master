@@ -22,6 +22,27 @@ namespace IBM.Tests.EditMode
         GameState State(long crystals=10000){var s=R10Fixture.State(content,GameNumber.FromInt64(100));s.Account.Rewards.Balance=crystals;return s;}
         GameSession Session(long crystals=10000)=>new GameSession(State(crystals),content);
         PurchaseShopCommand Buy(GameSession s,string id,ShopQuote q=null)=>new PurchaseShopCommand(Guid.NewGuid().ToString(),s.ReadView().Revision,q??s.QuoteShop(id));
+        [TestCase("rare",100L)][TestCase("epic",400L)][TestCase("legendary",1600L)][TestCase("auto-power",100L)]
+        public void ExtraPermanentUpgradeChargesExactlyOnce(string product,long cost)
+        {
+            var s=Session();var quote=s.QuoteShop(product);
+            Assert.That(quote.Price,Is.EqualTo(cost));
+            Assert.That(s.Execute(new PurchaseShopCommand("extra",s.ReadView().Revision,quote)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(s.QuoteShop(product).Balance,Is.EqualTo(quote.Balance-cost));
+            Assert.That(s.QuoteShop(product).Max,Is.True);
+            Assert.That(s.Execute(new PurchaseShopCommand("again",s.ReadView().Revision,quote)).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(s.QuoteShop(product).Balance,Is.EqualTo(quote.Balance-cost));
+        }
+        [Test] public void RecallSwitchIsFreeAndRejectsARepeatedOrOutdatedSettingQuote()
+        {
+            var s=Session();s.Execute(Buy(s,"auto-power"));
+            var on=s.QuoteShop("auto-power");Assert.That(on.AutoRecallEnabled,Is.True);
+            Assert.That(s.Execute(Buy(s,"auto-power",on)).Status,Is.EqualTo(CommandStatus.Applied));
+            var off=s.QuoteShop("auto-power");Assert.That(off.AutoRecallEnabled,Is.False);Assert.That(off.Balance,Is.EqualTo(on.Balance));
+            Assert.That(s.Execute(Buy(s,"auto-power",on)).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(s.Execute(Buy(s,"auto-power",off)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(s.Execute(Buy(s,"auto-power",on)).Status,Is.EqualTo(CommandStatus.Rejected));
+        }
         [TestCase("str")][TestCase("vit")][TestCase("agi")][TestCase("dex")][TestCase("offline")]
         public void WholeLinePricesAndDurableLevelReceipt(string id)
         {
@@ -89,8 +110,10 @@ namespace IBM.Tests.EditMode
         public void SupportedMigrationPreservesProfileAndFrozenLegacyAbsence(int schema,bool suspended)
         {
             var s=State();if(suspended){var session=new GameSession(s,content);session.MarkOfflineDeparture(DateTime.UtcNow);s=session.CaptureAtSafePoint();}
-            R10Fixture.Set(s.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(s.Account,s.Run,s.Combat,new VersionStamp(schema,2,2,1,s.Versions.Content),s.Random,s.Offline);
-            var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var loaded=codec.Decode(codec.Encode(old,content),content,R10Fixture.Versions);
+            R10Fixture.Set(s.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(s.Account,s.Run,s.Combat,new VersionStamp(schema,2,2,1,"first-location-v1"),s.Random,s.Offline);
+            // This fixture exercises the historical R14 adapter, whose target is Schema 6 / Rules 3.
+            var target=new VersionStamp(6,3,2,1,"first-location-v1");
+            var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var loaded=codec.Decode(codec.Encode(old,content),content,target);
             Assert.That(loaded.Versions.Schema,Is.EqualTo(6));Assert.That(loaded.RequiresVerifiedMigration,Is.True);Assert.That(loaded.Account.ProfileId,Is.EqualTo(s.Account.ProfileId));Assert.That(loaded.Run.Exp,Is.EqualTo(s.Run.Exp));Assert.That(loaded.Offline.FrozenCapSeconds,Is.EqualTo(suspended?21600:10800));Assert.That(loaded.Account.Shop.Strength,Is.Zero);
         }
         [Test]public void AuthoredCatalogAndStatSourcesAgree()
@@ -103,7 +126,7 @@ namespace IBM.Tests.EditMode
         public void EditableShopHasSixRowsAndNoAvailableProductionAd(string language)
         {
             string old=GameLocalization.Language;var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
-            try{GameLocalization.SetLanguage(language);var view=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var shop=ShopPanel.Ensure(view,p.catalog);shop.Bind(new Port(Session()));Assert.That(shop.buyButtons.Length,Is.EqualTo(6));shop.OpenPurchase("str");Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirmationText.text,Does.Contain("50"));Assert.That(shop.confirmationText.text,Does.Contain("9950"));Assert.That(shop.ad.interactable,Is.False);Assert.That(shop.collections,Is.Not.Null);}
+            try{GameLocalization.SetLanguage(language);var view=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var shop=ShopPanel.Ensure(view,p.catalog);shop.Bind(new Port(Session()));Assert.That(shop.buyButtons.Length,Is.EqualTo(ShopCatalog.Products.Count));shop.OpenPurchase("str");Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirmationText.text,Does.Contain("50"));Assert.That(shop.confirmationText.text,Does.Contain("9950"));Assert.That(shop.ad.interactable,Is.False);Assert.That(shop.collections,Is.Not.Null);}
             finally{GameLocalization.SetLanguage(old);UnityEngine.Object.DestroyImmediate(root);}
         }
         sealed class Port:IShopScreenPort

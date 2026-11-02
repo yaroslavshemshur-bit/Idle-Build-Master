@@ -19,7 +19,15 @@ namespace IBM.Presentation.UI
             catalog=value;Data=data;
             button.interactable=data!=null;
             button.enabled=!browseMode;background.raycastTarget=!browseMode;
-            if(info!=null){info.gameObject.SetActive(!browseMode&&data!=null);info.interactable=!browseMode;}
+            if(info!=null)
+            {
+                bool inspect=browseMode&&data?.Power!=null&&!data.Locked;
+                info.onClick.RemoveListener(Inspect);
+                if(inspect)info.onClick.AddListener(Inspect);
+                info.gameObject.SetActive(data!=null&&(!browseMode||inspect));
+                info.interactable=!browseMode||inspect;
+            }
+            DisplayTypography.Apply(title,!browseMode);DisplayTypography.Apply(level,false);
             nameplate.enabled=!browseMode;title.color=browseMode?value.ink:Color.white;
             if(data==null)return;
             var skin=catalog.Tier(data.Tier);
@@ -28,11 +36,19 @@ namespace IBM.Presentation.UI
             icon.sprite=catalog.IconFor(data.IconId,data.Power!=null);icon.enabled=icon.sprite!=null;
             RefreshText();SetSelected(false);
         }
+        void Inspect()
+        {
+            var current=Data;
+            if(current==null||current.Locked)return;
+            var owner=GetComponentInParent<HeroScreenView>();
+            if(owner!=null)InformationPopup.Ensure(owner,catalog.shared).Show("power:"+current.Id,
+                ()=>new InformationContent(GameLocalization.Text(current.NameKey),current.Description,catalog.IconFor(current.IconId,true)));
+        }
         public void RefreshText()
         {
             if(Data==null)return;
             title.text=GameLocalization.Text(Data.NameKey);
-            description.text=Data.Description;
+            description.text=Data.Summary;
             level.text=GameLocalization.Text("power.choice.level")+" "+Data.Level;
         }
         public void SetSelected(bool value){selection.enabled=value;}

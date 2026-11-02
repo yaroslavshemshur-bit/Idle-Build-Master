@@ -51,7 +51,7 @@ internal sealed record Config
             || !new[] { "unavailable", "verified_stub" }.Contains(AdService)
             || CarrySlots < 0 || CarrySlots > 2 || (UseCarryAd||UseOfflineAd) && AdService != "verified_stub"
             || PowerPriority == null || ShopPriority == null || ResetUpgradePriority == null || FarmStage == null
-            || PowerPriority.Any(x => !Enumerable.Range(1, 25).Select(i => "P" + i.ToString("000")).Contains(x))
+            || PowerPriority.Any(x => !Enumerable.Range(1, 100).Select(i => "P" + i.ToString("000")).Contains(x))
             || ShopPriority.Any(x => !ShopCatalog.Products.Contains(x))
             || ResetUpgradePriority.Any(x => ResetRules.Find(x) == null))
             throw new ArgumentException("Invalid CE17 policy/service configuration");
@@ -283,7 +283,8 @@ internal static class Program
                     if (intent != null)
                     {
                         if(intent.Kind=="carry-ad"){if(!services.CarryAd(now))throw new InvalidOperationException("Authorized lab ad unavailable");continue;}
-                        string op = "bot-" + r.Actions++; long rev = session.ReadView().Revision;
+                        long rev = session.ReadView().Revision;
+                        string op = "bot-" + rev + "-" + r.Actions++;
                         GameCommand cmd = intent.Kind switch
                         {
                             "power" => new ChoosePowerCommand(op, rev, new ContentId(intent.Target), o.Hero.PowerOfferContext),

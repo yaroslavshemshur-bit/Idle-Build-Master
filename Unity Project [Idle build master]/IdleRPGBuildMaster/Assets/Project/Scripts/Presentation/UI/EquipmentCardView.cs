@@ -66,6 +66,23 @@ namespace IBM.Presentation.UI
             return true;
         }
 
+        public void CompareWith(EquippedItemData other,bool current=false)
+        {
+            if(item==null)return;
+            for(int i=0;i<statValues.Length && i<item.Stats.Count;i++)
+            {
+                var stat=item.Stats[i];
+                var previous=IBM.Domain.GameNumber.Zero;
+                var total=IBM.Domain.GameNumber.Zero;
+                foreach(var entry in item.Stats)if(entry.Stat==stat.Stat)total=total.Add(entry.Value);
+                if(other!=null)foreach(var entry in other.Stats)
+                    if(entry.Stat==stat.Stat)previous=previous.Add(entry.Value);
+                int change=current?(previous.IsZero?-1:0):total.CompareTo(previous);
+                string arrow=change>0?" <color=#278D43>▲</color>":change<0?" <color=#C03E39>▼</color>":"";
+                DisplayTypography.Apply(statValues[i],false);
+                statValues[i].text="+"+UiNumber.Format(stat.Value)+arrow;
+            }
+        }
         private string ItemTitle()=>GameLocalization.Text(item.DefinitionId,catalog.Text(item.Procedural?"equipment.item."+slot.id:"equipment.named"));
         private string SpecialText()
         {

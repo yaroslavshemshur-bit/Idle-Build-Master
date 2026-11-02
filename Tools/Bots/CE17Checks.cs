@@ -32,16 +32,16 @@ internal static class CE17Checks
     public static int Run(string root,Engine e,Action<string,bool> check)
     {
         int count=0;void Check(string name,bool passed){check("CE17 "+name,passed);count++;}
-        using(var production=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"Docs/ContentExpansion/Evidence/CE12/Compiled-Catalog.json"))))
+        using(var production=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"Docs/ContentExpansion/Evidence/CE12/Compiled-Catalog-100.json"))))
         {
             Check("compiled hashes match Unity production evidence",e.Content.MechanicalHash==production.RootElement.GetProperty("mechanicalHash").GetString()&&e.Balance.MechanicalHash==production.RootElement.GetProperty("balanceHash").GetString());
         }
-        Check("production graph and stamp",e.Content.Locations.Count==4&&e.Content.Stages.Count==44&&e.Content.Encounters.Count==404&&e.Content.Powers.Count==25&&e.Content.Items.Count==10&&e.Versions.Equals(new VersionStamp(7,4,2,1,"content-expansion-v1")));
+        Check("production graph and stamp",e.Content.Locations.Count==4&&e.Content.Stages.Count==44&&e.Content.Encounters.Count==404&&e.Content.Powers.Count==100&&e.Content.Items.Count==10&&e.Versions.Equals(new VersionStamp(7,4,2,1,"content-expansion-v1")));
         Check("strict reader no omissions",AssetReader.AuthoredDefaults.Count==0);
         foreach(string id in new[]{"P005.block-bypass","P007.block-bypass"})Check(id+" real operation",e.Content.Effects[Id(id)].Operation==EffectOperation.IgnoreBlock);
         Check("P009 real Accuracy selector",e.Content.Effects[Id("P009.accuracy")].StatTarget==CombatStat.Accuracy);
         Check("source hash reproducible",Program.SourceHash(root)==Program.SourceHash(root)&&Program.SourceHash(root).Length==64);
-        var bad=new[]{new Config{CampaignGoal="other"},new Config{TimeService="local_clock"},new Config{CarrySlots=3},new Config{UseCarryAd=true},new Config{ShopPriority=["missing"]},new Config{PowerPriority=["P026"]},new Config{Specialty="4"}};
+        var bad=new[]{new Config{CampaignGoal="other"},new Config{TimeService="local_clock"},new Config{CarrySlots=3},new Config{UseCarryAd=true},new Config{ShopPriority=["missing"]},new Config{PowerPriority=["P101"]},new Config{Specialty="4"}};
         foreach(var c in bad){bool rejected=false;try{c.Validate();}catch(ArgumentException){rejected=true;}Check("invalid config rejected "+count,rejected);}
         foreach(var json in new[]{"{\"Seed\":1,\"Seed\":2}","{\"Unknown\":1}","{\"Specialty\":\"0\"}"})
         {bool rejected=false;try{Program.ReadConfig(json);}catch(Exception x)when(x is FormatException or ArgumentException or JsonException){rejected=true;}Check("strict config JSON "+count,rejected);}

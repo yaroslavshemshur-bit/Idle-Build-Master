@@ -37,11 +37,12 @@ namespace IBM.Presentation.UI
             bool visible=Phase==ResetFlowPhase.Preparation&&port is ICarryScreenPort;carryControls.gameObject.SetActive(visible);if(!visible)return;
             var p=(ICarryScreenPort)port;var ads=p.ReadAdvertisements();var quote=p.QuoteShop("carry");
             carryStatus.text=ShopPanel.T("Гарантированный перенос: ","Guaranteed carryover: ")+Data.CarrySelected.Count+"/"+Data.CarryCapacity+"\n"+
-                (ads.Pending?ShopPanel.T("Проверяем награду. Ресет недоступен.","Checking reward. Reset unavailable."):Data.TemporaryCarry?ShopPanel.T("Временное место получено","Temporary slot received"):!p.AdAvailable?ShopPanel.T("Реклама пока недоступна","Ads are currently unavailable"):"")+"\n"+(carryError??ShopPanel.ErrorText(p.AdError));
+                (ads.Pending?ShopPanel.T("Проверяем награду. Ресет недоступен.","Checking reward. Reset unavailable."):Data.TemporaryCarry?ShopPanel.T("Временное место получено","Temporary slot received"):"")+"\n"+(carryError??ShopPanel.ErrorText(p.AdError));
             carryStatus.fontSize=28;float statusHeight=Mathf.Max(90,carryStatus.GetPreferredValues(carryStatus.text,Mathf.Max(200,scroll.content.rect.width-28),0).y+12);
             carryStatus.GetComponent<LayoutElement>().preferredHeight=statusHeight;var element=carryControls.GetComponent<LayoutElement>();float height=statusHeight+264;if(Mathf.Abs(element.preferredHeight-height)>1){element.preferredHeight=height;dirty=true;}
             Caption(carryBuy,"Купить постоянное место","Buy permanent slot");carryBuy.interactable=quote!=null&&!quote.Max;
-            Caption(carryAd,"+1 место за рекламу","+1 slot with an ad");carryAd.interactable=p.AdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
+            Caption(carryAd,"+1 место за рекламу","+1 slot with an ad");carryAd.gameObject.SetActive(p.AdAvailable);carryAd.interactable=p.AdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
+            carryCheck.gameObject.SetActive(ads.Pending);carryAbandon.gameObject.SetActive(ads.Pending);
             Caption(carryCheck,"Повторить проверку","Check again");carryCheck.interactable=ads.Pending&&ads.Attempt.CanAbandon;
             Caption(carryAbandon,"Отказаться от награды","Abandon reward");carryAbandon.interactable=ads.Pending&&ads.Attempt.CanAbandon;
         }

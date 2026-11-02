@@ -20,6 +20,7 @@ namespace IBM.Application
         private readonly int _revivePriority;
         private readonly int _bossPriority;
         private readonly int _maxEvents;
+        private readonly CombatBuildTransition _powerTransition;
         public EncounterClearResult LastClearResult { get; private set; }
 
         public CatalogGameplayLoop(GameSession session, ContentCatalog content, BalanceCatalog balance,
@@ -40,6 +41,7 @@ namespace IBM.Application
             _revivePriority = revivePriority;
             _bossPriority = bossPriority;
             _maxEvents = maxEvents;
+            _powerTransition = new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,attackPriority,revivePriority));
             _effects = new EffectLifetimeController(content, effectExpiryPriority);
             _encounters = new CatalogEncounterFactory(content, balance, attackPriority, bossPriority);
         }
@@ -59,7 +61,7 @@ namespace IBM.Application
             }
             if (state.Run.PendingPowerChoiceMilestones.Count != 0)
             {
-                _session.GenerateNextPowerOffer(_offers);
+                GeneratePowerOffer();
                 state=_session.CaptureAtSafePoint();
             }
             if (!state.Combat.Active && !IsDowned(state.Combat))
@@ -90,7 +92,7 @@ namespace IBM.Application
                 state=_session.CaptureAtSafePoint();
                 if(state.Combat.Active)break;
                 LastClearResult=_session.ResolveEncounterClear(_rewards);
-                _session.GenerateNextPowerOffer(_offers);
+                GeneratePowerOffer();
                 state=_session.CaptureAtSafePoint();
                 if(packet.IsZero||remaining==0||!state.Run.AutoPush||state.Run.PendingPowerOffer.Count>0||
                     _content.Stages[state.Run.SelectedStageId].IsBossStage)break;
@@ -112,6 +114,20 @@ namespace IBM.Application
                 return new BossCycleController(_content.BossCycles[enemy.BehaviorId], actor.InstanceId, _bossPriority);
             }
             return null;
+        }
+
+        private void GeneratePowerOffer()
+        {
+            var offer=_session.GenerateNextPowerOffer(_offers);
+            if(!offer.Generated)return;
+            var shop=_session.ReadShop();
+            if(!shop.RecallEnabled || string.IsNullOrEmpty(shop.LastPower))return;
+            foreach(var option in offer.Options)
+            {
+                if(option.Value!=shop.LastPower)continue;
+                _session.Execute(new ChoosePowerCommand("recall."+offer.Revision.ToString(System.Globalization.CultureInfo.InvariantCulture),offer.Revision,option),_powerTransition);
+                break;
+            }
         }
 
         private void AssertImplementedEffects(GameState state)

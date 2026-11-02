@@ -132,7 +132,7 @@ namespace IBM.Tests.EditMode
             R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(132));
             var s=new GameSession(state,content);var codec=new UnityJsonSaveCodec();var before=codec.Encode(s.CaptureAtSafePoint(),content);
             var preview=s.ReadResetScreen();var panel=ResetScreenProjection.Build(preview);
-            Assert.That(panel.Upgrades[0].Quotes[2].Price,Does.StartWith("~"));
+            Assert.That(panel.Upgrades[0].Quotes[2].Price,Does.Not.StartWith("~"));
             Assert.That(s.HasPendingResetPurchase,Is.False);CollectionAssert.AreEqual(before,codec.Encode(s.CaptureAtSafePoint(),content));
             var command=new PurchaseResetUpgradeCommand("r103-precise",s.ReadView().Revision,state.Run.RunId,"exp",0,0);
             var result=s.Execute(command,purchaseBalance:b);

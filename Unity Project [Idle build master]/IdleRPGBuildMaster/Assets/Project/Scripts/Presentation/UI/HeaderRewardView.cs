@@ -64,8 +64,10 @@ namespace IBM.Presentation.UI
             label.gameObject.SetActive(!ready&&!done);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             label.fontSizeMax=done?72:40;
             label.color=done?new Color(.08f,.48f,.12f):catalog.ink;
-            label.rectTransform.anchorMin=done?Vector2.zero:new Vector2(0,.05f);label.rectTransform.anchorMax=done?Vector2.one:new Vector2(1,.36f);
-            icon.rectTransform.anchorMin=ready||done?new Vector2(.18f,.18f):new Vector2(.32f,.40f);icon.rectTransform.anchorMax=ready||done?new Vector2(.82f,.82f):new Vector2(.68f,.88f);
+            label.rectTransform.anchorMin=done?Vector2.zero:new Vector2(.06f,.14f);label.rectTransform.anchorMax=done?Vector2.one:new Vector2(.94f,.45f);
+            label.rectTransform.offsetMin=label.rectTransform.offsetMax=Vector2.zero;
+            label.alignment=TextAlignmentOptions.Center;
+            icon.rectTransform.anchorMin=ready||done?new Vector2(.18f,.18f):new Vector2(.32f,.45f);icon.rectTransform.anchorMax=ready||done?new Vector2(.82f,.82f):new Vector2(.68f,.88f);
         }
     }
 }

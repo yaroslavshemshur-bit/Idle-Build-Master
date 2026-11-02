@@ -10,7 +10,7 @@ namespace IBM.Tests.EditMode
         public void EveryShippedPowerHasAnExplicitLocalizedUnlockCondition(string language)
         {
             var table=GameLocalization.ReadTable(language);
-            for(int i=1;i<=25;i++)Assert.That(table["P"+i.ToString("000")+".unlock"],Is.Not.Empty);
+            for(int i=1;i<=100;i++)Assert.That(table["P"+i.ToString("000")+".unlock"],Is.Not.Empty);
             StringAssert.Contains(language=="ru"?"сброс":"reset",table["P004.unlock"]);
             StringAssert.Contains("1000",table["P014.unlock"]);
             StringAssert.Contains("10000",table["P025.unlock"]);

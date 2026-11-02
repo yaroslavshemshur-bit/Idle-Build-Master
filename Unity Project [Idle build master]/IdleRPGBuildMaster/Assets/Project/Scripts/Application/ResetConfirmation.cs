@@ -160,6 +160,7 @@ namespace IBM.Application
                 if(keep){next.Inventory.Add(item.Copy());next.EquippedItems.Add(slot,item.InstanceId);}
             }
             draft.Account.Rewards.Reset(reward);
+            draft.Account.Shop.BestResetReward=GameNumber.Max(draft.Account.Shop.BestResetReward,reward);
             draft.Account.ResetPoints=draft.Account.ResetPoints.Add(reward);
             bool first=draft.Account.CompletedRunCount==0;var vitality=new ContentId("P004");
             if(first&&!_catalog.Powers.ContainsKey(vitality))return "FirstResetPowerMissing";

@@ -10,6 +10,65 @@ namespace IBM.Presentation.UI
         ICombatFeedbackPort motionPort;
         string motionRun;object motionEncounter;
         int slashSerial;
+        float heroFall;
+        sealed class FallingEnemy
+        {
+            public SpriteRenderer sprite;
+            public Vector3 origin;
+            public Rect bounds;
+            public Color tint;
+            public float born;
+        }
+        readonly System.Collections.Generic.List<FallingEnemy> fallingEnemies=new System.Collections.Generic.List<FallingEnemy>(6);
+        static Vector3 GroundedOffset(Rect bounds,float angle)
+        {
+            // Rotate around the silhouette centre, then keep the lower edge on the ground.
+            float radians=angle*Mathf.Deg2Rad;
+            float halfHeight=(Mathf.Abs(Mathf.Sin(radians))*bounds.width+Mathf.Abs(Mathf.Cos(radians))*bounds.height)*.5f;
+            Vector3 rotated=Quaternion.Euler(0,0,angle)*(Vector3)bounds.center;
+            return new Vector3(bounds.center.x,bounds.yMin+halfHeight,0)-rotated;
+        }
+        void Fall(ActorBinding actor)
+        {
+            if(actor.deathShown||actor.visual.body.sprite==null)return;
+            actor.deathShown=true;
+            FallingEnemy effect=null;
+            foreach(var entry in fallingEnemies)if(!entry.sprite.gameObject.activeSelf){effect=entry;break;}
+            if(effect==null&&fallingEnemies.Count<6)
+            {
+                var renderer=new GameObject("Falling enemy").AddComponent<SpriteRenderer>();
+                renderer.transform.SetParent(worldRoot,false);
+                effect=new FallingEnemy{sprite=renderer};fallingEnemies.Add(effect);
+            }
+            if(effect==null){effect=fallingEnemies[0];foreach(var entry in fallingEnemies)if(entry.born<effect.born)effect=entry;}
+            effect.sprite.sprite=actor.visual.body.sprite;
+            effect.bounds=catalog.VisibleBounds(effect.sprite.sprite);
+            effect.sprite.sortingOrder=actor.visual.body.sortingOrder-1;
+            effect.origin=actor.visual.transform.localPosition;
+            effect.sprite.transform.localScale=actor.visual.transform.localScale;
+            effect.sprite.transform.localPosition=effect.origin;
+            effect.sprite.transform.localRotation=Quaternion.identity;
+            effect.tint=catalog.ActorTint(actor.data.DefinitionId);
+            effect.sprite.color=effect.tint;
+            effect.born=Time.unscaledTime;
+            effect.sprite.gameObject.SetActive(true);
+            actor.visual.gameObject.SetActive(false);
+        }
+        void TickFalls()
+        {
+            foreach(var effect in fallingEnemies)
+            {
+                if(!effect.sprite.gameObject.activeSelf)continue;
+                float age=(Time.unscaledTime-effect.born)/.42f;
+                if(age>=1){effect.sprite.gameObject.SetActive(false);continue;}
+                float angle=-82*Mathf.SmoothStep(0,1,age/.72f);
+                var body=effect.sprite.transform;
+                body.localRotation=Quaternion.Euler(0,0,angle);
+                body.localPosition=effect.origin+Vector3.Scale(GroundedOffset(effect.bounds,angle),body.localScale);
+                var tint=effect.tint;tint.a*=1-Mathf.SmoothStep(0,1,(age-.48f)/.52f);
+                effect.sprite.color=tint;
+            }
+        }
         sealed class Slash
         {
             public SpriteRenderer renderer;
@@ -34,17 +93,24 @@ namespace IBM.Presentation.UI
         void DisableMotion(){UnsubscribeMotion();ClearMotion(false);}
         void ClearMotion(bool context)
         {
+            heroFall=0;
+            foreach(var enemy in fallingEnemies)if(enemy.sprite!=null)enemy.sprite.gameObject.SetActive(false);
             foreach(var actor in actors.Values)ResetMotion(actor);
             foreach(var slash in slashes)Retire(slash);
             if(context){motionRun=null;motionEncounter=null;motionGate.Context(null,null);}
         }
         static void ResetMotion(ActorBinding actor)
-        {actor.motion.Clear();actor.hitMotion.Clear();if(actor.visual!=null){var t=actor.visual.body.transform;t.localPosition=Vector3.zero;t.localRotation=Quaternion.identity;t.localScale=Vector3.one;}}
+        {actor.motion.Clear();actor.hitMotion.Clear();if(actor.visual!=null && actor.visual.body!=null){var t=actor.visual.body.transform;t.localPosition=Vector3.zero;t.localRotation=Quaternion.identity;t.localScale=Vector3.one;}}
         void SyncMotionContext()
         {
             bool changed=motionRun!=model.RunId || !ReferenceEquals(motionEncounter,model.EncounterToken);
             if(!changed)return;
-            foreach(var actor in actors.Values)ResetMotion(actor);
+            if(motionRun!=model.RunId)
+            {
+                heroFall=0;
+                foreach(var enemy in fallingEnemies)if(enemy.sprite!=null)enemy.sprite.gameObject.SetActive(false);
+            }
+            foreach(var actor in actors.Values){ResetMotion(actor);actor.deathShown=false;}
             foreach(var slash in slashes)
                 if(motionRun!=model.RunId || !slash.terminal)Retire(slash);
             motionRun=model.RunId;motionEncounter=model.EncounterToken;
@@ -72,7 +138,11 @@ namespace IBM.Presentation.UI
             }
             // Downed/dead actors cannot keep a motion from an earlier attack in the slice.
             foreach(var data in result.Combat.Actors)
-                if(data.Life!=ActorLifeState.Alive && actors.TryGetValue(data.InstanceId,out var actor))ResetMotion(actor);
+                if(data.Life!=ActorLifeState.Alive && actors.TryGetValue(data.InstanceId,out var actor))
+                {
+                    if(!data.IsHero&&data.Life==ActorLifeState.Dead)Fall(actor);
+                    ResetMotion(actor);
+                }
         }
         void EmitSlash(ActorBinding target,ulong targetId,object encounter,bool hit,bool terminal,float cadence,float now)
         {
@@ -127,6 +197,20 @@ namespace IBM.Presentation.UI
         }
         void ApplyMotion(ActorBinding actor,Rect visible,float pixelsPerUnit)
         {
+            if(actor.data.Hero)
+            {
+                bool down=actor.data.Life==ActorLifeState.Downed||actor.data.Life==ActorLifeState.Reviving;
+                heroFall=Mathf.MoveTowards(heroFall,down?1:0,Time.unscaledDeltaTime/(down?.28f:.36f));
+                if(heroFall>0)
+                {
+                    float angle=83*Mathf.SmoothStep(0,1,heroFall);
+                    var body=actor.visual.body.transform;
+                    body.localPosition=GroundedOffset(visible,angle);
+                    body.localRotation=Quaternion.Euler(0,0,angle);
+                    body.localScale=Vector3.one;
+                    return;
+                }
+            }
             if(!Motion.enabled || actor.data.Life!=ActorLifeState.Alive){ResetMotion(actor);return;}
             float value=actor.motion.Sample(Time.unscaledTime,Motion.returnCurve);
             if(Mathf.Abs(value)<.001f && !actor.data.Hero)value=-.35f*actor.hitMotion.Sample(Time.unscaledTime,Motion.returnCurve);
@@ -136,6 +220,6 @@ namespace IBM.Presentation.UI
             t.localRotation=Quaternion.Euler(0,0,(actor.data.Hero?-1:1)*value*Mathf.Min(3,Motion.leanDegrees));
         }
         void DestroyMotion()
-        {UnsubscribeMotion();foreach(var s in slashes)if(s.renderer!=null)Destroy(s.renderer.gameObject);slashes.Clear();}
+        {UnsubscribeMotion();foreach(var enemy in fallingEnemies)if(enemy.sprite!=null)Destroy(enemy.sprite.gameObject);fallingEnemies.Clear();foreach(var s in slashes)if(s.renderer!=null)Destroy(s.renderer.gameObject);slashes.Clear();}
     }
 }

@@ -59,7 +59,7 @@
 | Runtime | `Assets/Project/Scripts/Presentation/UI/` |
 | Конструктор и изолированная проверка | `Assets/Project/Editor/UI/SettingsScreen*.cs` |
 | Проверки предпочтений / агрегации | `Assets/Project/Tests/EditMode/SettingsTests.cs` |
-| Снимки настоящего Overlay Canvas | `Assets/Screenshots/Settings-*.png` |
+| Снимки настоящего Overlay Canvas | `Docs/UI/Verification/Screenshots/Settings-*.png` |
 
 Использованы PNG из `MAterials/UI Screens/Settings/Assets/v2/`, включая согласованные мечи,
 существующие Nunito Sans 800 / Roboto Condensed 600, общая локализация, один Canvas и

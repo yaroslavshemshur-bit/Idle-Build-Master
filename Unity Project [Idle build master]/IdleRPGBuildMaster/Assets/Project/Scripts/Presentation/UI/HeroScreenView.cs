@@ -8,7 +8,20 @@ namespace IBM.Presentation.UI
     public sealed class HeroScreenView : MonoBehaviour
     {
         public CombatHeaderView combatHeader;
-        private void Awake() => LowerWindowLayout.Apply(this);
+        private void Awake()
+        {
+            LowerWindowLayout.Apply(this);
+            DisplayTypography.Apply(location,true);
+            DisplayTypography.Apply(stage,true);
+            DisplayTypography.Apply(battles,true);
+            DisplayTypography.Apply(panelExp,true);
+            DisplayTypography.Apply(crystals,true);
+            DisplayTypography.Apply(autoPush,false);
+            DisplayTypography.Apply(autoPushState,false);
+            DisplayTypography.Apply(panel?.Find("HeroHeader/HeroLabel")?.GetComponent<TMP_Text>(),true);
+            if(tabs!=null)foreach(var tab in tabs)
+                if(tab!=null)DisplayTypography.Apply(tab.GetComponentInChildren<TMP_Text>(true),true);
+        }
         private void LateUpdate() => LowerWindowLayout.Apply(this);
         public EquipmentScreenPresenter equipment;
         public EquipmentSwapPresenter equipmentSwap;

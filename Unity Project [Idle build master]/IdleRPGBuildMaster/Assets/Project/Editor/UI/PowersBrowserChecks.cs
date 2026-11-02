@@ -79,7 +79,9 @@ namespace IBM.Editor.UI
         {
             if(!EditorApplication.isPlaying)throw new InvalidOperationException("Capture requires Play preview.");
             var gameView=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));gameView.Focus();gameView.Repaint();
-            Screen.StartCoroutine(CaptureFrame(Path.Combine("Assets/Screenshots",Path.GetFileName(file))));
+            string directory=Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,"../../../Docs/UI/Verification/Screenshots"));
+            Directory.CreateDirectory(directory);
+            Screen.StartCoroutine(CaptureFrame(Path.Combine(directory,Path.GetFileName(file))));
         }
         static IEnumerator CaptureFrame(string file)
         {
