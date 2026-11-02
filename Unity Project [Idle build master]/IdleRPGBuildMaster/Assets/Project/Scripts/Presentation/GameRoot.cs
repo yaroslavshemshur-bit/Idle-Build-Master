@@ -57,9 +57,15 @@ namespace IBM.Presentation
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
             _saves = binding.CreateSaves(store);
             bool restoring = _saves.HasExistingProfile;
-            var state = !restoring
-                ? NewGame(Content, versions)
-                : _saves.RestoreOrThrow();
+            GameState state;
+            try{state = !restoring ? NewGame(Content, versions) : _saves.RestoreOrThrow();}
+            catch(IncompatibleSaveException e)
+            {
+                // Keep the rejected generation intact and never bind a live UI
+                // adapter to a session that could not be activated.
+                Debug.LogWarning("[IBM.Save] Profile activation blocked; saved bytes retained. "+e.Message);
+                return;
+            }
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
             Session = binding.CreateSession(state,shopAsset.Compile());
