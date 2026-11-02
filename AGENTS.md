@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Целевая композиция боя — 2026-11-02
+
+План перехода к максимуму трёх врагов и выбранный правый клин 1–2 зафиксированы в Docs/UI/R15_Combat_Composition.md. Реализация R16/R17 и текущая Windows-сборка пока используют прежний максимум шесть.
+
 ## Боевой арт локаций 02–04 — 2026-11-02
 
 Актуальная Windows-сборка с существами трёх локаций — Builds/EnemyArt/View-EnemyArt.cmd. Обычная игра — Builds/EnemyArt/Launch-Test.cmd. Покрытие, проверки и контактные листы — Docs/EnemyArt/Delivery.md.
