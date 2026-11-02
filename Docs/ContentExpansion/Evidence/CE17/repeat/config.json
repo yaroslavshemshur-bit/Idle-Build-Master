@@ -1,0 +1,40 @@
+{
+  "Strategy": "specialist",
+  "Seed": 17,
+  "Activity": "offline",
+  "ActiveSeconds": 2,
+  "CycleSeconds": 122,
+  "VirtualSeconds": 246,
+  "MaxActions": 1000,
+  "MaxEvents": 10000,
+  "MaxSteps": 1000,
+  "WallSeconds": 30,
+  "LogLimit": 200,
+  "Specialty": "Dexterity",
+  "PurchaseIntervalSeconds": 1,
+  "ResetIntervalSeconds": 600,
+  "ReserveMultiple": 1,
+  "PowerPriority": [
+    "P003",
+    "P016",
+    "P023"
+  ],
+  "CampaignGoal": "account_lifecycle",
+  "PostWorldAction": "farm_reset",
+  "TimeService": "verified_stub",
+  "AdService": "unavailable",
+  "DailyClaims": true,
+  "CarrySlots": 0,
+  "UseCarryAd": false,
+  "UseOfflineAd": false,
+  "ResetOnlyAfterWorld": true,
+  "FarmStage": "",
+  "ShopPriority": [
+    "offline",
+    "str"
+  ],
+  "ResetUpgradePriority": [
+    "exp",
+    "powers"
+  ]
+}

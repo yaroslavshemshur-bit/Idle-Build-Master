@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GameSources>../../Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts</GameSources>
   </PropertyGroup>
   <ItemGroup>
@@ -11,4 +12,17 @@
     <Compile Include="$(GameSources)/Authoring/BalanceTuningAsset.cs" />
     <Compile Include="$(GameSources)/Authoring/ShopCatalogAsset.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(IntermediateOutputPath)ce17-sources.txt" LogicalName="Bots.BuildSources" />
+  </ItemGroup>
+  <Target Name="RecordBotBuildSources" BeforeTargets="PrepareResources">
+    <ItemGroup>
+      <_BotSource Include="@(Compile)" Exclude="obj/**;bin/**;$(IntermediateOutputPath)**" />
+      <_BotSource Include="$(MSBuildProjectFullPath)" />
+    </ItemGroup>
+    <GetFileHash Files="@(_BotSource)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_BotSourceHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(IntermediateOutputPath)ce17-sources.txt" Lines="@(_BotSourceHash->'%(FullPath)|%(FileHash)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
 </Project>

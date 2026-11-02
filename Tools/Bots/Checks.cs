@@ -65,12 +65,16 @@ internal static class Checks
         InvalidAsset("unknown-field", authored + "\n  unexpectedGameplayField: 7\n");
         InvalidAsset("duplicate-field", authored + "\n  schemaVersion: 1\n");
         InvalidAsset("missing-field", authored.Replace("  schemaVersion: 1", ""));
-        Check("Unity packed int array decoded", e.Shop != null && AssetReader.AuthoredDefaults.SetEquals(new[] { "EffectRecord.cooldownSeconds" }));
+        InvalidAsset("unknown-enum", authored.Replace("    operation: 0", "    operation: 999"));
+        InvalidAsset("missing-effect-field", authored.Replace("    recipient: 0", ""));
+        InvalidAsset("unknown-metadata", authored + "\n  m_unexpectedGameplayField: 7\n");
+        Check("Unity packed int array decoded; no implicit defaults", e.Shop != null && AssetReader.AuthoredDefaults.Count == 0);
         foreach (string strategy in new[] { "balanced", "specialist", "saver" })
         {
             var r = Run(c with { Strategy = strategy, ReserveMultiple = strategy == "saver" ? 5 : 1, PurchaseIntervalSeconds = strategy == "saver" ? 60 : 1 });
             Check(strategy + " smoke no rejected commands", r.Stop == "virtual_limit" && r.Rejected == 0);
         }
+        CE17Checks.Run(root,e,Check);
         Console.WriteLine($"{count}/{count} passed; standalone .NET checks, no Unity.");
         return 0;
         string Snapshot(GameSession session) => JsonSerializer.Serialize(GameSnapshotDto.FromState(session.CaptureAtSafePoint(), e.Content.MechanicalHash), Program.Compact);

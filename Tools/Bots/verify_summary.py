@@ -78,6 +78,60 @@ check("duplicate result rejected", [duplicate], valid=False)
 broken = output / "broken.json"
 broken.write_text('{"config":', encoding="utf-8")
 check("broken JSON rejected", [broken], valid=False)
+
+# CE17 report-only fixtures; no engine or campaign is launched here.
+ce17 = copy.deepcopy(sample)
+ce17["labFormat"] = 2
+ce17["config"].update(CampaignGoal="account_lifecycle", PostWorldAction="wait",
+                      TimeService="unavailable", AdService="unavailable", DailyClaims=False,
+                      CarrySlots=0, UseCarryAd=False, UseOfflineAd=False, ResetOnlyAfterWorld=False,
+                      FarmStage="", ShopPriority=[], ResetUpgradePriority=[])
+ce17.update(collectionRules=2, resetTuningHash="D" * 64, shopSignature="synthetic-lab-shop",
+            shopSignatureHash=hashlib.sha256(b"synthetic-lab-shop").hexdigest(),
+            catalogTargets=["power-eligible:P025", "stage:location-04.boss"])
+ce17["result"].update(MetricsObserved=True, ShopPurchases=0, ResetUpgradePurchases=0, FarmCommands=0,
+                      GuaranteedSelected=0, IdleMicroseconds=0,
+                      Services={"dailyClaims": None, "offlineSettlements": 0,
+                                "offlineClears": 0, "verifiedLabAds": None})
+ce17["result"]["Final"]["progressExpTier"] = 0
+current = fixture("ce17-known-zero", ce17)
+check("CE17 declared but unreached target stays censored", [current],
+      contains=("power-eligible:P025: reached=0/1, unknownOrCensored=1, conditional median/range=unavailable",))
+check("CE17 zero differs from unavailable service", [current],
+      contains=("metric:ShopPurchases: known=1/1, knownZero=1, unknown=0, sumKnown=0",
+                "metric:Services.dailyClaims: known=0/1, knownZero=0, unknown=1"))
+partial17 = copy.deepcopy(ce17)
+partial17["result"] = {"Stop": "wall_limit"}
+check("CE17 partial metrics remain unknown", [current, fixture("ce17-partial", partial17)],
+      contains=("known=1/2, knownZero=1, unknown=1", "reached=0/2, unknownOrCensored=2"))
+missing17 = copy.deepcopy(ce17)
+missing17["config"].pop("TimeService")
+check("CE17 config needs explicit service policy", [fixture("ce17-missing-service", missing17)], valid=False)
+metadata17 = copy.deepcopy(ce17)
+metadata17.pop("resetTuningHash")
+check("CE17 missing rule metadata isolated", [current, fixture("ce17-incomplete", metadata17)],
+      contains=("incomplete; isolated report",), excludes=("reached=0/2",))
+other17 = copy.deepcopy(ce17)
+other17["shopSignature"] = "other-lab-shop"
+other17["shopSignatureHash"] = hashlib.sha256(b"other-lab-shop").hexdigest()
+check("CE17 different shop signature never pooled", [current, fixture("ce17-other-shop", other17)],
+      excludes=("reached=0/2",))
+negative17 = copy.deepcopy(ce17)
+negative17["result"]["FarmCommands"] = -1
+check("CE17 negative counters rejected", [fixture("ce17-negative", negative17)], valid=False)
+invalid_tier = copy.deepcopy(ce17)
+invalid_tier["result"]["Final"]["progressExpTier"] = 29
+check("CE17 invalid Progress marker rejected", [fixture("ce17-invalid-tier", invalid_tier)], valid=False)
+premature = copy.deepcopy(ce17)
+premature["result"]["Stop"] = "authored_world_complete"
+check("CE17 world boundary does not complete account goal", [fixture("ce17-account-world-stop", premature)],
+      contains=("completedHorizonOrWorld=0, interrupted=1",))
+premature["config"]["CampaignGoal"] = "first_world_complete"
+check("CE17 world boundary completes first-world goal", [fixture("ce17-first-world-stop", premature)],
+      contains=("completedHorizonOrWorld=1, interrupted=0",))
+short_horizon = copy.deepcopy(ce17)
+short_horizon["config"]["VirtualSeconds"] += 1
+check("CE17 false horizon completion rejected", [fixture("ce17-short-horizon", short_horizon)], valid=False)
 evidence = {"command": "python Tools/Bots/verify_summary.py",
             "sourceFilesSha256": {name: hashlib.sha256((bots / name).read_bytes()).hexdigest() for name in ("Program.cs", "ReportSummary.cs", "verify_summary.py")},
             "passed": sum(x["passed"] for x in results), "total": len(results), "results": results}
