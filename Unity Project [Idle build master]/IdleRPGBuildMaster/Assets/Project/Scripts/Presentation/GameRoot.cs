@@ -58,7 +58,7 @@ namespace IBM.Presentation
                 : _saves.RestoreOrThrow();
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
-            Session = new GameSession(state, Content,binding.ResetTuning,shopAsset.Compile());
+            Session = binding.CreateSession(state,shopAsset.Compile());
             ConfirmShopSnapshot(Session.CaptureAtSafePoint());
             confirmedRewards=state.Account.Rewards.Copy();
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));

@@ -146,6 +146,7 @@ namespace IBM.Application
             foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
             powers.Sort(StringComparer.Ordinal);
             multiplier=multiplier.Multiply(ResetRules.ExpFactor(_state.Account));
+            multiplier=multiplier.Multiply(ProgressExpRules.Factor(_state.Account));
             foreach(var id in run.PendingPowerOffer) offers.Add(id.Value);
             string phase="";long breakRequired=0;double bossSeconds=0;
             foreach(var actor in combat.Actors)

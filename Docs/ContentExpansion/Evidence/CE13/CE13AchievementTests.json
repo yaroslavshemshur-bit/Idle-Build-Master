@@ -1,0 +1,320 @@
+{
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 5.07,
+    "summary": {
+      "total": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.FailedOfferDoesNotPublishUnlockAndNextOfferUsesCommittedPurchase",
+        "Status": "Passed",
+        "Duration": 0.4049186,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.IncomingDamageCommitsOnceAndFailureRollsBackWholeBatch",
+        "Status": "Passed",
+        "Duration": 0.2046966,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.PeakUnlockSurvivesRealResetWithoutOwnershipOrReroll",
+        "Status": "Passed",
+        "Duration": 0.2141113,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P014\",-1)",
+        "Status": "Passed",
+        "Duration": 0.0760583,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P014\",0)",
+        "Status": "Passed",
+        "Duration": 0.0940494,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P014\",1)",
+        "Status": "Passed",
+        "Duration": 0.0991636,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P015\",-1)",
+        "Status": "Passed",
+        "Duration": 0.0993581,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P015\",0)",
+        "Status": "Passed",
+        "Duration": 0.0656276,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P015\",1)",
+        "Status": "Passed",
+        "Duration": 0.1018116,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P016\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1052754,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P016\",0)",
+        "Status": "Passed",
+        "Duration": 0.0997576,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P016\",1)",
+        "Status": "Passed",
+        "Duration": 0.0676913,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P017\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1017561,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P017\",0)",
+        "Status": "Passed",
+        "Duration": 0.1031405,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P017\",1)",
+        "Status": "Passed",
+        "Duration": 0.0659605,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P018\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1006663,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P018\",0)",
+        "Status": "Passed",
+        "Duration": 0.1063455,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P018\",1)",
+        "Status": "Passed",
+        "Duration": 0.0668831,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P019\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1058187,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P019\",0)",
+        "Status": "Passed",
+        "Duration": 0.1089317,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P019\",1)",
+        "Status": "Passed",
+        "Duration": 0.065802,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P020\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1014219,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P020\",0)",
+        "Status": "Passed",
+        "Duration": 0.1003167,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P020\",1)",
+        "Status": "Passed",
+        "Duration": 0.0681225,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P021\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1086219,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P021\",0)",
+        "Status": "Passed",
+        "Duration": 0.1163959,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P021\",1)",
+        "Status": "Passed",
+        "Duration": 0.0669879,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P022\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1057538,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P022\",0)",
+        "Status": "Passed",
+        "Duration": 0.0736504,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P022\",1)",
+        "Status": "Passed",
+        "Duration": 0.1024919,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P023\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1015058,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P023\",0)",
+        "Status": "Passed",
+        "Duration": 0.0668133,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P023\",1)",
+        "Status": "Passed",
+        "Duration": 0.1984559,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P024\",-1)",
+        "Status": "Passed",
+        "Duration": 0.0656188,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P024\",0)",
+        "Status": "Passed",
+        "Duration": 0.103049,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P024\",1)",
+        "Status": "Passed",
+        "Duration": 0.1000438,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P025\",-1)",
+        "Status": "Passed",
+        "Duration": 0.1024211,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P025\",0)",
+        "Status": "Passed",
+        "Duration": 0.0650897,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionCommittedCommandObservesAllTwelveBoundaries(\"P025\",1)",
+        "Status": "Passed",
+        "Duration": 0.1025335,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionDamageUsesOnlyConnectedIncomingResolvedDamageAndSurvivesReset(\"miss\")",
+        "Status": "Passed",
+        "Duration": 0.1726773,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionDamageUsesOnlyConnectedIncomingResolvedDamageAndSurvivesReset(\"self-redirect\")",
+        "Status": "Passed",
+        "Duration": 0.1124271,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionDamageUsesOnlyConnectedIncomingResolvedDamageAndSurvivesReset(\"multiple\")",
+        "Status": "Passed",
+        "Duration": 0.1222703,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13AchievementTests.ProductionLongBatchAndSplitRetainAppliedThenExpiredPeakAndExistingOffer",
+        "Status": "Passed",
+        "Duration": 0.1738408,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-02T00:58:00.0396078Z",
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.CE13AchievementTests"
+}

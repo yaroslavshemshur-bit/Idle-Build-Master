@@ -32,6 +32,7 @@ namespace IBM.Application
             var exp = encounter.ExpBudget;
             exp=exp.Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp));
             exp=exp.Multiply(ResetRules.ExpFactor(snapshot.Account));
+            exp=exp.Multiply(ProgressExpRules.Factor(snapshot.Account));
             var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
             owned.Sort();
             foreach (var power in owned)

@@ -1,0 +1,184 @@
+[
+  {
+    "class": "ArchitectureTests",
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "utc": "2026-11-02T01:01:46.8974477Z"
+  },
+  {
+    "class": "CE04EffectTests",
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "utc": "2026-11-02T00:53:52.3885296Z"
+  },
+  {
+    "class": "CE05PowerTests",
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "utc": "2026-11-02T00:54:01.1632364Z"
+  },
+  {
+    "class": "CE06AchievementTests",
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "utc": "2026-11-02T01:00:07.0846652Z"
+  },
+  {
+    "class": "CE06PowerTests",
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "utc": "2026-11-02T00:54:10.1304872Z"
+  },
+  {
+    "class": "CE07AchievementTests",
+    "total": 51,
+    "passed": 51,
+    "failed": 0,
+    "utc": "2026-11-02T01:00:21.3070348Z"
+  },
+  {
+    "class": "CE07PowerTests",
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "utc": "2026-11-02T00:54:30.8728053Z"
+  },
+  {
+    "class": "CE08ItemTests",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "utc": "2026-11-02T00:54:53.9829352Z"
+  },
+  {
+    "class": "CE08LootTests",
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:10.809627Z"
+  },
+  {
+    "class": "CE08TransitionTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:17.130323Z"
+  },
+  {
+    "class": "CE09GateTests",
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:44.5032721Z"
+  },
+  {
+    "class": "CE10GateTests",
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:50.6458799Z"
+  },
+  {
+    "class": "CE11BossTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:25.9662331Z"
+  },
+  {
+    "class": "CE11GateTerminalTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:32.127967Z"
+  },
+  {
+    "class": "CE11OverkillTests",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "utc": "2026-11-02T00:55:38.3817024Z"
+  },
+  {
+    "class": "CE12EffectSaveTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "utc": "2026-11-02T00:53:46.2141707Z"
+  },
+  {
+    "class": "CE12PersistenceTests",
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "utc": "2026-11-02T00:59:44.0258605Z"
+  },
+  {
+    "class": "CE12ProductionTests",
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "utc": "2026-11-02T00:53:22.286154Z"
+  },
+  {
+    "class": "CE12WorldTests",
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "utc": "2026-11-02T00:59:55.5631353Z"
+  },
+  {
+    "class": "CE13AchievementTests",
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "utc": "2026-11-02T00:58:00.0396078Z"
+  },
+  {
+    "class": "CE13CollectionTests",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "utc": "2026-11-02T00:52:56.5136339Z"
+  },
+  {
+    "class": "CE13ProgressTests",
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "utc": "2026-11-02T00:59:37.6993329Z"
+  },
+  {
+    "class": "PowerChoiceIntegrationTests",
+    "total": 29,
+    "passed": 28,
+    "failed": 1,
+    "utc": "2026-11-02T01:00:53.5256647Z"
+  },
+  {
+    "class": "ResetUpgradeIntegrationTests",
+    "total": 76,
+    "passed": 76,
+    "failed": 0,
+    "utc": "2026-11-02T00:56:31.1154854Z"
+  },
+  {
+    "class": "WorldCommandTests",
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "utc": "2026-11-02T01:00:27.4930696Z"
+  },
+  {
+    "class": "WorldIntegrationTests",
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "utc": "2026-11-02T01:00:44.7362731Z"
+  }
+]

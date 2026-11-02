@@ -1,0 +1,10 @@
+test_achievement_and_item_mappings_are_complete_and_not_wired (__main__.HandoffTests.test_achievement_and_item_mappings_are_complete_and_not_wired) ... ok
+test_all_400_source_ids_map_to_unique_runtime_encounters (__main__.HandoffTests.test_all_400_source_ids_map_to_unique_runtime_encounters) ... ok
+test_checked_in_bytes_are_reproducible (__main__.HandoffTests.test_checked_in_bytes_are_reproducible) ... ok
+test_compression_crossing_uses_actual_selected_source (__main__.HandoffTests.test_compression_crossing_uses_actual_selected_source) ... ok
+test_exact_28_progress_thresholds_and_factors (__main__.HandoffTests.test_exact_28_progress_thresholds_and_factors) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.284s
+
+OK

@@ -105,7 +105,8 @@ namespace IBM.Application
             EffectLifetimeController effects = null, ICombatAttackModifierPolicy attackModifiers = null,
             ICombatReactionPolicy reactions = null, ITimedHitEffectPolicy timedHitEffects = null,
             IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null,
-            AccountState account = null, bool ordinaryEncounter = false)
+            AccountState account = null, bool ordinaryEncounter = false,
+            Action<CombatState, GameNumber> observeCommitted = null)
         {
             if (source == null || randomState == null || stats == null || targets == null || balance == null)
                 throw new ArgumentNullException("A combat state, RNG, stats, target policy and balance are required.");
@@ -135,7 +136,7 @@ namespace IBM.Application
             var scheduler = SimulationScheduler.Restore(draft.Time, draft.NextScheduleSequence, draft.PendingEvents);
             var handler = new OrdinaryAttackHandler(draft, scheduler, random, stats, targets, balance,
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
-                reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter);
+                reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter,observeCommitted);
             draft.IsResolving = true;
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.IsResolving = false;
@@ -180,6 +181,8 @@ namespace IBM.Application
             private readonly IOnHitControlPolicy _onHitControl;
             private readonly AccountState _account;
             private readonly bool _ordinary;
+            private readonly Action<CombatState, GameNumber> _observeCommitted;
+            private GameNumber _incoming;
             private ulong _executingAttacker;
             public GameNumber OverkillPacket;
             public bool HeroWasDowned;
@@ -195,7 +198,8 @@ namespace IBM.Application
                 BossCycleController bossCycle, EffectLifetimeController effects,
                 ICombatAttackModifierPolicy attackModifiers, ICombatReactionPolicy reactions,
                 ITimedHitEffectPolicy timedHitEffects, IHitTakenActionPolicy hitTakenActions,
-                IOnHitControlPolicy onHitControl,AccountState account,bool ordinary)
+                IOnHitControlPolicy onHitControl,AccountState account,bool ordinary,
+                Action<CombatState, GameNumber> observeCommitted)
             {
                 _combat = combat; _scheduler = scheduler; _random = random; _stats = stats;
                 _targets = targets; _balance = balance; _attackPriority = attackPriority;
@@ -208,6 +212,7 @@ namespace IBM.Application
                 _hitTakenActions = hitTakenActions;
                 _onHitControl = onHitControl;
                 _account=account;_ordinary=ordinary;
+                _observeCommitted=observeCommitted;
             }
 
             public void AdvanceContinuous(SimTime from, SimTime to)
@@ -231,9 +236,20 @@ namespace IBM.Application
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
                     if(actor.Hp.CompareTo(priorHp)>0)Vitals.Add(new CombatVitalFact(actor.InstanceId,actor.Hp.Subtract(priorHp),true,actor.IsHero));
                 }
+                _combat.Time=to;
+                _observeCommitted?.Invoke(_combat,GameNumber.Zero);
             }
 
             public void Handle(ScheduledEvent scheduled, SimulationScheduler scheduler)
+            {
+                _combat.Time=scheduler.Now;
+                _incoming=GameNumber.Zero;
+                HandleCore(scheduled,scheduler);
+                // Part of the enclosing draft transaction, never an external observer.
+                _observeCommitted?.Invoke(_combat,_incoming);
+            }
+
+            private void HandleCore(ScheduledEvent scheduled, SimulationScheduler scheduler)
             {
                 if (scheduled.Kind == ScheduledEventKind.Revive)
                 {
@@ -295,6 +311,7 @@ namespace IBM.Application
                 bool heroBecameDowned = false;
                 if (attack.Hit)
                 {
+                    if(target.IsHero)_incoming=_incoming.Add(attack.Damage.ResolvedDamage);
                     if(attack.Damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)Vitals.Add(new CombatVitalFact(target.InstanceId,attack.Damage.ActualHpLost,false,target.IsHero));
                     target.Hp = attack.Damage.FinalHp;
                     target.RegenAnchorAt = scheduler.Now;
@@ -422,6 +439,7 @@ namespace IBM.Application
                                     actor.DistanceFromHero == primary.DistanceFromHero && actor.InstanceId < primary.InstanceId)) primary = actor;
                             if (primary != null) ApplyPacket(effect.Id, target, primary, captured);
                         }
+                    _observeCommitted?.Invoke(_combat,GameNumber.Zero);
                     EnterDowned(target, scheduler);
                 }
             }
@@ -472,6 +490,7 @@ namespace IBM.Application
                 var before = ResolveStats(_stats, owner, _combat);
                 _effects.ApplyInPlace(_combat, _scheduler, effectId, source.InstanceId, owner.InstanceId);
                 Transition(owner, before, ResolveStats(_stats, owner, _combat));
+                _observeCommitted?.Invoke(_combat,GameNumber.Zero);
             }
 
             private void Transition(ActorState actor, DerivedStats before, DerivedStats after)

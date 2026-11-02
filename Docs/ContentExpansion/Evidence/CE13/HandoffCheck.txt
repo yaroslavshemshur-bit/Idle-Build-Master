@@ -1,0 +1,1 @@
+CE12 handoff byte parity: PASS

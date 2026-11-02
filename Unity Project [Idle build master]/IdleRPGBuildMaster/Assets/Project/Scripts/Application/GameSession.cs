@@ -18,6 +18,8 @@ namespace IBM.Application
         public Dictionary<ContentId, long> CollectionClaims { get; }
         public long CompletedRunCount { get; internal set; }
         public GameNumber CumulativeDamageTaken { get; internal set; }
+        // Contiguous account awards D10..D(10*tier); factor is derived, never multiplied into saved state.
+        public int ProgressExpTier { get; internal set; }
         public GameNumber ResetPoints { get; internal set; }
         public Dictionary<ContentId,long> ResetUpgrades { get; } = new Dictionary<ContentId,long>();
         public HashSet<ContentId> DefeatedBosses { get; } = new HashSet<ContentId>();
@@ -41,6 +43,7 @@ namespace IBM.Application
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
+            ProgressExpTier=other.ProgressExpTier;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
             HighestResetDepth=other.HighestResetDepth;LastReset=other.LastReset;
@@ -477,12 +480,21 @@ namespace IBM.Application
     {
         private GameState _state;
         private readonly ContentCatalog _catalog;
+        private readonly StatAchievementUnlockPolicy _achievements;
+        private readonly bool _progressExpAwards;
         private const int RecentOperationLimit = 1024;
 
-        public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null)
+        public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null,
+            StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            if(achievements!=null && (!ReferenceEquals(achievements.Catalog,catalog) || state.Versions.Schema<7))
+                throw new InvalidOperationException("Production achievements require their catalog and expansion schema.");
+            _achievements=achievements;
+            if(progressExpAwards && state.Versions.Schema<7)throw new InvalidOperationException("Progress requires expansion schema.");
+            _progressExpAwards=progressExpAwards;
+            ProgressExpRules.Validate(_state.Account);
             if(resetTuning!=null)
             {
                 if(!string.IsNullOrEmpty(_state.Account.ResetTuningHash)&&_state.Account.ResetTuningHash!=resetTuning.Hash)
@@ -636,14 +648,21 @@ namespace IBM.Application
                     run.PendingPowerOffer.ToArray());
             if (run.PendingPowerChoiceMilestones.Count == 0)
                 return new PowerOfferResult(false, _state.Revision, default, Array.Empty<ContentId>());
+            if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Restore before generating an offer.");
+            var draft = _state.Copy();
+            ObserveDraft(draft);
+            run=draft.Run;
             var milestone = FindMilestone(run.PendingPowerChoiceMilestones[0]);
-            var eligible = EligiblePowers(_state, milestone,policy);
+            var eligible = EligiblePowers(draft, milestone,policy);
             if(eligible.Count==0)
                 foreach(var credit in run.PendingPowerChoiceMilestones)
-                {var next=FindMilestone(credit);var pool=EligiblePowers(_state,next,policy);if(pool.Count>0){milestone=next;eligible=pool;break;}}
+                {var next=FindMilestone(credit);var pool=EligiblePowers(draft,next,policy);if(pool.Count>0){milestone=next;eligible=pool;break;}}
             if (eligible.Count == 0)
+            {
+                if(!draft.Account.UnlockedPowers.SetEquals(_state.Account.UnlockedPowers))
+                {draft.Revision=checked(draft.Revision+1);_state=draft;}
                 return new PowerOfferResult(false, _state.Revision, milestone.Id, Array.Empty<ContentId>());
-            var draft = _state.Copy();
+            }
             var random = Pcg32.Restore(draft.Random.Offers.State, draft.Random.Offers.Increment);
             IReadOnlyList<ContentId> proposed;
             if (milestone.FixedOfferOptions.Count != 0) proposed = eligible;
@@ -678,6 +697,7 @@ namespace IBM.Application
             IHitTakenActionPolicy hitTakenActions = null, IOnHitControlPolicy onHitControl = null,
             StatAchievementUnlockPolicy achievements = null)
         {
+            achievements=achievements??_achievements;
             if(achievements!=null && (PersistenceRecoveryRequired || !ReferenceEquals(achievements.Catalog,_catalog)))
                 throw new InvalidOperationException("Achievement advance requires a recovered session and its own catalog.");
             if(achievements!=null && achievements.IncludesCe07 && _state.Versions.Schema<7)
@@ -687,7 +707,13 @@ namespace IBM.Application
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
                 bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
-                onHitControl,draft.Account,!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage);
+                onHitControl,draft.Account,!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage,
+                achievements==null?null:(Action<CombatState,GameNumber>)((combat,incoming)=>
+                {
+                    draft.Combat=combat;
+                    if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
+                    foreach(var id in achievements.NewlyEligible(draft,true))draft.Account.UnlockedPowers.Add(id);
+                }));
             result.PresentationRunId = draft.Run.RunId;
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
@@ -697,13 +723,9 @@ namespace IBM.Application
             if(achievements!=null)
             {
                 // Commit accounting with the scheduler/RNG, never ingest observer facts on decode.
-                if(achievements.IncludesCe07)
-                    foreach(var attack in result.Attacks)
-                        if(attack.Result.Hit && draft.Combat.Actors.Exists(a=>a.IsHero && a.InstanceId==attack.TargetId))
-                            draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(attack.Result.Damage.ResolvedDamage);
                 var eligible=achievements.NewlyEligible(draft);
                 foreach(var id in eligible)draft.Account.UnlockedPowers.Add(id);
-                if(eligible.Count>0 || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
+                if(!draft.Account.UnlockedPowers.SetEquals(_state.Account.UnlockedPowers) || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
                     draft.Revision=checked(draft.Revision+1);
             }
             _state = draft;
@@ -748,7 +770,7 @@ namespace IBM.Application
             var lootRandom = Pcg32.Restore(draft.Random.Loot.State, draft.Random.Loot.Increment);
             var reward = needsPolicy
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
-                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)), Array.Empty<ItemInstanceState>());
+                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
@@ -806,6 +828,8 @@ namespace IBM.Application
                         draft.Run.PendingPowerChoiceMilestones.Add(milestone.Id);
                 }
                 ResetProgress.Credit(draft,_catalog,stage,required,next);
+                // Payout above used the old factor. Award all crossed tiers with this clear.
+                if(_progressExpAwards)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 if (next == required)
                 {
                     draft.Run.CompletedStages.Add(stage.Id);
@@ -837,6 +861,7 @@ namespace IBM.Application
                 }
             }
             draft.Combat.EncounterRewardClaimed = true;
+            ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
             return new EncounterClearResult(true, draft.Revision, reward.ExpGranted,
@@ -906,6 +931,7 @@ namespace IBM.Application
             foreach (var cooldown in _state.Combat.PowerCooldowns)
                 if (cooldown.Value.CompareTo(prepared.Time) > 0)
                     draft.Combat.PowerCooldowns[cooldown.Key] = cooldown.Value;
+            ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
         }
@@ -927,6 +953,7 @@ namespace IBM.Application
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
+            ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
             draft.Run.CarrySelection.RemoveWhere(id=>!draft.Run.EquippedItems.ContainsValue(id));CarryoverRules.Validate(draft);draft.RecentOperationIds.Add(command.OperationId);
             if (draft.RecentOperationIds.Count > RecentOperationLimit) draft.RecentOperationIds.RemoveAt(0);
