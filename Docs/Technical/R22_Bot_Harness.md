@@ -1,5 +1,8 @@
 # R22 — standalone laboratory, CE17 production adapter
 
+Management acceptance 2026-11-02: CE17 merged as ac4f370; independent verification 97/97, 31/31, 6/6 and build 0/0. See [CE17 review](../ContentExpansion/Reports/CE17_Review.md). CE18A owns the next isolated filesystem/integration checks; laboratory results do not establish filesystem durability or balance.
+
+
 Current scope: CE17 adapts the accepted R22 laboratory to CE12/CE13. It does not accept balance, audience models, monetization, filesystem durability, UI/device or performance. Historical R22 acceptance: c581be6; current task evidence: [CE17](../ContentExpansion/Reports/CE17.md).
 
 ## Build and bounded verification

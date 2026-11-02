@@ -1,5 +1,8 @@
 # Управленческий трекер расширения
 
+
+Актуально 2026-11-02: CE17 ACCEPTED, feature 6c256e5 / implementation 1f2bca2 / merge ac4f370. Независимо: 97/97, агрегатор 31/31, process checks 6/6, build 0/0. Reports/CE17_Review.md. Единственная следующая выданная задача — CE18A, feature/content-ce18a от dev после commit приёмки. Ниже прежнее описание CE13 сохраняется как история; его указание следующей CE17 заменено этой записью.
+
 CE01–CE13 по принятой очереди (включая CE02S) приняты. CE13: feature `3edefc7`, merge `526888b`; независимо 291/291 scoped EditMode, Python 5/5 и compilation up_to_date 0/0. Исполнитель: 651/651 плюс отдельные 28/29 presentation, не полный независимый повтор. Missing P011–P025 icons — CE15/CE16/CE18B; baseline подтверждён по tree, Unity baseline NOT_RUN. Review: Reports/CE13_Review.md. Следующая по очереди и единственная выданная задача — CE17, `feature/content-ce17` от dev после commit приёмки; точный base в сообщении выдачи. Только инфраструктура/адресные проверки, не массовые кампании.
 
 Уточнение CE13 от 2026-11-02: владелец утвердил автоматический Progress EXP D10–280 после triggering payout, без ручного claim. Ранний путь в базе отсутствует; реализуется весь диапазон с прежними утверждёнными факторами. Решение реализовано и принято в CE13; см. Reports/CE13_Review.md.
@@ -20,8 +23,8 @@ CE01–CE13 по принятой очереди (включая CE02S) прин
 | 12 | CE11 | ACCEPTED | Base 3c952c1; feature 7d7e181; merge 62f8279; Reports/CE11_Review.md; 2026-11-02 |
 | 13 | CE12 | ACCEPTED | Base 3aa2a0c; feature 831f582; merge 592c887; Reports/CE12_Review.md; 2026-11-02 |
 | 14 | CE13 | ACCEPTED | Base 33357c7; owner decision ebd41f1; feature 3edefc7; merge 526888b; Reports/CE13_Review.md; 2026-11-02 |
-| 15 | CE17 | ISSUED | Prompts/CE17.md; feature/content-ce17 от dev после CE13; точный base в сообщении выдачи; 2026-11-02 |
-| 16 | CE18A | NOT_ISSUED | — |
+| 15 | CE17 | ACCEPTED | Feature 6c256e5; merge ac4f370; Reports/CE17_Review.md; 2026-11-02 |
+| 16 | CE18A | ISSUED | Prompts/CE18A.md; feature/content-ce18a от принятого dev; точный base в сообщении выдачи; 2026-11-02 |
 | 17 | CE14 | NOT_ISSUED | — |
 | 18 | CE15 | NOT_ISSUED | — |
 | 19 | CE16 | NOT_ISSUED | — |

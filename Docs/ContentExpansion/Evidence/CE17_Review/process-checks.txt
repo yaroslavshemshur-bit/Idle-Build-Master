@@ -1,0 +1,1 @@
+Process checks: deterministic/provenance replay, real offline/time windows, immutable destination, source refusal, watchdog and aggregation: 6/6 passed.

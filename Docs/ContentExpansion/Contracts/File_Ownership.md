@@ -46,3 +46,7 @@ CE12 получает запись общего GameContent.asset с сохра�
 Production binding принят: feature 831f582, merge 592c887. CE13 получает адресные production hooks в GameRoot/CatalogGameplayLoop/domain commit path для achievement observation и atomic damage ingestion, account Progress D10–280 и discovery/claim verification. Минимальное persistent account/DTO расширение Progress допустимо с явной записью в Save_Transition и negative/roundtrip tests; это не передача владения общим каталогом/балансом и не разрешение миграции. Ранние D10–70 проверить по коду и сохранить их правила, без дубля уже существующих выплат.
 
 CE13 принят: feature 3edefc7, merge 526888b, Reports/CE13_Review.md. CE17 получает только Tools/Bots и инфраструктурные adapter/checks; использует принятые runtime policies и catalog без самостоятельных изменений gameplay/коэффициентов. Missing power icons остаются CE15/CE16, проверка CE18B.
+
+## CE17 acceptance / CE18A scope — 2026-11-02
+
+CE17 accepted as ac4f370. CE18A owns scoped test fixtures, isolated temporary save files and technical evidence. It may add targeted laboratory checks, but does not acquire production runtime/catalog/codec/validation ownership. Return production blockers to management before changing behavior. Current Schema7 includes mandatory progressExpTier 0..28 from CE13; no legacy migration.

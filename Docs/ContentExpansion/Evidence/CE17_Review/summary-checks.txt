@@ -1,0 +1,32 @@
+PASS early loading watchdog
+PASS error without milestones or digest
+PASS mixed successful and interrupted confirmed runs
+PASS mixed early partial remains isolated
+PASS observed watchdog checkpoint joins matching experiment
+PASS incomplete versions do not pool even with each other
+PASS partial asset manifest stays isolated
+PASS explicit null observations remain unknown
+PASS unknown stop
+PASS negative milestone
+PASS string observations
+PASS missing successful digest
+PASS missing successful observations
+PASS malformed version
+PASS invalid source hash
+PASS invalid config
+PASS incomplete config
+PASS missing observation time
+PASS duplicate result rejected
+PASS broken JSON rejected
+PASS CE17 declared but unreached target stays censored
+PASS CE17 zero differs from unavailable service
+PASS CE17 partial metrics remain unknown
+PASS CE17 config needs explicit service policy
+PASS CE17 missing rule metadata isolated
+PASS CE17 different shop signature never pooled
+PASS CE17 negative counters rejected
+PASS CE17 invalid Progress marker rejected
+PASS CE17 world boundary does not complete account goal
+PASS CE17 world boundary completes first-world goal
+PASS CE17 false horizon completion rejected
+31/31 passed; evidence: W:\Projects Ya\Idle Build Master\Idle-Build-Master\Tools\Bots\results\summary-check-651199aaed1f44138275d15ce3446d05\checks.json

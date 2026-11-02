@@ -8,7 +8,7 @@
 
 ## CE18A — Техническая проверка контента, механик и сохранений
 
-Фаза: D. Зависимости: CE13, CE17. Статус: NOT_ISSUED.
+Фаза: D. Зависимости: CE13, CE17. Статус: ISSUED.
 
 Ветка: `feature/content-ce18a`. Отчёт: `Docs/ContentExpansion/Reports/CE18A.md`.
 
@@ -30,8 +30,11 @@
 - `Docs/Content/Items.md`
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
 - `Docs/ContentExpansion/Staging/CE07/README.md`
+- `Docs/ContentExpansion/Reports/CE12_Review.md`
+- `Docs/ContentExpansion/Reports/CE13_Review.md`
+- `Docs/ContentExpansion/Reports/CE17_Review.md`
 
-**ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema6/Rules3/Numeric2/RNG1
+**ID / сущности.** 4 locations/40+4 stages; P001–P025; I001–I004; C001–C008; 16 Reset upgrade IDs; Schema7/Rules4/Numeric2/RNG1; content-expansion-v1; CollectionRules2; mandatory reset tuning hash; progressExpTier 0..28
 
 **Файлы и выходные материалы.**
 
@@ -49,6 +52,9 @@
 6. Проверить профиль новой версии через production codec/store в изолированной тестовой директории: roundtrip, rollback/readback, повтор записи после сбоя, поля CE02S, три совместимых поколения. Старые→новые миграции не требуются; не открывать профиль игрока и не подменять файловые тесты in-memory ботом.
 7. Сверить P001–P025 и I001–I004 с независимыми ожидаемыми значениями, включая P013 expiry/stack, P014 смену цели, P016 независимость rolls, P020 HP ratio, P025 fatal-hit/death order. Проверить /sqrt(N), L²/N, compression и first/later run 7/6 choices.
 8. Проверить cumulativeDamageTaken Schema7 из CE07 в файловом roundtrip/recovery: partial sum до порога, threshold crossing, reset/reload, crash/fault и отсутствие повторного начисления завершённого incoming action; missing/negative aggregate отклоняется.
+9. Составить матрицу S01–S16 из Save_Transition: каждый пункт связать с конкретным тестом, командой и результатом; непроверенное явно NOT_RUN. Использовать реальные production codec/FileSaveStore и изолированные временные директории, включая три поколения, injected faults по SaveWriteStage, readback/rollback/retry и конкурирующую либо устаревшую запись согласно контракту. Контролируемый fault не называть реальным process crash или доказательством device durability.
+10. Проверить принятый CE13: обязательный canonical progressExpTier 0..28; автоматические D10–280 once-only после triggering payout со старыми бонусами, несколько tier в порядке возрастания, новые бонусы со следующего payout, reset/reload/farm/replay без дублей. Schema7 без marker несовместима, без fallback/migration/изменения исходного файла. Проверить per-action achievements и cumulativeDamageTaken на принятом production binding.
+11. Использовать адресные EditMode и ограниченные deterministic cases. Не запускать full suite, массовые кампании, Play/device и калибровку баланса. Не менять runtime, production asset, коэффициенты, версии или validation ради зелёного теста: найденный production blocker вернуть управляющему с воспроизведением и ожидаемым поведением. Исправления тестов/фикстур допустимы при независимом oracle.
 
 **Арт.** Не блокируется CE15/CE16; не проверяет визуальную готовность.
 
