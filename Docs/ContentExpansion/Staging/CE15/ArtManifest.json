@@ -1,0 +1,619 @@
+{
+  "assets": [
+    {
+      "id": "P011",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P011.png",
+      "guid": "af6fcf9d68e852af88bd4f7db5c5a39b",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        39,
+        1240,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "72e16d4d3380257b354a8cd8a72da1ef2500b1d4d9b2bd9159ec55b934f9cb43"
+    },
+    {
+      "id": "P012",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P012.png",
+      "guid": "6275f67ac4065058a7f915b4b4f85830",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        39,
+        1226,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2f302e571cde86b8442d862e8c6aab6fb263632f6a9a0396aea475c17fa76d8b"
+    },
+    {
+      "id": "P013",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P013.png",
+      "guid": "149a8fd2ee1a53a3a01b9c68d29768df",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        19,
+        1170,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c8917fe0f7d2edcd1bbd71557967222d2c6a9e0a02b049adf8f8c66a035ab527"
+    },
+    {
+      "id": "P014",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P014.png",
+      "guid": "127d6d7413bf5d76a80e132116823177",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        31,
+        49,
+        1234,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9be9de69dd1a5718bb516a5e574edbfb8a5d4ba53e8a244e7a8e87981c8b3c75"
+    },
+    {
+      "id": "P015",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P015.png",
+      "guid": "5a26c829a7f35436834918f9a942bf73",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        51,
+        1232,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "68925ca16d35dfbe794ebf013de36a94d0b6149f3a07cdbd0bcc45de0f4bb892"
+    },
+    {
+      "id": "P016",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P016.png",
+      "guid": "3ff2cb9c7de15c9da99a45261b5c10f4",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        19,
+        1248,
+        1238
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "68ee7903938142c661e2c7a2b3cdf00a811fa7dd08ca8c91a12f27ac2c5ef9d1"
+    },
+    {
+      "id": "P017",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P017.png",
+      "guid": "5c0cd94aa1395daa9a5719b96244f833",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        31,
+        17,
+        1224,
+        1214
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6fda0de5e92fc827fd0d08196eb90b6cceff9c074c07237c609c6637c2ee9752"
+    },
+    {
+      "id": "P018",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P018.png",
+      "guid": "2f2630b05c565cbe8011c048c5c43e60",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        30,
+        1226,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b4d4a99905e25c6fd6c0bb9c29f8f2a05473ccce7d59e28c486d092e36cf6923"
+    },
+    {
+      "id": "P019",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P019.png",
+      "guid": "b922d180b9de557b8a548551e18effde",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        38,
+        25,
+        1216,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "69d160063ea975fae0233055afcb1e9c279fb0ce6813ca7684485906826d947f"
+    },
+    {
+      "id": "P020",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P020.png",
+      "guid": "7be62172e7365c59bbc450ffbfe4d01d",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        1,
+        1240,
+        1238
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "27cf3ee2b48464341f7aabe187824104b802c6453b3fc0973869f036c9e9b112"
+    },
+    {
+      "id": "P021",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P021.png",
+      "guid": "5ca17ba0d62a572582357ac0730af1da",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        61,
+        1170,
+        1198
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "a2a073bb94385919cf82574874e8176c6c625eb7d29877413c0deb1428b905c2"
+    },
+    {
+      "id": "P022",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P022.png",
+      "guid": "a5c244cd1c855f7ca723b2ae5ce87a6a",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        81,
+        61,
+        1228,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "31e9a29e99ddc31a0773efc63b64240efbee2a09d42b3079ec9e33e2bfc691d6"
+    },
+    {
+      "id": "P023",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P023.png",
+      "guid": "dd4ed2d6ecaf58f281f811ffcd806e48",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        35,
+        1214,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c7fcc4ba23fd5a4bbd37222f134469ecf4c753f7a9d979008826b622d64043e5"
+    },
+    {
+      "id": "P024",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P024.png",
+      "guid": "beea7ef406ce5785b40005e14e8b745b",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1240,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b79cb2c3b3d1b246aa06d1f8980f4dc91035c653308824c448668f54bd00026a"
+    },
+    {
+      "id": "P025",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/power_P025.png",
+      "guid": "f7455670fca35bd6aaee8b29f66ab21d",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "51fcbd16b58318451b3f8321347b9ab3c379662a51f1e7541ea4470e652129d7"
+    },
+    {
+      "id": "I002",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/item_I002.png",
+      "guid": "b4571cf8278c5b71adf57c4e77eb31d7",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        186,
+        29,
+        1198,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "eb444dbc472592872b80b0a92d1f454b93e63d6d246ae8e340a66ed02867da12"
+    },
+    {
+      "id": "I003",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/item_I003.png",
+      "guid": "66f932973500530a99966f855b895ca0",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        23,
+        1220,
+        1254
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c17c4003909333a3e1748b87969e3602d834a36bce764f01ff198e83952512f1"
+    },
+    {
+      "id": "I004",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/item_I004.png",
+      "guid": "b928c3b4eaa150289d5d83326ad500f7",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        33,
+        23,
+        1216,
+        1238
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b28ea313f467f078e9c6ba12ad9d3d0d2d48f59264f0875c655f81c83e2ff699"
+    },
+    {
+      "id": "Boss2",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/enemy_boss2.png",
+      "guid": "7e6268b033aa521ba34d95565027cbe8",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        28,
+        1254,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "972c457a36432c6c54b7e484825d60ba4600464dc40e201583d2e40cde36f1eb"
+    },
+    {
+      "id": "Boss3",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/enemy_boss3.png",
+      "guid": "0c335b9b87575bccb03d4585273929c1",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        23,
+        1240,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b9ea5c2425be153c699075870b88c21d7a613e7969392a7c06165ab4911eab01"
+    },
+    {
+      "id": "Boss4",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/enemy_boss4.png",
+      "guid": "45bda9ae321d5a52838bd0c3884b36b9",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        24,
+        9,
+        1241,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "87e0d5e84cc4599021d2da1e2593935a01875826e9a9998a7a7933c06a187339"
+    },
+    {
+      "id": "Location02",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location02_background.png",
+      "guid": "55618cdd11ea54f0ab5abdb8574a2a0d",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "size": [
+        1536,
+        1536
+      ],
+      "sha256": "c1dcd6ea06b9761a9bf72dc6ddabf2d224a9604cc3b74e4f39e7f027b72f4dce"
+    },
+    {
+      "id": "Location03",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location03_background.png",
+      "guid": "737822cb13ab5dfbb8ed931c99d2986e",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "size": [
+        1536,
+        1536
+      ],
+      "sha256": "c8a645478bae2c6deeece47ffbc44186749cca5dce39b81ed0c7b9e5081f257d"
+    },
+    {
+      "id": "Location04",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location04_background.png",
+      "guid": "57000057aaf95f3c922cb47b262e37db",
+      "fileID": 21300000,
+      "ready": true,
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "size": [
+        1536,
+        1536
+      ],
+      "sha256": "efdaf74e094aea99dd5daa288d2c56afa4ce64ff3a7933cfa443702c8d0de7ea"
+    },
+    {
+      "id": "BossPortrait2",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/portrait_boss2.png",
+      "guid": "3ddf5e27b8415bbd859878cf88747638",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Boss2",
+      "crop": {
+        "left": 170,
+        "top": 25,
+        "width": 680,
+        "height": 680
+      },
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "657d62ae371a739d45f4da3c1fa85c18bef5668b4cca7a5b6321db58a77aaf79"
+    },
+    {
+      "id": "Location02Thumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location02_thumbnail.png",
+      "guid": "62330ea9e64501d2e6bf466bfe99b9d6",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location02",
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "width": 1536,
+        "height": 1024
+      },
+      "size": [
+        768,
+        512
+      ],
+      "sha256": "dcc45c74997f6d8b73c5a3b8aefe7f8636dbaed29f517e7e104b48317694af99"
+    },
+    {
+      "id": "Location02StageThumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location02_stage_thumbnail.png",
+      "guid": "f16db1d176789eb760d984ac31ece281",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location02",
+      "crop": {
+        "left": 0,
+        "top": 200,
+        "width": 1536,
+        "height": 576
+      },
+      "size": [
+        768,
+        288
+      ],
+      "sha256": "c6ffe8413e3c9038414c5f56d775d04402281beb0a6a048dd6607b6a63320ed0"
+    },
+    {
+      "id": "BossPortrait3",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/portrait_boss3.png",
+      "guid": "f982185910ad351570fc147672032a3e",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Boss3",
+      "crop": {
+        "left": 170,
+        "top": 25,
+        "width": 680,
+        "height": 680
+      },
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "f6b46522a4dd6a1e77bdfa8aef02761842c6eb6ed49df5e30473c6a2a8177b3e"
+    },
+    {
+      "id": "Location03Thumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location03_thumbnail.png",
+      "guid": "75ac1058c6f4a967048f6aad2d1235e7",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location03",
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "width": 1536,
+        "height": 1024
+      },
+      "size": [
+        768,
+        512
+      ],
+      "sha256": "782f516c82ae6dde4c75f211f2a3c802ac3cd97f7b4b1c6b3bbbba05374fba89"
+    },
+    {
+      "id": "Location03StageThumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location03_stage_thumbnail.png",
+      "guid": "355b5cc4814d28d7b893a2d36c15d69e",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location03",
+      "crop": {
+        "left": 0,
+        "top": 200,
+        "width": 1536,
+        "height": 576
+      },
+      "size": [
+        768,
+        288
+      ],
+      "sha256": "a81d7c88a004438c82352a1a24933f6353c15fff761fba0fdb4d62137b474e66"
+    },
+    {
+      "id": "BossPortrait4",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/portrait_boss4.png",
+      "guid": "5a23525e7cfde9127fbdfcc4ba07dae1",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Boss4",
+      "crop": {
+        "left": 170,
+        "top": 25,
+        "width": 680,
+        "height": 680
+      },
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "8219b79d2cd6ed196c3410f07f88853a88f5d92f234279259f5750978e94b373"
+    },
+    {
+      "id": "Location04Thumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location04_thumbnail.png",
+      "guid": "caa2bc765abfb0afc9f2f593b7f81478",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location04",
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "width": 1536,
+        "height": 1024
+      },
+      "size": [
+        768,
+        512
+      ],
+      "sha256": "09957de1b92ec4acede12ac9074a408df33bc08193fa9349c253ecb17c1a85e1"
+    },
+    {
+      "id": "Location04StageThumbnail",
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/ContentExpansion/location04_stage_thumbnail.png",
+      "guid": "dca58e6d28ad55b551ee1b0efe21eaa6",
+      "fileID": 21300000,
+      "ready": true,
+      "derivedFrom": "Location04",
+      "crop": {
+        "left": 0,
+        "top": 200,
+        "width": 1536,
+        "height": 576
+      },
+      "size": [
+        768,
+        288
+      ],
+      "sha256": "0e12a39920d91c9caf74c0dde3d8343203ccce27dbb036b49e23c25ce49715c3"
+    }
+  ],
+  "statusAliases": {
+    "P013.str": "P013",
+    "P016.as": "P016",
+    "P016.ev": "P016",
+    "P020.debuff": "P020",
+    "P021.as": "P021"
+  },
+  "itemRuntimeIds": {
+    "I002": "quarry-sigil",
+    "I003": "scout-charm",
+    "I004": "warden-heart"
+  }
+}
