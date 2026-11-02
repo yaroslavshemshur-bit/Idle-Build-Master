@@ -1,0 +1,144 @@
+{
+  "total": 269.0,
+  "classes": [
+    {
+      "skipped": 0,
+      "total": 26,
+      "inconclusive": 0,
+      "class": "ArchitectureTests",
+      "passed": 26,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:54.6810611Z"
+    },
+    {
+      "skipped": 0,
+      "total": 15,
+      "inconclusive": 0,
+      "class": "CE08ItemTests",
+      "passed": 15,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:07.9472716Z"
+    },
+    {
+      "skipped": 0,
+      "total": 36,
+      "inconclusive": 0,
+      "class": "CE08LootTests",
+      "passed": 36,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:24.7381183Z"
+    },
+    {
+      "skipped": 0,
+      "total": 9,
+      "inconclusive": 0,
+      "class": "CE09GateTests",
+      "passed": 9,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:59.1709196Z"
+    },
+    {
+      "skipped": 0,
+      "total": 5,
+      "inconclusive": 0,
+      "class": "CE10BossTests",
+      "passed": 5,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:40.7803558Z"
+    },
+    {
+      "skipped": 0,
+      "total": 15,
+      "inconclusive": 0,
+      "class": "CE10ContentTests",
+      "passed": 15,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:34.6858858Z"
+    },
+    {
+      "skipped": 0,
+      "total": 9,
+      "inconclusive": 0,
+      "class": "CE10GateTests",
+      "passed": 9,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:46.8701366Z"
+    },
+    {
+      "skipped": 0,
+      "total": 2,
+      "inconclusive": 0,
+      "class": "CE10OverkillTests",
+      "passed": 2,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:52.9934129Z"
+    },
+    {
+      "skipped": 0,
+      "total": 5,
+      "inconclusive": 0,
+      "class": "CE11BossTests",
+      "passed": 5,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:19.7505456Z"
+    },
+    {
+      "skipped": 0,
+      "total": 15,
+      "inconclusive": 0,
+      "class": "CE11ContentTests",
+      "passed": 15,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:10.9026569Z"
+    },
+    {
+      "skipped": 0,
+      "total": 6,
+      "inconclusive": 0,
+      "class": "CE11GateTerminalTests",
+      "passed": 6,
+      "failed": 0,
+      "utc": "2026-11-02T00:03:59.421384Z"
+    },
+    {
+      "skipped": 0,
+      "total": 1,
+      "inconclusive": 0,
+      "class": "CE11OverkillTests",
+      "passed": 1,
+      "failed": 0,
+      "utc": "2026-11-02T00:04:25.8613978Z"
+    },
+    {
+      "skipped": 0,
+      "total": 76,
+      "inconclusive": 0,
+      "class": "ResetUpgradeIntegrationTests",
+      "passed": 76,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:51.2188439Z"
+    },
+    {
+      "skipped": 0,
+      "total": 14,
+      "inconclusive": 0,
+      "class": "WorldCommandTests",
+      "passed": 14,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:28.2791662Z"
+    },
+    {
+      "skipped": 0,
+      "total": 35,
+      "inconclusive": 0,
+      "class": "WorldIntegrationTests",
+      "passed": 35,
+      "failed": 0,
+      "utc": "2026-11-02T00:05:39.7910262Z"
+    }
+  ],
+  "testedSourceCommit": "100bda2a44b184b1423e83dfc72f3c7517f04849",
+  "passed": 269.0,
+  "failed": 0.0,
+  "utc": "2026-11-02T00:06:04.6832315Z"
+}

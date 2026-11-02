@@ -1,0 +1,33 @@
+{
+  "mode": "EditMode",
+  "utc": "2026-11-02T00:04:52.9934129Z",
+  "filter": "IBM.Tests.EditMode.CE10OverkillTests",
+  "result": {
+    "status": "completed",
+    "duration": 0.9,
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE10OverkillTests.RealOverkillStopsBeforeMandatoryBossEvenWithPermanentRights(2)",
+        "Status": "Passed",
+        "Duration": 0.2340484,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE10OverkillTests.RealOverkillStopsBeforeMandatoryBossEvenWithPermanentRights(3)",
+        "Status": "Passed",
+        "Duration": 0.259314,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false
+}
