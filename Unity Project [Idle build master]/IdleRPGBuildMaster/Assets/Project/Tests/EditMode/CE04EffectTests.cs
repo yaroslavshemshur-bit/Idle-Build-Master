@@ -31,6 +31,7 @@ namespace IBM.Tests.EditMode
         {
             balance=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
             asset=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset"));
+            CE12PublicationTests.SliceFirstLocation(asset); // Historical synthetic handler probes, not production verification.
             asset.contentVersion="content-expansion-v1";
             // Isolated fixture authors the approved tuple by enum name. Production asset is CE12-owned.
             foreach (var effect in asset.effects)
@@ -417,7 +418,8 @@ namespace IBM.Tests.EditMode
             try
             {
                 var ops=new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation)));
-                var original=source.Compile(ops,balance).MechanicalHash;
+                CE12PublicationTests.SliceFirstLocation(copy);
+                var original=copy.Compile(ops,balance).MechanicalHash;
                 foreach(var effect in copy.effects){effect.recipient=EffectRecipient.Legacy;
                     effect.basis=EffectBasis.Authored;
                 }

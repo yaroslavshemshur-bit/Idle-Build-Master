@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using IBM.Application;
+using IBM.Authoring;
+using IBM.Domain;
+using IBM.Infrastructure;
+
+namespace IBM.Presentation
+{
+    // One immutable catalog and stamp for both readers and writers. No legacy transform.
+    public sealed class ProductionCatalogBinding
+    {
+        public const string ContentVersion = "content-expansion-v1";
+        public ContentCatalog Content { get; }
+        public BalanceCatalog Balance { get; }
+        public VersionStamp Versions { get; }
+        public ISaveCodec Codec { get; }
+        public ResetTuning ResetTuning { get; }
+
+        public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null)
+        {
+            if (content == null || balance == null) throw new ArgumentNullException();
+            if (content.contentVersion != ContentVersion)
+                throw new InvalidOperationException("Production requires the expansion catalog.");
+            Balance = balance.Compile();
+            Content = content.Compile(new HashSet<EffectOperation>(
+                (EffectOperation[])Enum.GetValues(typeof(EffectOperation))), Balance);
+            Versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion,
+                GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
+            ResetTuning = resetTuning ?? ResetTuning.Baseline;
+            Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash);
+        }
+
+        public SaveCoordinator CreateSaves(ISaveStore store) =>
+            new SaveCoordinator(Codec, store, Content, Versions);
+    }
+}

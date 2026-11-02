@@ -29,7 +29,7 @@ namespace IBM.Application
     // Account effects are totals at the purchased level; never incrementally re-granted.
     public static class ResetRules
     {
-        public const int RulesVersion=3;
+        public const int RulesVersion=4;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
             new ResetUpgradeDefinition("exp",GameNumber.FromInt64(10),GameNumber.Create(15,-1),"reset"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),

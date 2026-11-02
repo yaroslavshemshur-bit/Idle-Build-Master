@@ -33,7 +33,7 @@ namespace IBM.Tests.EditMode
             Asset.effects.Single(e=>e.id=="P009.accuracy").statTarget=CombatStat.Accuracy;
             Fragments=PowerIds.Select(id=>CE05Fixture.Read<Fragment>("Docs/ContentExpansion/Staging/CE06/"+id+".json")).ToArray();
             var tuning=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset");
-            var parameters=tuning.Parameters.Select(p=>new KeyValuePair<ContentId,BalanceValue>(Id(p.id),
+            var parameters=CE05Fixture.BaselineParameters(tuning).Select(p=>new KeyValuePair<ContentId,BalanceValue>(Id(p.id),
                 new BalanceValue(p.kind,GameNumber.Parse(p.coefficient,p.exponent)))).ToList();
             var staged=_base.Fragments.SelectMany(p=>p.balanceParameters).Concat(Fragments.SelectMany(p=>p.balanceParameters));
             foreach(var p in staged)parameters.Add(new KeyValuePair<ContentId,BalanceValue>(Id(p.id),

@@ -1,0 +1,5145 @@
+{
+  "format": "IBM.CE12.CE13Handoff.v1",
+  "runtimeBinding": false,
+  "progressGrantOrder": "After triggering battle payout, permanent once per account; no grant on decode/reset/repeat farm",
+  "progressEntitlements": [
+    {
+      "depth": 10,
+      "tier": 1,
+      "locationId": "location-01",
+      "point": 14,
+      "stageId": "location-01.stage-02",
+      "metadataKey": "location-01.progress-depth-010",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/2",
+      "ledgerExpFactor": 1.01,
+      "exactApprovedFactor": "101e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-020"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-01.encounter-015"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-01.encounter-015"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-01.encounter-015"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-014"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 20,
+      "tier": 2,
+      "locationId": "location-01",
+      "point": 28,
+      "stageId": "location-01.stage-03",
+      "metadataKey": "location-01.progress-depth-020",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/3",
+      "ledgerExpFactor": 1.02,
+      "exactApprovedFactor": "102e-2",
+      "powerUnlock": "P005",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-030"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-030"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-030"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 9,
+          "encounterId": "location-01.encounter-029"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-028"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 30,
+      "tier": 3,
+      "locationId": "location-01",
+      "point": 43,
+      "stageId": "location-01.stage-05",
+      "metadataKey": "location-01.progress-depth-030",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/4",
+      "ledgerExpFactor": 1.03,
+      "exactApprovedFactor": "103e-2",
+      "powerUnlock": "P006",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-050"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-01.encounter-045"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-044"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-043"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-044"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-044"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-043"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-043"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-043"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-043"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 40,
+      "tier": 4,
+      "locationId": "location-01",
+      "point": 57,
+      "stageId": "location-01.stage-06",
+      "metadataKey": "location-01.progress-depth-040",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/6",
+      "ledgerExpFactor": 1.04,
+      "exactApprovedFactor": "104e-2",
+      "powerUnlock": "P007",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-060"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-060"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-057"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-058"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-058"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-057"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-058"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-057"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-057"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-057"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 50,
+      "tier": 5,
+      "locationId": "location-01",
+      "point": 72,
+      "stageId": "location-01.stage-08",
+      "metadataKey": "location-01.progress-depth-050",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/8",
+      "ledgerExpFactor": 1.05,
+      "exactApprovedFactor": "105e-2",
+      "powerUnlock": "P008",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-080"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-01.encounter-075"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-01.encounter-074"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-01.encounter-073"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-01.encounter-072"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 60,
+      "tier": 6,
+      "locationId": "location-01",
+      "point": 86,
+      "stageId": "location-01.stage-09",
+      "metadataKey": "location-01.progress-depth-060",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/10",
+      "ledgerExpFactor": 1.06,
+      "exactApprovedFactor": "106e-2",
+      "powerUnlock": "P009",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-090"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-090"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-087"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-01.encounter-088"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-01.encounter-086"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-087"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-01.encounter-086"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-01.encounter-087"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-01.encounter-086"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-01.encounter-086"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 70,
+      "tier": 7,
+      "locationId": "location-01",
+      "point": 100,
+      "stageId": "location-01.stage-10",
+      "metadataKey": "location-01.progress-depth-070",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/0/milestones/11",
+      "ledgerExpFactor": 1.07,
+      "exactApprovedFactor": "107e-2",
+      "powerUnlock": "P010",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-01.encounter-100"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 80,
+      "tier": 8,
+      "locationId": "location-02",
+      "point": 14,
+      "stageId": "location-02.stage-02",
+      "metadataKey": "location-02.progress-depth-080",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/0",
+      "ledgerExpFactor": 1.08,
+      "exactApprovedFactor": "108e-2",
+      "powerUnlock": "P011",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-020"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-02.encounter-015"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-02.encounter-015"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-02.encounter-015"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-014"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 90,
+      "tier": 9,
+      "locationId": "location-02",
+      "point": 28,
+      "stageId": "location-02.stage-03",
+      "metadataKey": "location-02.progress-depth-090",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/1",
+      "ledgerExpFactor": 1.09,
+      "exactApprovedFactor": "109e-2",
+      "powerUnlock": "P012",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-030"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-030"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-030"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 9,
+          "encounterId": "location-02.encounter-029"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-028"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 100,
+      "tier": 10,
+      "locationId": "location-02",
+      "point": 43,
+      "stageId": "location-02.stage-05",
+      "metadataKey": "location-02.progress-depth-100",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/2",
+      "ledgerExpFactor": 1.1,
+      "exactApprovedFactor": "110e-2",
+      "powerUnlock": "P013",
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-050"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-02.encounter-045"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-044"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-043"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-044"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-044"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-043"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-043"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-043"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-043"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 110,
+      "tier": 11,
+      "locationId": "location-02",
+      "point": 57,
+      "stageId": "location-02.stage-06",
+      "metadataKey": "location-02.progress-depth-110",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/4",
+      "ledgerExpFactor": 1.11,
+      "exactApprovedFactor": "111e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-060"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-060"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-057"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-058"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-058"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-057"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-058"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-057"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-057"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-057"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 120,
+      "tier": 12,
+      "locationId": "location-02",
+      "point": 72,
+      "stageId": "location-02.stage-08",
+      "metadataKey": "location-02.progress-depth-120",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/5",
+      "ledgerExpFactor": 1.12,
+      "exactApprovedFactor": "112e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-080"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-02.encounter-075"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-02.encounter-074"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-02.encounter-073"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-02.encounter-072"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 130,
+      "tier": 13,
+      "locationId": "location-02",
+      "point": 86,
+      "stageId": "location-02.stage-09",
+      "metadataKey": "location-02.progress-depth-130",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/6",
+      "ledgerExpFactor": 1.13,
+      "exactApprovedFactor": "113e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-090"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-090"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-087"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-02.encounter-088"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-02.encounter-086"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-087"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-02.encounter-086"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-02.encounter-087"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-02.encounter-086"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-02.encounter-086"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 140,
+      "tier": 14,
+      "locationId": "location-02",
+      "point": 100,
+      "stageId": "location-02.stage-10",
+      "metadataKey": "location-02.progress-depth-140",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/milestones/7",
+      "ledgerExpFactor": 1.1400000000000001,
+      "exactApprovedFactor": "114e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-02.encounter-100"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 150,
+      "tier": 15,
+      "locationId": "location-03",
+      "point": 14,
+      "stageId": "location-03.stage-02",
+      "metadataKey": "location-03.progress-depth-150",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/0",
+      "ledgerExpFactor": 1.15,
+      "exactApprovedFactor": "115e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-020"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-03.encounter-015"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-03.encounter-015"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-03.encounter-015"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-014"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 160,
+      "tier": 16,
+      "locationId": "location-03",
+      "point": 28,
+      "stageId": "location-03.stage-03",
+      "metadataKey": "location-03.progress-depth-160",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/2",
+      "ledgerExpFactor": 1.16,
+      "exactApprovedFactor": "116e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-030"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-030"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-030"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 9,
+          "encounterId": "location-03.encounter-029"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-028"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 170,
+      "tier": 17,
+      "locationId": "location-03",
+      "point": 43,
+      "stageId": "location-03.stage-05",
+      "metadataKey": "location-03.progress-depth-170",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/3",
+      "ledgerExpFactor": 1.17,
+      "exactApprovedFactor": "117e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-050"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-03.encounter-045"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-044"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-043"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-044"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-044"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-043"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-043"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-043"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-043"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 180,
+      "tier": 18,
+      "locationId": "location-03",
+      "point": 57,
+      "stageId": "location-03.stage-06",
+      "metadataKey": "location-03.progress-depth-180",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/4",
+      "ledgerExpFactor": 1.18,
+      "exactApprovedFactor": "118e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-060"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-060"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-057"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-058"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-058"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-057"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-058"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-057"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-057"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-057"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 190,
+      "tier": 19,
+      "locationId": "location-03",
+      "point": 72,
+      "stageId": "location-03.stage-08",
+      "metadataKey": "location-03.progress-depth-190",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/5",
+      "ledgerExpFactor": 1.19,
+      "exactApprovedFactor": "119e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-080"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-03.encounter-075"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-03.encounter-074"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-03.encounter-073"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-03.encounter-072"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 200,
+      "tier": 20,
+      "locationId": "location-03",
+      "point": 86,
+      "stageId": "location-03.stage-09",
+      "metadataKey": "location-03.progress-depth-200",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/6",
+      "ledgerExpFactor": 1.2,
+      "exactApprovedFactor": "120e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-090"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-090"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-087"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-03.encounter-088"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-03.encounter-086"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-087"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-03.encounter-086"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-03.encounter-087"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-03.encounter-086"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-03.encounter-086"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 210,
+      "tier": 21,
+      "locationId": "location-03",
+      "point": 100,
+      "stageId": "location-03.stage-10",
+      "metadataKey": "location-03.progress-depth-210",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/milestones/8",
+      "ledgerExpFactor": 1.21,
+      "exactApprovedFactor": "121e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-03.encounter-100"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 220,
+      "tier": 22,
+      "locationId": "location-04",
+      "point": 14,
+      "stageId": "location-04.stage-02",
+      "metadataKey": "location-04.progress-depth-220",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/0",
+      "ledgerExpFactor": 1.22,
+      "exactApprovedFactor": "122e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-020"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-04.encounter-015"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-04.encounter-015"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-04.encounter-015"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-014"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 230,
+      "tier": 23,
+      "locationId": "location-04",
+      "point": 28,
+      "stageId": "location-04.stage-03",
+      "metadataKey": "location-04.progress-depth-230",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/1",
+      "ledgerExpFactor": 1.23,
+      "exactApprovedFactor": "123e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-030"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-030"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-030"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 9,
+          "encounterId": "location-04.encounter-029"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-028"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 240,
+      "tier": 24,
+      "locationId": "location-04",
+      "point": 43,
+      "stageId": "location-04.stage-05",
+      "metadataKey": "location-04.progress-depth-240",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/2",
+      "ledgerExpFactor": 1.24,
+      "exactApprovedFactor": "124e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-050"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-04.encounter-045"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-044"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-043"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-044"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-044"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-043"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-043"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-043"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-043"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 250,
+      "tier": 25,
+      "locationId": "location-04",
+      "point": 57,
+      "stageId": "location-04.stage-06",
+      "metadataKey": "location-04.progress-depth-250",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/3",
+      "ledgerExpFactor": 1.25,
+      "exactApprovedFactor": "125e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-060"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-060"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-057"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-058"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-058"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-057"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-058"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-057"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-057"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-057"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 260,
+      "tier": 26,
+      "locationId": "location-04",
+      "point": 72,
+      "stageId": "location-04.stage-08",
+      "metadataKey": "location-04.progress-depth-260",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/5",
+      "ledgerExpFactor": 1.26,
+      "exactApprovedFactor": "126e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-080"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 5,
+          "encounterId": "location-04.encounter-075"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 4,
+          "encounterId": "location-04.encounter-074"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 3,
+          "encounterId": "location-04.encounter-073"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 2,
+          "encounterId": "location-04.encounter-072"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 270,
+      "tier": 27,
+      "locationId": "location-04",
+      "point": 86,
+      "stageId": "location-04.stage-09",
+      "metadataKey": "location-04.progress-depth-270",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/6",
+      "ledgerExpFactor": 1.27,
+      "exactApprovedFactor": "127e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-090"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-090"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-087"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 8,
+          "encounterId": "location-04.encounter-088"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-04.encounter-086"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-087"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-04.encounter-086"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 7,
+          "encounterId": "location-04.encounter-087"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-04.encounter-086"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 6,
+          "encounterId": "location-04.encounter-086"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    },
+    {
+      "depth": 280,
+      "tier": 28,
+      "locationId": "location-04",
+      "point": 100,
+      "stageId": "location-04.stage-10",
+      "metadataKey": "location-04.progress-depth-280",
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/milestones/7",
+      "ledgerExpFactor": 1.28,
+      "exactApprovedFactor": "128e-2",
+      "powerUnlock": null,
+      "crossingByRequiredCount": [
+        {
+          "required": 1,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 2,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 3,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 4,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 5,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 6,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 7,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 8,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 9,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        },
+        {
+          "required": 10,
+          "selectedSourceSlot": 10,
+          "encounterId": "location-04.encounter-100"
+        }
+      ],
+      "runtimeMilestoneKind": null,
+      "grantBinding": "CE13"
+    }
+  ],
+  "sourceProfileMappings": [
+    {
+      "sourceProfileId": "location-01.stage-01.profile-01",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-001",
+      "enemyIds": [
+        "location-01.slot-001.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-02",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-002",
+      "enemyIds": [
+        "location-01.slot-002.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-03",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-003",
+      "enemyIds": [
+        "location-01.slot-003.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-04",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-004",
+      "enemyIds": [
+        "location-01.slot-004.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-05",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-005",
+      "enemyIds": [
+        "location-01.slot-005.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-06",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-006",
+      "enemyIds": [
+        "location-01.slot-006.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-07",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-007",
+      "enemyIds": [
+        "location-01.slot-007.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-08",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-008",
+      "enemyIds": [
+        "location-01.slot-008.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-09",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-009",
+      "enemyIds": [
+        "location-01.slot-009.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-01.profile-10",
+      "stageId": "location-01.stage-01",
+      "encounterId": "location-01.encounter-010",
+      "enemyIds": [
+        "location-01.slot-010.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-01",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-011",
+      "enemyIds": [
+        "location-01.slot-011.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-02",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-012",
+      "enemyIds": [
+        "location-01.slot-012.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-03",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-013",
+      "enemyIds": [
+        "location-01.slot-013.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-04",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-014",
+      "enemyIds": [
+        "location-01.slot-014.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-05",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-015",
+      "enemyIds": [
+        "location-01.slot-015.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-06",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-016",
+      "enemyIds": [
+        "location-01.slot-016.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-07",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-017",
+      "enemyIds": [
+        "location-01.slot-017.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-08",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-018",
+      "enemyIds": [
+        "location-01.slot-018.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-09",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-019",
+      "enemyIds": [
+        "location-01.slot-019.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-02.profile-10",
+      "stageId": "location-01.stage-02",
+      "encounterId": "location-01.encounter-020",
+      "enemyIds": [
+        "location-01.slot-020.grunt-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-01",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-021",
+      "enemyIds": [
+        "location-01.slot-021.grunt-1",
+        "location-01.slot-021.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-02",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-022",
+      "enemyIds": [
+        "location-01.slot-022.grunt-1",
+        "location-01.slot-022.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-03",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-023",
+      "enemyIds": [
+        "location-01.slot-023.grunt-1",
+        "location-01.slot-023.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-04",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-024",
+      "enemyIds": [
+        "location-01.slot-024.grunt-1",
+        "location-01.slot-024.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-05",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-025",
+      "enemyIds": [
+        "location-01.slot-025.grunt-1",
+        "location-01.slot-025.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-06",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-026",
+      "enemyIds": [
+        "location-01.slot-026.grunt-1",
+        "location-01.slot-026.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-07",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-027",
+      "enemyIds": [
+        "location-01.slot-027.grunt-1",
+        "location-01.slot-027.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-08",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-028",
+      "enemyIds": [
+        "location-01.slot-028.grunt-1",
+        "location-01.slot-028.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-09",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-029",
+      "enemyIds": [
+        "location-01.slot-029.grunt-1",
+        "location-01.slot-029.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-03.profile-10",
+      "stageId": "location-01.stage-03",
+      "encounterId": "location-01.encounter-030",
+      "enemyIds": [
+        "location-01.slot-030.grunt-1",
+        "location-01.slot-030.grunt-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-01",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-031",
+      "enemyIds": [
+        "location-01.slot-031.scout-1",
+        "location-01.slot-031.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-02",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-032",
+      "enemyIds": [
+        "location-01.slot-032.scout-1",
+        "location-01.slot-032.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-03",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-033",
+      "enemyIds": [
+        "location-01.slot-033.scout-1",
+        "location-01.slot-033.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-04",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-034",
+      "enemyIds": [
+        "location-01.slot-034.scout-1",
+        "location-01.slot-034.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-05",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-035",
+      "enemyIds": [
+        "location-01.slot-035.scout-1",
+        "location-01.slot-035.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-06",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-036",
+      "enemyIds": [
+        "location-01.slot-036.scout-1",
+        "location-01.slot-036.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-07",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-037",
+      "enemyIds": [
+        "location-01.slot-037.scout-1",
+        "location-01.slot-037.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-08",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-038",
+      "enemyIds": [
+        "location-01.slot-038.scout-1",
+        "location-01.slot-038.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-09",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-039",
+      "enemyIds": [
+        "location-01.slot-039.scout-1",
+        "location-01.slot-039.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-04.profile-10",
+      "stageId": "location-01.stage-04",
+      "encounterId": "location-01.encounter-040",
+      "enemyIds": [
+        "location-01.slot-040.scout-1",
+        "location-01.slot-040.scout-2"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-01",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-041",
+      "enemyIds": [
+        "location-01.slot-041.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-02",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-042",
+      "enemyIds": [
+        "location-01.slot-042.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-03",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-043",
+      "enemyIds": [
+        "location-01.slot-043.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-04",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-044",
+      "enemyIds": [
+        "location-01.slot-044.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-05",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-045",
+      "enemyIds": [
+        "location-01.slot-045.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-06",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-046",
+      "enemyIds": [
+        "location-01.slot-046.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-07",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-047",
+      "enemyIds": [
+        "location-01.slot-047.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-08",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-048",
+      "enemyIds": [
+        "location-01.slot-048.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-09",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-049",
+      "enemyIds": [
+        "location-01.slot-049.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-05.profile-10",
+      "stageId": "location-01.stage-05",
+      "encounterId": "location-01.encounter-050",
+      "enemyIds": [
+        "location-01.slot-050.guard-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-01",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-051",
+      "enemyIds": [
+        "location-01.slot-051.guard-1",
+        "location-01.slot-051.grunt-2",
+        "location-01.slot-051.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-02",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-052",
+      "enemyIds": [
+        "location-01.slot-052.guard-1",
+        "location-01.slot-052.grunt-2",
+        "location-01.slot-052.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-03",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-053",
+      "enemyIds": [
+        "location-01.slot-053.guard-1",
+        "location-01.slot-053.grunt-2",
+        "location-01.slot-053.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-04",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-054",
+      "enemyIds": [
+        "location-01.slot-054.guard-1",
+        "location-01.slot-054.grunt-2",
+        "location-01.slot-054.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-05",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-055",
+      "enemyIds": [
+        "location-01.slot-055.guard-1",
+        "location-01.slot-055.grunt-2",
+        "location-01.slot-055.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-06",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-056",
+      "enemyIds": [
+        "location-01.slot-056.guard-1",
+        "location-01.slot-056.grunt-2",
+        "location-01.slot-056.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-07",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-057",
+      "enemyIds": [
+        "location-01.slot-057.guard-1",
+        "location-01.slot-057.grunt-2",
+        "location-01.slot-057.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-08",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-058",
+      "enemyIds": [
+        "location-01.slot-058.guard-1",
+        "location-01.slot-058.grunt-2",
+        "location-01.slot-058.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-09",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-059",
+      "enemyIds": [
+        "location-01.slot-059.guard-1",
+        "location-01.slot-059.grunt-2",
+        "location-01.slot-059.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-06.profile-10",
+      "stageId": "location-01.stage-06",
+      "encounterId": "location-01.encounter-060",
+      "enemyIds": [
+        "location-01.slot-060.guard-1",
+        "location-01.slot-060.grunt-2",
+        "location-01.slot-060.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-01",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-061",
+      "enemyIds": [
+        "location-01.slot-061.runt-1",
+        "location-01.slot-061.runt-2",
+        "location-01.slot-061.runt-3",
+        "location-01.slot-061.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-02",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-062",
+      "enemyIds": [
+        "location-01.slot-062.runt-1",
+        "location-01.slot-062.runt-2",
+        "location-01.slot-062.runt-3",
+        "location-01.slot-062.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-03",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-063",
+      "enemyIds": [
+        "location-01.slot-063.runt-1",
+        "location-01.slot-063.runt-2",
+        "location-01.slot-063.runt-3",
+        "location-01.slot-063.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-04",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-064",
+      "enemyIds": [
+        "location-01.slot-064.runt-1",
+        "location-01.slot-064.runt-2",
+        "location-01.slot-064.runt-3",
+        "location-01.slot-064.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-05",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-065",
+      "enemyIds": [
+        "location-01.slot-065.runt-1",
+        "location-01.slot-065.runt-2",
+        "location-01.slot-065.runt-3",
+        "location-01.slot-065.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-06",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-066",
+      "enemyIds": [
+        "location-01.slot-066.runt-1",
+        "location-01.slot-066.runt-2",
+        "location-01.slot-066.runt-3",
+        "location-01.slot-066.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-07",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-067",
+      "enemyIds": [
+        "location-01.slot-067.runt-1",
+        "location-01.slot-067.runt-2",
+        "location-01.slot-067.runt-3",
+        "location-01.slot-067.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-08",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-068",
+      "enemyIds": [
+        "location-01.slot-068.runt-1",
+        "location-01.slot-068.runt-2",
+        "location-01.slot-068.runt-3",
+        "location-01.slot-068.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-09",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-069",
+      "enemyIds": [
+        "location-01.slot-069.runt-1",
+        "location-01.slot-069.runt-2",
+        "location-01.slot-069.runt-3",
+        "location-01.slot-069.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-07.profile-10",
+      "stageId": "location-01.stage-07",
+      "encounterId": "location-01.encounter-070",
+      "enemyIds": [
+        "location-01.slot-070.runt-1",
+        "location-01.slot-070.runt-2",
+        "location-01.slot-070.runt-3",
+        "location-01.slot-070.runt-4"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-01",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-071",
+      "enemyIds": [
+        "location-01.slot-071.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-02",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-072",
+      "enemyIds": [
+        "location-01.slot-072.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-03",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-073",
+      "enemyIds": [
+        "location-01.slot-073.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-04",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-074",
+      "enemyIds": [
+        "location-01.slot-074.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-05",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-075",
+      "enemyIds": [
+        "location-01.slot-075.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-06",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-076",
+      "enemyIds": [
+        "location-01.slot-076.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-07",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-077",
+      "enemyIds": [
+        "location-01.slot-077.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-08",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-078",
+      "enemyIds": [
+        "location-01.slot-078.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-09",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-079",
+      "enemyIds": [
+        "location-01.slot-079.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-08.profile-10",
+      "stageId": "location-01.stage-08",
+      "encounterId": "location-01.encounter-080",
+      "enemyIds": [
+        "location-01.slot-080.hobgoblin-1"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-01",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-081",
+      "enemyIds": [
+        "location-01.slot-081.runt-1",
+        "location-01.slot-081.runt-2",
+        "location-01.slot-081.runt-3",
+        "location-01.slot-081.runt-4",
+        "location-01.slot-081.runt-5",
+        "location-01.slot-081.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-02",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-082",
+      "enemyIds": [
+        "location-01.slot-082.runt-1",
+        "location-01.slot-082.runt-2",
+        "location-01.slot-082.runt-3",
+        "location-01.slot-082.runt-4",
+        "location-01.slot-082.runt-5",
+        "location-01.slot-082.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-03",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-083",
+      "enemyIds": [
+        "location-01.slot-083.runt-1",
+        "location-01.slot-083.runt-2",
+        "location-01.slot-083.runt-3",
+        "location-01.slot-083.runt-4",
+        "location-01.slot-083.runt-5",
+        "location-01.slot-083.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-04",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-084",
+      "enemyIds": [
+        "location-01.slot-084.runt-1",
+        "location-01.slot-084.runt-2",
+        "location-01.slot-084.runt-3",
+        "location-01.slot-084.runt-4",
+        "location-01.slot-084.runt-5",
+        "location-01.slot-084.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-05",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-085",
+      "enemyIds": [
+        "location-01.slot-085.runt-1",
+        "location-01.slot-085.runt-2",
+        "location-01.slot-085.runt-3",
+        "location-01.slot-085.runt-4",
+        "location-01.slot-085.runt-5",
+        "location-01.slot-085.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-06",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-086",
+      "enemyIds": [
+        "location-01.slot-086.runt-1",
+        "location-01.slot-086.runt-2",
+        "location-01.slot-086.runt-3",
+        "location-01.slot-086.runt-4",
+        "location-01.slot-086.runt-5",
+        "location-01.slot-086.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-07",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-087",
+      "enemyIds": [
+        "location-01.slot-087.runt-1",
+        "location-01.slot-087.runt-2",
+        "location-01.slot-087.runt-3",
+        "location-01.slot-087.runt-4",
+        "location-01.slot-087.runt-5",
+        "location-01.slot-087.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-08",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-088",
+      "enemyIds": [
+        "location-01.slot-088.runt-1",
+        "location-01.slot-088.runt-2",
+        "location-01.slot-088.runt-3",
+        "location-01.slot-088.runt-4",
+        "location-01.slot-088.runt-5",
+        "location-01.slot-088.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-09",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-089",
+      "enemyIds": [
+        "location-01.slot-089.runt-1",
+        "location-01.slot-089.runt-2",
+        "location-01.slot-089.runt-3",
+        "location-01.slot-089.runt-4",
+        "location-01.slot-089.runt-5",
+        "location-01.slot-089.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-09.profile-10",
+      "stageId": "location-01.stage-09",
+      "encounterId": "location-01.encounter-090",
+      "enemyIds": [
+        "location-01.slot-090.runt-1",
+        "location-01.slot-090.runt-2",
+        "location-01.slot-090.runt-3",
+        "location-01.slot-090.runt-4",
+        "location-01.slot-090.runt-5",
+        "location-01.slot-090.runt-6"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-01",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-091",
+      "enemyIds": [
+        "location-01.slot-091.guard-1",
+        "location-01.slot-091.scout-2",
+        "location-01.slot-091.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-02",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-092",
+      "enemyIds": [
+        "location-01.slot-092.guard-1",
+        "location-01.slot-092.scout-2",
+        "location-01.slot-092.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-03",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-093",
+      "enemyIds": [
+        "location-01.slot-093.guard-1",
+        "location-01.slot-093.scout-2",
+        "location-01.slot-093.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-04",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-094",
+      "enemyIds": [
+        "location-01.slot-094.guard-1",
+        "location-01.slot-094.scout-2",
+        "location-01.slot-094.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-05",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-095",
+      "enemyIds": [
+        "location-01.slot-095.guard-1",
+        "location-01.slot-095.scout-2",
+        "location-01.slot-095.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-06",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-096",
+      "enemyIds": [
+        "location-01.slot-096.guard-1",
+        "location-01.slot-096.scout-2",
+        "location-01.slot-096.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-07",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-097",
+      "enemyIds": [
+        "location-01.slot-097.guard-1",
+        "location-01.slot-097.scout-2",
+        "location-01.slot-097.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-08",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-098",
+      "enemyIds": [
+        "location-01.slot-098.guard-1",
+        "location-01.slot-098.scout-2",
+        "location-01.slot-098.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-09",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-099",
+      "enemyIds": [
+        "location-01.slot-099.guard-1",
+        "location-01.slot-099.scout-2",
+        "location-01.slot-099.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-01.stage-10.profile-10",
+      "stageId": "location-01.stage-10",
+      "encounterId": "location-01.encounter-100",
+      "enemyIds": [
+        "location-01.slot-100.guard-1",
+        "location-01.slot-100.scout-2",
+        "location-01.slot-100.scout-3"
+      ]
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-01",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-001"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-02",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-002"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-03",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-003"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-04",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-004"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-05",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-005"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-06",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-006"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-07",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-007"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-08",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-008"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-09",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-009"
+    },
+    {
+      "sourceProfileId": "location-02.stage-01.profile-10",
+      "stageId": "location-02.stage-01",
+      "encounterId": "location-02.encounter-010"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-01",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-011"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-02",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-012"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-03",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-013"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-04",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-014"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-05",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-015"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-06",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-016"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-07",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-017"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-08",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-018"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-09",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-019"
+    },
+    {
+      "sourceProfileId": "location-02.stage-02.profile-10",
+      "stageId": "location-02.stage-02",
+      "encounterId": "location-02.encounter-020"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-01",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-021"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-02",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-022"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-03",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-023"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-04",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-024"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-05",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-025"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-06",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-026"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-07",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-027"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-08",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-028"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-09",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-029"
+    },
+    {
+      "sourceProfileId": "location-02.stage-03.profile-10",
+      "stageId": "location-02.stage-03",
+      "encounterId": "location-02.encounter-030"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-01",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-031"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-02",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-032"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-03",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-033"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-04",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-034"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-05",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-035"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-06",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-036"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-07",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-037"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-08",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-038"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-09",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-039"
+    },
+    {
+      "sourceProfileId": "location-02.stage-04.profile-10",
+      "stageId": "location-02.stage-04",
+      "encounterId": "location-02.encounter-040"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-01",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-041"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-02",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-042"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-03",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-043"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-04",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-044"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-05",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-045"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-06",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-046"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-07",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-047"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-08",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-048"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-09",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-049"
+    },
+    {
+      "sourceProfileId": "location-02.stage-05.profile-10",
+      "stageId": "location-02.stage-05",
+      "encounterId": "location-02.encounter-050"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-01",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-051"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-02",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-052"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-03",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-053"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-04",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-054"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-05",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-055"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-06",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-056"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-07",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-057"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-08",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-058"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-09",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-059"
+    },
+    {
+      "sourceProfileId": "location-02.stage-06.profile-10",
+      "stageId": "location-02.stage-06",
+      "encounterId": "location-02.encounter-060"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-01",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-061"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-02",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-062"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-03",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-063"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-04",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-064"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-05",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-065"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-06",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-066"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-07",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-067"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-08",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-068"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-09",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-069"
+    },
+    {
+      "sourceProfileId": "location-02.stage-07.profile-10",
+      "stageId": "location-02.stage-07",
+      "encounterId": "location-02.encounter-070"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-01",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-071"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-02",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-072"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-03",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-073"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-04",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-074"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-05",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-075"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-06",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-076"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-07",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-077"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-08",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-078"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-09",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-079"
+    },
+    {
+      "sourceProfileId": "location-02.stage-08.profile-10",
+      "stageId": "location-02.stage-08",
+      "encounterId": "location-02.encounter-080"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-01",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-081"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-02",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-082"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-03",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-083"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-04",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-084"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-05",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-085"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-06",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-086"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-07",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-087"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-08",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-088"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-09",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-089"
+    },
+    {
+      "sourceProfileId": "location-02.stage-09.profile-10",
+      "stageId": "location-02.stage-09",
+      "encounterId": "location-02.encounter-090"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-01",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-091"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-02",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-092"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-03",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-093"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-04",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-094"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-05",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-095"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-06",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-096"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-07",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-097"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-08",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-098"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-09",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-099"
+    },
+    {
+      "sourceProfileId": "location-02.stage-10.profile-10",
+      "stageId": "location-02.stage-10",
+      "encounterId": "location-02.encounter-100"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-01",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-001"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-02",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-002"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-03",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-003"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-04",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-004"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-05",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-005"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-06",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-006"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-07",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-007"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-08",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-008"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-09",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-009"
+    },
+    {
+      "sourceProfileId": "location-03.stage-01.profile-10",
+      "stageId": "location-03.stage-01",
+      "encounterId": "location-03.encounter-010"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-01",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-011"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-02",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-012"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-03",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-013"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-04",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-014"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-05",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-015"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-06",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-016"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-07",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-017"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-08",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-018"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-09",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-019"
+    },
+    {
+      "sourceProfileId": "location-03.stage-02.profile-10",
+      "stageId": "location-03.stage-02",
+      "encounterId": "location-03.encounter-020"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-01",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-021"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-02",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-022"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-03",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-023"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-04",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-024"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-05",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-025"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-06",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-026"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-07",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-027"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-08",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-028"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-09",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-029"
+    },
+    {
+      "sourceProfileId": "location-03.stage-03.profile-10",
+      "stageId": "location-03.stage-03",
+      "encounterId": "location-03.encounter-030"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-01",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-031"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-02",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-032"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-03",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-033"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-04",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-034"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-05",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-035"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-06",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-036"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-07",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-037"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-08",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-038"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-09",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-039"
+    },
+    {
+      "sourceProfileId": "location-03.stage-04.profile-10",
+      "stageId": "location-03.stage-04",
+      "encounterId": "location-03.encounter-040"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-01",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-041"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-02",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-042"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-03",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-043"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-04",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-044"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-05",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-045"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-06",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-046"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-07",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-047"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-08",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-048"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-09",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-049"
+    },
+    {
+      "sourceProfileId": "location-03.stage-05.profile-10",
+      "stageId": "location-03.stage-05",
+      "encounterId": "location-03.encounter-050"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-01",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-051"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-02",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-052"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-03",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-053"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-04",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-054"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-05",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-055"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-06",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-056"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-07",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-057"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-08",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-058"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-09",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-059"
+    },
+    {
+      "sourceProfileId": "location-03.stage-06.profile-10",
+      "stageId": "location-03.stage-06",
+      "encounterId": "location-03.encounter-060"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-01",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-061"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-02",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-062"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-03",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-063"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-04",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-064"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-05",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-065"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-06",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-066"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-07",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-067"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-08",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-068"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-09",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-069"
+    },
+    {
+      "sourceProfileId": "location-03.stage-07.profile-10",
+      "stageId": "location-03.stage-07",
+      "encounterId": "location-03.encounter-070"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-01",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-071"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-02",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-072"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-03",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-073"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-04",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-074"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-05",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-075"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-06",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-076"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-07",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-077"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-08",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-078"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-09",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-079"
+    },
+    {
+      "sourceProfileId": "location-03.stage-08.profile-10",
+      "stageId": "location-03.stage-08",
+      "encounterId": "location-03.encounter-080"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-01",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-081"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-02",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-082"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-03",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-083"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-04",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-084"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-05",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-085"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-06",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-086"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-07",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-087"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-08",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-088"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-09",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-089"
+    },
+    {
+      "sourceProfileId": "location-03.stage-09.profile-10",
+      "stageId": "location-03.stage-09",
+      "encounterId": "location-03.encounter-090"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-01",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-091"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-02",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-092"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-03",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-093"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-04",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-094"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-05",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-095"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-06",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-096"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-07",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-097"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-08",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-098"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-09",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-099"
+    },
+    {
+      "sourceProfileId": "location-03.stage-10.profile-10",
+      "stageId": "location-03.stage-10",
+      "encounterId": "location-03.encounter-100"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-01",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-001"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-02",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-002"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-03",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-003"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-04",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-004"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-05",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-005"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-06",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-006"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-07",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-007"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-08",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-008"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-09",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-009"
+    },
+    {
+      "sourceProfileId": "location-04.stage-01.profile-10",
+      "stageId": "location-04.stage-01",
+      "encounterId": "location-04.encounter-010"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-01",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-011"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-02",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-012"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-03",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-013"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-04",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-014"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-05",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-015"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-06",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-016"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-07",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-017"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-08",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-018"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-09",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-019"
+    },
+    {
+      "sourceProfileId": "location-04.stage-02.profile-10",
+      "stageId": "location-04.stage-02",
+      "encounterId": "location-04.encounter-020"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-01",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-021"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-02",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-022"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-03",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-023"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-04",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-024"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-05",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-025"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-06",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-026"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-07",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-027"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-08",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-028"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-09",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-029"
+    },
+    {
+      "sourceProfileId": "location-04.stage-03.profile-10",
+      "stageId": "location-04.stage-03",
+      "encounterId": "location-04.encounter-030"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-01",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-031"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-02",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-032"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-03",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-033"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-04",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-034"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-05",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-035"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-06",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-036"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-07",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-037"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-08",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-038"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-09",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-039"
+    },
+    {
+      "sourceProfileId": "location-04.stage-04.profile-10",
+      "stageId": "location-04.stage-04",
+      "encounterId": "location-04.encounter-040"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-01",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-041"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-02",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-042"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-03",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-043"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-04",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-044"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-05",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-045"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-06",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-046"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-07",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-047"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-08",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-048"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-09",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-049"
+    },
+    {
+      "sourceProfileId": "location-04.stage-05.profile-10",
+      "stageId": "location-04.stage-05",
+      "encounterId": "location-04.encounter-050"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-01",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-051"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-02",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-052"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-03",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-053"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-04",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-054"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-05",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-055"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-06",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-056"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-07",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-057"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-08",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-058"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-09",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-059"
+    },
+    {
+      "sourceProfileId": "location-04.stage-06.profile-10",
+      "stageId": "location-04.stage-06",
+      "encounterId": "location-04.encounter-060"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-01",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-061"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-02",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-062"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-03",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-063"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-04",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-064"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-05",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-065"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-06",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-066"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-07",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-067"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-08",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-068"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-09",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-069"
+    },
+    {
+      "sourceProfileId": "location-04.stage-07.profile-10",
+      "stageId": "location-04.stage-07",
+      "encounterId": "location-04.encounter-070"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-01",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-071"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-02",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-072"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-03",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-073"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-04",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-074"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-05",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-075"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-06",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-076"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-07",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-077"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-08",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-078"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-09",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-079"
+    },
+    {
+      "sourceProfileId": "location-04.stage-08.profile-10",
+      "stageId": "location-04.stage-08",
+      "encounterId": "location-04.encounter-080"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-01",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-081"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-02",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-082"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-03",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-083"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-04",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-084"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-05",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-085"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-06",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-086"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-07",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-087"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-08",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-088"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-09",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-089"
+    },
+    {
+      "sourceProfileId": "location-04.stage-09.profile-10",
+      "stageId": "location-04.stage-09",
+      "encounterId": "location-04.encounter-090"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-01",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-091"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-02",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-092"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-03",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-093"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-04",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-094"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-05",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-095"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-06",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-096"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-07",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-097"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-08",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-098"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-09",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-099"
+    },
+    {
+      "sourceProfileId": "location-04.stage-10.profile-10",
+      "stageId": "location-04.stage-10",
+      "encounterId": "location-04.encounter-100"
+    }
+  ],
+  "bossMappings": [
+    {
+      "stageId": "location-01.boss",
+      "encounterId": "location-01.boss-encounter",
+      "grantsC003Credit": true,
+      "rewardOncePerRun": true
+    },
+    {
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/1/boss",
+      "stageId": "location-02.boss",
+      "encounterId": "location-02.boss-encounter",
+      "enemyId": "location-02.quarry-overseer",
+      "cycleId": "location-02.quarry-overseer-cycle",
+      "depth": 140,
+      "itemLevel": 140,
+      "baseExp": 19600,
+      "ratios": [
+        1.1,
+        2.4,
+        0.8,
+        1.1
+      ],
+      "rewardOncePerRun": true,
+      "proceduralChance": 1,
+      "grantsC003Credit": false,
+      "permanentUnlockOnceEver": true,
+      "permanentUpgradeGate": "boss2",
+      "unlocksNextLocationId": "location-03",
+      "requiresBossStageId": "location-01.boss",
+      "finalBoundary": null
+    },
+    {
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/2/boss",
+      "stageId": "location-03.boss",
+      "encounterId": "location-03.boss-encounter",
+      "enemyId": "location-03.raider-captain",
+      "cycleId": "location-03.raider-captain-cycle",
+      "depth": 210,
+      "itemLevel": 210,
+      "baseExp": 44100,
+      "ratios": [
+        1.3,
+        1.8,
+        1.4,
+        1.3
+      ],
+      "rewardOncePerRun": true,
+      "proceduralChance": 1,
+      "grantsC003Credit": false,
+      "permanentUnlockOnceEver": true,
+      "permanentUpgradeGate": "boss3",
+      "unlocksNextLocationId": "location-04",
+      "requiresBossStageId": "location-02.boss",
+      "finalBoundary": null
+    },
+    {
+      "source": "Docs/Content/World_01_04_Ledger.json#/locations/3/boss",
+      "stageId": "location-04.boss",
+      "encounterId": "location-04.boss-encounter",
+      "enemyId": "location-04.citadel-warden",
+      "cycleId": "location-04.citadel-warden-cycle",
+      "depth": 280,
+      "itemLevel": 280,
+      "baseExp": 78400,
+      "ratios": [
+        1.35,
+        2.5,
+        0.85,
+        1.25
+      ],
+      "rewardOncePerRun": true,
+      "proceduralChance": 1,
+      "grantsC003Credit": false,
+      "permanentUnlockOnceEver": true,
+      "permanentUpgradeGate": "boss4",
+      "unlocksNextLocationId": null,
+      "requiresBossStageId": "location-03.boss",
+      "finalBoundary": {
+        "stopAutoPush": true,
+        "retainCompletedBossState": true,
+        "nextDestination": null
+      }
+    }
+  ],
+  "achievementMappings": [
+    {
+      "powerId": "P014",
+      "achievement": {
+        "id": "achievement.strength.1",
+        "stat": "Strength",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "3"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение силы I — 1000 полностью рассчитанной силы",
+          "en": "Strength Achievement I — 1000 fully resolved Strength"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P014",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P014",
+          "kind": "Integer",
+          "coefficient": "0",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P014",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "3"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P015",
+      "achievement": {
+        "id": "achievement.agility.2",
+        "stat": "Agility",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "4"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение ловкости II — 10000 полностью рассчитанной ловкости",
+          "en": "Agility Achievement II — 10000 fully resolved Agility"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P015",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P015",
+          "kind": "Integer",
+          "coefficient": "2",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P015",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "4"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P016",
+      "achievement": {
+        "id": "achievement.agility.1",
+        "stat": "Agility",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "3"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение ловкости I — 1000 полностью рассчитанной ловкости",
+          "en": "Agility Achievement I — 1000 fully resolved Agility"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P016",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P016",
+          "kind": "Integer",
+          "coefficient": "2",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P016",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "3"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P017",
+      "achievement": {
+        "id": "achievement.accuracy.1",
+        "stat": "Accuracy",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "3"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение точности I — 1000 полностью рассчитанной точности",
+          "en": "Accuracy Achievement I — 1000 fully resolved Accuracy"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P017",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P017",
+          "kind": "Integer",
+          "coefficient": "8",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P017",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "3"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P018",
+      "achievement": {
+        "id": "achievement.block.1",
+        "stat": "Block",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "3"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение блока I — 1000 полностью рассчитанного блока",
+          "en": "Block Achievement I — 1000 fully resolved Block"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P018",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P018",
+          "kind": "Integer",
+          "coefficient": "7",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P018",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "3"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P019",
+      "achievement": {
+        "id": "achievement.block.2",
+        "stat": "Block",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "4"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение блока II — 10000 полностью рассчитанного блока",
+          "en": "Block Achievement II — 10000 fully resolved Block"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P019",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P019",
+          "kind": "Integer",
+          "coefficient": "7",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P019",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "4"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P020",
+      "achievement": {
+        "id": "achievement.vitality.1",
+        "stat": "Vitality",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "3"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Живучесть I — 1000 полностью рассчитанной живучести",
+          "en": "Vitality I Achievement — 1000 fully resolved Vitality"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P020",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P020",
+          "kind": "Integer",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P020",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "3"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P021",
+      "achievement": {
+        "id": "achievement.vitality.2",
+        "stat": "Vitality",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "4"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Живучесть II — 10000 полностью рассчитанной живучести",
+          "en": "Vitality II Achievement — 10000 fully resolved Vitality"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P021",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P021",
+          "kind": "Integer",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P021",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "4"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P022",
+      "achievement": {
+        "id": "achievement.regeneration.3",
+        "stat": "RegenPerSecond",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "5"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Регенерация III — 100000 полностью рассчитанной регенерации",
+          "en": "Regeneration III Achievement — 100000 fully resolved RegenPerSecond"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P022",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P022",
+          "kind": "Integer",
+          "coefficient": "11",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P022",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "5"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P023",
+      "achievement": {
+        "id": "achievement.dexterity.4",
+        "stat": "Dexterity",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "6"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Сноровка IV — 1000000 полностью рассчитанной сноровки",
+          "en": "Dexterity IV Achievement — 1000000 fully resolved Dexterity"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P023",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P023",
+          "kind": "Integer",
+          "coefficient": "3",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P023",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "6"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P024",
+      "achievement": {
+        "id": "achievement.evasion.3",
+        "stat": "Evasion",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "5"
+        },
+        "measurement": "FullyResolvedCommittedStat",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Уклонение III — 100000 полностью рассчитанной уклонения",
+          "en": "Evasion III Achievement — 100000 fully resolved Evasion"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P024",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.stat.P024",
+          "kind": "Integer",
+          "coefficient": "9",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P024",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "5"
+        }
+      ],
+      "observationBinding": "CE13"
+    },
+    {
+      "powerId": "P025",
+      "achievement": {
+        "id": "achievement.damage-taken.2",
+        "stat": "DamageTaken",
+        "threshold": {
+          "coefficient": "1",
+          "exponent": "4"
+        },
+        "measurement": "CumulativeResolvedIncomingDamage",
+        "permanent": true,
+        "grantsOwnership": false,
+        "mutatesExistingOffer": false,
+        "sourceContract": "Docs/Content/Powers.md",
+        "section": "Stat-achievement unlocks; Measurement semantics",
+        "labels": {
+          "ru": "Достижение: Полученный урон II — 10000 суммарного полученного рассчитанного урона",
+          "en": "Damage Taken II Achievement — 10000 cumulative ResolvedDamage taken"
+        }
+      },
+      "parameters": [
+        {
+          "id": "power.offer.weight.P025",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.metric.P025",
+          "kind": "Integer",
+          "coefficient": "1",
+          "exponent": "0"
+        },
+        {
+          "id": "power.achievement.threshold.P025",
+          "kind": "Number",
+          "coefficient": "1",
+          "exponent": "4"
+        }
+      ],
+      "observationBinding": "CE13"
+    }
+  ],
+  "namedItemMappings": [
+    {
+      "itemId": "quarry-sigil",
+      "source": {
+        "locationId": "location-02",
+        "stageId": "location-02.stage-08",
+        "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-02.json",
+        "collectionId": "C006",
+        "chance": 0.05,
+        "independentFromProcedural": true,
+        "proceduralAffixes": false,
+        "itemLevel": "floor(sourceDepth)"
+      },
+      "sourceProfiles": [
+        {
+          "encounterId": "location-02.encounter-071",
+          "sourceDepth": 119.99000000000001,
+          "sourceSlot": 1,
+          "itemLevel": 119
+        },
+        {
+          "encounterId": "location-02.encounter-072",
+          "sourceDepth": 120.68,
+          "sourceSlot": 2,
+          "itemLevel": 120
+        },
+        {
+          "encounterId": "location-02.encounter-073",
+          "sourceDepth": 121.37,
+          "sourceSlot": 3,
+          "itemLevel": 121
+        },
+        {
+          "encounterId": "location-02.encounter-074",
+          "sourceDepth": 122.06,
+          "sourceSlot": 4,
+          "itemLevel": 122
+        },
+        {
+          "encounterId": "location-02.encounter-075",
+          "sourceDepth": 122.75,
+          "sourceSlot": 5,
+          "itemLevel": 122
+        },
+        {
+          "encounterId": "location-02.encounter-076",
+          "sourceDepth": 123.44,
+          "sourceSlot": 6,
+          "itemLevel": 123
+        },
+        {
+          "encounterId": "location-02.encounter-077",
+          "sourceDepth": 124.13,
+          "sourceSlot": 7,
+          "itemLevel": 124
+        },
+        {
+          "encounterId": "location-02.encounter-078",
+          "sourceDepth": 124.82,
+          "sourceSlot": 8,
+          "itemLevel": 124
+        },
+        {
+          "encounterId": "location-02.encounter-079",
+          "sourceDepth": 125.50999999999999,
+          "sourceSlot": 9,
+          "itemLevel": 125
+        },
+        {
+          "encounterId": "location-02.encounter-080",
+          "sourceDepth": 126.2,
+          "sourceSlot": 10,
+          "itemLevel": 126
+        }
+      ],
+      "claimIntegrationVerification": "CE13"
+    },
+    {
+      "itemId": "scout-charm",
+      "source": {
+        "locationId": "location-03",
+        "stageId": "location-03.stage-08",
+        "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-03.json",
+        "collectionId": "C007",
+        "chance": 0.05,
+        "independentFromProcedural": true,
+        "proceduralAffixes": false,
+        "itemLevel": "floor(sourceDepth)"
+      },
+      "sourceProfiles": [
+        {
+          "encounterId": "location-03.encounter-071",
+          "sourceDepth": 189.99,
+          "sourceSlot": 1,
+          "itemLevel": 189
+        },
+        {
+          "encounterId": "location-03.encounter-072",
+          "sourceDepth": 190.68,
+          "sourceSlot": 2,
+          "itemLevel": 190
+        },
+        {
+          "encounterId": "location-03.encounter-073",
+          "sourceDepth": 191.37,
+          "sourceSlot": 3,
+          "itemLevel": 191
+        },
+        {
+          "encounterId": "location-03.encounter-074",
+          "sourceDepth": 192.06,
+          "sourceSlot": 4,
+          "itemLevel": 192
+        },
+        {
+          "encounterId": "location-03.encounter-075",
+          "sourceDepth": 192.75,
+          "sourceSlot": 5,
+          "itemLevel": 192
+        },
+        {
+          "encounterId": "location-03.encounter-076",
+          "sourceDepth": 193.44,
+          "sourceSlot": 6,
+          "itemLevel": 193
+        },
+        {
+          "encounterId": "location-03.encounter-077",
+          "sourceDepth": 194.13,
+          "sourceSlot": 7,
+          "itemLevel": 194
+        },
+        {
+          "encounterId": "location-03.encounter-078",
+          "sourceDepth": 194.82,
+          "sourceSlot": 8,
+          "itemLevel": 194
+        },
+        {
+          "encounterId": "location-03.encounter-079",
+          "sourceDepth": 195.51,
+          "sourceSlot": 9,
+          "itemLevel": 195
+        },
+        {
+          "encounterId": "location-03.encounter-080",
+          "sourceDepth": 196.2,
+          "sourceSlot": 10,
+          "itemLevel": 196
+        }
+      ],
+      "claimIntegrationVerification": "CE13"
+    },
+    {
+      "itemId": "warden-heart",
+      "source": {
+        "locationId": "location-04",
+        "stageId": "location-04.stage-08",
+        "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-04.json",
+        "collectionId": "C008",
+        "chance": 0.05,
+        "independentFromProcedural": true,
+        "proceduralAffixes": false,
+        "itemLevel": "floor(sourceDepth)"
+      },
+      "sourceProfiles": [
+        {
+          "encounterId": "location-04.encounter-071",
+          "sourceDepth": 259.99,
+          "sourceSlot": 1,
+          "itemLevel": 259
+        },
+        {
+          "encounterId": "location-04.encounter-072",
+          "sourceDepth": 260.68,
+          "sourceSlot": 2,
+          "itemLevel": 260
+        },
+        {
+          "encounterId": "location-04.encounter-073",
+          "sourceDepth": 261.37,
+          "sourceSlot": 3,
+          "itemLevel": 261
+        },
+        {
+          "encounterId": "location-04.encounter-074",
+          "sourceDepth": 262.06,
+          "sourceSlot": 4,
+          "itemLevel": 262
+        },
+        {
+          "encounterId": "location-04.encounter-075",
+          "sourceDepth": 262.75,
+          "sourceSlot": 5,
+          "itemLevel": 262
+        },
+        {
+          "encounterId": "location-04.encounter-076",
+          "sourceDepth": 263.44,
+          "sourceSlot": 6,
+          "itemLevel": 263
+        },
+        {
+          "encounterId": "location-04.encounter-077",
+          "sourceDepth": 264.13,
+          "sourceSlot": 7,
+          "itemLevel": 264
+        },
+        {
+          "encounterId": "location-04.encounter-078",
+          "sourceDepth": 264.82,
+          "sourceSlot": 8,
+          "itemLevel": 264
+        },
+        {
+          "encounterId": "location-04.encounter-079",
+          "sourceDepth": 265.51,
+          "sourceSlot": 9,
+          "itemLevel": 265
+        },
+        {
+          "encounterId": "location-04.encounter-080",
+          "sourceDepth": 266.2,
+          "sourceSlot": 10,
+          "itemLevel": 266
+        }
+      ],
+      "claimIntegrationVerification": "CE13"
+    }
+  ],
+  "remaining": [
+    "per-committed-action achievement observation before temporary peaks expire and before offers",
+    "opt-in cumulative committed incoming ResolvedDamage ingestion, no replay on reload",
+    "account once-only Progress EXP entitlement/grant/factor path for D10..280; preserve early rules",
+    "ordinary discovery/claim integration verification; no automatic claims or ownership"
+  ],
+  "sourceHashesCanonicalLf": {
+    "Docs/Content/World_01_04_Ledger.json": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093",
+    "Docs/ContentExpansion/Fixtures/CE03/baseline-01.json": "9c881a35123b5262fd97cfc260fe6aa219614e5af72d8a300eab3ead7877652f",
+    "Docs/ContentExpansion/Fixtures/CE03/location-02.json": "743f8d92df2a6a03aef63ead0b2ed3dc02b521853d556333b9b5a7233feb331e",
+    "Docs/ContentExpansion/Fixtures/CE03/location-03.json": "5b6e850e84bb6e578131e99b365d8534f0c4f3a9673dfcc50bd944b5b4d20dfd",
+    "Docs/ContentExpansion/Fixtures/CE03/location-04.json": "562d870e6d05742ed32efe8942689b8b8444015aee7598ff9dcb01a82e406db9",
+    "Docs/ContentExpansion/Staging/CE06/P014.json": "be1f9da212dc4f0c7371ec20d564d75c85a2a9e01fe91ac2f83a92f4c29b8269",
+    "Docs/ContentExpansion/Staging/CE06/P015.json": "a55206eb62f76ab9a0c97c33dc346fec28c448e8f1486982a7a7e9f48907ea4c",
+    "Docs/ContentExpansion/Staging/CE06/P016.json": "fbf7fda0e4da5fd7278c4d2ff9e30fbab6c0e78395967bbe78163109887a65e6",
+    "Docs/ContentExpansion/Staging/CE06/P017.json": "69ea00311e8dfe7064651f722675e129287f56b37cc103ad3a83879d49ef4f4b",
+    "Docs/ContentExpansion/Staging/CE06/P018.json": "3c7402ba400d0ee57c85532117e18c113808b7184d327d94c706cf213801cd8a",
+    "Docs/ContentExpansion/Staging/CE06/P019.json": "c2c2ab957905899f63f67df293630ecf2c89fae21a5e6bcdaf38df2ad95f24c4",
+    "Docs/ContentExpansion/Staging/CE07/P020.json": "eab75ee58d753d44f35caf91ffc79f3324be697cbef678fa3f0949094e4e610e",
+    "Docs/ContentExpansion/Staging/CE07/P021.json": "e0f6d5995c95bb1051045e997d2d17cbf572f75f5bd47b9dc405846626517b23",
+    "Docs/ContentExpansion/Staging/CE07/P022.json": "2f47ad4fdad9bfb5a5aa80f8c483a9d275261aaf1cd6343cf847c78352b6280c",
+    "Docs/ContentExpansion/Staging/CE07/P023.json": "45414c8ae72115d02398831deaa1e4e4d3c90a2a5b38dd6cf54a561dc2e7d6c5",
+    "Docs/ContentExpansion/Staging/CE07/P024.json": "e4ef9e6dc847698e5dbc7282f0d9d3ad11f4e0f0b9eaa468e8bbc4555e9e728a",
+    "Docs/ContentExpansion/Staging/CE07/P025.json": "034e47591c1565762db8ad136a8604daa673fe3c7ed2c906ea8190192552b4ad",
+    "Docs/ContentExpansion/Staging/CE08/I002.json": "48f2843629506bde5099af9cf365a699c2b901bb9ed6ca93cea465eae60026d3",
+    "Docs/ContentExpansion/Staging/CE08/I003.json": "975dff6d8d8dd7c7283504cca5389f6de5f4967af7948fe0209d803c3b6a31ad",
+    "Docs/ContentExpansion/Staging/CE08/I004.json": "37423f26dca3c473f7fad9b4f20b82821171e44cf05aa153f4dd8c829a4630f2"
+  }
+}
