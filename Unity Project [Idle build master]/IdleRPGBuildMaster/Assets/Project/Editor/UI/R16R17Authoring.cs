@@ -97,15 +97,16 @@ namespace IBM.Editor.UI
         }
         public static void ConfigureActor(ActorHudView hud)
         {
-            if(hud.compactRoot==null){hud.compactRoot=Node("CompactHud",hud.transform);hud.compactRoot.anchorMin=hud.compactRoot.anchorMax=new Vector2(.5f,1);hud.compactRoot.pivot=new Vector2(.5f,1);hud.compactRoot.sizeDelta=new Vector2(205,58);hud.compactRoot.anchoredPosition=Vector2.zero;}
+            if(hud.compactRoot==null){hud.compactRoot=Node("CompactHud",hud.transform);hud.compactRoot.anchorMin=hud.compactRoot.anchorMax=new Vector2(.5f,1);hud.compactRoot.pivot=new Vector2(.5f,1);hud.compactRoot.sizeDelta=new Vector2(205,76);hud.compactRoot.anchoredPosition=Vector2.zero;}
+            hud.compactRoot.sizeDelta=new Vector2(205,76);
             hud.title.gameObject.SetActive(false);hud.hp.gameObject.SetActive(false);hud.effects.gameObject.SetActive(false);
             var health=(RectTransform)hud.health.transform.parent;health.SetParent(hud.compactRoot,false);Box(health,28,0,177,16);
             var ready=(RectTransform)hud.readiness.transform.parent;ready.SetParent(hud.compactRoot,false);Box(ready,28,19,177,10);hud.readiness.sprite=NewArt("readiness_fill");hud.readiness.color=Color.white;
             hud.target.transform.SetParent(hud.compactRoot,false);Box((RectTransform)hud.target.transform,0,0,23,23);
             for(int i=0;i<hud.effectIcons.Length;i++)
             {
-                var slot=(RectTransform)hud.effectIcons[i].transform.parent;slot.SetParent(hud.compactRoot,false);Box(slot,28+i*27,33,22,22);
-                Anchors(hud.effectIcons[i].rectTransform,.05f,.05f,.95f,.95f);hud.effectCounts[i].fontSize=11;hud.effectCounts[i].enableAutoSizing=false;
+                var slot=(RectTransform)hud.effectIcons[i].transform.parent;slot.SetParent(hud.compactRoot,false);Box(slot,28+i*45,33,40,40);
+                Anchors(hud.effectIcons[i].rectTransform,.05f,.05f,.95f,.95f);hud.effectCounts[i].fontSize=16;hud.effectCounts[i].enableAutoSizing=false;
                 hud.effectCounts[i].alignment=TextAlignmentOptions.BottomRight;Anchors(hud.effectCounts[i].rectTransform,0,0,1,1);
             }
             hud.damage.rectTransform.SetParent(hud.compactRoot,false);Box(hud.damage.rectTransform,0,0,205,35);

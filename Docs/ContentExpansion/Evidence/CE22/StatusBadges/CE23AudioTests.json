@@ -1,0 +1,124 @@
+{
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.CE23AudioTests",
+  "utc": "2026-11-02T02:59:52.2907486Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.1,
+    "summary": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.CombatCannotConsumeTheReservedUiVoice",
+        "Status": "Passed",
+        "Duration": 0.0011898,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.DisabledSelectableDoesNotRespondEvenWhenInteractableIsTrue",
+        "Status": "Passed",
+        "Duration": 0.002281,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.HighAttackSpeedDropsExcessInsteadOfQueuingIt",
+        "Status": "Passed",
+        "Duration": 0.0161945,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(double.NaN)",
+        "Status": "Passed",
+        "Duration": 0.0004463,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(double.PositiveInfinity)",
+        "Status": "Passed",
+        "Duration": 5.09E-05,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(-1)",
+        "Status": "Passed",
+        "Duration": 4.49E-05,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleClearDoesNotReplayOrKeepOldCooldowns",
+        "Status": "Passed",
+        "Duration": 0.0002837,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleTeardownDestroysOnlyItsOwnedSources(False)",
+        "Status": "Passed",
+        "Duration": 0.0078005,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleTeardownDestroysOnlyItsOwnedSources(True)",
+        "Status": "Passed",
+        "Duration": 0.0003711,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.ProductionCatalogHasAllFiveShortMonoCues",
+        "Status": "Passed",
+        "Duration": 0.0268503,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.RebindKeepsPoolBoundedAndReleasesOldSettings",
+        "Status": "Passed",
+        "Duration": 0.002755,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.ReusedAndNewButtonsHaveExactlyOneBinding",
+        "Status": "Passed",
+        "Duration": 0.0022269,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(null)",
+        "Status": "Passed",
+        "Duration": 0.0003637,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(\"\")",
+        "Status": "Passed",
+        "Duration": 6.92E-05,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(\"unknown\")",
+        "Status": "Passed",
+        "Duration": 5.85E-05,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}

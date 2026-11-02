@@ -25,7 +25,7 @@ namespace IBM.Presentation.UI
             if (UnityEngine.Application.isPlaying && ownedListener == null)
             {
                 bool hasListener = false;
-                foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+                foreach (var listener in FindObjectsByType<AudioListener>())
                     if (listener.isActiveAndEnabled) { hasListener = true; break; }
                 if (!hasListener) ownedListener = gameObject.AddComponent<AudioListener>();
             }

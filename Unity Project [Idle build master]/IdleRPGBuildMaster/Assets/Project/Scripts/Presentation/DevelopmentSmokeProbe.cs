@@ -1,4 +1,4 @@
-#if DEVELOPMENT_BUILD
+#if DEBUG
 using System;
 using System.Collections;
 using System.IO;
@@ -20,6 +20,7 @@ namespace IBM.Presentation
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
         {
+            if (!Debug.isDebugBuild || UnityEngine.Application.isEditor) return;
             var args = Environment.GetCommandLineArgs();
             for (int i = 0; i + 1 < args.Length; i++)
                 if (args[i] == "--ibm-smoke-report")
@@ -42,14 +43,14 @@ namespace IBM.Presentation
         IEnumerator Start()
         {
             yield return new WaitForSecondsRealtime(8);
-            var root = FindFirstObjectByType<GameRoot>();
-            var audio = FindFirstObjectByType<IBM.Presentation.UI.GameAudioManager>();
+            var root = FindAnyObjectByType<GameRoot>();
+            var audio = FindAnyObjectByType<IBM.Presentation.UI.GameAudioManager>();
             var report = new Report {
                 sessionReady = root != null && root.Session != null,
                 recoveryRequired = root != null && root.PersistenceRecoveryRequired,
                 frames = Time.frameCount,
                 audioSources = audio == null ? 0 : audio.GetComponents<AudioSource>().Length,
-                audioListeners = FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length,
+                audioListeners = FindObjectsByType<AudioListener>().Length,
                 scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,
                 saveDirectory = LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath),
                 screenshot = Path.ChangeExtension(destination, ".png")

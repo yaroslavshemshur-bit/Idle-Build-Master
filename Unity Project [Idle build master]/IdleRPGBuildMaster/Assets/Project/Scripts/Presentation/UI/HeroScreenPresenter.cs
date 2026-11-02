@@ -634,7 +634,7 @@ namespace IBM.Presentation.UI
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
                 ApplyMotion(a,visible,pixelsPerUnit);
                 a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
-                float hudTop=foot.y+bodyHeight+62*s;
+                float hudTop=foot.y+bodyHeight+80*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x+clickWidth/2,hudTop),uiCamera,out var localTop);

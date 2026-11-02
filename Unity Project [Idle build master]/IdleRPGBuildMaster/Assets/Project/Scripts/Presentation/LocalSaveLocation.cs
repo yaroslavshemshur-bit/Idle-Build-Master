@@ -8,17 +8,20 @@ namespace IBM.Presentation
     {
         public static string Resolve(string persistentDataPath)
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            var args = Environment.GetCommandLineArgs();
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "--ibm-save-directory")
-                {
-                    if (i + 1 >= args.Length) throw new ArgumentException("--ibm-save-directory requires an absolute directory.");
-                    return ValidateOverride(args[i + 1]);
-                }
-            // The Editor smoke harness sets this in its process before Play, then clears it.
-            string isolated = Environment.GetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY");
-            if (!string.IsNullOrEmpty(isolated)) return ValidateOverride(isolated);
+#if UNITY_EDITOR || DEBUG
+            if (UnityEngine.Application.isEditor || UnityEngine.Debug.isDebugBuild)
+            {
+                var args = Environment.GetCommandLineArgs();
+                for (int i = 0; i < args.Length; i++)
+                    if (args[i] == "--ibm-save-directory")
+                    {
+                        if (i + 1 >= args.Length) throw new ArgumentException("--ibm-save-directory requires an absolute directory.");
+                        return ValidateOverride(args[i + 1]);
+                    }
+                // The Editor smoke harness sets this in its process before Play, then clears it.
+                string isolated = Environment.GetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY");
+                if (!string.IsNullOrEmpty(isolated)) return ValidateOverride(isolated);
+            }
 #endif
             return Path.Combine(persistentDataPath, "saves");
         }

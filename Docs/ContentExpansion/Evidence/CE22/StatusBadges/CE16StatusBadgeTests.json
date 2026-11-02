@@ -1,0 +1,40 @@
+{
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.CE16StatusBadgeTests",
+  "utc": "2026-11-02T02:59:41.5803020Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.28,
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE16StatusBadgeTests.StatusIconsRemainReadableAndSeparatedInsideActorHud(450)",
+        "Status": "Passed",
+        "Duration": 0.2050056,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16StatusBadgeTests.StatusIconsRemainReadableAndSeparatedInsideActorHud(1080)",
+        "Status": "Passed",
+        "Duration": 0.0023086,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16StatusBadgeTests.StatusIconsRemainReadableAndSeparatedInsideActorHud(1206)",
+        "Status": "Passed",
+        "Duration": 0.0020208,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}
