@@ -1,0 +1,22 @@
+{
+  "invocationNote": "Initial python -m unittest from repository root failed module import; direct script invocation below is the documented command.",
+  "packageCheckExit": 0,
+  "output": [
+    "test_all_compression_endpoints_and_milestones (__main__.CE11PackageTests.test_all_compression_endpoints_and_milestones) ... ok",
+    "test_all_profiles_actors_primaries_roles_order_and_exp_match_ledger (__main__.CE11PackageTests.test_all_profiles_actors_primaries_roles_order_and_exp_match_ledger) ... ok",
+    "test_asset_index_and_ru_en_are_complete_without_invented_paths (__main__.CE11PackageTests.test_asset_index_and_ru_en_are_complete_without_invented_paths) ... ok",
+    "test_boss_exact_source_values_and_cycle (__main__.CE11PackageTests.test_boss_exact_source_values_and_cycle) ... ok",
+    "test_reproducible_composition_without_duplicate_definitions (__main__.CE11PackageTests.test_reproducible_composition_without_duplicate_definitions) ... ok",
+    "test_rewards_cover_every_source_exactly_once_and_reuse_stage8 (__main__.CE11PackageTests.test_rewards_cover_every_source_exactly_once_and_reuse_stage8) ... ok",
+    "test_terminal_and_amplifier_metadata (__main__.CE11PackageTests.test_terminal_and_amplifier_metadata) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 7 tests in 0.178s",
+    "",
+    "OK"
+  ],
+  "unittestCommand": "python -B Tools/ContentExpansion/ce11_package_test.py -v",
+  "unittestExit": 0,
+  "utc": "2026-11-02T00:00:54.8566921Z",
+  "packageCommand": "python -B Tools/ContentExpansion/ce11_package.py --check"
+}

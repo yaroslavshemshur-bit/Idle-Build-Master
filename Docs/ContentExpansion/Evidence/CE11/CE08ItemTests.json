@@ -1,0 +1,124 @@
+{
+  "filter": "IBM.Tests.EditMode.CE08ItemTests",
+  "mode": "EditMode",
+  "utc": "2026-11-02T00:01:36.2098508Z",
+  "result": {
+    "status": "completed",
+    "duration": 5.52,
+    "summary": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"quarry-sigil\",\"scout-charm\")",
+        "Status": "Passed",
+        "Duration": 0.3776496,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"scout-charm\",\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.4394157,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"hobgoblin-bulwark\",\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.3204889,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.ActualCompilerRecordsHashWithFourNamedDefinitions",
+        "Status": "Passed",
+        "Duration": 0.3325095,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.3076628,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"scout-charm\")",
+        "Status": "Passed",
+        "Duration": 0.3399519,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"warden-heart\")",
+        "Status": "Passed",
+        "Duration": 0.3260045,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.I001DefinitionAndBlockConversionRemainUnchanged",
+        "Status": "Passed",
+        "Duration": 0.3396544,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.I002ConvertsFullyResolvedDexterityBeforeReceivingMaxDamageMultipliers(\"P008\",10)",
+        "Status": "Passed",
+        "Duration": 0.3459838,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.I002ConvertsFullyResolvedDexterityBeforeReceivingMaxDamageMultipliers(\"P015\",5)",
+        "Status": "Passed",
+        "Duration": 0.2781677,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.I003ResolvedAccuracyFeedsP017ConversionAndEvasionMultiplier",
+        "Status": "Passed",
+        "Duration": 0.3308733,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.I004EquipAndReplacePreserveLiveHpPercentageAndRegenAnchors",
+        "Status": "Passed",
+        "Duration": 0.4466591,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I002\",\"quarry-sigil\",\"Accessory\")",
+        "Status": "Passed",
+        "Duration": 0.3174545,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I003\",\"scout-charm\",\"Accessory\")",
+        "Status": "Passed",
+        "Duration": 0.3051206,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I004\",\"warden-heart\",\"Chest\")",
+        "Status": "Passed",
+        "Duration": 0.302675,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false
+}

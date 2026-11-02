@@ -1,0 +1,61 @@
+{
+  "includeExplicit": false,
+  "result": {
+    "status": "completed",
+    "duration": 3.01,
+    "summary": {
+      "total": 6,
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(False)",
+        "Status": "Passed",
+        "Duration": 0.4088073,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(True)",
+        "Status": "Passed",
+        "Duration": 0.3839875,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.CompletedBoss4AllowsManualOrdinaryFarmAndResetWithoutReplay",
+        "Status": "Passed",
+        "Duration": 0.3836614,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(False)",
+        "Status": "Passed",
+        "Duration": 0.6161342,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(True)",
+        "Status": "Failed",
+        "Duration": 0.4295641,
+        "Message": "  CE03 finalBoundary.stopAutoPush and World After Boss4 require the terminal flag to stop\r\n  Expected: False\r\n  But was:  True\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush (System.Boolean autoPush) [0x002dd] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CE11GateTerminalTests.cs:48\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.ResetKeepsAmplifierRightsAndDiscoveryButRequiresNewRunBoss3",
+        "Status": "Passed",
+        "Duration": 0.3819028,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE11GateTerminalTests",
+  "mode": "EditMode",
+  "utc": "2026-11-02T00:02:39.4009279Z"
+}
