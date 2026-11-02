@@ -1,0 +1,47 @@
+{
+  "elapsedSeconds": 64.09412830000656,
+  "runs": [
+    {
+      "profile": "15m-frequent-17",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-frequent-17"
+    },
+    {
+      "profile": "15m-frequent-41",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-frequent-41"
+    },
+    {
+      "profile": "15m-frequent-83",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-frequent-83"
+    },
+    {
+      "profile": "15m-rare-17",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-rare-17"
+    },
+    {
+      "profile": "15m-rare-41",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-rare-41"
+    },
+    {
+      "profile": "15m-rare-83",
+      "exit": 0,
+      "stop": "virtual_limit",
+      "virtualSeconds": 86400.0,
+      "rawPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Tools\\Bots\\results\\ce21-one-day-20261102-022031\\15m-rare-83"
+    }
+  ]
+}

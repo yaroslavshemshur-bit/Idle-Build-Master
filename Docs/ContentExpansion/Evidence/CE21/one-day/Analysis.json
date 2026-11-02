@@ -1,0 +1,2776 @@
+[
+  {
+    "profile": "15m-frequent",
+    "runs": 3,
+    "stops": {
+      "virtual_limit": 3
+    },
+    "effectiveHorizonSeconds": [
+      86400.0,
+      86400.0,
+      86400.0
+    ],
+    "metrics": {
+      "collection:C001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 8.0,
+        "rangeSeconds": [
+          7.0,
+          8.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 32403.0,
+        "rangeSeconds": [
+          21706.0,
+          32414.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C003": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C004": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 60.0,
+        "rangeSeconds": [
+          59.0,
+          76.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C005": {
+        "reached": 1,
+        "total": 3,
+        "conditionalMedianSeconds": 32403.0,
+        "rangeSeconds": [
+          32403.0,
+          32403.0
+        ],
+        "completedHorizonUnreached": 2,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C006": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C007": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C008": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "feature:C002/3": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "feature:reset": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 32409.0,
+        "rangeSeconds": [
+          21711.0,
+          32418.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P003": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P004": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 32409.0,
+        "rangeSeconds": [
+          21711.0,
+          32418.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P005": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 10815.0,
+        "rangeSeconds": [
+          10805.0,
+          10822.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P006": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21628.0,
+        "rangeSeconds": [
+          21622.0,
+          21643.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P007": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21669.0,
+        "rangeSeconds": [
+          21664.0,
+          21679.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P008": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 32409.0,
+        "rangeSeconds": [
+          21711.0,
+          32418.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P009": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P010": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P011": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P012": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P013": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P014": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P015": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P016": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P017": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P018": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P019": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P020": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P021": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P022": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P023": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P024": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P025": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 16.0,
+        "rangeSeconds": [
+          15.0,
+          16.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21632.0,
+        "rangeSeconds": [
+          21628.0,
+          21647.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P003": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P004": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P005": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P006": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P007": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P008": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P009": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P010": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P011": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P012": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P013": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P014": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P015": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P016": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P017": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P018": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P019": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P020": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P021": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P022": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P023": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P024": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P025": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D10": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 58.0,
+        "rangeSeconds": [
+          57.0,
+          59.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D100": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D110": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D120": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D130": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D140": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D150": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D160": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D170": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D180": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D190": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D20": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 10815.0,
+        "rangeSeconds": [
+          10805.0,
+          10822.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D200": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D210": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D220": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D230": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D240": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D250": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D260": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D270": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D280": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D30": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21628.0,
+        "rangeSeconds": [
+          21622.0,
+          21643.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D40": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21669.0,
+        "rangeSeconds": [
+          21664.0,
+          21679.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D50": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 32409.0,
+        "rangeSeconds": [
+          21711.0,
+          32418.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D60": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D70": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D80": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D90": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-01": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 44.0,
+        "rangeSeconds": [
+          43.0,
+          45.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-02": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 81.0,
+        "rangeSeconds": [
+          80.0,
+          83.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-03": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 10829.0,
+        "rangeSeconds": [
+          10814.0,
+          10897.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-04": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21613.0,
+        "rangeSeconds": [
+          21610.0,
+          21630.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-05": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21649.0,
+        "rangeSeconds": [
+          21643.0,
+          21660.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-06": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21678.0,
+        "rangeSeconds": [
+          21674.0,
+          21690.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-07": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 21710.0,
+        "rangeSeconds": [
+          21700.0,
+          32408.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      }
+    },
+    "counts": {
+      "Resets": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          2,
+          2,
+          2
+        ]
+      },
+      "BossClearCounts": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          },
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          },
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          }
+        ]
+      },
+      "ShopPurchases": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          3,
+          3,
+          3
+        ]
+      },
+      "ResetUpgradePurchases": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FarmCommands": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "OrdinaryKept": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          2,
+          2,
+          2
+        ]
+      },
+      "OrdinaryLost": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          10,
+          10,
+          10
+        ]
+      },
+      "GuaranteedSelected": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          3,
+          3,
+          3
+        ]
+      },
+      "ProgressTiersApplied": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          5,
+          5,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "profile": "15m-rare",
+    "runs": 3,
+    "stops": {
+      "virtual_limit": 3
+    },
+    "effectiveHorizonSeconds": [
+      86400.0,
+      86400.0,
+      86400.0
+    ],
+    "metrics": {
+      "collection:C001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 8.0,
+        "rangeSeconds": [
+          7.0,
+          8.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 415.0,
+        "rangeSeconds": [
+          378.0,
+          428.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C003": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C004": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 60.0,
+        "rangeSeconds": [
+          59.0,
+          76.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C005": {
+        "reached": 2,
+        "total": 3,
+        "conditionalMedianSeconds": 21814.0,
+        "rangeSeconds": [
+          428.0,
+          43200.0
+        ],
+        "completedHorizonUnreached": 1,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C006": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C007": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "collection:C008": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "feature:C002/3": {
+        "reached": 1,
+        "total": 3,
+        "conditionalMedianSeconds": 43200.0,
+        "rangeSeconds": [
+          43200.0,
+          43200.0
+        ],
+        "completedHorizonUnreached": 2,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "feature:reset": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 421.0,
+        "rangeSeconds": [
+          387.0,
+          437.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P003": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 0.0,
+        "rangeSeconds": [
+          0.0,
+          0.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P004": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 43200.0,
+        "rangeSeconds": [
+          43200.0,
+          43200.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P005": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 194.0,
+        "rangeSeconds": [
+          118.0,
+          206.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P006": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 282.0,
+        "rangeSeconds": [
+          261.0,
+          284.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P007": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 344.0,
+        "rangeSeconds": [
+          317.0,
+          355.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P008": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 421.0,
+        "rangeSeconds": [
+          387.0,
+          437.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P009": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P010": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P011": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P012": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P013": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P014": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P015": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P016": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P017": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P018": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P019": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P020": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P021": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P022": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P023": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P024": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-eligible:P025": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P001": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 16.0,
+        "rangeSeconds": [
+          15.0,
+          16.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P002": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 289.0,
+        "rangeSeconds": [
+          267.0,
+          292.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P003": {
+        "reached": 2,
+        "total": 3,
+        "conditionalMedianSeconds": 413.0,
+        "rangeSeconds": [
+          397.0,
+          429.0
+        ],
+        "completedHorizonUnreached": 1,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P004": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P005": {
+        "reached": 1,
+        "total": 3,
+        "conditionalMedianSeconds": 449.0,
+        "rangeSeconds": [
+          449.0,
+          449.0
+        ],
+        "completedHorizonUnreached": 2,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P006": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P007": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P008": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P009": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P010": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P011": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P012": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P013": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P014": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P015": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P016": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P017": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P018": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P019": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P020": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P021": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P022": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P023": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P024": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "power-owned:P025": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D10": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 58.0,
+        "rangeSeconds": [
+          57.0,
+          59.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D100": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D110": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D120": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D130": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D140": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D150": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D160": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D170": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D180": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D190": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D20": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 194.0,
+        "rangeSeconds": [
+          118.0,
+          206.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D200": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D210": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D220": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D230": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D240": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D250": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D260": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D270": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D280": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D30": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 282.0,
+        "rangeSeconds": [
+          261.0,
+          284.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D40": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 344.0,
+        "rangeSeconds": [
+          317.0,
+          355.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D50": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 421.0,
+        "rangeSeconds": [
+          387.0,
+          437.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D60": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D70": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D80": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "progress:D90": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-01": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 44.0,
+        "rangeSeconds": [
+          43.0,
+          45.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-02": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 81.0,
+        "rangeSeconds": [
+          80.0,
+          83.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-03": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 204.0,
+        "rangeSeconds": [
+          188.0,
+          219.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-04": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 254.0,
+        "rangeSeconds": [
+          239.0,
+          266.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-05": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 311.0,
+        "rangeSeconds": [
+          286.0,
+          320.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-06": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 361.0,
+        "rangeSeconds": [
+          331.0,
+          371.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-07": {
+        "reached": 3,
+        "total": 3,
+        "conditionalMedianSeconds": 406.0,
+        "rangeSeconds": [
+          370.0,
+          417.0
+        ],
+        "completedHorizonUnreached": 0,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-08": {
+        "reached": 1,
+        "total": 3,
+        "conditionalMedianSeconds": 440.0,
+        "rangeSeconds": [
+          440.0,
+          440.0
+        ],
+        "completedHorizonUnreached": 2,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-01.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-02.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-03.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.boss": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-01": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-02": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-03": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-04": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-05": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-06": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-07": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-08": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-09": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      },
+      "stage:location-04.stage-10": {
+        "reached": 0,
+        "total": 3,
+        "conditionalMedianSeconds": null,
+        "rangeSeconds": null,
+        "completedHorizonUnreached": 3,
+        "interruptedUnreached": 0,
+        "observationUnknown": 0
+      }
+    },
+    "counts": {
+      "Resets": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "BossClearCounts": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          },
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          },
+          {
+            "location-01.boss": 0,
+            "location-02.boss": 0,
+            "location-03.boss": 0,
+            "location-04.boss": 0
+          }
+        ]
+      },
+      "ShopPurchases": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          3,
+          2,
+          2
+        ]
+      },
+      "ResetUpgradePurchases": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FarmCommands": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "OrdinaryKept": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "OrdinaryLost": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          6,
+          6,
+          6
+        ]
+      },
+      "GuaranteedSelected": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ProgressTiersApplied": {
+        "known": 3,
+        "unknown": 0,
+        "values": [
+          5,
+          5,
+          5
+        ]
+      }
+    }
+  }
+]

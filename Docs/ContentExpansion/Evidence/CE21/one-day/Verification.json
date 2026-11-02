@@ -1,0 +1,38 @@
+[
+  {
+    "profile": "15m-frequent-17",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  },
+  {
+    "profile": "15m-frequent-41",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  },
+  {
+    "profile": "15m-frequent-83",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  },
+  {
+    "profile": "15m-rare-17",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  },
+  {
+    "profile": "15m-rare-41",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  },
+  {
+    "profile": "15m-rare-83",
+    "oneDayComplete": true,
+    "sourceAndContentMatch": true,
+    "observedPrimaryPrefixMilestonesMatch": true
+  }
+]

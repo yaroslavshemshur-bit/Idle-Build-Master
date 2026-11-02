@@ -1,0 +1,37 @@
+{
+  "Strategy": "balanced",
+  "Seed": 83,
+  "Activity": "offline",
+  "ActiveSeconds": 113,
+  "CycleSeconds": 10800,
+  "VirtualSeconds": 604800,
+  "MaxActions": 1000000,
+  "MaxEvents": 10000000,
+  "MaxSteps": 1000000,
+  "WallSeconds": 20,
+  "LogLimit": 200,
+  "Specialty": "Dexterity",
+  "PurchaseIntervalSeconds": 1,
+  "ResetIntervalSeconds": 600,
+  "ReserveMultiple": 1,
+  "PowerPriority": [],
+  "CampaignGoal": "account_lifecycle",
+  "PostWorldAction": "farm_reset",
+  "TimeService": "verified_stub",
+  "AdService": "verified_stub",
+  "DailyClaims": true,
+  "CarrySlots": 2,
+  "UseCarryAd": true,
+  "UseOfflineAd": true,
+  "ResetOnlyAfterWorld": false,
+  "FarmStage": "",
+  "ShopPriority": [
+    "offline",
+    "str",
+    "carry"
+  ],
+  "ResetUpgradePriority": [
+    "exp",
+    "powers"
+  ]
+}

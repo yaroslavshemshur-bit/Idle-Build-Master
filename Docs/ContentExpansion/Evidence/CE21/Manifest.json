@@ -1,0 +1,146 @@
+[
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-frequent-17.json",
+    "sha256": "f17a34739cdcd21124e2d019ccc493f9f7f4ef98f8eff22d5b02727d1c89951c"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-frequent-41.json",
+    "sha256": "f0fdfe20a330344456fe35e38e321d568160c652c1912e3f444405770ae1c0a8"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-frequent-83.json",
+    "sha256": "b873461712b3012da5dd6762d899cb1de2bf147ed5e0eae263387e50e1732a85"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-rare-17.json",
+    "sha256": "9df1595db7beab7aa76ba42fca40823a31e86f9a5b880000402b0451164b3f3b"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-rare-41.json",
+    "sha256": "ca40afcd253cbe266a77173a878eaf6e176d21bc25d4cb3ab8b0d89f2517033c"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/15m-rare-83.json",
+    "sha256": "eb9333ebe8f88791b0eb78f36082614f12303ccbaa64de7934a40f06dbfedbb3"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-frequent-17.json",
+    "sha256": "b74afb125187cd9d65454786b6f20f6687c2b3afeb76a31275fb4a2662c50cb5"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-frequent-41.json",
+    "sha256": "7eaef12befa6ae6e1b60ee12c4086c0ff2c9a9adf07e3702b29f2781343faae8"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-frequent-83.json",
+    "sha256": "6725f1c1d3a466bf4f1de5f727cd1b2664627815d5ac2de652445564603d0e23"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-rare-17.json",
+    "sha256": "d8ad2abebfc76bb70d82cee7471a3f448a910a612f5e51d8559d5d0bbeca4bf6"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-rare-41.json",
+    "sha256": "20f3960cdc3004f469670e7aedb1e06c98c0aa1f583b6012c0c8dbbbcf93818f"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/30m-rare-83.json",
+    "sha256": "4e7cf84c3b28e3392b541a458814396d434524f2aaf7cb76a06f5b865674b3c1"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-frequent-17.json",
+    "sha256": "1b7f032e0ba8316c6cf62351085117835ee22646c7c9426d5e7e1be347bf0687"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-frequent-41.json",
+    "sha256": "92a32dafa57965498709d1455559876e9730411095085601b8179d4f24202248"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-frequent-83.json",
+    "sha256": "980387e7c3a091df9238a29267a5bae039241cbad15eff1403648b33bfc8597f"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-rare-17.json",
+    "sha256": "6b81e2f44d2bf28b214e80ac7f445d5c4dc81216319804ca7f048e1ee91cf14a"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-rare-41.json",
+    "sha256": "4d0c930b489b100bf42cc002cac2259fc844652cc70c3e01f4b132e1b8d13434"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/configs/60m-rare-83.json",
+    "sha256": "7015941d5d2a967407e552a381424964949b9e4b35d97ef9ebb2f5e0ab0e72b9"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-frequent-17.json",
+    "sha256": "8daa17a055342545bf93e34e053c87b2df587caaa5c7d32ee49db44d0865beac"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-frequent-41.json",
+    "sha256": "f14027603e3ffa94e7fdedbaf76c24b0ebb63a266125a46e405ec8ef00a6a769"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-frequent-83.json",
+    "sha256": "f006ae9bb6c8048e5db901a07458807e3d925092fb97d1f29fad804e4581d6f3"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-rare-17.json",
+    "sha256": "40956b9508aaff39cce00b6db479ac3129b196e4237a546ddc03602b72727406"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-rare-41.json",
+    "sha256": "96aafb88e93e3854781cdb872f0121174bd6f0cae848d56bd6545cfdd4013ffd"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/15m-rare-83.json",
+    "sha256": "57c24c65b15aad4ffa7d4f88de7018fd3c75e9bac0290e995b465fb6cf7811ff"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-frequent-17.json",
+    "sha256": "b6dcaae4cb59ff507d4d96993bca5e43eacf9be9ae733c8bc1344b9a8e6484b7"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-frequent-41.json",
+    "sha256": "e20e6eb65a943c2544b8ad4d82351cab79484a70709c1f8324fc2a74af36d572"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-frequent-83.json",
+    "sha256": "6ca3782623ed0cd6ed1921fdf1b17ff4e4562a53def2d81f420f6f3f32046a01"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-rare-17.json",
+    "sha256": "530265ef18a34f0f1022d1a917a50fcefae2744606fb9857f1384bdfffaa47e4"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-rare-41.json",
+    "sha256": "f263929d8c790b394efc85ab9e4384488f95d3602888539ba336de56be4af829"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/30m-rare-83.json",
+    "sha256": "90c7217b7654a841f2e9c903d3ffec50370afe7997402c50a2955307b9163478"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-frequent-17.json",
+    "sha256": "9fdcf9ef833ca4d37632e87c0eb05c9480ee13797647bb9abafcbac877aafa74"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-frequent-41.json",
+    "sha256": "efdb189b2657e483da34b0919b5eb65aefeaca18cb915855b15a45afafa94070"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-frequent-83.json",
+    "sha256": "2703819eecc68e812920973cfdfc916379d80a7cded6299d0e8d23077c73b7f6"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-rare-17.json",
+    "sha256": "f2951b9737fd835103627646346aecbeaac4c163245710981cd416b6a9b30f06"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-rare-41.json",
+    "sha256": "3e68be0f047820b7e0f4afca71e1a26581b0832c53abfd20aa56e684f6aeffb9"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/reports/60m-rare-83.json",
+    "sha256": "4794dab5d6e06c26c31cb2ad213b93dd27951e3a282c55bec5e46fea6ce793c3"
+  }
+]
