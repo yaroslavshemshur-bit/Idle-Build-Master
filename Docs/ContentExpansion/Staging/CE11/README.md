@@ -30,10 +30,10 @@ Boss4 ratios1.35/2.5/.85/1.25, Normal6s→Fortify Block×4/20 direct connected h
 
 Real timeline проверяет phase/damage/counter/downed/save semantics; accepted CE09 gate проверяет Boss3→Location04 ON/OFF, Select/Farm/reset/reload, отсутствие current-run skip от permanent discovery. Bounded real Overkill loop останавливается перед Boss4. Manual ordinary farm и reset после завершённого Boss4 проверяются без удаления retained actors/ослабления Schema7.
 
-## Открытый terminal runtime-блокер
+## Terminal Auto Push после разрешённого fix
 
-После настоящего Boss4 kill повторные CatalogGameplayLoop.Advance возвращают null и сохраняют completed snapshot/rewards/четыре локации, но `Run.AutoPush` остаётся **true**, если был включён. Case `RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(True)` ожидает false и **падает**; OFF-case проходит. Это не expected-rejection test и не успешное выполнение stopAutoPush metadata. Все idle/no-duplicate/no-fifth-location assertions выполняются до проверки флага и проходят.
+По адресному разрешению владельца от 2026-11-02 GameSession.ResolveEncounterClear выключает AutoPush, если completed Boss — последняя стадия и следующей Location нет. Выбор Boss, retained actors, reward transaction и completed snapshot сохраняются. Межлокационный переход при наличии следующей Location использует принятый CE09 механизм.
 
-GameSession.ResolveEncounterClear при отсутствии next Location не выключает AutoPush; terminal guard loop только прекращает новые encounters. Исправление shared runtime требует отдельного решения по CE11/File_Ownership. Оно здесь не выполняется и не обходится тестовым SetAutoPush(false). Исходный отказ сохранён в Initial-Terminal-Checks; управляющему возвращается конкретный блокер. Пакет нельзя объявить полностью принятым по terminal критерию до решения/исправления.
+Case RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush проверяет ON/OFF без ручного выключения флага: реальный kill, Schema7 reload, AutoPush=false, пять повторных Advance(3600s) возвращают null с byte-identical save, duplicate clear не платит. Manual ordinary farm и reset остаются доступны. Исходный отказ до fix сохранён в Initial-Terminal-Checks.json как историческое evidence, не итоговый результат.
 
-Точные результаты, команды, hashes и NOT_RUN: [Reports/CE11](../../Reports/CE11.md). Ни shared runtime, ни GameContent.asset/баланс/ledger/production wiring не менялись; CE12/Play/device/боты не начаты.
+Точные результаты, команды, hashes и NOT_RUN: [Reports/CE11](../../Reports/CE11.md). Runtime diff ограничен terminal flag в GameSession; разрешение записано в File_Ownership. GameContent.asset/баланс/ledger/production wiring не менялись; CE12/Play/device/боты не начаты.

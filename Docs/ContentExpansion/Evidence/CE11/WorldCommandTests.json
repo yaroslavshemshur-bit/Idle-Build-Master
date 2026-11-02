@@ -1,7 +1,7 @@
 {
-  "filter": "IBM.Tests.EditMode.WorldCommandTests",
   "mode": "EditMode",
-  "utc": "2026-11-02T00:01:56.4603587Z",
+  "utc": "2026-11-02T00:05:28.2791662Z",
+  "filter": "IBM.Tests.EditMode.WorldCommandTests",
   "result": {
     "status": "completed",
     "duration": 0.48,
@@ -16,98 +16,98 @@
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.AlreadyEarnedRewardsRemainAndAbandonedFightPaysNothing",
         "Status": "Passed",
-        "Duration": 0.0179641,
+        "Duration": 0.0160575,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.BossRequiresStageTenAndCannotBeFarmedAfterClear",
         "Status": "Passed",
-        "Duration": 0.0147641,
+        "Duration": 0.0093873,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.DuplicateOperationCannotRestartEncounterAgain",
         "Status": "Passed",
-        "Duration": 0.0122606,
+        "Duration": 0.0121211,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.InaccessibleFarmLeavesAllStateUnchanged",
         "Status": "Passed",
-        "Duration": 0.010959,
+        "Duration": 0.0114953,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.MandatoryChoiceRejectsFarm",
         "Status": "Passed",
-        "Duration": 0.0148002,
+        "Duration": 0.0089939,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.NamedFindsAreHiddenUntilActuallyDiscovered",
         "Status": "Passed",
-        "Duration": 0.0107524,
+        "Duration": 0.0105526,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.PersistedFarmRestoresTargetAutoPushAndFreshCombat",
         "Status": "Passed",
-        "Duration": 0.011755,
+        "Duration": 0.0130127,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.PersistenceFailureRollsBackCombatAndAutoPush",
         "Status": "Passed",
-        "Duration": 0.0125091,
+        "Duration": 0.0133541,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.PreviousStageMustBeCompleted",
         "Status": "Passed",
-        "Duration": 0.0099232,
+        "Duration": 0.0098348,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.ProjectionNeverChangesSnapshot",
         "Status": "Passed",
-        "Duration": 0.0170399,
+        "Duration": 0.0172984,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.StaleCurrentTargetRejected",
         "Status": "Passed",
-        "Duration": 0.0080768,
+        "Duration": 0.0084986,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.StaleRunRejected",
         "Status": "Passed",
-        "Duration": 0.0109512,
+        "Duration": 0.0107521,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.SuccessfulFarmStartsFreshEncounterAndTurnsOffAutoPush",
         "Status": "Passed",
-        "Duration": 0.0084134,
+        "Duration": 0.008763,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.WorldCommandTests.UnknownTargetRejectedWithoutMutation",
         "Status": "Passed",
-        "Duration": 0.0104833,
+        "Duration": 0.0136762,
         "Message": null,
         "StackTrace": null
       }

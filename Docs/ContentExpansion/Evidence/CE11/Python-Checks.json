@@ -1,6 +1,5 @@
 {
-  "invocationNote": "Initial python -m unittest from repository root failed module import; direct script invocation below is the documented command.",
-  "packageCheckExit": 0,
+  "utc": "2026-11-02T00:04:17.3100185Z",
   "output": [
     "test_all_compression_endpoints_and_milestones (__main__.CE11PackageTests.test_all_compression_endpoints_and_milestones) ... ok",
     "test_all_profiles_actors_primaries_roles_order_and_exp_match_ledger (__main__.CE11PackageTests.test_all_profiles_actors_primaries_roles_order_and_exp_match_ledger) ... ok",
@@ -11,12 +10,12 @@
     "test_terminal_and_amplifier_metadata (__main__.CE11PackageTests.test_terminal_and_amplifier_metadata) ... ok",
     "",
     "----------------------------------------------------------------------",
-    "Ran 7 tests in 0.178s",
+    "Ran 7 tests in 0.173s",
     "",
     "OK"
   ],
   "unittestCommand": "python -B Tools/ContentExpansion/ce11_package_test.py -v",
+  "packageCommand": "python -B Tools/ContentExpansion/ce11_package.py --check",
   "unittestExit": 0,
-  "utc": "2026-11-02T00:00:54.8566921Z",
-  "packageCommand": "python -B Tools/ContentExpansion/ce11_package.py --check"
+  "packageCheckExit": 0
 }

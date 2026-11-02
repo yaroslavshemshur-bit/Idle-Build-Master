@@ -1,10 +1,10 @@
 {
-  "filter": "IBM.Tests.EditMode.CE10BossTests",
   "mode": "EditMode",
-  "utc": "2026-11-02T00:01:15.0261268Z",
+  "utc": "2026-11-02T00:04:40.7803558Z",
+  "filter": "IBM.Tests.EditMode.CE10BossTests",
   "result": {
     "status": "completed",
-    "duration": 2.52,
+    "duration": 2.32,
     "summary": {
       "total": 5,
       "passed": 5,
@@ -16,35 +16,35 @@
       {
         "FullName": "IBM.Tests.EditMode.CE10BossTests.BossRewardIsOncePerRunAndOverkillUnlockIsPermanentWithoutFreeLevel",
         "Status": "Passed",
-        "Duration": 0.2473361,
+        "Duration": 0.2775851,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE10BossTests.DownedPausesBossClockAndRegenAcrossSaveWithoutRestart",
         "Status": "Passed",
-        "Duration": 0.286652,
+        "Duration": 0.2059129,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE10BossTests.MissDoesNotBreakSegment",
         "Status": "Passed",
-        "Duration": 0.3609856,
+        "Duration": 0.183051,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE10BossTests.ReflectionAndEnemySelfHitDoNotBreakButDirectCounterDoes",
         "Status": "Passed",
-        "Duration": 0.2520305,
+        "Duration": 0.3230533,
         "Message": null,
         "StackTrace": null
       },
       {
         "FullName": "IBM.Tests.EditMode.CE10BossTests.TenRealDirectHitsBreakFortifyAfterPreBreakDamageThenFiveSecondExposure",
         "Status": "Passed",
-        "Duration": 1.0726879,
+        "Duration": 1.0228681,
         "Message": null,
         "StackTrace": null
       }
