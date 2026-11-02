@@ -1,0 +1,40 @@
+{
+  "filter": "IBM.Tests.EditMode.CE16BackdropTests",
+  "includeExplicit": false,
+  "result": {
+    "status": "completed",
+    "duration": 4.2,
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE16BackdropTests.BindAndRefreshFollowCurrentRunLocationRatherThanBrowsedWorld(2)",
+        "Status": "Passed",
+        "Duration": 3.0205528,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16BackdropTests.BindAndRefreshFollowCurrentRunLocationRatherThanBrowsedWorld(3)",
+        "Status": "Passed",
+        "Duration": 0.5566532,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16BackdropTests.BindAndRefreshFollowCurrentRunLocationRatherThanBrowsedWorld(4)",
+        "Status": "Passed",
+        "Duration": 0.5464359,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-02T02:52:23.8541294Z",
+  "mode": "EditMode"
+}

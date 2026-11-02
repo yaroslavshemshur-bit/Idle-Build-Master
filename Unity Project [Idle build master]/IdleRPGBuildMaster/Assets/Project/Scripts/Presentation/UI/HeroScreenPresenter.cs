@@ -385,7 +385,6 @@ namespace IBM.Presentation.UI
         {
             if(port==null||view.powersBrowser==null)return;
             model=port.Read(mode);
-            if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(model.PowerOffer.Count==0){OpenPowersBrowser();return;}
             view.powersBrowser.RefreshFromPort();
             if(view.powersBrowser.Data==null)return;
@@ -441,6 +440,7 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;
             model=port.Read(mode);
+            if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();view.dialog.SetActive(false);if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
             ReadEquipmentQueue();
