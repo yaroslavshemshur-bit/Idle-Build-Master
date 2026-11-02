@@ -1,0 +1,16 @@
+{
+  "sha256After": [
+    "E0ABDB1A1EB1E3EA59CECB42E911C9FAE366D29C8D63EFE165A14C46EB76B86E",
+    "0988BF20261208B17A631F8750439C705570F45D1C4A6E0D4CCC983961119F6F"
+  ],
+  "sha256Before": [
+    "E0ABDB1A1EB1E3EA59CECB42E911C9FAE366D29C8D63EFE165A14C46EB76B86E",
+    "0988BF20261208B17A631F8750439C705570F45D1C4A6E0D4CCC983961119F6F"
+  ],
+  "testedSourceCommit": "831dd32c3b7862e93d1c46d46d90cb46324b84f9",
+  "paths": [
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset"
+  ],
+  "byteParity": true
+}

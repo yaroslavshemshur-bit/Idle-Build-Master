@@ -1,0 +1,232 @@
+{
+  "passed": 555.0,
+  "finalSourceCommit": "831dd32c3b7862e93d1c46d46d90cb46324b84f9",
+  "classes": [
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 26,
+      "total": 26,
+      "class": "ArchitectureTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:32:17.5381685Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 57,
+      "total": 57,
+      "class": "CE04EffectTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:42.1594448Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 42,
+      "total": 42,
+      "class": "CE05PowerTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:51.0704803Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 46,
+      "total": 46,
+      "class": "CE06AchievementTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:29:11.4401621Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 28,
+      "total": 28,
+      "class": "CE06PowerTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:59.9631564Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 51,
+      "total": 51,
+      "class": "CE07AchievementTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:29:34.4604683Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 29,
+      "total": 29,
+      "class": "CE07PowerTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:29:20.234513Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 15,
+      "total": 15,
+      "class": "CE08ItemTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:29:43.3445465Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 36,
+      "total": 36,
+      "class": "CE08LootTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:00.1976919Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 7,
+      "total": 7,
+      "class": "CE08TransitionTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:06.2746015Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 9,
+      "total": 9,
+      "class": "CE09GateTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:32.2099653Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 9,
+      "total": 9,
+      "class": "CE10GateTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:38.3682981Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 5,
+      "total": 5,
+      "class": "CE11BossTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:15.0969049Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 6,
+      "total": 6,
+      "class": "CE11GateTerminalTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:21.2913933Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 1,
+      "total": 1,
+      "class": "CE11OverkillTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:30:26.1182607Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 5,
+      "total": 5,
+      "class": "CE12EffectSaveTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:36.0220486Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 18,
+      "total": 18,
+      "class": "CE12PersistenceTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:29.8181042Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 21,
+      "total": 21,
+      "class": "CE12ProductionTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:14.8434841Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 19,
+      "total": 19,
+      "class": "CE12WorldTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:28:23.680203Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 76,
+      "total": 76,
+      "class": "ResetUpgradeIntegrationTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:32:11.2855371Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 14,
+      "total": 14,
+      "class": "WorldCommandTests",
+      "testedSourceCommit": "831dd32c3b7862e93d1c46d46d90cb46324b84f9",
+      "utc": "2026-11-02T00:33:48.8175221Z"
+    },
+    {
+      "inconclusive": 0,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 35,
+      "total": 35,
+      "class": "WorldIntegrationTests",
+      "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+      "utc": "2026-11-02T00:31:54.2956837Z"
+    }
+  ],
+  "runtimeTestedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60",
+  "pythonCases": 5,
+  "failed": 0.0,
+  "publicationExplicitCases": 1,
+  "total": 555.0,
+  "utc": "2026-11-02T00:35:25.5295699Z"
+}

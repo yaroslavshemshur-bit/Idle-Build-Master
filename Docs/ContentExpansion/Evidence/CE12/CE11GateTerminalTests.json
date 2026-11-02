@@ -1,0 +1,62 @@
+{
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-02T00:30:21.2913933Z",
+  "filter": "IBM.Tests.EditMode.CE11GateTerminalTests",
+  "result": {
+    "status": "completed",
+    "duration": 2.8,
+    "summary": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(False)",
+        "Status": "Passed",
+        "Duration": 0.391728,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(True)",
+        "Status": "Passed",
+        "Duration": 0.3661656,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.CompletedBoss4AllowsManualOrdinaryFarmAndResetWithoutReplay",
+        "Status": "Passed",
+        "Duration": 0.439235,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(False)",
+        "Status": "Passed",
+        "Duration": 0.4454611,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(True)",
+        "Status": "Passed",
+        "Duration": 0.3997398,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.ResetKeepsAmplifierRightsAndDiscoveryButRequiresNewRunBoss3",
+        "Status": "Passed",
+        "Duration": 0.3565633,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60"
+}
