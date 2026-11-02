@@ -37793,6 +37793,2256 @@ MonoBehaviour:
     sourceStat: 0
     durationSeconds: 0
     cooldownSeconds: 0
+  - id: P026.art
+    recipient: 0
+    basis: 0
+    trigger: 2
+    operation: 3
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P026.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P027.art
+    recipient: 0
+    basis: 0
+    trigger: 8
+    operation: 5
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P027.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P028.art
+    recipient: 3
+    basis: 3
+    trigger: 8
+    operation: 1
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P028.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P029.art
+    recipient: 2
+    basis: 0
+    trigger: 1
+    operation: 6
+    magnitude:
+      coefficient: 7
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P029.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P030.art
+    recipient: 1
+    basis: 2
+    trigger: 2
+    operation: 2
+    magnitude:
+      coefficient: 1
+      exponent: -1
+    probability: 0.25
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P030.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P031.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P031.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P032.art
+    recipient: 3
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P032.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P033.art
+    recipient: 1
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: P033.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P034.art
+    recipient: 3
+    basis: 0
+    trigger: 7
+    operation: 10
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P034.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P035.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 2
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P035.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P036.art
+    recipient: 1
+    basis: 1
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P036.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P037.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: P037.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P038.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P038.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P039.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 10
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P039.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P040.art
+    recipient: 4
+    basis: 4
+    trigger: 12
+    operation: 1
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P040.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P041.art
+    recipient: 0
+    basis: 0
+    trigger: 2
+    operation: 3
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P041.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P042.art
+    recipient: 0
+    basis: 0
+    trigger: 8
+    operation: 5
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P042.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P043.art
+    recipient: 3
+    basis: 3
+    trigger: 8
+    operation: 1
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P043.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P044.art
+    recipient: 2
+    basis: 0
+    trigger: 1
+    operation: 6
+    magnitude:
+      coefficient: 7
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P044.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P045.art
+    recipient: 1
+    basis: 2
+    trigger: 2
+    operation: 2
+    magnitude:
+      coefficient: 1
+      exponent: -1
+    probability: 0.25
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P045.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P046.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P046.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P047.art
+    recipient: 3
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P047.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P048.art
+    recipient: 1
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: P048.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P049.art
+    recipient: 3
+    basis: 0
+    trigger: 7
+    operation: 10
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P049.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P050.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 2
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P050.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P051.art
+    recipient: 1
+    basis: 1
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P051.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P052.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: P052.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P053.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P053.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P054.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 10
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P054.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P055.art
+    recipient: 4
+    basis: 4
+    trigger: 12
+    operation: 1
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P055.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P056.art
+    recipient: 0
+    basis: 0
+    trigger: 2
+    operation: 3
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P056.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P057.art
+    recipient: 0
+    basis: 0
+    trigger: 8
+    operation: 5
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P057.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P058.art
+    recipient: 3
+    basis: 3
+    trigger: 8
+    operation: 1
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P058.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P059.art
+    recipient: 2
+    basis: 0
+    trigger: 1
+    operation: 6
+    magnitude:
+      coefficient: 7
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P059.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P060.art
+    recipient: 1
+    basis: 2
+    trigger: 2
+    operation: 2
+    magnitude:
+      coefficient: 1
+      exponent: -1
+    probability: 0.25
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P060.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P061.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P061.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P062.art
+    recipient: 3
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P062.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P063.art
+    recipient: 1
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: P063.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P064.art
+    recipient: 3
+    basis: 0
+    trigger: 7
+    operation: 10
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P064.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P065.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 2
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P065.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P066.art
+    recipient: 1
+    basis: 1
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P066.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P067.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: P067.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P068.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P068.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P069.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 10
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P069.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P070.art
+    recipient: 4
+    basis: 4
+    trigger: 12
+    operation: 1
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P070.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P071.art
+    recipient: 0
+    basis: 0
+    trigger: 2
+    operation: 3
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P071.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P072.art
+    recipient: 0
+    basis: 0
+    trigger: 8
+    operation: 5
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P072.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P073.art
+    recipient: 3
+    basis: 3
+    trigger: 8
+    operation: 1
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P073.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P074.art
+    recipient: 2
+    basis: 0
+    trigger: 1
+    operation: 6
+    magnitude:
+      coefficient: 7
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P074.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P075.art
+    recipient: 1
+    basis: 2
+    trigger: 2
+    operation: 2
+    magnitude:
+      coefficient: 1
+      exponent: -1
+    probability: 0.25
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P075.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P076.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P076.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P077.art
+    recipient: 3
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P077.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P078.art
+    recipient: 1
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: P078.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P079.art
+    recipient: 3
+    basis: 0
+    trigger: 7
+    operation: 10
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P079.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P080.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 2
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P080.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P081.art
+    recipient: 1
+    basis: 1
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P081.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P082.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: P082.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P083.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P083.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P084.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 10
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P084.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P085.art
+    recipient: 4
+    basis: 4
+    trigger: 12
+    operation: 1
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P085.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P086.art
+    recipient: 0
+    basis: 0
+    trigger: 2
+    operation: 3
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 1
+  - id: P086.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P087.art
+    recipient: 0
+    basis: 0
+    trigger: 8
+    operation: 5
+    magnitude:
+      coefficient: 1000000
+      exponent: -6
+    probability: 0.2
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P087.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P088.art
+    recipient: 3
+    basis: 3
+    trigger: 8
+    operation: 1
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P088.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P089.art
+    recipient: 2
+    basis: 0
+    trigger: 1
+    operation: 6
+    magnitude:
+      coefficient: 7
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 0
+    statKind: 0
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P089.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P090.art
+    recipient: 1
+    basis: 2
+    trigger: 2
+    operation: 2
+    magnitude:
+      coefficient: 1
+      exponent: -1
+    probability: 0.25
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P090.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P091.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P091.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P092.art
+    recipient: 3
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P092.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P093.art
+    recipient: 1
+    basis: 0
+    trigger: 8
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: P093.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P094.art
+    recipient: 3
+    basis: 0
+    trigger: 7
+    operation: 10
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P094.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P095.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 2
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P095.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P096.art
+    recipient: 1
+    basis: 1
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P096.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P097.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 0.5
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: P097.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P098.art
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 0.1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: P098.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P099.art
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 10
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P099.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P100.art
+    recipient: 4
+    basis: 4
+    trigger: 12
+    operation: 1
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P100.oath
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
   powers:
   - id: P001
     effectIds:
@@ -37893,6 +40143,306 @@ MonoBehaviour:
     - P025.reflect
     - P025.bypass
     - P025.death
+  - id: P026
+    effectIds:
+    - P026.art
+    - P026.oath
+  - id: P027
+    effectIds:
+    - P027.art
+    - P027.oath
+  - id: P028
+    effectIds:
+    - P028.art
+    - P028.oath
+  - id: P029
+    effectIds:
+    - P029.art
+    - P029.oath
+  - id: P030
+    effectIds:
+    - P030.art
+    - P030.oath
+  - id: P031
+    effectIds:
+    - P031.art
+    - P031.oath
+  - id: P032
+    effectIds:
+    - P032.art
+    - P032.oath
+  - id: P033
+    effectIds:
+    - P033.art
+    - P033.oath
+  - id: P034
+    effectIds:
+    - P034.art
+    - P034.oath
+  - id: P035
+    effectIds:
+    - P035.art
+    - P035.oath
+  - id: P036
+    effectIds:
+    - P036.art
+    - P036.oath
+  - id: P037
+    effectIds:
+    - P037.art
+    - P037.oath
+  - id: P038
+    effectIds:
+    - P038.art
+    - P038.oath
+  - id: P039
+    effectIds:
+    - P039.art
+    - P039.oath
+  - id: P040
+    effectIds:
+    - P040.art
+    - P040.oath
+  - id: P041
+    effectIds:
+    - P041.art
+    - P041.oath
+  - id: P042
+    effectIds:
+    - P042.art
+    - P042.oath
+  - id: P043
+    effectIds:
+    - P043.art
+    - P043.oath
+  - id: P044
+    effectIds:
+    - P044.art
+    - P044.oath
+  - id: P045
+    effectIds:
+    - P045.art
+    - P045.oath
+  - id: P046
+    effectIds:
+    - P046.art
+    - P046.oath
+  - id: P047
+    effectIds:
+    - P047.art
+    - P047.oath
+  - id: P048
+    effectIds:
+    - P048.art
+    - P048.oath
+  - id: P049
+    effectIds:
+    - P049.art
+    - P049.oath
+  - id: P050
+    effectIds:
+    - P050.art
+    - P050.oath
+  - id: P051
+    effectIds:
+    - P051.art
+    - P051.oath
+  - id: P052
+    effectIds:
+    - P052.art
+    - P052.oath
+  - id: P053
+    effectIds:
+    - P053.art
+    - P053.oath
+  - id: P054
+    effectIds:
+    - P054.art
+    - P054.oath
+  - id: P055
+    effectIds:
+    - P055.art
+    - P055.oath
+  - id: P056
+    effectIds:
+    - P056.art
+    - P056.oath
+  - id: P057
+    effectIds:
+    - P057.art
+    - P057.oath
+  - id: P058
+    effectIds:
+    - P058.art
+    - P058.oath
+  - id: P059
+    effectIds:
+    - P059.art
+    - P059.oath
+  - id: P060
+    effectIds:
+    - P060.art
+    - P060.oath
+  - id: P061
+    effectIds:
+    - P061.art
+    - P061.oath
+  - id: P062
+    effectIds:
+    - P062.art
+    - P062.oath
+  - id: P063
+    effectIds:
+    - P063.art
+    - P063.oath
+  - id: P064
+    effectIds:
+    - P064.art
+    - P064.oath
+  - id: P065
+    effectIds:
+    - P065.art
+    - P065.oath
+  - id: P066
+    effectIds:
+    - P066.art
+    - P066.oath
+  - id: P067
+    effectIds:
+    - P067.art
+    - P067.oath
+  - id: P068
+    effectIds:
+    - P068.art
+    - P068.oath
+  - id: P069
+    effectIds:
+    - P069.art
+    - P069.oath
+  - id: P070
+    effectIds:
+    - P070.art
+    - P070.oath
+  - id: P071
+    effectIds:
+    - P071.art
+    - P071.oath
+  - id: P072
+    effectIds:
+    - P072.art
+    - P072.oath
+  - id: P073
+    effectIds:
+    - P073.art
+    - P073.oath
+  - id: P074
+    effectIds:
+    - P074.art
+    - P074.oath
+  - id: P075
+    effectIds:
+    - P075.art
+    - P075.oath
+  - id: P076
+    effectIds:
+    - P076.art
+    - P076.oath
+  - id: P077
+    effectIds:
+    - P077.art
+    - P077.oath
+  - id: P078
+    effectIds:
+    - P078.art
+    - P078.oath
+  - id: P079
+    effectIds:
+    - P079.art
+    - P079.oath
+  - id: P080
+    effectIds:
+    - P080.art
+    - P080.oath
+  - id: P081
+    effectIds:
+    - P081.art
+    - P081.oath
+  - id: P082
+    effectIds:
+    - P082.art
+    - P082.oath
+  - id: P083
+    effectIds:
+    - P083.art
+    - P083.oath
+  - id: P084
+    effectIds:
+    - P084.art
+    - P084.oath
+  - id: P085
+    effectIds:
+    - P085.art
+    - P085.oath
+  - id: P086
+    effectIds:
+    - P086.art
+    - P086.oath
+  - id: P087
+    effectIds:
+    - P087.art
+    - P087.oath
+  - id: P088
+    effectIds:
+    - P088.art
+    - P088.oath
+  - id: P089
+    effectIds:
+    - P089.art
+    - P089.oath
+  - id: P090
+    effectIds:
+    - P090.art
+    - P090.oath
+  - id: P091
+    effectIds:
+    - P091.art
+    - P091.oath
+  - id: P092
+    effectIds:
+    - P092.art
+    - P092.oath
+  - id: P093
+    effectIds:
+    - P093.art
+    - P093.oath
+  - id: P094
+    effectIds:
+    - P094.art
+    - P094.oath
+  - id: P095
+    effectIds:
+    - P095.art
+    - P095.oath
+  - id: P096
+    effectIds:
+    - P096.art
+    - P096.oath
+  - id: P097
+    effectIds:
+    - P097.art
+    - P097.oath
+  - id: P098
+    effectIds:
+    - P098.art
+    - P098.oath
+  - id: P099
+    effectIds:
+    - P099.art
+    - P099.oath
+  - id: P100
+    effectIds:
+    - P100.art
+    - P100.oath
   items:
   - id: hobgoblin-bulwark
     slot: Accessory

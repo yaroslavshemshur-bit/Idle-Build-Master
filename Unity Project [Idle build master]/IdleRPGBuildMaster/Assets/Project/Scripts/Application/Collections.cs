@@ -55,10 +55,14 @@ namespace IBM.Application
             new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-08",CollectionBonus.Vitality,110,1),
             new CollectionDefinition("C006","quarry-sigil","location-02.stage-08",CollectionBonus.Exp,105,1),
             new CollectionDefinition("C007","scout-charm","location-03.stage-08",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C008","warden-heart","location-04.stage-08",CollectionBonus.Vitality,105,1)
+            new CollectionDefinition("C008","warden-heart","location-04.stage-08",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C009",null,"location-02.stage-01",CollectionBonus.Exp,101,10,50,200,1000,5000),
+            new CollectionDefinition("C010",null,"location-03.stage-01",CollectionBonus.Vitality,101,10,50,200,1000,5000),
+            new CollectionDefinition("C011",null,"location-04.stage-01",CollectionBonus.Reset,101,10,50,200,1000,5000),
+            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,75,100)
         });
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
-        public static long Counter(AccountState account,string id)=>account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        public static long Counter(AccountState account,string id)=>id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
         public static int Earned(AccountState account,CollectionDefinition d)
         {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t)n++;return n;}
@@ -92,6 +96,12 @@ namespace IBM.Application
                 if(stage.IsBossStage)Add(state.Account,"C003",clears);
                 else Add(state.Account,"C001",clears);
                 if(stage.Id.Value=="location-01.stage-08")Add(state.Account,"C002",clears);
+            }
+            switch(stage.LocationId.Value)
+            {
+                case "location-02":Add(state.Account,"C009",clears);break;
+                case "location-03":Add(state.Account,"C010",clears);break;
+                case "location-04":Add(state.Account,"C011",clears);break;
             }
             Add(state.Account,"C004",items.Count);
             foreach(var item in items)foreach(var d in All)

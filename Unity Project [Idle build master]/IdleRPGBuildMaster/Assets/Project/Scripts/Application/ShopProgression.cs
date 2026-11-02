@@ -9,21 +9,36 @@ namespace IBM.Application
     public sealed class ShopState
     {
         public int Strength, Vitality, Agility, Dexterity, Offline, Carry;
+        public int Appearance, Rare, Epic, Legendary, AutoPower, InstantReset;
+        public int RecallChanges;
+        public bool RecallEnabled=>AutoPower>0 && (RecallChanges&1)==0;
+        public string LastPower;
+        public GameNumber BestResetReward;
         public int Level(string id)
         {
             switch(id){case "str":return Strength;case "vit":return Vitality;case "agi":return Agility;
-                case "dex":return Dexterity;case "offline":return Offline;case "carry":return Carry;default:return -1;}
+                case "dex":return Dexterity;case "offline":return Offline;case "carry":return Carry;
+                case "appearance":return Appearance; case "rare":return Rare; case "epic":return Epic;
+                case "legendary":return Legendary; case "auto-power":return AutoPower; case "instant-reset":return InstantReset;
+                default:return -1;}
         }
         internal void Set(string id,int n)
         {switch(id){case "str":Strength=n;break;case "vit":Vitality=n;break;case "agi":Agility=n;break;
-            case "dex":Dexterity=n;break;case "offline":Offline=n;break;case "carry":Carry=n;break;default:throw new ArgumentException(nameof(id));}}
+            case "dex":Dexterity=n;break;case "offline":Offline=n;break;case "carry":Carry=n;break;
+            case "appearance":Appearance=n;break; case "rare":Rare=n;break; case "epic":Epic=n;break;
+            case "legendary":Legendary=n;break; case "auto-power":AutoPower=n;break; case "instant-reset":InstantReset=n;break;
+            default:throw new ArgumentException(nameof(id));}}
         public ShopState Copy()=>(ShopState)MemberwiseClone();
         public void Validate()
-        {foreach(var id in ShopCatalog.Products){int n=Level(id);if(n<0||n>(id=="carry"?2:5))throw new InvalidOperationException("Invalid shop level.");}}
+        {if(RecallChanges<0||AutoPower==0&&RecallChanges!=0)throw new InvalidOperationException("Invalid recall setting.");
+            foreach(var id in ShopCatalog.Products){int n=Level(id);if(n<0||n>ShopCatalog.ProductCap(id))throw new InvalidOperationException("Invalid shop level.");}}
     }
 
     public sealed class ShopQuote
     {
+        public GameNumber ResetAward {get;}
+        public bool AutoRecallEnabled {get;}
+        internal int RecallChanges {get;}
         public int Cap {get;}
         public string ProfileId {get;} public string Product {get;} public int Level {get;}
         public string CatalogSignature {get;} public long Price {get;} public long Balance {get;}
@@ -35,8 +50,14 @@ namespace IBM.Application
             ProfileId=s.Account.ProfileId;Product=product;Level=s.Account.Shop.Level(product);
             if(Level<0)throw new ArgumentException("Unknown shop product.");
             Cap=catalog.Cap(product);CatalogSignature=catalog.Signature;Balance=s.Account.Rewards.Balance;
-            Unlocked=product!="carry"||CollectionRules.PortableEquipUnlocked(s.Account);Max=Level>=catalog.Cap(product);
+            ResetAward=s.Account.Shop.BestResetReward;AutoRecallEnabled=s.Account.Shop.RecallEnabled;RecallChanges=s.Account.Shop.RecallChanges;
+            Unlocked=IsUnlocked(s,product);Max=Level>=catalog.Cap(product);
             Price=Max?0:catalog.Price(product,Level);Before=catalog.Effect(product,Level);After=catalog.Effect(product,Max?Level:Level+1);
+        }
+        internal static bool IsUnlocked(GameState state,string product)
+        {
+            if(product=="instant-reset")return state.Account.Shop.BestResetReward.CompareTo(GameNumber.Zero)>0;
+            return product!="carry" || CollectionRules.PortableEquipUnlocked(state.Account);
         }
     }
     public sealed class PurchaseShopCommand:GameCommand
@@ -55,17 +76,27 @@ namespace IBM.Application
             int level=draft.Account.Shop.Level(q.Product);
             if(level<0)return "UnknownShopProduct";
             if(level>q.Level)return "ShopAlreadyApplied";
+            if(q.Product=="auto-power" && level==1 && q.Level==1)
+            {
+                if(q.CatalogSignature!=catalog.Signature || q.RecallChanges!=draft.Account.Shop.RecallChanges)return "StaleShopQuote";
+                if(draft.Offline.Suspended)return "OfflineSettlementRequired";
+                if(draft.Account.Shop.RecallChanges==int.MaxValue)return "ShopMax";
+                draft.Account.Shop.RecallChanges++;
+                return null;
+            }
             if(level>=catalog.Cap(q.Product))return "ShopMax";
-            bool unlocked=q.Product!="carry"||CollectionRules.PortableEquipUnlocked(draft.Account);
+            bool unlocked=ShopQuote.IsUnlocked(draft,q.Product);
+            if(q.Product=="instant-reset" && q.ResetAward!=draft.Account.Shop.BestResetReward)return "StaleShopQuote";
             if(level!=q.Level||catalog.Signature!=q.CatalogSignature||q.Price!=catalog.Price(q.Product,level)||q.Unlocked!=unlocked)return "StaleShopQuote";
             if(!unlocked)return "ShopLocked";
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
             if(draft.Account.Rewards.Balance<q.Price)return "InsufficientCrystals";
-            bool stat=q.Product!="carry"&&q.Product!="offline";
-            if(stat&&HasBuildClock(draft.Combat)&&transition==null)return "LiveBuildPolicyRequired";
+            bool stat=q.Product=="str"||q.Product=="vit"||q.Product=="agi"||q.Product=="dex";
+            if(stat&&RequiresBuildTransition(draft.Combat)&&transition==null)return "LiveBuildPolicyRequired";
             draft.Account.Rewards.Balance=AccountRewards.Debit(draft.Account.Rewards.Balance,q.Price);
             draft.Account.Shop.Set(q.Product,checked(level+1));
-            if(stat&&HasBuildClock(draft.Combat))transition.Apply(_state.Copy(),draft,"shop."+q.Product);
+            if(q.Product=="instant-reset")draft.Account.ResetPoints=draft.Account.ResetPoints.Add(q.ResetAward);
+            if(stat&&RequiresBuildTransition(draft.Combat))transition.Apply(_state.Copy(),draft,"shop."+q.Product);
             return null;
         }
     }

@@ -173,7 +173,7 @@ namespace IBM.Application
             if(q.Count==0)return command.ExpectedLevel==d.Cap?"ResetUpgradeMax":"InsufficientResetPoints";
             if(q.Cost.Coefficient.Sign<=0||q.Count<0||q.Count>d.Cap-command.ExpectedLevel)return "InvalidResetQuote";
             if(draft.Account.ResetPoints.CompareTo(q.Cost)<0)return "InsufficientResetPoints";
-            bool live=HasBuildClock(draft.Combat)&&(d.Id=="regen"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
+            bool live=RequiresBuildTransition(draft.Combat)&&(d.Id=="regen"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
             if(live&&transition==null)return "LiveBuildPolicyRequired";
             draft.Account.ResetPoints=draft.Account.ResetPoints.Subtract(q.Cost);
             draft.Account.ResetUpgrades[new ContentId(d.Id)]=checked(command.ExpectedLevel+q.Count);

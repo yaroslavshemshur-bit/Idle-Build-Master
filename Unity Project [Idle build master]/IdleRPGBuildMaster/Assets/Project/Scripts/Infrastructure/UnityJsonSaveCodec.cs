@@ -55,7 +55,14 @@ namespace IBM.Infrastructure
             bool needsTransform = dto.schemaVersion != expectedVersions.Schema || dto.rulesVersion != expectedVersions.Rules ||
                 dto.numericVersion != expectedVersions.Numeric || dto.rngVersion != expectedVersions.Rng ||
                 dto.contentVersion != expectedVersions.Content || dto.mechanicalHash != catalog.MechanicalHash;
-            if (needsTransform)
+            // The 100-Power catalog adds definitions and gates while retaining all previous IDs.
+            // Permit only this verified predecessor/successor pair; ToState still validates every field.
+            bool addedPowers = dto.mechanicalHash == "e1240a0c241452eed1ed5b60b2a3a4ebbc244387a67bc190c772bf7a5051acf2"
+                && catalog.MechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23"
+                && dto.contentVersion == "content-expansion-v1" && dto.schemaVersion == 7 && dto.rulesVersion == 4
+                && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
+            if(addedPowers)dto.mechanicalHash=catalog.MechanicalHash;
+            else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||
                     _compatibility == null || !_compatibility.CanTransform(dto, expectedVersions, catalog.MechanicalHash))

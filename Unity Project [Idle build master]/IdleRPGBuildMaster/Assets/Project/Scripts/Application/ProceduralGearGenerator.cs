@@ -29,12 +29,14 @@ namespace IBM.Application
         }
 
         public ItemInstanceState Generate(ContentId itemDefinitionId, RewardRollDefinition roll,
-            IRandomStream lootRandom)
+            IRandomStream lootRandom) => Generate(itemDefinitionId,roll,lootRandom,null);
+
+        public ItemInstanceState Generate(ContentId itemDefinitionId,RewardRollDefinition roll,IRandomStream lootRandom,ShopState shop)
         {
             if (roll == null || !roll.Procedural || lootRandom == null ||
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
-            int rarity = SelectRarity(roll.RarityWeights, lootRandom);
+            int rarity = SelectRarity(roll.RarityWeights, lootRandom, shop);
             int count=EquipmentAffixRules.Count((ItemRarity)rarity);
             var affixes = new ContentId[count];
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
@@ -74,14 +76,21 @@ namespace IBM.Application
                 affix.MagnitudePerPower.Multiply(AffixPower(itemLevel)));
         }
 
-        private static int SelectRarity(IReadOnlyList<double> weights, IRandomStream random)
+        private static double AdjustedWeight(double weight,ItemRarity rarity,ShopState shop)
+        {
+            if(shop==null)return weight;
+            if(rarity==ItemRarity.Rare&&shop.Rare>0 || rarity==ItemRarity.Epic&&shop.Epic>0 || rarity==ItemRarity.Legendary&&shop.Legendary>0)return weight*2;
+            return weight;
+        }
+
+        private static int SelectRarity(IReadOnlyList<double> weights, IRandomStream random, ShopState shop)
         {
             double total = 0;
-            foreach (var weight in weights) total += weight;
+            for(int i=0;i<weights.Count;i++)total+=AdjustedWeight(weights[i],(ItemRarity)(i+1),shop);
             double draw = random.NextUnitDouble() * total;
             for (int i = 0; i < weights.Count; i++)
             {
-                draw -= weights[i];
+                draw -= AdjustedWeight(weights[i],(ItemRarity)(i+1),shop);
                 if (draw < 0) return i + 1;
             }
             return weights.Count;

@@ -41,6 +41,17 @@ namespace IBM.Tests.EditMode
         }
         static System.Collections.IEnumerable Boundaries(){for(int i=14;i<=25;i++)foreach(int d in new[]{-1,0,1})yield return new TestCaseData("P"+i.ToString("000"),d);}
 
+        [TestCase(29,false,false)][TestCase(30,false,false)][TestCase(29,true,false)][TestCase(30,true,true)]
+        public void WolfThunderRequiresBothTheDiscoveredStageAndStrength(int strength,bool discovered,bool expected)
+        {
+            var state=f.State();
+            var startingStage=f.Catalog.StartingStageId;
+            if(!discovered)state.Account.DiscoveredStages.Remove(startingStage);
+            CE06Fixture.Primary(state,PrimaryStatKind.Strength,strength);
+            var eligible=new StatAchievementUnlockPolicy(f.Catalog,f.Balance,true).NewlyEligible(state);
+            Assert.That(eligible.Contains(Id("P026")),Is.EqualTo(expected));
+        }
+
         void Schedule(GameState s)
         {
             s.Combat.PendingEvents.Clear();

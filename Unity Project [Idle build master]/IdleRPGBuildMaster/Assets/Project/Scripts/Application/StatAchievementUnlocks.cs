@@ -9,8 +9,11 @@ namespace IBM.Application
         public ContentId PowerId { get; }
         public CombatStat Stat { get; }
         public GameNumber Threshold { get; }
+        public ContentId? Stage { get; }
         public StatAchievementDefinition(string power, CombatStat stat, long threshold)
-        { PowerId=new ContentId(power);Stat=stat;Threshold=GameNumber.FromInt64(threshold); }
+        { PowerId=new ContentId(power);Stat=stat;Threshold=GameNumber.FromInt64(threshold); Stage=null; }
+        public StatAchievementDefinition(ContentId power, CombatStat stat, GameNumber threshold, ContentId stage)
+        { PowerId=power; Stat=stat; Threshold=threshold; Stage=stage; }
     }
 
     // Approved CE06/CE07 gates, bound by the production composition root.
@@ -61,6 +64,22 @@ namespace IBM.Application
                 balance.Require(new ContentId("power.achievement.metric.P025"),BalanceValueKind.Integer).Number!=GameNumber.One ||
                 balance.Require(new ContentId("power.achievement.threshold.P025"),BalanceValueKind.Number).Number!=GameNumber.FromInt64(10000)))
                 throw new InvalidOperationException("Invalid approved cumulative ResolvedDamage gate P025.");
+            if(includeCe07)
+            {
+                // Historical scoped catalogs contain only the original Powers.
+                for(int index=26;index<=100;index++)
+                {
+                    var power=new ContentId("P"+index.ToString("000", System.Globalization.CultureInfo.InvariantCulture));
+                    if(!catalog.Powers.ContainsKey(power)) continue;
+                    var stat=(CombatStat)checked((int)balance.Require(new ContentId("power.achievement.stat."+power.Value),BalanceValueKind.Integer).Number.ToBoundedDouble());
+                    var threshold=balance.Require(new ContentId("power.achievement.threshold."+power.Value),BalanceValueKind.Number).Number;
+                    int stageNumber=checked((int)balance.Require(new ContentId("power.achievement.stage."+power.Value),BalanceValueKind.Integer).Number.ToBoundedDouble());
+                    var stage=new ContentId(string.Format(System.Globalization.CultureInfo.InvariantCulture,"location-{0:00}.stage-{1:00}",stageNumber/100,stageNumber%100));
+                    if(!catalog.Stages.ContainsKey(stage) || threshold.CompareTo(GameNumber.Zero)<=0)
+                        throw new InvalidOperationException("Invalid Power achievement: "+power);
+                    _rules.Add(new StatAchievementDefinition(power,stat,threshold,stage));
+                }
+            }
             _stats=new CatalogHeroStatSnapshotProvider(catalog,balance);
         }
         public IReadOnlyList<ContentId> NewlyEligible(GameState committed)
@@ -74,10 +93,12 @@ namespace IBM.Application
             var derived=_stats.Resolve(committed);
             var strength=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Strength,committed.Account);
             var agility=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Agility,committed.Account);
+            GameNumber? vitality=null, dexterity=null;
             var result=new List<ContentId>();
             foreach(var rule in _rules)
             {
-                if(committed.Account.UnlockedPowers.Contains(rule.PowerId))continue;
+                if(committed.Account.UnlockedPowers.Contains(rule.PowerId) ||
+                    rule.Stage.HasValue && !committed.Account.DiscoveredStages.Contains(rule.Stage.Value)) continue;
                 GameNumber value;
                 switch(rule.Stat)
                 {
@@ -85,8 +106,12 @@ namespace IBM.Application
                     case CombatStat.Agility:value=agility;break;
                     case CombatStat.Accuracy:value=derived.Accuracy;break;
                     case CombatStat.Block:value=derived.Block;break;
-                    case CombatStat.Vitality:value=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Vitality,committed.Account);break;
-                    case CombatStat.Dexterity:value=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Dexterity,committed.Account);break;
+                    case CombatStat.Vitality:
+                        if(!vitality.HasValue)vitality=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Vitality,committed.Account);
+                        value=vitality.Value;break;
+                    case CombatStat.Dexterity:
+                        if(!dexterity.HasValue)dexterity=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Dexterity,committed.Account);
+                        value=dexterity.Value;break;
                     case CombatStat.RegenPerSecond:value=derived.RegenPerSecond;break;
                     case CombatStat.Evasion:value=derived.Evasion;break;
                     default:throw new NotSupportedException("No approved achievement metric: "+rule.Stat);

@@ -362,3 +362,1203 @@ MonoBehaviour:
     kind: 0
     coefficient: 1
     exponent: 4
+  - id: power.offer.weight.P026
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P026
+    kind: 1
+    coefficient: 101
+    exponent: 0
+  - id: power.achievement.stat.P026
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P026
+    kind: 0
+    coefficient: 30
+    exponent: 0
+  - id: power.offer.weight.P027
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P027
+    kind: 1
+    coefficient: 101
+    exponent: 0
+  - id: power.achievement.stat.P027
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P027
+    kind: 0
+    coefficient: 60
+    exponent: 0
+  - id: power.offer.weight.P028
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P028
+    kind: 1
+    coefficient: 102
+    exponent: 0
+  - id: power.achievement.stat.P028
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P028
+    kind: 0
+    coefficient: 90
+    exponent: 0
+  - id: power.offer.weight.P029
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P029
+    kind: 1
+    coefficient: 102
+    exponent: 0
+  - id: power.achievement.stat.P029
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P029
+    kind: 0
+    coefficient: 120
+    exponent: 0
+  - id: power.offer.weight.P030
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P030
+    kind: 1
+    coefficient: 103
+    exponent: 0
+  - id: power.achievement.stat.P030
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P030
+    kind: 0
+    coefficient: 150
+    exponent: 0
+  - id: power.offer.weight.P031
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P031
+    kind: 1
+    coefficient: 103
+    exponent: 0
+  - id: power.achievement.stat.P031
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P031
+    kind: 0
+    coefficient: 30
+    exponent: 0
+  - id: power.offer.weight.P032
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P032
+    kind: 1
+    coefficient: 104
+    exponent: 0
+  - id: power.achievement.stat.P032
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P032
+    kind: 0
+    coefficient: 60
+    exponent: 0
+  - id: power.offer.weight.P033
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P033
+    kind: 1
+    coefficient: 104
+    exponent: 0
+  - id: power.achievement.stat.P033
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P033
+    kind: 0
+    coefficient: 90
+    exponent: 0
+  - id: power.offer.weight.P034
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P034
+    kind: 1
+    coefficient: 105
+    exponent: 0
+  - id: power.achievement.stat.P034
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P034
+    kind: 0
+    coefficient: 120
+    exponent: 0
+  - id: power.offer.weight.P035
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P035
+    kind: 1
+    coefficient: 105
+    exponent: 0
+  - id: power.achievement.stat.P035
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P035
+    kind: 0
+    coefficient: 150
+    exponent: 0
+  - id: power.offer.weight.P036
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P036
+    kind: 1
+    coefficient: 106
+    exponent: 0
+  - id: power.achievement.stat.P036
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P036
+    kind: 0
+    coefficient: 30
+    exponent: 0
+  - id: power.offer.weight.P037
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P037
+    kind: 1
+    coefficient: 106
+    exponent: 0
+  - id: power.achievement.stat.P037
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P037
+    kind: 0
+    coefficient: 60
+    exponent: 0
+  - id: power.offer.weight.P038
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P038
+    kind: 1
+    coefficient: 107
+    exponent: 0
+  - id: power.achievement.stat.P038
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P038
+    kind: 0
+    coefficient: 90
+    exponent: 0
+  - id: power.offer.weight.P039
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P039
+    kind: 1
+    coefficient: 107
+    exponent: 0
+  - id: power.achievement.stat.P039
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P039
+    kind: 0
+    coefficient: 120
+    exponent: 0
+  - id: power.offer.weight.P040
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P040
+    kind: 1
+    coefficient: 108
+    exponent: 0
+  - id: power.achievement.stat.P040
+    kind: 1
+    coefficient: 0
+    exponent: 0
+  - id: power.achievement.threshold.P040
+    kind: 0
+    coefficient: 150
+    exponent: 0
+  - id: power.offer.weight.P041
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P041
+    kind: 1
+    coefficient: 108
+    exponent: 0
+  - id: power.achievement.stat.P041
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P041
+    kind: 0
+    coefficient: 30
+    exponent: 0
+  - id: power.offer.weight.P042
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P042
+    kind: 1
+    coefficient: 109
+    exponent: 0
+  - id: power.achievement.stat.P042
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P042
+    kind: 0
+    coefficient: 60
+    exponent: 0
+  - id: power.offer.weight.P043
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P043
+    kind: 1
+    coefficient: 109
+    exponent: 0
+  - id: power.achievement.stat.P043
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P043
+    kind: 0
+    coefficient: 90
+    exponent: 0
+  - id: power.offer.weight.P044
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P044
+    kind: 1
+    coefficient: 110
+    exponent: 0
+  - id: power.achievement.stat.P044
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P044
+    kind: 0
+    coefficient: 120
+    exponent: 0
+  - id: power.offer.weight.P045
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P045
+    kind: 1
+    coefficient: 110
+    exponent: 0
+  - id: power.achievement.stat.P045
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P045
+    kind: 0
+    coefficient: 150
+    exponent: 0
+  - id: power.offer.weight.P046
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P046
+    kind: 1
+    coefficient: 201
+    exponent: 0
+  - id: power.achievement.stat.P046
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P046
+    kind: 0
+    coefficient: 200
+    exponent: 0
+  - id: power.offer.weight.P047
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P047
+    kind: 1
+    coefficient: 201
+    exponent: 0
+  - id: power.achievement.stat.P047
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P047
+    kind: 0
+    coefficient: 400
+    exponent: 0
+  - id: power.offer.weight.P048
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P048
+    kind: 1
+    coefficient: 202
+    exponent: 0
+  - id: power.achievement.stat.P048
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P048
+    kind: 0
+    coefficient: 600
+    exponent: 0
+  - id: power.offer.weight.P049
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P049
+    kind: 1
+    coefficient: 202
+    exponent: 0
+  - id: power.achievement.stat.P049
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P049
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P050
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P050
+    kind: 1
+    coefficient: 203
+    exponent: 0
+  - id: power.achievement.stat.P050
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P050
+    kind: 0
+    coefficient: 1000
+    exponent: 0
+  - id: power.offer.weight.P051
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P051
+    kind: 1
+    coefficient: 203
+    exponent: 0
+  - id: power.achievement.stat.P051
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P051
+    kind: 0
+    coefficient: 200
+    exponent: 0
+  - id: power.offer.weight.P052
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P052
+    kind: 1
+    coefficient: 204
+    exponent: 0
+  - id: power.achievement.stat.P052
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P052
+    kind: 0
+    coefficient: 400
+    exponent: 0
+  - id: power.offer.weight.P053
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P053
+    kind: 1
+    coefficient: 204
+    exponent: 0
+  - id: power.achievement.stat.P053
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P053
+    kind: 0
+    coefficient: 600
+    exponent: 0
+  - id: power.offer.weight.P054
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P054
+    kind: 1
+    coefficient: 205
+    exponent: 0
+  - id: power.achievement.stat.P054
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P054
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P055
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P055
+    kind: 1
+    coefficient: 205
+    exponent: 0
+  - id: power.achievement.stat.P055
+    kind: 1
+    coefficient: 1
+    exponent: 0
+  - id: power.achievement.threshold.P055
+    kind: 0
+    coefficient: 1000
+    exponent: 0
+  - id: power.offer.weight.P056
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P056
+    kind: 1
+    coefficient: 206
+    exponent: 0
+  - id: power.achievement.stat.P056
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P056
+    kind: 0
+    coefficient: 200
+    exponent: 0
+  - id: power.offer.weight.P057
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P057
+    kind: 1
+    coefficient: 206
+    exponent: 0
+  - id: power.achievement.stat.P057
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P057
+    kind: 0
+    coefficient: 400
+    exponent: 0
+  - id: power.offer.weight.P058
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P058
+    kind: 1
+    coefficient: 207
+    exponent: 0
+  - id: power.achievement.stat.P058
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P058
+    kind: 0
+    coefficient: 600
+    exponent: 0
+  - id: power.offer.weight.P059
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P059
+    kind: 1
+    coefficient: 207
+    exponent: 0
+  - id: power.achievement.stat.P059
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P059
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P060
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P060
+    kind: 1
+    coefficient: 208
+    exponent: 0
+  - id: power.achievement.stat.P060
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P060
+    kind: 0
+    coefficient: 1000
+    exponent: 0
+  - id: power.offer.weight.P061
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P061
+    kind: 1
+    coefficient: 208
+    exponent: 0
+  - id: power.achievement.stat.P061
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P061
+    kind: 0
+    coefficient: 200
+    exponent: 0
+  - id: power.offer.weight.P062
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P062
+    kind: 1
+    coefficient: 209
+    exponent: 0
+  - id: power.achievement.stat.P062
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P062
+    kind: 0
+    coefficient: 400
+    exponent: 0
+  - id: power.offer.weight.P063
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P063
+    kind: 1
+    coefficient: 209
+    exponent: 0
+  - id: power.achievement.stat.P063
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P063
+    kind: 0
+    coefficient: 600
+    exponent: 0
+  - id: power.offer.weight.P064
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P064
+    kind: 1
+    coefficient: 210
+    exponent: 0
+  - id: power.achievement.stat.P064
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P064
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P065
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P065
+    kind: 1
+    coefficient: 210
+    exponent: 0
+  - id: power.achievement.stat.P065
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P065
+    kind: 0
+    coefficient: 1000
+    exponent: 0
+  - id: power.offer.weight.P066
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P066
+    kind: 1
+    coefficient: 301
+    exponent: 0
+  - id: power.achievement.stat.P066
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P066
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P067
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P067
+    kind: 1
+    coefficient: 301
+    exponent: 0
+  - id: power.achievement.stat.P067
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P067
+    kind: 0
+    coefficient: 1600
+    exponent: 0
+  - id: power.offer.weight.P068
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P068
+    kind: 1
+    coefficient: 302
+    exponent: 0
+  - id: power.achievement.stat.P068
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P068
+    kind: 0
+    coefficient: 2400
+    exponent: 0
+  - id: power.offer.weight.P069
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P069
+    kind: 1
+    coefficient: 302
+    exponent: 0
+  - id: power.achievement.stat.P069
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P069
+    kind: 0
+    coefficient: 3200
+    exponent: 0
+  - id: power.offer.weight.P070
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P070
+    kind: 1
+    coefficient: 303
+    exponent: 0
+  - id: power.achievement.stat.P070
+    kind: 1
+    coefficient: 2
+    exponent: 0
+  - id: power.achievement.threshold.P070
+    kind: 0
+    coefficient: 4000
+    exponent: 0
+  - id: power.offer.weight.P071
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P071
+    kind: 1
+    coefficient: 303
+    exponent: 0
+  - id: power.achievement.stat.P071
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P071
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P072
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P072
+    kind: 1
+    coefficient: 304
+    exponent: 0
+  - id: power.achievement.stat.P072
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P072
+    kind: 0
+    coefficient: 1600
+    exponent: 0
+  - id: power.offer.weight.P073
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P073
+    kind: 1
+    coefficient: 304
+    exponent: 0
+  - id: power.achievement.stat.P073
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P073
+    kind: 0
+    coefficient: 2400
+    exponent: 0
+  - id: power.offer.weight.P074
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P074
+    kind: 1
+    coefficient: 305
+    exponent: 0
+  - id: power.achievement.stat.P074
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P074
+    kind: 0
+    coefficient: 3200
+    exponent: 0
+  - id: power.offer.weight.P075
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P075
+    kind: 1
+    coefficient: 305
+    exponent: 0
+  - id: power.achievement.stat.P075
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P075
+    kind: 0
+    coefficient: 4000
+    exponent: 0
+  - id: power.offer.weight.P076
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P076
+    kind: 1
+    coefficient: 306
+    exponent: 0
+  - id: power.achievement.stat.P076
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P076
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P077
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P077
+    kind: 1
+    coefficient: 306
+    exponent: 0
+  - id: power.achievement.stat.P077
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P077
+    kind: 0
+    coefficient: 1600
+    exponent: 0
+  - id: power.offer.weight.P078
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P078
+    kind: 1
+    coefficient: 307
+    exponent: 0
+  - id: power.achievement.stat.P078
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P078
+    kind: 0
+    coefficient: 2400
+    exponent: 0
+  - id: power.offer.weight.P079
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P079
+    kind: 1
+    coefficient: 307
+    exponent: 0
+  - id: power.achievement.stat.P079
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P079
+    kind: 0
+    coefficient: 3200
+    exponent: 0
+  - id: power.offer.weight.P080
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P080
+    kind: 1
+    coefficient: 308
+    exponent: 0
+  - id: power.achievement.stat.P080
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P080
+    kind: 0
+    coefficient: 4000
+    exponent: 0
+  - id: power.offer.weight.P081
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P081
+    kind: 1
+    coefficient: 308
+    exponent: 0
+  - id: power.achievement.stat.P081
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P081
+    kind: 0
+    coefficient: 800
+    exponent: 0
+  - id: power.offer.weight.P082
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P082
+    kind: 1
+    coefficient: 309
+    exponent: 0
+  - id: power.achievement.stat.P082
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P082
+    kind: 0
+    coefficient: 1600
+    exponent: 0
+  - id: power.offer.weight.P083
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P083
+    kind: 1
+    coefficient: 309
+    exponent: 0
+  - id: power.achievement.stat.P083
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P083
+    kind: 0
+    coefficient: 2400
+    exponent: 0
+  - id: power.offer.weight.P084
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P084
+    kind: 1
+    coefficient: 310
+    exponent: 0
+  - id: power.achievement.stat.P084
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P084
+    kind: 0
+    coefficient: 3200
+    exponent: 0
+  - id: power.offer.weight.P085
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P085
+    kind: 1
+    coefficient: 310
+    exponent: 0
+  - id: power.achievement.stat.P085
+    kind: 1
+    coefficient: 3
+    exponent: 0
+  - id: power.achievement.threshold.P085
+    kind: 0
+    coefficient: 4000
+    exponent: 0
+  - id: power.offer.weight.P086
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P086
+    kind: 1
+    coefficient: 401
+    exponent: 0
+  - id: power.achievement.stat.P086
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P086
+    kind: 0
+    coefficient: 3000
+    exponent: 0
+  - id: power.offer.weight.P087
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P087
+    kind: 1
+    coefficient: 401
+    exponent: 0
+  - id: power.achievement.stat.P087
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P087
+    kind: 0
+    coefficient: 6000
+    exponent: 0
+  - id: power.offer.weight.P088
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P088
+    kind: 1
+    coefficient: 402
+    exponent: 0
+  - id: power.achievement.stat.P088
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P088
+    kind: 0
+    coefficient: 9000
+    exponent: 0
+  - id: power.offer.weight.P089
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P089
+    kind: 1
+    coefficient: 402
+    exponent: 0
+  - id: power.achievement.stat.P089
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P089
+    kind: 0
+    coefficient: 12000
+    exponent: 0
+  - id: power.offer.weight.P090
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P090
+    kind: 1
+    coefficient: 403
+    exponent: 0
+  - id: power.achievement.stat.P090
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P090
+    kind: 0
+    coefficient: 15000
+    exponent: 0
+  - id: power.offer.weight.P091
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P091
+    kind: 1
+    coefficient: 403
+    exponent: 0
+  - id: power.achievement.stat.P091
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P091
+    kind: 0
+    coefficient: 3000
+    exponent: 0
+  - id: power.offer.weight.P092
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P092
+    kind: 1
+    coefficient: 404
+    exponent: 0
+  - id: power.achievement.stat.P092
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P092
+    kind: 0
+    coefficient: 6000
+    exponent: 0
+  - id: power.offer.weight.P093
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P093
+    kind: 1
+    coefficient: 404
+    exponent: 0
+  - id: power.achievement.stat.P093
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P093
+    kind: 0
+    coefficient: 9000
+    exponent: 0
+  - id: power.offer.weight.P094
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P094
+    kind: 1
+    coefficient: 405
+    exponent: 0
+  - id: power.achievement.stat.P094
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P094
+    kind: 0
+    coefficient: 12000
+    exponent: 0
+  - id: power.offer.weight.P095
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P095
+    kind: 1
+    coefficient: 405
+    exponent: 0
+  - id: power.achievement.stat.P095
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P095
+    kind: 0
+    coefficient: 15000
+    exponent: 0
+  - id: power.offer.weight.P096
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P096
+    kind: 1
+    coefficient: 406
+    exponent: 0
+  - id: power.achievement.stat.P096
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P096
+    kind: 0
+    coefficient: 3000
+    exponent: 0
+  - id: power.offer.weight.P097
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P097
+    kind: 1
+    coefficient: 406
+    exponent: 0
+  - id: power.achievement.stat.P097
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P097
+    kind: 0
+    coefficient: 6000
+    exponent: 0
+  - id: power.offer.weight.P098
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P098
+    kind: 1
+    coefficient: 407
+    exponent: 0
+  - id: power.achievement.stat.P098
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P098
+    kind: 0
+    coefficient: 9000
+    exponent: 0
+  - id: power.offer.weight.P099
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P099
+    kind: 1
+    coefficient: 407
+    exponent: 0
+  - id: power.achievement.stat.P099
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P099
+    kind: 0
+    coefficient: 12000
+    exponent: 0
+  - id: power.offer.weight.P100
+    kind: 0
+    coefficient: 4
+    exponent: -1
+  - id: power.achievement.stage.P100
+    kind: 1
+    coefficient: 408
+    exponent: 0
+  - id: power.achievement.stat.P100
+    kind: 1
+    coefficient: 7
+    exponent: 0
+  - id: power.achievement.threshold.P100
+    kind: 0
+    coefficient: 15000
+    exponent: 0
