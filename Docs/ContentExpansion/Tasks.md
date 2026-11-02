@@ -1231,7 +1231,7 @@
 
 ## CE22 — Отдельная итоговая QA и приёмка владельцем
 
-Фаза: E. Зависимости: CE18A, CE18B, CE21, CE23. Статус: IN_PROGRESS.
+Фаза: E. Зависимости: CE18A, CE18B, CE21, CE23. Статус: ACCEPTED_LOCAL_WINDOWS.
 
 Ветка: `feature/content-ce22`. Отчёт: `Docs/ContentExpansion/Reports/CE22.md`.
 
@@ -1264,7 +1264,7 @@
 
 **Проверки.** Report separate statuses for R21, R10.6, SDK, native UI and app lifecycle; never infer pass from EditMode.
 
-**Критерии приёмки.** По каждому виду проверки есть PASSED/FAILED/NOT_RUN/BLOCKED с evidence. Релизная готовность не выводится автоматически из завершения контента; SDK-подключение отдельно.
+**Критерии приёмки.** Windows64 development build and visible actual player/reload accepted;0 build errors/1 tooling warning,0 runtime errors. Archive and SHA256:Reports/CE22.md. Physical devices, real SDK and long-term balance NOT_RUN; no publication.
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 

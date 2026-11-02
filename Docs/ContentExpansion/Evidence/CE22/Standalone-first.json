@@ -1,0 +1,11 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 394,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Builds\\CE22-Smoke\\Standalone-first",
+    "screenshot": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Docs/ContentExpansion/Evidence/CE22/Standalone-first.png"
+}

@@ -1,0 +1,10 @@
+{
+  "baseline": "50a2219",
+  "runtimeHead": "fd6ae1b0219280609f65911c5ac3edff91c31e90",
+  "catalogLedgerDomainApplicationUnchanged": true,
+  "zipFiles": 222,
+  "zipAllPayloadHashesMatch": true,
+  "diskPayloadMatchesArchive": true,
+  "testProfilesExcluded": true,
+  "launchFileExists": true
+}

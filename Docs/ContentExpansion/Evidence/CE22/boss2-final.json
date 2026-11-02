@@ -1,0 +1,31 @@
+{
+  "variant": "boss2",
+  "utc": "2026-11-02T02:54:49.4430891Z",
+  "controlledFixture": true,
+  "profile": {
+    "output": null,
+    "diagnostics": [],
+    "success": true,
+    "result": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-CE22-Showcase-boss2-82ec604d24614d8dab62adf203440c0b"
+  },
+  "screenshot": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Docs/ContentExpansion/Evidence/CE22/boss2-final.png",
+  "state": {
+    "output": null,
+    "diagnostics": [],
+    "success": true,
+    "result": {
+      "playing": true,
+      "scene": "Assets/Scenes/HeroScreen.unity",
+      "root": true,
+      "session": true,
+      "recoveryRequired": false,
+      "presenter": true,
+      "audio": true,
+      "sources": 5,
+      "listeners": 1,
+      "isolatedDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-CE22-Showcase-boss2-82ec604d24614d8dab62adf203440c0b",
+      "frames": 420,
+      "revision": 40
+    }
+  }
+}

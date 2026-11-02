@@ -1,0 +1,14 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 433,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 53.90207290649414,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Builds\\CE22-Smoke\\Standalone-final",
+    "screenshot": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Docs/ContentExpansion/Evidence/CE22/Standalone-capped.png"
+}

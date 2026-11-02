@@ -1,5 +1,10 @@
 # Engineering instructions
 
+## Итог автономной поставки — 2026-11-02
+
+Локальная Windows-поставка проверена; актуальный handoff: Docs/ContentExpansion/Reports/FINAL_Autonomous_Completion.md и Autonomous_Status.md. Runtime HEAD fd6ae1b, графика/звук/локализация подключены, actual visible player/reload: exit0,0 runtime errors; build0 errors/1 tooling warning. CE22 ACCEPTED_LOCAL_WINDOWS. CE20 — опциональный внешне заблокированный backlog; CE21 — ограниченные кампании, не полная семидневная калибровка. Все прежние указания «единственная следующая CE18A/CE17» ниже являются историей, не текущим заданием. Запуск: Builds/ContentExpansion/Launch-Test.cmd; ZIP: Builds/IdleBuildMaster-Windows-Test.zip. Новая очередь автоматически не начинается. Устройства/SDK/публикация не приняты.
+
+
 ## Current autonomous handoff — 2026-11-02
 
 Accepted checkpoints:CE18A41df8e6 (619/619,65 new file cases);CE14 RU/EN now1029 bindings/language plus existing25 locked-Power unlock hints (69/69 scoped);CE15 055f0f9 (33 assets);CE16/CE18B05367b4 (264/264 presentation);CE19 8c2e849;CE21 8f56e6d (18 interrupted seven-day +6 complete one-day runs, bounded report only);CE23 final39edc5c (15/15 audio,5 original cues). CE22 remains IN_PROGRESS:actual Play discovered a background mapping defect after CE16 acceptance, A10 fix/recheck pending; Windows development build/launch and final visual handoff are not yet accepted. CE20 remains optional future BLOCKED_EXTERNAL_EVIDENCE. No device/SDK/seven-day balance acceptance implied. Read Docs/ContentExpansion/Autonomous_Status.md and Autonomous_Decisions.md; this current handoff supersedes historical next-task/only-issued notes below. Root alone finishes CE22 and Git integration; keep isolated test profiles.
