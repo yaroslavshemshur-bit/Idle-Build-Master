@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-02T02:03:03.1787398Z",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 1.45,
+    "summary": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(2,\"C006\",\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.1927531,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(3,\"C007\",\"scout-charm\")",
+        "Status": "Passed",
+        "Duration": 0.1510977,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(4,\"C008\",\"warden-heart\")",
+        "Status": "Passed",
+        "Duration": 0.232002,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.C002ThirdClaimOnlyOpensEquipmentAndHasNoVitalityOrFreeLevel",
+        "Status": "Passed",
+        "Duration": 0.0704151,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(1)",
+        "Status": "Passed",
+        "Duration": 0.1131469,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(2)",
+        "Status": "Passed",
+        "Duration": 0.1047875,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(3)",
+        "Status": "Passed",
+        "Duration": 0.1075372,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(4)",
+        "Status": "Passed",
+        "Duration": 0.0731367,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE13CollectionTests"
+}

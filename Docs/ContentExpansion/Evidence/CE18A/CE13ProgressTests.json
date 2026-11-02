@@ -1,0 +1,334 @@
+{
+  "utc": "2026-11-02T02:03:25.5879432Z",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 18.18,
+    "summary": {
+      "total": 45,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.ClearFailureAfterAwardCalculationPublishesNeitherExpNorMarker",
+        "Status": "Passed",
+        "Duration": 0.137416,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.CompressedClearCanAwardSeveralMissingTiersAtomicallyWithoutRetroactiveExp",
+        "Status": "Passed",
+        "Duration": 0.1042297,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(1)",
+        "Status": "Passed",
+        "Duration": 0.1160028,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(2)",
+        "Status": "Passed",
+        "Duration": 0.0867452,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(3)",
+        "Status": "Passed",
+        "Duration": 0.1064212,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(4)",
+        "Status": "Passed",
+        "Duration": 0.1909225,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(5)",
+        "Status": "Passed",
+        "Duration": 0.068517,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(6)",
+        "Status": "Passed",
+        "Duration": 0.1130675,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(7)",
+        "Status": "Passed",
+        "Duration": 0.1290915,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(8)",
+        "Status": "Passed",
+        "Duration": 0.0846754,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(9)",
+        "Status": "Passed",
+        "Duration": 0.1339527,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(10)",
+        "Status": "Passed",
+        "Duration": 0.0927006,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(11)",
+        "Status": "Passed",
+        "Duration": 0.0868642,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(12)",
+        "Status": "Passed",
+        "Duration": 0.1163403,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(13)",
+        "Status": "Passed",
+        "Duration": 0.074915,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(14)",
+        "Status": "Passed",
+        "Duration": 0.1037742,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(15)",
+        "Status": "Passed",
+        "Duration": 0.1104371,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(16)",
+        "Status": "Passed",
+        "Duration": 0.0668339,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(17)",
+        "Status": "Passed",
+        "Duration": 0.1199374,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(18)",
+        "Status": "Passed",
+        "Duration": 0.139993,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(19)",
+        "Status": "Passed",
+        "Duration": 0.0792552,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(20)",
+        "Status": "Passed",
+        "Duration": 0.1211509,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(21)",
+        "Status": "Passed",
+        "Duration": 0.0882843,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(22)",
+        "Status": "Passed",
+        "Duration": 0.1418243,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(23)",
+        "Status": "Passed",
+        "Duration": 0.1173454,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(24)",
+        "Status": "Passed",
+        "Duration": 0.1347995,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(25)",
+        "Status": "Passed",
+        "Duration": 0.1800414,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(26)",
+        "Status": "Passed",
+        "Duration": 0.1028241,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(27)",
+        "Status": "Passed",
+        "Duration": 0.1860702,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.EachApprovedTierFactorAndStrictRoundtrip(28)",
+        "Status": "Passed",
+        "Duration": 0.1044199,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.PreProgressSchema7IsIncompatibleAndNeverFallsBackOrReplacesProfile",
+        "Status": "Passed",
+        "Duration": 0.1574628,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.ProductionFullRouteAwardsAll28TiersAfterOldFactorPayout(1)",
+        "Status": "Passed",
+        "Duration": 1.5549378,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.ProductionFullRouteAwardsAll28TiersAfterOldFactorPayout(3)",
+        "Status": "Passed",
+        "Duration": 2.5389244,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.ProductionFullRouteAwardsAll28TiersAfterOldFactorPayout(10)",
+        "Status": "Passed",
+        "Duration": 9.1316394,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.ProductionOfflineUsesFrozenProgressFactorWithoutNewAwardsOrDamageReplay",
+        "Status": "Passed",
+        "Duration": 0.1215931,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(null)",
+        "Status": "Passed",
+        "Duration": 0.0815765,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"\")",
+        "Status": "Passed",
+        "Duration": 0.1687837,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"-1\")",
+        "Status": "Passed",
+        "Duration": 0.062165,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"29\")",
+        "Status": "Passed",
+        "Duration": 0.0950858,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"01\")",
+        "Status": "Passed",
+        "Duration": 0.0936105,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"1.0\")",
+        "Status": "Passed",
+        "Duration": 0.0610194,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\" 1\")",
+        "Status": "Passed",
+        "Duration": 0.0929322,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(\"2147483648\")",
+        "Status": "Passed",
+        "Duration": 0.0604255,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.WriterRejectsInvalidProgressTier(-1)",
+        "Status": "Passed",
+        "Duration": 0.0950383,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE13ProgressTests.WriterRejectsInvalidProgressTier(29)",
+        "Status": "Passed",
+        "Duration": 0.0959975,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE13ProgressTests"
+}

@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-02T02:03:56.4163642Z",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.94,
+    "summary": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE12EffectSaveTests.AlreadyFormedStarterOfferSurvivesNewDepthUnlockAndReloadWithoutOwnership",
+        "Status": "Passed",
+        "Duration": 0.0994246,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12EffectSaveTests.RealTimedEffectRoundtripsAndContinuesThroughExpiryWithoutReroll(\"P013\",False)",
+        "Status": "Passed",
+        "Duration": 0.1790436,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12EffectSaveTests.RealTimedEffectRoundtripsAndContinuesThroughExpiryWithoutReroll(\"P016\",True)",
+        "Status": "Passed",
+        "Duration": 0.1411676,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12EffectSaveTests.RealTimedEffectRoundtripsAndContinuesThroughExpiryWithoutReroll(\"P020\",True)",
+        "Status": "Passed",
+        "Duration": 0.0935176,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12EffectSaveTests.RealTimedEffectRoundtripsAndContinuesThroughExpiryWithoutReroll(\"P021\",False)",
+        "Status": "Passed",
+        "Duration": 0.1231347,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE12EffectSaveTests"
+}
