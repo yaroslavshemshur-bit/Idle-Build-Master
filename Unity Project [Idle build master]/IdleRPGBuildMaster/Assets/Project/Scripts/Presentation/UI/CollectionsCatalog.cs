@@ -15,13 +15,22 @@ namespace IBM.Presentation.UI
         public Sprite exp,vit,reset,portable;
         readonly Dictionary<string,Sprite> displayIcons=new Dictionary<string,Sprite>();
         public Sprite Icon(string id){foreach(var e in entries)if(e.id==id)return e.icon;return null;}
-        // Crop only the display rect. Original PNGs, importers and other screens stay intact.
+        // Crop data is authored against the source sprite. Platform packing or resizing
+        // can change texture coordinates, so keep the imported sprite when they do not fit.
+        internal static bool CanCrop(Sprite source,Rect crop)
+        {
+            if(source==null||source.packed||source.texture==null)return false;
+            var rect=source.rect;
+            return crop.width>0&&crop.height>0&&crop.xMin>=rect.xMin&&crop.yMin>=rect.yMin
+                &&crop.xMax<=Mathf.Min(rect.xMax,source.texture.width)
+                &&crop.yMax<=Mathf.Min(rect.yMax,source.texture.height);
+        }
         public Sprite DisplayIcon(string id)
         {
             if(displayIcons.TryGetValue(id,out var cached)&&cached!=null)return cached;
             foreach(var e in entries)if(e.id==id)
             {
-                if(e.icon==null||e.visiblePixels.width<=0)return e.icon;
+                if(!CanCrop(e.icon,e.visiblePixels))return e.icon;
                 var sprite=Sprite.Create(e.icon.texture,e.visiblePixels,new Vector2(.5f,.5f),e.icon.pixelsPerUnit,0,SpriteMeshType.FullRect);
                 sprite.name=e.id+" Visible Artwork";sprite.hideFlags=HideFlags.HideAndDontSave;
                 displayIcons[id]=sprite;return sprite;

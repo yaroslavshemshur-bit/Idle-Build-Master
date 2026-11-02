@@ -16,10 +16,10 @@ MonoBehaviour:
   - sprite: {fileID: -5216844301189427459, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.06804891
-      y: 0.015762426
-      width: 0.9309091
-      height: 0.9162726
+      x: 0.0028089888
+      y: 0.003236246
+      width: 0.99438202
+      height: 0.99352751
   - sprite: {fileID: 21300000, guid: 37cde840e7a3d7e4e8a73f62f6a571e6, type: 3}
     bounds:
       serializedVersion: 2
@@ -30,56 +30,56 @@ MonoBehaviour:
   - sprite: {fileID: 21300000, guid: f098b41601c12d648bc7c34d11a2a30b, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.125
-      y: 0.16796875
-      width: 0.75
-      height: 0.6660156
+      x: 0.0051546392
+      y: 0.0057971014
+      width: 0.98969072
+      height: 0.9884058
   - sprite: {fileID: 21300000, guid: b90d18ec508b067459e02ed76f40f090, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.12695312
-      y: 0.13867188
-      width: 0.7480469
-      height: 0.72265625
+      x: 0.0077319588
+      y: 0.0053475936
+      width: 0.9871134
+      height: 0.98930481
   - sprite: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.125
-      y: 0.13671875
-      width: 0.75
-      height: 0.7265625
+      x: 0.0051546392
+      y: 0.0053191489
+      width: 0.98969072
+      height: 0.9893617
   - sprite: {fileID: 21300000, guid: 479faf226ad2f1641bc8e8762054dd54, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.125
-      y: 0.16796875
-      width: 0.75
-      height: 0.6660156
+      x: 0.0051546392
+      y: 0.0057971014
+      width: 0.98969072
+      height: 0.9884058
   - sprite: {fileID: 21300000, guid: ad399a3ac66e0a3408e9b1f4ef4f23fe, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.125
-      y: 0.16992188
-      width: 0.75
-      height: 0.6621094
+      x: 0.0051546392
+      y: 0.0058309038
+      width: 0.98969072
+      height: 0.98833819
   - sprite: {fileID: 21300000, guid: 3ddf5e27b8415bbd859878cf88747638, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.0
-      y: 0.0
-      width: 1.0
+      x: 0
+      y: 0
+      width: 1
       height: 0.859375
   - sprite: {fileID: 21300000, guid: f982185910ad351570fc147672032a3e, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.0
-      y: 0.0
-      width: 1.0
-      height: 0.931640625
+      x: 0
+      y: 0
+      width: 1
+      height: 0.94642857
   - sprite: {fileID: 21300000, guid: 5a23525e7cfde9127fbdfcc4ba07dae1, type: 3}
     bounds:
       serializedVersion: 2
-      x: 0.0
-      y: 0.0
-      width: 1.0
+      x: 0
+      y: 0
+      width: 1
       height: 0.87109375

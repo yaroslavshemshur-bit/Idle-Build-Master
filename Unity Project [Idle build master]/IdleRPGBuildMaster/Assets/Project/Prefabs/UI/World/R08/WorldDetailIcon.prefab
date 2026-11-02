@@ -78,8 +78,8 @@ MonoBehaviour:
   portraitSource: {fileID: 21300000, guid: fc24957e48db6a242af586feeb78dc28, type: 3}
   portraitVisiblePixels:
     serializedVersion: 2
-    x: 63
-    y: 69
+    x: 1
+    y: 1
     width: 386
     height: 374
 --- !u!1 &5886856338458676653

@@ -16,7 +16,8 @@ namespace IBM.Presentation.UI
         void OnDisable(){ReleasePortrait();}
         public void ApplyPortraitCrop()
         {
-            if(icon==null||portraitSource==null||portraitVisiblePixels.width<=0||portraitVisiblePixels.height<=0)return;
+            if(icon==null||portraitSource==null)return;
+            if(!CollectionsCatalog.CanCrop(portraitSource,portraitVisiblePixels)){icon.sprite=portraitSource;return;}
             if(displayPortrait!=null)return;
             displayPortrait=Sprite.Create(portraitSource.texture,portraitVisiblePixels,new Vector2(.5f,.5f),portraitSource.pixelsPerUnit,0,SpriteMeshType.FullRect);
             displayPortrait.name=portraitSource.name+" Visible Artwork";

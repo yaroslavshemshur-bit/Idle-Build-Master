@@ -10,8 +10,8 @@ namespace IBM.Presentation.UI
     [DefaultExecutionOrder(100)]
     public sealed class HeroCombatFeedback:MonoBehaviour
     {
-        sealed class Emission{public ulong actor;public GameNumber amount;public bool healing;public Vector3? position;}
-        sealed class Floating{public ulong actor;public TMP_Text text;public Vector2 origin;public float born;}
+        sealed class Emission{public ulong actor;public GameNumber amount;public bool healing,incoming;public Vector3? position;}
+        sealed class Floating{public ulong actor;public TMP_Text text;public Vector2 origin;public float born,drift;public bool healing;}
         public SettingsRuntime runtime;
         public Action VibrateForTests;
         public int VibrationCount{get;private set;}public int ShakeCount{get;private set;}
@@ -88,7 +88,7 @@ namespace IBM.Presentation.UI
         void Enqueue(ulong actor,GameNumber amount,bool healing)
         {
             Vector3? position=null;if(hero.TryDamageAnchor(actor,out var p))position=p;
-            queue.Add(new Emission{actor=actor,amount=amount,healing=healing,position=position});
+            queue.Add(new Emission{actor=actor,amount=amount,healing=healing,incoming=hero.IsHeroActor(actor),position=position});
         }
         void LateUpdate()
         {
@@ -98,20 +98,36 @@ namespace IBM.Presentation.UI
             {
                 Vector3 p;if(e.position.HasValue)p=e.position.Value;else if(!hero.TryDamageAnchor(e.actor,out p))continue;
                 // Keep at most three readable labels at one actor, including ungrouped hits.
-                int count=0;for(int i=active.Count-1;i>=0;i--)if(active[i].actor==e.actor){if(++count>=3)Recycle(i);else active[i].origin+=Vector2.up*44;}
+                int count=0;
+                for(int i=active.Count-1;i>=0;i--)
+                {
+                    var previous=active[i];
+                    if(previous.actor!=e.actor||previous.healing!=e.healing)continue;
+                    if(e.healing||++count>=2)Recycle(i);
+                    else previous.origin+=Vector2.up*30;
+                }
                 var text=pool.Count>0?pool.Pop():Instantiate(C.numberPrefab,hero.view.actorHudLayer);
                 if(active.Count>=Mathf.Max(1,C.numberBudget))Recycle(0);
                 var rect=(RectTransform)text.transform;rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.pivot=new Vector2(.5f,.5f);rect.sizeDelta=new Vector2(300,90);rect.localScale=Vector3.one;
-                rect.position=p;var origin=rect.anchoredPosition;origin.x+=(EmittedCount%3-1)*18;
-                text.enableAutoSizing=false;text.fontSize=40;text.outlineWidth=.2f;text.outlineColor=Color.black;
-                text.text=(e.healing?"+":"−")+UiNumber.Format(e.amount);text.color=e.healing?new Color(.2f,1,.3f):new Color(1,.86f,.3f);
-                text.gameObject.SetActive(true);active.Add(new Floating{actor=e.actor,text=text,origin=origin,born=Time.unscaledTime});
+                rect.position=p;var origin=rect.anchoredPosition;
+                float side=e.incoming?-1:1;
+                origin.x+=(e.healing?-side:side)*(e.healing?34:24);
+                if(e.healing)origin.y-=14;
+                text.enableAutoSizing=false;text.fontSize=e.healing?38:51;
+                text.fontStyle=FontStyles.Bold|FontStyles.Italic;text.alignment=TextAlignmentOptions.Center;
+                text.outlineWidth=.24f;text.outlineColor=new Color32(48,25,34,255);
+                text.text=(e.healing?"+":"−")+UiNumber.Format(e.amount);text.color=e.healing?new Color32(154,255,144,255):e.incoming?new Color32(255,133,116,255):new Color32(255,222,119,255);
+                text.gameObject.SetActive(true);active.Add(new Floating{actor=e.actor,text=text,origin=origin,born=Time.unscaledTime,drift=(e.healing?-side:side)*(e.healing?26:43),healing=e.healing});
                 EmittedCount++;NumberShown?.Invoke(e.actor,e.amount,e.healing);
             }
             queue.Clear();
             for(int i=active.Count-1;i>=0;i--)
             {var f=active[i];float t=(Time.unscaledTime-f.born)/C.numberLifetime;if(t>=1){Recycle(i);continue;}
-             ((RectTransform)f.text.transform).anchoredPosition=f.origin+Vector2.up*(t*C.numberRise);f.text.alpha=1-t*t;}
+             var rect=f.text.rectTransform;
+             float rise=1-(1-t)*(1-t);
+             rect.anchoredPosition=f.origin+new Vector2(f.drift*rise,C.numberRise*1.4f*rise);
+             rect.localScale=Vector3.one*(t<.16f?Mathf.Lerp(.82f,1.15f,t/.16f):Mathf.Lerp(1.15f,1,Mathf.Clamp01((t-.16f)/.26f)));
+             f.text.alpha=1-Mathf.SmoothStep(0,1,(t-.55f)/.45f);}
             if(camera!=null&&runtime.Preferences.Current.shake&&Time.unscaledTime<shakeUntil)
             {
                 float fade=(shakeUntil-Time.unscaledTime)/C.shakeSeconds;
