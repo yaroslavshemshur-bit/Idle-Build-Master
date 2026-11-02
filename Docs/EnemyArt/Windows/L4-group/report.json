@@ -1,0 +1,14 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 54,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 12.503195762634277,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-EnemyArt-L4-group-6c055910eefd49559a5d60ee1ba9583f",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\EnemyArt\\Windows\\L4-group\\report.png"
+}

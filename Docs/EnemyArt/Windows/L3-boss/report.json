@@ -1,0 +1,14 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 67,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 14.271432876586914,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-EnemyArt-L3-boss-60ecf4e17abb4fd9b4e5e51fccb1a5fa",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\EnemyArt\\Windows\\L3-boss\\report.png"
+}

@@ -1,0 +1,249 @@
+[
+  {
+    "variant": "L2-action",
+    "actors": [
+      "location-02.slot-021.armored-1",
+      "location-02.slot-021.basic-2",
+      "location-02.slot-021.fast-3"
+    ],
+    "frames": [
+      "hit",
+      "fall"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L2-boss",
+    "actors": [
+      "location-02.quarry-overseer"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L2-elite",
+    "actors": [
+      "location-02.slot-071.elite-armored-1"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L2-group",
+    "actors": [
+      "location-02.slot-021.armored-1",
+      "location-02.slot-021.basic-2",
+      "location-02.slot-021.fast-3"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L2-single",
+    "actors": [
+      "location-02.slot-011.armored-1"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L2-swarm",
+    "actors": [
+      "location-02.slot-061.armored-1",
+      "location-02.slot-061.swarm-2",
+      "location-02.slot-061.swarm-3"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-action",
+    "actors": [
+      "location-03.slot-051.swarm-1",
+      "location-03.slot-051.swarm-2",
+      "location-03.slot-051.swarm-3",
+      "location-03.slot-051.swarm-4",
+      "location-03.slot-051.swarm-5",
+      "location-03.slot-051.swarm-6"
+    ],
+    "frames": [
+      "hit",
+      "fall"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-armored",
+    "actors": [
+      "location-03.slot-031.armored-1",
+      "location-03.slot-031.fast-2",
+      "location-03.slot-031.fast-3"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-boss",
+    "actors": [
+      "location-03.raider-captain"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-group",
+    "actors": [
+      "location-03.slot-051.swarm-1",
+      "location-03.slot-051.swarm-2",
+      "location-03.slot-051.swarm-3",
+      "location-03.slot-051.swarm-4",
+      "location-03.slot-051.swarm-5",
+      "location-03.slot-051.swarm-6"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-pilot",
+    "actors": [
+      "location-03.slot-011.fast-1",
+      "location-03.slot-011.basic-2"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L3-single",
+    "actors": [
+      "location-03.slot-071.elite-armored-1"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-action",
+    "actors": [
+      "location-04.slot-031.swarm-1",
+      "location-04.slot-031.swarm-2",
+      "location-04.slot-031.swarm-3",
+      "location-04.slot-031.swarm-4",
+      "location-04.slot-031.swarm-5",
+      "location-04.slot-031.swarm-6"
+    ],
+    "frames": [
+      "hit",
+      "fall"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-boss",
+    "actors": [
+      "location-04.citadel-warden"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-fast",
+    "actors": [
+      "location-04.slot-011.fast-1",
+      "location-04.slot-011.fast-2",
+      "location-04.slot-011.swarm-3",
+      "location-04.slot-011.swarm-4"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-group",
+    "actors": [
+      "location-04.slot-031.swarm-1",
+      "location-04.slot-031.swarm-2",
+      "location-04.slot-031.swarm-3",
+      "location-04.slot-031.swarm-4",
+      "location-04.slot-031.swarm-5",
+      "location-04.slot-031.swarm-6"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-pilot",
+    "actors": [
+      "location-04.slot-001.armored-1",
+      "location-04.slot-001.armored-2",
+      "location-04.slot-001.basic-3"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  },
+  {
+    "variant": "L4-single",
+    "actors": [
+      "location-04.slot-071.elite-armored-1"
+    ],
+    "frames": [
+      "battle",
+      "information",
+      "world"
+    ],
+    "errorCount": 0
+  }
+]

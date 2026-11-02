@@ -1,0 +1,5 @@
+# Raw local development logs and redundant end-of-run screenshots.
+Pilot/*/Player.log
+Pilot/*/report.png
+Windows/*/Player.log
+Windows/*/report.png

@@ -57,13 +57,62 @@ namespace IBM.Tests.EditMode
         public void BossesUseDedicatedSpritesWithVisibleBounds(string id)
         {
             var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");var sprite=hero.Sprite(id);
-            Assert.That(sprite,Is.Not.Null);Assert.That(AssetDatabase.GetAssetPath(sprite),Does.Contain("enemy_boss"));
+            Assert.That(sprite,Is.Not.Null);
+            Assert.That(Content.enemies.Where(e=>e.id!=id).Select(e=>hero.Sprite(e.id)),Has.No.Member(sprite),
+                "A boss must have its own battle illustration.");
             Assert.That(hero.actorBounds.Any(a=>a.sprite==sprite&&a.local.width>0),Is.True);
             Assert.That(hero.ActorTint(id),Is.EqualTo(Color.white));
             var portrait=Load<WorldScreenCatalog>("WorldScreenCatalog").EnemyPortrait(id);
             var crop=Resources.Load<CombatParticipantArt>("CombatParticipant/ArtBounds").Bounds(portrait);
-            Assert.That(crop.width,Is.GreaterThan(0).And.LessThanOrEqualTo(1));Assert.That(crop.height,Is.GreaterThan(0).And.LessThan(1));
+            Assert.That(crop.width,Is.GreaterThan(0).And.LessThanOrEqualTo(1));Assert.That(crop.height,Is.GreaterThan(0).And.LessThanOrEqualTo(1));
             Assert.That(crop.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(crop.yMax,Is.LessThanOrEqualTo(1));
+        }
+        [Test] public void ExpansionEnemyFamiliesHaveMatchingBodiesPortraitsAndValidImportedBounds()
+        {
+            var hero = Load<HeroScreenCatalog>("HeroScreenCatalog");
+            var world = Load<WorldScreenCatalog>("WorldScreenCatalog");
+            var entries = world.art.ToDictionary(entry => entry.id);
+            var portraitBounds = Resources.Load<CombatParticipantArt>("CombatParticipant/ArtBounds");
+            var enemies = Content.enemies.Where(e => e.id.StartsWith("location-", StringComparison.Ordinal) &&
+                !e.id.StartsWith("location-01.", StringComparison.Ordinal)).ToArray();
+            Assert.That(enemies.Length, Is.EqualTo(913));
+            foreach (var enemy in enemies)
+            {
+                var id = enemy.id;
+                var parts = id.Split('.');
+                string location = parts[0].Substring("location-".Length);
+                string family = parts.Length == 2 ? "boss" + int.Parse(location)
+                    : "l" + location + "_" + parts[2].Substring(0, parts[2].LastIndexOf('-')).Replace('-', '_');
+                var body = hero.Sprite(id);
+                var face = world.EnemyPortrait(id);
+                Assert.That(body.name, Is.EqualTo("enemy_" + family), id);
+                Assert.That(face.name, Is.EqualTo("portrait_" + family), id);
+                Assert.That(world.Sprite(id), Is.SameAs(body), id);
+                foreach (var entry in new[] { entries[id], entries["portrait." + id] })
+                {
+                    var sprite = entry.sprite;
+                    var crop = entry.visiblePixels;
+                    Assert.That(world.VisiblePixels(sprite), Is.EqualTo(crop), id);
+                    Assert.That(crop.width, Is.GreaterThan(0), id);
+                    Assert.That(crop.height, Is.GreaterThan(0), id);
+                    Assert.That(crop.xMin, Is.GreaterThanOrEqualTo(sprite.rect.xMin), id);
+                    Assert.That(crop.yMin, Is.GreaterThanOrEqualTo(sprite.rect.yMin), id);
+                    Assert.That(crop.xMax, Is.LessThanOrEqualTo(Mathf.Min(sprite.rect.xMax, sprite.texture.width)), id);
+                    Assert.That(crop.yMax, Is.LessThanOrEqualTo(Mathf.Min(sprite.rect.yMax, sprite.texture.height)), id);
+                }
+                var local = hero.VisibleBounds(body);
+                var bodyPixels = entries[id].visiblePixels;
+                Assert.That(local.x * body.pixelsPerUnit + body.pivot.x, Is.EqualTo(bodyPixels.x).Within(.01f), id);
+                Assert.That(local.y * body.pixelsPerUnit + body.pivot.y, Is.EqualTo(bodyPixels.y).Within(.01f), id);
+                Assert.That(local.width * body.pixelsPerUnit, Is.EqualTo(bodyPixels.width).Within(.01f), id);
+                Assert.That(local.height * body.pixelsPerUnit, Is.EqualTo(bodyPixels.height).Within(.01f), id);
+                var pixels = entries["portrait." + id].visiblePixels;
+                var normalized = portraitBounds.Bounds(face);
+                Assert.That(normalized.x * face.rect.width, Is.EqualTo(pixels.x).Within(.01f), id);
+                Assert.That(normalized.y * face.rect.height, Is.EqualTo(pixels.y).Within(.01f), id);
+                Assert.That(normalized.width * face.rect.width, Is.EqualTo(pixels.width).Within(.01f), id);
+                Assert.That(normalized.height * face.rect.height, Is.EqualTo(pixels.height).Within(.01f), id);
+            }
         }
         [TestCase("quarry-sigil","C006")] [TestCase("scout-charm","C007")] [TestCase("warden-heart","C008")]
         public void NamedItemCollectionsAndWorldUseOneImageAndEveryEffectHasAnIcon(string id,string collection)

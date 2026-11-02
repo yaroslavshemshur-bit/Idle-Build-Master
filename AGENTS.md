@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Боевой арт локаций 02–04 — 2026-11-02
+
+Актуальная Windows-сборка с существами трёх локаций — Builds/EnemyArt/View-EnemyArt.cmd. Обычная игра — Builds/EnemyArt/Launch-Test.cmd. Покрытие, проверки и контактные листы — Docs/EnemyArt/Delivery.md.
+
 ## Текущая Windows-поставка 100 сил — 2026-11-02
 
 Актуальный запуск: Builds/ReleasePolish/Launch-Test.cmd. Список изменений и подтверждения — Docs/ReleasePolish/Delivery.md. Поставки CE22 и сведения о 25 силах ниже являются историей предыдущей версии. Для этой версии подтверждён отдельный строго ограниченный переход с предыдущего каталога.

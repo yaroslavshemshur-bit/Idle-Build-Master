@@ -1,0 +1,131 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 6.42,
+    "summary": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.AllHundredPowersUseTheSameExplicitIconsInChoiceAndBrowser",
+        "Status": "Passed",
+        "Duration": 0.3147593,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.BossesUseDedicatedSpritesWithVisibleBounds(\"location-02.quarry-overseer\")",
+        "Status": "Passed",
+        "Duration": 2.1600704,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.BossesUseDedicatedSpritesWithVisibleBounds(\"location-03.raider-captain\")",
+        "Status": "Passed",
+        "Duration": 0.0264837,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.BossesUseDedicatedSpritesWithVisibleBounds(\"location-04.citadel-warden\")",
+        "Status": "Passed",
+        "Duration": 0.0342581,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.EachExpansionLocationHasDistinctRoleSilhouettesAndAnAuthoredBackground(\"location-02\")",
+        "Status": "Passed",
+        "Duration": 0.0111137,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.EachExpansionLocationHasDistinctRoleSilhouettesAndAnAuthoredBackground(\"location-03\")",
+        "Status": "Passed",
+        "Duration": 0.0062503,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.EachExpansionLocationHasDistinctRoleSilhouettesAndAnAuthoredBackground(\"location-04\")",
+        "Status": "Passed",
+        "Duration": 0.0094112,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.EveryProductionEnemyHasExactBattleAndPortraitBindings",
+        "Status": "Passed",
+        "Duration": 0.7236271,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.ExpansionEnemyFamiliesHaveMatchingBodiesPortraitsAndValidImportedBounds",
+        "Status": "Passed",
+        "Duration": 0.3272809,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.HeaderLayoutKeepsAutoBelowOpenedModalWithoutMovingOrDisablingIt(1206,2622)",
+        "Status": "Passed",
+        "Duration": 1.5885326,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.HeaderLayoutKeepsAutoBelowOpenedModalWithoutMovingOrDisablingIt(1080,1800)",
+        "Status": "Passed",
+        "Duration": 0.1156095,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.ModalRaycastsBlockAutoAndClosingRestoresItsHitTarget",
+        "Status": "Passed",
+        "Duration": 0.7127469,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.NamedItemCollectionsAndWorldUseOneImageAndEveryEffectHasAnIcon(\"quarry-sigil\",\"C006\")",
+        "Status": "Passed",
+        "Duration": 0.007386,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.NamedItemCollectionsAndWorldUseOneImageAndEveryEffectHasAnIcon(\"scout-charm\",\"C007\")",
+        "Status": "Passed",
+        "Duration": 0.0007085,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.NamedItemCollectionsAndWorldUseOneImageAndEveryEffectHasAnIcon(\"warden-heart\",\"C008\")",
+        "Status": "Passed",
+        "Duration": 0.0003987,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16PresentationTests.TimedStatusesHaveIconsInsteadOfExperienceFallback",
+        "Status": "Passed",
+        "Duration": 0.0007974,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-02T16:31:27.1583611Z",
+  "filter": "IBM.Tests.EditMode.CE16PresentationTests",
+  "mode": "EditMode",
+  "includeExplicit": false
+}

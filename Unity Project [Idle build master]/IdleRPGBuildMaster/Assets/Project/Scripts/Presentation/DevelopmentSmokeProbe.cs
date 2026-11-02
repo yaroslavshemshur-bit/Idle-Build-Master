@@ -50,7 +50,14 @@ namespace IBM.Presentation
         {
             int initialFrame = Time.frameCount;
             float initialTime = Time.realtimeSinceStartup;
-            yield return new WaitForSecondsRealtime(8);
+            var args = Environment.GetCommandLineArgs();
+            int artFlag = Array.IndexOf(args, "--ibm-enemy-art");
+            if (artFlag >= 0)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(destination));
+                yield return CaptureEnemyArt(artFlag + 1 < args.Length ? args[artFlag + 1] : "");
+            }
+            else yield return new WaitForSecondsRealtime(8);
             var root = FindAnyObjectByType<GameRoot>();
             var audio = FindAnyObjectByType<IBM.Presentation.UI.GameAudioManager>();
             var report = new Report {
@@ -74,6 +81,89 @@ namespace IBM.Presentation
             report.errorCount = errors;
             File.WriteAllText(destination, JsonUtility.ToJson(report, true));
             UnityEngine.Application.Quit(report.sessionReady && !report.recoveryRequired && errors == 0 ? 0 : 1);
+        }
+        IEnumerator CaptureEnemyArt(string variant)
+        {
+            var parts = variant.Split('-');
+            if (parts.Length != 2 || !new[] { "L2", "L3", "L4" }.Contains(parts[0]) ||
+                !new[] { "pilot", "single", "group", "boss", "action", "fast", "swarm", "armored", "elite" }.Contains(parts[1]))
+            {
+                Debug.LogError("Unknown enemy art fixture: " + variant);
+                yield break;
+            }
+            var expires = Time.realtimeSinceStartup + 30f;
+            GameRoot root;
+            HeroScreenPresenter hero;
+            do
+            {
+                yield return null;
+                root = FindAnyObjectByType<GameRoot>();
+                hero = FindAnyObjectByType<HeroScreenPresenter>();
+            } while ((root?.Session == null || hero == null || hero.worldRoot.childCount == 0) && Time.realtimeSinceStartup < expires);
+            if (root?.Session == null || hero == null)
+            {
+                Debug.LogError("Enemy art fixture did not start.");
+                yield break;
+            }
+
+            var state = root.Session.CaptureAtSafePoint();
+            string stage = state.Run.SelectedStageId.Value;
+            if (!stage.StartsWith("location-0" + parts[0][1] + ".", StringComparison.Ordinal))
+            {
+                Debug.LogError("Unexpected fixture stage: " + stage);
+                yield break;
+            }
+            Debug.Log("[EnemyArt] " + variant + " " + stage + " " + state.Combat.EncounterId + ": " +
+                string.Join(", ", state.Combat.Actors.Select(a => a.DefinitionId.Value)));
+            if (parts[1] == "action")
+            {
+                bool hit = false, fall = false;
+                while ((!hit || !fall) && Time.realtimeSinceStartup < expires)
+                {
+                    yield return new WaitForEndOfFrame();
+                    foreach (var body in hero.worldRoot.GetComponentsInChildren<SpriteRenderer>())
+                    {
+                        if (!hit && body.name == "R18 Attack stroke" && body.sprite == hero.catalog.combatMotion.impactSprite && body.color.a > .12f)
+                        {
+                            CaptureRenderedFrame("hit");
+                            hit = true;
+                        }
+                        float tilt = Mathf.Abs(Mathf.DeltaAngle(0, body.transform.localEulerAngles.z));
+                        if (!fall && body.name == "Falling enemy" && tilt > 18f && body.color.a > .2f)
+                        {
+                            CaptureRenderedFrame("fall");
+                            fall = true;
+                        }
+                    }
+                }
+                if (!hit || !fall) Debug.LogError("Enemy art action frame missing. Hit=" + hit + " fall=" + fall);
+                yield break;
+            }
+
+            GameLocalization.SetLanguage("ru");
+            yield return Frame("battle");
+            var target = hero.view.actorHudLayer.GetComponentsInChildren<ActorHudView>().FirstOrDefault(h => h.target.activeSelf);
+            if (target == null) Debug.LogError("Active enemy target HUD not found.");
+            else
+            {
+                target.inspect.onClick.Invoke();
+                var popup = hero.view.dialog.GetComponent<InformationPopup>();
+                if (popup == null || !popup.IsParticipantContext) Debug.LogError("Enemy information did not open.");
+                yield return Frame("information");
+                popup?.Close();
+            }
+            hero.OpenWorld();
+            if (!hero.WorldOpen || !hero.view.world.OpenSource(stage)) Debug.LogError("World stage did not open: " + stage);
+            yield return Frame("world");
+            hero.CloseWorld();
+        }
+
+        // Capture this exact rendered frame; a deferred capture could miss the short impact or fall.
+        void CaptureRenderedFrame(string id)
+        {
+            var frame = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(Path.Combine(Path.GetDirectoryName(destination), id + ".png"), frame.EncodeToPNG()); }
+            finally { Destroy(frame); }
         }
         IEnumerator InspectScreens(GameRoot root)
         {

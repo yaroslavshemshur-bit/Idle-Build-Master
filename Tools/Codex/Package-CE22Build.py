@@ -2,13 +2,15 @@
 from pathlib import Path
 import hashlib
 import json
+import shutil
 import subprocess
 import zipfile
 import sys
 
 repo = Path(__file__).resolve().parents[2]
 polish = '--release-polish' in sys.argv
-player = repo / 'Builds' / ('ReleasePolish' if polish else 'ContentExpansion')
+enemy_art = '--enemy-art' in sys.argv
+player = repo / 'Builds' / ('EnemyArt' if enemy_art else 'ReleasePolish' if polish else 'ContentExpansion')
 assert (player / 'IdleBuildMaster.exe').is_file(), 'Build the Windows player first.'
 (player / 'Launch-Test.cmd').write_text(
     '@echo off\ncd /d "%~dp0"\nstart "Idle Build Master" "%~dp0IdleBuildMaster.exe" --ibm-save-directory "%~dp0Profile" -logFile "%~dp0Player.log"\n',
@@ -36,15 +38,32 @@ if polish:
         'Журнал диагностики находится в Profile/Diagnostics/development.log.\n'
         '100 сил, 12 улучшений и витрина кристаллов. Платежи и реклама не подключены.\n',
         encoding='utf-8')
+if enemy_art:
+    gallery = player / 'Gallery'
+    gallery.mkdir(exist_ok=True)
+    for name in ('Quarry-Roster.png', 'Pass-Roster.png', 'Citadel-Roster.png', 'Windows-Battles.jpg'):
+        shutil.copyfile(repo / 'Docs/EnemyArt' / name, gallery / name)
+    (player / 'README.txt').write_text(
+        'Idle Build Master — противники трёх локаций\n\n'
+        'Распакуйте папку целиком. Для просмотра запустите View-EnemyArt.cmd.\n'
+        '2 — Железный карьер, 3 — Перевал налётчиков, 4 — Пепельная цитадель.\n'
+        'single — один враг, group — плотная группа, boss — босс, pilot — обычный противник.\n'
+        'fast, swarm, armored и elite — встречи соответствующих ролей.\n'
+        'Например, View-EnemyArt.cmd 4 boss откроет Хранителя цитадели.\n'
+        'Каждый просмотр работает в отдельной временной копии профиля.\n'
+        'Для обычной игры запустите Launch-Test.cmd. Её прогресс сохраняется в Profile рядом с игрой.\n',
+        encoding='utf-8')
 excluded = {'Profile', 'Logs', 'MonoBleedingEdge.backup', 'BurstDebugInformation_DoNotShip', 'IdleBuildMaster_BackUpThisFolder_ButDontShipItWithYourGame'}
 files = [p for p in player.rglob('*') if p.is_file() and not any(part in excluded for part in p.relative_to(player).parts)
-         and p.suffix.lower() not in {'.log', '.pdb'} and p.name != 'PACKAGE_MANIFEST.json']
+         and p.suffix.lower() not in {'.log', '.pdb'} and p.name not in {'PACKAGE_MANIFEST.json', 'save-writer.lock'}]
 records = [{'path': p.relative_to(player).as_posix(), 'bytes': p.stat().st_size,
             'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(files)]
 manifest = player / 'PACKAGE_MANIFEST.json'
 manifest.write_text(json.dumps({'packagedAtCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
                                'developmentBuild': True, 'files': records}, indent=2), encoding='utf-8')
 archive = player.parent / ('IdleBuildMaster-ReleasePolish-Windows.zip' if polish else 'IdleBuildMaster-Windows-Test.zip')
+if enemy_art:
+    archive = player.parent / 'IdleBuildMaster-EnemyArt-Windows.zip'
 with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=3) as z:
     for p in sorted(files + [manifest]):
         z.write(p, 'IdleBuildMaster/' + p.relative_to(player).as_posix())
