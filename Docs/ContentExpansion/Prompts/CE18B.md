@@ -8,7 +8,7 @@
 
 ## CE18B — Проверка интеграции экранов и локализации
 
-Фаза: D. Зависимости: CE18A, CE16. Статус: NOT_ISSUED.
+Фаза: D. Зависимости: CE18A, CE16. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce18b`. Отчёт: `Docs/ContentExpansion/Reports/CE18B.md`.
 
@@ -50,7 +50,7 @@
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.
 
 
 ## Сдача управляющему

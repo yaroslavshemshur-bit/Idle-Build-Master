@@ -80,7 +80,7 @@ def main():
     assert by_id['CE20']['status'] == 'BLOCKED_EXTERNAL_EVIDENCE'
     assert config.get('autonomousCompletion') or len([t for t in tasks if t['status'] == 'ISSUED']) <= 1
 
-    write('Tasks.md', '# Карточки задач v2\n\nСгенерировано из Tables/Task_Index.json. Выдавать по одной по Management.md.\n\n' + '\n---\n\n'.join(task_body(t) for t in tasks))
+    write('Tasks.md', '# Карточки задач расширения\n\nСгенерировано из Tables/Task_Index.json. Порядок выдачи и разрешённый параллелизм — Management.md; последнее поручение владельца приоритетнее исторической очереди.\n\n' + '\n---\n\n'.join(task_body(t) for t in tasks))
     for task in tasks:
         header = f"# Задание исполнителю — {task['id']}\n\n"
         header += 'Выполнять только после явной выдачи управляющим чатом. Эта карточка не разрешает начать остальные задачи.\n\n'

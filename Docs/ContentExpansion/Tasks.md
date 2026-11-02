@@ -1,6 +1,6 @@
-# Карточки задач v2
+# Карточки задач расширения
 
-Сгенерировано из Tables/Task_Index.json. Выдавать по одной по Management.md.
+Сгенерировано из Tables/Task_Index.json. Порядок выдачи и разрешённый параллелизм — Management.md; последнее поручение владельца приоритетнее исторической очереди.
 
 ## CE01 — Контрактный freeze, фактические ID и порядок интеграции
 
@@ -838,7 +838,7 @@
 
 ## CE18A — Техническая проверка контента, механик и сохранений
 
-Фаза: D. Зависимости: CE13, CE17. Статус: ISSUED.
+Фаза: D. Зависимости: CE13, CE17. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce18a`. Отчёт: `Docs/ContentExpansion/Reports/CE18A.md`.
 
@@ -905,7 +905,7 @@
 
 ## CE14 — RU/EN контентные подписи и presentation mapping
 
-Фаза: B. Зависимости: CE01. Статус: ISSUED.
+Фаза: B. Зависимости: CE01. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce14`. Отчёт: `Docs/ContentExpansion/Reports/CE14.md`.
 
@@ -943,14 +943,14 @@
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Current delivery includes1029 RU/EN bindings per language and locked PowerDex hints for the existing25 unlock conditions;4 new hint cases plus65 targeted regressions passed. No balance changes.
 
 
 ---
 
 ## CE15 — Арт по утверждённым P011–P025, I002–I004 и миру 02–04
 
-Фаза: B. Зависимости: CE01. Статус: ISSUED.
+Фаза: B. Зависимости: CE01. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce15`. Отчёт: `Docs/ContentExpansion/Reports/CE15.md`.
 
@@ -997,7 +997,7 @@
 
 ## CE16 — Подключить новый контент в существующие экраны
 
-Фаза: C. Зависимости: CE12, CE13, CE14, CE15. Статус: NOT_ISSUED.
+Фаза: C. Зависимости: CE12, CE13, CE14, CE15. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce16`. Отчёт: `Docs/ContentExpansion/Reports/CE16.md`.
 
@@ -1038,14 +1038,14 @@
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.
 
 
 ---
 
 ## CE18B — Проверка интеграции экранов и локализации
 
-Фаза: D. Зависимости: CE18A, CE16. Статус: NOT_ISSUED.
+Фаза: D. Зависимости: CE18A, CE16. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce18b`. Отчёт: `Docs/ContentExpansion/Reports/CE18B.md`.
 
@@ -1087,14 +1087,14 @@
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.
 
 
 ---
 
 ## CE19 — Реестр доказательств IS и unknown-source backlog
 
-Фаза: A–E. Зависимости: CE01. Статус: NOT_ISSUED.
+Фаза: A–E. Зависимости: CE01. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce19`. Отчёт: `Docs/ContentExpansion/Reports/CE19.md`.
 
@@ -1139,7 +1139,7 @@
 
 ## CE21 — Массовая seed-кампания R11 и отчёт о балансе после контента
 
-Фаза: E. Зависимости: CE18A. Статус: NOT_ISSUED.
+Фаза: E. Зависимости: CE18A. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce21`. Отчёт: `Docs/ContentExpansion/Reports/CE21.md`.
 
@@ -1177,7 +1177,7 @@
 
 **Проверки.** Campaign report has seeds, versions, provider policies, sample sizes, medians/ranges/censoring and explicit failure counts.
 
-**Критерии приёмки.** Only evidence and optional owner-approved change proposals; no direct update to gameplay coefficients in this task.
+**Критерии приёмки.** Accepted only as the bounded evidence report8f56e6d:18 interrupted seven-day runs plus6 completed one-day runs in429.48s. No seven-day balance calibration, paid-cohort evidence or automatic coefficient changes claimed. See Reports/CE21.md and CE21_Protocol.md.
 
 **Порядок исполнения.** Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.
 
@@ -1188,7 +1188,7 @@
 
 ## CE23 — Базовое звуковое сопровождение и аудиоменеджер
 
-Фаза: D. Зависимости: CE13. Статус: ISSUED.
+Фаза: D. Зависимости: CE13. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce23`. Отчёт: `Docs/ContentExpansion/Reports/CE23.md`.
 
@@ -1231,11 +1231,11 @@
 
 ## CE22 — Отдельная итоговая QA и приёмка владельцем
 
-Фаза: E. Зависимости: CE18A, CE18B, CE21. Статус: NOT_ISSUED.
+Фаза: E. Зависимости: CE18A, CE18B, CE21, CE23. Статус: IN_PROGRESS.
 
 Ветка: `feature/content-ce22`. Отчёт: `Docs/ContentExpansion/Reports/CE22.md`.
 
-**Цель и объём.** Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными.
+**Цель и объём.** Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными. Поручение 2026-11-02 разрешает доступные локальные Play/визуальные/производительные проверки и запускаемую desktop-сборку; фиксировать реальные ограничения, не приписывать физические устройства или SDK.
 
 **Предметные источники.**
 

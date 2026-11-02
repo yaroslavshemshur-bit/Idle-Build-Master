@@ -768,7 +768,7 @@
     "accept": "Все адресные технические проверки проходят на принятой интеграции; сохранения подтверждены файловыми тестами по CE02S. Арт, Play/device, производительность и баланс не объявляются принятыми.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce18a",
     "report": "Docs/ContentExpansion/Reports/CE18A.md"
   },
@@ -803,8 +803,8 @@
     "verification": "Static missing key/duplicate key check, RU/EN switch and long labels in later EditMode/owner check.",
     "accept": "All new content IDs have correct RU/EN without raw ID/fake level/rarity claims; no new UI tabs.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Current delivery includes1029 RU/EN bindings per language and locked PowerDex hints for the existing25 unlock conditions;4 new hint cases plus65 targeted regressions passed. No balance changes.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce14",
     "report": "Docs/ContentExpansion/Reports/CE14.md"
   },
@@ -842,7 +842,7 @@
     "accept": "У всех утверждённых добавляемых ID однозначный art key; missing assets tracked, no fabricated future location. Итоговый список явно разделяет готовые assets и отсутствующие. CE16 требует готовых ресурсов или явно согласованного временного отображения; запись missing сама по себе не закрывает визуальную поставку.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce15",
     "report": "Docs/ContentExpansion/Reports/CE15.md"
   },
@@ -883,8 +883,8 @@
     "verification": "Scoped presenters/serialized references and smoke navigation tests; actual visual/gameplay on device owner acceptance (not automated proof).",
     "accept": "UI shows all 4 locations and 25 Powers with correct states and no invented mechanics; no compromise of fixed combat HUD.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce16",
     "report": "Docs/ContentExpansion/Reports/CE16.md"
   },
@@ -924,8 +924,8 @@
     "verification": "Адресные EditMode и статические проверки bindings/localization; без запуска Play/native/device автоматизации.",
     "accept": "Автоматические проверки интеграции пройдены, ручные статусы отражены отдельно. Не означает финальную визуальную или релизную приёмку.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce18b",
     "report": "Docs/ContentExpansion/Reports/CE18B.md"
   },
@@ -961,7 +961,7 @@
     "accept": "One authoritative Unknown register; no new inferred coefficients and no claim entire IS data restored.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce19",
     "report": "Docs/ContentExpansion/Reports/CE19.md"
   },
@@ -998,10 +998,10 @@
     "localization": "Reports in RU/EN optional, metric machine names stable.",
     "save": "Bot in-memory save tests not disk proof; refer CE18A R10 save evidence.",
     "verification": "Campaign report has seeds, versions, provider policies, sample sizes, medians/ranges/censoring and explicit failure counts.",
-    "accept": "Only evidence and optional owner-approved change proposals; no direct update to gameplay coefficients in this task.",
+    "accept": "Accepted only as the bounded evidence report8f56e6d:18 interrupted seven-day runs plus6 completed one-day runs in429.48s. No seven-day balance calibration, paid-cohort evidence or automatic coefficient changes claimed. See Reports/CE21.md and CE21_Protocol.md.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce21",
     "report": "Docs/ContentExpansion/Reports/CE21.md"
   },
@@ -1035,7 +1035,7 @@
     "accept": "Звуки доступны в игре, управляются настройками, не создают неограниченные объекты/голоса и не дублируются.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce23",
     "report": "Docs/ContentExpansion/Reports/CE23.md"
   },
@@ -1047,9 +1047,10 @@
     "deps": [
       "CE18A",
       "CE18B",
-      "CE21"
+      "CE21",
+      "CE23"
     ],
-    "scope": "Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными.",
+    "scope": "Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными. Поручение 2026-11-02 разрешает доступные локальные Play/визуальные/производительные проверки и запускаемую desktop-сборку; фиксировать реальные ограничения, не приписывать физические устройства или SDK.",
     "sources": [
       "Docs/ContentExpansion/Contracts/Save_Scope.md",
       "AGENTS.md (поздние поправки)",
@@ -1072,7 +1073,7 @@
     "accept": "По каждому виду проверки есть PASSED/FAILED/NOT_RUN/BLOCKED с evidence. Релизная готовность не выводится автоматически из завершения контента; SDK-подключение отдельно.",
     "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "IN_PROGRESS",
     "branch": "feature/content-ce22",
     "report": "Docs/ContentExpansion/Reports/CE22.md"
   },

@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Current autonomous handoff — 2026-11-02
+
+Accepted checkpoints:CE18A41df8e6 (619/619,65 new file cases);CE14 RU/EN now1029 bindings/language plus existing25 locked-Power unlock hints (69/69 scoped);CE15 055f0f9 (33 assets);CE16/CE18B05367b4 (264/264 presentation);CE19 8c2e849;CE21 8f56e6d (18 interrupted seven-day +6 complete one-day runs, bounded report only);CE23 final39edc5c (15/15 audio,5 original cues). CE22 remains IN_PROGRESS:actual Play discovered a background mapping defect after CE16 acceptance, A10 fix/recheck pending; Windows development build/launch and final visual handoff are not yet accepted. CE20 remains optional future BLOCKED_EXTERNAL_EVIDENCE. No device/SDK/seven-day balance acceptance implied. Read Docs/ContentExpansion/Autonomous_Status.md and Autonomous_Decisions.md; this current handoff supersedes historical next-task/only-issued notes below. Root alone finishes CE22 and Git integration; keep isolated test profiles.
+
 ## Автономное завершение — решение владельца 2026-11-02
 
 Владелец поручил выполнить весь остаток плана без промежуточных подтверждений, включая качественную графику/динамическое отображение и новый CE23 (базовые UI/combat звуки и аудиоменеджер). Разрешены делегирование, ограниченные параллельные работы с разными владельцами файлов, необходимые исправления, исследования референса, технические/Play/визуальные проверки доступными средствами, ограниченные кампании, итоговая локальная сборка и интеграция в dev. Это заменяет прежние запреты на продолжение очереди и требование единственного активного исполнителя. Физические устройства/SDK и приёмку владельцем нельзя объявлять выполненными без evidence. Платные услуги, покупки, push и публикация не входят.

@@ -6,11 +6,11 @@
 
 Управляющий сериализует Git и Unity runner, агенты не переключают ветки и не коммитят общее дерево. Работа идёт на текущей integration feature от 50a2219; логические изменения фиксируются отдельно по владельцам. Решения без участия владельца записываются в Autonomous_Decisions.md, изменения дизайна обосновываются. Дополнительные силы — возможность, не обязательное расширение: сначала цельная версия из 25 сил. Не переписывать неизвестные формулы референса догадкой.
 
-Активны: CE18A технические проверки; CE14 локализация; CE15 арт; CE23 звук. Далее CE16 → CE18B и CE19/CE20 research, CE21 bounded campaign, CE22 финальная проверка/сборка. Прежняя таблица ниже — последняя последовательная приёмка; новые результаты дополняются по факту.
+Актуально:CE18A/CE14/CE15/CE16/CE18B/CE19/CE21/CE23 приняты в указанном ниже объёме. CE22 IN_PROGRESS:после264/264 presentation tests actual Play обнаружил background mapping bug A10; исправление/повторная визуальная проверка и Windows build ещё не приняты. CE20 — опциональный future backlog,BLOCKED_EXTERNAL_EVIDENCE. Полный handoff:Autonomous_Status.md; решения:A01–A11 в Autonomous_Decisions.md. Отсутствует итоговая release/device/balance acceptance.
 
 
 
-Актуально 2026-11-02: CE17 ACCEPTED, feature 6c256e5 / implementation 1f2bca2 / merge ac4f370. Независимо: 97/97, агрегатор 31/31, process checks 6/6, build 0/0. Reports/CE17_Review.md. Единственная следующая выданная задача — CE18A, feature/content-ce18a от dev после commit приёмки. Ниже прежнее описание CE13 сохраняется как история; его указание следующей CE17 заменено этой записью.
+Историческая запись приёмки CE17 (заменена текущей автономной сводкой выше): CE17 ACCEPTED, feature 6c256e5 / implementation 1f2bca2 / merge ac4f370. Независимо: 97/97, агрегатор 31/31, process checks 6/6, build 0/0. Reports/CE17_Review.md. Единственная следующая выданная задача — CE18A, feature/content-ce18a от dev после commit приёмки. Ниже прежнее описание CE13 сохраняется как история; его указание следующей CE17 заменено этой записью.
 
 CE01–CE13 по принятой очереди (включая CE02S) приняты. CE13: feature `3edefc7`, merge `526888b`; независимо 291/291 scoped EditMode, Python 5/5 и compilation up_to_date 0/0. Исполнитель: 651/651 плюс отдельные 28/29 presentation, не полный независимый повтор. Missing P011–P025 icons — CE15/CE16/CE18B; baseline подтверждён по tree, Unity baseline NOT_RUN. Review: Reports/CE13_Review.md. Следующая по очереди и единственная выданная задача — CE17, `feature/content-ce17` от dev после commit приёмки; точный base в сообщении выдачи. Только инфраструктура/адресные проверки, не массовые кампании.
 
@@ -33,14 +33,15 @@ CE01–CE13 по принятой очереди (включая CE02S) прин
 | 13 | CE12 | ACCEPTED | Base 3aa2a0c; feature 831f582; merge 592c887; Reports/CE12_Review.md; 2026-11-02 |
 | 14 | CE13 | ACCEPTED | Base 33357c7; owner decision ebd41f1; feature 3edefc7; merge 526888b; Reports/CE13_Review.md; 2026-11-02 |
 | 15 | CE17 | ACCEPTED | Feature 6c256e5; merge ac4f370; Reports/CE17_Review.md; 2026-11-02 |
-| 16 | CE18A | ISSUED | Prompts/CE18A.md; feature/content-ce18a от принятого dev; точный base в сообщении выдачи; 2026-11-02 |
-| 17 | CE14 | NOT_ISSUED | — |
-| 18 | CE15 | NOT_ISSUED | — |
-| 19 | CE16 | NOT_ISSUED | — |
-| 20 | CE18B | NOT_ISSUED | — |
-| 21 | CE19 | NOT_ISSUED | — |
-| 22 | CE21 | NOT_ISSUED | — |
-| 23 | CE22 | NOT_ISSUED | — |
-| 24 | CE20 | BLOCKED_EXTERNAL_EVIDENCE | — |
+| 16 | CE18A | ACCEPTED | 41df8e6;619/619,65 новых файловых;Reports/CE18A.md |
+| 17 | CE14 | ACCEPTED | b19ef4e+632baaa и locked PowerDex hints;1029 bindings/язык;69/69;Evidence/CE22/UnlockHints |
+| 18 | CE15 | ACCEPTED | 055f0f9;33 assets,33/33 art checks;Reports/CE15.md |
+| 19 | CE16 | ACCEPTED | 05367b4 baseline;264/264 совместно CE18B;A10 background follow-up pending в CE22 |
+| 20 | CE18B | ACCEPTED | 05367b4;264/264;Reports/CE18B.md;не финальная Play/build приёмка |
+| 21 | CE19 | ACCEPTED | 8c2e849;34 source paths/hashes;Reports/CE19.md |
+| 22 | CE21 | ACCEPTED | 8f56e6d;18 partial seven-day +6 complete one-day;ограниченный отчёт,не калибровка |
+| 23 | CE23 | ACCEPTED |39edc5c;15/15 audio,Settings28/28;5 SFX;Reports/CE23.md |
+| 24 | CE22 | IN_PROGRESS | Actual Play/визуальные проверки и Windows development build;A10 pending;управляющий завершает отчёт |
+| 25 | CE20 | BLOCKED_EXTERNAL_EVIDENCE | Опциональная будущая reference-only волна;текущую версию не блокирует |
 
-CE20 не блокирует завершение текущей волны. Статусы в карточках — исходный снимок; актуальные выдачи и приёмки записывать здесь, с base/branch/head и датой.
+CE20 не блокирует завершение текущей волны. Текущие статусы карточек синхронизированы с Task_Index.json через package_plan.py --render-only; архив v2 остаётся историческим снимком. Итоговую CE22 и интеграцию в dev управляющий фиксирует после фактической проверки.

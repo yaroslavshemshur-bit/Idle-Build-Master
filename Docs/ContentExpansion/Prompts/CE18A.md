@@ -8,7 +8,7 @@
 
 ## CE18A — Техническая проверка контента, механик и сохранений
 
-Фаза: D. Зависимости: CE13, CE17. Статус: ISSUED.
+Фаза: D. Зависимости: CE13, CE17. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce18a`. Отчёт: `Docs/ContentExpansion/Reports/CE18A.md`.
 
