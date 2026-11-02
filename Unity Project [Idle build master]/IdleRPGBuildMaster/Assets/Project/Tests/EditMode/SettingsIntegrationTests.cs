@@ -365,13 +365,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(f.VibrationCount,Is.EqualTo(1));Assert.That(f.ShakeCount,Is.EqualTo(1));
             });
         }
-        [Test] public void MandatoryChoiceClosesSettingsAndRejectsGearWithoutPausingCombat()
+        [Test] public void PendingChoiceAllowsSettingsAndCombat()
         {
             WithUI((hero,game,store,account,saves)=>
             {
                 hero.ShowSettings();hero.view.settings.languageOpen.onClick.Invoke();Set(game,"Session",new GameSession(State(true),content));game.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));Call(hero,"Refresh");
                 Assert.That(hero.view.settings.gameObject.activeSelf,Is.False);Assert.That(hero.view.settings.IsLanguageOpen,Is.False);Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.True);
-                hero.view.settingsButton.onClick.Invoke();Assert.That(hero.view.settings.gameObject.activeSelf,Is.False);
+                hero.view.settingsButton.onClick.Invoke();Call(hero,"Refresh");Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);
                 long before=game.Session.CombatMicroseconds;Advance(game,100000);Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(before));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
@@ -500,6 +500,9 @@ namespace IBM.Tests.EditMode
                 Assert.That(mild.g,Is.GreaterThan(strong.g));Assert.That(mild.b,Is.GreaterThan(strong.b));
                 var before=Encode(game.Session);hero.combatFeedback.ClearPresentation();hero.settingsRuntime.Preferences.Update(s=>s.reducedNumbers=false);
                 for(int i=0;i<70;i++)hero.combatFeedback.Observe(1,GameNumber.One,false,true);Call(hero.combatFeedback,"LateUpdate");
+                Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.EqualTo(2));
+                hero.combatFeedback.Observe(1,GameNumber.One,true,true);
+                hero.combatFeedback.FlushActor(1);Call(hero.combatFeedback,"LateUpdate");
                 Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.EqualTo(3));
                 Assert.That(Encode(game.Session),Is.EqualTo(before));Call(hero.combatFeedback,"OnDisable");Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.Zero);
             });

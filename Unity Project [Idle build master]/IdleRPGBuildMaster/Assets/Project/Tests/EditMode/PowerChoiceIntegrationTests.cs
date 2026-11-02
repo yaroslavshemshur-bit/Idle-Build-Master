@@ -79,9 +79,12 @@ namespace IBM.Tests.EditMode
                 foreach(var id in content.Powers.Keys)
                 {
                     var power=session.ReadPowerDescription(id.Value);var card=catalog.Project(power);
-                    Assert.That(card.Level,Is.EqualTo(1));Assert.That(card.Tier,Is.EqualTo(1));
-                    var folder=int.Parse(id.Value.Substring(1))<=10?"PowerIcons":"ContentExpansion";
-                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/"+folder+"/power_"+id.Value+".png");
+                    var index=int.Parse(id.Value.Substring(1));Assert.That(card.Level,Is.EqualTo(1));
+                    Assert.That(card.Tier,Is.EqualTo(index<26?1:2+(index-26)/15));
+                    var arts=new[]{5,6,19,11,23,16,21,13,24,17,14,20,16,22,25};
+                    var iconId=index<26?id.Value:"P"+arts[(index-26)%15].ToString("000");
+                    var folder=int.Parse(iconId.Substring(1))<=10?"PowerIcons":"ContentExpansion";
+                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/"+folder+"/power_"+iconId+".png");
                     Assert.That(expected,Is.Not.Null);Assert.That(catalog.IconFor(id.Value),Is.SameAs(expected));
                     Assert.That(table.ContainsKey(id.Value),Is.True);
                     foreach(var effect in power.Effects)Assert.That(table.ContainsKey(effect.Id.Value+".format"),Is.True);
@@ -198,13 +201,14 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
-        [Test] public void IntegratedPanelBlocksNavigationPreservesSelectionAndUsesOnlySeparateConfirmation()
+        [Test] public void DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation()
         {
             WithHero((hero,port)=>
             {
                 var panel=hero.view.powerChoice;Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(hero.view.dialog.activeSelf,Is.False);
                 panel.cards[1].button.onClick.Invoke();string id=panel.SelectedId;
-                hero.view.tabs[2].onClick.Invoke();hero.view.worldButton.onClick.Invoke();hero.view.settingsButton.onClick.Invoke();hero.view.autoPushButton.onClick.Invoke();
+                hero.view.tabs[0].onClick.Invoke();Call(hero,"Refresh");Assert.That(panel.gameObject.activeSelf,Is.False);
+                hero.view.tabs[2].onClick.Invoke();
                 Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.False);Assert.That(port.calls,Is.Zero);
                 // A changing state revision must not count as a new offer.
                 port.session.Execute(new SetAutoPushCommand("tick",port.session.ReadView().Revision,true));Call(hero,"Refresh");

@@ -42,6 +42,10 @@ namespace IBM.Presentation
             UnityEngine.Application.runInBackground=true;
             if (contentAsset == null || balanceAsset == null || interfaceAsset == null)
                 throw new InvalidOperationException("GameRoot requires content, balance and interface ScriptableObjects.");
+#if UNITY_EDITOR || DEBUG
+            StartDevelopmentLog();
+            Debug.Log("[IBM.Dev] startup "+UnityEngine.Application.version+" profile="+LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath));
+#endif
             interfaceAsset.Validate();
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");

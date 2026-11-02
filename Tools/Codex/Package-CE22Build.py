@@ -4,9 +4,11 @@ import hashlib
 import json
 import subprocess
 import zipfile
+import sys
 
 repo = Path(__file__).resolve().parents[2]
-player = repo / 'Builds/ContentExpansion'
+polish = '--release-polish' in sys.argv
+player = repo / 'Builds' / ('ReleasePolish' if polish else 'ContentExpansion')
 assert (player / 'IdleBuildMaster.exe').is_file(), 'Build the Windows player first.'
 (player / 'Launch-Test.cmd').write_text(
     '@echo off\ncd /d "%~dp0"\nstart "Idle Build Master" "%~dp0IdleBuildMaster.exe" --ibm-save-directory "%~dp0Profile" -logFile "%~dp0Player.log"\n',
@@ -26,6 +28,14 @@ assert (player / 'IdleBuildMaster.exe').is_file(), 'Build the Windows player fir
     'Long-horizon balance remains uncalibrated; no old-save migration is provided.\n'
     'Build notes: Docs/ContentExpansion/Reports/CE22.md and FINAL_Autonomous_Completion.md in the source repository.\n',
     encoding='utf-8')
+if polish:
+    (player / 'README.txt').write_text(
+        'Idle Build Master — Windows Development\n\n'
+        'Распакуйте папку целиком и запустите Launch-Test.cmd. Прогресс сохраняется в Profile.\n'
+        'F8 открывает тестовую панель опыта и кристаллов. Введите сумму и выберите ресурс.\n'
+        'Журнал диагностики находится в Profile/Diagnostics/development.log.\n'
+        '100 сил, 12 улучшений и витрина кристаллов. Платежи и реклама не подключены.\n',
+        encoding='utf-8')
 excluded = {'Profile', 'Logs', 'MonoBleedingEdge.backup', 'BurstDebugInformation_DoNotShip', 'IdleBuildMaster_BackUpThisFolder_ButDontShipItWithYourGame'}
 files = [p for p in player.rglob('*') if p.is_file() and not any(part in excluded for part in p.relative_to(player).parts)
          and p.suffix.lower() not in {'.log', '.pdb'} and p.name != 'PACKAGE_MANIFEST.json']
@@ -34,7 +44,7 @@ records = [{'path': p.relative_to(player).as_posix(), 'bytes': p.stat().st_size,
 manifest = player / 'PACKAGE_MANIFEST.json'
 manifest.write_text(json.dumps({'packagedAtCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
                                'developmentBuild': True, 'files': records}, indent=2), encoding='utf-8')
-archive = player.parent / 'IdleBuildMaster-Windows-Test.zip'
+archive = player.parent / ('IdleBuildMaster-ReleasePolish-Windows.zip' if polish else 'IdleBuildMaster-Windows-Test.zip')
 with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=3) as z:
     for p in sorted(files + [manifest]):
         z.write(p, 'IdleBuildMaster/' + p.relative_to(player).as_posix())

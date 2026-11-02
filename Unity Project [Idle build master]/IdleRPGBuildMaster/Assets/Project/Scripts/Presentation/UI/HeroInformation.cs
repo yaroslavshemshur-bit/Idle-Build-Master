@@ -15,7 +15,7 @@ namespace IBM.Presentation.UI
         {InformationPopup.Ensure(view,catalog).Show(key,read);}
         bool BeginInformation()
         {
-            if(RequiredChoice())return false;
+            if(InputBusy())return false;
             CloseEquipmentInspection();settingsOpen=false;ClearChoices();
             view.dialog.SetActive(true);view.dialogConfirm.gameObject.SetActive(false);return true;
         }
@@ -43,9 +43,19 @@ namespace IBM.Presentation.UI
             if(model==null||index<0||index>=(derived?8:4)||!BeginInformation())return;
             OpenInformation((derived?"derived:":"stat:")+index,()=>{
                 var id=(derived?"derived.":"stat.")+index;
-                string sprite=derived?new[]{"Sword","Sword","Heart","Regen","Shield","Target","Wing","Boot"}[index]:new[]{"str","vit","agi","dex"}[index];
-                return new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index)+(derived?"":"\n\n"+GameLocalization.Text("r03.purchased.info")),catalog.Sprite(derived?"derived.icon."+sprite:sprite))
+                string sprite=derived?new[]{"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed"}[index]:new[]{"str","vit","agi","dex"}[index];
+                var content=new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index)+(derived?"":"\n\n"+GameLocalization.Text("r03.purchased.info")),catalog.Sprite(derived?"derived.icon."+sprite:sprite))
                     .Add(derived?Info("value"):GameLocalization.Text("r03.purchased"),derived?view.derivedValues[index].text:UiNumber.Format(model.Purchases[index].Value));
+                if(derived && index>=4 && index<=6)
+                {
+                    var comparison=model.Actors.FirstOrDefault(a=>a.Hero).Participant?.Comparison;
+                    if(comparison!=null)
+                    {
+                        double ratio=index==4?comparison.HeroBlockReduction:index==5?comparison.HeroHitChance:1-comparison.EnemyHitChance;
+                        content.Add(catalog.Text(comparison.OpponentDefinitionId),UiNumber.Percent(ratio,GameLocalization.Language));
+                    }
+                }
+                return content;
             });
         }
         public void ShowPrimaryParameterInformation(int index)
@@ -116,7 +126,7 @@ namespace IBM.Presentation.UI
                 last=actor;
                 return new InformationContent(GameLocalization.Text("participant.title"),catalog.Text(actor.Hero?"hero":actor.DefinitionId))
                 {Participant=new CombatParticipantPresentation(actor,!model.EncounterActive,!same||!found,effect=>{
-                    if(RequiredChoice())return;
+                    if(InputBusy())return;
                     InformationPopup.Ensure(view,catalog).Push("effect:"+effect.InstanceId+":"+effect.CreatedAt,
                         ()=>ReadEffectInformation(selected.Id,effect,encounter,token));
                 })};

@@ -77,7 +77,7 @@ namespace IBM.Presentation.UI
             var p=d?.Primary;
             var values=p.HasValue?new[]{p.Value.Strength,p.Value.Vitality,p.Value.Agility,p.Value.Dexterity}:null;
             var statKeys=new[]{"str","vit","agi","dex"};
-            for(int i=0;i<4;i++)primaryRows[i].Bind(statKeys[i].ToUpperInvariant(),values==null?T("unavailable"):N(values[i]),Icon(statKeys[i]),rowLight);
+            for(int i=0;i<4;i++)primaryRows[i].Bind(GameLocalization.Text("r03.primary."+i),values==null?T("unavailable"):N(values[i]),Icon(statKeys[i]),rowLight);
             if(values!=null)for(int i=0;i<4;i++)Detail(primaryRows[i],UiNumber.Format(values[i],NumberProfile.Detail,GameLocalization.Language));
             if(d!=null)
             {

@@ -14,7 +14,7 @@ namespace IBM.Tests.EditMode
             {
                 var f=new CE12Fixture();var bytes=new FileSaveStore(directory).ReadCandidatesNewestFirst()[0];
                 var state=f.Binding.Codec.Decode(bytes,f.Catalog,f.Versions);
-                Assert.That(state.Account.UnlockedPowers.Count,Is.EqualTo(25));
+                Assert.That(state.Account.UnlockedPowers.Count,Is.EqualTo(100));
                 Assert.That(state.Combat.Active,Is.True);Assert.That(state.Combat.Actors.Count,Is.EqualTo(variant=="swarm"?7:2));
                 Assert.That(File.ReadAllText(Path.Combine(directory,"CONTROLLED_VISUAL_FIXTURE.txt")),Does.Contain("Not natural progression"));
             }

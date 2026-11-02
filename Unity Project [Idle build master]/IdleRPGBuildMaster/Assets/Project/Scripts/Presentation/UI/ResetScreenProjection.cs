@@ -22,10 +22,9 @@ namespace IBM.Presentation.UI
                 {
                     var q=r.Quotes[i];
                     bool pending=data.PendingUpgradeId==d.Id;
-                    bool approximate=r.PreviewCounts[i]>1;
-                    quotes.Add(new ResetQuoteData((approximate?"~":"")+Format(r.DisplayNext[i]),pending?"...":
-                        (approximate?"~":"")+UiNumber.Format(r.DisplayPrices[i])+
-                        (r.PreviewCounts[i]>1?" (+~"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0&&data.PendingUpgradeId==null,data.PendingUpgradeId!=null));
+                    quotes.Add(new ResetQuoteData(Format(r.DisplayNext[i]),pending?"...":
+                        UiNumber.Format(r.DisplayPrices[i])+
+                        (r.PreviewCounts[i]>1?" (+"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0&&data.PendingUpgradeId==null,data.PendingUpgradeId!=null));
                 }
                 string icon=IconId(d.Id);
                 rows.Add(new ResetUpgradeData(d.Id,"reset.upgrade."+d.Id+".name","reset.upgrade."+d.Id+".description",icon,r.Level,d.Cap,
@@ -54,7 +53,7 @@ namespace IBM.Presentation.UI
             foreach(var candidate in snapshot.Upgrades)if(candidate.Definition.Id==id){row=candidate;break;}
             if(row==null)return null;
             var d=row.Definition;bool maximum=row.Level==d.Cap;
-            var q=row.Quotes[mode];bool affordable=q.Count>0;string estimate=row.PreviewCounts[mode]>1?"~":"";
+            var q=row.Quotes[mode];bool affordable=q.Count>0;
             var content=new InformationContent(GameLocalization.Text("reset.upgrade."+id+".name"),
                 GameLocalization.Text("reset.upgrade."+id+".description"),catalog?.IconFor(IconId(id)));
             content.Add(GameLocalization.Text("r05.level.label"),Level(row.Level,d.Cap));
@@ -62,11 +61,11 @@ namespace IBM.Presentation.UI
             content.Add(GameLocalization.Text("r05.current"),Format(row.DisplayCurrent));
             if(!maximum)
             {
-                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after.level":"r05.preview.level"),estimate+Level(row.Level+row.PreviewCounts[mode],d.Cap));
-                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after":"r05.preview"),estimate+Format(row.DisplayNext[mode]));
-                content.Add(GameLocalization.Text("r05.batch"),estimate+row.PreviewCounts[mode].ToString());
+                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after.level":"r05.preview.level"),Level(row.Level+row.PreviewCounts[mode],d.Cap));
+                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after":"r05.preview"),Format(row.DisplayNext[mode]));
+                content.Add(GameLocalization.Text("r05.batch"),row.PreviewCounts[mode].ToString());
                 content.Add(GameLocalization.Text("r05.price"),snapshot.PendingUpgradeId==id?"...":
-                    (row.PreviewCounts[mode]>1?"~":"")+UiNumber.Format(row.DisplayPrices[mode]));
+                    UiNumber.Format(row.DisplayPrices[mode]));
             }
             content.Add(GameLocalization.Text("r05.balance"),UiNumber.Format(snapshot.Balance));
             content.Add(GameLocalization.Text("r05.status"),GameLocalization.Text(maximum?"r05.maximum":!row.Accessible?"r05.locked":affordable?"r05.available":"r05.insufficient"));

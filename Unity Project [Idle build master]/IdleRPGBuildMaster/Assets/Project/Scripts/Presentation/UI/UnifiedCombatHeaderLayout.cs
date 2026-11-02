@@ -5,7 +5,7 @@ namespace IBM.Presentation.UI
     public sealed class UnifiedCombatHeaderLayout : MonoBehaviour
     {
         public const float LowerInset=0;
-        public RectTransform plaque,settings,collections,reward,auto;
+        public RectTransform plaque,settings,collections,reward,chest,auto;
         public static float ButtonSide(float width,float height)=>.8f*Mathf.Min(width*.155f,(height*.218f-42*width/1206)/3);
         public void Apply()
         {
@@ -16,6 +16,7 @@ namespace IBM.Presentation.UI
             Place(settings,.98f*w-side,top,side,side);
             Place(collections,.98f*w-side,top+side+gap,side,side);
             Place(reward,.98f*w-side,top+2*(side+gap),side,side);
+            Place(chest,.98f*w-side,top+3*(side+gap),side,side);
             // Authoring and lower-window builders place AUTO above panels. Never raise it over an opened modal here.
             Place(auto,.72f*w,(1-LowerWindowLayout.Top)*h+(LowerInset-92)*s,.28f*w,94*s);
         }

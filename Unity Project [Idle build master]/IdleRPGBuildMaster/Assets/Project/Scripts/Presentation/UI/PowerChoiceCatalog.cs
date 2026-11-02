@@ -37,6 +37,16 @@ namespace IBM.Presentation.UI
         public int Level { get; }
         public IBM.Application.PowerDescriptionData Power { get; }
         public string StatusKey {get;}
+        public bool Locked => StatusKey == "powers.browser.locked";
+        public string Summary
+        {
+            get
+            {
+                if (Locked) return Description;
+                var text = GameLocalization.Text(DescriptionKey);
+                return StatusKey == null ? text : GameLocalization.Text(StatusKey) + "\n" + text;
+            }
+        }
         public string Description
         {
             get
@@ -45,7 +55,7 @@ namespace IBM.Presentation.UI
                 if(StatusKey=="powers.browser.locked")
                 {
                     string condition=GameLocalization.Text(Id+".unlock","");
-                    if(condition.Length>0)header+=GameLocalization.Text("power.unlock.format").Replace("{condition}",condition)+"\n";
+                    return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
                 }
                 return header+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
             }

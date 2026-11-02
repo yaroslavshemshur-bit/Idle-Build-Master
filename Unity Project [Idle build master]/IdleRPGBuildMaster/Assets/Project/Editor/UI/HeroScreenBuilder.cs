@@ -288,7 +288,13 @@ namespace IBM.Editor.UI
             var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(path);float sx=texture.width/1280f,sy=texture.height/1280f;
             string[] ids={"hero","goblin","guard","archer","str","vit","agi","dex","exp","crystal","helmet","armor","map","reset","collection","settings"};var meta=new SpriteMetaData[16];
             for(int i=0;i<16;i++){int row=i/4,col=i%4;float x=col*320,y=0,w=320,h=320;
-                if(row==0){float[] xs={0,375,648,975,1280};x=xs[col];w=xs[col+1]-x;y=38;h=342;}
+                if(row==0)
+                {
+                    // Packed actor silhouettes use integer pixels in the original 1254px atlas.
+                    Rect[] actors={new Rect(4,881,356,309),new Rect(365,881,251,253),new Rect(621,881,303,295),new Rect(929,881,268,277)};
+                    meta[i]=new SpriteMetaData{name=ids[i],rect=actors[col],pivot=new Vector2(.5f,.5f),alignment=(int)SpriteAlignment.Center};
+                    continue;
+                }
                 else if(row==1){y=395;h=270;}else if(row==2){y=673;h=260;}else {y=956;h=273;}
                 meta[i]=new SpriteMetaData{name=ids[i],rect=new Rect(x*sx,(1280-y-h)*sy,w*sx,h*sy),pivot=new Vector2(.5f,.5f),alignment=(int)SpriteAlignment.Center};}
 #pragma warning disable 0618

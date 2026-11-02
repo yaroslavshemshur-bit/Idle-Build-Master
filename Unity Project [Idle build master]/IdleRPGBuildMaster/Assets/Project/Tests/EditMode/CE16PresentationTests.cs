@@ -13,13 +13,13 @@ namespace IBM.Tests.EditMode
         const string Root = "Assets/Project/Content/Authoring/Presentation/";
         static T Load<T>(string name) where T : UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(Root+name+".asset");
         static GameContentAsset Content => AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
-        [Test] public void AllTwentyFivePowersUseTheSameExplicitIconsInChoiceAndBrowser()
+        [Test] public void AllHundredPowersUseTheSameExplicitIconsInChoiceAndBrowser()
         {
             var choice=Load<PowerPresentationCatalog>("PowerChoicePresentation");
             var browser=Load<PowerPresentationCatalog>("PowersBrowserPresentation");
-            Assert.That(Content.powers.Length,Is.EqualTo(25));
-            Assert.That(choice.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(25));
-            Assert.That(browser.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(25));
+            Assert.That(Content.powers.Length,Is.EqualTo(100));
+            Assert.That(choice.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(100));
+            Assert.That(browser.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(100));
             foreach(var power in Content.powers)
             {
                 Assert.That(choice.Find(power.id),Is.Not.Null,power.id);
@@ -83,10 +83,17 @@ namespace IBM.Tests.EditMode
         {
             var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
             var eventObject=new GameObject("IsolatedRaycastEvents");
+            var cameraObject=new GameObject("IsolatedRaycastCamera");
+            var target=new RenderTexture(360,780,24);
             try
             {
                 var events=eventObject.AddComponent<UnityEngine.EventSystems.EventSystem>();
-                var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;
+                // Render a real portrait canvas at mouse coordinates that fit on the host display.
+                // Rendering also assigns Graphic.depth when the editor Game view is not visible.
+                var camera=cameraObject.AddComponent<Camera>();
+                camera.enabled=false;camera.orthographic=true;camera.targetTexture=target;
+                var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera=camera;canvas.planeDistance=10;
                 var view=root.GetComponentInChildren<HeroScreenView>(true);var layout=view.GetComponent<UnifiedCombatHeaderLayout>();
                 var raycaster=root.GetComponent<UnityEngine.UI.GraphicRaycaster>();
                 Canvas.ForceUpdateCanvases();layout.Apply();Canvas.ForceUpdateCanvases();
@@ -95,14 +102,22 @@ namespace IBM.Tests.EditMode
                     modal.gameObject.SetActive(true);modal.SetAsLastSibling();
                     if(modal==view.settings.transform)view.settings.Reflow();
                     layout.Apply();Canvas.ForceUpdateCanvases();yield return null;
-                    var pointer=new UnityEngine.EventSystems.PointerEventData(events){position=RectTransformUtility.WorldToScreenPoint(null,layout.auto.TransformPoint(layout.auto.rect.center))};
+                    Canvas.ForceUpdateCanvases();camera.Render();
+                    var pointer=new UnityEngine.EventSystems.PointerEventData(events){position=RectTransformUtility.WorldToScreenPoint(camera,layout.auto.TransformPoint(layout.auto.rect.center))};
+                    Assert.That(camera.pixelRect.Contains(pointer.position),Is.True,"AUTO centre must be inside the rendered portrait.");
                     var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();raycaster.Raycast(pointer,hits);
                     Assert.That(hits.Count,Is.GreaterThan(0),"point="+pointer.position+" screen="+Screen.width+"x"+Screen.height+" canvas="+canvas.pixelRect+" auto="+layout.auto.rect+" registered="+UnityEngine.UI.GraphicRegistry.GetGraphicsForCanvas(canvas).Count);Assert.That(hits[0].gameObject.transform.IsChildOf(modal),Is.True,hits[0].gameObject.name);
-                    modal.gameObject.SetActive(false);layout.Apply();Canvas.ForceUpdateCanvases();yield return null;hits.Clear();raycaster.Raycast(pointer,hits);
+                    modal.gameObject.SetActive(false);layout.Apply();Canvas.ForceUpdateCanvases();yield return null;Canvas.ForceUpdateCanvases();camera.Render();hits.Clear();raycaster.Raycast(pointer,hits);
                     Assert.That(hits.Count,Is.GreaterThan(0));Assert.That(hits[0].gameObject.transform.IsChildOf(layout.auto),Is.True,hits[0].gameObject.name);
                 }
             }
-            finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(eventObject);}
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(eventObject);
+                UnityEngine.Object.DestroyImmediate(cameraObject);
+                target.Release();UnityEngine.Object.DestroyImmediate(target);
+            }
         }
         [TestCase(1206,2622)] [TestCase(1080,1800)]
         public void HeaderLayoutKeepsAutoBelowOpenedModalWithoutMovingOrDisablingIt(int width,int height)
