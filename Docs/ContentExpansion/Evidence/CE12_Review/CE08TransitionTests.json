@@ -1,0 +1,68 @@
+{
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.CE08TransitionTests",
+  "utc": "2026-11-02T00:39:14.1820760Z",
+  "result": {
+    "status": "completed",
+    "duration": 2.87,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.CompletedActorSpeedChangeReconcilesWithoutReschedulingAttackClock",
+        "Status": "Passed",
+        "Duration": 0.3963396,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",False)",
+        "Status": "Passed",
+        "Duration": 0.4579537,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",True)",
+        "Status": "Passed",
+        "Duration": 0.3568322,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",False)",
+        "Status": "Passed",
+        "Duration": 0.3492131,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",True)",
+        "Status": "Passed",
+        "Duration": 0.3401126,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",False)",
+        "Status": "Passed",
+        "Duration": 0.3254955,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",True)",
+        "Status": "Passed",
+        "Duration": 0.3164452,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}

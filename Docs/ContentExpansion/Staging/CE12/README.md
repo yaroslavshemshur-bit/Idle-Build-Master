@@ -1,5 +1,7 @@
 # CE12 — production catalog handoff
 
+Принято управляющим: feature 831f582, merge 592c887. Независимые 221/221 EditMode, publication 1/1 с asset byte parity, Python 5/5. [Review](../../Reports/CE12_Review.md).
+
 CE12 публикует единый `Assets/Project/Content/Authoring/GameContent.asset`: 4 locations, 40 ordinary +4 boss stages, 400 ordinary +4 boss encounters, 1154 enemies, 55 effects, P001–P025, четыре named items и шесть procedural slot definitions. Существующие GUID/names, Location01 world/rewards/milestones и коэффициенты сохранены. SO schemaVersion=1 отличается от save Schema7.
 
 Явная authoring-команда `IBM.Tests.EditMode.CE12PublicationTests.PublishAcceptedFragments` (`include_explicit=true`, exact method filter) повторяемо собирает CE03 + CE05–CE11 через принятые reference-composed packages и реальные CombatMath/CombatStatResolver fallback stats. Она пишет production asset и добавляет только утверждённые offer/gate parameters в BalanceTuning. Runtime JSON/staging loader отсутствует. Normal CE12 tests читают загруженный persisted asset без clone/corrections; negative compiler probes используют отдельные clones. Legacy CE04–CE11 staging probes отдельно выделяют исходный Location01 slice и базовые parameters, затем добавляют свои fragments; они не являются доказательством production binding.

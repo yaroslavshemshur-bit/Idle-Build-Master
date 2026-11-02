@@ -1,0 +1,15 @@
+{
+  "after": [
+    "E0ABDB1A1EB1E3EA59CECB42E911C9FAE366D29C8D63EFE165A14C46EB76B86E",
+    "0988BF20261208B17A631F8750439C705570F45D1C4A6E0D4CCC983961119F6F"
+  ],
+  "before": [
+    "E0ABDB1A1EB1E3EA59CECB42E911C9FAE366D29C8D63EFE165A14C46EB76B86E",
+    "0988BF20261208B17A631F8750439C705570F45D1C4A6E0D4CCC983961119F6F"
+  ],
+  "paths": [
+    "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Content\\Authoring\\GameContent.asset",
+    "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Content\\Authoring\\Tuning\\BalanceTuning.asset"
+  ],
+  "equal": true
+}

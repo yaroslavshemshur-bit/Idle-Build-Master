@@ -637,7 +637,7 @@
 
 ## CE12 — Единая компиляция GameContent и world traversal до D280
 
-Фаза: C. Зависимости: CE04, CE05, CE06, CE07, CE08, CE09, CE10, CE11, CE02S. Статус: ISSUED.
+Фаза: C. Зависимости: CE04, CE05, CE06, CE07, CE08, CE09, CE10, CE11, CE02S. Статус: ACCEPTED.
 
 Ветка: `feature/content-ce12`. Отчёт: `Docs/ContentExpansion/Reports/CE12.md`.
 
@@ -709,7 +709,7 @@
 
 ## CE13 — Связать прогресс, открытия и источники C006–C008
 
-Фаза: C. Зависимости: CE12. Статус: NOT_ISSUED.
+Фаза: C. Зависимости: CE12. Статус: ISSUED.
 
 Ветка: `feature/content-ce13`. Отчёт: `Docs/ContentExpansion/Reports/CE13.md`.
 
@@ -725,6 +725,9 @@
 - `Docs/ContentExpansion/Contracts/Save_Transition.md (результат CE02S)`
 - `Docs/ContentExpansion/Staging/CE06/README.md`
 - `Docs/ContentExpansion/Staging/CE07/README.md`
+- `Docs/ContentExpansion/Staging/CE12/README.md`
+- `Docs/ContentExpansion/Staging/CE12/CE13_Handoff.json`
+- `Docs/ContentExpansion/Reports/CE12_Review.md`
 
 **ID / сущности.** P011–P025 eligibility; C006/C007/C008; boss2→compression, boss3→overkill(+limit after purchase), boss4→amp.str/vit/agi/dex; C002/3→equipment
 
@@ -734,10 +737,13 @@
 - `Scripts/Domain/LocationProgression.cs`
 - `Tests/EditMode`
 - `No new ResetBalanceTuning rows`
+- `Scripts/Presentation/GameRoot.cs и production composition path — только CE13 observation/damage/Progress policies`
+- `Scripts/Application/CatalogGameplayLoop.cs и необходимые domain combat commit hooks — только per-action observation/atomic ingestion`
+- `Минимально необходимые account state / SaveSnapshotDto strict поля для Progress; документировать в Contracts/Save_Transition.md`
 
 **Порядок работы.**
 
-1. Apply once-only progress factors D80–D280 and power unlock eligibility on battle commits
+1. Проверить фактический ранний Progress path и подключить account once-only entitlements/grants/EXP factor для полного D10–280 по World contract. Сохранить правила D10–70; не считать metadata выплатой и не дублировать существующий путь. Reaching threshold открывает reward после triggering battle payout; сохранить действующую семантику claim.
 2. Ensure account max fully resolved stats, cumulative ResolvedDamage and carry ownership checkpoint unlock semantics
 3. Enable C006–C008 from exact item definition first acquisition; C004 counts every newly awarded instance, including dual drop
 4. Retain existing C002 tier3 no VIT, C003 boss1-only, manual claims, unlock gates without free purchase
@@ -745,6 +751,10 @@
 6. Проверить обычные открытия в профиле новой версии: below/equal/above threshold, временный пик статов, reload, неизменность generated offer и отсутствие повторной выплаты. Ретроспективные открытия из старого каталога исключены.
 7. Подключить принятый achievement API после committed action/stat transition до потери temporary peak и до нового offer. Проверить применение баффа и expiry внутри одного длинного batch против раздельного advance: unlock должен сохраниться в обоих случаях, включая reload/reset, без mutation готового offer. Единственного end-frame snapshot недостаточно; CE06 пока содержит только явный API.
 8. Подключить CE07 opt-in cumulative incoming ResolvedDamage accounting вместе с combat/scheduler/RNG commit; проверить fatal hit, miss, self-redirect, несколько действий в batch, reload/reset и отсутствие повторного ingestion. Final-batch stat observation не заменяет требование учитывать промежуточные temporary peaks.
+9. Использовать CE12 production catalog/strict binding и CE13_Handoff.json: 28 Progress mappings, 400 source profiles, 12 achievement gates, boss/item sources. Не копировать fixture-only каталог и не читать Docs JSON как runtime источник.
+10. Для Progress проверить несколько crossed tiers при compression, точный утверждённый factor каждого tier, порядок triggering payout→eligibility/grant по контракту, account once-only при farm/reset/reload/повторной команде. Не выдавать награды при decode; ранние D10–70 обязательны к проверке наряду с D80–280.
+11. При необходимости минимально расширить account state/DTO/strict validation для долговечных Progress entitlements; явно описать поля/инварианты в Save_Transition и проверить roundtrip/negative input. Это не разрешение на legacy migration, ослабление hash или автоматический сброс профиля.
+12. Подключить policies в настоящий production composition root/gameplay loop. Проверки должны проходить через фактическое production wiring; явный вызов ObserveStatAchievements только из теста не завершает CE13. Сравнить длинный batch и раздельные actions, включая buff apply/expiry внутри одного batch и заранее сформированный offer.
 
 **Арт.** Reusing I002–I004 item icons for C006–C008; no new reward panels.
 
@@ -752,13 +762,13 @@
 
 **Сохранения.** Claimed rewards, gates, stat high water, pending offers persist across reset/reload; no retroactive offline bonus.
 
-**Проверки.** Tests D milestones crossing/compression, 12 achievement exact threshold and first account grant, C006–8 first acquisition, boss gates, no C003 on bosses2–4.
+**Проверки.** Tests D milestones crossing/compression, 12 achievement exact threshold and first account grant, C006–8 first acquisition, boss gates, no C003 on bosses2–4. Production-wired tests; 28 Progress tiers including D10–70, compressed crossings and payout order; long batch vs split temporary peaks; incoming damage accounting once with atomic commit; negative DTO/roundtrip for any added persistent fields.
 
 **Критерии приёмки.** Existing 16 permanent upgrades unchanged in price/cap, formerly unreachable gates become obtainable; no duplicated collection/stat reward.
 
 **Порядок исполнения.** Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.
 
-**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.
+**Примечания.** Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Production asset/stamp принят CE12. Не менять GameContent.asset/BalanceTuning, коэффициенты/цены/лимиты и 16 reset lines ради тестов. Не расширять visual/localization/art scope и не начинать CE14/CE17/CE18. Новое неразрешённое игровое решение вернуть управляющему одним конкретным вопросом.
 
 
 ---

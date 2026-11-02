@@ -1,6 +1,6 @@
 # Управленческий трекер расширения
 
-CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08, CE09, CE10 и CE11 приняты. CE11: feature `7d7e181`, merge `62f8279`; независимо 94/94 scoped EditMode, 7/7 Python, byte parity и compilation up_to_date 0/0. Исполнитель: 269/269, не полный независимый повтор. Reports/CE11_Review.md. Единственная следующая задача — CE12 в `feature/content-ce12` от dev после фиксации приёмки; точный base в сообщении выдачи. CE12 подключает production каталог/версии/strict codec; CE13 сохраняет свою область meta/observation/Progress grants. UI worldCamera остаётся CE18B; миграция старых сейвов не требуется.
+CE01–CE12 по принятой очереди (включая CE02S) приняты. CE12: feature `831f582`, merge `592c887`; независимо 221/221 scoped EditMode, publication 1/1 и byte parity обоих assets, Python 5/5, compilation up_to_date 0/0. Исполнитель 555/555 — не полный независимый повтор. Production каталог и Schema7 strict binding подключены. Единственная следующая задача — CE13 в `feature/content-ce13` от dev после commit приёмки; точный base в сообщении выдачи. CE13 завершает production observation/damage/Progress D10–280 и meta verification. UI worldCamera — CE18B; миграция старых сейвов не требуется.
 
 | Очередь | ID | Статус | Принятый commit / evidence |
 |---:|---|---|---|
@@ -16,8 +16,8 @@ CE01, CE02, CE02S, CE04, CE03, CE05, CE06, CE07, CE08, CE09, CE10 и CE11 при
 | 10 | CE09 | ACCEPTED | Base 94b0623; feature abb5bd1; merge 646f73b; Reports/CE09_Review.md; 2026-11-02 |
 | 11 | CE10 | ACCEPTED | Base 868ee4e; feature 99905da; merge e1fa939; Reports/CE10_Review.md; 2026-11-02 |
 | 12 | CE11 | ACCEPTED | Base 3c952c1; feature 7d7e181; merge 62f8279; Reports/CE11_Review.md; 2026-11-02 |
-| 13 | CE12 | ISSUED | Prompts/CE12.md; feature/content-ce12 от dev после приёмки CE11; точный base в сообщении выдачи; 2026-11-02 |
-| 14 | CE13 | NOT_ISSUED | — |
+| 13 | CE12 | ACCEPTED | Base 3aa2a0c; feature 831f582; merge 592c887; Reports/CE12_Review.md; 2026-11-02 |
+| 14 | CE13 | ISSUED | Prompts/CE13.md; feature/content-ce13 от dev после CE12; точный base в сообщении выдачи; 2026-11-02 |
 | 15 | CE17 | NOT_ISSUED | — |
 | 16 | CE18A | NOT_ISSUED | — |
 | 17 | CE14 | NOT_ISSUED | — |
