@@ -1,0 +1,13 @@
+{
+    "mechanicalHash": "e1240a0c241452eed1ed5b60b2a3a4ebbc244387a67bc190c772bf7a5051acf2",
+    "balanceHash": "4543beab0b7e5c02542063b930170c5e52b19077b1b8109ea7b92e643d1b125b",
+    "resetTuningHash": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+    "locations": 4,
+    "stages": 44,
+    "encounters": 404,
+    "enemies": 1154,
+    "effects": 55,
+    "powers": 25,
+    "items": 10,
+    "rewardProfiles": 391
+}

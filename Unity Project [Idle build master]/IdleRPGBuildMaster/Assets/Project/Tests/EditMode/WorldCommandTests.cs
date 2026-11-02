@@ -24,7 +24,7 @@ namespace IBM.Tests.EditMode
         byte[] Encode(GameSession s)=>new UnityJsonSaveCodec().Encode(s.CaptureAtSafePoint(),content);
         FarmStageCommand Farm(GameSession s,string target=null,string run=null,string current=null)=>new FarmStageCommand(Guid.NewGuid().ToString("N"),s.ReadView().Revision,run??"world-run",current??content.StartingStageId.Value,new ContentId(target??content.StartingStageId.Value));
         [Test] public void ProjectionNeverChangesSnapshot()
-        {var s=new GameSession(State(),content);var before=Encode(s);for(int i=0;i<8;i++)s.ReadWorldScreen();CollectionAssert.AreEqual(before,Encode(s));Assert.AreEqual(1,s.ReadWorldScreen().Locations.Count);Assert.AreEqual(11,s.ReadWorldScreen().Locations[0].Stages.Count);}
+        {var s=new GameSession(State(),content);var before=Encode(s);for(int i=0;i<8;i++)s.ReadWorldScreen();CollectionAssert.AreEqual(before,Encode(s));Assert.AreEqual(content.Locations.Count,s.ReadWorldScreen().Locations.Count);Assert.AreEqual(11,s.ReadWorldScreen().Locations[0].Stages.Count);}
         [Test] public void SuccessfulFarmStartsFreshEncounterAndTurnsOffAutoPush()
         {var s=new GameSession(State(),content);Assert.AreEqual(CommandStatus.Applied,s.Execute(Farm(s),purchaseBalance:balance).Status);var state=s.CaptureAtSafePoint();Assert.IsFalse(state.Run.AutoPush);Assert.IsTrue(state.Combat.Active);Assert.IsNotEmpty(state.Combat.PendingEvents);}
         [Test] public void InaccessibleFarmLeavesAllStateUnchanged()

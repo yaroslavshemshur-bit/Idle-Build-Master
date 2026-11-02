@@ -35,8 +35,8 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 6;
-        public const int ExpansionSchemaVersion = 7; // CE12 binds the production stamp/catalog together.
+        public const int CurrentSchemaVersion = 7;
+        public const int ExpansionSchemaVersion = 7;
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
         public string[] pendingEquipment;

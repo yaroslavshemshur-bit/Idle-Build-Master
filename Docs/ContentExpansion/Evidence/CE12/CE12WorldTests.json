@@ -1,0 +1,153 @@
+{
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-02T00:28:23.680203Z",
+  "filter": "IBM.Tests.EditMode.CE12WorldTests",
+  "result": {
+    "status": "completed",
+    "duration": 5.95,
+    "summary": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(1,False)",
+        "Status": "Passed",
+        "Duration": 0.1722702,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(1,True)",
+        "Status": "Passed",
+        "Duration": 0.1180576,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(2,False)",
+        "Status": "Passed",
+        "Duration": 0.1204042,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(2,True)",
+        "Status": "Passed",
+        "Duration": 0.1249607,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(3,False)",
+        "Status": "Passed",
+        "Duration": 0.1299618,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(3,True)",
+        "Status": "Passed",
+        "Duration": 0.1372094,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(4,False)",
+        "Status": "Passed",
+        "Duration": 0.1821528,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(4,True)",
+        "Status": "Passed",
+        "Duration": 0.1673035,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.RealOverkillStopsBeforeEveryMandatoryBoss(1)",
+        "Status": "Passed",
+        "Duration": 0.0945141,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.RealOverkillStopsBeforeEveryMandatoryBoss(2)",
+        "Status": "Passed",
+        "Duration": 0.0961434,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.RealOverkillStopsBeforeEveryMandatoryBoss(3)",
+        "Status": "Passed",
+        "Duration": 0.124048,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.RealOverkillStopsBeforeEveryMandatoryBoss(4)",
+        "Status": "Passed",
+        "Duration": 0.291931,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ResetAndReloadKeepDiscoveryButRequireAllPreviousBossesInCurrentRun(2)",
+        "Status": "Passed",
+        "Duration": 0.1164827,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ResetAndReloadKeepDiscoveryButRequireAllPreviousBossesInCurrentRun(3)",
+        "Status": "Passed",
+        "Duration": 0.1343498,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.ResetAndReloadKeepDiscoveryButRequireAllPreviousBossesInCurrentRun(4)",
+        "Status": "Passed",
+        "Duration": 0.1795681,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.TransactionTraversalTo280PreservesChoicesSourceRewardsAndUnlockWithoutOwnership(1,0,7)",
+        "Status": "Passed",
+        "Duration": 0.6713941,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.TransactionTraversalTo280PreservesChoicesSourceRewardsAndUnlockWithoutOwnership(3,0,7)",
+        "Status": "Passed",
+        "Duration": 0.7465476,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.TransactionTraversalTo280PreservesChoicesSourceRewardsAndUnlockWithoutOwnership(10,0,7)",
+        "Status": "Passed",
+        "Duration": 1.3651736,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12WorldTests.TransactionTraversalTo280PreservesChoicesSourceRewardsAndUnlockWithoutOwnership(1,1,6)",
+        "Status": "Passed",
+        "Duration": 0.5602461,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60"
+}

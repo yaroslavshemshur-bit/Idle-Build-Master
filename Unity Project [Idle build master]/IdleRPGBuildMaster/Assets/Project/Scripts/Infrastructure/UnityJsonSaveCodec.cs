@@ -21,8 +21,10 @@ namespace IBM.Infrastructure
         private const string FormatId = "IBM.LocalSave.JSON.v1";
         private const int MaxPayloadBytes = 16 * 1024 * 1024;
         private readonly ISaveCompatibilityHandler _compatibility;
+        private readonly string _expectedResetTuningHash;
 
-        public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null) => _compatibility = compatibility;
+        public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null, string expectedResetTuningHash = null)
+        { _compatibility = compatibility; _expectedResetTuningHash = expectedResetTuningHash; }
 
         public byte[] Encode(GameState snapshot, ContentCatalog catalog)
         {
@@ -48,12 +50,15 @@ namespace IBM.Infrastructure
             if(envelope.formatId!=FormatId)throw new IncompatibleSaveException("Unsupported save envelope version.");
             var dto = JsonUtility.FromJson<GameSnapshotDto>(envelope.payloadJson);
             if (dto == null || dto.schemaVersion != envelope.schemaVersion) throw new InvalidOperationException("Save schema header mismatch.");
+            if (_expectedResetTuningHash != null && dto.resetTuningHash != _expectedResetTuningHash)
+                throw new IncompatibleSaveException("Reset balance changed; saved bytes retained.");
             bool needsTransform = dto.schemaVersion != expectedVersions.Schema || dto.rulesVersion != expectedVersions.Rules ||
                 dto.numericVersion != expectedVersions.Numeric || dto.rngVersion != expectedVersions.Rng ||
                 dto.contentVersion != expectedVersions.Content || dto.mechanicalHash != catalog.MechanicalHash;
             if (needsTransform)
             {
-                if (_compatibility == null || !_compatibility.CanTransform(dto, expectedVersions, catalog.MechanicalHash))
+                if (expectedVersions.Content == "content-expansion-v1" ||
+                    _compatibility == null || !_compatibility.CanTransform(dto, expectedVersions, catalog.MechanicalHash))
                     throw new IncompatibleSaveException("Save requires a content/rules/schema migration before activation.");
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }

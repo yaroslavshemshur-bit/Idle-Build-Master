@@ -34,7 +34,7 @@ namespace IBM.Tests.EditMode
             Fragments = new[] { "P011", "P012", "P013" }.Select(id => Read<Fragment>(Staging+id+".json")).ToArray();
             WorldData = Read<World>("Docs/ContentExpansion/Fixtures/CE03/location-02.json");
             var tuning = AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset");
-            var parameters = tuning.Parameters.Select(p => new KeyValuePair<ContentId,BalanceValue>(Id(p.id),
+            var parameters = BaselineParameters(tuning).Select(p => new KeyValuePair<ContentId,BalanceValue>(Id(p.id),
                 new BalanceValue(p.kind, GameNumber.Parse(p.coefficient,p.exponent)))).ToList();
             foreach (var fragment in Fragments)
                 foreach (var p in fragment.balanceParameters)
@@ -42,6 +42,9 @@ namespace IBM.Tests.EditMode
                         new BalanceValue(EnumValue<BalanceValueKind>(p.kind),GameNumber.Parse(p.coefficient,p.exponent))));
             Balance = new BalanceCatalog(tuning.Revision, parameters);
             Asset = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset"));
+            // Keep historical staging tests isolated after CE12 production publication.
+            // CE12 tests load the full persisted asset without this slice or corrections.
+            CE12PublicationTests.SliceFirstLocation(Asset);
             Asset.contentVersion = "content-expansion-v1";
             // Accepted CE04 fixture correction only; the production ordinal correction belongs to CE12.
             foreach (var effect in Asset.effects)
@@ -61,6 +64,10 @@ namespace IBM.Tests.EditMode
             Catalog = Compile();
         }
         public ContentCatalog Compile() => Asset.Compile(new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))), Balance);
+        internal static IEnumerable<BalanceParameter> BaselineParameters(BalanceTuningAsset tuning) =>
+            tuning.Parameters.Where(p=>!p.id.StartsWith("power.achievement.",StringComparison.Ordinal) &&
+                (!p.id.StartsWith("power.offer.weight.",StringComparison.Ordinal) ||
+                 string.CompareOrdinal(p.id.Substring("power.offer.weight.".Length),"P010")<=0));
         public void Dispose() => UnityEngine.Object.DestroyImmediate(Asset);
         public static EffectRecord ToEffect(Effect e) => new EffectRecord {
             id=e.id, trigger=EnumValue<EffectTrigger>(e.trigger),operation=EnumValue<EffectOperation>(e.operation),

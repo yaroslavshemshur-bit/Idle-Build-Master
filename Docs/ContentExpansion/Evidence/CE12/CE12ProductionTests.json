@@ -1,0 +1,167 @@
+{
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-02T00:28:14.8434841Z",
+  "filter": "IBM.Tests.EditMode.CE12ProductionTests",
+  "result": {
+    "status": "completed",
+    "duration": 3.2,
+    "summary": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.AllStagedPowerEffectsAndApprovedBalanceParametersArePublishedExactly",
+        "Status": "Passed",
+        "Duration": 0.4006708,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(1,\"hobgoblin-bulwark\")",
+        "Status": "Passed",
+        "Duration": 0.096509,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(2,\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.0702179,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(3,\"scout-charm\")",
+        "Status": "Passed",
+        "Duration": 0.1495346,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.EveryStage8HasIndependentNamedAndProceduralGroups(4,\"warden-heart\")",
+        "Status": "Passed",
+        "Duration": 0.0897465,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"duplicate\")",
+        "Status": "Passed",
+        "Duration": 0.1542629,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"missing-reference\")",
+        "Status": "Passed",
+        "Duration": 0.1393276,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"negative-chance\")",
+        "Status": "Passed",
+        "Duration": 0.1652668,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"nan-chance\")",
+        "Status": "Passed",
+        "Duration": 0.1395971,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.FinalGraphCompilerRejectsInvalidAuthoring(\"unsupported-tuple\")",
+        "Status": "Passed",
+        "Duration": 0.1378628,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.LoadedProductionCatalogHasCompleteUniqueGraphAndExactStamp",
+        "Status": "Passed",
+        "Duration": 0.1047635,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.Location01DataAndBothAssetGuidsSurvivePublication",
+        "Status": "Passed",
+        "Duration": 0.113335,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionBypassActuallyReducesEnemyBlock(\"P005\",\"P005.block-bypass\")",
+        "Status": "Passed",
+        "Duration": 0.1065872,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionBypassActuallyReducesEnemyBlock(\"P007\",\"P007.block-bypass\")",
+        "Status": "Passed",
+        "Duration": 0.0905024,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"quarry-sigil\")",
+        "Status": "Passed",
+        "Duration": 0.1421517,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"scout-charm\")",
+        "Status": "Passed",
+        "Duration": 0.0712011,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionNamedItemEffectsUseActualEquippedInstance(\"warden-heart\")",
+        "Status": "Passed",
+        "Duration": 0.0976656,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionP009AccuracyFiveFeedsP017ConversionWithoutBlockMultiplier",
+        "Status": "Passed",
+        "Duration": 0.0903679,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(2,240)",
+        "Status": "Passed",
+        "Duration": 0.1529645,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(3,310)",
+        "Status": "Passed",
+        "Duration": 0.1679586,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12ProductionTests.ProductionWorldMatchesAcceptedSourceAndRealFallbackResolvers(4,360)",
+        "Status": "Passed",
+        "Duration": 0.1752581,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "testedSourceCommit": "e4b2c44bfbf06b3795c43c419c585c1a3080ef60"
+}

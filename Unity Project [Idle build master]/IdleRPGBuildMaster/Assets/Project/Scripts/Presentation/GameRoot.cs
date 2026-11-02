@@ -42,28 +42,23 @@ namespace IBM.Presentation
             UnityEngine.Application.runInBackground=true;
             if (contentAsset == null || balanceAsset == null || interfaceAsset == null)
                 throw new InvalidOperationException("GameRoot requires content, balance and interface ScriptableObjects.");
-            Balance = balanceAsset.Compile();
             interfaceAsset.Validate();
-            // The catalog includes future-trigger definitions. The gameplay loop rejects an
-            // owned effect until its execution handler is installed.
-            var authoredOperations = new HashSet<EffectOperation>();
-            foreach (EffectOperation operation in Enum.GetValues(typeof(EffectOperation)))
-                authoredOperations.Add(operation);
-            Content = contentAsset.Compile(authoredOperations, Balance);
-            var versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion, GameNumber.NumericVersion, Pcg32.AlgorithmVersion,
-                contentAsset.contentVersion);
+            var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
+            if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
+            var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()));
+            Balance = binding.Balance;
+            Content = binding.Content;
+            var versions = binding.Versions;
             var store = new FileSaveStore(Path.Combine(UnityEngine.Application.persistentDataPath, "saves"));
             // Version mismatch must preserve existing files and fail explicitly, never reset an epoch.
-            _saves = new SaveCoordinator(new UnityJsonSaveCodec(new CarrySaveCompatibility(Content)), store, Content, versions);
+            _saves = binding.CreateSaves(store);
             bool restoring = _saves.HasExistingProfile;
             var state = !restoring
                 ? NewGame(Content, versions)
                 : _saves.RestoreOrThrow();
-            var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
-            if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
-            Session = new GameSession(state, Content,ResetTuning.Compile(resetTuning.Compile()),shopAsset.Compile());
+            Session = new GameSession(state, Content,binding.ResetTuning,shopAsset.Compile());
             ConfirmShopSnapshot(Session.CaptureAtSafePoint());
             confirmedRewards=state.Account.Rewards.Copy();
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
