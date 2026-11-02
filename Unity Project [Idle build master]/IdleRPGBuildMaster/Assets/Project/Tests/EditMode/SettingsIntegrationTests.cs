@@ -416,12 +416,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(hero.view.autoPush.text,Is.EqualTo("AUTO"));Assert.That(saves.Bytes,Is.Empty);
             });
         }
-        [Test] public void UnconfiguredAccountUsesRealServiceAndAuthoredAudioRemainsExplicitlySilent()
+        [Test] public void UnconfiguredAccountUsesRealServiceAndBasicAudioHasAuthoredClips()
         {
             WithUI((hero,game,store,account,saves)=>
             {
                 Assert.That(hero.settingsRuntime.catalog.googlePlayConfigured,Is.False);Assert.That(hero.settingsRuntime.catalog.music,Is.Null);
-                Assert.That(hero.settingsRuntime.catalog.soundCues.All(c=>c.clip==null),Is.True);
+                Assert.That(hero.settingsRuntime.catalog.soundCues.Select(c=>c.id),Is.EquivalentTo(new[]{"ui.click","hit","hero.hit","ui.confirm","ui.reject"}));
+                Assert.That(hero.settingsRuntime.catalog.soundCues.All(c=>c.clip!=null),Is.True);
                 using(var actual=new GooglePlayAccountService(false)){actual.Check();actual.Connect();Assert.That(actual.State,Is.EqualTo(AccountConnectionState.NotConfigured));Assert.That(actual.Profile,Is.Null);}
                 hero.ShowSettings();var w=hero.view.settings;Assert.That(w.connect.interactable,Is.False);Assert.That(w.profileName.text,Is.Empty);Assert.That(w.avatar.texture,Is.Null);
             });
