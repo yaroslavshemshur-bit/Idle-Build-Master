@@ -830,6 +830,10 @@ namespace IBM.Application
                         draft.Run.SelectedStageId = next.StageIds[0];
                         draft.Account.DiscoveredStages.Add(draft.Run.SelectedStageId);
                     }
+                    else if(next == null)
+                    {
+                        draft.Run.AutoPush = false;
+                    }
                 }
             }
             draft.Combat.EncounterRewardClaimed = true;

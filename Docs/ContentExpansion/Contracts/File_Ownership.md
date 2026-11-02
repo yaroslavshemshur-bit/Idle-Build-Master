@@ -30,3 +30,7 @@ CE08 rework принят: feature e07ac84, merge 6859e74, Reports/CE08_Recheck.m
 ## CE09: принятый адресный runtime fix
 
 Feature abb5bd1, merge 646f73b: управляющий принимает GameSession.IsAccessible / AdjacentLocation / межлокационный Auto Push по действующему World contract. В отчёте исполнителя указано отдельное разрешение владельца на этот fix; независимая проверка — Reports/CE09_Review.md. Исключение закрыто приёмкой, общего владения runtime CE10/CE11 не получают. Они используют принятый механизм и возвращают обнаруженные новые блокеры управляющему. Production catalog/stamp/binding остаются CE12/CE13.
+
+## CE11: адресное разрешение владельца на terminal Auto Push
+
+2026-11-02, после сдачи afb45bb: владелец разрешил узкий fix terminal Auto Push после Boss4 в feature/content-ce11. Разрешено в GameSession.ResolveEncounterClear выключать Auto Push при completed final Boss без следующей Location, сохраняя completed snapshot и однократность наград; повторить затронутые EditMode-регрессии. Баланс, production wiring, merge/push и CE12 исключены. Это адресное исключение, а не передача общего владения runtime.
