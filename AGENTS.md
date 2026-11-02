@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Текущая Windows-поставка 100 сил — 2026-11-02
+
+Актуальный запуск: Builds/ReleasePolish/Launch-Test.cmd. Список изменений и подтверждения — Docs/ReleasePolish/Delivery.md. Поставки CE22 и сведения о 25 силах ниже являются историей предыдущей версии. Для этой версии подтверждён отдельный строго ограниченный переход с предыдущего каталога.
+
 ## Итог автономной поставки — 2026-11-02
 
 Локальная Windows-поставка проверена; актуальный handoff: Docs/ContentExpansion/Reports/FINAL_Autonomous_Completion.md и Autonomous_Status.md. Runtime HEAD fd6ae1b, графика/звук/локализация подключены, actual visible player/reload: exit0,0 runtime errors; build0 errors/1 tooling warning. CE22 ACCEPTED_LOCAL_WINDOWS. CE20 — опциональный внешне заблокированный backlog; CE21 — ограниченные кампании, не полная семидневная калибровка. Все прежние указания «единственная следующая CE18A/CE17» ниже являются историей, не текущим заданием. Запуск: Builds/ContentExpansion/Launch-Test.cmd; ZIP: Builds/IdleBuildMaster-Windows-Test.zip. Новая очередь автоматически не начинается. Устройства/SDK/публикация не приняты.
