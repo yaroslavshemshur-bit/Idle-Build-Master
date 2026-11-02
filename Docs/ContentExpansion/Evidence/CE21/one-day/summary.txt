@@ -1,0 +1,312 @@
+All reports: total=6, completedHorizonOrWorld=6, interrupted=0
+balanced/E31E31BC0B8E: total=3, completedHorizonOrWorld=3, interrupted=0, provenance=confirmed, observationsUnknown=0
+  metric:FarmCommands: known=3/3, knownZero=3, unknown=0, sumKnown=0
+  metric:Final.progressExpTier: known=3/3, knownZero=0, unknown=0, sumKnown=15
+  metric:GuaranteedSelected: known=3/3, knownZero=0, unknown=0, sumKnown=9
+  metric:IdleMicroseconds: known=3/3, knownZero=0, unknown=0, sumKnown=256488000000
+  metric:ProgressTiersApplied: known=3/3, knownZero=0, unknown=0, sumKnown=15
+  metric:ResetUpgradePurchases: known=3/3, knownZero=0, unknown=0, sumKnown=3
+  metric:Services.dailyClaims: known=3/3, knownZero=0, unknown=0, sumKnown=6
+  metric:Services.offlineClears: known=3/3, knownZero=0, unknown=0, sumKnown=2047
+  metric:Services.offlineSettlements: known=3/3, knownZero=0, unknown=0, sumKnown=24
+  metric:Services.verifiedLabAds: known=3/3, knownZero=0, unknown=0, sumKnown=32
+  metric:ShopPurchases: known=3/3, knownZero=0, unknown=0, sumKnown=9
+  collection:C001: reached=3/3, unknownOrCensored=0, conditional median=8, range=[7,8] seconds; missing targets excluded
+  collection:C002: reached=3/3, unknownOrCensored=0, conditional median=32403, range=[21706,32414] seconds; missing targets excluded
+  collection:C003: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C004: reached=3/3, unknownOrCensored=0, conditional median=60, range=[59,76] seconds; missing targets excluded
+  collection:C005: reached=1/3, unknownOrCensored=2, conditional median=32403, range=[32403,32403] seconds; missing targets excluded
+  collection:C006: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C007: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C008: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  feature:C002/3: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  feature:reset: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  gate:exp: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  gate:powers: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  gate:regen: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  power-eligible:P001: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P002: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P003: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P004: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  power-eligible:P005: reached=3/3, unknownOrCensored=0, conditional median=10815, range=[10805,10822] seconds; missing targets excluded
+  power-eligible:P006: reached=3/3, unknownOrCensored=0, conditional median=21628, range=[21622,21643] seconds; missing targets excluded
+  power-eligible:P007: reached=3/3, unknownOrCensored=0, conditional median=21669, range=[21664,21679] seconds; missing targets excluded
+  power-eligible:P008: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  power-eligible:P009: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P010: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P011: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P012: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P013: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P014: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P015: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P016: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P017: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P018: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P019: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P020: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P021: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P022: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P023: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P024: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P025: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P001: reached=3/3, unknownOrCensored=0, conditional median=16, range=[15,16] seconds; missing targets excluded
+  power-owned:P002: reached=3/3, unknownOrCensored=0, conditional median=21632, range=[21628,21647] seconds; missing targets excluded
+  power-owned:P003: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P004: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P005: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P006: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P007: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P008: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P009: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P010: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P011: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P012: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P013: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P014: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P015: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P016: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P017: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P018: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P019: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P020: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P021: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P022: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P023: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P024: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P025: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D10: reached=3/3, unknownOrCensored=0, conditional median=58, range=[57,59] seconds; missing targets excluded
+  progress:D100: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D110: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D120: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D130: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D140: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D150: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D160: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D170: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D180: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D190: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D20: reached=3/3, unknownOrCensored=0, conditional median=10815, range=[10805,10822] seconds; missing targets excluded
+  progress:D200: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D210: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D220: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D230: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D240: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D250: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D260: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D270: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D280: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D30: reached=3/3, unknownOrCensored=0, conditional median=21628, range=[21622,21643] seconds; missing targets excluded
+  progress:D40: reached=3/3, unknownOrCensored=0, conditional median=21669, range=[21664,21679] seconds; missing targets excluded
+  progress:D50: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  progress:D60: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D70: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D80: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D90: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.stage-01: reached=3/3, unknownOrCensored=0, conditional median=44, range=[43,45] seconds; missing targets excluded
+  stage:location-01.stage-02: reached=3/3, unknownOrCensored=0, conditional median=81, range=[80,83] seconds; missing targets excluded
+  stage:location-01.stage-03: reached=3/3, unknownOrCensored=0, conditional median=10829, range=[10814,10897] seconds; missing targets excluded
+  stage:location-01.stage-04: reached=3/3, unknownOrCensored=0, conditional median=21613, range=[21610,21630] seconds; missing targets excluded
+  stage:location-01.stage-05: reached=3/3, unknownOrCensored=0, conditional median=21649, range=[21643,21660] seconds; missing targets excluded
+  stage:location-01.stage-06: reached=3/3, unknownOrCensored=0, conditional median=21678, range=[21674,21690] seconds; missing targets excluded
+  stage:location-01.stage-07: reached=3/3, unknownOrCensored=0, conditional median=21710, range=[21700,32408] seconds; missing targets excluded
+  stage:location-01.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  unlock:location-01.flame-ward-unlock: reached=3/3, unknownOrCensored=0, conditional median=21669, range=[21664,21679] seconds; missing targets excluded
+  unlock:location-01.force-grip-unlock: reached=3/3, unknownOrCensored=0, conditional median=32409, range=[21711,32418] seconds; missing targets excluded
+  unlock:location-01.gear-unlock: reached=3/3, unknownOrCensored=0, conditional median=58, range=[57,59] seconds; missing targets excluded
+  unlock:location-01.ghost-step-unlock: reached=3/3, unknownOrCensored=0, conditional median=21628, range=[21622,21643] seconds; missing targets excluded
+  unlock:location-01.special-choice: reached=3/3, unknownOrCensored=0, conditional median=21632, range=[21628,21647] seconds; missing targets excluded
+  unlock:location-01.starter-choice: reached=3/3, unknownOrCensored=0, conditional median=16, range=[15,16] seconds; missing targets excluded
+  unlock:location-01.stormbrand-unlock: reached=3/3, unknownOrCensored=0, conditional median=10815, range=[10805,10822] seconds; missing targets excluded
+balanced/BCD8D891B3BF: total=3, completedHorizonOrWorld=3, interrupted=0, provenance=confirmed, observationsUnknown=0
+  metric:FarmCommands: known=3/3, knownZero=3, unknown=0, sumKnown=0
+  metric:Final.progressExpTier: known=3/3, knownZero=0, unknown=0, sumKnown=15
+  metric:GuaranteedSelected: known=3/3, knownZero=3, unknown=0, sumKnown=0
+  metric:IdleMicroseconds: known=3/3, knownZero=0, unknown=0, sumKnown=256500000000
+  metric:ProgressTiersApplied: known=3/3, knownZero=0, unknown=0, sumKnown=15
+  metric:ResetUpgradePurchases: known=3/3, knownZero=0, unknown=0, sumKnown=3
+  metric:Services.dailyClaims: known=3/3, knownZero=0, unknown=0, sumKnown=3
+  metric:Services.offlineClears: known=3/3, knownZero=0, unknown=0, sumKnown=1140
+  metric:Services.offlineSettlements: known=3/3, knownZero=0, unknown=0, sumKnown=6
+  metric:Services.verifiedLabAds: known=0/3, knownZero=0, unknown=3, sumKnown=0
+  metric:ShopPurchases: known=3/3, knownZero=0, unknown=0, sumKnown=7
+  collection:C001: reached=3/3, unknownOrCensored=0, conditional median=8, range=[7,8] seconds; missing targets excluded
+  collection:C002: reached=3/3, unknownOrCensored=0, conditional median=415, range=[378,428] seconds; missing targets excluded
+  collection:C003: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C004: reached=3/3, unknownOrCensored=0, conditional median=60, range=[59,76] seconds; missing targets excluded
+  collection:C005: reached=2/3, unknownOrCensored=1, conditional median=21814, range=[428,43200] seconds; missing targets excluded
+  collection:C006: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C007: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  collection:C008: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  feature:C002/3: reached=1/3, unknownOrCensored=2, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  feature:reset: reached=3/3, unknownOrCensored=0, conditional median=421, range=[387,437] seconds; missing targets excluded
+  gate:equipment: reached=1/3, unknownOrCensored=2, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  gate:exp: reached=3/3, unknownOrCensored=0, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  gate:powers: reached=3/3, unknownOrCensored=0, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  gate:regen: reached=3/3, unknownOrCensored=0, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  power-eligible:P001: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P002: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P003: reached=3/3, unknownOrCensored=0, conditional median=0, range=[0,0] seconds; missing targets excluded
+  power-eligible:P004: reached=3/3, unknownOrCensored=0, conditional median=43200, range=[43200,43200] seconds; missing targets excluded
+  power-eligible:P005: reached=3/3, unknownOrCensored=0, conditional median=194, range=[118,206] seconds; missing targets excluded
+  power-eligible:P006: reached=3/3, unknownOrCensored=0, conditional median=282, range=[261,284] seconds; missing targets excluded
+  power-eligible:P007: reached=3/3, unknownOrCensored=0, conditional median=344, range=[317,355] seconds; missing targets excluded
+  power-eligible:P008: reached=3/3, unknownOrCensored=0, conditional median=421, range=[387,437] seconds; missing targets excluded
+  power-eligible:P009: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P010: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P011: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P012: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P013: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P014: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P015: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P016: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P017: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P018: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P019: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P020: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P021: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P022: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P023: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P024: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-eligible:P025: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P001: reached=3/3, unknownOrCensored=0, conditional median=16, range=[15,16] seconds; missing targets excluded
+  power-owned:P002: reached=3/3, unknownOrCensored=0, conditional median=289, range=[267,292] seconds; missing targets excluded
+  power-owned:P003: reached=2/3, unknownOrCensored=1, conditional median=413, range=[397,429] seconds; missing targets excluded
+  power-owned:P004: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P005: reached=1/3, unknownOrCensored=2, conditional median=449, range=[449,449] seconds; missing targets excluded
+  power-owned:P006: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P007: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P008: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P009: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P010: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P011: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P012: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P013: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P014: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P015: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P016: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P017: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P018: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P019: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P020: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P021: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P022: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P023: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P024: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  power-owned:P025: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D10: reached=3/3, unknownOrCensored=0, conditional median=58, range=[57,59] seconds; missing targets excluded
+  progress:D100: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D110: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D120: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D130: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D140: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D150: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D160: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D170: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D180: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D190: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D20: reached=3/3, unknownOrCensored=0, conditional median=194, range=[118,206] seconds; missing targets excluded
+  progress:D200: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D210: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D220: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D230: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D240: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D250: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D260: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D270: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D280: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D30: reached=3/3, unknownOrCensored=0, conditional median=282, range=[261,284] seconds; missing targets excluded
+  progress:D40: reached=3/3, unknownOrCensored=0, conditional median=344, range=[317,355] seconds; missing targets excluded
+  progress:D50: reached=3/3, unknownOrCensored=0, conditional median=421, range=[387,437] seconds; missing targets excluded
+  progress:D60: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D70: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D80: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  progress:D90: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.stage-01: reached=3/3, unknownOrCensored=0, conditional median=44, range=[43,45] seconds; missing targets excluded
+  stage:location-01.stage-02: reached=3/3, unknownOrCensored=0, conditional median=81, range=[80,83] seconds; missing targets excluded
+  stage:location-01.stage-03: reached=3/3, unknownOrCensored=0, conditional median=204, range=[188,219] seconds; missing targets excluded
+  stage:location-01.stage-04: reached=3/3, unknownOrCensored=0, conditional median=254, range=[239,266] seconds; missing targets excluded
+  stage:location-01.stage-05: reached=3/3, unknownOrCensored=0, conditional median=311, range=[286,320] seconds; missing targets excluded
+  stage:location-01.stage-06: reached=3/3, unknownOrCensored=0, conditional median=361, range=[331,371] seconds; missing targets excluded
+  stage:location-01.stage-07: reached=3/3, unknownOrCensored=0, conditional median=406, range=[370,417] seconds; missing targets excluded
+  stage:location-01.stage-08: reached=1/3, unknownOrCensored=2, conditional median=440, range=[440,440] seconds; missing targets excluded
+  stage:location-01.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-01.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-02.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-03.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.boss: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-01: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-02: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-03: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-04: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-05: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-06: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-07: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-08: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-09: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  stage:location-04.stage-10: reached=0/3, unknownOrCensored=3, conditional median/range=unavailable
+  unlock:location-01.flame-ward-unlock: reached=3/3, unknownOrCensored=0, conditional median=344, range=[317,355] seconds; missing targets excluded
+  unlock:location-01.force-grip-unlock: reached=3/3, unknownOrCensored=0, conditional median=421, range=[387,437] seconds; missing targets excluded
+  unlock:location-01.gear-unlock: reached=3/3, unknownOrCensored=0, conditional median=58, range=[57,59] seconds; missing targets excluded
+  unlock:location-01.ghost-step-unlock: reached=3/3, unknownOrCensored=0, conditional median=282, range=[261,284] seconds; missing targets excluded
+  unlock:location-01.normal-choice: reached=3/3, unknownOrCensored=0, conditional median=429, range=[397,449] seconds; missing targets excluded
+  unlock:location-01.special-choice: reached=3/3, unknownOrCensored=0, conditional median=289, range=[267,292] seconds; missing targets excluded
+  unlock:location-01.starter-choice: reached=3/3, unknownOrCensored=0, conditional median=16, range=[15,16] seconds; missing targets excluded
+  unlock:location-01.stormbrand-unlock: reached=3/3, unknownOrCensored=0, conditional median=194, range=[118,206] seconds; missing targets excluded
+

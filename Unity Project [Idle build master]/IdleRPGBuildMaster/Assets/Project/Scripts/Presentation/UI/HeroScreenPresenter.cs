@@ -385,7 +385,6 @@ namespace IBM.Presentation.UI
         {
             if(port==null||view.powersBrowser==null)return;
             model=port.Read(mode);
-            if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(model.PowerOffer.Count==0){OpenPowersBrowser();return;}
             view.powersBrowser.RefreshFromPort();
             if(view.powersBrowser.Data==null)return;
@@ -435,12 +434,13 @@ namespace IBM.Presentation.UI
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
         }
-        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied||r.Status==CommandStatus.Pending?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
+        private void Result(CommandResult r) {if(r.Status==CommandStatus.Applied)settingsRuntime?.audioManager?.Play("ui.confirm");else if(r.Status==CommandStatus.Rejected)settingsRuntime?.audioManager?.Play("ui.reject");view.feedback.text=r.Status==CommandStatus.Applied||r.Status==CommandStatus.Pending?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {
             if(port==null)return;
             model=port.Read(mode);
+            if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();view.dialog.SetActive(false);if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
             ReadEquipmentQueue();
@@ -634,7 +634,7 @@ namespace IBM.Presentation.UI
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
                 ApplyMotion(a,visible,pixelsPerUnit);
                 a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
-                float hudTop=foot.y+bodyHeight+62*s;
+                float hudTop=foot.y+bodyHeight+80*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x+clickWidth/2,hudTop),uiCamera,out var localTop);
@@ -643,7 +643,7 @@ namespace IBM.Presentation.UI
                 if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);}
                 a.hud.damage.gameObject.SetActive(false);
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
-                a.visual.body.color=Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white;
+                a.visual.body.color=catalog.ActorTint(a.data.DefinitionId)*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);
             }
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}

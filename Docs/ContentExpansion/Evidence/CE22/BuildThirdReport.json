@@ -1,0 +1,2035 @@
+{
+  "success": true,
+  "command": "command build_status",
+  "data": {
+    "command": "build_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "buildId": "build_5ecaaf92681d",
+      "result": "Succeeded",
+      "platform": "StandaloneWindows64",
+      "outputPath": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster.exe",
+      "totalSizeBytes": 423451822,
+      "buildTimeMs": 6650,
+      "buildStartedAt": "2026-11-02T03:03:03.7247231Z",
+      "buildEndedAt": "2026-11-02T03:03:10.3750980Z",
+      "totalWarnings": 1,
+      "totalErrors": 0,
+      "files": [
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/globalgamemanagers",
+          "role": "globalgamemanagers",
+          "sizeBytes": 187412
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/globalgamemanagers.assets",
+          "role": "assets",
+          "sizeBytes": 1026548
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/globalgamemanagers.assets.resS",
+          "role": "resS",
+          "sizeBytes": 3094752
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/level0",
+          "role": "level0",
+          "sizeBytes": 675228
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/resources.assets",
+          "role": "assets",
+          "sizeBytes": 868312
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/resources.assets.resS",
+          "role": "resS",
+          "sizeBytes": 2426672
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Resources/unity_builtin_extra",
+          "role": "unity_builtin_extra",
+          "sizeBytes": 527988
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/RuntimeInitializeOnLoads.json",
+          "role": "GlobalGameManagers",
+          "sizeBytes": 7524
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/ScriptingAssemblies.json",
+          "role": "json",
+          "sizeBytes": 5706
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/sharedassets0.assets",
+          "role": "assets",
+          "sizeBytes": 2596628
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/sharedassets0.assets.resS",
+          "role": "resS",
+          "sizeBytes": 228608080
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/sharedassets0.resource",
+          "role": "resource",
+          "sizeBytes": 75584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/boot.config",
+          "role": "BootConfig",
+          "sizeBytes": 366
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Plugins/x86_64/libonigwrap.dll",
+          "role": "dll",
+          "sizeBytes": 551336
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Application.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 253952
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Authoring.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 20480
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Domain.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 73728
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Infrastructure.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 17408
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Presentation.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 325120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Mono.Security.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 241152
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/mscorlib.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 4632064
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/netstandard.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 90112
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Newtonsoft.Json.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 691712
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Buffers.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 4608
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Collections.Immutable.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 252680
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.ComponentModel.Composition.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 257024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Configuration.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 124928
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Core.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 1113088
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Data.DataSetExtensions.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 29696
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Data.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 2125312
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 2641920
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Drawing.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 489984
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.EnterpriseServices.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 44544
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.IO.Compression.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 114688
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.IO.Compression.FileSystem.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 18432
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Memory.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 4608
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Net.Http.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 122880
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Numerics.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 119296
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Reflection.Metadata.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 487584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 19256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Runtime.Serialization.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 934400
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Security.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 320000
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.ServiceModel.Internals.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 215040
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Text.Encoding.CodePages.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 5120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Threading.Tasks.Extensions.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 5120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Transactions.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 35328
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Xml.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 3160064
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/System.Xml.Linq.dll",
+          "role": "DependentManagedLibrary",
+          "sizeBytes": 136704
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Animation.Profiler.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 7168
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Animation.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 91648
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Common.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 55808
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.IK.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 38912
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.SpriteShape.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 110592
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Tilemap.Extras.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 37888
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Welcome.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 3584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Burst.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 442880
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4608
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4608
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InputSystem.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 1133056
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InputSystem.ForUI.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 15360
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.001.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.004.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 3584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Mathematics.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.PathTracing.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 159744
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.Attributes.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 6144
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 329216
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.IlInterpreter.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 350720
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Profiling.Core.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 10240
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 7680
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 1093632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 11264
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 3584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 299520
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 3584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 221184
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 4096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 759296
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 3584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Scripting.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 70568
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.SurfaceCache.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 36864
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.TextMeshPro.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 443904
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Timeline.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 121344
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Tutorials.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 105984
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.Antlr3.Runtime.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 86016
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.Core.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 550400
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.DocCodeExamples.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 6144
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.Flow.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 335872
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.State.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 27136
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AccessibilityModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 49584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 122288
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 87472
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AMDModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 21936
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 121256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AnimationModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 218024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ARModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 27568
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AssetBundleModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 42928
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AudioModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 142256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.BurstModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 337840
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClothModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 38320
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClusterInputModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 30128
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28592
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ContentLoadModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 56232
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.CoreModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 2030504
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.CrashReportingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.DirectorModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 42928
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 226224
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.DSPGraphModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 33704
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GameCenterModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 46512
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 14256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GridModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 32680
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HierarchyCoreModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 113584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HierarchyModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 115120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HotReloadModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.IdentifiersModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 16816
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 34216
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.IMGUIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 191920
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputForUIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 56744
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputLegacyModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 42928
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 32688
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InsightsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 15792
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 29096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.LocalizationModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 29096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ManagedKernelModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 14256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MarshallingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 100784
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MathematicsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 740776
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MultiplayerModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 18344
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.NVIDIAModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 41384
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 169392
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 27048
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.Physics2DModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 222640
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 14256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsCore2DModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 482728
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 181680
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PropertiesModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 124848
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.RenderAs2DModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 27568
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28080
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ScriptingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 65968
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 30632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 34216
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.StreamingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28080
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SubstanceModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 31152
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SubsystemsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 42920
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TerrainModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 132528
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 27568
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TetgenModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26032
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 86440
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 314792
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextRenderingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 39336
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TilemapModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 75688
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TimelineFoundationModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 167336
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TLSModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 34224
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.U2DRuntimeModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 73648
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UI.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 269824
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UIElementsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 2545064
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UIModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 57256
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UmbraModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 26024
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 36776
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 61872
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityConnectModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 29616
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityConsentModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 16296
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityCurlModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28080
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 30632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 30632
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 81320
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 29616
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 35240
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VectorGraphicsModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 231336
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VehiclesModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 33200
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VFXModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 82352
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VideoModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 48552
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 43944
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.WindModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 28584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.XRModule.dll",
+          "role": "ManagedEngineAPI",
+          "sizeBytes": 96168
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 5758464
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityPipeline.Microsoft.CodeAnalysis.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 2589696
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityPipeline.System.Collections.Immutable.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 243712
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityPipeline.System.Reflection.Metadata.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 517120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll",
+          "role": "ManagedLibrary",
+          "sizeBytes": 6656
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Application.pdb",
+          "role": "pdb",
+          "sizeBytes": 90272
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Authoring.pdb",
+          "role": "pdb",
+          "sizeBytes": 20648
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Domain.pdb",
+          "role": "pdb",
+          "sizeBytes": 32132
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Infrastructure.pdb",
+          "role": "pdb",
+          "sizeBytes": 20488
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/IBM.Presentation.pdb",
+          "role": "pdb",
+          "sizeBytes": 118944
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Newtonsoft.Json.pdb",
+          "role": "pdb",
+          "sizeBytes": 2174464
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Animation.Profiler.pdb",
+          "role": "pdb",
+          "sizeBytes": 17628
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Animation.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 52232
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Common.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 44012
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.IK.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 32416
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.SpriteShape.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 66348
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Tilemap.Extras.pdb",
+          "role": "pdb",
+          "sizeBytes": 29416
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.2D.Welcome.pdb",
+          "role": "pdb",
+          "sizeBytes": 17284
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Burst.pdb",
+          "role": "pdb",
+          "sizeBytes": 17156
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.pdb",
+          "role": "pdb",
+          "sizeBytes": 233520
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.pdb",
+          "role": "pdb",
+          "sizeBytes": 17440
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.PrivateJobNested.pdb",
+          "role": "pdb",
+          "sizeBytes": 17424
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.pdb",
+          "role": "pdb",
+          "sizeBytes": 17428
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.pdb",
+          "role": "pdb",
+          "sizeBytes": 17548
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InputSystem.ForUI.pdb",
+          "role": "pdb",
+          "sizeBytes": 20748
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InputSystem.pdb",
+          "role": "pdb",
+          "sizeBytes": 429480
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.001.pdb",
+          "role": "pdb",
+          "sizeBytes": 17864
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.004.pdb",
+          "role": "pdb",
+          "sizeBytes": 17436
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 17784
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.pdb",
+          "role": "pdb",
+          "sizeBytes": 17268
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Mathematics.pdb",
+          "role": "pdb",
+          "sizeBytes": 17168
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.PathTracing.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 67332
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.Attributes.pdb",
+          "role": "pdb",
+          "sizeBytes": 18120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.IlInterpreter.pdb",
+          "role": "pdb",
+          "sizeBytes": 150784
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Pipeline.pdb",
+          "role": "pdb",
+          "sizeBytes": 109792
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Profiling.Core.pdb",
+          "role": "pdb",
+          "sizeBytes": 20000
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.pdb",
+          "role": "pdb",
+          "sizeBytes": 17500
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 325104
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.pdb",
+          "role": "pdb",
+          "sizeBytes": 19692
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.pdb",
+          "role": "pdb",
+          "sizeBytes": 17196
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 118148
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb",
+          "role": "pdb",
+          "sizeBytes": 17196
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 111284
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 17280
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 255436
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.RenderPipelines.Universal.Shaders.pdb",
+          "role": "pdb",
+          "sizeBytes": 17184
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Scripting.pdb",
+          "role": "pdb",
+          "sizeBytes": 29032
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.SurfaceCache.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 27016
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.TextMeshPro.pdb",
+          "role": "pdb",
+          "sizeBytes": 184340
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Timeline.pdb",
+          "role": "pdb",
+          "sizeBytes": 67588
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.Tutorials.pdb",
+          "role": "pdb",
+          "sizeBytes": 18028
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.UnifiedRayTracing.Runtime.pdb",
+          "role": "pdb",
+          "sizeBytes": 52188
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.Core.pdb",
+          "role": "pdb",
+          "sizeBytes": 247288
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.DocCodeExamples.pdb",
+          "role": "pdb",
+          "sizeBytes": 17304
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.Flow.pdb",
+          "role": "pdb",
+          "sizeBytes": 168004
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/Unity.VisualScripting.State.pdb",
+          "role": "pdb",
+          "sizeBytes": 26872
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AccessibilityModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 20772
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AdaptivePerformanceModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 48720
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 23060
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AMDModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 12376
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AndroidJNIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 40944
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AnimationModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 49452
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ARModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10812
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AssetBundleModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13948
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.AudioModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 31032
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.BurstModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 170492
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClothModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11392
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClusterInputModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10260
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ClusterRendererModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10728
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ContentLoadModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 18096
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.CoreModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 499932
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.CrashReportingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10892
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.DirectorModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13808
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.DSPGraphModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10472
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GameCenterModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 16572
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10132
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10164
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.GridModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10912
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HierarchyCoreModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 35260
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HierarchyModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 46656
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.HotReloadModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10132
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.IdentifiersModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10564
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ImageConversionModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11344
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.IMGUIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 65780
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputForUIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 24260
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputLegacyModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 14284
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InputModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13440
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.InsightsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10924
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.JSONSerializeModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10620
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.LocalizationModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10560
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ManagedKernelModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10164
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MarshallingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 17104
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MathematicsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 324472
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.MultiplayerModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11320
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.NVIDIAModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 15572
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ParticleSystemModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 36116
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.pdb",
+          "role": "pdb",
+          "sizeBytes": 13180
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PerformanceReportingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10380
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.Physics2DModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 43444
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10156
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsCore2DModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 115088
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PhysicsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 39968
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.PropertiesModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 51876
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.RenderAs2DModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10192
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10200
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ScreenCaptureModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10664
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ScriptingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 24592
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10264
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SpriteMaskModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10480
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SpriteShapeModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11528
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.StreamingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10220
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SubstanceModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 12088
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.SubsystemsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 16104
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TerrainModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 29136
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TerrainPhysicsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10580
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TetgenModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10132
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextCoreFontEngineModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 26484
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextCoreTextEngineModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 117020
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TextRenderingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 14660
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TilemapModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 22984
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TimelineFoundationModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 81040
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.TLSModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10320
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.U2DRuntimeModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 34080
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UI.pdb",
+          "role": "pdb",
+          "sizeBytes": 139744
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UIElementsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 1009504
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UIModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 15704
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UmbraModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10132
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13908
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityAnalyticsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 18588
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityConnectModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10700
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityConsentModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10704
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityCurlModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10528
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11420
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestAudioModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11472
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 27880
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestTextureModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11476
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.UnityWebRequestWWWModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13112
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VectorGraphicsModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 104812
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VehiclesModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 11200
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VFXModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 18680
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VideoModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 14416
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.VirtualTexturingModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 13288
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.WindModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 10276
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Managed/UnityEngine.XRModule.pdb",
+          "role": "pdb",
+          "sizeBytes": 23548
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Plugins/x86_64/lib_burst_generated.dll",
+          "role": "dll",
+          "sizeBytes": 806912
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Plugins/x86_64/lib_burst_generated.pdb",
+          "role": "pdb",
+          "sizeBytes": 4517888
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_BackUpThisFolder_ButDontShipItWithYourGame/x86_64/lib_burst_generated.txt",
+          "role": "txt",
+          "sizeBytes": 282419
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/app.info",
+          "role": "info",
+          "sizeBytes": 33
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster_Data/Resources/unity default resources",
+          "role": "unity default resources",
+          "sizeBytes": 5919584
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster.exe",
+          "role": "exe",
+          "sizeBytes": 667136
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/dstorage.dll",
+          "role": "dll",
+          "sizeBytes": 206904
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/dstoragecore.dll",
+          "role": "dll",
+          "sizeBytes": 1482784
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+          "role": "dll",
+          "sizeBytes": 7834536
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll",
+          "role": "dll",
+          "sizeBytes": 611240
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+          "role": "browser",
+          "sizeBytes": 1605
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+          "role": "aspx",
+          "sizeBytes": 60575
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/2.0/machine.config",
+          "role": "config",
+          "sizeBytes": 29066
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/2.0/settings.map",
+          "role": "map",
+          "sizeBytes": 2622
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/2.0/web.config",
+          "role": "config",
+          "sizeBytes": 11635
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+          "role": "browser",
+          "sizeBytes": 1605
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+          "role": "aspx",
+          "sizeBytes": 60575
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.0/machine.config",
+          "role": "config",
+          "sizeBytes": 33598
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.0/settings.map",
+          "role": "map",
+          "sizeBytes": 2622
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.0/web.config",
+          "role": "config",
+          "sizeBytes": 18802
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+          "role": "browser",
+          "sizeBytes": 1605
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+          "role": "aspx",
+          "sizeBytes": 60575
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.5/machine.config",
+          "role": "config",
+          "sizeBytes": 34056
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.5/settings.map",
+          "role": "map",
+          "sizeBytes": 2622
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/4.5/web.config",
+          "role": "config",
+          "sizeBytes": 18811
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/browscap.ini",
+          "role": "ini",
+          "sizeBytes": 311984
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/config",
+          "role": "config",
+          "sizeBytes": 3815
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/MonoBleedingEdge/etc/mono/mconfig/config.xml",
+          "role": "xml",
+          "sizeBytes": 25817
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/UnityCrashHandler64.exe",
+          "role": "exe",
+          "sizeBytes": 1843120
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/UnityPlayer.dll",
+          "role": "dll",
+          "sizeBytes": 91430824
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/WinPixEventRuntime.dll",
+          "role": "dll",
+          "sizeBytes": 58368
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/D3D12/D3D12Core.dll",
+          "role": "dll",
+          "sizeBytes": 4725304
+        },
+        {
+          "path": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/D3D12/d3d12SDKLayers.dll",
+          "role": "dll",
+          "sizeBytes": 4930104
+        }
+      ],
+      "packedAssets": [],
+      "buildSteps": [
+        {
+          "name": "Build player",
+          "durationMs": 6642,
+          "depth": 0,
+          "messages": []
+        },
+        {
+          "name": "Call PrepareForBuild callbacks",
+          "durationMs": 0,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Call internal build started callbacks",
+          "durationMs": 0,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Preprocess Player",
+          "durationMs": 453,
+          "depth": 1,
+          "messages": [
+            {
+              "type": "Log",
+              "content": "1 URP assets included in build\r\n- UniversalRP - Assets/Settings/UniversalRP.asset\r\n\t - Renderer2D - Assets/Settings/Renderer2D.asset - UnityEngine.Rendering.Universal.Renderer2DData\r\n"
+            },
+            {
+              "type": "Log",
+              "content": "[TestRunBuilder] Creating new file 'Assets/Resources/PerformanceTestRunInfo.json' (3494 bytes)"
+            },
+            {
+              "type": "Log",
+              "content": "[TestRunBuilder] Creating new file 'Assets/Resources/PerformanceTestRunSettings.json' (23 bytes)"
+            },
+            {
+              "type": "Warning",
+              "content": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+            }
+          ]
+        },
+        {
+          "name": "Save scenes before build",
+          "durationMs": 3,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Back up scenes",
+          "durationMs": 546,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Prepare For Build",
+          "durationMs": 0,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "ProducePlayerScriptAssemblies",
+          "durationMs": 2933,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Prebuild Cleanup and Recompile",
+          "durationMs": 2524,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Compile scripts",
+          "durationMs": 2077,
+          "depth": 3,
+          "messages": []
+        },
+        {
+          "name": "Generate and validate platform script types",
+          "durationMs": 61,
+          "depth": 3,
+          "messages": []
+        },
+        {
+          "name": "Verify Build setup",
+          "durationMs": 400,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "GetUnityAssemblies",
+          "durationMs": 30,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "GetPlayerAssemblies",
+          "durationMs": 16,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Check old data build",
+          "durationMs": 335,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Set up scripts only build",
+          "durationMs": 0,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Prepare assets for target platform",
+          "durationMs": 5,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Prepare splash screen",
+          "durationMs": 0,
+          "depth": 1,
+          "messages": [
+            {
+              "type": "Log",
+              "content": "Including Unity Splash Screen logo because 'Show Unity Logo' is enabled."
+            }
+          ]
+        },
+        {
+          "name": "Run script only build",
+          "durationMs": 129,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Compile Global Game Manager dependencies",
+          "durationMs": 125,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Load object[unnamed] (Sprite) from Library/SplashScreenCache/e9/e90129bf8381db191f79c6e7976051ce",
+          "durationMs": 2,
+          "depth": 3,
+          "messages": []
+        },
+        {
+          "name": "Load object[unnamed] (MonoManager) from Library/MonoManager.asset",
+          "durationMs": 9,
+          "depth": 3,
+          "messages": []
+        },
+        {
+          "name": "Build scripts DLLs",
+          "durationMs": 19,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "GetSystemAssemblies",
+          "durationMs": 0,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Postprocess built player",
+          "durationMs": 1000,
+          "depth": 1,
+          "messages": []
+        },
+        {
+          "name": "Setup incremental player build",
+          "durationMs": 54,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Incremental player build",
+          "durationMs": 896,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Report output files",
+          "durationMs": 39,
+          "depth": 2,
+          "messages": []
+        },
+        {
+          "name": "Call Post-Process callbacks",
+          "durationMs": 515,
+          "depth": 1,
+          "messages": []
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

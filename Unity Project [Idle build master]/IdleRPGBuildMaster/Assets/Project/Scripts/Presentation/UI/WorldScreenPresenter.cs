@@ -198,6 +198,7 @@ namespace IBM.Presentation.UI
                 item.caption.alignment=values.Count==0?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center;
                 var sprite=values.Count==0?null:enemyPortraits?catalog.EnemyPortrait(values[i].id):catalog.Sprite(values[i].id);
                 item.SetSource(sprite,catalog.VisiblePixels(sprite));
+                item.icon.color=enemyPortraits&&values.Count>0?catalog.shared.ActorTint(values[i].id):Color.white;
                 item.icon.transform.parent.gameObject.SetActive(item.icon.sprite!=null);
                 item.caption.rectTransform.anchorMax=new Vector2(.99f,values.Count==0?1:.22f);
                 if(values.Count==0){item.caption.rectTransform.anchorMin=Vector2.zero;item.caption.rectTransform.offsetMin=item.caption.rectTransform.offsetMax=Vector2.zero;}

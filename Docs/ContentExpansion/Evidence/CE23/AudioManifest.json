@@ -1,0 +1,37 @@
+[
+  {
+    "file": "ui_click.wav",
+    "frames": 3749,
+    "seconds": 0.08501133786848072,
+    "peak": 0.16449,
+    "sha256": "6e38585e2cc2e179beb34840af8e01a325c4b6d27bdbe92baf9987c8fbf7e8a2"
+  },
+  {
+    "file": "enemy_hit.wav",
+    "frames": 6394,
+    "seconds": 0.14498866213151929,
+    "peak": 0.251161,
+    "sha256": "801add7d44edc332717e7881a0265abbab076997a05eebe90ac78190b44aedd2"
+  },
+  {
+    "file": "hero_hit.wav",
+    "frames": 7938,
+    "seconds": 0.18,
+    "peak": 0.214074,
+    "sha256": "f2d39d26b8de8b142ed90c74b5259e76c7aa467a265b1b7fc6bcc536e1efb3a7"
+  },
+  {
+    "file": "ui_confirm.wav",
+    "frames": 10584,
+    "seconds": 0.24,
+    "peak": 0.19398,
+    "sha256": "f9c1964c708cf37a5878057d8b66eb57c7e8c9e16b4825b1e5dff48894e1b205"
+  },
+  {
+    "file": "ui_reject.wav",
+    "frames": 8820,
+    "seconds": 0.2,
+    "peak": 0.181187,
+    "sha256": "9a8714981b809ea102aeaac6b78d6b1f91add0a1773ca6e8f6a4eb89a6e6afa7"
+  }
+]

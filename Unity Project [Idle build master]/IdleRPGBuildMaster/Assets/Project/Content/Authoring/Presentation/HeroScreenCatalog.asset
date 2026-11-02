@@ -1325,6 +1325,2805 @@ MonoBehaviour:
   - id: shop.wallet_chip
     text:
     sprite: {fileID: 21300000, guid: efc51f65c486528e9e094015a5357e56, type: 3}
+  - id: location-02.slot-001.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-001.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-002.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-002.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-003.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-003.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-004.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-004.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-005.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-005.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-006.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-006.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-007.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-007.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-008.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-008.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-009.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-009.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-010.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-010.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-011.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-012.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-013.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-014.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-015.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-016.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-017.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-018.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-019.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-020.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-021.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-021.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-021.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-022.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-022.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-022.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-023.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-023.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-023.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-024.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-024.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-024.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-025.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-025.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-025.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-026.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-026.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-026.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-027.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-027.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-027.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-028.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-028.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-028.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-029.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-029.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-029.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-030.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-030.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-030.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-031.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-031.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-032.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-032.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-033.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-033.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-034.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-034.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-035.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-035.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-036.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-036.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-037.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-037.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-038.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-038.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-039.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-039.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-040.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-040.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-041.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-041.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-041.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-042.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-042.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-042.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-043.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-043.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-043.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-044.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-044.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-044.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-045.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-045.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-045.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-046.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-046.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-046.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-047.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-047.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-047.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-048.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-048.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-048.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-049.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-049.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-049.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-050.fast-1
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-050.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-050.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-051.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-051.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-051.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-052.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-052.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-052.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-053.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-053.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-053.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-054.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-054.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-054.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-055.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-055.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-055.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-056.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-056.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-056.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-057.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-057.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-057.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-058.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-058.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-058.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-059.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-059.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-059.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-060.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-060.basic-2
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-060.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-061.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-061.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-061.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-062.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-062.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-062.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-063.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-063.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-063.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-064.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-064.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-064.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-065.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-065.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-065.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-066.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-066.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-066.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-067.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-067.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-067.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-068.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-068.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-068.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-069.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-069.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-069.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-070.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-070.swarm-2
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-070.swarm-3
+    text: Tunnel Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-071.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-072.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-073.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-074.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-075.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-076.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-077.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-078.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-079.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-080.elite-armored-1
+    text: Quarry Enforcer
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-02.slot-081.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-081.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-081.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-082.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-082.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-082.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-083.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-083.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-083.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-084.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-084.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-084.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-085.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-085.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-085.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-086.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-086.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-086.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-087.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-087.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-087.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-088.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-088.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-088.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-089.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-089.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-089.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-090.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-090.fast-2
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-090.fast-3
+    text: Tunnel Runner
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-091.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-091.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-091.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-092.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-092.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-092.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-093.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-093.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-093.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-094.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-094.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-094.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-095.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-095.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-095.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-096.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-096.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-096.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-097.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-097.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-097.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-098.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-098.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-098.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-099.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-099.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-099.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-100.armored-1
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-100.armored-2
+    text: Quarry Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.slot-100.basic-3
+    text: Quarry Worker
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-02.quarry-overseer
+    text: Quarry Overseer
+    sprite: {fileID: 21300000, guid: 7e6268b033aa521ba34d95565027cbe8, type: 3}
+  - id: location-03.slot-001.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-001.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-002.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-002.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-003.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-003.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-004.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-004.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-005.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-005.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-006.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-006.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-007.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-007.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-008.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-008.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-009.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-009.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-010.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-010.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-011.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-011.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-012.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-012.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-013.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-013.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-014.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-014.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-015.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-015.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-016.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-016.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-017.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-017.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-018.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-018.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-019.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-019.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-020.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-020.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-021.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-021.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-021.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-021.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-022.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-022.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-022.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-022.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-023.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-023.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-023.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-023.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-024.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-024.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-024.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-024.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-025.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-025.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-025.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-025.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-026.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-026.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-026.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-026.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-027.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-027.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-027.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-027.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-028.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-028.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-028.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-028.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-029.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-029.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-029.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-029.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-030.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-030.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-030.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-030.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-031.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-031.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-031.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-032.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-032.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-032.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-033.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-033.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-033.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-034.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-034.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-034.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-035.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-035.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-035.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-036.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-036.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-036.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-037.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-037.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-037.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-038.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-038.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-038.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-039.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-039.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-039.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-040.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-040.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-040.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-041.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-041.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-041.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-042.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-042.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-042.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-043.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-043.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-043.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-044.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-044.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-044.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-045.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-045.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-045.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-046.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-046.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-046.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-047.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-047.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-047.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-048.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-048.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-048.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-049.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-049.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-049.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-050.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-050.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-050.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-051.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-052.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-053.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-054.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-055.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-056.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-057.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-058.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-059.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-1
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-2
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-5
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-060.swarm-6
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-061.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-061.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-061.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-062.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-062.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-062.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-063.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-063.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-063.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-064.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-064.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-064.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-065.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-065.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-065.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-066.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-066.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-066.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-067.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-067.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-067.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-068.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-068.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-068.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-069.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-069.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-069.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-070.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-070.basic-2
+    text: Raider
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-070.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-071.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-072.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-073.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-074.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-075.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-076.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-077.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-078.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-079.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-080.elite-armored-1
+    text: Veteran Raider
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-03.slot-081.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-081.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-081.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-081.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-082.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-082.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-082.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-082.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-083.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-083.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-083.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-083.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-084.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-084.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-084.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-084.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-085.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-085.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-085.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-085.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-086.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-086.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-086.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-086.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-087.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-087.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-087.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-087.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-088.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-088.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-088.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-088.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-089.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-089.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-089.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-089.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-090.fast-1
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-090.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-090.swarm-3
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-090.swarm-4
+    text: Raider Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-091.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-091.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-091.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-092.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-092.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-092.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-093.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-093.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-093.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-094.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-094.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-094.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-095.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-095.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-095.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-096.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-096.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-096.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-097.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-097.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-097.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-098.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-098.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-098.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-099.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-099.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-099.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-100.armored-1
+    text: Shield Raider
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-100.fast-2
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.slot-100.fast-3
+    text: Pass Scout
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-03.raider-captain
+    text: Raider Captain
+    sprite: {fileID: 21300000, guid: 0c335b9b87575bccb03d4585273929c1, type: 3}
+  - id: location-04.slot-001.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-001.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-001.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-002.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-002.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-002.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-003.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-003.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-003.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-004.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-004.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-004.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-005.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-005.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-005.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-006.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-006.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-006.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-007.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-007.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-007.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-008.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-008.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-008.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-009.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-009.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-009.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-010.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-010.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-010.basic-3
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-011.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-011.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-011.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-011.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-012.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-012.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-012.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-012.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-013.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-013.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-013.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-013.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-014.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-014.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-014.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-014.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-015.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-015.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-015.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-015.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-016.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-016.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-016.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-016.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-017.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-017.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-017.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-017.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-018.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-018.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-018.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-018.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-019.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-019.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-019.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-019.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-020.fast-1
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-020.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-020.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-020.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-021.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-021.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-021.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-022.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-022.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-022.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-023.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-023.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-023.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-024.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-024.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-024.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-025.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-025.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-025.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-026.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-026.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-026.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-027.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-027.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-027.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-028.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-028.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-028.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-029.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-029.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-029.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-030.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-030.fast-2
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-030.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-031.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-032.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-033.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-034.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-035.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-036.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-037.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-038.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-039.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-1
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-040.swarm-6
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-041.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-041.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-042.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-042.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-043.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-043.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-044.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-044.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-045.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-045.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-046.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-046.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-047.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-047.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-048.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-048.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-049.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-049.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-050.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-050.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-051.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-051.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-051.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-051.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-052.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-052.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-052.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-052.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-053.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-053.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-053.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-053.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-054.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-054.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-054.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-054.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-055.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-055.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-055.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-055.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-056.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-056.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-056.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-056.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-057.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-057.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-057.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-057.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-058.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-058.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-058.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-058.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-059.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-059.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-059.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-059.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-060.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-060.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-060.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-060.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-061.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-061.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-061.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-061.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-062.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-062.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-062.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-062.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-063.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-063.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-063.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-063.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-064.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-064.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-064.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-064.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-065.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-065.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-065.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-065.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-066.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-066.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-066.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-066.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-067.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-067.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-067.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-067.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-068.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-068.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-068.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-068.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-069.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-069.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-069.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-069.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-070.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-070.swarm-2
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-070.swarm-3
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-070.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-071.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-072.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-073.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-074.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-075.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-076.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-077.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-078.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-079.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-080.elite-armored-1
+    text: Inner Guard
+    sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
+  - id: location-04.slot-081.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-081.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-081.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-081.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-082.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-082.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-082.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-082.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-083.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-083.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-083.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-083.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-084.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-084.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-084.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-084.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-085.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-085.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-085.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-085.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-086.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-086.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-086.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-086.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-087.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-087.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-087.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-087.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-088.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-088.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-088.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-088.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-089.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-089.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-089.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-089.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-090.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-090.armored-2
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-090.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-090.fast-4
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-091.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-091.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-091.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-091.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-091.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-092.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-092.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-092.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-092.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-092.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-093.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-093.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-093.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-093.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-093.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-094.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-094.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-094.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-094.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-094.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-095.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-095.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-095.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-095.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-095.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-096.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-096.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-096.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-096.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-096.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-097.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-097.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-097.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-097.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-097.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-098.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-098.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-098.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-098.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-098.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-099.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-099.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-099.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-099.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-099.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-100.armored-1
+    text: Citadel Guard
+    sprite: {fileID: 3615205035942294181, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-100.basic-2
+    text: Citadel Soldier
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-100.fast-3
+    text: Ashblade
+    sprite: {fileID: 6088510051373389730, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-100.swarm-4
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.slot-100.swarm-5
+    text: Ash Runt
+    sprite: {fileID: -8982900427344810465, guid: ce79fde9dde262246a00113a9954b2a9, type: 3}
+  - id: location-04.citadel-warden
+    text: Citadel Warden
+    sprite: {fileID: 21300000, guid: 45bda9ae321d5a52838bd0c3884b36b9, type: 3}
+  - id: P013.str
+    text: P013.str
+    sprite: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+  - id: P016.as
+    text: P016.as
+    sprite: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+  - id: P016.ev
+    text: P016.ev
+    sprite: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+  - id: P020.debuff
+    text: P020.debuff
+    sprite: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+  - id: P021.as
+    text: P021.as
+    sprite: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+  - id: P011
+    text: P011
+    sprite: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+  - id: P012
+    text: P012
+    sprite: {fileID: 21300000, guid: 6275f67ac4065058a7f915b4b4f85830, type: 3}
+  - id: P013
+    text: P013
+    sprite: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+  - id: P014
+    text: P014
+    sprite: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+  - id: P015
+    text: P015
+    sprite: {fileID: 21300000, guid: 5a26c829a7f35436834918f9a942bf73, type: 3}
+  - id: P016
+    text: P016
+    sprite: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+  - id: P017
+    text: P017
+    sprite: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+  - id: P018
+    text: P018
+    sprite: {fileID: 21300000, guid: 2f2630b05c565cbe8011c048c5c43e60, type: 3}
+  - id: P019
+    text: P019
+    sprite: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+  - id: P020
+    text: P020
+    sprite: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+  - id: P021
+    text: P021
+    sprite: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+  - id: P022
+    text: P022
+    sprite: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+  - id: P023
+    text: P023
+    sprite: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+  - id: P024
+    text: P024
+    sprite: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+  - id: P025
+    text: P025
+    sprite: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
   actorBounds:
   - sprite: {fileID: 21300000, guid: 49e5becb2c4d129536146ba20bf022e0, type: 3}
     local:
@@ -1823,10 +4622,37 @@ MonoBehaviour:
       y: -4.08
       width: 8.96
       height: 7.43
+  - sprite: {fileID: 21300000, guid: 7e6268b033aa521ba34d95565027cbe8, type: 3}
+    local:
+      serializedVersion: 2
+      x: -4.83
+      y: -3.86
+      width: 9.72
+      height: 7.77
+  - sprite: {fileID: 21300000, guid: 0c335b9b87575bccb03d4585273929c1, type: 3}
+    local:
+      serializedVersion: 2
+      x: -4.66
+      y: -4.16
+      width: 9.52
+      height: 8.56
+  - sprite: {fileID: 21300000, guid: 45bda9ae321d5a52838bd0c3884b36b9, type: 3}
+    local:
+      serializedVersion: 2
+      x: -4.83
+      y: -4.04
+      width: 9.66
+      height: 8.03
   font: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   locationBackdrops:
   - locationId: location-01
     sprite: {fileID: 21300000, guid: 3f6c23fee1c10214a809bf117f17cfa6, type: 3}
+  - locationId: location-02
+    sprite: {fileID: 21300000, guid: 55618cdd11ea54f0ab5abdb8574a2a0d, type: 3}
+  - locationId: location-03
+    sprite: {fileID: 21300000, guid: 737822cb13ab5dfbb8ed931c99d2986e, type: 3}
+  - locationId: location-04
+    sprite: {fileID: 21300000, guid: 57000057aaf95f3c922cb47b262e37db, type: 3}
   bodyFont: {fileID: 11400000, guid: cbeded4bc028e1943b34ea9efbcdff48, type: 2}
   panel: {fileID: 5001757994501424965, guid: 0ce11f5431e98024389436400c84154f, type: 3}
   button: {fileID: -5136904655973528643, guid: 2bad54cd154f8024ea2ff88676e8771e, type: 3}
@@ -1841,3 +4667,10 @@ MonoBehaviour:
   refreshSeconds: 0.1
   holdDelay: 0.45
   holdInterval: 0.12
+  actorPalettes:
+  - locationId: location-02
+    tint: {r: 0.88, g: 0.94, b: 1, a: 1}
+  - locationId: location-03
+    tint: {r: 1, g: 0.88, b: 0.78, a: 1}
+  - locationId: location-04
+    tint: {r: 0.86, g: 0.88, b: 1, a: 1}

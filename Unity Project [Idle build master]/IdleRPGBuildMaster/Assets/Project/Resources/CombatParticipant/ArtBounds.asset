@@ -62,3 +62,24 @@ MonoBehaviour:
       y: 0.16992188
       width: 0.75
       height: 0.6621094
+  - sprite: {fileID: 21300000, guid: 3ddf5e27b8415bbd859878cf88747638, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.0
+      y: 0.0
+      width: 1.0
+      height: 0.859375
+  - sprite: {fileID: 21300000, guid: f982185910ad351570fc147672032a3e, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.0
+      y: 0.0
+      width: 1.0
+      height: 0.931640625
+  - sprite: {fileID: 21300000, guid: 5a23525e7cfde9127fbdfcc4ba07dae1, type: 3}
+    bounds:
+      serializedVersion: 2
+      x: 0.0
+      y: 0.0
+      width: 1.0
+      height: 0.87109375

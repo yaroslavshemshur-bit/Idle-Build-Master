@@ -1,0 +1,82 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 3.84,
+    "summary": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.7953733,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.7566975,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.6265873,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.6748681,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.1629024,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.2254233,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.1556032,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.2219468,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RuntimeRebuildRebindAndStaleQuoteUseProductionCommand",
+        "Status": "Passed",
+        "Duration": 0.1902875,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false,
+  "utc": "2026-11-02T02:31:15.5037422Z",
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.R21ShopUiTests"
+}

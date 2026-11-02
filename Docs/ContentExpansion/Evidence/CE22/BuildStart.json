@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "command": "command build",
+  "data": {
+    "command": "build",
+    "parameters": {
+      "target": "StandaloneWindows64",
+      "outputPath": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ContentExpansion/IdleBuildMaster.exe",
+      "options": "[\"Development\",\"DetailedBuildReport\"]",
+      "confirm": "true"
+    },
+    "result": {
+      "status": "queued",
+      "buildId": "build_000d5481a51a"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

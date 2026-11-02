@@ -1,0 +1,61 @@
+{
+  "includeExplicit": false,
+  "filter": "IBM.Tests.EditMode.CE22ProfileIsolationTests",
+  "utc": "2026-11-02T02:59:48.7898380Z",
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 0.02,
+    "summary": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.DefaultPathReturnsWhenTestOverrideIsRemoved",
+        "Status": "Passed",
+        "Duration": 0.002232,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.ExplicitTestProfileNeverCreatesOrChangesFiles",
+        "Status": "Passed",
+        "Duration": 0.0014517,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.RefusesAmbiguousTestDirectories(\"\")",
+        "Status": "Passed",
+        "Duration": 0.001376,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.RefusesAmbiguousTestDirectories(\"relative/saves\")",
+        "Status": "Passed",
+        "Duration": 8.18E-05,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.RefusesAmbiguousTestDirectories(\"C:relative\")",
+        "Status": "Passed",
+        "Duration": 7.52E-05,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE22ProfileIsolationTests.RefusesFilesystemRoot",
+        "Status": "Passed",
+        "Duration": 0.0004448,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  }
+}

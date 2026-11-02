@@ -37,7 +37,7 @@ namespace IBM.Tests.EditMode
             {
                 root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;root.transform.localScale=Vector3.one;((RectTransform)root.transform).sizeDelta=new Vector2(1206,2622);
                 var game=go.AddComponent<GameRoot>();Set(game,"Session",new GameSession(state??ClaimableState(),content));Set(game,"Content",content);Set(game,"Balance",balance);
-                var store=new Store();Field(game,"_saves",new SaveCoordinator(new UnityJsonSaveCodec(),store,content,versions));game.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));
+                var store=new Store();Field(game,"_saves",production.Binding.CreateSaves(store));game.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));
                 var hero=root.GetComponentInChildren<HeroScreenPresenter>(true);hero.combatFeedback=null;hero.settingsRuntime=null;
                 var world=new GameObject("IsolatedCollectionActors");world.transform.SetParent(root.transform,false);hero.worldRoot=world.transform;
                 Call(hero,"Awake");
@@ -91,7 +91,14 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.summary.text,Does.Contain(CollectionsPanelPresenter.T("bonus.reset")));Assert.That(panel.summary.text,Does.Contain(CollectionsPanelPresenter.T("retention.short")));
                 panel.allBonuses.onClick.Invoke();Assert.That(panel.detailBody.text,Does.Contain(CollectionsPanelPresenter.T("retention.ready")));Assert.That(panel.detailBody.text,Does.Contain(CollectionsPanelPresenter.Percent(Math.Pow(1.02,3))));
                 Assert.That(panel.detailBody.text,Does.Not.Contain("Эффект станет доступен").And.Not.Contain("when the system is connected"));
-                foreach(string id in new[]{"C006","C007","C008"}){panel.Open(id);Assert.That(panel.detailBody.text,Does.Contain(CollectionsPanelPresenter.T("source.future")));Assert.That(panel.detailAction.interactable,Is.False);}
+                foreach(string id in new[]{"C006","C007","C008"})
+                {
+                    panel.Open(id);Assert.That(Row(game.Session,id).SourceImplemented,Is.True);
+                    Assert.That(panel.detailBody.text,Does.Not.Contain(CollectionsPanelPresenter.T("source.future")));
+                    Assert.That(panel.detailBody.text,Does.Contain(GameLocalization.Text(id+".source")));
+                    Assert.That(Row(game.Session,id).Counter,Is.Zero);Assert.That(Row(game.Session,id).Claimed,Is.Zero);
+                    Assert.That(panel.detailAction.interactable,Is.False,"An implemented source is not a discovered or claimed item");
+                }
             });
         }
         [Test] public void CardPointerCannotOpenAnotherCollectionAfterFilterRebind()

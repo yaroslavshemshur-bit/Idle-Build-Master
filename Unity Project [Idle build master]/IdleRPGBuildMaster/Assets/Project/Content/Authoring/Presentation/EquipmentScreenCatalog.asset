@@ -109,9 +109,25 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
   - id: hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: 3f20c402e2cc2a04f951016c3463710f, type: 3}
+  - id: quarry-sigil
+    sprite: {fileID: 21300000, guid: b4571cf8278c5b71adf57c4e77eb31d7, type: 3}
+  - id: scout-charm
+    sprite: {fileID: 21300000, guid: 66f932973500530a99966f855b895ca0, type: 3}
+  - id: warden-heart
+    sprite: {fileID: 21300000, guid: b928c3b4eaa150289d5d83326ad500f7, type: 3}
   effectIcons:
   - id: item.hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: eaa5d93ecca17b347a478fb34db4fc8e, type: 3}
+  - id: I002.dex
+    sprite: {fileID: 21300000, guid: b4571cf8278c5b71adf57c4e77eb31d7, type: 3}
+  - id: I003.acc
+    sprite: {fileID: 21300000, guid: 66f932973500530a99966f855b895ca0, type: 3}
+  - id: I003.ev
+    sprite: {fileID: 21300000, guid: 66f932973500530a99966f855b895ca0, type: 3}
+  - id: I004.hp
+    sprite: {fileID: 21300000, guid: b928c3b4eaa150289d5d83326ad500f7, type: 3}
+  - id: I004.regen
+    sprite: {fileID: 21300000, guid: b928c3b4eaa150289d5d83326ad500f7, type: 3}
   minimumCardHeight: 444
   spacing: 14
   minimumColumnWidth: 300

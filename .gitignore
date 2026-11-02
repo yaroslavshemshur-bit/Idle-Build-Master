@@ -34,3 +34,7 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local Python tool caches.
+**/__pycache__/
+*.pyc

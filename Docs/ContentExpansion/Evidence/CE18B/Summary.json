@@ -1,0 +1,149 @@
+{
+  "total": 264,
+  "passed": 264,
+  "groups": [
+    {
+      "class": "CE16PresentationTests",
+      "summary": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "51d573c622655e9535b9854dbaab6187c5a7530e6b3e263f46a918efd2d92aae"
+    },
+    {
+      "class": "PowerChoiceIntegrationTests",
+      "summary": {
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "51fbc0e49d16fd9eb81b36b907687682d401a796b165cd0c4af8bb52193aa9d1"
+    },
+    {
+      "class": "PowersBrowserIntegrationTests",
+      "summary": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "93952bbdde718d145f960358d8998a8a690743268f4df45e7197d68852f702a9"
+    },
+    {
+      "class": "EquipmentIconIntegrationTests",
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "0aabcd37e616070b4f324139381a9fcc9665f3c3f735ae8d627221587c071e7d"
+    },
+    {
+      "class": "EquipmentIntegrationTests",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "97fc1673b3ea7e8fcf4d266cfa1b812c3398039c4d1e2f6986fbdf72ebb1a64e"
+    },
+    {
+      "class": "CollectionsIntegrationTests",
+      "summary": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "91600f285ca63629d5d4422df7ac7768a48ba0bb2f39ab5fa5719eff7e852b86"
+    },
+    {
+      "class": "WorldIntegrationTests",
+      "summary": {
+        "total": 35,
+        "passed": 35,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "9301380c4c3ad1ead7120353a9a0da5888ec612c45957815e20ced3bc3ada3da"
+    },
+    {
+      "class": "R17UnifiedHeaderTests",
+      "summary": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "92d76ae79dc13c16e293667c8228080fd18b075e3e7e4b0c787544858c254496"
+    },
+    {
+      "class": "R18CombatMotionTests",
+      "summary": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "42805167a54aaa4f78461332f77b9e20348ab22e8fc36ef6b98e76dba58c8533"
+    },
+    {
+      "class": "R21ShopUiTests",
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "0344b2f7f0fa9ea7920be86b71fca23390e025efbbb9ae8dbd5cd15d8a395ac3"
+    },
+    {
+      "class": "SettingsIntegrationTests",
+      "summary": {
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "6ef0c3c1e1c4d1b57c3a289474cdd64c4c6b322faa4126ff1afba02c7d421da6"
+    },
+    {
+      "class": "ResetConfirmationTests",
+      "summary": {
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "89830420e1526bcd72566325a2435cdb71947e1dbd99bd02682bc2ef6d83ea77"
+    },
+    {
+      "class": "CE16ShowcaseTests",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "sha256": "81017498e5021d89aed67f760027ba846acf1ff5311d0c90f427c2af4f297b65"
+    }
+  ]
+}

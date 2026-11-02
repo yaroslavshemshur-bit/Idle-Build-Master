@@ -26,8 +26,10 @@
     "CE18B",
     "CE19",
     "CE21",
+    "CE23",
     "CE22",
     "CE20"
   ],
-  "repositoryRequired": true
+  "repositoryRequired": true,
+  "autonomousCompletion": true
 }

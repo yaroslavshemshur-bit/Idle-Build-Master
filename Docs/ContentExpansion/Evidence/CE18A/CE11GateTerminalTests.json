@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-02T02:05:16.6262399Z",
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 3.15,
+    "summary": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(False)",
+        "Status": "Passed",
+        "Duration": 0.4254016,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.Boss3OpensLocation04WithAutoPushOnOrOffAndReload(True)",
+        "Status": "Passed",
+        "Duration": 0.3990281,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.CompletedBoss4AllowsManualOrdinaryFarmAndResetWithoutReplay",
+        "Status": "Passed",
+        "Duration": 0.3825594,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(False)",
+        "Status": "Passed",
+        "Duration": 0.6144705,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(True)",
+        "Status": "Passed",
+        "Duration": 0.4950558,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE11GateTerminalTests.ResetKeepsAmplifierRightsAndDiscoveryButRequiresNewRunBoss3",
+        "Status": "Passed",
+        "Duration": 0.4257601,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CE11GateTerminalTests"
+}

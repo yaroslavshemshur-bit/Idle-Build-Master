@@ -1,0 +1,47 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 0.13,
+    "summary": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE14UnlockHintTests.EveryShippedPowerHasAnExplicitLocalizedUnlockCondition(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.0295803,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE14UnlockHintTests.EveryShippedPowerHasAnExplicitLocalizedUnlockCondition(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.0102498,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE14UnlockHintTests.OnlyLockedCardsExplainTheUnlockWithoutChangingOfferData(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.0152464,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE14UnlockHintTests.OnlyLockedCardsExplainTheUnlockWithoutChangingOfferData(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.0094408,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-02T02:41:23.9951460Z",
+  "filter": "IBM.Tests.EditMode.CE14UnlockHintTests"
+}

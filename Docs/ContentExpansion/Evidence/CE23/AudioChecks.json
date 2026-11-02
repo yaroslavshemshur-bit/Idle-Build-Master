@@ -1,0 +1,42 @@
+[
+  {
+    "name": "enemy_hit.wav PCM envelope/non-silent/no clipping",
+    "passed": true
+  },
+  {
+    "name": "enemy_hit.wav byte reproducibility",
+    "passed": true
+  },
+  {
+    "name": "hero_hit.wav PCM envelope/non-silent/no clipping",
+    "passed": true
+  },
+  {
+    "name": "hero_hit.wav byte reproducibility",
+    "passed": true
+  },
+  {
+    "name": "ui_click.wav PCM envelope/non-silent/no clipping",
+    "passed": true
+  },
+  {
+    "name": "ui_click.wav byte reproducibility",
+    "passed": true
+  },
+  {
+    "name": "ui_confirm.wav PCM envelope/non-silent/no clipping",
+    "passed": true
+  },
+  {
+    "name": "ui_confirm.wav byte reproducibility",
+    "passed": true
+  },
+  {
+    "name": "ui_reject.wav PCM envelope/non-silent/no clipping",
+    "passed": true
+  },
+  {
+    "name": "ui_reject.wav byte reproducibility",
+    "passed": true
+  }
+]

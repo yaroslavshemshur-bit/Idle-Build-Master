@@ -1,5 +1,21 @@
 # Engineering instructions
 
+## Итог автономной поставки — 2026-11-02
+
+Локальная Windows-поставка проверена; актуальный handoff: Docs/ContentExpansion/Reports/FINAL_Autonomous_Completion.md и Autonomous_Status.md. Runtime HEAD fd6ae1b, графика/звук/локализация подключены, actual visible player/reload: exit0,0 runtime errors; build0 errors/1 tooling warning. CE22 ACCEPTED_LOCAL_WINDOWS. CE20 — опциональный внешне заблокированный backlog; CE21 — ограниченные кампании, не полная семидневная калибровка. Все прежние указания «единственная следующая CE18A/CE17» ниже являются историей, не текущим заданием. Запуск: Builds/ContentExpansion/Launch-Test.cmd; ZIP: Builds/IdleBuildMaster-Windows-Test.zip. Новая очередь автоматически не начинается. Устройства/SDK/публикация не приняты.
+
+
+## Current autonomous handoff — 2026-11-02
+
+Accepted checkpoints:CE18A41df8e6 (619/619,65 new file cases);CE14 RU/EN now1029 bindings/language plus existing25 locked-Power unlock hints (69/69 scoped);CE15 055f0f9 (33 assets);CE16/CE18B05367b4 (264/264 presentation);CE19 8c2e849;CE21 8f56e6d (18 interrupted seven-day +6 complete one-day runs, bounded report only);CE23 final39edc5c (15/15 audio,5 original cues). CE22 remains IN_PROGRESS:actual Play discovered a background mapping defect after CE16 acceptance, A10 fix/recheck pending; Windows development build/launch and final visual handoff are not yet accepted. CE20 remains optional future BLOCKED_EXTERNAL_EVIDENCE. No device/SDK/seven-day balance acceptance implied. Read Docs/ContentExpansion/Autonomous_Status.md and Autonomous_Decisions.md; this current handoff supersedes historical next-task/only-issued notes below. Root alone finishes CE22 and Git integration; keep isolated test profiles.
+
+## Автономное завершение — решение владельца 2026-11-02
+
+Владелец поручил выполнить весь остаток плана без промежуточных подтверждений, включая качественную графику/динамическое отображение и новый CE23 (базовые UI/combat звуки и аудиоменеджер). Разрешены делегирование, ограниченные параллельные работы с разными владельцами файлов, необходимые исправления, исследования референса, технические/Play/визуальные проверки доступными средствами, ограниченные кампании, итоговая локальная сборка и интеграция в dev. Это заменяет прежние запреты на продолжение очереди и требование единственного активного исполнителя. Физические устройства/SDK и приёмку владельцем нельзя объявлять выполненными без evidence. Платные услуги, покупки, push и публикация не входят.
+
+Управляющий сериализует Git и Unity runner, агенты не переключают ветки и не коммитят общее дерево. Работа идёт на текущей integration feature от 50a2219; логические изменения фиксируются отдельно по владельцам. Решения без участия владельца записываются в Autonomous_Decisions.md, изменения дизайна обосновываются. Дополнительные силы — возможность, не обязательное расширение: сначала цельная версия из 25 сил. Не переписывать неизвестные формулы референса догадкой.
+
+
 - CE17 accepted: feature 6c256e5, implementation 1f2bca2, merge ac4f370. Independent Verify.ps1: 97/97 adapter checks, 31/31 aggregator, 6/6 process checks, build 0/0; fixed smoke/replay digest identical. Unity runtime/catalog/balance unchanged. Review: Docs/ContentExpansion/Reports/CE17_Review.md. CE18A is the only next issued task: integrated technical checks and isolated real-file persistence, with current Schema7/Rules4 and mandatory progressExpTier 0..28. No runtime ownership transfer, migration, mass campaigns, full suite, Play/device or balance acceptance. This supersedes earlier next-task notes.
 
 - CE13 accepted: feature 3edefc7, implementation 3d81345, merge 526888b. Independent scoped EditMode 291/291, Python 5/5, compilation up_to_date 0/0; executor 651/651 not all repeated. Production per-action achievements/damage and automatic D10–280 Progress are active. Schema7 now requires canonical progressExpTier 0..28 (no migration). Review: Docs/ContentExpansion/Reports/CE13_Review.md. Additional presentation group remains 28/29: P011–P025 sprites absent in both feature/base trees; baseline Unity NOT_RUN. Art/binding/check belong CE15/CE16/CE18B, worldCamera also remains. Next issued task is CE17 per queue, only R22 coverage/build/targeted deterministic checks; no mass campaigns, Play/device or balance calibration. This supersedes CE13-next notes below.

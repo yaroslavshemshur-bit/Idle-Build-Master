@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-02T02:37:58.9796521Z",
+  "mode": "EditMode",
+  "filter": "IBM.Tests.EditMode.CE16ShowcaseTests",
+  "result": {
+    "status": "completed",
+    "duration": 1.19,
+    "summary": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE16ShowcaseTests.VisualFixtureHasARealStrictReadableSaveAndExplicitProvenance(\"boss2\")",
+        "Status": "Passed",
+        "Duration": 0.5030966,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16ShowcaseTests.VisualFixtureHasARealStrictReadableSaveAndExplicitProvenance(\"boss3\")",
+        "Status": "Passed",
+        "Duration": 0.2512721,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16ShowcaseTests.VisualFixtureHasARealStrictReadableSaveAndExplicitProvenance(\"boss4\")",
+        "Status": "Passed",
+        "Duration": 0.174483,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE16ShowcaseTests.VisualFixtureHasARealStrictReadableSaveAndExplicitProvenance(\"swarm\")",
+        "Status": "Passed",
+        "Duration": 0.1775585,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "includeExplicit": false
+}

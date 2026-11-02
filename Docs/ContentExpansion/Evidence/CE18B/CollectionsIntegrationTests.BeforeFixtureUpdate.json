@@ -1,0 +1,243 @@
+{
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 6.24,
+    "summary": {
+      "total": 32,
+      "passed": 24,
+      "failed": 8,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"ru\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.6344616,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1206,2622)",
+        "Status": "Passed",
+        "Duration": 0.32192,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"ru\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.3111857,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ApprovedVisualsKeepReadableGeometryScrollAndCroppedIcons(\"en\",1080,1920)",
+        "Status": "Passed",
+        "Duration": 0.2473357,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.BossReloadAndSameRunReentryCannotRepeatRewardButNextRunCan",
+        "Status": "Failed",
+        "Duration": 0.1177362,
+        "Message": "System.InvalidOperationException : Invalid expansion actor/allocator.",
+        "StackTrace": "  at IBM.Application.GameSnapshotDto.ValidateExpansionEffects (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x000ad] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:454 \r\n  at IBM.Application.GameSnapshotDto.Validate (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x00d1e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:410 \r\n  at IBM.Application.GameSnapshotDto.ToState (IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expected) [0x00ac7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:284 \r\n  at IBM.Infrastructure.UnityJsonSaveCodec.Decode (System.Byte[] bytes, IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expectedVersions) [0x001b5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Infrastructure\\UnityJsonSaveCodec.cs:65 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.Reload (IBM.Application.GameSession s) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:34 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.BossReloadAndSameRunReentryCannotRepeatRewardButNextRunCan () [0x00029] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:104 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CardPointerCannotOpenAnotherCollectionAfterFilterRebind",
+        "Status": "Passed",
+        "Duration": 0.2189405,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CompletionRequiresLastClaimAndLifetimeCountersContinuePastFinalThreshold",
+        "Status": "Failed",
+        "Duration": 0.2058309,
+        "Message": "System.InvalidOperationException : Invalid expansion actor/allocator.",
+        "StackTrace": "  at IBM.Application.GameSnapshotDto.ValidateExpansionEffects (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x000ad] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:454 \r\n  at IBM.Application.GameSnapshotDto.Validate (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x00d1e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:410 \r\n  at IBM.Application.GameSnapshotDto.ToState (IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expected) [0x00ac7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:284 \r\n  at IBM.Infrastructure.UnityJsonSaveCodec.Decode (System.Byte[] bytes, IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expectedVersions) [0x001b5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Infrastructure\\UnityJsonSaveCodec.cs:65 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.Reload (IBM.Application.GameSession s) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:34 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.CompletionRequiresLastClaimAndLifetimeCountersContinuePastFinalThreshold () [0x000e7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:229 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ConfirmedResetConsumesPriorClaimsPreservesPendingAndDoesNotRediscoverRetainedGear",
+        "Status": "Passed",
+        "Duration": 0.0927286,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.stage-01\",1,0,0)",
+        "Status": "Passed",
+        "Duration": 0.1153855,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.stage-08\",1,1,0)",
+        "Status": "Passed",
+        "Duration": 0.0587584,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.CreditUsesRewardedBattleNotEnemyOrStageCount(\"location-01.boss\",0,0,1)",
+        "Status": "Passed",
+        "Duration": 0.0998225,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.DetailAndBulkPointerRejectChangedRewardSetButUnchangedPollingAllowsClaim",
+        "Status": "Passed",
+        "Duration": 0.2899442,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.EveryTierHasOneRewardAndGuardUnlockDoesNotGrantVitality",
+        "Status": "Passed",
+        "Duration": 0.0619122,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.FutureSourcesStayUnavailableAndUncredited",
+        "Status": "Failed",
+        "Duration": 0.1185555,
+        "Message": "  Expected: False\r\n  But was:  True\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CollectionsIntegrationTests.FutureSourcesStayUnavailableAndUncredited () [0x00054] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:203\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.LiveVitClaimRebasesCombatAndProductionExpUsesOnlyClaimedFactors",
+        "Status": "Passed",
+        "Duration": 0.0689761,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.LostNamedCopyKeepsDiscoveryAndCanBeClaimedAfterConfirmedResetAndReload",
+        "Status": "Passed",
+        "Duration": 0.1261094,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ManualClaimsOrderReplayAndExactMultipliersSurviveCodec",
+        "Status": "Passed",
+        "Duration": 0.0612071,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OfflineAndRequiredChoiceRejectClaimWithoutChangingState",
+        "Status": "Passed",
+        "Duration": 0.1064922,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OfflineSettlementFreezesPayoutCreditsActualInstancesAndCannotReplayAfterReload",
+        "Status": "Passed",
+        "Duration": 0.0945515,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.OnlineAwardCountsClearAndBothInstancesBeforeAnyEquipmentDecision",
+        "Status": "Failed",
+        "Duration": 0.1027646,
+        "Message": "System.InvalidOperationException : Invalid expansion actor/allocator.",
+        "StackTrace": "  at IBM.Application.GameSnapshotDto.ValidateExpansionEffects (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x000ad] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:454 \r\n  at IBM.Application.GameSnapshotDto.Validate (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x00d1e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:410 \r\n  at IBM.Application.GameSnapshotDto.ToState (IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expected) [0x00ac7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:284 \r\n  at IBM.Infrastructure.UnityJsonSaveCodec.Decode (System.Byte[] bytes, IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expectedVersions) [0x001b5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Infrastructure\\UnityJsonSaveCodec.cs:65 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.Reload (IBM.Application.GameSession s) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:34 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.OnlineAwardCountsClearAndBothInstancesBeforeAnyEquipmentDecision () [0x000ee] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:67 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.PlayerCopyKeepsUnlockCardCompactAndDetailsFreeOfImplementationText(\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.229837,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.PlayerCopyKeepsUnlockCardCompactAndDetailsFreeOfImplementationText(\"en\")",
+        "Status": "Passed",
+        "Duration": 0.2768124,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ProductionSeededLootMatchesCreditedInstancesAndQueueExactly",
+        "Status": "Failed",
+        "Duration": 0.1642467,
+        "Message": "System.InvalidOperationException : Invalid expansion actor/allocator.",
+        "StackTrace": "  at IBM.Application.GameSnapshotDto.ValidateExpansionEffects (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x000ad] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:454 \r\n  at IBM.Application.GameSnapshotDto.Validate (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x00d1e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:410 \r\n  at IBM.Application.GameSnapshotDto.ToState (IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expected) [0x00ac7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:284 \r\n  at IBM.Infrastructure.UnityJsonSaveCodec.Decode (System.Byte[] bytes, IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expectedVersions) [0x001b5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Infrastructure\\UnityJsonSaveCodec.cs:65 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.Reload (IBM.Application.GameSession s) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:34 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.ProductionSeededLootMatchesCreditedInstancesAndQueueExactly () [0x00123] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:92 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealCardAndDetailClaimsAreManualPersistedAndRepeatedOldTierIsSafe",
+        "Status": "Passed",
+        "Duration": 0.39344,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealNavigationBadgeAndClaimAllCountIgnoreFilterAndSaveAllClaimsOnce",
+        "Status": "Passed",
+        "Duration": 0.2278851,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealPortUpdatesLiveVitHpAndHudWhileCollectionsContinueCombat",
+        "Status": "Passed",
+        "Duration": 0.3000762,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RebindingAndNavigationDoNotRecreditItemsAndPendingRewardsSurviveRestore",
+        "Status": "Failed",
+        "Duration": 0.3034744,
+        "Message": "System.InvalidOperationException : Invalid expansion actor/allocator.",
+        "StackTrace": "  at IBM.Application.GameSnapshotDto.ValidateExpansionEffects (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x000ad] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:454 \r\n  at IBM.Application.GameSnapshotDto.Validate (IBM.Application.GameState state, IBM.Domain.ContentCatalog catalog) [0x00d1e] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:410 \r\n  at IBM.Application.GameSnapshotDto.ToState (IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expected) [0x00ac7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Application\\SaveSnapshotDto.cs:284 \r\n  at IBM.Infrastructure.UnityJsonSaveCodec.Decode (System.Byte[] bytes, IBM.Domain.ContentCatalog catalog, IBM.Application.VersionStamp expectedVersions) [0x001b5] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Scripts\\Infrastructure\\UnityJsonSaveCodec.cs:65 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.Reload (IBM.Application.GameSession s) [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationTests.cs:34 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.<RebindingAndNavigationDoNotRecreditItemsAndPendingRewardsSurviveRestore>b__43_0 (IBM.Presentation.UI.HeroScreenPresenter hero, IBM.Presentation.GameRoot game, IBM.Tests.EditMode.CollectionsIntegrationTests+Store store) [0x00069] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:136 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.WithUI (System.Action`3[T1,T2,T3] action, IBM.Application.GameState state) [0x001f7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:47 \r\n  at IBM.Tests.EditMode.CollectionsIntegrationTests.RebindingAndNavigationDoNotRecreditItemsAndPendingRewardsSurviveRestore () [0x00035] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:133 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RejectedRewardTransactionCannotCreditCollectionsOrQueue",
+        "Status": "Passed",
+        "Duration": 0.066961,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RepeatNamedCopiesCountAsFindsButDiscoveryStaysOne",
+        "Status": "Passed",
+        "Duration": 0.0919988,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects(\"ru\")",
+        "Status": "Failed",
+        "Duration": 0.3021352,
+        "Message": "  Expected: String containing \"Эту коллекцию можно будет собрать позже.\"\r\n  But was:  \"Найдите «Печать карьера».\n\nВсего: 0\nДостигнуто: 0   ·   Получено: 0\n\nБонус получен: EXP +0%\n\nСейчас вещи нет\nНадетый предмет увеличивает максимальный урон на удвоенную сноровку.\n\nУровень 1  ·  1\nEXP +5%\nПока не достигнуто\n\nЛокация 2, стадия 8: независимый шанс 5% за завершённый бой.\n\nНайдите «Печать карьера».\n\nКоллекционные бонусы остаются с вами после сброса.\n\nНаходки и победы, полученные вне игры, тоже идут в зачёт.\nПрогресс сохранится после сброса.\"\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CollectionsIntegrationTests+<>c__DisplayClass39_0.<SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects>b__0 (IBM.Presentation.UI.HeroScreenPresenter hero, IBM.Presentation.GameRoot game, IBM.Tests.EditMode.CollectionsIntegrationTests+Store store) [0x0015d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:94\r\nat IBM.Tests.EditMode.CollectionsIntegrationTests.WithUI (System.Action`3[T1,T2,T3] action, IBM.Application.GameState state) [0x001f7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:47\r\nat IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects (System.String language) [0x0000d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:87\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects(\"en\")",
+        "Status": "Failed",
+        "Duration": 0.2980718,
+        "Message": "  Expected: String containing \"You will be able to complete this collection later.\"\r\n  But was:  \"Find the Quarry Sigil.\n\nTotal: 0\nReached: 0   ·   Claimed: 0\n\nBonus claimed: EXP +0%\n\nYou do not have the item now\nWhile equipped, this item adds twice your DEX to maximum damage.\n\nTier 1  ·  1\nEXP +5%\nNot reached yet\n\nLocation 2, Stage 8: independent 5% chance per completed battle.\n\nFind the Quarry Sigil.\n\nCollection bonuses stay with you after a reset.\n\nLoot and victories earned while away also count.\nProgress survives a reset.\"\r\n",
+        "StackTrace": "at IBM.Tests.EditMode.CollectionsIntegrationTests+<>c__DisplayClass39_0.<SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects>b__0 (IBM.Presentation.UI.HeroScreenPresenter hero, IBM.Presentation.GameRoot game, IBM.Tests.EditMode.CollectionsIntegrationTests+Store store) [0x0015d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:94\r\nat IBM.Tests.EditMode.CollectionsIntegrationTests.WithUI (System.Action`3[T1,T2,T3] action, IBM.Application.GameState state) [0x001f7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:47\r\nat IBM.Tests.EditMode.CollectionsIntegrationTests.SummaryContainsOnlyClaimedBonusesAndConnectedResetEffects (System.String language) [0x0000d] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\CollectionsIntegrationUiTests.cs:87\r\n"
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.UnfinishedAndLostBattlesDoNotGrantClearOrDiscovery",
+        "Status": "Passed",
+        "Duration": 0.0687312,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "filter": "IBM.Tests.EditMode.CollectionsIntegrationTests",
+  "utc": "2026-11-02T02:30:32.5694902Z",
+  "includeExplicit": false
+}

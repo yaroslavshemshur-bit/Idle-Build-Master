@@ -80,7 +80,8 @@ namespace IBM.Tests.EditMode
                 {
                     var power=session.ReadPowerDescription(id.Value);var card=catalog.Project(power);
                     Assert.That(card.Level,Is.EqualTo(1));Assert.That(card.Tier,Is.EqualTo(1));
-                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/PowerIcons/power_"+id.Value+".png");
+                    var folder=int.Parse(id.Value.Substring(1))<=10?"PowerIcons":"ContentExpansion";
+                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/"+folder+"/power_"+id.Value+".png");
                     Assert.That(expected,Is.Not.Null);Assert.That(catalog.IconFor(id.Value),Is.SameAs(expected));
                     Assert.That(table.ContainsKey(id.Value),Is.True);
                     foreach(var effect in power.Effects)Assert.That(table.ContainsKey(effect.Id.Value+".format"),Is.True);

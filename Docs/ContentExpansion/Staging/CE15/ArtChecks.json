@@ -1,0 +1,567 @@
+{
+  "checks": 33,
+  "passed": 33,
+  "results": [
+    {
+      "id": "P011",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 130877,
+      "alphaSoft": 129818,
+      "edgeMax": 0,
+      "visibleBounds": [
+        35,
+        40,
+        483,
+        460
+      ]
+    },
+    {
+      "id": "P012",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 165974,
+      "alphaSoft": 94568,
+      "edgeMax": 0,
+      "visibleBounds": [
+        74,
+        34,
+        467,
+        466
+      ]
+    },
+    {
+      "id": "P013",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 162950,
+      "alphaSoft": 97762,
+      "edgeMax": 0,
+      "visibleBounds": [
+        105,
+        35,
+        469,
+        478
+      ]
+    },
+    {
+      "id": "P014",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 150662,
+      "alphaSoft": 108980,
+      "edgeMax": 0,
+      "visibleBounds": [
+        45,
+        19,
+        486,
+        469
+      ]
+    },
+    {
+      "id": "P015",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 145729,
+      "alphaSoft": 114426,
+      "edgeMax": 0,
+      "visibleBounds": [
+        40,
+        30,
+        477,
+        455
+      ]
+    },
+    {
+      "id": "P016",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 163682,
+      "alphaSoft": 95319,
+      "edgeMax": 0,
+      "visibleBounds": [
+        32,
+        32,
+        485,
+        478
+      ]
+    },
+    {
+      "id": "P017",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 140112,
+      "alphaSoft": 120042,
+      "edgeMax": 0,
+      "visibleBounds": [
+        18,
+        24,
+        494,
+        495
+      ]
+    },
+    {
+      "id": "P018",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 138002,
+      "alphaSoft": 123276,
+      "edgeMax": 0,
+      "visibleBounds": [
+        28,
+        37,
+        494,
+        462
+      ]
+    },
+    {
+      "id": "P019",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 132936,
+      "alphaSoft": 128068,
+      "edgeMax": 0,
+      "visibleBounds": [
+        27,
+        43,
+        485,
+        461
+      ]
+    },
+    {
+      "id": "P020",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 178034,
+      "alphaSoft": 81655,
+      "edgeMax": 0,
+      "visibleBounds": [
+        68,
+        36,
+        449,
+        481
+      ]
+    },
+    {
+      "id": "P021",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 118553,
+      "alphaSoft": 142643,
+      "edgeMax": 0,
+      "visibleBounds": [
+        60,
+        24,
+        487,
+        489
+      ]
+    },
+    {
+      "id": "P022",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 146685,
+      "alphaSoft": 113982,
+      "edgeMax": 0,
+      "visibleBounds": [
+        25,
+        17,
+        463,
+        471
+      ]
+    },
+    {
+      "id": "P023",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 163528,
+      "alphaSoft": 97459,
+      "edgeMax": 0,
+      "visibleBounds": [
+        59,
+        26,
+        469,
+        466
+      ]
+    },
+    {
+      "id": "P024",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 172803,
+      "alphaSoft": 88142,
+      "edgeMax": 0,
+      "visibleBounds": [
+        106,
+        31,
+        449,
+        480
+      ]
+    },
+    {
+      "id": "P025",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 158475,
+      "alphaSoft": 101307,
+      "edgeMax": 0,
+      "visibleBounds": [
+        56,
+        53,
+        467,
+        467
+      ]
+    },
+    {
+      "id": "I002",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 154606,
+      "alphaSoft": 106645,
+      "edgeMax": 0,
+      "visibleBounds": [
+        58,
+        17,
+        401,
+        487
+      ]
+    },
+    {
+      "id": "I003",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 161893,
+      "alphaSoft": 98481,
+      "edgeMax": 0,
+      "visibleBounds": [
+        66,
+        23,
+        477,
+        478
+      ]
+    },
+    {
+      "id": "I004",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 156250,
+      "alphaSoft": 104588,
+      "edgeMax": 0,
+      "visibleBounds": [
+        45,
+        30,
+        468,
+        478
+      ]
+    },
+    {
+      "id": "Boss2",
+      "pass": true,
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaZero": 600581,
+      "alphaSoft": 445537,
+      "edgeMax": 0,
+      "visibleBounds": [
+        29,
+        121,
+        1001,
+        898
+      ]
+    },
+    {
+      "id": "Boss3",
+      "pass": true,
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaZero": 657201,
+      "alphaSoft": 388704,
+      "edgeMax": 0,
+      "visibleBounds": [
+        46,
+        72,
+        998,
+        928
+      ]
+    },
+    {
+      "id": "Boss4",
+      "pass": true,
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaZero": 564369,
+      "alphaSoft": 481973,
+      "edgeMax": 0,
+      "visibleBounds": [
+        29,
+        113,
+        995,
+        916
+      ]
+    },
+    {
+      "id": "Location02",
+      "pass": true,
+      "size": [
+        1536,
+        1536
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        1536
+      ]
+    },
+    {
+      "id": "Location03",
+      "pass": true,
+      "size": [
+        1536,
+        1536
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        1536
+      ]
+    },
+    {
+      "id": "Location04",
+      "pass": true,
+      "size": [
+        1536,
+        1536
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        1536
+      ]
+    },
+    {
+      "id": "BossPortrait2",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 92537,
+      "alphaSoft": 168601,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        72,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "Location02Thumbnail",
+      "pass": true,
+      "size": [
+        768,
+        512
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    {
+      "id": "Location02StageThumbnail",
+      "pass": true,
+      "size": [
+        768,
+        288
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        288
+      ]
+    },
+    {
+      "id": "BossPortrait3",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 113008,
+      "alphaSoft": 147917,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        35,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "Location03Thumbnail",
+      "pass": true,
+      "size": [
+        768,
+        512
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    {
+      "id": "Location03StageThumbnail",
+      "pass": true,
+      "size": [
+        768,
+        288
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        288
+      ]
+    },
+    {
+      "id": "BossPortrait4",
+      "pass": true,
+      "size": [
+        512,
+        512
+      ],
+      "alphaZero": 96901,
+      "alphaSoft": 164379,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        66,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "Location04Thumbnail",
+      "pass": true,
+      "size": [
+        768,
+        512
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    {
+      "id": "Location04StageThumbnail",
+      "pass": true,
+      "size": [
+        768,
+        288
+      ],
+      "alphaZero": 0,
+      "alphaSoft": 0,
+      "edgeMax": 255,
+      "visibleBounds": [
+        0,
+        0,
+        768,
+        288
+      ]
+    }
+  ]
+}

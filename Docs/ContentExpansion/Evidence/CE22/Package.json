@@ -1,0 +1,18 @@
+{
+  "sourceHead": "fd6ae1b",
+  "buildId": "build_af774b656bfc",
+  "platform": "StandaloneWindows64",
+  "buildErrors": 0,
+  "buildWarnings": [
+    {
+      "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+    }
+  ],
+  "archive": "Builds\\IdleBuildMaster-Windows-Test.zip",
+  "archiveBytes": 127501491,
+  "sha256": "64ece373d8b7e2b95481b189906016233e5998fcd2336509df6181896a680552",
+  "playerSmoke": "Standalone-visible.json",
+  "playerExitCode": 0,
+  "visibleScreenshotReviewed": true,
+  "hiddenScreenshotsAreNotVisualAcceptance": true
+}

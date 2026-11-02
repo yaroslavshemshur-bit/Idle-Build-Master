@@ -1,0 +1,50 @@
+[
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-frequent-17.json",
+    "sha256": "111bd4eec8d6f3fb5d9ddea574953cb6450fdc9ed2ee4c5ec17102091f805ea4"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-frequent-41.json",
+    "sha256": "fd2833afad636cdd875fd95889fbd429d1222909a84bdf63d92acfff49031f61"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-frequent-83.json",
+    "sha256": "878a483c28d624345b0a7d049b8066ba1d7524777b366366eb5610a4bed37954"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-rare-17.json",
+    "sha256": "e1b906014a0c2be76708d46191e2aef8049ad869e8c526764cf6892eafc1d1a2"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-rare-41.json",
+    "sha256": "b966ec14ff7bf9393341ce0e74aa991b408a5a12d7ff75a277aaba07aba94071"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/configs/15m-rare-83.json",
+    "sha256": "83d098ba44b2c966d86c0c5144216ea7cf49f598b9cf29fe7173df1acd9825c9"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-frequent-17.json",
+    "sha256": "284f651423789733f60070905c3f2c7236150eae741e06011b6076d7b86a397f"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-frequent-41.json",
+    "sha256": "fe6a1308c8c0a43a7bb3b5663b9e1fcc6051a20a7806d8cb487d42d79d973190"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-frequent-83.json",
+    "sha256": "a6e58a067def2b1da6c09c7d1eb7cb79ed8a1c3ab7e95840513e7d8b90f3e072"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-rare-17.json",
+    "sha256": "831a9ada545da2c905e49695d01c66f15d5789521b54421c8018c6874271c48a"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-rare-41.json",
+    "sha256": "d666c4d3c68148b64b0fa0cc691380fd2659dcdd237d39ebdf71b221d30b5e08"
+  },
+  {
+    "path": "Docs/ContentExpansion/Evidence/CE21/one-day/reports/15m-rare-83.json",
+    "sha256": "f719707372220e155b5e85d254090cf8aa17ab6a78c039cff8019c638101ee0d"
+  }
+]

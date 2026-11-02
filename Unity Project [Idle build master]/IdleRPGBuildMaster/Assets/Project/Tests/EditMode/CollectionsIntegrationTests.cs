@@ -15,23 +15,23 @@ namespace IBM.Tests.EditMode
         ContentCatalog content;
         BalanceCatalog balance;
         VersionStamp versions;
+        CE12Fixture production;
         [SetUp] public void Setup()
         {
-            var source=AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
-            balance=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
-            content=source.Compile(new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),balance);
-            versions=new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,1,1,Pcg32.AlgorithmVersion,source.contentVersion);
+            production=new CE12Fixture();
+            content=production.Catalog;balance=production.Balance;versions=production.Versions;
         }
         static void Set(object target,string property,object value)=>target.GetType().GetProperty(property).SetValue(target,value);
         GameState State(string stage="location-01.stage-08")
         {
             var account=new AccountState("collections-integration");account.DiscoveredStages.Add(content.StartingStageId);
             Set(account,"ResetUnlocked",true);
+            Set(account,"ResetTuning",production.Binding.ResetTuning);Set(account,"ResetTuningHash",production.Binding.ResetTuning.Hash);
             return new GameState(account,new RunState("collections-run",new ContentId(stage)),new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
         static CollectionData Row(GameSession s,string id)=>s.ReadCollections().Rows.Single(r=>r.Definition.Id==id);
-        byte[] Encode(GameSession s)=>new UnityJsonSaveCodec().Encode(s.CaptureAtSafePoint(),content);
-        GameSession Reload(GameSession s)=>new GameSession(new UnityJsonSaveCodec().Decode(Encode(s),content,versions),content);
+        byte[] Encode(GameSession s)=>production.Binding.Codec.Encode(s.CaptureAtSafePoint(),content);
+        GameSession Reload(GameSession s)=>new GameSession(production.Binding.Codec.Decode(Encode(s),content,versions),content);
         CommandResult Claim(GameSession s,string id,int tier)=>s.Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),s.ReadView().Revision,id,tier),purchaseBalance:balance,primaryStatTransition:Transition());
         CombatBuildTransition Transition()=>new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
         static ItemInstanceState Named()=>new ItemInstanceState{DefinitionId=new ContentId("hobgoblin-bulwark"),ItemLevel=8};
@@ -48,11 +48,13 @@ namespace IBM.Tests.EditMode
             var stage=content.Stages[state.Run.SelectedStageId];
             if(complete&&!stage.IsBossStage&&!state.Run.CompletedStages.Contains(stage.Id))
             {state.Run.CompletedStages.Add(stage.Id);state.Run.CompletedStageOrder.Add(stage.Id);state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;}
-            var encounter=content.Encounters[stage.EncounterIds.Last()];
-            var heroStats=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(state);
-            var actors=new List<ActorState>{new ActorState{InstanceId=1,IsHero=true,DefinitionId=new ContentId("hero"),Life=ActorLifeState.Alive,MaxHp=heroStats.MaxHp,Hp=heroStats.MaxHp,RegenAnchorHp=heroStats.MaxHp}};
-            ulong id=2;foreach(var enemy in encounter.EnemyIds)actors.Add(new ActorState{InstanceId=id++,DefinitionId=enemy,Life=ActorLifeState.Dead});
-            return new GameSession(new GameState(state.Account,state.Run,new CombatState(encounter.Id,new SimTime(0),actors,false),versions,state.Random,state.Offline),content);
+            // Real prepared actors provide positive reconstructed MaxHP, clocks and allocator.
+            // Only the controlled outcome is synthetic: all enemies are already defeated.
+            var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
+            foreach(var actor in combat.Actors.Where(a=>!a.IsHero))
+            {actor.Life=ActorLifeState.Dead;actor.Hp=GameNumber.Zero;actor.RegenAnchorHp=GameNumber.Zero;}
+            Set(combat,"Active",false);
+            return new GameSession(new GameState(state.Account,state.Run,combat,versions,state.Random,state.Offline),content);
         }
         static void AssertCounters(GameSession s,long farm,long guard,long boss,long items,long named)
         {
@@ -102,7 +104,12 @@ namespace IBM.Tests.EditMode
         {
             var s=Cleared(State("location-01.boss"),false);s.ResolveEncounterClear(new Rewards());
             s=Reload(s);Assert.That(s.ResolveEncounterClear(new Rewards()).Applied,Is.False);AssertCounters(s,0,0,1,0,0);
-            var retry=Cleared(s.CaptureAtSafePoint(),false);Assert.Throws<InvalidOperationException>(()=>retry.ResolveEncounterClear(new Rewards()));
+            // Boss1 now advances AUTO into Location2; explicitly reconstruct the already-paid Boss1 reentry.
+            var reentry=s.CaptureAtSafePoint();Assert.That(reentry.Run.CompletedStages.Contains(new ContentId("location-01.boss")),Is.True);
+            Set(reentry.Run,"SelectedStageId",new ContentId("location-01.boss"));
+            var retry=Cleared(reentry,false);var unchanged=Encode(retry);
+            Assert.Throws<InvalidOperationException>(()=>retry.ResolveEncounterClear(new Rewards()));
+            Assert.That(Encode(retry),Is.EqualTo(unchanged));AssertCounters(retry,0,0,1,0,0);
             Assert.That(s.Execute(new StartNewRunCommand("new-run",s.ReadView().Revision,"next-run",77,DateTime.UtcNow)).Status,Is.EqualTo(CommandStatus.Applied));
             var state=s.CaptureAtSafePoint();Set(state.Run,"SelectedStageId",new ContentId("location-01.boss"));
             s=Cleared(state,false);s.ResolveEncounterClear(new Rewards());AssertCounters(s,0,0,2,0,0);Assert.That(s.CollectionResetMultiplier,Is.EqualTo(1));
@@ -180,7 +187,7 @@ namespace IBM.Tests.EditMode
             state.Account.CollectionCounters[new ContentId("C002")]=100;state.Account.CollectionClaims[new ContentId("C002")]=3;
             state.Account.CollectionCounters[new ContentId("C003")]=3;state.Account.CollectionClaims[new ContentId("C003")]=1;
             state.Account.CollectionCounters[new ContentId("C001")]=100;state.Account.CollectionClaims[new ContentId("C001")]=1;
-            // This fixture starts with five already claimed tiers in a schema-4 profile.
+            // This fixture starts with five already claimed tiers with matching rewards receipts in the current profile.
             state.Account.Rewards.CollectionTiers=5;state.Account.Rewards.PaidCollections=3;state.Account.Rewards.Balance=30;
             state.Account.CollectionCounters[new ContentId("C004")]=2;state.Account.CollectionCounters[new ContentId("C005")]=1;
             var item=Named();item.InstanceId=1;item.SourceLocationId=new ContentId("location-01");state.Run.Inventory.Add(item);state.Run.EquippedItems.Add(content.Items[item.DefinitionId].Slot,1);
@@ -197,10 +204,24 @@ namespace IBM.Tests.EditMode
             Assert.That(Claim(s,"C003",1).Status,Is.EqualTo(CommandStatus.Rejected));Assert.That(Claim(s,"C003",2).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(Claim(s,"C005",1).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(s.ReadResetPreparation(balance).Reward,Is.EqualTo(GameNumber.Zero));Assert.That(Reload(s).ReadCollections().Available,Is.EqualTo(1));
         }
-        [Test] public void FutureSourcesStayUnavailableAndUncredited()
+        [TestCase("C006","quarry-sigil","location-02.stage-08")]
+        [TestCase("C007","scout-charm","location-03.stage-08")]
+        [TestCase("C008","warden-heart","location-04.stage-08")]
+        public void ExpansionSourcesAreImplementedButRequireTheirOwnDiscoveryBeforeClaim(string collection,string item,string stage)
         {
-            var s=Cleared(State());s.ResolveEncounterClear(new Rewards(Named()));foreach(string id in new[]{"C006","C007","C008"})
-            {Assert.That(Row(s,id).SourceImplemented,Is.False);Assert.That(Row(s,id).Counter,Is.Zero);Assert.That(Claim(s,id,1).Status,Is.EqualTo(CommandStatus.Rejected));}
+            var s=Cleared(State());s.ResolveEncounterClear(new Rewards(Named()));
+            foreach(string id in new[]{"C006","C007","C008"})
+            {
+                Assert.That(Row(s,id).SourceImplemented,Is.True);
+                Assert.That(Row(s,id).Counter,Is.Zero);Assert.That(Row(s,id).HasCopy,Is.False);
+                Assert.That(Row(s,id).Available,Is.Zero);Assert.That(Claim(s,id,1).Status,Is.EqualTo(CommandStatus.Rejected));
+            }
+            s=Cleared(State(stage));s.ResolveEncounterClear(new Rewards(new ItemInstanceState{DefinitionId=new ContentId(item),ItemLevel=120}));
+            Assert.That(Row(s,collection).Counter,Is.EqualTo(1));Assert.That(Row(s,collection).HasCopy,Is.True);
+            Assert.That(Row(s,collection).Claimed,Is.Zero);Assert.That(Row(s,collection).Available,Is.EqualTo(1));
+            Assert.That(Claim(s,collection,1).Status,Is.EqualTo(CommandStatus.Applied));s=Reload(s);
+            Assert.That(Row(s,collection).Complete,Is.True);Assert.That(Row(s,collection).Counter,Is.EqualTo(1));
+            Assert.That(Claim(s,collection,1).Status,Is.EqualTo(CommandStatus.Rejected));
         }
         [Test] public void LostNamedCopyKeepsDiscoveryAndCanBeClaimedAfterConfirmedResetAndReload()
         {

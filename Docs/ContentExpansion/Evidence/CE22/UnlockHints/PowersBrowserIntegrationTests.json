@@ -1,0 +1,201 @@
+{
+  "result": {
+    "status": "completed",
+    "duration": 5.11,
+    "summary": {
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.BottomRouteAndReturnPreserveComparisonOrEquippedBrowseWithoutResolvingQueue",
+        "Status": "Passed",
+        "Duration": 0.403007,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ChangedMembershipKeepsVisibleStableIdInsteadOfJumpingToStart",
+        "Status": "Passed",
+        "Duration": 0.1121616,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CodecAndRunResetKeepAccountUnlocksButClearCurrentPowers",
+        "Status": "Passed",
+        "Duration": 0.1907022,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CombatTimeAndRevisionDoNotChangeBrowserIdentityOrGameplayStateOnRead",
+        "Status": "Passed",
+        "Duration": 0.0730268,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.CurrentOwnershipAndPermanentUnlocksAreIndependentImmutableRealCatalogProjections",
+        "Status": "Passed",
+        "Duration": 0.1098621,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LanguageAndViewStateRoundTripRetainTabAnchorAndScroll",
+        "Status": "Passed",
+        "Duration": 0.1821064,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LiveRowsUseRealDescriptionsStatusAndSeparateEditableSOWithSafeFallback",
+        "Status": "Passed",
+        "Duration": 0.1287356,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.LockedRowsAreVisibleWithoutInventedEffectsAndEmptyCurrentKeepsPermanentScrollbar",
+        "Status": "Passed",
+        "Duration": 0.1594204,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndNotificationRefreshKeepInformationPopupAndTabSwitching",
+        "Status": "Passed",
+        "Duration": 0.2633748,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1206,2622,\"ru\",False)",
+        "Status": "Passed",
+        "Duration": 0.3305363,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1206,2622,\"en\",True)",
+        "Status": "Passed",
+        "Duration": 0.3219475,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1080,1920,\"ru\",True)",
+        "Status": "Passed",
+        "Duration": 0.2807059,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderAndTabsFitR01SafeAreaAndKeepScrollAccessible(1080,1920,\"en\",False)",
+        "Status": "Passed",
+        "Duration": 0.2919441,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.138968,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(0,\"en\")",
+        "Status": "Passed",
+        "Duration": 0.0921825,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.1433545,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04HeaderCountsCurrentRunInBothTabsAndIgnoresPresentationLevels(7,\"en\")",
+        "Status": "Passed",
+        "Duration": 0.0978928,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.R04OnlyAvailableOffersLightPowersAndChoicesAndResetRefreshWithoutReopening",
+        "Status": "Passed",
+        "Duration": 0.3457349,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,1180,\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.0987904,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(1206,940,\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1397909,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"ru\")",
+        "Status": "Passed",
+        "Duration": 0.1011169,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealLibraryGeometryKeepsPermanentScrollbarAndLastRowReachable(680,825,\"en\")",
+        "Status": "Passed",
+        "Duration": 0.1447297,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RealMilestoneUnlockChangesPowerDexWithoutGrantingThePower",
+        "Status": "Passed",
+        "Duration": 0.0707457,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.ReloadRestoresBrowserContextAndRunResetInvalidatesOldView",
+        "Status": "Passed",
+        "Duration": 0.3784266,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.RequiredChoiceBlocksBrowserThenNewPowerAppearsAfterConfirmation",
+        "Status": "Passed",
+        "Duration": 0.296817,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.PowersBrowserIntegrationTests.TicksDoNotRenderOrAllocateRowsAndTabsPoolRowsWithIndependentPositionMemory",
+        "Status": "Passed",
+        "Duration": 0.1558371,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "mode": "EditMode",
+  "includeExplicit": false,
+  "utc": "2026-11-02T02:41:39.3649699Z",
+  "filter": "IBM.Tests.EditMode.PowersBrowserIntegrationTests"
+}

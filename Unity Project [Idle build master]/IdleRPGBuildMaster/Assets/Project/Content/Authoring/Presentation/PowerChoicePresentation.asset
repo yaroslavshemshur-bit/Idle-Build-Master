@@ -56,3 +56,63 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: f31c6e9e31467b042b981f29ea016ac0, type: 3}
     style: 1
     displayedLevel: 1
+  - powerId: P011
+    icon: {fileID: 21300000, guid: af6fcf9d68e852af88bd4f7db5c5a39b, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P012
+    icon: {fileID: 21300000, guid: 6275f67ac4065058a7f915b4b4f85830, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P013
+    icon: {fileID: 21300000, guid: 149a8fd2ee1a53a3a01b9c68d29768df, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P014
+    icon: {fileID: 21300000, guid: 127d6d7413bf5d76a80e132116823177, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P015
+    icon: {fileID: 21300000, guid: 5a26c829a7f35436834918f9a942bf73, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P016
+    icon: {fileID: 21300000, guid: 3ff2cb9c7de15c9da99a45261b5c10f4, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P017
+    icon: {fileID: 21300000, guid: 5c0cd94aa1395daa9a5719b96244f833, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P018
+    icon: {fileID: 21300000, guid: 2f2630b05c565cbe8011c048c5c43e60, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P019
+    icon: {fileID: 21300000, guid: b922d180b9de557b8a548551e18effde, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P020
+    icon: {fileID: 21300000, guid: 7be62172e7365c59bbc450ffbfe4d01d, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P021
+    icon: {fileID: 21300000, guid: 5ca17ba0d62a572582357ac0730af1da, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P022
+    icon: {fileID: 21300000, guid: a5c244cd1c855f7ca723b2ae5ce87a6a, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P023
+    icon: {fileID: 21300000, guid: dd4ed2d6ecaf58f281f811ffcd806e48, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P024
+    icon: {fileID: 21300000, guid: beea7ef406ce5785b40005e14e8b745b, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: P025
+    icon: {fileID: 21300000, guid: f7455670fca35bd6aaee8b29f66ab21d, type: 3}
+    style: 1
+    displayedLevel: 1

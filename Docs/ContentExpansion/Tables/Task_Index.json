@@ -766,9 +766,9 @@
     "save": "Обязательны новые save/load, rollback/recovery и несовместимость без изменения файла. Миграция прежнего каталога не входит в приёмку.",
     "verification": "Explicit test evidence with no failed scoped cases and no unsupported guessed values; any failure is reported and addressed narrowly.",
     "accept": "Все адресные технические проверки проходят на принятой интеграции; сохранения подтверждены файловыми тестами по CE02S. Арт, Play/device, производительность и баланс не объявляются принятыми.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce18a",
     "report": "Docs/ContentExpansion/Reports/CE18A.md"
   },
@@ -802,9 +802,9 @@
     "save": "Presentation assets do not modify mechanicalHash; localized state never enters authoritative command.",
     "verification": "Static missing key/duplicate key check, RU/EN switch and long labels in later EditMode/owner check.",
     "accept": "All new content IDs have correct RU/EN without raw ID/fake level/rarity claims; no new UI tabs.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Current delivery includes1029 RU/EN bindings per language and locked PowerDex hints for the existing25 unlock conditions;4 new hint cases plus65 targeted regressions passed. No balance changes.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce14",
     "report": "Docs/ContentExpansion/Reports/CE14.md"
   },
@@ -840,9 +840,9 @@
     "save": "No gameplay save impact, asset references must preserve existing IDs/meta GUID.",
     "verification": "Art checklist silhouette/readability at small UI scale, enemy orientation and ground contact, transparency and no UI baked in; owner visual review separate.",
     "accept": "У всех утверждённых добавляемых ID однозначный art key; missing assets tracked, no fabricated future location. Итоговый список явно разделяет готовые assets и отсутствующие. CE16 требует готовых ресурсов или явно согласованного временного отображения; запись missing сама по себе не закрывает визуальную поставку.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce15",
     "report": "Docs/ContentExpansion/Reports/CE15.md"
   },
@@ -882,9 +882,9 @@
     "save": "UI must not award EXP/loot/currency or mutate save outside commands; repeated openings no grants.",
     "verification": "Scoped presenters/serialized references and smoke navigation tests; actual visual/gameplay on device owner acceptance (not automated proof).",
     "accept": "UI shows all 4 locations and 25 Powers with correct states and no invented mechanics; no compromise of fixed combat HUD.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce16",
     "report": "Docs/ContentExpansion/Reports/CE16.md"
   },
@@ -923,9 +923,9 @@
     "save": "Никаких новых правил сохранений. Повторить затронутые CE18A при изменении источников.",
     "verification": "Адресные EditMode и статические проверки bindings/localization; без запуска Play/native/device автоматизации.",
     "accept": "Автоматические проверки интеграции пройдены, ручные статусы отражены отдельно. Не означает финальную визуальную или релизную приёмку.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
-    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему. Baseline05367b4 accepted with264/264 presentation checks; later CE22 actual Play found background mapping defect A10. Fix/recheck pending in CE22; this status is not final visual/build acceptance.",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce18b",
     "report": "Docs/ContentExpansion/Reports/CE18B.md"
   },
@@ -959,9 +959,9 @@
     "save": "No save change; external IS save is observation not import contract.",
     "verification": "Trace links and evidence quality classification with reviewable limitations; 34/8 screenshot existence is not validity of formula.",
     "accept": "One authoritative Unknown register; no new inferred coefficients and no claim entire IS data restored.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce19",
     "report": "Docs/ContentExpansion/Reports/CE19.md"
   },
@@ -998,12 +998,46 @@
     "localization": "Reports in RU/EN optional, metric machine names stable.",
     "save": "Bot in-memory save tests not disk proof; refer CE18A R10 save evidence.",
     "verification": "Campaign report has seeds, versions, provider policies, sample sizes, medians/ranges/censoring and explicit failure counts.",
-    "accept": "Only evidence and optional owner-approved change proposals; no direct update to gameplay coefficients in this task.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "accept": "Accepted only as the bounded evidence report8f56e6d:18 interrupted seven-day runs plus6 completed one-day runs in429.48s. No seven-day balance calibration, paid-cohort evidence or automatic coefficient changes claimed. See Reports/CE21.md and CE21_Protocol.md.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED",
     "branch": "feature/content-ce21",
     "report": "Docs/ContentExpansion/Reports/CE21.md"
+  },
+  {
+    "id": "CE23",
+    "name": "Базовое звуковое сопровождение и аудиоменеджер",
+    "stage": "D",
+    "stream": "audio/presentation",
+    "deps": [
+      "CE13"
+    ],
+    "scope": "Завершённые минимальные UI/combat SFX с настройками и ограничением нагрузки без связи с simulation.",
+    "sources": [
+      "Docs/Technical/00_Architecture_Requirements.md",
+      "Docs/ContentExpansion/Autonomous_Decisions.md"
+    ],
+    "ids": "UI click/confirm/reject/reward; attack/hit/defeat; existing settings",
+    "targets": [
+      "Assets/Project audio scripts, assets, imports and scoped tests"
+    ],
+    "steps": [
+      "Инвентаризировать имеющийся audio и settings path; переиспользовать архитектуру.",
+      "Подготовить оригинальные/лицензированные короткие SFX; записать происхождение.",
+      "Подключить события интерфейса и live боя, bounded voice pool и rate limiting, сохранение громкости/mute; исключить offline replay.",
+      "Проверить загрузку, cleanup, volume/mute и отсутствие влияния на simulation; прослушать доступными средствами."
+    ],
+    "art": "Без нового визуального стиля; использовать существующие настройки.",
+    "localization": "RU/EN labels при необходимости.",
+    "save": "Только presentation settings; не менять игровой save stamp.",
+    "verification": "Scoped audio lifecycle/settings tests, compile and playback smoke.",
+    "accept": "Звуки доступны в игре, управляются настройками, не создают неограниченные объекты/голоса и не дублируются.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
+    "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
+    "status": "ACCEPTED",
+    "branch": "feature/content-ce23",
+    "report": "Docs/ContentExpansion/Reports/CE23.md"
   },
   {
     "id": "CE22",
@@ -1013,9 +1047,10 @@
     "deps": [
       "CE18A",
       "CE18B",
-      "CE21"
+      "CE21",
+      "CE23"
     ],
-    "scope": "Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными.",
+    "scope": "Свести фактическую Play/device/UI/performance приёмку расширения. R21 уже принят и интегрирован; проверять его регрессии, не открывать старую задачу заново. Будущий этап качества R10.6 и подключение SDK имеют отдельную область и не считаются выполненными. Поручение 2026-11-02 разрешает доступные локальные Play/визуальные/производительные проверки и запускаемую desktop-сборку; фиксировать реальные ограничения, не приписывать физические устройства или SDK.",
     "sources": [
       "Docs/ContentExpansion/Contracts/Save_Scope.md",
       "AGENTS.md (поздние поправки)",
@@ -1035,10 +1070,10 @@
     "localization": "No missing/broken localized text in target devices.",
     "save": "Device restart/recovery check to supplement CE18A but not silently change save compatibility.",
     "verification": "Report separate statuses for R21, R10.6, SDK, native UI and app lifecycle; never infer pass from EditMode.",
-    "accept": "По каждому виду проверки есть PASSED/FAILED/NOT_RUN/BLOCKED с evidence. Релизная готовность не выводится автоматически из завершения контента; SDK-подключение отдельно.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "accept": "Windows64 development build and visible actual player/reload accepted;0 build errors/1 tooling warning,0 runtime errors. Archive and SHA256:Reports/CE22.md. Physical devices, real SDK and long-term balance NOT_RUN; no publication.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
-    "status": "NOT_ISSUED",
+    "status": "ACCEPTED_LOCAL_WINDOWS",
     "branch": "feature/content-ce22",
     "report": "Docs/ContentExpansion/Reports/CE22.md"
   },
@@ -1071,7 +1106,7 @@
     "save": "No save change until real approved content revision exists.",
     "verification": "Evidence matrix contains source and limitations per proposed row; number of implemented new IDs = 0.",
     "accept": "No phantom C-stage content; separate future scope may be scheduled once evidence exists.",
-    "parallel": "Последовательно: один активный исполнитель. Только назначенная ветка от актуального принятого dev; интеграцию выполняет управляющий чат.",
+    "parallel": "Автономная волна 2026-11-02: независимые владельцы файлов; Git/Unity runner сериализует управляющий. См. Management.md и Autonomous_Decisions.md.",
     "notes": "Пути Scripts/, Content/, Resources/, Tests/ относятся к Assets/Project/ Unity-проекта; проверить фактическое расположение до правок. Шаблон имени файла не доказывает его существование. Сведения об отсутствующих файлах вернуть управляющему.",
     "status": "BLOCKED_EXTERNAL_EVIDENCE",
     "branch": "feature/content-ce20",

@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "command": "command eval_file",
+  "data": {
+    "command": "eval_file",
+    "parameters": {
+      "file": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Tools/Codex/CE22SmokeInspect.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "playing": true,
+        "scene": "Assets/Scenes/HeroScreen.unity",
+        "root": true,
+        "session": true,
+        "recoveryRequired": false,
+        "presenter": true,
+        "audio": true,
+        "sources": 5,
+        "listeners": 1,
+        "isolatedDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-CE22-Showcase-boss4-9923bdfcf474407886d5a92ddfa83c45",
+        "frames": 858,
+        "revision": 407
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -48,9 +48,6 @@ namespace IBM.Presentation.UI
         void Wire()
         {
             if(wired)return;wired=true;
-            foreach(var button in new[]{close,closeCross,languageOpen,languageClose,connect})button.onClick.AddListener(ClickSound);
-            foreach(var button in languageChoices)button.onClick.AddListener(ClickSound);
-            foreach(var button in numberChoices)button.onClick.AddListener(ClickSound);
             close.onClick.AddListener(Close);closeCross.onClick.AddListener(Close);
             languageOpen.onClick.AddListener(()=>{languageDialog.SetActive(true);Render();});
             languageClose.onClick.AddListener(()=>languageDialog.SetActive(false));
@@ -60,7 +57,6 @@ namespace IBM.Presentation.UI
             for(int i=0;i<toggles.Length;i++){int index=i;toggles[i].onValueChanged.AddListener(value=>runtime.Preferences.Update(s=>{if(index==0)s.vibration=value;else if(index==1)s.shake=value;else s.reduceFlashes=value;}));}
             for(int i=0;i<numberChoices.Length;i++){bool reduced=i==1;numberChoices[i].onClick.AddListener(()=>runtime.Preferences.Update(s=>s.reducedNumbers=reduced));}
         }
-        void ClickSound(){runtime?.audioManager.Play("ui.click");}
         public void Render()
         {
             if(runtime==null)return;
