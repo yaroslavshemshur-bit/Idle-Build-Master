@@ -1,0 +1,2374 @@
+{
+  "format": "IBM.CE11.LocationPackage.v1",
+  "contentId": "location-04",
+  "sourceContract": "Docs/Content/Locations_02_04.md",
+  "worldFixture": "Docs/ContentExpansion/Fixtures/CE03/location-04.json",
+  "itemFragment": "Docs/ContentExpansion/Staging/CE08/I004.json",
+  "powerFragments": [],
+  "upstreamPackage": "Docs/ContentExpansion/Staging/CE10/Location03.json",
+  "inputHashes": [
+    {
+      "path": "Docs/ContentExpansion/Fixtures/CE03/location-04.json",
+      "canonicalLfSha256": "562d870e6d05742ed32efe8942689b8b8444015aee7598ff9dcb01a82e406db9"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE08/I004.json",
+      "canonicalLfSha256": "37423f26dca3c473f7fad9b4f20b82821171e44cf05aa153f4dd8c829a4630f2"
+    },
+    {
+      "path": "Docs/Content/World_01_04_Ledger.json",
+      "canonicalLfSha256": "880d27f4166613ae629d4b58aa64ab51b805e8af0107f84cd82d6db346a63093"
+    },
+    {
+      "path": "Docs/ContentExpansion/Staging/CE10/Location03.json",
+      "canonicalLfSha256": "2cdcb4206abc173a78e56d477462e60078b86a1066d54130d7b3b038af867115"
+    }
+  ],
+  "composition": {
+    "worldRecords": "CE03 location/stages/encounters/enemies/bossCycles/profiles/navigation/progressRewards",
+    "stage8": "CE08 I004 effects/item/lootTables/encounterRewardProfiles (10), do not duplicate",
+    "milestones": "CE03 location.milestones D251/P58 choice and terminal BossAccess; no duplicate insertion",
+    "fallback": "CombatMath.Baseline with compiled BalanceCatalog; authored primaries unchanged",
+    "publication": "CE12 only; progress EXP and production access binding CE12/CE13"
+  },
+  "counts": {
+    "ordinaryStages": 10,
+    "ordinaryProfiles": 100,
+    "ordinaryActors": 360,
+    "bosses": 1,
+    "additionalRewardProfiles": 91,
+    "importedStage8RewardProfiles": 10
+  },
+  "encounterRewardProfiles": [
+    {
+      "encounterId": "location-04.encounter-001",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 211,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-002",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 212,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-003",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 213,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-004",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 213,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-005",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 214,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-006",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 215,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-007",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 215,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-008",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 216,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-009",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 217,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-010",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 217,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-011",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 218,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-012",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 219,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-013",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 219,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-014",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 220,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-015",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 221,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-016",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 222,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-017",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 222,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-018",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 223,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-019",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 224,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-020",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 224,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-021",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 225,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-022",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 226,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-023",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 226,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-024",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 227,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-025",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 228,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-026",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 228,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-027",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 229,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-028",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 230,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-029",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 231,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-030",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 231,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-031",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 232,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-032",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 233,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-033",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 233,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-034",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 234,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-035",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 235,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-036",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 235,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-037",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 236,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-038",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 237,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-039",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 237,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-040",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 238,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-041",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 239,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-042",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 239,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-043",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 240,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-044",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 241,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-045",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 242,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-046",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 242,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-047",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 243,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-048",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 244,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-049",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 244,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-050",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 245,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-051",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 246,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-052",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 246,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-053",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 247,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-054",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 248,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-055",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 248,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-056",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 249,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-057",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 250,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-058",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 251,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-059",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 251,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-060",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 252,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-061",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 253,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-062",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 253,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-063",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 254,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-064",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 255,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-065",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 255,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-066",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 256,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-067",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 257,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-068",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 257,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-069",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 258,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-070",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 259,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-081",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 266,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-082",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 267,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-083",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 268,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-084",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 268,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-085",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 269,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-086",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 270,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-087",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 271,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-088",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 271,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-089",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 272,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-090",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 273,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-091",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 273,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-092",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 274,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-093",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 275,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-094",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 275,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-095",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 276,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-096",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 277,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-097",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 277,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-098",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 278,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-099",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 279,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.encounter-100",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 0.2,
+          "rollCount": 1,
+          "itemLevel": 280,
+          "procedural": true,
+          "rarityWeights": [
+            60,
+            25,
+            10,
+            4,
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "location-04.boss-encounter",
+      "rolls": [
+        {
+          "lootTableId": "location-04.procedural",
+          "chance": 1,
+          "rollCount": 1,
+          "itemLevel": 280,
+          "procedural": true,
+          "rarityWeights": [
+            0,
+            0,
+            60,
+            30,
+            9,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "location": {
+      "en": "Ash Citadel",
+      "ru": "Пепельная цитадель"
+    },
+    "boss": {
+      "en": "Citadel Warden",
+      "ru": "Хранитель цитадели"
+    },
+    "roles": [
+      {
+        "code": "B",
+        "en": "Citadel Soldier",
+        "ru": "Солдат цитадели"
+      },
+      {
+        "code": "F",
+        "en": "Ashblade",
+        "ru": "Пепельный клинок"
+      },
+      {
+        "code": "A",
+        "en": "Citadel Guard",
+        "ru": "Страж цитадели"
+      },
+      {
+        "code": "S",
+        "en": "Ash Runt",
+        "ru": "Пепельный коротыш"
+      },
+      {
+        "code": "E",
+        "en": "Inner Guard",
+        "ru": "Внутренний страж"
+      }
+    ]
+  },
+  "terminal": {
+    "stopAutoPush": true,
+    "retainCompletedBossState": true,
+    "nextDestination": null
+  },
+  "amplifierAccess": {
+    "ids": [
+      "amp.str",
+      "amp.vit",
+      "amp.agi",
+      "amp.dex"
+    ],
+    "grantsLevels": false
+  },
+  "artIndex": {
+    "location": {
+      "labels": {
+        "en": "Ash Citadel",
+        "ru": "Пепельная цитадель"
+      },
+      "theme": {
+        "source": "Docs/Content/Locations_02_04.md#Scope and navigation",
+        "theme": "Ash Citadel",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15",
+        "backgroundAsset": null,
+        "backgroundStatus": "CE15 mapping pending; five future background concepts are not assigned to locations 02–04"
+      },
+      "backgroundAsset": null
+    },
+    "roles": [
+      {
+        "role": "B",
+        "labels": {
+          "code": "B",
+          "en": "Citadel Soldier",
+          "ru": "Солдат цитадели"
+        },
+        "enemyIds": [
+          "location-04.slot-001.basic-3",
+          "location-04.slot-002.basic-3",
+          "location-04.slot-003.basic-3",
+          "location-04.slot-004.basic-3",
+          "location-04.slot-005.basic-3",
+          "location-04.slot-006.basic-3",
+          "location-04.slot-007.basic-3",
+          "location-04.slot-008.basic-3",
+          "location-04.slot-009.basic-3",
+          "location-04.slot-010.basic-3",
+          "location-04.slot-051.basic-2",
+          "location-04.slot-052.basic-2",
+          "location-04.slot-053.basic-2",
+          "location-04.slot-054.basic-2",
+          "location-04.slot-055.basic-2",
+          "location-04.slot-056.basic-2",
+          "location-04.slot-057.basic-2",
+          "location-04.slot-058.basic-2",
+          "location-04.slot-059.basic-2",
+          "location-04.slot-060.basic-2",
+          "location-04.slot-091.basic-2",
+          "location-04.slot-092.basic-2",
+          "location-04.slot-093.basic-2",
+          "location-04.slot-094.basic-2",
+          "location-04.slot-095.basic-2",
+          "location-04.slot-096.basic-2",
+          "location-04.slot-097.basic-2",
+          "location-04.slot-098.basic-2",
+          "location-04.slot-099.basic-2",
+          "location-04.slot-100.basic-2"
+        ],
+        "assetKey": "location-04.role-B",
+        "assetPath": null,
+        "status": "CE15 supply / CE16 bind",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15"
+      },
+      {
+        "role": "F",
+        "labels": {
+          "code": "F",
+          "en": "Ashblade",
+          "ru": "Пепельный клинок"
+        },
+        "enemyIds": [
+          "location-04.slot-011.fast-1",
+          "location-04.slot-011.fast-2",
+          "location-04.slot-012.fast-1",
+          "location-04.slot-012.fast-2",
+          "location-04.slot-013.fast-1",
+          "location-04.slot-013.fast-2",
+          "location-04.slot-014.fast-1",
+          "location-04.slot-014.fast-2",
+          "location-04.slot-015.fast-1",
+          "location-04.slot-015.fast-2",
+          "location-04.slot-016.fast-1",
+          "location-04.slot-016.fast-2",
+          "location-04.slot-017.fast-1",
+          "location-04.slot-017.fast-2",
+          "location-04.slot-018.fast-1",
+          "location-04.slot-018.fast-2",
+          "location-04.slot-019.fast-1",
+          "location-04.slot-019.fast-2",
+          "location-04.slot-020.fast-1",
+          "location-04.slot-020.fast-2",
+          "location-04.slot-021.fast-2",
+          "location-04.slot-021.fast-3",
+          "location-04.slot-022.fast-2",
+          "location-04.slot-022.fast-3",
+          "location-04.slot-023.fast-2",
+          "location-04.slot-023.fast-3",
+          "location-04.slot-024.fast-2",
+          "location-04.slot-024.fast-3",
+          "location-04.slot-025.fast-2",
+          "location-04.slot-025.fast-3",
+          "location-04.slot-026.fast-2",
+          "location-04.slot-026.fast-3",
+          "location-04.slot-027.fast-2",
+          "location-04.slot-027.fast-3",
+          "location-04.slot-028.fast-2",
+          "location-04.slot-028.fast-3",
+          "location-04.slot-029.fast-2",
+          "location-04.slot-029.fast-3",
+          "location-04.slot-030.fast-2",
+          "location-04.slot-030.fast-3",
+          "location-04.slot-051.fast-3",
+          "location-04.slot-051.fast-4",
+          "location-04.slot-052.fast-3",
+          "location-04.slot-052.fast-4",
+          "location-04.slot-053.fast-3",
+          "location-04.slot-053.fast-4",
+          "location-04.slot-054.fast-3",
+          "location-04.slot-054.fast-4",
+          "location-04.slot-055.fast-3",
+          "location-04.slot-055.fast-4",
+          "location-04.slot-056.fast-3",
+          "location-04.slot-056.fast-4",
+          "location-04.slot-057.fast-3",
+          "location-04.slot-057.fast-4",
+          "location-04.slot-058.fast-3",
+          "location-04.slot-058.fast-4",
+          "location-04.slot-059.fast-3",
+          "location-04.slot-059.fast-4",
+          "location-04.slot-060.fast-3",
+          "location-04.slot-060.fast-4",
+          "location-04.slot-081.fast-3",
+          "location-04.slot-081.fast-4",
+          "location-04.slot-082.fast-3",
+          "location-04.slot-082.fast-4",
+          "location-04.slot-083.fast-3",
+          "location-04.slot-083.fast-4",
+          "location-04.slot-084.fast-3",
+          "location-04.slot-084.fast-4",
+          "location-04.slot-085.fast-3",
+          "location-04.slot-085.fast-4",
+          "location-04.slot-086.fast-3",
+          "location-04.slot-086.fast-4",
+          "location-04.slot-087.fast-3",
+          "location-04.slot-087.fast-4",
+          "location-04.slot-088.fast-3",
+          "location-04.slot-088.fast-4",
+          "location-04.slot-089.fast-3",
+          "location-04.slot-089.fast-4",
+          "location-04.slot-090.fast-3",
+          "location-04.slot-090.fast-4",
+          "location-04.slot-091.fast-3",
+          "location-04.slot-092.fast-3",
+          "location-04.slot-093.fast-3",
+          "location-04.slot-094.fast-3",
+          "location-04.slot-095.fast-3",
+          "location-04.slot-096.fast-3",
+          "location-04.slot-097.fast-3",
+          "location-04.slot-098.fast-3",
+          "location-04.slot-099.fast-3",
+          "location-04.slot-100.fast-3"
+        ],
+        "assetKey": "location-04.role-F",
+        "assetPath": null,
+        "status": "CE15 supply / CE16 bind",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15"
+      },
+      {
+        "role": "A",
+        "labels": {
+          "code": "A",
+          "en": "Citadel Guard",
+          "ru": "Страж цитадели"
+        },
+        "enemyIds": [
+          "location-04.slot-001.armored-1",
+          "location-04.slot-001.armored-2",
+          "location-04.slot-002.armored-1",
+          "location-04.slot-002.armored-2",
+          "location-04.slot-003.armored-1",
+          "location-04.slot-003.armored-2",
+          "location-04.slot-004.armored-1",
+          "location-04.slot-004.armored-2",
+          "location-04.slot-005.armored-1",
+          "location-04.slot-005.armored-2",
+          "location-04.slot-006.armored-1",
+          "location-04.slot-006.armored-2",
+          "location-04.slot-007.armored-1",
+          "location-04.slot-007.armored-2",
+          "location-04.slot-008.armored-1",
+          "location-04.slot-008.armored-2",
+          "location-04.slot-009.armored-1",
+          "location-04.slot-009.armored-2",
+          "location-04.slot-010.armored-1",
+          "location-04.slot-010.armored-2",
+          "location-04.slot-021.armored-1",
+          "location-04.slot-022.armored-1",
+          "location-04.slot-023.armored-1",
+          "location-04.slot-024.armored-1",
+          "location-04.slot-025.armored-1",
+          "location-04.slot-026.armored-1",
+          "location-04.slot-027.armored-1",
+          "location-04.slot-028.armored-1",
+          "location-04.slot-029.armored-1",
+          "location-04.slot-030.armored-1",
+          "location-04.slot-041.armored-1",
+          "location-04.slot-041.armored-2",
+          "location-04.slot-042.armored-1",
+          "location-04.slot-042.armored-2",
+          "location-04.slot-043.armored-1",
+          "location-04.slot-043.armored-2",
+          "location-04.slot-044.armored-1",
+          "location-04.slot-044.armored-2",
+          "location-04.slot-045.armored-1",
+          "location-04.slot-045.armored-2",
+          "location-04.slot-046.armored-1",
+          "location-04.slot-046.armored-2",
+          "location-04.slot-047.armored-1",
+          "location-04.slot-047.armored-2",
+          "location-04.slot-048.armored-1",
+          "location-04.slot-048.armored-2",
+          "location-04.slot-049.armored-1",
+          "location-04.slot-049.armored-2",
+          "location-04.slot-050.armored-1",
+          "location-04.slot-050.armored-2",
+          "location-04.slot-051.armored-1",
+          "location-04.slot-052.armored-1",
+          "location-04.slot-053.armored-1",
+          "location-04.slot-054.armored-1",
+          "location-04.slot-055.armored-1",
+          "location-04.slot-056.armored-1",
+          "location-04.slot-057.armored-1",
+          "location-04.slot-058.armored-1",
+          "location-04.slot-059.armored-1",
+          "location-04.slot-060.armored-1",
+          "location-04.slot-061.armored-1",
+          "location-04.slot-062.armored-1",
+          "location-04.slot-063.armored-1",
+          "location-04.slot-064.armored-1",
+          "location-04.slot-065.armored-1",
+          "location-04.slot-066.armored-1",
+          "location-04.slot-067.armored-1",
+          "location-04.slot-068.armored-1",
+          "location-04.slot-069.armored-1",
+          "location-04.slot-070.armored-1",
+          "location-04.slot-081.armored-1",
+          "location-04.slot-081.armored-2",
+          "location-04.slot-082.armored-1",
+          "location-04.slot-082.armored-2",
+          "location-04.slot-083.armored-1",
+          "location-04.slot-083.armored-2",
+          "location-04.slot-084.armored-1",
+          "location-04.slot-084.armored-2",
+          "location-04.slot-085.armored-1",
+          "location-04.slot-085.armored-2",
+          "location-04.slot-086.armored-1",
+          "location-04.slot-086.armored-2",
+          "location-04.slot-087.armored-1",
+          "location-04.slot-087.armored-2",
+          "location-04.slot-088.armored-1",
+          "location-04.slot-088.armored-2",
+          "location-04.slot-089.armored-1",
+          "location-04.slot-089.armored-2",
+          "location-04.slot-090.armored-1",
+          "location-04.slot-090.armored-2",
+          "location-04.slot-091.armored-1",
+          "location-04.slot-092.armored-1",
+          "location-04.slot-093.armored-1",
+          "location-04.slot-094.armored-1",
+          "location-04.slot-095.armored-1",
+          "location-04.slot-096.armored-1",
+          "location-04.slot-097.armored-1",
+          "location-04.slot-098.armored-1",
+          "location-04.slot-099.armored-1",
+          "location-04.slot-100.armored-1"
+        ],
+        "assetKey": "location-04.role-A",
+        "assetPath": null,
+        "status": "CE15 supply / CE16 bind",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15"
+      },
+      {
+        "role": "S",
+        "labels": {
+          "code": "S",
+          "en": "Ash Runt",
+          "ru": "Пепельный коротыш"
+        },
+        "enemyIds": [
+          "location-04.slot-011.swarm-3",
+          "location-04.slot-011.swarm-4",
+          "location-04.slot-012.swarm-3",
+          "location-04.slot-012.swarm-4",
+          "location-04.slot-013.swarm-3",
+          "location-04.slot-013.swarm-4",
+          "location-04.slot-014.swarm-3",
+          "location-04.slot-014.swarm-4",
+          "location-04.slot-015.swarm-3",
+          "location-04.slot-015.swarm-4",
+          "location-04.slot-016.swarm-3",
+          "location-04.slot-016.swarm-4",
+          "location-04.slot-017.swarm-3",
+          "location-04.slot-017.swarm-4",
+          "location-04.slot-018.swarm-3",
+          "location-04.slot-018.swarm-4",
+          "location-04.slot-019.swarm-3",
+          "location-04.slot-019.swarm-4",
+          "location-04.slot-020.swarm-3",
+          "location-04.slot-020.swarm-4",
+          "location-04.slot-031.swarm-1",
+          "location-04.slot-031.swarm-2",
+          "location-04.slot-031.swarm-3",
+          "location-04.slot-031.swarm-4",
+          "location-04.slot-031.swarm-5",
+          "location-04.slot-031.swarm-6",
+          "location-04.slot-032.swarm-1",
+          "location-04.slot-032.swarm-2",
+          "location-04.slot-032.swarm-3",
+          "location-04.slot-032.swarm-4",
+          "location-04.slot-032.swarm-5",
+          "location-04.slot-032.swarm-6",
+          "location-04.slot-033.swarm-1",
+          "location-04.slot-033.swarm-2",
+          "location-04.slot-033.swarm-3",
+          "location-04.slot-033.swarm-4",
+          "location-04.slot-033.swarm-5",
+          "location-04.slot-033.swarm-6",
+          "location-04.slot-034.swarm-1",
+          "location-04.slot-034.swarm-2",
+          "location-04.slot-034.swarm-3",
+          "location-04.slot-034.swarm-4",
+          "location-04.slot-034.swarm-5",
+          "location-04.slot-034.swarm-6",
+          "location-04.slot-035.swarm-1",
+          "location-04.slot-035.swarm-2",
+          "location-04.slot-035.swarm-3",
+          "location-04.slot-035.swarm-4",
+          "location-04.slot-035.swarm-5",
+          "location-04.slot-035.swarm-6",
+          "location-04.slot-036.swarm-1",
+          "location-04.slot-036.swarm-2",
+          "location-04.slot-036.swarm-3",
+          "location-04.slot-036.swarm-4",
+          "location-04.slot-036.swarm-5",
+          "location-04.slot-036.swarm-6",
+          "location-04.slot-037.swarm-1",
+          "location-04.slot-037.swarm-2",
+          "location-04.slot-037.swarm-3",
+          "location-04.slot-037.swarm-4",
+          "location-04.slot-037.swarm-5",
+          "location-04.slot-037.swarm-6",
+          "location-04.slot-038.swarm-1",
+          "location-04.slot-038.swarm-2",
+          "location-04.slot-038.swarm-3",
+          "location-04.slot-038.swarm-4",
+          "location-04.slot-038.swarm-5",
+          "location-04.slot-038.swarm-6",
+          "location-04.slot-039.swarm-1",
+          "location-04.slot-039.swarm-2",
+          "location-04.slot-039.swarm-3",
+          "location-04.slot-039.swarm-4",
+          "location-04.slot-039.swarm-5",
+          "location-04.slot-039.swarm-6",
+          "location-04.slot-040.swarm-1",
+          "location-04.slot-040.swarm-2",
+          "location-04.slot-040.swarm-3",
+          "location-04.slot-040.swarm-4",
+          "location-04.slot-040.swarm-5",
+          "location-04.slot-040.swarm-6",
+          "location-04.slot-061.swarm-2",
+          "location-04.slot-061.swarm-3",
+          "location-04.slot-061.swarm-4",
+          "location-04.slot-062.swarm-2",
+          "location-04.slot-062.swarm-3",
+          "location-04.slot-062.swarm-4",
+          "location-04.slot-063.swarm-2",
+          "location-04.slot-063.swarm-3",
+          "location-04.slot-063.swarm-4",
+          "location-04.slot-064.swarm-2",
+          "location-04.slot-064.swarm-3",
+          "location-04.slot-064.swarm-4",
+          "location-04.slot-065.swarm-2",
+          "location-04.slot-065.swarm-3",
+          "location-04.slot-065.swarm-4",
+          "location-04.slot-066.swarm-2",
+          "location-04.slot-066.swarm-3",
+          "location-04.slot-066.swarm-4",
+          "location-04.slot-067.swarm-2",
+          "location-04.slot-067.swarm-3",
+          "location-04.slot-067.swarm-4",
+          "location-04.slot-068.swarm-2",
+          "location-04.slot-068.swarm-3",
+          "location-04.slot-068.swarm-4",
+          "location-04.slot-069.swarm-2",
+          "location-04.slot-069.swarm-3",
+          "location-04.slot-069.swarm-4",
+          "location-04.slot-070.swarm-2",
+          "location-04.slot-070.swarm-3",
+          "location-04.slot-070.swarm-4",
+          "location-04.slot-091.swarm-4",
+          "location-04.slot-091.swarm-5",
+          "location-04.slot-092.swarm-4",
+          "location-04.slot-092.swarm-5",
+          "location-04.slot-093.swarm-4",
+          "location-04.slot-093.swarm-5",
+          "location-04.slot-094.swarm-4",
+          "location-04.slot-094.swarm-5",
+          "location-04.slot-095.swarm-4",
+          "location-04.slot-095.swarm-5",
+          "location-04.slot-096.swarm-4",
+          "location-04.slot-096.swarm-5",
+          "location-04.slot-097.swarm-4",
+          "location-04.slot-097.swarm-5",
+          "location-04.slot-098.swarm-4",
+          "location-04.slot-098.swarm-5",
+          "location-04.slot-099.swarm-4",
+          "location-04.slot-099.swarm-5",
+          "location-04.slot-100.swarm-4",
+          "location-04.slot-100.swarm-5"
+        ],
+        "assetKey": "location-04.role-S",
+        "assetPath": null,
+        "status": "CE15 supply / CE16 bind",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15"
+      },
+      {
+        "role": "E",
+        "labels": {
+          "code": "E",
+          "en": "Inner Guard",
+          "ru": "Внутренний страж"
+        },
+        "enemyIds": [
+          "location-04.slot-071.elite-armored-1",
+          "location-04.slot-072.elite-armored-1",
+          "location-04.slot-073.elite-armored-1",
+          "location-04.slot-074.elite-armored-1",
+          "location-04.slot-075.elite-armored-1",
+          "location-04.slot-076.elite-armored-1",
+          "location-04.slot-077.elite-armored-1",
+          "location-04.slot-078.elite-armored-1",
+          "location-04.slot-079.elite-armored-1",
+          "location-04.slot-080.elite-armored-1"
+        ],
+        "assetKey": "location-04.role-E",
+        "assetPath": null,
+        "status": "CE15 supply / CE16 bind",
+        "reuse": "existing ordinary/armored goblin bodies and large shield-cycle boss body; palette/attachments supplied by CE15"
+      }
+    ],
+    "boss": {
+      "enemyId": "location-04.citadel-warden",
+      "cycleId": "location-04.citadel-warden-cycle",
+      "labels": {
+        "en": "Citadel Warden",
+        "ru": "Хранитель цитадели"
+      },
+      "assetKey": "location-04.boss",
+      "assetPath": null,
+      "status": "CE15 supply / CE16 bind"
+    }
+  }
+}
