@@ -146,7 +146,12 @@ namespace IBM.Authoring
                 x.progressUnits, Convert(x.milestones, "milestone", m => new ProgressMilestone(Id(m.id), m.point,
                     m.kind, OptionalId(m.rewardId), m.firstRunOnly, Ids(m.fixedOfferOptionIds))), x.progressStageCount));
             var stageDefs = Convert(stages, "stage", x => new StageDefinition(Id(x.id), Id(x.locationId), Ids(x.encounterIds), x.baseRequiredEncounters, x.isBossStage));
-            var encounterDefs = Convert(encounters, "encounter", x => new EncounterDefinition(Id(x.id), Ids(x.enemyIds), x.expBudget.Compile(), OptionalId(x.lootTableId)));
+            var encounterDefs = Convert(encounters, "encounter", x =>
+            {
+                if(x.enemyIds==null||x.enemyIds.Length<1||x.enemyIds.Length>3)
+                    throw new ArgumentException("Encounter "+x.id+" must contain 1..3 enemies; publication rejected.");
+                return new EncounterDefinition(Id(x.id), Ids(x.enemyIds), x.expBudget.Compile(), OptionalId(x.lootTableId));
+            });
             var enemyDefs = Convert(enemies, "enemy", x => new EnemyDefinition(Id(x.id), x.maxHp.Compile(), x.minDamage.Compile(), x.maxDamage.Compile(), SimDuration.FromSeconds(x.attackIntervalSeconds), x.tags, OptionalId(x.behaviorId),
                 x.usePrimaryAttributes ? new PrimaryAttributes(x.strength.Compile(), x.vitality.Compile(), x.agility.Compile(), x.dexterity.Compile()) : (PrimaryAttributes?)null,
                 x.distanceFromHero, x.stunDurationMultiplier));

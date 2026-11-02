@@ -5,7 +5,7 @@ namespace IBM.Presentation.UI
     public static class CombatComposition
     {
         // All inputs and outputs are screen pixels. Y in the specification grows downward.
-        public static bool UpperRow(int slot,int initialCount)=>initialCount>3&&slot>=0&&slot%2==1;
+        public static bool UpperRow(int slot,int initialCount)=>initialCount<=3?slot==1:slot>=0&&slot%2==1;
         public static Vector2 Foot(Rect safe,int slot,bool boss,out float maxHeight,int initialCount=6)
         {
             float s=safe.width/1206f,g=8*safe.width/360f,c=58*s;
@@ -14,6 +14,16 @@ namespace IBM.Presentation.UI
             // Keep the established body size; move feet above the Auto tab and separate rows by the complete HUD.
             lower=.475f*safe.height-(92+12)*s;
             float upper=lower-maxHeight-(62+12)*s;
+            if(initialCount<=3)
+            {
+                float middle=(upper+lower)/2;
+                float step=Mathf.Min(.125f*safe.width,(lower-upper)/2);
+                float yWedge=middle+(slot==1&&!boss?-step:slot==2&&!boss?step:0);
+                float xWedge=slot<0?.17f:boss?.66f:slot==0?.63f:.81f;
+                if(slot>=0&&!boss)maxHeight*=1.25f;
+                if(boss)maxHeight=.16f*safe.height;
+                return new Vector2(safe.x+xWedge*safe.width,safe.yMax-yWedge);
+            }
             float y=slot<0||boss||initialCount<=3?(upper+lower)/2:UpperRow(slot,initialCount)?upper:lower;
             int column=initialCount<=3?slot:slot/2;
             float x=slot<0?.20f:boss?.66f:column==0?.45f:column==1?.66f:.86f;

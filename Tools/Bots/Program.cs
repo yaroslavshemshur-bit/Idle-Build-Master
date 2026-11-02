@@ -94,6 +94,8 @@ internal sealed class RunResult
     public string CrystalsEarned { get; set; } = "0";
     public string CrystalsSpent { get; set; } = "0";
     public object Final { get; set; }
+    public List<object> CombatSamples { get; set; } = [];
+    public List<object> RouteSamples { get; set; } = [];
     public string DecisionDigest { get; set; }
     public string StateDigest { get; set; }
     public List<Row> Journal { get; set; } = [];
@@ -188,6 +190,9 @@ internal static class Program
         foreach(var item in engine.Content.Items.Keys.Where(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)))r.NamedAcquisitions[item.Value]=0;
         long now = 0, lastPurchase = -c.PurchaseIntervalSeconds * 1_000_000L, lastReset = 0, lastProgress = 0, fightStart = 0;
         bool inFight = false;
+        string sampledEncounter = ""; long sampleStart = 0, firstKill = -1; int sampleKills = 0;
+        GameNumber sampleDamage = GameNumber.Zero;
+        var bossEntries = new HashSet<string>();
         var equippedSince = new Dictionary<ulong, long>();
         var earned = GameNumber.Zero; var spent = GameNumber.Zero; var discarded = GameNumber.Zero; var resetEarned = GameNumber.Zero;
         long crystalEarned = 0, crystalSpent = 0;
@@ -201,6 +206,24 @@ internal static class Program
         }
         void Observe(GameState before, GameState after, bool reset)
         {
+            string key = after.Run.RunId + ":" + after.Combat.EncounterId.Value + ":" + after.Combat.NextActorSequence;
+            if (after.Combat.Active && key != sampledEncounter)
+            {
+                sampledEncounter = key; sampleStart = now; firstKill = -1; sampleKills = 0; sampleDamage = GameNumber.Zero;
+                if (engine.Content.Stages[after.Run.SelectedStageId].IsBossStage && bossEntries.Add(after.Run.RunId+":"+after.Run.SelectedStageId.Value))
+                    r.RouteSamples.Add(new { kind="boss-entry", time=now, snapshot=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash) });
+            }
+            if (before.Combat.Active)
+            {
+                int kills = after.Combat.Actors.Count(x=>!x.IsHero && x.Life==ActorLifeState.Dead);
+                if(kills>sampleKills && firstKill<0) firstKill=now-sampleStart;
+                sampleKills=kills;
+                sampleDamage=sampleDamage.Add(after.Account.CumulativeDamageTaken.Subtract(before.Account.CumulativeDamageTaken));
+                if(!after.Combat.Active && r.CombatSamples.Count<c.LogLimit)
+                    r.CombatSamples.Add(new { stage=before.Run.SelectedStageId.Value, encounter=before.Combat.EncounterId.Value, start=sampleStart, duration=now-sampleStart, firstKill, kills=sampleKills, damage=Number(sampleDamage), exp=Number(after.Run.Exp.Subtract(before.Run.Exp)), inventoryAdded=after.Run.Inventory.Count(x=>!before.Run.Inventory.Any(y=>y.InstanceId==x.InstanceId)) });
+            }
+            if(reset || after.Run.CompletedStages.Except(before.Run.CompletedStages).Any(x=>engine.Content.Stages[x].IsBossStage))
+                r.RouteSamples.Add(new { kind=reset?"reset":"boss-win", time=now, snapshot=GameSnapshotDto.FromState(reset?before:after,engine.Content.MechanicalHash) });
             var delta = after.Run.Exp.Subtract(before.Run.Exp);
             if (reset) discarded = discarded.Add(before.Run.Exp);
             else if (delta.CompareTo(GameNumber.Zero) > 0) earned = earned.Add(delta);

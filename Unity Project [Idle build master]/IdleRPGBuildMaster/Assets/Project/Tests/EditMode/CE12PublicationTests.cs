@@ -86,6 +86,7 @@ namespace IBM.Tests.EditMode
                 }
                 asset.powers=asset.powers.Concat(laterPowers).ToArray();
                 asset.effects=asset.effects.Concat(laterEffects).ToArray();
+                ThreeEnemyCatalog.Apply(asset);
                 var binding=new ProductionCatalogBinding(asset,balanceAsset);
                 Assert.That(Sha(Location01(asset)),Is.EqualTo(before),"Location01 authoring must remain exact");
                 Assert.That(binding.Content.Encounters.Count,Is.EqualTo(404));

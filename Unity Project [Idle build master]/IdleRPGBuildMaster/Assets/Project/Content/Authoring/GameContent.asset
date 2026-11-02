@@ -1300,7 +1300,6 @@ MonoBehaviour:
     - location-01.slot-061.runt-1
     - location-01.slot-061.runt-2
     - location-01.slot-061.runt-3
-    - location-01.slot-061.runt-4
     expBudget:
       coefficient: 1856748100
       exponent: -6
@@ -1310,7 +1309,6 @@ MonoBehaviour:
     - location-01.slot-062.runt-1
     - location-01.slot-062.runt-2
     - location-01.slot-062.runt-3
-    - location-01.slot-062.runt-4
     expBudget:
       coefficient: 1916688400
       exponent: -6
@@ -1320,7 +1318,6 @@ MonoBehaviour:
     - location-01.slot-063.runt-1
     - location-01.slot-063.runt-2
     - location-01.slot-063.runt-3
-    - location-01.slot-063.runt-4
     expBudget:
       coefficient: 1977580900
       exponent: -6
@@ -1330,7 +1327,6 @@ MonoBehaviour:
     - location-01.slot-064.runt-1
     - location-01.slot-064.runt-2
     - location-01.slot-064.runt-3
-    - location-01.slot-064.runt-4
     expBudget:
       coefficient: 2039425600
       exponent: -6
@@ -1340,7 +1336,6 @@ MonoBehaviour:
     - location-01.slot-065.runt-1
     - location-01.slot-065.runt-2
     - location-01.slot-065.runt-3
-    - location-01.slot-065.runt-4
     expBudget:
       coefficient: 2102222500
       exponent: -6
@@ -1350,7 +1345,6 @@ MonoBehaviour:
     - location-01.slot-066.runt-1
     - location-01.slot-066.runt-2
     - location-01.slot-066.runt-3
-    - location-01.slot-066.runt-4
     expBudget:
       coefficient: 2165971600
       exponent: -6
@@ -1360,7 +1354,6 @@ MonoBehaviour:
     - location-01.slot-067.runt-1
     - location-01.slot-067.runt-2
     - location-01.slot-067.runt-3
-    - location-01.slot-067.runt-4
     expBudget:
       coefficient: 2230672900
       exponent: -6
@@ -1370,7 +1363,6 @@ MonoBehaviour:
     - location-01.slot-068.runt-1
     - location-01.slot-068.runt-2
     - location-01.slot-068.runt-3
-    - location-01.slot-068.runt-4
     expBudget:
       coefficient: 2296326400
       exponent: -6
@@ -1380,7 +1372,6 @@ MonoBehaviour:
     - location-01.slot-069.runt-1
     - location-01.slot-069.runt-2
     - location-01.slot-069.runt-3
-    - location-01.slot-069.runt-4
     expBudget:
       coefficient: 2362932100
       exponent: -6
@@ -1390,7 +1381,6 @@ MonoBehaviour:
     - location-01.slot-070.runt-1
     - location-01.slot-070.runt-2
     - location-01.slot-070.runt-3
-    - location-01.slot-070.runt-4
     expBudget:
       coefficient: 2430490000
       exponent: -6
@@ -1470,9 +1460,6 @@ MonoBehaviour:
     - location-01.slot-081.runt-1
     - location-01.slot-081.runt-2
     - location-01.slot-081.runt-3
-    - location-01.slot-081.runt-4
-    - location-01.slot-081.runt-5
-    - location-01.slot-081.runt-6
     expBudget:
       coefficient: 3236472100
       exponent: -6
@@ -1482,9 +1469,6 @@ MonoBehaviour:
     - location-01.slot-082.runt-1
     - location-01.slot-082.runt-2
     - location-01.slot-082.runt-3
-    - location-01.slot-082.runt-4
-    - location-01.slot-082.runt-5
-    - location-01.slot-082.runt-6
     expBudget:
       coefficient: 3315456400
       exponent: -6
@@ -1494,9 +1478,6 @@ MonoBehaviour:
     - location-01.slot-083.runt-1
     - location-01.slot-083.runt-2
     - location-01.slot-083.runt-3
-    - location-01.slot-083.runt-4
-    - location-01.slot-083.runt-5
-    - location-01.slot-083.runt-6
     expBudget:
       coefficient: 3395392900
       exponent: -6
@@ -1506,9 +1487,6 @@ MonoBehaviour:
     - location-01.slot-084.runt-1
     - location-01.slot-084.runt-2
     - location-01.slot-084.runt-3
-    - location-01.slot-084.runt-4
-    - location-01.slot-084.runt-5
-    - location-01.slot-084.runt-6
     expBudget:
       coefficient: 3476281600
       exponent: -6
@@ -1518,9 +1496,6 @@ MonoBehaviour:
     - location-01.slot-085.runt-1
     - location-01.slot-085.runt-2
     - location-01.slot-085.runt-3
-    - location-01.slot-085.runt-4
-    - location-01.slot-085.runt-5
-    - location-01.slot-085.runt-6
     expBudget:
       coefficient: 3558122500
       exponent: -6
@@ -1530,9 +1505,6 @@ MonoBehaviour:
     - location-01.slot-086.runt-1
     - location-01.slot-086.runt-2
     - location-01.slot-086.runt-3
-    - location-01.slot-086.runt-4
-    - location-01.slot-086.runt-5
-    - location-01.slot-086.runt-6
     expBudget:
       coefficient: 3640915600
       exponent: -6
@@ -1542,9 +1514,6 @@ MonoBehaviour:
     - location-01.slot-087.runt-1
     - location-01.slot-087.runt-2
     - location-01.slot-087.runt-3
-    - location-01.slot-087.runt-4
-    - location-01.slot-087.runt-5
-    - location-01.slot-087.runt-6
     expBudget:
       coefficient: 3724660900
       exponent: -6
@@ -1554,9 +1523,6 @@ MonoBehaviour:
     - location-01.slot-088.runt-1
     - location-01.slot-088.runt-2
     - location-01.slot-088.runt-3
-    - location-01.slot-088.runt-4
-    - location-01.slot-088.runt-5
-    - location-01.slot-088.runt-6
     expBudget:
       coefficient: 3809358400
       exponent: -6
@@ -1566,9 +1532,6 @@ MonoBehaviour:
     - location-01.slot-089.runt-1
     - location-01.slot-089.runt-2
     - location-01.slot-089.runt-3
-    - location-01.slot-089.runt-4
-    - location-01.slot-089.runt-5
-    - location-01.slot-089.runt-6
     expBudget:
       coefficient: 3895008100
       exponent: -6
@@ -1578,9 +1541,6 @@ MonoBehaviour:
     - location-01.slot-090.runt-1
     - location-01.slot-090.runt-2
     - location-01.slot-090.runt-3
-    - location-01.slot-090.runt-4
-    - location-01.slot-090.runt-5
-    - location-01.slot-090.runt-6
     expBudget:
       coefficient: 3981610000
       exponent: -6
@@ -2694,7 +2654,6 @@ MonoBehaviour:
     - location-03.slot-021.swarm-1
     - location-03.slot-021.swarm-2
     - location-03.slot-021.swarm-3
-    - location-03.slot-021.swarm-4
     expBudget:
       coefficient: 24177140100000004
       exponent: -12
@@ -2704,7 +2663,6 @@ MonoBehaviour:
     - location-03.slot-022.swarm-1
     - location-03.slot-022.swarm-2
     - location-03.slot-022.swarm-3
-    - location-03.slot-022.swarm-4
     expBudget:
       coefficient: 24392192400000004
       exponent: -12
@@ -2714,7 +2672,6 @@ MonoBehaviour:
     - location-03.slot-023.swarm-1
     - location-03.slot-023.swarm-2
     - location-03.slot-023.swarm-3
-    - location-03.slot-023.swarm-4
     expBudget:
       coefficient: 24608196900000003
       exponent: -12
@@ -2724,7 +2681,6 @@ MonoBehaviour:
     - location-03.slot-024.swarm-1
     - location-03.slot-024.swarm-2
     - location-03.slot-024.swarm-3
-    - location-03.slot-024.swarm-4
     expBudget:
       coefficient: 248251536
       exponent: -4
@@ -2734,7 +2690,6 @@ MonoBehaviour:
     - location-03.slot-025.swarm-1
     - location-03.slot-025.swarm-2
     - location-03.slot-025.swarm-3
-    - location-03.slot-025.swarm-4
     expBudget:
       coefficient: 250430625
       exponent: -4
@@ -2744,7 +2699,6 @@ MonoBehaviour:
     - location-03.slot-026.swarm-1
     - location-03.slot-026.swarm-2
     - location-03.slot-026.swarm-3
-    - location-03.slot-026.swarm-4
     expBudget:
       coefficient: 252619236
       exponent: -4
@@ -2754,7 +2708,6 @@ MonoBehaviour:
     - location-03.slot-027.swarm-1
     - location-03.slot-027.swarm-2
     - location-03.slot-027.swarm-3
-    - location-03.slot-027.swarm-4
     expBudget:
       coefficient: 254817369
       exponent: -4
@@ -2764,7 +2717,6 @@ MonoBehaviour:
     - location-03.slot-028.swarm-1
     - location-03.slot-028.swarm-2
     - location-03.slot-028.swarm-3
-    - location-03.slot-028.swarm-4
     expBudget:
       coefficient: 25702502399999998
       exponent: -12
@@ -2774,7 +2726,6 @@ MonoBehaviour:
     - location-03.slot-029.swarm-1
     - location-03.slot-029.swarm-2
     - location-03.slot-029.swarm-3
-    - location-03.slot-029.swarm-4
     expBudget:
       coefficient: 259242201
       exponent: -4
@@ -2784,7 +2735,6 @@ MonoBehaviour:
     - location-03.slot-030.swarm-1
     - location-03.slot-030.swarm-2
     - location-03.slot-030.swarm-3
-    - location-03.slot-030.swarm-4
     expBudget:
       coefficient: 26146889999999996
       exponent: -12
@@ -2974,9 +2924,6 @@ MonoBehaviour:
     - location-03.slot-051.swarm-1
     - location-03.slot-051.swarm-2
     - location-03.slot-051.swarm-3
-    - location-03.slot-051.swarm-4
-    - location-03.slot-051.swarm-5
-    - location-03.slot-051.swarm-6
     expBudget:
       coefficient: 310429161
       exponent: -4
@@ -2986,9 +2933,6 @@ MonoBehaviour:
     - location-03.slot-052.swarm-1
     - location-03.slot-052.swarm-2
     - location-03.slot-052.swarm-3
-    - location-03.slot-052.swarm-4
-    - location-03.slot-052.swarm-5
-    - location-03.slot-052.swarm-6
     expBudget:
       coefficient: 31286534399999997
       exponent: -12
@@ -2998,9 +2942,6 @@ MonoBehaviour:
     - location-03.slot-053.swarm-1
     - location-03.slot-053.swarm-2
     - location-03.slot-053.swarm-3
-    - location-03.slot-053.swarm-4
-    - location-03.slot-053.swarm-5
-    - location-03.slot-053.swarm-6
     expBudget:
       coefficient: 315311049
       exponent: -4
@@ -3010,9 +2951,6 @@ MonoBehaviour:
     - location-03.slot-054.swarm-1
     - location-03.slot-054.swarm-2
     - location-03.slot-054.swarm-3
-    - location-03.slot-054.swarm-4
-    - location-03.slot-054.swarm-5
-    - location-03.slot-054.swarm-6
     expBudget:
       coefficient: 31776627599999996
       exponent: -12
@@ -3022,9 +2960,6 @@ MonoBehaviour:
     - location-03.slot-055.swarm-1
     - location-03.slot-055.swarm-2
     - location-03.slot-055.swarm-3
-    - location-03.slot-055.swarm-4
-    - location-03.slot-055.swarm-5
-    - location-03.slot-055.swarm-6
     expBudget:
       coefficient: 32023102499999997
       exponent: -12
@@ -3034,9 +2969,6 @@ MonoBehaviour:
     - location-03.slot-056.swarm-1
     - location-03.slot-056.swarm-2
     - location-03.slot-056.swarm-3
-    - location-03.slot-056.swarm-4
-    - location-03.slot-056.swarm-5
-    - location-03.slot-056.swarm-6
     expBudget:
       coefficient: 32270529599999994
       exponent: -12
@@ -3046,9 +2978,6 @@ MonoBehaviour:
     - location-03.slot-057.swarm-1
     - location-03.slot-057.swarm-2
     - location-03.slot-057.swarm-3
-    - location-03.slot-057.swarm-4
-    - location-03.slot-057.swarm-5
-    - location-03.slot-057.swarm-6
     expBudget:
       coefficient: 32518908899999995
       exponent: -12
@@ -3058,9 +2987,6 @@ MonoBehaviour:
     - location-03.slot-058.swarm-1
     - location-03.slot-058.swarm-2
     - location-03.slot-058.swarm-3
-    - location-03.slot-058.swarm-4
-    - location-03.slot-058.swarm-5
-    - location-03.slot-058.swarm-6
     expBudget:
       coefficient: 327682404
       exponent: -4
@@ -3070,9 +2996,6 @@ MonoBehaviour:
     - location-03.slot-059.swarm-1
     - location-03.slot-059.swarm-2
     - location-03.slot-059.swarm-3
-    - location-03.slot-059.swarm-4
-    - location-03.slot-059.swarm-5
-    - location-03.slot-059.swarm-6
     expBudget:
       coefficient: 330185241
       exponent: -4
@@ -3082,9 +3005,6 @@ MonoBehaviour:
     - location-03.slot-060.swarm-1
     - location-03.slot-060.swarm-2
     - location-03.slot-060.swarm-3
-    - location-03.slot-060.swarm-4
-    - location-03.slot-060.swarm-5
-    - location-03.slot-060.swarm-6
     expBudget:
       coefficient: 3326976
       exponent: -2
@@ -3254,7 +3174,6 @@ MonoBehaviour:
     - location-03.slot-081.fast-1
     - location-03.slot-081.fast-2
     - location-03.slot-081.swarm-3
-    - location-03.slot-081.swarm-4
     expBudget:
       coefficient: 38765672099999996
       exponent: -12
@@ -3264,7 +3183,6 @@ MonoBehaviour:
     - location-03.slot-082.fast-1
     - location-03.slot-082.fast-2
     - location-03.slot-082.swarm-3
-    - location-03.slot-082.swarm-4
     expBudget:
       coefficient: 390378564
       exponent: -4
@@ -3274,7 +3192,6 @@ MonoBehaviour:
     - location-03.slot-083.fast-1
     - location-03.slot-083.fast-2
     - location-03.slot-083.swarm-3
-    - location-03.slot-083.swarm-4
     expBudget:
       coefficient: 39310992900000005
       exponent: -12
@@ -3284,7 +3201,6 @@ MonoBehaviour:
     - location-03.slot-084.fast-1
     - location-03.slot-084.fast-2
     - location-03.slot-084.swarm-3
-    - location-03.slot-084.swarm-4
     expBudget:
       coefficient: 39585081600000005
       exponent: -12
@@ -3294,7 +3210,6 @@ MonoBehaviour:
     - location-03.slot-085.fast-1
     - location-03.slot-085.fast-2
     - location-03.slot-085.swarm-3
-    - location-03.slot-085.swarm-4
     expBudget:
       coefficient: 39860122500000005
       exponent: -12
@@ -3304,7 +3219,6 @@ MonoBehaviour:
     - location-03.slot-086.fast-1
     - location-03.slot-086.fast-2
     - location-03.slot-086.swarm-3
-    - location-03.slot-086.swarm-4
     expBudget:
       coefficient: 40136115600000005
       exponent: -12
@@ -3314,7 +3228,6 @@ MonoBehaviour:
     - location-03.slot-087.fast-1
     - location-03.slot-087.fast-2
     - location-03.slot-087.swarm-3
-    - location-03.slot-087.swarm-4
     expBudget:
       coefficient: 40413060900000004
       exponent: -12
@@ -3324,7 +3237,6 @@ MonoBehaviour:
     - location-03.slot-088.fast-1
     - location-03.slot-088.fast-2
     - location-03.slot-088.swarm-3
-    - location-03.slot-088.swarm-4
     expBudget:
       coefficient: 406909584
       exponent: -4
@@ -3334,7 +3246,6 @@ MonoBehaviour:
     - location-03.slot-089.fast-1
     - location-03.slot-089.fast-2
     - location-03.slot-089.swarm-3
-    - location-03.slot-089.swarm-4
     expBudget:
       coefficient: 409698081
       exponent: -4
@@ -3344,7 +3255,6 @@ MonoBehaviour:
     - location-03.slot-090.fast-1
     - location-03.slot-090.fast-2
     - location-03.slot-090.swarm-3
-    - location-03.slot-090.swarm-4
     expBudget:
       coefficient: 4124961
       exponent: -2
@@ -3541,7 +3451,6 @@ MonoBehaviour:
     - location-04.slot-011.fast-1
     - location-04.slot-011.fast-2
     - location-04.slot-011.swarm-3
-    - location-04.slot-011.swarm-4
     expBudget:
       coefficient: 477815881
       exponent: -4
@@ -3551,7 +3460,6 @@ MonoBehaviour:
     - location-04.slot-012.fast-1
     - location-04.slot-012.fast-2
     - location-04.slot-012.swarm-3
-    - location-04.slot-012.swarm-4
     expBudget:
       coefficient: 480837184
       exponent: -4
@@ -3561,7 +3469,6 @@ MonoBehaviour:
     - location-04.slot-013.fast-1
     - location-04.slot-013.fast-2
     - location-04.slot-013.swarm-3
-    - location-04.slot-013.swarm-4
     expBudget:
       coefficient: 483868009
       exponent: -4
@@ -3571,7 +3478,6 @@ MonoBehaviour:
     - location-04.slot-014.fast-1
     - location-04.slot-014.fast-2
     - location-04.slot-014.swarm-3
-    - location-04.slot-014.swarm-4
     expBudget:
       coefficient: 486908356
       exponent: -4
@@ -3581,7 +3487,6 @@ MonoBehaviour:
     - location-04.slot-015.fast-1
     - location-04.slot-015.fast-2
     - location-04.slot-015.swarm-3
-    - location-04.slot-015.swarm-4
     expBudget:
       coefficient: 48995822499999995
       exponent: -12
@@ -3591,7 +3496,6 @@ MonoBehaviour:
     - location-04.slot-016.fast-1
     - location-04.slot-016.fast-2
     - location-04.slot-016.swarm-3
-    - location-04.slot-016.swarm-4
     expBudget:
       coefficient: 493017616
       exponent: -4
@@ -3601,7 +3505,6 @@ MonoBehaviour:
     - location-04.slot-017.fast-1
     - location-04.slot-017.fast-2
     - location-04.slot-017.swarm-3
-    - location-04.slot-017.swarm-4
     expBudget:
       coefficient: 49608652899999994
       exponent: -12
@@ -3611,7 +3514,6 @@ MonoBehaviour:
     - location-04.slot-018.fast-1
     - location-04.slot-018.fast-2
     - location-04.slot-018.swarm-3
-    - location-04.slot-018.swarm-4
     expBudget:
       coefficient: 49916496399999996
       exponent: -12
@@ -3621,7 +3523,6 @@ MonoBehaviour:
     - location-04.slot-019.fast-1
     - location-04.slot-019.fast-2
     - location-04.slot-019.swarm-3
-    - location-04.slot-019.swarm-4
     expBudget:
       coefficient: 50225292100000006
       exponent: -12
@@ -3631,7 +3532,6 @@ MonoBehaviour:
     - location-04.slot-020.fast-1
     - location-04.slot-020.fast-2
     - location-04.slot-020.swarm-3
-    - location-04.slot-020.swarm-4
     expBudget:
       coefficient: 5053504000000001
       exponent: -11
@@ -3731,9 +3631,6 @@ MonoBehaviour:
     - location-04.slot-031.swarm-1
     - location-04.slot-031.swarm-2
     - location-04.slot-031.swarm-3
-    - location-04.slot-031.swarm-4
-    - location-04.slot-031.swarm-5
-    - location-04.slot-031.swarm-6
     expBudget:
       coefficient: 5400511209999999
       exponent: -11
@@ -3743,9 +3640,6 @@ MonoBehaviour:
     - location-04.slot-032.swarm-1
     - location-04.slot-032.swarm-2
     - location-04.slot-032.swarm-3
-    - location-04.slot-032.swarm-4
-    - location-04.slot-032.swarm-5
-    - location-04.slot-032.swarm-6
     expBudget:
       coefficient: 5432628639999999
       exponent: -11
@@ -3755,9 +3649,6 @@ MonoBehaviour:
     - location-04.slot-033.swarm-1
     - location-04.slot-033.swarm-2
     - location-04.slot-033.swarm-3
-    - location-04.slot-033.swarm-4
-    - location-04.slot-033.swarm-5
-    - location-04.slot-033.swarm-6
     expBudget:
       coefficient: 546484129
       exponent: -4
@@ -3767,9 +3658,6 @@ MonoBehaviour:
     - location-04.slot-034.swarm-1
     - location-04.slot-034.swarm-2
     - location-04.slot-034.swarm-3
-    - location-04.slot-034.swarm-4
-    - location-04.slot-034.swarm-5
-    - location-04.slot-034.swarm-6
     expBudget:
       coefficient: 549714916
       exponent: -4
@@ -3779,9 +3667,6 @@ MonoBehaviour:
     - location-04.slot-035.swarm-1
     - location-04.slot-035.swarm-2
     - location-04.slot-035.swarm-3
-    - location-04.slot-035.swarm-4
-    - location-04.slot-035.swarm-5
-    - location-04.slot-035.swarm-6
     expBudget:
       coefficient: 552955225
       exponent: -4
@@ -3791,9 +3676,6 @@ MonoBehaviour:
     - location-04.slot-036.swarm-1
     - location-04.slot-036.swarm-2
     - location-04.slot-036.swarm-3
-    - location-04.slot-036.swarm-4
-    - location-04.slot-036.swarm-5
-    - location-04.slot-036.swarm-6
     expBudget:
       coefficient: 55620505600000004
       exponent: -12
@@ -3803,9 +3685,6 @@ MonoBehaviour:
     - location-04.slot-037.swarm-1
     - location-04.slot-037.swarm-2
     - location-04.slot-037.swarm-3
-    - location-04.slot-037.swarm-4
-    - location-04.slot-037.swarm-5
-    - location-04.slot-037.swarm-6
     expBudget:
       coefficient: 559464409
       exponent: -4
@@ -3815,9 +3694,6 @@ MonoBehaviour:
     - location-04.slot-038.swarm-1
     - location-04.slot-038.swarm-2
     - location-04.slot-038.swarm-3
-    - location-04.slot-038.swarm-4
-    - location-04.slot-038.swarm-5
-    - location-04.slot-038.swarm-6
     expBudget:
       coefficient: 562733284
       exponent: -4
@@ -3827,9 +3703,6 @@ MonoBehaviour:
     - location-04.slot-039.swarm-1
     - location-04.slot-039.swarm-2
     - location-04.slot-039.swarm-3
-    - location-04.slot-039.swarm-4
-    - location-04.slot-039.swarm-5
-    - location-04.slot-039.swarm-6
     expBudget:
       coefficient: 56601168099999995
       exponent: -12
@@ -3839,9 +3712,6 @@ MonoBehaviour:
     - location-04.slot-040.swarm-1
     - location-04.slot-040.swarm-2
     - location-04.slot-040.swarm-3
-    - location-04.slot-040.swarm-4
-    - location-04.slot-040.swarm-5
-    - location-04.slot-040.swarm-6
     expBudget:
       coefficient: 5692996
       exponent: -2
@@ -3931,7 +3801,6 @@ MonoBehaviour:
     - location-04.slot-051.armored-1
     - location-04.slot-051.basic-2
     - location-04.slot-051.fast-3
-    - location-04.slot-051.fast-4
     expBudget:
       coefficient: 606095161
       exponent: -4
@@ -3941,7 +3810,6 @@ MonoBehaviour:
     - location-04.slot-052.armored-1
     - location-04.slot-052.basic-2
     - location-04.slot-052.fast-3
-    - location-04.slot-052.fast-4
     expBudget:
       coefficient: 609497344
       exponent: -4
@@ -3951,7 +3819,6 @@ MonoBehaviour:
     - location-04.slot-053.armored-1
     - location-04.slot-053.basic-2
     - location-04.slot-053.fast-3
-    - location-04.slot-053.fast-4
     expBudget:
       coefficient: 61290904899999994
       exponent: -12
@@ -3961,7 +3828,6 @@ MonoBehaviour:
     - location-04.slot-054.armored-1
     - location-04.slot-054.basic-2
     - location-04.slot-054.fast-3
-    - location-04.slot-054.fast-4
     expBudget:
       coefficient: 61633027599999994
       exponent: -12
@@ -3971,7 +3837,6 @@ MonoBehaviour:
     - location-04.slot-055.armored-1
     - location-04.slot-055.basic-2
     - location-04.slot-055.fast-3
-    - location-04.slot-055.fast-4
     expBudget:
       coefficient: 6197610249999999
       exponent: -11
@@ -3981,7 +3846,6 @@ MonoBehaviour:
     - location-04.slot-056.armored-1
     - location-04.slot-056.basic-2
     - location-04.slot-056.fast-3
-    - location-04.slot-056.fast-4
     expBudget:
       coefficient: 6232012959999999
       exponent: -11
@@ -3991,7 +3855,6 @@ MonoBehaviour:
     - location-04.slot-057.armored-1
     - location-04.slot-057.basic-2
     - location-04.slot-057.fast-3
-    - location-04.slot-057.fast-4
     expBudget:
       coefficient: 6266510889999999
       exponent: -11
@@ -4001,7 +3864,6 @@ MonoBehaviour:
     - location-04.slot-058.armored-1
     - location-04.slot-058.basic-2
     - location-04.slot-058.fast-3
-    - location-04.slot-058.fast-4
     expBudget:
       coefficient: 63011040400000005
       exponent: -12
@@ -4011,7 +3873,6 @@ MonoBehaviour:
     - location-04.slot-059.armored-1
     - location-04.slot-059.basic-2
     - location-04.slot-059.fast-3
-    - location-04.slot-059.fast-4
     expBudget:
       coefficient: 63357924100000004
       exponent: -12
@@ -4021,7 +3882,6 @@ MonoBehaviour:
     - location-04.slot-060.armored-1
     - location-04.slot-060.basic-2
     - location-04.slot-060.fast-3
-    - location-04.slot-060.fast-4
     expBudget:
       coefficient: 6370576
       exponent: -2
@@ -4031,7 +3891,6 @@ MonoBehaviour:
     - location-04.slot-061.armored-1
     - location-04.slot-061.swarm-2
     - location-04.slot-061.swarm-3
-    - location-04.slot-061.swarm-4
     expBudget:
       coefficient: 640545481
       exponent: -4
@@ -4041,7 +3900,6 @@ MonoBehaviour:
     - location-04.slot-062.armored-1
     - location-04.slot-062.swarm-2
     - location-04.slot-062.swarm-3
-    - location-04.slot-062.swarm-4
     expBudget:
       coefficient: 644042884
       exponent: -4
@@ -4051,7 +3909,6 @@ MonoBehaviour:
     - location-04.slot-063.armored-1
     - location-04.slot-063.swarm-2
     - location-04.slot-063.swarm-3
-    - location-04.slot-063.swarm-4
     expBudget:
       coefficient: 647549809
       exponent: -4
@@ -4061,7 +3918,6 @@ MonoBehaviour:
     - location-04.slot-064.armored-1
     - location-04.slot-064.swarm-2
     - location-04.slot-064.swarm-3
-    - location-04.slot-064.swarm-4
     expBudget:
       coefficient: 651066256
       exponent: -4
@@ -4071,7 +3927,6 @@ MonoBehaviour:
     - location-04.slot-065.armored-1
     - location-04.slot-065.swarm-2
     - location-04.slot-065.swarm-3
-    - location-04.slot-065.swarm-4
     expBudget:
       coefficient: 65459222499999996
       exponent: -12
@@ -4081,7 +3936,6 @@ MonoBehaviour:
     - location-04.slot-066.armored-1
     - location-04.slot-066.swarm-2
     - location-04.slot-066.swarm-3
-    - location-04.slot-066.swarm-4
     expBudget:
       coefficient: 6581277160000001
       exponent: -11
@@ -4091,7 +3945,6 @@ MonoBehaviour:
     - location-04.slot-067.armored-1
     - location-04.slot-067.swarm-2
     - location-04.slot-067.swarm-3
-    - location-04.slot-067.swarm-4
     expBudget:
       coefficient: 6616727290000001
       exponent: -11
@@ -4101,7 +3954,6 @@ MonoBehaviour:
     - location-04.slot-068.armored-1
     - location-04.slot-068.swarm-2
     - location-04.slot-068.swarm-3
-    - location-04.slot-068.swarm-4
     expBudget:
       coefficient: 6652272640000001
       exponent: -11
@@ -4111,7 +3963,6 @@ MonoBehaviour:
     - location-04.slot-069.armored-1
     - location-04.slot-069.swarm-2
     - location-04.slot-069.swarm-3
-    - location-04.slot-069.swarm-4
     expBudget:
       coefficient: 668791321
       exponent: -4
@@ -4121,7 +3972,6 @@ MonoBehaviour:
     - location-04.slot-070.armored-1
     - location-04.slot-070.swarm-2
     - location-04.slot-070.swarm-3
-    - location-04.slot-070.swarm-4
     expBudget:
       coefficient: 6723649
       exponent: -2
@@ -4201,7 +4051,6 @@ MonoBehaviour:
     - location-04.slot-081.armored-1
     - location-04.slot-081.armored-2
     - location-04.slot-081.fast-3
-    - location-04.slot-081.fast-4
     expBudget:
       coefficient: 7123027209999999
       exponent: -11
@@ -4211,7 +4060,6 @@ MonoBehaviour:
     - location-04.slot-082.armored-1
     - location-04.slot-082.armored-2
     - location-04.slot-082.fast-3
-    - location-04.slot-082.fast-4
     expBudget:
       coefficient: 7159905639999999
       exponent: -11
@@ -4221,7 +4069,6 @@ MonoBehaviour:
     - location-04.slot-083.armored-1
     - location-04.slot-083.armored-2
     - location-04.slot-083.fast-3
-    - location-04.slot-083.fast-4
     expBudget:
       coefficient: 7196879289999999
       exponent: -11
@@ -4231,7 +4078,6 @@ MonoBehaviour:
     - location-04.slot-084.armored-1
     - location-04.slot-084.armored-2
     - location-04.slot-084.fast-3
-    - location-04.slot-084.fast-4
     expBudget:
       coefficient: 7233948159999998
       exponent: -11
@@ -4241,7 +4087,6 @@ MonoBehaviour:
     - location-04.slot-085.armored-1
     - location-04.slot-085.armored-2
     - location-04.slot-085.fast-3
-    - location-04.slot-085.fast-4
     expBudget:
       coefficient: 7271112249999998
       exponent: -11
@@ -4251,7 +4096,6 @@ MonoBehaviour:
     - location-04.slot-086.armored-1
     - location-04.slot-086.armored-2
     - location-04.slot-086.fast-3
-    - location-04.slot-086.fast-4
     expBudget:
       coefficient: 7308371560000001
       exponent: -11
@@ -4261,7 +4105,6 @@ MonoBehaviour:
     - location-04.slot-087.armored-1
     - location-04.slot-087.armored-2
     - location-04.slot-087.fast-3
-    - location-04.slot-087.fast-4
     expBudget:
       coefficient: 7345726089999998
       exponent: -11
@@ -4271,7 +4114,6 @@ MonoBehaviour:
     - location-04.slot-088.armored-1
     - location-04.slot-088.armored-2
     - location-04.slot-088.fast-3
-    - location-04.slot-088.fast-4
     expBudget:
       coefficient: 7383175840000002
       exponent: -11
@@ -4281,7 +4123,6 @@ MonoBehaviour:
     - location-04.slot-089.armored-1
     - location-04.slot-089.armored-2
     - location-04.slot-089.fast-3
-    - location-04.slot-089.fast-4
     expBudget:
       coefficient: 7420720809999999
       exponent: -11
@@ -4291,7 +4132,6 @@ MonoBehaviour:
     - location-04.slot-090.armored-1
     - location-04.slot-090.armored-2
     - location-04.slot-090.fast-3
-    - location-04.slot-090.fast-4
     expBudget:
       coefficient: 7458361000000002
       exponent: -11
@@ -4299,10 +4139,8 @@ MonoBehaviour:
   - id: location-04.encounter-091
     enemyIds:
     - location-04.slot-091.armored-1
-    - location-04.slot-091.basic-2
     - location-04.slot-091.fast-3
     - location-04.slot-091.swarm-4
-    - location-04.slot-091.swarm-5
     expBudget:
       coefficient: 7496096410000001
       exponent: -11
@@ -4310,10 +4148,8 @@ MonoBehaviour:
   - id: location-04.encounter-092
     enemyIds:
     - location-04.slot-092.armored-1
-    - location-04.slot-092.basic-2
     - location-04.slot-092.fast-3
     - location-04.slot-092.swarm-4
-    - location-04.slot-092.swarm-5
     expBudget:
       coefficient: 7533927040000001
       exponent: -11
@@ -4321,10 +4157,8 @@ MonoBehaviour:
   - id: location-04.encounter-093
     enemyIds:
     - location-04.slot-093.armored-1
-    - location-04.slot-093.basic-2
     - location-04.slot-093.fast-3
     - location-04.slot-093.swarm-4
-    - location-04.slot-093.swarm-5
     expBudget:
       coefficient: 757185289
       exponent: -4
@@ -4332,10 +4166,8 @@ MonoBehaviour:
   - id: location-04.encounter-094
     enemyIds:
     - location-04.slot-094.armored-1
-    - location-04.slot-094.basic-2
     - location-04.slot-094.fast-3
     - location-04.slot-094.swarm-4
-    - location-04.slot-094.swarm-5
     expBudget:
       coefficient: 760987396
       exponent: -4
@@ -4343,10 +4175,8 @@ MonoBehaviour:
   - id: location-04.encounter-095
     enemyIds:
     - location-04.slot-095.armored-1
-    - location-04.slot-095.basic-2
     - location-04.slot-095.fast-3
     - location-04.slot-095.swarm-4
-    - location-04.slot-095.swarm-5
     expBudget:
       coefficient: 7647990250000001
       exponent: -11
@@ -4354,10 +4184,8 @@ MonoBehaviour:
   - id: location-04.encounter-096
     enemyIds:
     - location-04.slot-096.armored-1
-    - location-04.slot-096.basic-2
     - location-04.slot-096.fast-3
     - location-04.slot-096.swarm-4
-    - location-04.slot-096.swarm-5
     expBudget:
       coefficient: 768620176
       exponent: -4
@@ -4365,10 +4193,8 @@ MonoBehaviour:
   - id: location-04.encounter-097
     enemyIds:
     - location-04.slot-097.armored-1
-    - location-04.slot-097.basic-2
     - location-04.slot-097.fast-3
     - location-04.slot-097.swarm-4
-    - location-04.slot-097.swarm-5
     expBudget:
       coefficient: 772450849
       exponent: -4
@@ -4376,10 +4202,8 @@ MonoBehaviour:
   - id: location-04.encounter-098
     enemyIds:
     - location-04.slot-098.armored-1
-    - location-04.slot-098.basic-2
     - location-04.slot-098.fast-3
     - location-04.slot-098.swarm-4
-    - location-04.slot-098.swarm-5
     expBudget:
       coefficient: 776291044
       exponent: -4
@@ -4387,10 +4211,8 @@ MonoBehaviour:
   - id: location-04.encounter-099
     enemyIds:
     - location-04.slot-099.armored-1
-    - location-04.slot-099.basic-2
     - location-04.slot-099.fast-3
     - location-04.slot-099.swarm-4
-    - location-04.slot-099.swarm-5
     expBudget:
       coefficient: 780140761
       exponent: -4
@@ -4398,10 +4220,8 @@ MonoBehaviour:
   - id: location-04.encounter-100
     enemyIds:
     - location-04.slot-100.armored-1
-    - location-04.slot-100.basic-2
     - location-04.slot-100.fast-3
     - location-04.slot-100.swarm-4
-    - location-04.slot-100.swarm-5
     expBudget:
       coefficient: 784
       exponent: 2

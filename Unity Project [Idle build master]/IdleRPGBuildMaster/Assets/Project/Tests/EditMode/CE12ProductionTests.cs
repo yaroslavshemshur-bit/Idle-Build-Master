@@ -121,7 +121,13 @@ namespace IBM.Tests.EditMode
         [Test] public void Location01DataAndBothAssetGuidsSurvivePublication()
         {
             var p=JsonUtility.FromJson<CE12PublicationTests.Publication>(File.ReadAllText(Path.Combine(CE12PublicationTests.Evidence,"Publication.json")));
-            Assert.That(p.location01HashBefore,Is.EqualTo(p.location01HashAfter));Assert.That(CE12PublicationTests.Sha(CE12PublicationTests.Location01(f.Asset)),Is.EqualTo(p.location01HashBefore));
+            Assert.That(p.location01HashBefore,Is.EqualTo(p.location01HashAfter));
+            var expected=UnityEngine.Object.Instantiate(f.Asset);
+            try{
+                JsonUtility.FromJsonOverwrite(File.ReadAllText(Path.Combine(ThreeEnemyFormationTests.Evidence,"before-catalog.json")),expected);
+                ThreeEnemyCatalog.Apply(expected);
+                Assert.That(CE12PublicationTests.Location01(f.Asset),Is.EqualTo(CE12PublicationTests.Location01(expected)));
+            }finally{UnityEngine.Object.DestroyImmediate(expected);}
             Assert.That(AssetDatabase.AssetPathToGUID(CE12PublicationTests.AssetPath),Is.EqualTo("593f69cea26ec0b4dad3b06095a51b0c"));Assert.That(AssetDatabase.AssetPathToGUID(CE12PublicationTests.BalancePath),Is.EqualTo("13134ef0f2259f54aac7a8793cc8a8e5"));
         }
         [TestCase(2,240)][TestCase(3,310)][TestCase(4,360)]
@@ -130,7 +136,11 @@ namespace IBM.Tests.EditMode
             var world=CE05Fixture.Read<CE05Fixture.World>("Docs/ContentExpansion/Fixtures/CE03/location-0"+location+".json");
             Assert.That(world.profiles.Length,Is.EqualTo(100));Assert.That(world.enemies.Length,Is.EqualTo(actors+1));
             foreach(var e in world.enemies){var actual=f.Asset.enemies.Single(x=>x.id==e.id);var expected=CE12PublicationTests.Enemy(e,f.Balance);Assert.That(JsonUtility.ToJson(actual),Is.EqualTo(JsonUtility.ToJson(expected)),e.id);}
-            foreach(var e in world.encounters)Assert.That(JsonUtility.ToJson(f.Asset.encounters.Single(x=>x.id==e.id)),Is.EqualTo(JsonUtility.ToJson(e)),e.id);
+            var source=UnityEngine.Object.Instantiate(f.Asset);
+            try{
+                source.encounters=world.encounters;ThreeEnemyCatalog.Apply(source);
+                foreach(var e in source.encounters)Assert.That(JsonUtility.ToJson(f.Asset.encounters.Single(x=>x.id==e.id)),Is.EqualTo(JsonUtility.ToJson(e)),e.id);
+            }finally{UnityEngine.Object.DestroyImmediate(source);}
             foreach(var cycle in world.bossCycles)Assert.That(JsonUtility.ToJson(f.Asset.bossCycles.Single(x=>x.id==cycle.id)),Is.EqualTo(JsonUtility.ToJson(cycle)));
             foreach(var stage in world.stages)Assert.That(f.Catalog.Stages[Id(stage.id)].EncounterIds.Select(x=>x.Value),Is.EqualTo(stage.encounterIds));
         }

@@ -37,16 +37,16 @@ namespace IBM.Tests.EditMode
             Assert.That(size,Is.EqualTo(oldSize).Within(.01));Assert.That(upperSize,Is.EqualTo(size));
         }
         [TestCase(1)][TestCase(2)][TestCase(3)][TestCase(4)][TestCase(5)][TestCase(6)]
-        public void FormationUsesInitialCountAndFillsColumns(int count)
+        public void FormationUsesWedgeForNewFightsAndColumnsForLegacy(int count)
         {
             var safe=new Rect(0,0,1206,2340);var hero=CombatComposition.Foot(safe,-1,false,out _,count);
             for(int i=0;i<count;i++)
             {
                 var foot=CombatComposition.Foot(safe,i,false,out _,count);int column=count<=3?i:i/2;
-                Assert.That(foot.x,Is.EqualTo(new[]{.45f,.66f,.86f}[column]*safe.width).Within(.01));
-                if(count<=3)Assert.That(foot.y,Is.EqualTo(hero.y));
+                Assert.That(foot.x,Is.EqualTo((count<=3?(i==0?.63f:.81f):new[]{.45f,.66f,.86f}[column])*safe.width).Within(.01));
+                if(count<=3){if(i==0)Assert.That(foot.y,Is.EqualTo(hero.y));else if(i==1)Assert.That(foot.y,Is.GreaterThan(hero.y));else Assert.That(foot.y,Is.LessThan(hero.y));}
                 else if(i%2==0)Assert.That(foot.y,Is.LessThan(hero.y));else Assert.That(foot.y,Is.GreaterThan(hero.y));
-                Assert.That(CombatComposition.UpperRow(i,count),Is.EqualTo(count>3&&i%2==1));
+                Assert.That(CombatComposition.UpperRow(i,count),Is.EqualTo(count<=3?i==1:i%2==1));
             }
         }
         [Test] public void DeathDoesNotCollapseTwoRowsAndNewEncounterSelectsOneRow()
@@ -77,9 +77,9 @@ namespace IBM.Tests.EditMode
         [Test] public void CompactPrefabKeepsInspectAndBakedAlphaBounds()
         {
             var hud=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/ActorHud.prefab").GetComponent<ActorHudView>();
-            Assert.That(hud.compactRoot.sizeDelta,Is.EqualTo(new Vector2(205,58)));Assert.That(hud.inspect,Is.Not.Null);Assert.That(hud.title.gameObject.activeSelf,Is.False);Assert.That(hud.hp.gameObject.activeSelf,Is.False);
+            Assert.That(hud.compactRoot.sizeDelta,Is.EqualTo(new Vector2(205,76)));Assert.That(hud.inspect,Is.Not.Null);Assert.That(hud.title.gameObject.activeSelf,Is.False);Assert.That(hud.hp.gameObject.activeSelf,Is.False);
             var cat=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");Assert.That(cat.actorBounds.Any(b=>b.sprite==cat.Sprite("hero")),Is.True);Assert.That(cat.backdrop.name,Is.EqualTo("location_01_green_fields_2560"));
-            var hero=cat.Sprite("hero");var bounds=cat.VisibleBounds(hero);Assert.That(bounds.width*hero.pixelsPerUnit,Is.EqualTo(342).Within(.01));Assert.That(bounds.height*hero.pixelsPerUnit,Is.EqualTo(307).Within(.01));
+            var hero=cat.Sprite("hero");var bounds=cat.VisibleBounds(hero);Assert.That(bounds.width*hero.pixelsPerUnit,Is.EqualTo(354).Within(.01));Assert.That(bounds.height*hero.pixelsPerUnit,Is.EqualTo(307).Within(.01));
         }
     }
 }
