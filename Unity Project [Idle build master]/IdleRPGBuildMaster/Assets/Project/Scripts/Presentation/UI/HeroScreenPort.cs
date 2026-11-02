@@ -16,9 +16,15 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
+        public bool OwnsNoAds=>root.OwnsNoAds;
+        public bool CanBuyNoAds=>root.Billing?.CanPurchase==true;
+        public bool CanRestoreNoAds=>root.Billing?.CanRestore==true;
+        public string NoAdsError=>root.Billing?.Error;
+        public void BuyNoAds(){if(CanBuyNoAds)_=root.Billing.Request(false);}
+        public void RestoreNoAds(){if(CanRestoreNoAds)_=root.Billing.Request(true);}
         public ShopQuote QuoteShop(string id)=>root.ReadConfirmedShopQuote(id);
         public CommandResult BuyShop(ShopQuote quote)=>root.BuyShop(quote);
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();

@@ -133,6 +133,12 @@ namespace IBM.Tests.EditMode
             var controls=shop.storefront.GetComponentsInChildren<Button>(true);
             controls.Single(button=>button.name=="BundleOffers").onClick.Invoke();
             Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(label=>label.text=="$40"),Is.True);
+            var pass=shop.storefront.GetComponentsInChildren<Image>().Single(image=>image.name=="Offer_ad-shield");
+            Assert.That(pass.GetComponentsInChildren<Image>().Single(image=>image.name=="Illustration").sprite,Is.Not.Null);
+            Assert.That(pass.GetComponentsInChildren<TMP_Text>().Select(label=>label.text),Does.Contain("$20"));
+            Assert.That(pass.GetComponentsInChildren<TMP_Text>().Select(label=>label.text),Does.Contain(locale=="ru"?"Навсегда":"Permanent"));
+            Assert.That(pass.GetComponentInChildren<Button>().interactable,Is.False);
+
             controls.Single(button=>button.name=="CloseStore").onClick.Invoke();
             Assert.That(shop.HasOpenOverlay,Is.False);
             Assert.That(port.Calls,Is.Zero);Assert.That(port.QuoteShop("str").Balance,Is.EqualTo(1234));

@@ -21,6 +21,71 @@ namespace IBM.Tests.EditMode
         CommandResult Resolve(string id,AdvertisementOutcome outcome)=>session.Execute(new AdvertisementCommand(Guid.NewGuid().ToString(),session.ReadView().Revision,id,AdvertisementAction.Resolve,outcome));
         sealed class Provider:IAdvertisementProvider
         {public bool Available=>true;public int Shows;public AdvertisementOutcome Result=AdvertisementOutcome.Unknown;public TaskCompletionSource<AdvertisementOutcome> Pending;public Task<AdvertisementOutcome> Show(AdvertisementAttempt a){Shows++;return Pending?.Task??Task.FromResult(Result);}public Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt a)=>Task.FromResult(Result);}
+        sealed class BillingProvider:INoAdsBillingProvider
+        {
+            public bool Available=>true;
+            public int Purchases,Restores;
+            public VerifiedStoreEntitlement Result;
+            public TaskCompletionSource<VerifiedStoreEntitlement> Pending;
+            public Task<VerifiedStoreEntitlement> Purchase(string profileId,string productId)
+            { Purchases++;return Pending?.Task??Task.FromResult(Result); }
+            public Task<VerifiedStoreEntitlement> Restore(string profileId,string productId)
+            { Restores++;return Task.FromResult(Result); }
+        }
+        string Profile=>session.CaptureAtSafePoint().Account.ProfileId;
+        NoAdsBilling Billing(BillingProvider store)=>new NoAdsBilling(store,()=>Profile,()=>session.ReadShop().NoAdsOwned,
+            ()=>session.ReadView().Revision,c=>session.ExecutePersisted(c,_=>{if(fail)throw new IOException();},balance));
+        AdvertisementRuntime Perks()=>new AdvertisementRuntime(session.ReadAdvertisements,
+            c=>session.ExecutePersisted(c,_=>{if(fail)throw new IOException();},balance),()=>session.ReadView().Revision,
+            ()=>now,_=>{},provider,()=>session.ReadShop().NoAdsOwned);
+        [Test] public async Task LifetimePurchaseWaitsForVerificationAndPersistsAcrossReload()
+        {
+            var store=new BillingProvider{Pending=new TaskCompletionSource<VerifiedStoreEntitlement>()};
+            var billing=Billing(store);
+            var first=billing.Request(false);await billing.Request(false);await billing.Request(true);
+            Assert.That(store.Purchases,Is.EqualTo(1));Assert.That(store.Restores,Is.Zero);
+            Assert.That(session.ReadShop().NoAdsOwned,Is.False);
+            store.Pending.SetResult(new VerifiedStoreEntitlement(Profile,NoAdsBilling.ProductId));await first;
+            Assert.That(session.ReadShop().NoAdsOwned,Is.True);
+            await billing.Request(false);Assert.That(store.Purchases,Is.EqualTo(1));
+            var codec=new UnityJsonSaveCodec();var restored=codec.Decode(codec.Encode(session.CaptureAtSafePoint(),content),content,R10Fixture.Versions);
+            Assert.That(restored.Account.Shop.NoAdsOwned,Is.True);
+            Assert.That(restored.Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));
+            Assert.That(restored.Account.Advertisements.Offer,Is.Not.Null);
+        }
+        [TestCase("wrong-profile")][TestCase("wrong-product")][TestCase("cancelled")]
+        public async Task IncorrectOrMissingStoreProofCannotActivateLifetime(string result)
+        {
+            var store=new BillingProvider();
+            if(result!="cancelled")store.Result=new VerifiedStoreEntitlement(result=="wrong-profile"?"other":Profile,result=="wrong-product"?"gems":NoAdsBilling.ProductId);
+            await Billing(store).Request(true);
+            Assert.That(session.ReadShop().NoAdsOwned,Is.False);
+            var run=session.CaptureAtSafePoint().Run.RunId;
+            Assert.That(session.Execute(new StartAdvertisementCommand("forged",session.ReadView().Revision,Profile,run,"settlement1",0,withoutVideo:true)).Reason,Is.EqualTo("NoAdsRequired"));
+        }
+        [Test] public async Task RestoreRetriesLocalWriteWithoutOpeningCheckoutAgain()
+        {
+            var store=new BillingProvider{Result=new VerifiedStoreEntitlement(Profile,NoAdsBilling.ProductId)};
+            var billing=Billing(store);fail=true;await billing.Request(false);
+            Assert.That(session.ReadShop().NoAdsOwned,Is.False);Assert.That(billing.CanPurchase,Is.False);
+            fail=false;await billing.Request(true);
+            Assert.That(session.ReadShop().NoAdsOwned,Is.True);Assert.That(store.Purchases,Is.EqualTo(1));Assert.That(store.Restores,Is.Zero);
+        }
+        [Test] public async Task LifetimeSkipsOnlyVideoAndPreservesOfferAndCarryLimits()
+        {
+            var store=new BillingProvider{Result=new VerifiedStoreEntitlement(Profile,NoAdsBilling.ProductId)};
+            await Billing(store).Request(true);Assert.That(store.Restores,Is.EqualTo(1));
+            var perks=Perks();string run=session.CaptureAtSafePoint().Run.RunId;
+            fail=true;await perks.Start(Profile,run);Assert.That(session.ReadAdvertisements().Offer,Is.Not.Null);
+            fail=false;await perks.Start(Profile,run);await perks.Start(Profile,run);
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            Assert.That(session.ReadAdvertisements().PaidSettlementSequence,Is.EqualTo(1));Assert.That(session.ReadAdvertisements().Attempt,Is.Null);
+            await perks.Start(Profile,run,"reset.carry");Assert.That(perks.Error,Is.EqualTo("ResetLocked"));
+            var state=session.CaptureAtSafePoint();R10Fixture.Set(state.Account,"ResetUnlocked",true);session=new GameSession(state,content);
+            await perks.Start(Profile,run,"reset.carry");await perks.Start(Profile,run,"reset.carry");
+            Assert.That(session.CaptureAtSafePoint().Run.TemporaryCarry,Is.True);Assert.That(perks.Error,Is.EqualTo("CarryAdAlreadyGranted"));
+            Assert.That(provider.Shows,Is.Zero);
+        }
         [Test]public async Task DefaultProviderDoesNotCreateAttemptOrReward()
         {await Start(Runtime(null));Assert.That(session.ReadAdvertisements().Attempt,Is.Null);Assert.That(writes,Is.Zero);}
         [Test]public async Task StartMustBeDurableBeforeProvider()

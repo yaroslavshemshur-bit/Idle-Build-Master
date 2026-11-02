@@ -56,9 +56,9 @@ namespace IBM.Application
     }
     public sealed class StartAdvertisementCommand:GameCommand
     {
-        public string ProfileId,RunId,SettlementId,Placement;public long ExpectedAttemptSequence;
-        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp"):base(op,revision)
-        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;}
+        public string ProfileId,RunId,SettlementId,Placement;public long ExpectedAttemptSequence;public readonly bool WithoutVideo;
+        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp",bool withoutVideo=false):base(op,revision)
+        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;WithoutVideo=withoutVideo;}
     }
     public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon }
     public sealed class AdvertisementCommand:GameCommand
@@ -95,6 +95,18 @@ namespace IBM.Application
             {if(!draft.Account.ResetUnlocked)return "ResetLocked";if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";}
             else if(c.Placement!="offline.exp")return "InvalidAdPlacement";
             else if(offer==null||offer.SettlementId!=c.SettlementId||offer.RunId!=c.RunId||offer.Sequence<=ads.PaidSettlementSequence)return "OfflineOfferExpired";
+            if(c.WithoutVideo)
+            {
+                if(!draft.Account.Shop.NoAdsOwned)return "NoAdsRequired";
+                if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
+                else
+                {
+                    draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
+                    ads.PaidSettlementSequence=offer.Sequence;
+                    ads.Offer=null;
+                }
+                return null;
+            }
             ads.AttemptSequence=checked(ads.AttemptSequence+1);
             ads.Attempt=new AdvertisementAttempt{Sequence=ads.AttemptSequence,Id=AdvertisementRewards.AttemptId(c.ProfileId,ads.AttemptSequence),
                 ProfileId=c.ProfileId,RunId=c.RunId,Placement=c.Placement,TargetId=c.SettlementId,State=AdvertisementState.Showing,Reward=c.Placement=="offline.exp"?offer.Copy():null};
