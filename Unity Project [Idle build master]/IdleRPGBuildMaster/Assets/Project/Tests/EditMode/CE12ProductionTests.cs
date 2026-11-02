@@ -27,7 +27,7 @@ namespace IBM.Tests.EditMode
             foreach(var e in f.Catalog.Effects.Values)EffectCapabilities.Validate(e);
             new WeightedPowerOfferPolicy(f.Catalog,f.Balance);new StatAchievementUnlockPolicy(f.Catalog,f.Balance,true);
             Assert.That(f.Catalog.Powers.Keys.Any(x=>x.Value.StartsWith("fixture.",StringComparison.Ordinal)),Is.False);
-            CE12PublicationTests.Write("Compiled-Catalog.json",new Compiled{mechanicalHash=f.Catalog.MechanicalHash,balanceHash=f.Balance.MechanicalHash,locations=f.Catalog.Locations.Count,stages=f.Catalog.Stages.Count,encounters=f.Catalog.Encounters.Count,enemies=f.Catalog.Enemies.Count,effects=f.Catalog.Effects.Count,powers=f.Catalog.Powers.Count,items=f.Catalog.Items.Count,rewardProfiles=f.Catalog.RewardProfiles.Count});
+            CE12PublicationTests.Write("Compiled-Catalog.json",new Compiled{mechanicalHash=f.Catalog.MechanicalHash,balanceHash=f.Balance.MechanicalHash,resetTuningHash=f.Binding.ResetTuning.Hash,locations=f.Catalog.Locations.Count,stages=f.Catalog.Stages.Count,encounters=f.Catalog.Encounters.Count,enemies=f.Catalog.Enemies.Count,effects=f.Catalog.Effects.Count,powers=f.Catalog.Powers.Count,items=f.Catalog.Items.Count,rewardProfiles=f.Catalog.RewardProfiles.Count});
         }
         [Test] public void Location01DataAndBothAssetGuidsSurvivePublication()
         {
@@ -93,10 +93,10 @@ namespace IBM.Tests.EditMode
                 if(fault=="missing-reference")copy.encounters[0].enemyIds=new[]{"missing.enemy"};
                 if(fault=="negative-chance")copy.effects[0].probability=-1;
                 if(fault=="nan-chance")copy.effects[0].probability=double.NaN;
-                if(fault=="unsupported-tuple")copy.effects.Single(e=>e.id=="P020.vitality-debuff").recipient=EffectRecipient.Hero;
+                if(fault=="unsupported-tuple")copy.effects.Single(e=>e.id=="P020.debuff").recipient=EffectRecipient.Hero;
                 Assert.Catch(()=>copy.Compile(new System.Collections.Generic.HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),f.Balance));
             }finally{UnityEngine.Object.DestroyImmediate(copy);}
         }
-        [Serializable] public sealed class Compiled {public string mechanicalHash,balanceHash;public int locations,stages,encounters,enemies,effects,powers,items,rewardProfiles;}
+        [Serializable] public sealed class Compiled {public string mechanicalHash,balanceHash,resetTuningHash;public int locations,stages,encounters,enemies,effects,powers,items,rewardProfiles;}
     }
 }

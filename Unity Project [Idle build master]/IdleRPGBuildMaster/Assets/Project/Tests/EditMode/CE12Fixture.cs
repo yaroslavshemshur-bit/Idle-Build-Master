@@ -17,7 +17,7 @@ namespace IBM.Tests.EditMode
         public ContentCatalog Catalog=>Binding.Content;
         public BalanceCatalog Balance=>Binding.Balance;
         public VersionStamp Versions=>Binding.Versions;
-        public CE12Fixture()=>Binding=new ProductionCatalogBinding(Asset,AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath));
+        public CE12Fixture()=>Binding=new ProductionCatalogBinding(Asset,AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath),ResetTuning.Compile(UnityEngine.Resources.Load<BalanceTuningAsset>("ResetBalanceTuning").Compile()));
         public static ContentId Id(string s)=>new ContentId(s);
         public static GameNumber N(long n)=>GameNumber.FromInt64(n);
         public static void Set(object o,string p,object v)=>o.GetType().GetProperty(p).SetValue(o,v);
