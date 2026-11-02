@@ -137,7 +137,7 @@
   ],
   "screenshots": [
     {
-      "file": "Assets/Screenshots/Powers-Browser-EN-Current.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-EN-Current.png",
       "size": [
         1206,
         2622
@@ -146,7 +146,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-EN-Library.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-EN-Library.png",
       "size": [
         1206,
         2622
@@ -155,7 +155,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Current.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Current.png",
       "size": [
         1206,
         2622
@@ -164,7 +164,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Empty.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Empty.png",
       "size": [
         1206,
         2622
@@ -173,7 +173,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Library-Bottom.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Library-Bottom.png",
       "size": [
         1206,
         2622
@@ -182,7 +182,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Library.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Library.png",
       "size": [
         1206,
         2622
@@ -191,7 +191,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Short-Safe.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Short-Safe.png",
       "size": [
         1080,
         1920
@@ -200,7 +200,7 @@
       "overlayCanvasVisible": true
     },
     {
-      "file": "Assets/Screenshots/Powers-Browser-RU-Stress.png",
+      "file": "Docs/UI/Verification/Screenshots/Powers-Browser-RU-Stress.png",
       "size": [
         1206,
         2622
