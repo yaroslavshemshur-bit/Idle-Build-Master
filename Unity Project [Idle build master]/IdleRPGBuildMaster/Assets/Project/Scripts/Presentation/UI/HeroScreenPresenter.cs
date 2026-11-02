@@ -435,7 +435,7 @@ namespace IBM.Presentation.UI
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
         }
-        private void Result(CommandResult r) {view.feedback.text=r.Status==CommandStatus.Applied||r.Status==CommandStatus.Pending?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
+        private void Result(CommandResult r) {if(r.Status==CommandStatus.Applied)settingsRuntime?.audioManager?.Play("ui.confirm");else if(r.Status==CommandStatus.Rejected)settingsRuntime?.audioManager?.Play("ui.reject");view.feedback.text=r.Status==CommandStatus.Applied||r.Status==CommandStatus.Pending?"":catalog.Text(r.Reason=="RecoveryPrecisionUnsupported"?"reset.precision":"error");Refresh();}
         private void Update() {if(languageChanged)RefreshLanguage();if(port!=null&&Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
         private void Refresh()
         {

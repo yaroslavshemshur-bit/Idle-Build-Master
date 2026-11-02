@@ -1,0 +1,126 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 0.55,
+      "summary": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.CombatCannotConsumeTheReservedUiVoice",
+          "Status": "Passed",
+          "Duration": 0.0230107,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.HighAttackSpeedDropsExcessInsteadOfQueuingIt",
+          "Status": "Passed",
+          "Duration": 0.0381027,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(double.NaN)",
+          "Status": "Passed",
+          "Duration": 0.0005021,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(double.PositiveInfinity)",
+          "Status": "Passed",
+          "Duration": 0.0000567,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.InvalidTimeIsRejected(-1)",
+          "Status": "Passed",
+          "Duration": 0.0000493,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleClearDoesNotReplayOrKeepOldCooldowns",
+          "Status": "Passed",
+          "Duration": 0.0002544,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleTeardownDestroysOnlyItsOwnedSources(False)",
+          "Status": "Passed",
+          "Duration": 0.0062524,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.LifecycleTeardownDestroysOnlyItsOwnedSources(True)",
+          "Status": "Passed",
+          "Duration": 0.0002926,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.ProductionCatalogHasAllFiveShortMonoCues",
+          "Status": "Passed",
+          "Duration": 0.1027538,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.RebindKeepsPoolBoundedAndReleasesOldSettings",
+          "Status": "Passed",
+          "Duration": 0.0035859,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.ReusedAndNewButtonsHaveExactlyOneBinding",
+          "Status": "Passed",
+          "Duration": 0.0076271,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(null)",
+          "Status": "Passed",
+          "Duration": 0.0003861,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(\"\")",
+          "Status": "Passed",
+          "Duration": 0.0000518,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.CE23AudioTests.UnknownCueDoesNotOccupyAnyVoice(\"unknown\")",
+          "Status": "Passed",
+          "Duration": 0.0000466,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

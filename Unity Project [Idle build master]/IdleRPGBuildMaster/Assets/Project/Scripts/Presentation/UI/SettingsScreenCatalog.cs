@@ -13,7 +13,7 @@ namespace IBM.Presentation.UI
         public ArtEntry[] art=Array.Empty<ArtEntry>();
         public UserSettings defaults=new UserSettings();
         public AudioClip music;
-        public AudioCue[] soundCues={new AudioCue{id="ui.click"},new AudioCue{id="hit"},new AudioCue{id="hero.hit"}};
+        public AudioCue[] soundCues={new AudioCue{id="ui.click"},new AudioCue{id="hit"},new AudioCue{id="hero.hit"},new AudioCue{id="ui.confirm"},new AudioCue{id="ui.reject"}};
         public Color ink=new Color(.06f,.07f,.27f),secondary=new Color(.36f,.37f,.46f),connected=new Color(.10f,.43f,.17f);
         public float margin=.022f,top=.90f,bottom=.04f,maxWidth=1200,referenceWidth=1206;
         public float headerHeight=160,footerHeight=175,contentPadding=28,sectionGap=20,rowHeight=122,sectionHeaderHeight=90;
