@@ -27,7 +27,7 @@ namespace IBM.Presentation.UI
         {
             foreach(var rect in new[]{window,confirmation,offlineWindow,storefront})
                 if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
-            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=22;Wire();
+            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=23;Wire();
         }
         Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
         {
@@ -100,14 +100,18 @@ namespace IBM.Presentation.UI
                 bool small=i<4;float w=small?550:1120,h=i==4?196:234;
                 float x=small?12+(i%2)*568:12,y=small?80+(i/2)*252:i==4?645:i==5?935:1266+(i-6)*248;
                 var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,y,w,h,1146,ContentHeight);
-                var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);Box(socket.rectTransform,17,16,small?128:114,small?138:h-32,w,h);
+                var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);float iconSide=small?140:h-36;
+                Box(socket.rectTransform,17,16,iconSide,iconSide,w,h);
+                var square=socket.gameObject.AddComponent<AspectRatioFitter>();
+                square.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;square.aspectRatio=1;
+                float textLeft=17+iconSide+18;
                 var picture=Picture("Icon",socket.transform,ProductIcon(IBM.Domain.ShopCatalog.Products[i]));LowerWindowLayout.Bounds(picture.rectTransform,.08f,.08f,.92f,.92f);
-                productNames[i]=TextBox("Name",card.transform,40,small?155:160,16,small?285:735,64,w,h);
+                productNames[i]=TextBox("Name",card.transform,40,textLeft,16,small?440-textLeft:885-textLeft,64,w,h);
                 DisplayTypography.Apply(productNames[i],false);
                 if(small){var chip=Picture("LevelChip",card.transform,Art("level_chip"),true);Box(chip.rectTransform,446,25,82,52,w,h);levels[i]=Label(chip.transform,30);}
                 else levels[i]=TextBox("Level",card.transform,30,910,20,180,48,w,h);
-                effects[i]=TextBox("Effect",card.transform,36,small?155:160,small?86:76,small?380:680,small?60:48,w,h);
-                statuses[i]=TextBox("Status",card.transform,28,small?20:160,small?156:128,small?292:680,small?70:h-146,w,h);
+                effects[i]=TextBox("Effect",card.transform,36,textLeft,small?86:76,small?530-textLeft:850-textLeft,small?60:48,w,h);
+                statuses[i]=TextBox("Status",card.transform,28,small?20:textLeft,small?156:128,small?292:850-textLeft,small?70:h-146,w,h);
                 buyButtons[i]=MakeButton("Buy_"+IBM.Domain.ShopCatalog.Products[i],card.transform,out rowLabels[i]);
                 Box((RectTransform)buyButtons[i].transform,small?326:872,h-80,small?202:236,68,w,h);
                 rowLabels[i].enableAutoSizing=true;rowLabels[i].fontSizeMax=34;rowLabels[i].fontSizeMin=26;

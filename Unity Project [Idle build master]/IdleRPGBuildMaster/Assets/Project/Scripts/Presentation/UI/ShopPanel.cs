@@ -41,7 +41,7 @@ namespace IBM.Presentation.UI
         public static ShopPanel Ensure(HeroScreenView view,HeroScreenCatalog catalog)
         {
             var p=view.GetComponent<ShopPanel>();if(p==null)p=view.gameObject.AddComponent<ShopPanel>();
-            p.view=view;p.catalog=catalog;if(p.window==null||p.visualVersion!=22)p.Rebuild();
+            p.view=view;p.catalog=catalog;if(p.window==null||p.visualVersion!=23)p.Rebuild();
             // Authored shop instances can retain the old floating Collections shortcut.
             if(view.combatHeader!=null&&view.combatHeader.collections!=null)
             {

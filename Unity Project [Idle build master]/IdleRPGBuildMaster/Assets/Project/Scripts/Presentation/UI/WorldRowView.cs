@@ -15,17 +15,20 @@ namespace IBM.Presentation.UI
         public WorldNavigationSymbol currentMarker;
         public AspectRatioFitter thumbnailFit;
         public Sprite normalAction,lockedAction,progressBlue,progressGreen;
-        string measuredTitle,measuredDescription;float measuredWidth,measuredDescriptionWidth,measuredDescriptionFraction;
-        void LateUpdate(){if(progress!=null)SizeLocationTitle();}
         public void SizeLocationTitle()
         {
-            float width=Mathf.Max(300,title.rectTransform.rect.width);
-            float descriptionWidth=Mathf.Max(250,description.rectTransform.rect.width),fraction=description.rectTransform.anchorMax.y-description.rectTransform.anchorMin.y;
-            if(measuredTitle==title.text&&measuredDescription==description.text&&Mathf.Abs(measuredWidth-width)<.5f&&Mathf.Abs(measuredDescriptionWidth-descriptionWidth)<.5f&&Mathf.Abs(measuredDescriptionFraction-fraction)<.001f)return;
-            measuredTitle=title.text;measuredDescription=description.text;measuredWidth=width;measuredDescriptionWidth=descriptionWidth;measuredDescriptionFraction=fraction;
-            float height=title.GetPreferredValues(title.text,width,float.PositiveInfinity).y;
-            float bodyHeight=description.GetPreferredValues(description.text,descriptionWidth,float.PositiveInfinity).y;
-            GetComponent<LayoutElement>().preferredHeight=Mathf.Max(260,Mathf.Ceil(height*260/64),Mathf.Ceil(bodyHeight/Mathf.Max(.1f,fraction)));
+            var layout=GetComponent<LayoutElement>();
+            layout.minHeight=layout.preferredHeight=260;
+            layout.flexibleHeight=0;
+            FitLabel(title,42,24);
+            FitLabel(description,32,21);
+        }
+        static void FitLabel(TMP_Text label,float maximum,float minimum)
+        {
+            label.enableAutoSizing=true;
+            label.fontSizeMax=maximum;label.fontSizeMin=minimum;
+            label.textWrappingMode=TextWrappingModes.Normal;
+            label.overflowMode=TextOverflowModes.Ellipsis;
         }
         public void SetThumbnail(Sprite sprite)
         {
