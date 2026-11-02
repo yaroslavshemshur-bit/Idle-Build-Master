@@ -1,0 +1,100 @@
+PASS real authored data compiled
+PASS smoke reaches virtual limit
+PASS same inputs reproduce full result
+PASS seeds produce separate RNG states
+PASS interleaved runs stay isolated
+PASS event budget
+PASS step budget
+PASS action budget
+PASS wall timeout
+PASS cancellation partial result
+PASS unfunded purchase rejected without mutation
+PASS carry access gate
+PASS exact independent integer oracle
+PASS bounded journal retains digest
+PASS periodic activity reproducible
+PASS unexpected failure retains partial state
+PASS failed lab commit rolls back
+PASS independent cost oracle Strength/1
+PASS independent cost oracle Strength/2
+PASS independent cost oracle Strength/10
+PASS independent cost oracle Vitality/1
+PASS independent cost oracle Vitality/2
+PASS independent cost oracle Vitality/10
+PASS independent cost oracle Agility/1
+PASS independent cost oracle Agility/2
+PASS independent cost oracle Agility/10
+PASS independent cost oracle Dexterity/1
+PASS independent cost oracle Dexterity/2
+PASS independent cost oracle Dexterity/10
+PASS loader rejects unknown-field
+PASS loader rejects duplicate-field
+PASS loader rejects missing-field
+PASS loader rejects unknown-enum
+PASS loader rejects missing-effect-field
+PASS loader rejects unknown-metadata
+PASS Unity packed int array decoded; no implicit defaults
+PASS balanced smoke no rejected commands
+PASS specialist smoke no rejected commands
+PASS saver smoke no rejected commands
+PASS CE17 compiled hashes match Unity production evidence
+PASS CE17 production graph and stamp
+PASS CE17 strict reader no omissions
+PASS CE17 P005.block-bypass real operation
+PASS CE17 P007.block-bypass real operation
+PASS CE17 P009 real Accuracy selector
+PASS CE17 source hash reproducible
+PASS CE17 invalid config rejected 7
+PASS CE17 invalid config rejected 8
+PASS CE17 invalid config rejected 9
+PASS CE17 invalid config rejected 10
+PASS CE17 invalid config rejected 11
+PASS CE17 invalid config rejected 12
+PASS CE17 invalid config rejected 13
+PASS CE17 strict config JSON 14
+PASS CE17 strict config JSON 15
+PASS CE17 strict config JSON 16
+PASS CE17 committed temporary peak seen before expiry
+PASS CE17 long batch equals split account damage peaks and RNG
+PASS CE17 damage gate bound and saved offer unchanged
+PASS CE17 digest contains Progress
+PASS CE17 digest contains cumulative damage
+PASS CE17 strict missing Progress marker
+PASS CE17 no daily or active credit without HTTPS stub
+PASS CE17 fresh proof login claim
+PASS CE17 active daily uses actual commands
+PASS CE17 daily retry no duplicate
+PASS CE17 missed day does not earn active day
+PASS CE17 strict DTO roundtrip CE13 marker and wallet
+PASS CE17 engine rejects claim without fresh proof
+PASS CE17 offline actual settlement frozen combat
+PASS CE17 offline repeat once
+PASS CE17 verified offline ad uses same grant command
+PASS CE17 paid offline target closed
+PASS CE17 carry paid-right locked before manual claim
+PASS CE17 0 plus ad without paid-right unlock
+PASS CE17 real permanent slots 0
+PASS CE17 permanent slots plus actual ad 0
+PASS CE17 shop debit and monotonic duplicate 0
+PASS CE17 real permanent slots 1
+PASS CE17 permanent slots plus actual ad 1
+PASS CE17 shop debit and monotonic duplicate 1
+PASS CE17 real permanent slots 2
+PASS CE17 permanent slots plus actual ad 2
+PASS CE17 authorized +ad right
+PASS CE17 ad right cannot repeat
+PASS CE17 selected items survive actual reset
+PASS CE17 temporary right consumed once
+PASS CE17 all 28 Progress tiers through standalone production clear
+PASS CE17 declared alternate stat preference uses projection
+PASS CE17 new build preference respects actual offer and command
+CE17 terminal fixture: authored_world_complete, time=1000000, actions=0, error=
+PASS CE17 first world stops on actual Boss4
+PASS CE17 Boss4 reward cannot repeat
+PASS CE17 terminal idle advances lab time without busy loop
+PASS CE17 post-Boss4 waits for next decision window
+CE17 lifecycle fixture: virtual_limit, time=180000000, resets=4, farm=4, Boss4=3, error=
+PASS CE17 Boss4 farm reset repeat passage bounded
+PASS CE17 post-world keeps Progress and amplifier access
+PASS CE17 lifecycle deterministic digest and metrics
+97/97 passed; standalone .NET checks, no Unity.

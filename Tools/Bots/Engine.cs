@@ -12,14 +12,16 @@ internal sealed class Engine
     public readonly ResetTuning Reset;
     public readonly ShopCatalog Shop;
     public readonly VersionStamp Versions;
+    public readonly StatAchievementUnlockPolicy Achievements;
     public readonly SortedDictionary<string, string> Hashes = new(StringComparer.Ordinal);
     public Engine(string root)
     {
         T Load<T>(string relative) where T : new()
         {
             string path = Path.Combine(root, Assets + relative);
-            Hashes[Assets + relative] = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
-            return AssetReader.Load<T>(path);
+            var bytes=File.ReadAllBytes(path);
+            Hashes[Assets + relative] = Convert.ToHexString(SHA256.HashData(bytes));
+            return AssetReader.Parse<T>(System.Text.Encoding.UTF8.GetString(bytes));
         }
         Balance = Load<BalanceTuningAsset>("Content/Authoring/Tuning/BalanceTuning.asset").Compile();
         var authored = Load<GameContentAsset>("Content/Authoring/GameContent.asset");
@@ -27,6 +29,8 @@ internal sealed class Engine
         Reset = ResetTuning.Compile(Load<BalanceTuningAsset>("Resources/ResetBalanceTuning.asset").Compile());
         Shop = Load<ShopCatalogAsset>("Resources/ShopCatalog.asset").Compile();
         Versions = new(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion, GameNumber.NumericVersion, Pcg32.AlgorithmVersion, authored.contentVersion);
+        if (authored.contentVersion != "content-expansion-v1") throw new InvalidOperationException("CE17 requires the production expansion catalog");
+        Achievements = new(Content, Balance, includeCe07: true);
     }
     public int Integer(string key) => checked((int)Balance.Require(new ContentId(key), BalanceValueKind.Integer).Number.ToBoundedDouble());
     public GameSession Create(ulong seed)
@@ -38,8 +42,15 @@ internal sealed class Engine
             .OrderBy(x => x.Point).FirstOrDefault();
         if (first.FixedOfferOptions != null) account.UnlockedPowers.UnionWith(first.FixedOfferOptions);
         return new GameSession(new GameState(account, new RunState("run-0", Content.StartingStageId), new CombatState(), Versions,
-            SessionRandomState.Create(seed), new OfflineAccountingState { AccountedThroughUtc = Epoch.ToString("O") }), Content, Reset, Shop);
+            SessionRandomState.Create(seed), new OfflineAccountingState { AccountedThroughUtc = Epoch.ToString("O") }), Content, Reset, Shop, Achievements, progressExpAwards: true);
     }
+    public GameSession Restore(GameState state) => new(state, Content, Reset, Shop, Achievements, progressExpAwards: true);
+    public CatalogEncounterRewardPolicy Rewards => new(Content, new ProceduralGearGenerator(Content, Balance));
+    public string[] Targets => Content.Stages.Keys.Select(x=>"stage:"+x.Value)
+        .Concat(Content.Powers.Keys.Select(x=>"power-eligible:"+x.Value))
+        .Concat(Content.Powers.Keys.Select(x=>"power-owned:"+x.Value))
+        .Concat(Enumerable.Range(1,ProgressExpRules.TierCount).Select(t=>"progress:D"+(t*10)))
+        .Concat(CollectionRules.All.Select(x=>"collection:"+x.Id)).Append("feature:C002/3").Distinct().Order(StringComparer.Ordinal).ToArray();
     public static readonly DateTime Epoch = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     public CombatBuildTransition Transition() => new(new CatalogHeroStatSnapshotProvider(Content, Balance),
         new RelativeCombatClockAdjustment(Balance, Integer("gameplay.priority.attack"), Integer("gameplay.priority.revive")));

@@ -1,0 +1,34 @@
+{
+  "base": "1c7b57dbc28aeb47a36d4ed414800f234ae5fcf8",
+  "branch": "feature/content-ce17",
+  "runner": "dotnet9 standalone shared Domain/Application; no Unity",
+  "checks": 97,
+  "aggregator": 31,
+  "process": 6,
+  "smokeDigest": "90FE05AC1037968C9E06EB4B539100973BA7058F70A279F7EA92A765F8B854BB",
+  "stateDigest": "CD21C1785F2D28AF8CFF72D5A4B1F48BB0A1DDE7ADAA121594687A9EED4D99B1",
+  "sourceHash": "9084391A968D545B871F7215305CA96CBACA157EBBACA0D399869647DF9578B3",
+  "contentHash": "e1240a0c241452eed1ed5b60b2a3a4ebbc244387a67bc190c772bf7a5051acf2",
+  "balanceHash": "4543beab0b7e5c02542063b930170c5e52b19077b1b8109ea7b92e643d1b125b",
+  "resetTuningHash": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+  "shopSignature": "r13.1|50,100,200,400,800|10,20,30,100,200|200,2000|3,4,6,8,10,12|3/2",
+  "shopSignatureHash": "9716DBE77016B0FCC496BDB2E5405D4A4F37B91FC0A982CD6E736EDD56CF771D",
+  "versions": {
+    "Schema": 7,
+    "Rules": 4,
+    "Numeric": 2,
+    "Rng": 1,
+    "Content": "content-expansion-v1"
+  },
+  "dataHashes": {
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset": "D3CA9F5FFDFBF29AF6425369FC4D7EF3946AB7F01FFB1D057E4557E73EC393BF",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset": "77B23A12455248B93A59FF3F2FB8890C238B1206A4DBD2F05CF81B0F05E3BE4A",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ResetBalanceTuning.asset": "39E7BDA935747A1A94E5D616561799CB5D822007FA08C2E6FDB31CC0D5AA3BD4",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ShopCatalog.asset": "AABC8C728BC657E31338C84DF120508CBA166D5CBE8DD9903531B8C25A35DD28"
+  },
+  "virtualMicroseconds": 246000000,
+  "activeTicks": "60000000",
+  "offlineSettlements": 2,
+  "offlineClears": 0,
+  "dailyClaims": 1
+}

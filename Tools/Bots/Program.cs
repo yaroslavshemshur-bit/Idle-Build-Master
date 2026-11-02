@@ -25,19 +25,42 @@ internal sealed record Config
     public int ResetIntervalSeconds { get; init; } = 600;
     public int ReserveMultiple { get; init; } = 1;
     public string[] PowerPriority { get; init; } = [];
+    public string CampaignGoal { get; init; } = "first_world_complete";
+    public string PostWorldAction { get; init; } = "farm_reset";
+    public string TimeService { get; init; } = "unavailable";
+    public string AdService { get; init; } = "unavailable";
+    public bool DailyClaims { get; init; }
+    public int CarrySlots { get; init; }
+    public bool UseCarryAd { get; init; }
+    public bool UseOfflineAd { get; init; }
+    public bool ResetOnlyAfterWorld { get; init; }
+    public string FarmStage { get; init; } = "";
+    public string[] ShopPriority { get; init; } = [];
+    public string[] ResetUpgradePriority { get; init; } = [];
     public void Validate()
     {
-        if (!new[] { "balanced", "specialist", "saver" }.Contains(Strategy) || !new[] { "continuous", "periodic" }.Contains(Activity)
-            || !Enum.TryParse<PrimaryStatKind>(Specialty, out _) || ActiveSeconds <= 0 || CycleSeconds < ActiveSeconds
+        if (!new[] { "balanced", "specialist", "saver" }.Contains(Strategy) || !new[] { "continuous", "periodic", "offline" }.Contains(Activity)
+            || !Enum.GetNames<PrimaryStatKind>().Contains(Specialty) || ActiveSeconds <= 0 || CycleSeconds < ActiveSeconds
             || VirtualSeconds <= 0 || VirtualSeconds > 31536000 || MaxActions <= 0 || MaxEvents <= 0 || MaxSteps <= 0
             || !double.IsFinite(WallSeconds) || WallSeconds <= 0 || WallSeconds > 60 || LogLimit < 0 || LogLimit > 100000
             || PurchaseIntervalSeconds < 0 || ResetIntervalSeconds <= 0 || ReserveMultiple < 1)
             throw new ArgumentException("Invalid configuration (wall limit must be >0 and <=60 seconds).");
+        if (!new[] { "first_world_complete", "account_lifecycle" }.Contains(CampaignGoal)
+            || !new[] { "farm_reset", "wait" }.Contains(PostWorldAction)
+            || !new[] { "unavailable", "verified_stub" }.Contains(TimeService)
+            || !new[] { "unavailable", "verified_stub" }.Contains(AdService)
+            || CarrySlots < 0 || CarrySlots > 2 || (UseCarryAd||UseOfflineAd) && AdService != "verified_stub"
+            || PowerPriority == null || ShopPriority == null || ResetUpgradePriority == null || FarmStage == null
+            || PowerPriority.Any(x => !Enumerable.Range(1, 25).Select(i => "P" + i.ToString("000")).Contains(x))
+            || ShopPriority.Any(x => !ShopCatalog.Products.Contains(x))
+            || ResetUpgradePriority.Any(x => ResetRules.Find(x) == null))
+            throw new ArgumentException("Invalid CE17 policy/service configuration");
     }
 }
 internal record Row(long Microseconds, string Kind, string Detail);
 internal sealed class RunResult
 {
+    public bool MetricsObserved { get; set; }
     public string Stop { get; set; } = "starting";
     public string Error { get; set; }
     public long VirtualMicroseconds { get; set; }
@@ -51,6 +74,16 @@ internal sealed class RunResult
     public int OrdinaryKept { get; set; }
     public int OrdinaryLost { get; set; }
     public int CompletedFights { get; set; }
+    public string CompletedFightsMetric { get; set; } = "Observed combat completion boundaries; lower bound when one slice chains multiple Overkill clears";
+    public int ShopPurchases { get; set; }
+    public int ResetUpgradePurchases { get; set; }
+    public int FarmCommands { get; set; }
+    public int GuaranteedSelected { get; set; }
+    public int ProgressTiersApplied { get; set; }
+    public SortedDictionary<string,int> BossClearCounts { get; set; } = new(StringComparer.Ordinal);
+    public SortedDictionary<string,int> NamedAcquisitions { get; set; } = new(StringComparer.Ordinal);
+    public long IdleMicroseconds { get; set; }
+    public object Services { get; set; }
     public List<Row> ItemLifetimes { get; set; } = [];
     public long LongestNoProgressMicroseconds { get; set; }
     public string ExpEarned { get; set; } = "0e0";
@@ -68,8 +101,7 @@ internal sealed class RunResult
     public SortedDictionary<string, long> Milestones { get; set; } = new(StringComparer.Ordinal);
     public List<long> CompletedFightMicroseconds { get; set; } = [];
     public List<long> CompletedRunMicroseconds { get; set; } = [];
-    public object Unsupported { get; set; } = new { offline = (string)null, dailyRewards = (string)null,
-        guaranteedCarry = (string)null, resetUpgradePurchases = (string)null, shopPurchases = (string)null };
+    public object Unsupported { get; set; } = new { productionProviders = (string)null, iap = (string)null, fileDurability = (string)null };
 }
 internal static class Program
 {
@@ -86,6 +118,7 @@ internal static class Program
         try
         {
             string root = FindRoot();
+            VerifyBuildSources(root);
             if (args.Length > 0 && args[0] == "check") return Checks.Run(root);
             if (args.Length > 0 && args[0] == "summarize") return Summarize(args.Skip(1).ToArray());
             var options = new Dictionary<string, string>();
@@ -93,9 +126,10 @@ internal static class Program
             {
                 if (i + 1 == args.Length || !args[i].StartsWith("--") || !options.TryAdd(args[i], args[i + 1])) throw new ArgumentException("Use --config file --out new-directory");
             }
-            if (options.Keys.Any(x => x != "--config" && x != "--out")) throw new ArgumentException("Unknown argument");
-            var config = options.TryGetValue("--config", out var file) ? JsonSerializer.Deserialize<Config>(File.ReadAllText(file), new JsonSerializerOptions(Json) { UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow }) : new Config();
+            if (options.Keys.Any(x => !new[]{"--config","--out","--expect-source","--expect-content","--expect-balance"}.Contains(x))) throw new ArgumentException("Unknown argument");
+            var config = options.TryGetValue("--config", out var file) ? ReadConfig(File.ReadAllText(file)) : new Config();
             config.Validate();
+            if(options.TryGetValue("--expect-source",out var expectedSource)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedSource,SourceHash(root)))throw new ArgumentException("Source hash mismatch; replay refused");
             string output = options.GetValueOrDefault("--out", Path.Combine(root, "Tools/Bots/results", DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")));
             // An atomic reservation also prevents two processes from sharing a new directory.
             if (Directory.Exists(output) || File.Exists(output)) throw new IOException("Output already exists; choose a fresh directory.");
@@ -103,7 +137,7 @@ internal static class Program
             using var reservation = new FileStream(Path.Combine(output, ".reservation"), FileMode.CreateNew, FileAccess.Write, FileShare.None);
             var watch = Stopwatch.StartNew();
             var provenance = new { commit = Git(root, "rev-parse", "HEAD"), dirty = Git(root, "status", "--porcelain"),
-                sourceHash = SourceHash(root), runtime = Environment.Version.ToString(), labServices = "memory only; fixed epoch; no network/ad/payment/profile services" };
+                sourceHash = SourceHash(root), runtime = Environment.Version.ToString(), labServices = $"isolated memory lab; time={config.TimeService}; ads={config.AdService}; no network/payment/player profile" };
             File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(config, Json));
             int finished = 0;
             string dataProvenance = "null";
@@ -111,7 +145,7 @@ internal static class Program
             {
                 if (Interlocked.CompareExchange(ref finished, 1, 0) != 0) return;
                 // Separate immutable checkpoint, never enumerate the worker's mutable state.
-                File.WriteAllText(Path.Combine(output, "report.json"), "{\"config\":" + JsonSerializer.Serialize(config, Json) + ",\"provenance\":" + JsonSerializer.Serialize(provenance, Json) + ",\"partialDataProvenance\":" + Volatile.Read(ref dataProvenance) + ",\"result\":" + Volatile.Read(ref progressJson) + "}");
+                File.WriteAllText(Path.Combine(output, "report.json"), "{\"labFormat\":2,\"config\":" + JsonSerializer.Serialize(config, Json) + ",\"provenance\":" + JsonSerializer.Serialize(provenance, Json) + ",\"partialDataProvenance\":" + Volatile.Read(ref dataProvenance) + ",\"result\":" + Volatile.Read(ref progressJson) + "}");
                 File.WriteAllText(Path.Combine(output, "report.md"), "# R22 partial report\n\nStop: wall_limit. Watchdog terminated the process; last completed iteration only. Final state/digest and unrecorded metrics are unavailable. No balance conclusions.\n");
                 File.WriteAllText(Path.Combine(output, "events.csv"), "virtual_microseconds,kind,detail\n");
                 Environment.Exit(2);
@@ -120,18 +154,24 @@ internal static class Program
             try
             {
                 engine = new Engine(root);
-                Volatile.Write(ref dataProvenance, JsonSerializer.Serialize(new { engine.Versions, engine.Hashes, contentHash = engine.Content.MechanicalHash, balanceHash = engine.Balance.MechanicalHash }, Compact));
+                Volatile.Write(ref dataProvenance, JsonSerializer.Serialize(new { engine.Versions, engine.Hashes, contentHash = engine.Content.MechanicalHash, balanceHash = engine.Balance.MechanicalHash,
+                    collectionRules = CollectionRules.Version, resetTuningHash = engine.Reset.Hash, shopSignature = engine.Shop.Signature, shopSignatureHash=Hash(engine.Shop.Signature), catalogTargets=engine.Targets }, Compact));
+                if(options.TryGetValue("--expect-content",out var expectedContent)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedContent,engine.Content.MechanicalHash))throw new ArgumentException("Content hash mismatch; replay refused");
+                if(options.TryGetValue("--expect-balance",out var expectedBalance)&&!StringComparer.OrdinalIgnoreCase.Equals(expectedBalance,engine.Balance.MechanicalHash))throw new ArgumentException("Balance hash mismatch; replay refused");
                 result = Simulate(engine, config, watch, () => cancelled);
             }
             catch (Exception ex) { result = new RunResult { Stop = "error", Error = ex.ToString() }; }
             if (Interlocked.CompareExchange(ref finished, 1, 0) != 0) { Thread.Sleep(100); return 2; }
-            var report = new { config, provenance, versions = engine?.Versions, dataHashes = engine?.Hashes,
+            var report = new { labFormat = 2, config, provenance, versions = engine?.Versions, dataHashes = engine?.Hashes,
+                collectionRules = CollectionRules.Version, resetTuningHash = engine?.Reset.Hash, shopSignature = engine?.Shop.Signature,
+                shopSignatureHash=engine==null?null:Hash(engine.Shop.Signature),
+                catalogTargets=engine?.Targets,
                 authoredDefaults = AssetReader.AuthoredDefaults,
                 contentHash = engine?.Content.MechanicalHash, balanceHash = engine?.Balance.MechanicalHash,
                 machineSeconds = watch.Elapsed.TotalSeconds, startedUtc = DateTime.UtcNow.Subtract(watch.Elapsed),
                 deterministicDigest = Hash(JsonSerializer.Serialize(result, Compact)), result };
             File.WriteAllText(Path.Combine(output, "report.json"), JsonSerializer.Serialize(report, Json));
-            File.WriteAllText(Path.Combine(output, "report.md"), $"# R22 laboratory run\n\nStrategy: {config.Strategy}; seed: {config.Seed}. Real authored assets, shared game engine.\n\nStop: {result.Stop}; virtual seconds: {result.VirtualMicroseconds / 1e6}; machine seconds: {watch.Elapsed.TotalSeconds:F3}.\nActions: {result.Actions}; events: {result.Events}; rejections: {result.Rejected}; resets: {result.Resets}.\n\nDigest: `{report.deterministicDigest}`\n\n{result.Error}\n\nExperimental policy; this small run is not balance/audience/performance acceptance. Periodic activity means unattended online combat, not offline settlement. No daily rewards, shop/reset-upgrade purchases or guaranteed carry. Missing metrics are null, not zero. In-memory transactions do not test disk durability. Timed-out targets are censored; only observed milestones have times.\n");
+            File.WriteAllText(Path.Combine(output, "report.md"), $"# R22 laboratory run\n\nStrategy: {config.Strategy}; seed: {config.Seed}. Real authored assets, shared game engine.\n\nStop: {result.Stop}; virtual seconds: {result.VirtualMicroseconds / 1e6}; machine seconds: {watch.Elapsed.TotalSeconds:F3}.\nActions: {result.Actions}; events: {result.Events}; rejections: {result.Rejected}; resets: {result.Resets}.\n\nDigest: `{report.deterministicDigest}`\n\n{result.Error}\n\nGoal: {config.CampaignGoal}; activity: {config.Activity}; time: {config.TimeService}; ads: {config.AdService}. Unavailable metrics are null; exercised zeroes remain zero. In-memory transactions do not test disk durability. Unreached declared targets are censored. Isolated stubs are not production providers. This bounded run is not balance/audience/performance acceptance.\n");
             File.WriteAllLines(Path.Combine(output, "events.csv"), new[] { "virtual_microseconds,kind,detail" }.Concat(result.Journal.Select(x => $"{x.Microseconds},{Csv(x.Kind)},{Csv(x.Detail)}")));
             File.WriteAllLines(Path.Combine(output, "milestones.csv"), new[] { "milestone,virtual_microseconds" }.Concat(result.Milestones.Select(x => $"{Csv(x.Key)},{x.Value}")));
             Console.WriteLine($"{result.Stop}: {Path.GetFullPath(output)}\n{report.deterministicDigest}");
@@ -139,14 +179,19 @@ internal static class Program
         }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
     }
-    internal static RunResult Simulate(Engine engine, Config c, Stopwatch watch, Func<bool> cancel)
+    internal static RunResult Simulate(Engine engine, Config c, Stopwatch watch, Func<bool> cancel, GameSession initial = null)
     {
-        var r = new RunResult(); var session = engine.Create(c.Seed); var policy = new Policy(c); var transition = engine.Transition();
+        c.Validate();
+        if (c.FarmStage.Length > 0 && (!engine.Content.Stages.TryGetValue(new ContentId(c.FarmStage), out var farm) || farm.IsBossStage)) throw new ArgumentException("Unknown or Boss farm target");
+        var r = new RunResult{MetricsObserved=true}; var session = initial ?? engine.Create(c.Seed); var policy = new Policy(c); var transition = engine.Transition();
+        foreach(var stage in engine.Content.Stages.Values.Where(x=>x.IsBossStage))r.BossClearCounts[stage.Id.Value]=0;
+        foreach(var item in engine.Content.Items.Keys.Where(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)))r.NamedAcquisitions[item.Value]=0;
         long now = 0, lastPurchase = -c.PurchaseIntervalSeconds * 1_000_000L, lastReset = 0, lastProgress = 0, fightStart = 0;
         bool inFight = false;
         var equippedSince = new Dictionary<ulong, long>();
         var earned = GameNumber.Zero; var spent = GameNumber.Zero; var discarded = GameNumber.Zero; var resetEarned = GameNumber.Zero;
-        long crystalEarned = 0;
+        long crystalEarned = 0, crystalSpent = 0;
+        var resetSpent = GameNumber.Zero;
         using var decisions = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         void Log(string kind, string detail)
         {
@@ -160,8 +205,14 @@ internal static class Program
             if (reset) discarded = discarded.Add(before.Run.Exp);
             else if (delta.CompareTo(GameNumber.Zero) > 0) earned = earned.Add(delta);
             else spent = spent.Add(GameNumber.Zero.Subtract(delta));
-            resetEarned = resetEarned.Add(after.Account.ResetPoints.Subtract(before.Account.ResetPoints));
-            crystalEarned += after.Account.Rewards.Balance - before.Account.Rewards.Balance;
+            var points = after.Account.ResetPoints.Subtract(before.Account.ResetPoints);
+            if(points.CompareTo(GameNumber.Zero)>=0)resetEarned=resetEarned.Add(points);else resetSpent=resetSpent.Add(GameNumber.Zero.Subtract(points));
+            long crystals = after.Account.Rewards.Balance - before.Account.Rewards.Balance;
+            if(crystals>=0)crystalEarned=checked(crystalEarned+crystals);else crystalSpent=checked(crystalSpent-crystals);
+            r.ProgressTiersApplied+=Math.Max(0,after.Account.ProgressExpTier-before.Account.ProgressExpTier);
+            foreach(var id in after.Run.CompletedStages.Except(before.Run.CompletedStages).Where(x=>engine.Content.Stages[x].IsBossStage))r.BossClearCounts[id.Value]++;
+            foreach(var item in after.Run.Inventory.Where(x=>!before.Run.Inventory.Any(y=>y.InstanceId==x.InstanceId)))
+                if(r.NamedAcquisitions.ContainsKey(item.DefinitionId.Value))r.NamedAcquisitions[item.DefinitionId.Value]++;
             foreach (ulong id in before.Run.EquippedItems.Values.Except(after.Run.EquippedItems.Values))
             {
                 if (equippedSince.Remove(id, out long start))
@@ -173,7 +224,12 @@ internal static class Program
             }
             foreach (ulong id in after.Run.EquippedItems.Values) equippedSince.TryAdd(id, now);
             var marks = after.Run.CompletedStages.Select(x => "stage:" + x.Value)
-                .Concat(after.Run.TriggeredMilestones.Select(x => "unlock:" + x.Value));
+                .Concat(after.Run.TriggeredMilestones.Select(x => "unlock:" + x.Value))
+                .Concat(after.Account.UnlockedPowers.Select(x => "power-eligible:" + x.Value))
+                .Concat(after.Run.OwnedPowers.Select(x => "power-owned:" + x.Value))
+                .Concat(after.Account.CollectionCounters.Where(x=>x.Value>0).Select(x=>"collection:"+x.Key.Value))
+                .Concat(Enumerable.Range(1,after.Account.ProgressExpTier).Select(x=>"progress:D"+(x*10)));
+            foreach(var gate in after.Account.ResetTuning.Upgrades.Where(x=>ResetRules.Accessible(after.Account,x)))marks=marks.Append("gate:"+gate.Id);
             if (after.Account.ResetUnlocked) marks = marks.Append("feature:reset");
             if (CollectionRules.PortableEquipUnlocked(after.Account)) marks = marks.Append("feature:C002/3");
             foreach (var mark in marks.Order(StringComparer.Ordinal))
@@ -181,11 +237,21 @@ internal static class Program
             if (!after.Combat.Active && inFight)
             { r.CompletedFights++; if (r.CompletedFightMicroseconds.Count < c.LogLimit) r.CompletedFightMicroseconds.Add(now - fightStart); inFight = false; }
         }
+        CommandResult ServiceCommand(GameCommand cmd)
+        {
+            if(r.Actions>=c.MaxActions)throw new LabActionLimit();
+            var before=session.CaptureAtSafePoint();r.Actions++;
+            var result=session.ExecutePersisted(cmd,_=>{},engine.Balance,transition,transition);
+            Log("service-command",cmd.GetType().Name+":"+result.Status+":"+result.Reason);
+            if(result.Status==CommandStatus.Rejected)throw new InvalidOperationException("Lab service command rejected: "+result.Reason);
+            Observe(before,session.CaptureAtSafePoint(),false);return result;
+        }
+        var services=new LabServices(session,engine,c,ServiceCommand);
         try
         {
             while (true)
             {
-                Volatile.Write(ref progressJson, JsonSerializer.Serialize(new { Stop = "wall_limit", VirtualMicroseconds = now, r.Actions, r.Events, r.Steps,
+                Volatile.Write(ref progressJson, JsonSerializer.Serialize(new { Stop = "wall_limit", MetricsObserved=true, VirtualMicroseconds = now, r.Actions, r.Events, r.Steps,
                     r.Resets, r.Rejected, r.Deaths, Milestones = new SortedDictionary<string, long>(r.Milestones), Final = (string)null, StateDigest = (string)null }, Compact));
                 if (cancel()) { r.Stop = "cancelled"; break; }
                 if (watch.Elapsed.TotalSeconds >= c.WallSeconds) { r.Stop = "wall_limit"; break; }
@@ -194,13 +260,29 @@ internal static class Program
                 if (r.Events >= c.MaxEvents) { r.Stop = "event_limit"; break; }
                 if (r.Steps++ >= c.MaxSteps) { r.Stop = "step_limit"; break; }
                 var before = session.CaptureAtSafePoint();
+                if (session.IsAuthoredWorldCompleted() && c.CampaignGoal == "first_world_complete")
+                { Observe(before,before,false); r.Stop="authored_world_complete"; break; }
                 bool active = c.Activity == "continuous" || now / 1_000_000 % c.CycleSeconds < c.ActiveSeconds;
+                if(c.Activity=="offline"&&!active)
+                {
+                    if(!before.Offline.Suspended){services.Tick(now,false);services.Depart(now);Log("offline-departure",LabServices.Utc(now).ToString("O"));}
+                    long wait=Math.Min((c.CycleSeconds-now/1_000_000%c.CycleSeconds)*1_000_000L,c.VirtualSeconds*1_000_000L-now);
+                    now+=wait;r.IdleMicroseconds+=wait;
+                    var frozen=session.CaptureAtSafePoint();var settlement=services.Return(now);Observe(frozen,session.CaptureAtSafePoint(),false);
+                    if(c.UseOfflineAd&&settlement.ExpGranted.CompareTo(GameNumber.Zero)>0)services.VerifiedAd(now,"offline.exp");
+                    Log("offline-return",settlement.VirtualClears.ToString());continue;
+                }
+                services.Tick(now,active);
+                if(r.Actions>=c.MaxActions){r.Stop="action_limit";break;}
+                before=session.CaptureAtSafePoint();
                 if (active)
                 {
-                    var o = new Observation(session.ReadHeroScreen(engine.Balance, 1), session.ReadPendingEquipment(engine.Balance), session.ReadResetPreparation(engine.Balance), session.ReadCollections());
+                    var o = new Observation(session.ReadHeroScreen(engine.Balance, 1), session.ReadPendingEquipment(engine.Balance), session.ReadResetPreparation(engine.Balance), session.ReadCollections(),
+                        ShopCatalog.Products.Select(session.QuoteShop).ToArray(),session.ReadResetScreen(),session.ReadWorldScreen(),session.IsAuthoredWorldCompleted());
                     var intent = policy.Decide(o, now, lastPurchase, lastReset);
                     if (intent != null)
                     {
+                        if(intent.Kind=="carry-ad"){if(!services.CarryAd(now))throw new InvalidOperationException("Authorized lab ad unavailable");continue;}
                         string op = "bot-" + r.Actions++; long rev = session.ReadView().Revision;
                         GameCommand cmd = intent.Kind switch
                         {
@@ -208,6 +290,10 @@ internal static class Program
                             "equip" or "sell" => new ResolveEquipmentCommand(op, rev, o.Hero.RunId, ulong.Parse(intent.Target), intent.Kind == "sell"),
                             "collection" => new ClaimCollectionCommand(op, rev),
                             "stat" => new BuyStatUpgradeCommand(op, rev, Enum.Parse<PrimaryStatKind>(intent.Target)),
+                            "shop" => new PurchaseShopCommand(op,rev,o.Shop.Single(x=>x.Product==intent.Target)),
+                            "reset-upgrade" => new PurchaseResetUpgradeCommand(op,rev,o.Hero.RunId,intent.Target,1,o.Upgrades.Upgrades.Single(x=>x.Definition.Id==intent.Target).Level),
+                            "carry-select" => new CarrySelectionCommand(op,rev,o.Hero.RunId,ulong.Parse(intent.Target),true),
+                            "farm" => new FarmStageCommand(op,rev,o.World.RunId,o.World.CurrentStageId,new ContentId(intent.Target)),
                             "reset" => new ConfirmResetCommand(op, rev, o.Reset.RunId, o.Reset.ContextId,
                                 o.Reset.Powers.OrderBy(x => Array.IndexOf(c.PowerPriority, x.Id) < 0 ? int.MaxValue : Array.IndexOf(c.PowerPriority, x.Id)).ThenBy(x => x.Id, StringComparer.Ordinal).Take(o.Reset.Capacity).Select(x => new ContentId(x.Id)),
                                 "run-" + (r.Resets + 1), unchecked(c.Seed + (ulong)r.Resets + 1), Engine.Epoch.AddTicks(now * 10)),
@@ -218,6 +304,10 @@ internal static class Program
                         Log("command", intent.Kind + ":" + intent.Target + ":" + outcome.Status + ":" + outcome.Reason);
                         if (outcome.Status != CommandStatus.Applied) { r.Rejected++; r.Stop = "command_rejected"; break; }
                         if (intent.Kind == "stat") lastPurchase = now;
+                        if (intent.Kind == "shop") r.ShopPurchases++;
+                        if (intent.Kind == "reset-upgrade") r.ResetUpgradePurchases++;
+                        if (intent.Kind == "carry-select") r.GuaranteedSelected++;
+                        if (intent.Kind == "farm") {r.FarmCommands++;inFight=false;}
                         if (intent.Kind == "reset")
                         {
                             r.Resets++; if (r.CompletedRunMicroseconds.Count < c.LogLimit) r.CompletedRunMicroseconds.Add(now - lastReset);
@@ -229,15 +319,15 @@ internal static class Program
                         continue;
                     }
                 }
-                if (session.IsAuthoredWorldCompleted()) { r.Stop = "authored_world_complete"; break; }
-                if (!inFight) { fightStart = now; inFight = true; }
                 var step = engine.Loop(session, c.MaxEvents - r.Events).Advance(new SimDuration(Math.Min(1_000_000, c.VirtualSeconds * 1_000_000L - now)));
                 var after = session.CaptureAtSafePoint();
+                if(step!=null&&!inFight){fightStart=now;inFight=true;}
                 if (step == null)
                 {
                     Observe(before, after, false);
-                    r.Stop = session.IsAuthoredWorldCompleted() ? "authored_world_complete" : "cannot_advance";
-                    break;
+                    if(c.CampaignGoal=="account_lifecycle"&&session.IsAuthoredWorldCompleted())
+                    {long wait=Math.Min(1_000_000,c.VirtualSeconds*1_000_000L-now);now+=wait;r.IdleMicroseconds+=wait;Log("idle","retained_world_complete_wait");continue;}
+                    r.Stop = session.IsAuthoredWorldCompleted()?"authored_world_complete":"cannot_advance";break;
                 }
                 long elapsed = after.Combat.Time.Microseconds - before.Combat.Time.Microseconds;
                 if (elapsed < 0) throw new InvalidOperationException("Combat clock moved backwards");
@@ -247,20 +337,33 @@ internal static class Program
                 if (step.Advance.Status == AdvanceStatus.Faulted) { r.Stop = "scheduler_fault"; r.Error = step.Advance.Diagnostic; break; }
                 if (elapsed == 0 && step.Advance.ProcessedEvents == 0 && before.Revision == after.Revision) { r.Stop = "cannot_advance"; break; }
             }
+            if(r.Stop=="virtual_limit"&&r.Actions<c.MaxActions)services.Tick(now,false);
         }
+        catch (LabActionLimit) { r.Stop="action_limit"; }
         catch (Exception ex) { r.Stop = "error"; r.Error = ex.ToString(); }
         r.VirtualMicroseconds = now; r.LongestNoProgressMicroseconds = Math.Max(r.LongestNoProgressMicroseconds, now - lastProgress);
         foreach (var pair in equippedSince.OrderBy(x => x.Key))
             if (r.ItemLifetimes.Count < c.LogLimit) r.ItemLifetimes.Add(new Row(now, "right_censored", pair.Key + ":" + (now - pair.Value)));
         r.ExpEarned = Number(earned); r.ExpSpent = Number(spent); r.ExpDiscardedAtReset = Number(discarded); r.ResetPointsEarned = Number(resetEarned); r.CrystalsEarned = crystalEarned.ToString();
+        r.ResetPointsSpent=Number(resetSpent);r.CrystalsSpent=crystalSpent.ToString();
+        r.Services=new {offlineSettlements=c.Activity=="offline"?(int?)services.OfflineSettlements:null,offlineClears=c.Activity=="offline"?(long?)services.OfflineClears:null,
+            dailyClaims=c.TimeService=="verified_stub"?(int?)services.DailyClaims:null,timeCommands=c.TimeService=="verified_stub"?(int?)services.TimeCommands:null,
+            verifiedLabAds=c.AdService=="verified_stub"?(int?)services.AdGrants:null};
         var final = session.CaptureAtSafePoint();
         r.Final = new { exp = Number(final.Run.Exp), resetPoints = Number(final.Account.ResetPoints), crystals = final.Account.Rewards.Balance.ToString(), stage = final.Run.SelectedStageId.Value,
+            progressExpTier=final.Account.ProgressExpTier,progressExpFactor=Number(ProgressExpRules.Factor(final.Account)),cumulativeDamageTaken=Number(final.Account.CumulativeDamageTaken),
+            eligiblePowers=final.Account.UnlockedPowers.Order().Select(x=>x.Value).ToArray(),ownedPowers=final.Run.OwnedPowers.Order().Select(x=>x.Value).ToArray(),
+            collections=CollectionRules.All.ToDictionary(x=>x.Id,x=>CollectionRules.Counter(final.Account,x.Id)),claims=CollectionRules.All.ToDictionary(x=>x.Id,x=>CollectionRules.Claimed(final.Account,x.Id)),
+            shop=ShopCatalog.Products.ToDictionary(x=>x,x=>final.Account.Shop.Level(x)),resetUpgrades=final.Account.ResetTuning.Upgrades.ToDictionary(x=>x.Id,x=>ResetRules.Level(final.Account,x.Id)),
+            gates=final.Account.ResetTuning.Upgrades.ToDictionary(x=>x.Id,x=>ResetRules.Accessible(final.Account,x)),
+            rewardActiveTicks=final.Account.Rewards.ActiveTicks.ToString(),activeDays=final.Account.Rewards.ActiveDays,worldCompleted=session.IsAuthoredWorldCompleted(),
             purchases = final.Run.PurchasedStats.OrderBy(x => x.Key).ToDictionary(x => x.Key.Value, x => x.Value.ToString()) };
         r.DecisionDigest = Convert.ToHexString(decisions.GetHashAndReset());
         r.StateDigest = Hash(JsonSerializer.Serialize(GameSnapshotDto.FromState(final, engine.Content.MechanicalHash), Compact));
         return r;
     }
     static string Csv(string s) => "\"" + s.Replace("\"", "\"\"") + "\"";
+    sealed class LabActionLimit:Exception { }
     internal static string FindRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -274,12 +377,32 @@ internal static class Program
         using var process = Process.Start(info); string output = process.StandardOutput.ReadToEnd();
         if (!process.WaitForExit(5000) || process.ExitCode != 0) throw new IOException("Git provenance failed"); return output.Trim();
     }
-    static string SourceHash(string root)
+    internal static string SourceHash(string root)
     {
-        var paths = new[] { "Domain", "Application", "Authoring" }.SelectMany(x => Directory.GetFiles(Path.Combine(root, Engine.Assets, "Scripts", x), "*.cs"))
+        var paths = new[] { "Domain", "Application", "Authoring" }.SelectMany(x => Directory.GetFiles(Path.Combine(root, Engine.Assets, "Scripts", x), "*.cs",SearchOption.AllDirectories))
             .Concat(Directory.GetFiles(Path.Combine(root, "Tools/Bots"), "*.cs"))
             .Append(Path.Combine(root, "Tools/Bots/Bots.csproj"));
         return Hash(string.Join("\n", paths.Order(StringComparer.Ordinal).Select(x => Path.GetRelativePath(root, x).Replace('\\', '/') + ":" + Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(x))))));
+    }
+    internal static void VerifyBuildSources(string root)
+    {
+        using var stream=typeof(Program).Assembly.GetManifestResourceStream("Bots.BuildSources")??throw new IOException("Missing build provenance; rebuild Bots.csproj");
+        using var reader=new StreamReader(stream);int checkedFiles=0;
+        while(reader.ReadLine() is string line)
+        {
+            if(line.Length==0)continue;var pair=line.Split('|');
+            if(pair.Length!=2||!Path.GetFullPath(pair[0]).StartsWith(Path.GetFullPath(root)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)
+                ||!File.Exists(pair[0])||!StringComparer.OrdinalIgnoreCase.Equals(pair[1],Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pair[0])))))
+                throw new IOException("Executable/source mismatch; rebuild Bots.csproj before verification or replay");
+            checkedFiles++;
+        }
+        if(checkedFiles==0)throw new IOException("Empty build provenance");
+    }
+    internal static Config ReadConfig(string json)
+    {
+        using var document=JsonDocument.Parse(json);ReportSummary.RejectDuplicates(document.RootElement);
+        var config=JsonSerializer.Deserialize<Config>(json,new JsonSerializerOptions(Json){UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow});
+        if(config==null)throw new ArgumentException("Missing config");config.Validate();return config;
     }
     static int Summarize(string[] files)
     {
