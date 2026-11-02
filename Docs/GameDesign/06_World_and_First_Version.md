@@ -58,7 +58,11 @@ Location 1 keeps all its existing milestone positions, including its explicitly 
 
 Ordinary Power choices after the starter are at reached depths 51,101,151,201,251. The first-ever run additionally keeps its existing P=44 / D≈31 choice. Consequently a full first run grants seven choices; a later full run grants six plus carried Powers. There are no free extra choices just for entering a Location or killing a Boss.
 
-Progress EXP milestones continue at D=80,90,...280, in addition to the existing 10..70 milestones. Tier t=D/10 grants permanent factor `1+0.01*t` exactly once, preserving the existing early factors. This is our explicit finite 28-tier calibration, not a claim about every reference tier. Reaching a threshold unlocks the reward after the triggering battle payout; never award it again after reset. Future content must author future tiers. The existing first-seven implementation remains unchanged.
+Progress EXP has 28 authored tiers at D=10,20,...280. Tier t=D/10 grants permanent factor `1+0.01*t` exactly once per account; the approved early factors D10–70 are preserved. This is the explicit finite 28-tier calibration; future content must author future tiers.
+
+**Owner decision, 2026-11-02 (CE13): automatic application for all D10–280.** Pay the triggering battle using the previously active bonuses, then automatically record and apply every newly crossed Progress tier in ascending order. The new bonuses affect subsequent payouts, not the triggering battle retroactively. Persist the award markers and their effects atomically with the clear transaction; compression may cross several tiers, each applied once. No pending manual Progress claim, claim command, button or new screen is required. Reset preserves the account bonuses; reload/decode, repeated clear/command processing and repeat farming never grant an already awarded tier again. Collection rewards retain their existing manual claim rules.
+
+The CE13 audit of base 33357c77 found no implemented early D10–70 account/grant/factor path. The former statement that the first-seven implementation already existed is superseded: CE13 implements the full D10–280 automatic path while preserving the authored early values. This decision changes the acquisition method, not the approved factors or other economy coefficients.
 
 ## After Boss 4
 

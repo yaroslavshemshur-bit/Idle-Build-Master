@@ -13,7 +13,7 @@ namespace IBM.Application
         { PowerId=new ContentId(power);Stat=stat;Threshold=GameNumber.FromInt64(threshold); }
     }
 
-    // Approved CE06/CE07 subsets only. No production binding until CE12/CE13 publishes these Powers.
+    // Approved CE06/CE07 gates, bound by the production composition root.
     public static class PowerStatAchievementRules
     {
         public static IReadOnlyList<StatAchievementDefinition> Ce06 { get; } = Array.AsReadOnly(new[] {
@@ -64,9 +64,13 @@ namespace IBM.Application
             _stats=new CatalogHeroStatSnapshotProvider(catalog,balance);
         }
         public IReadOnlyList<ContentId> NewlyEligible(GameState committed)
+            => NewlyEligible(committed,false);
+
+        // Only the dispatcher observes causal boundaries within an unpublished combat draft.
+        internal IReadOnlyList<ContentId> NewlyEligible(GameState committed,bool actionBoundary)
         {
             if(committed==null)throw new ArgumentNullException(nameof(committed));
-            if(committed.Combat.IsResolving)throw new InvalidOperationException("Cannot observe uncommitted combat stats.");
+            if(committed.Combat.IsResolving&&!actionBoundary)throw new InvalidOperationException("Cannot observe uncommitted combat stats.");
             var derived=_stats.Resolve(committed);
             var strength=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Strength,committed.Account);
             var agility=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Agility,committed.Account);
@@ -106,8 +110,13 @@ namespace IBM.Application
 
     public sealed partial class GameSession
     {
-        // Explicit safe-point API. CE13 must call after each committed action/build transition,
-        // before temporary peaks expire; decode/reset do not scan or replay historical achievements.
+        private void ObserveDraft(GameState draft)
+        {
+            if(_achievements==null)return;
+            foreach(var id in _achievements.NewlyEligible(draft))draft.Account.UnlockedPowers.Add(id);
+        }
+        // Explicit safe-point API for other callers. Production observes unpublished drafts at
+        // causal action/build boundaries; decode never scans or replays historical achievements.
         public StatAchievementUnlockResult ObserveStatAchievements(StatAchievementUnlockPolicy policy)
         {
             if(policy==null)throw new ArgumentNullException(nameof(policy));

@@ -1,5 +1,17 @@
 # CE02S — сохранения новой поставки
 
+## CE13 — production account awards and observation
+
+Решение владельца 2026-11-02: [World / Progress EXP](../../GameDesign/06_World_and_First_Version.md) автоматически применяет D10–280 после triggering battle payout. В Schema7 добавлено обязательное строковое поле `progressExpTier`: каноническое целое `0..28` без знака, пробелов и ведущих нулей. В account это `ProgressExpTier`; оно кодирует непрерывный префикс уже выданных tiers 1..N. Награда не является spendable EXP: её постоянный фактор равен произведению `(100+t)/100` в порядке t=1..N. Отдельного изменяемого накопленного множителя, pending entitlement или ручного Progress claim нет. Copy/reset сохраняют маркер; writer и strict reader отвергают неверный диапазон, reader также отвергает отсутствующий/неканонический marker. Schema<7 не может записать ненулевые Progress awards. Ранее созданный Schema7 без marker несовместим с этим DTO; миграция, подмена и удаление не добавлены.
+
+`ProductionCatalogBinding.CreateSession` включает Progress awards и CE06/07 achievement policy; GameRoot использует этот путь. Обычный новый credited clear сначала считает reward по прежним account/Collection/Reset/Power факторам, затем записывает новые tiers по возрастанию в том же draft вместе с loot/RNG/traversal. Repeat farm и duplicate clear ничего не выдают; decoder/constructor не начисляют Progress. Offline reward использует уже имеющийся фактор через общий reward policy, не открывает новые tiers и не переигрывает боевые действия.
+
+Отсутствующий/пустой `progressExpTier` вызывает `IncompatibleSaveException`, поэтому coordinator не откатывается через такой newest generation к другому профилю/поколению и не создаёт замену. Остальные неверные значения — strict validation errors. Это учитывает поведение Unity JsonUtility, которое может представлять null string как пустую строку. Envelope и Schema7/Rules4/Numeric2/RNG1/content stamp сохраняются; старые bytes не читаются для миграции.
+
+Account `UnlockedPowers` — долговечный high-water результат достижения fully resolved thresholds, включая временные пики; новый массив сырых максимумов не нужен. Observation вызывается внутри непубликованного combat draft на causal action/stat boundaries, до удаления buffs при downed и до нового offer; внешние safe-point API по-прежнему отвергают resolving combat. `cumulativeDamageTaken` увеличивается на incoming connected `ResolvedDamage` на границе действия, атомарно с combat/scheduler/RNG. Miss/self-redirect не учитываются; fatal hit учитывает весь resolved packet, а не только HP lost. Ошибка batch отменяет damage/unlocks вместе с draft. Decoder, reset и observer presentation facts не вызывают ingestion. Готовый offer и Offers RNG не изменяются при unlock.
+
+Новые tests: `CE13AchievementTests`, `CE13CollectionTests`, `CE13ProgressTests`; фактические команды/evidence и ограничения см. [CE13 report](../Reports/CE13.md).
+
 **Текущий статус после CE12:** feature 831f582, merge 592c887. Schema7/Rules4/Numeric2/RNG1, content-expansion-v1, CollectionRules2 и strict codec подключены в production. Ниже сохранён исходный контракт CE02S; его формулировки «целевые/ещё не подключены» описывают момент составления, не текущий runtime. Новые поля CE13, если необходимы для Progress, должны быть явно документированы и строго проверены; legacy migration не требуется.
 
 Контракт принят управляющим: feature e6f38b2, merge 78d25ea. База аудита 7dafb73fd08fbb8a91917a4cd946d9081e8b381c. Целевые версии ниже утверждены для реализации расширенной поставки; текущие константы игры ещё не изменены. Имя Save_Transition сохранено для ссылок; переход старого каталога не проектируется.
@@ -110,3 +122,7 @@ CE04: Schema7 DTO validation, capability fields в hash, complete causal safe po
 | S16 | NewGame путь с incompatible artifacts и историческим schema marker | NewGame и PrepareDevelopmentSchema не вызываются; отказ сохраняет все bytes |
 
 Для S08–S16 использовать только искусственные файлы из нового fixture в изолированном temporary directory, фиксировать runner/seed/state/expected bytes и fault stage. Реальные профили не открывать. CE02S выполняет только документальную сверку, ни один сценарий не выдаётся за выполненный файловый тест.
+
+## CE13: автоматический Progress — решение владельца 2026-11-02
+
+World §Progress EXP определяет автоматическое применение всех D10–280 после triggering payout. Долговечные account-маркеры выданных tiers и соответствующие бонусы фиксируются атомарно с clear/payout; новые бонусы не пересчитывают прошлую выплату. Reset сохраняет их, decode не начисляет tiers повторно. Pending manual Progress claim не требуется; ручные Collection claims сохраняются. Точный формат полей/strict validation и негативные сценарии документирует исполнитель CE13 при реализации. Старые/test профили не мигрируются и не подменяются.

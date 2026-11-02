@@ -44,6 +44,7 @@ namespace IBM.Application
         public string completedRunCount;
         public NumberDto resetPoints;
         public NumberDto cumulativeDamageTaken;
+        public string progressExpTier;
         public CountDto[] resetUpgrades, stageEncounterRequirements;
         public string[] defeatedBosses;
         public bool heroWasDowned,resetUnlocked;
@@ -84,6 +85,9 @@ namespace IBM.Application
 
         public static GameSnapshotDto FromState(GameState state, string mechanicalHash)
         {
+            ProgressExpRules.Validate(state.Account);
+            if(state.Versions.Schema<7 && state.Account.ProgressExpTier!=0)
+                throw new InvalidOperationException("Progress EXP awards require expansion schema.");
             if(state.Account.CumulativeDamageTaken.CompareTo(GameNumber.Zero)<0 || state.Versions.Schema<7 && !state.Account.CumulativeDamageTaken.IsZero)
                 throw new InvalidOperationException("Invalid cumulative damage taken for writer schema.");
             if (state.Combat.IsResolving) throw new InvalidOperationException("Cannot serialize an in-flight action.");
@@ -94,6 +98,7 @@ namespace IBM.Application
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
                 cumulativeDamageTaken=state.Versions.Schema>=7?N(state.Account.CumulativeDamageTaken):null,
+                progressExpTier=state.Versions.Schema>=7?S(state.Account.ProgressExpTier):null,
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
                 resetTuningHash=state.Account.ResetTuningHash,
                 highestAccountResetDepth=state.Account.HighestResetDepth,lastReset=ReceiptDto(state.Account.LastReset),
@@ -190,7 +195,15 @@ namespace IBM.Application
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
             account.ResetPoints=V(resetPoints);
-            if(schemaVersion>=7)account.CumulativeDamageTaken=V(cumulativeDamageTaken??throw new InvalidOperationException("Missing cumulative damage taken."));
+            if(schemaVersion>=7)
+            {
+                account.CumulativeDamageTaken=V(cumulativeDamageTaken??throw new InvalidOperationException("Missing cumulative damage taken."));
+                if(string.IsNullOrEmpty(progressExpTier))throw new IncompatibleSaveException("Save predates required Progress EXP awards; original bytes retained.");
+                if(!int.TryParse(progressExpTier,NumberStyles.None,CultureInfo.InvariantCulture,out int tier) ||
+                    tier.ToString(CultureInfo.InvariantCulture)!=progressExpTier)
+                    throw new InvalidOperationException("Missing or noncanonical Progress EXP award tier.");
+                account.ProgressExpTier=tier;ProgressExpRules.Validate(account);
+            }
             if(resetUpgrades!=null)Add(account.ResetUpgrades,resetUpgrades);
             if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
             account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;

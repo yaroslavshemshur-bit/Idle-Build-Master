@@ -1,0 +1,145 @@
+{
+  "includeExplicit": false,
+  "mode": "EditMode",
+  "result": {
+    "status": "completed",
+    "duration": 2.32,
+    "summary": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "results": [
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.ActualStorePublishesThreeVerifiedGenerationsAndRecoversOnlyFromCorruption",
+        "Status": "Passed",
+        "Duration": 0.2064952,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.CompletedEncounterEquipOrClaimRetainsHpRatioAndRoundtripsIntoNextEncounter(False)",
+        "Status": "Passed",
+        "Duration": 0.1556704,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.CompletedEncounterEquipOrClaimRetainsHpRatioAndRoundtripsIntoNextEncounter(True)",
+        "Status": "Passed",
+        "Duration": 0.1430697,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.CorruptNewestCannotFallThroughAnIncompatibleMiddleGeneration",
+        "Status": "Passed",
+        "Duration": 0.1080763,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.ExistingArtifactsNeverBecomeANewProfile(\"temporary\")",
+        "Status": "Passed",
+        "Duration": 0.0724684,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.ExistingArtifactsNeverBecomeANewProfile(\"corrupt\")",
+        "Status": "Passed",
+        "Duration": 0.1093303,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.ExistingArtifactsNeverBecomeANewProfile(\"mixed-profiles\")",
+        "Status": "Passed",
+        "Duration": 0.1116146,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.Schema7RequiresNonnegativeCumulativeDamageField(\"missing\")",
+        "Status": "Passed",
+        "Duration": 0.0846724,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.Schema7RequiresNonnegativeCumulativeDamageField(\"negative\")",
+        "Status": "Passed",
+        "Duration": 0.105003,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"schema\")",
+        "Status": "Passed",
+        "Duration": 0.1050378,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"rules\")",
+        "Status": "Passed",
+        "Duration": 0.0663569,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"numeric\")",
+        "Status": "Passed",
+        "Duration": 0.1003343,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"rng\")",
+        "Status": "Passed",
+        "Duration": 0.0768215,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"content\")",
+        "Status": "Passed",
+        "Duration": 0.1874221,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"hash\")",
+        "Status": "Passed",
+        "Duration": 0.0755185,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"collections\")",
+        "Status": "Passed",
+        "Duration": 0.1073511,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"reset\")",
+        "Status": "Passed",
+        "Duration": 0.1010618,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.StrictProductionRejectsEachIncompatibilityWithoutTransformOrFileMutation(\"format\")",
+        "Status": "Passed",
+        "Duration": 0.0892747,
+        "Message": null,
+        "StackTrace": null
+      }
+    ]
+  },
+  "utc": "2026-11-02T00:59:44.0258605Z",
+  "filter": "IBM.Tests.EditMode.CE12PersistenceTests"
+}
