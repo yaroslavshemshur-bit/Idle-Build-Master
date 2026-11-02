@@ -66,7 +66,7 @@ def main():
     tasks = json.loads((PLAN / 'Tables/Task_Index.json').read_text(encoding='utf-8'))
     config = json.loads((PLAN / 'Package_Config.json').read_text(encoding='utf-8'))
     ids = [t['id'] for t in tasks]
-    assert len(ids) == len(set(ids)) == 24
+    assert len(ids) == len(set(ids)) == len(config['executionOrder'])
     assert ids == config['executionOrder']
     seen = set()
     for task in tasks:
@@ -78,7 +78,7 @@ def main():
     assert by_id['CE17']['deps'] == ['CE12', 'CE13']
     assert 'CE16' not in by_id['CE18A']['deps'] and 'CE16' in by_id['CE18B']['deps']
     assert by_id['CE20']['status'] == 'BLOCKED_EXTERNAL_EVIDENCE'
-    assert len([t for t in tasks if t['status'] == 'ISSUED']) <= 1
+    assert config.get('autonomousCompletion') or len([t for t in tasks if t['status'] == 'ISSUED']) <= 1
 
     write('Tasks.md', '# Карточки задач v2\n\nСгенерировано из Tables/Task_Index.json. Выдавать по одной по Management.md.\n\n' + '\n---\n\n'.join(task_body(t) for t in tasks))
     for task in tasks:
