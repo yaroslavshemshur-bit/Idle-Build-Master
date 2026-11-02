@@ -1,0 +1,600 @@
+{
+  "sourceCommit": "1f2bca2d6f4d09c84020a69c78d4121d2572cab6",
+  "sourceTree": "c2d3a018e45af36ee10c33427d648e3e14595905",
+  "base": "1c7b57dbc28aeb47a36d4ed414800f234ae5fcf8",
+  "sourceHash": "9084391A968D545B871F7215305CA96CBACA157EBBACA0D399869647DF9578B3",
+  "sourceHashRecipe": "SHA256 UTF8 join LF of engineSourcePaths in this recorded order, each path + colon + uppercase raw SHA256, no final LF",
+  "engineSourcePaths": [
+    "Tools/Bots/Bots.csproj",
+    "Tools/Bots/AssetReader.cs",
+    "Tools/Bots/AuthoringAttributes.cs",
+    "Tools/Bots/CE17Checks.cs",
+    "Tools/Bots/Checks.cs",
+    "Tools/Bots/Engine.cs",
+    "Tools/Bots/LabServices.cs",
+    "Tools/Bots/Policy.cs",
+    "Tools/Bots/Program.cs",
+    "Tools/Bots/ReportSummary.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AccountRewards.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AdvertisementRewards.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AdvertisementRuntime.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/BossCycleController.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogAttackModifierPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogCombatStatsProvider.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEncounterFactory.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEncounterRewardPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEnemyStatsProvider.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogGameplayLoop.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHeroStatSnapshotProvider.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHitTakenActionPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogOnHitStunPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogReactiveDamagePolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogTimedHitEffectPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/Collections.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CollectionsSaveCompatibility.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatBuildTransition.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatParticipantQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatTimeline.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EffectLifetimeController.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentCarryover.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentDecisions.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentScreenQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/GameSession.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/HeroScreenQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/NearestCombatTargetPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/OfflineCalculator.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/OverkillDamage.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PowerChoiceQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PowersBrowserQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PrimaryStatProgression.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProceduralGearGenerator.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProgressExpRules.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RelativeCombatClockAdjustment.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetConfirmation.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetPriceCalculation.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetProgression.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetPurchaseCalculation.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetReceiptDto.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetTuning.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RewardTime.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RewardsSaveCompatibility.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SavePorts.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ShopProgression.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ShopSaveCompatibility.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StageTraversal.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StatAchievementUnlocks.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StatPurchaseQuote.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/VersionStamp.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/WeightedPowerOfferPolicy.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/WorldScreenQuery.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/BalanceTuningAsset.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/InterfaceTuningAsset.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/ShopCatalogAsset.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/AffixDefinition.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BalanceCatalog.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BasicAttackResolver.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BossCycleDefinition.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatEventProcessor.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatMath.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatStatResolver.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ContentCatalog.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ContentId.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/EffectCapabilities.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/GameNumber.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/LocationProgression.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/RandomStream.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/RewardRulesDefinition.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ShopCatalog.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/SimTime.cs",
+    "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/SimulationScheduler.cs"
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0D96516EF3122F60183A2DBA9C6AD1D95F31CA86AA1FD0AD8BDB58A416AD8745",
+      "canonicalLfSha256": "0D96516EF3122F60183A2DBA9C6AD1D95F31CA86AA1FD0AD8BDB58A416AD8745"
+    },
+    {
+      "path": "Docs/ContentExpansion/Contracts/Save_Transition.md",
+      "sha256": "C7DBAE0E469115DD1326BAE1D74E963643EF18EAD5BF5FCF5F44BADD7071DCB6",
+      "canonicalLfSha256": "C7DBAE0E469115DD1326BAE1D74E963643EF18EAD5BF5FCF5F44BADD7071DCB6"
+    },
+    {
+      "path": "Docs/ContentExpansion/Evidence/CE12/Compiled-Catalog.json",
+      "sha256": "691C17B1AC97A1ADFB6372FD7DECE21641DB813B05E2C8BF891A5A7BDCCD787F",
+      "canonicalLfSha256": "CB851A6B77FB487BBD1B5C7D972D91635F4B07D3BA6B2D5E99479601D712ECE1"
+    },
+    {
+      "path": "Docs/ContentExpansion/Prompts/CE17.md",
+      "sha256": "A5E7280FB45EB5E0A30F1C11756471FEE8F2346578B79F2D12990D7C9701EFC8",
+      "canonicalLfSha256": "0D9CD84FE9758134A2151D774AEE48B6001DE32C633BBDDE1A610E85EBFC4AAA"
+    },
+    {
+      "path": "Docs/ContentExpansion/Reports/CE12_Review.md",
+      "sha256": "03308A958925AE229502F7393E0B88D436F283485E70796D0F550D8B06CE3FF4",
+      "canonicalLfSha256": "03308A958925AE229502F7393E0B88D436F283485E70796D0F550D8B06CE3FF4"
+    },
+    {
+      "path": "Docs/ContentExpansion/Reports/CE13_Review.md",
+      "sha256": "69E9DEE2DD1BC82009D3475F294B420FE9737E70D18C1E824C733DD9B9B90434",
+      "canonicalLfSha256": "69E9DEE2DD1BC82009D3475F294B420FE9737E70D18C1E824C733DD9B9B90434"
+    },
+    {
+      "path": "Docs/Technical/R22_Bot_Harness.md",
+      "sha256": "98240509FA3D95AD33646A5DE8FFA88FEC38EAFB8A7C704B41F01511CEE2F550",
+      "canonicalLfSha256": "4AD465BE28E560754A20D7F09EA0ECB9ECD7EBC2F2D51C5E123172C80A28DF15"
+    },
+    {
+      "path": "Tools/Bots/AssetReader.cs",
+      "sha256": "B8A1FCA64D362A6DAD44E571071B316D5854584DBC39DA95C7D46535E6D57166",
+      "canonicalLfSha256": "B2A42DB0D7BE286BB34762581A1942ECADD2DD14227F6553FC9B3E7BBB9E7650"
+    },
+    {
+      "path": "Tools/Bots/AuthoringAttributes.cs",
+      "sha256": "D61319B2A1AC381BC16C74281426EF8B48034C7DA19CC5328C7A505C3C2BF9E4",
+      "canonicalLfSha256": "E8F671FF52BFA016F3EE4F08F1E597736D4F0529CEDFD91B8C6396BEEE3128FE"
+    },
+    {
+      "path": "Tools/Bots/balanced.json",
+      "sha256": "4D978578E1623611FB5269B8165EA598C5ADD41928A5056995AE1EAEF66E6ED8",
+      "canonicalLfSha256": "B096CF6DDE0CF5E51A82903844AF0D507C55CD032DB7ECCD875DC3D0520072B8"
+    },
+    {
+      "path": "Tools/Bots/Bots.csproj",
+      "sha256": "3D22731B33AE66A6EF0A14D1280ADAF7ED8E79746C642B24FEDC85A756E8E5B2",
+      "canonicalLfSha256": "682205ECEBA3F246FA19F3863D6A841EEE4742ECD1CF5E75C2D7DF3008F68655"
+    },
+    {
+      "path": "Tools/Bots/ce17-smoke.json",
+      "sha256": "176849A3D7C35ECAA71AC617740F94EC0C7AF6230BD4E8EC6E02779907D8D39B",
+      "canonicalLfSha256": "176849A3D7C35ECAA71AC617740F94EC0C7AF6230BD4E8EC6E02779907D8D39B"
+    },
+    {
+      "path": "Tools/Bots/CE17Checks.cs",
+      "sha256": "17CD16918EEB29EEBB9799D060ED67B281F46C8869765B8F1AC323FFCAD510CF",
+      "canonicalLfSha256": "17CD16918EEB29EEBB9799D060ED67B281F46C8869765B8F1AC323FFCAD510CF"
+    },
+    {
+      "path": "Tools/Bots/Checks.cs",
+      "sha256": "DAE4ED85435136EDD637FE2F6256E70C90DEFA82E9765DA3C16339F9A9878CF9",
+      "canonicalLfSha256": "73C213F28BA69AA3BFBEEC6BD34B418D49639D42B96228EB8F6D4BF2F65B23AB"
+    },
+    {
+      "path": "Tools/Bots/Engine.cs",
+      "sha256": "4A554550005AEC29488BA0BCE824C6081C96FEA80925A8F17EB6E595842D59CA",
+      "canonicalLfSha256": "9ECFD8D880EE4B508FC68F46E4526262DFECA731E91AFE197B8539C42CD354B0"
+    },
+    {
+      "path": "Tools/Bots/LabServices.cs",
+      "sha256": "3BD65BDAC520152491F4E413074A9BB0A01C827ACB5C4EFCE67B888DBAA82E44",
+      "canonicalLfSha256": "3BD65BDAC520152491F4E413074A9BB0A01C827ACB5C4EFCE67B888DBAA82E44"
+    },
+    {
+      "path": "Tools/Bots/Policy.cs",
+      "sha256": "F450B26A9866528B5770CD4968587BAC8A01516815A5C17D2EC87B51A52EFCBF",
+      "canonicalLfSha256": "12A04C41E951C50F413993CE2B7E64EE99487754FDDADD998CA5BE74FC878F7D"
+    },
+    {
+      "path": "Tools/Bots/Program.cs",
+      "sha256": "6A97924D17B9357FE6A8999C29A013C31D73D8CD492F56507D90DB74B9D42EC0",
+      "canonicalLfSha256": "3CF431EA67AA3B1F297B0669C56E0357D6563A3107A5DFC4F8A05297A356181F"
+    },
+    {
+      "path": "Tools/Bots/ReportSummary.cs",
+      "sha256": "CE745AD30331CAC05D80A2A4AEDEF8042B5267770A502F7688682C73AAF6BAC8",
+      "canonicalLfSha256": "274B91D4D455B26A29A28EF9FE4A6510983A323B576D264FDBCB735D1FB5243F"
+    },
+    {
+      "path": "Tools/Bots/saver.json",
+      "sha256": "C5EAFC7279392360A70EEE59111616A4B04C94347184AC334250109713195856",
+      "canonicalLfSha256": "3FE2CA1C0E8568DD9EC096535BADC52C476376304DA9F70474B2B6384AFABFD7"
+    },
+    {
+      "path": "Tools/Bots/specialist.json",
+      "sha256": "E28702A3B9B4E7DAD300260D1A99A1F57E385055C45485FB4D414BAEC9BD42DF",
+      "canonicalLfSha256": "ECA6D4CC15FD75191C577F0ABC9CC5ACD6710E231D53CE1CA18617F9A57BB567"
+    },
+    {
+      "path": "Tools/Bots/verify_summary.py",
+      "sha256": "FC12F8B022875B238179C8B72FB4A0341AD3CD54D3268ED5084DA8422431A368",
+      "canonicalLfSha256": "1DD794119DCCE003E06BC1A5361C56F1BC53E551B8523B5ECC893C7FD71167A6"
+    },
+    {
+      "path": "Tools/Bots/Verify.ps1",
+      "sha256": "5E3BEAD7A2BF82669DC63EB64A3BB27353F4E7C25355700ADF174D235F272C7F",
+      "canonicalLfSha256": "466AC7A154D096688B727C46BFF5E1D87AA26DF8431AF8451F84EAE0AE4A4666"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/GameContent.asset",
+      "sha256": "D3CA9F5FFDFBF29AF6425369FC4D7EF3946AB7F01FFB1D057E4557E73EC393BF",
+      "canonicalLfSha256": "E0ABDB1A1EB1E3EA59CECB42E911C9FAE366D29C8D63EFE165A14C46EB76B86E"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset",
+      "sha256": "77B23A12455248B93A59FF3F2FB8890C238B1206A4DBD2F05CF81B0F05E3BE4A",
+      "canonicalLfSha256": "0988BF20261208B17A631F8750439C705570F45D1C4A6E0D4CCC983961119F6F"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ResetBalanceTuning.asset",
+      "sha256": "39E7BDA935747A1A94E5D616561799CB5D822007FA08C2E6FDB31CC0D5AA3BD4",
+      "canonicalLfSha256": "0E21B6E4E9FE4146CE3E5A1EE2F1B2BFEB5D1AE5A10FFE6B429AB2E313CFB807"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/ShopCatalog.asset",
+      "sha256": "AABC8C728BC657E31338C84DF120508CBA166D5CBE8DD9903531B8C25A35DD28",
+      "canonicalLfSha256": "558749E0185EF8995DA1CF6CF40ABB81A6509B2E91289C2F86AF1255CBE93196"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AccountRewards.cs",
+      "sha256": "DE796E9457D8BECF8D450BC3BBFA3D9241AD690BBEE7C968AD8A696D95BDD7D7",
+      "canonicalLfSha256": "D8120DA94BE377572F477E8A50A52BBA1C224E420F2B8B9560FB0E0D5DECED07"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AdvertisementRewards.cs",
+      "sha256": "974F29E7C313F2CAECE7EF85A4D5B8CAF6020F87A275E88C6B8519701A836893",
+      "canonicalLfSha256": "85464287044EC38BFA80EE9396A50805EB62C18036C407E13E21E3A89ABD9E99"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/AdvertisementRuntime.cs",
+      "sha256": "7669EA58EA6038FCFF5788F9F3DB1B313C100E25B8AADD4EF476076F62BCC3B5",
+      "canonicalLfSha256": "027C4D5845E0D924330FB2634244769F9C59DD04DAB066139F681E1BF495BF8B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/BossCycleController.cs",
+      "sha256": "AAE598E1C357C523F33A645B49ED0B423E14DAA5F7C6E4E249C856C8D68B0A47",
+      "canonicalLfSha256": "AAE598E1C357C523F33A645B49ED0B423E14DAA5F7C6E4E249C856C8D68B0A47"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogAttackModifierPolicy.cs",
+      "sha256": "68A77736A0D8C95AF48D0B16FC9CDF28E6EF969B23287EAB9D76C50FB7D611B7",
+      "canonicalLfSha256": "A95FB6DD2CD0FDBD602D04D4B2B1D9EFD23889F714D3640DFBFBB0DEAFDB873B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogCombatStatsProvider.cs",
+      "sha256": "28351AC66B50E190975CC431E84D75649B748511509395521536AFACF4172DBD",
+      "canonicalLfSha256": "02FAB58C8A42433C7BCFDCE1C10D569E9F0A7177766B73DB7797531F71D7D9D5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEncounterFactory.cs",
+      "sha256": "D3F2A3DAAF96D42FEFF77CBB7B92F4960ACE093A3CF783230A1251494DF081A5",
+      "canonicalLfSha256": "8B4C66C18C20530A6D8F8F28D51242C5FDF26A15EFAA274C7D7B9593DC21D272"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEncounterRewardPolicy.cs",
+      "sha256": "7A046C44AC043ED9F10628E64256CB29C31FBB22E65F53BEA15994CE8224610E",
+      "canonicalLfSha256": "4BA9F82B403EAE1357C9E37990033DE750263F891750D7204CE238B9620A6B71"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogEnemyStatsProvider.cs",
+      "sha256": "511656C2CD879CD90DEA31AC2B4FC6D94632CAE39651B523B0293DAD8A45AF59",
+      "canonicalLfSha256": "D3BFA8D524183AAA33FF7D27B66DEED3152165A3978F670D213209CE7255F4F8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogGameplayLoop.cs",
+      "sha256": "4368187226AE29E915125615463C80B129EF803D762DB61D93F61EBD7524DE39",
+      "canonicalLfSha256": "FBCF80E211C20F293EBBF734F29A3C47097C2612DEAFC03F229F376B5C49E779"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHeroStatSnapshotProvider.cs",
+      "sha256": "D1C0CD9B0E82268D7DB9410487B6D2675C5A95CF5CD13D2753169575F1FC2029",
+      "canonicalLfSha256": "BF405DF7C50A6C7093286BA99E3CD608D0FA3EDF7102F270D7B67836409EEF44"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogHitTakenActionPolicy.cs",
+      "sha256": "A02616B3737ED28B06619EFB3C7B04CFFE10E5AAF471E1A8E1D691268072D300",
+      "canonicalLfSha256": "99789C5C0ED2629280A4A6FE80367DC6443DF0F3BD5AAC57C56B8E8B82718D5D"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogOnHitStunPolicy.cs",
+      "sha256": "DD8994FFAC566CCB3CF3E9E51D639D1F382CEB39AD3E238360382E0D532F9D41",
+      "canonicalLfSha256": "DD8994FFAC566CCB3CF3E9E51D639D1F382CEB39AD3E238360382E0D532F9D41"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogReactiveDamagePolicy.cs",
+      "sha256": "12D44ECC22D257D204E686D571BD5A898376039BDE9EA2D950D55267A4528144",
+      "canonicalLfSha256": "12D44ECC22D257D204E686D571BD5A898376039BDE9EA2D950D55267A4528144"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CatalogTimedHitEffectPolicy.cs",
+      "sha256": "4D7DF8D644C7C26C4EDC2E38EF9D8D9F020935E2A8EF786C7E4D4DC0EDF77C80",
+      "canonicalLfSha256": "4D7DF8D644C7C26C4EDC2E38EF9D8D9F020935E2A8EF786C7E4D4DC0EDF77C80"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/Collections.cs",
+      "sha256": "7B7D2444D086BF70185205A2BB22481AEE58B10EC2BD131F1D09DC8538760BC6",
+      "canonicalLfSha256": "CFF6EF52B55E083AFBADAF3D69EB03B8F3779355598844732AB33B4B2227EE5E"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CollectionsSaveCompatibility.cs",
+      "sha256": "F6DE7B33099DA2007CAC91597604E5B49DA4B9E9B4E0D82EEAC527550BC0EF93",
+      "canonicalLfSha256": "A7FD98C906A49E6C94D3508D33C4935A75580C6EA7402BA1D97CA4D42BA43B7B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatBuildTransition.cs",
+      "sha256": "28D49DF426D425AC500AD65C6D6A0757062D81C2BCBFC07C12566854073E1898",
+      "canonicalLfSha256": "800A2F6F0FA3733B43D22687316A40D9F1D306924F12E4B01C9DE908408F2162"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatParticipantQuery.cs",
+      "sha256": "2458E4ED49D66FA183D63321C1D413AEA04DFD0F7ED984217377FD35C1B576D7",
+      "canonicalLfSha256": "B7246FE58F3A3D8C935D6109CB2F8A41FE65B053978960F5CEA06CB2C775FDEB"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatTimeline.cs",
+      "sha256": "B6BA61CF9550B4E168E73D0D102E7B68BF32BA82042EDC0EF5F7C8210360944E",
+      "canonicalLfSha256": "754200AF93C3301AB55D3D6A17A864B5A5E85D3035B46E7EEAAB9C8CFAED7F25"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EffectLifetimeController.cs",
+      "sha256": "DDBB3E2F97E5FC94B7687140A1B1D46366A386240C7492401C6AF7CC7E3B7846",
+      "canonicalLfSha256": "9F73B8C3B5E87D53BDB2F8AF356162D2A96D3568DC729ACCDA19128A298CC5E4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentCarryover.cs",
+      "sha256": "E624355A75EE141CD48683FF9873BFDFC17DBC98F5A71FD824E8599F65711651",
+      "canonicalLfSha256": "6CD23F9EC61B0355E4EC6DD26821736DFF220BDD7E0492347DEA027942E008D3"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentDecisions.cs",
+      "sha256": "549B0D8E75B30D41197744F9D972D70EB9EC2C04A7EC7781A5828AA69B49168C",
+      "canonicalLfSha256": "357DCF1A016A0AD8FD54A92490500248AEDE9D1432F80F33A8877D8A00F04639"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/EquipmentScreenQuery.cs",
+      "sha256": "D937CFF80EED544244CB9CCAAC03BC9D9EA6454DEC2191A6483E913B75A91512",
+      "canonicalLfSha256": "0594D206E5E2C9C7076A7424A76722C2BA965D2CBD88C8A80F4E91E3BD8816E7"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/GameSession.cs",
+      "sha256": "274CCC30A1FF5DAF132D3AE3F1A1ADF0DC4469995DFFE3AA4E0A96F9E3049F53",
+      "canonicalLfSha256": "CA0D811CDFBDB6EE44A3E8EF4CE5CE422CA336AF5CE6B2105D668CC9A6BDC366"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/HeroScreenQuery.cs",
+      "sha256": "4237D53A5E2BF44E82BA53C5051A0ADE889E68B2A19A681936FFC877EF20337C",
+      "canonicalLfSha256": "1D009F48AF6998308AA622F83DCFC1A012DB54DC5AD74C770DF36316B3C27D1B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/NearestCombatTargetPolicy.cs",
+      "sha256": "21959B1A9FC2728CE23157AC4A1DC6EBA72FFF1BA1A28EFDCEEA43EAA8D86946",
+      "canonicalLfSha256": "21959B1A9FC2728CE23157AC4A1DC6EBA72FFF1BA1A28EFDCEEA43EAA8D86946"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/OfflineCalculator.cs",
+      "sha256": "2B3C81783250D78AB92104108942581F58BA27ADE860826232DEE14D30CF3168",
+      "canonicalLfSha256": "B5A9CC640589980F22ECBB5B23A976AA936787BE33760D61D3B861BEAA99629D"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/OverkillDamage.cs",
+      "sha256": "1D8B64A9B069F7C86BE32E09554F9FB209FE40BB0BB92A085489DF1D5E8AA707",
+      "canonicalLfSha256": "B2A708C40053B2F4B59D9C51F069D1469C8FBCB1CD90462C74D8D1E49249A8EC"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PowerChoiceQuery.cs",
+      "sha256": "6518D820FA44F5C6B41C2C11C8F1BC5ECCC981586BC2726D42585795497DD0F9",
+      "canonicalLfSha256": "16544D8AA1F6FDE6C11C809F8FEE9E7F2EE433047181B04FA3028E02550667E1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PowersBrowserQuery.cs",
+      "sha256": "FAABA77400F64D1FB55D12AABDBB7337C8B16D75E4F4DB8A788E6C6D6A592C31",
+      "canonicalLfSha256": "FE8526E3E2DC5AD45D9E11D5621D733D45FF36565EF838B96F57A8F84639BAAB"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/PrimaryStatProgression.cs",
+      "sha256": "5BEAA1A3FDCBD0F3BED6028427D34C9210BF2FAF0AFE0990E158DB19C6C40356",
+      "canonicalLfSha256": "B6B0B6769D201AA6EDEE56E50D543C359EFB3B6A39346638FB411742B775C097"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProceduralGearGenerator.cs",
+      "sha256": "2F9F663E19A91DE3A15253DD2B85100D8EED4B7E273164CA6A7666B06816A625",
+      "canonicalLfSha256": "4C6C5BE79D89F5AB6E81EDDD96D0814D387D02646517B0D89955F1F87AFF743B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ProgressExpRules.cs",
+      "sha256": "6DFA97E4B3FAF02DE58D3AD3FA876D3A046C03D7E7A6BB6748F6FC004181D56F",
+      "canonicalLfSha256": "3DD7852F84EAA8014B630B92EC047A3F0EE4B5F19CCBC37CABD35165C6D23460"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RelativeCombatClockAdjustment.cs",
+      "sha256": "2E4EB8015A36BAE076E166AC36E7BDB027D2AA63D25DB303EA4C0DF152F59EF3",
+      "canonicalLfSha256": "B5BE81911BBEAC768AC2E54A5B2F50D5F08C15F3E7DDB58DEB3AA4EEE3F2EB1D"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetConfirmation.cs",
+      "sha256": "28078B46415EA8867CCA878C83F27450EDED37F16272FBB7097C13DCE0CE7EC0",
+      "canonicalLfSha256": "1C8B58F3E993828B413AD9A11C8DD149A9122F3AC736F9CCFC4E807FCE38A6CC"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetPriceCalculation.cs",
+      "sha256": "DB8B4340E51714153C5A11C167A2242EED42B6406CC2D2D43AAE8E0152C0E954",
+      "canonicalLfSha256": "3D0C6668D2481FED1EDF55CE564F2F4FCF95FF4B6B83F575F251388D2D24F0DF"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetProgression.cs",
+      "sha256": "0A742812412E59BDCD4A64FDB9320F650A4A3785A09F3A1BC2503BF34A10E6B0",
+      "canonicalLfSha256": "3A668A9D5F757A81646ADD8DAA1758F135E8C40F2D429FDE4F063EDB3E8F859C"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetPurchaseCalculation.cs",
+      "sha256": "F69B669CC8B91752AB5A5BE991CC1D3158B98703BA8A3D6541AE8A55C6C3FC57",
+      "canonicalLfSha256": "1BD94048BA380234A4232EA89DB19504315059513C1725929DAA9A1696EE4C0F"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetReceiptDto.cs",
+      "sha256": "54B74CBDFED2CBE99C2B6024BB5EC5D315A8E53EBC29C46577B4B59E70EDDF0D",
+      "canonicalLfSha256": "60E39D1BEB59366DC32F42A4180A4FDEE68BF3AFF750C496A395A3C5F17BE596"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ResetTuning.cs",
+      "sha256": "7E77FC08934BAE3E66C877C292A76B41E56476C683740F1FDAE77FF86915277F",
+      "canonicalLfSha256": "69578C0191E1A450E85248BE5876BEB1246051FC522AB2A0F5428A28FD9AC569"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RewardsSaveCompatibility.cs",
+      "sha256": "4B79177E6F64BFB561CBC1A101DD5987C4BF27B614B2146014095FA0F955F1A7",
+      "canonicalLfSha256": "71CA237336A0D22D37884E3BBD7E82D49C28150654FDEBDA56FB66E8D9EDC9D6"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/RewardTime.cs",
+      "sha256": "A4FDD1536BA10116F0710849F6949EE6F83221EEDA4C163C42DEF2EBACF1DBE7",
+      "canonicalLfSha256": "7D8735CF434F834DF025F7AB188296EEDB9468867BC94922FC0A0D271F14CEA9"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SavePorts.cs",
+      "sha256": "2B6F480C81493B08E46EDF3836F6227528C104287EC0D9CFCFE64FC4AD2CD19B",
+      "canonicalLfSha256": "14BE9AC8E2E7575BC5AD7B234854B5E43EFA7E853B37167F88C7F37476FBA6E8"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/SaveSnapshotDto.cs",
+      "sha256": "1C9DFC590A13FBC29B56A426BA11D0A11EB63CDCB547C480BA8E65D9466CBDAB",
+      "canonicalLfSha256": "C03783BA882065037394E2F128744AED026D673C204B9E57CE9037C22BD9C59C"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ShopProgression.cs",
+      "sha256": "C26B7515E8F90F5E94E48814399D29B37024D6DD02FF8E1360771E7DACF853C1",
+      "canonicalLfSha256": "4A5DB5844A5E844F4E3631384DD328B8620EC117FFF4244EBEAF304D17EE2878"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ShopSaveCompatibility.cs",
+      "sha256": "70A6571EF400B2B667E8DA5A2286494A1CBB759DDCB75627AA8F930808D2A2DC",
+      "canonicalLfSha256": "1F9F577FB258E50AB25E1004E1B61DE85BFE9B527CC914B6890AF2774CC939CF"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StageTraversal.cs",
+      "sha256": "9BF5ABFE4B3A82B1C61B6EA87596F79B37B8D3665D859730A602379254B1D555",
+      "canonicalLfSha256": "5102E185D5121579FD55953DED48B037A3F1A08FE6DE90CD2B5BED3E2291C217"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StatAchievementUnlocks.cs",
+      "sha256": "A64325F2503D6BE39E9DF5A80D0A0C702BD5CEE98E3ACEA1CD802AB1638383F3",
+      "canonicalLfSha256": "3B647E3AAFE855FFCC92630A12AC94D4BED27630378195AE83531817985B9DC3"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/StatPurchaseQuote.cs",
+      "sha256": "1E6B7726D19365A53FF2A1CFDF2FB33B3B84FF650C38F9C07A4D69796A8198E4",
+      "canonicalLfSha256": "5A5E10A3C79FC33AA3D7138002B730E2339E07C8EFF6BEB08D259E11D85024EC"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/VersionStamp.cs",
+      "sha256": "B26190F25A39C530B01EDC1541F0E9388323FFC70BE9B1B19D2C5E088583713B",
+      "canonicalLfSha256": "B26190F25A39C530B01EDC1541F0E9388323FFC70BE9B1B19D2C5E088583713B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/WeightedPowerOfferPolicy.cs",
+      "sha256": "7335B3DCA9562C08A66BDFD63B3281D3A8ACEC0730B475138C7549B0C07413D2",
+      "canonicalLfSha256": "3BB29C373EFEC31139EDCA79A99F019B13AA37BB5BA5AF059596CCC6FF97B7C1"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/WorldScreenQuery.cs",
+      "sha256": "2F9D9166FF601EA4F53B90C93BB6AF2A0051E80B41CC582AFA8E00CC5F77A0AE",
+      "canonicalLfSha256": "618181B4804FEE3B9B57ED61A0D0C4F4D0C24A2E51BD8132D7A5B43D8505DC1B"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/BalanceTuningAsset.cs",
+      "sha256": "125942B5A5094EA86F2E4048FFECA10791ED9EBE456AB303B17D3C953B71CC5D",
+      "canonicalLfSha256": "125942B5A5094EA86F2E4048FFECA10791ED9EBE456AB303B17D3C953B71CC5D"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/GameContentAsset.cs",
+      "sha256": "14231703D91A5CDE2E842D1ED15E93466B4E16F318BE803B8B27B8686F2FA73D",
+      "canonicalLfSha256": "E091C794188849980E4A9984E7B355C7EFEFDCBDE786C6F5CCD3CFF7313BBCF4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/InterfaceTuningAsset.cs",
+      "sha256": "6314B5D6954EB2AF81685C275940E1F6E5BB63EC470A935E53AEAF7171ECB9B5",
+      "canonicalLfSha256": "6314B5D6954EB2AF81685C275940E1F6E5BB63EC470A935E53AEAF7171ECB9B5"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Authoring/ShopCatalogAsset.cs",
+      "sha256": "02004CB1CC5C8EB2B820A051FF3C92020D9F890A601A5D24B98E7371F3A84C05",
+      "canonicalLfSha256": "D784E3DAD6C2199677B5FA35F41F82CB54B5DAD030D66B87FDD46D41340D6C60"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/AffixDefinition.cs",
+      "sha256": "FCA2E33A4E6AB8DE0960B9433D2E00C56D41D22A76FE607AE31672D0E1D488B3",
+      "canonicalLfSha256": "FCA2E33A4E6AB8DE0960B9433D2E00C56D41D22A76FE607AE31672D0E1D488B3"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BalanceCatalog.cs",
+      "sha256": "E6985EFB5042811EAD8B717C4F743280BCAEDFAE42F6161A8865D410F27071E9",
+      "canonicalLfSha256": "E6985EFB5042811EAD8B717C4F743280BCAEDFAE42F6161A8865D410F27071E9"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BasicAttackResolver.cs",
+      "sha256": "B561758B6CF6889F8A2AB4D4C483E4343F1D15303C6E90C90DFA7A13C9F700B6",
+      "canonicalLfSha256": "B561758B6CF6889F8A2AB4D4C483E4343F1D15303C6E90C90DFA7A13C9F700B6"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/BossCycleDefinition.cs",
+      "sha256": "DFC14951B907D09A5E36C67DB01E4C6CF1C0FF44CA8F07C26C80BC8467CA57F4",
+      "canonicalLfSha256": "DFC14951B907D09A5E36C67DB01E4C6CF1C0FF44CA8F07C26C80BC8467CA57F4"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatEventProcessor.cs",
+      "sha256": "0AA95811BA781039F42F1543BDEE15717BCF46E7DA186870B7868D84BA6F6CE4",
+      "canonicalLfSha256": "DAB10D3797B30E0CB1673E1D0CBB2112D1C2AE349B24E3297B1167EE5DF244A3"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatMath.cs",
+      "sha256": "D24D751F325ADC470EC8ABD509C5D757D26FED764F9F7DBBA84BF0EF8009AA87",
+      "canonicalLfSha256": "C84F51B434DB9CDADC00E1A7FE3DCFB6BC5B6D4C05CDC5DE15BA49FE6EF5DA01"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/CombatStatResolver.cs",
+      "sha256": "8209F9917D01448FB7BF39F464E9F482FA7A65DC9B42167B6FC88C74EADF6708",
+      "canonicalLfSha256": "8209F9917D01448FB7BF39F464E9F482FA7A65DC9B42167B6FC88C74EADF6708"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ContentCatalog.cs",
+      "sha256": "A258AFE074DAEB3BCDA0A30C2474894A363D4F45C730A1D52C011FEA5B98CB16",
+      "canonicalLfSha256": "7FBE2930DE346FDC52BC7964F1F3ECBD46F050F0920934ABF9AF186D55B2A04C"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ContentId.cs",
+      "sha256": "26311E33AC0D5E6826FDF53043F8790C20EA8B756EC62D2B9FF3DDC054528B82",
+      "canonicalLfSha256": "26311E33AC0D5E6826FDF53043F8790C20EA8B756EC62D2B9FF3DDC054528B82"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/EffectCapabilities.cs",
+      "sha256": "3A72B28A2E666B07802EE42D759951B43B17159F2068555D3C8B68C23A2FC5BC",
+      "canonicalLfSha256": "27BF787728DA729BFCED245E5F0E50E513AC6ACEAC82FC8B07AF72D62B9B5FC7"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/GameNumber.cs",
+      "sha256": "4D2CF0328F8D28353F98E0402773F4AA289FF105EF955B0C5E3BF9D39B60E277",
+      "canonicalLfSha256": "63A225CAFC121CCC361869CEFB1E94F45F1436C36590BF1F802EFFB7F9A5FE89"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/LocationProgression.cs",
+      "sha256": "6DE2DA317F232352AFC8DF1A87A0250EA2B09C94D6537CBF9D64157D38670190",
+      "canonicalLfSha256": "73439E7BECA0DD84E61EDE2EF5A352DA459466AA60E1BFBA52AD10E1C11A7343"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/RandomStream.cs",
+      "sha256": "8110A1C7EE92373A0D289B4CF166B1D65777EC65A25192CA911D0C968E0CE9C2",
+      "canonicalLfSha256": "8110A1C7EE92373A0D289B4CF166B1D65777EC65A25192CA911D0C968E0CE9C2"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/RewardRulesDefinition.cs",
+      "sha256": "E7F4434C19884E733E96AEEC1BD17B71F37CDE960369E1C4FCFC577273E55421",
+      "canonicalLfSha256": "E7F4434C19884E733E96AEEC1BD17B71F37CDE960369E1C4FCFC577273E55421"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/ShopCatalog.cs",
+      "sha256": "918A0DE1155F861D90B5B6DB50C774A75E1402A7912D47169BE814DA00B6D97B",
+      "canonicalLfSha256": "88A4CAD0C2227B75E9901E1608B65FA00AC8F7718640D21141EA86827E1347FA"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/SimTime.cs",
+      "sha256": "61FB4E89AA47973F361AEB2D5CC2ACD7134D969189B7065F4751F57002A1E4F9",
+      "canonicalLfSha256": "61FB4E89AA47973F361AEB2D5CC2ACD7134D969189B7065F4751F57002A1E4F9"
+    },
+    {
+      "path": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Domain/SimulationScheduler.cs",
+      "sha256": "B02FB8884D97DDEAF3B5B961BA9D1437B24B79655C6FF81A0CE7589FE2016EC8",
+      "canonicalLfSha256": "4718829985B6439B1564E8F50F0D6F970DAE948973A00F7E6616632A39FEC6BD"
+    }
+  ]
+}
