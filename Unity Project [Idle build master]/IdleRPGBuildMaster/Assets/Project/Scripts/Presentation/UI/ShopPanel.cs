@@ -211,6 +211,6 @@ namespace IBM.Presentation.UI
             abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=ads.Pending&&attempt.CanAbandon;
             closeLabel.text=T("Закрыть","Close");
         }
-        void LateUpdate(){if(window!=null&&window.gameObject.activeSelf)ReflowContent();}
+        void LateUpdate(){if(window!=null&&window.gameObject.activeSelf)ReflowContent();if(storefront!=null&&storefront.gameObject.activeSelf)FitTreasury();}
     }
 }

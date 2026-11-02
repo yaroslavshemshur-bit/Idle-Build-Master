@@ -129,6 +129,19 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.HasOpenOverlay,Is.True);
             var labels=shop.storefront.GetComponentsInChildren<TMP_Text>().Select(label=>label.text).ToArray();
             foreach(var price in new[]{"$5","$10","$20","$50","$100"})Assert.That(labels,Does.Contain(price));
+            var offers=shop.storefront.Find("Card/Offers");
+            var small=(RectTransform)offers.Find("Offer_shards");
+            var second=(RectTransform)offers.Find("Offer_pouch");
+            var last=(RectTransform)offers.Find("Offer_coffer");
+            Assert.That(second.anchoredPosition.x-small.anchoredPosition.x-small.rect.width,Is.GreaterThanOrEqualTo(12));
+            Assert.That(last.rect.width,Is.EqualTo(small.rect.width*2+12));
+            foreach(var pair in new[]{(small,"Quantity",31f),(small,"Unit",13f),(small,"Name",16f),
+                (small,"Price/Amount",22f),(last,"Quantity",38f),(last,"Name",23f)})
+            {
+                var text=pair.Item1.Find(pair.Item2).GetComponent<TMP_Text>();
+                Assert.That(text.enableAutoSizing,Is.False);
+                Assert.That(text.fontSize,Is.EqualTo(pair.Item3));
+            }
             Assert.That(shop.confirmCrystal.transform.parent,Is.SameAs(shop.confirm.transform));
             var controls=shop.storefront.GetComponentsInChildren<Button>(true);
             controls.Single(button=>button.name=="BundleOffers").onClick.Invoke();

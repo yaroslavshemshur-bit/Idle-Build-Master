@@ -31,11 +31,6 @@ namespace IBM.Presentation.UI
             new Offer("chest", "Набор героя", "Hero’s pack", 1000, 20, "Сила ×2 · Опыт ×2", "Strength ×2 · EXP ×2"),
             new Offer("coffer", "Набор легенды", "Legend’s pack", 2000, 40, "Сила ×3 · Опыт ×3", "Strength ×3 · EXP ×3")
         };
-        static readonly Color[] OfferColors =
-        {
-            new Color(.20f,.40f,.43f), new Color(.17f,.31f,.50f), new Color(.32f,.24f,.51f),
-            new Color(.49f,.28f,.13f), new Color(.46f,.19f,.34f)
-        };
         static readonly Color[] RelicFields = {
             new Color32(40,91,125,255), new Color32(97,63,117,255),
             new Color32(139,85,42,255), new Color32(43,99,98,255)
@@ -85,35 +80,12 @@ namespace IBM.Presentation.UI
         void BuildStore()
         {
             storefront = Modal("CrystalStore",out var card);
-            LowerWindowLayout.Bounds(card,.035f,.06f,.965f,.94f);
-            storeHeading = ModalHeading(card);
-            var header = (RectTransform)storeHeading.transform.parent;
-            LowerWindowLayout.Bounds(header,.012f,.90f,.988f,.989f);
-            var close = MakeButton("CloseStore",header,out var closeText);
-            close.image.sprite = Resources.Load<Sprite>("InfoPopup/button_close"); closeText.gameObject.SetActive(false);
-            LowerWindowLayout.Bounds((RectTransform)close.transform,.865f,.19f,.966f,.81f);
-            close.onClick.AddListener(() => storefront.gameObject.SetActive(false));
-            var gems = MakeButton("GemOffers",card,out gemsTabLabel);
-            var bundles = MakeButton("BundleOffers",card,out bundlesTabLabel);
-            LowerWindowLayout.Bounds((RectTransform)gems.transform,.045f,.824f,.492f,.892f);
-            LowerWindowLayout.Bounds((RectTransform)bundles.transform,.508f,.824f,.955f,.892f);
-            gems.onClick.AddListener(() => ShowOffers(false)); bundles.onClick.AddListener(() => ShowOffers(true));
-            storeRows = Node("Offers",card); LowerWindowLayout.Bounds(storeRows,.045f,.035f,.955f,.81f);
+            BuildTreasuryChrome(card);
         }
 
         void ShowOffers(bool bundles)
         {
-            var card=(RectTransform)storeRows.parent;
-            var available=storefront.rect;
-            if(available.height>0)
-            {
-                float fraction=Mathf.Min(.88f,available.width*(bundles?1.94f:2.12f)/available.height);
-                LowerWindowLayout.Bounds(card,.035f,(1-fraction)*.5f,.965f,(1+fraction)*.5f);
-            }
-            storeHeading.text = T("Сокровищница","Treasury");
-            gemsTabLabel.text = T("Кристаллы","Crystals"); bundlesTabLabel.text = T("Наборы","Bundles");
-            gemsTabLabel.GetComponentInParent<Button>().image.sprite = Resources.Load<Sprite>(bundles ? "InfoPopup/panel_cream" : "InfoPopup/button_gold");
-            bundlesTabLabel.GetComponentInParent<Button>().image.sprite = Resources.Load<Sprite>(bundles ? "InfoPopup/button_gold" : "InfoPopup/panel_cream");
+            UpdateTreasuryChrome(bundles);
             for (int i = storeRows.childCount - 1; i >= 0; i--)
             {
                 var child = storeRows.GetChild(i).gameObject; child.SetActive(false);
@@ -126,26 +98,7 @@ namespace IBM.Presentation.UI
                 RelicRow(BundleOffers.Length);
                 return;
             }
-            var offers = CrystalOffers;
-            for (int i = 0; i < offers.Length; i++)
-            {
-                var offer = offers[i]; float height = 1f / offers.Length;
-                var row = Picture("Offer_" + offer.art,storeRows,Art("card_normal"),true);
-                LowerWindowLayout.Bounds(row.rectTransform,0,1-(i+1)*height+.006f,1,1-i*height-.006f);
-                var field = Picture("Color",row.transform,Resources.Load<Sprite>("InfoPopup/panel_cream"),true);
-                field.color = OfferColors[i]; LowerWindowLayout.Bounds(field.rectTransform,.011f,.045f,.989f,.955f);
-                var illustration = Picture("Art",row.transform,StoreArt(offer.art));
-                LowerWindowLayout.Bounds(illustration.rectTransform,.025f,.11f,.26f,.89f);
-                StoreText(row.transform,T(offer.ru,offer.en),54,.27f,.59f,.975f,.94f,Color.white,true);
-                var quantity = offer.crystals.ToString("N0",System.Globalization.CultureInfo.InvariantCulture).Replace(',', ' ');
-                StoreText(row.transform,quantity + T(" кристаллов"," crystals"),46,.27f,.33f,.76f,.59f,new Color(1,.88f,.54f),true);
-                StoreText(row.transform,T(offer.ruDetail,offer.enDetail),36,.27f,.07f,.74f,.33f,Color.white,false);
-                var tag = Picture("Price",row.transform,Resources.Load<Sprite>("InfoPopup/button_gold"),true);
-                LowerWindowLayout.Bounds(tag.rectTransform,.755f,.14f,.968f,.59f);
-                var fit=tag.gameObject.AddComponent<AspectRatioFitter>();
-                fit.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;fit.aspectRatio=2.25f;
-                var price = Label(tag.transform,48); price.text = "$" + offer.dollars; DisplayTypography.Apply(price,false);
-            }
+            for(int i=0;i<CrystalOffers.Length;i++) MosaicTile(i);
         }
         void RelicRow(int index)
         {
