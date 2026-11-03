@@ -1,0 +1,382 @@
+[
+  {
+    "FullName": "IBM.Tests.EditMode.ArchitectureTests.BatchPurchaseIsAtomicAndDeduplicated",
+    "Message": "System.InvalidOperationException : Build stat provider disagrees with retained hero MaxHP."
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.ArchitectureTests.PrimaryStatPurchasesUseAuthoredQuadraticCostAndRemainRevisioned",
+    "Message": "System.InvalidOperationException : Build stat provider disagrees with retained hero MaxHP."
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE04EffectTests.NamedItemUsesEquippedInstanceAndSharedTransition(\"I004\",\"Chest\")",
+    "Message": "  Expected: 9e1\r\n  But was:  6e1\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE05PowerTests.ExistingGeneratedOfferSurvivesAllUnlocksCompressionAndReloadUnchanged",
+    "Message": "  Expected: Applied\r\n  But was:  Rejected\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE07PowerTests.P020RebasesHpPercentageWithoutHealingFactAndRestoresOnExpiry",
+    "Message": "  Expected is <IBM.Domain.GameNumber[1]>, actual is <System.Linq.Enumerable+WhereSelectArrayIterator`2[IBM.Application.CombatVitalFact,IBM.Domain.GameNumber]>\r\n  Values differ at index [0]\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"quarry-sigil\",\"scout-charm\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"scout-charm\",\"quarry-sigil\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.AccessoryReplacementDestroysOldInstanceWithoutSaleAndCannotStack(\"hobgoblin-bulwark\",\"quarry-sigil\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.ActualCompilerRecordsHashWithFourNamedDefinitions",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"quarry-sigil\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"scout-charm\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.CollectionDiscoveryDoesNotEquipOrActivatePhysicalFixedEffects(\"warden-heart\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.I001DefinitionAndBlockConversionRemainUnchanged",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.I002ConvertsFullyResolvedDexterityBeforeReceivingMaxDamageMultipliers(\"P008\",10)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.I002ConvertsFullyResolvedDexterityBeforeReceivingMaxDamageMultipliers(\"P015\",5)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.I003ResolvedAccuracyFeedsP017ConversionAndEvasionMultiplier",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.I004EquipAndReplacePreserveLiveHpPercentageAndRegenAnchors",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I002\",\"quarry-sigil\",\"Accessory\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I003\",\"scout-charm\",\"Accessory\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08ItemTests.StagedDefinitionCompilesByApprovedIdAndCarriesRuEnText(\"I004\",\"warden-heart\",\"Chest\")",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.CompletedEncounterBuildChangeRoundtripsBeforeStartingNextEncounter(False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.CompletedEncounterBuildChangeRoundtripsBeforeStartingNextEncounter(True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.CompressionUsesSelectedSourceItemLevelWithoutCompensatingDropRate(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DiscoveryAndClaimPersistWhenPhysicalNamedGearIsLostOnReset(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.DuplicateNamedDropsAreNewPhysicalCopiesButNotSecondDiscoveries(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.EveryStage8SourceSnippetUsesExactFloorDepthAndTwoSeparateRolls(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.GuaranteedCarryKeepsNamedIdentityAndProceduralAffixesWithoutAcquisitionCredit(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.I001StillUsesIndependentStage8NamedAndProceduralGroups",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsOldestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsOldestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.QueueIsOldestFirstSaleIsItemLevelOnceAndSourceDoesNotFollowNavigation(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(2)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(3)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.RealDualGrantCommitsSeparateIdentitiesQueueCollectionsAndRngOnce(4)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,False,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,False,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,True,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(2,True,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,False,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,False,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,True,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(3,True,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,False,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,False,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,True,False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08LootTests.Stage8ChanceBoundariesAreIndependentWithActualProceduralGenerator(4,True,True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.CompletedActorSpeedChangeReconcilesWithoutReschedulingAttackClock",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"active\",True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"downed\",True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",False)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE08TransitionTests.SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(\"empty\",True)",
+    "Message": "SetUp : System.InvalidOperationException : GameContent(Clone): invalid encounter [222]: Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\n  ----> System.ArgumentException : Encounter location-03.encounter-021 must contain 1..3 enemies; publication rejected.\r\nTearDown : System.NullReferenceException : Object reference not set to an instance of an object"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12PersistenceTests.CompletedEncounterEquipOrClaimRetainsAbsoluteHpAndRoundtripsIntoNextEncounter(False)",
+    "Message": "  Expected: Applied\r\n  But was:  Rejected\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12ProductionTests.Location01DataAndBothAssetGuidsSurvivePublication",
+    "Message": "  Expected string length 179420 but was 193446. Strings differ at index 160107.\r\n  Expected: \"....6,0.25,0.1,0.04,0.009,0.001]}]},{\"encounterId\":\"location-...\"\r\n  But was:  \"....6,0.25,0.1,0.04,0.009,0.001]},{\"lootTableId\":\"location-01...\"\r\n  --------------------------------------------^\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(5,False)",
+    "Message": "  Expected: 350\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(5,True)",
+    "Message": "  Expected: 350\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(6,False)",
+    "Message": "  Expected: 420\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(6,True)",
+    "Message": "  Expected: 420\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(7,False)",
+    "Message": "  Expected: 490\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(7,True)",
+    "Message": "  Expected: 490\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(8,False)",
+    "Message": "  Expected: 560\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE12WorldTests.ActualBossKillTraversesOrRetainsCompletedSnapshotAndPaysOnce(8,True)",
+    "Message": "  Expected: 560\r\n  But was:  280\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE16PresentationTests.EveryProductionEnemyHasExactBattleAndPortraitBindings",
+    "Message": "  Expected: 1154\r\n  But was:  2598\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE16PresentationTests.ExpansionEnemyFamiliesHaveMatchingBodiesPortraitsAndValidImportedBounds",
+    "Message": "  Expected: 913\r\n  But was:  2357\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE16ShowcaseTests.VisualFixtureHasARealStrictReadableSaveAndExplicitProvenance(\"swarm\")",
+    "Message": "System.InvalidOperationException : Sequence contains no matching element"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE18AEffectFileTests.CompletedEncounterEquipOrClaimRetainsAbsoluteHpAndRoundtripsIntoNextEncounter(False)",
+    "Message": "  Expected: Applied\r\n  But was:  Rejected\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE18APersistenceTests.ProductionShopAndPendingAdRemainExactlyOnceAcrossDiskFault(BeforePublish)",
+    "Message": "  Expected: 14e1\r\n  But was:  18e1\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CE18APersistenceTests.ProductionShopAndPendingAdRemainExactlyOnceAcrossDiskFault(AfterPublish)",
+    "Message": "  Expected: 14e1\r\n  But was:  18e1\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.ProductionSeededLootMatchesCreditedInstancesAndQueueExactly",
+    "Message": "  Seeded authored drops must exercise the unique discovery path\r\n  Expected: greater than 0\r\n  But was:  0\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.RealNavigationBadgeAndClaimAllCountIgnoreFilterAndSaveAllClaimsOnce",
+    "Message": "  Expected: 4\r\n  But was:  16\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"ru\",False)",
+    "Message": "  Transparent portrait margins must be removed\r\n  Expected: less than 0.949999988f\r\n  But was:  0.988338172f\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"en\",False)",
+    "Message": "  Transparent portrait margins must be removed\r\n  Expected: less than 0.949999988f\r\n  But was:  0.988338172f\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"en\",True)",
+    "Message": "  Transparent portrait margins must be removed\r\n  Expected: less than 0.949999988f\r\n  But was:  0.988338172f\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"ru\",True)",
+    "Message": "  Transparent portrait margins must be removed\r\n  Expected: less than 0.949999988f\r\n  But was:  0.988338172f\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R102SaveTests.NumericV2RoundTripPreservesNumbersCountersRngAndReceipt",
+    "Message": "System.InvalidOperationException : Expansion actor MaxHP disagrees with reconstructed effects/build."
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R103TransactionTests.ExplicitRulesVersionsRoundTripOrRejectWithoutWriting(1)",
+    "Message": "  Expected: 2\r\n  But was:  4\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R103TransactionTests.ExplicitRulesVersionsRoundTripOrRejectWithoutWriting(2)",
+    "Message": "  Expected: 2\r\n  But was:  4\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R103TransactionTests.ExplicitRulesVersionsRoundTripOrRejectWithoutWriting(3)",
+    "Message": "  Expected: 2\r\n  But was:  4\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R13ShopTests.VitalityPurchasePreservesHpFractionAndCombatProgress",
+    "Message": "  Expected: 425e-1\r\n  But was:  3e1\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R14CarryTests.PlacementsSharePendingGuardButKeepSeparateRewards",
+    "Message": "  Expected string length 20 but was 9. Strings differ at index 0.\r\n  Expected: \"OfflineRewardPending\"\r\n  But was:  \"AdPending\"\r\n  -----------^\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1206,2622,180,102)",
+    "Message": "  Bodies 2/-1\r\n  Expected: False\r\n  But was:  True\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1080,1920,72,48)",
+    "Message": "  Bodies 2/-1\r\n  Expected: False\r\n  But was:  True\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1206,2622,0,0)",
+    "Message": "  Bodies 2/-1\r\n  Expected: False\r\n  But was:  True\r\n"
+  },
+  {
+    "FullName": "IBM.Tests.EditMode.R18CombatMotionTests.CurrentScaledFormationMotionClearsBodiesHudAndAuto(1080,1920,144,96)",
+    "Message": "  HUD 3/-1\r\n  Expected: False\r\n  But was:  True\r\n"
+  }
+]

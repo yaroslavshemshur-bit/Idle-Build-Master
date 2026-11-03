@@ -1,0 +1,110 @@
+[
+  {
+    "id": "goblin-warhorn",
+    "slot": "Head",
+    "captionRu": "Гоблинский рог",
+    "source": "warhorn",
+    "sourceBounds": "0,140,1253,1150",
+    "fileSize": "1258x1015",
+    "edgeMargin": 2
+  },
+  {
+    "id": "raider-blade",
+    "slot": "Weapon",
+    "captionRu": "Клинок налётчика",
+    "source": "atlas",
+    "sourceBounds": "404,46,682,354",
+    "fileSize": "283x313",
+    "edgeMargin": 2
+  },
+  {
+    "id": "quarry-mail",
+    "slot": "Chest",
+    "captionRu": "Кольчуга карьера",
+    "source": "quarry-mail",
+    "sourceBounds": "75,129,1180,1191",
+    "fileSize": "1110x1067",
+    "edgeMargin": 2
+  },
+  {
+    "id": "citadel-greaves",
+    "slot": "Boots",
+    "captionRu": "Поножи цитадели",
+    "source": "atlas",
+    "sourceBounds": "1125,59,1396,342",
+    "fileSize": "276x288",
+    "edgeMargin": 2
+  },
+  {
+    "id": "amber-bough",
+    "slot": "Weapon",
+    "captionRu": "Янтарная ветвь",
+    "source": "atlas",
+    "sourceBounds": "80,386,324,696",
+    "fileSize": "249x315",
+    "edgeMargin": 2
+  },
+  {
+    "id": "grove-crown",
+    "slot": "Head",
+    "captionRu": "Корона рощи",
+    "source": "atlas",
+    "sourceBounds": "380,412,709,635",
+    "fileSize": "334x228",
+    "edgeMargin": 2
+  },
+  {
+    "id": "frostguard",
+    "slot": "Chest",
+    "captionRu": "Морозный страж",
+    "source": "atlas",
+    "sourceBounds": "744,399,1059,683",
+    "fileSize": "320x289",
+    "edgeMargin": 2
+  },
+  {
+    "id": "winterstep",
+    "slot": "Boots",
+    "captionRu": "Зимний шаг",
+    "source": "atlas",
+    "sourceBounds": "1111,402,1408,680",
+    "fileSize": "302x283",
+    "edgeMargin": 2
+  },
+  {
+    "id": "sunstone-edge",
+    "slot": "Weapon",
+    "captionRu": "Клинок солнца",
+    "source": "atlas",
+    "sourceBounds": "69,729,332,1044",
+    "fileSize": "268x320",
+    "edgeMargin": 2
+  },
+  {
+    "id": "solar-focus",
+    "slot": "Accessory",
+    "captionRu": "Солнечный фокус",
+    "source": "atlas",
+    "sourceBounds": "418,724,665,1044",
+    "fileSize": "252x325",
+    "edgeMargin": 2
+  },
+  {
+    "id": "elder-root",
+    "slot": "Gloves",
+    "captionRu": "Древний корень",
+    "source": "atlas",
+    "sourceBounds": "744,741,1064,1032",
+    "fileSize": "325x296",
+    "edgeMargin": 2
+  },
+  {
+    "id": "ruin-helm",
+    "slot": "Head",
+    "captionRu": "Шлем руин",
+    "source": "atlas",
+    "sourceBounds": "1128,725,1395,1041",
+    "fileSize": "272x321",
+    "edgeMargin": 2
+  }
+]
