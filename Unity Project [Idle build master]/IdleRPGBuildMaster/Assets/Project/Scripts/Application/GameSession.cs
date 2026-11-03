@@ -521,6 +521,7 @@ namespace IBM.Application
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
         }
 
+        public string CurrentRunId => _state.Run.RunId;
         public SessionView ReadView() => new SessionView(_state);
 
         public bool IsLocationCompleted(ContentId locationId)
@@ -722,6 +723,7 @@ namespace IBM.Application
                 throw new InvalidOperationException("Cumulative damage requires expansion save schema.");
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
+            var combatStats = achievements?.BindCombatBuild(draft);
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
                 bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
@@ -730,7 +732,7 @@ namespace IBM.Application
                 {
                     draft.Combat=combat;
                     if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
-                    foreach(var id in achievements.NewlyEligible(draft,true))draft.Account.UnlockedPowers.Add(id);
+                    foreach(var id in achievements.NewlyEligible(draft,true,combatStats))draft.Account.UnlockedPowers.Add(id);
                 }));
             result.PresentationRunId = draft.Run.RunId;
             result.PresentationSequence = ++combatPresentationSequence;
@@ -741,7 +743,7 @@ namespace IBM.Application
             if(achievements!=null)
             {
                 // Commit accounting with the scheduler/RNG, never ingest observer facts on decode.
-                var eligible=achievements.NewlyEligible(draft);
+                var eligible=achievements.NewlyEligible(draft,false,combatStats);
                 foreach(var id in eligible)draft.Account.UnlockedPowers.Add(id);
                 if(!draft.Account.UnlockedPowers.SetEquals(_state.Account.UnlockedPowers) || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
                     draft.Revision=checked(draft.Revision+1);

@@ -10,6 +10,7 @@ namespace IBM.Application
     {
         private readonly ContentCatalog _content;
         private readonly BalanceCatalog _balance;
+        private readonly Dictionary<ContentId, DerivedStats> baseline = new Dictionary<ContentId, DerivedStats>();
 
         public CatalogEnemyStatsProvider(ContentCatalog content, BalanceCatalog balance)
         {
@@ -41,7 +42,12 @@ namespace IBM.Application
             if (actor == null || actor.IsHero) throw new ArgumentException("An enemy actor is required.", nameof(actor));
             if (!_content.Enemies.TryGetValue(actor.DefinitionId, out var enemy))
                 throw new InvalidOperationException("Unknown enemy: " + actor.DefinitionId);
-            if (enemy.Primary.HasValue) return CombatMath.Baseline(enemy.Primary.Value, _balance);
+            if (enemy.Primary.HasValue)
+            {
+                if (!baseline.TryGetValue(enemy.Id, out var stats))
+                    baseline[enemy.Id] = stats = CombatMath.Baseline(enemy.Primary.Value, _balance);
+                return stats;
+            }
             return new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,
                 GameNumber.Zero, GameNumber.One, GameNumber.One, GameNumber.Zero,
                 1000000d / enemy.AttackInterval.Microseconds);

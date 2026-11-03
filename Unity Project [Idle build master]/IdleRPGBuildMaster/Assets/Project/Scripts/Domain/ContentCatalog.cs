@@ -104,6 +104,7 @@ namespace IBM.Domain
 
     public sealed class EffectDefinition
     {
+        public StatModifier AuthoredModifier { get; }
         public EffectRecipient Recipient { get; }
         public EffectBasis Basis { get; }
         public ContentId Id { get; }
@@ -133,6 +134,7 @@ namespace IBM.Domain
                 !Enum.IsDefined(typeof(CombatStat), sourceStat))
                 throw new ArgumentException("Effect stat expression is invalid.");
             StatTarget = statTarget; StatKind = statKind; SourceStat = sourceStat;
+            AuthoredModifier = new StatModifier(statTarget, statKind, magnitude, sourceStat);
             Duration = duration;
             Cooldown = cooldown;
             if (!Enum.IsDefined(typeof(EffectRecipient), recipient) || !Enum.IsDefined(typeof(EffectBasis), basis))

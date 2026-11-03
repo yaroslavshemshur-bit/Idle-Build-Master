@@ -16,7 +16,8 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    internal sealed class HeroScreenPort : INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
+    internal sealed class HeroScreenPort : IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort, IEquipmentScreenPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public bool OwnsNoAds=>root.OwnsNoAds;
@@ -30,7 +31,7 @@ namespace IBM.Presentation.UI
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
         public bool AdAvailable=>root.Advertisements?.Available??false;
         public string AdError=>root.Advertisements?.Error;
-        public CommandResult SelectCarry(string run,ulong item,bool selected)=>root.Execute(new CarrySelectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,run,item,selected));public void StartCarryAd()=>root.StartCarryAdvertisement();public void StartOfflineAd()=>root.StartOfflineAdvertisement();
+        public CommandResult SelectCarry(string run,ulong item,bool selected)=>root.Execute(new CarrySelectionCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,run,item,selected));public void StartCarryAd()=>root.StartCarryAdvertisement();public void StartOfflineAd()=>root.StartOfflineAdvertisement();
         public void CheckAd(){if(root.Advertisements!=null)_=root.Advertisements.Reconcile();}
         public void AbandonAd()=>root.Advertisements?.Abandon();
         public CommandResult ClaimOfflineReward(long sequence)=>root.ClaimOfflineReward(sequence);
@@ -47,6 +48,7 @@ namespace IBM.Presentation.UI
         public WorldScreenData ReadWorld()=>root.Session.ReadWorldScreen();
         public CommandResult FarmWorld(string run,string current,string stage)=>root.FarmStage(run,current,stage);
         public event Action<CombatTimelineResult> CombatAdvanced{add{root.CombatPresented+=value;}remove{root.CombatPresented-=value;}}
+        public HeroScreenData ReadHud(int mode) => root.Session.ReadHeroHud(root.Balance, mode);
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
         public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();
         public ResetScreenSnapshot ReadResetScreen()=>root.Session.ReadResetScreen();
@@ -57,7 +59,7 @@ namespace IBM.Presentation.UI
         public CommandResult CloseResetResult(string receipt)=>root.AcknowledgeResetResult(receipt);
         public void SetResetConfirmationPaused(bool paused)=>root.SetResetConfirmationPaused(paused);
         public CommandResult PurchaseResetUpgrade(string runId,string id,int batch,int expectedLevel)=>
-            Execute(new PurchaseResetUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,runId,id,batch,expectedLevel));
+            Execute(new PurchaseResetUpgradeCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,runId,id,batch,expectedLevel));
         public EquipmentQueueData ReadEquipmentQueue()
         {
             var data=root.Session.ReadPendingEquipment(root.Balance);
@@ -67,17 +69,17 @@ namespace IBM.Presentation.UI
         {
             var data=root.Session.ReadPendingEquipment(root.Balance);
             if(data.ContextId!=contextId||data.Candidate?.InstanceId!=candidateId)
-                return new CommandResult(CommandStatus.Rejected,root.Session.ReadView().Revision,"StaleCandidate");
-            return Execute(new ResolveEquipmentCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,data.RunId,candidateId,sell));
+                return new CommandResult(CommandStatus.Rejected,root.CommandRevision,"StaleCandidate");
+            return Execute(new ResolveEquipmentCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,data.RunId,candidateId,sell));
         }
         public CollectionsData ReadCollections()=>root.Session.ReadCollections();
-        public CommandResult ClaimCollection(string id,int tier)=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,id,tier));
-        public CommandResult ClaimAllCollections()=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision));
+        public CommandResult ClaimCollection(string id,int tier)=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,id,tier));
+        public CommandResult ClaimAllCollections()=>Execute(new ClaimCollectionCommand(Guid.NewGuid().ToString("N"),root.CommandRevision));
         public System.Collections.Generic.IReadOnlyList<EquippedItemData> ReadEquipment()=>root.Session.ReadEquipmentScreen(root.Balance);
-        public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,stat,count));
-        public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,value));
-        public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id)));
-        public CommandResult Choose(string contextId,string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,new ContentId(id),contextId));
+        public CommandResult Buy(PrimaryStatKind stat,long count)=>Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,stat,count));
+        public CommandResult AutoPush(bool value)=>Execute(new SetAutoPushCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,value));
+        public CommandResult Choose(string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,new ContentId(id)));
+        public CommandResult Choose(string contextId,string id)=>Execute(new ChoosePowerCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,new ContentId(id),contextId));
         private CommandResult Execute(GameCommand command) => root.Execute(command);
     }
 }

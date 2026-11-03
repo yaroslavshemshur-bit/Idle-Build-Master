@@ -41,6 +41,7 @@ namespace IBM.Presentation.UI
         public void ShowStatInformation(int index,bool derived)
         {
             if(model==null||index<0||index>=(derived?8:4)||!BeginInformation())return;
+            if (derived && index >= 4 && index <= 6 && port is IHeroHudPort) model = port.Read(mode);
             OpenInformation((derived?"derived:":"stat:")+index,()=>{
                 var id=(derived?"derived.":"stat.")+index;
                 string sprite=derived?new[]{"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed"}[index]:new[]{"str","vit","agi","dex"}[index];
@@ -139,6 +140,7 @@ namespace IBM.Presentation.UI
         {
             if(!BeginInformation())return;
             string encounter=model.EncounterId;object token=model.EncounterToken;var last=selected;
+            if (port is IHeroHudPort) model = port.Read(mode);
             OpenInformation("actor:"+encounter+":"+selected.Id,()=>{
                 var actor=last;bool found=false;
                 bool same=ReferenceEquals(model.EncounterToken,token)&&model.EncounterId==encounter;

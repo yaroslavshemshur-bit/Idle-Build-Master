@@ -72,6 +72,23 @@ namespace IBM.Tests.EditMode
             // process with only a temp must explicitly report failed recovery.
             armed=false;Assert.DoesNotThrow(()=>saves.Save(session));
         }
+        [Test] public void VerifiedWriterRechecksAReplacedBackupEvenWhenHeadIsUnchanged()
+        {
+            var saves = Coordinator();
+            var session = Session();
+            for (int i = 0; i < 3; i++)
+            {
+                Tick(session, "seed-" + i);
+                saves.Save(session);
+            }
+            var files = Generations();
+            var head = File.ReadAllBytes(files[2]);
+            File.WriteAllBytes(files[0], Bytes(Session("foreign")));
+            Assert.Throws<SaveRecoveryRequiredException>(() => saves.Save(session));
+            Assert.That(saves.RecoveryRequired, Is.True);
+            CollectionAssert.AreEqual(head, File.ReadAllBytes(files[2]));
+        }
+
         [Test] public void ThreeRealGenerationsRotateOnFourthAndIgnoreTimestamps()
         {
             var saves=Coordinator();var session=Session();

@@ -93,10 +93,18 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        private BalanceCatalog heroScreenBalance;
+        private CatalogHeroStatSnapshotProvider screenHeroStats;
+        private CatalogEnemyStatsProvider screenEnemyStats;
+
         public long CombatMicroseconds => _state.Combat.Time.Microseconds;
 
         // Copies only presentation values: no save graph, mutable state, or RNG is exposed.
-        public HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode)
+        public HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode) => ReadHeroScreen(balance, buyMode, true);
+
+        public HeroScreenData ReadHeroHud(BalanceCatalog balance, int buyMode) => ReadHeroScreen(balance, buyMode, false);
+
+        private HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode, bool includeParticipants)
         {
             if (buyMode != 1 && buyMode != 10 && buyMode != 0) throw new ArgumentOutOfRangeException(nameof(buyMode));
             var run=_state.Run; var combat=_state.Combat;
@@ -104,7 +112,12 @@ namespace IBM.Application
             int index=0; for(int i=0;i<location.StageIds.Count;i++) if(location.StageIds[i]==stage.Id) index=i;
             run.StageRequiredClears.TryGetValue(stage.Id,out long clears);
             int required=StageTraversal.Required(run,stage,_state.Account);
-            var heroStats=new CatalogHeroStatSnapshotProvider(_catalog,balance);
+            if (screenHeroStats == null || heroScreenBalance != balance)
+            {
+                screenHeroStats = new CatalogHeroStatSnapshotProvider(_catalog, balance);
+                screenEnemyStats = new CatalogEnemyStatsProvider(_catalog, balance);
+                heroScreenBalance = balance;
+            }
             var purchases=new List<PurchaseData>();
             for(int i=0;i<4;i++)
             {
@@ -123,9 +136,10 @@ namespace IBM.Application
                 if(!actor.IsHero && actor.Life==ActorLifeState.Alive &&
                    (target==null||actor.DistanceFromHero<target.DistanceFromHero||
                     (actor.DistanceFromHero==target.DistanceFromHero&&actor.InstanceId<target.InstanceId))) target=actor;
-            var actors=new List<ActorData>(); var enemyStats=new CatalogEnemyStatsProvider(_catalog,balance);
-            var derived=heroStats.Resolve(run,combat,_state.Account);
-            var inspections=ReadCombatParticipants(balance,target);
+            var actors=new List<ActorData>();
+            var primaryData = screenHeroStats.ReadPrimaryParameters(run, combat, _state.Account, out var resolver);
+            var derived = resolver.ResolveDerived();
+            var inspections = includeParticipants ? ReadCombatParticipants(balance, target) : null;
             foreach(var actor in combat.Actors)
             {
                 var effects=new List<EffectData>();
@@ -140,10 +154,10 @@ namespace IBM.Application
                         effect.InstanceId,effect.CreatedAt.Microseconds,
                         Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
                 }
-                double rate=actor.IsHero?derived.AttacksPerSecond:enemyStats.Resolve(actor).AttacksPerSecond;
+                double rate=actor.IsHero?derived.AttacksPerSecond:screenEnemyStats.Resolve(actor).AttacksPerSecond;
                 double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-combat.Time.Microseconds)/1000000d);
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
-                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections[actor.InstanceId]));
+                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId]));
             }
             var powers=new List<string>(); var offers=new List<string>(); var multiplier=CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp);
             foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
@@ -170,7 +184,7 @@ namespace IBM.Application
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
-                PrimaryParameters=heroStats.ReadPrimaryParameters(run,combat,_state.Account),
+                PrimaryParameters=primaryData,
                 Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
                 IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };
         }

@@ -7,6 +7,17 @@ namespace IBM.Application
     public static class ProgressExpRules
     {
         public const int TierCount=56;
+        private static readonly GameNumber[] cumulativeFactors = BuildCumulativeFactors();
+
+        private static GameNumber[] BuildCumulativeFactors()
+        {
+            var factors = new GameNumber[TierCount + 1];
+            factors[0] = GameNumber.One;
+            for (int tier = 1; tier < factors.Length; tier++)
+                factors[tier] = factors[tier - 1].Multiply(TierFactor(tier));
+            return factors;
+        }
+
         public static GameNumber TierFactor(int tier)
         {
             if(tier<1||tier>TierCount)throw new ArgumentOutOfRangeException(nameof(tier));
@@ -20,9 +31,8 @@ namespace IBM.Application
         public static GameNumber Factor(AccountState account)
         {
             if(account==null)return GameNumber.One;
-            Validate(account);var factor=GameNumber.One;
-            for(int t=1;t<=account.ProgressExpTier;t++)factor=factor.Multiply(TierFactor(t));
-            return factor;
+            Validate(account);
+            return cumulativeFactors[account.ProgressExpTier];
         }
         internal static void Credit(AccountState account,int creditedDepth)
         {

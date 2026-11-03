@@ -81,8 +81,44 @@ namespace IBM.Presentation
 
         public bool PersistenceRecoveryRequired => (_saves?.RecoveryRequired??false)||(Session?.PersistenceRecoveryRequired??false);
         bool checkpointPending;
+        private GameSession.DamageCheckpoint pendingDamage;
+        // Commands created now execute after the outstanding combat generation is published.
+        internal long CommandRevision => pendingDamage?.Revision ?? Session.ReadView().Revision;
+        private System.Threading.Tasks.Task damageWrite;
+
+        private void QueueDamageWrite()
+        {
+            var checkpoint = pendingDamage;
+            var saves = _saves;
+            damageWrite = System.Threading.Tasks.Task.Run(() => checkpoint.Persist(saves));
+        }
+
+        // Only the detached snapshot and store are touched by the worker. Unity events and
+        // publication stay on the main thread. Commands and suspension fence the outstanding write.
+        private bool FinishDamageWrite(bool wait, bool retry)
+        {
+            if (pendingDamage == null) return true;
+            if (damageWrite == null)
+            {
+                if (!retry) throw new IOException("Pending combat checkpoint must be retried.");
+                QueueDamageWrite();
+            }
+            if (!wait && !damageWrite.IsCompleted) return false;
+            try { damageWrite.GetAwaiter().GetResult(); }
+            finally { damageWrite = null; }
+
+            var checkpoint = pendingDamage;
+            checkpoint.Publish();
+            pendingDamage = null;
+            var snapshot = Session.CaptureAtSafePoint();
+            ConfirmShopSnapshot(snapshot);
+            confirmedRewards = snapshot.Account.Rewards.Copy();
+            PresentCombat(checkpoint.Result);
+            return true;
+        }
         void EnsurePersistenceReady(bool retryCheckpoint=false)
         {if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Save outcome unresolved; restart and restore before continuing.");
+            FinishDamageWrite(true, retryCheckpoint);
             if(checkpointPending&&!retryCheckpoint)throw new System.IO.IOException("Pending checkpoint must be saved before new commands.");}
         public CommandResult Execute(GameCommand command)
         {
@@ -228,7 +264,7 @@ namespace IBM.Presentation
         {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}SaveConfirmed(snapshot);}
         public void AdvancePurchaseCalculations()
         {
-            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired||checkpointPending)return;
+            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired||checkpointPending||pendingDamage!=null)return;
             var statResult=AdvanceStatPurchaseCalculation();
             if(statResult.HasValue){PurchaseCompleted?.Invoke(statResult.Value);ViewChanged?.Invoke(Session.ReadView());}
             if(!Session.HasPendingResetPurchase)return;
@@ -242,7 +278,13 @@ namespace IBM.Presentation
         }
         private void Update()
         {
+            if (damageWrite?.IsFaulted == true) FinishDamageWrite(false, false);
             if (_away || ResetConfirmationPaused || PersistenceRecoveryRequired) return;
+            if (!FinishDamageWrite(false, true))
+            {
+                _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
+                return;
+            }
             if(checkpointPending)Save();
             Advertisements?.Tick();
             AdvancePurchaseCalculations();
@@ -250,10 +292,25 @@ namespace IBM.Presentation
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
             long revision=Session.ReadView().Revision;
+#if UNITY_WEBGL && !UNITY_EDITOR
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
+#else
+            var result = _gameplay.AdvanceForPresentation(new SimDuration(_pendingMicroseconds), out pendingDamage);
+#endif
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
+            if (pendingDamage != null)
+            {
+                try { Saving?.Invoke(); } catch (Exception error) { Debug.LogException(error); }
+                QueueDamageWrite();
+                return;
+            }
             if(Session.ReadView().Revision!=revision)Save();
+            PresentCombat(result);
+        }
+
+        private void PresentCombat(CombatTimelineResult result)
+        {
             if(result!=null){try{CombatPresented?.Invoke(result);}catch(Exception e){Debug.LogException(e);}}
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -279,6 +336,11 @@ namespace IBM.Presentation
         // Losing window focus does not stop the running game. OS suspension and quit
         // retain the offline lifecycle; no screen can stop the combat clock.
 
+        private void OnDisable()
+        {
+            if (pendingDamage != null && !PersistenceRecoveryRequired) FinishDamageWrite(true, true);
+        }
+
         private void OnApplicationQuit()
         {
             if (!_away) SuspendOffline();
@@ -293,6 +355,7 @@ namespace IBM.Presentation
         private void SuspendOffline()
         {
             if (Session == null || _away || PersistenceRecoveryRequired) return;
+            FinishDamageWrite(true, true);
             Session.MarkOfflineDeparture(DateTime.UtcNow);
             Save();
             _away = true;

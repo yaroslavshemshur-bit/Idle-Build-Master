@@ -32,6 +32,7 @@ namespace IBM.Editor
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling))
             {
                 if (GUILayout.Button("Начать с чистого профиля")) StartScenario(null);
+                if (GUILayout.Button("Воспроизвести лаг на сейве 28692…")) StartLagReplay();
                 EditorGUILayout.Space();
                 location = EditorGUILayout.Popup("Локация", location, Locations);
                 boss = EditorGUILayout.Toggle("Босс", boss);
@@ -41,6 +42,50 @@ namespace IBM.Editor
                 using (new EditorGUI.DisabledScope(!Directory.Exists(previous)))
                     if (GUILayout.Button("Продолжить последний тестовый профиль")) EnterPlay(previous);
             }
+        }
+
+        [Serializable]
+        private sealed class ReplayEnvelope
+        {
+            public string formatId;
+            public int schemaVersion;
+            public string payloadChecksum;
+            public string payloadJson;
+        }
+
+        private static string Sha256(byte[] bytes)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+        }
+
+        private static void StartLagReplay()
+        {
+            string source = EditorUtility.OpenFilePanel("Выберите исходный save-00000000000000028692.bin", "", "bin");
+            if (source.Length != 0) StartLagReplay(source);
+        }
+
+        private static void StartLagReplay(string source)
+        {
+            var bytes = File.ReadAllBytes(source);
+            if (Sha256(bytes) != "f6c6a710b024e47e4951f6b4ce2e95191d1432b3f724966cfc5323faedab6842")
+            {
+                EditorUtility.DisplayDialog("Бой 4-2", "Для этого сценария нужен исходный файл 28692.", "OK");
+                return;
+            }
+
+            // Only this measured fixture is adapted. Retain its combat, account and RNG payload verbatim.
+            var utf8 = new System.Text.UTF8Encoding(false);
+            var envelope = JsonUtility.FromJson<ReplayEnvelope>(utf8.GetString(bytes));
+            envelope.payloadJson = envelope.payloadJson
+                .Replace("c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7",
+                         "2e2481cc7e87b2aa98682555e980c043c91d36801316b50c93a055de0ccb8364")
+                .Replace("\"collectionRulesVersion\":2", "\"collectionRulesVersion\":3");
+            envelope.payloadChecksum = Sha256(utf8.GetBytes(envelope.payloadJson));
+            var profile = Path.Combine(Path.GetTempPath(), "IBM-Editor-28692-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(profile);
+            File.WriteAllText(Path.Combine(profile, "save-00000000000000028692.bin"), JsonUtility.ToJson(envelope), utf8);
+            EnterPlay(profile);
         }
 
         private static void StartScenario(string seed)

@@ -100,7 +100,7 @@ namespace IBM.Infrastructure
         static void Verify(string path,byte[] expected,Action<byte[]> validate)
         {
             var actual=Read(path);
-            if(!actual.SequenceEqual(expected))throw new IOException("Save candidate read-back mismatch.");
+            if(!actual.AsSpan().SequenceEqual(expected))throw new IOException("Save candidate read-back mismatch.");
             validate(actual);
         }
         List<(long generation,string path)> Generations()

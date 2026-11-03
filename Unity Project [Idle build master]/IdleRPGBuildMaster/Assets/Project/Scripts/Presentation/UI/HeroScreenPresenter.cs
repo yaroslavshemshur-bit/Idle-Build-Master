@@ -450,7 +450,7 @@ namespace IBM.Presentation.UI
         private void Refresh()
         {
             if(port==null)return;
-            model=port.Read(mode);
+            model = !view.dialog.activeSelf && port is IHeroHudPort hud ? hud.ReadHud(mode) : port.Read(mode);
             if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();view.dialog.SetActive(false);if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
@@ -600,9 +600,15 @@ namespace IBM.Presentation.UI
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);
-                var effects=new List<string>();foreach(var e in data.Effects)effects.Add(catalog.Text(e.Id)+" ×"+e.Stacks+" "+e.Seconds.ToString("0.0")+catalog.Text("seconds.short"));
-                if(data.Life==ActorLifeState.Downed)effects.Add(catalog.Text("recovering"));
-                a.hud.effects.text=string.Join(" • ",effects);
+                if (a.hud.effects.isActiveAndEnabled)
+                {
+                    var labels = new List<string>();
+                    foreach (var effect in data.Effects)
+                        labels.Add(catalog.Text(effect.Id) + " ×" + effect.Stacks + " " +
+                            effect.Seconds.ToString("0.0") + catalog.Text("seconds.short"));
+                    if (data.Life == ActorLifeState.Downed) labels.Add(catalog.Text("recovering"));
+                    a.hud.effects.text = string.Join(" • ", labels);
+                }
                 for(int i=0;i<a.hud.effectIcons.Length;i++)
                 {
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);

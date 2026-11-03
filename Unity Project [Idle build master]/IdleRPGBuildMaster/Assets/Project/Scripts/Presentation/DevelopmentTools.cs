@@ -71,7 +71,7 @@ namespace IBM.Presentation
 
         internal void GrantDevelopmentCurrency(bool crystals,long amount)
         {
-            var result=Execute(new DevelopmentGrantCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,crystals,amount));
+            var result=Execute(new DevelopmentGrantCommand(Guid.NewGuid().ToString("N"),CommandRevision,crystals,amount));
             grantStatus=result.Status==CommandStatus.Applied?"Начислено "+amount:result.Reason;
             Debug.Log("[IBM.Dev] grant "+(crystals?"crystals":"exp")+" "+amount+" "+result.Status);
         }

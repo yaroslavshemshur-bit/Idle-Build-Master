@@ -46,9 +46,12 @@ namespace IBM.Application
         readonly VersionStamp _versions;
         readonly object gate=new object();
         byte[] head;
+        byte[][] verifiedGenerations;
+        long headRevision;
         string profile;
         bool initialized;
-        public bool RecoveryRequired { get; private set; }
+        private volatile bool recoveryRequired;
+        public bool RecoveryRequired { get => recoveryRequired; private set => recoveryRequired = value; }
         public bool HasExistingProfile => (_store as IVerifiedSaveStore)?.HasArtifacts ?? _store.ReadCandidatesNewestFirst().Count!=0;
         public SaveCoordinator(ISaveCodec codec,ISaveStore store,ContentCatalog catalog,VersionStamp versions,string expectedProfileId=null)
         {
@@ -61,9 +64,9 @@ namespace IBM.Application
             if(session==null)throw new ArgumentNullException(nameof(session));
             SaveSnapshot(session.CaptureAtSafePoint());
         }
-        static bool Same(byte[] a,byte[] b)=>a==null?b==null:b!=null&&a.SequenceEqual(b);
+        static bool Same(byte[] a,byte[] b)=>a==null?b==null:b!=null&&a.AsSpan().SequenceEqual(b);
         static bool SameCandidates(IReadOnlyList<byte[]> a,IReadOnlyList<byte[]> b)=>a.Count==b.Count&&a.Zip(b,Same).All(x=>x);
-        GameState Select(IReadOnlyList<byte[]> candidates,out byte[] selected)
+        GameState Select(IReadOnlyList<byte[]> candidates,out byte[] selected, List<byte[]> validated = null)
         {
             selected=null;GameState state=null;
             foreach(var bytes in candidates)
@@ -73,6 +76,7 @@ namespace IBM.Application
                 catch(IncompatibleSaveException) { if(state==null)throw; else continue; }
                 catch(Exception error) when(error is ArgumentException||error is InvalidOperationException||error is FormatException||error is OverflowException)
                 {continue;}
+                validated?.Add(bytes);
                 if(state==null){state=decoded;selected=bytes;}
                 else if(state.Account.ProfileId!=decoded.Account.ProfileId)
                     throw new SaveRecoveryRequiredException("Save generations contain different profiles.");
@@ -92,14 +96,22 @@ namespace IBM.Application
                 var decoded=_codec.Decode(bytes,_catalog,_versions);
                 if(decoded.Account.ProfileId!=snapshot.Account.ProfileId||decoded.Revision!=snapshot.Revision)
                     throw new InvalidOperationException("Codec changed snapshot identity.");
+                var validated = new List<byte[]> { bytes };
                 IReadOnlyList<byte[]> before;
                 try
                 {
                     before=_store.ReadCandidatesNewestFirst();
                     byte[] current=null;
-                    if(before.Count>0)
+                    if (verifiedGenerations != null && SameCandidates(before, verifiedGenerations))
                     {
-                        var prior=Select(before,out current);
+                        current = before[0];
+                        validated.AddRange(before);
+                        if (headRevision > snapshot.Revision)
+                            throw new SaveRecoveryRequiredException("Refusing a stale snapshot.");
+                    }
+                    else if(before.Count>0)
+                    {
+                        var prior=Select(before,out current,validated);
                         if(prior.Account.ProfileId!=snapshot.Account.ProfileId||prior.Revision>snapshot.Revision)
                             throw new SaveRecoveryRequiredException("Refusing a foreign profile or stale snapshot.");
                     }
@@ -113,6 +125,9 @@ namespace IBM.Application
                     if(_store is IVerifiedSaveStore verified)
                         verified.CommitVerified(bytes,candidate=>
                         {
+                            // Preflight and rotation may reread the same verified generations.
+                            foreach (var known in validated)
+                                if (Same(known, candidate)) return;
                             var candidateState=_codec.Decode(candidate,_catalog,_versions);
                             if(candidateState.Account.ProfileId!=snapshot.Account.ProfileId)throw new SaveRecoveryRequiredException("Candidate profile mismatch.");
                         },current=>
@@ -135,12 +150,22 @@ namespace IBM.Application
                 {
                     var after=_store.ReadCandidatesNewestFirst();
                     if(after.Count==0||!Same(after[0],bytes))throw new SaveRecoveryRequiredException("Store did not publish the intended snapshot.");
+                    Accept(bytes,snapshot.Account.ProfileId);
+                    // Only retain the bounded rotation if every published file was validated for this profile.
+                    // Re-read and compare every byte on the next commit, including backups.
+                    if (after.Count <= 3 && after.All(candidate => validated.Any(known => Same(known, candidate))))
+                    {
+                        var generations = new byte[after.Count][];
+                        generations[0] = head;
+                        for (int i = 1; i < after.Count; i++) generations[i] = (byte[])after[i].Clone();
+                        verifiedGenerations = generations;
+                        headRevision = snapshot.Revision;
+                    }
                 }
                 catch(Exception error){RecoveryRequired=true;throw new SaveRecoveryRequiredException("Published snapshot could not be confirmed.",error);}
-                Accept(bytes,snapshot.Account.ProfileId);
             }
         }
-        void Accept(byte[] bytes,string id){head=(byte[])bytes.Clone();profile=id;initialized=true;}
+        void Accept(byte[] bytes,string id){verifiedGenerations=null;head=(byte[])bytes.Clone();profile=id;initialized=true;}
         public GameState RestoreOrThrow()
         {
             lock(gate)

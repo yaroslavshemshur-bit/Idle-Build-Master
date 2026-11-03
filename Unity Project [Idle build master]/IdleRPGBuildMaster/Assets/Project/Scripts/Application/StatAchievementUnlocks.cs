@@ -86,37 +86,20 @@ namespace IBM.Application
             => NewlyEligible(committed,false);
 
         // Only the dispatcher observes causal boundaries within an unpublished combat draft.
-        internal IReadOnlyList<ContentId> NewlyEligible(GameState committed,bool actionBoundary)
+        internal Func<CombatState, CombatStatResolver> BindCombatBuild(GameState draft) => _stats.BindCombatBuild(draft.Run, draft.Account);
+
+        internal IReadOnlyList<ContentId> NewlyEligible(GameState committed,bool actionBoundary, Func<CombatState, CombatStatResolver> combatStats = null)
         {
             if(committed==null)throw new ArgumentNullException(nameof(committed));
             if(committed.Combat.IsResolving&&!actionBoundary)throw new InvalidOperationException("Cannot observe uncommitted combat stats.");
-            var derived=_stats.Resolve(committed);
-            var strength=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Strength,committed.Account);
-            var agility=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Agility,committed.Account);
-            GameNumber? vitality=null, dexterity=null;
+            CombatStatResolver resolver = null;
             var result=new List<ContentId>();
             foreach(var rule in _rules)
             {
                 if(committed.Account.UnlockedPowers.Contains(rule.PowerId) ||
                     rule.Stage.HasValue && !committed.Account.DiscoveredStages.Contains(rule.Stage.Value)) continue;
-                GameNumber value;
-                switch(rule.Stat)
-                {
-                    case CombatStat.Strength:value=strength;break;
-                    case CombatStat.Agility:value=agility;break;
-                    case CombatStat.Accuracy:value=derived.Accuracy;break;
-                    case CombatStat.Block:value=derived.Block;break;
-                    case CombatStat.Vitality:
-                        if(!vitality.HasValue)vitality=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Vitality,committed.Account);
-                        value=vitality.Value;break;
-                    case CombatStat.Dexterity:
-                        if(!dexterity.HasValue)dexterity=_stats.ResolvePrimary(committed.Run,committed.Combat,PrimaryStatKind.Dexterity,committed.Account);
-                        value=dexterity.Value;break;
-                    case CombatStat.RegenPerSecond:value=derived.RegenPerSecond;break;
-                    case CombatStat.Evasion:value=derived.Evasion;break;
-                    default:throw new NotSupportedException("No approved achievement metric: "+rule.Stat);
-                }
-                if(value.CompareTo(rule.Threshold)>=0)result.Add(rule.PowerId);
+                resolver ??= combatStats == null ? _stats.CreateResolver(committed) : combatStats(committed.Combat);
+                if(resolver.Resolve(rule.Stat).CompareTo(rule.Threshold)>=0)result.Add(rule.PowerId);
             }
             var radiation=new ContentId("P025");
             if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&

@@ -16,7 +16,7 @@ namespace IBM.Domain
         public long Exponent { get; }
         public bool IsZero => Coefficient.IsZero;
         public static GameNumber Zero => default;
-        public static GameNumber One => FromInt64(1);
+        public static GameNumber One { get; } = new GameNumber(BigInteger.One, 0);
 
         private GameNumber(BigInteger coefficient, long exponent)
         {

@@ -31,8 +31,33 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        private readonly Dictionary<ContentId, (IReadOnlyList<string> enemies, IReadOnlyList<string> finds)> worldFacts = new Dictionary<ContentId, (IReadOnlyList<string>, IReadOnlyList<string>)>();
+
+        private (IReadOnlyList<string> enemies, IReadOnlyList<string> finds) StageFacts(StageDefinition stage)
+        {
+            if (worldFacts.TryGetValue(stage.Id, out var facts)) return facts;
+            var enemies = new HashSet<string>(StringComparer.Ordinal);
+            var finds = new SortedSet<string>(StringComparer.Ordinal);
+            foreach (var encounterId in stage.EncounterIds)
+            {
+                foreach (var enemy in _catalog.Encounters[encounterId].EnemyIds) enemies.Add(enemy.Value);
+                if (!_catalog.RewardProfiles.TryGetValue(encounterId, out var rewards)) continue;
+                foreach (var roll in rewards.Rolls)
+                    if (roll.Chance > 0)
+                        foreach (var entry in _catalog.LootTables[roll.LootTableId].Entries)
+                            if (_catalog.Items[entry.ItemId].EffectIds.Count > 0) finds.Add(entry.ItemId.Value);
+            }
+            facts = (Array.AsReadOnly(enemies.OrderBy(id => id).ToArray()), Array.AsReadOnly(finds.OrderBy(id => id).ToArray()));
+            worldFacts.Add(stage.Id, facts);
+            return facts;
+        }
+
         public WorldScreenData ReadWorldScreen()
         {
+            var discoveredItems = new HashSet<string>(_state.Run.Inventory.Select(item => item.DefinitionId.Value), StringComparer.Ordinal);
+            foreach (var collection in CollectionRules.All)
+                if (collection.ItemId != null && CollectionRules.Counter(_state.Account, collection.Id) > 0)
+                    discoveredItems.Add(collection.ItemId);
             var locations=new List<WorldLocationData>();int number=0;
             foreach(var location in _catalog.Locations.Values.OrderBy(x=>x.Id))
             {
@@ -40,30 +65,18 @@ namespace IBM.Application
                 foreach(var id in location.StageIds)
                 {
                     var stage=_catalog.Stages[id];if(!stage.IsBossStage)ordinary++;
-                    var enemies=new HashSet<string>();var known=new HashSet<string>();bool unknown=false;
-                    foreach(var encounterId in stage.EncounterIds)
-                    {
-                        foreach(var enemy in _catalog.Encounters[encounterId].EnemyIds)enemies.Add(enemy.Value);
-                        if(!_catalog.RewardProfiles.TryGetValue(encounterId,out var profile))continue;
-                        foreach(var roll in profile.Rolls)
-                        {
-                            if(roll.Chance<=0)continue;
-                            foreach(var entry in _catalog.LootTables[roll.LootTableId].Entries)
-                            {
-                                if(_catalog.Items[entry.ItemId].EffectIds.Count==0)continue;
-                                bool discovered=CollectionRules.All.Any(c=>c.ItemId==entry.ItemId.Value&&CollectionRules.Counter(_state.Account,c.Id)>0)||
-                                    _state.Run.Inventory.Any(x=>x.DefinitionId==entry.ItemId);
-                                if(discovered)known.Add(entry.ItemId.Value);else unknown=true;
-                            }
-                        }
-                    }
+                    var facts = StageFacts(stage);
+                    var known = new List<string>();
+                    foreach (var item in facts.finds)
+                        if (discoveredItems.Contains(item)) known.Add(item);
+                    bool unknown = known.Count != facts.finds.Count;
                     string reason=WorldStageReason(id);int index=IndexOf(location.StageIds,id);
                     _state.Run.StageRequiredClears.TryGetValue(id,out long clears);
                     stages.Add(new WorldStageData{Id=id.Value,LocationId=location.Id.Value,Number=stage.IsBossStage?ordinary+1:ordinary,
                         Boss=stage.IsBossStage,Current=id==_state.Run.SelectedStageId,Completed=_state.Run.CompletedStages.Contains(id),
                         Accessible=reason==null,Reason=reason,RequiredStageId=index>0?location.StageIds[index-1].Value:null,
                         Required=StageTraversal.Required(_state.Run,stage,_state.Account),Clears=clears,
-                        Enemies=enemies.OrderBy(x=>x).ToArray(),KnownFinds=known.OrderBy(x=>x).ToArray(),UnknownFinds=unknown});
+                        Enemies=facts.enemies,KnownFinds=known.AsReadOnly(),UnknownFinds=unknown});
                 }
                 locations.Add(new WorldLocationData{Id=location.Id.Value,Number=++number,Total=ordinary,
                     Completed=stages.Count(x=>!x.Boss&&x.Completed),Current=stages.Any(x=>x.Current),

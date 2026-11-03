@@ -6,17 +6,17 @@ namespace IBM.Application
     // The combat draft, not the caller's pre-advance snapshot, owns active timed modifiers.
     public sealed class CatalogCombatStatsProvider : ICombatStatsProvider, ICombatStateStatsProvider
     {
-        private readonly RunState _run;
-        private readonly AccountState _account;
-        private readonly CatalogHeroStatSnapshotProvider _hero;
+        private readonly Lazy<Func<CombatState, CombatStatResolver>> _resolveHero;
         private readonly ICombatStatsProvider _enemy;
 
         public CatalogCombatStatsProvider(RunState run, ContentCatalog catalog, BalanceCatalog balance,
             ICombatStatsProvider enemy,AccountState account=null)
         {
-            _run = run?.Copy() ?? throw new ArgumentNullException(nameof(run));
-            _account=account?.Copy();
-            _hero = new CatalogHeroStatSnapshotProvider(catalog, balance);
+            if (run == null) throw new ArgumentNullException(nameof(run));
+            var hero = new CatalogHeroStatSnapshotProvider(catalog, balance);
+            var build = run.Copy();
+            var bonuses = account?.Copy();
+            _resolveHero = new Lazy<Func<CombatState, CombatStatResolver>>(() => hero.BindCombatBuild(build, bonuses));
             _enemy = enemy ?? throw new ArgumentNullException(nameof(enemy));
         }
 
@@ -30,7 +30,7 @@ namespace IBM.Application
         public DerivedStats Resolve(ActorState actor, CombatState combat)
         {
             if (actor == null || combat == null) throw new ArgumentNullException();
-            return actor.IsHero ? _hero.Resolve(_run, combat,_account) : _enemy is ICombatStateStatsProvider live ? live.Resolve(actor, combat) : _enemy.Resolve(actor);
+            return actor.IsHero ? _resolveHero.Value(combat).ResolveDerived() : _enemy is ICombatStateStatsProvider live ? live.Resolve(actor, combat) : _enemy.Resolve(actor);
         }
     }
 }

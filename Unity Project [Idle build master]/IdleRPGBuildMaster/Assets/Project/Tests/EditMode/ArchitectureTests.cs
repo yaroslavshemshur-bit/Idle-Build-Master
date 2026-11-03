@@ -237,6 +237,28 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void CachedStatProductsMatchSequentialRoundingWhenStacksAndBaseChange()
+        {
+            var cache = new StatMultiplierCache();
+            var balance = new BalanceCatalog("test", Array.Empty<KeyValuePair<ContentId, BalanceValue>>());
+            var factor = new StatModifier(CombatStat.Strength, StatModifierKind.Multiplier, GameNumber.Parse("11", "-1"));
+            var modifiers = Enumerable.Repeat(factor, 218).ToList();
+            void Compare(int strength)
+            {
+                var primary = new PrimaryAttributes(GameNumber.FromInt64(strength), GameNumber.One, GameNumber.One, GameNumber.One);
+                var expected = new CombatStatResolver(primary, balance, modifiers).Resolve(CombatStat.Strength);
+                Assert.That(new CombatStatResolver(primary, balance, modifiers, cache).Resolve(CombatStat.Strength), Is.EqualTo(expected));
+            }
+            Compare(123);
+            modifiers.RemoveRange(160, 58);
+            Compare(123);
+            modifiers[12] = new StatModifier(CombatStat.Strength, StatModifierKind.Multiplier, GameNumber.Parse("9", "-1"));
+            Compare(123);
+            modifiers.Add(factor);
+            Compare(321);
+        }
+
+        [Test]
         public void CompressedStageCrossesAuthoredMilestonesInProgressOrder()
         {
             var stages = Enumerable.Range(1, 10).Select(index => new ContentId("stage." + index)).ToArray();
