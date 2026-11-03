@@ -135,15 +135,16 @@ namespace IBM.Tests.EditMode
             public IReadOnlyList<byte[]> ReadCandidatesNewestFirst()=>Bytes==null?Array.Empty<byte[]>():new[]{Bytes};
             public void Commit(byte[] bytes) { if(Fail)throw new IOException("synthetic store"); Bytes=bytes; Writes++; }
         }
-        [TestCase(1)] [TestCase(2)] [TestCase(3)]
-        public void ExplicitRulesVersionsRoundTripOrRejectWithoutWriting(int rules)
+        [TestCase(-1)] [TestCase(0)] [TestCase(1)]
+        public void ExplicitRulesVersionsRoundTripOrRejectWithoutWriting(int difference)
         {
-            Assert.That(ResetRules.RulesVersion,Is.EqualTo(2));
             var state=Session().CaptureAtSafePoint();
-            var fixture=new GameState(state.Account,state.Run,state.Combat,new VersionStamp(3,rules,2,1,"first-location-v1"),state.Random,state.Offline);
+            var current=state.Versions;
+            var version=new VersionStamp(current.Schema,current.Rules+difference,current.Numeric,current.Rng,current.Content);
+            var fixture=new GameState(state.Account,state.Run,state.Combat,version,state.Random,state.Offline);
             var bytes=codec.Encode(fixture,content);var original=(byte[])bytes.Clone();var store=new Store{Bytes=bytes};
-            var saves=new SaveCoordinator(codec,store,content,new VersionStamp(3,2,2,1,"first-location-v1"));
-            if(rules==2)CollectionAssert.AreEqual(bytes,codec.Encode(saves.RestoreOrThrow(),content));
+            var saves=new SaveCoordinator(codec,store,content,current);
+            if(difference==0)CollectionAssert.AreEqual(bytes,codec.Encode(saves.RestoreOrThrow(),content));
             else Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());
             CollectionAssert.AreEqual(original,store.Bytes);Assert.That(store.Writes,Is.Zero);
         }

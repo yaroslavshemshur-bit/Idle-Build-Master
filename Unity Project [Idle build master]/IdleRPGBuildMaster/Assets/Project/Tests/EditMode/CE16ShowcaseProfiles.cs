@@ -23,7 +23,7 @@ namespace IBM.Tests.EditMode
             if(variant=="swarm")
             {
                 state.Run.OwnedPowers.UnionWith(new[]{new ContentId("P013"),new ContentId("P016"),new ContentId("P020"),new ContentId("P021")});
-                var stage=f.Catalog.Stages.Values.First(s=>s.LocationId==new ContentId("location-04")&&!s.IsBossStage&&f.Catalog.Encounters[s.EncounterIds[0]].EnemyIds.Count==6);
+                var stage=f.Catalog.Stages.Values.First(s=>s.LocationId==new ContentId("location-04")&&!s.IsBossStage&&f.Catalog.Encounters[s.EncounterIds[0]].EnemyIds.Count==3);
                 CE12Fixture.Set(state.Run,"SelectedStageId",stage.Id);
                 state.Run.CompletedStages.Remove(stage.Id);state.Run.CompletedStageOrder.Remove(stage.Id);
                 state.Run.StageRequiredClears[stage.Id]=0;state.Run.StageEncounterRequirements[stage.Id]=stage.BaseRequiredEncounters;

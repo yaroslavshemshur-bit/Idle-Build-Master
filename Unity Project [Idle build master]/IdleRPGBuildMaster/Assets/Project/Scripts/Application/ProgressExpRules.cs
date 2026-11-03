@@ -3,10 +3,10 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    // World §Progress EXP: finite authored D10..280 automatic account awards.
+    // World progress: finite authored D10..560 automatic account awards.
     public static class ProgressExpRules
     {
-        public const int TierCount=28;
+        public const int TierCount=56;
         public static GameNumber TierFactor(int tier)
         {
             if(tier<1||tier>TierCount)throw new ArgumentOutOfRangeException(nameof(tier));

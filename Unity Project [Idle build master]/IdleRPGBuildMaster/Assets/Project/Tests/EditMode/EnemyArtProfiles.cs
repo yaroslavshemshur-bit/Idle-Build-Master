@@ -13,8 +13,13 @@ namespace IBM.Tests.EditMode
         public static string Export(string directory, int location)
         {
             var fixture = new CE12Fixture();
-            if (location < 1 || location > 4) throw new ArgumentOutOfRangeException(nameof(location));
-            foreach (string kind in location==1?new[]{"single","pair","group","boss","action"}:new[] { "pilot", "single", "pair", "group", "boss", "action", "fast", "swarm", "armored", "elite" })
+            if (!fixture.Catalog.Locations.ContainsKey(CE12Fixture.Id("location-" + location.ToString("D2"))))
+                throw new ArgumentOutOfRangeException(nameof(location));
+            var variants = new[] { "group", "boss" };
+            if (location == 1) variants = new[] { "single", "pair", "group", "boss", "action" };
+            if (location >= 2 && location <= 4)
+                variants = new[] { "pilot", "single", "pair", "group", "boss", "action", "fast", "swarm", "armored", "elite" };
+            foreach (string kind in variants)
             {
                 var state = fixture.BossReady(location, false);
                 var stages = fixture.Catalog.Locations[CE12Fixture.Id("location-0" + location)].StageIds;

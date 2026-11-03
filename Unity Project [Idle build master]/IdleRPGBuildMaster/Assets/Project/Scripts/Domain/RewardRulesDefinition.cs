@@ -24,7 +24,7 @@ namespace IBM.Domain
             if (procedural && weights.Count != 6)
                 throw new ArgumentException("Procedural roll needs six rarity weights.");
             if (!procedural && weights.Count != 0)
-                throw new ArgumentException("Named roll cannot carry rarity weights.");
+                throw new ArgumentException("Fixed-rarity roll cannot carry rarity weights.");
             double total = 0;
             foreach (var weight in weights)
             {

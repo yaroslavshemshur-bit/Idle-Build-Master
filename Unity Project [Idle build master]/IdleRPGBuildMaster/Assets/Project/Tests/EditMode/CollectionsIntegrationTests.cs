@@ -43,6 +43,13 @@ namespace IBM.Tests.EditMode
             public EncounterRewardPlan Resolve(EncounterDefinition e,GameState snapshot,IRandomStream rng)=>new EncounterRewardPlan(
                 GameNumber.FromInt64(100).Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp)),items.Select(x=>x.Copy()).ToArray());
         }
+        sealed class ZeroExpRewards:IEncounterRewardPolicy
+        {
+            readonly ItemInstanceState[] items;
+            public ZeroExpRewards(params ItemInstanceState[] items){this.items=items;}
+            public EncounterRewardPlan Resolve(EncounterDefinition e,GameState snapshot,IRandomStream rng)=>
+                new EncounterRewardPlan(GameNumber.Zero,items.Select(item=>item.Copy()).ToArray());
+        }
         GameSession Cleared(GameState state,bool complete=true)
         {
             var stage=content.Stages[state.Run.SelectedStageId];
@@ -84,14 +91,14 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void ProductionSeededLootMatchesCreditedInstancesAndQueueExactly()
         {
-            var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));var s=new GameSession(State(),content);int items=0,named=0;
+            var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));var s=new GameSession(State("location-01.stage-01"),content);int items=0,named=0;
             for(int i=0;i<256;i++)
             {
                 s=Cleared(s.CaptureAtSafePoint());var result=s.ResolveEncounterClear(policy);items+=result.ItemsGranted.Count;named+=result.ItemsGranted.Count(x=>x.DefinitionId.Value=="hobgoblin-bulwark");
             }
             Assert.That(items,Is.GreaterThan(0));Assert.That(named,Is.GreaterThan(0),"Seeded authored drops must exercise the unique discovery path");
-            AssertCounters(s,256,256,0,items,1);Assert.That(s.ReadPendingEquipment(balance).Count,Is.EqualTo(items));Assert.That(Row(s,"C005").HasCopy,Is.True);
-            AssertCounters(Reload(s),256,256,0,items,1);
+            AssertCounters(s,256,0,0,items,1);Assert.That(s.ReadPendingEquipment(balance).Count,Is.EqualTo(items));Assert.That(Row(s,"C005").HasCopy,Is.True);
+            AssertCounters(Reload(s),256,0,0,items,1);
         }
         [TestCase("location-01.stage-01",1,0,0)]
         [TestCase("location-01.stage-08",1,1,0)]
@@ -122,11 +129,137 @@ namespace IBM.Tests.EditMode
             s=Reload(s);var result=s.SettleOfflineReturn(departure.AddHours(1),balance,new Rewards(Ordinary(),Named()));
             Assert.That(result.VirtualClears,Is.GreaterThan(10));Assert.That(result.ItemsGranted,Is.EqualTo(result.VirtualClears*2));
             Assert.That(result.ExpGranted,Is.EqualTo(GameNumber.FromInt64(100*result.VirtualClears)));
-            AssertCounters(s,9+result.VirtualClears,result.VirtualClears,0,result.ItemsGranted,1);Assert.That(s.ReadCollections().Exp,Is.EqualTo(1));
-            Assert.That(s.ReadPendingEquipment(balance).Count,Is.EqualTo(result.ItemsGranted));
+            AssertCounters(s,9,0,0,0,0);
+            Assert.That(s.ReadPendingEquipment(balance).Count,Is.Zero);
             s=Reload(s);var bytes=Encode(s);Assert.That(s.SettleOfflineReturn(departure.AddHours(1),balance,new Rewards(Named())).Applied,Is.False);Assert.That(Encode(s),Is.EqualTo(bytes));
+            var offer=s.ReadAdvertisements().Offer;
+            var claim=new ClaimOfflineRewardCommand("offline-claim",s.ReadView().Revision,offer.Sequence);
+            Assert.That(s.Execute(claim).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(s.Execute(claim).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
+            AssertCounters(s,9+result.VirtualClears,result.VirtualClears,0,result.ItemsGranted,1);
+            Assert.That(s.ReadPendingEquipment(balance).Count,Is.EqualTo(result.ItemsGranted));
             Assert.That(Claim(s,"C001",1).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(new Rewards().Resolve(content.Encounters[stage.EncounterIds.Last()],s.CaptureAtSafePoint(),new Pcg32(1,2)).ExpGranted,Is.EqualTo(GameNumber.FromInt64(101)));
+        }
+        [Test] public void UnclaimedOfflinePeriodsAccumulateAndSurviveReload()
+        {
+            var state=State();
+            var stage=content.Stages[state.Run.SelectedStageId];
+            state.Run.CompletedStages.Add(stage.Id);
+            state.Run.CompletedStageOrder.Add(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
+            var session=new GameSession(state,content);
+            var start=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);
+            session.MarkOfflineDeparture(start);
+            var first=session.SettleOfflineReturn(start.AddHours(1),balance,new Rewards());
+            var firstOffer=session.ReadAdvertisements().Offer;
+            Assert.That(firstOffer,Is.Not.Null);
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.Zero));
+            session=Reload(session);
+            session.MarkOfflineDeparture(start.AddHours(1));
+            var second=session.SettleOfflineReturn(start.AddHours(2),balance,new Rewards());
+            session=Reload(session);
+            var combined=session.ReadAdvertisements().Offer;
+            Assert.That(combined.Exp,Is.EqualTo(first.ExpGranted.Add(second.ExpGranted)));
+            Assert.That(combined.EligibleSeconds,Is.EqualTo(7200m));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.Zero));
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("claim-two-periods",session.ReadView().Revision,combined.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(combined.Exp));
+            Assert.That(session.ReadAdvertisements().Offer,Is.Null);
+        }
+        [Test] public void PendingCapKeepsFractionalSecondsAcrossReturns()
+        {
+            var state=State();
+            var stage=content.Stages[state.Run.SelectedStageId];
+            state.Run.CompletedStages.Add(stage.Id);
+            state.Run.CompletedStageOrder.Add(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
+            var session=new GameSession(state,content);
+            var start=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);
+            var secondStart=start.AddHours(1).AddMilliseconds(500);
+            session.MarkOfflineDeparture(start);
+            var first=session.SettleOfflineReturn(secondStart,balance,new Rewards());
+            session=Reload(session);
+            Assert.That(session.ReadAdvertisements().Offer.EligibleSeconds,Is.EqualTo(3600.5m));
+            session.MarkOfflineDeparture(secondStart);
+            var second=session.SettleOfflineReturn(start.AddHours(4),balance,new Rewards());
+            var fullOffer=session.ReadAdvertisements().Offer;
+            Assert.That(fullOffer.EligibleSeconds,Is.EqualTo(10800m));
+            Assert.That(first.VirtualClears+second.VirtualClears,Is.EqualTo(90));
+            session.MarkOfflineDeparture(start.AddHours(4));
+            var empty=session.SettleOfflineReturn(start.AddHours(5),balance,new Rewards());
+            Assert.That(empty.VirtualClears,Is.Zero);
+            Assert.That(session.ReadAdvertisements().Offer.SettlementId,Is.EqualTo(fullOffer.SettlementId));
+            Assert.That(session.ReadAdvertisements().Offer.Exp,Is.EqualTo(fullOffer.Exp));
+        }
+        [Test] public void ZeroExpItemPeriodPreservesPendingExpAndCreditsCollectionsAtClaim()
+        {
+            var state=State();
+            var stage=content.Stages[state.Run.SelectedStageId];
+            state.Run.CompletedStages.Add(stage.Id);
+            state.Run.CompletedStageOrder.Add(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
+            var session=new GameSession(state,content);
+            var start=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);
+            session.MarkOfflineDeparture(start);
+            var first=session.SettleOfflineReturn(start.AddHours(1),balance,new Rewards());
+            session.MarkOfflineDeparture(start.AddHours(1));
+            var second=session.SettleOfflineReturn(start.AddHours(2),balance,new ZeroExpRewards(Named()));
+            session=Reload(session);
+            var offer=session.ReadAdvertisements().Offer;
+            Assert.That(offer.Exp,Is.EqualTo(first.ExpGranted));
+            Assert.That(second.ExpGranted,Is.EqualTo(GameNumber.Zero));
+            Assert.That(offer.Batches.Sum(batch=>batch.Clears),Is.EqualTo(first.VirtualClears+second.VirtualClears));
+            Assert.That(offer.Batches.Sum(batch=>batch.Items.Count),Is.EqualTo(second.ItemsGranted));
+            Assert.That(session.ReadPendingEquipment(balance).Count,Is.Zero);
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("zero-exp-claim",session.ReadView().Revision,offer.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(first.ExpGranted));
+            Assert.That(session.ReadPendingEquipment(balance).Count,Is.EqualTo(second.ItemsGranted));
+            Assert.That(Row(session,"C001").Counter,Is.EqualTo(first.VirtualClears+second.VirtualClears));
+        }
+        [Test] public void ZeroExpClearStillWaitsToCreditCollection()
+        {
+            var state=State();
+            var stage=content.Stages[state.Run.SelectedStageId];
+            state.Run.CompletedStages.Add(stage.Id);
+            state.Run.CompletedStageOrder.Add(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
+            var session=new GameSession(state,content);
+            var start=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);
+            session.MarkOfflineDeparture(start);
+            var settlement=session.SettleOfflineReturn(start.AddHours(1),balance,new ZeroExpRewards());
+            session=Reload(session);
+            var offer=session.ReadAdvertisements().Offer;
+            Assert.That(offer.Exp,Is.EqualTo(GameNumber.Zero));
+            Assert.That(settlement.VirtualClears,Is.GreaterThan(0));
+            Assert.That(Row(session,"C001").Counter,Is.Zero);
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("zero-clear",session.ReadView().Revision,offer.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(Row(session,"C001").Counter,Is.EqualTo(settlement.VirtualClears));
+        }
+        [Test] public void PendingAdSettlementPaysOldReceiptAndKeepsNewPeriod()
+        {
+            var state=State();
+            var stage=content.Stages[state.Run.SelectedStageId];
+            state.Run.CompletedStages.Add(stage.Id);
+            state.Run.CompletedStageOrder.Add(stage.Id);
+            state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
+            var session=new GameSession(state,content);
+            var start=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);
+            session.MarkOfflineDeparture(start);
+            var first=session.SettleOfflineReturn(start.AddHours(1),balance,new Rewards());
+            var oldOffer=session.ReadAdvertisements().Offer;
+            Assert.That(session.Execute(new StartAdvertisementCommand("start-ad",session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,oldOffer.SettlementId,0)).Status,Is.EqualTo(CommandStatus.Applied));
+            session.MarkOfflineDeparture(start.AddHours(1));
+            var second=session.SettleOfflineReturn(start.AddHours(2),balance,new Rewards());
+            session=Reload(session);
+            var attempt=session.ReadAdvertisements().Attempt;
+            Assert.That(session.Execute(new AdvertisementCommand("verified",session.ReadView().Revision,attempt.Id,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(first.ExpGranted.Add(first.ExpGranted)));
+            var remaining=session.ReadAdvertisements().Offer;
+            Assert.That(remaining.Exp,Is.EqualTo(second.ExpGranted));
+            Assert.That(remaining.Batches.Sum(batch=>batch.Clears),Is.EqualTo(second.VirtualClears));
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("new-claim",session.ReadView().Revision,remaining.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(first.ExpGranted.Add(first.ExpGranted).Add(second.ExpGranted)));
         }
         [Test] public void RejectedRewardTransactionCannotCreditCollectionsOrQueue()
         {
@@ -164,7 +297,7 @@ namespace IBM.Tests.EditMode
             var restored=new GameSession(dto.ToState(content,versions),content);
             Assert.That(restored.PortableEquipUnlocked,Is.True);Assert.That(Row(restored,"C002").Claimed,Is.EqualTo(3));Assert.That(restored.ReadCollections().Vitality,Is.EqualTo(before));
             Assert.That(Claim(restored,"C002",3).Status,Is.EqualTo(CommandStatus.Rejected));
-            Assert.That(GameSnapshotDto.FromState(restored.CaptureAtSafePoint(),content.MechanicalHash).collectionRulesVersion,Is.EqualTo(2));
+            Assert.That(GameSnapshotDto.FromState(restored.CaptureAtSafePoint(),content.MechanicalHash).collectionRulesVersion,Is.EqualTo(CollectionRules.Version));
             Assert.Throws<ArgumentException>(()=>new CollectionTierReward(CollectionBonus.PortableEquip,1.01,GameNumber.Create(101,-2)));
         }
         [Test] public void LiveVitClaimRebasesCombatAndProductionExpUsesOnlyClaimedFactors()
@@ -176,7 +309,7 @@ namespace IBM.Tests.EditMode
             Assert.That(Claim(s,"C005",1).Status,Is.EqualTo(CommandStatus.Applied));var hero=s.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero);
             Assert.That(hero.MaxHp.CompareTo(hp),Is.GreaterThan(0));Assert.That(hero.MaxHp,Is.EqualTo(new CatalogHeroStatSnapshotProvider(content,balance).Resolve(s.CaptureAtSafePoint()).MaxHp));
             Assert.That(s.ReadHeroScreen(balance,1).PrimaryParameters[(int)PrimaryStatKind.Vitality].Value,Is.EqualTo(vitality.Multiply(GameNumber.Create(11,-1))));
-            Assert.That(hero.Hp.Divide(hero.MaxHp).ToBoundedDouble(),Is.EqualTo(.5).Within(1e-12));
+            Assert.That(hero.Hp,Is.EqualTo(hp.Divide(GameNumber.FromInt64(2))));
             var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));var e=content.Encounters[content.Stages[content.StartingStageId].EncounterIds[0]];
             Assert.That(policy.Resolve(e,s.CaptureAtSafePoint(),new Pcg32(1,2)).ExpGranted,Is.EqualTo(e.ExpBudget));Claim(s,"C001",1);
             Assert.That(policy.Resolve(e,s.CaptureAtSafePoint(),new Pcg32(1,2)).ExpGranted,Is.EqualTo(e.ExpBudget.Multiply(GameNumber.Create(101,-2))));

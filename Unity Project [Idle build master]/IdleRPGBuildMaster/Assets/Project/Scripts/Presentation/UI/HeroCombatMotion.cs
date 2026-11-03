@@ -205,7 +205,9 @@ namespace IBM.Presentation.UI
                 {
                     float angle=83*Mathf.SmoothStep(0,1,heroFall);
                     var body=actor.visual.body.transform;
-                    body.localPosition=GroundedOffset(visible,angle);
+                    // The cloak extends below the body silhouette when lying down.
+                    // Settle the whole pose slightly lower as the fall completes.
+                    body.localPosition=GroundedOffset(visible,angle)+Vector3.down*(visible.height*.035f*Mathf.SmoothStep(0,1,heroFall));
                     body.localRotation=Quaternion.Euler(0,0,angle);
                     body.localScale=Vector3.one;
                     return;

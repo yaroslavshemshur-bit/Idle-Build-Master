@@ -146,7 +146,7 @@ namespace IBM.Tests.EditMode
             var current=new GameSession(State(),content);
             Assert.That(current.Execute(Command(current,"P010")).Reason,Is.EqualTo("PowerNotOffered"));
         }
-        [Test] public void OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsHpRatio()
+        [Test] public void OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsAbsoluteHp()
         {
             var session=new GameSession(State(4),content);
             var loop=new CatalogGameplayLoop(session,content,balance,new NearestCombatTargetPolicy(),new WeightedPowerOfferPolicy(content,balance),
@@ -161,7 +161,7 @@ namespace IBM.Tests.EditMode
             var snapshot=session.CaptureAtSafePoint();
             var expected=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(snapshot.Run,snapshot.Combat,snapshot.Account).MaxHp;
             Assert.That(after.MaxHp,Is.EqualTo(expected));Assert.That(after.MaxHp.CompareTo(hero.MaxHp),Is.GreaterThan(0));
-            Assert.That(after.Hp.Divide(after.MaxHp).ToBoundedDouble(),Is.EqualTo(hero.Hp.Divide(hero.MaxHp).ToBoundedDouble()).Within(.00001));
+            Assert.That(after.Hp,Is.EqualTo(hero.Hp));
             loop.Advance(SimDuration.FromSeconds(.1));Assert.That(session.CombatMicroseconds,Is.GreaterThan(before));
         }
         sealed class FailedTransition:IEquipmentTransitionPolicy

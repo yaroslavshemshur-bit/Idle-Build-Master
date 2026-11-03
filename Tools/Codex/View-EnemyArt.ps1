@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet(2,3,4)][int]$Location=2,
+    [ValidateRange(1,8)][int]$Location=2,
     [ValidateSet('single','group','boss','pilot','action','fast','swarm','armored','elite')][string]$Encounter='single',
     [string]$BuildDirectory=$PSScriptRoot,
     [string]$CaptureDirectory

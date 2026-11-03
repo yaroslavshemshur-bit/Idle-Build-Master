@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using IBM.Application;
@@ -29,6 +30,29 @@ namespace IBM.Tests.EditMode
         }
         [TearDown] public void Cleanup(){if(root!=null)UnityEngine.Object.DestroyImmediate(root);GameLocalization.SetLanguage(language);}
         static void Set(object obj,string prop,object value)=>obj.GetType().GetProperty(prop).SetValue(obj,value);
+        static void AssertPortraitCropMatchesVisiblePixels(CombatParticipantImage portrait)
+        {
+            var sprite=portrait.sprite;Assert.That(sprite,Is.Not.Null);
+            var crop=portrait.art.Bounds(sprite);
+            var texture=new Texture2D(2,2);
+            try
+            {
+                ImageConversion.LoadImage(texture,File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite.texture)));
+                var rect=sprite.rect;var pixels=texture.GetPixels32();
+                int x0=Mathf.CeilToInt(rect.xMin),y0=Mathf.CeilToInt(rect.yMin);
+                int x1=Mathf.FloorToInt(rect.xMax),y1=Mathf.FloorToInt(rect.yMax);
+                int left=x1,bottom=y1,right=x0,top=y0;
+                for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++)if(pixels[y*texture.width+x].a>16)
+                {left=Mathf.Min(left,x);bottom=Mathf.Min(bottom,y);right=Mathf.Max(right,x+1);top=Mathf.Max(top,y+1);}
+                Assert.That(right,Is.GreaterThan(left),"Portrait has no visible pixels.");
+                Assert.That(top,Is.GreaterThan(bottom),"Portrait has no visible pixels.");
+                Assert.That(crop.x*rect.width+rect.x,Is.EqualTo(left).Within(.01f));
+                Assert.That(crop.y*rect.height+rect.y,Is.EqualTo(bottom).Within(.01f));
+                Assert.That(crop.width*rect.width,Is.EqualTo(right-left).Within(.01f));
+                Assert.That(crop.height*rect.height,Is.EqualTo(top-bottom).Within(.01f));
+            }
+            finally{UnityEngine.Object.DestroyImmediate(texture);}
+        }
         GameState State(bool boss=true,bool powers=false)
         {
             var stage=boss?content.Stages.Values.First(s=>s.IsBossStage).Id:content.StartingStageId;
@@ -189,7 +213,7 @@ namespace IBM.Tests.EditMode
             Assert.That(v.GetComponentsInChildren<CombatParticipantImage>(true).All(i=>i==v.portrait),Is.True,"Icons must use ordinary Images; only portraits may crop");
             Assert.That(v.typeLabel.transform.parent.GetComponent<RectTransform>().rect.width,Is.LessThan(v.identityRect.rect.width*.8f));
             Assert.That(v.portrait,Is.TypeOf<CombatParticipantImage>());
-            Assert.That(((CombatParticipantImage)v.portrait).art.Bounds(v.portrait.sprite).height,Is.LessThan(.95f),"Transparent portrait margins must be removed");
+            AssertPortraitCropMatchesVisiblePixels((CombatParticipantImage)v.portrait);
             foreach(var text in new[]{v.hint,v.currentProgress,v.currentPhase,v.nameLabel}.Concat(v.phases.SelectMany(p=>new[]{p.title,p.description})))
                 Assert.That(text.rectTransform.rect.height,Is.GreaterThanOrEqualTo(text.GetPreferredValues(text.text,text.rectTransform.rect.width,Mathf.Infinity).y-.5f),text.name);
             Assert.That(v.breakFill.transform.parent.parent.parent,Is.EqualTo(v.currentProgress.transform.parent));

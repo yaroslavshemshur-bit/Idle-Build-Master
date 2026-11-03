@@ -80,8 +80,8 @@ namespace IBM.Tests.EditMode
             for(int count=1;count<=3;count++)for(int slot=0;slot<count;slot++)
                 Assert.That(CombatComposition.Foot(safe,slot,false,out _,count),Is.EqualTo(CombatComposition.Foot(safe,slot,false,out _,3)));
         }
-        [Test] public void NewCatalogHas404EncountersAndOnlyOneToThreeEnemies()
-        {var f=new CE12Fixture();Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(404));Assert.That(f.Catalog.Encounters.Values.All(x=>x.EnemyIds.Count>=1&&x.EnemyIds.Count<=3),Is.True);}
+        [Test] public void NewCatalogHas808EncountersAndOnlyOneToThreeEnemies()
+        {var f=new CE12Fixture();Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(808));Assert.That(f.Catalog.Encounters.Values.All(x=>x.EnemyIds.Count>=1&&x.EnemyIds.Count<=3),Is.True);}
         [Test] public void FourthEnemyFailsAuthoringPublication()
         {
             var f=new CE12Fixture();var copy=UnityEngine.Object.Instantiate(f.Asset);
@@ -91,35 +91,16 @@ namespace IBM.Tests.EditMode
         }
         [TestCase("clean")][TestCase("boss")][TestCase("four")][TestCase("five")][TestCase("six")]
         [TestCase("partial-four")][TestCase("partial-five")][TestCase("partial-six")][TestCase("completed")]
-        public void ApprovedOldSaveRetainsEveryFieldAndCanReload(string kind)
+        public void HistoricalSaveIsRejectedWithoutMigrationAndItsBytesRemainIntact(string kind)
         {
             var f=new CE12Fixture();var bytes=File.ReadAllBytes(Path.Combine(Evidence,"old-saves",kind+".bin"));
-            var loaded=f.Binding.Codec.Decode(bytes,f.Catalog,f.Versions);
-            Assert.That(loaded.RequiresVerifiedMigration,Is.True);
-            var old=JsonUtility.FromJson<Envelope>(System.Text.Encoding.UTF8.GetString(bytes));
-            var payload=JsonUtility.FromJson<Envelope>(System.Text.Encoding.UTF8.GetString(f.Encode(loaded))).payloadJson;
-            Assert.That(payload,Is.EqualTo(old.payloadJson.Replace("479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23",f.Catalog.MechanicalHash)));
-            f.Reload(loaded);f.Reload(loaded);
-            string profile=Path.Combine(Path.GetTempPath(),"IBM-three-save-"+Guid.NewGuid().ToString("N"));
-            var store=new FileSaveStore(profile);store.Commit(bytes);store.Commit(f.Encode(loaded));
-            var disk=f.Binding.Codec.Decode(store.ReadCandidatesNewestFirst()[0],f.Catalog,f.Versions);
-            Assert.That(f.Encode(disk),Is.EqualTo(f.Encode(loaded)));
+            Assert.Throws<IncompatibleSaveException>(()=>f.Binding.Codec.Decode(bytes,f.Catalog,f.Versions));
             Assert.That(File.ReadAllBytes(Path.Combine(Evidence,"old-saves",kind+".bin")),Is.EqualTo(bytes));
-            if(loaded.Combat.Active)
-            {
-                var session=f.Binding.CreateSession(loaded);var encounter=loaded.Combat.EncounterId;
-                for(int i=0;i<200&&session.CaptureAtSafePoint().Combat.EncounterId==encounter;i++)
-                {f.Loop(session).Advance(SimDuration.FromSeconds(.1));f.Reload(session.CaptureAtSafePoint());}
-                var next=session.CaptureAtSafePoint();
-                Assert.That(next.Combat.EncounterId!=encounter||!next.Combat.Active,Is.True,"Old battle must complete");
-                if(next.Combat.EncounterId!=encounter)Assert.That(next.Combat.Actors.Count(x=>!x.IsHero),Is.LessThanOrEqualTo(3));
-            }
         }
         [Serializable] sealed class Envelope{public string payloadJson;}
-        [Test] public void CompletedOldBattlePaysExactlyOnceAcrossReload()
+        [Test] public void CompletedCurrentBattlePaysExactlyOnceAcrossReload()
         {
-            var f=new CE12Fixture();var bytes=File.ReadAllBytes(Path.Combine(Evidence,"old-saves","completed.bin"));
-            var state=f.Binding.Codec.Decode(bytes,f.Catalog,f.Versions);var session=f.Binding.CreateSession(state);
+            var f=new CE12Fixture();var state=f.Cleared(f.Prepare(f.State()));var session=f.Binding.CreateSession(state);
             var first=session.ResolveEncounterClear(f.Rewards);Assert.That(first.Applied,Is.True);
             var paid=f.Reload(session.CaptureAtSafePoint());var again=f.Binding.CreateSession(paid);
             var second=again.ResolveEncounterClear(f.Rewards);Assert.That(second.Applied,Is.False);

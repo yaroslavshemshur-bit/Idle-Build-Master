@@ -225,7 +225,8 @@ namespace IBM.Tests.EditMode
             }
             state=session.CaptureAtSafePoint();Assert.That(state.Account.UnlockedPowers.IsSupersetOf(f.Fragments.Select(x=>Id(x.contentId))),Is.True);
             var choice=new ChoosePowerCommand("old-offer-choice",state.Revision,offer[0]);
-            Assert.That(session.Execute(choice).Status,Is.EqualTo(CommandStatus.Applied));
+            var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(f.Catalog,f.Balance),new RelativeCombatClockAdjustment(f.Balance,0,1));
+            Assert.That(session.Execute(choice,equipmentTransition:transition).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.Execute(choice).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
             session.GenerateNextPowerOffer(policy);state=Reload(session.CaptureAtSafePoint());
             Assert.That(state.Run.ActivePowerOfferMilestoneId,Is.EqualTo(Id("location-02.choice-depth-101")));

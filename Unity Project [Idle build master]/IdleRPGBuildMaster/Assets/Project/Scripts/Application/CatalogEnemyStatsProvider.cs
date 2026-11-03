@@ -24,7 +24,9 @@ namespace IBM.Application
                 if (active.OwnerActorId == actor.InstanceId)
                 {
                     var effect = _content.Effects[active.DefinitionId];
-                    if (effect.Operation != EffectOperation.ModifyStat) throw new NotSupportedException("Enemy effect is not a stat modifier.");
+                    // Stun and other timed actions may be active on an enemy without
+                    // changing its derived stats. Their handlers own those effects.
+                    if (effect.Operation != EffectOperation.ModifyStat) continue;
                     for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
                         effect.StatKind, effect.Magnitude, effect.SourceStat));
                 }

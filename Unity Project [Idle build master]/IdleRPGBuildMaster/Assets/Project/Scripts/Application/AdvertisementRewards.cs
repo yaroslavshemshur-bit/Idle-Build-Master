@@ -8,8 +8,28 @@ namespace IBM.Application
     public sealed class OfflineRewardOffer
     {
         public long Sequence; public string SettlementId, RunId;
-        public int AppliedCapSeconds; public GameNumber Exp;
-        public OfflineRewardOffer Copy()=>(OfflineRewardOffer)MemberwiseClone();
+        public int AppliedCapSeconds; public decimal EligibleSeconds; public GameNumber Exp;
+        public bool IncludesPendingAttempt;
+        public System.Collections.Generic.List<OfflineRewardBatch> Batches=new System.Collections.Generic.List<OfflineRewardBatch>();
+        public OfflineRewardOffer Copy()
+        {
+            var copy=(OfflineRewardOffer)MemberwiseClone();
+            copy.Batches=new System.Collections.Generic.List<OfflineRewardBatch>();
+            foreach(var batch in Batches)copy.Batches.Add(batch.Copy());
+            return copy;
+        }
+    }
+    public sealed class OfflineRewardBatch
+    {
+        public ContentId StageId;
+        public long Clears;
+        public System.Collections.Generic.List<ItemInstanceState> Items=new System.Collections.Generic.List<ItemInstanceState>();
+        public OfflineRewardBatch Copy()
+        {
+            var copy=new OfflineRewardBatch{StageId=StageId,Clears=Clears};
+            foreach(var item in Items)copy.Items.Add(item.Copy());
+            return copy;
+        }
     }
     public sealed class AdvertisementAttempt
     {
@@ -46,12 +66,12 @@ namespace IBM.Application
             }
         }
         void ValidateOffer(OfflineRewardOffer offer,string run)
-        {if(offer!=null&&(offer.Sequence<=0||offer.Sequence>SettlementSequence||string.IsNullOrEmpty(offer.SettlementId)||offer.RunId!=run||offer.Exp.CompareTo(GameNumber.Zero)<=0||offer.AppliedCapSeconds<=0))throw new InvalidOperationException("Invalid offline offer.");}
+        {if(offer!=null&&(offer.Sequence<=0||offer.Sequence>SettlementSequence||string.IsNullOrEmpty(offer.SettlementId)||offer.RunId!=run||offer.Exp.CompareTo(GameNumber.Zero)<0||offer.AppliedCapSeconds<=0||offer.EligibleSeconds<0||offer.EligibleSeconds>offer.AppliedCapSeconds||offer.Batches==null))throw new InvalidOperationException("Invalid offline offer.");}
         public static string AttemptId(string profile,long sequence)=>profile+"/ad/"+sequence.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        internal void Settle(string id,string run,int cap,GameNumber exp)
+        internal void Settle(string id,string run,int cap,GameNumber exp,bool hasItems=false)
         {
             SettlementSequence=checked(SettlementSequence+1);
-            if(exp.CompareTo(GameNumber.Zero)>0)Offer=new OfflineRewardOffer{Sequence=SettlementSequence,SettlementId=id,RunId=run,AppliedCapSeconds=cap,Exp=exp};
+            if(exp.CompareTo(GameNumber.Zero)>0||hasItems)Offer=new OfflineRewardOffer{Sequence=SettlementSequence,SettlementId=id,RunId=run,AppliedCapSeconds=cap,Exp=exp};
         }
     }
     public sealed class StartAdvertisementCommand:GameCommand
@@ -61,6 +81,11 @@ namespace IBM.Application
         {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;WithoutVideo=withoutVideo;}
     }
     public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon }
+    public sealed class ClaimOfflineRewardCommand:GameCommand
+    {
+        public readonly long OfferSequence;
+        public ClaimOfflineRewardCommand(string op,long revision,long sequence):base(op,revision)=>OfferSequence=sequence;
+    }
     public sealed class AdvertisementCommand:GameCommand
     {
         public string AttemptId;public AdvertisementAction Action;public AdvertisementOutcome Outcome;
@@ -101,7 +126,7 @@ namespace IBM.Application
                 if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
                 else
                 {
-                    draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
+                    GrantOfflineReward(draft,offer,true);
                     ads.PaidSettlementSequence=offer.Sequence;
                     ads.Offer=null;
                 }
@@ -111,6 +136,35 @@ namespace IBM.Application
             ads.Attempt=new AdvertisementAttempt{Sequence=ads.AttemptSequence,Id=AdvertisementRewards.AttemptId(c.ProfileId,ads.AttemptSequence),
                 ProfileId=c.ProfileId,RunId=c.RunId,Placement=c.Placement,TargetId=c.SettlementId,State=AdvertisementState.Showing,Reward=c.Placement=="offline.exp"?offer.Copy():null};
             return null;
+        }
+        string ClaimOfflineReward(GameState draft,ClaimOfflineRewardCommand c)
+        {
+            var ads=draft.Account.Advertisements;
+            if(ads.Pending)return "AdPending";
+            if(ads.Offer==null||ads.Offer.Sequence!=c.OfferSequence)return "OfflineOfferExpired";
+            GrantOfflineReward(draft,ads.Offer,false);
+            ads.PaidSettlementSequence=ads.Offer.Sequence;
+            ads.Offer=null;
+            return null;
+        }
+        void GrantOfflineReward(GameState draft,OfflineRewardOffer offer,bool doubled)
+        {
+            draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
+            if(doubled)draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
+            foreach(var batch in offer.Batches)
+            {
+                var stage=_catalog.Stages[batch.StageId];
+                CollectionRules.Credit(draft,stage,batch.Items,batch.Clears);
+                foreach(var item in batch.Items)
+                {
+                    if(draft.Run.NextItemSequence==ulong.MaxValue)throw new InvalidOperationException("Item sequence exhausted.");
+                    var granted=item.Copy();
+                    granted.InstanceId=draft.Run.NextItemSequence++;
+                    granted.SourceLocationId=stage.LocationId;
+                    draft.Run.Inventory.Add(granted);
+                    draft.Run.PendingEquipment.Add(granted.InstanceId);
+                }
+            }
         }
         string ApplyAdvertisement(GameState draft,AdvertisementCommand c)
         {
@@ -135,11 +189,24 @@ namespace IBM.Application
                     if(a.Placement=="reset.carry")
                     {if(a.TargetId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";draft.Run.TemporaryCarry=true;}
                     else
-                    {if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";draft.Run.Exp=draft.Run.Exp.Add(a.Reward.Exp);ads.PaidSettlementSequence=a.Reward.Sequence;}
+                    {
+                        if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";
+                        GrantOfflineReward(draft,a.Reward,true);
+                        ads.PaidSettlementSequence=a.Reward.Sequence;
+                        if(ads.Offer?.IncludesPendingAttempt==true&&ads.Offer.SettlementId!=a.Reward.SettlementId)
+                        {
+                            var remaining=ads.Offer;
+                            remaining.Exp=remaining.Exp.Subtract(a.Reward.Exp);
+                            remaining.EligibleSeconds-=a.Reward.EligibleSeconds;
+                            remaining.Batches.RemoveRange(0,a.Reward.Batches.Count);
+                            remaining.IncludesPendingAttempt=false;
+                            if(remaining.Exp.CompareTo(GameNumber.Zero)==0&&remaining.Batches.Count==0)ads.Offer=null;
+                        }
+                    }
                     a.State=AdvertisementState.Succeeded;break;
                 default:return "InvalidAdAction";
             }
-            if(a.Placement=="offline.exp"&&ads.Offer?.SettlementId==a.Reward.SettlementId)ads.Offer=null;
+            if(a.Placement=="offline.exp"&&a.State==AdvertisementState.Succeeded&&ads.Offer?.SettlementId==a.Reward.SettlementId)ads.Offer=null;
             return null;
         }
     }

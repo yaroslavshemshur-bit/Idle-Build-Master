@@ -16,8 +16,11 @@ namespace IBM.Presentation.UI
             float upper=lower-maxHeight-(62+12)*s;
             if(initialCount<=3)
             {
-                float middle=(upper+lower)/2;
-                float step=Mathf.Min(.125f*safe.width,(lower-upper)/2);
+                // Keep the approved wedge near 0.125W. Twelve scaled pixels
+                // clear the lower rear bar from the moving upper silhouette;
+                // the lower foot stays at its established AUTO clearance.
+                float step=.125f*safe.width+12*s;
+                float middle=lower-step;
                 float yWedge=middle+(slot==1&&!boss?-step:slot==2&&!boss?step:0);
                 float xWedge=slot<0?.17f:boss?.66f:slot==0?.63f:.81f;
                 if(slot>=0&&!boss)maxHeight*=1.25f;
@@ -37,8 +40,12 @@ namespace IBM.Presentation.UI
         }
         public static float HudOffset(Rect safe,int slot,int initialCount)
         {
-            if(initialCount>3||slot!=1)return 0;
+            if(initialCount>3)return 0;
             float s=safe.width/1206f;
+            // The upper rear sprite can brush the front health bar during an
+            // attack. A small left shift clears its actual opaque pixels.
+            if(slot==0&&initialCount>=2)return -14*s;
+            if(slot!=1)return 0;
             // The upper rear bar must end before the fixed chest column.
             return Mathf.Min(0,.86f*safe.width-8*s-(.81f*safe.width+205*s/2));
         }

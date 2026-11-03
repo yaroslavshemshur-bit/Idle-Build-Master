@@ -47,9 +47,10 @@ namespace IBM.Application
                         if(!_catalog.RewardProfiles.TryGetValue(encounterId,out var profile))continue;
                         foreach(var roll in profile.Rolls)
                         {
-                            if(roll.Procedural||roll.Chance<=0)continue;
+                            if(roll.Chance<=0)continue;
                             foreach(var entry in _catalog.LootTables[roll.LootTableId].Entries)
                             {
+                                if(_catalog.Items[entry.ItemId].EffectIds.Count==0)continue;
                                 bool discovered=CollectionRules.All.Any(c=>c.ItemId==entry.ItemId.Value&&CollectionRules.Counter(_state.Account,c.Id)>0)||
                                     _state.Run.Inventory.Any(x=>x.DefinitionId==entry.ItemId);
                                 if(discovered)known.Add(entry.ItemId.Value);else unknown=true;
@@ -85,12 +86,22 @@ namespace IBM.Application
             if(balance==null)return "BalanceRequired";
             draft.Run.SelectedStageId=command.StageId;draft.Run.AutoPush=false;
             draft.Account.DiscoveredStages.Add(command.StageId);
+            GameNumber? retainedHp=null;
+            foreach(var actor in draft.Combat.Actors)
+                if(actor.IsHero && actor.Life==ActorLifeState.Alive)retainedHp=actor.Hp;
             draft.Combat=new CombatState{Time=draft.Combat.Time};
             var stage=_catalog.Stages[command.StageId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             int Priority(string key)=>checked((int)balance.Require(new ContentId(key),BalanceValueKind.Integer).Number.ToBoundedDouble());
             draft.Combat=new CatalogEncounterFactory(_catalog,balance,Priority("gameplay.priority.attack"),Priority("gameplay.priority.boss")).Prepare(draft).Combat;
+            if(retainedHp.HasValue)
+            {
+                var hero=draft.Combat.Actors[0];
+                hero.Hp=GameNumber.Min(retainedHp.Value,hero.MaxHp);
+                hero.RegenAnchorHp=hero.Hp;
+                hero.RegenAnchorAt=draft.Combat.Time;
+            }
             return null;
         }
     }

@@ -604,11 +604,15 @@ namespace IBM.Application
             bool capped = false;
             GameNumber exp = GameNumber.Zero;
             int itemCount = 0;
+            var batch=new OfflineRewardBatch{StageId=stageId};
+            var pendingOffer=draft.Account.Advertisements.Offer;
+            decimal pendingSeconds=pendingOffer?.EligibleSeconds??0m;
+            decimal remainingCap=Math.Max(0m,draft.Offline.FrozenCapSeconds-pendingSeconds);
             if (!string.IsNullOrEmpty(stageId.Value))
             {
                 decimal residual = decimal.Parse(draft.Offline.Residual, NumberStyles.Float,
                     CultureInfo.InvariantCulture);
-                var calculation = OfflineCalculator.Calculate(now - through, residual, efficiencyModifier, balance, draft.Offline.FrozenCapSeconds);
+                var calculation = OfflineCalculator.Calculate(now-through, residual, efficiencyModifier, balance, remainingCap);
                 clears = calculation.VirtualClears;
                 capped = calculation.CapReached;
                 var stage = _catalog.Stages[stageId];
@@ -619,29 +623,34 @@ namespace IBM.Application
                     var reward = rewardPolicy.Resolve(encounter, frozen, random);
                     if (reward == null) throw new InvalidOperationException("Offline reward policy returned no plan.");
                     exp = exp.Add(reward.ExpGranted);
-                    CollectionRules.Credit(draft,stage,reward.Items,0);
                     foreach (var item in reward.Items)
                     {
                         if (item.InstanceId != 0 || item.ItemLevel < 1 || !_catalog.Items.ContainsKey(item.DefinitionId) ||
-                            item.AffixIds == null || draft.Run.NextItemSequence == ulong.MaxValue)
+                            item.AffixIds == null)
                             throw new InvalidOperationException("Offline reward policy returned an invalid item.");
                         ValidateItemAffixes(item, _catalog);
-                        var granted = item.Copy();
-                        granted.InstanceId = draft.Run.NextItemSequence++;
-                        granted.SourceLocationId = stage.LocationId;
-                        draft.Run.Inventory.Add(granted);
-                        draft.Run.PendingEquipment.Add(granted.InstanceId);
+                        batch.Items.Add(item.Copy());
                         itemCount = checked(itemCount + 1);
                     }
                 }
                 draft.Random.Offline.State = random.State;
-                CollectionRules.Credit(draft,stage,Array.Empty<ItemInstanceState>(),clears);
+                batch.Clears=clears;
                 draft.Offline.Residual = calculation.Residual.ToString(CultureInfo.InvariantCulture);
-                draft.Run.Exp = draft.Run.Exp.Add(exp);
             }
             draft.Offline.LastOperationId = "offline:" + through.Ticks.ToString(CultureInfo.InvariantCulture) +
                 ":" + now.Ticks.ToString(CultureInfo.InvariantCulture);
-            draft.Account.Advertisements.Settle(draft.Offline.LastOperationId,draft.Run.RunId,draft.Offline.FrozenCapSeconds,exp);
+            draft.Account.Advertisements.Settle(draft.Offline.LastOperationId,draft.Run.RunId,draft.Offline.FrozenCapSeconds,exp,clears>0);
+            if(draft.Account.Advertisements.Offer!=null)
+            {
+                if(draft.Account.Advertisements.Offer.Sequence!=pendingOffer?.Sequence)
+                    draft.Account.Advertisements.Offer.Exp=draft.Account.Advertisements.Offer.Exp.Add(frozen.Account.Advertisements.Offer?.Exp??GameNumber.Zero);
+                draft.Account.Advertisements.Offer.EligibleSeconds=(frozen.Account.Advertisements.Offer?.EligibleSeconds??0m)+Math.Min(remainingCap,Math.Max(0m,(now-through).Ticks/(decimal)TimeSpan.TicksPerSecond));
+                if(frozen.Account.Advertisements.Offer!=null)
+                    draft.Account.Advertisements.Offer.Batches=frozen.Account.Advertisements.Offer.Copy().Batches;
+                if(draft.Account.Advertisements.Attempt?.Pending==true&&draft.Account.Advertisements.Attempt.Placement=="offline.exp"&&pendingOffer!=null&&draft.Account.Advertisements.Offer.Sequence!=pendingOffer.Sequence)
+                    draft.Account.Advertisements.Offer.IncludesPendingAttempt=true;
+                if(batch.Clears>0||batch.Items.Count>0)draft.Account.Advertisements.Offer.Batches.Add(batch);
+            }
             draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
@@ -806,6 +815,8 @@ namespace IBM.Application
                 draft.Account.DefeatedBosses.Add(stage.Id);
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
+                ResetProgress.Credit(draft,_catalog,stage,1,1);
+                if(_progressExpAwards)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 stageCompleted = true;
             }
             else if (!wasCompleted)
@@ -983,9 +994,11 @@ namespace IBM.Application
             }
             if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
             if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
+            if(command is ClaimOfflineRewardCommand offlineClaim)return ClaimOfflineReward(draft,offlineClaim);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);
             if(command is FarmStageCommand farmStage)return FarmStage(draft,farmStage,purchaseBalance);
-            if(command is ConfirmResetCommand confirmedReset)return ConfirmReset(draft,confirmedReset,purchaseBalance);
+            if(command is ConfirmResetCommand confirmedReset)
+                return draft.Account.Advertisements.Pending?"AdPending":draft.Account.Advertisements.Offer!=null?"OfflineRewardPending":ConfirmReset(draft,confirmedReset,purchaseBalance);
             if(command is AcknowledgeResetResultCommand receipt)return AcknowledgeReset(draft,receipt);
             if(command is PurchaseResetUpgradeCommand resetPurchase)return PurchaseReset(draft,resetPurchase,equipmentTransition,purchaseBalance);
             if(command is ResolveEquipmentCommand decision)return ResolveEquipment(draft,decision,equipmentTransition);
@@ -995,6 +1008,7 @@ namespace IBM.Application
                 // Low-level lifecycle primitive retained for isolated legacy simulations.
                 // Production voluntary resets use ConfirmResetCommand and durable receipts.
                 if(draft.Account.Advertisements.Pending)return "AdPending";
+                if(draft.Account.Advertisements.Offer!=null)return "OfflineRewardPending";
                 draft.Account.Advertisements.Offer=null;
                 if (reset.NewRunId == draft.Run.RunId) return "RunIdNotNew";
                 if (draft.Account.CompletedRunCount == long.MaxValue) return "RunCountLimit";
@@ -1169,7 +1183,7 @@ namespace IBM.Application
                 index > 0 && run.CompletedStages.Contains(location.StageIds[index - 1]);
         }
 
-        // Stable ContentId order matches the existing world query (location-01..04).
+        // Stable ContentId order matches the authored location-01..08 world query.
         private LocationDefinition AdjacentLocation(ContentId locationId, bool next)
         {
             LocationDefinition result = null;

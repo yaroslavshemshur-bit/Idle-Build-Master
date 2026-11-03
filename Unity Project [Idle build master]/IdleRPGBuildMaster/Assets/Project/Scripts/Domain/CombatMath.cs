@@ -71,7 +71,8 @@ namespace IBM.Domain
             var high = N(balance, "combat.hit.max");
             if (low.Coefficient.Sign < 0 || high.CompareTo(GameNumber.One) > 0 || low.CompareTo(high) > 0)
                 throw new InvalidOperationException("Invalid authored hit bounds.");
-            double lowDouble = low.ToBoundedDouble(), highDouble = high.ToBoundedDouble();
+            double lowDouble = Math.Max(.05d, low.ToBoundedDouble()), highDouble = high.ToBoundedDouble();
+            highDouble = Math.Max(lowDouble, highDouble);
             if (attacker.Accuracy.CompareRatioTo(target.Evasion, low) <= 0) return lowDouble;
             if (attacker.Accuracy.CompareRatioTo(target.Evasion, high) >= 0) return highDouble;
             return Math.Max(lowDouble, Math.Min(highDouble, UnitRatio(attacker.Accuracy, target.Evasion)));
@@ -95,7 +96,7 @@ namespace IBM.Domain
             if (block.Coefficient.Sign < 0 || reference.Coefficient.Sign <= 0)
                 throw new ArgumentOutOfRangeException(nameof(block));
             if (block.CompareTo(reference) >= 0)
-                return 1d / (1d + UnitRatio(reference, block));
+                return Math.Min(.95d, 1d / (1d + UnitRatio(reference, block)));
             double ratio = UnitRatio(block, reference);
             return ratio / (1d + ratio);
         }
@@ -114,7 +115,8 @@ namespace IBM.Domain
                 throw new ArgumentOutOfRangeException(nameof(damage));
             var reference = N(balance, "combat.block.reference");
             if (reference.CompareTo(GameNumber.Zero) <= 0) throw new InvalidOperationException("Block reference must be positive.");
-            return damage.Multiply(reference.Divide(effectiveBlock.Add(reference)));
+            return GameNumber.Max(damage.Multiply(GameNumber.Parse("5", "-2")),
+                damage.Multiply(reference.Divide(effectiveBlock.Add(reference))));
         }
 
         public static GameNumber RebaseCurrentHp(GameNumber currentHp, GameNumber oldMaxHp, GameNumber newMaxHp)
@@ -122,8 +124,7 @@ namespace IBM.Domain
             if (oldMaxHp.CompareTo(GameNumber.Zero) <= 0 || newMaxHp.CompareTo(GameNumber.Zero) < 0 ||
                 currentHp.CompareTo(GameNumber.Zero) < 0 || currentHp.CompareTo(oldMaxHp) > 0)
                 throw new ArgumentOutOfRangeException(nameof(currentHp));
-            return GameNumber.Min(newMaxHp, GameNumber.Max(GameNumber.Zero,
-                currentHp.Divide(oldMaxHp).Multiply(newMaxHp)));
+            return GameNumber.Min(currentHp, newMaxHp);
         }
 
         // Resolve mitigation before HP clamping. The prevention callback sees the post-damage proposal

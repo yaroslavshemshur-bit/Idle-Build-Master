@@ -117,7 +117,7 @@ namespace IBM.Tests.EditMode
             Assert.That(ExecuteSettled(s,Buy(s,"vit")).Reason,Is.EqualTo("LiveBuildPolicyRequired"));
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
             Assert.That(ExecuteSettled(s,Buy(s,"vit"),transition).Status,Is.EqualTo(CommandStatus.Applied));
-            var hero=s.CaptureAtSafePoint().Combat.Actors[0];Assert.That(hero.Hp.Divide(hero.MaxHp),Is.EqualTo(GameNumber.Create(5,-1)));
+            var hero=s.CaptureAtSafePoint().Combat.Actors[0];Assert.That(hero.Hp,Is.EqualTo(combat.Actors[0].Hp));
             Assert.That(hero.MaxHp.CompareTo(combat.Actors[0].MaxHp),Is.GreaterThan(0));
         }
         [Test] public void CodecPersistsPermanentEconomySnapshotsAndRepeatProtectionAcrossNewRun()

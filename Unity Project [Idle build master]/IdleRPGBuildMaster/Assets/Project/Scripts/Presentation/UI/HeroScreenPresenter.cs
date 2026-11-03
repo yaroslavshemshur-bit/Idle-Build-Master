@@ -65,7 +65,7 @@ namespace IBM.Presentation.UI
             shop=ShopPanel.Ensure(view,catalog);shop.Bind(value as IShopScreenPort);
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
-            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Shop));
+            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>RewardsPanel.Ensure(view,catalog).Open());
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);

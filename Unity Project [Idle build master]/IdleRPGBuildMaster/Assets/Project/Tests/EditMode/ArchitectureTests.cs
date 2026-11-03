@@ -201,7 +201,13 @@ namespace IBM.Tests.EditMode
             Assert.That(resolved.MinDamage.ToBoundedDouble(), Is.EqualTo(112d));
             Assert.That(resolved.AttacksPerSecond, Is.EqualTo(Math.Log(1.01d, 2d)).Within(1e-10));
             Assert.That(CombatMath.RebaseCurrentHp(GameNumber.FromInt64(60), GameNumber.FromInt64(120),
-                GameNumber.FromInt64(240)).ToBoundedDouble(), Is.EqualTo(120d));
+                GameNumber.FromInt64(240)).ToBoundedDouble(), Is.EqualTo(60d));
+            var eighty=GameNumber.FromInt64(80);
+            var forty=GameNumber.FromInt64(40);
+            var hundred=GameNumber.FromInt64(100);
+            var sixty=GameNumber.FromInt64(60);
+            Assert.That(CombatMath.RebaseCurrentHp(CombatMath.RebaseCurrentHp(eighty,hundred,sixty),sixty,hundred),Is.EqualTo(sixty));
+            Assert.That(CombatMath.RebaseCurrentHp(CombatMath.RebaseCurrentHp(forty,hundred,sixty),sixty,hundred),Is.EqualTo(forty));
             Assert.That(CombatMath.DeathRegenerationPerSecond(stats, balance).ToBoundedDouble(), Is.EqualTo(11d));
             var damage = CombatMath.ResolveDamage(GameNumber.FromInt64(100), stats.Block,
                 GameNumber.FromInt64(60), stats.MaxHp, balance, proposal =>
@@ -576,15 +582,17 @@ namespace IBM.Tests.EditMode
             var state = new GameState(new AccountState("batch-profile"), new RunState("batch-run", Stage),
                 ClearedEncounter(Encounter), new VersionStamp(1, 1, 1, Pcg32.AlgorithmVersion, "test-content"),
                 SessionRandomState.Create(19), new OfflineAccountingState());
+            state.Combat.Actors[0].MaxHp=CombatMath.Baseline(PrimaryStatProgression.Resolve(state.Run,balance),balance).MaxHp;
             var session = new GameSession(state, catalog);
             session.ResolveEncounterClear();
+            var purchaseTransition=new CombatBuildTransition(new BaselineHeroStatSnapshotProvider(balance),new RecordingClockAdjustment());
             long revision = session.ReadView().Revision;
             var rejected = session.Execute(new BuyStatUpgradeCommand("too-many", revision, PrimaryStatKind.Strength, 10), purchaseBalance: balance);
             Assert.That(rejected.Status, Is.EqualTo(CommandStatus.Rejected));
             Assert.That(session.ReadView().Exp, Is.EqualTo(GameNumber.FromInt64(10)));
             Assert.That(session.ReadView().Revision, Is.EqualTo(revision));
             var command = new BuyStatUpgradeCommand("two", revision, PrimaryStatKind.Strength, 2);
-            Assert.That(session.Execute(command, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.Execute(command, purchaseBalance: balance, primaryStatTransition: purchaseTransition).Status, Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.ReadView().Exp, Is.EqualTo(GameNumber.FromInt64(5)));
             Assert.That(session.CaptureAtSafePoint().Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Strength)], Is.EqualTo(2));
             Assert.That(session.Execute(command, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
@@ -600,17 +608,19 @@ namespace IBM.Tests.EditMode
             var versions = new VersionStamp(1, 1, 1, Pcg32.AlgorithmVersion, "test-content");
             var state = new GameState(new AccountState("profile"), new RunState("run", Stage),
                 ClearedEncounter(Encounter), versions, SessionRandomState.Create(19), new OfflineAccountingState());
+            state.Combat.Actors[0].MaxHp=CombatMath.Baseline(PrimaryStatProgression.Resolve(state.Run,balance),balance).MaxHp;
             var session = new GameSession(state, catalog);
             session.ResolveEncounterClear();
+            var purchaseTransition=new CombatBuildTransition(new BaselineHeroStatSnapshotProvider(balance),new RecordingClockAdjustment());
             var firstRevision = session.ReadView().Revision;
             var first = session.Execute(new BuyStatUpgradeCommand("str-1", firstRevision, PrimaryStatKind.Strength),
-                purchaseBalance: balance);
+                purchaseBalance: balance, primaryStatTransition: purchaseTransition);
             Assert.That(first.Status, Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.CaptureAtSafePoint().Run.Exp.ToBoundedDouble(), Is.EqualTo(9d));
             Assert.That(session.Execute(new BuyStatUpgradeCommand("str-1", firstRevision, PrimaryStatKind.Strength),
-                purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
+                purchaseBalance: balance, primaryStatTransition: purchaseTransition).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
             Assert.That(session.Execute(new BuyStatUpgradeCommand("str-2", first.Revision, PrimaryStatKind.Strength),
-                purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.Applied));
+                purchaseBalance: balance, primaryStatTransition: purchaseTransition).Status, Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.CaptureAtSafePoint().Run.Exp.ToBoundedDouble(), Is.EqualTo(5d));
             var primary = PrimaryStatProgression.Resolve(session.CaptureAtSafePoint().Run, balance);
             Assert.That(primary.Strength.ToBoundedDouble(), Is.EqualTo(3d));
@@ -668,8 +678,8 @@ namespace IBM.Tests.EditMode
             Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied));
             var hero = live.CaptureAtSafePoint().Combat.Actors.Single(actor => actor.IsHero);
             Assert.That(hero.MaxHp.ToBoundedDouble(), Is.EqualTo(220d));
-            Assert.That(hero.Hp.ToBoundedDouble(), Is.EqualTo(110d));
-            Assert.That(hero.RegenAnchorHp.ToBoundedDouble(), Is.EqualTo(110d));
+            Assert.That(hero.Hp.ToBoundedDouble(), Is.EqualTo(60d));
+            Assert.That(hero.RegenAnchorHp.ToBoundedDouble(), Is.EqualTo(60d));
             Assert.That(clocks.CallCount, Is.EqualTo(1));
         }
 
@@ -1040,6 +1050,9 @@ namespace IBM.Tests.EditMode
             var run = new RunState("run", Stage);
             run.OwnedPowers.Add(powerId);
             var modifiers = new CatalogAttackModifierPolicy(catalog, run);
+            var incoming=new ActorState { InstanceId=2, DefinitionId=Enemy, Life=ActorLifeState.Alive };
+            Assert.That(modifiers.ReplaceTarget(incoming,1,new FixedRandomStream(.949,0)),Is.EqualTo(2));
+            Assert.That(modifiers.ReplaceTarget(incoming,1,new FixedRandomStream(.95,0)),Is.EqualTo(1));
             var heroStats = new DerivedStats(GameNumber.Zero, GameNumber.Zero, GameNumber.FromInt64(100),
                 GameNumber.Zero, GameNumber.FromInt64(100), GameNumber.FromInt64(100), GameNumber.Zero, 0d);
             var enemyStats = new DerivedStats(GameNumber.FromInt64(200), GameNumber.FromInt64(200),
@@ -1058,8 +1071,8 @@ namespace IBM.Tests.EditMode
                 100, new PerActorStatsProvider(heroStats, enemyStats), new FirstOpposingTargetPolicy(),
                 balance, 0, 1, HeroDownedAttackClockPolicy.PauseRemaining, attackModifiers: modifiers);
             Assert.That(result.Attacks.Count, Is.GreaterThan(0));
-            Assert.That(result.Attacks.All(x => x.AttackerId == 2 && x.TargetId == 2), Is.True);
-            Assert.That(result.Combat.Actors[0].Hp.ToBoundedDouble(), Is.EqualTo(100d));
+            Assert.That(result.Attacks.All(x => x.AttackerId == 2 && (x.TargetId == 1 || x.TargetId == 2)), Is.True);
+            Assert.That(result.Attacks.Any(x => x.TargetId == 2), Is.True);
         }
 
         [Test]

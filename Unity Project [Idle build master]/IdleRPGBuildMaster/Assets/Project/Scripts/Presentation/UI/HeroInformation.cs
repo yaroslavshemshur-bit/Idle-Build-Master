@@ -68,19 +68,39 @@ namespace IBM.Presentation.UI
             var parameter=data.PrimaryParameters[index];
             var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
                 catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),catalog.Sprite(new[]{"str","vit","agi","dex"}[index]));
-            content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value,NumberProfile.Detail,GameLocalization.Language));
-            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value,NumberProfile.Detail,GameLocalization.Language));
-            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline,NumberProfile.Detail,GameLocalization.Language));
+            content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
+            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value));
+            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline));
+            var grouped=new System.Collections.Generic.Dictionary<string,GameNumber>();
+            var groupSources=new System.Collections.Generic.Dictionary<string,System.Collections.Generic.HashSet<string>>();
             foreach(var source in parameter.Sources)
             {
                 string label=GameLocalization.Text("r03.source."+source.Category);
                 if(!string.IsNullOrEmpty(source.Id))label+=" · "+catalog.Text(source.Id);
                 var m=source.Modifier;
-                string value=source.Category=="reset"?GameLocalization.Text("r03.level")+" "+source.Level:
-                    m.Kind==StatModifierKind.Multiplier?"×"+UiNumber.Format(m.Amount):
+                if(m.Kind==StatModifierKind.Multiplier && source.Category!="reset")
+                {
+                    grouped[source.Condition]=grouped.TryGetValue(source.Condition,out var product)?product.Multiply(m.Amount):m.Amount;
+                    if(!groupSources.TryGetValue(source.Condition,out var labels))
+                        groupSources[source.Condition]=labels=new System.Collections.Generic.HashSet<string>();
+                    labels.Add(label);
+                    continue;
+                }
+                string value=source.Category=="reset"?
+                    (source.Id.Contains(".amp.")?"n^"+ResetRules.AmplifierExponent(source.Level).ToString("0.##",UiNumber.Culture(GameLocalization.Language)):
+                        "×"+UiNumber.Format(GameNumber.FromInt64(1+source.Level))):
                     m.Kind==StatModifierKind.Conversion?UiNumber.Format(m.Amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     (m.Amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(m.Amount);
                 content.Add(label,value);
+            }
+            foreach(var entry in grouped)
+            {
+                string condition=entry.Key;
+                string label=groupSources[condition].Count==1?groupSources[condition].First():
+                    (GameLocalization.Language=="ru"?"Множители":"Multipliers");
+                if(condition=="primary_missing_hp")label+=" · "+(GameLocalization.Language=="ru"?"по недостающему HP врага":"by enemy missing HP");
+                if(condition=="while_active")label+=" · "+(GameLocalization.Language=="ru"?"пока действует":"while active");
+                content.Add(label,"×"+UiNumber.Format(entry.Value));
             }
             return content;
         }

@@ -89,7 +89,7 @@ namespace IBM.Presentation
         IEnumerator CaptureEnemyArt(string variant)
         {
             var parts = variant.Split('-');
-            if (parts.Length != 2 || !new[] { "L1", "L2", "L3", "L4" }.Contains(parts[0]) ||
+            if (parts.Length != 2 || parts[0].Length != 2 || parts[0][0] != 'L' || parts[0][1] < '1' || parts[0][1] > '8' ||
                 !new[] { "pilot", "single", "pair", "group", "boss", "action", "fast", "swarm", "armored", "elite" }.Contains(parts[1]))
             {
                 Debug.LogError("Unknown enemy art fixture: " + variant);

@@ -33,6 +33,7 @@ namespace IBM.Presentation.UI
         public CommandResult SelectCarry(string run,ulong item,bool selected)=>root.Execute(new CarrySelectionCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,run,item,selected));public void StartCarryAd()=>root.StartCarryAdvertisement();public void StartOfflineAd()=>root.StartOfflineAdvertisement();
         public void CheckAd(){if(root.Advertisements!=null)_=root.Advertisements.Reconcile();}
         public void AbandonAd()=>root.Advertisements?.Abandon();
+        public CommandResult ClaimOfflineReward(long sequence)=>root.ClaimOfflineReward(sequence);
         public AccountRewards ReadRewards()=>root.ReadConfirmedRewards();
         public long DisplayActiveTicks=>root.Rewards==null?ReadRewards().ActiveTicks:root.Rewards.DisplayActiveTicks;
         public string RewardsError=>root.Rewards?.Error;

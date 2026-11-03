@@ -28,7 +28,7 @@ namespace IBM.Application
         {
             var location=catalog.Locations[stage.LocationId];
             int locationIndex=0;
-            // World content uses explicit stable location-01..04 IDs; absence is not a free unlock.
+            // World content uses explicit stable location-01..08 IDs; absence is not a free unlock.
             string id=stage.LocationId.Value;
             if(!id.StartsWith("location-",StringComparison.Ordinal)||!int.TryParse(id.Substring(9),out locationIndex)||locationIndex<1)return;
             int index=0;for(int i=0;i<location.StageIds.Count;i++)if(location.StageIds[i]==stage.Id)index=i;

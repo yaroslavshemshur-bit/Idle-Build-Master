@@ -37,6 +37,8 @@ namespace IBM.Tests.EditMode
         public void PublishAcceptedFragments()
         {
             var target=AssetDatabase.LoadAssetAtPath<GameContentAsset>(AssetPath);
+            if(target.locations.Any(x=>x.id=="location-05"))
+                Assert.Fail("CE12 legacy publisher cannot replace the eight-location November catalog. Use Tools/IterationNov authoring sources.");
             var tuning=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(BalancePath);
             var contentGuid=AssetDatabase.AssetPathToGUID(AssetPath);var tuningGuid=AssetDatabase.AssetPathToGUID(BalancePath);
             string before=Sha(Location01(target));
@@ -114,6 +116,15 @@ namespace IBM.Tests.EditMode
             a.encounters=a.encounters.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.enemies=a.enemies.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();
             a.bossCycles=a.bossCycles.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.rewardProfiles=a.rewardProfiles.Where(x=>x.encounterId.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.lootTables=a.lootTables.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();
             a.powers=a.powers.Where(x=>string.CompareOrdinal(x.id,"P010")<=0).ToArray();a.items=a.items.Where(x=>x.id=="hobgoblin-bulwark"||x.id.StartsWith("procedural-",StringComparison.Ordinal)).ToArray();
+            var itemIds=new HashSet<string>(a.items.Select(x=>x.id));
+            foreach(var profile in a.rewardProfiles)
+                if(a.stages.Any(stage=>stage.id=="location-01.stage-08"&&stage.encounterIds.Contains(profile.encounterId)))
+                    foreach(var roll in profile.rolls)
+                        if(roll.lootTableId=="location-01.named-2")roll.lootTableId="location-01.named-1";
+            a.lootTables=a.lootTables.Where(x=>x.entries.All(entry=>itemIds.Contains(entry.itemId))).ToArray();
+            var tableIds=new HashSet<string>(a.lootTables.Select(x=>x.id));
+            foreach(var profile in a.rewardProfiles)
+                profile.rolls=profile.rolls.Where(x=>tableIds.Contains(x.lootTableId)).ToArray();
             var ids=new HashSet<string>(a.powers.SelectMany(x=>x.effectIds).Concat(a.items.SelectMany(x=>x.effectIds)));a.effects=a.effects.Where(x=>ids.Contains(x.id)).ToArray();a.powerExpModifiers=a.powerExpModifiers.Where(x=>string.CompareOrdinal(x.powerId,"P010")<=0).ToArray();
         }
         [Serializable] public sealed class Publication {public string location01HashBefore,location01HashAfter,contentGuid,balanceGuid,mechanicalHash,balanceHash;}

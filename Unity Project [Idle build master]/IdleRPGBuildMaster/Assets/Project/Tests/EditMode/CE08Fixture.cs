@@ -30,6 +30,7 @@ namespace IBM.Tests.EditMode
             Fragments=new[]{"I002","I003","I004"}.Select(id=>CE05Fixture.Read<Fragment>("Docs/ContentExpansion/Staging/CE08/"+id+".json")).ToArray();
             Asset.effects=Asset.effects.Concat(Fragments.SelectMany(f=>f.effects).Select(CE05Fixture.ToEffect)).ToArray();Asset.items=Asset.items.Concat(Fragments.Select(f=>f.item)).ToArray();
             Asset.lootTables=Asset.lootTables.Concat(Fragments.SelectMany(f=>f.lootTables)).ToArray();Asset.rewardProfiles=Asset.rewardProfiles.Concat(Fragments.SelectMany(f=>f.encounterRewardProfiles)).ToArray();
+            ThreeEnemyCatalog.Apply(Asset);
             Catalog=Asset.Compile(new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),Balance);
         }
         private EnemyRecord ToEnemy(CE05Fixture.Enemy e)

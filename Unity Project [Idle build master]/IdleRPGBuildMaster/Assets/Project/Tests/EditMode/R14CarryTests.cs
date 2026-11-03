@@ -97,23 +97,21 @@ namespace IBM.Tests.EditMode
         {
             var state=State(1);state.Run.CarrySelection.Add(1);state.Account.Advertisements.SettlementSequence=1;state.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=1,SettlementId="offline",RunId=state.Run.RunId,AppliedCapSeconds=10800,Exp=GameNumber.FromInt64(40)};var s=new GameSession(state,content);var p=new Provider();var runtime=new AdvertisementRuntime(()=>s.ReadAdvertisements(),c=>s.ExecutePersisted(c,_=>{},balance),()=>s.ReadView().Revision,()=>0,_=>{},p);
             var video=runtime.Start(state.Account.ProfileId,state.Run.RunId,"reset.carry");string id=s.ReadAdvertisements().Attempt.Id;await runtime.Start(state.Account.ProfileId,state.Run.RunId);Assert.That(s.ReadAdvertisements().Attempt.Id,Is.EqualTo(id));Assert.That(s.Execute(Reset(s),purchaseBalance:balance).Reason,Is.EqualTo("AdPending"));
-            p.Video.SetResult(AdvertisementOutcome.VerifiedSuccess);await video;Assert.That(s.ReadAdvertisements().Offer.SettlementId,Is.EqualTo("offline"));s=Reload(s);await runtime.Start(state.Account.ProfileId,state.Run.RunId);Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));Assert.That(s.ReadResetPreparation(balance).CarryCapacity,Is.EqualTo(2));Assert.That(s.ReadResetPreparation(balance).CarrySelected,Is.EqualTo(new ulong[]{1}));
+            p.Video.SetResult(AdvertisementOutcome.VerifiedSuccess);await video;Assert.That(s.ReadAdvertisements().Offer.SettlementId,Is.EqualTo("offline"));s=Reload(s);await runtime.Start(state.Account.ProfileId,state.Run.RunId);Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));Assert.That(s.ReadResetPreparation(balance).CarryCapacity,Is.EqualTo(2));Assert.That(s.ReadResetPreparation(balance).CarrySelected,Is.EqualTo(new ulong[]{1}));
         }
-        [TestCase(0,SaveWriteStage.BeforePublish)][TestCase(0,SaveWriteStage.AfterPublish)][TestCase(1,SaveWriteStage.BeforePublish)]
-        public void MigrationUsesVerifiedGenerationAndPreservesIncompatibleFiles(int level,SaveWriteStage fault)
+        [Test] public void UnsupportedLegacyFileRemainsUntouchedAndIsNotMigrated()
         {
-            string dir=Path.Combine(Path.GetTempPath(),"ibm-r14-"+Guid.NewGuid().ToString("N"));bool armed=false;
-            try{var state=State(2,level:level);R10Fixture.Set(state.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(state.Account,state.Run,state.Combat,new VersionStamp(5,2,2,1,state.Versions.Content),state.Random,state.Offline);var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var bytes=codec.Encode(old,content);var store=new FileSaveStore(dir,(at,path)=>{if(armed&&at==fault)throw new IOException();});store.Commit(bytes);var saves=new SaveCoordinator(codec,store,content,R10Fixture.Versions);armed=true;
-                if(level>0){Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());Assert.That(store.ReadCandidatesNewestFirst().Count,Is.EqualTo(1));}
-                else{if(fault==SaveWriteStage.BeforePublish)Assert.Throws<IOException>(()=>saves.RestoreOrThrow());else Assert.That(saves.RestoreOrThrow().Account.Shop.Carry,Is.EqualTo(2));armed=false;var loaded=saves.RestoreOrThrow();Assert.That(loaded.Versions.Rules,Is.EqualTo(3));Assert.That(loaded.Account.Rewards.Balance,Is.EqualTo(10000));}
-                Assert.That(store.ReadCandidatesNewestFirst().Any(b=>b.SequenceEqual(bytes)),Is.True);
+            string dir=Path.Combine(Path.GetTempPath(),"ibm-r14-"+Guid.NewGuid().ToString("N"));
+            try{var state=State(2);R10Fixture.Set(state.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(state.Account,state.Run,state.Combat,new VersionStamp(5,2,2,1,state.Versions.Content),state.Random,state.Offline);var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var bytes=codec.Encode(old,content);var store=new FileSaveStore(dir);store.Commit(bytes);var saves=new SaveCoordinator(codec,store,content,R10Fixture.Versions);
+                Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());
+                Assert.That(store.ReadCandidatesNewestFirst().Count,Is.EqualTo(1));Assert.That(store.ReadCandidatesNewestFirst().Single().SequenceEqual(bytes),Is.True);
             }finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
         }
-        [TestCase(3,0)][TestCase(4,0)][TestCase(5,0)][TestCase(3,1)][TestCase(4,1)][TestCase(5,94)]public void LegacyBoundaryPreservesRightsOrRejectsWithoutOverwriting(int schema,int level)
+        [TestCase(3,0)][TestCase(4,0)][TestCase(5,0)][TestCase(3,1)][TestCase(4,1)][TestCase(5,94)]public void UnsupportedLegacyProfilesAreRejectedWithoutChangingTheSource(int schema,int level)
         {
             var state=State(capacity:2,level:level);R10Fixture.Set(state.Account,"ResetTuningHash",ResetTuning.LegacyHash);var old=new GameState(state.Account,state.Run,state.Combat,new VersionStamp(schema,2,2,1,state.Versions.Content),state.Random,state.Offline);var codec=new UnityJsonSaveCodec(new CarrySaveCompatibility(content));var bytes=codec.Encode(old,content);
-            if(level>0){Assert.Throws<IncompatibleSaveException>(()=>codec.Decode(bytes,content,R10Fixture.Versions));return;}
-            var restored=codec.Decode(bytes,content,R10Fixture.Versions);Assert.That(restored.RequiresVerifiedMigration,Is.True);Assert.That(restored.Run.RunId,Is.EqualTo(state.Run.RunId));Assert.That(restored.Account.Shop.Carry,Is.EqualTo(schema==5?2:0));Assert.That(restored.Account.Rewards.Balance,Is.EqualTo(schema==3?30:10000));Assert.That(restored.Account.ResetPoints,Is.EqualTo(state.Account.ResetPoints));Assert.DoesNotThrow(()=>new GameSession(restored,content));
+            Assert.Throws<IncompatibleSaveException>(()=>codec.Decode(bytes,content,R10Fixture.Versions));
+            Assert.That(codec.Encode(old,content).SequenceEqual(bytes),Is.True);
         }
     }
 }

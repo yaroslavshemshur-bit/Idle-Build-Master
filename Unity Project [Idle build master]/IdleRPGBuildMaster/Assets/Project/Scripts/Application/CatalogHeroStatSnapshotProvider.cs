@@ -65,8 +65,9 @@ namespace IBM.Application
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 int start=modifiers.Count;
-                AddPassive(power.EffectIds, modifiers, combat);
-                Trace(sources,"power",powerId.Value,modifiers,start);
+                var conditions=new List<string>();
+                AddPassive(power.EffectIds, modifiers, combat,conditions);
+                Trace(sources,"power",powerId.Value,modifiers,start,conditions);
             }
             var itemIds = new List<ulong>(run.EquippedItems.Values);
             itemIds.Sort();
@@ -79,8 +80,9 @@ namespace IBM.Application
                 if (item == null || !_catalog.Items.TryGetValue(item.DefinitionId, out var definition))
                     throw new InvalidOperationException("Equipped item is absent from inventory or catalog.");
                 int start=modifiers.Count;
-                AddPassive(definition.EffectIds, modifiers, combat);
-                Trace(sources,"equipment",definition.Id.Value,modifiers,start);
+                var conditions=new List<string>();
+                AddPassive(definition.EffectIds, modifiers, combat,conditions);
+                Trace(sources,"equipment",definition.Id.Value,modifiers,start,conditions);
                 if (item.Procedural)
                 {
                     gear = gear ?? new ProceduralGearGenerator(_catalog, _balance);
@@ -102,21 +104,21 @@ namespace IBM.Application
                     for (int i = 0; i < active.Stacks; i++)
                         modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                             effect.Magnitude, effect.SourceStat));
-                    Trace(sources,"effect",effect.Id.Value,modifiers,start);
+                    Trace(sources,"effect",effect.Id.Value,modifiers,start,condition:"while_active");
                 }
             return new CombatStatResolver(PrimaryStatProgression.Resolve(run, _balance,account),
                 _balance, modifiers);
         }
 
-        private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start)
+        private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start,List<string> conditions=null,string condition="always")
         {
             if(sources==null)return;
             for(int i=start;i<modifiers.Count;i++)
                 if(modifiers[i].Kind!=StatModifierKind.Multiplier||modifiers[i].Amount!=GameNumber.One)
-                    sources.Add(new HeroStatSource(category,id,modifiers[i]));
+                    sources.Add(new HeroStatSource(category,id,modifiers[i],condition:conditions==null?condition:conditions[i-start]));
         }
 
-        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat)
+        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat,List<string> conditions)
         {
             foreach (var id in effectIds)
             {
@@ -138,6 +140,7 @@ namespace IBM.Application
                 }
                 modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                     magnitude, effect.SourceStat));
+                conditions.Add(effect.Basis==EffectBasis.PrimaryMissingHp?"primary_missing_hp":"always");
             }
         }
 

@@ -18,12 +18,12 @@ namespace IBM.Tests.EditMode
         [Test] public void LoadedProductionCatalogHasCompleteUniqueGraphAndExactStamp()
         {
             Assert.That(AssetDatabase.GetAssetPath(f.Asset),Is.EqualTo(CE12PublicationTests.AssetPath));
-            Assert.That(f.Catalog.Locations.Count,Is.EqualTo(4));Assert.That(f.Catalog.Stages.Count,Is.EqualTo(44));Assert.That(f.Catalog.Stages.Values.Count(s=>s.IsBossStage),Is.EqualTo(4));
-            Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(404));Assert.That(f.Catalog.RewardProfiles.Count,Is.EqualTo(391));Assert.That(f.Catalog.BossCycles.Count,Is.EqualTo(4));
+            Assert.That(f.Catalog.Locations.Count,Is.EqualTo(8));Assert.That(f.Catalog.Stages.Count,Is.EqualTo(88));Assert.That(f.Catalog.Stages.Values.Count(s=>s.IsBossStage),Is.EqualTo(8));
+            Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(808));Assert.That(f.Catalog.RewardProfiles.Count,Is.EqualTo(808));Assert.That(f.Catalog.BossCycles.Count,Is.EqualTo(8));
             Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo(Enumerable.Range(1,100).Select(i=>"P"+i.ToString("000"))));
-            Assert.That(f.Catalog.Items.Keys.Where(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)).Select(x=>x.Value),Is.EquivalentTo(new[]{"hobgoblin-bulwark","quarry-sigil","scout-charm","warden-heart"}));
-            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(205));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
-            Assert.That(f.Versions,Is.EqualTo(new VersionStamp(7,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(2));
+            Assert.That(f.Catalog.Items.Keys.Count(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)),Is.EqualTo(16));
+            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(217));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
+            Assert.That(f.Versions,Is.EqualTo(new VersionStamp(7,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(3));
             foreach(var e in f.Catalog.Effects.Values)EffectCapabilities.Validate(e);
             new WeightedPowerOfferPolicy(f.Catalog,f.Balance);new StatAchievementUnlockPolicy(f.Catalog,f.Balance,true);
             Assert.That(f.Catalog.Powers.Keys.Any(x=>x.Value.StartsWith("fixture.",StringComparison.Ordinal)),Is.False);
@@ -49,13 +49,22 @@ namespace IBM.Tests.EditMode
             public uint NextBounded(uint bound)=>0;
             public double NextUnitDouble()=>unit;
         }
-        [Test] public void AppearanceAdvancesTheBattlePaletteAndResetEchoUsesTheRecordedBest()
+        [Test] public void DisabledAppearanceCannotBePurchasedOrAffectTheBattlePaletteAndResetEchoUsesRecordedBest()
         {
             var state=f.State();state.Account.Rewards.Balance=1000;
             var session=f.Binding.CreateSession(state);
             Assert.That(session.QuoteShop("instant-reset").Unlocked,Is.False);
-            Assert.That(session.Execute(new PurchaseShopCommand("dye",0,session.QuoteShop("appearance"))).Status,Is.EqualTo(CommandStatus.Applied));
-            Assert.That(session.ReadHeroScreen(f.Balance,1).Appearance,Is.EqualTo(1));
+            var dye=session.QuoteShop("appearance");
+            Assert.That(dye.Unlocked,Is.False);
+            Assert.That(dye.Before,Is.EqualTo("0"));Assert.That(dye.After,Is.EqualTo("0"));
+            Assert.That(session.Execute(new PurchaseShopCommand("dye",0,dye)).Reason,Is.EqualTo("ShopDisabled"));
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(1000));
+            var rare=session.QuoteShop("rare");
+            Assert.That(session.Execute(new PurchaseShopCommand("rare",session.ReadView().Revision,rare)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(900));
+            state=f.Reload(session.CaptureAtSafePoint());state.Account.Shop.Appearance=4;
+            session=f.Binding.CreateSession(state);
+            Assert.That(session.ReadHeroScreen(f.Balance,1).Appearance,Is.Zero);
             state=f.Reload(session.CaptureAtSafePoint());
             state.Account.Shop.BestResetReward=CE12Fixture.N(400);
             session=f.Binding.CreateSession(state);
@@ -63,7 +72,8 @@ namespace IBM.Tests.EditMode
             Assert.That(quote.Unlocked,Is.True);Assert.That(quote.ResetAward,Is.EqualTo(CE12Fixture.N(400)));
             Assert.That(session.Execute(new PurchaseShopCommand("echo",state.Revision,quote)).Status,Is.EqualTo(CommandStatus.Applied));
             state=f.Reload(session.CaptureAtSafePoint());Assert.That(state.Account.Shop.InstantReset,Is.EqualTo(1));
-            Assert.That(state.Account.ResetPoints,Is.EqualTo(CE12Fixture.N(400)));Assert.That(state.Account.Rewards.Balance,Is.EqualTo(797));
+            Assert.That(state.Account.Shop.Rare,Is.EqualTo(1));
+            Assert.That(state.Account.ResetPoints,Is.EqualTo(CE12Fixture.N(400)));Assert.That(state.Account.Rewards.Balance,Is.EqualTo(700));
         }
         [TestCase("P001",true)][TestCase("P025",false)]
         public void RecallOnlyConsumesOffersContainingTheLastChosenPower(string previous,bool repeats)
@@ -118,7 +128,7 @@ namespace IBM.Tests.EditMode
             Assert.That(hp.CompareTo(before),Is.GreaterThan(0));
         }
 
-        [Test] public void Location01DataAndBothAssetGuidsSurvivePublication()
+        [Test] public void Location01StageAndEnemyIdentityAndBothAssetGuidsSurviveExpansion()
         {
             var p=JsonUtility.FromJson<CE12PublicationTests.Publication>(File.ReadAllText(Path.Combine(CE12PublicationTests.Evidence,"Publication.json")));
             Assert.That(p.location01HashBefore,Is.EqualTo(p.location01HashAfter));
@@ -126,7 +136,9 @@ namespace IBM.Tests.EditMode
             try{
                 JsonUtility.FromJsonOverwrite(File.ReadAllText(Path.Combine(ThreeEnemyFormationTests.Evidence,"before-catalog.json")),expected);
                 ThreeEnemyCatalog.Apply(expected);
-                Assert.That(CE12PublicationTests.Location01(f.Asset),Is.EqualTo(CE12PublicationTests.Location01(expected)));
+                Assert.That(f.Asset.locations.Single(x=>x.id=="location-01").stageIds,Is.EqualTo(expected.locations.Single(x=>x.id=="location-01").stageIds));
+                Assert.That(f.Asset.stages.Where(x=>x.locationId=="location-01").Select(x=>x.id),Is.EqualTo(expected.stages.Where(x=>x.locationId=="location-01").Select(x=>x.id)));
+                Assert.That(f.Asset.enemies.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).Select(x=>x.id),Is.EqualTo(expected.enemies.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).Select(x=>x.id)));
             }finally{UnityEngine.Object.DestroyImmediate(expected);}
             Assert.That(AssetDatabase.AssetPathToGUID(CE12PublicationTests.AssetPath),Is.EqualTo("593f69cea26ec0b4dad3b06095a51b0c"));Assert.That(AssetDatabase.AssetPathToGUID(CE12PublicationTests.BalancePath),Is.EqualTo("13134ef0f2259f54aac7a8793cc8a8e5"));
         }
@@ -168,10 +180,20 @@ namespace IBM.Tests.EditMode
             Assert.That(after.Accuracy,Is.EqualTo(before.Accuracy.Multiply(CE12Fixture.N(5))));Assert.That(after.Block,Is.EqualTo(before.Block));
             Assert.That(after.MinDamage,Is.EqualTo(before.MinDamage.Add(after.Accuracy.Subtract(before.Accuracy).Multiply(GameNumber.Parse("2","-1")))));
         }
-        [TestCase(1,"hobgoblin-bulwark")][TestCase(2,"quarry-sigil")][TestCase(3,"scout-charm")][TestCase(4,"warden-heart")]
-        public void EveryStage8HasIndependentNamedAndProceduralGroups(int location,string named)
+        [TestCase(1,"hobgoblin-bulwark","goblin-warhorn")][TestCase(2,"quarry-sigil","quarry-mail")]
+        [TestCase(3,"scout-charm","raider-blade")][TestCase(4,"warden-heart","citadel-greaves")]
+        [TestCase(5,"amber-bough","grove-crown")][TestCase(6,"frostguard","winterstep")]
+        [TestCase(7,"sunstone-edge","solar-focus")][TestCase(8,"elder-root","ruin-helm")]
+        public void EveryStageBandHasIndependentNamedRarityRoll(int location,string first,string second)
         {
-            foreach(var encounter in f.Catalog.Stages[Id("location-0"+location+".stage-08")].EncounterIds){var rolls=f.Catalog.RewardProfiles[encounter].Rolls;Assert.That(rolls.Count,Is.EqualTo(2));Assert.That(rolls[0].Chance,Is.EqualTo(.35));Assert.That(rolls[1].Chance,Is.EqualTo(.05));Assert.That(rolls[1].Procedural,Is.False);Assert.That(f.Catalog.LootTables[rolls[1].LootTableId].Entries.Single().ItemId,Is.EqualTo(Id(named)));}
+            for(int stage=1;stage<=10;stage++)
+                foreach(var encounter in f.Catalog.Stages[Id("location-0"+location+".stage-"+stage.ToString("00"))].EncounterIds)
+                {
+                    var rolls=f.Catalog.RewardProfiles[encounter].Rolls;
+                    var named=rolls.Single(r=>f.Catalog.LootTables[r.LootTableId].Entries.Count==1&&f.Catalog.LootTables[r.LootTableId].Entries[0].ItemId==Id(stage<=5?first:second));
+                    Assert.That(named.Chance,Is.EqualTo(.05));Assert.That(named.Procedural,Is.True);
+                    Assert.That(named.RarityWeights.Count,Is.EqualTo(6));
+                }
         }
         [TestCase("quarry-sigil")][TestCase("scout-charm")][TestCase("warden-heart")]
         public void ProductionNamedItemEffectsUseActualEquippedInstance(string item)

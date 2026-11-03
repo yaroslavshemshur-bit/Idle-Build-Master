@@ -47,11 +47,11 @@ namespace IBM.Application
     }
     public readonly struct HeroStatSource
     {
-        public readonly string Category, Id;
+        public readonly string Category, Id, Condition;
         public readonly StatModifier Modifier;
         public readonly int Level;
-        public HeroStatSource(string category,string id,StatModifier modifier,int level=0)
-        { Category=category; Id=id; Modifier=modifier; Level=level; }
+        public HeroStatSource(string category,string id,StatModifier modifier,int level=0,string condition="always")
+        { Category=category; Id=id; Modifier=modifier; Level=level; Condition=condition; }
     }
     public readonly struct PurchaseData
     {
@@ -166,7 +166,7 @@ namespace IBM.Application
                 if(milestone.Id==run.ActivePowerOfferMilestoneId)offerPoint=milestone.Point;
             return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
-                Appearance=_state.Account.Shop.Appearance%5, Revision=_state.Revision, LocationId=stage.LocationId.Value,
+                Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,

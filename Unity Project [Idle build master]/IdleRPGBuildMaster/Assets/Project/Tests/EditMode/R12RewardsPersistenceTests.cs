@@ -24,26 +24,21 @@ namespace IBM.Tests.EditMode
             var old=new GameState(s.Account,s.Run,s.Combat,new VersionStamp(3,2,numeric,1,s.Versions.Content),s.Random,s.Offline);
             return codec.Encode(old,content);
         }
-        [Test]public void SixTiersMigrationPreservesProgressAndPublishesBeforeActivation()
+        [Test]public void LegacyRewardsProfileIsRejectedWithoutReplacingFiles()
         {
             var old=Old();var store=new FileSaveStore(directory);store.Commit(old);store.Commit(old);store.Commit(old);
-            var loaded=Coordinator().RestoreOrThrow();Assert.That(loaded.Versions.Schema,Is.EqualTo(6));
-            Assert.That(loaded.Account.Rewards.CollectionTiers,Is.EqualTo(6));Assert.That(loaded.Account.Rewards.Balance,Is.EqualTo(60));
-            Assert.That(loaded.Account.Rewards.PositiveResets,Is.Zero);Assert.That(loaded.Account.Rewards.BossRuns,Is.Zero);
-            Assert.That(loaded.Account.CompletedRunCount,Is.EqualTo(25));Assert.That(loaded.Run.Exp,Is.EqualTo(GameNumber.Create(1,1000)));
-            Assert.That(loaded.Account.ResetPoints,Is.EqualTo(GameNumber.Create(1,1000)));Assert.That(loaded.RequiresVerifiedMigration,Is.False);
-            var candidates=store.ReadCandidatesNewestFirst();Assert.That(candidates.Count,Is.EqualTo(3));Assert.That(candidates.Count(b=>b.SequenceEqual(old)),Is.EqualTo(2));
-            var second=Coordinator().RestoreOrThrow();Assert.That(second.Account.Rewards.Balance,Is.EqualTo(60));Assert.That(store.ReadCandidatesNewestFirst().Count,Is.EqualTo(3));
-            CollectionAssert.AreEqual(candidates[0],store.ReadCandidatesNewestFirst()[0]);
+            Assert.Throws<IncompatibleSaveException>(()=>Coordinator().RestoreOrThrow());
+            var candidates=store.ReadCandidatesNewestFirst();Assert.That(candidates.Count,Is.EqualTo(3));
+            foreach(var candidate in candidates)CollectionAssert.AreEqual(old,candidate);
         }
         [TestCase(SaveWriteStage.BeforePublish)][TestCase(SaveWriteStage.AfterPublish)]
-        public void MigrationFaultKeepsOriginalAndResolvesCommit(SaveWriteStage fault)
+        public void LegacyRewardsRejectionDoesNotStartMigrationWrite(SaveWriteStage fault)
         {
             var old=Old();new FileSaveStore(directory).Commit(old);
             var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(stage==fault)throw new IOException("migration fault");}));
-            if(fault==SaveWriteStage.BeforePublish)Assert.Throws<IOException>(()=>saves.RestoreOrThrow());else Assert.That(saves.RestoreOrThrow().Account.Rewards.Balance,Is.EqualTo(60));
+            Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());
             Assert.That(new FileSaveStore(directory).ReadCandidatesNewestFirst().Any(b=>b.SequenceEqual(old)),Is.True);
-            Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,Is.EqualTo(60));
+            Assert.Throws<IncompatibleSaveException>(()=>Coordinator().RestoreOrThrow());
         }
         [Test]public void NumericOneStillUnsupportedWithoutReplacingFiles()
         {var old=Old(0,1);new FileSaveStore(directory).Commit(old);Assert.Throws<IncompatibleSaveException>(()=>Coordinator().RestoreOrThrow());CollectionAssert.AreEqual(old,new FileSaveStore(directory).ReadCandidatesNewestFirst()[0]);}
@@ -80,12 +75,11 @@ namespace IBM.Tests.EditMode
             var replay=new ConfirmResetCommand("new-reset-id",session.ReadView().Revision,prep.RunId,prep.ContextId,Array.Empty<ContentId>(),"third",123,new DateTime(Day,DateTimeKind.Utc));
             Assert.That(session.Execute(replay,purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Rejected));Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));
         }
-        [Test]public void MigrationMarksCurrentBossRunWithoutInventingHistory()
+        [Test]public void LegacyBossRunCannotBeTransformedIntoCurrentSave()
         {
             var dto=GameSnapshotDto.FromState(State(),content.MechanicalHash);dto.schemaVersion=3;dto.rulesVersion=2;
             string boss=content.Stages.Values.First(s=>s.IsBossStage).Id.Value;dto.completedStages=new[]{boss};dto.completedStageOrder=new[]{boss};
-            var transformed=new CarrySaveCompatibility(content).Transform(dto,R10Fixture.Versions,content.MechanicalHash);
-            Assert.That(transformed.rewards.bossRunId,Is.EqualTo(dto.runId));Assert.That(transformed.rewards.bosses,Is.EqualTo("0"));
+            Assert.Throws<IncompatibleSaveException>(()=>new CarrySaveCompatibility(content).Transform(dto,R10Fixture.Versions,content.MechanicalHash));
         }
         [TestCase(SaveWriteStage.BeforePublish)][TestCase(SaveWriteStage.AfterPublish)]
         public void UiReadsOnlyDurablyConfirmedBalance(SaveWriteStage fault)

@@ -1,5 +1,7 @@
 # Items
 
+**November 2026 update:** [World and item package](../IterationNov/WorldItems.md) supersedes the four-location drop bands and fixed-only named-affix rules below. This file remains the historical v1 design record.
+
 **Status:** selected v1 named run-item content; initial balance
 
 **Date:** 2026-10-09

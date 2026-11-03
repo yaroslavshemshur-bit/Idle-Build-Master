@@ -52,11 +52,11 @@ namespace IBM.Tests.EditMode
             var baseline=f.Hero.Resolve(f.State());var stats=f.Hero.Resolve(s);Assert.That(stats.Accuracy,Is.EqualTo(next=="scout-charm"?baseline.Accuracy.Multiply(N(2)):baseline.Accuracy));
             Assert.That(stats.MaxDamage,Is.EqualTo(next=="quarry-sigil"?baseline.MaxDamage.Add(N(2)):baseline.MaxDamage));
         }
-        [Test] public void I004EquipAndReplacePreserveLiveHpPercentageAndRegenAnchors()
+        [Test] public void I004EquipAndReplacePreserveAbsoluteHpAndRegenAnchors()
         {
             var s=f.Stage8(4);var hero=s.Combat.Actors.Single(x=>x.IsHero);hero.Hp=hero.MaxHp.Divide(N(4));hero.RegenAnchorHp=hero.Hp;var baseline=f.Hero.Resolve(s);var time=s.Combat.Time;var nextAttack=hero.NextAttackAt;
             CE08Fixture.Pending(s,"warden-heart",1,260,"location-04");var session=new GameSession(s,f.Catalog);Assert.That(Equip(session,1).Status,Is.EqualTo(CommandStatus.Applied));s=Reload(session.CaptureAtSafePoint());hero=s.Combat.Actors.Single(x=>x.IsHero);
-            Assert.That(hero.MaxHp,Is.EqualTo(baseline.MaxHp.Multiply(GameNumber.Parse("15","-1"))));Assert.That(hero.Hp,Is.EqualTo(hero.MaxHp.Divide(N(4))));Assert.That(f.Hero.Resolve(s).RegenPerSecond,Is.EqualTo(baseline.RegenPerSecond.Multiply(N(2))));Assert.That(hero.RegenAnchorHp,Is.EqualTo(hero.Hp));Assert.That(hero.RegenAnchorAt,Is.EqualTo(time));Assert.That(hero.NextAttackAt,Is.EqualTo(nextAttack));
+            Assert.That(hero.MaxHp,Is.EqualTo(baseline.MaxHp.Multiply(GameNumber.Parse("15","-1"))));Assert.That(hero.Hp,Is.EqualTo(baseline.MaxHp.Divide(N(4))));Assert.That(f.Hero.Resolve(s).RegenPerSecond,Is.EqualTo(baseline.RegenPerSecond.Multiply(N(2))));Assert.That(hero.RegenAnchorHp,Is.EqualTo(hero.Hp));Assert.That(hero.RegenAnchorAt,Is.EqualTo(time));Assert.That(hero.NextAttackAt,Is.EqualTo(nextAttack));
             CE08Fixture.Pending(s,"procedural-chest",2,10,"location-04");var replacement=s.Run.Inventory.Single(x=>x.InstanceId==2);replacement.Procedural=true;replacement.Rarity=ItemRarity.Common;replacement.AffixIds=new[]{Id("affix.strength")};session=new GameSession(s,f.Catalog);
             Assert.That(Equip(session,2,"remove-heart").Status,Is.EqualTo(CommandStatus.Applied));s=Reload(session.CaptureAtSafePoint());hero=s.Combat.Actors.Single(x=>x.IsHero);Assert.That(hero.MaxHp,Is.EqualTo(baseline.MaxHp));Assert.That(hero.Hp,Is.EqualTo(baseline.MaxHp.Divide(N(4))));Assert.That(f.Hero.Resolve(s).RegenPerSecond,Is.EqualTo(baseline.RegenPerSecond));Assert.That(s.Run.Inventory.Any(x=>x.InstanceId==1),Is.False);
         }

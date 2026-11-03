@@ -129,6 +129,7 @@ internal static class Program
         {
             string root = FindRoot();
             VerifyBuildSources(root);
+            if (args.Length > 0 && args[0] == "probe-late") return LateWorldProbe.Run(root);
             if (args.Length > 0 && args[0] == "check") return Checks.Run(root);
             if (args.Length > 0 && args[0] == "summarize") return Summarize(args.Skip(1).ToArray());
             var options = new Dictionary<string, string>();

@@ -34,5 +34,6 @@ namespace IBM.Presentation
             var state=confirmedShopSnapshot;
             if(state!=null&&Advertisements!=null)_=Advertisements.Start(state.Account.ProfileId,state.Run.RunId);
         }
+        public CommandResult ClaimOfflineReward(long sequence)=>Execute(new ClaimOfflineRewardCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,sequence));
     }
 }
