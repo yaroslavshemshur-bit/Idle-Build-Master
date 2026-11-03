@@ -9,6 +9,7 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
+        const int CurrentVisualVersion=25;
         [SerializeField] int visualVersion;
         public RectTransform shopContent;
         public Button walletButton;
@@ -27,7 +28,7 @@ namespace IBM.Presentation.UI
         {
             foreach(var rect in new[]{window,confirmation,offlineWindow,storefront})
                 if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
-            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=24;Wire();
+            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=CurrentVisualVersion;Wire();
         }
         Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
         {
@@ -108,14 +109,15 @@ namespace IBM.Presentation.UI
                 square.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;square.aspectRatio=1;
                 float textLeft=17+iconSide+18;
                 var picture=Picture("Icon",socket.transform,ProductIcon(IBM.Domain.ShopCatalog.Products[i]));LowerWindowLayout.Bounds(picture.rectTransform,.08f,.08f,.92f,.92f);
-                productNames[i]=TextBox("Name",card.transform,40,textLeft,16,small?440-textLeft:885-textLeft,64,w,h);
+                productNames[i]=TextBox("Name",card.transform,small?40:48,textLeft,small?16:12,small?440-textLeft:998-textLeft,small?64:h-110,w,h);
                 DisplayTypography.Apply(productNames[i],false);
-                if(small){var chip=Picture("LevelChip",card.transform,Art("level_chip"),true);Box(chip.rectTransform,446,25,82,52,w,h);levels[i]=Label(chip.transform,30);}
-                else levels[i]=TextBox("Level",card.transform,30,910,20,180,48,w,h);
-                effects[i]=TextBox("Effect",card.transform,36,textLeft,small?86:76,small?530-textLeft:850-textLeft,small?60:48,w,h);
-                statuses[i]=TextBox("Status",card.transform,28,small?20:textLeft,small?156:128,small?292:850-textLeft,small?70:h-146,w,h);
+                var chip=Picture("LevelChip",card.transform,Art("level_chip"),true);
+                Box(chip.rectTransform,w-104,small?25:18,82,52,w,h);levels[i]=Label(chip.transform,30);
+                effects[i]=TextBox("Effect",card.transform,small?36:46,textLeft,small?86:h-96,small?530-textLeft:500-textLeft,small?60:84,w,h);
+                statuses[i]=TextBox("Status",card.transform,small?28:36,small?20:512,small?156:h-100,small?292:366,small?70:92,w,h);
+                if(!small)statuses[i].alignment=TextAlignmentOptions.MidlineRight;
                 buyButtons[i]=MakeButton("Buy_"+IBM.Domain.ShopCatalog.Products[i],card.transform,out rowLabels[i]);
-                Box((RectTransform)buyButtons[i].transform,small?326:872,h-80,small?202:236,68,w,h);
+                Box((RectTransform)buyButtons[i].transform,w-224,h-80,202,68,w,h);
                 rowLabels[i].enableAutoSizing=true;rowLabels[i].fontSizeMax=34;rowLabels[i].fontSizeMin=26;
                 if(IsUnavailableProduct(IBM.Domain.ShopCatalog.Products[i]))
                 {card.gameObject.SetActive(false);buyButtons[i].interactable=false;}
@@ -149,6 +151,7 @@ namespace IBM.Presentation.UI
                 if(IsUnavailableProduct(product)){cards[i].gameObject.SetActive(false);continue;}
                 var q=port.QuoteShop(product);if(q==null)continue;
                 balance.text=Wallet(q.Balance);productNames[i].text=Name(q.Product);levels[i].text=q.Cap==int.MaxValue?"":q.Level+"/"+q.Cap;
+                if(i>=4)levels[i].transform.parent.gameObject.SetActive(q.Cap!=int.MaxValue);
                 effects[i].text=UpgradeEffect(q);
                 long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
                 statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?LockedHint(q.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
