@@ -1,0 +1,38 @@
+{
+  "status": "approval preview only",
+  "sourceTile": [
+    64,
+    64
+  ],
+  "previewPrimary": [
+    32,
+    32
+  ],
+  "previewDerived": [
+    28,
+    28
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "order": [
+    "STR",
+    "VIT",
+    "AGI",
+    "DEX",
+    "Min Damage",
+    "Max Damage",
+    "Max HP",
+    "Regen",
+    "Block",
+    "Accuracy",
+    "Evasion",
+    "Attack Speed"
+  ],
+  "sets": {
+    "A": "colored enamel square",
+    "B": "navy and gold round medallion"
+  },
+  "referenceArt": "Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/HeroScreen/PrimaryIcons and Owner"
+}

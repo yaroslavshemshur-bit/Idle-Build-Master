@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "Docs\\ThreeEnemyFormation\\WindowsShort\\L3-boss",
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 114,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 24.59613037109375,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-boss-3a7b8f404fe34516a87d344b98405162",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsShort\\L3-boss\\report.png"
+  },
+  {
+    "scenario": "Docs\\ThreeEnemyFormation\\WindowsShort\\L3-group",
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 91,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 20.126317977905273,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-group-f637591b7bd242b5bdc62d3e29bfb9c9",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsShort\\L3-group\\report.png"
+  },
+  {
+    "scenario": "Docs\\ThreeEnemyFormation\\WindowsNarrow\\L3-boss",
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 112,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 24.037752151489258,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-boss-1d157c9fddaf4630ad4bb7baa714a080",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsNarrow\\L3-boss\\report.png"
+  },
+  {
+    "scenario": "Docs\\ThreeEnemyFormation\\WindowsNarrow\\L3-group",
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 90,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 19.577701568603516,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L3-group-af79b4cfe7794c01992ce844fadbc3be",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\ThreeEnemyFormation\\WindowsNarrow\\L3-group\\report.png"
+  }
+]

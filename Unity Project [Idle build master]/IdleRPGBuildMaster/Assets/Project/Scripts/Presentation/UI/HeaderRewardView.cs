@@ -14,8 +14,8 @@ namespace IBM.Presentation.UI
         public Sprite clock,crystal;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
-        public static int ClaimKind(AccountRewards r)=>r.LoginEligible&&!r.LoginClaimed?1:r.ActiveCompleted&&!r.ActiveClaimed?2:0;
-        public static bool Done(AccountRewards r)=>r.LoginClaimed&&r.ActiveClaimed;
+        public static int ClaimKind(AccountRewards r)=>r.ActiveCompleted&&!r.ActiveClaimed?2:0;
+        public static bool Done(AccountRewards r)=>r.ActiveClaimed;
         public static string Countdown(long ticks)
         {long seconds=Math.Max(0,AccountRewards.RequiredTicks-Math.Max(0,ticks)+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
         static string T(string ru,string en)=>GameLocalization.Language=="ru"?ru:en;

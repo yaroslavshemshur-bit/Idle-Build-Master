@@ -1,0 +1,14 @@
+{
+    "sessionReady": true,
+    "recoveryRequired": false,
+    "frames": 24,
+    "errorCount": 0,
+    "audioSources": 5,
+    "audioListeners": 1,
+    "targetFrameRate": 60,
+    "vSyncCount": 0,
+    "sampledFramesPerSecond": 3.3028266429901123,
+    "scene": "Assets/Scenes/HeroScreen.unity",
+    "saveDirectory": "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Three-L6-group-0b96ce3a580a4535b95d79a8f3271973",
+    "screenshot": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Docs\\IterationNov\\Player-Locations\\L6-group\\report.png"
+}

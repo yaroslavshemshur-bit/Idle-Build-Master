@@ -62,7 +62,7 @@ namespace IBM.Presentation
             bool retry=storageFailed;
             try
             {
-                var c=new RewardTimeCommand(Guid.NewGuid().ToString("N"),root.Session.ReadView().Revision,startUtc,lastUtc,segmentActive,https,claim);
+                var c=new RewardTimeCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,startUtc,lastUtc,segmentActive,https,claim);
                 var result=root.Execute(c);
                 if(result.Status!=CommandStatus.Applied){Error=result.Reason;storageFailed=result.Reason=="SaveUnavailable";return false;}
                 startUtc=lastUtc;

@@ -1,0 +1,194 @@
+[
+  {
+    "name": "l05_basic",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "14,28,1240,1238",
+    "spriteSize": "256x253",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "235,0,785"
+  },
+  {
+    "name": "l05_fast",
+    "sourceSize": "1536x1024",
+    "sourceAlphaBounds": "36,60,1508,994",
+    "spriteSize": "256x164",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "300,0,943"
+  },
+  {
+    "name": "l05_swarm",
+    "sourceSize": "1536x1024",
+    "sourceAlphaBounds": "46,176,1424,906",
+    "spriteSize": "256x138",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "293,0,883"
+  },
+  {
+    "name": "l05_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "0,98,1240,1174",
+    "spriteSize": "256x223",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "223,13,794"
+  },
+  {
+    "name": "l05_elite_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "12,10,1200,1234",
+    "spriteSize": "249x256",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "226,0,761"
+  },
+  {
+    "name": "l05_boss",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "8,2,1244,1250",
+    "spriteSize": "254x256",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "230,0,792"
+  },
+  {
+    "name": "l06_basic",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "18,108,1184,1192",
+    "spriteSize": "256x238",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "227,49,747"
+  },
+  {
+    "name": "l06_fast",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "56,64,1174,1210",
+    "spriteSize": "250x256",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "257,39,716"
+  },
+  {
+    "name": "l06_swarm",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "32,58,1192,1200",
+    "spriteSize": "256x252",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "240,17,743"
+  },
+  {
+    "name": "l06_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "18,76,1236,1194",
+    "spriteSize": "256x235",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "237,11,780"
+  },
+  {
+    "name": "l06_elite_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "2,38,1232,1216",
+    "spriteSize": "256x245",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "223,0,788"
+  },
+  {
+    "name": "l06_boss",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "12,80,1232,1204",
+    "spriteSize": "256x236",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "232,16,781"
+  },
+  {
+    "name": "l07_basic",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "14,80,1212,1202",
+    "spriteSize": "256x240",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "229,22,767"
+  },
+  {
+    "name": "l07_fast",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "32,94,1230,1200",
+    "spriteSize": "256x237",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "247,31,767"
+  },
+  {
+    "name": "l07_swarm",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "6,56,1204,1238",
+    "spriteSize": "256x253",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "221,15,767"
+  },
+  {
+    "name": "l07_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "12,106,1244,1162",
+    "spriteSize": "256x220",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "234,19,789"
+  },
+  {
+    "name": "l07_elite_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "24,96,1234,1182",
+    "spriteSize": "256x230",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "241,23,775"
+  },
+  {
+    "name": "l07_boss",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "6,20,1240,1242",
+    "spriteSize": "256x254",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "228,0,790"
+  },
+  {
+    "name": "l08_basic",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "56,12,1180,1244",
+    "spriteSize": "234x256",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "258,10,720"
+  },
+  {
+    "name": "l08_fast",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "4,54,1250,1230",
+    "spriteSize": "256x242",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "228,0,798"
+  },
+  {
+    "name": "l08_swarm",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "30,104,1204,1184",
+    "spriteSize": "256x236",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "241,41,752"
+  },
+  {
+    "name": "l08_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "14,42,1240,1226",
+    "spriteSize": "256x247",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "235,0,785"
+  },
+  {
+    "name": "l08_elite_armored",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "10,16,1246,1240",
+    "spriteSize": "256x254",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "232,0,792"
+  },
+  {
+    "name": "l08_boss",
+    "sourceSize": "1254x1254",
+    "sourceAlphaBounds": "16,8,1228,1248",
+    "spriteSize": "250x256",
+    "spriteEdgeMargin": 2,
+    "portraitCrop": "234,0,776"
+  }
+]

@@ -1,5 +1,7 @@
 # World and first complete version
 
+**November 2026 update:** [World and item package](../IterationNov/WorldItems.md) supersedes the four-location content boundary and D280 terminal behavior below. This file remains the v1 design record.
+
 **Status:** selected v1 design baseline, 2026-10-09. The owner explicitly delegated finalizing outstanding rules and authoring the small complete progression chain. Behavior below is settled for implementation; numbers are initial tuning values and still require gameplay bot validation.
 
 ## Authority and scope

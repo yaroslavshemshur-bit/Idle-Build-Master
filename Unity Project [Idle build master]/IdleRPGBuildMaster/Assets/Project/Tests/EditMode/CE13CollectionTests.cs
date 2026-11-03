@@ -11,9 +11,9 @@ namespace IBM.Tests.EditMode
         CE12Fixture f;
         static ContentId Id(string s)=>CE12Fixture.Id(s);
         [SetUp] public void Setup()=>f=new CE12Fixture();
-        GameState Stage8(int location)
+        GameState FirstItemBand(int location)
         {
-            var s=f.BossReady(location);CE12Fixture.Set(s.Run,"SelectedStageId",Id("location-0"+location+".stage-08"));
+            var s=f.BossReady(location);CE12Fixture.Set(s.Run,"SelectedStageId",Id("location-0"+location+".stage-05"));
             return f.Cleared(f.Prepare(s));
         }
         GameState DoubleDrop(GameState s)
@@ -28,7 +28,7 @@ namespace IBM.Tests.EditMode
         [TestCase(2,"C006","quarry-sigil")][TestCase(3,"C007","scout-charm")][TestCase(4,"C008","warden-heart")]
         public void ActualProductionDualDropDiscoveryManualClaimFarmResetReload(int location,string collection,string item)
         {
-            var s=DoubleDrop(Stage8(location));var session=f.Binding.CreateSession(s);
+            var s=DoubleDrop(FirstItemBand(location));var session=f.Binding.CreateSession(s);
             var first=session.ResolveEncounterClear(f.Rewards);Assert.That(first.ItemsGranted.Count,Is.EqualTo(2));
             s=f.Reload(session.CaptureAtSafePoint());Assert.That(s.Run.Inventory.Any(i=>i.DefinitionId==Id(item)),Is.True);
             Assert.That(CollectionRules.Counter(s.Account,"C004"),Is.EqualTo(2));Assert.That(CollectionRules.Counter(s.Account,collection),Is.EqualTo(1));
@@ -40,7 +40,7 @@ namespace IBM.Tests.EditMode
             s=f.Reload(session.CaptureAtSafePoint());var bonus=location==4?CollectionBonus.Vitality:CollectionBonus.Exp;
             Assert.That(CollectionRules.FactorNumber(s.Account,bonus),Is.EqualTo(GameNumber.Parse("105","-2")));
             Assert.That(s.Run.Exp,Is.EqualTo(first.ExpGranted),"Claim never repays battle");
-            session=f.Binding.CreateSession(s);Assert.That(session.Execute(new FarmStageCommand("farm",s.Revision,s.Run.RunId,s.Run.SelectedStageId.Value,Id("location-0"+location+".stage-08")),purchaseBalance:f.Balance).Status,Is.EqualTo(CommandStatus.Applied));
+            session=f.Binding.CreateSession(s);Assert.That(session.Execute(new FarmStageCommand("farm",s.Revision,s.Run.RunId,s.Run.SelectedStageId.Value,Id("location-0"+location+".stage-05")),purchaseBalance:f.Balance).Status,Is.EqualTo(CommandStatus.Applied));
             s=DoubleDrop(f.Cleared(session.CaptureAtSafePoint()));session=f.Binding.CreateSession(s);session.ResolveEncounterClear(f.Rewards);s=f.Reload(session.CaptureAtSafePoint());
             Assert.That(CollectionRules.Counter(s.Account,"C004"),Is.EqualTo(4));Assert.That(CollectionRules.Counter(s.Account,collection),Is.EqualTo(1));Assert.That(CollectionRules.Claimed(s.Account,collection),Is.EqualTo(1));
             var before=f.Encode(s);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(f.Encode(session.CaptureAtSafePoint()),Is.EqualTo(before));

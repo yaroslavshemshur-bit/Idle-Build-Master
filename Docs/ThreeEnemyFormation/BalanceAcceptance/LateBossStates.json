@@ -1,0 +1,814 @@
+[
+  {
+    "profile": "before-attack-17-push",
+    "series": "late-before",
+    "kind": "boss-entry",
+    "secondsFromStart": 1437.0,
+    "stage": "location-01.boss",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "83"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P005"
+    ],
+    "equipment": [
+      {
+        "instanceId": "31",
+        "definitionId": "procedural-chest",
+        "itemLevel": 69,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "29",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 64,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "24",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "30",
+        "definitionId": "procedural-boots",
+        "itemLevel": 65,
+        "affixIds": [
+          "affix.agility",
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 3,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 32,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "27",
+        "definitionId": "procedural-head",
+        "itemLevel": 56,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-attack-17-push",
+    "series": "late-before",
+    "kind": "boss-win",
+    "secondsFromStart": 1473.0,
+    "stage": "location-02.stage-01",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "84"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P005"
+    ],
+    "equipment": [
+      {
+        "instanceId": "31",
+        "definitionId": "procedural-chest",
+        "itemLevel": 69,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "29",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 64,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "24",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "30",
+        "definitionId": "procedural-boots",
+        "itemLevel": 65,
+        "affixIds": [
+          "affix.agility",
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 3,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "32",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 70,
+        "affixIds": [
+          "affix.dexterity"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "27",
+        "definitionId": "procedural-head",
+        "itemLevel": 56,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-attack-41-push",
+    "series": "late-before",
+    "kind": "boss-entry",
+    "secondsFromStart": 2559.0,
+    "stage": "location-01.boss",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "83"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P006",
+      "P007"
+    ],
+    "equipment": [
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.dexterity"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "21",
+        "definitionId": "procedural-boots",
+        "itemLevel": 66,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 50,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-chest",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.dexterity"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "20",
+        "definitionId": "procedural-head",
+        "itemLevel": 63,
+        "affixIds": [
+          "affix.agility",
+          "affix.evasion"
+        ],
+        "procedural": true,
+        "rarity": 3,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 6,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-attack-41-push",
+    "series": "late-before",
+    "kind": "boss-win",
+    "secondsFromStart": 2962.0,
+    "stage": "location-02.stage-01",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "84"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P006",
+      "P007"
+    ],
+    "equipment": [
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.dexterity"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "21",
+        "definitionId": "procedural-boots",
+        "itemLevel": 66,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 50,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-chest",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.dexterity"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "20",
+        "definitionId": "procedural-head",
+        "itemLevel": 63,
+        "affixIds": [
+          "affix.agility",
+          "affix.evasion"
+        ],
+        "procedural": true,
+        "rarity": 3,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-attack-83-push",
+    "series": "late-before",
+    "kind": "boss-entry",
+    "secondsFromStart": 2515.0,
+    "stage": "location-01.boss",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "83"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P005"
+    ],
+    "equipment": [
+      {
+        "instanceId": "14",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 51,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-chest",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 39,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-boots",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "12",
+        "definitionId": "procedural-head",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 3,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-attack-83-push",
+    "series": "late-before",
+    "kind": "boss-win",
+    "secondsFromStart": 2778.0,
+    "stage": "location-02.stage-01",
+    "purchasedStats": [
+      {
+        "id": "primary.strength",
+        "value": "84"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P005"
+    ],
+    "equipment": [
+      {
+        "instanceId": "14",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 51,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-chest",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 39,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-boots",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "12",
+        "definitionId": "procedural-head",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-guard-83-push",
+    "series": "late-before",
+    "kind": "boss-entry",
+    "secondsFromStart": 1034.0,
+    "stage": "location-01.boss",
+    "purchasedStats": [
+      {
+        "id": "primary.agility",
+        "value": "52"
+      },
+      {
+        "id": "primary.dexterity",
+        "value": "52"
+      },
+      {
+        "id": "primary.strength",
+        "value": "53"
+      },
+      {
+        "id": "primary.vitality",
+        "value": "52"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P003"
+    ],
+    "equipment": [
+      {
+        "instanceId": "14",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 51,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-chest",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 39,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-boots",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "12",
+        "definitionId": "procedural-head",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  },
+  {
+    "profile": "before-guard-83-push",
+    "series": "late-before",
+    "kind": "boss-win",
+    "secondsFromStart": 1049.0,
+    "stage": "location-02.stage-01",
+    "purchasedStats": [
+      {
+        "id": "primary.agility",
+        "value": "53"
+      },
+      {
+        "id": "primary.dexterity",
+        "value": "52"
+      },
+      {
+        "id": "primary.strength",
+        "value": "53"
+      },
+      {
+        "id": "primary.vitality",
+        "value": "53"
+      }
+    ],
+    "powers": [
+      "P001",
+      "P002",
+      "P003"
+    ],
+    "equipment": [
+      {
+        "instanceId": "14",
+        "definitionId": "procedural-gloves",
+        "itemLevel": 51,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "2",
+        "definitionId": "procedural-chest",
+        "itemLevel": 16,
+        "affixIds": [
+          "affix.agility"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "11",
+        "definitionId": "procedural-accessory",
+        "itemLevel": 39,
+        "affixIds": [
+          "affix.vitality"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "15",
+        "definitionId": "procedural-boots",
+        "itemLevel": 52,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "12",
+        "definitionId": "procedural-head",
+        "itemLevel": 46,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 2,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      },
+      {
+        "instanceId": "13",
+        "definitionId": "procedural-weapon",
+        "itemLevel": 49,
+        "affixIds": [
+          "affix.strength"
+        ],
+        "procedural": true,
+        "rarity": 1,
+        "locked": false,
+        "sourceLocationId": "location-01"
+      }
+    ],
+    "deathsAtBoss": 0,
+    "resetPoints": {
+      "coefficient": "0",
+      "exponent": "0"
+    },
+    "completedRuns": "0"
+  }
+]

@@ -3,11 +3,50 @@ using System.Globalization;
 using IBM.Domain;
 namespace IBM.Application
 {
+    [Serializable] public sealed class OfflineBatchDto
+    {
+        public string stage,clears;
+        public ItemDto[] items;
+        public static OfflineBatchDto From(OfflineRewardBatch batch)
+        {
+            var result=new OfflineBatchDto{stage=batch.StageId.Value,clears=batch.Clears.ToString(CultureInfo.InvariantCulture),items=new ItemDto[batch.Items.Count]};
+            for(int i=0;i<batch.Items.Count;i++)
+            {
+                var item=batch.Items[i];
+                var affixes=new string[item.AffixIds.Length];
+                for(int j=0;j<affixes.Length;j++)affixes[j]=item.AffixIds[j].Value;
+                result.items[i]=new ItemDto{definitionId=item.DefinitionId.Value,itemLevel=item.ItemLevel,affixIds=affixes,procedural=item.Procedural,rarity=(int)item.Rarity,locked=item.Locked};
+            }
+            return result;
+        }
+        public OfflineRewardBatch ToState()
+        {
+            var batch=new OfflineRewardBatch{StageId=new ContentId(stage),Clears=long.Parse(clears,NumberStyles.None,CultureInfo.InvariantCulture)};
+            foreach(var item in items)
+            {
+                var affixes=new ContentId[item.affixIds.Length];
+                for(int j=0;j<affixes.Length;j++)affixes[j]=new ContentId(item.affixIds[j]);
+                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,AffixIds=affixes,Procedural=item.procedural,Rarity=(ItemRarity)item.rarity,Locked=item.locked});
+            }
+            return batch;
+        }
+    }
     [Serializable] public sealed class OfflineOfferDto
     {
-        public string sequence,id,run,coefficient,exponent;public int cap;
-        public static OfflineOfferDto From(OfflineRewardOffer v)=>v==null?null:new OfflineOfferDto{sequence=v.Sequence.ToString(CultureInfo.InvariantCulture),id=v.SettlementId,run=v.RunId,cap=v.AppliedCapSeconds,coefficient=v.Exp.Coefficient.ToString(CultureInfo.InvariantCulture),exponent=v.Exp.Exponent.ToString(CultureInfo.InvariantCulture)};
-        public OfflineRewardOffer ToState()=>new OfflineRewardOffer{Sequence=long.Parse(sequence,NumberStyles.None,CultureInfo.InvariantCulture),SettlementId=id,RunId=run,AppliedCapSeconds=cap,Exp=GameNumber.Parse(coefficient,exponent)};
+        public string sequence,id,run,coefficient,exponent,eligibleSeconds;public int cap;public bool includesPendingAttempt;public OfflineBatchDto[] batches;
+        public static OfflineOfferDto From(OfflineRewardOffer v)
+        {
+            if(v==null)return null;
+            var dto=new OfflineOfferDto{sequence=v.Sequence.ToString(CultureInfo.InvariantCulture),id=v.SettlementId,run=v.RunId,cap=v.AppliedCapSeconds,eligibleSeconds=v.EligibleSeconds.ToString(CultureInfo.InvariantCulture),includesPendingAttempt=v.IncludesPendingAttempt,coefficient=v.Exp.Coefficient.ToString(CultureInfo.InvariantCulture),exponent=v.Exp.Exponent.ToString(CultureInfo.InvariantCulture),batches=new OfflineBatchDto[v.Batches.Count]};
+            for(int i=0;i<dto.batches.Length;i++)dto.batches[i]=OfflineBatchDto.From(v.Batches[i]);
+            return dto;
+        }
+        public OfflineRewardOffer ToState()
+        {
+            var offer=new OfflineRewardOffer{Sequence=long.Parse(sequence,NumberStyles.None,CultureInfo.InvariantCulture),SettlementId=id,RunId=run,AppliedCapSeconds=cap,EligibleSeconds=string.IsNullOrEmpty(eligibleSeconds)?0m:decimal.Parse(eligibleSeconds,NumberStyles.Float,CultureInfo.InvariantCulture),IncludesPendingAttempt=includesPendingAttempt,Exp=GameNumber.Parse(coefficient,exponent)};
+            if(batches!=null)foreach(var batch in batches)offer.Batches.Add(batch.ToState());
+            return offer;
+        }
     }
     [Serializable] public sealed class ShopSaveDto
     {

@@ -39,9 +39,9 @@ namespace IBM.Tests.EditMode
             var state=State(82);state.Account.DefeatedBosses.Clear();var session=new GameSession(state,content);
             var before=Encode(session);var snapshot=session.ReadResetScreen();
             var partial=ResetScreenProjection.Information(snapshot,"exp",1,null);
-            Assert.That(Parameter(partial,"r05.batch"),Is.EqualTo("~4"));
-            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("~82"));
-            Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo("~"+string.Format(GameLocalization.Text("r05.level"),4)));
+            Assert.That(Parameter(partial,"r05.batch"),Is.EqualTo("4"));
+            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("82"));
+            Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo(string.Format(GameLocalization.Text("r05.level"),4)));
             var locked=ResetScreenProjection.Information(snapshot,"compression",0,null);
             Assert.That(Parameter(locked,"r05.status"),Is.EqualTo(GameLocalization.Text("r05.locked")));
             Assert.That(Parameter(locked,"r05.unlock"),Is.EqualTo(GameLocalization.Text("reset.gate.boss2")));
@@ -60,6 +60,7 @@ namespace IBM.Tests.EditMode
         {
             var state=State();var stat=PrimaryStatKind.Strength;
             state.Run.PurchasedStats[PrimaryStatProgression.Id(stat)]=purchases;
+            Set(state.Run, "Exp", PrimaryStatProgression.Cost(stat, purchases + 1, balance));
             state.Account.ResetUpgrades[new ContentId("amp.str")]=2;
             var session=new GameSession(state,content);var before=Encode(session);var snapshot=session.ReadResetScreen();
             var row=snapshot.Upgrades.Single(r=>r.Definition.Id=="amp.str");
@@ -74,8 +75,11 @@ namespace IBM.Tests.EditMode
             }
             else Assert.That(row.DisplayCurrent.Value,Is.EqualTo(GameNumber.One));
             Assert.That(Encode(session),Is.EqualTo(before));
-            var changed=session.CaptureAtSafePoint();changed.Run.PurchasedStats[PrimaryStatProgression.Id(stat)]=purchases+1;
-            Assert.That(new GameSession(changed,content).ReadResetScreen().Context,Is.Not.EqualTo(snapshot.Context));
+            var purchase = new BuyStatUpgradeCommand("buy-primary", session.ReadView().Revision, stat);
+            Assert.That(ExecuteSettled(session, purchase, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.Applied));
+            var refreshed = session.ReadResetScreen();
+            Assert.That(refreshed.Context, Is.Not.EqualTo(snapshot.Context));
+            Assert.That(refreshed.Upgrades.Single(r => r.Definition.Id == "amp.str").StatPurchases, Is.EqualTo(purchases + 1));
         }
         [TestCase("choices",4,"7")][TestCase("compression",9,"1")]
         [TestCase("equipment",40,"80%")][TestCase("overkill",299,"95%")][TestCase("limit",98,"99")]
@@ -147,7 +151,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(popup.Scroll.verticalNormalizedPosition,Is.EqualTo(.4f).Within(.01));
                 panel.SelectMode(1);GameLocalization.SetLanguage("ru");popup.RefreshContent();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.exp.name")));
-                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("~10"));
+                Assert.That(Parameter(popup.Data,"r05.batch"),Is.EqualTo("10"));
                 panel.Rows.Single(r=>r.Data.Id=="equipment").info.onClick.Invoke();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.equipment.name")));
                 Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo("0%"));

@@ -36,6 +36,35 @@ namespace IBM.Tests.EditMode
             public CommandResult BuyShop(ShopQuote quote){Calls++;return Session.ExecutePersisted(new PurchaseShopCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,quote),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());}
             public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>false;public string AdError=>null;
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
+            public CommandResult ClaimOfflineReward(long sequence)=>Session.ExecutePersisted(new ClaimOfflineRewardCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,sequence),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());
+        }
+        [Test]
+        public void PendingOfflineWindowReopensAfterInputBlockAndRetainsFailedClaim()
+        {
+            shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000);
+            state.Account.Advertisements.SettlementSequence=1;
+            var offer=new OfflineRewardOffer{Sequence=1,SettlementId="offline-ui",RunId=state.Run.RunId,AppliedCapSeconds=10800,Exp=GameNumber.FromInt64(40)};
+            offer.Batches.Add(new OfflineRewardBatch{StageId=state.Run.SelectedStageId,Items=new System.Collections.Generic.List<ItemInstanceState>{new ItemInstanceState{DefinitionId=new ContentId("procedural-head"),ItemLevel=1}}});
+            state.Account.Advertisements.Offer=offer;
+            var port=new Port(new GameSession(state,content));
+            shop.Bind(port);
+            shop.RefreshView(true);
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.True);
+            Assert.That(shop.offlineText.text,Does.Contain("40").And.Contain("1"));
+            shop.CloseOverlays();
+            shop.RefreshView(false);
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            shop.RefreshView(true);
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.True);
+            port.Fail=true;
+            shop.closeLabel.GetComponentInParent<Button>(true).onClick.Invoke();
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.True);
+            Assert.That(port.Session.ReadAdvertisements().Offer,Is.Not.Null);
+            port.Fail=false;
+            shop.closeLabel.GetComponentInParent<Button>(true).onClick.Invoke();
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            Assert.That(port.Session.ReadAdvertisements().Offer,Is.Null);
         }
         [TestCase("ru",1206,2622)][TestCase("en",1206,2622)][TestCase("ru",1080,1920)][TestCase("en",1080,1920)]
         public void AuthoredReferencesGridAndScrollStayInsideLowerWindow(string locale,int width,int height)
@@ -95,6 +124,25 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             Assert.That(shop.statuses[0].text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             var max=State(49);max.Account.Shop.Strength=5;shop.Bind(new Port(new GameSession(max,content)));Assert.That(shop.buyButtons[0].interactable,Is.False);Assert.That(shop.statuses[0].text,Is.EqualTo(ShopPanel.T("Максимум","Maximum")));
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays(string locale)
+        {
+            GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000);state.Account.Shop.Appearance=3;state.Account.Shop.AutoPower=1;
+            var port=new Port(new GameSession(state,content));shop.Bind(port);shop.SetVisible(true);Canvas.ForceUpdateCanvases();
+            Assert.That(shop.cards[6].gameObject.activeSelf,Is.False,"Armor Dye card is hidden");
+            Assert.That(shop.cards[10].gameObject.activeSelf,Is.False,"Power Recall card is hidden");
+            Assert.That(port.Session.ReadShop().AutoPower,Is.EqualTo(1),"Hiding the purchase row does not revoke a previously purchased Power Recall");
+            Assert.That(port.Session.QuoteShop("auto-power").AutoRecallEnabled,Is.True);
+            foreach(var i in new[]{7,8,9,11})Assert.That(shop.cards[i].gameObject.activeSelf,Is.True);
+            foreach(var pair in new[]{new[]{7,8},new[]{8,9},new[]{9,11}})
+                Assert.That((shop.cards[pair[0]].rectTransform.anchorMin.y-shop.cards[pair[1]].rectTransform.anchorMin.y)*2608,Is.EqualTo(248).Within(1),"Visible long cards form consecutive rows");
+            var confirmationWasOpen=shop.confirmation.gameObject.activeSelf;
+            shop.OpenPurchase("appearance");shop.OpenPurchase("auto-power");
+            Assert.That(shop.confirmation.gameObject.activeSelf,Is.EqualTo(confirmationWasOpen));
+            Assert.That(port.Session.Execute(new PurchaseShopCommand("dye-direct",port.Session.ReadView().Revision,port.Session.QuoteShop("appearance"))).Reason,Is.EqualTo("ShopDisabled"));
+            Assert.That(port.Session.ReadRewards().Balance,Is.EqualTo(1000));
         }
         [TestCase("ru")][TestCase("en")]
         public void RealPendingAdStatesAndUnavailablePacksHaveNoGrant(string locale)

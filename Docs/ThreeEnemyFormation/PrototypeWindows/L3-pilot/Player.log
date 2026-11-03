@@ -1,0 +1,106 @@
+Mono path[0] = 'W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ThreeEnemyGeometryPrototype/IdleBuildMaster_Data/Managed'
+Mono config path = 'W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ThreeEnemyGeometryPrototype/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Found 2 interfaces on host : 0) 26.50.232.157 1) 192.168.0.101
+Player connection [14808]  Target information:
+
+Player connection [14808]  * "[IP] 26.50.232.157 [Port] 55000 [Flags] 2 [Guid] 3770791526 [EditorId] 3183555347 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-2VADF4B) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] IdleRPGBuildMaster" 
+
+Player connection [14808]  * "[IP] 192.168.0.101 [Port] 55000 [Flags] 2 [Guid] 3770791526 [EditorId] 3183555347 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-2VADF4B) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] IdleRPGBuildMaster" 
+
+Player connection [14808] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/ThreeEnemyGeometryPrototype/IdleBuildMaster_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3050 Ti Laptop GPU
+[D3D12 Device Filter] Driver Version: 32.0.15.9282
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 3962 MB
+[D3D12 Device Filter] Processor Count: 16
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3050 Ti Laptop GPU (ID=0x25a0)
+    Vendor:          NVIDIA
+    VRAM:            3962 MB
+    App VRAM Budget: 3367 MB
+    Driver:          32.0.15.9282
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.015 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+d3d12: upload buffer was too small for the requested resource! Size: 16777216. Requested: 26214400.
+UnloadTime: 4.816400 ms
+[IBM.Dev] startup 1.0 profile=C:\Users\Ya\AppData\Local\Temp\IBM-Three-L3-pilot-52b4ae08260741d099b301d467c9a962
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+IBM.Presentation.GameRoot:Awake () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/GameRoot.cs:47)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[EnemyArt] L3-pilot location-03.stage-02 location-03.encounter-011: hero, location-03.slot-011.fast-1, location-03.slot-011.basic-2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+IBM.Presentation.DevelopmentSmokeProbe/<CaptureEnemyArt>d__8:MoveNext () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/DevelopmentSmokeProbe.cs:127)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[IBM.UI] panel=Hero pendingChoice=0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+IBM.Presentation.UI.HeroScreenPresenter:ShowPanel (IBM.Presentation.UI.GameplayPanel,bool) (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:299)
+IBM.Presentation.UI.HeroScreenPresenter:OpenWorld () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:261)
+IBM.Presentation.DevelopmentSmokeProbe/<CaptureEnemyArt>d__8:MoveNext () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/DevelopmentSmokeProbe.cs:182)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[IBM.UI] panel=Hero pendingChoice=0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+IBM.Presentation.UI.HeroScreenPresenter:ShowPanel (IBM.Presentation.UI.GameplayPanel,bool) (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:299)
+IBM.Presentation.UI.HeroScreenPresenter:CloseWorld () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:272)
+IBM.Presentation.DevelopmentSmokeProbe/<CaptureEnemyArt>d__8:MoveNext () (at W:/Projects Ya/Idle Build Master/Idle-Build-Master/Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/DevelopmentSmokeProbe.cs:185)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
+GarbageCollector disposing of ComputeBuffer. Please use ComputeBuffer.Release() or .Dispose() to manually release the buffer.
+PlayerConnection::Cleanup[d3d12] Unreleased non-evictable resource 000001C1449D6ED0 (size 65536 B, lastUsedFence 9) 'Buffer-16-4096'
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1793641552371,"processId":68920,"allocatedMemory":59404,"memoryLabels":[{"Default":5368},{"Thread":7616},{"Manager":15479},{"GfxDevice":3208},{"GfxThread":24},{"Serialization":19048},{"Input":2440},{"BaseObject":3592},{"String":633},{"PoolAlloc":192},{"ScriptManager":5696},{"CodeReload":440},{"CloudService":144},{"VR":1928},{"Video":144},{"NativeArray":372},{"Subsystems":96},{"CoreBusinessMetrics":128}]}

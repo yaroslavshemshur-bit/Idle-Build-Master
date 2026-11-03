@@ -1,0 +1,150 @@
+[
+  {
+    "profile": "attack-17-push",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 36,
+    "payouts": 129,
+    "farm": null,
+    "returns": []
+  },
+  {
+    "profile": "attack-17-push",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 36,
+    "payouts": 131,
+    "farm": null,
+    "returns": []
+  },
+  {
+    "profile": "attack-17-farm",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 57,
+    "payouts": 256,
+    "farm": {
+      "start": 1437000000,
+      "duration": 2163000000,
+      "exp": "11105633795537004848994174330368e-25",
+      "items": 25
+    },
+    "returns": []
+  },
+  {
+    "profile": "attack-17-farm",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 59,
+    "payouts": 277,
+    "farm": {
+      "start": 1204000000,
+      "duration": 2396000000,
+      "exp": "12600421037243909347897236259456e-25",
+      "items": 27
+    },
+    "returns": []
+  },
+  {
+    "profile": "attack-17-reset",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 48,
+    "payouts": 257,
+    "farm": null,
+    "returns": [
+      2319.0
+    ]
+  },
+  {
+    "profile": "attack-17-reset",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 54,
+    "payouts": 282,
+    "farm": null,
+    "returns": [
+      1990.0
+    ]
+  },
+  {
+    "profile": "guard-17-push",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 36,
+    "payouts": 130,
+    "farm": null,
+    "returns": []
+  },
+  {
+    "profile": "guard-17-push",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 36,
+    "payouts": 130,
+    "farm": null,
+    "returns": []
+  },
+  {
+    "profile": "guard-17-farm",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 57,
+    "payouts": 255,
+    "farm": {
+      "start": 1879000000,
+      "duration": 1721000000,
+      "exp": "10739047022376385755215366649344e-25",
+      "items": 25
+    },
+    "returns": []
+  },
+  {
+    "profile": "guard-17-farm",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 59,
+    "payouts": 278,
+    "farm": {
+      "start": 1678000000,
+      "duration": 1922000000,
+      "exp": "12376061620436328777823482095488e-25",
+      "items": 27
+    },
+    "returns": []
+  },
+  {
+    "profile": "guard-17-reset",
+    "phase": "before",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 37,
+    "payouts": 196,
+    "farm": null,
+    "returns": [
+      2800.0
+    ]
+  },
+  {
+    "profile": "guard-17-reset",
+    "phase": "after",
+    "stop": "virtual_limit",
+    "stateDigestParity": true,
+    "items": 37,
+    "payouts": 202,
+    "farm": null,
+    "returns": [
+      2615.0
+    ]
+  }
+]

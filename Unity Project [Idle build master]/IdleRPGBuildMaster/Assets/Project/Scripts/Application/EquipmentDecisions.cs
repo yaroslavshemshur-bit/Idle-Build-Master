@@ -57,7 +57,7 @@ namespace IBM.Application
             if(balance==null)throw new ArgumentNullException(nameof(balance));
             var run=_state.Run;
             if(run.PendingEquipment.Count==0)return new PendingEquipmentData(run.RunId,0,null,null);
-            var candidate=FindItem(run,run.PendingEquipment[run.PendingEquipment.Count-1]);
+            var candidate=FindItem(run,run.PendingEquipment[0]);
             if(candidate==null)throw new InvalidOperationException("Pending candidate is absent.");
             string slot=_catalog.Items[candidate.DefinitionId].Slot;
             run.EquippedItems.TryGetValue(slot,out var equipped);
@@ -70,7 +70,7 @@ namespace IBM.Application
             var run=draft.Run;
             if(run.RunId!=command.RunId)return "StaleRun";
             if(!run.PendingEquipment.Contains(command.CandidateId))return "CandidateAlreadyResolved";
-            if(run.PendingEquipment[run.PendingEquipment.Count-1]!=command.CandidateId)return "CandidateNoLongerCurrent";
+            if(run.PendingEquipment[0]!=command.CandidateId)return "CandidateNoLongerCurrent";
             if(run.EquippedItems.ContainsValue(command.CandidateId))return "CandidateAlreadyEquipped";
             var candidate=FindItem(run,command.CandidateId);
             if(candidate==null)return "CandidateMissing";

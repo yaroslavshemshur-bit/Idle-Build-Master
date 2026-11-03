@@ -21,6 +21,7 @@ namespace IBM.Presentation.UI
         ShopQuote QuoteShop(string id);CommandResult BuyShop(ShopQuote quote);
         AdvertisementRewards ReadAdvertisements();bool AdAvailable {get;}string AdError {get;}
         void StartOfflineAd();void CheckAd();void AbandonAd();
+        CommandResult ClaimOfflineReward(long sequence);
     }
     public sealed partial class ShopPanel:MonoBehaviour
     {
@@ -39,7 +40,7 @@ namespace IBM.Presentation.UI
         public Button[] buyButtons;public TMP_Text[] rowLabels;
         public HeroScreenCatalog catalog;
         HeroScreenView view;IShopScreenPort port;ShopQuote quoted;
-        bool abandonConfirmation,packages,walletDetails;string error;long observedOffer;
+        bool abandonConfirmation,packages,walletDetails;string error;
         public static string T(string ru,string en)=>GameLocalization.Language=="ru"?ru:en;
         static RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
@@ -57,7 +58,7 @@ namespace IBM.Presentation.UI
         public static ShopPanel Ensure(HeroScreenView view,HeroScreenCatalog catalog)
         {
             var p=view.GetComponent<ShopPanel>();if(p==null)p=view.gameObject.AddComponent<ShopPanel>();
-            p.view=view;p.catalog=catalog;if(p.window==null||p.visualVersion!=23)p.Rebuild();
+            p.view=view;p.catalog=catalog;if(p.window==null||p.visualVersion!=CurrentVisualVersion)p.Rebuild();
             // Authored shop instances can retain the old floating Collections shortcut.
             if(view.combatHeader!=null&&view.combatHeader.collections!=null)
             {
@@ -110,16 +111,37 @@ namespace IBM.Presentation.UI
             ad.onClick.RemoveAllListeners();ad.onClick.AddListener(()=>port?.StartOfflineAd());
             check.onClick.RemoveAllListeners();check.onClick.AddListener(()=>port?.CheckAd());
             abandon.onClick.RemoveAllListeners();abandon.onClick.AddListener(()=>{walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);});
-            ButtonAt(closeLabel).onClick.RemoveAllListeners();ButtonAt(closeLabel).onClick.AddListener(()=>offlineWindow.gameObject.SetActive(false));
+            ButtonAt(closeLabel).onClick.RemoveAllListeners();ButtonAt(closeLabel).onClick.AddListener(CloseOffline);
         }
         static Button ButtonAt(TMP_Text label)=>label.GetComponentInParent<Button>(true);
         public void SetVisible(bool visible){window.gameObject.SetActive(visible);if(!visible)confirmation.gameObject.SetActive(false);RefreshView(false);}
         public bool HasOpenOverlay => (storefront!=null&&storefront.gameObject.activeSelf)
             || (confirmation!=null&&confirmation.gameObject.activeSelf) || (offlineWindow!=null&&offlineWindow.gameObject.activeSelf);
         public void CloseOverlays(){if(storefront!=null)storefront.gameObject.SetActive(false);confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}
-        public void OpenAbandon(){walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}public void OpenOffline(){offlineWindow.gameObject.SetActive(true);offlineWindow.SetAsLastSibling();RefreshView(false);}
+        public void OpenAbandon(){walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
+        public void OpenOffline(){offlineWindow.gameObject.SetActive(true);offlineWindow.SetAsLastSibling();RefreshView(false);}
+        void CloseOffline()
+        {
+            var ads=port?.ReadAdvertisements();
+            if(ads?.Pending==true)return;
+            if(ads?.Offer!=null)
+            {
+                try
+                {
+                    var result=port.ClaimOfflineReward(ads.Offer.Sequence);
+                    if(result.Status==CommandStatus.Rejected){error=result.Reason;RefreshView(false);return;}
+                }
+                catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException)
+                {
+                    error=e is SaveRecoveryRequiredException?"RecoveryRequired":"SaveUnavailable";
+                    RefreshView(false);
+                    return;
+                }
+            }
+            offlineWindow.gameObject.SetActive(false);
+        }
         public void OpenPurchase(string id)
-        {if(port==null)return;quoted=port.QuoteShop(id);if(quoted==null)return;walletDetails=false;packages=false;abandonConfirmation=false;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
+        {if(port==null||IsUnavailableProduct(id))return;quoted=port.QuoteShop(id);if(quoted==null)return;walletDetails=false;packages=false;abandonConfirmation=false;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
         public void Confirm()
         {
             if(port==null)return;
@@ -164,7 +186,7 @@ namespace IBM.Presentation.UI
             if(window==null)return;
             if(storefront!=null && storefront.gameObject.activeSelf)RefreshNoAdsOffer();
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
-            offlineOpenLabel.text=T("Офлайн-награда • Открыть","Offline reward • Open");packagesLabel.text=T("Сокровищница","Treasury");
+            offlineOpenLabel.gameObject.transform.parent.gameObject.SetActive(false);packagesLabel.text=T("Сокровищница","Treasury");
             confirmationHeading.text=walletDetails?T("Кристаллы","Crystals"):packages?T("Пакеты кристаллов","Crystal packs"):abandonConfirmation?T("Отказ от награды","Abandon reward"):T("Подтвердить покупку","Confirm purchase");
             confirmLabel.text=abandonConfirmation?T("Отказаться","Abandon"):T("Купить","Buy");cancelLabel.text=T("Закрыть","Close");
             packShortcutLabel.text=T("Пакеты кристаллов","Crystal packs");packShortcut.gameObject.SetActive(false);
@@ -199,17 +221,25 @@ namespace IBM.Presentation.UI
                 }
             }
             var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending?attempt.Reward:ads.Offer;
-            if(allowAutomatic&&!HasOpenOverlay&&port.AdAvailable&&ads.Offer!=null&&ads.Offer.Sequence!=observedOffer){observedOffer=ads.Offer.Sequence;OpenOffline();}
+            if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();
             offlineHeading.text=T("Офлайн-награда","Offline reward");
             offlineText.text=offer==null?T("Здесь появится опыт, накопленный за время отдыха.","Your resting EXP will appear here."):
                 T("Опыт за отдых  +","Resting EXP  +")+UiNumber.Format(offer.Exp)+(port.AdAvailable?"\n"+(OwnsNoAds?T("Бонус за отдых  +","Rest bonus  +"):T("Бонус за просмотр  +","Viewing bonus  +"))+UiNumber.Format(offer.Exp):"");
+            if(offer!=null)
+            {
+                int items=0;
+                foreach(var batch in offer.Batches)items=checked(items+batch.Items.Count);
+                offlineText.text+="\n"+T("Выпавшие предметы: ","Dropped items: ")+items.ToString(CultureInfo.InvariantCulture);
+            }
+            if(!string.IsNullOrEmpty(error))offlineText.text+="\n"+ErrorText(error);
             offlineText.text+="\n"+(ads.Pending?T("Проверяем награду. Ресет временно недоступен.","Checking reward. Reset is temporarily unavailable."):!port.AdAvailable?ErrorText("AdUnavailable"):ErrorText(port.AdError));
             ad.gameObject.SetActive(port.AdAvailable&&!ads.Pending&&offer!=null);
             check.gameObject.SetActive(ads.Pending);abandon.gameObject.SetActive(ads.Pending);
             adLabel.text=OwnsNoAds?T("Удвоить опыт","Double EXP"):T("Удвоить EXP за рекламу","Double EXP with an ad");ad.interactable=offer!=null&&!ads.Pending&&port.AdAvailable;
             checkLabel.text=T("Повторить проверку","Check again");check.interactable=ads.Pending&&attempt.CanAbandon;
             abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=ads.Pending&&attempt.CanAbandon;
-            closeLabel.text=T("Закрыть","Close");
+            closeLabel.text=ads.Pending?T("Ожидание","Pending"):offer!=null?T("Забрать","Claim"):T("Закрыть","Close");
+            ButtonAt(closeLabel).interactable=!ads.Pending;
         }
         void LateUpdate(){if(window!=null&&window.gameObject.activeSelf)ReflowContent();if(storefront!=null&&storefront.gameObject.activeSelf)FitTreasury();}
     }

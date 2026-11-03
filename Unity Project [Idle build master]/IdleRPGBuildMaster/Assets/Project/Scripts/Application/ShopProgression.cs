@@ -57,6 +57,7 @@ namespace IBM.Application
         }
         internal static bool IsUnlocked(GameState state,string product)
         {
+            if(product=="appearance")return false;
             if(product=="instant-reset")return state.Account.Shop.BestResetReward.CompareTo(GameNumber.Zero)>0;
             return product!="carry" || CollectionRules.PortableEquipUnlocked(state.Account);
         }
@@ -76,6 +77,7 @@ namespace IBM.Application
             if(q.ProfileId!=draft.Account.ProfileId)return "ShopProfileMismatch";
             int level=draft.Account.Shop.Level(q.Product);
             if(level<0)return "UnknownShopProduct";
+            if(q.Product=="appearance")return "ShopDisabled";
             if(level>q.Level)return "ShopAlreadyApplied";
             if(q.Product=="auto-power" && level==1 && q.Level==1)
             {

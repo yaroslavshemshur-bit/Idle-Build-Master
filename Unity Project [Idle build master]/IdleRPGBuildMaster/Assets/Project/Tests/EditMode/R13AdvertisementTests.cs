@@ -78,7 +78,7 @@ namespace IBM.Tests.EditMode
             var perks=Perks();string run=session.CaptureAtSafePoint().Run.RunId;
             fail=true;await perks.Start(Profile,run);Assert.That(session.ReadAdvertisements().Offer,Is.Not.Null);
             fail=false;await perks.Start(Profile,run);await perks.Start(Profile,run);
-            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
             Assert.That(session.ReadAdvertisements().PaidSettlementSequence,Is.EqualTo(1));Assert.That(session.ReadAdvertisements().Attempt,Is.Null);
             await perks.Start(Profile,run,"reset.carry");Assert.That(perks.Error,Is.EqualTo("ResetLocked"));
             var state=session.CaptureAtSafePoint();R10Fixture.Set(state.Account,"ResetUnlocked",true);session=new GameSession(state,content);
@@ -104,25 +104,25 @@ namespace IBM.Tests.EditMode
         }
         [Test]public async Task KnownSuccessRetriesSaveAndWinsOverAbandonment()
         {
-            provider.Pending=new TaskCompletionSource<AdvertisementOutcome>();var r=Runtime(provider);var task=Start(r);fail=true;provider.Pending.SetResult(AdvertisementOutcome.VerifiedSuccess);await task;now=50;r.Abandon();Assert.That(session.ReadAdvertisements().Pending,Is.True);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));fail=false;r.Abandon();Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Succeeded));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            provider.Pending=new TaskCompletionSource<AdvertisementOutcome>();var r=Runtime(provider);var task=Start(r);fail=true;provider.Pending.SetResult(AdvertisementOutcome.VerifiedSuccess);await task;now=50;r.Abandon();Assert.That(session.ReadAdvertisements().Pending,Is.True);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));fail=false;r.Abandon();Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Succeeded));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
         }
         [Test]public async Task ReceiptSurvivesReloadAndOperationHistoryEviction()
         {
             provider.Result=AdvertisementOutcome.VerifiedSuccess;await Start(Runtime(provider));var id=session.ReadAdvertisements().Attempt.Id;
             for(int i=0;i<1025;i++)session.Execute(new SetAutoPushCommand("evict"+i,session.ReadView().Revision,false));var codec=new UnityJsonSaveCodec();session=new GameSession(codec.Decode(codec.Encode(session.CaptureAtSafePoint(),content),content,R10Fixture.Versions),content);
-            Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));Assert.That(session.ReadAdvertisements().Offer,Is.Null);
+            Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));Assert.That(session.ReadAdvertisements().Offer,Is.Null);
         }
         [Test]public async Task OldPendingRewardAndNewOfferRemainIndependent()
         {
             await Start(Runtime(provider));var s=session.CaptureAtSafePoint();var id=s.Account.Advertisements.Attempt.Id;s.Account.Advertisements.SettlementSequence=2;s.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=2,SettlementId="settlement2",RunId=s.Run.RunId,Exp=GameNumber.FromInt64(70),AppliedCapSeconds=14400};session=new GameSession(s,content);
-            await Start(Runtime(provider));Assert.That(provider.Shows,Is.EqualTo(1));Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));Assert.That(session.ReadAdvertisements().Offer.SettlementId,Is.EqualTo("settlement2"));provider.Result=AdvertisementOutcome.VerifiedSuccess;await Start(Runtime(provider));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(210)));Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(210)));
+            await Start(Runtime(provider));Assert.That(provider.Shows,Is.EqualTo(1));Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));Assert.That(session.ReadAdvertisements().Offer.SettlementId,Is.EqualTo("settlement2"));provider.Result=AdvertisementOutcome.VerifiedSuccess;await Start(Runtime(provider));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(320)));Resolve(id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(320)));
         }
         [Test]public async Task ReloadedShowingReconcilesVerifiedReward()
         {
             provider.Pending=new TaskCompletionSource<AdvertisementOutcome>();var old=Start(Runtime(provider));Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Showing));
             var codec=new UnityJsonSaveCodec();session=new GameSession(codec.Decode(codec.Encode(session.CaptureAtSafePoint(),content),content,R10Fixture.Versions),content);
-            provider.Result=AdvertisementOutcome.VerifiedSuccess;await Runtime(provider).Reconcile();Assert.That(session.ReadAdvertisements().Pending,Is.False);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
-            provider.Pending.SetResult(AdvertisementOutcome.VerifiedSuccess);await old;Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            provider.Result=AdvertisementOutcome.VerifiedSuccess;await Runtime(provider).Reconcile();Assert.That(session.ReadAdvertisements().Pending,Is.False);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
+            provider.Pending.SetResult(AdvertisementOutcome.VerifiedSuccess);await old;Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
         }
         sealed class Reward:IEncounterRewardPolicy
         {public EncounterRewardPlan Resolve(EncounterDefinition e,GameState s,IRandomStream r)=>new EncounterRewardPlan(GameNumber.One,Array.Empty<ItemInstanceState>());}
@@ -135,7 +135,7 @@ namespace IBM.Tests.EditMode
         {
             var state=R10Fixture.State(content,GameNumber.Zero);var stage=content.Stages[content.StartingStageId];state.Run.CompletedStages.Add(stage.Id);state.Run.CompletedStageOrder.Add(stage.Id);state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
             session=new GameSession(state,content);session.Execute(new SelectOfflineTargetCommand("target",session.ReadView().Revision,stage.Id));var start=new DateTime(2026,10,31,0,0,0,DateTimeKind.Utc);session.MarkOfflineDeparture(start);
-            var result=session.SettleOfflineReturn(start.AddHours(1),balance,new Reward());Assert.That(result.ExpGranted.CompareTo(GameNumber.Zero),Is.Positive);var offer=session.ReadAdvertisements().Offer;Assert.That(offer.Exp,Is.EqualTo(result.ExpGranted));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(result.ExpGranted));
+            var result=session.SettleOfflineReturn(start.AddHours(1),balance,new Reward());Assert.That(result.ExpGranted.CompareTo(GameNumber.Zero),Is.Positive);var offer=session.ReadAdvertisements().Offer;Assert.That(offer.Exp,Is.EqualTo(result.ExpGranted));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.Zero));
             Assert.That(session.SettleOfflineReturn(start.AddHours(1),balance,new Reward()).Applied,Is.False);session.MarkOfflineDeparture(start.AddHours(1));session.SettleOfflineReturn(start.AddHours(1),balance,new Reward());Assert.That(session.ReadAdvertisements().Offer.SettlementId,Is.EqualTo(offer.SettlementId));
             session.Execute(new StartAdvertisementCommand("start",session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,offer.SettlementId,0));Resolve(session.ReadAdvertisements().Attempt.Id,AdvertisementOutcome.VerifiedSuccess);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(result.ExpGranted.Multiply(GameNumber.FromInt64(2))));
         }
@@ -143,7 +143,11 @@ namespace IBM.Tests.EditMode
         {
             var state=session.CaptureAtSafePoint();R10Fixture.Set(state.Account,"ResetUnlocked",true);R10Fixture.Set(state.Run,"HighestResetDepth",50);state.Account.Shop.Strength=2;session=new GameSession(state,content);await Start(Runtime(provider));
             var data=session.ReadResetPreparation(balance);Assert.That(data.CanReset,Is.False);var command=new ConfirmResetCommand("reset",session.ReadView().Revision,data.RunId,data.ContextId,Array.Empty<ContentId>(),"new-run",123,DateTime.UtcNow);Assert.That(session.Execute(command,purchaseBalance:balance).Reason,Is.EqualTo("AdPending"));
-            Resolve(session.ReadAdvertisements().Attempt.Id,AdvertisementOutcome.Cancelled);data=session.ReadResetPreparation(balance);command=new ConfirmResetCommand("reset2",session.ReadView().Revision,data.RunId,data.ContextId,Array.Empty<ContentId>(),"new-run",123,DateTime.UtcNow);Assert.That(session.Execute(command,purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(session.ReadAdvertisements().Offer,Is.Null);Assert.That(session.ReadShop().Strength,Is.EqualTo(2));
+            Resolve(session.ReadAdvertisements().Attempt.Id,AdvertisementOutcome.Cancelled);data=session.ReadResetPreparation(balance);Assert.That(data.CanReset,Is.False);
+            command=new ConfirmResetCommand("reset2",session.ReadView().Revision,data.RunId,data.ContextId,Array.Empty<ContentId>(),"new-run",123,DateTime.UtcNow);Assert.That(session.Execute(command,purchaseBalance:balance).Reason,Is.EqualTo("OfflineRewardPending"));
+            var offer=session.ReadAdvertisements().Offer;
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("claim-before-reset",session.ReadView().Revision,offer.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            data=session.ReadResetPreparation(balance);command=new ConfirmResetCommand("reset3",session.ReadView().Revision,data.RunId,data.ContextId,Array.Empty<ContentId>(),"new-run",123,DateTime.UtcNow);Assert.That(session.Execute(command,purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(session.ReadAdvertisements().Offer,Is.Null);Assert.That(session.ReadShop().Strength,Is.EqualTo(2));
         }
     }
 }

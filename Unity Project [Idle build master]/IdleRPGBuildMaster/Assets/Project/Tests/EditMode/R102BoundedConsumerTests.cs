@@ -26,10 +26,17 @@ namespace IBM.Tests.EditMode
         [TestCase(0,0d)] [TestCase(100,.5)] [TestCase(300,.75)]
         public void BlockPreviewSmallExactCases(long block,double expected) =>
             Assert.That(CombatMath.PreviewBlockReduction(GameNumber.FromInt64(block),R10Fixture.Balance()),Is.EqualTo(expected));
+        [Test] public void ExtremeBlockAlwaysLeavesFivePercentDamage()
+        {
+            var balance=R10Fixture.Balance();
+            var block=GameNumber.FromInt64(24900);
+            Assert.That(CombatMath.PreviewBlockReduction(block,balance),Is.EqualTo(.95d));
+            Assert.That(CombatMath.ApplyBlock(GameNumber.FromInt64(1000),block,balance),Is.EqualTo(GameNumber.FromInt64(50)));
+        }
         [Test] public void BlockPreviewAllowsExtremeMagnitudesWithoutChangingDamageApi()
         {
             var balance=R10Fixture.Balance();
-            Assert.That(CombatMath.PreviewBlockReduction(GameNumber.Create(1,long.MaxValue),balance),Is.EqualTo(1d));
+            Assert.That(CombatMath.PreviewBlockReduction(GameNumber.Create(1,long.MaxValue),balance),Is.EqualTo(.95d));
             Assert.That(CombatMath.PreviewBlockReduction(GameNumber.Create(1,long.MinValue),balance),Is.Zero);
             Assert.Throws<OverflowException>(()=>GameNumber.Create(1,-1000).ToBoundedDouble());
         }
@@ -39,9 +46,9 @@ namespace IBM.Tests.EditMode
                 new KeyValuePair<ContentId,BalanceValue>(new ContentId("combat.hit.min"),new BalanceValue(BalanceValueKind.Number,GameNumber.Zero)),
                 new KeyValuePair<ContentId,BalanceValue>(new ContentId("combat.hit.max"),new BalanceValue(BalanceValueKind.Number,GameNumber.One))});
             Assert.That(CombatMath.HitChance(R10Fixture.Stats(GameNumber.Create(1,long.MinValue),GameNumber.One),
-                R10Fixture.Stats(GameNumber.One,GameNumber.Create(1,long.MaxValue)),bounds),Is.Zero);
+                R10Fixture.Stats(GameNumber.One,GameNumber.Create(1,long.MaxValue)),bounds),Is.EqualTo(.05d));
             Assert.That(CombatMath.HitChance(R10Fixture.Stats(GameNumber.Create(5,-324),GameNumber.One),
-                R10Fixture.Stats(GameNumber.One,GameNumber.One),bounds),Is.EqualTo(double.Epsilon));
+                R10Fixture.Stats(GameNumber.One,GameNumber.One),bounds),Is.EqualTo(.05d));
         }
         [Test] public void BlockPreviewDoesNotMaterializeOverflowingSum()
         {
@@ -71,8 +78,8 @@ namespace IBM.Tests.EditMode
             var model=session.ReadHeroScreen(balance,1);
             var enemy=model.Actors.First(a=>!a.Hero);var hero=model.Actors.First(a=>a.Hero);
             Assert.That(enemy.Participant.Stats.Block,Is.EqualTo(GameNumber.Create(6,999)),"Authored .1 STR + .5 VIT");
-            Assert.That(enemy.Participant.Comparison.OrdinaryReduction,Is.EqualTo(1d));
-            Assert.That(enemy.Participant.Comparison.EffectiveReduction,Is.EqualTo(1d));
+            Assert.That(enemy.Participant.Comparison.OrdinaryReduction,Is.EqualTo(.95d));
+            Assert.That(enemy.Participant.Comparison.EffectiveReduction,Is.EqualTo(.95d));
             Assert.That(hero.Participant.Comparison.HeroHitChance,Is.EqualTo(.05));
             Assert.That(hero.Participant.Comparison.EnemyHitChance,Is.EqualTo(.95));
             Assert.That(codec.Encode(session.CaptureAtSafePoint(),content),Is.EqualTo(before),"Projection must not mutate state or RNG");

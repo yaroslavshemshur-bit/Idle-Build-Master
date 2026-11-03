@@ -1,0 +1,122 @@
+[
+  {
+    "name": "before-attack-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.8334914,
+    "stage": "location-01.stage-05",
+    "stateDigest": "BE38DCA1C2731936C840EDD63E0A415413503E71FE465CDFE7DD4EE48F4868A6",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-attack-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.5619257,
+    "stage": "location-01.stage-07",
+    "stateDigest": "7835A06277C0B1B6B103DCE5C3DE1DAFC79C1376CE10506997143E00FF5E6A14",
+    "originalStateParity": true
+  },
+  {
+    "name": "before-attack-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 17.3797032,
+    "stage": "location-01.stage-06",
+    "stateDigest": "47B70A264AC257A81A11EB41537B64875DC7E44AB659613EBE77909AB321673B",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-attack-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.9632369,
+    "stage": "location-01.stage-08",
+    "stateDigest": "52874390C53E46B58904421A00D6FCAEB98A77BEC376D5EA1C1F4DC545729585",
+    "originalStateParity": true
+  },
+  {
+    "name": "before-attack-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 16.3355812,
+    "stage": "location-01.stage-04",
+    "stateDigest": "CB5293C4491CCEB7D9ECC4CD193AB859A2CF94C4ABBE8591239E84B6A07F65D8",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-attack-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 15.932017,
+    "stage": "location-01.stage-06",
+    "stateDigest": "4E359E9E5BD6165456209E50D058CED84FB72ADF7A96A3D99A4163BCAFDB56B5",
+    "originalStateParity": true
+  },
+  {
+    "name": "before-guard-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 29.1754668,
+    "stage": "location-01.stage-06",
+    "stateDigest": "B65CAD057E8C481FCEB6D38C8C36153143031A47835F6668181AFF0FC23B8B62",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-guard-17-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 28.8913584,
+    "stage": "location-01.stage-06",
+    "stateDigest": "7AD0FFA92EE9E949F1C6148A21BC8ED446EB3146947D8C5934F7449C91659446",
+    "originalStateParity": true
+  },
+  {
+    "name": "before-guard-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 30.1019424,
+    "stage": "location-01.stage-07",
+    "stateDigest": "F1B38F871DD3E2B14FE787EFAB0C627C482F9E7AE748746F4A658BE94E60456C",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-guard-41-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 29.8884957,
+    "stage": "location-01.stage-07",
+    "stateDigest": "D6A96382DD16B1BD7A364A8E69FDBB4D920EC5BADA50E14393BD403D5B334571",
+    "originalStateParity": true
+  },
+  {
+    "name": "before-guard-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 28.5552201,
+    "stage": "location-01.stage-01",
+    "stateDigest": "94AE0B1DC6346BAA74804954DBB507334C397E10557D7320612FD8BC703D6651",
+    "originalStateParity": true
+  },
+  {
+    "name": "current-guard-83-reset",
+    "exit": 0,
+    "stop": "virtual_limit",
+    "seconds": 3600.0,
+    "wall": 28.363323,
+    "stage": "location-01.stage-03",
+    "stateDigest": "E1478BE3DAC38A78B5CBF90E23A359B355E15B0F9F63393DB9813BF16D745DAD",
+    "originalStateParity": true
+  }
+]

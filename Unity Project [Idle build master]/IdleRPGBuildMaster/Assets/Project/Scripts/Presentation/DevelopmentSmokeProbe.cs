@@ -21,6 +21,10 @@ namespace IBM.Presentation
             public float sampledFramesPerSecond;
             public string scene, saveDirectory, screenshot;
         }
+        [Serializable] sealed class LayoutEvidence
+        {public int width,height;public Rect safeArea;public BodyEvidence[] bodies;}
+        [Serializable] sealed class BodyEvidence
+        {public string sprite;public Rect visible;}
         string destination;
         int errors;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -85,8 +89,8 @@ namespace IBM.Presentation
         IEnumerator CaptureEnemyArt(string variant)
         {
             var parts = variant.Split('-');
-            if (parts.Length != 2 || !new[] { "L2", "L3", "L4" }.Contains(parts[0]) ||
-                !new[] { "pilot", "single", "group", "boss", "action", "fast", "swarm", "armored", "elite" }.Contains(parts[1]))
+            if (parts.Length != 2 || parts[0].Length != 2 || parts[0][0] != 'L' || parts[0][1] < '1' || parts[0][1] > '8' ||
+                !new[] { "pilot", "single", "pair", "group", "boss", "action", "fast", "swarm", "armored", "elite" }.Contains(parts[1]))
             {
                 Debug.LogError("Unknown enemy art fixture: " + variant);
                 yield break;
@@ -104,6 +108,13 @@ namespace IBM.Presentation
             {
                 Debug.LogError("Enemy art fixture did not start.");
                 yield break;
+            }
+            var arguments=Environment.GetCommandLineArgs();int sizeFlag=Array.IndexOf(arguments,"--ibm-smoke-size");
+            if(sizeFlag>=0&&sizeFlag+1<arguments.Length)
+            {
+                var size=arguments[sizeFlag+1].Split('x');
+                Screen.SetResolution(int.Parse(size[0]),int.Parse(size[1]),FullScreenMode.Windowed);
+                yield return new WaitForSecondsRealtime(.5f);
             }
 
             var state = root.Session.CaptureAtSafePoint();
@@ -142,7 +153,23 @@ namespace IBM.Presentation
 
             GameLocalization.SetLanguage("ru");
             yield return Frame("battle");
-            var target = hero.view.actorHudLayer.GetComponentsInChildren<ActorHudView>().FirstOrDefault(h => h.target.activeSelf);
+            var bodies=hero.worldRoot.GetComponentsInChildren<CombatActorVisual>().Select(actor=>
+            {
+                var body=actor.body;var visible=hero.catalog.VisibleBounds(body.sprite);
+                var min=hero.worldCamera.WorldToScreenPoint(body.transform.TransformPoint(visible.min));
+                var max=hero.worldCamera.WorldToScreenPoint(body.transform.TransformPoint(visible.max));
+                return new BodyEvidence{sprite=body.sprite.name,visible=Rect.MinMaxRect(min.x,min.y,max.x,max.y)};
+            }).ToArray();
+            File.WriteAllText(Path.Combine(Path.GetDirectoryName(destination),"layout.json"),JsonUtility.ToJson(new LayoutEvidence{width=Screen.width,height=Screen.height,safeArea=Screen.safeArea,bodies=bodies},true));
+            var participants=hero.view.actorHudLayer.GetComponentsInChildren<ActorHudView>().Where(h=>h.gameObject.activeSelf).ToArray();
+            foreach(var participant in participants)
+            {
+                Click(participant.inspect);
+                var detail=hero.view.dialog.GetComponent<InformationPopup>();
+                if(detail==null||!detail.IsParticipantContext)Debug.LogError("Participant information did not open.");
+                detail?.Close();
+            }
+            var target = participants.FirstOrDefault(h => h.target.activeSelf);
             if (target == null) Debug.LogError("Active enemy target HUD not found.");
             else
             {

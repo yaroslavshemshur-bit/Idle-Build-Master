@@ -57,7 +57,7 @@ namespace IBM.Application
         {
             RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
-            CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice;CanReset=CanPrepare&&!state.Account.Advertisements.Pending;
+            CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
             CarryCapacity=CarryoverRules.Capacity(state);TemporaryCarry=state.Run.TemporaryCarry;var carry=new List<ulong>(state.Run.CarrySelection);carry.Sort();CarrySelected=carry.AsReadOnly();
             UnlocksIronConstitution=state.Account.CompletedRunCount==0&&!state.Account.UnlockedPowers.Contains(new ContentId("P004"));
             Powers=new List<PowerDescriptionData>(powers).AsReadOnly();Equipment=new List<EquippedItemData>(equipment).AsReadOnly();

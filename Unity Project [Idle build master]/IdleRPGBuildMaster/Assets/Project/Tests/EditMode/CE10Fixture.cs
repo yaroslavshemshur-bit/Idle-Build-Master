@@ -37,6 +37,7 @@ namespace IBM.Tests.EditMode
                 Asset.stages=Asset.stages.Concat(new[]{new StageRecord{id="fixture.ce10.next-stage",locationId="location-04",encounterIds=new[]{"fixture.ce10.next-encounter"},baseRequiredEncounters=1}}).ToArray();
                 Asset.encounters=Asset.encounters.Concat(new[]{new EncounterRecord{id="fixture.ce10.next-encounter",enemyIds=new[]{Asset.enemies[0].id},expBudget=CE05Fixture.Number(GameNumber.Zero)}}).ToArray();
             }
+            ThreeEnemyCatalog.Apply(Asset);
             Catalog=Asset.Compile(new HashSet<EffectOperation>((EffectOperation[])Enum.GetValues(typeof(EffectOperation))),Balance);
         }
         private EnemyRecord ToEnemy(CE05Fixture.Enemy e)

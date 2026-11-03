@@ -53,7 +53,7 @@ namespace IBM.Application
             if (attacker == null || random == null) throw new ArgumentNullException();
             if (!attacker.IsHero)
                 foreach (var effect in _redirect)
-                    if (Proc(effect, random)) return attacker.InstanceId;
+                    if (Proc(effect, random, .95d)) return attacker.InstanceId;
             return selectedTargetId;
         }
 
@@ -84,8 +84,8 @@ namespace IBM.Application
             return miss+(p>0?p*Expected(index+1,ApplyBypass(block,effect),balance):0);
         }
 
-        private static bool Proc(EffectDefinition effect, IRandomStream random) =>
-            effect.Probability >= 1d || effect.Probability > 0d &&
-            random.NextUnitDouble() < effect.Probability;
+        private static bool Proc(EffectDefinition effect, IRandomStream random, double cap=1d) =>
+            effect.Probability >= 1d && cap >= 1d || effect.Probability > 0d &&
+            random.NextUnitDouble() < Math.Min(effect.Probability,cap);
     }
 }

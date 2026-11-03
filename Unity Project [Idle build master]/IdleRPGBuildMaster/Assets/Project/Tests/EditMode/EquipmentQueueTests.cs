@@ -41,40 +41,40 @@ namespace IBM.Tests.EditMode
         }
         ResolveEquipmentCommand Decision(GameSession session,ulong id,bool sell,string operation=null,string run=null,long? revision=null)=>
             new ResolveEquipmentCommand(operation??Guid.NewGuid().ToString(),revision??session.ReadView().Revision,run??session.ReadPendingEquipment(balance).RunId,id,sell);
-        [Test] public void NewestFirstQuoteAndReadDoNotMutateStateOrRng()
+        [Test] public void OldestFirstQuoteAndReadDoNotMutateStateOrRng()
         {
             var session=Pending();var codec=new UnityJsonSaveCodec();var before=codec.Encode(session.CaptureAtSafePoint(),content);
             var read=session.ReadPendingEquipment(balance);
-            Assert.That(read.Count,Is.EqualTo(3));Assert.That(read.Candidate.InstanceId,Is.EqualTo(3));
-            Assert.That(read.SaleExp,Is.EqualTo(GameNumber.FromInt64(30)));
+            Assert.That(read.Count,Is.EqualTo(3));Assert.That(read.Candidate.InstanceId,Is.EqualTo(1));
+            Assert.That(read.SaleExp,Is.EqualTo(GameNumber.FromInt64(10)));
             Assert.That(read.Candidate.SourceLocationId,Is.EqualTo(content.Stages[content.StartingStageId].LocationId.Value));
             Assert.That(codec.Encode(session.CaptureAtSafePoint(),content),Is.EqualTo(before));
         }
         [Test] public void SaleIsAtomicDeduplicatedAndNeverChangesEquippedGear()
         {
             var session=Pending();var state=session.CaptureAtSafePoint();state.Run.Inventory.Add(Item(10));state.Run.NextItemSequence=11;state.Run.EquippedItems["Head"]=10;
-            session=new GameSession(state,content);var command=Decision(session,3,true,"sale");
+            session=new GameSession(state,content);var command=Decision(session,1,true,"sale");
             Assert.That(session.Execute(command).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.Execute(command).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
-            Assert.That(session.Execute(Decision(session,3,false)).Status,Is.EqualTo(CommandStatus.Rejected));
-            var after=session.CaptureAtSafePoint();Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.FromInt64(30)));
-            Assert.That(after.Run.EquippedItems["Head"],Is.EqualTo(10));Assert.That(after.Run.Inventory.Any(x=>x.InstanceId==3),Is.False);
+            Assert.That(session.Execute(Decision(session,1,false)).Status,Is.EqualTo(CommandStatus.Rejected));
+            var after=session.CaptureAtSafePoint();Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.FromInt64(10)));
+            Assert.That(after.Run.EquippedItems["Head"],Is.EqualTo(10));Assert.That(after.Run.Inventory.Any(x=>x.InstanceId==1),Is.False);
             Assert.That(session.ReadPendingEquipment(balance).Candidate.InstanceId,Is.EqualTo(2));
         }
         [Test] public void EquipRemovesOldInstanceAndQueueEntryWithoutSalePayment()
         {
             var session=Pending();var state=session.CaptureAtSafePoint();state.Run.Inventory.Add(Item(10));state.Run.NextItemSequence=11;state.Run.EquippedItems["Head"]=10;
-            session=new GameSession(state,content);Assert.That(session.Execute(Decision(session,3,false)).Status,Is.EqualTo(CommandStatus.Applied));
-            var after=session.CaptureAtSafePoint();Assert.That(after.Run.EquippedItems["Head"],Is.EqualTo(3));
-            Assert.That(after.Run.Inventory.Any(x=>x.InstanceId==10),Is.False);Assert.That(after.Run.PendingEquipment,Is.EqualTo(new ulong[]{1,2}));
-            Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.Zero));Assert.That(session.Execute(Decision(session,3,true)).Status,Is.EqualTo(CommandStatus.Rejected));
+            session=new GameSession(state,content);Assert.That(session.Execute(Decision(session,1,false)).Status,Is.EqualTo(CommandStatus.Applied));
+            var after=session.CaptureAtSafePoint();Assert.That(after.Run.EquippedItems["Head"],Is.EqualTo(1));
+            Assert.That(after.Run.Inventory.Any(x=>x.InstanceId==10),Is.False);Assert.That(after.Run.PendingEquipment,Is.EqualTo(new ulong[]{2,3}));
+            Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.Zero));Assert.That(session.Execute(Decision(session,1,true)).Status,Is.EqualTo(CommandStatus.Rejected));
         }
         [Test] public void StaleRunRevisionAndDirectPendingEquipAreRejectedWithoutMutation()
         {
             var session=Pending();long revision=session.ReadView().Revision;
             Assert.That(session.Execute(Decision(session,3,true,run:"old-run")).Reason,Is.EqualTo("StaleRun"));
             Assert.That(session.Execute(Decision(session,3,true,revision:revision+1)).Reason,Is.EqualTo("StaleRevision"));
-            Assert.That(session.Execute(Decision(session,1,true)).Reason,Is.EqualTo("CandidateNoLongerCurrent"));
+            Assert.That(session.Execute(Decision(session,3,true)).Reason,Is.EqualTo("CandidateNoLongerCurrent"));
             Assert.That(session.Execute(new EquipItemCommand("bypass",revision,3)).Reason,Is.EqualTo("UsePendingEquipmentDecision"));
             Assert.That(session.Execute(new SetItemLockCommand("lock",revision,3,true)).Reason,Is.EqualTo("ItemLockUnavailable"));
             Assert.That(session.Execute(new UnequipItemCommand("stash",revision,"Head")).Reason,Is.EqualTo("UnequipStorageUnavailable"));
@@ -88,7 +88,7 @@ namespace IBM.Tests.EditMode
             Assert.That(loaded.Run.PendingEquipment,Is.EqualTo(state.Run.PendingEquipment));
             Assert.That(loaded.Run.Inventory.Select(x=>x.SourceLocationId),Is.EqualTo(state.Run.Inventory.Select(x=>x.SourceLocationId)));
             Assert.That(loaded.Combat.EncounterId,Is.EqualTo(state.Combat.EncounterId));Assert.That(loaded.Combat.PendingEvents,Is.EqualTo(state.Combat.PendingEvents));
-            var resumed=new GameSession(loaded,content);Assert.That(resumed.ReadPendingEquipment(balance).Candidate.InstanceId,Is.EqualTo(3));
+            var resumed=new GameSession(loaded,content);Assert.That(resumed.ReadPendingEquipment(balance).Candidate.InstanceId,Is.EqualTo(1));
         }
         sealed class Rewards:IEncounterRewardPolicy
         {
@@ -118,7 +118,7 @@ namespace IBM.Tests.EditMode
             var counters=new Dictionary<ContentId,long>(session.CaptureAtSafePoint().Account.CollectionCounters);
             session.Execute(Decision(session,1,true));Assert.That(session.CaptureAtSafePoint().Account.CollectionCounters,Is.EqualTo(counters));
         }
-        [Test] public void OfflineDropsAreNewestFirstAndSecondSettlementIsNoOp()
+        [Test] public void OfflineDropsAreOldestFirstAndSecondSettlementIsNoOp()
         {
             var state=State();var stage=content.Stages[content.StartingStageId];
             state.Run.CompletedStages.Add(stage.Id);state.Run.CompletedStageOrder.Add(stage.Id);state.Run.StageRequiredClears[stage.Id]=stage.BaseRequiredEncounters;
@@ -126,8 +126,13 @@ namespace IBM.Tests.EditMode
             Assert.That(session.Execute(new SelectOfflineTargetCommand("target",0,stage.Id)).Status,Is.EqualTo(CommandStatus.Applied));
             var departure=new DateTime(2026,10,29,0,0,0,DateTimeKind.Utc);session.MarkOfflineDeparture(departure);
             var result=session.SettleOfflineReturn(departure.AddHours(1),balance,new Rewards(Item(0)));
-            Assert.That(result.ItemsGranted,Is.GreaterThan(1));var read=session.ReadPendingEquipment(balance);
-            Assert.That(read.Candidate.InstanceId,Is.EqualTo((ulong)read.Count));
+            Assert.That(result.ItemsGranted,Is.GreaterThan(1));
+            Assert.That(session.ReadPendingEquipment(balance).Count,Is.Zero);
+            var offer=session.ReadAdvertisements().Offer;
+            Assert.That(offer.Batches[0].Items.Count,Is.EqualTo(result.ItemsGranted));
+            Assert.That(session.Execute(new ClaimOfflineRewardCommand("claim-queue",session.ReadView().Revision,offer.Sequence)).Status,Is.EqualTo(CommandStatus.Applied));
+            var read=session.ReadPendingEquipment(balance);
+            Assert.That(read.Candidate.InstanceId,Is.EqualTo(1));
             Assert.That(session.SettleOfflineReturn(departure.AddHours(1),balance,new Rewards(Item(0))).Applied,Is.False);
             Assert.That(session.ReadPendingEquipment(balance).Count,Is.EqualTo(read.Count));
         }

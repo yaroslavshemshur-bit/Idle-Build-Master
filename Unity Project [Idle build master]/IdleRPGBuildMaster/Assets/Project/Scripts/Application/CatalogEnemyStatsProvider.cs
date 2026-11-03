@@ -10,6 +10,7 @@ namespace IBM.Application
     {
         private readonly ContentCatalog _content;
         private readonly BalanceCatalog _balance;
+        private readonly Dictionary<ContentId, DerivedStats> baseline = new Dictionary<ContentId, DerivedStats>();
 
         public CatalogEnemyStatsProvider(ContentCatalog content, BalanceCatalog balance)
         {
@@ -24,7 +25,9 @@ namespace IBM.Application
                 if (active.OwnerActorId == actor.InstanceId)
                 {
                     var effect = _content.Effects[active.DefinitionId];
-                    if (effect.Operation != EffectOperation.ModifyStat) throw new NotSupportedException("Enemy effect is not a stat modifier.");
+                    // Stun and other timed actions may be active on an enemy without
+                    // changing its derived stats. Their handlers own those effects.
+                    if (effect.Operation != EffectOperation.ModifyStat) continue;
                     for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
                         effect.StatKind, effect.Magnitude, effect.SourceStat));
                 }
@@ -39,7 +42,12 @@ namespace IBM.Application
             if (actor == null || actor.IsHero) throw new ArgumentException("An enemy actor is required.", nameof(actor));
             if (!_content.Enemies.TryGetValue(actor.DefinitionId, out var enemy))
                 throw new InvalidOperationException("Unknown enemy: " + actor.DefinitionId);
-            if (enemy.Primary.HasValue) return CombatMath.Baseline(enemy.Primary.Value, _balance);
+            if (enemy.Primary.HasValue)
+            {
+                if (!baseline.TryGetValue(enemy.Id, out var stats))
+                    baseline[enemy.Id] = stats = CombatMath.Baseline(enemy.Primary.Value, _balance);
+                return stats;
+            }
             return new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,
                 GameNumber.Zero, GameNumber.One, GameNumber.One, GameNumber.Zero,
                 1000000d / enemy.AttackInterval.Microseconds);

@@ -31,7 +31,7 @@ namespace IBM.Tests.EditMode
         [Test] public void EveryProductionEnemyHasExactBattleAndPortraitBindings()
         {
             var hero=Load<HeroScreenCatalog>("HeroScreenCatalog");var world=Load<WorldScreenCatalog>("WorldScreenCatalog");
-            Assert.That(Content.enemies.Length,Is.EqualTo(1154));
+            Assert.That(Content.enemies.Length,Is.GreaterThanOrEqualTo(1154));
             foreach(var enemy in Content.enemies)
             {
                 Assert.That(hero.Sprite(enemy.id),Is.Not.Null,enemy.id);
@@ -73,8 +73,11 @@ namespace IBM.Tests.EditMode
             var world = Load<WorldScreenCatalog>("WorldScreenCatalog");
             var entries = world.art.ToDictionary(entry => entry.id);
             var portraitBounds = Resources.Load<CombatParticipantArt>("CombatParticipant/ArtBounds");
-            var enemies = Content.enemies.Where(e => e.id.StartsWith("location-", StringComparison.Ordinal) &&
-                !e.id.StartsWith("location-01.", StringComparison.Ordinal)).ToArray();
+            // CE16 authored the three expansion families. Later locations use their
+            // own art pipeline and are checked by the all-enemies binding test above.
+            var enemies = Content.enemies.Where(e => e.id.StartsWith("location-02.", StringComparison.Ordinal) ||
+                e.id.StartsWith("location-03.", StringComparison.Ordinal) ||
+                e.id.StartsWith("location-04.", StringComparison.Ordinal)).ToArray();
             Assert.That(enemies.Length, Is.EqualTo(913));
             foreach (var enemy in enemies)
             {

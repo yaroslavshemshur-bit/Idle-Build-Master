@@ -44,12 +44,11 @@ namespace IBM.Tests.EditMode
             Assert.That(CombatMath.HitChance(R10Fixture.Stats(GameNumber.Create(1,exponent),GameNumber.One),
                 R10Fixture.Stats(GameNumber.One,GameNumber.One),b),Is.EqualTo(expected));
         }
-        [Test] public void BlockPreviewMustAllowTinyBoundedFraction()
+        [Test] public void BlockPreviewCapsExtremeValuesWithoutOverflow()
         {
             var b=R10Fixture.Balance(); var content=R10Fixture.Content(b);
             var policy=new CatalogAttackModifierPolicy(content,new RunState("r10-block",content.StartingStageId));
-            // 1 - reference/(10^1000+reference) rounds to 1 in double, without an exception.
-            Assert.That(policy.PreviewReduction(GameNumber.Create(1,1000),b),Is.EqualTo(1d));
+            Assert.That(policy.PreviewReduction(GameNumber.Create(1,1000),b),Is.EqualTo(.95d));
         }
         [Test] public void CurrentDtoMustRejectNoncanonicalCoefficientWithoutMigration()
         {

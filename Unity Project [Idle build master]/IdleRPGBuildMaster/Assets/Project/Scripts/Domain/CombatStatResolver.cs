@@ -27,18 +27,60 @@ namespace IBM.Domain
         }
     }
 
+    // One chain per stat, reused across snapshots of the same provider. Each intermediate
+    // value includes GameNumber's rounding for that exact multiplication.
+    public sealed class StatMultiplierCache
+    {
+        private sealed class Chain
+        {
+            public GameNumber Input;
+            public readonly List<(GameNumber factor, GameNumber value)> Steps = new List<(GameNumber, GameNumber)>();
+        }
+
+        private readonly Chain[] chains = new Chain[(int)CombatStat.RegenPerSecond + 1];
+
+        internal GameNumber Apply(CombatStat stat, GameNumber input, List<StatModifier> modifiers)
+        {
+            lock (chains) return ApplyLocked(stat, input, modifiers);
+        }
+
+        private GameNumber ApplyLocked(CombatStat stat, GameNumber input, List<StatModifier> modifiers)
+        {
+            var chain = chains[(int)stat] ??= new Chain();
+            if (chain.Input != input)
+            {
+                chain.Input = input;
+                chain.Steps.Clear();
+            }
+            int index = 0;
+            var value = input;
+            foreach (var modifier in modifiers)
+            {
+                if (modifier.Target != stat || modifier.Kind != StatModifierKind.Multiplier) continue;
+                if (index < chain.Steps.Count && chain.Steps[index].factor != modifier.Amount)
+                    chain.Steps.RemoveRange(index, chain.Steps.Count - index);
+                if (index == chain.Steps.Count)
+                    chain.Steps.Add((modifier.Amount, value.Multiply(modifier.Amount)));
+                value = chain.Steps[index++].value;
+            }
+            return value;
+        }
+    }
+
     // Resolves source stats completely before adding conversions to a target's pre-multiplier value.
     // A cycle in either a baseline dependency or an authored conversion is rejected at the entry point.
     public sealed class CombatStatResolver
     {
+        private readonly StatMultiplierCache _multipliers;
         private readonly PrimaryAttributes _primary;
         private readonly BalanceCatalog _balance;
         private readonly List<StatModifier> _modifiers;
         private readonly Dictionary<CombatStat, GameNumber> _resolved = new Dictionary<CombatStat, GameNumber>();
         private readonly HashSet<CombatStat> _visiting = new HashSet<CombatStat>();
 
-        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers)
+        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers, StatMultiplierCache multipliers = null)
         {
+            _multipliers = multipliers;
             _primary = primary;
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
             _modifiers = modifiers == null ? new List<StatModifier>() : new List<StatModifier>(modifiers);
@@ -58,9 +100,12 @@ namespace IBM.Domain
                 foreach (var modifier in _modifiers)
                     if (modifier.Target == stat && modifier.Kind == StatModifierKind.Conversion)
                         value = value.Add(Resolve(modifier.Source).Multiply(modifier.Amount));
-                foreach (var modifier in _modifiers)
-                    if (modifier.Target == stat && modifier.Kind == StatModifierKind.Multiplier)
-                        value = value.Multiply(modifier.Amount);
+                if (_multipliers != null)
+                    value = _multipliers.Apply(stat, value, _modifiers);
+                else
+                    foreach (var modifier in _modifiers)
+                        if (modifier.Target == stat && modifier.Kind == StatModifierKind.Multiplier)
+                            value = value.Multiply(modifier.Amount);
                 _resolved.Add(stat, value);
                 return value;
             }

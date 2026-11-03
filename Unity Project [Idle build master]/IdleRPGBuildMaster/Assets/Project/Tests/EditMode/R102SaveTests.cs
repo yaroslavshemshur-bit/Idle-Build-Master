@@ -16,9 +16,8 @@ namespace IBM.Tests.EditMode
             var state=R10Fixture.State(content,GameNumber.Create(123456789,1000));
             R10Fixture.Set(state.Account,"ResetPoints",GameNumber.Create(999,2000));
             state.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Strength)]=1234567890123456L;
-            state.Combat.Actors.Add(new ActorState { InstanceId=1,DefinitionId=new ContentId("hero"),IsHero=true,
-                Hp=GameNumber.Create(1,999),MaxHp=GameNumber.Create(1,1000),RegenAnchorHp=GameNumber.Create(1,999),Life=ActorLifeState.Alive });
-            R10Fixture.Set(state.Combat,"NextActorSequence",2UL);
+            var encounter = new CatalogEncounterFactory(content, R10Fixture.Balance(), 0, 1).Prepare(state);
+            R10Fixture.Set(state, "Combat", encounter.Combat);
             state.RecentOperationIds.Add("already-paid");
             R10Fixture.Set(state.Account,"LastReset",new ResetReceipt("receipt","prior","r10-run",GameNumber.One,
                 GameNumber.Create(999,2000),0,Array.Empty<ContentId>(),Array.Empty<ResetEquipmentOutcome>(),0,false));

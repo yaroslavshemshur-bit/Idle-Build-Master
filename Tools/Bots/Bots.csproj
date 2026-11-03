@@ -9,6 +9,7 @@
     <Compile Include="$(GameSources)/Domain/**/*.cs" />
     <Compile Include="$(GameSources)/Application/**/*.cs" />
     <Compile Include="$(GameSources)/Authoring/GameContentAsset.cs" />
+    <Compile Include="$(GameSources)/Authoring/ThreeEnemyCatalog.cs" />
     <Compile Include="$(GameSources)/Authoring/BalanceTuningAsset.cs" />
     <Compile Include="$(GameSources)/Authoring/ShopCatalogAsset.cs" />
   </ItemGroup>

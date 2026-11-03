@@ -46,20 +46,32 @@ namespace IBM.Application
     }
     public static class CollectionRules
     {
-        public const int Version=2;
+        public const int Version=3;
         public static readonly IReadOnlyList<CollectionDefinition> All=Array.AsReadOnly(new[] {
             new CollectionDefinition("C001",null,"location-01.stage-01",CollectionBonus.Exp,101,10,100,1000,10000,100000),
             new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)),
             new CollectionDefinition("C003",null,"location-01.boss",CollectionBonus.Reset,102,1,3,10,30,100),
             new CollectionDefinition("C004",null,null,CollectionBonus.Exp,101,10,100,1000,10000,100000),
-            new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-08",CollectionBonus.Vitality,110,1),
-            new CollectionDefinition("C006","quarry-sigil","location-02.stage-08",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C007","scout-charm","location-03.stage-08",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C008","warden-heart","location-04.stage-08",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-01",CollectionBonus.Vitality,110,1),
+            new CollectionDefinition("C006","quarry-sigil","location-02.stage-01",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C007","scout-charm","location-03.stage-01",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C008","warden-heart","location-04.stage-01",CollectionBonus.Vitality,105,1),
             new CollectionDefinition("C009",null,"location-02.stage-01",CollectionBonus.Exp,101,10,50,200,1000,5000),
             new CollectionDefinition("C010",null,"location-03.stage-01",CollectionBonus.Vitality,101,10,50,200,1000,5000),
             new CollectionDefinition("C011",null,"location-04.stage-01",CollectionBonus.Reset,101,10,50,200,1000,5000),
-            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,75,100)
+            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,75,100),
+            new CollectionDefinition("C013","goblin-warhorn","location-01.stage-06",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C014","quarry-mail","location-02.stage-06",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C015","raider-blade","location-03.stage-06",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C016","citadel-greaves","location-04.stage-06",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C017","amber-bough","location-05.stage-01",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C018","grove-crown","location-05.stage-06",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C019","frostguard","location-06.stage-01",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C020","winterstep","location-06.stage-06",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C021","sunstone-edge","location-07.stage-01",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C022","solar-focus","location-07.stage-06",CollectionBonus.Exp,105,1),
+            new CollectionDefinition("C023","elder-root","location-08.stage-01",CollectionBonus.Vitality,105,1),
+            new CollectionDefinition("C024","ruin-helm","location-08.stage-06",CollectionBonus.Vitality,105,1)
         });
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
         public static long Counter(AccountState account,string id)=>id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;

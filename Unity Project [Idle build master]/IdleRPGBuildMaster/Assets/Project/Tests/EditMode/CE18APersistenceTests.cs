@@ -318,10 +318,10 @@ namespace IBM.Tests.EditMode
             else Assert.That(session.ExecutePersisted(reward,saves.SaveSnapshot,balance).Status,Is.EqualTo(CommandStatus.Applied));
             armed=false;session=f.Binding.CreateSession(saves.RestoreOrThrow());
             session.ExecutePersisted(reward,saves.SaveSnapshot,balance);
-            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
             session=f.Binding.CreateSession(saves.RestoreOrThrow());
             session.ExecutePersisted(reward,saves.SaveSnapshot,balance);
-            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(140)));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));
         }
     }
 }

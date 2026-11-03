@@ -47,7 +47,10 @@ namespace IBM.Application
         }
 
         public CombatTimelineResult Advance(SimDuration elapsed)
-            =>_session.AtomicStep(()=>AdvanceCore(elapsed));
+            => _session.AtomicStep(() => AdvanceCore(elapsed), false, out _);
+
+        public CombatTimelineResult AdvanceForPresentation(SimDuration elapsed, out GameSession.DamageCheckpoint checkpoint)
+            => _session.AtomicStep(() => AdvanceCore(elapsed), true, out checkpoint);
 
         private CombatTimelineResult AdvanceCore(SimDuration elapsed)
         {

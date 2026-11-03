@@ -58,7 +58,7 @@ namespace IBM.Tests.EditMode
             {
                 var panel=hero.view.collections;Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.True);
                 hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Collections));Assert.That(panel.gameObject.activeSelf,Is.True);
-                panel.filters[2].onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(panel.Cards.Count(c=>c.gameObject.activeSelf),Is.EqualTo(4));
+                panel.filters[2].onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(panel.Cards.Count(c=>c.gameObject.activeSelf),Is.EqualTo(16));
                 Assert.That(panel.claimAllText.text,Does.EndWith("10"));panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved.Count,Is.EqualTo(1));
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved.Single(),content,versions),content);Assert.That(loaded.ReadCollections().Available,Is.Zero);Assert.That(loaded.PortableEquipUnlocked,Is.True);
@@ -128,7 +128,7 @@ namespace IBM.Tests.EditMode
                 var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(game.Session.CaptureAtSafePoint()).Combat;var initial=combat.Actors.Single(a=>a.IsHero);initial.Hp=initial.MaxHp.Divide(GameNumber.FromInt64(2));game.Session.BeginEncounter(combat);
                 Call(hero,"Refresh");hero.SelectTab(4);var before=game.Session.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero).MaxHp;
                 hero.view.collections.Open("C005");hero.view.collections.detailAction.onClick.Invoke();Call(hero,"Refresh");
-                var after=game.Session.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero);Assert.That(after.MaxHp.CompareTo(before),Is.GreaterThan(0));Assert.That(after.MaxHp,Is.EqualTo(game.Session.ReadHeroScreen(balance,1).Derived.MaxHp));Assert.That(after.Hp.Divide(after.MaxHp).ToBoundedDouble(),Is.EqualTo(.5).Within(1e-12));
+                var after=game.Session.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero);Assert.That(after.MaxHp.CompareTo(before),Is.GreaterThan(0));Assert.That(after.MaxHp,Is.EqualTo(game.Session.ReadHeroScreen(balance,1).Derived.MaxHp));Assert.That(after.Hp,Is.EqualTo(before.Divide(GameNumber.FromInt64(2))));
                 Assert.That(hero.view.statValues[(int)PrimaryStatKind.Vitality].text,Is.EqualTo(UiNumber.Format(game.Session.ReadHeroScreen(balance,1).Purchases[(int)PrimaryStatKind.Vitality].Value)));
                 long time=game.Session.CombatMicroseconds;Field(game,"_pendingMicroseconds",100000L);Call(game,"Update");Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(time));Assert.That(game.ResetConfirmationPaused,Is.False);
                 Assert.That(store.Saved.Count,Is.GreaterThanOrEqualTo(1));

@@ -158,7 +158,13 @@ namespace IBM.Application
         ResetScreenSnapshot resetSnapshot;
         long resetSnapshotRevision=-1;
         public ResetScreenSnapshot ReadResetScreen()
-        {if(resetSnapshot==null||resetSnapshotRevision!=_state.Revision){resetSnapshot=new ResetScreenSnapshot(_state,PendingResetUpgradeId);resetSnapshotRevision=_state.Revision;}return resetSnapshot;}
+        {
+            if (resetSnapshot != null && resetSnapshotRevision == _state.Revision) return resetSnapshot;
+            if (resetSnapshot == null || !resetSnapshot.Matches(_state, PendingResetUpgradeId))
+                resetSnapshot = new ResetScreenSnapshot(_state, PendingResetUpgradeId);
+            resetSnapshotRevision = _state.Revision;
+            return resetSnapshot;
+        }
         string PurchaseReset(GameState draft,PurchaseResetUpgradeCommand command,IEquipmentTransitionPolicy transition,BalanceCatalog balance)
         {
             var d=draft.Account.ResetTuning.Find(command.Id);
@@ -197,8 +203,22 @@ namespace IBM.Application
         public readonly bool CanReset;
         public readonly string PendingUpgradeId;
         public readonly IReadOnlyList<ResetUpgradeSnapshot> Upgrades;
+        private readonly ResetTuning tuning;
+
+        internal bool Matches(GameState state, string pendingUpgradeId)
+        {
+            var account = state.Account;
+            if (tuning != account.ResetTuning || RunId != state.Run.RunId ||
+                Balance != account.ResetPoints || CanReset != account.ResetUnlocked ||
+                PendingUpgradeId != pendingUpgradeId || Reward != ResetRules.Reward(state)) return false;
+            foreach (var row in Upgrades)
+                if (!row.Matches(account, state.Run)) return false;
+            return true;
+        }
+
         internal ResetScreenSnapshot(GameState s,string pendingUpgradeId=null)
         {
+            tuning = s.Account.ResetTuning;
             PendingUpgradeId=pendingUpgradeId;
             RunId=s.Run.RunId;Balance=s.Account.ResetPoints;Reward=ResetRules.Reward(s);
             CanReset=s.Account.ResetUnlocked;var rows=new List<ResetUpgradeSnapshot>();
@@ -220,16 +240,27 @@ namespace IBM.Application
         public readonly ResetEffectValue DisplayCurrent;
         public readonly IReadOnlyList<ResetEffectValue> DisplayNext;
         public readonly IReadOnlyList<int> PreviewCounts;
+        private static readonly string[] StatSuffixes = { "str", "vit", "agi", "dex" };
+
+        private static long PurchasedForAmplifier(RunState run, string id)
+        {
+            if (run == null || !id.StartsWith("amp.", StringComparison.Ordinal)) return 0;
+            int index = Array.IndexOf(StatSuffixes, id.Substring(4));
+            var stat = PrimaryStatProgression.Id((PrimaryStatKind)index);
+            return run.PurchasedStats.TryGetValue(stat, out var count) ? count : 0;
+        }
+
+        internal bool Matches(AccountState account, RunState run) =>
+            Level == ResetRules.Level(account, Definition.Id) &&
+            Accessible == ResetRules.Accessible(account, Definition) &&
+            StatPurchases == PurchasedForAmplifier(run, Definition.Id);
+
         internal ResetUpgradeSnapshot(AccountState a,ResetUpgradeDefinition d,RunState run)
         {
             Definition=d;Level=ResetRules.Level(a,d.Id);Accessible=ResetRules.Accessible(a,d);
             Current=ResetEffectValue.Resolve(a,d,Level);
             bool amplifier=d.Id.StartsWith("amp.",StringComparison.Ordinal);
-            if(amplifier&&run!=null)
-            {
-                int index=Array.IndexOf(new[]{"str","vit","agi","dex"},d.Id.Substring(4));
-                run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id((PrimaryStatKind)index),out StatPurchases);
-            }
+            StatPurchases = PurchasedForAmplifier(run, d.Id);
             DisplayCurrent=amplifier?ResetEffectValue.Amplification(StatPurchases,Level,a.ResetTuning):Current;
             var quotes=new List<ResetPurchaseQuote>();var next=new List<ResetEffectValue>();var prices=new List<GameNumber>();
             var displayNext=new List<ResetEffectValue>();var counts=new List<int>();

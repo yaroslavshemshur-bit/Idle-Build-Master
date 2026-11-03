@@ -65,7 +65,7 @@ namespace IBM.Presentation.UI
             shop=ShopPanel.Ensure(view,catalog);shop.Bind(value as IShopScreenPort);
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
-            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Shop));
+            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>RewardsPanel.Ensure(view,catalog).Open());
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -440,7 +440,7 @@ namespace IBM.Presentation.UI
         }
         private void PrepareReset()
         {
-            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
+            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset||port.Read(mode).PowerOffer.Count>0)return;
             if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();return;}
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
@@ -450,7 +450,7 @@ namespace IBM.Presentation.UI
         private void Refresh()
         {
             if(port==null)return;
-            model=port.Read(mode);
+            model = !view.dialog.activeSelf && port is IHeroHudPort hud ? hud.ReadHud(mode) : port.Read(mode);
             if(backdrop!=null)backdrop.sprite=catalog.Backdrop(model.LocationId);
             if(feedbackRunId!=null&&feedbackRunId!=model.RunId){combatFeedback?.ClearPresentation();view.dialog.SetActive(false);if(WorldOpen)ShowPanel(GameplayPanel.Hero);}
             feedbackRunId=model.RunId;
@@ -600,9 +600,15 @@ namespace IBM.Presentation.UI
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);
-                var effects=new List<string>();foreach(var e in data.Effects)effects.Add(catalog.Text(e.Id)+" ×"+e.Stacks+" "+e.Seconds.ToString("0.0")+catalog.Text("seconds.short"));
-                if(data.Life==ActorLifeState.Downed)effects.Add(catalog.Text("recovering"));
-                a.hud.effects.text=string.Join(" • ",effects);
+                if (a.hud.effects.isActiveAndEnabled)
+                {
+                    var labels = new List<string>();
+                    foreach (var effect in data.Effects)
+                        labels.Add(catalog.Text(effect.Id) + " ×" + effect.Stacks + " " +
+                            effect.Seconds.ToString("0.0") + catalog.Text("seconds.short"));
+                    if (data.Life == ActorLifeState.Downed) labels.Add(catalog.Text("recovering"));
+                    a.hud.effects.text = string.Join(" • ", labels);
+                }
                 for(int i=0;i<a.hud.effectIcons.Length;i++)
                 {
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);
@@ -638,7 +644,8 @@ namespace IBM.Presentation.UI
                 Vector2 foot=CombatComposition.Foot(rect,a.slot,boss,out float maxHeight,combatSlots.InitialEnemyCount);
                 var sprite=a.visual.body.sprite;if(sprite==null)continue;
                 var visible=catalog.VisibleBounds(sprite);
-                float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:.17f)/visible.width,maxHeight/visible.height);
+                bool wedge=combatSlots.InitialEnemyCount<=3;
+                float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:!a.data.Hero&&wedge?.2125f:.17f)/visible.width,maxHeight/visible.height);
                 pixelsPerUnit*=a.data.Hero?1.5f:.9f;
                 float bodyHeight=visible.height*pixelsPerUnit;
                 var origin=foot-new Vector2(visible.center.x,visible.yMin)*pixelsPerUnit;
@@ -653,7 +660,8 @@ namespace IBM.Presentation.UI
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x+clickWidth/2,hudTop),uiCamera,out var localTop);
                 var root=(RectTransform)a.hud.transform;root.anchorMin=root.anchorMax=Vector2.one*.5f;root.pivot=new Vector2(.5f,0);
                 root.anchoredPosition=localFoot;root.sizeDelta=new Vector2((localTop.x-localFoot.x)*2,localTop.y-localFoot.y);
-                if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);}
+                if(a.hud.compactRoot!=null){float units=(localTop.x-localFoot.x)/(clickWidth/2);a.hud.compactRoot.localScale=Vector3.one*(s*units);
+                    var anchored=a.hud.compactRoot.anchoredPosition;anchored.x=CombatComposition.HudOffset(rect,a.slot,combatSlots.InitialEnemyCount)*units;a.hud.compactRoot.anchoredPosition=anchored;}
                 a.hud.damage.gameObject.SetActive(false);
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=(a.data.Hero ? HeroPalettes[model.Appearance] : catalog.ActorTint(a.data.DefinitionId))*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);

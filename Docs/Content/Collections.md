@@ -1,5 +1,7 @@
 # Starter Collections
 
+**November 2026 update:** [World and item package](../IterationNov/WorldItems.md) adds C013–C024 and moves C005–C008 sources to Stages 1–5. The rules below document the earlier starter set.
+
 **Status:** starter content connected to runtime; CollectionRules v2, 2026-10-31. Original selection: 2026-10-09. The owner approved one reward per tier and removed VIT from C002/3; the current rule and save policy are specified below. Numbers are our calibration, not copied reference tables.
 
 ## Reference and scope

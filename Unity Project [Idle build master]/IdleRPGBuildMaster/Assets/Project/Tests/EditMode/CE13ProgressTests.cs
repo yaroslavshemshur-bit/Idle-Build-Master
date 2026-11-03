@@ -68,6 +68,7 @@ namespace IBM.Tests.EditMode
         [TestCase(8)][TestCase(9)][TestCase(10)][TestCase(11)][TestCase(12)][TestCase(13)][TestCase(14)]
         [TestCase(15)][TestCase(16)][TestCase(17)][TestCase(18)][TestCase(19)][TestCase(20)][TestCase(21)]
         [TestCase(22)][TestCase(23)][TestCase(24)][TestCase(25)][TestCase(26)][TestCase(27)][TestCase(28)]
+        [TestCase(29)][TestCase(42)][TestCase(56)]
         public void EachApprovedTierFactorAndStrictRoundtrip(int tier)
         {
             Assert.That(ProgressExpRules.TierFactor(tier),Is.EqualTo(GameNumber.Parse((100+tier).ToString(),"-2")));
@@ -75,7 +76,7 @@ namespace IBM.Tests.EditMode
             var session=f.Binding.CreateSession(s);Assert.That(f.Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));Assert.That(ProgressExpRules.Factor(s.Account),Is.EqualTo(Factor(tier)));
         }
         [Serializable] sealed class Envelope {public string formatId,payloadChecksum,payloadJson;public int schemaVersion;}
-        [TestCase(null)][TestCase("")][TestCase("-1")][TestCase("29")][TestCase("01")][TestCase("1.0")][TestCase(" 1")][TestCase("2147483648")]
+        [TestCase(null)][TestCase("")][TestCase("-1")][TestCase("57")][TestCase("01")][TestCase("1.0")][TestCase(" 1")][TestCase("2147483648")]
         public void StrictCodecRejectsMissingInvalidOrNoncanonicalProgressTier(string value)
         {
             var e=JsonUtility.FromJson<Envelope>(Encoding.UTF8.GetString(f.Encode(f.State())));var dto=JsonUtility.FromJson<GameSnapshotDto>(e.payloadJson);dto.progressExpTier=value;e.payloadJson=JsonUtility.ToJson(dto);e.payloadChecksum=CE12PublicationTests.Sha(e.payloadJson);
@@ -83,7 +84,7 @@ namespace IBM.Tests.EditMode
             if(string.IsNullOrEmpty(value))Assert.Throws<IncompatibleSaveException>(()=>f.Binding.Codec.Decode(Encoding.UTF8.GetBytes(JsonUtility.ToJson(e)),f.Catalog,f.Versions));
             else Assert.Throws<InvalidOperationException>(()=>f.Binding.Codec.Decode(Encoding.UTF8.GetBytes(JsonUtility.ToJson(e)),f.Catalog,f.Versions));
         }
-        [TestCase(-1)][TestCase(29)] public void WriterRejectsInvalidProgressTier(int value)
+        [TestCase(-1)][TestCase(57)] public void WriterRejectsInvalidProgressTier(int value)
         {var s=f.State();CE12Fixture.Set(s.Account,"ProgressExpTier",value);Assert.Throws<InvalidOperationException>(()=>f.Encode(s));}
 
         [Test] public void ClearFailureAfterAwardCalculationPublishesNeitherExpNorMarker()

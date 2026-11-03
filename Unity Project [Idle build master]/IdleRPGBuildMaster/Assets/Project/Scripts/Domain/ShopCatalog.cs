@@ -53,7 +53,7 @@ namespace IBM.Domain
         {
             if(id=="rare"||id=="epic"||id=="legendary")return n==0?"×1":"×2";
             if(id=="auto-power")return n==0?"0":"1";
-            if(id=="appearance")return (n%5+1).ToString(CultureInfo.InvariantCulture);
+            if(id=="appearance")return "0";
             if(id=="instant-reset")return n.ToString(CultureInfo.InvariantCulture);
             return id=="offline"?hours[n].ToString(CultureInfo.InvariantCulture):id=="carry"?n.ToString(CultureInfo.InvariantCulture):StatFactor(n).ToBoundedDouble().ToString("0.#####",CultureInfo.InvariantCulture);
         }

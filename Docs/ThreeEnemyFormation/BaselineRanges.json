@@ -1,0 +1,1286 @@
+{
+  "attack-farm": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 111,
+      "minimum": 109,
+      "maximum": 256,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 52,
+      "minimum": 29,
+      "maximum": 54,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 282361.16965227254,
+      "minimum": 267573.1742687143,
+      "maximum": 1314865.3052147287,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 4706.019494204543,
+      "minimum": 4459.552904478572,
+      "maximum": 21914.421753578812,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 7,
+      "minimum": 7,
+      "maximum": 7,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 26,
+      "minimum": 26,
+      "maximum": 27,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 69075.54088030639,
+      "minimum": 63710.24446405979,
+      "maximum": 80095.77589866877,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 9.0,
+      "minimum": 7.0,
+      "maximum": 13.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 3.0,
+      "minimum": 2.0,
+      "maximum": 4.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 267.6534205775417,
+      "minimum": 137.07900201465998,
+      "maximum": 11290.155705785306,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "boss-entry:location-01.boss, сек": {
+      "median": 2515.0,
+      "minimum": 1437.0,
+      "maximum": 2559.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 63.0,
+      "minimum": 58.0,
+      "maximum": 65.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 167.0,
+      "minimum": 158.0,
+      "maximum": 180.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 315.0,
+      "minimum": 287.0,
+      "maximum": 345.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 497.0,
+      "minimum": 460.0,
+      "maximum": 584.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "progress:D60, сек": {
+      "median": 1475.0,
+      "minimum": 1089.0,
+      "maximum": 1526.0,
+      "n": 3
+    },
+    "progress:D70, сек": {
+      "median": 2515.0,
+      "minimum": 1437.0,
+      "maximum": 2559.0,
+      "n": 3
+    }
+  },
+  "attack-push": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 107,
+      "minimum": 104,
+      "maximum": 129,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 52,
+      "minimum": 42,
+      "maximum": 53,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 258192.54044081058,
+      "minimum": 233493.0983662832,
+      "maximum": 493298.8181569819,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 4303.209007346843,
+      "minimum": 3891.5516394380534,
+      "maximum": 8221.646969283032,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 7,
+      "minimum": 7,
+      "maximum": 9,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 26,
+      "minimum": 26,
+      "maximum": 29,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 72195.55074336317,
+      "minimum": 63653.19477165608,
+      "maximum": 84527.7649574475,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 10.0,
+      "minimum": 6.0,
+      "maximum": 13.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 5.0,
+      "minimum": 2.0,
+      "maximum": 5.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 207.60453485034574,
+      "minimum": 127.30646359429618,
+      "maximum": 243.68564506852826,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "boss-entry:location-01.boss, сек": {
+      "median": 2515.0,
+      "minimum": 1437.0,
+      "maximum": 2559.0,
+      "n": 3
+    },
+    "boss-win:location-02.stage-01, сек": {
+      "median": 2778.0,
+      "minimum": 1473.0,
+      "maximum": 2962.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 63.0,
+      "minimum": 58.0,
+      "maximum": 65.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 167.0,
+      "minimum": 158.0,
+      "maximum": 180.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 315.0,
+      "minimum": 287.0,
+      "maximum": 345.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 497.0,
+      "minimum": 460.0,
+      "maximum": 584.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "progress:D60, сек": {
+      "median": 1475.0,
+      "minimum": 1089.0,
+      "maximum": 1526.0,
+      "n": 3
+    },
+    "progress:D70, сек": {
+      "median": 2515.0,
+      "minimum": 1437.0,
+      "maximum": 2559.0,
+      "n": 3
+    },
+    "progress:D80, сек": {
+      "median": 1995.0,
+      "minimum": 1995.0,
+      "maximum": 1995.0,
+      "n": 1
+    },
+    "progress:D90, сек": {
+      "median": 3461.0,
+      "minimum": 3461.0,
+      "maximum": 3461.0,
+      "n": 1
+    }
+  },
+  "attack-reset": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 257,
+      "minimum": 254,
+      "maximum": 274,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 130,
+      "minimum": 101,
+      "maximum": 170,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 3,
+      "minimum": 3,
+      "maximum": 3,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 244677.431857836,
+      "minimum": 241504.45068310457,
+      "maximum": 275938.7680873073,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 4077.9571976305997,
+      "minimum": 4025.074178051743,
+      "maximum": 4598.979468121788,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 30.0,
+      "minimum": 30.0,
+      "maximum": 30.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 5,
+      "minimum": 5,
+      "maximum": 5,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 24,
+      "minimum": 24,
+      "maximum": 25,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 35600.83186475474,
+      "minimum": 30862.622932582606,
+      "maximum": 38218.19293988047,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 6.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 2.0,
+      "minimum": 2.0,
+      "maximum": 3.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 35.7196002644596,
+      "minimum": 34.25735527796302,
+      "maximum": 48.39790489988958,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "reset:location-01.stage-08, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 63.0,
+      "minimum": 58.0,
+      "maximum": 65.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 167.0,
+      "minimum": 158.0,
+      "maximum": 180.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 315.0,
+      "minimum": 287.0,
+      "maximum": 345.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 497.0,
+      "minimum": 460.0,
+      "maximum": 584.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 849.0,
+      "minimum": 805.0,
+      "maximum": 996.0,
+      "n": 3
+    }
+  },
+  "defense-farm": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 57,
+      "minimum": 42,
+      "maximum": 75,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 11,
+      "minimum": 10,
+      "maximum": 12,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 34342.08579344918,
+      "minimum": 13918.5775474262,
+      "maximum": 81040.2492907383,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 572.3680965574863,
+      "minimum": 231.97629245710334,
+      "maximum": 1350.6708215123049,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 4,
+      "minimum": 2,
+      "maximum": 5,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 7,
+      "minimum": 5,
+      "maximum": 24,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 37434.722422464016,
+      "minimum": 36688.154521435135,
+      "maximum": 55001.03106969658,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 46.0,
+      "minimum": 38.0,
+      "maximum": 64.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 29.0,
+      "minimum": 22.0,
+      "maximum": 36.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 642.1351883601659,
+      "minimum": 454.07409713965194,
+      "maximum": 713.96495938415,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    },
+    "progress:D10, сек": {
+      "median": 449.0,
+      "minimum": 435.0,
+      "maximum": 457.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 1740.0,
+      "minimum": 1383.0,
+      "maximum": 1857.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 2672.5,
+      "minimum": 2401.0,
+      "maximum": 2944.0,
+      "n": 2
+    },
+    "progress:D40, сек": {
+      "median": 3179.5,
+      "minimum": 2784.0,
+      "maximum": 3575.0,
+      "n": 2
+    },
+    "progress:D50, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    }
+  },
+  "defense-push": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 57,
+      "minimum": 42,
+      "maximum": 75,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 11,
+      "minimum": 10,
+      "maximum": 12,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 34342.08579344918,
+      "minimum": 13918.5775474262,
+      "maximum": 81040.2492907383,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 572.3680965574863,
+      "minimum": 231.97629245710334,
+      "maximum": 1350.6708215123049,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 4,
+      "minimum": 2,
+      "maximum": 5,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 7,
+      "minimum": 5,
+      "maximum": 24,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 37434.722422464016,
+      "minimum": 36688.154521435135,
+      "maximum": 55001.03106969658,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 46.0,
+      "minimum": 38.0,
+      "maximum": 64.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 29.0,
+      "minimum": 22.0,
+      "maximum": 36.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 642.1351883601659,
+      "minimum": 454.07409713965194,
+      "maximum": 713.96495938415,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    },
+    "progress:D10, сек": {
+      "median": 449.0,
+      "minimum": 435.0,
+      "maximum": 457.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 1740.0,
+      "minimum": 1383.0,
+      "maximum": 1857.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 2672.5,
+      "minimum": 2401.0,
+      "maximum": 2944.0,
+      "n": 2
+    },
+    "progress:D40, сек": {
+      "median": 3179.5,
+      "minimum": 2784.0,
+      "maximum": 3575.0,
+      "n": 2
+    },
+    "progress:D50, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    }
+  },
+  "defense-reset": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 57,
+      "minimum": 42,
+      "maximum": 79,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 11,
+      "minimum": 10,
+      "maximum": 13,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 34342.08579344918,
+      "minimum": 13918.5775474262,
+      "maximum": 71377.07411405521,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 572.3680965574863,
+      "minimum": 231.97629245710334,
+      "maximum": 1189.6179019009203,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 4,
+      "minimum": 2,
+      "maximum": 5,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 7,
+      "minimum": 5,
+      "maximum": 25,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 37434.722422464016,
+      "minimum": 36688.154521435135,
+      "maximum": 50521.69152448198,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 46.0,
+      "minimum": 34.0,
+      "maximum": 64.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 29.0,
+      "minimum": 21.0,
+      "maximum": 36.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 589.5025434243933,
+      "minimum": 454.07409713965194,
+      "maximum": 713.96495938415,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "reset:location-01.stage-08, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    },
+    "feature:reset, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    },
+    "progress:D10, сек": {
+      "median": 449.0,
+      "minimum": 435.0,
+      "maximum": 457.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 1740.0,
+      "minimum": 1383.0,
+      "maximum": 1857.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 2672.5,
+      "minimum": 2401.0,
+      "maximum": 2944.0,
+      "n": 2
+    },
+    "progress:D40, сек": {
+      "median": 3179.5,
+      "minimum": 2784.0,
+      "maximum": 3575.0,
+      "n": 2
+    },
+    "progress:D50, сек": {
+      "median": 3465.0,
+      "minimum": 3465.0,
+      "maximum": 3465.0,
+      "n": 1
+    }
+  },
+  "guard-farm": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 256,
+      "minimum": 105,
+      "maximum": 915,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 5,
+      "minimum": 2,
+      "maximum": 8,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 1273896.2532826515,
+      "minimum": 234042.1560003002,
+      "maximum": 6061809.172615485,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 21231.604221377525,
+      "minimum": 3900.7026000050028,
+      "maximum": 101030.15287692475,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 7,
+      "minimum": 7,
+      "maximum": 7,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 25,
+      "minimum": 18,
+      "maximum": 33,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 62829.30245603956,
+      "minimum": 28899.605154509107,
+      "maximum": 65785.19688613295,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 10.0,
+      "minimum": 3.0,
+      "maximum": 23.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 8.0,
+      "minimum": 4.0,
+      "maximum": 9.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 9933.848371561846,
+      "minimum": 261.83049705379585,
+      "maximum": 11546.781678555264,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "boss-entry:location-01.boss, сек": {
+      "median": 1879.0,
+      "minimum": 1034.0,
+      "maximum": 3147.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 175.0,
+      "minimum": 168.0,
+      "maximum": 178.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 348.0,
+      "minimum": 329.0,
+      "maximum": 362.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 548.0,
+      "minimum": 501.0,
+      "maximum": 557.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 867.0,
+      "minimum": 650.0,
+      "maximum": 998.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "progress:D60, сек": {
+      "median": 1553.0,
+      "minimum": 949.0,
+      "maximum": 2323.0,
+      "n": 3
+    },
+    "progress:D70, сек": {
+      "median": 1879.0,
+      "minimum": 1034.0,
+      "maximum": 3147.0,
+      "n": 3
+    }
+  },
+  "guard-push": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 130,
+      "minimum": 103,
+      "maximum": 148,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 11,
+      "minimum": 9,
+      "maximum": 13,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 492058.79976526403,
+      "minimum": 221178.4311336868,
+      "maximum": 809519.5144718038,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 8200.979996087734,
+      "minimum": 3686.3071855614467,
+      "maximum": 13491.991907863396,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 9,
+      "minimum": 7,
+      "maximum": 10,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 25,
+      "minimum": 18,
+      "maximum": 33,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 101018.62136829727,
+      "minimum": 65128.07042781153,
+      "maximum": 114079.03479519166,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 17.0,
+      "minimum": 9.5,
+      "maximum": 22.0,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 9.0,
+      "minimum": 6.0,
+      "maximum": 10.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 241.83050686238744,
+      "minimum": 95.12662418297289,
+      "maximum": 260.4744325994723,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "boss-entry:location-01.boss, сек": {
+      "median": 1879.0,
+      "minimum": 1034.0,
+      "maximum": 3147.0,
+      "n": 3
+    },
+    "boss-win:location-02.stage-01, сек": {
+      "median": 1911.0,
+      "minimum": 1049.0,
+      "maximum": 3364.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 175.0,
+      "minimum": 168.0,
+      "maximum": 178.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 348.0,
+      "minimum": 329.0,
+      "maximum": 362.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 548.0,
+      "minimum": 501.0,
+      "maximum": 557.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 867.0,
+      "minimum": 650.0,
+      "maximum": 998.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "progress:D60, сек": {
+      "median": 1553.0,
+      "minimum": 949.0,
+      "maximum": 2323.0,
+      "n": 3
+    },
+    "progress:D70, сек": {
+      "median": 1879.0,
+      "minimum": 1034.0,
+      "maximum": 3147.0,
+      "n": 3
+    },
+    "progress:D80, сек": {
+      "median": 1850.0,
+      "minimum": 1323.0,
+      "maximum": 2377.0,
+      "n": 2
+    },
+    "progress:D90, сек": {
+      "median": 2598.0,
+      "minimum": 1752.0,
+      "maximum": 3444.0,
+      "n": 2
+    },
+    "progress:D100, сек": {
+      "median": 2772.0,
+      "minimum": 2772.0,
+      "maximum": 2772.0,
+      "n": 1
+    }
+  },
+  "guard-reset": {
+    "наблюдение, сек": {
+      "median": 3600.0,
+      "minimum": 3600.0,
+      "maximum": 3600.0,
+      "n": 3
+    },
+    "победы (наблюдённые границы)": {
+      "median": 204,
+      "minimum": 196,
+      "maximum": 225,
+      "n": 3
+    },
+    "падения (нижняя граница)": {
+      "median": 7,
+      "minimum": 5,
+      "maximum": 8,
+      "n": 3
+    },
+    "сбросы": {
+      "median": 2,
+      "minimum": 2,
+      "maximum": 3,
+      "n": 3
+    },
+    "EXP суммарно": {
+      "median": 195363.13881349267,
+      "minimum": 179733.24794369802,
+      "maximum": 228118.80616015557,
+      "n": 3
+    },
+    "EXP/мин": {
+      "median": 3256.052313558211,
+      "minimum": 2995.554132394967,
+      "maximum": 3801.9801026692594,
+      "n": 3
+    },
+    "очки сброса заработаны": {
+      "median": 20.0,
+      "minimum": 20.0,
+      "maximum": 30.0,
+      "n": 3
+    },
+    "Progress EXP, tier": {
+      "median": 5,
+      "minimum": 5,
+      "maximum": 5,
+      "n": 3
+    },
+    "открыто сил": {
+      "median": 13,
+      "minimum": 13,
+      "maximum": 16,
+      "n": 3
+    },
+    "урон аккаунту": {
+      "median": 28798.13083333819,
+      "minimum": 26175.62126240192,
+      "maximum": 29074.277063675792,
+      "n": 3
+    },
+    "бой, медиана сек": {
+      "median": 12.0,
+      "minimum": 10.0,
+      "maximum": 12.5,
+      "n": 3
+    },
+    "первое убийство, медиана сек (уникальные бои)": {
+      "median": 8.0,
+      "minimum": 7.0,
+      "maximum": 8.0,
+      "n": 3
+    },
+    "урон за победу, медиана": {
+      "median": 60.800144434856136,
+      "minimum": 50.16509895337191,
+      "maximum": 63.27059548930617,
+      "n": 3
+    },
+    "предметы за завершения": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "n": 3
+    },
+    "предметы/мин": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "n": 3
+    },
+    "reset:location-01.stage-08, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "feature:reset, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    },
+    "progress:D10, сек": {
+      "median": 175.0,
+      "minimum": 168.0,
+      "maximum": 178.0,
+      "n": 3
+    },
+    "progress:D20, сек": {
+      "median": 348.0,
+      "minimum": 329.0,
+      "maximum": 362.0,
+      "n": 3
+    },
+    "progress:D30, сек": {
+      "median": 548.0,
+      "minimum": 501.0,
+      "maximum": 557.0,
+      "n": 3
+    },
+    "progress:D40, сек": {
+      "median": 867.0,
+      "minimum": 650.0,
+      "maximum": 998.0,
+      "n": 3
+    },
+    "progress:D50, сек": {
+      "median": 1304.0,
+      "minimum": 855.0,
+      "maximum": 1505.0,
+      "n": 3
+    }
+  }
+}

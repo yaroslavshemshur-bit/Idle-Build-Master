@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "duration": 6.72,
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"clean\")",
+      "Status": "Passed",
+      "Duration": 0.6289872,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"boss\")",
+      "Status": "Passed",
+      "Duration": 0.2755311,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"four\")",
+      "Status": "Passed",
+      "Duration": 0.5801447,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"five\")",
+      "Status": "Passed",
+      "Duration": 1.3306267,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"six\")",
+      "Status": "Passed",
+      "Duration": 0.8965712,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"partial-four\")",
+      "Status": "Passed",
+      "Duration": 0.4017771,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"partial-five\")",
+      "Status": "Passed",
+      "Duration": 1.0252434,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"partial-six\")",
+      "Status": "Passed",
+      "Duration": 0.6953877,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.ApprovedOldSaveRetainsEveryFieldAndCanReload(\"completed\")",
+      "Status": "Passed",
+      "Duration": 0.181423,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.CompletedOldBattlePaysExactlyOnceAcrossReload",
+      "Status": "Passed",
+      "Duration": 0.0778228,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.FourthEnemyFailsAuthoringPublication",
+      "Status": "Passed",
+      "Duration": 0.1206219,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.NewCatalogHas404EncountersAndOnlyOneToThreeEnemies",
+      "Status": "Passed",
+      "Duration": 0.1269456,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.WedgeUsesApprovedFractionsAndClearsAuto(436,944,0,0)",
+      "Status": "Passed",
+      "Duration": 0.0122756,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.WedgeUsesApprovedFractionsAndClearsAuto(436,720,24,20)",
+      "Status": "Passed",
+      "Duration": 0.0001459,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.ThreeEnemyFormationTests.WedgeUsesApprovedFractionsAndClearsAuto(320,568,0,0)",
+      "Status": "Passed",
+      "Duration": 0.0001051,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

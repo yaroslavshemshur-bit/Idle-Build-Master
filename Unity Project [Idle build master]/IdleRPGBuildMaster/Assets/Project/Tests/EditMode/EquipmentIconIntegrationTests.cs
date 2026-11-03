@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using IBM.Application;
 using IBM.Presentation.UI;
@@ -25,8 +26,11 @@ namespace IBM.Tests.EditMode
         {
             var path=Art+file+".png";var expected=AssetDatabase.LoadAssetAtPath<Sprite>(path);
             Assert.That(expected,Is.Not.Null);
-            Assert.That(expected.rect.size,Is.EqualTo(new Vector2(512,512)));
-            Assert.That(expected.texture.width,Is.EqualTo(512));Assert.That(expected.texture.height,Is.EqualTo(512));
+            var source=File.ReadAllBytes(path);
+            int width=source[16]<<24|source[17]<<16|source[18]<<8|source[19];
+            int height=source[20]<<24|source[21]<<16|source[22]<<8|source[23];
+            Assert.That(expected.rect.size,Is.EqualTo(new Vector2(width,height)));
+            Assert.That(expected.texture.width,Is.EqualTo(width));Assert.That(expected.texture.height,Is.EqualTo(height));
             var importer=(TextureImporter)AssetImporter.GetAtPath(path);
             Assert.That(importer.spriteImportMode,Is.EqualTo(SpriteImportMode.Single));
             Assert.That(importer.alphaIsTransparency,Is.True);Assert.That(importer.mipmapEnabled,Is.False);

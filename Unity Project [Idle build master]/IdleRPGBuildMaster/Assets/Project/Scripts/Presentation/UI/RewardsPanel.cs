@@ -28,6 +28,7 @@ namespace IBM.Presentation.UI
         public static RewardsPanel Ensure(HeroScreenView view,HeroScreenCatalog catalog)
         {var p=view.GetComponent<RewardsPanel>();if(p==null){p=view.gameObject.AddComponent<RewardsPanel>();p.Build(view,catalog);}return p;}
         public void Bind(IRewardsScreenPort source){port=source;}
+        public void Open(){overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}
         void Build(HeroScreenView owner,HeroScreenCatalog skin)
         {
             view=owner;catalog=skin;

@@ -21,7 +21,7 @@ namespace IBM.Application
         public static readonly ContentId EfficiencyKey = new ContentId("offline.base_efficiency");
         public static readonly ContentId MinEncounterSecondsKey = new ContentId("offline.min_encounter_seconds");
 
-        public static OfflineCalculation Calculate(TimeSpan absence, decimal previousResidual, decimal efficiencyModifier, BalanceCatalog balance, int? frozenCapSeconds=null)
+        public static OfflineCalculation Calculate(TimeSpan absence, decimal previousResidual, decimal efficiencyModifier, BalanceCatalog balance, decimal? frozenCapSeconds=null)
         {
             if (balance == null) throw new ArgumentNullException(nameof(balance));
             if (previousResidual < 0 || previousResidual >= 1) throw new ArgumentOutOfRangeException(nameof(previousResidual));
@@ -29,7 +29,7 @@ namespace IBM.Application
             decimal cap = frozenCapSeconds ?? Read(balance, MaxSecondsKey, BalanceValueKind.DurationSeconds);
             decimal baselineEfficiency = Read(balance, EfficiencyKey, BalanceValueKind.Probability);
             decimal minimum = Read(balance, MinEncounterSecondsKey, BalanceValueKind.DurationSeconds);
-            if (cap <= 0 || minimum <= 0) throw new InvalidOperationException("Offline cap and minimum encounter time must be positive.");
+            if (cap < 0 || minimum <= 0) throw new InvalidOperationException("Offline cap and minimum encounter time must be valid.");
             decimal seconds = absence.Ticks <= 0 ? 0 : absence.Ticks / (decimal)TimeSpan.TicksPerSecond;
             decimal eligible = Math.Min(seconds, cap);
             decimal efficiency = Math.Min(1m, baselineEfficiency * efficiencyModifier);

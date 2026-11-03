@@ -1,0 +1,33 @@
+{
+    "width": 436,
+    "height": 944,
+    "safeArea": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 436.0,
+        "height": 944.0
+    },
+    "bodies": [
+        {
+            "sprite": "hero",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 18.631528854370117,
+                "y": 586.6592407226563,
+                "width": 111.18000793457031,
+                "height": 96.35076904296875
+            }
+        },
+        {
+            "sprite": "goblin",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 232.94740295410156,
+                "y": 586.6591796875,
+                "width": 83.38499450683594,
+                "height": 83.65948486328125
+            }
+        }
+    ]
+}

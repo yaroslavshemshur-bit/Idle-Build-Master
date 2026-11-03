@@ -47,7 +47,7 @@ namespace IBM.Presentation.UI
         {
             if(!ready||presenter==null||root==null||root.Session==null)return;
             var state=presenter.CaptureView();
-            if(state==null||state.runId!=root.Session.ReadHeroScreen(root.Balance,1).RunId)return;
+            if(state==null||state.runId!=root.Session.CurrentRunId)return;
             string json=JsonUtility.ToJson(state);
             if(PlayerPrefs.GetString(key,"")==json)return;
             PlayerPrefs.SetString(key,json);PlayerPrefs.Save();

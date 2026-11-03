@@ -1,0 +1,53 @@
+{
+    "width": 320,
+    "height": 568,
+    "safeArea": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 320.0,
+        "height": 568.0
+    },
+    "bodies": [
+        {
+            "sprite": "hero",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 40.08423614501953,
+                "y": 352.9898376464844,
+                "width": 66.80999755859375,
+                "height": 57.973785400390625
+            }
+        },
+        {
+            "sprite": "enemy_l03_armored",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 169.02626037597656,
+                "y": 352.9898681640625,
+                "width": 50.107513427734375,
+                "height": 44.885406494140625
+            }
+        },
+        {
+            "sprite": "enemy_l03_basic",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 216.2139434814453,
+                "y": 385.1726989746094,
+                "width": 50.10752868652344,
+                "height": 34.18426513671875
+            }
+        },
+        {
+            "sprite": "enemy_l03_fast",
+            "visible": {
+                "serializedVersion": "2",
+                "x": 215.40460205078125,
+                "y": 320.71282958984375,
+                "width": 50.16485595703125,
+                "height": 35.82135009765625
+            }
+        }
+    ]
+}

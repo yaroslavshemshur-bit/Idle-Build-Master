@@ -130,7 +130,7 @@ namespace IBM.Tests.EditMode
             var transition=new CombatBuildTransition(provider,new RelativeCombatClockAdjustment(balance,0,1));
             transition.Apply(before,after,slot);
             var current=provider.Resolve(after);
-            Assert.That(after.Combat.Actors[0].Hp,Is.EqualTo(current.MaxHp.Divide(N(2))));
+            Assert.That(after.Combat.Actors[0].Hp,Is.EqualTo(before.Combat.Actors[0].Hp));
             if(id=="I002")Assert.That(current.MaxDamage,Is.EqualTo(baseline.MaxDamage.Add(N(2).Multiply(new CatalogHeroStatSnapshotProvider(catalog,balance).ResolvePrimary(after.Run,after.Combat,PrimaryStatKind.Dexterity)))));
             if(id=="I003"){Assert.That(current.Accuracy,Is.EqualTo(baseline.Accuracy.Multiply(N(2))));
                 Assert.That(current.MinDamage.CompareTo(baseline.MinDamage),Is.GreaterThan(0));

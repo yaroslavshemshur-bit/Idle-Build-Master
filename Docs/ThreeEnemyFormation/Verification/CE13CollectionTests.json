@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "duration": 1.33,
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(2,\"C006\",\"quarry-sigil\")",
+      "Status": "Passed",
+      "Duration": 0.1384645,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(3,\"C007\",\"scout-charm\")",
+      "Status": "Passed",
+      "Duration": 0.1686372,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ActualProductionDualDropDiscoveryManualClaimFarmResetReload(4,\"C008\",\"warden-heart\")",
+      "Status": "Passed",
+      "Duration": 0.1084213,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.C002ThirdClaimOnlyOpensEquipmentAndHasNoVitalityOrFreeLevel",
+      "Status": "Passed",
+      "Duration": 0.1334773,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(1)",
+      "Status": "Passed",
+      "Duration": 0.0738856,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(2)",
+      "Status": "Passed",
+      "Duration": 0.0817324,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(3)",
+      "Status": "Passed",
+      "Duration": 0.1440748,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CE13CollectionTests.ProductionBossSourceAndResetAccessGrantNoFreeUpgrade(4)",
+      "Status": "Passed",
+      "Duration": 0.0790502,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
