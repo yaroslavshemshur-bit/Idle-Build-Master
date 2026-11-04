@@ -10,6 +10,8 @@ namespace IBM.Application
         private readonly BalanceCatalog _balance;
         private readonly List<ContentId> _primary = new List<ContentId>();
         private readonly List<ContentId> _all = new List<ContentId>();
+        private readonly List<ContentId> _primaryMultipliers = new List<ContentId>();
+        private readonly List<ContentId> _multipliers = new List<ContentId>();
 
         public ProceduralGearGenerator(ContentCatalog catalog, BalanceCatalog balance)
         {
@@ -19,10 +21,18 @@ namespace IBM.Application
                 throw new InvalidOperationException("Affix repetition policy is not authored.");
             foreach (var affix in catalog.Affixes.Values)
             {
-                _all.Add(affix.Id);
-                if (affix.Primary) _primary.Add(affix.Id);
+                if (affix.Multiplier)
+                {
+                    _multipliers.Add(affix.Id);
+                    if (affix.Primary) _primaryMultipliers.Add(affix.Id);
+                }
+                else
+                {
+                    _all.Add(affix.Id);
+                    if (affix.Primary) _primary.Add(affix.Id);
+                }
             }
-            _all.Sort(); _primary.Sort();
+            _all.Sort(); _primary.Sort(); _multipliers.Sort(); _primaryMultipliers.Sort();
             if (_primary.Count == 0 || _all.Count < 3 &&
                 catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement)
                 throw new InvalidOperationException("Procedural affix pools cannot serve all rarity tiers.");
@@ -42,8 +52,20 @@ namespace IBM.Application
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
             var pool = new List<ContentId>(_all);
             if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.Remove(affixes[0]);
+            // One percent affix at most. Its chance rises with rarity, while the
+            // flat pool remains available for every remaining affix position.
+            uint chance=(uint)Math.Max(5,(rarity-1)*15);
+            var multiplierPool=count==1?_primaryMultipliers:_multipliers;
+            bool multiplier = multiplierPool.Count>0 && lootRandom.NextBounded(100)<chance;
+            if(multiplier && count==1)
+                affixes[0]=multiplierPool[(int)lootRandom.NextBounded((uint)multiplierPool.Count)];
             for (int i = 1; i < count; i++)
             {
+                if (multiplier && i == 1)
+                {
+                    affixes[i] = _multipliers[(int)lootRandom.NextBounded((uint)_multipliers.Count)];
+                    continue;
+                }
                 if (pool.Count == 0) throw new InvalidOperationException("Affix pool is exhausted.");
                 int index = (int)lootRandom.NextBounded((uint)pool.Count);
                 affixes[i] = pool[index];
@@ -70,8 +92,20 @@ namespace IBM.Application
 
         public StatModifier ResolveAffix(ContentId affixId, int itemLevel)
         {
+            if (itemLevel <= 0) throw new ArgumentOutOfRangeException(nameof(itemLevel));
             if (!_catalog.Affixes.TryGetValue(affixId, out var affix))
                 throw new InvalidOperationException("Unknown affix: " + affixId);
+            if (affix.Multiplier)
+            {
+                // The shipped stage range yields item levels 1..560. Saturate
+                // outside it so carried gear never exceeds the authored cap.
+                int level = Math.Min(itemLevel, 560);
+                long maxBasisPoints = (long)Math.Round(affix.MagnitudePerPower.ToBoundedDouble() * 10000);
+                long bonus = 200 + (long)Math.Round(maxBasisPoints * (level - 1) / 559d,
+                    MidpointRounding.AwayFromZero);
+                return new StatModifier(affix.Target, StatModifierKind.Multiplier,
+                    GameNumber.Parse((10000 + bonus).ToString(), "-4"));
+            }
             return new StatModifier(affix.Target, StatModifierKind.Flat,
                 affix.MagnitudePerPower.Multiply(AffixPower(itemLevel)));
         }

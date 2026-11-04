@@ -9,6 +9,7 @@ namespace IBM.Application
     public sealed class AccountRewards
     {
         public long Balance;
+        public long CrystalsSpent;
         public long PositiveResets, BossRuns, ActiveDays, CollectionTiers;
         public long PaidResets, PaidBosses, PaidDays, PaidCollections;
         public string BossRunId;
@@ -84,7 +85,7 @@ namespace IBM.Application
         }
         public void Validate()
         {
-            if(!Initialized||Balance<0||PositiveResets<0||BossRuns<0||ActiveDays<0||CollectionTiers<0||
+            if(!Initialized||CrystalsSpent<0||Balance<0||PositiveResets<0||BossRuns<0||ActiveDays<0||CollectionTiers<0||
                 ActiveTicks<0||ActiveTicks>RequiredTicks||LastHttpsTicks<0||LastHttpsTicks>DateTime.MaxValue.Ticks||
                 ActivityThroughUtcTicks<0||ActivityThroughUtcTicks>DateTime.MaxValue.Ticks||
                 ActiveCompleted!=(ActiveTicks==RequiredTicks)||ActiveClaimed&&!ActiveCompleted||LoginClaimed&&!LoginEligible)

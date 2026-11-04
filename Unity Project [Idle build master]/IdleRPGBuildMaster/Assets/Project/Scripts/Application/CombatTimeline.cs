@@ -500,7 +500,7 @@ namespace IBM.Application
                 actor.MaxHp = after.MaxHp;
                 actor.RegenAnchorAt = _scheduler.Now;
                 actor.RegenAnchorHp = actor.Hp;
-                if (actor.InstanceId != _executingAttacker)
+                if (actor.InstanceId != _executingAttacker && !(HasDownedHero(_combat) && !actor.IsHero))
                     RelativeCombatClockAdjustment.RescaleAttack(actor, _scheduler, before, after, _attackPriority);
             }
 
@@ -558,13 +558,7 @@ namespace IBM.Application
                 var paused = scheduler.SuspendPending(entry =>
                 {
                     if (entry.Kind == ScheduledEventKind.BossTransition) return true;
-                    if (entry.Kind != ScheduledEventKind.Attack && entry.Kind != ScheduledEventKind.EffectExpire &&
-                        entry.Kind != ScheduledEventKind.PeriodicTick) return false;
-                    if (entry.Kind == ScheduledEventKind.Attack) return true;
-                    foreach (var effect in _combat.Effects)
-                        if (effect.InstanceId == entry.Owner.Value)
-                            return !Find(effect.OwnerActorId).IsHero;
-                    throw new InvalidOperationException("Timed event has no effect owner.");
+                    return entry.Kind == ScheduledEventKind.Attack;
                 });
                 _combat.PausedEvents.AddRange(paused);
                 var cleared = new HashSet<ulong>();
@@ -618,12 +612,8 @@ namespace IBM.Application
                         actor.RegenAnchorAt = actor.RegenAnchorAt.Add(delay);
                         if (actor.Life == ActorLifeState.Alive && actor.NextAttackAt.CompareTo(_combat.DownedStartedAt) >= 0)
                             actor.NextAttackAt = actor.NextAttackAt.Add(delay);
-                        if (actor.StunnedUntil.CompareTo(_combat.DownedStartedAt) >= 0)
-                            actor.StunnedUntil = actor.StunnedUntil.Add(delay);
                     }
                 }
-                foreach (var effect in _combat.Effects)
-                    if (!Find(effect.OwnerActorId).IsHero) effect.ExpiresAt = effect.ExpiresAt.Add(delay);
                 _combat.Boss.EnteredAt = _combat.Boss.EnteredAt.Add(delay);
                 _combat.PausedEvents.Clear();
                 _combat.DownedStartedAt = new SimTime(0);

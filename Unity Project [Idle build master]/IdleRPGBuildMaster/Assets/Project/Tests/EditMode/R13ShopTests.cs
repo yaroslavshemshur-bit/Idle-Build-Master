@@ -33,6 +33,29 @@ namespace IBM.Tests.EditMode
             Assert.That(s.Execute(new PurchaseShopCommand("again",s.ReadView().Revision,quote)).Status,Is.EqualTo(CommandStatus.Rejected));
             Assert.That(s.QuoteShop(product).Balance,Is.EqualTo(quote.Balance-cost));
         }
+        [Test]public void CrystalSpendingClaimsSurviveReloadAndNeverCountRewardOrRejectedPurchase()
+        {
+            var session=Session();
+            var quote=session.QuoteShop("rare");
+            Assert.That(session.Execute(Buy(session,"rare",quote)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.Execute(Buy(session,"rare",quote)).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(session.Execute(new ClaimCollectionCommand("claim1",session.ReadView().Revision,CollectionRules.SpendingId,1)).Status,Is.EqualTo(CommandStatus.Applied));
+            var codec=new UnityJsonSaveCodec();
+            session=new GameSession(codec.Decode(codec.Encode(session.CaptureAtSafePoint(),content),content,R10Fixture.Versions),content);
+            Assert.That(session.ReadRewards().CrystalsSpent,Is.EqualTo(100));
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(9915));
+            Assert.That(session.Execute(new ClaimCollectionCommand("again",session.ReadView().Revision,CollectionRules.SpendingId,1)).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(session.Execute(new ClaimCollectionCommand("early",session.ReadView().Revision,CollectionRules.SpendingId,2)).Status,Is.EqualTo(CommandStatus.Rejected));
+        }
+        [Test]public void LastSpendingTierAddsPermanentGuaranteedGearSlot()
+        {
+            var state=State();
+            state.Account.Rewards.CrystalsSpent=10000;
+            var session=new GameSession(state,content);
+            for(int tier=1;tier<=CollectionRules.Find(CollectionRules.SpendingId).Thresholds.Count;tier++)
+                Assert.That(session.Execute(new ClaimCollectionCommand("tier"+tier,session.ReadView().Revision,CollectionRules.SpendingId,tier)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(CarryoverRules.Capacity(session.CaptureAtSafePoint()),Is.EqualTo(1));
+        }
         [Test] public void RecallSwitchIsFreeAndRejectsARepeatedOrOutdatedSettingQuote()
         {
             var s=Session();s.Execute(Buy(s,"auto-power"));

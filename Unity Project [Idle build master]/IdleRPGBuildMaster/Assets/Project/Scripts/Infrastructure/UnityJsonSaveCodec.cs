@@ -59,7 +59,8 @@ namespace IBM.Infrastructure
             // Permit only this verified predecessor/successor pair; ToState still validates every field.
             bool addedPowers = dto.mechanicalHash == "e1240a0c241452eed1ed5b60b2a3a4ebbc244387a67bc190c772bf7a5051acf2"
                 && (catalog.MechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23" ||
-                    catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
+                    catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
+                    catalog.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
                 && dto.contentVersion == "content-expansion-v1" && dto.schemaVersion == 7 && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
             // Only the audited 404-encounter predecessor is accepted. Enemy
@@ -67,12 +68,19 @@ namespace IBM.Infrastructure
             // active combat snapshot, including its 4..6 actors and clocks.
             // The next factory-created encounter uses the new catalog's 1..3.
             bool threeEnemyFormation = dto.mechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23"
-                && catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7"
+                && (catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
+                    catalog.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
                 && dto.contentVersion == expectedVersions.Content && dto.contentVersion == "content-expansion-v1"
                 && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 7
                 && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
-            if(addedPowers||threeEnemyFormation)dto.mechanicalHash=catalog.MechanicalHash;
+            bool addedMultiplierAffixes = !string.IsNullOrEmpty(catalog.LegacyAffixMechanicalHash)
+                && dto.mechanicalHash == catalog.LegacyAffixMechanicalHash
+                && dto.contentVersion == expectedVersions.Content
+                && dto.schemaVersion == expectedVersions.Schema
+                && dto.rulesVersion == expectedVersions.Rules
+                && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
+            if(addedPowers||threeEnemyFormation||addedMultiplierAffixes)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||

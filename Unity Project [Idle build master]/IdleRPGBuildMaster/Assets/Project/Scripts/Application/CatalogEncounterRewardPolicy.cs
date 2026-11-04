@@ -29,15 +29,7 @@ namespace IBM.Application
                 throw new ArgumentNullException("Reward encounter, state and RNG are required.");
             if (!_catalog.Encounters.ContainsKey(encounter.Id))
                 throw new InvalidOperationException("Reward encounter is absent from the active catalog.");
-            var exp = encounter.ExpBudget;
-            exp=exp.Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp));
-            exp=exp.Multiply(ResetRules.ExpFactor(snapshot.Account));
-            exp=exp.Multiply(ProgressExpRules.Factor(snapshot.Account));
-            var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
-            owned.Sort();
-            foreach (var power in owned)
-                if (_catalog.PowerExpModifiers.TryGetValue(power, out var modifier))
-                    exp = exp.Multiply(modifier.Multiplier);
+            var exp = ComputeExp(encounter,snapshot,_catalog);
             var items = new List<ItemInstanceState>();
             if (!_catalog.RewardProfiles.TryGetValue(encounter.Id, out var profile))
             {
@@ -67,6 +59,20 @@ namespace IBM.Application
                 }
             }
             return new EncounterRewardPlan(exp, items);
+        }
+
+        internal static GameNumber ComputeExp(EncounterDefinition encounter, GameState snapshot, ContentCatalog catalog)
+        {
+            var exp = encounter.ExpBudget;
+            exp=exp.Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp));
+            exp=exp.Multiply(ResetRules.ExpFactor(snapshot.Account));
+            exp=exp.Multiply(ProgressExpRules.Factor(snapshot.Account));
+            var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
+            owned.Sort();
+            foreach (var power in owned)
+                if (catalog.PowerExpModifiers.TryGetValue(power, out var modifier))
+                    exp = exp.Multiply(modifier.Multiplier);
+            return exp;
         }
 
         private static ContentId Select(LootTableDefinition table, IRandomStream random)

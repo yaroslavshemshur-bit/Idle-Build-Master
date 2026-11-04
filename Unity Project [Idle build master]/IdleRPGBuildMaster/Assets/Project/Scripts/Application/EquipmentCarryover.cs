@@ -12,7 +12,7 @@ namespace IBM.Application
     }
     public static class CarryoverRules
     {
-        public static int Capacity(GameState s)=>s.Account.Shop.Carry+(s.Run.TemporaryCarry?1:0);
+        public static int Capacity(GameState s)=>s.Account.Shop.Carry+(s.Run.TemporaryCarry?1:0)+(CollectionRules.EarnedCarrySlot(s.Account)?1:0);
         public static void Validate(GameState s)
         {
             if(s.Run.CarrySelection.Count>Capacity(s)||s.Run.CarrySelection.Any(id=>id==0||!s.Run.EquippedItems.ContainsValue(id)||!s.Run.Inventory.Any(i=>i.InstanceId==id)))throw new InvalidOperationException("Invalid carry selection.");

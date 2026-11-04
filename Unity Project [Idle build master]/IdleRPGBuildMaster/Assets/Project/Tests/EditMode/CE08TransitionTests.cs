@@ -26,6 +26,28 @@ namespace IBM.Tests.EditMode
             }
             throw new InvalidOperationException("No bounded fatal fixture seed");
         }
+        [TestCase(AdvertisementOutcome.VerifiedSuccess,true)]
+        [TestCase(AdvertisementOutcome.Cancelled,false)]
+        [TestCase(AdvertisementOutcome.Failed,false)]
+        public void ReviveAdUsesTheExistingRecoveryContinuation(AdvertisementOutcome outcome,bool full)
+        {
+            var state=Downed();
+            var session=new GameSession(state,f.Catalog);
+            var start=new StartAdvertisementCommand("watch",session.ReadView().Revision,state.Account.ProfileId,
+                state.Run.RunId,session.ReviveTarget,0,"combat.revive");
+            Assert.That(session.Execute(start).Status,Is.EqualTo(CommandStatus.Applied));
+            string attempt=session.ReadAdvertisements().Attempt.Id;
+            Assert.That(session.Execute(new AdvertisementCommand("provider",session.ReadView().Revision,attempt,
+                AdvertisementAction.Resolve,outcome)).Status,Is.EqualTo(CommandStatus.Applied));
+            var saved=Reload(session.CaptureAtSafePoint());
+            var hero=saved.Combat.Actors.Single(a=>a.IsHero);
+            var next=saved.Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive);
+            Assert.That(hero.Hp==hero.MaxHp,Is.EqualTo(full));
+            Assert.That(next.Due.CompareTo(saved.Combat.Time)==0,Is.EqualTo(full));
+            var replay=session.Execute(new AdvertisementCommand("late",session.ReadView().Revision,attempt,
+                AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess));
+            Assert.That(replay.Status,Is.EqualTo(CommandStatus.Rejected));
+        }
         [TestCase("active",false)][TestCase("active",true)][TestCase("downed",false)][TestCase("downed",true)][TestCase("empty",false)][TestCase("empty",true)]
         public void SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(string kind,bool collection)
         {

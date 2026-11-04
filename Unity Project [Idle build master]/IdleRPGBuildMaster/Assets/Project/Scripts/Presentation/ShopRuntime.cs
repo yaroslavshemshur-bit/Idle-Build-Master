@@ -31,6 +31,12 @@ namespace IBM.Presentation
             if (Session != null && Advertisements != null)
                 _ = Advertisements.Start(Session.CurrentProfileId, Session.CurrentRunId, "reset.carry");
         }
+        public void StartReviveAdvertisement()
+        {
+            string target=Session?.ReviveTarget;
+            if(target!=null && Advertisements!=null)
+                _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,"combat.revive",target);
+        }
         public void StartOfflineAdvertisement()
         {
             if (Session != null && Advertisements != null)

@@ -1,11 +1,137 @@
 using IBM.Application;
 using IBM.Domain;
 using NUnit.Framework;
+using System.Linq;
 
 namespace IBM.Tests.EditMode
 {
     public sealed class NovemberWorldTests
     {
+        [Test] public void EnemyKillCreditsExpBeforeClearAndPersistsWithoutDuplicate()
+        {
+            var fixture=new CE12Fixture();
+            var state=fixture.State();fixture.Strong(state);
+            var session=new GameSession(state,fixture.Catalog);
+            var loop=fixture.Loop(session);
+            loop.Advance(SimDuration.FromSeconds(1));
+            for(int i=0;i<15&&session.CaptureAtSafePoint().Combat.Active;i++)
+                loop.Advance(SimDuration.FromSeconds(1));
+            var killed=session.CaptureAtSafePoint();
+            Assert.That(killed.Combat.ExpCreditedEnemies.Count,Is.EqualTo(1));
+            Assert.That(killed.Run.Exp,Is.EqualTo(fixture.Catalog.Encounters[killed.Combat.EncounterId].ExpBudget));
+            var restored=fixture.Reload(killed);
+            session=new GameSession(restored,fixture.Catalog);
+            Assert.That(session.ResolveEncounterClear(fixture.Rewards).ExpGranted,Is.EqualTo(GameNumber.Zero));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(killed.Run.Exp));
+        }
+        [Test] public void ProductionStarterOfferSamplesThreeOfFiveWithoutEarlyUnlocks()
+        {
+            var fixture=new CE12Fixture();var state=fixture.State();
+            var milestone=new ContentId("location-01.starter-choice");
+            state.Run.TriggeredMilestones.Add(milestone);
+            state.Run.PendingPowerChoiceMilestones.Add(milestone);
+            var session=fixture.Binding.CreateSession(state);
+            var offer=session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(fixture.Catalog,fixture.Balance));
+            Assert.That(offer.Options.Count,Is.EqualTo(3));
+            Assert.That(offer.Options.All(id=>new[]{"P001","P002","P003","P013","P015"}.Contains(id.Value)),Is.True);
+            Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P013")),Is.False);
+            Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P015")),Is.False);
+            fixture.Reload(session.CaptureAtSafePoint());
+        }
+        [Test] public void PartialKillKeepsEarlierExpWhenMultiplierChanges()
+        {
+            var fixture=new CE12Fixture();var state=fixture.State();
+            var stageId=new ContentId("location-01.stage-03");
+            state.Run.CompletedStages.Add(stageId);
+            state.Run.CompletedStageOrder.Add(stageId);
+            state.Run.StageRequiredClears[stageId]=10;
+            state.Run.StageEncounterRequirements[stageId]=10;
+            CE12Fixture.Set(state.Run,"SelectedStageId",stageId);
+            fixture.Cleared(fixture.Prepare(state));
+            Assert.That(state.Combat.Actors.Count(a=>!a.IsHero),Is.EqualTo(2));
+            var budget=fixture.Catalog.Encounters[state.Combat.EncounterId].ExpBudget;
+            var earlier=budget.Divide(GameNumber.FromInt64(2));
+            state.Combat.ExpCreditedEnemies.Add(state.Combat.Actors.First(a=>!a.IsHero).InstanceId);
+            CE12Fixture.Set(state.Combat,"ExpGrantedForKills",earlier);
+            CE12Fixture.Set(state.Run,"Exp",earlier);
+            state.Run.OwnedPowers.Add(new ContentId("P009"));
+            state.Account.UnlockedPowers.Add(new ContentId("P009"));
+            var expectedLater=fixture.Rewards.Resolve(fixture.Catalog.Encounters[state.Combat.EncounterId],state,
+                Pcg32.Restore(state.Random.Loot.State,state.Random.Loot.Increment)).ExpGranted.Divide(GameNumber.FromInt64(2));
+            var session=new GameSession(state,fixture.Catalog);
+            var clear=session.ResolveEncounterClear(fixture.Rewards);
+            Assert.That(clear.ExpGranted,Is.EqualTo(expectedLater));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(earlier.Add(expectedLater)));
+        }
+        [Test] public void AutoPushFromOlderFarmReturnsToAccessibleFrontier()
+        {
+            var fixture=new CE12Fixture();var state=fixture.BossReady(2,true);
+            CE12Fixture.Set(state.Run,"SelectedStageId",new ContentId("location-01.stage-10"));
+            fixture.Cleared(fixture.Prepare(state));
+            var session=new GameSession(state,fixture.Catalog);
+            session.ResolveEncounterClear(fixture.Rewards);
+            Assert.That(session.CaptureAtSafePoint().Run.SelectedStageId,
+                Is.EqualTo(new ContentId("location-02.boss")));
+        }
+        [Test] public void TravelingWhileDownedKeepsRecoveryThroughSaveAndStartsDestinationAfterRevive()
+        {
+            var fixture=new CE12Fixture();var state=fixture.State();
+            var farm=new ContentId("location-01.stage-01");
+            state.Run.CompletedStages.Add(farm);state.Run.CompletedStageOrder.Add(farm);
+            state.Run.StageRequiredClears[farm]=10;state.Run.StageEncounterRequirements[farm]=10;
+            CE12Fixture.Set(state.Run,"SelectedStageId",new ContentId("location-01.stage-02"));
+            fixture.Prepare(state);
+            var hero=state.Combat.Actors.First(a=>a.IsHero);
+            hero.Hp=hero.MaxHp.Divide(GameNumber.FromInt64(2));hero.RegenAnchorHp=hero.Hp;
+            hero.Life=ActorLifeState.Downed;
+            CE12Fixture.Set(state.Combat,"DownedStartedAt",state.Combat.Time);
+            CE12Fixture.Set(state.Combat,"DownedAttackPolicy",HeroDownedAttackClockPolicy.PauseRemaining);
+            state.Combat.PendingEvents.Clear();
+            var due=state.Combat.Time.Add(SimDuration.FromSeconds(10000));
+            state.Combat.PendingEvents.Add(new ScheduledEvent(due,1,99,ScheduledEventKind.Revive,
+                new InstanceId(hero.InstanceId),hero.AttackClockRevision,hero.DefinitionId));
+            CE12Fixture.Set(state.Combat,"NextScheduleSequence",100UL);
+            var session=new GameSession(state,fixture.Catalog);
+            var result=session.Execute(new FarmStageCommand("downed-farm",state.Revision,state.Run.RunId,
+                state.Run.SelectedStageId.Value,farm),purchaseBalance:fixture.Balance);
+            Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied));
+            var moved=fixture.Reload(session.CaptureAtSafePoint());
+            Assert.That(moved.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Downed));
+            Assert.That(moved.Combat.Actors[0].Hp,Is.EqualTo(hero.Hp));
+            Assert.That(moved.Combat.PendingEvents.Single().Due,Is.EqualTo(due));
+            session=new GameSession(moved,fixture.Catalog);var loop=fixture.Loop(session);
+            loop.Advance(SimDuration.FromSeconds(10000));
+            var recovered=session.CaptureAtSafePoint();
+            Assert.That(recovered.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Alive));
+            Assert.That(recovered.Combat.Actors[0].Hp,Is.EqualTo(recovered.Combat.Actors[0].MaxHp));
+            loop.Advance(SimDuration.FromSeconds(0));
+            Assert.That(session.CaptureAtSafePoint().Combat.Active,Is.True);
+            Assert.That(session.CaptureAtSafePoint().Run.SelectedStageId,Is.EqualTo(farm));
+        }
+        [Test] public void EnemyStatusExpiresWhileHeroIsDowned()
+        {
+            var fixture=new CE12Fixture();var state=fixture.Prepare(fixture.State());
+            var effectController=new EffectLifetimeController(fixture.Catalog,2);
+            CE12Fixture.Set(state,"Combat",effectController.Apply(state.Combat,
+                new ContentId("P021.as"),1,2));
+            var hero=state.Combat.Actors[0];
+            hero.Life=ActorLifeState.Downed;
+            hero.Hp=hero.MaxHp.Divide(GameNumber.FromInt64(2));hero.RegenAnchorHp=hero.Hp;
+            CE12Fixture.Set(state.Combat,"DownedStartedAt",state.Combat.Time);
+            CE12Fixture.Set(state.Combat,"DownedAttackPolicy",HeroDownedAttackClockPolicy.PauseRemaining);
+            state.Combat.PendingEvents.RemoveAll(e=>e.Kind==ScheduledEventKind.Attack);
+            var scheduler=SimulationScheduler.Restore(state.Combat.Time,state.Combat.NextScheduleSequence,
+                state.Combat.PendingEvents);
+            scheduler.Schedule(state.Combat.Time.Add(SimDuration.FromSeconds(10000)),1,
+                ScheduledEventKind.Revive,new InstanceId(1),hero.AttackClockRevision,hero.DefinitionId);
+            state.Combat.PendingEvents.Clear();state.Combat.PendingEvents.AddRange(scheduler.CapturePending());
+            CE12Fixture.Set(state.Combat,"NextScheduleSequence",scheduler.NextSequence);
+            var session=new GameSession(state,fixture.Catalog);
+            fixture.Loop(session).Advance(SimDuration.FromSeconds(2));
+            var after=session.CaptureAtSafePoint();
+            Assert.That(after.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Downed));
+            Assert.That(after.Combat.Effects,Is.Empty);
+        }
         [TestCase(5,35)][TestCase(6,42)][TestCase(7,49)][TestCase(8,56)]
         public void NewBossDepthAndProgressAwardsSurviveCurrentVersionSave(int location,int tier)
         {

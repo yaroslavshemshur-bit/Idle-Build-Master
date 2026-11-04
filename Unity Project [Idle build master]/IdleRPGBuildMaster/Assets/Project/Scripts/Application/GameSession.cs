@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -160,11 +161,15 @@ namespace IBM.Application
         public ulong NextEffectSequence { get; internal set; } = 1;
         public BossState Boss { get; internal set; } = new BossState();
         public bool EncounterRewardClaimed { get; internal set; }
+        public HashSet<ulong> ExpCreditedEnemies { get; } = new HashSet<ulong>();
+        public GameNumber ExpGrantedForKills { get; internal set; }
         public CombatState Copy()
         {
             var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
-                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), EncounterRewardClaimed = EncounterRewardClaimed };
+                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), EncounterRewardClaimed = EncounterRewardClaimed,
+                ExpGrantedForKills = ExpGrantedForKills };
+            copy.ExpCreditedEnemies.UnionWith(ExpCreditedEnemies);
             copy.DownedStartedAt = DownedStartedAt;
             copy.DownedAttackPolicy = DownedAttackPolicy;
             foreach (var actor in Actors) copy.Actors.Add(actor.Copy());
@@ -491,10 +496,11 @@ namespace IBM.Application
         private readonly ContentCatalog _catalog;
         private readonly StatAchievementUnlockPolicy _achievements;
         private readonly bool _progressExpAwards;
+        private readonly bool _expandedStarterPool;
         private const int RecentOperationLimit = 1024;
 
         public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null,
-            StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false)
+             StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false,bool expandedStarterPool=false)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
@@ -503,6 +509,7 @@ namespace IBM.Application
             _achievements=achievements;
             if(progressExpAwards && state.Versions.Schema<7)throw new InvalidOperationException("Progress requires expansion schema.");
             _progressExpAwards=progressExpAwards;
+            _expandedStarterPool=expandedStarterPool;
             ProgressExpRules.Validate(_state.Account);
             if(resetTuning!=null)
             {
@@ -686,7 +693,14 @@ namespace IBM.Application
             }
             var random = Pcg32.Restore(draft.Random.Offers.State, draft.Random.Offers.Increment);
             IReadOnlyList<ContentId> proposed;
-            if (milestone.FixedOfferOptions.Count != 0) proposed = eligible;
+            if (_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice")
+            {
+                if (policy == null) throw new InvalidOperationException("Starter Power choice needs an authored offer policy.");
+                proposed = policy is WeightedPowerOfferPolicy starter
+                    ? starter.CreateOffer(milestone, eligible.AsReadOnly(), random)
+                    : policy.CreateOffer(milestone, eligible.AsReadOnly(), random);
+            }
+            else if (milestone.FixedOfferOptions.Count != 0) proposed = eligible;
             else
             {
                 if (policy == null) throw new InvalidOperationException("Normal Power choice needs an authored offer policy.");
@@ -710,6 +724,13 @@ namespace IBM.Application
         }
 
         private long combatPresentationSequence;
+        private static GameNumber KillShare(GameNumber budget, int total, int creditedBefore)
+        {
+            var denominator = GameNumber.FromInt64(total);
+            var upper = budget.Multiply(GameNumber.FromInt64(creditedBefore + 1)).Divide(denominator);
+            var lower = budget.Multiply(GameNumber.FromInt64(creditedBefore)).Divide(denominator);
+            return upper.Subtract(lower);
+        }
         public CombatTimelineResult AdvanceCombat(SimTime target, int maxEvents, ICombatStatsProvider stats,
             ICombatTargetPolicy targets, BalanceCatalog balance, int attackPriority, int revivePriority,
             HeroDownedAttackClockPolicy heroAttackPolicy, BossCycleController bossCycle = null,
@@ -740,6 +761,36 @@ namespace IBM.Application
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
             draft.Random = result.Random;
+            if (!string.IsNullOrEmpty(draft.Combat.EncounterId.Value))
+            {
+                var encounter = _catalog.Encounters[draft.Combat.EncounterId];
+                int count = 0;
+                foreach (var actor in draft.Combat.Actors) if (!actor.IsHero) count++;
+                if (count > 0)
+                {
+                    var budget = CatalogEncounterRewardPolicy.ComputeExp(encounter, draft, _catalog);
+                    bool allKillsInThisStep = draft.Combat.ExpCreditedEnemies.Count == 0;
+                    var stepAward = GameNumber.Zero;
+                    foreach (var actor in draft.Combat.Actors)
+                        if (!actor.IsHero && actor.Life == ActorLifeState.Dead && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
+                        {
+                            int creditedBefore = draft.Combat.ExpCreditedEnemies.Count - 1;
+                            var expectedEarlier = budget.Multiply(GameNumber.FromInt64(creditedBefore))
+                                .Divide(GameNumber.FromInt64(count));
+                            var grantedEarlier = draft.Combat.ExpGrantedForKills.Add(stepAward);
+                            var award = creditedBefore == count - 1 &&
+                                grantedEarlier == expectedEarlier
+                                ? budget.Subtract(grantedEarlier)
+                                : KillShare(budget, count, creditedBefore);
+                            stepAward = stepAward.Add(award);
+                            draft.Revision = checked(draft.Revision + 1);
+                        }
+                    if (allKillsInThisStep && draft.Combat.ExpCreditedEnemies.Count == count)
+                        stepAward = budget;
+                    draft.Run.Exp = draft.Run.Exp.Add(stepAward);
+                    draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(stepAward);
+                }
+            }
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
             foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
             if(achievements!=null)
@@ -809,7 +860,19 @@ namespace IBM.Application
                 grantedItems.Add(granted.Copy());
             }
             draft.Random.Loot.State = lootRandom.State;
-            draft.Run.Exp = draft.Run.Exp.Add(reward.ExpGranted);
+            // A clear pays only enemies that have no kill credit (for example, an
+            // encounter restored from an older save). Earlier kill grants keep the
+            // multiplier that was active when each enemy died.
+            int enemyCount = 0;
+            foreach (var actor in draft.Combat.Actors) if (!actor.IsHero) enemyCount++;
+            var finalExp = GameNumber.Zero;
+            bool noEarlierCredits = draft.Combat.ExpCreditedEnemies.Count == 0;
+            foreach (var actor in draft.Combat.Actors)
+                if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
+                    finalExp = finalExp.Add(KillShare(reward.ExpGranted, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
+            if (noEarlierCredits) finalExp = reward.ExpGranted;
+            draft.Run.Exp = draft.Run.Exp.Add(finalExp);
+            draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
             CollectionRules.Credit(draft,stage,grantedItems);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
@@ -861,11 +924,32 @@ namespace IBM.Application
                     stageCompleted = true;
                 }
             }
-            if (stageCompleted && draft.Run.AutoPush)
+            if (stageCompleted && stage.IsBossStage && !draft.Run.AutoPush)
+            {
+                // A completed Boss cannot be fought again. Manual progression returns to
+                // the last repeatable stage in that location.
+                var location = _catalog.Locations[stage.LocationId];
+                int index = IndexOf(location.StageIds, stage.Id);
+                if (index > 0) draft.Run.SelectedStageId = location.StageIds[index - 1];
+            }
+            if ((stageCompleted || wasCompleted && !stage.IsBossStage) && draft.Run.AutoPush)
             {
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
-                if (index + 1 < location.StageIds.Count)
+                if (wasCompleted && !stage.IsBossStage)
+                {
+                    // Re-enabling Auto Push from an older farm resumes the frontier.
+                    foreach (var candidate in _catalog.Locations.Values.OrderBy(x => x.Id))
+                        foreach (var id in candidate.StageIds)
+                            if (IsAccessible(draft.Run, id) && !draft.Run.CompletedStages.Contains(id))
+                            {
+                                draft.Run.SelectedStageId = id;
+                                draft.Account.DiscoveredStages.Add(id);
+                                goto SelectedFrontier;
+                            }
+                    SelectedFrontier: ;
+                }
+                else if (index + 1 < location.StageIds.Count)
                 {
                     draft.Run.SelectedStageId = location.StageIds[index + 1];
                     draft.Account.DiscoveredStages.Add(draft.Run.SelectedStageId);
@@ -881,6 +965,7 @@ namespace IBM.Application
                     else if(next == null)
                     {
                         draft.Run.AutoPush = false;
+                        if (index > 0) draft.Run.SelectedStageId = location.StageIds[index - 1];
                     }
                 }
             }
@@ -888,7 +973,7 @@ namespace IBM.Application
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
             _state = draft;
-            return new EncounterClearResult(true, draft.Revision, reward.ExpGranted,
+            return new EncounterClearResult(true, draft.Revision, finalExp,
                 grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId,
                 stage.IsBossStage && stageCompleted);
         }
@@ -1059,6 +1144,7 @@ namespace IBM.Application
                 if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
                 if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
+                draft.Account.UnlockedPowers.Add(choice.PowerId);
                 draft.Account.Shop.LastPower=choice.PowerId.Value;
                 draft.Run.PendingPowerChoiceMilestones.Remove(draft.Run.ActivePowerOfferMilestoneId);
                 draft.Run.PendingPowerOffer.Clear();
@@ -1152,13 +1238,17 @@ namespace IBM.Application
             throw new InvalidOperationException("Unknown Power-choice milestone: " + id);
         }
 
-        private static List<ContentId> EligiblePowers(GameState state, ProgressMilestone milestone,IPowerOfferPolicy policy=null)
+        private List<ContentId> EligiblePowers(GameState state, ProgressMilestone milestone,IPowerOfferPolicy policy=null)
         {
             var eligible = new List<ContentId>();
             if (milestone.FixedOfferOptions.Count != 0)
             {
                 foreach (var id in milestone.FixedOfferOptions)
-                    if (state.Account.UnlockedPowers.Contains(id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+                    if ((_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice" || state.Account.UnlockedPowers.Contains(id)) &&
+                        !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+                if (_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice")
+                    foreach (var id in new[] { new ContentId("P013"), new ContentId("P015") })
+                        if (_catalog.Powers.ContainsKey(id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
             }
             else
                 foreach (var id in state.Account.UnlockedPowers)
