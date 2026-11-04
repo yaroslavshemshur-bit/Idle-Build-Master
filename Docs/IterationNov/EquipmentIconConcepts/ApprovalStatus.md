@@ -1,6 +1,10 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of fresh direction revision 5 and the proposed Accuracy family. Owner requested a radically new alternative independent of the first helmet shape, retaining the game style. Do not produce the other slots yet.
+Status: awaiting owner approval of refined direction revision 6 and the proposed Accuracy family. Owner preferred revision 5's diversity but found its forms too coarse. Do not produce the other slots yet.
+
+![Refined forms, revision 6](HeadApproval-RefinedV6.png)
+
+Revision 6 explores flowing red crest, smoothly sculpted green protective helm, soft sky-blue ranger cap and golden-yellow archer hood. Curved forms, lighter edging and polished surfaces address the coarse geometry feedback while preserving varied archetypes and stat colors. See HeadRefinedV6-Notes.md and HeadRefinedV6-ExactPrompt.txt. Generated direction preview only; final transparent sprites and pixel-exact UI comparison remain pending.
 
 ![Fresh headgear direction, revision 5](HeadApproval-NewV5.png)
 
