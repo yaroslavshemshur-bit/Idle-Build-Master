@@ -1,0 +1,13 @@
+{
+  "commit": "a8dbf0c",
+  "failures": [],
+  "mode": "EditMode",
+  "summary": {
+    "total": 2008,
+    "passed": 2008,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "includeExplicit": false
+}
