@@ -31,7 +31,7 @@ namespace IBM.Presentation
             provider ??= new DevelopmentAdvertisementProvider();
 #endif
             Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>CommandRevision,
-                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds);
+                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds,()=>DateTime.UtcNow.Ticks);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();
         }
         public CommandResult BuyShop(ShopQuote quote)
@@ -49,6 +49,18 @@ namespace IBM.Presentation
             string target=Session?.ReviveTarget;
             if(target!=null && Advertisements!=null)
                 _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,"combat.revive",target);
+        }
+        public void StartCombatBoostAdvertisement()
+        {
+            ExpireCombatBoostIfNeeded();
+            if(Session!=null&&Advertisements!=null)
+                _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,CombatBoostRules.Placement);
+        }
+        void ExpireCombatBoostIfNeeded()
+        {
+            long end=Session?.CombatBoostExpiresUtcTicks??0,now=DateTime.UtcNow.Ticks;
+            if(end>0&&now>=end)
+                Execute(new ExpireCombatBoostCommand(Guid.NewGuid().ToString("N"),CommandRevision,now));
         }
         public void StartOfflineAdvertisement()
         {

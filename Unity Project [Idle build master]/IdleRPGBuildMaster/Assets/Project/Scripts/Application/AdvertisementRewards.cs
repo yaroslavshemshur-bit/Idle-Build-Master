@@ -42,19 +42,21 @@ namespace IBM.Application
     public sealed class AdvertisementRewards
     {
         public long SettlementSequence, AttemptSequence, PaidSettlementSequence;
+        public long CombatBoostExpiresUtcTicks;
         public OfflineRewardOffer Offer;
         public AdvertisementAttempt Attempt;
         public bool Pending=>Attempt!=null&&Attempt.Pending;
         public AdvertisementRewards Copy()=>new AdvertisementRewards{SettlementSequence=SettlementSequence,AttemptSequence=AttemptSequence,
-            PaidSettlementSequence=PaidSettlementSequence,Offer=Offer?.Copy(),Attempt=Attempt?.Copy()};
+            PaidSettlementSequence=PaidSettlementSequence,CombatBoostExpiresUtcTicks=CombatBoostExpiresUtcTicks,Offer=Offer?.Copy(),Attempt=Attempt?.Copy()};
         public void Validate(string profile,string run)
         {
+            if(CombatBoostExpiresUtcTicks<0||CombatBoostExpiresUtcTicks>DateTime.MaxValue.Ticks)throw new InvalidOperationException("Invalid combat boost deadline.");
             if(SettlementSequence<0||AttemptSequence<0||PaidSettlementSequence<0||PaidSettlementSequence>SettlementSequence)throw new InvalidOperationException("Invalid ad sequence.");
             ValidateOffer(Offer,run);
             if(Attempt!=null)
             {
                 if(Attempt.Sequence!=AttemptSequence||Attempt.Sequence<=0||Attempt.Id!=AttemptId(profile,AttemptSequence)||Attempt.ProfileId!=profile||
-                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!="combat.revive")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
+                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement)||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
                     throw new InvalidOperationException("Invalid advertisement attempt.");
                 if(Attempt.Placement=="offline.exp")
                 {
@@ -79,8 +81,9 @@ namespace IBM.Application
     public sealed class StartAdvertisementCommand:GameCommand
     {
         public string ProfileId,RunId,SettlementId,Placement;public long ExpectedAttemptSequence;public readonly bool WithoutVideo;
-        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp",bool withoutVideo=false):base(op,revision)
-        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;WithoutVideo=withoutVideo;}
+        public readonly long UtcTicks;
+        public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp",bool withoutVideo=false,long utcTicks=0):base(op,revision)
+        {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;WithoutVideo=withoutVideo;UtcTicks=utcTicks;}
     }
     public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon }
     public sealed class ClaimOfflineRewardCommand:GameCommand
@@ -91,8 +94,9 @@ namespace IBM.Application
     public sealed class AdvertisementCommand:GameCommand
     {
         public string AttemptId;public AdvertisementAction Action;public AdvertisementOutcome Outcome;
-        public AdvertisementCommand(string op,long revision,string attempt,AdvertisementAction action,AdvertisementOutcome outcome=AdvertisementOutcome.Unknown):base(op,revision)
-        {AttemptId=attempt;Action=action;Outcome=outcome;}
+        public readonly long UtcTicks;
+        public AdvertisementCommand(string op,long revision,string attempt,AdvertisementAction action,AdvertisementOutcome outcome=AdvertisementOutcome.Unknown,long utcTicks=0):base(op,revision)
+        {AttemptId=attempt;Action=action;Outcome=outcome;UtcTicks=utcTicks;}
     }
     // SDK adapters must report a verified reward, not infer success from close/timeout.
     // Adapters are called by the serialized runtime; production defaults to Unavailable.
@@ -141,6 +145,12 @@ namespace IBM.Application
             {if(!draft.Account.ResetUnlocked)return "ResetLocked";if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";}
             else if(c.Placement=="combat.revive")
             {if(c.SettlementId==null||c.SettlementId!=DeathTarget(draft))return "AdContextChanged";}
+            else if(c.Placement==CombatBoostRules.Placement)
+            {
+                if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";
+                if(!CombatBoostRules.ValidStart(c.UtcTicks))return "InvalidBoostTime";
+                if(CombatBoostRules.Active(draft.Account))return "CombatBoostActive";
+            }
             else if(c.Placement!="offline.exp")return "InvalidAdPlacement";
             else if(offer==null||offer.SettlementId!=c.SettlementId||offer.RunId!=c.RunId||offer.Sequence<=ads.PaidSettlementSequence)return "OfflineOfferExpired";
             if(c.WithoutVideo)
@@ -148,6 +158,7 @@ namespace IBM.Application
                 if(!draft.Account.Shop.NoAdsOwned)return "NoAdsRequired";
                 if(c.Placement=="combat.revive")RestoreDownedHero(draft);
                 else if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
+                else if(c.Placement==CombatBoostRules.Placement)ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
                 else
                 {
                     GrantOfflineReward(draft,offer,true);
@@ -214,6 +225,12 @@ namespace IBM.Application
                     {if(a.TargetId==DeathTarget(draft))RestoreDownedHero(draft);}
                     else if(a.Placement=="reset.carry")
                     {if(a.TargetId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";draft.Run.TemporaryCarry=true;}
+                    else if(a.Placement==CombatBoostRules.Placement)
+                    {
+                        if(!CombatBoostRules.ValidStart(c.UtcTicks))return "InvalidBoostTime";
+                        if(CombatBoostRules.Active(draft.Account))return "CombatBoostActive";
+                        ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
+                    }
                     else
                     {
                         if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";

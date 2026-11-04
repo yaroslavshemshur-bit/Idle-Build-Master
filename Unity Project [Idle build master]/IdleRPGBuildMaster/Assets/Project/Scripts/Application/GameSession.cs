@@ -843,7 +843,7 @@ namespace IBM.Application
             var lootRandom = Pcg32.Restore(draft.Random.Loot.State, draft.Random.Loot.Increment);
             var reward = needsPolicy
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
-                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
+                : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)).Multiply(CombatBoostRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
@@ -1082,6 +1082,7 @@ namespace IBM.Application
                 return null;
             }
             if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
+            if(command is ExpireCombatBoostCommand boostTime)return ExpireCombatBoost(draft,boostTime);
             if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
             if(command is ClaimOfflineRewardCommand offlineClaim)return ClaimOfflineReward(draft,offlineClaim);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);

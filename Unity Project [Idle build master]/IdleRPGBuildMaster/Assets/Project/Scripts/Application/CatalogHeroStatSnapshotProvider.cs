@@ -59,6 +59,7 @@ namespace IBM.Application
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = BuildModifiers(run, combat, account, sources, out _);
             AppendActive(modifiers, combat, sources);
+            AppendCombatBoost(modifiers,account);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
             return new CombatStatResolver(baseline, _balance, modifiers, _multipliers);
         }
@@ -96,6 +97,7 @@ namespace IBM.Application
                 cached = null;
                 var modifiers = targetDependent ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null);
+                AppendCombatBoost(modifiers,account);
                 return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers);
             };
         }
@@ -152,6 +154,11 @@ namespace IBM.Application
                 }
             }
             return modifiers;
+        }
+
+        static void AppendCombatBoost(List<StatModifier> modifiers,AccountState account)
+        {
+            if(CombatBoostRules.Active(account))modifiers.Add(new StatModifier(CombatStat.MaxDamage,StatModifierKind.Multiplier,CombatBoostRules.Multiplier));
         }
 
         private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources)

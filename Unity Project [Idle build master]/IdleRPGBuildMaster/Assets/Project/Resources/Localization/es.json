@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"Impulso de combate"},
+    {"key":"boost.damage","text":"Daño máx. ×1,5"},
+    {"key":"boost.experience","text":"EXP de combate ×1,5"},
+    {"key":"boost.duration","text":"Durante 15 minutos"},
+    {"key":"boost.watch","text":"Ver"},
+    {"key":"boost.later","text":"Luego"},
+    {"key":"boost.activate","text":"Activar"},
+    {"key":"boost.check","text":"Comprobar"},
+    {"key":"boost.abandon","text":"Abandonar"},
+    {"key":"boost.checking","text":"Comprobando el vídeo. El impulso comienza tras confirmarlo."},
+    {"key":"boost.active","text":"El impulso ya está activo."},
+    {"key":"boost.unavailable","text":"Vídeo no disponible. Inténtalo más tarde."},
+    {"key":"boost.cancelled","text":"Vídeo cancelado. Impulso no activado."},
+    {"key":"boost.failed","text":"No se pudo confirmar el vídeo. Inténtalo de nuevo."},
+    {"key":"boost.retry","text":"No se pudo completar. Inténtalo de nuevo."},
+    {"key":"boost.other.pending","text":"Termina de comprobar el otro anuncio."},
     {
       "key": "r03.source.shop",
       "text": "Tienda"

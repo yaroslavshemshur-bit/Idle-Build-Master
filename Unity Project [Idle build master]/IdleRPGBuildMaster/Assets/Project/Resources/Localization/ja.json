@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"戦闘ブースト"},
+    {"key":"boost.damage","text":"最大ダメージ ×1.5"},
+    {"key":"boost.experience","text":"戦闘経験値 ×1.5"},
+    {"key":"boost.duration","text":"15分間"},
+    {"key":"boost.watch","text":"視聴"},
+    {"key":"boost.later","text":"後で"},
+    {"key":"boost.activate","text":"有効化"},
+    {"key":"boost.check","text":"確認"},
+    {"key":"boost.abandon","text":"放棄"},
+    {"key":"boost.checking","text":"動画を確認中です。確認後にブーストが始まります。"},
+    {"key":"boost.active","text":"ブーストは有効です。"},
+    {"key":"boost.unavailable","text":"動画を利用できません。後でお試しください。"},
+    {"key":"boost.cancelled","text":"視聴がキャンセルされました。ブーストは無効です。"},
+    {"key":"boost.failed","text":"動画を確認できませんでした。再試行してください。"},
+    {"key":"boost.retry","text":"完了できませんでした。再試行してください。"},
+    {"key":"boost.other.pending","text":"先に他の広告の確認を完了してください。"},
     {
       "key": "r03.source.shop",
       "text": "ショップ"

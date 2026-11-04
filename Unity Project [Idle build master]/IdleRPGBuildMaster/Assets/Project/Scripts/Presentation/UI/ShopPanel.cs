@@ -127,7 +127,7 @@ namespace IBM.Presentation.UI
                 scroll.verticalNormalizedPosition=1;
             }
         }
-        public bool HasOpenOverlay => (storefront!=null&&storefront.gameObject.activeSelf)
+        public bool HasOpenOverlay => view!=null&&view.GetComponent<CombatBoostView>()?.IsOpen==true || (storefront!=null&&storefront.gameObject.activeSelf)
             || (confirmation!=null&&confirmation.gameObject.activeSelf) || (offlineWindow!=null&&offlineWindow.gameObject.activeSelf);
         public void CloseOverlays(){if(storefront!=null)storefront.gameObject.SetActive(false);confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}
         public void OpenAbandon(){walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
