@@ -12,7 +12,7 @@ namespace IBM.Presentation.UI
         public Button toggle,info;
         public string Id {get;private set;}
         public event Action<string> ToggleRequested,InfoRequested;
-        ResetPurchaseGuard toggleGuard,infoGuard;bool wired;
+        ResetPurchaseGuard toggleGuard,infoGuard;bool wired,readOnly;
         void Awake()=>Wire();
         void Wire()
         {
@@ -24,17 +24,24 @@ namespace IBM.Presentation.UI
         }
         public void Bind(PowerDescriptionData data,PowerChoiceCatalog style,bool selected,bool canSelect,string context)
         {
-            Wire();Id=data.Id;title.text=GameLocalization.Text(data.Id);icon.sprite=style.IconFor(data.Id,true);
+            Wire();readOnly=false;toggle.gameObject.SetActive(true);info.gameObject.SetActive(true);selectionBox.gameObject.SetActive(true);
+            Id=data.Id;title.text=GameLocalization.Text(data.Id);icon.sprite=style.IconFor(data.Id,true);
             if(checkmark!=null)checkmark.gameObject.SetActive(selected);toggle.interactable=canSelect||selected;info.interactable=true;
             selectionBox.color=selected?new Color(.85f,1,.8f):Color.white;
             background.color=selected?new Color(.82f,1,.8f):Color.white;
             toggleGuard.Bind(context+":"+Id+":"+selected);infoGuard.Bind(context+":"+Id);
         }
+        public void BindResult(string id,PowerChoiceCatalog style)
+        {
+            Wire();readOnly=true;Id=id;title.text=GameLocalization.Text(id);icon.sprite=style.IconFor(id,true);
+            background.color=Color.white;checkmark.gameObject.SetActive(false);selectionBox.gameObject.SetActive(false);
+            toggle.gameObject.SetActive(false);info.gameObject.SetActive(false);
+        }
         public float Arrange(float width)
         {
             const float padding=24,gap=20,iconSize=96,control=96;
             float infoX=width-padding-control,checkX=infoX-gap-control,titleX=padding+iconSize+gap;
-            float titleWidth=Mathf.Max(60,checkX-gap-titleX);
+            float titleWidth=Mathf.Max(60,(readOnly?width-padding:checkX-gap)-titleX);
             float height=Mathf.Max(136,title.GetPreferredValues(title.text,titleWidth,0).y+32);
             Place(icon.rectTransform,padding,(height-iconSize)/2,iconSize,iconSize);
             Place(title.rectTransform,titleX,16,titleWidth,height-32);

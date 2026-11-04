@@ -16,10 +16,10 @@ namespace IBM.Presentation.UI
         {
             if(carryControls!=null)return;
             carryControls=new GameObject("CarryControls",typeof(RectTransform),typeof(VerticalLayoutGroup),typeof(LayoutElement)).GetComponent<RectTransform>();carryControls.SetParent(scroll.content,false);
-            carryControls.SetSiblingIndex(equipmentRoot.GetSiblingIndex());var group=carryControls.GetComponent<VerticalLayoutGroup>();group.spacing=8;group.childControlWidth=true;group.childControlHeight=true;group.childForceExpandHeight=false;carryControls.GetComponent<LayoutElement>().preferredHeight=370;
-            carryStatus=Instantiate(equipmentHeading,carryControls);carryStatus.name="CarryStatus";carryStatus.GetComponent<LayoutElement>().preferredHeight=100;
+            carryControls.SetSiblingIndex(equipmentRoot.GetSiblingIndex());var group=carryControls.GetComponent<VerticalLayoutGroup>();group.spacing=8;group.childControlWidth=true;group.childControlHeight=true;group.childForceExpandHeight=false;
+            carryStatus=Instantiate(equipmentHeading,carryControls);carryStatus.name="CarryStatus";
             Button Make(string name)
-            {var b=Instantiate(back,carryControls);b.name=name;var le=b.GetComponent<LayoutElement>()??b.gameObject.AddComponent<LayoutElement>();le.preferredHeight=58;le.minHeight=58;b.onClick.RemoveAllListeners();return b;}
+            {var b=Instantiate(back,carryControls);b.name=name;b.gameObject.SetActive(true);b.onClick.RemoveAllListeners();return b;}
             carryBuy=Make("BuyPermanentCarry");carryAd=Make("WatchCarryAd");carryCheck=Make("CheckCarryAd");carryAbandon=Make("AbandonCarryAd");
         }
         ShopPanel Shop()=>GetComponentInParent<HeroScreenView>(true)?.GetComponent<ShopPanel>();
@@ -30,16 +30,18 @@ namespace IBM.Presentation.UI
             carryCheck.onClick.RemoveAllListeners();carryCheck.onClick.AddListener(()=>(port as ICarryScreenPort)?.CheckAd());
             carryAbandon.onClick.RemoveAllListeners();carryAbandon.onClick.AddListener(()=>Shop()?.OpenAbandon());
         }
-        static void Caption(Button b,string ru,string en){var text=b.GetComponentInChildren<TMP_Text>(true);text.text=ShopPanel.T(ru,en);text.fontSize=28;}
+        static void Caption(Button b,string ru,string en)
+        {var text=b.GetComponentInChildren<TMP_Text>(true);text.text=ShopPanel.T(ru,en);text.enableAutoSizing=true;text.fontSizeMin=24;text.fontSizeMax=34;text.fontSize=34;}
         void RenderCarryControls()
         {
             if(carryControls==null||Data==null)return;
             bool visible=Phase==ResetFlowPhase.Preparation&&port is ICarryScreenPort;carryControls.gameObject.SetActive(visible);if(!visible)return;
             var p=(ICarryScreenPort)port;var ads=p.ReadAdvertisements();var quote=p.QuoteShop("carry");
-            carryStatus.text=ShopPanel.T("Гарантированный перенос: ","Guaranteed carryover: ")+Data.CarrySelected.Count+"/"+Data.CarryCapacity+"\n"+
-                (ads.Pending?ShopPanel.T("Проверяем награду. Ресет недоступен.","Checking reward. Reset unavailable."):Data.TemporaryCarry?ShopPanel.T("Временное место получено","Temporary slot received"):"")+"\n"+(carryError??ShopPanel.ErrorText(p.AdError));
-            carryStatus.fontSize=28;float statusHeight=Mathf.Max(90,carryStatus.GetPreferredValues(carryStatus.text,Mathf.Max(200,scroll.content.rect.width-28),0).y+12);
-            carryStatus.GetComponent<LayoutElement>().preferredHeight=statusHeight;var element=carryControls.GetComponent<LayoutElement>();float height=statusHeight+264;if(Mathf.Abs(element.preferredHeight-height)>1){element.preferredHeight=height;dirty=true;}
+            string status=ads.Pending?ShopPanel.T("Проверяем награду. Ресет недоступен.","Checking reward. Reset unavailable."):Data.TemporaryCarry?ShopPanel.T("Временное место получено","Temporary slot received"):"";
+            string failure=carryError??ShopPanel.ErrorText(p.AdError);
+            carryStatus.text=ShopPanel.T("Гарантированный перенос: ","Guaranteed carryover: ")+Data.CarrySelected.Count+" / "+Data.CarryCapacity
+                +(string.IsNullOrEmpty(status)?"":"\n"+status)+(string.IsNullOrEmpty(failure)?"":"\n"+failure);
+            carryStatus.fontSize=28;
             Caption(carryBuy,"Купить постоянное место","Buy permanent slot");carryBuy.interactable=quote!=null&&!quote.Max;
             if((p as INoAdsStorePort)?.OwnsNoAds==true)Caption(carryAd,"Забрать +1 место","Claim +1 slot");
             else Caption(carryAd,"+1 место за рекламу","+1 slot with an ad");
@@ -47,6 +49,24 @@ namespace IBM.Presentation.UI
             carryCheck.gameObject.SetActive(ads.Pending);carryAbandon.gameObject.SetActive(ads.Pending);
             Caption(carryCheck,"Повторить проверку","Check again");carryCheck.interactable=ads.Pending&&ads.Attempt.CanAbandon;
             Caption(carryAbandon,"Отказаться от награды","Abandon reward");carryAbandon.interactable=ads.Pending&&ads.Attempt.CanAbandon;
+            carryBuy.image.sprite=catalog.shared.Sprite("owner.gold");carryBuy.image.color=Color.white;
+            carryBuy.GetComponentInChildren<TMP_Text>(true).color=catalog.ink;
+            float width=Mathf.Max(200,scroll.content.rect.width-28);
+            float height=Mathf.Max(36,carryStatus.GetPreferredValues(carryStatus.text,width,0).y+12);
+            carryStatus.GetComponent<LayoutElement>().preferredHeight=height;
+            int visibleCount=1;
+            foreach(var button in new[]{carryBuy,carryAd,carryCheck,carryAbandon})
+            {
+                if(!button.gameObject.activeSelf)continue;
+                var text=button.GetComponentInChildren<TMP_Text>(true);
+                float buttonHeight=Mathf.Max(104,text.GetPreferredValues(text.text,width*.9f,0).y+32);
+                var layout=button.GetComponent<LayoutElement>()??button.gameObject.AddComponent<LayoutElement>();
+                layout.preferredHeight=layout.minHeight=buttonHeight;height+=buttonHeight;visibleCount++;
+            }
+            var group=carryControls.GetComponent<VerticalLayoutGroup>();
+            height+=group.padding.vertical+group.spacing*(visibleCount-1);
+            var element=carryControls.GetComponent<LayoutElement>();
+            if(Mathf.Abs(element.preferredHeight-height)>.5f){element.preferredHeight=height;dirty=true;}
         }
         void BindCarryItem(EquipmentPreview preview,EquippedItemData item)
         {

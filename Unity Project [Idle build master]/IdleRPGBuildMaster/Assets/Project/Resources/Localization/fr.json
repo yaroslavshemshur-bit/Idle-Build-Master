@@ -16674,6 +16674,11 @@
     {"key": "offline.b.items.one", "text": "{0} objet"},
     {"key": "offline.b.items.few", "text": "{0} objets"},
     {"key": "offline.b.items.many", "text": "{0} objets"},
-    {"key": "offline.b.empty", "text": "Aucun objet"}
+    {"key": "offline.b.empty", "text": "Aucun objet"},
+    {"key": "reset.result.award", "text": "+{0} points de réinitialisation"},
+    {"key": "reset.result.carried", "text": "Transféré dans la nouvelle partie"},
+    {"key": "reset.result.saved", "text": "Conservé"},
+    {"key": "reset.result.empty.equipment", "text": "Aucun objet conservé"},
+    {"key": "reset.result.continue", "text": "Continuer à jouer"}
   ]
 }
