@@ -34,9 +34,12 @@ namespace IBM.Tests.EditMode
                 var port=(IHeroScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});hero.Bind(port);var flow=hero.view.resetFlow;Assert.That(flow.OpenPreparation(),Is.True);
                 flow.SetCarryItem(state.Run.RunId,1,true);Assert.That(flow.Data.CarrySelected,Is.EqualTo(new ulong[]{1}));
                 var row=flow.equipmentSlots.Single(s=>s.name.text.Contains(GameLocalization.Text("equipment.slot.Head")));Assert.That(row.chance.text,Does.Contain("100%"));Assert.That(row.chance.text,Does.Contain("✓"));
-                flow.Back();flow.OpenPreparation();Assert.That(flow.Data.CarrySelected.Count,Is.EqualTo(1));Assert.That(flow.carryAd.interactable,Is.False);
+                flow.Back();flow.OpenPreparation();Assert.That(flow.Data.CarrySelected.Count,Is.EqualTo(1));Assert.That(flow.carryAd.interactable,Is.True);
                 flow.carryBuy.onClick.Invoke();var shop=hero.view.GetComponent<ShopPanel>();Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirmLabel.text,Does.Contain("2000"));shop.Confirm();flow.RefreshFromPort();Assert.That(flow.Data.CarryCapacity,Is.EqualTo(2));Assert.That(flow.Data.CarrySelected.Count,Is.EqualTo(1));
                 Assert.That(store.Bytes,Is.Empty);R10Fixture.TickSave(game,5);var codec=new UnityJsonSaveCodec();var saved=codec.Decode(store.Bytes.Last(),c,R10Fixture.Versions);Assert.That(saved.Run.CarrySelection.Contains(1),Is.True);Assert.That(saved.Account.Shop.Carry,Is.EqualTo(2));Assert.That(saved.Account.Rewards.Balance,Is.EqualTo(1000));
+                flow.carryAd.onClick.Invoke();
+                Assert.That(game.ReadConfirmedAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Succeeded));
+                Assert.That(game.Session.CaptureAtSafePoint().Run.TemporaryCarry,Is.True);
                 flow.Reflow();Assert.That(flow.scroll.content.rect.height,Is.GreaterThan(flow.scroll.viewport.rect.height));Assert.That(game.ResetConfirmationPaused,Is.False);
                 GameLocalization.SetLanguage(language=="ru"?"en":"ru");flow.RefreshFromPort();Assert.That(flow.carryStatus.text,Does.Contain(language=="ru"?"Guaranteed carryover":"Гарантированный перенос"));Assert.That(GameLocalization.Text("reset.upgrade.equipment.description"),Does.Contain("80%").And.Contain("40"));
             }

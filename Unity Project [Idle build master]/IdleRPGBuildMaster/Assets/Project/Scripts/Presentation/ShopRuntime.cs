@@ -15,8 +15,21 @@ namespace IBM.Presentation
         public AdvertisementRuntime Advertisements {get;private set;}
         public ShopQuote ReadConfirmedShopQuote(string product)=>Session?.QuoteShop(product);
         public AdvertisementRewards ReadConfirmedAdvertisements()=>Session?.ReadAdvertisements()??new AdvertisementRewards();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        sealed class DevelopmentAdvertisementProvider : IAdvertisementProvider
+        {
+            public bool Available => true;
+            public System.Threading.Tasks.Task<AdvertisementOutcome> Show(AdvertisementAttempt attempt) =>
+                System.Threading.Tasks.Task.FromResult(AdvertisementOutcome.VerifiedSuccess);
+            public System.Threading.Tasks.Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt attempt) =>
+                System.Threading.Tasks.Task.FromResult(AdvertisementOutcome.VerifiedSuccess);
+        }
+#endif
         public void InitializeAdvertisements(IAdvertisementProvider provider=null)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            provider ??= new DevelopmentAdvertisementProvider();
+#endif
             Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>CommandRevision,
                 ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();

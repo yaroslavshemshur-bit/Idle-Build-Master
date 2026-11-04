@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using IBM.Application;
 using IBM.Presentation;
 using IBM.Presentation.UI;
@@ -36,17 +35,11 @@ namespace IBM.Editor
             importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.textureCompression=TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
         }
-        sealed class VerifiedPreviewProvider:IAdvertisementProvider
-        {
-            public bool Available=>true;
-            public Task<AdvertisementOutcome> Show(AdvertisementAttempt attempt)=>Task.FromResult(AdvertisementOutcome.VerifiedSuccess);
-            public Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt attempt)=>Task.FromResult(AdvertisementOutcome.VerifiedSuccess);
-        }
         public static void Configure(bool video,string language="ru")
         {
             GameLocalization.SetLanguage(language);
             var root=UnityEngine.Object.FindAnyObjectByType<GameRoot>();
-            root.InitializeAdvertisements(video?new VerifiedPreviewProvider():null);
+            root.InitializeAdvertisements(video?null:new UnavailableAdvertisementProvider());
             var shop=UnityEngine.Object.FindAnyObjectByType<ShopPanel>();
             shop.OpenOffline();shop.RefreshView(false);
         }
