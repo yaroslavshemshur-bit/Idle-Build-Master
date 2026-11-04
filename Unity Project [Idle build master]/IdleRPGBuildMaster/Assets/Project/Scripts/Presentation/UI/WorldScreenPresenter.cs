@@ -83,10 +83,11 @@ namespace IBM.Presentation.UI
         {Refresh();var row=FindStage(stage);if(row==null)return false;OpenLocation(row.LocationId);SelectStage(stage);return true;}
         public void OpenCurrent()
         {
-            if(Data==null)Refresh();
+            Refresh();
             var current=FindStage(Data?.CurrentStageId);
-            if(current!=null && (LocationId!=current.LocationId || !stagesPage.activeSelf))
-                OpenLocation(current.LocationId);
+            if(current==null)return;
+            SelectedStageId=current.Id;
+            OpenLocation(current.LocationId);
         }
         public void OpenLocation(string id)
         {
