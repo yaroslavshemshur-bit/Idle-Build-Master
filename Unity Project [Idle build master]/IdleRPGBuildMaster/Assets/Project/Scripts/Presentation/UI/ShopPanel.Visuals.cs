@@ -9,7 +9,8 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=25;
+        const int CurrentVisualVersion=26;
+        [SerializeField] TMP_Text treasurySubtitle,treasuryAction;
         [SerializeField] int visualVersion;
         public RectTransform shopContent;
         public Button walletButton;
@@ -198,7 +199,21 @@ namespace IBM.Presentation.UI
                 {card.gameObject.SetActive(false);buyButtons[i].interactable=false;}
             }
             var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,ContentHeight-270,1120,106,1146,ContentHeight);
-            var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);packs.image.sprite=Art("card_reward_row");Box((RectTransform)packs.transform,12,ContentHeight-145,1120,118,1146,ContentHeight);
+            var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);
+            packs.image.sprite=Art("card_normal");
+            Box((RectTransform)packs.transform,12,ContentHeight-145,1120,118,1146,ContentHeight);
+            var chest=Picture("Chest",packs.transform,StoreArt("chest"));
+            LowerWindowLayout.Bounds(chest.rectTransform,.025f,.055f,.15f,.945f);
+            packagesLabel.fontSize=44;
+            packagesLabel.fontStyle=FontStyles.Bold;
+            packagesLabel.alignment=TextAlignmentOptions.MidlineLeft;
+            LowerWindowLayout.Bounds(packagesLabel.rectTransform,.17f,.43f,.72f,.97f);
+            treasurySubtitle=Label(packs.transform,30);
+            treasurySubtitle.alignment=TextAlignmentOptions.MidlineLeft;
+            LowerWindowLayout.Bounds(treasurySubtitle.rectTransform,.17f,.04f,.72f,.46f);
+            var face=Picture("OpenFace",packs.transform,Resources.Load<Sprite>("InfoPopup/button_gold"),true);
+            LowerWindowLayout.Bounds(face.rectTransform,.785f,.19f,.975f,.81f);
+            treasuryAction=Label(face.transform,35);
             ReflowContent();
         }
         TMP_Text ModalHeading(RectTransform card)
