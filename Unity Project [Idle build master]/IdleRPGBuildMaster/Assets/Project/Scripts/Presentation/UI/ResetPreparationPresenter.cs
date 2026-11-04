@@ -62,7 +62,7 @@ namespace IBM.Presentation.UI
         readonly HashSet<string> selected=new HashSet<string>(StringComparer.Ordinal);
         readonly List<ResetPortablePowerRow> rows=new List<ResetPortablePowerRow>();
         readonly HashSet<Button> wired=new HashSet<Button>();
-        bool busy,details,dirty=true;string signature,problem;Vector2 lastSize;
+        bool busy,details,openResultAtTop,dirty=true;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
         void Awake()=>Wire();
         void Wire()
@@ -98,7 +98,7 @@ namespace IBM.Presentation.UI
             bool newRun=Data!=null&&Data.RunId!=fresh.RunId;
             if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;}
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
-            {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;}
+            {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;scroll.StopMovement();openResultAtTop=true;}
             else if(receipt==null&&Phase==ResetFlowPhase.Result){Result=null;Phase=ResetFlowPhase.Closed;signature=null;}
             // Keep the old serialized enum value readable; R06 never enters Confirmation.
             if(Phase==ResetFlowPhase.Confirmation)
@@ -128,7 +128,7 @@ namespace IBM.Presentation.UI
         public void Advance()
         {
             if(busy||port==null)return;
-            if(Phase==ResetFlowPhase.Result){details=!details;signature=null;Render();return;}
+            if(Phase==ResetFlowPhase.Result){Back();return;}
             if(Phase!=ResetFlowPhase.Preparation)return;
             var fresh=port.ReadResetPreparation();
             if(fresh.ContextId!=Data?.ContextId||!fresh.CanReset||selected.Count>fresh.Capacity||selected.Any(id=>!fresh.Powers.Any(p=>p.Id==id)))
@@ -176,20 +176,23 @@ namespace IBM.Presentation.UI
         public void Render()
         {
             Wire();if(catalog==null||Data==null)return;RenderCarryControls();
-            string key=Data.ContextId+":"+Phase+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+details+":"+busy+":"+problem;
+            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem;
             if(key==signature)return;signature=key;
             title.text=T(Phase==ResetFlowPhase.Result?"reset.flow.result.title":"reset.flow.prepare.title");
             int free=Math.Max(0,Data.Capacity-selected.Count);
             bool preparing=Phase==ResetFlowPhase.Preparation;
+            bool showingResult=Phase==ResetFlowPhase.Result&&Result!=null;
+            if(resultRoot!=null)resultRoot.gameObject.SetActive(showingResult);
             summary.text=F("r06.reward",UiNumber.Format(Data.Reward));
             if(preparing&&Data.Reward.IsZero)summary.text+="\n"+T("r06.zero.reward");
             powersHeading.text=F("r06.transfer",selected.Count,Data.Capacity);powersHeading.gameObject.SetActive(preparing);
             if(selectionHint!=null){selectionHint.text=T(Data.Capacity==0?"r06.zero.capacity":Data.Powers.Count==0?"r06.no.powers":free>0?"r06.free":"r06.full");selectionHint.gameObject.SetActive(preparing);}
-            if(unlockRewardRoot!=null)unlockRewardRoot.gameObject.SetActive(preparing&&Data.UnlocksIronConstitution);
-            if(unlockReward!=null)unlockReward.text=F("r06.unlock.reward",T("P004"));
+            if(unlockRewardRoot!=null)unlockRewardRoot.gameObject.SetActive(preparing&&Data.UnlocksIronConstitution||showingResult&&Result.Receipt.IronConstitutionUnlocked);
+            if(unlockReward!=null)unlockReward.text=F(showingResult?"reset.flow.unlocked":"r06.unlock.reward",T("P004"));
             if(equipmentHeading!=null){equipmentHeading.text=T("tab.1");equipmentHeading.gameObject.SetActive(preparing);}
             if(equipmentRoot!=null)equipmentRoot.gameObject.SetActive(preparing);
-            while(rows.Count<Data.Powers.Count){var row=Instantiate(rowPrefab,powersRoot);row.ToggleRequested+=Select;row.InfoRequested+=ShowPowerInfo;rows.Add(row);}
+            powersRoot.gameObject.SetActive(preparing&&Data.Powers.Count>0);
+            if(preparing)while(rows.Count<Data.Powers.Count){var row=Instantiate(rowPrefab,powersRoot);row.ToggleRequested+=Select;row.InfoRequested+=ShowPowerInfo;rows.Add(row);}
             for(int i=0;i<rows.Count;i++)
             {
                 bool visible=Phase==ResetFlowPhase.Preparation&&i<Data.Powers.Count;rows[i].gameObject.SetActive(visible);
@@ -204,22 +207,18 @@ namespace IBM.Presentation.UI
                 preview.name.text=T("equipment.slot."+slot.id)+(item==null?"":"\n"+ItemName(item)+" · "+T("equipment.level")+" "+item.Level);
                 preview.chance.text=item==null?T("equipment.empty"):F("r06.chance",Chance(Data.Retention));BindCarryItem(preview,item);
             }
-            equipmentBody.gameObject.SetActive(Phase==ResetFlowPhase.Result);
+            equipmentBody.gameObject.SetActive(false);
             consequences.text=T("r06.warning");
-            if(Phase==ResetFlowPhase.Result&&Result!=null)
+            if(showingResult)
             {
-                var receipt=Result.Receipt;
-                summary.text=F("reset.flow.result.summary",UiNumber.Format(receipt.Reward),UiNumber.Format(receipt.BalanceAfter))+"\n"+
-                    T("reset.flow.carried")+" "+(receipt.Powers.Count==0?T("reset.flow.none"):string.Join(", ",receipt.Powers.Select(id=>T(id.Value))))+
-                    (receipt.IronConstitutionUnlocked?"\n"+F("reset.flow.unlocked",T("P004")):"");
-                equipmentBody.text=F("reset.flow.result.gear",Result.Kept.Count,Result.Lost.Count);
-                if(details)equipmentBody.text+="\n\n"+T("reset.flow.kept")+"\n"+string.Join("\n",Result.Kept.Select(ItemName))+"\n\n"+T("reset.flow.lost")+"\n"+string.Join("\n",Result.Lost.Select(ItemName));
+                RenderResultContent();
                 consequences.text=T("reset.flow.new.start");
             }
             if(blocker!=null)blocker.SetActive(false);
             help.gameObject.SetActive(preparing);helpText.text="i";
             backText.text=T(Phase==ResetFlowPhase.Result?"reset.flow.close":"reset.flow.back");
-            actionText.text=busy?T("reset.flow.busy"):preparing?F("r06.action",UiNumber.Format(Data.Reward)):T("reset.flow.details");
+            back.gameObject.SetActive(!showingResult);
+            actionText.text=busy?T("reset.flow.busy"):preparing?F("r06.action",UiNumber.Format(Data.Reward)):T("reset.result.continue");
             action.image.sprite=preparing?primaryButtonSprite:catalog.shared.Sprite("owner.gold");
             action.image.color=preparing?new Color(.58f,.26f,.85f):Color.white;
             if(actionCurrency!=null)actionCurrency.gameObject.SetActive(preparing);
@@ -253,14 +252,16 @@ namespace IBM.Presentation.UI
         public void Reflow()
         {
             if(catalog==null||card==null)return;var size=card.rect.size;if(size.x<=0||size.y<=0||!dirty&&(lastSize-size).sqrMagnitude<.01f)return;
-            float position=scroll.verticalNormalizedPosition;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
+            float position=Phase==ResetFlowPhase.Result&&openResultAtTop?1:scroll.verticalNormalizedPosition;openResultAtTop=false;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.84f);
             Top((RectTransform)help.transform,size.x-p-96,Mathf.Max(4,(headerHeight-96)/2),96,96);
             float warningHeight=Mathf.Max(32,consequences.GetPreferredValues(consequences.text,w,0).y+8);
             float footerHeight=warningHeight+132;
             Top(footer,p,size.y-footerHeight-p,w,footerHeight);
             Top(consequences.rectTransform,0,0,w,warningHeight);
-            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,116);Top((RectTransform)action.transform,w*.32f,warningHeight+12,w*.68f,116);
+            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,116);
+            bool result=Phase==ResetFlowPhase.Result;
+            Top((RectTransform)action.transform,result?0:w*.32f,warningHeight+12,result?w:w*.68f,116);
             LowerWindowLayout.Bounds(actionText.rectTransform,.04f,.06f,Phase==ResetFlowPhase.Preparation?.82f:.96f,.94f);
             float h=Mathf.Max(40,size.y-headerHeight-footerHeight-p-24);Top((RectTransform)scroll.transform,p,headerHeight+12,w,h);Top(scroll.viewport,0,0,w-30,h);
             Top((RectTransform)scroll.verticalScrollbar.transform,w-36,0,48,h);
@@ -271,21 +272,16 @@ namespace IBM.Presentation.UI
             rewardsRoot.GetComponent<LayoutElement>().preferredHeight=rewardHeight;
             if(unlockRewardRoot!=null)unlockRewardRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(128,unlockReward.GetPreferredValues(unlockReward.text,(w-58)*.78f,0).y/.84f+24);
             var equipmentGroup=equipmentRoot.GetComponent<VerticalLayoutGroup>();
-            float rowWidth=w-58,chanceWidth=Mathf.Clamp(rowWidth*.30f,180,280);
-            float chanceX=rowWidth-24-chanceWidth,nameX=140,nameWidth=Mathf.Max(60,chanceX-20-nameX),equipmentHeight=0;
+            float rowWidth=w-58,equipmentHeight=0;
             foreach(var slot in equipmentSlots)
             {
-                float rowHeight=Mathf.Max(136,Mathf.Max(slot.name.GetPreferredValues(slot.name.text,nameWidth,0).y,
-                    slot.chance.GetPreferredValues(slot.chance.text,chanceWidth,0).y)+32);
-                slot.root.GetComponent<LayoutElement>().preferredHeight=rowHeight;
-                Top(slot.icon.rectTransform,24,(rowHeight-96)/2,96,96);
-                Top(slot.name.rectTransform,nameX,16,nameWidth,rowHeight-32);
-                Top(slot.chance.rectTransform,chanceX,16,chanceWidth,rowHeight-32);
+                float rowHeight=ArrangeEquipmentRow(slot,rowWidth);
                 equipmentHeight+=rowHeight+equipmentGroup.spacing;
             }
             equipmentRoot.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(0,equipmentHeight-equipmentGroup.spacing);
             foreach(var row in rows)if(row.gameObject.activeSelf)
                 row.GetComponent<LayoutElement>().preferredHeight=row.Arrange(w-58);
+            ArrangeResultContent(w-58);
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
         }
         static void Top(RectTransform r,float x,float y,float width,float height)

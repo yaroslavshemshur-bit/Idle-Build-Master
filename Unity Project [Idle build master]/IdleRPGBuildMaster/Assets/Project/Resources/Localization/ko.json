@@ -16674,6 +16674,11 @@
     {"key": "offline.b.items.one", "text": "아이템 {0}개"},
     {"key": "offline.b.items.few", "text": "아이템 {0}개"},
     {"key": "offline.b.items.many", "text": "아이템 {0}개"},
-    {"key": "offline.b.empty", "text": "아이템 없음"}
+    {"key": "offline.b.empty", "text": "아이템 없음"},
+    {"key": "reset.result.award", "text": "리셋 포인트 +{0}"},
+    {"key": "reset.result.carried", "text": "새 회차로 이전됨"},
+    {"key": "reset.result.saved", "text": "유지됨"},
+    {"key": "reset.result.empty.equipment", "text": "아이템을 유지하지 못했습니다"},
+    {"key": "reset.result.continue", "text": "게임 계속하기"}
   ]
 }
