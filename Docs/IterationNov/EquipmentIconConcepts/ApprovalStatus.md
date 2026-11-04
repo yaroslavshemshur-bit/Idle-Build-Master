@@ -1,6 +1,10 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of volume revision 4 and the proposed Accuracy family. The owner broadly liked revision 3 but requested distinct helmet volumes and constructions. Revision 1 was too ornate; revision 2 was too plain and monochrome. Do not produce the other slots yet.
+Status: awaiting owner approval of fresh direction revision 5 and the proposed Accuracy family. Owner requested a radically new alternative independent of the first helmet shape, retaining the game style. Do not produce the other slots yet.
+
+![Fresh headgear direction, revision 5](HeadApproval-NewV5.png)
+
+Revision 5 explores a red horned assault helmet, green protective bascinet, sky-blue feathered light cap and golden-yellow archer hood. Current game art guides rendering only, not geometry. See HeadNewV5-Notes.md and HeadNewV5-ExactPrompt.txt. Generated direction preview; final transparent sprites and pixel-exact comparison remain pending. Earlier revisions below are preserved for comparison.
 
 ![Different forms and volumes, revision 4](HeadApproval-VolumeV4.png)
 
