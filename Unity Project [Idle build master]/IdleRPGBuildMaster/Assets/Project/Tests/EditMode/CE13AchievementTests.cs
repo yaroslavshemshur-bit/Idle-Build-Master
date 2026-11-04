@@ -99,48 +99,6 @@ namespace IBM.Tests.EditMode
             Assert.That(a.Random.Combat.State,Is.EqualTo(b.Random.Combat.State));Assert.That(a.Combat.PendingEvents,Is.EqualTo(b.Combat.PendingEvents));
         }
 
-        [Test] public void DamageCheckpointPublishesOnlyAfterVerifiedWriteAndCanRetryTheSameAttack()
-        {
-            var initial = PeakState();
-            var session = f.Binding.CreateSession(initial);
-            var reference = f.Binding.CreateSession(initial);
-            var before = f.Encode(session.CaptureAtSafePoint());
-            f.Loop(reference).Advance(SimDuration.FromSeconds(0));
-            var expected = f.Encode(reference.CaptureAtSafePoint());
-            f.Loop(session).AdvanceForPresentation(SimDuration.FromSeconds(0), out var checkpoint);
-            Assert.That(checkpoint, Is.Not.Null);
-            string directory = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ibm-damage-" + Guid.NewGuid().ToString("N"));
-            bool fail = false;
-            var store = new IBM.Infrastructure.FileSaveStore(directory, (stage, path) =>
-            {
-                if (fail && stage == IBM.Infrastructure.SaveWriteStage.BeforePublish)
-                    throw new System.IO.IOException("Injected interruption before publication");
-            });
-            try
-            {
-                var saves = f.Binding.CreateSaves(store);
-                saves.Save(session);
-                fail = true;
-                Assert.Throws<System.IO.IOException>(() => System.Threading.Tasks.Task.Run(() => checkpoint.Persist(saves)).GetAwaiter().GetResult());
-                Assert.Throws<InvalidOperationException>(() => checkpoint.Publish());
-                CollectionAssert.AreEqual(before, f.Encode(f.Binding.CreateSaves(store).RestoreOrThrow()));
-                fail = false;
-                System.Threading.Tasks.Task.Run(() => checkpoint.Persist(saves)).GetAwaiter().GetResult();
-                CollectionAssert.AreEqual(before, f.Encode(session.CaptureAtSafePoint()));
-                checkpoint.Publish();
-                CollectionAssert.AreEqual(expected, f.Encode(session.CaptureAtSafePoint()));
-                CollectionAssert.AreEqual(expected, f.Encode(f.Binding.CreateSaves(store).RestoreOrThrow()));
-            }
-            finally
-            {
-                if (System.IO.Directory.Exists(directory))
-                {
-                    foreach (var path in System.IO.Directory.GetFiles(directory)) System.IO.File.Delete(path);
-                    System.IO.Directory.Delete(directory);
-                }
-            }
-        }
-
         [Test] public void IncomingDamageCommitsOnceAndFailureRollsBackWholeBatch()
         {
             var s=PeakState();var prior=GameNumber.Parse("9999999999","-6");CE12Fixture.Set(s.Account,"CumulativeDamageTaken",prior);

@@ -17,18 +17,10 @@ namespace IBM.Presentation
         public AdvertisementRewards ReadConfirmedAdvertisements()=>Session?.ReadAdvertisements()??new AdvertisementRewards();
         public void InitializeAdvertisements(IAdvertisementProvider provider=null)
         {
-            Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,ExecuteAdvertisement,()=>CommandRevision,
+            Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>CommandRevision,
                 ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();
         }
-        private CommandResult ExecuteAdvertisement(GameCommand command)
-        {
-            bool external = command is StartAdvertisementCommand start && !start.WithoutVideo ||
-                command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
-                ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
-            return ExecuteCommand(command, external);
-        }
-
         public CommandResult BuyShop(ShopQuote quote)
         {
             if(quote==null)return new CommandResult(CommandStatus.Rejected,CommandRevision,"StaleShopQuote");

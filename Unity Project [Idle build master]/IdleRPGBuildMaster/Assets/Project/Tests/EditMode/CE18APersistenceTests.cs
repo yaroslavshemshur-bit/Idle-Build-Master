@@ -232,7 +232,7 @@ namespace IBM.Tests.EditMode
             var s=Session();Coordinator().Save(s);var invalid=s.CaptureAtSafePoint();CE12Fixture.Set(invalid.Run,"Exp",GameNumber.FromInt64(-1));
             new FileSaveStore(directory).Commit(codec.Encode(invalid,content));
             CollectionAssert.AreEqual(Bytes(s),codec.Encode(Coordinator().RestoreOrThrow(),content));Assert.That(Generations().Length,Is.EqualTo(2));
-        }        [Test] public void RootPublishesOnlyAfterCommitAndRetriesCheckpointBeforeAdvancing()
+        }        [Test] public void CombatContinuesAfterFailedAutosaveAndLatestSnapshotCanBeRestored()
         {
             bool fail=false;var saves=Coordinator(new FileSaveStore(directory,(at,p)=>{if(fail&&at==SaveWriteStage.BeforePublish)throw new IOException("checkpoint failure");}));
             var s=Session();saves.Save(s);
@@ -245,12 +245,17 @@ namespace IBM.Tests.EditMode
                 root.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));
                 int published=0;root.CombatPresented+=_=>published++;root.ViewChanged+=_=>published++;
                 typeof(IBM.Presentation.GameRoot).GetField("_pendingMicroseconds",flags).SetValue(root,100000L);
-                fail=true;var update=typeof(IBM.Presentation.GameRoot).GetMethod("Update",flags);
-                var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>update.Invoke(root,null));Assert.That(error.InnerException,Is.TypeOf<IOException>());
-                Assert.That(published,Is.Zero);long clock=s.CombatMicroseconds;
-                Assert.Throws<IOException>(()=>root.Execute(new BuyStatUpgradeCommand("blocked",s.ReadView().Revision,PrimaryStatKind.Strength)));
-                Assert.Throws<System.Reflection.TargetInvocationException>(()=>update.Invoke(root,null));Assert.That(s.CombatMicroseconds,Is.EqualTo(clock));Assert.That(published,Is.Zero);
-                fail=false;update.Invoke(root,null);Assert.That(published,Is.Positive);
+                var initial = Bytes(s);
+                var update = typeof(IBM.Presentation.GameRoot).GetMethod("Update",flags);
+                update.Invoke(root,null);
+                Assert.That(published,Is.Positive);
+                double deadline=(double)typeof(IBM.Presentation.GameRoot).GetField("nextAutosave",flags).GetValue(root);
+                fail=true;
+                R10Fixture.TickSave(root,deadline);
+                CollectionAssert.AreEqual(initial,codec.Encode(Coordinator().RestoreOrThrow(),content));
+                root.Execute(new SetAutoPushCommand("during-retry",s.ReadView().Revision,false));
+                fail=false;
+                R10Fixture.TickSave(root,deadline+5);
                 CollectionAssert.AreEqual(Bytes(s),codec.Encode(Coordinator().RestoreOrThrow(),content));
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}

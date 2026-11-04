@@ -171,6 +171,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(finished.Value.Status,Is.EqualTo(CommandStatus.Applied));
                 Assert.That(s.CaptureAtSafePoint().Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Strength)],Is.EqualTo(9));
                 Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(incomeDuringCalculation?1099:99)));
+                Assert.That(store.Writes,Is.Zero);R10Fixture.TickSave(root,0);R10Fixture.TickSave(root,5);
                 Assert.That(store.Writes,Is.EqualTo(1));CollectionAssert.AreEqual(store.Bytes,Bytes(s));
             }
             finally {UnityEngine.Object.DestroyImmediate(go);}
@@ -201,7 +202,7 @@ namespace IBM.Tests.EditMode
             CollectionAssert.AreEqual(before,Bytes(s));Assert.That(s.HasPendingResetPurchase,Is.False);
         }
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
-        public void ProductionRootPublishesOnlyAfterSuccessfulSave(int kind)
+        public void ProductionRootPublishesPurchaseAndCheckpointsItOnce(int kind)
         {
             var go=new GameObject("R103 isolated inactive root"); go.SetActive(false);
             try
@@ -212,13 +213,15 @@ namespace IBM.Tests.EditMode
                 typeof(GameRoot).GetField("_saves",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(root,
                     new SaveCoordinator(codec,store,content,R10Fixture.Versions));
                 int notifications=0; root.ViewChanged+=_=>notifications++;
-                var command=Purchase(session,kind); var before=Bytes(session);
-                var failure=root.Execute(command);
-                Assert.That(failure.Status,Is.EqualTo(CommandStatus.Rejected));
-                CollectionAssert.AreEqual(before,Bytes(session)); Assert.That(notifications,Is.Zero); Assert.That(store.Writes,Is.Zero);
-                store.Fail=false;
+                R10Fixture.TickSave(root,0);
+                var command=Purchase(session,kind);
                 Assert.That(root.Execute(command).Status,Is.EqualTo(CommandStatus.Applied));
-                Assert.That(notifications,Is.EqualTo(1)); Assert.That(store.Writes,Is.EqualTo(1));
+                Assert.That(notifications,Is.EqualTo(1));
+                R10Fixture.TickSave(root,4.99);
+                Assert.That(store.Writes,Is.Zero);
+                store.Fail=false;
+                R10Fixture.TickSave(root,5);
+                Assert.That(store.Writes,Is.EqualTo(1));
                 CollectionAssert.AreEqual(store.Bytes,Bytes(session));
                 Assert.That(root.Execute(command).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
                 Assert.That(store.Writes,Is.EqualTo(1));
