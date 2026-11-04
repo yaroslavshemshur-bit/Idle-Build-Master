@@ -59,8 +59,9 @@ namespace IBM.Tests.EditMode
                 var panel=hero.view.collections;Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.True);
                 hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Collections));Assert.That(panel.gameObject.activeSelf,Is.True);
                 panel.filters[2].onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(panel.Cards.Count(c=>c.gameObject.activeSelf),Is.EqualTo(16));
-                Assert.That(panel.claimAllText.text,Does.EndWith("10"));panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
-                Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved.Count,Is.EqualTo(1));
+                Assert.That(panel.claimAllText.text,Does.EndWith("10"));panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved,Is.Empty);
+                Assert.That(hero.view.navigationBadges[4].activeSelf,Is.False);Assert.That(hero.view.combatHeader.collectionsBadge.activeSelf,Is.False);Assert.That(panel.claimAll.interactable,Is.False);panel.claimAll.onClick.Invoke();Assert.That(store.Saved,Is.Empty);
+                R10Fixture.TickSave(game,0);R10Fixture.TickSave(game,5);
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved.Single(),content,versions),content);Assert.That(loaded.ReadCollections().Available,Is.Zero);Assert.That(loaded.PortableEquipUnlocked,Is.True);
                 Assert.That(loaded.ReadCollections().Exp,Is.EqualTo(Math.Pow(1.01,7)).Within(1e-12));Assert.That(loaded.ReadCollections().Vitality,Is.EqualTo(Math.Pow(1.01,3)*1.1).Within(1e-12));
                 hero.view.tabs[0].onClick.Invoke();hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();Assert.That(panel.Filter,Is.EqualTo(2));Assert.That(store.Saved.Count,Is.EqualTo(1));
@@ -72,13 +73,13 @@ namespace IBM.Tests.EditMode
             {
                 hero.SelectTab(4);var panel=hero.view.collections;var card=panel.Cards.Single(c=>c.Data.Definition.Id=="C001");
                 Assert.That(panel.summary.text,Is.EqualTo(CollectionsPanelPresenter.T("no.bonuses")));Assert.That(card.transform.Find("Claim"),Is.Null);
-                card.inspect.onClick.Invoke();panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved.Count,Is.EqualTo(1));
-                panel.Claim("C001",1);Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved.Count,Is.EqualTo(1));
-                Assert.That(panel.detailRoot.gameObject.activeSelf,Is.True);panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(2));Assert.That(store.Saved.Count,Is.EqualTo(2));
+                card.inspect.onClick.Invoke();panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved,Is.Empty);
+                panel.Claim("C001",1);Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved,Is.Empty);
+                Assert.That(panel.detailRoot.gameObject.activeSelf,Is.True);panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(2));Assert.That(store.Saved,Is.Empty);
                 var target=game.Session.ReadWorldScreen().CurrentStageId;
                 panel.source.onClick.Invoke();Assert.That(hero.WorldOpen,Is.True);Assert.That(hero.view.world.SelectedStageId,Is.EqualTo("location-01.stage-01"));
                 Assert.That(game.Session.ReadWorldScreen().CurrentStageId,Is.EqualTo(target));
-                Assert.That(store.Saved.Count,Is.EqualTo(2));Assert.That(Reload(game.Session).ReadCollections().Available,Is.EqualTo(8));
+                Assert.That(store.Saved,Is.Empty);Assert.That(Reload(game.Session).ReadCollections().Available,Is.EqualTo(8));
             });
         }
         [TestCase("ru")] [TestCase("en")]
@@ -108,7 +109,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(4);var panel=hero.view.collections;var card=panel.Cards[0];Assert.That(card.Data.Definition.Id,Is.EqualTo("C001"));
                 var guard=card.inspect.GetComponent<CollectionClaimGuard>();guard.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});panel.SetFilter(2);
                 Assert.That(card.Data.Definition.Id,Is.EqualTo("C005"));card.inspect.onClick.Invoke();Assert.That(panel.detailRoot.gameObject.activeSelf,Is.False);Assert.That(store.Saved,Is.Empty);Assert.That(Row(game.Session,"C005").Claimed,Is.Zero);
-                guard.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});card.inspect.onClick.Invoke();panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C005").Claimed,Is.EqualTo(1));Assert.That(store.Saved.Count,Is.EqualTo(1));
+                guard.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});card.inspect.onClick.Invoke();panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C005").Claimed,Is.EqualTo(1));Assert.That(store.Saved,Is.Empty);
             });
         }
         [Test] public void DetailAndBulkPointerRejectChangedRewardSetButUnchangedPollingAllowsClaim()
@@ -118,7 +119,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(4);var panel=hero.view.collections;panel.Open("C001");var detail=panel.detailAction.GetComponent<CollectionClaimGuard>();
                 detail.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});Claim(game.Session,"C001",1);panel.Refresh();panel.detailAction.onClick.Invoke();Assert.That(Row(game.Session,"C001").Claimed,Is.EqualTo(1));Assert.That(store.Saved,Is.Empty);
                 panel.CloseDetail();var bulk=panel.claimAll.GetComponent<CollectionClaimGuard>();bulk.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});Claim(game.Session,"C001",2);panel.Refresh();panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.EqualTo(8));Assert.That(store.Saved,Is.Empty);
-                bulk.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});panel.Refresh();panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
+                bulk.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});panel.Refresh();panel.claimAll.onClick.Invoke();Assert.That(game.Session.ReadCollections().Available,Is.Zero);Assert.That(store.Saved,Is.Empty);
             });
         }
         [Test] public void RealPortUpdatesLiveVitHpAndHudWhileCollectionsContinueCombat()
@@ -131,7 +132,7 @@ namespace IBM.Tests.EditMode
                 var after=game.Session.CaptureAtSafePoint().Combat.Actors.Single(a=>a.IsHero);Assert.That(after.MaxHp.CompareTo(before),Is.GreaterThan(0));Assert.That(after.MaxHp,Is.EqualTo(game.Session.ReadHeroScreen(balance,1).Derived.MaxHp));Assert.That(after.Hp,Is.EqualTo(before.Divide(GameNumber.FromInt64(2))));
                 Assert.That(hero.view.statValues[(int)PrimaryStatKind.Vitality].text,Is.EqualTo(UiNumber.Format(game.Session.ReadHeroScreen(balance,1).Purchases[(int)PrimaryStatKind.Vitality].Value)));
                 long time=game.Session.CombatMicroseconds;Field(game,"_pendingMicroseconds",100000L);Call(game,"Update");Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(time));Assert.That(game.ResetConfirmationPaused,Is.False);
-                Assert.That(store.Saved.Count,Is.GreaterThanOrEqualTo(1));
+                Assert.That(store.Saved,Is.Empty);
             });
         }
         [Test] public void RebindingAndNavigationDoNotRecreditItemsAndPendingRewardsSurviveRestore()

@@ -73,7 +73,7 @@ namespace IBM.Tests.EditMode
                 var flow=Open(hero);Assert.That(flow.selectionHint.text,Is.EqualTo(GameLocalization.Text("r06.zero.capacity")));
                 Assert.That(flow.Rows.All(x=>!x.toggle.interactable&&x.info.interactable),Is.True);flow.Select("P001");Assert.That(flow.Selected,Is.Empty);
                 flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);
-                Assert.That(store.Saved.Count,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Run.OwnedPowers,Is.Empty);
+                Assert.That(store.Saved,Is.Empty);Assert.That(game.Session.CaptureAtSafePoint().Run.OwnedPowers,Is.Empty);
             },capacity:0);
         }
         [Test] public void PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale()
@@ -111,13 +111,14 @@ namespace IBM.Tests.EditMode
         {
             WithFlow((hero,game,store)=>{
                 var flow=Open(hero);flow.Select("P001");flow.action.onClick.Invoke();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved.Count,Is.EqualTo(1));
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(store.Saved,Is.Empty);
                 Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(17)));
                 Assert.That(game.Session.ReadEquipmentScreen(balance).Count,Is.EqualTo(4));Assert.That(hero.PendingEquipmentCount,Is.Zero);
                 Assert.That(hero.view.powersBrowser.Data.Current.Select(x=>x.Id),Is.EqualTo(new[]{"P001"}));
-                var bytes=Encode(game.Session);flow.action.onClick.Invoke();flow.action.onClick.Invoke();Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved.Count,Is.EqualTo(1));
+                var bytes=Encode(game.Session);flow.action.onClick.Invoke();flow.action.onClick.Invoke();Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved,Is.Empty);
+                R10Fixture.TickSave(game,0);R10Fixture.TickSave(game,5);
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved[0],content,versions),content);Assert.That(loaded.ReadResetResult(balance).Kept.Count,Is.EqualTo(4));
-                flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(2));
+                flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(game.Session.ReadResetResult(balance),Is.Null);
                 var upgrades=(IResetScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
                 Assert.That(upgrades.PurchaseResetUpgrade(game.Session.CaptureAtSafePoint().Run.RunId,"exp",1,0).Status,Is.EqualTo(CommandStatus.Applied));
@@ -153,13 +154,17 @@ namespace IBM.Tests.EditMode
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
             });
         }
-        [Test] public void StorageFailureLeavesOldRunUnpausedAndAllowsSafeRetry()
+        [Test] public void PeriodicWriteFailureDoesNotRerollResetResult()
         {
             WithFlow((hero,game,store)=>{
-                var flow=Open(hero);var before=Encode(game.Session);store.Fail=true;flow.action.onClick.Invoke();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.error.text,Is.EqualTo(GameLocalization.Text("reset.flow.save.failure")));
-                Assert.That(Encode(game.Session),Is.EqualTo(before));Assert.That(flow.back.interactable,Is.True);Assert.That(game.ResetConfirmationPaused,Is.False);
-                store.Fail=false;flow.action.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(store.Saved.Count,Is.EqualTo(1));
+                var flow=Open(hero);R10Fixture.TickSave(game,0);
+                flow.action.onClick.Invoke();
+                var result=Encode(game.Session);
+                store.Fail=true;R10Fixture.TickSave(game,5);
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));
+                Assert.That(store.Saved,Is.Empty);
+                store.Fail=false;R10Fixture.TickSave(game,10);
+                CollectionAssert.AreEqual(result,store.Saved.Single());
             });
         }
         [Test] public void StalePointerRejectsChangedRewardAndKeepsLanguageSelection()

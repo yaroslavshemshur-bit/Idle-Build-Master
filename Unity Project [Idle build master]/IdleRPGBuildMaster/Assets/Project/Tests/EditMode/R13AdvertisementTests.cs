@@ -38,6 +38,55 @@ namespace IBM.Tests.EditMode
         AdvertisementRuntime Perks()=>new AdvertisementRuntime(session.ReadAdvertisements,
             c=>session.ExecutePersisted(c,_=>{if(fail)throw new IOException();},balance),()=>session.ReadView().Revision,
             ()=>now,_=>{},provider,()=>session.ReadShop().NoAdsOwned);
+        [Test] public async Task ExternalRewardsAreDurableBeforeTheNextAutosave()
+        {
+            var host = new UnityEngine.GameObject("Isolated external transaction");
+            host.SetActive(false);
+            var directory = Path.Combine(Path.GetTempPath(), "ibm-external-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var root = host.AddComponent<IBM.Presentation.GameRoot>();
+                R10Fixture.Set(root, "Session", session);
+                R10Fixture.Set(root, "Balance", balance);
+                var store = new FileSaveStore(directory, (step, path) =>
+                {
+                    if (fail && step == SaveWriteStage.BeforePublish) throw new IOException("Interrupted write");
+                });
+                var saves = new SaveCoordinator(new UnityJsonSaveCodec(), store, content, R10Fixture.Versions);
+                typeof(IBM.Presentation.GameRoot).GetField("_saves", System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic).SetValue(root, saves);
+                root.InitializeAdvertisements(provider);
+                fail = true;
+                await Start(root.Advertisements);
+                Assert.That(provider.Shows, Is.Zero);
+                fail = false;
+                provider.Result = AdvertisementOutcome.VerifiedSuccess;
+                await Start(root.Advertisements);
+                Assert.That(provider.Shows, Is.EqualTo(1));
+                GameState Restore() => new SaveCoordinator(new UnityJsonSaveCodec(), store, content, R10Fixture.Versions).RestoreOrThrow();
+                Assert.That(Restore().Account.Advertisements.PaidSettlementSequence, Is.EqualTo(1));
+                var billing = new BillingProvider { Result = new VerifiedStoreEntitlement(Profile, NoAdsBilling.ProductId) };
+                root.InitializeNoAdsBilling(billing);
+                fail = true;
+                await root.Billing.Request(false);
+                Assert.That(root.OwnsNoAds, Is.False);
+                Assert.That(Restore().Account.Shop.NoAdsOwned, Is.False);
+                fail = false;
+                await root.Billing.Request(true);
+                Assert.That(Restore().Account.Shop.NoAdsOwned, Is.True);
+                Assert.That(billing.Purchases, Is.EqualTo(1));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+                if (Directory.Exists(directory))
+                {
+                    foreach (var path in Directory.GetFiles(directory)) File.Delete(path);
+                    Directory.Delete(directory);
+                }
+            }
+        }
+
         [Test] public async Task LifetimePurchaseWaitsForVerificationAndPersistsAcrossReload()
         {
             var store=new BillingProvider{Pending=new TaskCompletionSource<VerifiedStoreEntitlement>()};

@@ -26,6 +26,7 @@ namespace IBM.Presentation
         private long _pendingMicroseconds;
         private bool _away;
         private bool _paused;
+        private bool departureSaved;
         public bool ResetConfirmationPaused {get;private set;}
         public void SetResetConfirmationPaused(bool value)=>ResetConfirmationPaused=value;
         public GameSession Session { get; private set; }
@@ -97,7 +98,13 @@ namespace IBM.Presentation
             finally { autosaveWrite = null; }
         }
 
-        public CommandResult Execute(GameCommand command) => ExecuteCommand(command, false);
+        public CommandResult Execute(GameCommand command)
+        {
+            bool externalAdvertisement = command is StartAdvertisementCommand start && !start.WithoutVideo ||
+                command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
+                ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
+            return ExecuteCommand(command, externalAdvertisement);
+        }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)
         {
@@ -257,6 +264,7 @@ namespace IBM.Presentation
         }
         private void Update()
         {
+            if (autosaveWrite?.IsCompleted == true) FinishAutosave();
             if (Session == null || _away || PersistenceRecoveryRequired) return;
             Save();
             if (ResetConfirmationPaused) return;
@@ -295,6 +303,7 @@ namespace IBM.Presentation
                 if (!autosaveWrite.IsCompleted) return;
                 FinishAutosave();
             }
+            if (nextAutosave == 0) nextAutosave = now + AutosaveSeconds;
             if (now < nextAutosave) return;
             nextAutosave = now + AutosaveSeconds;
             NotifySaving();
@@ -318,6 +327,7 @@ namespace IBM.Presentation
 
         private void OnApplicationPause(bool paused)
         {
+            Rewards?.SetApplicationPaused(paused);
             _paused = paused;Advertisements?.LostContinuity();
             SynchronizeOfflineLifecycle();
         }
@@ -332,7 +342,8 @@ namespace IBM.Presentation
 
         private void OnApplicationQuit()
         {
-            if (!_away) SuspendOffline();
+            if (!_away) Rewards?.FinishActiveTime();
+            SuspendOffline();
         }
 
         private void SynchronizeOfflineLifecycle()
@@ -343,10 +354,11 @@ namespace IBM.Presentation
 
         private void SuspendOffline()
         {
-            if (Session == null || _away || PersistenceRecoveryRequired) return;
+            if (Session == null || departureSaved || PersistenceRecoveryRequired) return;
             Session.MarkOfflineDeparture(DateTime.UtcNow);
-            SaveImmediately(Session.CaptureAtSafePoint());
             _away = true;
+            SaveImmediately(Session.CaptureAtSafePoint());
+            departureSaved = true;
         }
 
         private void ResumeOffline()
@@ -356,6 +368,7 @@ namespace IBM.Presentation
                 new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)));
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             _away = false;
+            departureSaved = false;
             ViewChanged?.Invoke(Session.ReadView());
         }
 

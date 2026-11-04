@@ -33,61 +33,13 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
-        internal CombatTimelineResult AtomicStep(Func<CombatTimelineResult> work, bool stageDamage, out DamageCheckpoint checkpoint)
+        internal CombatTimelineResult AtomicStep(Func<CombatTimelineResult> work)
         {
-            checkpoint = null;
             var before = _state;
-            try
-            {
-                var result = work();
-                if (stageDamage && result != null && before.Combat.Active && _state.Combat.Active &&
-                    ReferenceEquals(before.Combat.InspectionIdentity, _state.Combat.InspectionIdentity) &&
-                    _state.Account.CumulativeDamageTaken != before.Account.CumulativeDamageTaken &&
-                    _state.Revision - before.Revision == 1)
-                {
-                    checkpoint = new DamageCheckpoint(this, before, _state, result);
-                    _state = before;
-                }
-                return result;
-            }
+            try { return work(); }
             catch { _state = before; resetSnapshot = null; throw; }
         }
 
-        // Readers keep seeing the previous safe point until this exact generation is on disk.
-        public sealed class DamageCheckpoint
-        {
-            private readonly GameSession session;
-            private readonly GameState previous;
-            private readonly GameState next;
-            private bool persisted;
-            public long Revision => next.Revision;
-            public CombatTimelineResult Result { get; }
-
-            internal DamageCheckpoint(GameSession session, GameState previous, GameState next, CombatTimelineResult result)
-            {
-                this.session = session;
-                this.previous = previous;
-                this.next = next;
-                Result = result;
-            }
-
-            public void Persist(SaveCoordinator saves)
-            {
-                saves.SaveSnapshot(next);
-                persisted = true;
-            }
-
-            public void Publish()
-            {
-                if (!persisted) throw new InvalidOperationException("Combat checkpoint has not been persisted.");
-                if (!ReferenceEquals(session._state, previous))
-                {
-                    session.PersistenceRecoveryRequired = true;
-                    throw new SaveRecoveryRequiredException("Session changed during combat checkpoint. Restore the published generation.");
-                }
-                session._state = next;
-            }
-        }
         internal GameNumber ApplyOverkill(GameNumber packet,BalanceCatalog balance,ICombatTargetPolicy targets,List<CombatVitalFact> vitals)
         {
             var draft=_state.Copy();

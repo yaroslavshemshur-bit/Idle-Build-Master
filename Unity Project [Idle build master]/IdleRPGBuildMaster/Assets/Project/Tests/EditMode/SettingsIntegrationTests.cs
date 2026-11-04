@@ -391,10 +391,10 @@ namespace IBM.Tests.EditMode
                 int writesBeforeReset=saves.Bytes.Count;flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(flow.BlocksInput,Is.False);
                 Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
-                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset));Assert.That(game.ResetConfirmationPaused,Is.False);
                 before=Encode(game.Session);hero.view.settingsButton.onClick.Invoke();
                 Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(Encode(game.Session),Is.EqualTo(before));
-                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset));
                 clock=game.Session.CombatMicroseconds;Advance(game,100000);
                 Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(clock));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
@@ -485,7 +485,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");flow.action.onClick.Invoke();flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
                 Assert.That(store.Json,Is.EqualTo(saved));Assert.That(((ICollection)Get(Get(hero.combatFeedback,"numbers"),"pending")).Count,Is.Zero);
-                Assert.That(((IList)Get(hero.combatFeedback,"queue")).Count,Is.Zero);Assert.That(saves.Bytes.Count,Is.EqualTo(1));
+                Assert.That(((IList)Get(hero.combatFeedback,"queue")).Count,Is.Zero);Assert.That(saves.Bytes,Is.Empty);
                 hero.ShowSettings();Assert.That(hero.view.settings.volumes[0].value,Is.EqualTo(17));Assert.That(hero.view.settings.volumes[1].value,Is.EqualTo(29));
             });
         }

@@ -82,7 +82,7 @@ namespace IBM.Tests.EditMode
             Assert.Throws<IncompatibleSaveException>(()=>new CarrySaveCompatibility(content).Transform(dto,R10Fixture.Versions,content.MechanicalHash));
         }
         [TestCase(SaveWriteStage.BeforePublish)][TestCase(SaveWriteStage.AfterPublish)]
-        public void UiReadsOnlyDurablyConfirmedBalance(SaveWriteStage fault)
+        public void RewardIsVisibleImmediatelyAndPeriodicWriteRecovers(SaveWriteStage fault)
         {
             bool armed=false;var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(armed&&stage==fault)throw new IOException("UI fault");}));
             var session=new GameSession(State(),content);saves.Save(session);
@@ -92,11 +92,17 @@ namespace IBM.Tests.EditMode
                 var root=go.AddComponent<GameRoot>();R10Fixture.Set(root,"Session",session);R10Fixture.Set(root,"Balance",balance);
                 typeof(GameRoot).GetField("_saves",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(root,saves);
                 int successes=0;root.ViewChanged+=_=>{successes++;Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(5));};
-                root.Saving+=()=>Assert.That(root.ReadConfirmedRewards().Balance,Is.Zero,"No tentative currency before durable commit");
+                R10Fixture.TickSave(root,0);
                 armed=true;var result=root.Execute(new RewardTimeCommand("UI",session.ReadView().Revision,Day,Day,true,Day,1));
-                bool committed=fault==SaveWriteStage.AfterPublish;
-                Assert.That(result.Status,Is.EqualTo(committed?CommandStatus.Applied:CommandStatus.Rejected));
-                Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(committed?5:0));Assert.That(successes,Is.EqualTo(committed?1:0));
+                Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied));
+                Assert.That(successes, Is.EqualTo(1));
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.Zero);
+                R10Fixture.TickSave(root,5);
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,
+                    Is.EqualTo(fault == SaveWriteStage.AfterPublish ? 5 : 0));
+                armed = false;
+                R10Fixture.TickSave(root,10);
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.EqualTo(5));
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }
@@ -108,14 +114,14 @@ namespace IBM.Tests.EditMode
                 var r=go.AddComponent<RewardsRuntime>();Assert.That(r.Active,Is.True);r.SetAdvertisementActive(true);Assert.That(r.Active,Is.False);
                 var focus=typeof(RewardsRuntime).GetMethod("OnApplicationFocus",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 focus.Invoke(r,new object[]{false});r.SetAdvertisementActive(false);Assert.That(r.Active,Is.False);focus.Invoke(r,new object[]{true});Assert.That(r.Active,Is.True);
-                var pause=typeof(RewardsRuntime).GetMethod("OnApplicationPause",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                var pause=typeof(RewardsRuntime).GetMethod("SetApplicationPaused",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 pause.Invoke(r,new object[]{true});Assert.That(r.Active,Is.False);pause.Invoke(r,new object[]{false});Assert.That(r.Active,Is.True);
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }
         [Test]public void StorageFailureBeforeAdvertisementDoesNotCreditExcludedGapOnRetry()
         {
-            bool fail=false;var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(fail&&stage==SaveWriteStage.BeforePublish)throw new IOException("activity checkpoint failure");}));
+            var saves=Coordinator(new FileSaveStore(directory));
             var session=new GameSession(State(),content);saves.Save(session);
             var go=new UnityEngine.GameObject("R12 review lifecycle storage");go.SetActive(false);
             var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
@@ -129,12 +135,12 @@ namespace IBM.Tests.EditMode
                 var clock=(RewardTime)typeof(RewardsRuntime).GetField("clock",flags).GetValue(runtime);
                 long mono=Mono();Assert.That(clock.Accept(clock.Begin(mono),Day+10*TimeSpan.TicksPerSecond,mono,0,null),Is.True);
                 Set("root",root);Set("startUtc",Day);Set("lastUtc",Day);Set("lastMono",mono);Set("segmentActive",true);
-                fail=true;runtime.SetAdvertisementActive(true);
+                typeof(GameRoot).GetField("_saves",flags).SetValue(root,null);runtime.SetAdvertisementActive(true);
                 Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));Assert.That(runtime.Active,Is.False);
                 // Advance only the trusted test clock; no sleep/network or user save is involved.
                 mono=Mono();Set("lastMono",mono);
                 Assert.That(clock.Accept(clock.Begin(mono),Day+610*TimeSpan.TicksPerSecond,mono,0,null),Is.True);
-                fail=false;runtime.SetAdvertisementActive(false);
+                typeof(GameRoot).GetField("_saves",flags).SetValue(root,saves);runtime.SetAdvertisementActive(false);
                 typeof(RewardsRuntime).GetMethod("Pump",flags).Invoke(runtime,null);
                 Assert.That(session.ReadRewards().ActiveTicks,Is.LessThan(11*TimeSpan.TicksPerSecond),"The 600-second excluded gap must not become active after retry.");
             }
@@ -145,7 +151,7 @@ namespace IBM.Tests.EditMode
         [TestCaseSource(nameof(RetryCases))]
         public void RuntimeRetryDiscardsBlockedGapAndResumesNewActivity(string mode,bool repeated,bool lost,bool threshold)
         {
-            bool fail=false;var saves=Coordinator(new FileSaveStore(directory,(stage,path)=>{if(fail&&stage==SaveWriteStage.BeforePublish)throw new IOException("retry matrix");}));
+            var saves=Coordinator(new FileSaveStore(directory));
             var state=State();
             if(threshold){var rewards=state.Account.Rewards;rewards.Period=AccountRewards.Day(Day);rewards.ActivityThroughUtcTicks=Day;rewards.ActiveTicks=895*TimeSpan.TicksPerSecond;rewards.ActiveDays=2;rewards.LoginEligible=true;}
             var session=new GameSession(state,content);saves.Save(session);
@@ -160,12 +166,12 @@ namespace IBM.Tests.EditMode
                 long Mono()=>(long)typeof(RewardsRuntime).GetMethod("Mono",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,null);
                 var clock=(RewardTime)typeof(RewardsRuntime).GetField("clock",flags).GetValue(runtime);
                 void Anchor(int seconds){long now=Mono();Assert.That(clock.Accept(clock.Begin(now),Day+seconds*TimeSpan.TicksPerSecond,now,0,null),Is.True);Set("lastMono",now);}
-                void Exclude(bool value){if(mode=="ad")runtime.SetAdvertisementActive(value);else if(mode=="focus")Call("OnApplicationFocus",!value);else Call("OnApplicationPause",value);}
+                void Exclude(bool value){if(mode=="ad")runtime.SetAdvertisementActive(value);else if(mode=="focus")Call("OnApplicationFocus",!value);else Call("SetApplicationPaused",value);}
                 Anchor(10);Set("root",root);Set("busy",true);Set("startUtc",Day);Set("lastUtc",Day);Set("segmentActive",true);
-                fail=true;Exclude(true);Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));
+                typeof(GameRoot).GetField("_saves",flags).SetValue(root,null);Exclude(true);Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));
                 Anchor(610);if(lost)Set("lastMono",Mono()-6*TimeSpan.TicksPerSecond);
-                fail=repeated;Exclude(false);
-                if(repeated){Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));Call("Pump");Assert.That(Call("Flush",0L,0),Is.EqualTo(false));fail=false;Assert.That(Call("Flush",0L,0),Is.EqualTo(true));}
+                typeof(GameRoot).GetField("_saves",flags).SetValue(root,repeated?null:saves);Exclude(false);
+                if(repeated){Assert.That(runtime.Error,Is.EqualTo("SaveUnavailable"));Call("Pump");Assert.That(Call("Flush",0L,0),Is.EqualTo(false));typeof(GameRoot).GetField("_saves",flags).SetValue(root,saves);Assert.That(Call("Flush",0L,0),Is.EqualTo(true));}
                 Call("Pump");
                 if(threshold){Assert.That(session.ReadRewards().ActiveTicks,Is.EqualTo(AccountRewards.RequiredTicks));Assert.That(session.ReadRewards().ActiveDays,Is.EqualTo(3));Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));}
                 else Assert.That(session.ReadRewards().ActiveTicks,Is.InRange(10*TimeSpan.TicksPerSecond,11*TimeSpan.TicksPerSecond-1));
@@ -174,6 +180,7 @@ namespace IBM.Tests.EditMode
                 Anchor(resumed+35);Call("Pump");Call("Flush",0L,0);
                 var r=session.ReadRewards();if(threshold)Assert.That(r.ActiveTicks,Is.EqualTo(AccountRewards.RequiredTicks));else Assert.That(r.ActiveTicks,Is.InRange(44*TimeSpan.TicksPerSecond,46*TimeSpan.TicksPerSecond));Assert.That(r.ActiveDays,Is.EqualTo(threshold?3:0));Assert.That(r.Balance,Is.EqualTo(threshold?10:0));
                 long before=r.ActiveTicks;Call("Flush",0L,0);Assert.That(session.ReadRewards().ActiveTicks,Is.EqualTo(before));
+                R10Fixture.TickSave(root,0);R10Fixture.TickSave(root,5);
                 Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.ActiveTicks,Is.EqualTo(before));
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}

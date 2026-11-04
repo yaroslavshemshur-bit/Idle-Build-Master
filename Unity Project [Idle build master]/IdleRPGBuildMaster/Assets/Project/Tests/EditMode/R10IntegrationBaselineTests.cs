@@ -11,6 +11,13 @@ namespace IBM.Tests.EditMode
 {
     internal static class R10Fixture
     {
+        internal static void TickSave(IBM.Presentation.GameRoot game, double now)
+        {
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            typeof(IBM.Presentation.GameRoot).GetMethod("TickAutosave", flags).Invoke(game, new object[] { now });
+            typeof(IBM.Presentation.GameRoot).GetMethod("FinishAutosave", flags).Invoke(game, null);
+        }
+
         internal static BalanceCatalog Balance() => AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(
             "Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
         internal static ContentCatalog Content(BalanceCatalog balance) => AssetDatabase.LoadAssetAtPath<GameContentAsset>(

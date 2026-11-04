@@ -133,7 +133,10 @@ namespace IBM.Presentation
         }
         public void SetAdvertisementActive(bool value)=>ChangeActivity(()=>advertisement=value);
         void OnApplicationFocus(bool value)=>ChangeActivity(()=>focused=value);
-        void OnApplicationPause(bool value)=>ChangeActivity(()=>paused=value,true);
-        void OnApplicationQuit(){Pump();Flush();}
+        internal void SetApplicationPaused(bool value)
+        {
+            if (paused != value) ChangeActivity(() => paused = value, true);
+        }
+        internal void FinishActiveTime(){Pump();Flush();}
     }
 }
