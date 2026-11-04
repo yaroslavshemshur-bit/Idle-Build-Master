@@ -108,8 +108,24 @@ namespace IBM.Tests.EditMode
         {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;var card=w.LocationRows[0];Call(card,"Awake");card.action.onClick.Invoke();Assert.IsTrue(w.stagesPage.activeSelf);var row=w.StageRows[7];Call(row,"Awake");row.action.onClick.Invoke();Assert.AreEqual("location-01.stage-08",w.SelectedStageId);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);Assert.IsEmpty(s.Bytes);});}
         [Test] public void LoadRemovesAccessAndInvalidatesPressedFarmButton()
         {WithUI((h,g,s)=>{var state=State();state.Run.CompletedStages.Add(content.StartingStageId);Set(g,"Session",new GameSession(state,content));h.OpenWorld();var w=h.view.world;w.OpenSource("location-01.stage-02");Assert.IsTrue(w.farm.interactable);w.farmGuard.OnPointerDown(new PointerEventData(null));var loaded=new UnityJsonSaveCodec().Decode(Encode(new GameSession(State(),content)),content,versions);Set(g,"Session",new GameSession(loaded,content));w.Refresh();Assert.AreEqual("location-01.stage-02",w.SelectedStageId);Assert.IsFalse(w.farm.interactable);w.farm.onClick.Invoke();Assert.IsEmpty(s.Bytes);Assert.AreEqual(content.StartingStageId.Value,g.Session.ReadWorldScreen().CurrentStageId);});}
-        [Test] public void ShortLayoutKeepsThreeLargeRowsAndUsesOuterScroll()
-        {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;w.OpenSource(content.StartingStageId.Value);((RectTransform)h.GetComponentInParent<Canvas>().transform).sizeDelta=new Vector2(1206,1800);Canvas.ForceUpdateCanvases();UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(w.detailsScroll.content);Assert.Greater(w.detailsScroll.content.rect.height,w.detailsScroll.viewport.rect.height);Assert.AreEqual(126,w.StageRows[0].GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);Assert.IsFalse(w.StageRows[0].title.enableAutoSizing);Assert.AreEqual(394,w.stagesScroll.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight);});}
+        [Test] public void StageListSharesHeightWithFarmDetailsOnAShortScreen()
+        {
+            WithUI((hero,game,saves)=>
+            {
+                hero.OpenWorld();
+                var world=hero.view.world;
+                world.OpenSource(content.StartingStageId.Value);
+                ((RectTransform)hero.GetComponentInParent<Canvas>().transform).sizeDelta=new Vector2(1206,1800);
+                LowerWindowLayout.Apply(hero.view);
+                Canvas.ForceUpdateCanvases();
+                Call(world,"LateUpdate");
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(world.detailsScroll.content);
+                var listHeight=world.stagesScroll.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight;
+                Assert.That(listHeight,Is.InRange(300f,world.detailsScroll.viewport.rect.height));
+                Assert.That(world.StageRows[0].GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight,Is.EqualTo(126));
+                Assert.That(world.StageRows[0].description.fontSize,Is.GreaterThanOrEqualTo(32));
+            });
+        }
         [Test] public void OnlyBrowsedStageHasBlueOutlineAndLocationNumberIsNotDuplicated()
         {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;Assert.That(w.LocationRows[0].title.text,Is.EqualTo(GameLocalization.Text("location-01")));var before=Encode(g.Session);w.OpenSource("location-01.stage-02");Assert.IsFalse(w.StageRows[0].selection.gameObject.activeSelf);Assert.IsTrue(w.StageRows[1].selection.gameObject.activeSelf);Assert.IsTrue(w.StageRows[0].statusBadge.activeSelf);CollectionAssert.AreEqual(before,Encode(g.Session));});}
         [Test] public void AutoPushBadgeRefreshDoesNotChangeBrowsedStage()

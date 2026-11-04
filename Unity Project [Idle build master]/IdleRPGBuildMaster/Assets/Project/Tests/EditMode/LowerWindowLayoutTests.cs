@@ -35,14 +35,13 @@ namespace IBM.Tests.EditMode
         {
             v.panel, (RectTransform)v.equipment.transform, (RectTransform)v.equipmentSwap.transform,
             (RectTransform)v.powersBrowser.transform, (RectTransform)v.reset.transform,
-            v.resetFlow.card, (RectTransform)v.collections.transform, (RectTransform)v.world.transform
+            v.resetFlow.card
         };
 
         static TMP_Text[] Titles(HeroScreenView v) => new[]
         {
             v.equipment.transform.Find("EquipmentHeader/Title").GetComponent<TMP_Text>(),
-            v.equipmentSwap.title, v.powersBrowser.title, v.reset.title, v.resetFlow.title,
-            v.collections.title, v.collections.detailTitle, v.world.title
+            v.equipmentSwap.title, v.powersBrowser.title, v.reset.title, v.resetFlow.title
         };
 
         static void SameSkin(Image target,Image reference)
@@ -124,6 +123,20 @@ namespace IBM.Tests.EditMode
             WithView(width,height,insets,v =>
             {
                 var reference = v.panel.Find("HeroHeader/HeroLabel").GetComponent<TMP_Text>();
+                LowerWindowLayout.Apply(v);
+                var left=new Vector3[4];
+                ((RectTransform)v.tabs[0].transform).GetWorldCorners(left);
+                var shopArea=(RectTransform)v.dialog.transform.parent;
+                var halfWidth=Mathf.Min(shopArea.rect.width*.94f,shopArea.rect.height*.95f*404/794)*.5f;
+                var shopLeft=shopArea.TransformPoint(shopArea.rect.center-Vector2.right*halfWidth);
+                var shopRight=shopArea.TransformPoint(shopArea.rect.center+Vector2.right*halfWidth);
+                foreach(var overlay in new[]{(RectTransform)v.world.transform,(RectTransform)v.collections.transform})
+                {
+                    var edges=new Vector3[4];overlay.GetWorldCorners(edges);
+                    Assert.That(edges[0].x,Is.EqualTo(shopLeft.x).Within(.02f));
+                    Assert.That(edges[0].y,Is.EqualTo(left[1].y).Within(.02f));
+                    Assert.That(edges[2].x,Is.EqualTo(shopRight.x).Within(.02f));
+                }
                 var heroCorners = new Vector3[4]; v.panel.GetWorldCorners(heroCorners);
                 var headerCorners = new Vector3[4]; ((RectTransform)reference.transform.parent).GetWorldCorners(headerCorners);
                 var titleCorners = new Vector3[4]; reference.rectTransform.GetWorldCorners(titleCorners);

@@ -152,11 +152,11 @@ namespace IBM.Presentation.UI
         void Layout()
         {
             var size=((RectTransform)transform).rect.size;if(size.x<=0||size.y<=0)return;
-            float w=size.x,p=30,header=size.y*LowerWindowLayout.HeaderFraction;
+            float w=size.x,p=30,header=size.y*LowerWindowLayout.LargeHeaderFraction;
             float summaryTop=header+12,summaryHeight=212,filterTop=summaryTop+summaryHeight+14;
             Top((RectTransform)summaryTitle.transform.parent,p,summaryTop,w-2*p,summaryHeight);
-            Top((RectTransform)filters[0].transform.parent,p,filterTop,w-2*p,72);
-            float footerH=w<850?126:96,listTop=filterTop+88;
+            Top((RectTransform)filters[0].transform.parent,p,filterTop,w-2*p,104);
+            float footerH=w<850?158:140,listTop=filterTop+120;
             Top((RectTransform)scroll.transform,p,listTop,w-2*p,Mathf.Max(40,size.y-listTop-footerH-12));
             Top(footerInfo.rectTransform,p,size.y-footerH+(footerH-44)/2,42,42);
             Top(footer.rectTransform,p+56,size.y-footerH,w*.53f-56,footerH-12);
