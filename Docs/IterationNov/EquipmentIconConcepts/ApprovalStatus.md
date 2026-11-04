@@ -1,6 +1,10 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of the simplified revision 2 and the proposed Accuracy family. The owner flagged the original direction as too detailed and divergent from the game's style. Do not produce the other slots yet.
+Status: awaiting owner approval of color revision 3 and the proposed Accuracy family. Revision 1 was too ornate; revision 2 was too plain and monochrome. Do not produce the other slots yet.
+
+![Color and broad shapes, revision 3](HeadApproval-ColorV3.png)
+
+Revision 3 restores broad stat-colored material panels: red attack, green defense, sky-blue attack speed, golden-yellow accuracy. Colors were checked against the current game's primary stat icons; the historical purple DEX concept is not the game's DEX color. See HeadColorV3-Notes.md and HeadColorV3-ExactPrompt.txt. This generated sheet is for direction approval, not final transparent sprite delivery or pixel-exact UI evidence.
 
 ![Simplified head concepts, revision 2](HeadApproval-SimpleV2.png)
 
