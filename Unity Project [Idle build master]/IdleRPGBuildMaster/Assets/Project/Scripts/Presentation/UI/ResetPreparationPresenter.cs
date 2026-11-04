@@ -62,7 +62,7 @@ namespace IBM.Presentation.UI
         readonly HashSet<string> selected=new HashSet<string>(StringComparer.Ordinal);
         readonly List<ResetPortablePowerRow> rows=new List<ResetPortablePowerRow>();
         readonly HashSet<Button> wired=new HashSet<Button>();
-        bool busy,details,dirty=true;string signature,problem;Vector2 lastSize;
+        bool busy,details,openResultAtTop,dirty=true;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
         void Awake()=>Wire();
         void Wire()
@@ -98,7 +98,7 @@ namespace IBM.Presentation.UI
             bool newRun=Data!=null&&Data.RunId!=fresh.RunId;
             if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;}
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
-            {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;scroll.StopMovement();scroll.verticalNormalizedPosition=1;}
+            {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;scroll.StopMovement();openResultAtTop=true;}
             else if(receipt==null&&Phase==ResetFlowPhase.Result){Result=null;Phase=ResetFlowPhase.Closed;signature=null;}
             // Keep the old serialized enum value readable; R06 never enters Confirmation.
             if(Phase==ResetFlowPhase.Confirmation)
@@ -252,7 +252,7 @@ namespace IBM.Presentation.UI
         public void Reflow()
         {
             if(catalog==null||card==null)return;var size=card.rect.size;if(size.x<=0||size.y<=0||!dirty&&(lastSize-size).sqrMagnitude<.01f)return;
-            float position=scroll.verticalNormalizedPosition;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
+            float position=Phase==ResetFlowPhase.Result&&openResultAtTop?1:scroll.verticalNormalizedPosition;openResultAtTop=false;dirty=false;lastSize=size;float p=catalog.padding,w=size.x-2*p;
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.84f);
             Top((RectTransform)help.transform,size.x-p-96,Mathf.Max(4,(headerHeight-96)/2),96,96);
             float warningHeight=Mathf.Max(32,consequences.GetPreferredValues(consequences.text,w,0).y+8);
