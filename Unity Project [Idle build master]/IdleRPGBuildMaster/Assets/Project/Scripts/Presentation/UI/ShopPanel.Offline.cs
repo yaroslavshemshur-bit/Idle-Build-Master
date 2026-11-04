@@ -38,33 +38,40 @@ namespace IBM.Presentation.UI
         void BuildOfflineReward()
         {
             offlineWindow=Modal("ShopOfflineReward",out var card);offlineHeading=ModalHeading(card);
-            offlineAway=OfflineLabel(card,"Away",46,.055f,.735f,.945f,.825f);
-            var tile=Resources.Load<Sprite>("OfflineRewardB/RewardTile");
-            var experience=Picture("ExperienceTile",card,tile);experience.preserveAspect=false;
-            var items=Picture("ItemsTile",card,tile);items.preserveAspect=false;
-            LowerWindowLayout.Bounds(experience.rectTransform,.067f,.398f,.488f,.704f);
-            LowerWindowLayout.Bounds(items.rectTransform,.508f,.398f,.929f,.704f);
+            LowerWindowLayout.Bounds(card,.09f,.30f,.91f,.64f);
+            var stage=Picture("MiniBattle",card,Resources.Load<Sprite>("InfoPopup/panel_cream"),true);
+            LowerWindowLayout.Bounds(stage.rectTransform,.016f,.52f,.984f,.85f);
+            var mask=stage.gameObject.AddComponent<UnityEngine.UI.Mask>();mask.showMaskGraphic=false;
+            var lawn=Picture("Lawn",stage.transform,Resources.Load<Sprite>("OfflineRewardB/MiniLawn"));lawn.preserveAspect=false;Fill(lawn.rectTransform);
+            var mini=stage.gameObject.AddComponent<OfflineRewardMiniBattle>();mini.Initialize(catalog,view.transform.root.GetComponentInChildren<HeroScreenPresenter>(true)?.settingsRuntime);
+            offlineAway=OfflineLabel(card,"Away",42,.055f,.44f,.945f,.52f);
+            var experience=Node("ExperienceTile",card);
+            var items=Node("ItemsTile",card);
+            LowerWindowLayout.Bounds(experience,.067f,.23f,.488f,.44f);
+            LowerWindowLayout.Bounds(items,.508f,.23f,.929f,.44f);
             var star=Picture("Experience",experience.transform,catalog.Sprite("exp"));
-            LowerWindowLayout.Bounds(star.rectTransform,.27f,.40f,.73f,.95f);
-            offlineExperience=OfflineLabel(experience.transform,"Amount",48,.04f,.06f,.96f,.37f);
+            LowerWindowLayout.Bounds(star.rectTransform,.28f,.34f,.72f,.99f);
+            offlineExperience=OfflineLabel(experience.transform,"Amount",44,.04f,.01f,.96f,.34f);
             var item=Picture("Item",items.transform,null);
-            LowerWindowLayout.Bounds(item.rectTransform,.27f,.40f,.73f,.95f);
-            offlineItems=OfflineLabel(items.transform,"Amount",48,.04f,.06f,.96f,.37f);
+            LowerWindowLayout.Bounds(item.rectTransform,.28f,.34f,.72f,.99f);
+            offlineItems=OfflineLabel(items.transform,"Amount",44,.04f,.01f,.96f,.34f);
+            var divider=Picture("RewardSeparator",card,null);divider.color=new Color(.69f,.49f,.32f,.22f);
+            LowerWindowLayout.Bounds(divider.rectTransform,.499f,.255f,.501f,.39f);
             var claim=MakeButton("Close",card,out closeLabel);claim.image.sprite=Art("button_outline");
             ad=MakeButton("Watch",card,out adLabel);
             var video=Picture("RewardedVideo",ad.transform,Resources.Load<Sprite>("OfflineRewardB/RewardedVideo"));
             LowerWindowLayout.Bounds(video.rectTransform,.065f,.17f,.245f,.83f);
             offlinePictures=new ImageReferences{Item=item,Video=video};
             foreach(var label in new[]{closeLabel,adLabel})
-            {label.font=catalog.font;label.color=new Color32(18,25,61,255);label.enableAutoSizing=true;label.fontSizeMin=18;label.fontSizeMax=50;label.textWrappingMode=TextWrappingModes.NoWrap;}
+            {label.font=catalog.font;label.color=new Color32(18,25,61,255);label.enableAutoSizing=true;label.fontSizeMin=18;label.fontSizeMax=44;label.textWrappingMode=TextWrappingModes.NoWrap;}
             LowerWindowLayout.Bounds(closeLabel.rectTransform,.08f,.05f,.92f,.95f);
             check=MakeButton("Check",card,out checkLabel);
             abandon=MakeButton("Abandon",card,out abandonLabel);
-            LowerWindowLayout.Bounds((RectTransform)check.transform,.08f,.195f,.49f,.32f);
-            LowerWindowLayout.Bounds((RectTransform)abandon.transform,.51f,.195f,.92f,.32f);
+            LowerWindowLayout.Bounds((RectTransform)check.transform,.055f,.08f,.49f,.21f);
+            LowerWindowLayout.Bounds((RectTransform)abandon.transform,.51f,.08f,.945f,.21f);
             foreach(var label in new[]{checkLabel,abandonLabel})
             {label.enableAutoSizing=true;label.fontSizeMin=18;label.fontSizeMax=32;}
-            offlineText=OfflineLabel(card,"Status",28,.065f,.04f,.935f,.18f);
+            offlineText=OfflineLabel(card,"Status",26,.045f,.005f,.955f,.075f);
             offlineText.textWrappingMode=TextWrappingModes.Normal;
         }
         void RenderOfflineReward(AdvertisementRewards ads,OfflineRewardOffer offer)
@@ -89,8 +96,8 @@ namespace IBM.Presentation.UI
             LowerWindowLayout.Bounds(adLabel.rectTransform,OwnsNoAds?.05f:.28f,.05f,.95f,.95f);
             var claim=ButtonAt(closeLabel);
             claim.gameObject.SetActive(!pending);
-            LowerWindowLayout.Bounds((RectTransform)claim.transform,doubleAvailable?.081f:.22f,.193f,doubleAvailable?.403f:.78f,.32f);
-            LowerWindowLayout.Bounds((RectTransform)ad.transform,.432f,.193f,.924f,.32f);
+            LowerWindowLayout.Bounds((RectTransform)claim.transform,doubleAvailable?.055f:.22f,.08f,doubleAvailable?.39f:.78f,.21f);
+            LowerWindowLayout.Bounds((RectTransform)ad.transform,.415f,.08f,.945f,.21f);
             check.gameObject.SetActive(pending);abandon.gameObject.SetActive(pending);
             checkLabel.text=T("Повторить проверку","Check again");check.interactable=pending&&ads.Attempt.CanAbandon;
             abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=pending&&ads.Attempt.CanAbandon;

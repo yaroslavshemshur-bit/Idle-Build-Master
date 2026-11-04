@@ -51,6 +51,37 @@ namespace IBM.Tests.EditMode
             Assert.That(ShopPanel.OfflineInterval(59),Is.EqualTo("0 мин"));
         }
         [Test]
+        public void CompactMiniBattleLoopsWithoutChangingRewardsAndResetsOnReopen()
+        {
+            shop=ShopPanel.Ensure(view,catalog);var port=new Port(new GameSession(State(1000),content));shop.Bind(port);shop.OpenOffline();
+            root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(1206,2622);
+            Canvas.ForceUpdateCanvases();
+            var mini=shop.offlineWindow.GetComponentInChildren<OfflineRewardMiniBattle>();
+            Assert.That(mini,Is.Not.Null);
+            Assert.That(mini.Hero.sprite,Is.SameAs(catalog.Sprite("hero")));
+            Assert.That(mini.Goblin.sprite,Is.SameAs(catalog.Sprite("goblin")));
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile").GetComponent<Image>(),Is.Null,"No reward tile backgrounds");
+            var card=(RectTransform)shop.offlineWindow.Find("Card");Assert.That(card.anchorMax.y-card.anchorMin.y,Is.LessThan(.4f));
+            var revision=port.Session.ReadView().Revision;var before=port.Session.CaptureAtSafePoint();
+            mini.RenderAt(0);var rest=mini.Hero.rectTransform.anchoredPosition;
+            mini.RenderAt(OfflineRewardMiniBattle.StrikeTime+.001f);
+            Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.GreaterThan(rest.x));
+            Assert.That(mini.Stroke.enabled&&mini.Impact.enabled,Is.True);
+            Assert.That(mini.Impact.sprite,Is.SameAs(catalog.combatMotion.impactSprite));
+            mini.RenderAt(.8f);Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.EqualTo(rest.x).Within(.01f));
+            Assert.That(mini.Stroke.enabled||mini.Impact.enabled,Is.False);
+            int children=mini.transform.childCount;
+            for(int i=1;i<=64;i++)mini.RenderAt(i*OfflineRewardMiniBattle.Period+OfflineRewardMiniBattle.StrikeTime+.001f);
+            Assert.That(mini.StrikesObserved,Is.EqualTo(65));Assert.That(mini.transform.childCount,Is.EqualTo(children));
+            Assert.That(port.Session.ReadView().Revision,Is.EqualTo(revision));
+            Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(before.Run.Exp));
+            Assert.That(port.Session.CaptureAtSafePoint().Run.PendingEquipment.Count,Is.EqualTo(before.Run.PendingEquipment.Count));
+            // Prefab-isolation EditMode does not dispatch normal Play-mode lifecycle callbacks.
+            void Lifecycle(string method)=>typeof(OfflineRewardMiniBattle).GetMethod(method,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(mini,null);
+            shop.CloseOverlays();Lifecycle("OnDisable");Assert.That(mini.Stroke.enabled||mini.Impact.enabled,Is.False);
+            shop.OpenOffline();Lifecycle("OnEnable");Assert.That(mini.StrikesObserved,Is.Zero);Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.EqualTo(rest.x).Within(.01f));
+        }
+        [Test]
         public void OfflineMultipleBatchesShowFirstItemAndSumWithoutMutatingOffer()
         {
             GameLocalization.SetLanguage("ru");shop=ShopPanel.Ensure(view,catalog);
