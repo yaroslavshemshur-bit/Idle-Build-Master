@@ -9,7 +9,7 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=27;
+        const int CurrentVisualVersion=29;
         [SerializeField] TMP_Text treasurySubtitle,treasuryAction;
         [SerializeField] int visualVersion;
         public RectTransform shopContent;

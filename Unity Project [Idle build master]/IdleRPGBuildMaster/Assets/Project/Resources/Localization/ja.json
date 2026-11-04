@@ -16666,6 +16666,14 @@
     {"key":"procedural-chest","text":"Armor"},
     {"key":"procedural-gloves","text":"手袋"},
     {"key":"procedural-boots","text":"Boots"},
-    {"key":"procedural-accessory","text":"アクセサリー"}
+    {"key":"procedural-accessory","text":"アクセサリー"},
+    {"key": "offline.b.away", "text": "留守の間 · {0}"},
+    {"key": "offline.b.hours", "text": "{0}時間{1}分"},
+    {"key": "offline.b.minutes", "text": "{0}分"},
+    {"key": "offline.b.double", "text": "経験値を2倍に"},
+    {"key": "offline.b.items.one", "text": "アイテム{0}個"},
+    {"key": "offline.b.items.few", "text": "アイテム{0}個"},
+    {"key": "offline.b.items.many", "text": "アイテム{0}個"},
+    {"key": "offline.b.empty", "text": "アイテムなし"}
   ]
 }

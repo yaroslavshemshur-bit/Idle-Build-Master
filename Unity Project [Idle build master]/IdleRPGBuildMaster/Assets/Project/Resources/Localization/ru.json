@@ -5318,6 +5318,14 @@
     {"key":"procedural-chest","text":"Доспех"},
     {"key":"procedural-gloves","text":"Перчатки"},
     {"key":"procedural-boots","text":"Сапоги"},
-    {"key":"procedural-accessory","text":"Аксессуар"}
+    {"key":"procedural-accessory","text":"Аксессуар"},
+    {"key": "offline.b.away", "text": "Пока вас не было · {0}"},
+    {"key": "offline.b.hours", "text": "{0} ч {1} мин"},
+    {"key": "offline.b.minutes", "text": "{0} мин"},
+    {"key": "offline.b.double", "text": "Удвоить опыт"},
+    {"key": "offline.b.items.one", "text": "{0} предмет"},
+    {"key": "offline.b.items.few", "text": "{0} предмета"},
+    {"key": "offline.b.items.many", "text": "{0} предметов"},
+    {"key": "offline.b.empty", "text": "Нет предметов"}
   ]
 }

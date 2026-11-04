@@ -29,15 +29,101 @@ namespace IBM.Tests.EditMode
             if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
         }
         GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
-        sealed class Port:IShopScreenPort
+        sealed class Port:IShopScreenPort,INoAdsStorePort
         {
             public GameSession Session;public bool Fail;public int Calls;
             public Port(GameSession session){Session=session;}
             public ShopQuote QuoteShop(string id)=>Session.QuoteShop(id);
             public CommandResult BuyShop(ShopQuote quote){Calls++;return Session.ExecutePersisted(new PurchaseShopCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,quote),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());}
-            public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>false;public string AdError=>null;
+            public bool Available,NoAds;
+            public bool OwnsNoAds=>NoAds;public bool CanBuyNoAds=>false;public bool CanRestoreNoAds=>false;public string NoAdsError=>null;
+            public void BuyNoAds(){}public void RestoreNoAds(){}
+            public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>Available;public string AdError=>null;
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
             public CommandResult ClaimOfflineReward(long sequence)=>Session.ExecutePersisted(new ClaimOfflineRewardCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,sequence),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());
+        }
+        [TestCase(1,"1 предмет")][TestCase(2,"2 предмета")][TestCase(5,"5 предметов")][TestCase(11,"11 предметов")]
+        public void OfflineRussianPluralAndCreditedInterval(int count,string expected)
+        {
+            GameLocalization.SetLanguage("ru");
+            Assert.That(ShopPanel.OfflineItemCount(count),Is.EqualTo(expected));
+            Assert.That(ShopPanel.OfflineInterval(8049),Is.EqualTo("2 ч 14 мин"));
+            Assert.That(ShopPanel.OfflineInterval(59),Is.EqualTo("0 мин"));
+        }
+        [Test]
+        public void CompactMiniBattleLoopsWithoutChangingRewardsAndResetsOnReopen()
+        {
+            shop=ShopPanel.Ensure(view,catalog);var port=new Port(new GameSession(State(1000),content));shop.Bind(port);shop.OpenOffline();
+            root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(1206,2622);
+            Canvas.ForceUpdateCanvases();
+            var mini=shop.offlineWindow.GetComponentInChildren<OfflineRewardMiniBattle>();
+            Assert.That(mini,Is.Not.Null);
+            Assert.That(mini.Hero.sprite,Is.SameAs(catalog.Sprite("hero")));
+            Assert.That(mini.Goblin.sprite,Is.SameAs(catalog.Sprite("goblin")));
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile").GetComponent<Image>(),Is.Null,"No reward tile backgrounds");
+            var card=(RectTransform)shop.offlineWindow.Find("Card");Assert.That(card.anchorMax.y-card.anchorMin.y,Is.LessThan(.4f));
+            var revision=port.Session.ReadView().Revision;var before=port.Session.CaptureAtSafePoint();
+            mini.RenderAt(0);var rest=mini.Hero.rectTransform.anchoredPosition;
+            mini.RenderAt(OfflineRewardMiniBattle.StrikeTime+.001f);
+            Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.GreaterThan(rest.x));
+            Assert.That(mini.Stroke.enabled&&mini.Impact.enabled,Is.True);
+            Assert.That(mini.Impact.sprite,Is.SameAs(catalog.combatMotion.impactSprite));
+            mini.RenderAt(.8f);Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.EqualTo(rest.x).Within(.01f));
+            Assert.That(mini.Stroke.enabled||mini.Impact.enabled,Is.False);
+            int children=mini.transform.childCount;
+            for(int i=1;i<=64;i++)mini.RenderAt(i*OfflineRewardMiniBattle.Period+OfflineRewardMiniBattle.StrikeTime+.001f);
+            Assert.That(mini.StrikesObserved,Is.EqualTo(65));Assert.That(mini.transform.childCount,Is.EqualTo(children));
+            Assert.That(port.Session.ReadView().Revision,Is.EqualTo(revision));
+            Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(before.Run.Exp));
+            Assert.That(port.Session.CaptureAtSafePoint().Run.PendingEquipment.Count,Is.EqualTo(before.Run.PendingEquipment.Count));
+            // Prefab-isolation EditMode does not dispatch normal Play-mode lifecycle callbacks.
+            void Lifecycle(string method)=>typeof(OfflineRewardMiniBattle).GetMethod(method,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(mini,null);
+            shop.CloseOverlays();Lifecycle("OnDisable");Assert.That(mini.Stroke.enabled||mini.Impact.enabled,Is.False);
+            shop.OpenOffline();Lifecycle("OnEnable");Assert.That(mini.StrikesObserved,Is.Zero);Assert.That(mini.Hero.rectTransform.anchoredPosition.x,Is.EqualTo(rest.x).Within(.01f));
+        }
+        [Test]
+        public void OfflineMultipleBatchesShowFirstItemAndSumWithoutMutatingOffer()
+        {
+            GameLocalization.SetLanguage("ru");shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000);state.Account.Advertisements.SettlementSequence=1;
+            var offer=new OfflineRewardOffer{Sequence=1,SettlementId="offline-items",RunId=state.Run.RunId,AppliedCapSeconds=10800,EligibleSeconds=8040,Exp=GameNumber.FromInt64(40)};
+            foreach(var id in new[]{"procedural-head","procedural-weapon","procedural-chest"})
+                offer.Batches.Add(new OfflineRewardBatch{StageId=state.Run.SelectedStageId,Items=new System.Collections.Generic.List<ItemInstanceState>{new ItemInstanceState{DefinitionId=new ContentId(id),ItemLevel=1}}});
+            state.Account.Advertisements.Offer=offer;
+            var port=new Port(new GameSession(state,content));shop.Bind(port);shop.OpenOffline();shop.RefreshView(false);
+            var equipment=root.GetComponentInChildren<EquipmentScreenPresenter>(true).catalog;
+            Assert.That(shop.offlineWindow.Find("Card/ItemsTile/Item").GetComponent<Image>().sprite,Is.SameAs(equipment.ItemSprite("procedural-head")));
+            Assert.That(shop.offlineWindow.Find("Card/ItemsTile/Amount").GetComponent<TMP_Text>().text,Is.EqualTo("3 предмета"));
+            Assert.That(shop.offlineWindow.Find("Card/Away").GetComponent<TMP_Text>().text,Does.Contain("2 ч 14 мин"));
+            Assert.That(port.Session.ReadAdvertisements().Offer.Batches.Sum(b=>b.Items.Count),Is.EqualTo(3));
+            Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));
+        }
+        [TestCase("ru")][TestCase("en")][TestCase("es")][TestCase("pt-BR")][TestCase("de")][TestCase("fr")][TestCase("zh-Hans")][TestCase("ja")][TestCase("ko")]
+        public void OfflineActionsKeepPriorityAndNoAdsHidesVideo(string locale)
+        {
+            GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000);state.Account.Advertisements.SettlementSequence=1;
+            state.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=1,SettlementId="offline-layout",RunId=state.Run.RunId,AppliedCapSeconds=10800,EligibleSeconds=8040,Exp=GameNumber.FromInt64(40)};
+            var port=new Port(new GameSession(state,content)){Available=true};shop.Bind(port);shop.OpenOffline();
+            var claim=(RectTransform)shop.closeLabel.GetComponentInParent<Button>().transform;
+            var watch=(RectTransform)shop.ad.transform;
+            Assert.That(claim.anchorMax.x,Is.LessThan(watch.anchorMin.x));
+            Assert.That(watch.anchorMax.x-watch.anchorMin.x,Is.GreaterThan(claim.anchorMax.x-claim.anchorMin.x));
+            var video=watch.Find("RewardedVideo").GetComponent<Image>();
+            Assert.That(video.sprite,Is.Not.Null);Assert.That(video.preserveAspect,Is.True);
+            root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;
+            foreach(float height in new[]{2622f,1920f*1206f/1080})
+            {
+                ((RectTransform)root.transform).sizeDelta=new Vector2(1206,height);Canvas.ForceUpdateCanvases();
+                foreach(var text in new[]{shop.adLabel,shop.closeLabel,shop.offlineWindow.Find("Card/Away").GetComponent<TMP_Text>()})
+                {text.ForceMeshUpdate(true,true);Assert.That(text.isTextOverflowing,Is.False,locale+" "+height+" "+text.text);}
+            }
+            Assert.That(shop.offlineWindow.Find("Card/ItemsTile/Item").gameObject.activeSelf,Is.False);
+            Assert.That(shop.offlineWindow.Find("Card/ItemsTile/Amount").GetComponent<TMP_Text>().text,Is.EqualTo(GameLocalization.Text("offline.b.empty")));
+            port.NoAds=true;shop.RefreshView(false);Assert.That(video.gameObject.activeSelf,Is.False);Assert.That(shop.ad.gameObject.activeSelf,Is.True);
+            port.Available=false;shop.RefreshView(false);Assert.That(shop.ad.gameObject.activeSelf,Is.False);
+            Assert.That((claim.anchorMin.x+claim.anchorMax.x)/2,Is.EqualTo(.5f).Within(.001f));
+            Assert.That(shop.closeLabel.GetComponentInParent<Button>().interactable,Is.True);
         }
         [Test]
         public void PendingOfflineWindowReopensAfterInputBlockAndRetainsFailedClaim()
@@ -52,7 +138,8 @@ namespace IBM.Tests.EditMode
             shop.Bind(port);
             shop.RefreshView(true);
             Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.True);
-            Assert.That(shop.offlineText.text,Does.Contain("40").And.Contain("1"));
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile/Amount").GetComponent<TMP_Text>().text,Does.Contain("40"));
+            Assert.That(shop.offlineWindow.Find("Card/ItemsTile/Amount").GetComponent<TMP_Text>().text,Does.Contain("1"));
             shop.CloseOverlays();
             shop.RefreshView(false);
             Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
@@ -159,7 +246,7 @@ namespace IBM.Tests.EditMode
             var state=State(1000);state.Account.Advertisements.SettlementSequence=1;
             state.Account.Advertisements.Offer=new OfflineRewardOffer{Sequence=1,SettlementId="r21-offline",RunId=state.Run.RunId,AppliedCapSeconds=10800,Exp=GameNumber.FromInt64(40)};
             var port=new Port(new GameSession(state,content));shop.Bind(port);shop.OpenOffline();
-            Assert.That(shop.offlineText.text,Does.Contain("40"));Assert.That(shop.ad.gameObject.activeSelf,Is.False);Assert.That(shop.ad.interactable,Is.False);
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile/Amount").GetComponent<TMP_Text>().text,Does.Contain("40"));Assert.That(shop.ad.gameObject.activeSelf,Is.False);Assert.That(shop.ad.interactable,Is.False);
             port.Session.Execute(new StartAdvertisementCommand("r21-ad",port.Session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,"r21-offline",0));
             shop.RefreshView(false);Assert.That(shop.ad.interactable||shop.check.interactable||shop.abandon.interactable,Is.False);
             Assert.That(shop.offlineText.text,Does.Contain(ShopPanel.T("Проверяем награду","Checking reward")));
