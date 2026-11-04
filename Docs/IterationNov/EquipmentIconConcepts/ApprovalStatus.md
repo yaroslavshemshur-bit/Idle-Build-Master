@@ -1,6 +1,10 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of color revision 3 and the proposed Accuracy family. Revision 1 was too ornate; revision 2 was too plain and monochrome. Do not produce the other slots yet.
+Status: awaiting owner approval of volume revision 4 and the proposed Accuracy family. The owner broadly liked revision 3 but requested distinct helmet volumes and constructions. Revision 1 was too ornate; revision 2 was too plain and monochrome. Do not produce the other slots yet.
+
+![Different forms and volumes, revision 4](HeadApproval-VolumeV4.png)
+
+Revision 4 retains revision 3's colors and moderate detail while separating the helmet structures: angular heavy red assault helm; wide enclosed green greathelm; swept-back light blue helmet; compact golden-yellow helmet with projecting visor. See HeadVolumeV4-Notes.md and HeadVolumeV4-ExactPrompt.txt. This is a generated direction preview; final transparent sprites and pixel-exact placement remain pending.
 
 ![Color and broad shapes, revision 3](HeadApproval-ColorV3.png)
 
