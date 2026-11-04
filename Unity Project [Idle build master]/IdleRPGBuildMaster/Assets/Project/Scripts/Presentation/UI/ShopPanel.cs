@@ -117,7 +117,19 @@ namespace IBM.Presentation.UI
             ButtonAt(closeLabel).onClick.RemoveAllListeners();ButtonAt(closeLabel).onClick.AddListener(CloseOffline);
         }
         static Button ButtonAt(TMP_Text label)=>label.GetComponentInParent<Button>(true);
-        public void SetVisible(bool visible){window.gameObject.SetActive(visible);if(!visible)confirmation.gameObject.SetActive(false);RefreshView(false);}
+        public void SetVisible(bool visible)
+        {
+            bool opening=visible&&!window.gameObject.activeSelf;
+            window.gameObject.SetActive(visible);
+            if(!visible)confirmation.gameObject.SetActive(false);
+            RefreshView(false);
+            if(opening)
+            {
+                var scroll=shopContent.parent.GetComponent<ScrollRect>();
+                scroll.StopMovement();
+                scroll.verticalNormalizedPosition=1;
+            }
+        }
         public bool HasOpenOverlay => (storefront!=null&&storefront.gameObject.activeSelf)
             || (confirmation!=null&&confirmation.gameObject.activeSelf) || (offlineWindow!=null&&offlineWindow.gameObject.activeSelf);
         public void CloseOverlays(){if(storefront!=null)storefront.gameObject.SetActive(false);confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}

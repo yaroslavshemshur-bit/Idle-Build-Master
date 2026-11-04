@@ -9,7 +9,7 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=26;
+        const int CurrentVisualVersion=27;
         [SerializeField] TMP_Text treasurySubtitle,treasuryAction;
         [SerializeField] int visualVersion;
         public RectTransform shopContent;
@@ -141,7 +141,9 @@ namespace IBM.Presentation.UI
         static int ProductCount => IBM.Domain.ShopCatalog.Products.Count;
         static bool IsUnavailableProduct(string id)=>id=="appearance"||id=="auto-power";
         const int DisabledShopRowCount=2;
-        static float ContentHeight => 1540 + (ProductCount>6?76:0) + Math.Max(0,ProductCount-6-DisabledShopRowCount)*248;
+        const float TreasuryRowHeight=154;
+        const float UpgradeSectionsTop=64+TreasuryRowHeight+16;
+        static float ContentHeight => UpgradeSectionsTop + (ProductCount>6?1276:1194) + Math.Max(0,ProductCount-6-DisabledShopRowCount)*248;
         Sprite ProductIcon(string id)
         {
             switch(id)
@@ -171,14 +173,14 @@ namespace IBM.Presentation.UI
             shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,ContentHeight);
             var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=shopContent;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
             buyButtons=new Button[ProductCount];rowLabels=new TMP_Text[ProductCount];productNames=new TMP_Text[ProductCount];levels=new TMP_Text[ProductCount];effects=new TMP_Text[ProductCount];statuses=new TMP_Text[ProductCount];cards=new Image[ProductCount];
-            float[] sectionY=ProductCount>6?new[]{0f,570,865,1190,ContentHeight-340}:new[]{0f,570,865,ContentHeight-340};
+            float[] sectionY=ProductCount>6?new[]{0f,UpgradeSectionsTop,UpgradeSectionsTop+570,UpgradeSectionsTop+865,UpgradeSectionsTop+1190}:new[]{0f,UpgradeSectionsTop,UpgradeSectionsTop+570,UpgradeSectionsTop+865};
             sectionLabels=new TMP_Text[sectionY.Length];
             for(int i=0;i<sectionY.Length;i++)sectionLabels[i]=TextBox("Section_"+i,shopContent,36,12,sectionY[i],1120,64,1146,ContentHeight);
             for(int i=0;i<ProductCount;i++)
             {
                 bool small=i<4;float w=small?550:1120,h=i==4?196:234;
                 float x=small?12+(i%2)*568:12,y=small?80+(i/2)*252:i==4?645:i==5?935:1266+(i-6)*248;
-                var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,y,w,h,1146,ContentHeight);
+                var card=Picture("Card_"+IBM.Domain.ShopCatalog.Products[i],shopContent,Art("card_normal"),true);cards[i]=card;Box(card.rectTransform,x,UpgradeSectionsTop+y,w,h,1146,ContentHeight);
                 var socket=Picture("IconSocket",card.transform,Art("icon_socket"),true);float iconSide=small?140:h-36;
                 Box(socket.rectTransform,17,16,iconSide,iconSide,w,h);
                 var square=socket.gameObject.AddComponent<AspectRatioFitter>();
@@ -201,16 +203,16 @@ namespace IBM.Presentation.UI
             var off=MakeButton("OpenOfflineReward",shopContent,out offlineOpenLabel);off.image.sprite=Art("card_reward_row");Box((RectTransform)off.transform,12,ContentHeight-270,1120,106,1146,ContentHeight);
             var packs=MakeButton("CrystalPackages",shopContent,out packagesLabel);
             packs.image.sprite=Art("card_normal");
-            Box((RectTransform)packs.transform,12,ContentHeight-145,1120,118,1146,ContentHeight);
+            Box((RectTransform)packs.transform,12,64,1120,TreasuryRowHeight,1146,ContentHeight);
             var chest=Picture("Chest",packs.transform,StoreArt("chest"));
-            LowerWindowLayout.Bounds(chest.rectTransform,.025f,.055f,.15f,.945f);
+            LowerWindowLayout.Bounds(chest.rectTransform,.025f,.12f,.15f,.88f);
             packagesLabel.fontSize=44;
             packagesLabel.fontStyle=FontStyles.Bold;
             packagesLabel.alignment=TextAlignmentOptions.MidlineLeft;
-            LowerWindowLayout.Bounds(packagesLabel.rectTransform,.17f,.43f,.72f,.97f);
+            LowerWindowLayout.Bounds(packagesLabel.rectTransform,.17f,.48f,.72f,.90f);
             treasurySubtitle=Label(packs.transform,30);
             treasurySubtitle.alignment=TextAlignmentOptions.MidlineLeft;
-            LowerWindowLayout.Bounds(treasurySubtitle.rectTransform,.17f,.04f,.72f,.46f);
+            LowerWindowLayout.Bounds(treasurySubtitle.rectTransform,.17f,.12f,.72f,.49f);
             var face=Picture("OpenFace",packs.transform,Resources.Load<Sprite>("InfoPopup/button_gold"),true);
             LowerWindowLayout.Bounds(face.rectTransform,.785f,.19f,.975f,.81f);
             treasuryAction=Label(face.transform,35);
@@ -230,11 +232,11 @@ namespace IBM.Presentation.UI
         }
         void RenderVisualContent()
         {
-            sectionLabels[0].text=T("ПОСТОЯННЫЕ ХАРАКТЕРИСТИКИ","PERMANENT STATS");
-            sectionLabels[1].text=T("ПОСТОЯННЫЕ УЛУЧШЕНИЯ","PERMANENT UPGRADES");
-            sectionLabels[2].text=T("ГАРАНТИРОВАННЫЙ ПЕРЕНОС","EQUIPMENT CARRYOVER");
-            if(ProductCount>6)sectionLabels[3].text=T("УДАЧА И ПРИКЛЮЧЕНИЯ","FORTUNE AND ADVENTURE");
-            sectionLabels[sectionLabels.Length-1].text=T("НАГРАДЫ И КРИСТАЛЛЫ","REWARDS AND CRYSTALS");
+            sectionLabels[0].text=T("НАГРАДЫ И КРИСТАЛЛЫ","REWARDS AND CRYSTALS");
+            sectionLabels[1].text=T("ПОСТОЯННЫЕ ХАРАКТЕРИСТИКИ","PERMANENT STATS");
+            sectionLabels[2].text=T("ПОСТОЯННЫЕ УЛУЧШЕНИЯ","PERMANENT UPGRADES");
+            sectionLabels[3].text=T("ГАРАНТИРОВАННЫЙ ПЕРЕНОС","EQUIPMENT CARRYOVER");
+            if(ProductCount>6)sectionLabels[4].text=T("УДАЧА И ПРИКЛЮЧЕНИЯ","FORTUNE AND ADVENTURE");
             for(int i=0;i<ProductCount;i++)
             {
                 string product=IBM.Domain.ShopCatalog.Products[i];
@@ -263,7 +265,7 @@ namespace IBM.Presentation.UI
                     int compactIndex=0;
                     for(int j=6;j<i;j++)if(!IsUnavailableProduct(IBM.Domain.ShopCatalog.Products[j]))compactIndex++;
                     float w=1120,h=i==4?196:234;
-                    Box(cards[i].rectTransform,12,1266+compactIndex*248,w,h,1146,ContentHeight);
+                    Box(cards[i].rectTransform,12,UpgradeSectionsTop+1266+compactIndex*248,w,h,1146,ContentHeight);
                 }
             }
         }

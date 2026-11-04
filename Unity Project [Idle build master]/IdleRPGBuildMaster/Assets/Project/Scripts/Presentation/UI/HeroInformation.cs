@@ -44,8 +44,8 @@ namespace IBM.Presentation.UI
             if (derived && index >= 4 && index <= 6 && port is IHeroHudPort) model = port.Read(mode);
             OpenInformation((derived?"derived:":"stat:")+index,()=>{
                 var id=(derived?"derived.":"stat.")+index;
-                string sprite=derived?new[]{"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed"}[index]:new[]{"str","vit","agi","dex"}[index];
-                var content=new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index)+(derived?"":"\n\n"+GameLocalization.Text("r03.purchased.info")),catalog.Sprite(derived?"derived.icon."+sprite:sprite))
+                var icon=derived?HeroPrimaryParameters.Icon(index,true):view.statInfo[index].transform.parent.Find("Icon").GetComponent<Image>().sprite;
+                var content=new InformationContent(catalog.Text(id),catalog.Text((derived?"derived.info.":"stat.info.")+index)+(derived?"":"\n\n"+GameLocalization.Text("r03.purchased.info")),icon)
                     .Add(derived?Info("value"):GameLocalization.Text("r03.purchased"),derived?view.derivedValues[index].text:UiNumber.Format(model.Purchases[index].Value));
                 if(derived && index>=4 && index<=6)
                 {
@@ -68,7 +68,7 @@ namespace IBM.Presentation.UI
         {
             var parameter=data.PrimaryParameters[index];
             var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
-                catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),catalog.Sprite(new[]{"str","vit","agi","dex"}[index]));
+                catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),HeroPrimaryParameters.Icon(index,false));
             content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
             content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value));
             content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline));
