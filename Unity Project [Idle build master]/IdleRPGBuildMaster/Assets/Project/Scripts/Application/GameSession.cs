@@ -521,6 +521,8 @@ namespace IBM.Application
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
         }
 
+        public string CurrentProfileId => _state.Account.ProfileId;
+        public bool OwnsNoAds => _state.Account.Shop.NoAdsOwned;
         public string CurrentRunId => _state.Run.RunId;
         public SessionView ReadView() => new SessionView(_state);
 

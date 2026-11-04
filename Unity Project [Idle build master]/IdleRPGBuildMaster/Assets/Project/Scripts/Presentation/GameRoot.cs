@@ -18,9 +18,7 @@ namespace IBM.Presentation
         [SerializeField] private InterfaceTuningAsset interfaceAsset;
 
         public RewardsRuntime Rewards {get;private set;}
-        AccountRewards confirmedRewards=new AccountRewards();
-        public AccountRewards ReadConfirmedRewards()=>confirmedRewards.Copy();
-        void SaveConfirmed(GameState snapshot){_saves.SaveSnapshot(snapshot);confirmedRewards=snapshot.Account.Rewards.Copy();ConfirmShopSnapshot(snapshot);}
+        public AccountRewards ReadConfirmedRewards() => Session?.ReadRewards() ?? new AccountRewards();
         private SaveCoordinator _saves;
         private CatalogGameplayLoop _gameplay;
         private ICombatClockAdjustment _clockAdjustment;
@@ -69,58 +67,39 @@ namespace IBM.Presentation
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
             Session = binding.CreateSession(state,shopAsset.Compile());
-            ConfirmShopSnapshot(Session.CaptureAtSafePoint());
-            confirmedRewards=state.Account.Rewards.Copy();
+            nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
-            else Save();
             Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
 
         public bool PersistenceRecoveryRequired => (_saves?.RecoveryRequired??false)||(Session?.PersistenceRecoveryRequired??false);
-        bool checkpointPending;
-        private GameSession.DamageCheckpoint pendingDamage;
-        // Commands created now execute after the outstanding combat generation is published.
-        internal long CommandRevision => pendingDamage?.Revision ?? Session.ReadView().Revision;
-        private System.Threading.Tasks.Task damageWrite;
+        private const double AutosaveSeconds = 5;
+        private double nextAutosave;
+        private System.Threading.Tasks.Task autosaveWrite;
+        internal long CommandRevision => Session.ReadView().Revision;
 
-        private void QueueDamageWrite()
+        private void EnsurePersistenceReady()
         {
-            var checkpoint = pendingDamage;
-            var saves = _saves;
-            damageWrite = System.Threading.Tasks.Task.Run(() => checkpoint.Persist(saves));
+            if (PersistenceRecoveryRequired)
+                throw new SaveRecoveryRequiredException("Save outcome unresolved; restart and restore before continuing.");
         }
 
-        // Only the detached snapshot and store are touched by the worker. Unity events and
-        // publication stay on the main thread. Commands and suspension fence the outstanding write.
-        private bool FinishDamageWrite(bool wait, bool retry)
+        private void FinishAutosave()
         {
-            if (pendingDamage == null) return true;
-            if (damageWrite == null)
-            {
-                if (!retry) throw new IOException("Pending combat checkpoint must be retried.");
-                QueueDamageWrite();
-            }
-            if (!wait && !damageWrite.IsCompleted) return false;
-            try { damageWrite.GetAwaiter().GetResult(); }
-            finally { damageWrite = null; }
-
-            var checkpoint = pendingDamage;
-            checkpoint.Publish();
-            pendingDamage = null;
-            var snapshot = Session.CaptureAtSafePoint();
-            ConfirmShopSnapshot(snapshot);
-            confirmedRewards = snapshot.Account.Rewards.Copy();
-            PresentCombat(checkpoint.Result);
-            return true;
+            var write = autosaveWrite;
+            if (write == null) return;
+            try { write.GetAwaiter().GetResult(); }
+            catch (IOException error) { Debug.LogWarning("[IBM.Save] " + error.Message); }
+            catch (UnauthorizedAccessException error) { Debug.LogWarning("[IBM.Save] " + error.Message); }
+            finally { autosaveWrite = null; }
         }
-        void EnsurePersistenceReady(bool retryCheckpoint=false)
-        {if(PersistenceRecoveryRequired)throw new SaveRecoveryRequiredException("Save outcome unresolved; restart and restore before continuing.");
-            FinishDamageWrite(true, retryCheckpoint);
-            if(checkpointPending&&!retryCheckpoint)throw new System.IO.IOException("Pending checkpoint must be saved before new commands.");}
-        public CommandResult Execute(GameCommand command)
+
+        public CommandResult Execute(GameCommand command) => ExecuteCommand(command, false);
+
+        private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)
         {
             EnsurePersistenceReady();
             if (Session == null) throw new InvalidOperationException("GameRoot is not initialized.");
@@ -130,7 +109,9 @@ namespace IBM.Presentation
                 new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content, Balance), _clockAdjustment);
             if (_saves == null) return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");
             CommandResult result;
-            try { result = Session.ExecutePersisted(command, PersistPurchaseSnapshot, Balance, transition, transition); }
+            try { result = externalTransaction
+                    ? Session.ExecutePersisted(command, SaveImmediately, Balance, transition, transition)
+                    : Session.Execute(command, transition, Balance, transition); }
             catch (System.IO.IOException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
             catch (UnauthorizedAccessException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
             if (result.Status == CommandStatus.Applied) ViewChanged?.Invoke(Session.ReadView());
@@ -196,7 +177,7 @@ namespace IBM.Presentation
             var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
             var command=new ConfirmResetCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,runId,summaryContext,powers,
                 Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow);
-            var result=Session.ExecutePersisted(command,snapshot=>SaveConfirmed(snapshot),Balance);
+            var result=Session.Execute(command, purchaseBalance: Balance);
             if(result.Status==CommandStatus.Applied)
             {
                 ResetConfirmationPaused=false;
@@ -210,8 +191,8 @@ namespace IBM.Presentation
         {
             EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset result requires an initialized save coordinator.");
-            var result=Session.ExecutePersisted(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
-                snapshot=>SaveConfirmed(snapshot),Balance);
+            var result=Session.Execute(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
+                purchaseBalance: Balance);
             if(result.Status==CommandStatus.Applied)ViewChanged?.Invoke(Session.ReadView());
             return result;
         }
@@ -227,8 +208,8 @@ namespace IBM.Presentation
             CommandResult result;
             try
             {
-                result=Session.ExecutePersisted(new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage)),
-                    snapshot=>SaveConfirmed(snapshot),Balance);
+                result=Session.Execute(new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage)),
+                    purchaseBalance: Balance);
             }
             catch(System.IO.IOException){return Reject("SaveUnavailable");}
             catch(UnauthorizedAccessException){return Reject("SaveUnavailable");}
@@ -260,52 +241,33 @@ namespace IBM.Presentation
 
         public event Action<CombatTimelineResult> CombatPresented;
         public event Action<CommandResult> PurchaseCompleted;
-        void PersistPurchaseSnapshot(GameState snapshot)
-        {try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}SaveConfirmed(snapshot);}
         public void AdvancePurchaseCalculations()
         {
-            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired||checkpointPending||pendingDamage!=null)return;
+            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired)return;
             var statResult=AdvanceStatPurchaseCalculation();
             if(statResult.HasValue){PurchaseCompleted?.Invoke(statResult.Value);ViewChanged?.Invoke(Session.ReadView());}
             if(!Session.HasPendingResetPurchase)return;
             CombatBuildTransition transition=_clockAdjustment==null?null:
                 new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content,Balance),_clockAdjustment);
             CommandResult? completed;
-            try { completed=Session.AdvanceResetPurchaseCalculation(8,PersistPurchaseSnapshot,Balance,transition,transition); }
+            try { completed=Session.AdvanceResetPurchaseCalculation(8,null,Balance,transition,transition); }
             catch(System.IO.IOException){completed=new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");}
             catch(UnauthorizedAccessException){completed=new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");}
             if(completed.HasValue){PurchaseCompleted?.Invoke(completed.Value);ViewChanged?.Invoke(Session.ReadView());}
         }
         private void Update()
         {
-            if (damageWrite?.IsFaulted == true) FinishDamageWrite(false, false);
-            if (_away || ResetConfirmationPaused || PersistenceRecoveryRequired) return;
-            if (!FinishDamageWrite(false, true))
-            {
-                _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
-                return;
-            }
-            if(checkpointPending)Save();
+            if (Session == null || _away || PersistenceRecoveryRequired) return;
+            Save();
+            if (ResetConfirmationPaused) return;
             Advertisements?.Tick();
             AdvancePurchaseCalculations();
             if (_gameplay == null) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
-            long revision=Session.ReadView().Revision;
-#if UNITY_WEBGL && !UNITY_EDITOR
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
-#else
-            var result = _gameplay.AdvanceForPresentation(new SimDuration(_pendingMicroseconds), out pendingDamage);
-#endif
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
-            if (pendingDamage != null)
-            {
-                try { Saving?.Invoke(); } catch (Exception error) { Debug.LogException(error); }
-                QueueDamageWrite();
-                return;
-            }
-            if(Session.ReadView().Revision!=revision)Save();
             PresentCombat(result);
         }
 
@@ -316,15 +278,42 @@ namespace IBM.Presentation
         }
 
         public event Action Saving;
-        public void Save()
+        private void NotifySaving()
         {
-            EnsurePersistenceReady(true);
-            checkpointPending=true;
-            try{Saving?.Invoke();}catch(Exception e){Debug.LogException(e);}
-            var snapshot=Session.CaptureAtSafePoint();
-            _saves?.SaveSnapshot(snapshot);ConfirmShopSnapshot(snapshot);
-            confirmedRewards=Session.ReadRewards();
-            checkpointPending=false;
+            try { Saving?.Invoke(); } catch (Exception error) { Debug.LogException(error); }
+        }
+
+        // One detached, coherent generation per interval, even when combat does not
+        // change the command revision. The worker never touches the live session.
+        public void Save() => TickAutosave(Time.realtimeSinceStartupAsDouble);
+
+        private void TickAutosave(double now)
+        {
+            if (_saves == null || Session == null || _away || PersistenceRecoveryRequired) return;
+            if (autosaveWrite != null)
+            {
+                if (!autosaveWrite.IsCompleted) return;
+                FinishAutosave();
+            }
+            if (now < nextAutosave) return;
+            nextAutosave = now + AutosaveSeconds;
+            NotifySaving();
+            var snapshot = Session.CaptureAtSafePoint();
+            var saves = _saves;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            saves.SaveSnapshot(snapshot);
+#else
+            autosaveWrite = System.Threading.Tasks.Task.Run(() => saves.SaveSnapshot(snapshot));
+#endif
+        }
+
+        private void SaveImmediately(GameState snapshot)
+        {
+            FinishAutosave();
+            EnsurePersistenceReady();
+            nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
+            _saves.SaveSnapshot(snapshot);
+            NotifySaving();
         }
 
         private void OnApplicationPause(bool paused)
@@ -338,7 +327,7 @@ namespace IBM.Presentation
 
         private void OnDisable()
         {
-            if (pendingDamage != null && !PersistenceRecoveryRequired) FinishDamageWrite(true, true);
+            FinishAutosave();
         }
 
         private void OnApplicationQuit()
@@ -355,19 +344,17 @@ namespace IBM.Presentation
         private void SuspendOffline()
         {
             if (Session == null || _away || PersistenceRecoveryRequired) return;
-            FinishDamageWrite(true, true);
             Session.MarkOfflineDeparture(DateTime.UtcNow);
-            Save();
+            SaveImmediately(Session.CaptureAtSafePoint());
             _away = true;
         }
 
         private void ResumeOffline()
         {
             if (Session == null || PersistenceRecoveryRequired) return;
-            if(checkpointPending)Save();
             LastOfflineSettlement = Session.SettleOfflineReturn(DateTime.UtcNow, Balance,
                 new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)));
-            if (LastOfflineSettlement.Applied) Save();
+            nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             _away = false;
             ViewChanged?.Invoke(Session.ReadView());
         }

@@ -24,7 +24,7 @@ namespace IBM.Presentation.UI
     public sealed class GameplayViewPersistence:MonoBehaviour
     {
         string key="IBM.GameplayView.v1";
-        HeroScreenPresenter presenter;GameRoot root;float next;bool ready;
+        HeroScreenPresenter presenter;GameRoot root;bool ready;
         public void Initialize(HeroScreenPresenter value,GameRoot game)
         {
             presenter=value;root=game;
@@ -42,7 +42,6 @@ namespace IBM.Presentation.UI
             }
             ready=true;root.Saving+=Save;
         }
-        void Update(){if(ready&&Time.unscaledTime>=next){next=Time.unscaledTime+1;Save();}}
         void Save()
         {
             if(!ready||presenter==null||root==null||root.Session==null)return;
@@ -52,8 +51,6 @@ namespace IBM.Presentation.UI
             if(PlayerPrefs.GetString(key,"")==json)return;
             PlayerPrefs.SetString(key,json);PlayerPrefs.Save();
         }
-        void OnApplicationPause(bool pause){if(pause)Save();}
-        void OnApplicationQuit()=>Save();
-        void OnDestroy(){Save();if(root!=null)root.Saving-=Save;}
+        void OnDestroy(){if(root!=null)root.Saving-=Save;}
     }
 }
