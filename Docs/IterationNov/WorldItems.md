@@ -33,4 +33,4 @@ At 5%, one targeted item has 22.62% chance to appear in five mandatory battles a
 
 The [late headless comparison](LateProbe.md) covers Bosses 4–8 for three item/stat builds and current-version save roundtrips. The four new combat backgrounds are imported and bound with distinct GUIDs in `HeroScreenCatalog.asset`; map thumbnails use the matching background.
 
-The integration runner and playable Editor scenarios are documented in [Editor testing](EditorTesting.md). The [late boss comparison](LateProbe.md) distinguishes prepared build performance from the time needed to earn that build. Dedicated item icons are available in the [approval sheet](Approval.md). Slot sprites remain in the playable catalog pending visual approval.
+The integration runner and playable Editor scenarios are documented in [Editor testing](EditorTesting.md). The [late boss comparison](LateProbe.md) distinguishes prepared build performance from the time needed to earn that build. Dedicated item icons are available in the [approval sheet](Approval.md). The 12 approved sprites are bound in the equipment, world and collections catalogs.

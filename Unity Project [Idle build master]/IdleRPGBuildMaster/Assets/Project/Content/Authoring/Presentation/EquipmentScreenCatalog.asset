@@ -116,29 +116,29 @@ MonoBehaviour:
   - id: warden-heart
     sprite: {fileID: 21300000, guid: b928c3b4eaa150289d5d83326ad500f7, type: 3}
   - id: goblin-warhorn
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: 23680dc2f1bf4c0f90ebdc520e045d48, type: 3}
   - id: quarry-mail
-    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+    sprite: {fileID: 21300000, guid: 713e6d16f7004fceb62bce02f0a925c8, type: 3}
   - id: raider-blade
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: c6a985845ce7412d893206203ab130f6, type: 3}
   - id: citadel-greaves
-    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+    sprite: {fileID: 21300000, guid: 96e8231e74234200ae7e18e12d860516, type: 3}
   - id: amber-bough
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: 8c11002b255f46858ecb483c9f4322b4, type: 3}
   - id: grove-crown
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: e18b4e1321d04def9a06c7225f61969f, type: 3}
   - id: frostguard
-    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+    sprite: {fileID: 21300000, guid: e09f6a26a9ee475287330885c486debd, type: 3}
   - id: winterstep
-    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+    sprite: {fileID: 21300000, guid: 4133f01e2fa648548eb36e14084a07b3, type: 3}
   - id: sunstone-edge
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: a74f6dbe55cd43359fc895fff2cd9a11, type: 3}
   - id: solar-focus
-    sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+    sprite: {fileID: 21300000, guid: d8c4b11bf8f24909ba2329b8f75f67ab, type: 3}
   - id: elder-root
-    sprite: {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+    sprite: {fileID: 21300000, guid: a0b106d874014811b38ea768abb0ff03, type: 3}
   - id: ruin-helm
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: 57e4339d252e4475945a5dc02b7b94c0, type: 3}
   effectIcons:
   - id: item.hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: eaa5d93ecca17b347a478fb34db4fc8e, type: 3}
@@ -153,29 +153,29 @@ MonoBehaviour:
   - id: I004.regen
     sprite: {fileID: 21300000, guid: b928c3b4eaa150289d5d83326ad500f7, type: 3}
   - id: item.goblin-warhorn
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: 23680dc2f1bf4c0f90ebdc520e045d48, type: 3}
   - id: item.quarry-mail
-    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+    sprite: {fileID: 21300000, guid: 713e6d16f7004fceb62bce02f0a925c8, type: 3}
   - id: item.raider-blade
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: c6a985845ce7412d893206203ab130f6, type: 3}
   - id: item.citadel-greaves
-    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+    sprite: {fileID: 21300000, guid: 96e8231e74234200ae7e18e12d860516, type: 3}
   - id: item.amber-bough
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: 8c11002b255f46858ecb483c9f4322b4, type: 3}
   - id: item.grove-crown
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: e18b4e1321d04def9a06c7225f61969f, type: 3}
   - id: item.frostguard
-    sprite: {fileID: 21300000, guid: 6537641d6c9285b49b77a22b62976c1f, type: 3}
+    sprite: {fileID: 21300000, guid: e09f6a26a9ee475287330885c486debd, type: 3}
   - id: item.winterstep
-    sprite: {fileID: 21300000, guid: 811dd6e48f85d3c409dbb9b8154f3a1f, type: 3}
+    sprite: {fileID: 21300000, guid: 4133f01e2fa648548eb36e14084a07b3, type: 3}
   - id: item.sunstone-edge
-    sprite: {fileID: 21300000, guid: 723af7865bd4b5542a415b0212e79d79, type: 3}
+    sprite: {fileID: 21300000, guid: a74f6dbe55cd43359fc895fff2cd9a11, type: 3}
   - id: item.solar-focus
-    sprite: {fileID: 21300000, guid: 1aae79cde60f5494ba062e70ac41cf5a, type: 3}
+    sprite: {fileID: 21300000, guid: d8c4b11bf8f24909ba2329b8f75f67ab, type: 3}
   - id: item.elder-root
-    sprite: {fileID: 21300000, guid: b35fef6eebab99b4993bd22d4a6632b2, type: 3}
+    sprite: {fileID: 21300000, guid: a0b106d874014811b38ea768abb0ff03, type: 3}
   - id: item.ruin-helm
-    sprite: {fileID: 21300000, guid: 229c71d86c1f2bf4391bf8d690421a97, type: 3}
+    sprite: {fileID: 21300000, guid: 57e4339d252e4475945a5dc02b7b94c0, type: 3}
   minimumCardHeight: 444
   spacing: 14
   minimumColumnWidth: 300

@@ -22,6 +22,18 @@ namespace IBM.Tests.EditMode
         [TestCase("procedural-boots","Boots","item_procedural_boots")]
         [TestCase("procedural-accessory","Accessory","item_procedural_accessory")]
         [TestCase("hobgoblin-bulwark","Accessory","item_hobgoblin_bulwark")]
+        [TestCase("goblin-warhorn","Head","item_goblin-warhorn")]
+        [TestCase("quarry-mail","Chest","item_quarry-mail")]
+        [TestCase("raider-blade","Weapon","item_raider-blade")]
+        [TestCase("citadel-greaves","Boots","item_citadel-greaves")]
+        [TestCase("amber-bough","Weapon","item_amber-bough")]
+        [TestCase("grove-crown","Head","item_grove-crown")]
+        [TestCase("frostguard","Chest","item_frostguard")]
+        [TestCase("winterstep","Boots","item_winterstep")]
+        [TestCase("sunstone-edge","Weapon","item_sunstone-edge")]
+        [TestCase("solar-focus","Accessory","item_solar-focus")]
+        [TestCase("elder-root","Gloves","item_elder-root")]
+        [TestCase("ruin-helm","Head","item_ruin-helm")]
         public void RealCardUsesDedicatedImportedItemArt(string id,string slotId,string file)
         {
             var path=Art+file+".png";var expected=AssetDatabase.LoadAssetAtPath<Sprite>(path);
