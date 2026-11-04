@@ -65,7 +65,7 @@ namespace IBM.Presentation.UI
             chestButton = layout.chest.GetComponent<Button>();
             chestButton.onClick.RemoveListener(OpenStore); chestButton.onClick.AddListener(OpenStore);
             var tabIcon = view.tabs[4].transform.Find("Icon")?.GetComponent<Image>();
-            if (tabIcon != null) { tabIcon.sprite = StoreArt("upgrade"); tabIcon.overrideSprite = tabIcon.sprite; tabIcon.preserveAspect = true; }
+            if (tabIcon != null) { tabIcon.sprite = StoreArt("upgrades_tab"); tabIcon.overrideSprite = tabIcon.sprite; tabIcon.preserveAspect = true; }
         }
 
         public void OpenStore()

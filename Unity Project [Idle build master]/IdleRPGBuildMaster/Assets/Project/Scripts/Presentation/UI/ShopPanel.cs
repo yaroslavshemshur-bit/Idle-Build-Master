@@ -198,6 +198,10 @@ namespace IBM.Presentation.UI
             if(window.gameObject.activeSelf)RenderVisualContent();
             if(confirmation.gameObject.activeSelf)
             {
+                bool purchase=quoted!=null&&!walletDetails&&!packages&&!abandonConfirmation&&!IsRecallSwitch(quoted);
+                confirmationHeading.fontSizeMax=purchase?60:44;
+                confirmationText.transform.parent.gameObject.SetActive(!purchase);
+                if(purchaseBody!=null)purchaseBody.gameObject.SetActive(purchase);
                 confirm.gameObject.SetActive(!walletDetails&&!packages);
                 if(walletDetails){confirmationText.text=T("Кристаллы\nБаланс: ","Crystals\nBalance: ")+Exact(port.QuoteShop("str")?.Balance??0);confirm.interactable=false;}
                 else if(abandonConfirmation){confirmationText.text=T("Отказаться от этой награды? Забрать её позже не получится.","Give up this reward? You won’t be able to claim it later.")+"\n"+ErrorText(error);confirm.interactable=port.ReadAdvertisements().Attempt?.CanAbandon==true;}
@@ -214,9 +218,7 @@ namespace IBM.Presentation.UI
                     long shortage=quoted.Price>current?quoted.Price-current:0;
                     packShortcut.gameObject.SetActive(shortage>0);
                     confirmationHeading.text=Name(quoted.Product);
-                    confirmationText.text=(NewProduct(quoted.Product)?GameLocalization.Text("shop.product."+quoted.Product+".description")+"\n":"")+(quoted.Cap==int.MaxValue?"":T("Уровень ","Level ")+quoted.Level+"/"+quoted.Cap+"\n")+UpgradeEffect(quoted)+"\n"+T("Цена: ","Price: ")+Exact(quoted.Price)+" ♦\n"+T("Баланс: ","Balance: ")+Exact(current)+" ♦\n"+
-                        (shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):T("Останется: ","Balance after: ")+Exact(current-quoted.Price))+" ♦\n"+
-                        (quoted.Max?ErrorText("ShopMax"):!quoted.Unlocked?LockedHint(quoted.Product):ErrorText(error));
+                    RenderPurchase(current,shortage);
                     confirm.interactable=quoted.Unlocked&&!quoted.Max&&shortage==0;
                 }
             }
