@@ -38,7 +38,7 @@ namespace IBM.Presentation.UI
         void EffectTile(string name,float x,out TMP_Text caption,out TMP_Text amount)
         {
             var tile=Picture(name,purchaseBody,Art("icon_socket"),true);
-            LowerWindowLayout.Bounds(tile.rectTransform,x,.14f,x+.435f,.49f);
+            LowerWindowLayout.Bounds(tile.rectTransform,x,.055f,x+.435f,.385f);
             caption=PurchaseLabel(tile.transform,"Caption",32,.075f,.54f,.94f,.94f);
             amount=PurchaseLabel(tile.transform,"Amount",54,.075f,.04f,.94f,.55f);
             amount.fontStyle=FontStyles.Bold;
@@ -48,7 +48,7 @@ namespace IBM.Presentation.UI
         {
             purchaseBody=Picture("PurchaseDetails",confirm.transform.parent,Resources.Load<Sprite>("InfoPopup/parameters_panel"),true).rectTransform;
             var socket=Picture("Socket",purchaseBody,Art("icon_socket"),true);
-            LowerWindowLayout.Bounds(socket.rectTransform,.035f,.55f,.19f,.96f);
+            LowerWindowLayout.Bounds(socket.rectTransform,.035f,.43f,.215f,.79f);
             var square=socket.gameObject.AddComponent<AspectRatioFitter>();
             square.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;
             square.aspectRatio=1;
@@ -61,12 +61,12 @@ namespace IBM.Presentation.UI
             purchaseBalance=PurchaseLabel(wallet.transform,"Balance",42,.21f,.05f,.95f,.95f);
             purchaseBalance.color=Color.white;
             purchaseBalance.alignment=TextAlignmentOptions.Center;
-            purchaseLevel=PurchaseLabel(purchaseBody,"Level",38,.22f,.80f,.62f,.96f);
+            purchaseLevel=PurchaseLabel(purchaseBody,"Level",38,.035f,.81f,.62f,.96f);
             purchaseLevel.fontStyle=FontStyles.Bold;
-            purchaseDescription=PurchaseLabel(purchaseBody,"Description",42,.22f,.51f,.965f,.79f);
+            purchaseDescription=PurchaseLabel(purchaseBody,"Description",42,.245f,.43f,.965f,.79f);
             EffectTile("Current",.035f,out beforeCaption,out beforeAmount);
             EffectTile("Next",.53f,out afterCaption,out afterAmount);
-            purchaseStatus=PurchaseLabel(purchaseBody,"Status",32,.045f,.01f,.96f,.14f);
+            purchaseStatus=PurchaseLabel(purchaseBody,"Status",32,.245f,.395f,.965f,.55f);
         }
 
         void RenderPurchase(long current,long shortage)
@@ -89,6 +89,7 @@ namespace IBM.Presentation.UI
             afterAmount.text=Effect(quoted,quoted.After);
             purchaseStatus.text=!string.IsNullOrEmpty(error)?ErrorText(error):quoted.Max?ErrorText("ShopMax")
                 :!quoted.Unlocked?LockedHint(quoted.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):"";
+            LowerWindowLayout.Bounds(purchaseDescription.rectTransform,.245f,purchaseStatus.text.Length>0?.55f:.43f,.965f,.79f);
             confirmLabel.text=quoted.Max?T("Максимум","Maximum"):T("Купить за ","Buy for ")+Exact(quoted.Price);
         }
         public static string Exact(long value)=>value.ToString(CultureInfo.InvariantCulture);
