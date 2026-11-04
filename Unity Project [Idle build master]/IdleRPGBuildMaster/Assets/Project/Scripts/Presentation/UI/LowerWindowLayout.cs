@@ -74,12 +74,29 @@ namespace IBM.Presentation.UI
             var face=root.GetComponent<Image>();
             face.overrideSprite=Resources.Load<Sprite>("InfoPopup/panel_cream");
             face.type=Image.Type.Sliced;
-            var shade=new GameObject("BattleShade",typeof(RectTransform),typeof(Image)).GetComponent<RectTransform>();
-            shade.SetParent(root,false);
-            shade.SetAsFirstSibling();
-            shade.anchorMin=new Vector2(0,1);shade.anchorMax=Vector2.one;
-            shade.offsetMin=new Vector2(-100,0);shade.offsetMax=new Vector2(100,4096);
-            shade.GetComponent<Image>().color=new Color(.04f,.055f,.085f,.57f);
+        }
+
+        static void UpdateBattleShade(HeroScreenView view)
+        {
+            var window=view.world!=null&&view.world.gameObject.activeSelf?(RectTransform)view.world.transform:
+                view.collections!=null&&view.collections.gameObject.activeSelf?(RectTransform)view.collections.transform:null;
+            var shade=view.battleShade;
+            if(window==null)
+            {
+                if(shade!=null&&shade.gameObject.activeSelf)shade.gameObject.SetActive(false);
+                return;
+            }
+            if(shade==null)
+            {
+                shade=new GameObject("BattleShade",typeof(RectTransform),typeof(Image)).GetComponent<RectTransform>();
+                shade.SetParent(window.parent,false);
+                shade.GetComponent<Image>().color=new Color(.04f,.055f,.085f,.57f);
+                view.battleShade=shade;
+            }
+            if(!shade.gameObject.activeSelf)shade.gameObject.SetActive(true);
+            int panelIndex=window.GetSiblingIndex(),shadeIndex=shade.GetSiblingIndex();
+            if(shadeIndex!=panelIndex-1)shade.SetSiblingIndex(shadeIndex<panelIndex?panelIndex-1:panelIndex);
+            Bounds(shade,0,window.anchorMin.y,1,1);
         }
 
         static void LargeWindow(RectTransform rect,HeroScreenView view)
@@ -231,6 +248,7 @@ namespace IBM.Presentation.UI
                 Bounds((RectTransform)world.locationsPage.transform, .009f, .045f, .991f, .87f);
                 Bounds((RectTransform)world.stagesPage.transform, .009f, .045f, .991f, .87f);
             }
+            UpdateBattleShade(view);
         }
     }
 }

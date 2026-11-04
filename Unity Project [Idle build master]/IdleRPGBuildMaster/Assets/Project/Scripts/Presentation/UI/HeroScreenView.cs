@@ -8,6 +8,7 @@ namespace IBM.Presentation.UI
     public sealed class HeroScreenView : MonoBehaviour
     {
         public CombatHeaderView combatHeader;
+        internal RectTransform battleShade;
         private void Awake()
         {
             LowerWindowLayout.Apply(this);
