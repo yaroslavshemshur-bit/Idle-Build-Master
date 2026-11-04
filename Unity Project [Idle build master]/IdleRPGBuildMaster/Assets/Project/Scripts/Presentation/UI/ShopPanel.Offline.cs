@@ -86,7 +86,8 @@ namespace IBM.Presentation.UI
             if(offer!=null)foreach(var batch in offer.Batches)foreach(var item in batch.Items){if(first==null)first=item;count=checked(count+1);}
             offlineItems.text=OfflineItemCount(count);
             var equipment=view.transform.root.GetComponentInChildren<EquipmentScreenPresenter>(true)?.catalog;
-            offlinePictures.Item.sprite=first==null?null:equipment?.ItemSprite(first.DefinitionId.Value);
+            var preview=first==null?null:(port as IEquipmentPreviewPort)?.ReadEquipmentPreview(first);
+            offlinePictures.Item.sprite=first==null?null:preview!=null?equipment?.EquipmentSprite(preview):equipment?.ItemSprite(first.DefinitionId.Value);
             offlinePictures.Item.gameObject.SetActive(offlinePictures.Item.sprite!=null);
             offlineText.text=!string.IsNullOrEmpty(error)?ErrorText(error):pending
                 ?T("Проверяем награду. Ресет временно недоступен.","Checking reward. Reset is temporarily unavailable."):ErrorText(port.AdError);

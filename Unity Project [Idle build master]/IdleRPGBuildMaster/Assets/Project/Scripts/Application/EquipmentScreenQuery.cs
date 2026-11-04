@@ -38,6 +38,14 @@ namespace IBM.Application
 
     public sealed partial class GameSession
     {
+        // Also projects offered offline items before they enter the inventory. Read-only.
+        public EquippedItemData ReadEquipmentPreview(ItemInstanceState item,BalanceCatalog balance)
+        {
+            if(item==null)return null;
+            if(balance==null)throw new ArgumentNullException(nameof(balance));
+            return ProjectEquipment(item,_catalog.Items[item.DefinitionId].Slot,balance);
+        }
+
         public IReadOnlyList<EquippedItemData> ReadEquipmentScreen(BalanceCatalog balance)
         {
             if(balance==null)throw new ArgumentNullException(nameof(balance));

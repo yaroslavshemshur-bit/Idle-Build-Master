@@ -7,6 +7,7 @@ using UnityEngine.UI;
 namespace IBM.Presentation.UI
 {
     public interface IEquipmentScreenPort { IReadOnlyList<EquippedItemData> ReadEquipment(); }
+    public interface IEquipmentPreviewPort { EquippedItemData ReadEquipmentPreview(ItemInstanceState item); }
 
     public sealed class EquipmentScreenPresenter : MonoBehaviour
     {

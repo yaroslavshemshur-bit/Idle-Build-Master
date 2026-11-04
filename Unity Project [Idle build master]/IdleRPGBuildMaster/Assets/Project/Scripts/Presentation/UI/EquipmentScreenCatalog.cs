@@ -20,11 +20,14 @@ namespace IBM.Presentation.UI
         }
         [Serializable] public sealed class StatIcon { public CombatStat stat; public Sprite sprite; }
         [Serializable] public sealed class ContentIcon { public string id; public Sprite sprite; }
+        [Serializable] public sealed class ProceduralIcon
+        { public string slot; public EquipmentIconFamily family; public Sprite sprite; }
         public HeroScreenCatalog shared;
         public Skin[] skins=Array.Empty<Skin>();
         public Slot[] slots=Array.Empty<Slot>();
         public StatIcon[] statIcons=Array.Empty<StatIcon>();
         public ContentIcon[] itemIcons=Array.Empty<ContentIcon>();
+        public ProceduralIcon[] proceduralIcons=Array.Empty<ProceduralIcon>();
         public ContentIcon[] effectIcons=Array.Empty<ContentIcon>();
         public float minimumCardHeight=444, spacing=14, minimumColumnWidth=300;
         public Skin FindSkin(ItemRarity rarity)
@@ -36,6 +39,14 @@ namespace IBM.Presentation.UI
         { foreach(var entry in statIcons)if(entry.stat==stat)return entry.sprite;return null; }
         public Sprite ItemSprite(string id)
         { foreach(var entry in itemIcons)if(entry.id==id)return entry.sprite;return null; }
+        public Sprite EquipmentSprite(EquippedItemData item)
+        {
+            if(item==null)return null;
+            if(item.Procedural && ProceduralEquipmentIconSelector.TrySelect(item.Stats,out var family))
+                foreach(var entry in proceduralIcons)
+                    if(entry.slot==item.Slot && entry.family==family && entry.sprite!=null)return entry.sprite;
+            return ItemSprite(item.DefinitionId);
+        }
         public Sprite EffectSprite(string id)
         { foreach(var entry in effectIcons)if(entry.id==id)return entry.sprite;return null; }
         public string Text(string key)=>GameLocalization.Text(key);
