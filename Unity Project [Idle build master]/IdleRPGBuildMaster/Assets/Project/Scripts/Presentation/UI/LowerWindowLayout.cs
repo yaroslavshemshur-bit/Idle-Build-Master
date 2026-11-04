@@ -96,7 +96,7 @@ namespace IBM.Presentation.UI
             if(!shade.gameObject.activeSelf)shade.gameObject.SetActive(true);
             int panelIndex=window.GetSiblingIndex(),shadeIndex=shade.GetSiblingIndex();
             if(shadeIndex!=panelIndex-1)shade.SetSiblingIndex(shadeIndex<panelIndex?panelIndex-1:panelIndex);
-            Bounds(shade,0,window.anchorMin.y,1,1);
+            CanvasDimmer.Fit(shade,window);
         }
 
         static void LargeWindow(RectTransform rect,HeroScreenView view)

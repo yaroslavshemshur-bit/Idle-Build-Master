@@ -17,6 +17,7 @@ namespace IBM.Presentation.UI
         static InformationPopup current;
         HeroScreenView owner;HeroScreenCatalog catalog;
         RectTransform card,cream,header,content,viewport,footer,iconRect,descriptionRect,rowsRect,sourceRect;
+        CanvasDimmer dimmer;
         TMP_Text title,description,section,sourceLabel,sourceValue,okay;
         Image icon;ScrollRect scroll,titleScroll;
         readonly List<TMP_Text> rowNames=new List<TMP_Text>(),rowValues=new List<TMP_Text>();
@@ -72,6 +73,7 @@ namespace IBM.Presentation.UI
             var blocker=GetComponent<Image>();blocker.color=new Color(0,0,0,.55f);blocker.raycastTarget=true;
             var outside=GetComponent<Button>()??gameObject.AddComponent<Button>();outside.targetGraphic=blocker;outside.transition=Selectable.Transition.None;
             outside.onClick.AddListener(Close);
+            dimmer=CanvasDimmer.Ensure(blocker);
             card=Node("InformationPopup",transform);
             card.gameObject.AddComponent<InformationPopupSurface>();
             var headerArt=Art("Header",card,"header_blue");header=headerArt.rectTransform;headerArt.raycastTarget=true;
@@ -96,7 +98,7 @@ namespace IBM.Presentation.UI
         {
             returnProvider=null;returnIdentity=null;
             bool changed=identity!=key||provider==null;identity=key;provider=read;current=this;
-            foreach(Transform child in transform)child.gameObject.SetActive(child==card);
+            foreach(Transform child in transform)child.gameObject.SetActive(child==card||child==dimmer.transform);
             gameObject.SetActive(true);transform.SetAsLastSibling();RefreshContent();
             if(changed){participantView?.ResetScroll();scroll.StopMovement();scroll.verticalNormalizedPosition=1;content.anchoredPosition=Vector2.zero;
                 titleScroll.StopMovement();titleScroll.verticalNormalizedPosition=1;titleScroll.content.anchoredPosition=Vector2.zero;}
