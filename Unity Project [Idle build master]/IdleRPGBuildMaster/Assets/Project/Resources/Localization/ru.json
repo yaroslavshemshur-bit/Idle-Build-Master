@@ -5326,6 +5326,11 @@
     {"key": "offline.b.items.one", "text": "{0} предмет"},
     {"key": "offline.b.items.few", "text": "{0} предмета"},
     {"key": "offline.b.items.many", "text": "{0} предметов"},
-    {"key": "offline.b.empty", "text": "Нет предметов"}
+    {"key": "offline.b.empty", "text": "Нет предметов"},
+    {"key": "reset.result.award", "text": "+{0} очков ресета"},
+    {"key": "reset.result.carried", "text": "Перенесено в новый забег"},
+    {"key": "reset.result.saved", "text": "Сохранено"},
+    {"key": "reset.result.empty.equipment", "text": "Не удалось сохранить предметы"},
+    {"key": "reset.result.continue", "text": "Продолжить игру"}
   ]
 }

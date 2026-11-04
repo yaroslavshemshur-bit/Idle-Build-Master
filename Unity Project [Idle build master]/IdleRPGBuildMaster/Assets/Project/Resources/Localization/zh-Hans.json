@@ -16674,6 +16674,11 @@
     {"key": "offline.b.items.one", "text": "{0}件物品"},
     {"key": "offline.b.items.few", "text": "{0}件物品"},
     {"key": "offline.b.items.many", "text": "{0}件物品"},
-    {"key": "offline.b.empty", "text": "无物品"}
+    {"key": "offline.b.empty", "text": "无物品"},
+    {"key": "reset.result.award", "text": "+{0}重置点"},
+    {"key": "reset.result.carried", "text": "已带入新一轮"},
+    {"key": "reset.result.saved", "text": "已保留"},
+    {"key": "reset.result.empty.equipment", "text": "未能保留物品"},
+    {"key": "reset.result.continue", "text": "继续游戏"}
   ]
 }

@@ -5326,6 +5326,11 @@
     {"key": "offline.b.items.one", "text": "{0} item"},
     {"key": "offline.b.items.few", "text": "{0} items"},
     {"key": "offline.b.items.many", "text": "{0} items"},
-    {"key": "offline.b.empty", "text": "No items"}
+    {"key": "offline.b.empty", "text": "No items"},
+    {"key": "reset.result.award", "text": "+{0} Reset Points"},
+    {"key": "reset.result.carried", "text": "Carried into the new run"},
+    {"key": "reset.result.saved", "text": "Kept"},
+    {"key": "reset.result.empty.equipment", "text": "No items were kept"},
+    {"key": "reset.result.continue", "text": "Continue playing"}
   ]
 }

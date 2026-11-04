@@ -198,13 +198,22 @@ namespace IBM.Presentation.UI
             if(window==null)return;
             if(storefront!=null && storefront.gameObject.activeSelf)RefreshNoAdsOffer();
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
+            // Authored instances also pass here; keep the header aligned with the navigation tab.
+            var shopIcon=heading.Find("ShopIcon")?.GetComponent<Image>();
+            if(shopIcon!=null){shopIcon.sprite=StoreArt("upgrades_tab");shopIcon.overrideSprite=shopIcon.sprite;}
             offlineOpenLabel.gameObject.transform.parent.gameObject.SetActive(false);packagesLabel.text=T("Сокровищница","Treasury");
             treasurySubtitle.text=T("Кристаллы и наборы","Crystals and bundles");
             treasuryAction.text=T("Открыть","Open");
             confirmationHeading.text=walletDetails?T("Кристаллы","Crystals"):packages?T("Пакеты кристаллов","Crystal packs"):abandonConfirmation?T("Отказ от награды","Abandon reward"):T("Подтвердить покупку","Confirm purchase");
             confirmLabel.text=abandonConfirmation?T("Отказаться","Abandon"):T("Купить","Buy");cancelLabel.text=T("Закрыть","Close");
             packShortcutLabel.text=T("Пакеты кристаллов","Crystal packs");packShortcut.gameObject.SetActive(false);
-            if(confirmationEmblem!=null)confirmationEmblem.sprite=quoted==null?catalog.Sprite("crystal"):ProductIcon(quoted.Product);
+            if(confirmationEmblem!=null)
+            {
+                confirmationEmblem.sprite=quoted==null?catalog.Sprite("crystal"):ProductIcon(quoted.Product);
+                confirmationEmblem.overrideSprite=confirmationEmblem.sprite;
+                float inset=walletDetails ? .16f : .09f;
+                LowerWindowLayout.Bounds(confirmationEmblem.rectTransform,inset,inset,1-inset,1-inset);
+            }
             if(confirmCrystal==null)EnsureConfirmCrystal();
             confirmCrystal.gameObject.SetActive(quoted!=null&&!IsRecallSwitch(quoted)&&!walletDetails&&!packages&&!abandonConfirmation);
             LowerWindowLayout.Bounds(confirmLabel.rectTransform,.08f,.08f,(abandonConfirmation||IsRecallSwitch(quoted)) ? .92f : .72f,.92f);

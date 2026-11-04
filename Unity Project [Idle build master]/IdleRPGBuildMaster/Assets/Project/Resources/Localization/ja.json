@@ -16674,6 +16674,11 @@
     {"key": "offline.b.items.one", "text": "アイテム{0}個"},
     {"key": "offline.b.items.few", "text": "アイテム{0}個"},
     {"key": "offline.b.items.many", "text": "アイテム{0}個"},
-    {"key": "offline.b.empty", "text": "アイテムなし"}
+    {"key": "offline.b.empty", "text": "アイテムなし"},
+    {"key": "reset.result.award", "text": "リセットポイント +{0}"},
+    {"key": "reset.result.carried", "text": "新しい周回への引き継ぎ"},
+    {"key": "reset.result.saved", "text": "保持済み"},
+    {"key": "reset.result.empty.equipment", "text": "アイテムを引き継げませんでした"},
+    {"key": "reset.result.continue", "text": "ゲームを続ける"}
   ]
 }
