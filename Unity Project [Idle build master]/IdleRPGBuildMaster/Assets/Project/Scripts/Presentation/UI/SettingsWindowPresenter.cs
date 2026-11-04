@@ -161,6 +161,7 @@ namespace IBM.Presentation.UI
             var canvas=GetComponentInParent<Canvas>().rootCanvas.GetComponent<RectTransform>();var corners=new Vector3[4];canvas.GetWorldCorners(corners);
             Vector2 min=parent.InverseTransformPoint(corners[0]),max=parent.InverseTransformPoint(corners[2]);
             dimmer.anchorMin=dimmer.anchorMax=Vector2.zero;dimmer.pivot=Vector2.zero;dimmer.anchoredPosition=min-parent.rect.min;dimmer.sizeDelta=max-min;
+            CanvasDimmer.Fit((RectTransform)languageDialog.transform.Find("Dimmer"));
         }
         void Detach()
         {

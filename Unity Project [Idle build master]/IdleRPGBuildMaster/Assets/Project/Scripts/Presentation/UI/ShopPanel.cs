@@ -51,7 +51,7 @@ namespace IBM.Presentation.UI
         {var r=Node(name,parent);var image=r.gameObject.AddComponent<Image>();image.sprite=Resources.Load<Sprite>("InfoPopup/button_gold");image.type=Image.Type.Sliced;var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;label=Label(r);return b;}
         RectTransform Modal(string name,out RectTransform card)
         {
-            var overlay=Node(name,view.dialog.transform.parent);Fill(overlay);overlay.gameObject.AddComponent<Image>().color=new Color(0,0,0,.65f);
+            var overlay=Node(name,view.dialog.transform.parent);Fill(overlay);var shade=overlay.gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.65f);CanvasDimmer.Ensure(shade);
             card=Node("Card",overlay);LowerWindowLayout.Bounds(card,.055f,.29f,.945f,.73f);
             var bg=card.gameObject.AddComponent<Image>();bg.sprite=Resources.Load<Sprite>("InfoPopup/panel_cream");bg.type=Image.Type.Sliced;overlay.gameObject.SetActive(false);return overlay;
         }
@@ -65,6 +65,8 @@ namespace IBM.Presentation.UI
                 if(p.collections!=null&&p.collections!=view.combatHeader.collections)p.collections.gameObject.SetActive(false);
                 p.collections=view.combatHeader.collections;p.collectionsLabel=view.combatHeader.collectionsLabel;
             }
+            foreach(var overlay in new[]{p.confirmation,p.offlineWindow,p.storefront})
+                if(overlay!=null)CanvasDimmer.Ensure(overlay.GetComponent<Image>());
             p.EnsurePriceIcons();p.EnsureStoreEntry();p.Wire();return p;
         }
         public void Bind(IShopScreenPort value){port=value;RefreshView(false);if(port!=null&&!window.gameObject.activeSelf)RenderVisualContent();}
