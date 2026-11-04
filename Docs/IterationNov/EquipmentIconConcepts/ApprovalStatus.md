@@ -1,6 +1,6 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of refined direction revision 6 and the proposed Accuracy family. Owner preferred revision 5's diversity but found its forms too coarse. Do not produce the other slots yet.
+Current status: owner selected revision 6 and authorized all remaining slots without increasing detail. The 24-PNG set is prepared for final owner review: see [Delivery.md](Delivery.md) and [EquipmentFinal-6x4.png](EquipmentFinal-6x4.png). Integration is not authorized. Earlier revision notes below are historical.
 
 ![Refined forms, revision 6](HeadApproval-RefinedV6.png)
 

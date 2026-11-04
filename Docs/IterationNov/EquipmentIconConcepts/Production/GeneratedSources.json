@@ -1,0 +1,98 @@
+[
+  {
+    "name": "head_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-6c4e2960-b7ec-4f66-be20-f38057f05bcf.png"
+  },
+  {
+    "name": "head_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-cb4eb8c8-becb-48b7-9629-f4ec7cf40b93.png"
+  },
+  {
+    "name": "head_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-e8f1d735-91a6-4021-881a-69cd5b03e7fa.png"
+  },
+  {
+    "name": "head_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-895da91d-a881-4365-b8ee-9a7eec35d2b2.png"
+  },
+  {
+    "name": "weapon_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-b856e69f-7842-4439-bbd9-2066df9b1a5a.png"
+  },
+  {
+    "name": "weapon_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-ed8697a8-104d-473e-b72b-e1337ec2e4f9.png"
+  },
+  {
+    "name": "weapon_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-808e7917-4ba3-4710-8534-5b2cfcbbd34d.png"
+  },
+  {
+    "name": "weapon_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-a6193f2a-d9dd-473d-baaa-19ee0e5e8749.png"
+  },
+  {
+    "name": "chest_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-1458eefb-09e4-4c43-bd2a-6c10ef73dec8.png"
+  },
+  {
+    "name": "chest_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-9d5d85fb-de0a-4c60-9474-1d3d9bd6b932.png"
+  },
+  {
+    "name": "chest_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-56fc7b9d-714c-4ef3-bbe4-8dbe97f1d7ff.png"
+  },
+  {
+    "name": "chest_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-6572db3a-3a62-44b0-9be1-1eb034c9dd84.png"
+  },
+  {
+    "name": "gloves_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-7a3d8be1-1e55-4281-b4c0-f302701132d7.png"
+  },
+  {
+    "name": "gloves_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-26bc4c14-c563-4e8e-8810-348afe30b07b.png"
+  },
+  {
+    "name": "gloves_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-52beee30-bb2c-4b33-916d-7ee26a8395e8.png"
+  },
+  {
+    "name": "gloves_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-fdd7a2fc-3b04-4826-9640-959e2f9ea68e.png"
+  },
+  {
+    "name": "boots_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-793eac63-7043-4108-b855-0cfa3fb0eb8f.png"
+  },
+  {
+    "name": "boots_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-bc719e8a-1083-44b8-b32d-a4eb46e51af4.png"
+  },
+  {
+    "name": "boots_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-2cd341f3-6c79-479b-ac74-ee98f24a16ab.png"
+  },
+  {
+    "name": "boots_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-bd261a6e-846a-482d-b71d-0eaed8963c8a.png"
+  },
+  {
+    "name": "accessory_attack",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-0facb4a9-07c6-4b91-aa4c-e4a1e6602a21.png"
+  },
+  {
+    "name": "accessory_defense",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-5b35822f-2616-4411-ba51-80b4a219f222.png"
+  },
+  {
+    "name": "accessory_attack_speed",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-3a96ed95-6ba9-4a0b-8707-a750291e9f86.png"
+  },
+  {
+    "name": "accessory_accuracy",
+    "path": "C:\\Users\\Ya\\.codex\\generated_images\\01a1a7fc-d3f0-7911-814c-8a77a7323a23\\exec-a945f3f8-0da0-4c88-8e73-da88b70f1114.png"
+  }
+]
