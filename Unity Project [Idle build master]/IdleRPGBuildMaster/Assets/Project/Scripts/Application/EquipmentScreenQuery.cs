@@ -8,7 +8,9 @@ namespace IBM.Application
     {
         public readonly CombatStat Stat;
         public readonly GameNumber Value;
-        public EquipmentStatData(CombatStat stat, GameNumber value) { Stat=stat; Value=value; }
+        public readonly StatModifierKind Kind;
+        public EquipmentStatData(CombatStat stat, GameNumber value, StatModifierKind kind = StatModifierKind.Flat)
+        { Stat=stat; Value=value; Kind=kind; }
     }
 
     // Read-only projection of equipped instances; never exposes spare inventory or mutable state.
@@ -62,7 +64,7 @@ namespace IBM.Application
                     foreach(var affix in item.AffixIds)
                     {
                         var modifier=generator.ResolveAffix(affix,item.ItemLevel);
-                        stats.Add(new EquipmentStatData(modifier.Target,modifier.Amount));
+                        stats.Add(new EquipmentStatData(modifier.Target,modifier.Amount,modifier.Kind));
                     }
                 }
                 var effects=new List<string>();

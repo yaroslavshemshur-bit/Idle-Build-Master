@@ -52,6 +52,27 @@ namespace IBM.Tests.EditMode
                 if(had)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);PlayerPrefs.Save();
             }
         }
+        [Test] public void RewardInsetClaimsTheDisplayedTierAndClearsRowHighlight()
+        {
+            var profile=State();
+            profile.Account.Rewards.CrystalsSpent=50;
+            WithUI((hero,game,store)=>{
+                var panel=hero.view.collections;
+                hero.view.GetComponent<ShopPanel>().collections.onClick.Invoke();
+                var card=panel.Cards.Single(c=>c.Data.Definition.Id==CollectionRules.SpendingId);
+                var button=card.rewardPanel.GetComponent<UnityEngine.UI.Button>();
+                Assert.That(button.interactable,Is.True);
+                Assert.That(card.GetComponent<UnityEngine.UI.Outline>().enabled,Is.True);
+                Assert.That(card.reward.text,Is.EqualTo("5 ♦"));
+                button.onClick.Invoke();
+                Assert.That(game.Session.ReadRewards().Balance,Is.EqualTo(15));
+                Assert.That(button.interactable,Is.False);
+                Assert.That(card.GetComponent<UnityEngine.UI.Outline>().enabled,Is.False);
+                button.onClick.Invoke();
+                Assert.That(game.Session.ReadRewards().Balance,Is.EqualTo(15));
+                Assert.That(panel.detailRoot.gameObject.activeSelf,Is.False);
+            },profile);
+        }
         [Test] public void RealNavigationBadgeAndClaimAllCountIgnoreFilterAndSaveAllClaimsOnce()
         {
             WithUI((hero,game,store)=>

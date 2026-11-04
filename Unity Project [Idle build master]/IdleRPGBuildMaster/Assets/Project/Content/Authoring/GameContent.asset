@@ -106365,4 +106365,32 @@ MonoBehaviour:
       coefficient: 15000
       exponent: -6
     primary: 0
+  - id: affix.strength-percent
+    target: 0
+    magnitudePerPower:
+      coefficient: 480000
+      exponent: -6
+    primary: 1
+    multiplier: 1
+  - id: affix.vitality-percent
+    target: 1
+    magnitudePerPower:
+      coefficient: 480000
+      exponent: -6
+    primary: 1
+    multiplier: 1
+  - id: affix.agility-percent
+    target: 2
+    magnitudePerPower:
+      coefficient: 480000
+      exponent: -6
+    primary: 1
+    multiplier: 1
+  - id: affix.dexterity-percent
+    target: 3
+    magnitudePerPower:
+      coefficient: 480000
+      exponent: -6
+    primary: 1
+    multiplier: 1
   affixRepeatPolicy: 2

@@ -388,7 +388,8 @@ namespace IBM.Presentation
                     { firstOfferPoint = milestone.Point; firstOffer = milestone; }
             if (firstOffer.HasValue)
                 foreach (var power in firstOffer.Value.FixedOfferOptions)
-                    account.UnlockedPowers.Add(power);
+                    if (power.Value == "P001" || power.Value == "P002" || power.Value == "P003")
+                        account.UnlockedPowers.Add(power);
             return new GameState(account,
                 new RunState(Guid.NewGuid().ToString("N"), content.StartingStageId), new CombatState(), versions,
                 SessionRandomState.Create(seed), new OfflineAccountingState

@@ -190,7 +190,7 @@ namespace IBM.Tests.EditMode
             {
                 Assert.That(content.GetChild(i).name,Is.EqualTo("PrimaryParameter_"+i));
                 var icon=content.GetChild(i).Find("StatIcon").GetComponent<Image>();
-                Assert.That(icon.color,Is.EqualTo(Color.black));Assert.That(icon.preserveAspect,Is.True);Assert.That(AssetDatabase.GetAssetPath(icon.sprite),Does.Contain("/PrimaryIcons/"));
+                Assert.That(icon.color,Is.EqualTo(Color.white));Assert.That(icon.preserveAspect,Is.True);Assert.That(icon.sprite,Is.SameAs(HeroPrimaryParameters.Icon(i,false)));Assert.That(icon.sprite,Is.Not.Null);
                 var text=view.primaryValues[i];text.ForceMeshUpdate();Assert.That(text.isTextTruncated,Is.False);Assert.That(text.preferredWidth,Is.LessThanOrEqualTo(text.rectTransform.rect.width+1));
                 Assert.That(view.primaryInfo[i].GetComponentInChildren<UiCatalogLabel>().key,Is.EqualTo("r03.primary."+i));
             }

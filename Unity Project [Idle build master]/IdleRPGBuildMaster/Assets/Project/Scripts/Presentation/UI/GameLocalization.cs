@@ -9,7 +9,7 @@ namespace IBM.Presentation.UI
     {
         public const string PreferenceKey = "IBM.Language";
         public const string DefaultLanguage = "en";
-        public static readonly string[] SupportedLanguages = { "ru", "en" };
+        public static readonly string[] SupportedLanguages = { "ru", "en", "es", "pt-BR", "de", "fr", "zh-Hans", "ja", "ko" };
         [Serializable] public sealed class Entry { public string key; public string text; }
         [Serializable] public sealed class Table { public Entry[] entries; }
         private static readonly Dictionary<string, Dictionary<string, string>> tables = new Dictionary<string, Dictionary<string, string>>();
@@ -24,11 +24,48 @@ namespace IBM.Presentation.UI
                 language=InitialLanguage(saved,UnityEngine.Application.systemLanguage);
                 if(string.IsNullOrEmpty(saved)&&UnityEngine.Application.isPlaying)
                 {PlayerPrefs.SetString(PreferenceKey,language);PlayerPrefs.Save();}
+                LocalizationFontFallback.Ensure(language);
                 return language;
             }
         }
-        public static string Normalize(string value) => value == "ru" ? "ru" : DefaultLanguage;
-        public static string InitialLanguage(string saved,SystemLanguage device)=>string.IsNullOrEmpty(saved)?device==SystemLanguage.Russian?"ru":"en":Normalize(saved);
+        public static string Normalize(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return DefaultLanguage;
+            foreach (string code in SupportedLanguages)
+                if (string.Equals(code, value, StringComparison.OrdinalIgnoreCase)) return code;
+            return DefaultLanguage;
+        }
+        public static string InitialLanguage(string saved,SystemLanguage device)
+        {
+            if (!string.IsNullOrEmpty(saved)) return Normalize(saved);
+            switch (device)
+            {
+                case SystemLanguage.Russian: return "ru";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.Portuguese: return "pt-BR";
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.ChineseSimplified: return "zh-Hans";
+                case SystemLanguage.Japanese: return "ja";
+                case SystemLanguage.Korean: return "ko";
+                default: return DefaultLanguage;
+            }
+        }
+        public static string LanguageName(string code)
+        {
+            switch (Normalize(code))
+            {
+                case "ru": return "Русский";
+                case "es": return "Español";
+                case "pt-BR": return "Português (Brasil)";
+                case "de": return "Deutsch";
+                case "fr": return "Français";
+                case "zh-Hans": return "简体中文";
+                case "ja": return "日本語";
+                case "ko": return "한국어";
+                default: return "English";
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() { language = null; tables.Clear(); Changed = null; }
@@ -38,6 +75,7 @@ namespace IBM.Presentation.UI
             value = Normalize(value);
             bool changed=Language!=value;
             language = value;
+            LocalizationFontFallback.Ensure(language);
             PlayerPrefs.SetString(PreferenceKey, value);
             PlayerPrefs.Save();
             if(changed)Changed?.Invoke();
@@ -72,5 +110,7 @@ namespace IBM.Presentation.UI
             if (Language != "en" && GetTable("en").TryGetValue(key, out text)) return text;
             return fallback ?? key;
         }
+        public static string LegacyText(string russian, string english) =>
+            Text("legacy." + english, Language == "ru" ? russian : english);
     }
 }

@@ -41,7 +41,7 @@ namespace IBM.Presentation.UI
         public HeroScreenCatalog catalog;
         HeroScreenView view;IShopScreenPort port;ShopQuote quoted;
         bool abandonConfirmation,packages,walletDetails;string error;
-        public static string T(string ru,string en)=>GameLocalization.Language=="ru"?ru:en;
+        public static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
         static RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
         static void Fill(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;}

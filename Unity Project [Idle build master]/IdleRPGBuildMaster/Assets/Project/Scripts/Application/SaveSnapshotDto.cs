@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -69,6 +70,8 @@ namespace IBM.Application
         public SlotDto[] equippedItems;
         public string encounterId, combatTime, nextScheduleSequence, nextActorSequence, nextEffectSequence;
         public bool combatActive, encounterRewardClaimed;
+        public string[] expCreditedEnemies;
+        public NumberDto expGrantedForKills;
         public ActorDto[] actors;
         public EffectInstanceDto[] effects;
         public CooldownDto[] powerCooldowns;
@@ -127,6 +130,7 @@ namespace IBM.Application
                 inventory = new ItemDto[state.Run.Inventory.Count], equippedItems = new SlotDto[state.Run.EquippedItems.Count],
                 encounterId = state.Combat.EncounterId.Value, combatTime = S(state.Combat.Time.Microseconds),
                 combatActive = state.Combat.Active, encounterRewardClaimed = state.Combat.EncounterRewardClaimed,
+                expCreditedEnemies = state.Combat.ExpCreditedEnemies.OrderBy(id => id).Select(id => S(id)).ToArray(), expGrantedForKills = N(state.Combat.ExpGrantedForKills),
                 nextScheduleSequence = S(state.Combat.NextScheduleSequence), nextActorSequence = S(state.Combat.NextActorSequence),
                 nextEffectSequence = S(state.Combat.NextEffectSequence),
                 actors = new ActorDto[state.Combat.Actors.Count], effects = new EffectInstanceDto[state.Combat.Effects.Count],
@@ -252,6 +256,17 @@ namespace IBM.Application
                     Counter = L(bossCounter), TransitionRevision = string.IsNullOrEmpty(bossTransitionRevision) ? 0 : L(bossTransitionRevision) },
                 DownedStartedAt = string.IsNullOrEmpty(downedStartedAt) ? new SimTime(0) : new SimTime(L(downedStartedAt)),
                 DownedAttackPolicy = (HeroDownedAttackClockPolicy)downedAttackPolicy };
+            if (expCreditedEnemies != null)
+                foreach (var id in expCreditedEnemies) combat.ExpCreditedEnemies.Add(U(id));
+            if (expGrantedForKills != null)
+            {
+                bool coefficientPresent = !string.IsNullOrEmpty(expGrantedForKills.coefficient);
+                bool exponentPresent = !string.IsNullOrEmpty(expGrantedForKills.exponent);
+                if (coefficientPresent != exponentPresent)
+                    throw new InvalidOperationException("Incomplete saved per-kill EXP amount.");
+                if (coefficientPresent)
+                    combat.ExpGrantedForKills = GameNumber.ParseCanonical(expGrantedForKills.coefficient, expGrantedForKills.exponent);
+            }
             foreach (var actor in actors)
                 combat.Actors.Add(new ActorState { InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
                     Hp = GameNumber.ParseCanonical(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.ParseCanonical(actor.maxHpCoefficient, actor.maxHpExponent),
@@ -261,6 +276,12 @@ namespace IBM.Application
                     AttackClockRevision = L(actor.attackClockRevision), NextAttackAt = new SimTime(L(actor.nextAttackAt)),
                     RegenAnchorAt = string.IsNullOrEmpty(actor.regenAnchorAt) ? new SimTime(L(combatTime)) : new SimTime(L(actor.regenAnchorAt)),
                     RegenAnchorHp = GameNumber.ParseCanonical(actor.regenAnchorHpCoefficient, actor.regenAnchorHpExponent) });
+            if (combat.ExpGrantedForKills.CompareTo(GameNumber.Zero) < 0 ||
+                combat.ExpCreditedEnemies.Count > combat.Actors.Count)
+                throw new InvalidOperationException("Invalid saved per-kill EXP accounting.");
+            foreach (var id in combat.ExpCreditedEnemies)
+                if (!combat.Actors.Exists(actor => !actor.IsHero && actor.InstanceId == id && actor.Life == ActorLifeState.Dead))
+                    throw new InvalidOperationException("Credited enemy is absent or alive in save.");
             foreach (var effect in effects)
                 combat.Effects.Add(new EffectInstanceState { InstanceId = U(effect.instanceId), DefinitionId = new ContentId(effect.definitionId),
                     SourceActorId = U(effect.sourceActorId), OwnerActorId = U(effect.ownerActorId),
@@ -378,8 +399,10 @@ namespace IBM.Application
                 var uniqueOptions = new HashSet<ContentId>();
                 foreach (var option in state.Run.PendingPowerOffer)
                     if (!uniqueOptions.Add(option) || !catalog.Powers.ContainsKey(option) ||
-                        !state.Account.UnlockedPowers.Contains(option) || state.Run.OwnedPowers.Contains(option) ||
-                        (source.Value.FixedOfferOptions.Count != 0 && !Contains(source.Value.FixedOfferOptions, option)))
+                         (source.Value.Id.Value != "location-01.starter-choice" && !state.Account.UnlockedPowers.Contains(option)) || state.Run.OwnedPowers.Contains(option) ||
+                         (source.Value.FixedOfferOptions.Count != 0 && !Contains(source.Value.FixedOfferOptions, option) &&
+                             !(source.Value.Id.Value == "location-01.starter-choice" &&
+                               (option.Value == "P013" || option.Value == "P015"))))
                         throw new InvalidOperationException("Invalid saved Power offer option: " + option);
             }
             if (state.RecentOperationIds.Count > 1024 || new HashSet<string>(state.RecentOperationIds, StringComparer.Ordinal).Count != state.RecentOperationIds.Count)

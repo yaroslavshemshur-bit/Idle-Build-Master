@@ -139,7 +139,13 @@ namespace IBM.Tests.EditMode
             Assert.That(port.Session.QuoteShop("auto-power").AutoRecallEnabled,Is.True);
             foreach(var i in new[]{7,8,9,11})Assert.That(shop.cards[i].gameObject.activeSelf,Is.True);
             foreach(var pair in new[]{new[]{7,8},new[]{8,9},new[]{9,11}})
-                Assert.That((shop.cards[pair[0]].rectTransform.anchorMin.y-shop.cards[pair[1]].rectTransform.anchorMin.y)*2608,Is.EqualTo(248).Within(1),"Visible long cards form consecutive rows");
+                {
+                var current=shop.cards[pair[0]].rectTransform;
+                var next=shop.cards[pair[1]].rectTransform;
+                float cardHeight=current.anchorMax.y-current.anchorMin.y;
+                Assert.That((current.anchorMin.y-next.anchorMin.y)/cardHeight,Is.EqualTo(248f/234f).Within(.001f),
+                    "Adjacent 234-unit cards have a 14-unit gap at every scroll-content height");
+            }
             var confirmationWasOpen=shop.confirmation.gameObject.activeSelf;
             shop.OpenPurchase("appearance");shop.OpenPurchase("auto-power");
             Assert.That(shop.confirmation.gameObject.activeSelf,Is.EqualTo(confirmationWasOpen));

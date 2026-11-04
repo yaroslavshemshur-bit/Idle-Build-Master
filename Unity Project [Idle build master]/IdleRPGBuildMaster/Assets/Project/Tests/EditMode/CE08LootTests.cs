@@ -32,7 +32,7 @@ namespace IBM.Tests.EditMode
         {
             var s=f.Cleared(location);var random=Random(procedural,named);var result=f.Rewards.Resolve(f.Catalog.Encounters[s.Combat.EncounterId],s,random);
             Assert.That(result.Items.Count,Is.EqualTo((procedural?1:0)+(named?1:0)));Assert.That(result.Items.Count(i=>i.Procedural),Is.EqualTo(procedural?1:0));
-            Assert.That(result.Items.Count(i=>!i.Procedural),Is.EqualTo(named?1:0));Assert.That(random.Units,Is.EqualTo(procedural?4:2));Assert.That(random.Bounded,Is.EqualTo(procedural?1:0));
+            Assert.That(result.Items.Count(i=>!i.Procedural),Is.EqualTo(named?1:0));Assert.That(random.Units,Is.EqualTo(procedural?4:2));Assert.That(random.Bounded,Is.EqualTo(procedural?3:0),"Primary roll, multiplier chance, then multiplier selection when the scripted draw succeeds.");
             if(named){var item=result.Items.Single(i=>!i.Procedural);Assert.That(item.DefinitionId,Is.EqualTo(Id(f.Fragments[location-2].contentId)));Assert.That(item.AffixIds,Is.Empty);}
             if(procedural)Assert.That(result.Items.Single(i=>i.Procedural).AffixIds.Count,Is.EqualTo(1));
             if(procedural&&named)Assert.That(ReferenceEquals(result.Items[0],result.Items[1]),Is.False);

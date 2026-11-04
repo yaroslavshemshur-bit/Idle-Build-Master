@@ -100,14 +100,43 @@ namespace IBM.Application
             draft.Run.SelectedStageId=command.StageId;draft.Run.AutoPush=false;
             draft.Account.DiscoveredStages.Add(command.StageId);
             GameNumber? retainedHp=null;
+            ActorState downedHero=null;
+            ScheduledEvent? recovery=null;
+            var downedStartedAt=draft.Combat.DownedStartedAt;
+            var downedPolicy=draft.Combat.DownedAttackPolicy;
             foreach(var actor in draft.Combat.Actors)
-                if(actor.IsHero && actor.Life==ActorLifeState.Alive)retainedHp=actor.Hp;
+                if(actor.IsHero)
+                {
+                    if(actor.Life==ActorLifeState.Alive)retainedHp=actor.Hp;
+                    else if(actor.Life==ActorLifeState.Downed)downedHero=actor.Copy();
+                }
+            if(downedHero!=null)
+                foreach(var entry in draft.Combat.PendingEvents)
+                    if(entry.Kind==ScheduledEventKind.Revive&&entry.Owner.Value==downedHero.InstanceId)
+                    {recovery=entry;break;}
             draft.Combat=new CombatState{Time=draft.Combat.Time};
             var stage=_catalog.Stages[command.StageId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             int Priority(string key)=>checked((int)balance.Require(new ContentId(key),BalanceValueKind.Integer).Number.ToBoundedDouble());
             draft.Combat=new CatalogEncounterFactory(_catalog,balance,Priority("gameplay.priority.attack"),Priority("gameplay.priority.boss")).Prepare(draft).Combat;
+            if(downedHero!=null)
+            {
+                if(!recovery.HasValue)throw new InvalidOperationException("Downed hero has no recovery event.");
+                // Travel abandons the old encounter, while recovery remains on its
+                // original simulation clock. A fresh encounter starts after revival.
+                draft.Combat.Active=false;
+                draft.Combat.EncounterRewardClaimed=true;
+                draft.Combat.Actors[0]=downedHero;
+                draft.Combat.DownedStartedAt=downedStartedAt;
+                draft.Combat.DownedAttackPolicy=downedPolicy;
+                draft.Combat.PendingEvents.Clear();
+                var oldRecovery=recovery.Value;
+                draft.Combat.PendingEvents.Add(new ScheduledEvent(oldRecovery.Due,oldRecovery.PhasePriority,1,
+                    oldRecovery.Kind,oldRecovery.Owner,oldRecovery.OwnerRevision,oldRecovery.DefinitionId));
+                draft.Combat.NextScheduleSequence=2;
+                return null;
+            }
             if(retainedHp.HasValue)
             {
                 var hero=draft.Combat.Actors[0];

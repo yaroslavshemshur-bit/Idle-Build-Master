@@ -14,28 +14,63 @@ namespace IBM.Presentation.UI
         public RectTransform socket,rewardPanel;
         public CollectionData Data {get;private set;}
         public event Action<string> Inspect;
+        public event Action<string,int> Claim;
         float baseHeight=210,width;
-        CollectionClaimGuard inspectGuard;
-        void Awake(){inspectGuard=inspect.gameObject.AddComponent<CollectionClaimGuard>();if(Data!=null)inspectGuard.Bind(Data.Definition.Id);inspect.onClick.AddListener(()=>{if(Data!=null&&inspectGuard.Consume())Inspect?.Invoke(Data.Definition.Id);});}
+        CollectionClaimGuard inspectGuard,rewardGuard;
+        Button rewardButton;
+        Image rowFace,rewardFace;
+        Sprite normalReward;
+        Outline readyOutline;
+
+        void Awake()=>EnsureButtons();
+
+        void EnsureButtons()
+        {
+            if(rewardButton!=null)return;
+            inspectGuard=inspect.gameObject.AddComponent<CollectionClaimGuard>();
+            inspect.onClick.AddListener(()=>{if(Data!=null&&inspectGuard.Consume())Inspect?.Invoke(Data.Definition.Id);});
+            rowFace=GetComponent<Image>();
+            readyOutline=rowFace.gameObject.AddComponent<Outline>();
+            readyOutline.effectColor=new Color32(209,148,48,255);
+            readyOutline.effectDistance=new Vector2(3,-3);
+            rewardFace=rewardPanel.GetComponent<Image>();
+            normalReward=rewardFace.sprite;
+            rewardButton=rewardPanel.gameObject.AddComponent<Button>();
+            rewardButton.targetGraphic=rewardFace;
+            rewardButton.transition=Selectable.Transition.None;
+            rewardGuard=rewardPanel.gameObject.AddComponent<CollectionClaimGuard>();
+            rewardButton.onClick.AddListener(()=>{
+                if(Data!=null&&Data.Available>0&&rewardGuard.Consume())Claim?.Invoke(Data.Definition.Id,Data.Claimed+1);
+            });
+            rewardPanel.SetAsLastSibling();
+        }
+
         public void Bind(CollectionsCatalog catalog,CollectionData data)
         {
+            EnsureButtons();
             Data=data;baseHeight=catalog.rowHeight;var d=data.Definition;
-            inspectGuard?.Bind(d.Id);
+            inspectGuard.Bind(d.Id);
+            rewardGuard.Bind(d.Id+":"+(data.Claimed+1));
+            bool ready=data.Available>0;
+            rewardButton.interactable=ready;
+            rewardFace.raycastTarget=ready;
+            rewardFace.sprite=ready?catalog.ClaimButton:normalReward;
+            readyOutline.enabled=ready;
+            rowFace.color=ready?new Color32(255,233,165,255):Color.white;
             title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.DisplayIcon(d.Id);
             icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
-            state.text=d.Unique?CollectionsPanelPresenter.T(data.Earned==0?"notfound":data.Complete?"received":"found"):
-                data.Available>0?CollectionsPanelPresenter.T("ready"):CollectionsPanelPresenter.T("tier")+" "+data.Claimed+" / "+d.Thresholds.Count;
+            state.text=CollectionsPanelPresenter.ShortSource(d);
             if(!data.SourceImplemented)state.text=CollectionsPanelPresenter.T("source.unavailable");
-            check.gameObject.SetActive(data.Complete||d.Unique&&data.Earned>0);
+            check.gameObject.SetActive(data.Complete);
             int tier=data.Available>0?data.Claimed+1:Math.Min(data.Earned+1,d.Thresholds.Count);
             long threshold=d.Thresholds[tier-1];
             bar.gameObject.SetActive(!d.Unique&&!data.Complete);
             bar.Set((float)Math.Min(1,(double)data.Counter/threshold),data.Available>0?catalog.progressGreen:catalog.progressBlue);
             progress.text=Math.Min(data.Counter,threshold).ToString("N0",UiNumber.Culture(GameLocalization.Language))+" / "+threshold.ToString("N0",UiNumber.Culture(GameLocalization.Language));
-            if(data.Complete&&!d.Unique)state.text=CollectionsPanelPresenter.T("complete");
-            rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":d.Unique||data.Available>0?"reward.short":"next");
+            if(data.Complete)state.text+=" · "+CollectionsPanelPresenter.T("claimed.short");
+            rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":ready?"ready":d.Unique?"reward.short":"next");
             reward.text=data.Complete?CollectionsPanelPresenter.TrackValue(data):CollectionsPanelPresenter.RewardValue(d,tier);
-            rewardIcon.sprite=catalog.BonusIcon(data.Complete?d.Bonus:d.Rewards[tier-1].Bonus);
+            rewardIcon.sprite=catalog.BonusIcon(d.Rewards[tier-1].Bonus);
             Reflow();
         }
         void LateUpdate(){if(Mathf.Abs(((RectTransform)transform).rect.width-width)>1)Reflow();}

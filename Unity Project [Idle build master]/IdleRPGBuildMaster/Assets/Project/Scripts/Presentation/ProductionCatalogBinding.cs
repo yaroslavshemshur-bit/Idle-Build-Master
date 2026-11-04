@@ -34,7 +34,7 @@ namespace IBM.Presentation
         }
 
         public GameSession CreateSession(GameState state,ShopCatalog shop=null) =>
-            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true);
+            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true);
 
         public SaveCoordinator CreateSaves(ISaveStore store) =>
             new SaveCoordinator(Codec, store, Content, Versions);

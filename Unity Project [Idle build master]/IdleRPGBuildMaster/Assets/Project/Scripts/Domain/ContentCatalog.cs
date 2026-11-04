@@ -196,6 +196,9 @@ namespace IBM.Domain
         public IReadOnlyDictionary<ContentId, AffixDefinition> Affixes { get; }
         public AffixRepeatPolicy AffixRepeatPolicy { get; }
         public string MechanicalHash { get; }
+        // Exact pre-extension hash, for saves whose only content difference is
+        // the newly appended multiplier affix definitions.
+        public string LegacyAffixMechanicalHash { get; }
         public string BalanceHash { get; }
         public BalanceCatalog Balance { get; }
         public ContentId StartingStageId { get; }
@@ -230,7 +233,9 @@ namespace IBM.Domain
             ValidateReferences();
             if (!Stages.ContainsKey(StartingStageId)) throw new ArgumentException("Starting Stage is missing: " + StartingStageId);
             BalanceHash = balance?.MechanicalHash;
-            MechanicalHash = ComputeHash(BalanceHash);
+            MechanicalHash = ComputeHash(BalanceHash, true);
+            foreach (var affix in Affixes.Values)
+                if (affix.Multiplier) { LegacyAffixMechanicalHash = ComputeHash(BalanceHash, false); break; }
         }
 
         private static IReadOnlyDictionary<ContentId, T> Map<T>(IEnumerable<T> values, Func<T, ContentId> id, string kind)
@@ -336,7 +341,7 @@ namespace IBM.Domain
             marks[id] = 2;
         }
 
-        private string ComputeHash(string balanceHash)
+        private string ComputeHash(string balanceHash, bool includeMultiplierAffixes)
         {
             var text = new StringBuilder();
             if (!string.IsNullOrEmpty(balanceHash)) text.Append("B|").Append(balanceHash).Append('\n');
@@ -385,8 +390,13 @@ namespace IBM.Domain
                 text.Append("X|").Append(value.PowerId).Append('|').Append(value.Multiplier).Append('\n');
             text.Append("AFFIX_REPEAT|").Append((int)AffixRepeatPolicy).Append('\n');
             foreach (var value in Affixes.Values)
+            {
+                if (!includeMultiplierAffixes && value.Multiplier) continue;
                 text.Append("AFFIX|").Append(value.Id).Append('|').Append((int)value.Target).Append('|')
-                    .Append(value.MagnitudePerPower).Append('|').Append(value.Primary).Append('\n');
+                    .Append(value.MagnitudePerPower).Append('|').Append(value.Primary);
+                if (value.Multiplier) text.Append("|Multiplier");
+                text.Append('\n');
+            }
             using (var sha = SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(text.ToString()))).Replace("-", "").ToLowerInvariant();
         }

@@ -24,7 +24,7 @@ namespace IBM.Tests.EditMode
             var s=f.State();s.Run.CompletedStages.Remove(Id("location-03.boss"));s.Run.CompletedStageOrder.Remove(Id("location-03.boss"));CE11Fixture.Set(s.Run,"SelectedStageId",Id("location-03.boss"));CE11Fixture.Set(s.Run,"AutoPush",autoPush);
             var session=new GameSession(s,f.Catalog);Assert.That(Accessible(session,"location-04.stage-01"),Is.False);Assert.That(session.Execute(new SelectStageCommand("before",s.Revision,Id("location-04.stage-01"))).Status,Is.EqualTo(CommandStatus.Rejected));
             s=f.Cleared(f.Prepare(session.CaptureAtSafePoint()));session=new GameSession(s,f.Catalog);session.ResolveEncounterClear(f.Rewards);s=Reload(session.CaptureAtSafePoint());session=new GameSession(s,f.Catalog);
-            Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id(autoPush?"location-04.stage-01":"location-03.boss")));Assert.That(s.Combat.Active,Is.False);Assert.That(Accessible(session,"location-04.stage-01"),Is.True);var b=Encode(s);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(b));
+            Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id(autoPush?"location-04.stage-01":"location-03.stage-10")));Assert.That(s.Combat.Active,Is.False);Assert.That(Accessible(session,"location-04.stage-01"),Is.True);var b=Encode(s);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(b));
             Assert.That(session.Execute(new FarmStageCommand("enter",s.Revision,s.Run.RunId,s.Run.SelectedStageId.Value,Id("location-04.stage-01")),purchaseBalance:f.Balance).Status,Is.EqualTo(CommandStatus.Applied));s=Reload(session.CaptureAtSafePoint());Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id("location-04.stage-01")));Assert.That(s.Combat.Active,Is.True);Assert.That(s.Run.AutoPush,Is.False);
         }
         [Test] public void ResetKeepsAmplifierRightsAndDiscoveryButRequiresNewRunBoss3()
@@ -39,13 +39,20 @@ namespace IBM.Tests.EditMode
             CE11Fixture.Set(s.Run,"SelectedStageId",Id("location-03.boss"));s=f.Cleared(f.Prepare(s));session=new GameSession(s,f.Catalog);session.ResolveEncounterClear(f.Rewards);session=new GameSession(Reload(session.CaptureAtSafePoint()),f.Catalog);Assert.That(Accessible(session,"location-04.stage-01"),Is.True);Assert.That(Accessible(session,"location-04.boss"),Is.False);
         }
         [TestCase(false)][TestCase(true)]
-        public void RealBoss4KillLeavesTerminalLoopIdleWithoutRewardsOrFifthLocationAndStopsAutoPush(bool autoPush)
+        public void RealBoss4KillStartsPreviousFarmWithoutBossReplayOrFifthLocation(bool autoPush)
         {
             var s=f.BossReady();CE11Fixture.Set(s.Run,"AutoPush",autoPush);CE06Fixture.Primary(s,PrimaryStatKind.Strength,1000000000000000000L);CE06Fixture.Primary(s,PrimaryStatKind.Vitality,1000000000000000L);CE06Fixture.Primary(s,PrimaryStatKind.Dexterity,1000000000000L);
-            var session=new GameSession(s,f.Catalog);var loop=Loop(session);for(int i=0;i<15&&!session.CaptureAtSafePoint().Run.CompletedStages.Contains(Id("location-04.boss"));i++)loop.Advance(SimDuration.FromSeconds(1));
-            s=Reload(session.CaptureAtSafePoint());Assert.That(s.Run.CompletedStages.Contains(Id("location-04.boss")),Is.True);Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id("location-04.boss")));Assert.That(s.Combat.Active,Is.False);Assert.That(s.Combat.EncounterRewardClaimed,Is.True);Assert.That(s.Combat.Actors.Single(a=>!a.IsHero).DefinitionId,Is.EqualTo(Id("location-04.citadel-warden")));Assert.That(s.Combat.Actors.Single(a=>!a.IsHero).Life,Is.EqualTo(ActorLifeState.Dead));Assert.That(s.Run.Exp,Is.EqualTo(CE11Fixture.N(78400)));Assert.That(s.Run.Inventory.Count,Is.EqualTo(1));Assert.That(f.Catalog.Locations.Count,Is.EqualTo(4));
-            session=new GameSession(s,f.Catalog);loop=Loop(session);var bytes=Encode(session.CaptureAtSafePoint());for(int i=0;i<5;i++){Assert.That(loop.Advance(SimDuration.FromSeconds(3600)),Is.Null);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));}s=Reload(session.CaptureAtSafePoint());Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
-            Assert.That(s.Run.AutoPush,Is.False,"CE03 finalBoundary.stopAutoPush and World After Boss4 require the terminal flag to stop");
+            var session=new GameSession(s,f.Catalog);var loop=Loop(session);for(int i=0;i<15&&!session.CaptureAtSafePoint().Run.CompletedStages.Contains(Id("location-04.boss"));i++)
+            {
+                loop.Advance(SimDuration.FromSeconds(1));
+                var battle=session.CaptureAtSafePoint().Combat;
+                if(!battle.Active && !battle.EncounterRewardClaimed)session.ResolveEncounterClear(f.Rewards);
+            }
+            s=Reload(session.CaptureAtSafePoint());Assert.That(s.Run.CompletedStages.Contains(Id("location-04.boss")),Is.True);Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id("location-04.stage-10")));Assert.That(s.Combat.Active,Is.False);Assert.That(s.Combat.EncounterRewardClaimed,Is.True);Assert.That(s.Combat.Actors.Single(a=>!a.IsHero).DefinitionId,Is.EqualTo(Id("location-04.citadel-warden")));Assert.That(s.Combat.Actors.Single(a=>!a.IsHero).Life,Is.EqualTo(ActorLifeState.Dead));Assert.That(s.Run.Exp,Is.EqualTo(CE11Fixture.N(78400)));Assert.That(s.Run.Inventory.Count,Is.EqualTo(1));Assert.That(f.Catalog.Locations.Count,Is.EqualTo(4));
+            Assert.That(s.Run.AutoPush,Is.False,"Terminal Boss clear stops Auto Push before repeatable farming");
+            session=new GameSession(s,f.Catalog);var bytes=Encode(s);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
+            loop=Loop(session);Assert.That(loop.Advance(SimDuration.FromSeconds(0)),Is.Not.Null);
+            s=Reload(session.CaptureAtSafePoint());Assert.That(s.Combat.Active,Is.True);Assert.That(s.Combat.EncounterId,Is.EqualTo(Id("location-04.encounter-100")));Assert.That(s.Run.CompletedStages.Contains(Id("location-04.boss")),Is.True);Assert.That(s.Run.AutoPush,Is.False);Assert.That(f.Catalog.Locations.Count,Is.EqualTo(4));
         }
         [Test] public void CompletedBoss4AllowsManualOrdinaryFarmAndResetWithoutReplay()
         {

@@ -97,6 +97,8 @@ namespace IBM.Application
             bool stat=q.Product=="str"||q.Product=="vit"||q.Product=="agi"||q.Product=="dex";
             if(stat&&RequiresBuildTransition(draft.Combat)&&transition==null)return "LiveBuildPolicyRequired";
             draft.Account.Rewards.Balance=AccountRewards.Debit(draft.Account.Rewards.Balance,q.Price);
+            var rewards=draft.Account.Rewards;
+            rewards.CrystalsSpent=q.Price>long.MaxValue-rewards.CrystalsSpent?long.MaxValue:rewards.CrystalsSpent+q.Price;
             draft.Account.Shop.Set(q.Product,checked(level+1));
             if(q.Product=="instant-reset")draft.Account.ResetPoints=draft.Account.ResetPoints.Add(q.ResetAward);
             if(stat&&RequiresBuildTransition(draft.Combat))transition.Apply(_state.Copy(),draft,"shop."+q.Product);

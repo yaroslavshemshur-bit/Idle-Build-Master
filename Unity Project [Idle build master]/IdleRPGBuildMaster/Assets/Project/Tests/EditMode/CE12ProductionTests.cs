@@ -75,13 +75,17 @@ namespace IBM.Tests.EditMode
             Assert.That(state.Account.Shop.Rare,Is.EqualTo(1));
             Assert.That(state.Account.ResetPoints,Is.EqualTo(CE12Fixture.N(400)));Assert.That(state.Account.Rewards.Balance,Is.EqualTo(700));
         }
-        [TestCase("P001",true)][TestCase("P025",false)]
-        public void RecallOnlyConsumesOffersContainingTheLastChosenPower(string previous,bool repeats)
+        [TestCase("P001")][TestCase("P025")]
+        public void RecallOnlyConsumesOffersContainingTheLastChosenPower(string previous)
         {
             var state=f.State();state.Account.Shop.AutoPower=1;state.Account.Shop.LastPower=previous;
             state.Account.UnlockedPowers.Add(Id(previous));
             var mark=Id("location-01.starter-choice");
             state.Run.TriggeredMilestones.Add(mark);state.Run.PendingPowerChoiceMilestones.Add(mark);
+            var preview=f.Reload(state);preview.Account.Shop.AutoPower=0;
+            var previewSession=f.Binding.CreateSession(preview);
+            var sampled=previewSession.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(f.Catalog,f.Balance));
+            bool repeats=sampled.Options.Contains(Id(previous));
             var session=f.Binding.CreateSession(state);
             f.Loop(session).Advance(SimDuration.FromSeconds(0));
             var result=f.Reload(session.CaptureAtSafePoint());

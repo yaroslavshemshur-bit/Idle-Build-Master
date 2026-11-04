@@ -18,7 +18,7 @@ namespace IBM.Presentation.UI
         public static bool Done(AccountRewards r)=>r.ActiveClaimed;
         public static string Countdown(long ticks)
         {long seconds=Math.Max(0,AccountRewards.RequiredTicks-Math.Max(0,ticks)+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
-        static string T(string ru,string en)=>GameLocalization.Language=="ru"?ru:en;
+        static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
         public void Bind(HeroScreenView owner,HeroScreenCatalog skin,IRewardsScreenPort source,Func<bool> canOpen)
         {view=owner;catalog=skin;port=source;allowed=canOpen;button.onClick.RemoveListener(Click);button.onClick.AddListener(Click);Refresh();}
         public void Click()

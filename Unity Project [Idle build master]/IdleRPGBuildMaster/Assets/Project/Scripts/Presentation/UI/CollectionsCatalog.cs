@@ -13,6 +13,8 @@ namespace IBM.Presentation.UI
         public float rowHeight=210,rowSpacing=10;
         public Sprite panel,inset,brown,selected,normal,progressBack,progressBlue,progressGreen,check,info;
         public Sprite exp,vit,reset,portable;
+        Sprite claimButton;
+        public Sprite ClaimButton=>claimButton!=null?claimButton:(claimButton=Resources.Load<Sprite>("InfoPopup/button_gold"));
         readonly Dictionary<string,Sprite> displayIcons=new Dictionary<string,Sprite>();
         public Sprite Icon(string id){foreach(var e in entries)if(e.id==id)return e.icon;return null;}
         // Crop data is authored against the source sprite. Platform packing or resizing
@@ -27,6 +29,7 @@ namespace IBM.Presentation.UI
         }
         public Sprite DisplayIcon(string id)
         {
+            if(id==CollectionRules.SpendingId)return Resources.Load<Sprite>("CrystalStore/pouch");
             if(displayIcons.TryGetValue(id,out var cached)&&cached!=null)return cached;
             foreach(var e in entries)if(e.id==id)
             {
@@ -37,7 +40,7 @@ namespace IBM.Presentation.UI
             }
             return null;
         }
-        public Sprite BonusIcon(CollectionBonus bonus)=>bonus==CollectionBonus.Exp?exp:bonus==CollectionBonus.Vitality?vit:bonus==CollectionBonus.PortableEquip?portable:reset;
+        public Sprite BonusIcon(CollectionBonus bonus)=>bonus==CollectionBonus.Crystals?shared.Sprite("crystal"):bonus==CollectionBonus.CarrySlot?portable:bonus==CollectionBonus.Exp?exp:bonus==CollectionBonus.Vitality?vit:bonus==CollectionBonus.PortableEquip?portable:reset;
         void OnDisable(){foreach(var sprite in displayIcons.Values)if(sprite!=null){if(UnityEngine.Application.isPlaying)Destroy(sprite);else DestroyImmediate(sprite);}displayIcons.Clear();}
     }
 }

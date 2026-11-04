@@ -12,9 +12,8 @@ namespace IBM.Presentation.UI
             {
                 presenter.enabled=false;
                 var view=presenter.view;
-                bool ru=GameLocalization.Language=="ru";
-                string title=ru?"Сохранение не открыто":"Saved profile not opened";
-                string body=ru?"Эта версия игры не может безопасно открыть сохранение. Файлы оставлены без изменений. Закройте игру и используйте совместимую сборку.":"This version cannot safely open the saved profile. Its files are unchanged. Close the game and use a compatible build.";
+                string title=GameLocalization.LegacyText("Сохранение не открыто","Saved profile not opened");
+                string body=GameLocalization.LegacyText("Эта версия игры не может безопасно открыть сохранение. Файлы оставлены без изменений. Закройте игру и используйте совместимую сборку.","This version cannot safely open the saved profile. Its files are unchanged. Close the game and use a compatible build.");
                 Canvas.ForceUpdateCanvases();
                 var popup=InformationPopup.Ensure(view,presenter.catalog);
                 popup.Show("save-recovery",()=>new InformationContent(title,body));

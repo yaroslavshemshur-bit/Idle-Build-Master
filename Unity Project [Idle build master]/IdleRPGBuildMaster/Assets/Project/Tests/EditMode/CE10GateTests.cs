@@ -15,7 +15,7 @@ namespace IBM.Tests.EditMode
                 var s=f.State();CE10Fixture.Set(s.Run,"AutoPush",autoPush);s.Run.CompletedStages.Remove(CE10Fixture.Id("location-02.boss"));s.Run.CompletedStageOrder.Remove(CE10Fixture.Id("location-02.boss"));CE10Fixture.Set(s.Run,"SelectedStageId",CE10Fixture.Id("location-02.boss"));
                 var session=new GameSession(s,f.Catalog);Assert.That(session.Execute(new SelectStageCommand("before",session.ReadView().Revision,CE10Fixture.Id("location-03.stage-01"))).Status,Is.EqualTo(CommandStatus.Rejected));
                 s=f.Cleared(f.Prepare(session.CaptureAtSafePoint()));session=new GameSession(s,f.Catalog);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.True);
-                Assert.That(session.ReadView().SelectedStageId,Is.EqualTo(CE10Fixture.Id(autoPush?"location-03.stage-01":"location-02.boss")));Assert.That(session.ReadView().EncounterActive,Is.False);
+                Assert.That(session.ReadView().SelectedStageId,Is.EqualTo(CE10Fixture.Id(autoPush?"location-03.stage-01":"location-02.stage-10")));Assert.That(session.ReadView().EncounterActive,Is.False);
                 Assert.That(session.Execute(new SelectStageCommand("after",session.ReadView().Revision,CE10Fixture.Id("location-03.stage-01"))).Status,Is.EqualTo(CommandStatus.Applied),"Boss2 clear must open Location03 in this run");
             }
         }
@@ -25,7 +25,7 @@ namespace IBM.Tests.EditMode
             {
                 var s=f.BossReady();CE10Fixture.Set(s.Run,"AutoPush",autoPush);var session=new GameSession(s,f.Catalog);Assert.That(session.Execute(new SelectStageCommand("before",session.ReadView().Revision,CE10Fixture.Id("fixture.ce10.next-stage"))).Status,Is.EqualTo(CommandStatus.Rejected));
                 s=f.Cleared(f.Prepare(session.CaptureAtSafePoint()));session=new GameSession(s,f.Catalog);Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.True);
-                Assert.That(session.ReadView().SelectedStageId,Is.EqualTo(CE10Fixture.Id(autoPush?"fixture.ce10.next-stage":"location-03.boss")));Assert.That(session.ReadView().EncounterActive,Is.False);
+                Assert.That(session.ReadView().SelectedStageId,Is.EqualTo(CE10Fixture.Id(autoPush?"fixture.ce10.next-stage":"location-03.stage-10")));Assert.That(session.ReadView().EncounterActive,Is.False);
                 Assert.That(session.Execute(new SelectStageCommand("after",session.ReadView().Revision,CE10Fixture.Id("fixture.ce10.next-stage"))).Status,Is.EqualTo(CommandStatus.Applied),"Boss3 clear must open the next location, no CE11 content is authored by this witness");
             }
         }
@@ -76,7 +76,7 @@ namespace IBM.Tests.EditMode
         {
             using(var f=new CE10Fixture())
             {
-                var s=f.Cleared(f.Prepare(f.BossReady()));var session=new GameSession(s,f.Catalog);session.ResolveEncounterClear(f.Rewards);s=Reload(session.CaptureAtSafePoint(),f);Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id("location-03.boss")));Assert.That(s.Combat.Active,Is.False);Assert.That(f.Catalog.Locations.Count,Is.EqualTo(3));
+                var s=f.Cleared(f.Prepare(f.BossReady()));var session=new GameSession(s,f.Catalog);session.ResolveEncounterClear(f.Rewards);s=Reload(session.CaptureAtSafePoint(),f);Assert.That(s.Run.SelectedStageId,Is.EqualTo(Id("location-03.stage-10")));Assert.That(s.Run.AutoPush,Is.False);Assert.That(s.Combat.Active,Is.False);Assert.That(f.Catalog.Locations.Count,Is.EqualTo(3));
             }
         }
     }

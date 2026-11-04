@@ -81,6 +81,14 @@ namespace IBM.Presentation.UI
         WorldStageData FindStage(string id)=>Data?.Locations.SelectMany(x=>x.Stages).FirstOrDefault(x=>x.Id==id);
         public bool OpenSource(string stage)
         {Refresh();var row=FindStage(stage);if(row==null)return false;OpenLocation(row.LocationId);SelectStage(stage);return true;}
+        public void OpenCurrent()
+        {
+            Refresh();
+            var current=FindStage(Data?.CurrentStageId);
+            if(current==null)return;
+            SelectedStageId=current.Id;
+            OpenLocation(current.LocationId);
+        }
         public void OpenLocation(string id)
         {
             var location=Data?.Locations.FirstOrDefault(x=>x.Id==id);if(location==null)return;

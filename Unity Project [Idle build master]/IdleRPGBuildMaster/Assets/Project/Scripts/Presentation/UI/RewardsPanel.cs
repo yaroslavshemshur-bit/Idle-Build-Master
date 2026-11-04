@@ -15,7 +15,7 @@ namespace IBM.Presentation.UI
         RectTransform overlay,card;TMP_Text heading,body,openLabel,dailyLabel,achievementsLabel,retryLabel;
         readonly Button[] claims=new Button[2];readonly TMP_Text[] claimLabels=new TMP_Text[2];
         Button retry;bool achievements;
-        static string T(string ru,string en)=>GameLocalization.Language=="ru"?ru:en;
+        static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
         static RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
         static void Place(RectTransform r,float x,float y,float w,float h)

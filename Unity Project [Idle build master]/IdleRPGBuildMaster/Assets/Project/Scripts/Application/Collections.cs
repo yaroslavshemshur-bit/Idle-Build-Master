@@ -4,17 +4,19 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip }
+    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip, Crystals, CarrySlot }
     // One immutable reward per tier: a factor OR an unlock, never a bundle.
     public sealed class CollectionTierReward
     {
         public CollectionBonus Bonus {get;}
         public double Factor {get;}
         public GameNumber NumberFactor {get;}
-        public CollectionTierReward(CollectionBonus bonus,double factor,GameNumber numberFactor)
+        public long Crystals {get;}
+        public CollectionTierReward(CollectionBonus bonus,double factor,GameNumber numberFactor,long crystals=0)
         {
             if(bonus==CollectionBonus.PortableEquip&&(factor!=1||numberFactor!=GameNumber.One))throw new ArgumentException("An unlock cannot also grant a stat factor.");
-            Bonus=bonus;Factor=factor;NumberFactor=numberFactor;
+            if(crystals<0||crystals>0&&bonus!=CollectionBonus.Crystals)throw new ArgumentException("Invalid crystal reward.");
+            Bonus=bonus;Factor=factor;NumberFactor=numberFactor;Crystals=crystals;
         }
     }
     // Authored starter mechanics from Docs/Content/Collections.md. No Unity/UI dependency.
@@ -47,10 +49,22 @@ namespace IBM.Application
     public static class CollectionRules
     {
         public const int Version=3;
+        public const string SpendingId="C025";
+        static readonly long[] spendingAmounts = {5,10,20,25,30,40,60,75,100,150,200,0};
+        public static bool EarnedCarrySlot(AccountState account)=>Claimed(account,SpendingId)==spendingAmounts.Length;
+        static CollectionDefinition SpendingTrack()
+        {
+            var track=new CollectionDefinition(SpendingId,null,null,CollectionBonus.Crystals,100,
+                50,150,300,500,800,1200,1800,2500,3500,5000,7500,10000);
+            for(int i=0;i<spendingAmounts.Length-1;i++)
+                track=track.WithReward(i+1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,spendingAmounts[i]));
+            return track.WithReward(spendingAmounts.Length,new CollectionTierReward(CollectionBonus.CarrySlot,1,GameNumber.One));
+        }
         public static readonly IReadOnlyList<CollectionDefinition> All=Array.AsReadOnly(new[] {
             new CollectionDefinition("C001",null,"location-01.stage-01",CollectionBonus.Exp,101,10,100,1000,10000,100000),
             new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)),
             new CollectionDefinition("C003",null,"location-01.boss",CollectionBonus.Reset,102,1,3,10,30,100),
+            SpendingTrack(),
             new CollectionDefinition("C004",null,null,CollectionBonus.Exp,101,10,100,1000,10000,100000),
             new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-01",CollectionBonus.Vitality,110,1),
             new CollectionDefinition("C006","quarry-sigil","location-02.stage-01",CollectionBonus.Exp,105,1),
@@ -71,10 +85,10 @@ namespace IBM.Application
             new CollectionDefinition("C021","sunstone-edge","location-07.stage-01",CollectionBonus.Exp,105,1),
             new CollectionDefinition("C022","solar-focus","location-07.stage-06",CollectionBonus.Exp,105,1),
             new CollectionDefinition("C023","elder-root","location-08.stage-01",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C024","ruin-helm","location-08.stage-06",CollectionBonus.Vitality,105,1)
+            new CollectionDefinition("C024","ruin-helm","location-08.stage-06",CollectionBonus.Vitality,105,1),
         });
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
-        public static long Counter(AccountState account,string id)=>id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        public static long Counter(AccountState account,string id)=>id==SpendingId?account.Rewards.CrystalsSpent:id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
         public static int Earned(AccountState account,CollectionDefinition d)
         {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t)n++;return n;}
@@ -185,6 +199,9 @@ namespace IBM.Application
                 if(command.Tier!=claimed+1||command.Tier>CollectionRules.Earned(draft.Account,d))return "CollectionRewardUnavailable";
                 draft.Account.CollectionClaims[new ContentId(d.Id)]=command.Tier;
             }
+            for(int tier=CollectionRules.Claimed(_state.Account,CollectionRules.SpendingId)+1;
+                tier<=CollectionRules.Claimed(draft.Account,CollectionRules.SpendingId);tier++)
+                draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,CollectionRules.Find(CollectionRules.SpendingId).Rewards[tier-1].Crystals);
             draft.Account.Rewards.Collections(draft.Account);
             if(RequiresBuildTransition(draft.Combat)&&CollectionRules.Factor(_state.Account,CollectionBonus.Vitality)!=CollectionRules.Factor(draft.Account,CollectionBonus.Vitality))
             {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}

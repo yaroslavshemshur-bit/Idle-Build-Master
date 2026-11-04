@@ -172,7 +172,7 @@ namespace IBM.Presentation.UI
         string T(string key)=>GameLocalization.Text(key);
         string F(string key,params object[] values)=>string.Format(CultureInfo.InvariantCulture,T(key),values);
         string ItemName(EquippedItemData item)=>GameLocalization.Text(item.DefinitionId,T(item.Procedural?"equipment.item."+item.Slot:"equipment.named"));
-        string Chance(double value)=>(value*100).ToString("0.##",CultureInfo.InvariantCulture)+"%";
+        string Chance(double value)=>(value*100).ToString("0.#",UiNumber.Culture(GameLocalization.Language))+"%";
         public void Render()
         {
             Wire();if(catalog==null||Data==null)return;RenderCarryControls();

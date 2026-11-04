@@ -330,12 +330,13 @@ namespace IBM.Tests.EditMode
             Assert.That(actions.Count,Is.EqualTo(1));
             Assert.That(rolls.Count,Is.Zero);
         }
-        [Test] public void P021FatalIncomingHitPausesEnemyEffectAndRoundtrips()
+        [Test] public void P021FatalIncomingHitKeepsEnemyEffectClockAndRoundtrips()
         {
             Prepare("P021");
             combat.Actors[0].Hp=GameNumber.Parse("1","-9");
             var hit=Find(r=>r.HeroWasDowned&&r.Combat.Effects.Count==1,3);
-            Assert.That(hit.Combat.PausedEvents.Any(e=>e.Kind==ScheduledEventKind.EffectExpire),Is.True);
+            Assert.That(hit.Combat.PendingEvents.Any(e=>e.Kind==ScheduledEventKind.EffectExpire),Is.True);
+            Assert.That(hit.Combat.PausedEvents.Any(e=>e.Kind==ScheduledEventKind.EffectExpire),Is.False);
             RoundtripAndContinue(hit);
         }
         [Test] public void FrozenSnapshotRetainsCombatTimeEffectsAndEveryRngStream()
