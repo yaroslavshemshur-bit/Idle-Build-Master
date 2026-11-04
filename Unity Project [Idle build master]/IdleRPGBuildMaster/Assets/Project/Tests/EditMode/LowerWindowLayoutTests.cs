@@ -124,15 +124,18 @@ namespace IBM.Tests.EditMode
             {
                 var reference = v.panel.Find("HeroHeader/HeroLabel").GetComponent<TMP_Text>();
                 LowerWindowLayout.Apply(v);
-                var left=new Vector3[4];var right=new Vector3[4];
+                var left=new Vector3[4];
                 ((RectTransform)v.tabs[0].transform).GetWorldCorners(left);
-                ((RectTransform)v.tabs[4].transform).GetWorldCorners(right);
+                var shopArea=(RectTransform)v.dialog.transform.parent;
+                var halfWidth=Mathf.Min(shopArea.rect.width*.94f,shopArea.rect.height*.95f*404/794)*.5f;
+                var shopLeft=shopArea.TransformPoint(shopArea.rect.center-Vector2.right*halfWidth);
+                var shopRight=shopArea.TransformPoint(shopArea.rect.center+Vector2.right*halfWidth);
                 foreach(var overlay in new[]{(RectTransform)v.world.transform,(RectTransform)v.collections.transform})
                 {
                     var edges=new Vector3[4];overlay.GetWorldCorners(edges);
-                    Assert.That(edges[0].x,Is.EqualTo(left[1].x).Within(.02f));
+                    Assert.That(edges[0].x,Is.EqualTo(shopLeft.x).Within(.02f));
                     Assert.That(edges[0].y,Is.EqualTo(left[1].y).Within(.02f));
-                    Assert.That(edges[2].x,Is.EqualTo(right[2].x).Within(.02f));
+                    Assert.That(edges[2].x,Is.EqualTo(shopRight.x).Within(.02f));
                 }
                 var heroCorners = new Vector3[4]; v.panel.GetWorldCorners(heroCorners);
                 var headerCorners = new Vector3[4]; ((RectTransform)reference.transform.parent).GetWorldCorners(headerCorners);

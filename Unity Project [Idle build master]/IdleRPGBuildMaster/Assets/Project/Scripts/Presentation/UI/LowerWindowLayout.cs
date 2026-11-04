@@ -86,13 +86,15 @@ namespace IBM.Presentation.UI
         {
             var shell=(RectTransform)rect.parent;
             var first=(RectTransform)view.tabs[0].transform;
-            var last=(RectTransform)view.tabs[view.tabs.Length-1].transform;
-            var left=shell.InverseTransformPoint(first.TransformPoint(new Vector2(first.rect.xMin,first.rect.yMax)));
-            var right=shell.InverseTransformPoint(last.TransformPoint(last.rect.max));
-            if(shell.rect.width<=0||shell.rect.height<=0||right.x<=left.x)
-            {Bounds(rect,.01f,view.navigation.anchorMax.y,.99f,.865f);return;}
-            var bottomLeft=Rect.PointToNormalized(shell.rect,left);
-            Bounds(rect,bottomLeft.x,bottomLeft.y,Rect.PointToNormalized(shell.rect,right).x,.865f);
+            var storeArea=(RectTransform)view.dialog.transform.parent;
+            float halfWidth=ShopPanel.TreasuryWidth(storeArea.rect)*.5f;
+            if(shell.rect.width<=0||shell.rect.height<=0||halfWidth<=0)return;
+            var center=storeArea.rect.center;
+            var left=shell.InverseTransformPoint(storeArea.TransformPoint(center-Vector2.right*halfWidth));
+            var right=shell.InverseTransformPoint(storeArea.TransformPoint(center+Vector2.right*halfWidth));
+            var bottom=shell.InverseTransformPoint(first.TransformPoint(new Vector2(0,first.rect.yMax)));
+            Bounds(rect,Rect.PointToNormalized(shell.rect,left).x,Rect.PointToNormalized(shell.rect,bottom).y,
+                Rect.PointToNormalized(shell.rect,right).x,.865f);
         }
 
         public static float Header(RectTransform heading, TMP_Text title, HeroScreenCatalog shared, float right = .97f,float height=HeaderFraction)

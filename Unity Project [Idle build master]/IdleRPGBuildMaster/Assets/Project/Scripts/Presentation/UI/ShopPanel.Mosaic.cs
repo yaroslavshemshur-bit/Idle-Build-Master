@@ -77,11 +77,14 @@ namespace IBM.Presentation.UI
             storeRows=Node("Offers",card);
         }
 
+        internal static float TreasuryScale(Rect area)=>Mathf.Min(area.width*.94f/MosaicWidth,area.height*.95f/MosaicHeight);
+        internal static float TreasuryWidth(Rect area)=>MosaicWidth*TreasuryScale(area);
+
         void FitTreasury()
         {
             if(treasuryDesign==null)return;
             var area=storefront.rect;
-            float scale=Mathf.Min(area.width*.94f/MosaicWidth,area.height*.95f/MosaicHeight);
+            float scale=TreasuryScale(area);
             if(scale>0 && !Mathf.Approximately(treasuryDesign.localScale.x,scale))
                 treasuryDesign.localScale=Vector3.one*scale;
         }
