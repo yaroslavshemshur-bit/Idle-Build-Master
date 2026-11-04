@@ -7,6 +7,10 @@ namespace IBM.Presentation.UI
     // Extend the saved Hero content without rebuilding unrelated screens or changing R01 geometry.
     public static class HeroPrimaryParameters
     {
+        static readonly string[] primaryIcons={"str","Heart","agi","Accuracy"};
+        static readonly string[] combatIcons={"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed"};
+        public static Sprite Icon(int index,bool combat)=>Resources.Load<Sprite>("HeroStatIcons/"+(combat?combatIcons:primaryIcons)[index]);
+
         public static void Ensure(HeroScreenView view,HeroScreenCatalog catalog)
         {
             if(view.primaryValues!=null&&view.primaryValues.Length==4)return;
@@ -30,15 +34,22 @@ namespace IBM.Presentation.UI
                 value.enableAutoSizing=true;value.fontSizeMin=16;
                 value.textWrappingMode=TextWrappingModes.NoWrap;value.overflowMode=TextOverflowModes.Overflow;
                 var icon=cell.Find("StatIcon").GetComponent<Image>();
-                icon.sprite=catalog.Sprite(new[]{"str","vit","agi","dex"}[i]);
-                icon.color=Color.black;icon.preserveAspect=true;
+                icon.sprite=Icon(i,false);
+                icon.color=Color.white;icon.preserveAspect=true;
+                view.statInfo[i].transform.parent.Find("Icon").localScale=Vector3.one*.85f;
                 view.primaryValues[i]=value;view.primaryInfo[i]=cell.GetComponent<Button>();
                 view.primaryInfo[i].onClick.RemoveAllListeners();
                 cell.SetSiblingIndex(i);
             }
             // Retain the previous two columns below the new row-major primary rows.
             int[] order={0,4,1,5,2,6,3,7};
-            for(int i=0;i<8;i++)original[order[i]].SetSiblingIndex(4+i);
+            for(int i=0;i<8;i++)
+            {
+                var icon=original[i].Find("StatIcon").GetComponent<Image>();
+                icon.sprite=Icon(i,true);
+                icon.color=Color.white;icon.preserveAspect=true;
+                original[order[i]].SetSiblingIndex(4+i);
+            }
             var grid=content.GetComponent<GridLayoutGroup>();grid.startAxis=GridLayoutGroup.Axis.Horizontal;
             content.GetComponent<ResponsiveStatGrid>().rows=6;
             var panel=(RectTransform)content.parent;

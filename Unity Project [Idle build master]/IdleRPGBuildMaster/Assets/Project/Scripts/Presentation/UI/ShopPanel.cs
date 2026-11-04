@@ -87,6 +87,9 @@ namespace IBM.Presentation.UI
             confirm=MakeButton("Confirm",card,out confirmLabel);LowerWindowLayout.Bounds((RectTransform)confirm.transform,.06f,.08f,.49f,.23f);
             var cancel=MakeButton("Cancel",card,out cancelLabel);cancel.image.sprite=Art("button_outline");LowerWindowLayout.Bounds((RectTransform)cancel.transform,.51f,.08f,.94f,.23f);
             packShortcut=MakeButton("Packs",card,out packShortcutLabel);LowerWindowLayout.Bounds((RectTransform)packShortcut.transform,.18f,.25f,.82f,.36f);
+            var packsChest=Picture("Chest",packShortcut.transform,StoreArt("chest"));
+            LowerWindowLayout.Bounds(packsChest.rectTransform,.045f,.095f,.23f,.905f);
+            LowerWindowLayout.Bounds(packShortcutLabel.rectTransform,.24f,.05f,.95f,.95f);
             LowerWindowLayout.Bounds(confirmationText.rectTransform,.283f,.035f,.973f,.965f);
             offlineWindow=Modal("ShopOfflineReward",out var offlineCard);offlineHeading=ModalHeading(offlineCard);
             offlineText=Label(offlineCard,32);LowerWindowLayout.Bounds(offlineText.rectTransform,.06f,.46f,.94f,.83f);offlineText.enableAutoSizing=true;offlineText.fontSizeMin=24;offlineText.fontSizeMax=32;
@@ -114,7 +117,19 @@ namespace IBM.Presentation.UI
             ButtonAt(closeLabel).onClick.RemoveAllListeners();ButtonAt(closeLabel).onClick.AddListener(CloseOffline);
         }
         static Button ButtonAt(TMP_Text label)=>label.GetComponentInParent<Button>(true);
-        public void SetVisible(bool visible){window.gameObject.SetActive(visible);if(!visible)confirmation.gameObject.SetActive(false);RefreshView(false);}
+        public void SetVisible(bool visible)
+        {
+            bool opening=visible&&!window.gameObject.activeSelf;
+            window.gameObject.SetActive(visible);
+            if(!visible)confirmation.gameObject.SetActive(false);
+            RefreshView(false);
+            if(opening)
+            {
+                var scroll=shopContent.parent.GetComponent<ScrollRect>();
+                scroll.StopMovement();
+                scroll.verticalNormalizedPosition=1;
+            }
+        }
         public bool HasOpenOverlay => (storefront!=null&&storefront.gameObject.activeSelf)
             || (confirmation!=null&&confirmation.gameObject.activeSelf) || (offlineWindow!=null&&offlineWindow.gameObject.activeSelf);
         public void CloseOverlays(){if(storefront!=null)storefront.gameObject.SetActive(false);confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}
@@ -187,6 +202,8 @@ namespace IBM.Presentation.UI
             if(storefront!=null && storefront.gameObject.activeSelf)RefreshNoAdsOffer();
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
             offlineOpenLabel.gameObject.transform.parent.gameObject.SetActive(false);packagesLabel.text=T("Сокровищница","Treasury");
+            treasurySubtitle.text=T("Кристаллы и наборы","Crystals and bundles");
+            treasuryAction.text=T("Открыть","Open");
             confirmationHeading.text=walletDetails?T("Кристаллы","Crystals"):packages?T("Пакеты кристаллов","Crystal packs"):abandonConfirmation?T("Отказ от награды","Abandon reward"):T("Подтвердить покупку","Confirm purchase");
             confirmLabel.text=abandonConfirmation?T("Отказаться","Abandon"):T("Купить","Buy");cancelLabel.text=T("Закрыть","Close");
             packShortcutLabel.text=T("Пакеты кристаллов","Crystal packs");packShortcut.gameObject.SetActive(false);
