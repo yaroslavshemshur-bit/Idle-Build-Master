@@ -38,11 +38,18 @@ namespace IBM.Presentation.UI
         readonly List<WorldRowView> locations=new List<WorldRowView>(),stages=new List<WorldRowView>();
         readonly List<WorldDetailIcon> enemyIcons=new List<WorldDetailIcon>(),findIcons=new List<WorldDetailIcon>();
         IWorldScreenPort port;string fingerprint,error;float next,locationPosition=1;bool busy;
+        LayoutElement stageListLayout,selectedDetailsLayout;
         public static string T(string key)=>GameLocalization.Text("world."+key);
         static float Position(float x)=>float.IsNaN(x)||float.IsInfinity(x)?1:Mathf.Clamp01(x);
         public static string StageName(WorldStageData s)=>s==null?"":s.Boss?GameLocalization.Text("boss"):GameLocalization.Text("stage")+" "+s.Number;
         void Awake()
         {
+            stageListLayout=stagesScroll.GetComponent<LayoutElement>();
+            selectedDetailsLayout=detailsTitle.GetComponentInParent<LayoutElement>(true);
+            summary.fontSize=36;
+            if(accessibleSummary!=null)accessibleSummary.fontSize=36;
+            previewNote.fontSize=33;
+            message.fontSize=32;
             close.onClick.AddListener(()=>CloseRequested?.Invoke());back.onClick.AddListener(Back);
             farm.onClick.AddListener(()=>{if(farmGuard.Consume())Farm();else{error="StaleWorldTarget";RenderDetails();}});
         }
@@ -50,6 +57,13 @@ namespace IBM.Presentation.UI
         void OnDisable(){GameLocalization.Changed-=Language;}
         void Language(){fingerprint=null;Refresh();}
         void Update(){if(Time.unscaledTime>=next){next=Time.unscaledTime+catalog.refreshSeconds;Refresh();}}
+        void LateUpdate()
+        {
+            if(!stagesPage.activeSelf||stageListLayout==null||selectedDetailsLayout==null)return;
+            // Keep the selected stage and its action visible under the scrolling list.
+            float height=Mathf.Max(300,detailsScroll.viewport.rect.height-selectedDetailsLayout.preferredHeight-94);
+            if(Mathf.Abs(stageListLayout.preferredHeight-height)>1)stageListLayout.preferredHeight=height;
+        }
         public void BindPort(IWorldScreenPort value){port=value;fingerprint=null;Refresh();}
         public void Refresh()
         {
@@ -136,6 +150,9 @@ namespace IBM.Presentation.UI
             int i=0;foreach(var s in l.Stages)
             {
                 var row=Row(stages,i++,stagePrefab,stagesScroll.content,SelectStage);row.Bind(s.Id,Data.RunId+"|"+LocationId);
+                row.title.fontSize=44;
+                row.description.fontSize=34;
+                row.status.fontSize=34;
                 row.title.text=StageName(s);row.status.text=s.Current?"":s.Completed?T("completed"):s.Accessible?T("available"):T("locked");
                 row.status.color=s.Completed?catalog.completed:catalog.shared.ink;
                 if(row.statusBadge!=null)row.statusBadge.SetActive(s.Current);
@@ -162,9 +179,9 @@ namespace IBM.Presentation.UI
             var r=row.description.rectTransform;r.anchorMin=new Vector2(350f/1120,location.Accessible?100f/260:52f/260);
             r.anchorMax=new Vector2(766f/1120,148f/260);r.offsetMin=r.offsetMax=Vector2.zero;
             bool combined=location.Current&&location.BossDefeated;
-            var status=row.status.rectTransform;status.anchorMin=new Vector2((combined?814f:864f)/1120,(combined?120f:166f)/260);
-            status.anchorMax=new Vector2(1078f/1120,(combined?146f:214f)/260);status.offsetMin=status.offsetMax=Vector2.zero;
-            row.status.font=combined?(catalog.shared.bodyFont??catalog.shared.font):catalog.shared.font;row.status.fontSize=combined?22:26;
+            var status=row.status.rectTransform;status.anchorMin=new Vector2((combined?804f:844f)/1120,(combined?112f:166f)/260);
+            status.anchorMax=new Vector2(1078f/1120,(combined?152f:214f)/260);status.offsetMin=status.offsetMax=Vector2.zero;
+            row.status.font=combined?(catalog.shared.bodyFont??catalog.shared.font):catalog.shared.font;row.status.fontSize=combined?28:31;
             var action=(RectTransform)row.action.transform;action.anchorMax=new Vector2(1078f/1120,(combined?108f:126f)/260);
         }
         public string Reason(WorldStageData stage)
@@ -181,7 +198,7 @@ namespace IBM.Presentation.UI
             Icons(enemyIcons,enemiesRoot,s.Enemies.GroupBy(x=>GameLocalization.Text(x)).Select(g=>(g.First(),g.Key)).ToList(),T("unknown"),true);
             Icons(findIcons,findsRoot,s.KnownFinds.Select(x=>(x,GameLocalization.Text("item."+x))).ToList(),T(s.UnknownFinds?"unknown.finds":"no.finds"));
             float captionHeight=enemyIcons.Concat(findIcons).Where(x=>x.gameObject.activeSelf&&x.portraitSource!=null).Select(x=>x.CaptionHeight(x.GetComponent<LayoutElement>().preferredWidth)).DefaultIfEmpty(32).Max();
-            var layout=detailsTitle.GetComponentInParent<LayoutElement>();if(layout!=null)layout.preferredHeight=Mathf.Max(388,(captionHeight+100)/.37f);
+            var layout=detailsTitle.GetComponentInParent<LayoutElement>();if(layout!=null)layout.preferredHeight=Mathf.Max(468,(captionHeight+100)/.37f);
             message.text=error=="StageNotAccessible"?Reason(s):error!=null?T(error):Data.MandatoryChoice?T("PowerChoiceRequired"):s.Accessible?T("farm.note"):Reason(s);
             farm.interactable=!busy&&!Data.MandatoryChoice&&s.Accessible;
             farm.image.sprite=catalog.Sprite(farm.interactable?"button_gold_wide":"button_disabled");
@@ -194,6 +211,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<count;i++)
             {
                 if(i==pool.Count)pool.Add(Instantiate(iconPrefab,parent));var item=pool[i];item.gameObject.SetActive(true);
+                item.caption.fontSize=32;
                 item.caption.text=values.Count==0?empty:values[i].name;
                 var element=item.GetComponent<LayoutElement>();element.flexibleWidth=values.Count==0?1:0;element.preferredWidth=values.Count==0?0:Mathf.Min(200,(available-12*(count-1))/count);
                 item.caption.alignment=values.Count==0?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center;

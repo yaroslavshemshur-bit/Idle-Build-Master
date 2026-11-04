@@ -33,6 +33,7 @@ namespace IBM.Presentation.UI
         private bool languageChanged;
         private int powersReturnTab;
         private int worldReturnTab;
+        private int collectionsReturnTab;
         private bool worldReturnSwap;
         public bool WorldOpen=>view.world!=null&&view.world.gameObject.activeSelf;
         private bool powersReturnSwap;
@@ -150,6 +151,16 @@ namespace IBM.Presentation.UI
         private void Awake()
         {
             HeroPrimaryParameters.Ensure(view,catalog);
+            if(view.world!=null)LowerWindowLayout.PrepareLargeWindow((RectTransform)view.world.transform);
+            if(view.collections!=null&&view.world!=null)
+            {
+                var root=(RectTransform)view.collections.transform;
+                LowerWindowLayout.PrepareLargeWindow(root);
+                var close=Instantiate(view.world.close,root);
+                close.name="CloseCollections";
+                LowerWindowLayout.Bounds((RectTransform)close.transform,.875f,.927f,.98f,.987f);
+                close.onClick.AddListener(()=>SelectTab(collectionsReturnTab));
+            }
             for(int i=0;i<4;i++){int index=i;view.primaryInfo[i].onClick.AddListener(()=>ShowPrimaryParameterInformation(index));}
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!InputBusy()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{if(!InputBusy()){mode=m;Refresh();}});}
@@ -261,7 +272,7 @@ namespace IBM.Presentation.UI
                 ShowPanel((GameplayPanel)SelectedTab,worldReturnSwap);
                 view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
                 view.powersBrowser?.gameObject.SetActive(false);view.reset?.gameObject.SetActive(false);view.resetFlow?.ShowInResetTab(false);view.collections?.gameObject.SetActive(false);
-                shop?.SetVisible(false);shop?.CloseOverlays();view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
+                shop?.SetVisible(false);shop?.CloseOverlays();view.world.transform.SetAsLastSibling();view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
             }
             if(WorldRequested!=null){WorldRequested.Invoke();return;}
             Show(catalog.Text("world"),catalog.Text("world.info"));
@@ -298,6 +309,11 @@ namespace IBM.Presentation.UI
 #if UNITY_EDITOR || DEBUG
             Debug.Log("[IBM.UI] panel="+panel+" pendingChoice="+(model?.PowerOffer.Count??0));
 #endif
+            if(panel==GameplayPanel.Collections&&view.collections!=null)
+            {
+                if(SelectedTab!=(int)panel)collectionsReturnTab=SelectedTab;
+                view.collections.transform.SetAsLastSibling();
+            }
             SelectedTab=(int)panel;shop?.SetVisible(panel==GameplayPanel.Shop);
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
             view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);

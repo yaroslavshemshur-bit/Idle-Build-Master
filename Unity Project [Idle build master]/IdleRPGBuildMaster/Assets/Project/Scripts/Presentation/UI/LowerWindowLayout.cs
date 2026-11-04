@@ -67,7 +67,35 @@ namespace IBM.Presentation.UI
         }
 
         // Return the header height for the screen's own content/scroll layout.
-        public static float Header(RectTransform heading, TMP_Text title, HeroScreenCatalog shared, float right = .97f)
+        public const float LargeHeaderFraction=.078f;
+
+        public static void PrepareLargeWindow(RectTransform root)
+        {
+            var face=root.GetComponent<Image>();
+            face.overrideSprite=Resources.Load<Sprite>("InfoPopup/panel_cream");
+            face.type=Image.Type.Sliced;
+            var shade=new GameObject("BattleShade",typeof(RectTransform),typeof(Image)).GetComponent<RectTransform>();
+            shade.SetParent(root,false);
+            shade.SetAsFirstSibling();
+            shade.anchorMin=new Vector2(0,1);shade.anchorMax=Vector2.one;
+            shade.offsetMin=new Vector2(-100,0);shade.offsetMax=new Vector2(100,4096);
+            shade.GetComponent<Image>().color=new Color(.04f,.055f,.085f,.57f);
+        }
+
+        static void LargeWindow(RectTransform rect,HeroScreenView view)
+        {
+            var shell=(RectTransform)rect.parent;
+            var first=(RectTransform)view.tabs[0].transform;
+            var last=(RectTransform)view.tabs[view.tabs.Length-1].transform;
+            var left=shell.InverseTransformPoint(first.TransformPoint(new Vector2(first.rect.xMin,first.rect.yMax)));
+            var right=shell.InverseTransformPoint(last.TransformPoint(last.rect.max));
+            if(shell.rect.width<=0||shell.rect.height<=0||right.x<=left.x)
+            {Bounds(rect,.01f,view.navigation.anchorMax.y,.99f,.865f);return;}
+            var bottomLeft=Rect.PointToNormalized(shell.rect,left);
+            Bounds(rect,bottomLeft.x,bottomLeft.y,Rect.PointToNormalized(shell.rect,right).x,.865f);
+        }
+
+        public static float Header(RectTransform heading, TMP_Text title, HeroScreenCatalog shared, float right = .97f,float height=HeaderFraction)
         {
             var window = (RectTransform)heading.parent;
             float width = window.rect.width;
@@ -96,7 +124,7 @@ namespace IBM.Presentation.UI
             // Keep the icon and title's absolute left edge identical even when the plate grows.
             float wanted = title.GetPreferredValues(title.text, Mathf.Infinity, Mathf.Infinity).x;
             float plate = Mathf.Clamp(.1225f + (wanted / width) + .0245f, .49f, Mathf.Max(.49f, right - .03f));
-            Bounds(heading, .03f, 1 - HeaderFraction, .03f + plate, 1);
+            Bounds(heading, .03f, 1 - height, .03f + plate, 1);
             Bounds(title.rectTransform, .1225f / plate, .1f, 1 - .0245f / plate, .9f);
             var image = heading.GetComponent<Image>();
             if (referenceHeader != null) CopySkin(image, referenceHeader);
@@ -171,8 +199,9 @@ namespace IBM.Presentation.UI
             }
             if (view.collections != null)
             {
-                var collections = view.collections; Window((RectTransform)collections.transform, background);
-                Header((RectTransform)collections.title.transform.parent, collections.title, shared, .55f);
+                var collections = view.collections; LargeWindow((RectTransform)collections.transform,view);
+                Header((RectTransform)collections.title.transform.parent, collections.title, shared, .55f,LargeHeaderFraction);
+                Bounds((RectTransform)collections.completed.transform.parent,.57f,.93f,.86f,.985f);
                 var header = collections.detailRoot.Find("R01Header") as RectTransform;
                 if (header == null)
                 {
@@ -181,24 +210,24 @@ namespace IBM.Presentation.UI
                     collections.detailTitle.transform.SetParent(header, false);
                 }
                 Icon(header, shared, "collection");
-                Header(header, collections.detailTitle, shared, .78f);
-                Bounds((RectTransform)collections.back.transform, .80f, .895f, .975f, .985f);
+                Header(header, collections.detailTitle, shared, .67f,LargeHeaderFraction);
+                Bounds((RectTransform)collections.back.transform, .69f, .927f, .856f, .987f);
             }
             if (view.world != null)
             {
-                var world = view.world; Window((RectTransform)world.transform, background);
+                var world = view.world; LargeWindow((RectTransform)world.transform,view);
                 var header = (RectTransform)world.title.transform.parent;
                 // Back and close remain independent controls, outside the expandable title plate.
                 if (world.back.transform.parent != world.transform) world.back.transform.SetParent(world.transform, false);
                 if (world.close.transform.parent != world.transform) world.close.transform.SetParent(world.transform, false);
                 if (world.subtitle.transform.parent != world.transform) world.subtitle.transform.SetParent(world.transform, false);
                 Icon(header, shared, "map");
-                Header(header, world.title, shared, .75f);
-                Bounds((RectTransform)world.back.transform, .77f, .89f, .85f, .98f);
-                Bounds((RectTransform)world.close.transform, .875f, .89f, .98f, .98f);
-                Bounds(world.subtitle.rectTransform, .03f, .825f, .75f, .87f);
-                Bounds((RectTransform)world.locationsPage.transform, 0, .055f, 1, .82f);
-                Bounds((RectTransform)world.stagesPage.transform, 0, .055f, 1, .82f);
+                Header(header, world.title, shared, .75f,LargeHeaderFraction);
+                Bounds((RectTransform)world.back.transform, .77f, .927f, .86f, .987f);
+                Bounds((RectTransform)world.close.transform, .875f, .927f, .98f, .987f);
+                Bounds(world.subtitle.rectTransform, .035f, .875f, .96f, .92f);
+                Bounds((RectTransform)world.locationsPage.transform, .009f, .045f, .991f, .87f);
+                Bounds((RectTransform)world.stagesPage.transform, .009f, .045f, .991f, .87f);
             }
         }
     }
