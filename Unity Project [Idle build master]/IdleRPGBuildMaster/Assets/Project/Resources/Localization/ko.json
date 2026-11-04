@@ -16666,6 +16666,14 @@
     {"key":"procedural-chest","text":"방어구"},
     {"key":"procedural-gloves","text":"장갑"},
     {"key":"procedural-boots","text":"부츠"},
-    {"key":"procedural-accessory","text":"액세서리"}
+    {"key":"procedural-accessory","text":"액세서리"},
+    {"key": "offline.b.away", "text": "접속하지 않은 동안 · {0}"},
+    {"key": "offline.b.hours", "text": "{0}시간 {1}분"},
+    {"key": "offline.b.minutes", "text": "{0}분"},
+    {"key": "offline.b.double", "text": "경험치 2배"},
+    {"key": "offline.b.items.one", "text": "아이템 {0}개"},
+    {"key": "offline.b.items.few", "text": "아이템 {0}개"},
+    {"key": "offline.b.items.many", "text": "아이템 {0}개"},
+    {"key": "offline.b.empty", "text": "아이템 없음"}
   ]
 }

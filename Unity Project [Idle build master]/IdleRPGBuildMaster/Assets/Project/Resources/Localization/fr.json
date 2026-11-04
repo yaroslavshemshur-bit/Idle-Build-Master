@@ -16666,6 +16666,14 @@
     {"key":"procedural-chest","text":"Armure"},
     {"key":"procedural-gloves","text":"Gants"},
     {"key":"procedural-boots","text":"Bottes"},
-    {"key":"procedural-accessory","text":"Accessoire"}
+    {"key":"procedural-accessory","text":"Accessoire"},
+    {"key": "offline.b.away", "text": "Pendant votre absence · {0}"},
+    {"key": "offline.b.hours", "text": "{0} h {1} min"},
+    {"key": "offline.b.minutes", "text": "{0} min"},
+    {"key": "offline.b.double", "text": "Doubler l’EXP"},
+    {"key": "offline.b.items.one", "text": "{0} objet"},
+    {"key": "offline.b.items.few", "text": "{0} objets"},
+    {"key": "offline.b.items.many", "text": "{0} objets"},
+    {"key": "offline.b.empty", "text": "Aucun objet"}
   ]
 }

@@ -91,12 +91,7 @@ namespace IBM.Presentation.UI
             LowerWindowLayout.Bounds(packsChest.rectTransform,.045f,.095f,.23f,.905f);
             LowerWindowLayout.Bounds(packShortcutLabel.rectTransform,.24f,.05f,.95f,.95f);
             LowerWindowLayout.Bounds(confirmationText.rectTransform,.283f,.035f,.973f,.965f);
-            offlineWindow=Modal("ShopOfflineReward",out var offlineCard);offlineHeading=ModalHeading(offlineCard);
-            offlineText=Label(offlineCard,32);LowerWindowLayout.Bounds(offlineText.rectTransform,.06f,.46f,.94f,.83f);offlineText.enableAutoSizing=true;offlineText.fontSizeMin=24;offlineText.fontSizeMax=32;
-            ad=MakeButton("Watch",offlineCard,out adLabel);LowerWindowLayout.Bounds((RectTransform)ad.transform,.06f,.33f,.94f,.44f);
-            check=MakeButton("Check",offlineCard,out checkLabel);LowerWindowLayout.Bounds((RectTransform)check.transform,.06f,.20f,.49f,.31f);
-            abandon=MakeButton("Abandon",offlineCard,out abandonLabel);LowerWindowLayout.Bounds((RectTransform)abandon.transform,.51f,.20f,.94f,.31f);
-            var close=MakeButton("Close",offlineCard,out closeLabel);LowerWindowLayout.Bounds((RectTransform)close.transform,.22f,.06f,.78f,.17f);
+            BuildOfflineReward();
             if(view.combatHeader!=null){collections=view.combatHeader.collections;collectionsLabel=view.combatHeader.collectionsLabel;}
             else {collections=MakeButton("TopCollections",view.worldButton.transform.parent,out collectionsLabel);
             var cr=(RectTransform)collections.transform;cr.anchorMin=new Vector2(.72f,.535f);cr.anchorMax=new Vector2(.97f,.575f);cr.offsetMin=cr.offsetMax=Vector2.zero;collectionsLabel.fontSize=26;}
@@ -241,24 +236,7 @@ namespace IBM.Presentation.UI
             }
             var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending?attempt.Reward:ads.Offer;
             if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();
-            offlineHeading.text=T("Офлайн-награда","Offline reward");
-            offlineText.text=offer==null?T("Здесь появится опыт, накопленный за время отдыха.","Your resting EXP will appear here."):
-                T("Опыт за отдых  +","Resting EXP  +")+UiNumber.Format(offer.Exp)+(port.AdAvailable?"\n"+(OwnsNoAds?T("Бонус за отдых  +","Rest bonus  +"):T("Бонус за просмотр  +","Viewing bonus  +"))+UiNumber.Format(offer.Exp):"");
-            if(offer!=null)
-            {
-                int items=0;
-                foreach(var batch in offer.Batches)items=checked(items+batch.Items.Count);
-                offlineText.text+="\n"+T("Выпавшие предметы: ","Dropped items: ")+items.ToString(CultureInfo.InvariantCulture);
-            }
-            if(!string.IsNullOrEmpty(error))offlineText.text+="\n"+ErrorText(error);
-            offlineText.text+="\n"+(ads.Pending?T("Проверяем награду. Ресет временно недоступен.","Checking reward. Reset is temporarily unavailable."):!port.AdAvailable?ErrorText("AdUnavailable"):ErrorText(port.AdError));
-            ad.gameObject.SetActive(port.AdAvailable&&!ads.Pending&&offer!=null);
-            check.gameObject.SetActive(ads.Pending);abandon.gameObject.SetActive(ads.Pending);
-            adLabel.text=OwnsNoAds?T("Удвоить опыт","Double EXP"):T("Удвоить EXP за рекламу","Double EXP with an ad");ad.interactable=offer!=null&&!ads.Pending&&port.AdAvailable;
-            checkLabel.text=T("Повторить проверку","Check again");check.interactable=ads.Pending&&attempt.CanAbandon;
-            abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=ads.Pending&&attempt.CanAbandon;
-            closeLabel.text=ads.Pending?T("Ожидание","Pending"):offer!=null?T("Забрать","Claim"):T("Закрыть","Close");
-            ButtonAt(closeLabel).interactable=!ads.Pending;
+            RenderOfflineReward(ads,offer);
         }
         void LateUpdate(){if(window!=null&&window.gameObject.activeSelf)ReflowContent();if(storefront!=null&&storefront.gameObject.activeSelf)FitTreasury();}
     }

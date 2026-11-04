@@ -16666,6 +16666,14 @@
     {"key":"procedural-chest","text":"Rüstung"},
     {"key":"procedural-gloves","text":"Handschuhe"},
     {"key":"procedural-boots","text":"Stiefel"},
-    {"key":"procedural-accessory","text":"Zubehör"}
+    {"key":"procedural-accessory","text":"Zubehör"},
+    {"key": "offline.b.away", "text": "Während du weg warst · {0}"},
+    {"key": "offline.b.hours", "text": "{0} Std. {1} Min."},
+    {"key": "offline.b.minutes", "text": "{0} Min."},
+    {"key": "offline.b.double", "text": "Erfahrung verdoppeln"},
+    {"key": "offline.b.items.one", "text": "{0} Gegenstand"},
+    {"key": "offline.b.items.few", "text": "{0} Gegenstände"},
+    {"key": "offline.b.items.many", "text": "{0} Gegenstände"},
+    {"key": "offline.b.empty", "text": "Keine Gegenstände"}
   ]
 }
