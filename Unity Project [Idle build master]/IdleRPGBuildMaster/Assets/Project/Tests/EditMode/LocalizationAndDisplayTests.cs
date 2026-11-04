@@ -9,11 +9,18 @@ namespace IBM.Tests.EditMode
     public sealed class LocalizationAndDisplayTests
     {
         [Test]
-        public void TablesCoverBothLanguagesAndEveryAuthoredScreenLabel()
+        public void TablesCoverEverySupportedLanguageAndEveryAuthoredScreenLabel()
         {
             var ru = GameLocalization.ReadTable("ru");
             var en = GameLocalization.ReadTable("en");
             CollectionAssert.AreEquivalent(ru.Keys, en.Keys);
+            foreach (var code in GameLocalization.SupportedLanguages)
+            {
+                var table = GameLocalization.ReadTable(code);
+                CollectionAssert.AreEquivalent(en.Keys, table.Keys, code);
+                Assert.That(table["procedural-weapon"], Is.Not.Empty, code);
+                if (code != "en") Assert.That(table["C025.rule"], Is.Not.EqualTo(en["C025.rule"]), code);
+            }
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab");
             Assert.That(prefab, Is.Not.Null);
             foreach (var label in prefab.GetComponentsInChildren<UiCatalogLabel>(true))
@@ -21,6 +28,19 @@ namespace IBM.Tests.EditMode
             var catalog = AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
             foreach (var entry in catalog.entries.Where(e => e.id.StartsWith("location-") || e.id.StartsWith("P00") || e.id.StartsWith("P010")))
                 Assert.That(ru.ContainsKey(entry.id), Is.True, "Untranslated content: " + entry.id);
+        }
+
+        [Test]
+        public void RequestedLocalesHaveDistinctTerminologyAndLocaleNumbers()
+        {
+            foreach (var code in GameLocalization.SupportedLanguages.Skip(2))
+            {
+                var table = GameLocalization.ReadTable(code);
+                Assert.That(table["participant.accuracy"], Is.Not.EqualTo("Accuracy"), code);
+                Assert.That(table["r03.field.AttackSpeedRating"], Is.Not.EqualTo("Attacks per second"), code);
+                Assert.That(table["participant.speed"], Is.Not.EqualTo(table["r03.field.AttackSpeedRating"]), code);
+                Assert.That(UiNumber.Culture(code).Name, Is.Not.EqualTo("en-US"), code);
+            }
         }
 
         [Test]

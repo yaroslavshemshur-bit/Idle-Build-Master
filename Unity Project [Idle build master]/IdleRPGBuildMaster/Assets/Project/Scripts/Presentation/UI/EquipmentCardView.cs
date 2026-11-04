@@ -27,7 +27,7 @@ namespace IBM.Presentation.UI
             if(data!=null)
             {
                 key.Append('|').Append(data.InstanceId).Append('|').Append(data.DefinitionId).Append('|').Append(data.Level).Append('|').Append(data.Rarity).Append('|').Append(data.Procedural);
-                foreach(var stat in data.Stats)key.Append('|').Append(stat.Stat).Append('=').Append(stat.Value);
+                foreach(var stat in data.Stats)key.Append('|').Append(stat.Stat).Append('=').Append(stat.Value).Append(':').Append(stat.Kind);
                 foreach(var effect in data.EffectIds)key.Append('|').Append(effect);
             }
             if(catalog==source&&signature==key.ToString())return false;
@@ -51,7 +51,7 @@ namespace IBM.Presentation.UI
                 if(!visible)continue;
                 var stat=data.Stats[i];statIcons[i].sprite=catalog.StatSprite(stat.Stat);
                 statNames[i].text=catalog.Text("equipment.stat."+stat.Stat);
-                statValues[i].text="+"+UiNumber.Format(stat.Value);
+                statValues[i].text=StatValue(stat);
             }
             special.text=occupied?SpecialText():"";
             if(specialIcon!=null)
@@ -74,13 +74,13 @@ namespace IBM.Presentation.UI
                 var stat=item.Stats[i];
                 var previous=IBM.Domain.GameNumber.Zero;
                 var total=IBM.Domain.GameNumber.Zero;
-                foreach(var entry in item.Stats)if(entry.Stat==stat.Stat)total=total.Add(entry.Value);
+                foreach(var entry in item.Stats)if(entry.Stat==stat.Stat&&entry.Kind==stat.Kind)total=total.Add(entry.Value);
                 if(other!=null)foreach(var entry in other.Stats)
-                    if(entry.Stat==stat.Stat)previous=previous.Add(entry.Value);
+                    if(entry.Stat==stat.Stat&&entry.Kind==stat.Kind)previous=previous.Add(entry.Value);
                 int change=current?(previous.IsZero?-1:0):total.CompareTo(previous);
                 string arrow=change>0?" <color=#278D43>▲</color>":change<0?" <color=#C03E39>▼</color>":"";
                 DisplayTypography.Apply(statValues[i],false);
-                statValues[i].text="+"+UiNumber.Format(stat.Value)+arrow;
+                statValues[i].text=StatValue(stat)+arrow;
             }
         }
         private string ItemTitle()=>GameLocalization.Text(item.DefinitionId,catalog.Text(item.Procedural?"equipment.item."+slot.id:"equipment.named"));
@@ -101,7 +101,7 @@ namespace IBM.Presentation.UI
             {
                 result.Add(catalog.Text("equipment.level"),item.Level.ToString());
                 result.Add(GameLocalization.Text("info.rarity"),rarity.text);
-                foreach(var stat in item.Stats)result.Add(catalog.Text("equipment.stat."+stat.Stat),"+"+UiNumber.Format(stat.Value));
+                foreach(var stat in item.Stats)result.Add(catalog.Text("equipment.stat."+stat.Stat),StatValue(stat));
                 if(!string.IsNullOrEmpty(item.SourceLocationId))result.Source=GameLocalization.Text(item.SourceLocationId);
             }
             return result;
@@ -110,7 +110,7 @@ namespace IBM.Presentation.UI
         {
             if(item==null)return catalog.Text("equipment.empty.info");
             var text=new StringBuilder(catalog.Text("equipment.slot."+slot.id)).Append(" · ").Append(level.text).Append(" · ").Append(rarity.text);
-            foreach(var stat in item.Stats)text.Append('\n').Append(catalog.Text("equipment.stat."+stat.Stat)).Append(" +").Append(UiNumber.Format(stat.Value));
+            foreach(var stat in item.Stats)text.Append('\n').Append(catalog.Text("equipment.stat."+stat.Stat)).Append(' ').Append(StatValue(stat));
             return text.Append("\n\n").Append(SpecialText()).ToString();
         }
         public float MeasureHeight(float width)
@@ -133,5 +133,8 @@ namespace IBM.Presentation.UI
         }
         private static void Top(RectTransform rect,float left,float top,float width,float height)
         {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(left,-top);rect.sizeDelta=new Vector2(width,height);}
+        private static string StatValue(EquipmentStatData stat)=>stat.Kind==IBM.Domain.StatModifierKind.Multiplier?
+            "+"+UiNumber.Format(stat.Value.Subtract(IBM.Domain.GameNumber.One).Multiply(IBM.Domain.GameNumber.FromInt64(100)))+"%":
+            "+"+UiNumber.Format(stat.Value);
     }
 }

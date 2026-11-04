@@ -250,10 +250,10 @@ namespace IBM.Presentation.UI
             CloseEquipmentInspection();
             if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime);return;}
             Show(catalog.Text("settings"),catalog.Text("language.choose"));settingsOpen=true;
-            foreach(var code in new[]{"ru","en"})
+            foreach(var code in GameLocalization.SupportedLanguages)
             {
                 var language=code;var button=Instantiate(view.choicePrefab,view.choicesRoot);button.gameObject.SetActive(true);
-                button.GetComponentInChildren<TMP_Text>().text=(code==GameLocalization.Language?"[x] ":"")+(code=="ru"?"Русский":"English");
+                button.GetComponentInChildren<TMP_Text>().text=(code==GameLocalization.Language?"[x] ":"")+GameLocalization.LanguageName(code);
                 choices.Add(button);button.onClick.AddListener(()=>GameLocalization.SetLanguage(language));
             }
         }
@@ -272,7 +272,7 @@ namespace IBM.Presentation.UI
                 ShowPanel((GameplayPanel)SelectedTab,worldReturnSwap);
                 view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
                 view.powersBrowser?.gameObject.SetActive(false);view.reset?.gameObject.SetActive(false);view.resetFlow?.ShowInResetTab(false);view.collections?.gameObject.SetActive(false);
-                shop?.SetVisible(false);shop?.CloseOverlays();view.world.transform.SetAsLastSibling();view.world.gameObject.SetActive(true);view.world.Refresh();HighlightWorld(true);return;
+                shop?.SetVisible(false);shop?.CloseOverlays();view.world.transform.SetAsLastSibling();view.world.gameObject.SetActive(true);view.world.OpenCurrent();HighlightWorld(true);return;
             }
             if(WorldRequested!=null){WorldRequested.Invoke();return;}
             Show(catalog.Text("world"),catalog.Text("world.info"));
@@ -479,7 +479,7 @@ namespace IBM.Presentation.UI
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=CombatHeaderView.StageLabel(catalog.Text("stage"),model.LocationId,model.Stage);
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
-            if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.0")+catalog.Text("seconds.short"));}
+            if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=(view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"×":catalog.Text("exp.multiplier")+" ×")+UiNumber.Format(model.ExpMultiplier);
             if(shop!=null){shop.RefreshView(!InputBusy());if(InputBusy())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Улучшения","Upgrades");}
@@ -500,7 +500,7 @@ namespace IBM.Presentation.UI
              view.statPrices[i].text=pending==p.Stat?"...":UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
              view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1;}
             var d=model.Derived;
-            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.00",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
+            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
@@ -621,7 +621,7 @@ namespace IBM.Presentation.UI
                     var labels = new List<string>();
                     foreach (var effect in data.Effects)
                         labels.Add(catalog.Text(effect.Id) + " ×" + effect.Stacks + " " +
-                            effect.Seconds.ToString("0.0") + catalog.Text("seconds.short"));
+                            effect.Seconds.ToString("0.#",UiNumber.Culture(GameLocalization.Language)) + catalog.Text("seconds.short"));
                     if (data.Life == ActorLifeState.Downed) labels.Add(catalog.Text("recovering"));
                     a.hud.effects.text = string.Join(" • ", labels);
                 }

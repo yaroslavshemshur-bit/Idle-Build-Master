@@ -7,9 +7,23 @@ namespace IBM.Presentation.UI
     public enum NumberProfile { Compact, Participant, Detail }
     public static class UiNumber
     {
-        public static CultureInfo Culture(string language)=>CultureInfo.GetCultureInfo(language=="ru"?"ru-RU":"en-US");
+        public static CultureInfo Culture(string language)
+        {
+            switch (GameLocalization.Normalize(language))
+            {
+                case "ru": return CultureInfo.GetCultureInfo("ru-RU");
+                case "es": return CultureInfo.GetCultureInfo("es-ES");
+                case "pt-BR": return CultureInfo.GetCultureInfo("pt-BR");
+                case "de": return CultureInfo.GetCultureInfo("de-DE");
+                case "fr": return CultureInfo.GetCultureInfo("fr-FR");
+                case "zh-Hans": return CultureInfo.GetCultureInfo("zh-CN");
+                case "ja": return CultureInfo.GetCultureInfo("ja-JP");
+                case "ko": return CultureInfo.GetCultureInfo("ko-KR");
+                default: return CultureInfo.GetCultureInfo("en-US");
+            }
+        }
         public static string Format(GameNumber n)=>Format(n,NumberProfile.Compact,GameLocalization.Language);
-        public static string Format(GameNumber n,int decimalPlaces)=>Compact(n,decimalPlaces,decimalPlaces+1,GameLocalization.Language);
+        public static string Format(GameNumber n,int decimalPlaces)=>Compact(n,Math.Min(1,decimalPlaces),2,GameLocalization.Language);
         public static string Format(GameNumber n,NumberProfile profile,string language)
         {
             if(profile==NumberProfile.Detail)
@@ -19,9 +33,9 @@ namespace IBM.Presentation.UI
                 decimal order=(decimal)n.Exponent+digits.Length-1;
                 return (n.Coefficient.Sign<0?"-":"")+digits[0]+(digits.Length>1?Separator(language)+digits.Substring(1):"")+"e"+order.ToString("0",CultureInfo.InvariantCulture);
             }
-            return Compact(n,profile==NumberProfile.Participant?1:2,profile==NumberProfile.Participant?2:3,language);
+            return Compact(n,1,2,language);
         }
-        static string Separator(string language)=>language=="ru"?",":".";
+        static string Separator(string language)=>Culture(language).NumberFormat.NumberDecimalSeparator;
         static BigInteger Round(BigInteger c,decimal remove)
         {
             if(remove<=0)return c*BigInteger.Pow(10,checked((int)-remove));
@@ -59,7 +73,18 @@ namespace IBM.Presentation.UI
         }
         public static string Range(GameNumber a,GameNumber b,NumberProfile profile,string language)=>Format(a,profile,language)+"–"+Format(b,profile,language);
         public static string Percent(double ratio,string language)=> (Math.Max(0,Math.Min(1,ratio))*100).ToString("0.#",Culture(language))+"%";
-        public static string Multiplier(GameNumber n,string language)=>"×"+Format(n,NumberProfile.Compact,language);
+        public static string Multiplier(GameNumber n,string language)
+        {
+            string rounded=Format(n,NumberProfile.Compact,language);
+            if(n.CompareTo(GameNumber.One)!=0 && rounded=="1")
+            {
+                double delta=(n.ToBoundedDouble()-1)*100;
+                if(Math.Abs(delta)>=.05)
+                    return (delta>0?"+":"−")+Math.Abs(delta).ToString("0.#",Culture(language))+"%";
+                return delta>0?"+<0.1%":"−<0.1%";
+            }
+            return "×"+rounded;
+        }
         public static string Exact(long n,string language)=>n.ToString(Culture(language));
         public static float Ratio(GameNumber a,GameNumber b) { if(b.IsZero||a.CompareTo(GameNumber.Zero)<=0)return 0;var r=GameNumber.Min(GameNumber.One,a.Divide(b));return r.Order < -20?0:(float)r.ToBoundedDouble(); }
     }

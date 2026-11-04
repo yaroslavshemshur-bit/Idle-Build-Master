@@ -399,14 +399,15 @@ namespace IBM.Tests.EditMode
                 Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(clock));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }
-        [TestCase("ru")][TestCase("en")]
+        [TestCase("ru")][TestCase("en")][TestCase("es")][TestCase("pt-BR")][TestCase("de")][TestCase("fr")][TestCase("zh-Hans")][TestCase("ja")][TestCase("ko")]
         public void OneLanguagePreferenceUpdatesAllSavedLabelsAndDynamicPanels(string code)
         {
             WithUI((hero,game,store,account,saves)=>
             {
                 GameLocalization.SetLanguage(code=="ru"?"en":"ru");hero.ShowSettings();var w=hero.view.settings;w.languageOpen.onClick.Invoke();
+                Assert.That(w.languageChoices.Length,Is.EqualTo(GameLocalization.SupportedLanguages.Length));
                 w.languageChoices[Array.IndexOf(GameLocalization.SupportedLanguages,code)].onClick.Invoke();Call(hero,"RefreshLanguage");
-                Assert.That(PlayerPrefs.GetString(GameLocalization.PreferenceKey),Is.EqualTo(code));Assert.That(w.currentLanguage.text,Is.EqualTo(code=="ru"?"Русский":"English"));
+                Assert.That(PlayerPrefs.GetString(GameLocalization.PreferenceKey),Is.EqualTo(code));Assert.That(w.currentLanguage.text,Is.EqualTo(GameLocalization.LanguageName(code)));
                 var table=GameLocalization.ReadTable(code);var labels=hero.transform.root.GetComponentsInChildren<UiCatalogLabel>(true);Assert.That(labels.Length,Is.GreaterThan(30));
                 foreach(var label in labels)
                 {

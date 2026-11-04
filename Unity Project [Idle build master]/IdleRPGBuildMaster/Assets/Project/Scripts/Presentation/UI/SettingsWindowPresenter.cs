@@ -48,6 +48,7 @@ namespace IBM.Presentation.UI
         void Wire()
         {
             if(wired)return;wired=true;
+            EnsureLanguageChoices();
             close.onClick.AddListener(Close);closeCross.onClick.AddListener(Close);
             languageOpen.onClick.AddListener(()=>{languageDialog.SetActive(true);Render();});
             languageClose.onClick.AddListener(()=>languageDialog.SetActive(false));
@@ -77,9 +78,9 @@ namespace IBM.Presentation.UI
                 numberBackgrounds[i].pixelsPerUnitMultiplier=catalog.Multiplier(selected?"segment_selected":"segment_unselected");
                 numberNames[i].color=selected?Color.white:catalog.ink;
             }
-            currentLanguage.text=GameLocalization.Language=="ru"?"Русский":"English";
+            currentLanguage.text=GameLocalization.LanguageName(GameLocalization.Language);
             for(int i=0;i<languageChoices.Length;i++)
-            {string code=GameLocalization.SupportedLanguages[i];languageNames[i].text=code=="ru"?"Русский":"English";languageChecks[i].enabled=code==GameLocalization.Language;}
+            {string code=GameLocalization.SupportedLanguages[i];languageNames[i].text=GameLocalization.LanguageName(code);languageChecks[i].enabled=code==GameLocalization.Language;}
             var state=runtime.Account.State;var profile=runtime.Account.Profile;
             bool connected=state==AccountConnectionState.Connected&&profile!=null;
             profileName.text=connected?profile.Name:"";profileName.gameObject.SetActive(connected);
@@ -97,6 +98,29 @@ namespace IBM.Presentation.UI
             runtime.audioManager.Apply();dirty=true;
         }
         public static string T(string key)=>GameLocalization.Text("settings."+key);
+        void EnsureLanguageChoices()
+        {
+            int count=GameLocalization.SupportedLanguages.Length;
+            if(languageChoices.Length<count)
+            {
+                int old=languageChoices.Length;
+                Array.Resize(ref languageChoices,count);Array.Resize(ref languageNames,count);Array.Resize(ref languageChecks,count);
+                for(int i=old;i<count;i++)
+                {
+                    var clone=Instantiate(languageChoices[0],languageChoices[0].transform.parent);
+                    clone.name="Language_"+i;languageChoices[i]=clone;
+                    languageNames[i]=clone.transform.Find("Name").GetComponent<TMP_Text>();
+                    languageChecks[i]=clone.transform.Find("Selected").GetComponent<Image>();
+                }
+            }
+            for(int i=0;i<count;i++)
+            {
+                var rect=(RectTransform)languageChoices[i].transform;
+                float top=.88f-i*.072f;
+                rect.anchorMin=new Vector2(.06f,top-.064f);rect.anchorMax=new Vector2(.94f,top);
+                rect.offsetMin=rect.offsetMax=Vector2.zero;
+            }
+        }
         void Update()
         {
             if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -128,7 +152,7 @@ namespace IBM.Presentation.UI
             {float size=b.role==0?catalog.titleSize:b.role==1?catalog.headingSize:b.role==2?catalog.bodySize:catalog.smallSize;b.text.fontSize=size*Scale;}
             foreach(var knob in toggleKnobs)knob.sizeDelta=new Vector2(64,64)*Scale;
             foreach(var slider in volumes)slider.handleRect.sizeDelta=new Vector2(64,64)*Scale;
-            languagePanel.anchorMin=languagePanel.anchorMax=new Vector2(.5f,.5f);languagePanel.sizeDelta=new Vector2(width*.88f,460*Scale);
+            languagePanel.anchorMin=languagePanel.anchorMax=new Vector2(.5f,.5f);languagePanel.sizeDelta=new Vector2(width*.88f,Mathf.Min(760*Scale,parent.rect.height*.92f));
             // One bounded rebuild for a resize/data update, never per actor or frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());
             foreach(var row in rows)

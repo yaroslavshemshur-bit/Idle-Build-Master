@@ -88,7 +88,7 @@ namespace IBM.Presentation.UI
                     continue;
                 }
                 string value=source.Category=="reset"?
-                    (source.Id.Contains(".amp.")?"n^"+ResetRules.AmplifierExponent(source.Level).ToString("0.##",UiNumber.Culture(GameLocalization.Language)):
+                    (source.Id.Contains(".amp.")?"n^"+ResetRules.AmplifierExponent(source.Level).ToString("0.#",UiNumber.Culture(GameLocalization.Language)):
                         "×"+UiNumber.Format(GameNumber.FromInt64(1+source.Level))):
                     m.Kind==StatModifierKind.Conversion?UiNumber.Format(m.Amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     (m.Amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(m.Amount);
@@ -98,9 +98,9 @@ namespace IBM.Presentation.UI
             {
                 string condition=entry.Key;
                 string label=groupSources[condition].Count==1?groupSources[condition].First():
-                    (GameLocalization.Language=="ru"?"Множители":"Multipliers");
-                if(condition=="primary_missing_hp")label+=" · "+(GameLocalization.Language=="ru"?"по недостающему HP врага":"by enemy missing HP");
-                if(condition=="while_active")label+=" · "+(GameLocalization.Language=="ru"?"пока действует":"while active");
+                    GameLocalization.LegacyText("Множители","Multipliers");
+                if(condition=="primary_missing_hp")label+=" · "+GameLocalization.LegacyText("по недостающему HP врага","by enemy missing HP");
+                if(condition=="while_active")label+=" · "+GameLocalization.LegacyText("пока действует","while active");
                 content.Add(label,"×"+UiNumber.Format(entry.Value));
             }
             return content;
@@ -154,7 +154,7 @@ namespace IBM.Presentation.UI
                 })};
             });
         }
-        static string Seconds(double value)=>value.ToString("0.0",UiNumber.Culture(GameLocalization.Language))+GameLocalization.Text("seconds.short");
+        static string Seconds(double value)=>value.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+GameLocalization.Text("seconds.short");
         void HookEffectInformation(ActorHudView hud)
         {
             for(int i=0;i<hud.effectIcons.Length;i++)
@@ -192,11 +192,12 @@ namespace IBM.Presentation.UI
             var d=data.Definition;
             var key=data.Id+".format";var text=GameLocalization.Text(key);
             if(text==key)return Info("effect.description");
-            return text.Replace("{magnitude}",UiNumber.Format(d.Magnitude))
+            return text.Replace("×{magnitude}",UiNumber.Multiplier(d.Magnitude,GameLocalization.Language))
+                .Replace("{magnitude}",UiNumber.Format(d.Magnitude))
                 .Replace("{percent}",UiNumber.Format(d.Magnitude.Multiply(GameNumber.FromInt64(100))))
-                .Replace("{chance}",(d.Probability*100).ToString("0.##",UiNumber.Culture(GameLocalization.Language)))
-                .Replace("{duration}",(d.Duration.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)))
-                .Replace("{cooldown}",(d.Cooldown.Microseconds/1000000d).ToString("0.###",UiNumber.Culture(GameLocalization.Language)));
+                .Replace("{chance}",(d.Probability*100).ToString("0.#",UiNumber.Culture(GameLocalization.Language)))
+                .Replace("{duration}",(d.Duration.Microseconds/1000000d).ToString("0.#",UiNumber.Culture(GameLocalization.Language)))
+                .Replace("{cooldown}",(d.Cooldown.Microseconds/1000000d).ToString("0.#",UiNumber.Culture(GameLocalization.Language)));
         }
     }
 }
