@@ -167,7 +167,7 @@ namespace IBM.Presentation.UI
             var crystal=Picture("Crystal",wallet.transform,catalog.Sprite("crystal"));LowerWindowLayout.Bounds(crystal.rectTransform,.035f,.12f,.20f,.88f);
             balance=Label(wallet.transform,44);balance.color=Color.white;LowerWindowLayout.Bounds(balance.rectTransform,.23f,.1f,.95f,.9f);
             balance.enableAutoSizing=true;balance.fontSizeMin=30;balance.fontSizeMax=44;
-            var icon=Picture("ShopIcon",heading,StoreArt("upgrade"));
+            var icon=Picture("ShopIcon",heading,StoreArt("upgrades_tab"));
             var viewport=Node("Viewport",window);LowerWindowLayout.Bounds(viewport,.025f,.025f,.975f,.85f);
             viewport.gameObject.AddComponent<Image>().color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
             shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,ContentHeight);
