@@ -141,7 +141,7 @@ namespace IBM.Presentation.UI
                 owner.dialogTitle.text=next.Title;owner.dialogBody.text=next.Description;return;
             }
             if(participantView!=null)participantView.gameObject.SetActive(false);card.gameObject.SetActive(true);
-            var key=GameLocalization.Language+"|"+next.Title+"|"+next.Description+"|"+next.Source+"|"+next.Icon;
+            var key=GameLocalization.Language+"|"+next.Title+"|"+next.Description+"|"+next.Source+"|"+next.Icon+"|"+next.IconScale;
             foreach(var row in next.Parameters)key+="|"+row.Key+":"+row.Value;
             var rect=((RectTransform)transform).rect;
             if(signature==key&&size==rect.size)return;signature=key;size=rect.size;
@@ -174,7 +174,8 @@ namespace IBM.Presentation.UI
             // Try the readable minimum before adding height; TMP then selects the largest fitting size.
             description.enableAutoSizing=false;description.fontSize=description.fontSizeMin;
             float introH=Mathf.Max(iconSize,Height(description,descWidth));description.enableAutoSizing=true;
-            Place(iconRect,0,0,iconSize,iconSize);Place(icon.rectTransform,12*scale,12*scale,iconSize-24*scale,iconSize-24*scale);
+            float glyphSize=(iconSize-24*scale)*Mathf.Clamp(data.IconScale,.1f,1),glyphInset=(iconSize-glyphSize)/2;
+            Place(iconRect,0,0,iconSize,iconSize);Place(icon.rectTransform,glyphInset,glyphInset,glyphSize,glyphSize);
             Place(descriptionRect,iconSize+24*scale,0,descWidth,introH);
             float y=introH+22*scale;
             bool hasRows=data.Parameters.Count>0;section.gameObject.SetActive(hasRows);rowsRect.gameObject.SetActive(hasRows);

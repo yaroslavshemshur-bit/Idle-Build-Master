@@ -116,7 +116,8 @@ namespace IBM.Presentation.UI
             bool reward=title==GameLocalization.Text("reset.reward");
             if(!BeginInformation())return;
             OpenInformation(reward?"reset:reward":"reset:balance",()=>new InformationContent(
-                GameLocalization.Text(reward?"reset.reward":"reset.points"),GameLocalization.Text(reward?"reset.reward.info":"reset.points.info"),catalog.Sprite("reset"))
+                GameLocalization.Text(reward?"reset.reward":"reset.points"),GameLocalization.Text(reward?"reset.reward.info":"reset.points.info"),reward?catalog.Sprite("reset"):view.reset.catalog.points)
+                {IconScale=reward?1:.85f}
                 .Add(Info("value"),reward?view.reset?.Data?.Reward:view.reset?.Data?.Balance));
         }
         void ShowResetUpgradeInformation(string id)
