@@ -17,6 +17,81 @@ namespace IBM.Presentation.UI
         public Image[] cards,priceIcons;
         public Image confirmCrystal;
         Sprite Art(string id)=>catalog.Sprite("shop."+id);
+        RectTransform purchaseBody;
+        Image purchaseIcon;
+        TMP_Text purchaseLevel,purchaseDescription,purchaseBalance,purchaseStatus;
+        TMP_Text beforeCaption,beforeAmount,afterCaption,afterAmount;
+
+        TMP_Text PurchaseLabel(Transform parent,string name,int size,float x,float y,float right,float top)
+        {
+            var label=Label(parent,size);
+            label.name=name;
+            label.alignment=TextAlignmentOptions.MidlineLeft;
+            label.enableAutoSizing=true;
+            label.fontSizeMin=24;
+            label.fontSizeMax=size;
+            label.textWrappingMode=TextWrappingModes.Normal;
+            LowerWindowLayout.Bounds(label.rectTransform,x,y,right,top);
+            return label;
+        }
+
+        void EffectTile(string name,float x,out TMP_Text caption,out TMP_Text amount)
+        {
+            var tile=Picture(name,purchaseBody,Art("icon_socket"),true);
+            LowerWindowLayout.Bounds(tile.rectTransform,x,.055f,x+.435f,.385f);
+            caption=PurchaseLabel(tile.transform,"Caption",32,.075f,.54f,.94f,.94f);
+            amount=PurchaseLabel(tile.transform,"Amount",54,.075f,.04f,.94f,.55f);
+            amount.fontStyle=FontStyles.Bold;
+        }
+
+        void BuildPurchaseBody()
+        {
+            purchaseBody=Picture("PurchaseDetails",confirm.transform.parent,Resources.Load<Sprite>("InfoPopup/parameters_panel"),true).rectTransform;
+            var socket=Picture("Socket",purchaseBody,Art("icon_socket"),true);
+            LowerWindowLayout.Bounds(socket.rectTransform,.035f,.43f,.215f,.79f);
+            var square=socket.gameObject.AddComponent<AspectRatioFitter>();
+            square.aspectMode=AspectRatioFitter.AspectMode.WidthControlsHeight;
+            square.aspectRatio=1;
+            purchaseIcon=Picture("Product",socket.transform,null);
+            LowerWindowLayout.Bounds(purchaseIcon.rectTransform,.08f,.08f,.92f,.92f);
+            var wallet=Picture("Wallet",purchaseBody,Art("wallet_chip"),true);
+            LowerWindowLayout.Bounds(wallet.rectTransform,.64f,.80f,.97f,.96f);
+            var crystal=Picture("Crystal",wallet.transform,catalog.Sprite("crystal"));
+            LowerWindowLayout.Bounds(crystal.rectTransform,.04f,.12f,.20f,.88f);
+            purchaseBalance=PurchaseLabel(wallet.transform,"Balance",42,.21f,.05f,.95f,.95f);
+            purchaseBalance.color=Color.white;
+            purchaseBalance.alignment=TextAlignmentOptions.Center;
+            purchaseLevel=PurchaseLabel(purchaseBody,"Level",38,.035f,.81f,.62f,.96f);
+            purchaseLevel.fontStyle=FontStyles.Bold;
+            purchaseDescription=PurchaseLabel(purchaseBody,"Description",42,.245f,.43f,.965f,.79f);
+            EffectTile("Current",.035f,out beforeCaption,out beforeAmount);
+            EffectTile("Next",.53f,out afterCaption,out afterAmount);
+            purchaseStatus=PurchaseLabel(purchaseBody,"Status",32,.245f,.395f,.965f,.55f);
+        }
+
+        void RenderPurchase(long current,long shortage)
+        {
+            if(purchaseBody==null)BuildPurchaseBody();
+            purchaseBody.gameObject.SetActive(true);
+            LowerWindowLayout.Bounds(purchaseBody,.045f,shortage>0?.37f:.25f,.955f,.83f);
+            purchaseIcon.sprite=ProductIcon(quoted.Product);
+            purchaseBalance.text=Exact(current);
+            purchaseLevel.text=quoted.Cap==int.MaxValue?"":T("Уровень ","Level ")+quoted.Level+"/"+quoted.Cap;
+            purchaseDescription.text=NewProduct(quoted.Product)?GameLocalization.Text("shop.product."+quoted.Product+".description")
+                :quoted.Product=="offline"?T("Награда за время вне игры копится дольше.","Offline rewards accumulate for longer.")
+                :quoted.Product=="carry"?T("Больше вещей сохраняется после сброса.","Keep more items after a reset.")
+                :T("Постоянный множитель характеристики.","Permanent multiplier for this stat.");
+            bool reward=quoted.Product=="instant-reset";
+            beforeCaption.text=reward?T("Награда","Reward"):T("Сейчас","Current");
+            beforeAmount.text=reward?UpgradeEffect(quoted):Effect(quoted,quoted.Before);
+            afterCaption.transform.parent.gameObject.SetActive(!reward&&!quoted.Max);
+            afterCaption.text=T("После покупки","After purchase");
+            afterAmount.text=Effect(quoted,quoted.After);
+            purchaseStatus.text=!string.IsNullOrEmpty(error)?ErrorText(error):quoted.Max?ErrorText("ShopMax")
+                :!quoted.Unlocked?LockedHint(quoted.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):"";
+            LowerWindowLayout.Bounds(purchaseDescription.rectTransform,.245f,purchaseStatus.text.Length>0?.55f:.43f,.965f,.79f);
+            confirmLabel.text=quoted.Max?T("Максимум","Maximum"):T("Купить за ","Buy for ")+Exact(quoted.Price);
+        }
         public static string Exact(long value)=>value.ToString(CultureInfo.InvariantCulture);
         public static string Wallet(long value)=>UiNumber.Format(IBM.Domain.GameNumber.FromInt64(value));
         public void OpenWallet()
@@ -28,7 +103,7 @@ namespace IBM.Presentation.UI
         {
             foreach(var rect in new[]{window,confirmation,offlineWindow,storefront})
                 if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
-            priceIcons=null;confirmCrystal=null;storefront=null;Build();visualVersion=CurrentVisualVersion;Wire();
+            priceIcons=null;confirmCrystal=null;storefront=null;purchaseBody=null;Build();visualVersion=CurrentVisualVersion;Wire();
         }
         Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
         {

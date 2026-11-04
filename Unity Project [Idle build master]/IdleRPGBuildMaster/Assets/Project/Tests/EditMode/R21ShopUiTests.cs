@@ -13,6 +13,7 @@ namespace IBM.Tests.EditMode
 {
     public sealed class R21ShopUiTests
     {
+        string PurchaseText(string path)=>shop.confirm.transform.parent.Find("PurchaseDetails/"+path).GetComponent<TMP_Text>().text;
         GameObject root;ShopPanel shop;HeroScreenView view;HeroScreenCatalog catalog;string language;
         bool preferenceExisted;string preference;ContentCatalog content;BalanceCatalog balance;
         [SetUp]public void Setup()
@@ -115,13 +116,14 @@ namespace IBM.Tests.EditMode
             GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);var port=new Port(new GameSession(State(long.MaxValue),content));shop.Bind(port);
             Assert.That(shop.balance.text,Is.EqualTo(UiNumber.Format(GameNumber.FromInt64(long.MaxValue))));
             shop.walletButton.onClick.Invoke();Assert.That(shop.confirmationText.text,Does.Contain(long.MaxValue.ToString()));Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
-            shop.OpenPurchase("str");Assert.That(shop.confirmationText.text,Does.Contain(long.MaxValue.ToString()).And.Contain((long.MaxValue-50).ToString()));
+            shop.OpenPurchase("str");Assert.That(PurchaseText("Wallet/Balance"),Is.EqualTo(long.MaxValue.ToString()));
+            Assert.That(shop.confirmLabel.text,Does.Contain("50"));
             port.Fail=true;shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.Zero);Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);
-            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.ErrorText("SaveUnavailable")));
+            Assert.That(PurchaseText("Status"),Does.Contain(ShopPanel.ErrorText("SaveUnavailable")));
             port.Fail=false;shop.confirm.onClick.Invoke();shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.EqualTo(1));
             Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(long.MaxValue-50));
             var poor=new Port(new GameSession(State(49),content));shop.Bind(poor);shop.OpenPurchase("str");Assert.That(shop.confirm.interactable,Is.False);
-            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
+            Assert.That(PurchaseText("Status"),Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             Assert.That(shop.statuses[0].text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             var max=State(49);max.Account.Shop.Strength=5;shop.Bind(new Port(new GameSession(max,content)));Assert.That(shop.buyButtons[0].interactable,Is.False);Assert.That(shop.statuses[0].text,Is.EqualTo(ShopPanel.T("Максимум","Maximum")));
         }
@@ -214,7 +216,8 @@ namespace IBM.Tests.EditMode
             var changed=new ShopCatalog("r21-stale",new long[]{60,100,200,400,800},new long[]{10,20,30,100,200},new long[]{200,2000},new[]{3,4,6,8,10,12},3,2);
             port.Session=new GameSession(state,content,shopCatalog:changed);shop.confirm.onClick.Invoke();
             Assert.That(port.Calls,Is.EqualTo(1));Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(port.Session.QuoteShop("str").Level,Is.Zero);
-            Assert.That(shop.confirmationText.text,Does.Contain(ShopPanel.ErrorText("StaleShopQuote")).And.Contain("60"));
+            Assert.That(PurchaseText("Status"),Does.Contain(ShopPanel.ErrorText("StaleShopQuote")));
+            Assert.That(shop.confirmLabel.text,Does.Contain("60"));
             shop.confirm.onClick.Invoke();Assert.That(port.Calls,Is.EqualTo(2));Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(940));Assert.That(port.Session.QuoteShop("str").Level,Is.EqualTo(1));
         }
     }
