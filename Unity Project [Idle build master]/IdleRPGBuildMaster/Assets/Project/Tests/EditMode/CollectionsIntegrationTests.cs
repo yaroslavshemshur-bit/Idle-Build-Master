@@ -86,12 +86,13 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void RepeatNamedCopiesCountAsFindsButDiscoveryStaysOne()
         {
-            var s=Cleared(State());s.ResolveEncounterClear(new Rewards(Named(),Named()));AssertCounters(s,1,1,0,2,1);
+            var s=Cleared(State());s.Execute(new SetAutoPushCommand("farm",s.ReadView().Revision,false));s.ResolveEncounterClear(new Rewards(Named(),Named()));AssertCounters(s,1,1,0,2,1);
             s=Cleared(s.CaptureAtSafePoint());s.ResolveEncounterClear(new Rewards(Named()));AssertCounters(s,2,2,0,3,1);
         }
         [Test] public void ProductionSeededLootMatchesCreditedInstancesAndQueueExactly()
         {
             var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));var s=new GameSession(State("location-01.stage-01"),content);int items=0,named=0;
+            s.Execute(new SetAutoPushCommand("farm",s.ReadView().Revision,false));
             for(int i=0;i<256;i++)
             {
                 s=Cleared(s.CaptureAtSafePoint());var result=s.ResolveEncounterClear(policy);items+=result.ItemsGranted.Count;named+=result.ItemsGranted.Count(x=>x.DefinitionId.Value=="hobgoblin-bulwark");
