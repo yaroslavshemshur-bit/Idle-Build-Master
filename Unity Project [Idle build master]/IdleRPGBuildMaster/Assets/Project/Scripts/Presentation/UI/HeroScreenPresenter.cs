@@ -682,6 +682,7 @@ namespace IBM.Presentation.UI
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=(a.data.Hero ? HeroPalettes[model.Appearance] : catalog.ActorTint(a.data.DefinitionId))*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);
             }
+            RenderRewardedRevive();
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
         public bool TryDamageAnchor(ulong id,out Vector3 point)
