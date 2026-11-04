@@ -202,7 +202,7 @@ namespace IBM.Presentation.UI
             {
                 var slot=gear.slots[i];var preview=equipmentSlots[i];
                 var item=Data.Equipment.FirstOrDefault(x=>x.Slot==slot.id);
-                preview.icon.sprite=item==null?slot.placeholder:gear.ItemSprite(item.DefinitionId)??slot.placeholder;
+                preview.icon.sprite=item==null?slot.placeholder:gear.EquipmentSprite(item)??slot.placeholder;
                 preview.icon.color=item==null?new Color(1,1,1,.5f):Color.white;
                 preview.name.text=T("equipment.slot."+slot.id)+(item==null?"":"\n"+ItemName(item)+" · "+T("equipment.level")+" "+item.Level);
                 preview.chance.text=item==null?T("equipment.empty"):F("r06.chance",Chance(Data.Retention));BindCarryItem(preview,item);

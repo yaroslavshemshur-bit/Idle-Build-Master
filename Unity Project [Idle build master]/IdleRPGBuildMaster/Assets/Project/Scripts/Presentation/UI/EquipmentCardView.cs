@@ -36,7 +36,7 @@ namespace IBM.Presentation.UI
             background.sprite=skin.card;header.sprite=skin.header;iconBack.sprite=skin.iconBack;
             badge.sprite=skin.badge;statsBack.sprite=skin.statsBack;specialBack.sprite=skin.specialBack;
             bool occupied=data!=null;
-            itemIcon.sprite=occupied?(catalog.ItemSprite(data.DefinitionId)??slot.placeholder):slot.placeholder;slotIcon.sprite=slot.placeholder;
+            itemIcon.sprite=occupied?(catalog.EquipmentSprite(data)??slot.placeholder):slot.placeholder;slotIcon.sprite=slot.placeholder;
             itemIcon.color=occupied?Color.white:new Color(1,1,1,.24f);
             itemName.text=occupied?ItemTitle():catalog.Text("equipment.slot."+slot.id);
             level.text=occupied?catalog.Text("equipment.level")+" "+data.Level:"";

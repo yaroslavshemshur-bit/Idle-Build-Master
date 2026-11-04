@@ -1,6 +1,6 @@
 # Equipment art — head direction approval
 
-Current status: owner selected revision 6 and authorized all remaining slots without increasing detail. The 24-PNG set is prepared for final owner review: see [Delivery.md](Delivery.md) and [EquipmentFinal-6x4.png](EquipmentFinal-6x4.png). Integration is not authorized. Earlier revision notes below are historical.
+Current status: owner approved all 24 icons and authorized integration. Selection rules and implementation handoff: [Integration.md](Integration.md). Approved art: [Delivery.md](Delivery.md) and [EquipmentFinal-6x4.png](EquipmentFinal-6x4.png). Earlier revision notes below are historical.
 
 ![Refined forms, revision 6](HeadApproval-RefinedV6.png)
 

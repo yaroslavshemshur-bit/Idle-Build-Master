@@ -72,7 +72,7 @@ namespace IBM.Presentation.UI
                 if(!visible)continue;
                 row.root.SetSiblingIndex(sibling++);var item=Result.Kept[i];
                 var slot=System.Array.Find(gear.slots,s=>s.id==item.Slot);
-                row.icon.sprite=gear.ItemSprite(item.DefinitionId)??slot?.placeholder;row.icon.color=Color.white;
+                row.icon.sprite=gear.EquipmentSprite(item)??slot?.placeholder;row.icon.color=Color.white;
                 row.name.text=T("equipment.slot."+item.Slot)+"\n"+ItemName(item)+" · "+T("equipment.level")+" "+item.Level;
                 row.chance.text=T("reset.result.saved");
             }

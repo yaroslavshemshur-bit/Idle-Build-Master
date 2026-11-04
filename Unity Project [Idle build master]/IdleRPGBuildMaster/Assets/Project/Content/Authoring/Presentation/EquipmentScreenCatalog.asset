@@ -139,6 +139,79 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: a0b106d874014811b38ea768abb0ff03, type: 3}
   - id: ruin-helm
     sprite: {fileID: 21300000, guid: 57e4339d252e4475945a5dc02b7b94c0, type: 3}
+  proceduralIcons:
+  - slot: Weapon
+    family: 0
+    sprite: {fileID: 21300000, guid: 64641fb91b474ef6a89e64408f2b6fcd, type: 3}
+  - slot: Weapon
+    family: 1
+    sprite: {fileID: 21300000, guid: a7606c34c8974639b1d59af80b4d7a3c, type: 3}
+  - slot: Weapon
+    family: 2
+    sprite: {fileID: 21300000, guid: adc4cbd5589a4790a4fb7058673f12e6, type: 3}
+  - slot: Weapon
+    family: 3
+    sprite: {fileID: 21300000, guid: 9c2a9d5a3cc24a7a8a6138d9ac0c4e33, type: 3}
+  - slot: Head
+    family: 0
+    sprite: {fileID: 21300000, guid: 91b86f31a6224986adf6a8eec716478e, type: 3}
+  - slot: Head
+    family: 1
+    sprite: {fileID: 21300000, guid: ae398930b9724a19903b0405ed4ac699, type: 3}
+  - slot: Head
+    family: 2
+    sprite: {fileID: 21300000, guid: 844aadaa818d46338584b498f642dcab, type: 3}
+  - slot: Head
+    family: 3
+    sprite: {fileID: 21300000, guid: 856c1e80a9ef404bb31c50a1383f94fd, type: 3}
+  - slot: Chest
+    family: 0
+    sprite: {fileID: 21300000, guid: b814309fdd574f7e91a28ec6e9dd6dac, type: 3}
+  - slot: Chest
+    family: 1
+    sprite: {fileID: 21300000, guid: 5b9a974b22f644db8095d3790516ac37, type: 3}
+  - slot: Chest
+    family: 2
+    sprite: {fileID: 21300000, guid: ecbbe1826d604ee6b49a5616d49981dd, type: 3}
+  - slot: Chest
+    family: 3
+    sprite: {fileID: 21300000, guid: 1ce254aa24c54af386a1f96d86d33580, type: 3}
+  - slot: Gloves
+    family: 0
+    sprite: {fileID: 21300000, guid: edc7e276b1a74748b81208cbe9098f2b, type: 3}
+  - slot: Gloves
+    family: 1
+    sprite: {fileID: 21300000, guid: a0c8e5adb1ce4d55ad2ab166e5e2d665, type: 3}
+  - slot: Gloves
+    family: 2
+    sprite: {fileID: 21300000, guid: 608a2833a11746f7932e74517195ea6c, type: 3}
+  - slot: Gloves
+    family: 3
+    sprite: {fileID: 21300000, guid: 569c84280c3e42ca80877d83348025b1, type: 3}
+  - slot: Boots
+    family: 0
+    sprite: {fileID: 21300000, guid: 8dbbf5c5016d411b9590a40ef19f4960, type: 3}
+  - slot: Boots
+    family: 1
+    sprite: {fileID: 21300000, guid: 529cdf625c114a3c8793e449b0ddd83a, type: 3}
+  - slot: Boots
+    family: 2
+    sprite: {fileID: 21300000, guid: 961caee8846246ae8824bfec95dc501a, type: 3}
+  - slot: Boots
+    family: 3
+    sprite: {fileID: 21300000, guid: 715e6bd623454d949b4f14ec7ede1329, type: 3}
+  - slot: Accessory
+    family: 0
+    sprite: {fileID: 21300000, guid: 83c3907337984feca361cf9a13275a43, type: 3}
+  - slot: Accessory
+    family: 1
+    sprite: {fileID: 21300000, guid: 4989b42f1e0649b7bbeafc2760472e6e, type: 3}
+  - slot: Accessory
+    family: 2
+    sprite: {fileID: 21300000, guid: 46296f33f4554d979bb8ea6c9ed2c291, type: 3}
+  - slot: Accessory
+    family: 3
+    sprite: {fileID: 21300000, guid: 0a95f9f0ffaf495dbcec61236a52bfb8, type: 3}
   effectIcons:
   - id: item.hobgoblin-bulwark
     sprite: {fileID: 21300000, guid: eaa5d93ecca17b347a478fb34db4fc8e, type: 3}

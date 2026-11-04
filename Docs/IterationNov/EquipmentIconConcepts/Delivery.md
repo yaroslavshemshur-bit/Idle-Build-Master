@@ -1,6 +1,6 @@
 # Procedural equipment art — 24 PNGs
 
-Status: production art prepared for owner review. The owner selected head revision V6 and authorized the other five slots at the same level of detail. Final full-set approval remains with the owner. No Unity integration is authorized.
+Status: owner approved all 24 PNGs and authorized integration. The owner selected head revision V6 and the other five slots at the same level of detail. Current selection contract, implementation and verification: [Integration.md](Integration.md). The rest of this page records the art delivery.
 
 ![Six slots by four specializations](EquipmentFinal-6x4.png)
 
@@ -12,4 +12,4 @@ Visual review: all 24 final PNGs inspected at cell scale and against black/white
 
 Generation: built-in image_gen, one sprite per call, using V6 as style reference. Exact initial prompts: `Production/Prompts.json`; subsequent corrections: `Production/Corrections.txt`. Full-resolution generated sources: `Production/Sources/`; selected source provenance: `Production/GeneratedSources.json`; crop dimensions and alpha counts: `Production/AlphaReport.json`. PowerShell 7 helpers `PrepareSprites.ps1` and `MakeFinalSheets.ps1` reproduce crops and contact sheets from saved sources; they do not generate new art.
 
-Branch: `art/procedural-equipment-icons`. Worktree: `W:/Projects Ya/Idle Build Master/Equipment-Art-Worktree`. Base local dev: `8a7d0620f8b51d4028dc1775b0aad5ec15072595`. All changes are confined to `Docs/IterationNov/EquipmentIconConcepts/`. Assets, prefabs, catalogs and runtime code are untouched. Unity was not launched. Integration remains a separate owner command: `подключай`; `Арт согласован` ends the graphics stage only. Future sprite selection preserves percentage-stat priority, otherwise predominant stat; borderline cases remain for integration.
+Art delivery branch: `art/procedural-equipment-icons`. Worktree: `W:/Projects Ya/Idle Build Master/Equipment-Art-Worktree`. Art base local dev: `8a7d0620f8b51d4028dc1775b0aad5ec15072595`. At art delivery, changes were confined to this concept directory and Unity was not launched. The owner subsequently authorized integration and clarified selection rules; [Integration.md](Integration.md) supersedes that historical integration gate.

@@ -1,0 +1,9 @@
+2026-11-04, worktree W:/Projects Ya/Idle Build Master/Equipment-Art-Worktree
+
+dotnet run --project Docs/IterationNov/EquipmentIconConcepts/IntegrationChecks/EquipmentIcons.Checks.csproj -- "W:/Projects Ya/Idle Build Master/Equipment-Art-Worktree"
+PASS 217 standalone policy/catalog/asset assertions; real Domain and Application compiled. Unity rendering/import not exercised (catalog engine types stubbed).
+
+dotnet build Docs/IterationNov/EquipmentIconConcepts/IntegrationChecks/EquipmentIcons.FullCompile.csproj --nologo --verbosity quiet
+Build succeeded. 0 Warning(s), 0 Error(s).
+
+.NET SDK 9.0.102. Full compile uses Unity 6000.6.5f1 DLLs at W:/UNity Editor/6000.6.5f1/Editor and existing package DLLs from the primary checkout's Library/ScriptAssemblies. Paths can be overridden with UnityEditorRoot and PackageAssemblies MSBuild properties. No Editor launch, import, EditMode or Play Mode checks performed.
