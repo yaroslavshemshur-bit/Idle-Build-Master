@@ -1,6 +1,10 @@
 # Equipment art — head direction approval
 
-Status: awaiting owner approval of the head sheet and the proposed Accuracy family. Do not produce the other slots yet.
+Status: awaiting owner approval of the simplified revision 2 and the proposed Accuracy family. The owner flagged the original direction as too detailed and divergent from the game's style. Do not produce the other slots yet.
+
+![Simplified head concepts, revision 2](HeadApproval-SimpleV2.png)
+
+Revision 2 uses built-in image_gen to simplify the silhouettes and remove ornament. It is a generated direction preview; its UI and dimensions are not pixel-exact evidence of game integration. The original deterministic comparison below remains the card-size reference. See HeadSimpleV2-Prompt.md for the generation brief and HeadSimpleV2-ExactPrompt.txt for the exact submitted prompt.
 
 ![Head approval on the existing equipment screen](HeadApproval.png)
 
