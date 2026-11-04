@@ -17,7 +17,7 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public bool OwnsNoAds=>root.OwnsNoAds;
@@ -35,6 +35,10 @@ namespace IBM.Presentation.UI
         public bool ReviveAvailable=>ReviveTarget!=null && root.Advertisements?.Available==true &&
             !root.Advertisements.Busy && !root.ReadConfirmedAdvertisements().Pending;
         public void StartReviveAdvertisement()=>root.StartReviveAdvertisement();
+        public long CombatBoostExpiresUtcTicks=>root.Session?.CombatBoostExpiresUtcTicks??0;
+        public long CombatBoostUtcTicks=>DateTime.UtcNow.Ticks;
+        public bool CombatBoostBusy=>root.Advertisements?.Busy==true;
+        public void StartCombatBoostAdvertisement()=>root.StartCombatBoostAdvertisement();
         public CommandResult SelectCarry(string run,ulong item,bool selected)=>root.Execute(new CarrySelectionCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,run,item,selected));public void StartCarryAd()=>root.StartCarryAdvertisement();public void StartOfflineAd()=>root.StartOfflineAdvertisement();
         public void CheckAd(){if(root.Advertisements!=null)_=root.Advertisements.Reconcile();}
         public void AbandonAd()=>root.Advertisements?.Abandon();

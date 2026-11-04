@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"Kampfbonus"},
+    {"key":"boost.damage","text":"Max. Schaden ×1,5"},
+    {"key":"boost.experience","text":"Kampf-EP ×1,5"},
+    {"key":"boost.duration","text":"Für 15 Minuten"},
+    {"key":"boost.watch","text":"Ansehen"},
+    {"key":"boost.later","text":"Später"},
+    {"key":"boost.activate","text":"Aktivieren"},
+    {"key":"boost.check","text":"Prüfen"},
+    {"key":"boost.abandon","text":"Aufgeben"},
+    {"key":"boost.checking","text":"Video wird geprüft. Der Bonus beginnt nach der Bestätigung."},
+    {"key":"boost.active","text":"Der Bonus ist bereits aktiv."},
+    {"key":"boost.unavailable","text":"Video nicht verfügbar. Versuche es später."},
+    {"key":"boost.cancelled","text":"Video abgebrochen. Bonus nicht aktiviert."},
+    {"key":"boost.failed","text":"Video konnte nicht bestätigt werden. Versuche es erneut."},
+    {"key":"boost.retry","text":"Vorgang nicht abgeschlossen. Versuche es erneut."},
+    {"key":"boost.other.pending","text":"Schließe zuerst die Prüfung des anderen Videos ab."},
     {
       "key": "r03.source.shop",
       "text": "Shop"

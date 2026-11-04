@@ -72,6 +72,8 @@ namespace IBM.Application
             foreach (var power in owned)
                 if (catalog.PowerExpModifiers.TryGetValue(power, out var modifier))
                     exp = exp.Multiply(modifier.Multiplier);
+            // Offline virtual clears are a separate reward, without the combat boost.
+            if(!snapshot.Offline.Suspended)exp=exp.Multiply(CombatBoostRules.Factor(snapshot.Account));
             return exp;
         }
 

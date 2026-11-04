@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"Bonus de combat"},
+    {"key":"boost.damage","text":"Dégâts max. ×1,5"},
+    {"key":"boost.experience","text":"EXP de combat ×1,5"},
+    {"key":"boost.duration","text":"Pendant 15 minutes"},
+    {"key":"boost.watch","text":"Regarder"},
+    {"key":"boost.later","text":"Plus tard"},
+    {"key":"boost.activate","text":"Activer"},
+    {"key":"boost.check","text":"Vérifier"},
+    {"key":"boost.abandon","text":"Abandonner"},
+    {"key":"boost.checking","text":"Vérification de la vidéo. Le bonus commence après confirmation."},
+    {"key":"boost.active","text":"Le bonus est déjà actif."},
+    {"key":"boost.unavailable","text":"Vidéo indisponible. Réessayez plus tard."},
+    {"key":"boost.cancelled","text":"Vidéo annulée. Bonus non activé."},
+    {"key":"boost.failed","text":"Impossible de confirmer la vidéo. Réessayez."},
+    {"key":"boost.retry","text":"Impossible de terminer. Réessayez."},
+    {"key":"boost.other.pending","text":"Terminez d’abord la vérification de l’autre vidéo."},
     {
       "key": "r03.source.shop",
       "text": "Boutique"

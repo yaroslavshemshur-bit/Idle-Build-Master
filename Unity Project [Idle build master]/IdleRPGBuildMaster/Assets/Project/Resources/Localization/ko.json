@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"전투 부스트"},
+    {"key":"boost.damage","text":"최대 피해 ×1.5"},
+    {"key":"boost.experience","text":"전투 경험치 ×1.5"},
+    {"key":"boost.duration","text":"15분 동안"},
+    {"key":"boost.watch","text":"시청"},
+    {"key":"boost.later","text":"나중에"},
+    {"key":"boost.activate","text":"활성화"},
+    {"key":"boost.check","text":"확인"},
+    {"key":"boost.abandon","text":"포기"},
+    {"key":"boost.checking","text":"영상을 확인 중입니다. 확인 후 부스트가 시작됩니다."},
+    {"key":"boost.active","text":"부스트가 활성화되어 있습니다."},
+    {"key":"boost.unavailable","text":"영상을 이용할 수 없습니다. 나중에 다시 시도하세요."},
+    {"key":"boost.cancelled","text":"시청이 취소되어 부스트가 활성화되지 않았습니다."},
+    {"key":"boost.failed","text":"영상을 확인하지 못했습니다. 다시 시도하세요."},
+    {"key":"boost.retry","text":"완료하지 못했습니다. 다시 시도하세요."},
+    {"key":"boost.other.pending","text":"다른 광고의 확인을 먼저 완료하세요."},
     {
       "key": "r03.source.shop",
       "text": "상점"

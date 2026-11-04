@@ -12,6 +12,8 @@ namespace IBM.Application
         readonly Action<bool> showing;
         readonly IAdvertisementProvider provider;
         readonly Func<bool> ownsNoAds;
+        readonly Func<long> utcTicks;
+        long queuedUtcTicks;
         string timerAttempt,queuedAttempt;double checkStarted;
         AdvertisementOutcome? queuedResult;
         bool video,request;
@@ -19,12 +21,12 @@ namespace IBM.Application
         public bool Available=>ownsNoAds() || provider.Available;
         public bool Busy=>video||request;
         public AdvertisementRuntime(Func<AdvertisementRewards> read,Func<GameCommand,CommandResult> execute,Func<long> revision,
-            Func<double> seconds,Action<bool> showing,IAdvertisementProvider provider=null,Func<bool> ownsNoAds=null)
-        {this.read=read;this.execute=execute;this.revision=revision;this.seconds=seconds;this.showing=showing;this.provider=provider??new UnavailableAdvertisementProvider();this.ownsNoAds=ownsNoAds??(()=>false);}
+            Func<double> seconds,Action<bool> showing,IAdvertisementProvider provider=null,Func<bool> ownsNoAds=null,Func<long> utcTicks=null)
+        {this.read=read;this.execute=execute;this.revision=revision;this.seconds=seconds;this.showing=showing;this.provider=provider??new UnavailableAdvertisementProvider();this.ownsNoAds=ownsNoAds??(()=>false);this.utcTicks=utcTicks??(()=>0);}
         string Op()=>Guid.NewGuid().ToString("N");
         bool Send(string id,AdvertisementAction action,AdvertisementOutcome result=AdvertisementOutcome.Unknown)
         {
-            try{var r=execute(new AdvertisementCommand(Op(),revision(),id,action,result));
+            try{var r=execute(new AdvertisementCommand(Op(),revision(),id,action,result,queuedUtcTicks));
                 Error=r.Status==CommandStatus.Rejected?r.Reason:null;
                 return r.Status==CommandStatus.Applied||r.Status==CommandStatus.AlreadyApplied||r.Reason=="AdAlreadyResolved"||r.Reason=="AdAttemptClosed";
             }
@@ -36,7 +38,7 @@ namespace IBM.Application
             var current=read().Attempt;
             if(current==null||current.Id!=id||!current.Pending)return;
             if(queuedAttempt==id&&queuedResult==AdvertisementOutcome.VerifiedSuccess)return;
-            queuedAttempt=id;queuedResult=outcome;Tick();
+            queuedAttempt=id;queuedResult=outcome;queuedUtcTicks=utcTicks();Tick();
         }
         public async Task Start(string profile,string run,string placement="offline.exp",string target=null)
         {
@@ -45,7 +47,7 @@ namespace IBM.Application
             if(placement=="offline.exp"&&a.Offer==null){Error="OfflineOfferExpired";return;}
             bool withoutVideo=ownsNoAds();
             CommandResult r;
-            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="offline.exp"?a.Offer?.SettlementId:target??run,a.AttemptSequence,placement,withoutVideo));}
+            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="offline.exp"?a.Offer?.SettlementId:target??run,a.AttemptSequence,placement,withoutVideo,utcTicks()));}
             catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException){Error="SaveUnavailable";return;}
             if(r.Status!=CommandStatus.Applied){Error=r.Reason;return;}
             if(withoutVideo){Error=null;return;}

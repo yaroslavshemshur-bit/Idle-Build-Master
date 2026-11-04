@@ -71,6 +71,7 @@ namespace IBM.Presentation
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
+            ExpireCombatBoostIfNeeded();
             Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
@@ -100,7 +101,7 @@ namespace IBM.Presentation
 
         public CommandResult Execute(GameCommand command)
         {
-            bool externalAdvertisement = command is StartAdvertisementCommand start && !start.WithoutVideo ||
+            bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
             return ExecuteCommand(command, externalAdvertisement);
@@ -269,6 +270,7 @@ namespace IBM.Presentation
             Save();
             if (ResetConfirmationPaused) return;
             Advertisements?.Tick();
+            ExpireCombatBoostIfNeeded();
             AdvancePurchaseCalculations();
             if (_gameplay == null) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
@@ -369,6 +371,7 @@ namespace IBM.Presentation
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             _away = false;
             departureSaved = false;
+            ExpireCombatBoostIfNeeded();
             ViewChanged?.Invoke(Session.ReadView());
         }
 

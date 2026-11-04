@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"战斗加成"},
+    {"key":"boost.damage","text":"最大伤害 ×1.5"},
+    {"key":"boost.experience","text":"战斗经验 ×1.5"},
+    {"key":"boost.duration","text":"持续15分钟"},
+    {"key":"boost.watch","text":"观看"},
+    {"key":"boost.later","text":"稍后"},
+    {"key":"boost.activate","text":"启用"},
+    {"key":"boost.check","text":"验证"},
+    {"key":"boost.abandon","text":"放弃"},
+    {"key":"boost.checking","text":"正在验证视频，确认后启用加成。"},
+    {"key":"boost.active","text":"加成已生效。"},
+    {"key":"boost.unavailable","text":"视频暂不可用，请稍后再试。"},
+    {"key":"boost.cancelled","text":"观看已取消，未启用加成。"},
+    {"key":"boost.failed","text":"无法确认视频，请重试。"},
+    {"key":"boost.retry","text":"未能完成操作，请重试。"},
+    {"key":"boost.other.pending","text":"请先完成另一个广告的验证。"},
     {
       "key": "r03.source.shop",
       "text": "商店"

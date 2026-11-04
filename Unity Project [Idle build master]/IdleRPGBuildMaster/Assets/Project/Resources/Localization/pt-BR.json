@@ -1,5 +1,21 @@
 {
   "entries": [
+    {"key":"boost.title","text":"Bônus de combate"},
+    {"key":"boost.damage","text":"Dano máx. ×1,5"},
+    {"key":"boost.experience","text":"EXP de combate ×1,5"},
+    {"key":"boost.duration","text":"Por 15 minutos"},
+    {"key":"boost.watch","text":"Assistir"},
+    {"key":"boost.later","text":"Depois"},
+    {"key":"boost.activate","text":"Ativar"},
+    {"key":"boost.check","text":"Verificar"},
+    {"key":"boost.abandon","text":"Desistir"},
+    {"key":"boost.checking","text":"Verificando o vídeo. O bônus começa após a confirmação."},
+    {"key":"boost.active","text":"O bônus já está ativo."},
+    {"key":"boost.unavailable","text":"Vídeo indisponível. Tente mais tarde."},
+    {"key":"boost.cancelled","text":"Vídeo cancelado. Bônus não ativado."},
+    {"key":"boost.failed","text":"Não foi possível confirmar o vídeo. Tente novamente."},
+    {"key":"boost.retry","text":"Não foi possível concluir. Tente novamente."},
+    {"key":"boost.other.pending","text":"Conclua a verificação do outro anúncio."},
     {
       "key": "r03.source.shop",
       "text": "Loja"

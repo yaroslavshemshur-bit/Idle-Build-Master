@@ -54,6 +54,7 @@ namespace IBM.Application
         public int appearance,rare,epic,legendary,autoPower,instantReset,recallChanges;
         public string lastPower,bestResetCoefficient,bestResetExponent;
         public string settlements,attempts,paid;
+        public string combatBoostExpiresUtcTicks;
         public bool hasOffer,hasAttempt,canAbandon,noAdsOwned;
         public OfflineOfferDto offer,reward;
         public string attemptId,profile,placement,run,target;
@@ -67,6 +68,7 @@ namespace IBM.Application
                 appearance=p.Appearance,rare=p.Rare,epic=p.Epic,legendary=p.Legendary,autoPower=p.AutoPower,instantReset=p.InstantReset,recallChanges=p.RecallChanges,lastPower=p.LastPower,
                 bestResetCoefficient=p.BestResetReward.Coefficient.ToString(CultureInfo.InvariantCulture),bestResetExponent=S(p.BestResetReward.Exponent),
                 frozenCap=s.Offline.FrozenCapSeconds,settlements=S(a.SettlementSequence),attempts=S(a.AttemptSequence),paid=S(a.PaidSettlementSequence),
+                combatBoostExpiresUtcTicks=S(a.CombatBoostExpiresUtcTicks),
                 hasOffer=a.Offer!=null,offer=OfflineOfferDto.From(a.Offer),hasAttempt=t!=null,attemptId=t?.Id,profile=t?.ProfileId,placement=t?.Placement,
                 run=t?.RunId,target=t?.TargetId,state=(int)(t?.State??AdvertisementState.Showing),canAbandon=t?.CanAbandon??false,reward=OfflineOfferDto.From(t?.Reward)};
         }
@@ -81,6 +83,7 @@ namespace IBM.Application
             if(frozenCap<=0)throw new InvalidOperationException("Invalid frozen offline cap.");
             s.Offline.FrozenCapSeconds=frozenCap;
             var a=new AdvertisementRewards{SettlementSequence=L(settlements),AttemptSequence=L(attempts),PaidSettlementSequence=L(paid)};
+            a.CombatBoostExpiresUtcTicks=string.IsNullOrEmpty(combatBoostExpiresUtcTicks)?0:L(combatBoostExpiresUtcTicks);
             if(hasOffer)a.Offer=(offer??throw new InvalidOperationException("Missing offer.")).ToState();
             if(hasAttempt)a.Attempt=new AdvertisementAttempt{Sequence=a.AttemptSequence,Id=attemptId,ProfileId=profile,Placement=placement,RunId=run,
                 TargetId=string.IsNullOrEmpty(target)?(placement=="offline.exp"?reward?.id:run):target,State=(AdvertisementState)state,CanAbandon=canAbandon,Reward=placement=="offline.exp"?(reward??throw new InvalidOperationException("Missing attempt reward.")).ToState():null};
