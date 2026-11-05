@@ -1,0 +1,79 @@
+{
+  "count": 79,
+  "groups": {
+    "P": 25,
+    "A": 3,
+    "N": 51
+  },
+  "duplicateIds": [],
+  "locales": {
+    "ru": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "en": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "es": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "pt-BR": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "de": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "fr": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "zh-Hans": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "ja": {
+      "missing": [],
+      "duplicateKeys": []
+    },
+    "ko": {
+      "missing": [],
+      "duplicateKeys": []
+    }
+  },
+  "presentation": {
+    "PowerChoicePresentation": {
+      "count": 79,
+      "missing": [],
+      "unexpected": []
+    },
+    "PowersBrowserPresentation": {
+      "count": 79,
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "mechanics": {
+    "mechanicalHash": "c464c305b8d063a61fd881bac7a520a6e0ba452ecd31456a58c72c860f74a327",
+    "balanceHash": "3de499b8cb37f789952ccc43879a471c631560369be41154204616b663eb6a2d",
+    "resetTuningHash": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "locations": 8,
+    "stages": 88,
+    "encounters": 808,
+    "enemies": 2598,
+    "effects": 151,
+    "powers": 79,
+    "items": 22,
+    "rewardProfiles": 808
+  },
+  "sourceSha256": {
+    "Content/Authoring/GameContent.asset": "87c4395b2bb68ed0dee532a813be31b74658486ee80c1b80909a17945af512aa",
+    "Content/Authoring/Tuning/BalanceTuning.asset": "fc7730f51aa6307f92396120a647ac00ad7204784c9e341b502f168a25093ca1",
+    "Scripts/Application/CombatTimeline.cs": "ce870fdddcdfb73a8482b3db67c20ffb6098ccf25510f8c1140261dc978b6fc8",
+    "Scripts/Application/PowerStatusTimeline.cs": "38459590edc7bf485b74be289993cf87430ef892e51301e0fa9ee385190ed7c0",
+    "Scripts/Domain/CombatStatResolver.cs": "14cbc3b1f50686b9e7f3edf9bf8791317bcb0178475cd800c3313013bd5b644c"
+  }
+}

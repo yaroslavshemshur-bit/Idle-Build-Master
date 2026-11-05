@@ -320,3 +320,15 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 09912aeecfa94849923246063e820674, type: 3}
     style: 1
     displayedLevel: 1
+  - powerId: N67
+    icon: {fileID: 21300000, guid: 74865607da2e4d9ab8375d28a6f8c06e, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N68
+    icon: {fileID: 21300000, guid: 8fc6ac06d57a4036b8f48a133f104fa6, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N69
+    icon: {fileID: 21300000, guid: ea8b78eda2e1464a8f7bd9a48c0c10c5, type: 3}
+    style: 1
+    displayedLevel: 1

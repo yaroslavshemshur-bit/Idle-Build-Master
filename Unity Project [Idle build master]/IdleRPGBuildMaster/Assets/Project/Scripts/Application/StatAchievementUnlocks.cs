@@ -54,6 +54,7 @@ namespace IBM.Application
             {
                 foreach (var rule in new[] {
 
+                    new StatAchievementDefinition("N68", CombatStat.Dexterity, 2500),
                     new StatAchievementDefinition("N04", CombatStat.RegenPerSecond, 500),
                     new StatAchievementDefinition("N10", CombatStat.Accuracy, 10000) })
                     if (catalog.Powers.ContainsKey(rule.PowerId)) _rules.Add(rule);
@@ -192,6 +193,10 @@ namespace IBM.Application
                     if (milestone.Kind == ProgressMilestoneKind.UnlockPower)
                         Count(milestone.RewardId.Value,(long)Math.Floor(point),milestone.Point);
             }
+            Count("N67",combat.FuryEligibleAttacks,20);
+            resolver ??= _stats.CreateResolver(state);
+            var accuracyThreshold = GameNumber.FromInt64(10000);
+            Metric("N69",state.Account.UnlockedPowers.Contains(new ContentId("N10")) ? accuracyThreshold : resolver.Resolve(CombatStat.Accuracy),accuracyThreshold);
             Count("P004",state.Account.CompletedRunCount,1);
             Metric("A01",combat.LargestHeroHitShare.Multiply(hundred),GameNumber.FromInt64(50));
             Metric("N03",combat.LargestSurvivedHitShare.Multiply(hundred),GameNumber.FromInt64(50));
@@ -268,6 +273,15 @@ namespace IBM.Application
                 resolver ??= combatStats == null ? _stats.CreateResolver(committed) : combatStats(committed.Combat);
                 if(resolver.Resolve(rule.Stat).CompareTo(rule.Threshold)>=0)result.Add(rule.PowerId);
             }
+            var fury = new ContentId("N67");
+            if (Catalog.Powers.ContainsKey(fury) && !committed.Account.UnlockedPowers.Contains(fury) && committed.Combat.FuryEligibleAttacks == 20)
+                result.Add(fury);
+            var strike = new ContentId("N69");
+            var accuracyGate = new ContentId("N10");
+            if (Catalog.Powers.ContainsKey(strike) && !committed.Account.UnlockedPowers.Contains(strike) &&
+                committed.Account.DefeatedBosses.Contains(new ContentId("location-02.boss")) &&
+                (committed.Account.UnlockedPowers.Contains(accuracyGate) || result.Contains(accuracyGate)))
+                result.Add(strike);
             var kinetic = new ContentId("N52");
             if (Catalog.Powers.ContainsKey(kinetic) && !committed.Account.UnlockedPowers.Contains(kinetic))
             {

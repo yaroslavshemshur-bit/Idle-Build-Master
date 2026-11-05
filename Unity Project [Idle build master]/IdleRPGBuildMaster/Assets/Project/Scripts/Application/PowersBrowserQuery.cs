@@ -9,8 +9,9 @@ namespace IBM.Application
         public PowerDescriptionData Power {get;}
         public bool Unlocked {get;}
         public (GameNumber current, GameNumber required)? Progress {get;}
-        internal PowerLibraryEntryData(PowerDescriptionData power, bool unlocked, (GameNumber, GameNumber)? progress = null)
-        {Power=power;Unlocked=unlocked;Progress=progress;}
+        public bool? OverseerDefeated {get;}
+        internal PowerLibraryEntryData(PowerDescriptionData power, bool unlocked, (GameNumber, GameNumber)? progress = null, bool? overseerDefeated = null)
+        {Power=power;Unlocked=unlocked;Progress=progress;OverseerDefeated=overseerDefeated;}
     }
     public sealed class PowersBrowserScreenData
     {
@@ -49,7 +50,9 @@ namespace IBM.Application
                 if(owned)current.Add(power);
                 if (progress != null && progress.TryGetValue(id, out var metric))
                 {
-                    library.Add(new PowerLibraryEntryData(power, unlocked, metric));
+                    bool? overseer = id.Value == "N69" ? (bool?)_state.Account.DefeatedBosses.Contains(new ContentId("location-02.boss")) : null;
+                    library.Add(new PowerLibraryEntryData(power, unlocked, metric, overseer));
+                    if (overseer.HasValue) append(overseer.Value ? "cleared" : "pending");
                     append(metric.current.ToString());
                 }
                 else library.Add(new PowerLibraryEntryData(power, unlocked));

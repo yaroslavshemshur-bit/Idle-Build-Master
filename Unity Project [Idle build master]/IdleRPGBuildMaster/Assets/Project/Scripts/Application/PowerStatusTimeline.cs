@@ -8,6 +8,23 @@ namespace IBM.Application
     {
         private sealed partial class OrdinaryAttackHandler
         {
+            private void FinishOrdinaryAttack(ActorState attacker)
+            {
+                if (!attacker.IsHero || attacker.Life != ActorLifeState.Alive) return;
+                if (!_combat.FuryLifeBroken) _combat.FuryEligibleAttacks = Math.Min(20,_combat.FuryEligibleAttacks+1);
+                if (!_combat.Active || !Has("N67")) return;
+                EffectInstanceState oldest = null;
+                int count = 0;
+                foreach (var active in _combat.Effects)
+                {
+                    if (active.DefinitionId.Value != "N67.fury") continue;
+                    count++;
+                    if (oldest == null || active.InstanceId < oldest.InstanceId) oldest = active;
+                }
+                if (count == 10) RemoveTimed(oldest);
+                ApplyStat(new ContentId("N67.fury"),attacker,attacker);
+            }
+
             private ContentCatalog Abilities => (_attackModifiers as CatalogAttackModifierPolicy)?.Content;
             private bool EnemyTrait(ActorState actor,string tag) => !actor.IsHero && Abilities != null &&
                 Abilities.Enemies.TryGetValue(actor.DefinitionId,out var enemy) && GameSession.EnemyHasTag(enemy,tag);
@@ -42,7 +59,7 @@ namespace IBM.Application
             private void ObserveTimed(ActorState source, ActorState owner, EffectInstanceState applied)
             {
                 if (Abilities == null) return;
-                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge")
+                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury")
                 {
                     _combat.EchoSpent = true;
                     _combat.EchoEffect = applied.DefinitionId;

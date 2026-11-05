@@ -34,8 +34,8 @@ namespace IBM.Tests.EditMode
         GameState State(int owned=1,bool unlockAll=false,string runId="browser-run")
         {
             var account=new AccountState("browser-test");account.DiscoveredStages.Add(content.StartingStageId);
-            account.UnlockedPowers.UnionWith(content.Powers.Keys.OrderBy(x=>x).Take(unlockAll?content.Powers.Count:3));
-            var run=new RunState(runId,content.StartingStageId);run.OwnedPowers.UnionWith(account.UnlockedPowers.OrderBy(x=>x).Take(owned));
+            account.UnlockedPowers.UnionWith(unlockAll?content.Powers.Keys:Enumerable.Range(1,3).Select(i=>new ContentId("P"+i.ToString("000"))));
+            var run=new RunState(runId,content.StartingStageId);run.OwnedPowers.UnionWith(Enumerable.Range(1,owned).Select(i=>new ContentId("P"+i.ToString("000"))));
             return new GameState(account,run,new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
         static void Call(object instance,string method)=>instance.GetType().GetMethod(method,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(instance,null);
@@ -163,7 +163,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.scroll.verticalScrollbarVisibility,Is.EqualTo(UnityEngine.UI.ScrollRect.ScrollbarVisibility.Permanent));
                 Assert.That(panel.scroll.verticalScrollbar.gameObject.activeSelf,Is.True);
                 panel.SelectTab(1);panel.Reflow();
-                Assert.That(panel.VisibleCount,Is.EqualTo(100));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("P010.unlock")));
+                Assert.That(panel.VisibleCount,Is.EqualTo(79));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("P010.unlock")));
                 Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").Data.Power.Effects,Is.Not.Empty);Assert.That(port.commands,Is.Zero);
             },0);
         }
@@ -178,7 +178,7 @@ namespace IBM.Tests.EditMode
                 panel.libraryTab.onClick.Invoke();panel.Reflow();panel.scroll.verticalNormalizedPosition=.2f;
                 panel.currentTab.onClick.Invoke();panel.Reflow();Assert.That(panel.scroll.verticalNormalizedPosition,Is.EqualTo(.45f).Within(.01));
                 panel.libraryTab.onClick.Invoke();panel.Reflow();Assert.That(panel.scroll.verticalNormalizedPosition,Is.EqualTo(.2f).Within(.01));
-                Assert.That(panel.Rows.Count,Is.EqualTo(100));Assert.That(rows.All(x=>panel.Rows.Contains(x)),Is.True);
+                Assert.That(panel.Rows.Count,Is.EqualTo(79));Assert.That(rows.All(x=>panel.Rows.Contains(x)),Is.True);
             });
         }
         [Test] public void ChangedMembershipKeepsVisibleStableIdInsteadOfJumpingToStart()

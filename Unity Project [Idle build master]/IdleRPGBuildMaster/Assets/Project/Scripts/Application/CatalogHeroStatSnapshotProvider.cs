@@ -250,10 +250,12 @@ namespace IBM.Application
 
         private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources)
         {
+            int furyCharges = 0;
             foreach (var active in combat.Effects)
                 if (IsHeroOwned(combat, active.OwnerActorId))
                 {
                     var effect = _catalog.Effects[active.DefinitionId];
+                    if (effect.Id.Value == "N67.fury") { furyCharges += active.Stacks; continue; }
                     if (effect.Basis == EffectBasis.AttackFrequency) continue;
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
@@ -262,6 +264,13 @@ namespace IBM.Application
                         modifiers.Add(effect.AuthoredModifier);
                     Trace(sources,"effect",effect.Id.Value,modifiers,start,condition:"while_active");
                 }
+            if (furyCharges > 0)
+            {
+                var gain = _catalog.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One);
+                var multiplier = GameNumber.One.Add(gain.Multiply(GameNumber.FromInt64(furyCharges)));
+                modifiers.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,multiplier));
+                Trace(sources,"effect","N67.fury",modifiers,modifiers.Count-1,condition:"while_active");
+            }
         }
 
         private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start,List<string> conditions=null,string condition="always")

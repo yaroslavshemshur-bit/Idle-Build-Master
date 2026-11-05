@@ -13,6 +13,9 @@ namespace IBM.Domain
             bool self = legacy || e.Recipient == EffectRecipient.Hero;
             bool supported = false;
             if (e.ChildEffectIds.Count != 0 || e.Magnitude.CompareTo(GameNumber.Zero) < 0) Fail(e);
+            if (e.StatKind == StatModifierKind.ReplaceMinimum && (e.Trigger != EffectTrigger.Passive || e.Operation != EffectOperation.ModifyStat ||
+                e.StatTarget != CombatStat.MinDamage || e.Magnitude != GameNumber.One ||
+                (e.SourceStat != CombatStat.Dexterity && e.SourceStat != CombatStat.Accuracy))) Fail(e);
             switch (e.Trigger)
             {
                 case EffectTrigger.Passive:

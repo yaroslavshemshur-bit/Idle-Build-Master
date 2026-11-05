@@ -218,7 +218,7 @@ namespace IBM.Application
                     case "N62":
                         owner.RegenAnchorHp = owner.Hp; owner.RegenAnchorAt = tick.Due;
                         break;
-                    default: throw new InvalidOperationException("Unsupported Power tick: " + tick.DefinitionId);
+                    default: throw new NotSupportedException("Unsupported Power tick: " + tick.DefinitionId);
                 }
             }
         }

@@ -83670,7 +83670,109 @@ MonoBehaviour:
     sourceStat: 0
     durationSeconds: 30
     cooldownSeconds: 0
+  - id: N67.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N67.fury
+    recipient: 1
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 4
+    cooldownSeconds: 0
+  - id: N68.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N68.minimum
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 3
+    sourceStat: 3
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N69.accuracy
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N69.minimum
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 1
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 3
+    sourceStat: 8
+    durationSeconds: 0
+    cooldownSeconds: 0
   powers:
+  - id: N67
+    effectIds:
+    - N67.str
+    - N67.fury
+  - id: N68
+    effectIds:
+    - N68.dex
+    - N68.minimum
+  - id: N69
+    effectIds:
+    - N69.accuracy
+    - N69.minimum
   - id: N06
     effectIds:
     - N06.pump

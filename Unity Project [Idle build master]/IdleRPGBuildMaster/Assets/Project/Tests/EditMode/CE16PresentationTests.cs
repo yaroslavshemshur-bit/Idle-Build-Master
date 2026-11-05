@@ -13,13 +13,13 @@ namespace IBM.Tests.EditMode
         const string Root = "Assets/Project/Content/Authoring/Presentation/";
         static T Load<T>(string name) where T : UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(Root+name+".asset");
         static GameContentAsset Content => AssetDatabase.LoadAssetAtPath<GameContentAsset>("Assets/Project/Content/Authoring/GameContent.asset");
-        [Test] public void AllHundredPowersUseTheSameExplicitIconsInChoiceAndBrowser()
+        [Test] public void AllApprovedPowersUseTheSameExplicitIconsInChoiceAndBrowser()
         {
             var choice=Load<PowerPresentationCatalog>("PowerChoicePresentation");
             var browser=Load<PowerPresentationCatalog>("PowersBrowserPresentation");
-            Assert.That(Content.powers.Length,Is.EqualTo(100));
-            Assert.That(choice.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(100));
-            Assert.That(browser.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(100));
+            Assert.That(Content.powers.Length,Is.EqualTo(79));
+            Assert.That(choice.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(79));
+            Assert.That(browser.entries.Select(e=>e.powerId).Distinct().Count(),Is.EqualTo(79));
             foreach(var power in Content.powers)
             {
                 Assert.That(choice.Find(power.id),Is.Not.Null,power.id);

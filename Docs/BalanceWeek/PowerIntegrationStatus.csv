@@ -1,77 +1,80 @@
-design_id,runtime_id,name,implementation
-P001,P001,Мощь великана,existing; audit pending
-P002,P002,Шаг ветра,existing; audit pending
-P003,P003,Тренировка меткости,existing; audit pending
-P004,P004,Железное тело,existing; audit pending
-P005,P005,Клеймо бури,existing; audit pending
-P006,P006,Призрачный шаг,existing; audit pending
-P007,P007,Огненный оберег,existing; audit pending
-P008,P008,Силовая хватка,best of two rolls and min/max modifiers implemented; boundary test pending
-P009,P009,Боевое чутьё,existing; audit pending
-P010,P010,Облик трикстера,existing; audit pending
-P011,P011,Дыхание дракона,existing; audit pending
-P012,P012,Подчинение,existing; audit pending
-P013,P013,Сила сквозь боль,existing; audit pending
-P014,P014,Инстинкт палача,existing; audit pending
-P015,P015,Кошачья грация,existing; audit pending
-P016,P016,Паучий инстинкт,existing; audit pending
-P017,P017,Орлиный глаз,existing; audit pending
-P018,P018,Каменная форма,existing; audit pending
-P019,P019,Шипастая броня,existing; audit pending
-P020,P020,Подавляющее присутствие,existing; audit pending
-P021,P021,Спокойный страж,existing; audit pending
-P022,P022,Средоточие исцеления,existing; audit pending
-P023,P023,Кровопийца,existing; audit pending
-P024,P024,Зеркальная вуаль,charged redirect implemented; combat boundaries pending
-P025,P025,Проклятие излучения,existing; audit pending
-A01,A01,Размах,heavy swing and battle gate implemented; 25% trial delay; coefficient comparison pending; earned and chosen in seed 1 campaign
-A02,A02,Инерция,ordinary attack stacks and unlock implemented; 15% trial step; validation pending; earned and chosen in seed 1 campaign
-A03,A03,Пристрелка,targeted accuracy and miss streak unlock implemented; 50% trial step; validation pending; earned and chosen in seed 1 campaign
-N01,N01,Удар щитом,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
-N02,N02,Брешь,first target hit + timed block debuff and boss gate; localized UI and sprite; combat boundaries pending
-N03,N03,Укрытие,encounter cover and survived hit gate; localized UI and sprite; combat boundaries pending
-N04,N04,Второе дыхание,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
-N06,N06,Перекачка (ранее «Аванс кровью»),combat and unlock implemented; verification pending
-N07,N07,Отметина охотника,target streak + separate HP packet and 12-hit gate; localized UI and sprite; combat boundaries pending
-N08,N08,Перехват,combat and unlock implemented; verification pending
-N09,N09,Смена стойки,combat + gate + localized UI and sprite; boundary checks pending
-N10,N10,Выверенный удар,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
-N11,N11,Сгусток,combat and unlock implemented; verification pending
-N12,N12,Разрыв ритма,combat + gate + localized UI and sprite; boundary checks pending
-N13,N13,Незаживающий шрам,combat and unlock implemented; verification pending
-N15,N15,Смена оружия,combat and unlock implemented; verification pending
-N16,N16,Перегрузка,combat and unlock implemented; verification pending
-N17,N17,Линька,combat and unlock implemented; verification pending
-N18,N18,Эстафета,combat and unlock implemented; verification pending
-N19,N19,Эхо приёма,combat and unlock implemented; verification pending
-N20,N20,Кровный договор,combat and unlock implemented; verification pending
-N21,N21,Обратный отсчёт,combat and unlock implemented; verification pending
-N25,N25,Быстрое очищение,combat and unlock implemented; verification pending
-N28,N28,Кровавая жатва,run-scoped harvest charge and low-HP kill gate; localized UI and sprite; boundary checks pending
-N30,N30,Сайленс,silence and enemy on-hit casts; account encounter gate; localized UI and sprite; boundary checks pending
-N31,N31,Равновесие,lowest primary bonus + purchase gate + localized UI and sprite; balance pending
-N32,N32,Неподъёмный доспех,combat + gate + localized UI and sprite; boundary checks pending
-N35,N35,Клятва оружейника,combat + gate + localized UI and sprite; boundary checks pending
-N37,N37,Резерв дыхания,combat and unlock implemented; verification pending
-N39,N39,Откуп,combat and unlock implemented; verification pending
-N40,N40,Ломаный клинок,combat and unlock implemented; verification pending
-N42,N42,Глухая оборона,post-hit guard barrier and victory under slow gate; localized UI and sprite; boundary checks pending
-N44,N44,Насквозь,combat + gate + localized UI and sprite; boundary checks pending
-N47,N47,Два сердца,combat + gate + localized UI and sprite; boundary checks pending
-N48,N48,Болевая волна,combat and unlock implemented; verification pending
-N49,N49,Текучее тело,combat + gate + localized UI and sprite; boundary checks pending
-N51,N51,Слепящая вспышка,combat + gate + localized UI and sprite; boundary checks pending
-N52,N52,Кинетический удар,combat + gate + localized UI and sprite; boundary checks pending
-N53,N53,Нерастраченный опыт,combat + gate + localized UI and sprite; boundary checks pending
-N54,N54,Долгое послевкусие,combat and unlock implemented; verification pending
-N55,N55,Рассечение чар,combat and unlock implemented; verification pending
-N56,N56,Смерч,combat + gate + localized UI and sprite; boundary checks pending
-N57,N57,Кислотный панцирь,combat + gate + localized UI and sprite; boundary checks pending
-N58,N58,Ясный разум,combat and unlock implemented; verification pending
-N59,N59,Печать забвения,authored enemy passives + fifth hit seal + two-enemy run gate; campaign verification pending
-N60,N60,Безошибочный выстрел,combat + gate + localized UI and sprite; boundary checks pending
-N61,N61,Ярость возвращения,combat + gate + localized UI and sprite; boundary checks pending
-N62,N62,Отравленное исцеление,combat and unlock implemented; verification pending
-N63,N63,Ускоренная дуэль,combat + gate + localized UI and sprite; boundary checks pending
-N64,N64,Пир победителя,combat and unlock implemented; verification pending
-N66,N66,Усиление реликвий,named item stat amplification + collection gate + localized UI and sprite; balance pending
+"design_id","runtime_id","name","engine_status","unlock_requirement","save_and_ui","verification","balance"
+"P001","P001","Мощь великана","integrated","Стартовый выбор локации 1.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P002","P002","Шаг ветра","integrated","Стартовый выбор локации 1.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P003","P003","Тренировка меткости","integrated","Стартовый выбор локации 1.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P004","P004","Железное тело","integrated","Первый ресет.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P005","P005","Клеймо бури","integrated","1-я локация, точка 28.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P006","P006","Призрачный шаг","integrated","1-я локация, точка 43.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P007","P007","Огненный оберег","integrated","1-я локация, точка 57.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P008","P008","Силовая хватка","integrated","1-я локация, точка 72.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P009","P009","Боевое чутьё","integrated","1-я локация, точка 86.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P010","P010","Облик трикстера","integrated","1-я локация, точка 100.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P011","P011","Дыхание дракона","integrated","2-я локация, точка 14.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P012","P012","Подчинение","integrated","2-я локация, точка 28.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P013","P013","Сила сквозь боль","integrated","2-я локация, точка 43; также входит в расширенный стартовый выбор.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P014","P014","Инстинкт палача","integrated","STR 1 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P015","P015","Кошачья грация","integrated","AGI 10 000; также входит в расширенный стартовый выбор.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P016","P016","Паучий инстинкт","integrated","AGI 1 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P017","P017","Орлиный глаз","integrated","Точность 1 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P018","P018","Каменная форма","integrated","Блок 1 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P019","P019","Шипастая броня","integrated","Блок 10 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P020","P020","Подавляющее присутствие","integrated","VIT 1 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"P021","P021","Спокойный страж","integrated","VIT 10 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P022","P022","Средоточие исцеления","integrated","Регенерация 100 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P023","P023","Кровопийца","integrated","DEX 1 000 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P024","P024","Зеркальная вуаль","integrated","Уклонение 100 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"P025","P025","Проклятие излучения","integrated","Накопить 10 000 входящего ResolvedDamage.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"A01","A01","Размах","integrated","Один обычный удар должен снять не менее половины полного HP рядового врага.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"A02","A02","Инерция","integrated","Нанести 6 обычных атак за встречу до первого попадания по герою.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"A03","A03","Пристрелка","integrated","Промахнуться трижды подряд по одной цели и победить её в этой встрече.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"N01","N01","Удар щитом","integrated","2 500 блока. При проверке темпа сравнить с 1 000 и 5 000.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N02","N02","Брешь","integrated","Победить первого босса.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N03","N03","Укрытие","integrated","Пережить попадание, потеряв от одного удара хотя бы половину максимального HP","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N04","N04","Второе дыхание","integrated","Впервые достичь 500 регенерации HP/с","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N06","N06","Перекачка (ранее «Аванс кровью»)","integrated","Победить босса, имея меньше 25% HP в момент победы.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N07","N07","Отметина охотника","integrated","Попасть 12 обычными атаками подряд по одной цели. Промах или смена цели обнуляют серию","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N08","N08","Перехват","integrated","Оглушить трёх разных боссов. Повтор одного босса засчитывается один раз","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N09","N09","Смена стойки","integrated","Одновременно надеть в разные слоты 4 вещи редкости Legendary или выше. Более высокая Godlike тоже засчитывается","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N10","N10","Выверенный удар","integrated","Достичь 10 000 точности.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N11","N11","Сгусток","integrated","За один бой получить суммарное избыточное лечение в размере хотя бы собственного максимального HP на старте боя","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N12","N12","Разрыв ритма","integrated","Уклониться от трёх обычных атак одного босса подряд","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N13","N13","Незаживающий шрам","integrated","Победить босса в той же встрече после хотя бы одного восстановления героя","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N15","N15","Смена оружия","integrated","Победить бронированного босса с двумя разными именованными оружиями в разных забегах.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N16","N16","Перегрузка","integrated","В одном бою одновременно удержать три временных положительных боевых эффекта разных типов","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N17","N17","Линька","integrated","Восстановиться под вражеским ослаблением и выиграть ту же встречу","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N18","N18","Эстафета","integrated","Победить двух врагов за одну встречу. У каждого в момент смерти должно быть минимум три дебаффа.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N19","N19","Эхо приёма","integrated","Закрыть коллекции трёх именованных предметов. Достаточно выполнения, момент ручного получения награды роли не играет","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N20","N20","Кровный договор","integrated","За один забег фактически восстановить в боях суммарно 10 собственных полос здоровья. Долю считать по максимальному HP в момент лечения","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N21","N21","Обратный отсчёт","integrated","Победить босса обычной атакой, имея меньше 10% HP","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N25","N25","Быстрое очищение","integrated","Выиграть три встречи, в которых на герое истёк вражеский дебафф.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N28","N28","Кровавая жатва","integrated","Добить пятерых врагов в одном забеге, имея меньше половины HP.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N30","N30","Сайленс","integrated","За историю аккаунта победить 10 врагов, которые хотя бы один раз замедлили или ослабили героя. Засчитывать победу один раз за встречу, показывать прогресс 0/10. Сначала проверить доступность таких противников.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N31","N31","Равновесие","integrated","Купить по 100 улучшений каждой из четырёх характеристик в одном забеге.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N32","N32","Неподъёмный доспех","integrated","Одновременно надеть четыре предмета с бонусом к защите или живучести.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N35","N35","Клятва оружейника","integrated","Победить двух разных боссов, не меняя экземпляр оружия между победами.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N37","N37","Резерв дыхания","integrated","Победить в бою после оглушения героя.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N39","N39","Откуп","integrated","Победить босса, оставив EXP на 100 последовательных покупок самой дешёвой характеристики.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N40","N40","Ломаный клинок","integrated","За один забег нанести 10 обычных ударов, в каждом из которых блок врага поглотил не меньше 90% урона.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N42","N42","Глухая оборона","integrated","Получить в бою замедление атаки и победить, пока оно действует.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N44","N44","Насквозь","integrated","Достичь максимального шанса попадания против двух разных боссов.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N47","N47","Два сердца","integrated","Получить в боях суммарно 100 000 фактически потерянных HP за историю аккаунта. Счётчик накапливается между забегами. Специально держать здоровье в узком диапазоне не требуется.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N48","N48","Болевая волна","integrated","Прожить 12 секунд подряд ниже половины HP и выиграть встречу.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N49","N49","Текучее тело","integrated","После входящего попадания успеть нанести два обычных удара этому врагу до его следующего попадания. Повторить в 20 разных встречах. Прогресс сохраняется после ресета.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N51","N51","Слепящая вспышка","integrated","В одной встрече получить попадания от трёх разных врагов и выжить.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N52","N52","Кинетический удар","integrated","Впервые достигнуть восьми фактических обычных атак в секунду.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N53","N53","Нерастраченный опыт","integrated","Убить босса с запасом EXP, на который в момент победы можно купить 20 уровней самой дешёвой характеристики.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N54","N54","Долгое послевкусие","integrated","Иметь три разных положительных эффекта с таймером одновременно в бою с боссом.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N55","N55","Рассечение чар","integrated","Прервать оглушением атаку двух разных врагов, пока у них действует временный бафф.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N56","N56","Смерч","integrated","Уклониться по одному разу от каждого из трёх врагов за одну встречу.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N57","N57","Кислотный панцирь","integrated","Победить босса, пережив три последовательных входящих попадания без уклонения.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N58","N58","Ясный разум","integrated","Пережить отражение собственного обычного удара и победить в этой встрече.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N59","N59","Печать забвения","integrated","За один забег победить двух разных врагов, у которых хотя бы две силы. Сначала проверить достижимость.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N60","N60","Безошибочный выстрел","integrated","Достичь обычного предела шанса попадания против трёх разных боссов.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N61","N61","Ярость возвращения","integrated","После восстановления победить босса в той же встрече в течение десяти секунд.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N62","N62","Отравленное исцеление","integrated","В одном бою победить врага, который успел восстановить естественной регенерацией хотя бы 10% своего максимального HP.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N63","N63","Ускоренная дуэль","integrated","Получить десять обычных попаданий одного босса и победить его в этой встрече.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N64","N64","Пир победителя","integrated","Победить десять врагов подряд за 30 активных секунд.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N66","N66","Усиление реликвий","integrated","Закрыть коллекции восьми именованных предметов.","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing"
+"N67","N67","Боевая ярость","integrated","20 собственных обычных атак за встречу без гибели; промахи учитываются","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"N68","N68","Ловкая рука","integrated","2500 итоговой DEX; временное усиление учитывается","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"
+"N69","N69","Безошибочный удар","integrated","10000 итоговой точности и победа над вторым боссом; постоянные факты в любом порядке","offers; PowerDex; build; reset carry; save; 9 locales; sprite","per-card file reload and carry; deterministic combat replay; shared regression suite","owner testing; trial or starting coefficient retained"

@@ -483,7 +483,7 @@ namespace IBM.Tests.EditMode
             {
                 hero.settingsRuntime.Preferences.Update(s=>{s.music=.17f;s.sound=.29f;s.vibration=false;s.shake=true;});string saved=store.Json;
                 hero.combatFeedback.Observe(1,GameNumber.One,false,true);Assert.That(((ICollection)Get(Get(hero.combatFeedback,"numbers"),"pending")).Count,Is.EqualTo(1));
-                hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");flow.action.onClick.Invoke();flow.action.onClick.Invoke();
+                hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
                 Assert.That(store.Json,Is.EqualTo(saved));Assert.That(((ICollection)Get(Get(hero.combatFeedback,"numbers"),"pending")).Count,Is.Zero);
                 Assert.That(((IList)Get(hero.combatFeedback,"queue")).Count,Is.Zero);Assert.That(saves.Bytes,Is.Empty);

@@ -267,6 +267,8 @@ namespace IBM.Application
                 var before = scalingHero == null ? default : ResolveStats(_stats, scalingHero, _combat);
                 long oldRevision = scalingHero?.AttackClockRevision ?? 0;
                 HandleCore(scheduled,scheduler);
+                if (!_combat.Active)
+                    foreach (var fury in _combat.Effects.FindAll(e => e.DefinitionId.Value == "N67.fury")) RemoveTimed(fury);
                 if (scalingHero != null && scalingHero.Life == ActorLifeState.Alive && scalingHero.AttackClockRevision == oldRevision &&
                     scheduled.Owner.Value != scalingHero.InstanceId && _combat.Active)
                     RelativeCombatClockAdjustment.RescaleAttack(scalingHero,scheduler,before,ResolveStats(_stats,scalingHero,_combat),_attackPriority);
@@ -345,6 +347,7 @@ namespace IBM.Application
                         attacker.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(self));
                         scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);
                     }
+                    FinishOrdinaryAttack(attacker);
                     _executingAttacker = 0;
                     return;
                 }
@@ -695,6 +698,7 @@ namespace IBM.Application
                 }
                 _executingAttacker = 0;
                 if (heroBecameDowned) ResolveDowning(target, scheduler);
+                FinishOrdinaryAttack(attacker);
             }
 
             private void ResolveDowning(ActorState target, SimulationScheduler scheduler)
@@ -874,6 +878,8 @@ namespace IBM.Application
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
             {
                 HeroWasDowned=true;OverkillPacket=GameNumber.Zero;
+                _combat.FuryLifeBroken = true;
+                if (_combat.FuryEligibleAttacks < 20) _combat.FuryEligibleAttacks = 0;
                 _combat.GuardBarrier = _combat.HealBarrier = _combat.BloodBarrier = GameNumber.Zero;
                 _combat.BelowHalfTime = 0;
                 if (Has("N13"))
