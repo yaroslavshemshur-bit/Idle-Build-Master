@@ -1,0 +1,1 @@
+Flag images: https://flagcdn.com/ (Flagpedia country flags), downloaded 2026-11-05 at 160px width. Mapping: ru=RU, en=GB, es=ES, pt-BR=BR, de=DE, fr=FR, zh-Hans=CN, ja=JP, ko=KR. Displayed as textures to avoid platform-dependent flag emoji.
