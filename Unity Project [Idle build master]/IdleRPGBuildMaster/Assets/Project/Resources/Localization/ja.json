@@ -534,31 +534,31 @@
     },
     {
       "key": "P001.description",
-      "text": "体力 × 10。"
+      "text": "筋力 ×10."
     },
     {
       "key": "P002.description",
-      "text": "敏捷性 × 10。"
+      "text": "敏捷性 ×10."
     },
     {
       "key": "P003.description",
-      "text": "器用さ × 10。"
+      "text": "器用さ ×10."
     },
     {
       "key": "P004.description",
-      "text": "生命力 × 10。"
+      "text": "活力 ×10."
     },
     {
       "key": "P005.description",
-      "text": "ブロックを貫通し、時には敵を気絶させる。"
+      "text": "各攻撃で50%の確率で対象のブロックを50%無視する。 命中時、20%の確率で対象を1秒間スタンさせる。"
     },
     {
       "key": "P006.description",
-      "text": "ストライク"
+      "text": "各戦闘の開始時に追加攻撃を1回行う。 被弾時、20%の確率で攻撃者に反撃する。"
     },
     {
       "key": "P007.description",
-      "text": "ダメージの 20% を反射し、ブロックの 20% を貫通します。"
+      "text": "ヒットダメージの 20% を攻撃者に返す。 攻撃時、対象のブロックを20%無視する。"
     },
     {
       "key": "P008.description",
@@ -566,11 +566,11 @@
     },
     {
       "key": "P009.description",
-      "text": "命中精度と獲得EXPが5倍になる。"
+      "text": "命中精度 ×5. 獲得EXP ×5。"
     },
     {
       "key": "P010.description",
-      "text": "先制攻撃する。敵が自分を攻撃することがある。"
+      "text": "各戦闘の開始時に追加攻撃を1回行う。 敵の攻撃が10%の確率で攻撃者自身に向け直される。"
     },
     {
       "key": "P001.strength",
@@ -1842,23 +1842,23 @@
     },
     {
       "key": "P004.vitality.format",
-      "text": "生命力 ×{magnitude}."
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P005.block-bypass.format",
-      "text": "{chance}% の確率で攻撃時のブロックの {percent}% を無視する。"
+      "text": "各攻撃で{chance}%の確率で対象のブロックを{percent}%無視する。"
     },
     {
       "key": "P005.stun.format",
-      "text": "{chance}% の確率で攻撃時に {duration} 秒間気絶させる。 {cooldown} の共有クールダウン。"
+      "text": "命中時、{chance}%の確率で対象を{duration}秒間スタンさせる。クールダウン：{cooldown}秒。"
     },
     {
       "key": "P006.counter.format",
-      "text": "{chance}% の確率で攻撃を受けた後に反撃する。"
+      "text": "被弾時、{chance}%の確率で攻撃者に反撃する。"
     },
     {
       "key": "P006.initiative.format",
-      "text": "エンカウント開始時に最初に攻撃する。"
+      "text": "各戦闘の開始時に追加攻撃を1回行う。"
     },
     {
       "key": "P007.reflect.format",
@@ -1866,11 +1866,11 @@
     },
     {
       "key": "P007.block-bypass.format",
-      "text": "攻撃時のブロックの {percent}% を無視する。"
+      "text": "攻撃時、対象のブロックを{percent}%無視する。"
     },
     {
       "key": "P008.max-damage.format",
-      "text": "最大ダメージ × {magnitude}。"
+      "text": "最大ダメージ ×{magnitude}."
     },
     {
       "key": "P009.accuracy.format",
@@ -1878,11 +1878,11 @@
     },
     {
       "key": "P010.self-attack.format",
-      "text": "{chance}% の確率で、入ってくる攻撃者が自身に命中する。"
+      "text": "敵の攻撃が{chance}%の確率で攻撃者自身に向け直される。"
     },
     {
       "key": "P010.initiative.format",
-      "text": "エンカウント開始時に最初に攻撃する。"
+      "text": "各戦闘の開始時に追加攻撃を1回行う。"
     },
     {
       "key": "power.preview.whirlwind.name",
@@ -3418,11 +3418,11 @@
     },
     {
       "key": "P011.description",
-      "text": "攻撃の半分が 70% を貫通します。 "
+      "text": "各攻撃で50%の確率で対象のブロックを70%無視する。"
     },
     {
       "key": "P011.bypass.format",
-      "text": "各攻撃: {chance}% の確率でターゲットのブロックを {percent}% 無視します。"
+      "text": "各攻撃で{chance}%の確率で対象のブロックを{percent}%無視する。"
     },
     {
       "key": "P012",
@@ -3430,11 +3430,11 @@
     },
     {
       "key": "P012.description",
-      "text": "敵は自分自身を攻撃する可能性があります。 × 10 の経験値を獲得します。"
+      "text": "敵の攻撃が30%の確率で攻撃者自身に向け直される。 獲得EXP ×10。"
     },
     {
       "key": "P012.redirect.format",
-      "text": "受ける攻撃: {chance}% の確率で攻撃者自身が攻撃します。"
+      "text": "敵の攻撃が{chance}%の確率で攻撃者自身に向け直される。"
     },
     {
       "key": "P013",
@@ -3442,11 +3442,11 @@
     },
     {
       "key": "P013.description",
-      "text": "攻撃を受けるたびに 5 秒間、体力が +10% 増加します。"
+      "text": "被弾するたびに筋力が5秒間1.1倍になる。"
     },
     {
       "key": "P013.str.format",
-      "text": "敵が攻撃するたびに、{duration} 秒間、体力が {magnitude} 倍になります。独立したスタッキングと有効期限。"
+      "text": "被弾するたびに筋力が{duration}秒間{magnitude}倍になる。各倍率は乗算され、それぞれ個別に終了する。"
     },
     {
       "key": "P014",
@@ -3454,11 +3454,11 @@
     },
     {
       "key": "P014.description",
-      "text": "ターゲットが体力を失うと強度が増します。"
+      "text": "現在の対象の最大HPが1%失われるごとに筋力が20%増える。"
     },
     {
       "key": "P014.str.format",
-      "text": "筋力 ×(1 + {magnitude} × 現在の対象の減少HP割合)。生存中の対象がいない場合：×1。"
+      "text": "現在の対象の最大HPが1%失われるごとに筋力が{magnitude}%増える。対象のHPに応じて再計算され、生存中の対象がいなければ補正はない。"
     },
     {
       "key": "P015",
@@ -3466,7 +3466,7 @@
     },
     {
       "key": "P015.description",
-      "text": "敏捷性が 5 倍になり、最大ダメージが得られます。"
+      "text": "敏捷性 ×5. 最大ダメージ ×5."
     },
     {
       "key": "P015.agi.format",
@@ -3482,7 +3482,7 @@
     },
     {
       "key": "P016.description",
-      "text": "敏捷性が 3 倍になります。ヒットすると敵の動きが遅くなり、回避力が低下します。"
+      "text": "敏捷性×3。命中時、対象の攻撃速度評価値と回避を一時的に半減させることがある。各効果は個別に判定する。"
     },
     {
       "key": "P016.agi.format",
@@ -3490,11 +3490,11 @@
     },
     {
       "key": "P016.as.format",
-      "text": "ヒット時、独立した {chance}% の確率で、{duration} 秒間、ターゲットの攻撃速度レート × {magnitude} が得られます。"
+      "text": "命中時、独立した{chance}%の確率で対象の攻撃速度評価値を{duration}秒間{magnitude}倍にする。"
     },
     {
       "key": "P016.ev.format",
-      "text": "ヒット時、独立した {chance}% の確率で、{duration} 秒間、ターゲットの回避率 × {magnitude} が得られます。"
+      "text": "命中時、独立した{chance}%の確率で対象の回避を{duration}秒間{magnitude}倍にする。"
     },
     {
       "key": "P017",
@@ -3502,7 +3502,7 @@
     },
     {
       "key": "P017.description",
-      "text": "命中率が 5 倍になります。精度が高くなると、最小ダメージが増加します。"
+      "text": "命中精度 ×5. 現在の命中精度の20%を最小ダメージに加え、その後で最小ダメージの倍率を適用する。"
     },
     {
       "key": "P017.acc.format",
@@ -3510,7 +3510,7 @@
     },
     {
       "key": "P017.min.format",
-      "text": "最小ダメージは、最小ダメージ乗数の前に現在の精度の {percent}% を獲得します。"
+      "text": "現在の命中精度の{percent}%を最小ダメージに加え、その後で最小ダメージの倍率を適用する。"
     },
     {
       "key": "P018",
@@ -3518,7 +3518,7 @@
     },
     {
       "key": "P018.description",
-      "text": "スピード、回避、回復を犠牲にして、体力を 2 倍獲得し、ブロックを 5 倍獲得します。"
+      "text": "筋力 ×2. ブロック ×5. 攻撃速度評価値 ×0.5. 回避 ×0.5. HP再生 ×0.25."
     },
     {
       "key": "P018.str.format",
@@ -3526,11 +3526,11 @@
     },
     {
       "key": "P018.block.format",
-      "text": "防御 ×{magnitude}."
+      "text": "ブロック ×{magnitude}."
     },
     {
       "key": "P018.as.format",
-      "text": "攻撃速度評価値 ×{magnitude}。"
+      "text": "攻撃速度評価値 ×{magnitude}."
     },
     {
       "key": "P018.ev.format",
@@ -3538,7 +3538,7 @@
     },
     {
       "key": "P018.regen.format",
-      "text": "再生 ×{magnitude}."
+      "text": "HP再生 ×{magnitude}."
     },
     {
       "key": "P019",
@@ -3550,7 +3550,7 @@
     },
     {
       "key": "P019.reflect.format",
-      "text": "攻撃を受けると、HP クランプ前に、{chance}% の確率で解決されたダメージの {percent}% を攻撃者に返します。受信者の緩和は 1 回適用されます。"
+      "text": "被弾時、{chance}%の確率で自分の防御適用後のダメージの{percent}%を反射する。残りHPを超える分も計算に含む。反射ダメージには攻撃者の防御が適用される。"
     },
     {
       "key": "P020",
@@ -3558,7 +3558,7 @@
     },
     {
       "key": "P020.description",
-      "text": "精度は 3 倍ですが、生命力は半分になります。あなたの攻撃は敵の生命力を弱めることができます。"
+      "text": "命中精度 ×3. 活力 ×0.5. 命中時、50%の確率で対象の活力を3秒間0.75倍にする。"
     },
     {
       "key": "P020.acc.format",
@@ -3566,11 +3566,11 @@
     },
     {
       "key": "P020.vit.format",
-      "text": "生命力 ×{magnitude}."
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P020.debuff.format",
-      "text": "ヒット時、{chance}% の確率で、{duration} 秒間、ターゲットの生命力 × {magnitude} を獲得します。独立した効果により HP 比率が維持されます。"
+      "text": "命中時、{chance}%の確率で対象の活力を{duration}秒間{magnitude}倍にする。各倍率は乗算され、残りHPの割合は維持される。"
     },
     {
       "key": "P021",
@@ -3578,15 +3578,15 @@
     },
     {
       "key": "P021.description",
-      "text": "活力が倍増。敵は攻撃を受けると速度が低下することがあります。"
+      "text": "活力 ×2. 被弾時、50%の確率で攻撃者の攻撃速度評価値を1秒間0.5倍にする。"
     },
     {
       "key": "P021.vit.format",
-      "text": "生命力 ×{magnitude}."
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P021.as.format",
-      "text": "攻撃を受けると、{chance}% の確率で攻撃者の攻撃速度評価 × {duration} 秒間、攻撃速度の{magnitude} を獲得します。"
+      "text": "被弾時、{chance}%の確率で攻撃者の攻撃速度評価値を{duration}秒間{magnitude}倍にする。"
     },
     {
       "key": "P022",
@@ -3594,19 +3594,19 @@
     },
     {
       "key": "P022.description",
-      "text": "生命力が 5 倍と回復力が 10 倍になりますが、与えるダメージは半分です。"
+      "text": "活力 ×5. HP再生 ×10. 最小ダメージ ×0.5. 最大ダメージ ×0.5."
     },
     {
       "key": "P022.vit.format",
-      "text": "生命力 ×{magnitude}."
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P022.regen.format",
-      "text": "再生 ×{magnitude}."
+      "text": "HP再生 ×{magnitude}."
     },
     {
       "key": "P022.min.format",
-      "text": "最小ダメージ ×{magnitude}。"
+      "text": "最小ダメージ ×{magnitude}."
     },
     {
       "key": "P022.max.format",
@@ -3618,19 +3618,19 @@
     },
     {
       "key": "P023.description",
-      "text": "生命力が 5 倍と回復力が 2 倍になります。あなたのヒットで回復する可能性があります。"
+      "text": "活力×5。HP再生×2。命中時、25%の確率で与えたダメージの10%だけHPを回復する。"
     },
     {
       "key": "P023.vit.format",
-      "text": "生命力 ×{magnitude}."
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P023.regen.format",
-      "text": "再生 ×{magnitude}."
+      "text": "HP再生 ×{magnitude}."
     },
     {
       "key": "P023.heal.format",
-      "text": "ヒットすると、ターゲットの HP クランプ前に、{chance}% の確率で解決されたダメージの {percent}% を回復します。復活することも、最大 HP を超えることもできません。"
+      "text": "命中時、{chance}%の確率で対象の防御適用後のダメージの{percent}%だけHPを回復する。対象の残りHPを超える分も含む。復活や最大HPを超える回復はできない。"
     },
     {
       "key": "P024",
@@ -3654,23 +3654,23 @@
     },
     {
       "key": "P025.description",
-      "text": "ブロックを貫通し、ダメージを反射し、死亡時に攻撃します。回復が遅くなります。"
+      "text": "対象のブロックを半分無視し、被弾ダメージの半分を反射する。死亡時に最も近い敵を攻撃する。HP再生×0.2。"
     },
     {
       "key": "P025.regen.format",
-      "text": "再生 ×{magnitude}."
+      "text": "HP再生 ×{magnitude}."
     },
     {
       "key": "P025.reflect.format",
-      "text": "攻撃を受けると、解決されたダメージの {percent}% を攻撃者に返します。受信者の軽減は 1 回適用されます。"
+      "text": "被弾時、自分の防御適用後のダメージの{percent}%を反射する。残りHPを超える分も含む。反射ダメージには攻撃者の防御が適用される。"
     },
     {
       "key": "P025.bypass.format",
-      "text": "攻撃時のブロックの {percent}% を無視する。"
+      "text": "攻撃時、対象のブロックを{percent}%無視する。"
     },
     {
       "key": "P025.death.format",
-      "text": "死亡を防ぐことができなかった場合、バフをクリーンアップする前に、最も近い生きている敵に {magnitude} × 最大ダメージを与えます。通常の緩和とバイパスが適用されます。エリアダメージやリアクションチェーンはありません。"
+      "text": "死亡時、強化解除前の能力値を使い、最も近い生存中の敵に最大ダメージ×{magnitude}の一撃を与える。防御とブロック貫通が適用される。単体攻撃で、追加の反応効果は発動しない。"
     },
     {
       "key": "quarry-sigil",
@@ -16699,19 +16699,19 @@
     {"key":"N01","text":"シールドバッシュ"},
     {"key":"N01.unlock","text":"ブロックが2,500に到達。"},
     {"key":"N01.description","text":"ブロック ×1.5 · 最大ダメージ + 1.5 × ブロック · 回避 ×0.5"},
-    {"key":"N01.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N01.block.format","text":"ブロック ×{magnitude}."},
     {"key":"N01.max.format","text":"最大ダメージ + {magnitude} × ブロック"},
-    {"key":"N01.ev.format","text":"回避 ×{magnitude}"},
+    {"key":"N01.ev.format","text":"回避 ×{magnitude}."},
     {"key":"N04","text":"セカンドウィンド"},
     {"key":"N04.unlock","text":"毎秒HP回復量が500に到達。"},
     {"key":"N04.description","text":"最小ダメージ + 20 × 毎秒HP回復量 · ブロック ×0.5"},
     {"key":"N04.min.format","text":"最小ダメージ + {magnitude} × 毎秒HP回復量"},
-    {"key":"N04.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N04.block.format","text":"ブロック ×{magnitude}."},
     {"key":"N10","text":"狙いすました一撃"},
     {"key":"N10.unlock","text":"命中が10,000に到達。"},
     {"key":"N10.description","text":"最大ダメージ + 4 × 命中 · 回避 ×0.5"},
     {"key":"N10.max.format","text":"最大ダメージ + {magnitude} × 命中"},
-    {"key":"N10.ev.format","text":"回避 ×{magnitude}"},
+    {"key":"N10.ev.format","text":"回避 ×{magnitude}."},
     {"key":"P008.min.format","text":"最小ダメージ ×{magnitude}."},
     {"key":"P008.roll.format","text":"通常攻撃のダメージを2回抽選し、高い方を採用する。"},
     {"key":"A01","text":"大振り"},
@@ -16728,42 +16728,42 @@
     {"key":"A03.dex.format","text":"器用さ ×{magnitude}. 同じ敵への攻撃を外すたびに命中が50%上昇する（最大3段階）。命中または対象変更で解除。"},
     {"key":"A03.unlock","text":"同じ敵に3回連続で攻撃を外し、その戦闘で倒す。"},
     {"key":"N31","text":"均衡"},
-    {"key":"N31.description","text":"最も低い基礎能力値に、2番目に低い基礎能力値の半分を加える。"},
-    {"key":"N31.balance.format","text":"最も低い基礎能力値に、2番目に低い基礎能力値の半分を加える。"},
+    {"key":"N31.description","text":"購入済みレベルを含み、装備と能力の補正を除いた筋力・活力・敏捷性・器用さを比較する。 最も低い値に2番目に低い値の半分を加える。"},
+    {"key":"N31.balance.format","text":"購入済みレベルを含み、装備と能力の補正を除いた筋力・活力・敏捷性・器用さを比較する。最も低い値に2番目に低い値の半分を加える。2番目の値は減らない。"},
     {"key":"N31.unlock","text":"1回のランで4つの能力をそれぞれ100回強化する。"},
     {"key":"N66","text":"遺物強化"},
     {"key":"N66.unlock","text":"固有名付きアイテムのコレクションを8つ完成させる。"},
-    {"key":"N66.description","text":"装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。 STR/VIT/AGI/DEX ×1.5."},
-    {"key":"N66.str.format","text":"STR ×{magnitude}. 装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。"},
-    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
-    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
-    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N66.description","text":"装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。 筋力/活力/敏捷性/器用さ ×1.5."},
+    {"key":"N66.str.format","text":"筋力 ×{magnitude}. 装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。"},
+    {"key":"N66.vit.format","text":"活力 ×{magnitude}."},
+    {"key":"N66.agi.format","text":"敏捷性 ×{magnitude}."},
+    {"key":"N66.dex.format","text":"器用さ ×{magnitude}."},
     {"key":"N02","text":"突破口"},
-    {"key":"N02.description","text":"STR ×2. 各対象への最初の命中で、その敵のブロックを4秒間40%低下させる。"},
-    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.description","text":"筋力 ×2. 各対象への最初の命中で、その敵のブロックを4秒間40%低下させる。"},
+    {"key":"N02.str.format","text":"筋力 ×{magnitude}."},
     {"key":"N02.breach.format","text":"各対象への最初の命中で、その敵のブロックを4秒間40%低下させる。"},
     {"key":"N02.unlock","text":"最初のボスを倒す。"},
     {"key":"N03","text":"遮蔽"},
-    {"key":"N03.description","text":"VIT ×2. HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
-    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.description","text":"活力 ×2. HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
+    {"key":"N03.vit.format","text":"活力 ×{magnitude}."},
     {"key":"N03.cover.format","text":"HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
     {"key":"N03.unlock","text":"最大HPの半分以上を失う一撃を受けて生き残る。"},
     {"key":"N07","text":"狩人の印"},
-    {"key":"N07.description","text":"DEX ×2. 同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
-    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.description","text":"器用さ ×2. 同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
+    {"key":"N07.dex.format","text":"器用さ ×{magnitude}."},
     {"key":"N07.mark.format","text":"同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
     {"key":"N07.unlock","text":"同じ対象に通常攻撃を12回連続で命中させる。"},
     {"key":"N59","text":"忘却の封印"},
-    {"key":"N59.description","text":"DEX ×2. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
-    {"key":"N59.dex.format","text":"DEX ×{magnitude}. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
+    {"key":"N59.description","text":"器用さ ×2. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
+    {"key":"N59.dex.format","text":"器用さ ×{magnitude}. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
     {"key":"N59.unlock","text":"1回のランで、パッシブ能力をそれぞれ2つ以上持つ異なる敵を2種倒す。"},
     {"key":"N28","text":"血の収穫"},
-    {"key":"N28.description","text":"STR ×1.5. 撃破後、次に命中した通常攻撃に倒した敵の最大HPの5%を加算する。"},
-    {"key":"N28.str.format","text":"STR ×{magnitude}. 撃破後、次に命中した通常攻撃に倒した敵の最大HPの5%を加算する。"},
+    {"key":"N28.description","text":"筋力 ×1.5. 撃破後、次に命中した通常攻撃に倒した敵の最大HPの5%を加算する。"},
+    {"key":"N28.str.format","text":"筋力 ×{magnitude}. 撃破後、次に命中した通常攻撃に倒した敵の最大HPの5%を加算する。"},
     {"key":"N28.unlock","text":"1回のランでHPが半分未満のときに敵を5体倒す。"},
     {"key":"N30","text":"沈黙"},
-    {"key":"N30.description","text":"DEX ×2. 各対象への最初の命中から4秒間、敵は英雄への新たな弱体化と自身への強化を付与できない。"},
-    {"key":"N30.dex.format","text":"DEX ×{magnitude}. 各対象への最初の命中から4秒間、敵は英雄への新たな弱体化と自身への強化を付与できない。"},
+    {"key":"N30.description","text":"器用さ ×2. 各対象への最初の命中から4秒間、敵は英雄への新たな弱体化と自身への強化を付与できない。"},
+    {"key":"N30.dex.format","text":"器用さ ×{magnitude}. 各対象への最初の命中から4秒間、敵は英雄への新たな弱体化と自身への強化を付与できない。"},
     {"key":"N30.unlock","text":"英雄を弱体化させた敵のいる戦闘に10回勝利する。"},
     {"key":"N42","text":"堅守"},
     {"key":"N42.description","text":"ブロック ×1.5. 既存のバリアで吸収した後、残った被ダメージの10%を次の攻撃に備えるバリアに変える。"},
@@ -16784,12 +16784,12 @@
     {"key":"N56","text":"旋風"},
     {"key":"N56.unlock","text":"1回の戦闘で3体の敵それぞれの攻撃を回避する。"},
     {"key":"N56.description","text":"回避 ×2. 回避時、攻撃者に最小ダメージの150%の一撃を与える。1秒に1回まで。"},
-    {"key":"N56.ev.format","text":"回避 ×{magnitude}"},
+    {"key":"N56.ev.format","text":"回避 ×{magnitude}."},
     {"key":"N56.dodge.format","text":"回避時、攻撃者に最小ダメージの150%の一撃を与える。1秒に1回まで。"},
     {"key":"N57","text":"酸の甲殻"},
     {"key":"N57.unlock","text":"同じボスから回避せずに3回連続で被弾して生き残り、そのボスを倒す。"},
     {"key":"N57.description","text":"ブロック ×2. 同じ敵から3回被弾すると、その敵のブロックが2秒間20%に低下する。終了後に再び数え始める。"},
-    {"key":"N57.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N57.block.format","text":"ブロック ×{magnitude}."},
     {"key":"N57.acid.format","text":"同じ敵から3回被弾すると、その敵のブロックが2秒間20%に低下する。終了後に再び数え始める。"},
     {"key":"N60","text":"必中の矢"},
     {"key":"N60.unlock","text":"異なる3体のボスに対して命中率の上限に達する。"},
@@ -16801,127 +16801,127 @@
     {"key":"N32.block.format","text":"ブロック ×{magnitude}. HP満タンでブロックが2倍。HPが減るほど追加ブロックが攻撃頻度に移り、最大2倍になる。"},
     {"key":"N35","text":"武器職人の誓い"},
     {"key":"N35.unlock","text":"武器を持ち替えずに異なるボスを2体倒す。"},
-    {"key":"N35.description","text":"最大ダメージ ×1.5. 撃破ごとに装備中の武器の補正が2%増える。固有効果も対象。"},
-    {"key":"N35.max.format","text":"最大ダメージ ×{magnitude}. 撃破ごとに装備中の武器の補正が2%増える。固有効果も対象。"},
+    {"key":"N35.description","text":"最大ダメージ ×1.5. 撃破ごとに、その時点で装備していた武器の補正が2%増える。固有効果も対象。蓄積分はその武器に保存され、武器を交換しても別の武器には移らない。"},
+    {"key":"N35.max.format","text":"最大ダメージ ×{magnitude}. 撃破ごとに、その時点で装備していた武器の補正が2%増える。固有効果も対象。蓄積分はその武器に保存され、武器を交換しても別の武器には移らない。"},
     {"key":"N47","text":"二つの心臓"},
     {"key":"N47.unlock","text":"全ランの戦闘で合計100,000 HPを実際に失う。"},
-    {"key":"N47.description","text":"VIT ×1.5. HP満タンで筋力が5倍。HPが減ると補正が敏捷に移り、最大5倍になる。"},
-    {"key":"N47.vit.format","text":"VIT ×{magnitude}. HP満タンで筋力が5倍。HPが減ると補正が敏捷に移り、最大5倍になる。"},
+    {"key":"N47.description","text":"活力 ×1.5. HP満タンで筋力が5倍。HPが減ると補正が敏捷に移り、最大5倍になる。"},
+    {"key":"N47.vit.format","text":"活力 ×{magnitude}. HP満タンで筋力が5倍。HPが減ると補正が敏捷に移り、最大5倍になる。"},
     {"key":"N49","text":"流体の体"},
     {"key":"N49.unlock","text":"20回の異なる戦闘で、敵の攻撃を受けた後、次の被弾までにその敵に2回命中させる。"},
     {"key":"N49.description","text":"回避 ×2. ブロック ×1.5. 被弾で攻撃頻度が1秒間2倍になる。再被弾で時間を更新。"},
-    {"key":"N49.ev.format","text":"回避 ×{magnitude}"},
-    {"key":"N49.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N49.ev.format","text":"回避 ×{magnitude}."},
+    {"key":"N49.block.format","text":"ブロック ×{magnitude}."},
     {"key":"N49.tempo.format","text":"被弾で攻撃頻度が1秒間2倍になる。再被弾で時間を更新。"},
     {"key":"N51","text":"目くらまし"},
     {"key":"N51.unlock","text":"1回の戦闘で異なる3体の敵から被弾して生き残る。"},
-    {"key":"N51.description","text":"DEX ×2. 戦闘で初めて負傷すると、生存中の敵全員の命中が2秒間30%に低下する。"},
-    {"key":"N51.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N51.description","text":"器用さ ×2. 戦闘で初めて負傷すると、生存中の敵全員の命中が2秒間30%に低下する。"},
+    {"key":"N51.dex.format","text":"器用さ ×{magnitude}."},
     {"key":"N51.blind.format","text":"戦闘で初めて負傷すると、生存中の敵全員の命中が2秒間30%に低下する。"},
     {"key":"N52","text":"運動エネルギー打撃"},
     {"key":"N52.unlock","text":"実際の攻撃頻度を毎秒8回にする。"},
-    {"key":"N52.description","text":"AGI ×2. 毎秒攻撃回数1につき通常攻撃に最小ダメージの8%を加える。上限120%。"},
-    {"key":"N52.agi.format","text":"AGI ×{magnitude}. 毎秒攻撃回数1につき通常攻撃に最小ダメージの8%を加える。上限120%。"},
+    {"key":"N52.description","text":"敏捷性 ×2. 毎秒攻撃回数1につき通常攻撃に最小ダメージの8%を加える。上限120%。"},
+    {"key":"N52.agi.format","text":"敏捷性 ×{magnitude}. 毎秒攻撃回数1につき通常攻撃に最小ダメージの8%を加える。上限120%。"},
     {"key":"N53","text":"蓄えた経験"},
     {"key":"N53.unlock","text":"最も安い能力を連続20回強化できるEXPを残してボスを倒す。"},
-    {"key":"N53.description","text":"各基礎能力に2 × 未使用EXP⁰·²を加える。各能力の購入分込みの基礎値の25%が上限。"},
-    {"key":"N53.reserve.format","text":"各基礎能力に2 × 未使用EXP⁰·²を加える。各能力の購入分込みの基礎値の25%が上限。"},
+    {"key":"N53.description","text":"未使用EXPの5乗根×2を筋力・活力・敏捷性・器用さに加える。 各上限は購入済みレベルを含み、装備と能力の補正を除いた値の25%。"},
+    {"key":"N53.reserve.format","text":"未使用EXPの5乗根×2を筋力・活力・敏捷性・器用さに加える。各上限は購入済みレベルを含み、装備と能力の補正を除いた値の25%。EXPを使うと加算量が減る。"},
     {"key":"N61","text":"復帰の怒り"},
     {"key":"N61.unlock","text":"同じ戦闘で復活後10秒以内にボスを倒す。"},
-    {"key":"N61.description","text":"AGI ×2. 復活後4秒間、攻撃頻度が2倍になる。再度の復活で時間を更新。"},
-    {"key":"N61.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N61.description","text":"敏捷性 ×2. 復活後4秒間、攻撃頻度が2倍になる。再度の復活で時間を更新。"},
+    {"key":"N61.agi.format","text":"敏捷性 ×{magnitude}"},
     {"key":"N61.tempo.format","text":"復活後4秒間、攻撃頻度が2倍になる。再度の復活で時間を更新。"},
     {"key":"N63","text":"加速決闘"},
     {"key":"N63.unlock","text":"同じ戦闘でボスの攻撃を10回受けてからそのボスを倒す。"},
-    {"key":"N63.description","text":"VIT ×2. 初撃から4秒間、英雄とその対象の攻撃頻度が2倍になる。"},
-    {"key":"N63.vit.format","text":"VIT ×{magnitude}"},
-    {"key":"N63.hero.format","text":"英雄 ×{magnitude}"},
-    {"key":"N63.enemy.format","text":"初撃から4秒間、英雄とその対象の攻撃頻度が2倍になる。"},
+    {"key":"N63.description","text":"活力 ×2. 初撃から4秒間、英雄とその対象の攻撃頻度が2倍になる。"},
+    {"key":"N63.vit.format","text":"活力 ×{magnitude}."},
+    {"key":"N63.hero.format","text":"各戦闘の最初の通常攻撃で、自分の攻撃頻度が{duration}秒間{magnitude}倍になる。ミスでも発動する。"},
+    {"key":"N63.enemy.format","text":"その攻撃により、対象の攻撃頻度も{duration}秒間{magnitude}倍になる。"},
     {"key":"N06","text":"輸血"},
     {"key":"N06.unlock","text":"HP25%未満でボスを倒す。"},
-    {"key":"N06.description","text":"毎秒、現在HPの5%を支払い、最大HPの5%のバリアを得る。戦闘中の上限は25%。"},
-    {"key":"N06.pump.format","text":"毎秒、現在HPの5%を支払い、最大HPの5%のバリアを得る。戦闘中の上限は25%。"},
+    {"key":"N06.description","text":"毎秒、現在HPの5%を消費し、最大HPの5%分のバリアを追加する。保持できる量は最大HPの25%までで、戦闘終了時に消える。バリアが上限でもHPを消費する。"},
+    {"key":"N06.pump.format","text":"毎秒、現在HPの5%を消費し、最大HPの5%分のバリアを追加する。保持できる量は最大HPの25%までで、戦闘終了時に消える。バリアが上限でもHPを消費する。"},
     {"key":"N08","text":"割り込み"},
     {"key":"N08.unlock","text":"異なるボスを3体スタンさせる。"},
-    {"key":"N08.description","text":"STR ×1.5. 敵をスタンさせると、敵の残り攻撃準備時間の半分だけ次の通常攻撃が早まる。"},
-    {"key":"N08.str.format","text":"STR ×{magnitude}. 敵をスタンさせると、敵の残り攻撃準備時間の半分だけ次の通常攻撃が早まる。"},
+    {"key":"N08.description","text":"筋力 ×1.5. 敵をスタンさせると、敵の残り攻撃準備時間の半分だけ次の通常攻撃が早まる。"},
+    {"key":"N08.str.format","text":"筋力 ×{magnitude}. 敵をスタンさせると、敵の残り攻撃準備時間の半分だけ次の通常攻撃が早まる。"},
     {"key":"N11","text":"凝血"},
     {"key":"N11.unlock","text":"1回の戦闘で、開始時の最大HP以上の余剰回復を得る。"},
     {"key":"N11.description","text":"再生 ×1.5. 余剰回復が最大HPの10%までバリアになる。"},
     {"key":"N11.regen.format","text":"再生 ×{magnitude}. 余剰回復が最大HPの10%までバリアになる。"},
     {"key":"N13","text":"癒えない傷"},
     {"key":"N13.unlock","text":"同じ戦闘で復活後にボスを倒す。"},
-    {"key":"N13.description","text":"VIT ×2. 英雄が倒れると、現在の対象は失ったHPの半分を戦闘終了まで回復できなくなる。"},
-    {"key":"N13.vit.format","text":"VIT ×{magnitude}. 英雄が倒れると、現在の対象は失ったHPの半分を戦闘終了まで回復できなくなる。"},
+    {"key":"N13.description","text":"活力 ×2. 英雄が倒れると、現在の対象は失ったHPの半分を戦闘終了まで回復できなくなる。"},
+    {"key":"N13.vit.format","text":"活力 ×{magnitude}. 英雄が倒れると、現在の対象は失ったHPの半分を戦闘終了まで回復できなくなる。"},
     {"key":"N15","text":"武器切替"},
     {"key":"N15.unlock","text":"異なるランで、2種類の固有名付き武器を使って装甲ボスを倒す。"},
-    {"key":"N15.description","text":"AGI ×1.5. 軽撃は準備時間が25%短く、命中で印を付ける。次の命中は重撃となり、最大ダメージを与え、印のある対象のブロックを半分無視する。"},
-    {"key":"N15.agi.format","text":"AGI ×{magnitude}. 軽撃は準備時間が25%短く、命中で印を付ける。次の命中は重撃となり、最大ダメージを与え、印のある対象のブロックを半分無視する。"},
+    {"key":"N15.description","text":"敏捷性 ×1.5. 軽撃は準備時間が25%短く、命中で印を付ける。次の命中は重撃となり、最大ダメージを与え、印のある対象のブロックを半分無視する。"},
+    {"key":"N15.agi.format","text":"敏捷性 ×{magnitude}. 軽撃は準備時間が25%短く、命中で印を付ける。次の命中は重撃となり、最大ダメージを与え、印のある対象のブロックを半分無視する。"},
     {"key":"N16","text":"過負荷"},
     {"key":"N16.unlock","text":"種類の異なる一時的な戦闘強化を3種類同時に維持する。"},
-    {"key":"N16.description","text":"STR ×2. 発動中の強化効果5つを消費し、生存中の敵全員を3秒間スタンさせる。"},
-    {"key":"N16.str.format","text":"STR ×{magnitude}. 発動中の強化効果5つを消費し、生存中の敵全員を3秒間スタンさせる。"},
+    {"key":"N16.description","text":"筋力 ×2. 一時的な能力値強化が5つに達すると、それらをすべて消費し、生存中の敵全員を3秒間スタンさせる。"},
+    {"key":"N16.str.format","text":"筋力 ×{magnitude}. 一時的な能力値強化が5つに達すると、それらをすべて消費し、生存中の敵全員を3秒間スタンさせる。"},
     {"key":"N17","text":"脱皮"},
     {"key":"N17.unlock","text":"敵の弱体効果を受けたまま復活し、その戦闘に勝つ。"},
-    {"key":"N17.description","text":"VIT ×2. 復活すると敵の弱体効果を1つ解除し、戦闘終了まで最大HPが元の値の10%分減少する。最大2回。"},
-    {"key":"N17.vit.format","text":"VIT ×{magnitude}. 復活すると敵の弱体効果を1つ解除し、戦闘終了まで最大HPが元の値の10%分減少する。最大2回。"},
+    {"key":"N17.description","text":"活力 ×2. 復活すると敵の弱体効果を1つ解除し、戦闘終了まで最大HPが元の値の10%分減少する。最大2回。"},
+    {"key":"N17.vit.format","text":"活力 ×{magnitude}. 復活すると敵の弱体効果を1つ解除し、戦闘終了まで最大HPが元の値の10%分減少する。最大2回。"},
     {"key":"N18","text":"継承"},
     {"key":"N18.unlock","text":"1回の戦闘で、死亡時にそれぞれ3つ以上の弱体効果を受けている敵を2体倒す。"},
-    {"key":"N18.description","text":"DEX ×1.5. 攻撃を当てた敵が死亡すると、その弱体効果が残り時間を保ったまま次の対象に移る。"},
-    {"key":"N18.dex.format","text":"DEX ×{magnitude}. 攻撃を当てた敵が死亡すると、その弱体効果が残り時間を保ったまま次の対象に移る。"},
+    {"key":"N18.description","text":"器用さ ×1.5. 攻撃を当てた敵が死亡すると、その弱体効果が残り時間を保ったまま次の対象に移る。"},
+    {"key":"N18.dex.format","text":"器用さ ×{magnitude}. 攻撃を当てた敵が死亡すると、その弱体効果が残り時間を保ったまま次の対象に移る。"},
     {"key":"N19","text":"技の残響"},
     {"key":"N19.unlock","text":"固有名付きアイテムのコレクションを3つ完成させる。"},
-    {"key":"N19.description","text":"命中精度 ×1.5. 最初に発動した対象スキル効果を2秒後に繰り返す。残響、死亡、資源付与は対象外。"},
-    {"key":"N19.acc.format","text":"命中精度 ×{magnitude}. 最初に発動した対象スキル効果を2秒後に繰り返す。残響、死亡、資源付与は対象外。"},
+    {"key":"N19.description","text":"命中精度 ×1.5. 各戦闘で1回、最初に発動した一時的な能力値変化、スタン、反撃、ダメージ反射のいずれかを2秒後に繰り返す。"},
+    {"key":"N19.acc.format","text":"命中精度 ×{magnitude}. 各戦闘で1回、最初に発動した一時的な能力値変化、スタン、反撃、ダメージ反射のいずれかを2秒後に繰り返す。英雄と効果対象が生存している必要がある。攻撃で得る怒りと撃破で得る活力の蓄積は対象外。"},
     {"key":"N20","text":"血の契約"},
     {"key":"N20.unlock","text":"1回のランで戦闘中にHPバー計10本分を実際に回復する。"},
-    {"key":"N20.description","text":"再生 ×2. 防御後の被ダメージの25%を、1秒おきに3回に分けて受ける。被弾反応は最初の1回だけ。"},
-    {"key":"N20.regen.format","text":"再生 ×{magnitude}. 防御後の被ダメージの25%を、1秒おきに3回に分けて受ける。被弾反応は最初の1回だけ。"},
+    {"key":"N20.description","text":"HP再生 ×2. 防御適用後の被ダメージの75%を即座に受け、残り25%を3等分して1、2、3秒後に受ける。遅延ダメージは被弾時の効果を再発動しない。"},
+    {"key":"N20.regen.format","text":"HP再生 ×{magnitude}. 防御適用後の被ダメージの75%を即座に受け、残り25%を3等分して1、2、3秒後に受ける。遅延ダメージは被弾時の効果を再発動しない。"},
     {"key":"N21","text":"カウントダウン"},
     {"key":"N21.unlock","text":"HP10%未満で通常攻撃によってボスを倒す。"},
-    {"key":"N21.description","text":"VIT ×5. 初めてHPが20%を下回ると死亡を2秒猶予する。その間に敵を倒すとHPが全回復する。"},
-    {"key":"N21.vit.format","text":"VIT ×{magnitude}. 初めてHPが20%を下回ると死亡を2秒猶予する。その間に敵を倒すとHPが全回復する。"},
+    {"key":"N21.description","text":"活力 ×5. 各戦闘で1回、HPが20%以上から20%未満になると2秒間死亡を防ぐ。 その間に敵を倒すとHPが全回復し、延期された死亡も取り消される。"},
+    {"key":"N21.vit.format","text":"活力 ×{magnitude}. 各戦闘で1回、HPが20%以上から20%未満になると2秒間死亡を防ぐ。その間に敵を倒すとHPが全回復し、延期された死亡も取り消される。倒せなければ、延期された致命傷により保護終了時に死亡する。"},
     {"key":"N25","text":"迅速浄化"},
     {"key":"N25.unlock","text":"英雄に付与された敵の弱体効果が自然終了した戦闘に3回勝つ。"},
-    {"key":"N25.description","text":"VIT ×1.5. 受ける一時的な弱体効果の持続時間が半分になる。"},
-    {"key":"N25.vit.format","text":"VIT ×{magnitude}. 受ける一時的な弱体効果の持続時間が半分になる。"},
+    {"key":"N25.description","text":"活力 ×1.5. 受ける一時的な弱体効果の持続時間が半分になる。"},
+    {"key":"N25.vit.format","text":"活力 ×{magnitude}. 受ける一時的な弱体効果の持続時間が半分になる。"},
     {"key":"N37","text":"息の蓄え"},
     {"key":"N37.unlock","text":"英雄がスタンを受けた戦闘に勝つ。"},
     {"key":"N37.description","text":"再生 ×2. 最初のスタンが解けたとき、その間に逃した通常攻撃をただちに実行する。"},
     {"key":"N37.regen.format","text":"再生 ×{magnitude}. 最初のスタンが解けたとき、その間に逃した通常攻撃をただちに実行する。"},
     {"key":"N39","text":"身代金"},
     {"key":"N39.unlock","text":"最も安い能力を連続100回強化できるEXPを残してボスを倒す。"},
-    {"key":"N39.description","text":"VIT ×1.5. 戦闘ごとに1回、致命傷を受けると未使用EXPの10%を支払い、HPを25%残す。最低費用1 EXP。"},
-    {"key":"N39.vit.format","text":"VIT ×{magnitude}. 戦闘ごとに1回、致命傷を受けると未使用EXPの10%を支払い、HPを25%残す。最低費用1 EXP。"},
+    {"key":"N39.description","text":"活力 ×1.5. 各戦闘で1回、未使用EXPの10%を自動消費して致命傷を防ぎ、HPを最大値の25%にする。 最低費用は1 EXP。"},
+    {"key":"N39.vit.format","text":"活力 ×{magnitude}. 各戦闘で1回、未使用EXPの10%を自動消費して致命傷を防ぎ、HPを最大値の25%にする。最低費用は1 EXP。支払えるEXPが必要。"},
     {"key":"N40","text":"折れた刃"},
     {"key":"N40.unlock","text":"1回のランで、90%以上をブロックされる通常攻撃を10回当てる。"},
-    {"key":"N40.description","text":"STR ×1.5. 通常攻撃の95%以上がブロックされると、3秒間で元ダメージの10%を与えるブロック無視の出血を付与する。再付与で更新。"},
-    {"key":"N40.str.format","text":"STR ×{magnitude}. 通常攻撃の95%以上がブロックされると、3秒間で元ダメージの10%を与えるブロック無視の出血を付与する。再付与で更新。"},
+    {"key":"N40.description","text":"筋力 ×1.5. 通常攻撃の95%以上がブロックされると、3秒間で元ダメージの10%を与えるブロック無視の出血を付与する。再付与で更新。"},
+    {"key":"N40.str.format","text":"筋力 ×{magnitude}. 通常攻撃の95%以上がブロックされると、3秒間で元ダメージの10%を与えるブロック無視の出血を付与する。再付与で更新。"},
     {"key":"N48","text":"痛みの波"},
     {"key":"N48.unlock","text":"12秒間連続でHPを半分未満に保ち、その戦闘に勝つ。"},
-    {"key":"N48.description","text":"VIT ×2. 再生 ×0.75. 英雄が生存中、2秒ごとに失ったHPの5%に相当する一撃を現在の対象に与える。"},
-    {"key":"N48.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N48.description","text":"活力 ×2. 再生 ×0.75. 英雄が生存中、2秒ごとに失ったHPの5%に相当する一撃を現在の対象に与える。"},
+    {"key":"N48.vit.format","text":"活力 ×{magnitude}."},
     {"key":"N48.regen.format","text":"再生 ×{magnitude}. 英雄が生存中、2秒ごとに失ったHPの5%に相当する一撃を現在の対象に与える。"},
     {"key":"N54","text":"長い余韻"},
     {"key":"N54.unlock","text":"ボス戦で異なる時間制強化を3つ同時に維持する。"},
-    {"key":"N54.description","text":"DEX ×1.5. 英雄が新たに得る時間制の強化効果が50%長く続く。"},
-    {"key":"N54.dex.format","text":"DEX ×{magnitude}. 英雄が新たに得る時間制の強化効果が50%長く続く。"},
+    {"key":"N54.description","text":"器用さ ×1.5. 英雄が新たに得る時間制の強化効果が50%長く続く。"},
+    {"key":"N54.dex.format","text":"器用さ ×{magnitude}. 英雄が新たに得る時間制の強化効果が50%長く続く。"},
     {"key":"N55","text":"術断ち"},
     {"key":"N55.unlock","text":"時間制強化がかかった異なる敵2体の攻撃をスタンで中断する。"},
     {"key":"N55.description","text":"命中精度 ×3. 通常攻撃が3回命中するごとに、対象にかかっている最も残り時間の長い強化を2秒短縮する。"},
     {"key":"N55.acc.format","text":"命中精度 ×{magnitude}. 通常攻撃が3回命中するごとに、対象にかかっている最も残り時間の長い強化を2秒短縮する。"},
     {"key":"N58","text":"明鏡止水"},
     {"key":"N58.unlock","text":"自分の通常攻撃による反射ダメージを受けて生き残り、その戦闘に勝つ。"},
-    {"key":"N58.description","text":"命中精度 ×2. 英雄の通常攻撃が自分自身に向け直されなくなる。その攻撃で受ける反射ダメージが75%減少する。"},
-    {"key":"N58.acc.format","text":"命中精度 ×{magnitude}. 英雄の通常攻撃が自分自身に向け直されなくなる。その攻撃で受ける反射ダメージが75%減少する。"},
+    {"key":"N58.description","text":"命中精度 ×2. 敵の方向転換効果で自分の通常攻撃が自分自身に向けられなくなる。その攻撃で発生するトゲのダメージが75%減少する。"},
+    {"key":"N58.acc.format","text":"命中精度 ×{magnitude}. 敵の方向転換効果で自分の通常攻撃が自分自身に向けられなくなる。その攻撃で発生するトゲのダメージが75%減少する。"},
     {"key":"N62","text":"毒の治癒"},
     {"key":"N62.unlock","text":"同じ戦闘で自然回復により最大HPの10%以上を回復した敵を倒す。"},
-    {"key":"N62.description","text":"DEX ×2. 5回目の命中ごとに、対象の自然回復を1秒間ダメージに変える。"},
-    {"key":"N62.dex.format","text":"DEX ×{magnitude}. 5回目の命中ごとに、対象の自然回復を1秒間ダメージに変える。"},
+    {"key":"N62.description","text":"器用さ ×2. 同じ敵への通常攻撃が5回命中するごとに、その敵の自然HP再生を1秒間ダメージに変える。敵ごとに命中回数を数える。"},
+    {"key":"N62.dex.format","text":"器用さ ×{magnitude}. 同じ敵への通常攻撃が5回命中するごとに、その敵の自然HP再生を1秒間ダメージに変える。敵ごとに命中回数を数える。"},
     {"key":"N64","text":"勝者の宴"},
     {"key":"N64.unlock","text":"戦闘時間30秒以内に敵を10体連続で倒す。"},
-    {"key":"N64.description","text":"VIT ×1.5. 撃破ごとに基礎体力が30秒間15%上昇する。最大5段階で個別に終了し、同じランの戦闘間で引き継ぐ。"},
-    {"key":"N64.vit.format","text":"VIT ×{magnitude}. 撃破ごとに基礎体力が30秒間15%上昇する。最大5段階で個別に終了し、同じランの戦闘間で引き継ぐ。"},
+    {"key":"N64.description","text":"活力 ×1.5. 撃破ごとに基礎体力が30秒間15%上昇する。最大5段階で個別に終了し、同じランの戦闘間で引き継ぐ。"},
+    {"key":"N64.vit.format","text":"活力 ×{magnitude}. 撃破ごとに基礎体力が30秒間15%上昇する。最大5段階で個別に終了し、同じランの戦闘間で引き継ぐ。"},
     {"key":"N06.pump","text":"輸血"},
     {"key":"N08.str","text":"割り込み"},
     {"key":"N11.regen","text":"凝血"},
@@ -17038,23 +17038,23 @@
     {"key":"N67","text":"戦闘の怒り"},
     {"key":"N67.str","text":"戦闘の怒り"},
     {"key":"N67.fury","text":"戦闘の怒り"},
-    {"key":"N67.str.format","text":"STR ×{magnitude}."},
-    {"key":"N67.fury.format","text":"通常攻撃の後、命中・ミスを問わず4秒間STRが10%上昇する。最大10段階で個別に終了し、死亡または戦闘終了時に消える。"},
-    {"key":"N67.description","text":"STR ×1.5. 通常攻撃の後、命中・ミスを問わず4秒間STRが10%上昇する。最大10段階で個別に終了し、死亡または戦闘終了時に消える。"},
+    {"key":"N67.str.format","text":"筋力 ×{magnitude}."},
+    {"key":"N67.fury.format","text":"通常攻撃の後、命中・ミスを問わず4秒間筋力が10%上昇する。最大10段階で個別に終了し、死亡または戦闘終了時に消える。"},
+    {"key":"N67.description","text":"筋力 ×1.5. 通常攻撃の後、命中・ミスを問わず4秒間筋力が10%上昇する。最大10段階で個別に終了し、死亡または戦闘終了時に消える。"},
     {"key":"N67.unlock","text":"1回の戦闘で一度も倒れずに通常攻撃を20回行う。"},
     {"key":"N68","text":"巧みな手"},
     {"key":"N68.dex","text":"巧みな手"},
     {"key":"N68.minimum","text":"巧みな手"},
-    {"key":"N68.description","text":"DEX ×2. 最小ダメージが最終DEXと等しくなる。置き換えが2つある場合は高い値を使う。"},
-    {"key":"N68.dex.format","text":"DEX ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"最小ダメージが最終DEXと等しくなる。置き換えが2つある場合は高い値を使う。"},
+    {"key":"N68.description","text":"器用さ ×2. 最小ダメージを最終的な器用さで置き換える。"},
+    {"key":"N68.dex.format","text":"器用さ ×{magnitude}."},
+    {"key":"N68.minimum.format","text":"最小ダメージを最終的な器用さで置き換える。命中精度による置き換えも有効なら高い方を使う。必要に応じて最大ダメージもこの最小値まで上がる。"},
     {"key":"N68.unlock","text":"最終DEXを2,500にする。"},
     {"key":"N69","text":"必中の一撃"},
     {"key":"N69.accuracy","text":"必中の一撃"},
     {"key":"N69.minimum","text":"必中の一撃"},
-    {"key":"N69.description","text":"命中 ×1.5. 最小ダメージが最終命中値と等しくなる。置き換えが2つある場合は高い値を使う。"},
-    {"key":"N69.accuracy.format","text":"命中 ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"最小ダメージが最終命中値と等しくなる。置き換えが2つある場合は高い値を使う。"},
+    {"key":"N69.description","text":"命中精度 ×1.5. 最小ダメージを最終的な命中精度で置き換える。"},
+    {"key":"N69.accuracy.format","text":"命中精度 ×{magnitude}."},
+    {"key":"N69.minimum.format","text":"最小ダメージを最終的な命中精度で置き換える。器用さによる置き換えも有効なら高い方を使う。必要に応じて最大ダメージもこの最小値まで上がる。"},
     {"key":"N69.unlock","text":"命中10,000に到達し、採石場の監督官を倒す。順序は問わない。"},
     {"key":"N69.bossProgress","text":"採石場の監督官 {count}/1"}
   ]
