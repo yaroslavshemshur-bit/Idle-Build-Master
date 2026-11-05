@@ -56,6 +56,7 @@ namespace IBM.Presentation.UI
                         content.Add(catalog.Text(comparison.OpponentDefinitionId),UiNumber.Percent(ratio,GameLocalization.Language));
                     }
                 }
+                if(!derived && model.PrimaryParameters!=null)AddTotalStatMultiplier(content,model.PrimaryParameters[index]);
                 return content;
             });
         }
@@ -103,7 +104,17 @@ namespace IBM.Presentation.UI
                 if(condition=="while_active")label+=" · "+GameLocalization.LegacyText("пока действует","while active");
                 content.Add(label,"×"+UiNumber.Format(entry.Value));
             }
+            AddTotalStatMultiplier(content,parameter);
             return content;
+        }
+        static void AddTotalStatMultiplier(InformationContent content,PrimaryParameterData parameter)
+        {
+            var total=GameNumber.One;
+            foreach(var source in parameter.Sources)
+                if(source.Modifier.Kind==StatModifierKind.Multiplier)total=total.Multiply(source.Modifier.Amount);
+            const string green="<color=#27843D>";
+            content.Add(green+GameLocalization.Text("r03.total.multiplier")+"</color>",
+                green+UiNumber.Multiplier(total,GameLocalization.Language)+"</color>");
         }
         void ShowCardInformation(EquipmentCardView card)
         {

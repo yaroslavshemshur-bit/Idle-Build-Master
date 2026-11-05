@@ -17056,6 +17056,7 @@
     {"key":"N69.accuracy.format","text":"명중 능력 ×{magnitude}."},
     {"key":"N69.minimum.format","text":"최소 피해를 최종 명중 능력으로 대체합니다. 손재주도 최소 피해를 대체한다면 더 높은 값을 사용합니다. 필요하면 최대 피해도 새 최소 피해까지 올라갑니다."},
     {"key":"N69.unlock","text":"명중 10,000을 달성하고 채석장 감독관을 처치하세요. 순서는 무관합니다."},
-    {"key":"N69.bossProgress","text":"채석장 감독관 {count}/1"}
+    {"key":"N69.bossProgress","text":"채석장 감독관 {count}/1"},
+    {"key": "r03.total.multiplier", "text": "총 배율"}
   ]
 }

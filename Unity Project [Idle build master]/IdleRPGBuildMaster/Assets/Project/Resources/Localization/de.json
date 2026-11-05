@@ -17056,6 +17056,7 @@
     {"key":"N69.accuracy.format","text":"Genauigkeit ×{magnitude}."},
     {"key":"N69.minimum.format","text":"Ersetzt den Minimalschaden durch die endgültige Genauigkeit. Ersetzt auch Geschicklichkeit den Minimalschaden, gilt der höhere Wert. Der Maximalschaden steigt bei Bedarf auf diesen Mindestwert."},
     {"key":"N69.unlock","text":"Erreiche 10.000 Genauigkeit und besiege den Steinbruchaufseher, in beliebiger Reihenfolge."},
-    {"key":"N69.bossProgress","text":"Steinbruchaufseher {count}/1"}
+    {"key":"N69.bossProgress","text":"Steinbruchaufseher {count}/1"},
+    {"key": "r03.total.multiplier", "text": "Gesamtmultiplikator"}
   ]
 }

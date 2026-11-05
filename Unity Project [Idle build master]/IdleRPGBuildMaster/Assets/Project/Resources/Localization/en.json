@@ -5708,6 +5708,7 @@
     {"key":"N69.accuracy.format","text":"Accuracy ×{magnitude}."},
     {"key":"N69.minimum.format","text":"Replace Min Damage with final Accuracy. If Dexterity also replaces Min Damage, use the higher value. Max Damage rises to this minimum if needed."},
     {"key":"N69.unlock","text":"Reach 10,000 Accuracy and defeat the Quarry Overseer in either order."},
-    {"key":"N69.bossProgress","text":"Quarry Overseer {count}/1"}
+    {"key":"N69.bossProgress","text":"Quarry Overseer {count}/1"},
+    {"key": "r03.total.multiplier", "text": "Total multiplier"}
   ]
 }

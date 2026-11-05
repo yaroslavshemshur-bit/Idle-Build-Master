@@ -17056,6 +17056,7 @@
     {"key":"N69.accuracy.format","text":"命中精度 ×{magnitude}."},
     {"key":"N69.minimum.format","text":"最小ダメージを最終的な命中精度で置き換える。器用さによる置き換えも有効なら高い方を使う。必要に応じて最大ダメージもこの最小値まで上がる。"},
     {"key":"N69.unlock","text":"命中10,000に到達し、採石場の監督官を倒す。順序は問わない。"},
-    {"key":"N69.bossProgress","text":"採石場の監督官 {count}/1"}
+    {"key":"N69.bossProgress","text":"採石場の監督官 {count}/1"},
+    {"key": "r03.total.multiplier", "text": "合計倍率"}
   ]
 }

@@ -17056,6 +17056,7 @@
     {"key":"N69.accuracy.format","text":"Précision ×{magnitude}."},
     {"key":"N69.minimum.format","text":"Remplace les dégâts minimum par la précision finale. Si la dextérité les remplace aussi, retient la valeur la plus élevée. Les dégâts maximum sont relevés jusqu’à ce minimum si nécessaire."},
     {"key":"N69.unlock","text":"Atteignez 10 000 en précision et battez le contremaître de la carrière, dans n’importe quel ordre."},
-    {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"}
+    {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"},
+    {"key": "r03.total.multiplier", "text": "Multiplicateur total"}
   ]
 }
