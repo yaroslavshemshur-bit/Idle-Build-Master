@@ -115,14 +115,15 @@ namespace IBM.Tests.EditMode
                 Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(1));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(17)));
                 Assert.That(game.Session.ReadEquipmentScreen(balance).Count,Is.EqualTo(4));Assert.That(hero.PendingEquipmentCount,Is.Zero);
                 Assert.That(hero.view.powersBrowser.Data.Current.Select(x=>x.Id),Is.EqualTo(new[]{"P001"}));
-                var bytes=Encode(game.Session);flow.action.onClick.Invoke();flow.action.onClick.Invoke();Assert.That(Encode(game.Session),Is.EqualTo(bytes));Assert.That(store.Saved,Is.Empty);
                 R10Fixture.TickSave(game,0);R10Fixture.TickSave(game,5);
                 var loaded=new GameSession(new UnityJsonSaveCodec().Decode(store.Saved[0],content,versions),content);Assert.That(loaded.ReadResetResult(balance).Kept.Count,Is.EqualTo(4));
-                flow.back.onClick.Invoke();Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
+                flow.action.onClick.Invoke(); // Continue acknowledges the saved result.
+                var bytes=Encode(game.Session);flow.action.onClick.Invoke();Assert.That(Encode(game.Session),Is.EqualTo(bytes));
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Closed));Assert.That(hero.SelectedTab,Is.Zero);Assert.That(store.Saved.Count,Is.EqualTo(1));
                 Assert.That(game.Session.ReadResetResult(balance),Is.Null);
                 var upgrades=(IResetScreenPort)Activator.CreateInstance(typeof(IHeroScreenPort).Assembly.GetType("IBM.Presentation.UI.HeroScreenPort"),new object[]{game});
                 Assert.That(upgrades.PurchaseResetUpgrade(game.Session.CaptureAtSafePoint().Run.RunId,"exp",1,0).Status,Is.EqualTo(CommandStatus.Applied));
-                Assert.That(game.Session.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.Create(15,-1)));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(7)));
+                Assert.That(game.Session.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.FromInt64(2)));Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(7)));
             });
         }
         [Test] public void LegacyConfirmationViewRestoresAsFreshPreparationWithoutPause()

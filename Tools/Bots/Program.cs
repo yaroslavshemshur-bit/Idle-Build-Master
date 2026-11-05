@@ -21,8 +21,14 @@ internal sealed record Config
     public double WallSeconds { get; init; } = 30;
     public int LogLimit { get; init; } = 1000;
     public string Specialty { get; init; } = "Strength";
+    public bool PreferPrimaryAffixes { get; init; }
+    public bool BuyMax { get; init; }
     public int PurchaseIntervalSeconds { get; init; } = 1;
     public int ResetIntervalSeconds { get; init; } = 600;
+    public int ResetOnStallSeconds { get; init; }
+    public bool PreferPowerPairs { get; init; }
+    public bool ProbeSchoolPairs { get; init; }
+    public string AvoidOfferedPower { get; init; } = "";
     public int ReserveMultiple { get; init; } = 1;
     public string[] PowerPriority { get; init; } = [];
     public string CampaignGoal { get; init; } = "first_world_complete";
@@ -41,11 +47,11 @@ internal sealed record Config
     public int StalledFarmSeconds { get; init; } = 600;
     public void Validate()
     {
-        if (!new[] { "balanced", "specialist", "saver" }.Contains(Strategy) || !new[] { "continuous", "periodic", "offline" }.Contains(Activity)
+        if (!new[] { "balanced", "specialist", "saver", "hybrid" }.Contains(Strategy) || !new[] { "continuous", "periodic", "offline" }.Contains(Activity)
             || !Enum.GetNames<PrimaryStatKind>().Contains(Specialty) || ActiveSeconds <= 0 || CycleSeconds < ActiveSeconds
             || VirtualSeconds <= 0 || VirtualSeconds > 31536000 || MaxActions <= 0 || MaxEvents <= 0 || MaxSteps <= 0
             || !double.IsFinite(WallSeconds) || WallSeconds <= 0 || WallSeconds > 3600 || LogLimit < 0 || LogLimit > 100000
-            || PurchaseIntervalSeconds < 0 || ResetIntervalSeconds <= 0 || ReserveMultiple < 1 || StalledFarmAfterSeconds<0 || StalledFarmSeconds<=0)
+            || PurchaseIntervalSeconds < 0 || ResetIntervalSeconds <= 0 || ResetOnStallSeconds < 0 || ReserveMultiple < 1 || StalledFarmAfterSeconds<0 || StalledFarmSeconds<=0)
             throw new ArgumentException("Invalid configuration (wall limit must be >0 and <=3600 seconds).");
         if (!new[] { "first_world_complete", "account_lifecycle" }.Contains(CampaignGoal)
             || !new[] { "farm_reset", "wait" }.Contains(PostWorldAction)
@@ -98,6 +104,7 @@ internal sealed class RunResult
     public object Final { get; set; }
     public List<object> CombatSamples { get; set; } = [];
     public List<object> RouteSamples { get; set; } = [];
+    public List<object> EconomyChanges { get; set; } = [];
     public List<object> PayoutSamples { get; set; } = [];
     public List<object> StageSamples { get; set; } = [];
     public SortedDictionary<string,int> BossDowns { get; set; } = new(StringComparer.Ordinal);
@@ -129,6 +136,18 @@ internal static class Program
         {
             string root = FindRoot();
             VerifyBuildSources(root);
+            if (args.Length == 2 && args[0] == "probe-subsets") return SavedBuildProbe.Run(root, args[1], subsets: true);
+            if (args.Length == 2 && args[0] == "probe-exp-budget") return SavedBuildProbe.Run(root, args[1], expBudgets: true);
+            if (args.Length == 2 && args[0] == "probe-build") return SavedBuildProbe.Run(root, args[1]);
+            if (args.Length == 1 && args[0] == "trace-powers") return PowerTrace.Run(root);
+            if (args.Length == 2 && args[0] == "audit-powers") return CatalogPairProbe.Audit(root, args[1]);
+            if (args.Length == 2 && args[0] == "four-powers") return CatalogPairProbe.FourPowers(root, args[1]);
+            if (args.Length == 2 && args[0] == "school-wall") return CatalogPairProbe.SchoolWall(root,args[1]);
+            if (args.Length == 1 && args[0] == "exp-reserve") return CatalogPairProbe.ExpReserve(root);
+            if (args.Length == 2 && args[0] == "school-starters") return CatalogPairProbe.SchoolWall(root,args[1],true);
+            if (args.Length == 2 && args[0] == "school-stacks") return CatalogPairProbe.SchoolWall(root,args[1],stackCheck:true);
+            if (args.Length == 1 && args[0] == "probe-controls") return CatalogPairProbe.Run(root, controls: true);
+            if (args.Length == 1 && args[0] == "probe-catalog") return CatalogPairProbe.Run(root);
             if (args.Length > 0 && args[0] == "probe-late") return LateWorldProbe.Run(root);
             if (args.Length > 0 && args[0] == "check") return Checks.Run(root);
             if (args.Length > 0 && args[0] == "summarize") return Summarize(args.Skip(1).ToArray());
@@ -272,6 +291,7 @@ internal static class Program
             var marks = after.Run.CompletedStages.Select(x => "stage:" + x.Value)
                 .Concat(after.Run.TriggeredMilestones.Select(x => "unlock:" + x.Value))
                 .Concat(after.Account.UnlockedPowers.Select(x => "power-eligible:" + x.Value))
+                .Concat(after.Run.PendingPowerOffer.Select(x => "power-offered:" + x.Value))
                 .Concat(after.Run.OwnedPowers.Select(x => "power-owned:" + x.Value))
                 .Concat(after.Account.CollectionCounters.Where(x=>x.Value>0).Select(x=>"collection:"+x.Key.Value))
                 .Concat(Enumerable.Range(1,after.Account.ProgressExpTier).Select(x=>"progress:D"+(x*10)));
@@ -318,8 +338,10 @@ internal static class Program
                     if(!before.Offline.Suspended){services.Tick(now,false);services.Depart(now);Log("offline-departure",LabServices.Utc(now).ToString("O"));}
                     long wait=Math.Min((c.CycleSeconds-now/1_000_000%c.CycleSeconds)*1_000_000L,c.VirtualSeconds*1_000_000L-now);
                     now+=wait;r.IdleMicroseconds+=wait;
-                    var frozen=session.CaptureAtSafePoint();var settlement=services.Return(now);Observe(frozen,session.CaptureAtSafePoint(),false);
-                    if(c.UseOfflineAd&&settlement.ExpGranted.CompareTo(GameNumber.Zero)>0)services.VerifiedAd(now,"offline.exp");
+                    var frozen=session.CaptureAtSafePoint();var settlement=services.Return(now);
+                    if(c.UseOfflineAd && settlement.ExpGranted.CompareTo(GameNumber.Zero)>0) services.VerifiedAd(now,"offline.exp");
+                    services.ClaimPendingOffline(now);
+                    Observe(frozen,session.CaptureAtSafePoint(),false);
                     Log("offline-return",settlement.VirtualClears.ToString());continue;
                 }
                 services.Tick(now,active);
@@ -329,18 +351,25 @@ internal static class Program
                 {
                     var o = new Observation(session.ReadHeroScreen(engine.Balance, 1), session.ReadPendingEquipment(engine.Balance), session.ReadResetPreparation(engine.Balance), session.ReadCollections(),
                         ShopCatalog.Products.Select(session.QuoteShop).ToArray(),session.ReadResetScreen(),session.ReadWorldScreen(),session.IsAuthoredWorldCompleted());
-                    var intent = policy.Decide(o, now, lastPurchase, lastReset);
+                    var intent = policy.Decide(o, now, lastPurchase, lastReset, now-r.IdleMicroseconds);
                     if (intent != null)
                     {
                         if(intent.Kind=="carry-ad"){if(!services.CarryAd(now))throw new InvalidOperationException("Authorized lab ad unavailable");continue;}
                         long rev = session.ReadView().Revision;
                         string op = "bot-" + rev + "-" + r.Actions++;
+                        BuyStatUpgradeCommand StatCommand()
+                        {
+                            var stat = Enum.Parse<PrimaryStatKind>(intent.Target);
+                            long owned = before.Run.PurchasedStats.GetValueOrDefault(PrimaryStatProgression.Id(stat));
+                            long count = c.BuyMax ? StatPurchaseQuote.Affordable(stat, owned, o.Hero.Exp, engine.Balance) : 1;
+                            return new BuyStatUpgradeCommand(op, rev, stat, count);
+                        }
                         GameCommand cmd = intent.Kind switch
                         {
                             "power" => new ChoosePowerCommand(op, rev, new ContentId(intent.Target), o.Hero.PowerOfferContext),
                             "equip" or "sell" => new ResolveEquipmentCommand(op, rev, o.Hero.RunId, ulong.Parse(intent.Target), intent.Kind == "sell"),
                             "collection" => new ClaimCollectionCommand(op, rev),
-                            "stat" => new BuyStatUpgradeCommand(op, rev, Enum.Parse<PrimaryStatKind>(intent.Target)),
+                            "stat" => StatCommand(),
                             "shop" => new PurchaseShopCommand(op,rev,o.Shop.Single(x=>x.Product==intent.Target)),
                             "reset-upgrade" => new PurchaseResetUpgradeCommand(op,rev,o.Hero.RunId,intent.Target,1,o.Upgrades.Upgrades.Single(x=>x.Definition.Id==intent.Target).Level),
                             "carry-select" => new CarrySelectionCommand(op,rev,o.Hero.RunId,ulong.Parse(intent.Target),true),
@@ -367,6 +396,21 @@ internal static class Program
                             lastReset = now; inFight = false;
                             var receipt = session.CaptureAtSafePoint().Account.LastReset;
                             foreach (var item in receipt.Equipment) { if (item.Kept) r.OrdinaryKept++; else r.OrdinaryLost++; Log("ordinary_carry", item.Slot + ":" + item.Kept); }
+                        }
+                        if (intent.Kind == "reset" || intent.Kind == "reset-upgrade" && intent.Target == "exp")
+                        {
+                            var account = session.CaptureAtSafePoint().Account;
+                            r.EconomyChanges.Add(new { time = now, resets = r.Resets, action = intent.Kind,
+                                expLevel = ResetRules.Level(account,"exp"), tier = account.ProgressExpTier,
+                                resetFactor = Number(ResetRules.ExpFactor(account)), depthFactor = Number(ProgressExpRules.Factor(account)),
+                                wallet = Number(account.ResetPoints),
+                                cost = intent.Kind == "reset-upgrade" ? Number(before.Account.ResetPoints.Subtract(account.ResetPoints)) : null,
+                                runDepth = before.Run.HighestResetDepth,
+                                resetReason = intent.Kind == "reset" ? intent.Target : null,
+                                powers = before.Run.OwnedPowers.Select(p=>p.Value).Order(StringComparer.Ordinal).ToArray(),
+                                purchases = before.Run.PurchasedStats.ToDictionary(x=>x.Key.ToString(),x=>x.Value),
+                                expEarned = Number(earned), expSpent = Number(spent),
+                                reward = intent.Kind == "reset" ? Number(account.LastReset.Reward) : null });
                         }
                         Observe(before, session.CaptureAtSafePoint(), intent.Kind == "reset");
                         continue;

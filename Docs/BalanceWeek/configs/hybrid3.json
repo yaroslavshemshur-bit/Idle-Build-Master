@@ -1,0 +1,33 @@
+{
+  "Activity": "offline",
+  "BuyMax": true,
+  "ResetUpgradePriority": [
+    "exp",
+    "str",
+    "vit"
+  ],
+  "Seed": 3,
+  "ActiveSeconds": 1200,
+  "DailyClaims": true,
+  "VirtualSeconds": 604800,
+  "Strategy": "hybrid",
+  "CycleSeconds": 28800,
+  "MaxSteps": 2000000,
+  "WallSeconds": 1200,
+  "MaxEvents": 2000000,
+  "LogLimit": 1500,
+  "MaxActions": 1000000,
+  "Specialty": "Strength",
+  "PurchaseIntervalSeconds": 5,
+  "TimeService": "verified_stub",
+  "ResetIntervalSeconds": 28800,
+  "PreferPrimaryAffixes": true,
+  "PowerPriority": [
+    "P004",
+    "P005",
+    "P001",
+    "P003",
+    "P008",
+    "P014"
+  ]
+}

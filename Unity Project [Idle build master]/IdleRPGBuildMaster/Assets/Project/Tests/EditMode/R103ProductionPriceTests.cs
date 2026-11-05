@@ -129,7 +129,7 @@ namespace IBM.Tests.EditMode
         {
             var b=R10Fixture.Balance();var content=R10Fixture.Content(b);
             var state=R10Fixture.State(content,GameNumber.Zero);
-            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(132));
+            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(309));
             var s=new GameSession(state,content);var codec=new UnityJsonSaveCodec();var before=codec.Encode(s.CaptureAtSafePoint(),content);
             var preview=s.ReadResetScreen();var panel=ResetScreenProjection.Build(preview);
             Assert.That(panel.Upgrades[0].Quotes[2].Price,Does.Not.StartWith("~"));
@@ -144,18 +144,18 @@ namespace IBM.Tests.EditMode
             result=R103TestQuotes.Settle(s,result,b);
             Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(ResetRules.Level(s.CaptureAtSafePoint().Account,"exp"),Is.EqualTo(4));
-            Assert.That(s.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(50)));
+            Assert.That(s.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(159)));
         }
         [Test]
         public void ClickBudgetSurvivesIncomeRevisionChangesAndDuplicateClicks()
         {
             var b=R10Fixture.Balance();var content=R10Fixture.Content(b);var state=R10Fixture.State(content,GameNumber.Zero);
-            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(133));
+            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(310));
             var s=new GameSession(state,content);var c=new PurchaseResetUpgradeCommand("r103-budget",s.ReadView().Revision,state.Run.RunId,"exp",0,0);
             Assert.That(s.Execute(c,purchaseBalance:b).Status,Is.EqualTo(CommandStatus.Pending));
             Assert.That(s.Execute(c,purchaseBalance:b).Status,Is.EqualTo(CommandStatus.Pending));
             var current=(GameState)typeof(GameSession).GetField("_state",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(s);
-            R10Fixture.Set(current.Account,"ResetPoints",GameNumber.FromInt64(1133));
+            R10Fixture.Set(current.Account,"ResetPoints",GameNumber.FromInt64(1310));
             for(int i=0;i<1025;i++)s.Execute(new SetAutoPushCommand("r103-during-"+i,s.ReadView().Revision,(i&1)==0));
             var result=R103TestQuotes.Settle(s,new CommandResult(CommandStatus.Pending,s.ReadView().Revision,""),b);
             Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied));
@@ -167,7 +167,7 @@ namespace IBM.Tests.EditMode
         public void PendingCalculationIsNotSavedAsAnAlreadyGrantedPurchase()
         {
             var b=R10Fixture.Balance();var content=R10Fixture.Content(b);var state=R10Fixture.State(content,GameNumber.Zero);
-            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(133));
+            R10Fixture.Set(state.Account,"CompletedRunCount",1L);R10Fixture.Set(state.Account,"ResetPoints",GameNumber.FromInt64(310));
             var s=new GameSession(state,content);var codec=new UnityJsonSaveCodec();var before=codec.Encode(s.CaptureAtSafePoint(),content);
             var c=new PurchaseResetUpgradeCommand("r103-uncommitted",s.ReadView().Revision,state.Run.RunId,"exp",0,0);
             Assert.That(s.Execute(c,purchaseBalance:b).Status,Is.EqualTo(CommandStatus.Pending));

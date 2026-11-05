@@ -22,9 +22,9 @@ namespace IBM.Application
             var values=new List<KeyValuePair<ContentId,BalanceValue>>();
             foreach(var d in ResetRules.All)
             {
-                Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,legacy&&d.Id=="equipment"?GameNumber.FromInt64(10):d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(legacy&&d.Id=="equipment"?94:d.Cap));
+                Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,legacy&&d.Id=="equipment"?GameNumber.FromInt64(10):legacy&&d.Id=="exp"?GameNumber.Create(15,-1):d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(legacy&&d.Id=="equipment"?94:d.Cap));
             }
-            Add(values,"effect.exp",GameNumber.Create(15,-1));Add(values,"effect.regen",GameNumber.FromInt64(2));
+            Add(values,"effect.exp",legacy?GameNumber.Create(15,-1):GameNumber.FromInt64(2));Add(values,"effect.regen",GameNumber.FromInt64(2));
             Add(values,legacy?"effect.retention.decay":"effect.retention.step",legacy?GameNumber.Create(9,-1):GameNumber.Create(2,-2));Add(values,"effect.overkill.decay",GameNumber.Create(99,-2));
             Add(values,"effect.overkill.cap",GameNumber.Create(95,-2));Add(values,"effect.amplifier.decay",GameNumber.Create(98,-2));
             Add(values,"effect.amplifier.cap",GameNumber.Create(5,-1));

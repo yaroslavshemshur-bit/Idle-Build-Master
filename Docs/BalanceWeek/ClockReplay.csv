@@ -1,0 +1,5 @@
+"config","original_stop","original_seconds","fixed_stop","fixed_seconds","fixed_tier","fixed_rejected"
+"Agility","error","403865","virtual_limit","604800","8","0"
+"hybrid1","error","115814","virtual_limit","604800","16","0"
+"hybrid2","error","87192","virtual_limit","604800","16","0"
+"hybrid3","error","58377","virtual_limit","604800","16","0"

@@ -239,12 +239,12 @@ namespace IBM.Tests.EditMode
             }
             TestContext.WriteLine($"R103_MAX id={id} count={count} ms={watch.Elapsed.TotalMilliseconds:F3} allocated={bytes} priceCalls={probe.PriceCalls}");
         }
-        [TestCase(132, 4)] [TestCase(133, 5)]
+        [TestCase(13187, 4)] [TestCase(13188, 5)]
         public void D06HasExactCeilSumAndCorrectMax(int balance, int expected)
         {
-            var d = Definition("exp"); var probe = new R103ResetSumProbe(d);
+            var d = Definition("equipment"); var probe = new R103ResetSumProbe(d);
             Assert.That(probe.Total(0, 5, out var total), Is.True);
-            Assert.That(total, Is.EqualTo(GameNumber.FromInt64(133)));
+            Assert.That(total, Is.EqualTo(GameNumber.FromInt64(13188)));
             Assert.That(probe.Max(d, 0, GameNumber.FromInt64(balance)), Is.EqualTo(expected));
         }
     }

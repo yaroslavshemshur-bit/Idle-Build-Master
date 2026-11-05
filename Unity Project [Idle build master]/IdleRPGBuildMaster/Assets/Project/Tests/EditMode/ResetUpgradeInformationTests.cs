@@ -20,7 +20,7 @@ namespace IBM.Tests.EditMode
                 var snapshot=port.session.ReadResetScreen();
                 var exp=ResetScreenProjection.Information(snapshot,"exp",0,hero.view.reset.catalog);
                 Assert.That(Parameter(exp,"r05.current"),Is.EqualTo("×1"));
-                Assert.That(Parameter(exp,"r05.after"),Is.EqualTo(GameLocalization.Language=="ru"?"×1,5":"×1.5"));
+                Assert.That(Parameter(exp,"r05.after"),Is.EqualTo("×2"));
                 Assert.That(Parameter(exp,"r05.price"),Is.EqualTo("10"));
                 var equipment=ResetScreenProjection.Information(snapshot,"equipment",0,hero.view.reset.catalog);
                 Assert.That(Parameter(equipment,"r05.current"),Is.EqualTo("0%"));
@@ -36,11 +36,11 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void LockedPoorAndPartialBatchHaveHonestReadOnlyPreviews()
         {
-            var state=State(82);state.Account.DefeatedBosses.Clear();var session=new GameSession(state,content);
+            var state=State(150);state.Account.DefeatedBosses.Clear();var session=new GameSession(state,content);
             var before=Encode(session);var snapshot=session.ReadResetScreen();
             var partial=ResetScreenProjection.Information(snapshot,"exp",1,null);
             Assert.That(Parameter(partial,"r05.batch"),Is.EqualTo("4"));
-            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("82"));
+            Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("150"));
             Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo(string.Format(GameLocalization.Text("r05.level"),4)));
             var locked=ResetScreenProjection.Information(snapshot,"compression",0,null);
             Assert.That(Parameter(locked,"r05.status"),Is.EqualTo(GameLocalization.Text("r05.locked")));
@@ -52,7 +52,7 @@ namespace IBM.Tests.EditMode
             var poor=ResetScreenProjection.Information(snapshot,"exp",2,null);
             Assert.That(Parameter(poor,"r05.status"),Is.EqualTo(GameLocalization.Text("r05.insufficient")));
             Assert.That(Parameter(poor,"r05.batch"),Is.EqualTo("1"));
-            Assert.That(Parameter(poor,"r05.price"),Is.EqualTo("51"));
+            Assert.That(Parameter(poor,"r05.price"),Is.EqualTo("160"));
             Assert.That(Encode(session),Is.EqualTo(before));
         }
         [TestCase(0)][TestCase(1)][TestCase(100)]
@@ -147,7 +147,7 @@ namespace IBM.Tests.EditMode
                 popup.Scroll.verticalNormalizedPosition=.4f;
                 Assert.That(port.session.Execute(Buy(port.session,"exp")).Status,Is.EqualTo(CommandStatus.Applied));
                 Call(hero,"Refresh");
-                popup.RefreshContent();Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo(GameLocalization.Language=="ru"?"×1,5":"×1.5"));
+                popup.RefreshContent();Assert.That(Parameter(popup.Data,"r05.current"),Is.EqualTo("×2"));
                 Assert.That(popup.Scroll.verticalNormalizedPosition,Is.EqualTo(.4f).Within(.01));
                 panel.SelectMode(1);GameLocalization.SetLanguage("ru");popup.RefreshContent();
                 Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text("reset.upgrade.exp.name")));

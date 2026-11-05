@@ -20,8 +20,8 @@ MonoBehaviour:
     exponent: 1
   - id: reset.ratio.exp
     kind: 0
-    coefficient: 15
-    exponent: -1
+    coefficient: 2
+    exponent: 0
   - id: reset.cap.exp
     kind: 0
     coefficient: 2147483647
@@ -208,8 +208,8 @@ MonoBehaviour:
     exponent: 0
   - id: reset.effect.exp
     kind: 0
-    coefficient: 15
-    exponent: -1
+    coefficient: 2
+    exponent: 0
   - id: reset.effect.regen
     kind: 0
     coefficient: 2

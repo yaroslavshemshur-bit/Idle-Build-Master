@@ -9,6 +9,44 @@ namespace IBM.Tests.EditMode
 {
     public sealed partial class ResetUpgradeIntegrationTests
     {
+        [TestCase(0)][TestCase(4)][TestCase(8)][TestCase(9)]
+        [TestCase(16)][TestCase(17)][TestCase(32)]
+        public void ExpCurveMatchesRewardAndUpgradeScreen(int level)
+        {
+            var state=State();
+            state.Account.ResetUpgrades[new ContentId("exp")]=level;
+            var expected=GameNumber.FromInt64(1L+level);
+            var session=new GameSession(state,content);
+            var row=session.ReadResetScreen().Upgrades.Single(u=>u.Definition.Id=="exp");
+            Assert.That(ResetRules.ExpFactor(state.Account),Is.EqualTo(expected));
+            Assert.That(row.Current.Value,Is.EqualTo(expected));
+            Assert.That(ResetRules.ExpFactor(level),Is.EqualTo(expected));
+        }
+
+        [Test] public void LateExpLevelsAddConstantIncomeAndSupportMaximumLevel()
+        {
+            var increment=ResetRules.ExpFactor(17).Subtract(ResetRules.ExpFactor(16));
+            Assert.That(ResetRules.ExpFactor(33).Subtract(ResetRules.ExpFactor(32)),Is.EqualTo(increment));
+            Assert.That(ResetRules.ExpFactor(int.MaxValue).CompareTo(ResetRules.ExpFactor(33)),Is.GreaterThan(0));
+            Assert.Throws<ArgumentOutOfRangeException>(()=>ResetRules.ExpFactor(-1));
+        }
+
+        [Test] public void ExpRepriceKeepsPreviousWalletAndLevelsThroughProductionCodec()
+        {
+            var source=State(37);
+            var version=new VersionStamp(7,4,2,Pcg32.AlgorithmVersion,"content-expansion-v1");
+            var state=new GameState(source.Account,source.Run,source.Combat,version,source.Random,source.Offline);
+            state.Account.ResetUpgrades[new ContentId("exp")]=8;
+            Set(state.Account,"ResetTuningHash","f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee");
+            var codec=new UnityJsonSaveCodec(expectedResetTuningHash:ResetTuning.Baseline.Hash);
+            var restored=codec.Decode(codec.Encode(state,content),content,version);
+            Assert.That(restored.RequiresVerifiedMigration,Is.True);
+            Assert.That(restored.Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(37)));
+            Assert.That(ResetRules.ExpFactor(new GameSession(restored,content).CaptureAtSafePoint().Account),Is.EqualTo(GameNumber.FromInt64(9)));
+            Set(state.Account,"ResetTuningHash","unrecognized");
+            Assert.Throws<IncompatibleSaveException>(()=>codec.Decode(codec.Encode(state,content),content,version));
+        }
+
         CatalogGameplayLoop Loop(GameSession s)=>new CatalogGameplayLoop(s,content,balance,new NearestCombatTargetPolicy(),
             new WeightedPowerOfferPolicy(content,balance),new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),
             HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,1000);

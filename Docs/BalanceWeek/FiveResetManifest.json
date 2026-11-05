@@ -1,0 +1,269 @@
+{
+  "config": {
+    "Strategy": "balanced",
+    "Seed": 1,
+    "Activity": "offline",
+    "ActiveSeconds": 1200,
+    "CycleSeconds": 28800,
+    "VirtualSeconds": 433200,
+    "MaxActions": 1000000,
+    "MaxEvents": 2000000,
+    "MaxSteps": 2000000,
+    "WallSeconds": 1200,
+    "LogLimit": 1500,
+    "Specialty": "Strength",
+    "PreferPrimaryAffixes": false,
+    "BuyMax": true,
+    "PurchaseIntervalSeconds": 5,
+    "ResetIntervalSeconds": 86400,
+    "ReserveMultiple": 1,
+    "PowerPriority": [],
+    "CampaignGoal": "account_lifecycle",
+    "PostWorldAction": "farm_reset",
+    "TimeService": "verified_stub",
+    "AdService": "unavailable",
+    "DailyClaims": true,
+    "CarrySlots": 0,
+    "UseCarryAd": false,
+    "UseOfflineAd": false,
+    "ResetOnlyAfterWorld": false,
+    "FarmStage": "",
+    "ShopPriority": [],
+    "ResetUpgradePriority": [
+      "exp",
+      "str",
+      "vit"
+    ],
+    "StalledFarmAfterSeconds": 0,
+    "StalledFarmSeconds": 600
+  },
+  "builds": {
+    "accuracy": {
+      "Strategy": "balanced",
+      "Specialty": "Dexterity",
+      "PowerPriority": [
+        "P017",
+        "P020",
+        "P009",
+        "P008"
+      ]
+    },
+    "balanced": {
+      "Strategy": "balanced",
+      "Specialty": "Strength",
+      "PowerPriority": []
+    },
+    "hybrid": {
+      "Strategy": "hybrid",
+      "Specialty": "Strength",
+      "PowerPriority": [
+        "P013",
+        "P003",
+        "P014"
+      ]
+    },
+    "strength": {
+      "Strategy": "specialist",
+      "Specialty": "Strength",
+      "PowerPriority": [
+        "P013",
+        "P001",
+        "P008"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "version": "after",
+      "build": "accuracy",
+      "seed": 1,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "A563E47945CEB5C064C1D2EBA524903729EEDD04693722E37C28D03EF49C2E81",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "accuracy",
+      "seed": 2,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "6E894C2895CDF2E3490AA96DC01A1C8AFFBF5EB8A833EE79E9E1919701728B92",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "balanced",
+      "seed": 1,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "3F8429A4AFC511FEDD9401AA85781B64D2742E352F10DD6BFFF2AF8A07C70022",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "balanced",
+      "seed": 2,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "56F2389EA0F2421FF19AD18675F842D00B16DFC2F85532B19D03C46ED19A5F89",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "hybrid",
+      "seed": 1,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "1E07C68C92E67D71E02F952ED20B0A96AEB49629001CDF41F2F4799DB302746D",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "hybrid",
+      "seed": 2,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "7C1ADB8DB7E626036D8E61D58AA082C4DE91556F316FA01DCAB6805EEB4D5DDD",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "strength",
+      "seed": 1,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "E22B17524972EB1004273AEEFB6DCDBE4C34F698FB56A4F129E1FCA62B99608C",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "after",
+      "build": "strength",
+      "seed": 2,
+      "source": "51765464A53CA5A4C1F6D78933A0220078704A875F38DB5CDF3541A2B72FACC8",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+      "digest": "1901C064AD644C7019A94EA633A491D9AD42E56D34C8B105A456F3EFA1DC4689",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "accuracy",
+      "seed": 1,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "6726E3F5B996E801C26BE9B2F3E40EB68EDC1C0F61E6A9293B2A3D8D4C2F1627",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "accuracy",
+      "seed": 2,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "42B9AE1677DFD1267B699385CA8AC0F69C1DE4D0F561B8118CFFEF8E1BF4BEA0",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "balanced",
+      "seed": 1,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "825F177AF1D286B114FD91A82A48B186D2BB19590AEF929765E7D12743255F68",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "balanced",
+      "seed": 2,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "67BF30ECBB3453CBB5C1AA498D8870B696120E7541E714A0C31F640D820EF1D9",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "hybrid",
+      "seed": 1,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "1C8C88F1D65DD0CF47202A43606D6197AC210B19B3E85F702F4BCEFA0AD33A8E",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "hybrid",
+      "seed": 2,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "A5D6984C197A11ADDB866AD1ABAD6EF268C80867F40D2E5FD0EE24BCC7938722",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "strength",
+      "seed": 1,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "218899C3E1FC038AF63082147AFE4FE1CF789ED07417A41FDC362CFA8CF0CBBC",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    },
+    {
+      "version": "before",
+      "build": "strength",
+      "seed": 2,
+      "source": "752C87572F20111DAB383FB863E553015B716A213FCFC1082C674FAE19A9A777",
+      "content": "f319b9dba3d902704e26451f45c87877024afd8856783ccbdff683ffe50e5ce9",
+      "resetTuning": "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee",
+      "digest": "361874837DE1933C721F4527843DFC936C2CEB962DAEE61E19A442958F261280",
+      "stop": "virtual_limit",
+      "resets": 5,
+      "rejected": 0
+    }
+  ]
+}

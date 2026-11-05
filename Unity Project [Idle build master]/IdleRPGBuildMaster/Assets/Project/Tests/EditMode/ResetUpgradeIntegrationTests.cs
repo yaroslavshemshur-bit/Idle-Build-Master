@@ -34,7 +34,7 @@ namespace IBM.Tests.EditMode
             new PurchaseResetUpgradeCommand(op??Guid.NewGuid().ToString("N"),s.ReadView().Revision,s.CaptureAtSafePoint().Run.RunId,id,batch,level??ResetRules.Level(s.CaptureAtSafePoint().Account,id));
         CommandResult ExecuteSettled(GameSession s,GameCommand c,IEquipmentTransitionPolicy equipmentTransition=null,BalanceCatalog purchaseBalance=null,IPrimaryStatTransitionPolicy primaryStatTransition=null) => R103TestQuotes.Settle(s,s.Execute(c,equipmentTransition,purchaseBalance,primaryStatTransition),purchaseBalance,equipmentTransition,primaryStatTransition);
         byte[] Encode(GameSession s)=>new UnityJsonSaveCodec().Encode(s.CaptureAtSafePoint(),content);
-        [TestCase("exp",10,15)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
+        [TestCase("exp",10,20)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
         [TestCase("agi",25,125)] [TestCase("dex",25,125)] [TestCase("choices",500,500000)]
         [TestCase("powers",10000,1000000000)] [TestCase("compression",250,12500)]
         [TestCase("equipment",1000,1500)] [TestCase("regen",100,1000)]
@@ -45,8 +45,8 @@ namespace IBM.Tests.EditMode
         {var d=ResetRules.Find(id);Assert.That(ResetRules.Price(d,0),Is.EqualTo(GameNumber.FromInt64(first)));Assert.That(ResetRules.Price(d,1),Is.EqualTo(GameNumber.FromInt64(second)));Assert.That(ResetRules.All.Select(x=>x.Id).Distinct().Count(),Is.EqualTo(16));}
         [Test] public void SequentialRoundedPricesPartialTenAndMaxUseOwnedBalanceOnly()
         {
-            var state=State(82);var d=ResetRules.Find("exp");
-            Assert.That(R103TestQuotes.Total(d,0,4),Is.EqualTo(GameNumber.FromInt64(82)),"10+15+23+34");
+            var state=State(150);var d=ResetRules.Find("exp");
+            Assert.That(R103TestQuotes.Total(d,0,4),Is.EqualTo(GameNumber.FromInt64(150)),"10+20+40+80");
             Assert.That(R103TestQuotes.Quote(state.Account,d,10).Count,Is.EqualTo(4));
             Assert.That(R103TestQuotes.Quote(state.Account,d,0).Count,Is.EqualTo(4));
             var s=new GameSession(state,content);Assert.That(ExecuteSettled(s,Buy(s,"exp",10)).Status,Is.EqualTo(CommandStatus.Applied));
@@ -94,7 +94,7 @@ namespace IBM.Tests.EditMode
         {
             var a=State().Account;Set(a,"ResetPoints",GameNumber.Create(1,100000));var d=ResetRules.Find("exp");
             var watch=System.Diagnostics.Stopwatch.StartNew();var q=R103TestQuotes.Quote(a,d,0);watch.Stop();
-            Assert.That(q.Count,Is.GreaterThan(500000));Assert.That(q.Cost.CompareTo(a.ResetPoints),Is.LessThanOrEqualTo(0));
+            Assert.That(q.Count,Is.GreaterThan(300000));Assert.That(q.Cost.CompareTo(a.ResetPoints),Is.LessThanOrEqualTo(0));
             Assert.That(R103TestQuotes.Total(d,0,q.Count+1).CompareTo(a.ResetPoints),Is.GreaterThan(0));
             Assert.That(watch.Elapsed.TotalSeconds,Is.LessThan(10));
         }
@@ -148,8 +148,8 @@ namespace IBM.Tests.EditMode
             var state=State();var encounter=content.Encounters.Values.First();var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));
             var before=policy.Resolve(encounter,state,new Pcg32(1,3)).ExpGranted;
             state.Account.ResetUpgrades[new ContentId("exp")]=2;
-            Assert.That(policy.Resolve(encounter,state,new Pcg32(1,3)).ExpGranted,Is.EqualTo(before.Multiply(GameNumber.Create(225,-2))));
-            var s=new GameSession(state,content);Assert.That(s.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.Create(225,-2)));
+            Assert.That(policy.Resolve(encounter,state,new Pcg32(1,3)).ExpGranted,Is.EqualTo(before.Multiply(GameNumber.FromInt64(3))));
+            var s=new GameSession(state,content);Assert.That(s.ReadHeroScreen(balance,1).ExpMultiplier,Is.EqualTo(GameNumber.FromInt64(3)));
         }
         [Test] public void RetentionAndOverkillTotalsMatchCapsWithoutFreeLevels()
         {

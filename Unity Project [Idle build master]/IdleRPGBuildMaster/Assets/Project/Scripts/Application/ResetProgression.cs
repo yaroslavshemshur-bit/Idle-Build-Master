@@ -31,7 +31,7 @@ namespace IBM.Application
     {
         public const int RulesVersion=4;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
-            new ResetUpgradeDefinition("exp",GameNumber.FromInt64(10),GameNumber.Create(15,-1),"reset"),
+            new ResetUpgradeDefinition("exp",10,2,"reset"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
             new ResetUpgradeDefinition("agi",25,5,"boss1"), new ResetUpgradeDefinition("dex",25,5,"boss1"),
             new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
@@ -116,7 +116,13 @@ namespace IBM.Application
         public static double OverkillFraction(AccountState a)
         {var t=a?.ResetTuning??ResetTuning.Baseline;return Math.Min(t.Scalar("effect.overkill.cap"),1-Math.Pow(t.Scalar("effect.overkill.decay"),Level(a,"overkill")));}
         public static int OverkillLimit(AccountState a)=>Level(a,"overkill")==0?0:1+Level(a,"limit");
-        public static GameNumber ExpFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.exp"),Level(a,"exp"));
+        public static GameNumber ExpFactor(AccountState a)=>ExpFactor(Level(a,"exp"),a?.ResetTuning);
+        public static GameNumber ExpFactor(int level,ResetTuning tuning=null)
+        {
+            if(level<0)throw new ArgumentOutOfRangeException(nameof(level));
+            var firstLevel=(tuning??ResetTuning.Baseline).Number("effect.exp");
+            return GameNumber.One.Add(GameNumber.FromInt64(level).Multiply(firstLevel.Subtract(GameNumber.One)));
+        }
         public static GameNumber DeathFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.regen"),Level(a,"regen"));
         public static string StatSuffix(PrimaryStatKind stat)=>new[]{"str","vit","agi","dex"}[(int)stat];
         public static GameNumber AmplifierFactor(long count,int level,ResetTuning tuning=null)=>
@@ -288,7 +294,7 @@ namespace IBM.Application
             var t=a.ResetTuning;
             switch(d.Id)
             {
-                case "exp":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.Pow(t.Number("effect.exp"),n));
+                case "exp":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.ExpFactor(n,t));
                 case "regen":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.Pow(t.Number("effect.regen"),n));
                 case "str":case "vit":case "agi":case "dex":return new ResetEffectValue(ResetEffectKind.Multiplier,GameNumber.FromInt64(1L+n));
                 case "choices":return new ResetEffectValue(ResetEffectKind.Count,GameNumber.FromInt64(3L+n));

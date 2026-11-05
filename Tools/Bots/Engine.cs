@@ -56,9 +56,9 @@ internal sealed class Engine
             .OrderBy(x => x.Point).FirstOrDefault();
         if (first.FixedOfferOptions != null) account.UnlockedPowers.UnionWith(first.FixedOfferOptions);
         return new GameSession(new GameState(account, new RunState("run-0", Content.StartingStageId), new CombatState(), Versions,
-            SessionRandomState.Create(seed), new OfflineAccountingState { AccountedThroughUtc = Epoch.ToString("O") }), Content, Reset, Shop, Achievements, progressExpAwards: true);
+            SessionRandomState.Create(seed), new OfflineAccountingState { AccountedThroughUtc = Epoch.ToString("O") }), Content, Reset, Shop, Achievements, progressExpAwards: true, expandedStarterPool: true);
     }
-    public GameSession Restore(GameState state) => new(state, Content, Reset, Shop, Achievements, progressExpAwards: true);
+    public GameSession Restore(GameState state) => new(state, Content, Reset, Shop, Achievements, progressExpAwards: true, expandedStarterPool: true);
     public CatalogEncounterRewardPolicy Rewards => new(Content, new ProceduralGearGenerator(Content, Balance));
     public string[] Targets => Content.Stages.Keys.Select(x=>"stage:"+x.Value)
         .Concat(Content.Powers.Keys.Select(x=>"power-eligible:"+x.Value))

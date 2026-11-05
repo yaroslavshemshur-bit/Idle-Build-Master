@@ -609,7 +609,10 @@ namespace IBM.Application
                     }
                     else
                     {
-                        actor.RegenAnchorAt = actor.RegenAnchorAt.Add(delay);
+                        // An effect can rebase enemy HP while regeneration is paused.
+                        actor.RegenAnchorAt = actor.RegenAnchorAt.CompareTo(_combat.DownedStartedAt) > 0
+                            ? scheduler.Now
+                            : actor.RegenAnchorAt.Add(delay);
                         if (actor.Life == ActorLifeState.Alive && actor.NextAttackAt.CompareTo(_combat.DownedStartedAt) >= 0)
                             actor.NextAttackAt = actor.NextAttackAt.Add(delay);
                     }

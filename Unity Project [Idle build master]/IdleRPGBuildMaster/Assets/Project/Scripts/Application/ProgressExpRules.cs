@@ -21,7 +21,8 @@ namespace IBM.Application
         public static GameNumber TierFactor(int tier)
         {
             if(tier<1||tier>TierCount)throw new ArgumentOutOfRangeException(nameof(tier));
-            return GameNumber.FromInt64(100+tier).Divide(GameNumber.FromInt64(100));
+            // Later depth awards keep rewarding progress without raising the growth rate.
+            return GameNumber.FromInt64(100+Math.Min(tier,14)).Divide(GameNumber.FromInt64(100));
         }
         public static void Validate(AccountState account)
         {

@@ -50,6 +50,11 @@ namespace IBM.Infrastructure
             if(envelope.formatId!=FormatId)throw new IncompatibleSaveException("Unsupported save envelope version.");
             var dto = JsonUtility.FromJson<GameSnapshotDto>(envelope.payloadJson);
             if (dto == null || dto.schemaVersion != envelope.schemaVersion) throw new InvalidOperationException("Save schema header mismatch.");
+            // EXP-only rebalance: keep wallet, purchases and pending payouts; only future quotes/rewards change.
+            bool expRebalance = dto.resetTuningHash == "f4887269399e7b40db41fa792d61fb6537da030d5c3e74c8f14cb87258447aee"
+                && _expectedResetTuningHash == "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1"
+                && dto.schemaVersion == 7 && dto.rulesVersion == 4 && dto.contentVersion == "content-expansion-v1";
+            if (expRebalance) dto.resetTuningHash = _expectedResetTuningHash;
             if (_expectedResetTuningHash != null && dto.resetTuningHash != _expectedResetTuningHash)
                 throw new IncompatibleSaveException("Reset balance changed; saved bytes retained.");
             bool needsTransform = dto.schemaVersion != expectedVersions.Schema || dto.rulesVersion != expectedVersions.Rules ||
@@ -88,7 +93,7 @@ namespace IBM.Infrastructure
                     throw new IncompatibleSaveException("Save requires a content/rules/schema migration before activation.");
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }
-            var state=dto.ToState(catalog, expectedVersions);state.RequiresVerifiedMigration=needsTransform;return state;
+            var state=dto.ToState(catalog, expectedVersions);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
         }
 
         private static string Sha256(byte[] bytes)

@@ -63,6 +63,12 @@ internal sealed class LabServices(GameSession session, Engine engine, Config con
         clock.Invalidate("LabReturnRequiresProof"); startUtc = 0;lastNow=-1;
         return result;
     }
+    public void ClaimPendingOffline(long now)
+    {
+        var offer = session.CaptureAtSafePoint().Account.Advertisements.Offer;
+        if (offer != null && execute(new ClaimOfflineRewardCommand(Op(now, "offline-claim"), session.ReadView().Revision, offer.Sequence)).Status != CommandStatus.Applied)
+            throw new InvalidOperationException("Offline reward claim failed");
+    }
     public bool CarryAd(long now)
         => VerifiedAd(now,"reset.carry");
     public bool VerifiedAd(long now,string placement)

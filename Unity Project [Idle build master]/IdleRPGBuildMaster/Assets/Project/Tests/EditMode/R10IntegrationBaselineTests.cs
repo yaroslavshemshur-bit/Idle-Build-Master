@@ -75,12 +75,12 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void ResetIndividualPricesHaveIndependentCeilVectors()
         {
-            int[] expected={10,15,23,34,51};
-            var price=new R10RationalOracle(10,1); var ratio=new R10RationalOracle(3,2);
+            int[] expected={1000,1500,2250,3375,5063};
+            var price=new R10RationalOracle(1000,1); var ratio=new R10RationalOracle(3,2);
             for(int i=0;i<expected.Length;i++)
             {
                 Assert.That(price.Ceiling(),Is.EqualTo(new System.Numerics.BigInteger(expected[i])));
-                Assert.That(ResetRules.Price(ResetRules.Find("exp"),i),Is.EqualTo(GameNumber.FromInt64(expected[i])));
+                Assert.That(ResetRules.Price(ResetRules.Find("equipment"),i),Is.EqualTo(GameNumber.FromInt64(expected[i])));
                 price=price.Multiply(ratio);
             }
         }

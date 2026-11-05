@@ -3,6 +3,10 @@
 **Status:** Selected v1 design; rules finalized under the owner's delegated completion task. Numerical tuning still requires gameplay validation.  
 **Date:** 2026-10-09
 
+## EXP tuning — 2026-11-05
+
+The current implemented reset-EXP and depth-EXP curves are defined in [Experience balance](../BalanceWeek/ExperienceBalance.md). This supersedes earlier numerical EXP growth proposals. The reset upgrade screen and gameplay payouts use the same calculation.
+
 ## Purpose and authority
 
 Reset turns a temporary build into persistent progression and a new build attempt:
@@ -72,7 +76,7 @@ The following table records selected project roles. The formula specification su
 
 | Upgrade family | Player benefit / rule | Status for our first complete loop |
 |---|---|---|
-| EXP multiplier | Improve EXP income | First reset access; ×1.5 per level |
+| EXP multiplier | Improve combat and offline EXP | First reset access; ×(1 + level), next price 10 × 2^level RP |
 | STR / VIT / AGI / DEX purchase multipliers | Improve the amount received from the corresponding EXP purchase | Boss 1 access; ×(1+n) purchased growth, excluding initial base stats and gear |
 | Choosable Powers | Offer more candidates when selecting a new Power | Permanent build-control upgrade; keeps one granted Power per choice |
 | Portable Powers | Carry a chosen limited set of current Powers into the next run | Confirmed permanent reset upgrade; capacity is purchased progression |

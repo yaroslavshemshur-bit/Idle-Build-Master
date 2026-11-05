@@ -68,7 +68,7 @@ internal static class Checks
         InvalidAsset("unknown-enum", authored.Replace("    operation: 0", "    operation: 999"));
         InvalidAsset("missing-effect-field", authored.Replace("    recipient: 0", ""));
         InvalidAsset("unknown-metadata", authored + "\n  m_unexpectedGameplayField: 7\n");
-        Check("Unity packed int array decoded; no implicit defaults", e.Shop != null && AssetReader.AuthoredDefaults.Count == 0);
+        Check("Unity packed int array decoded; only legacy flat affix flag may be omitted", e.Shop != null && AssetReader.AuthoredDefaults.IsSubsetOf(new[] { "AffixRecord.multiplier" }));
         foreach (string strategy in new[] { "balanced", "specialist", "saver" })
         {
             var r = Run(c with { Strategy = strategy, ReserveMultiple = strategy == "saver" ? 5 : 1, PurchaseIntervalSeconds = strategy == "saver" ? 60 : 1 });

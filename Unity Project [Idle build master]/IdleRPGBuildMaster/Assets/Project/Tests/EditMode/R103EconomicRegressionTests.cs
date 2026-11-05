@@ -34,15 +34,15 @@ namespace IBM.Tests.EditMode
     {
         [Test] public void ResetTotalMustSumIndividualCeil()
         {
-            Assert.That(R103TestQuotes.Total(ResetRules.Find("exp"),0,5),Is.EqualTo(GameNumber.FromInt64(133)),"10+15+23+34+51");
+            Assert.That(R103TestQuotes.Total(ResetRules.Find("equipment"),0,5),Is.EqualTo(GameNumber.FromInt64(13188)),"1000+1500+2250+3375+5063");
         }
-        [TestCase(132,4)] [TestCase(133,5)]
+        [TestCase(13187,4)] [TestCase(13188,5)]
         public void ResetMaxMustRespectCeilTotal(long balance,int count)
         {
             var a=new AccountState("r10-reset"); R10Fixture.Set(a,"ResetPoints",GameNumber.FromInt64(balance));
-            var quote=R103TestQuotes.Quote(a,ResetRules.Find("exp"),0);
+            var quote=R103TestQuotes.Quote(a,ResetRules.Find("equipment"),0);
             Assert.That(quote.Count,Is.EqualTo(count),"balance="+balance);
-            Assert.That(quote.Cost,Is.EqualTo(GameNumber.FromInt64(count==4?82:133)));
+            Assert.That(quote.Cost,Is.EqualTo(GameNumber.FromInt64(count==4?8125:13188)));
         }
     }
 }

@@ -7,6 +7,41 @@ namespace IBM.Tests.EditMode
 {
     public sealed class NovemberWorldTests
     {
+        [TestCase(0, 2)]
+        [TestCase(1, 3)]
+        [TestCase(2, 3)]
+        public void ReviveResumesEnemyRegenerationFromItsLastUnpausedAnchor(int anchorSeconds, int expectedSeconds)
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            fixture.Prepare(state);
+            var combat = state.Combat;
+            var hero = combat.Actors.Single(a => a.IsHero);
+            var enemy = combat.Actors.First(a => !a.IsHero);
+            SimTime At(int seconds) => new SimTime(seconds * 1000000L);
+            CE12Fixture.Set(combat, "Time", At(2));
+            CE12Fixture.Set(combat, "DownedStartedAt", At(1));
+            CE12Fixture.Set(combat, "DownedAttackPolicy", HeroDownedAttackClockPolicy.PauseRemaining);
+            hero.Life = ActorLifeState.Downed;
+            hero.Hp = hero.RegenAnchorHp = hero.MaxHp;
+            hero.RegenAnchorAt = At(2);
+            enemy.Hp = enemy.RegenAnchorHp = enemy.MaxHp.Divide(GameNumber.FromInt64(2));
+            enemy.RegenAnchorAt = At(anchorSeconds);
+            combat.PendingEvents.Clear();
+            combat.PendingEvents.Add(new ScheduledEvent(At(3), 1, 99, ScheduledEventKind.Revive,
+                new InstanceId(hero.InstanceId), hero.AttackClockRevision, hero.DefinitionId));
+            CE12Fixture.Set(combat, "NextScheduleSequence", 100UL);
+            var session = new GameSession(state, fixture.Catalog);
+            var loop = fixture.Loop(session);
+            loop.Advance(SimDuration.FromSeconds(1));
+            var resumed = session.CaptureAtSafePoint().Combat;
+            Assert.That(resumed.Actors.Single(a => a.IsHero).Life, Is.EqualTo(ActorLifeState.Alive));
+            var resumedEnemy = resumed.Actors.Single(a => a.InstanceId == enemy.InstanceId);
+            Assert.That(resumedEnemy.RegenAnchorAt, Is.EqualTo(At(expectedSeconds)));
+            if (anchorSeconds >= 1) Assert.That(resumedEnemy.Hp, Is.EqualTo(enemy.RegenAnchorHp));
+            Assert.DoesNotThrow(() => loop.Advance(new SimDuration(1)));
+        }
+
         [Test] public void EnemyKillCreditsExpBeforeClearAndPersistsWithoutDuplicate()
         {
             var fixture=new CE12Fixture();

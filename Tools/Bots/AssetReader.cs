@@ -102,6 +102,7 @@ internal static class AssetReader
                 if (!map.TryGetValue(field.Name, out var value))
                 {
                     string key = type.Name + "." + field.Name;
+                    if (key == "AffixRecord.multiplier") { AuthoredDefaults.Add(key); continue; }
                     throw new FormatException("Missing field " + key);
                 }
                 field.SetValue(instance, Bind(field.FieldType, value));

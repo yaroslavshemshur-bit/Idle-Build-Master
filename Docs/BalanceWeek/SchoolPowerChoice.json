@@ -1,0 +1,63 @@
+[
+  {
+    "choice": "take",
+    "offeredAtSeconds": 432227.0,
+    "secondsRemaining": 973.0,
+    "route": [
+      [
+        433151000000,
+        "boss-entry",
+        "location-02.boss",
+        140,
+        [
+          "P003",
+          "P004",
+          "P052"
+        ]
+      ],
+      [
+        433200000000,
+        "boss-win",
+        "location-03.stage-01",
+        140,
+        [
+          "P003",
+          "P004",
+          "P052"
+        ]
+      ]
+    ],
+    "endStage": "location-03.stage-01",
+    "endDepth": 140,
+    "endPowers": [
+      "P003",
+      "P004",
+      "P052"
+    ],
+    "additionalResets": 0
+  },
+  {
+    "choice": "pass",
+    "offeredAtSeconds": 432227.0,
+    "secondsRemaining": 973.0,
+    "route": [
+      [
+        433117000000,
+        "reset",
+        "location-02.stage-08",
+        119,
+        [
+          "P003",
+          "P004",
+          "P010"
+        ]
+      ]
+    ],
+    "endStage": "location-01.stage-05",
+    "endDepth": 34,
+    "endPowers": [
+      "P001"
+    ],
+    "additionalResets": 1
+  }
+]
