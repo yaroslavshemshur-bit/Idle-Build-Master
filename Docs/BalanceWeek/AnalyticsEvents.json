@@ -1,0 +1,2097 @@
+{
+  "schema_version": 2,
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "common_parameters": {
+    "schema_v": {
+      "type": "int",
+      "required": true
+    },
+    "event_id": {
+      "type": "string",
+      "required": true
+    },
+    "profile_id": {
+      "type": "string",
+      "required": true
+    },
+    "run_id": {
+      "type": "string",
+      "required": true
+    },
+    "visit_id": {
+      "type": "string",
+      "required": true
+    },
+    "balance_id": {
+      "type": "string",
+      "required": true
+    },
+    "env": {
+      "type": "string",
+      "required": true
+    },
+    "account_active_s": {
+      "type": "double",
+      "required": true
+    },
+    "run_active_s": {
+      "type": "double",
+      "required": true
+    },
+    "profile_age_s": {
+      "type": "double",
+      "required": true
+    }
+  },
+  "events": [
+    {
+      "name": "profile_start",
+      "priority": "P0",
+      "trigger": "После успешного создания или первого наблюдения профиля",
+      "parameters": {
+        "origin": {
+          "type": "string",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "cohort_version": {
+          "type": "string",
+          "required": true
+        },
+        "prior_active_known": {
+          "type": "int",
+          "required": true
+        },
+        "consent_state": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 16,
+      "question": "Новые и старые профили, корректная когорта",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "visit_start",
+      "priority": "P0",
+      "trigger": "Первый активный кадр после запуска или возврата из фона",
+      "parameters": {
+        "entry": {
+          "type": "string",
+          "required": true
+        },
+        "absence_s": {
+          "type": "double",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "prior_visit_open": {
+          "type": "int",
+          "required": true
+        },
+        "clock_quality": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Возвраты, разрывы, отсутствие закрытия прошлой сессии",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "activity_slice",
+      "priority": "P0",
+      "trigger": "Каждые 60 foreground-секунд и при уходе в фон; неперекрывающаяся дельта, включая неполный последний интервал",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "slice_s": {
+          "type": "double",
+          "required": true
+        },
+        "combat_s": {
+          "type": "double",
+          "required": true
+        },
+        "downed_s": {
+          "type": "double",
+          "required": true
+        },
+        "choice_wait_s": {
+          "type": "double",
+          "required": true
+        },
+        "idle_s": {
+          "type": "double",
+          "required": true
+        },
+        "max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        },
+        "flush_reason": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 20,
+      "question": "Реальный плейтайм и потеря времени без прогресса",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "visit_end",
+      "priority": "P1",
+      "trigger": "При наблюдаемом уходе в фон; best effort",
+      "parameters": {
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "duration_s": {
+          "type": "double",
+          "required": true
+        },
+        "max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 14,
+      "question": "Объяснить наблюдаемые выходы; не обязательный конец сессии",
+      "collection_policy": "diagnostic_opt_in",
+      "enabled_by_default": false
+    },
+    {
+      "name": "tutorial_step",
+      "priority": "P0",
+      "trigger": "При первом показе/выполнении шага обучения",
+      "parameters": {
+        "step_id": {
+          "type": "string",
+          "required": true
+        },
+        "phase": {
+          "type": "string",
+          "required": true
+        },
+        "elapsed_s": {
+          "type": "double",
+          "required": true
+        },
+        "action": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 14,
+      "question": "Где ломается первый пользовательский опыт",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "ui_view",
+      "priority": "P1",
+      "trigger": "P1: первый показ экрана за визит, не каждый repaint",
+      "parameters": {
+        "screen": {
+          "type": "string",
+          "required": true
+        },
+        "previous_screen": {
+          "type": "string",
+          "required": true
+        },
+        "entry": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 13,
+      "question": "Обнаруживают ли игроки ресет, коллекции и мир",
+      "collection_policy": "diagnostic_opt_in",
+      "enabled_by_default": false
+    },
+    {
+      "name": "run_start",
+      "priority": "P0",
+      "trigger": "После устойчивого создания забега",
+      "parameters": {
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "cause": {
+          "type": "string",
+          "required": true
+        },
+        "previous_run_id": {
+          "type": "string",
+          "required": true
+        },
+        "previous_max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "carry_count": {
+          "type": "int",
+          "required": true
+        },
+        "temp_carry": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Связать ресеты, перенос и новый поиск билда",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "progress_milestone",
+      "priority": "P0",
+      "trigger": "Первое пересечение каждых 10 глубины в забеге; отдельные виды location_enter/world_complete",
+      "parameters": {
+        "kind": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "account_first": {
+          "type": "int",
+          "required": true
+        },
+        "since_last_s": {
+          "type": "double",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Скорость прогресса, первая победа, разгон после локации 4",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "stage_slice",
+      "priority": "P0",
+      "trigger": "Каждые 120 активных секунд или при смене этапа/режима, входе/выходе босса, ресете/фоне; покупки статов не дробят окно; build_id=mixed при нескольких ревизиях",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        },
+        "clears": {
+          "type": "int",
+          "required": true
+        },
+        "skipped": {
+          "type": "int",
+          "required": true
+        },
+        "downs": {
+          "type": "int",
+          "required": true
+        },
+        "active_s": {
+          "type": "double",
+          "required": true
+        },
+        "combat_s": {
+          "type": "double",
+          "required": true
+        },
+        "first_pass": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "required_clears": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 23,
+      "question": "Лёгкие участки и бесконечный фарм; учитывает сжатие",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "boss_enter",
+      "priority": "P0",
+      "trigger": "Начало новой встречи с боссом",
+      "parameters": {
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "boss_id": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "first_account": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "enemy_hp": {
+          "type": "string",
+          "required": true
+        },
+        "phase_id": {
+          "type": "string",
+          "required": true
+        },
+        "entry_depth": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Знаменатель всех попыток, включая незавершённые",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "boss_exit",
+      "priority": "P0",
+      "trigger": "Победа, уход на другую стадию, ресет; восстановление потерянного конца отдельно",
+      "parameters": {
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "boss_id": {
+          "type": "string",
+          "required": true
+        },
+        "result": {
+          "type": "string",
+          "required": true
+        },
+        "elapsed_s": {
+          "type": "double",
+          "required": true
+        },
+        "active_s": {
+          "type": "double",
+          "required": true
+        },
+        "downed_s": {
+          "type": "double",
+          "required": true
+        },
+        "downs": {
+          "type": "int",
+          "required": true
+        },
+        "min_hp_ratio": {
+          "type": "double",
+          "required": true
+        },
+        "phases_seen": {
+          "type": "int",
+          "required": true
+        },
+        "won_before_mechanic": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "build_changed": {
+          "type": "int",
+          "required": true
+        },
+        "resume_count": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 23,
+      "question": "Время убийства, поражения, цензурирование и пропуск механик",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "boss_damage",
+      "priority": "P0",
+      "trigger": "Сводка на исходе попытки; attempt_id тот же",
+      "parameters": {
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "direct_loss": {
+          "type": "string",
+          "required": true
+        },
+        "reactive_loss": {
+          "type": "string",
+          "required": true
+        },
+        "dot_loss": {
+          "type": "string",
+          "required": true
+        },
+        "maxhp_loss": {
+          "type": "string",
+          "required": true
+        },
+        "enemy_heal": {
+          "type": "string",
+          "required": true
+        },
+        "enemy_hp_end": {
+          "type": "string",
+          "required": true
+        },
+        "min_effective_max": {
+          "type": "string",
+          "required": true
+        },
+        "hero_hits": {
+          "type": "int",
+          "required": true
+        },
+        "hero_attempts": {
+          "type": "int",
+          "required": true
+        },
+        "incoming_hits": {
+          "type": "int",
+          "required": true
+        },
+        "peak_p013": {
+          "type": "int",
+          "required": true
+        },
+        "peak_p020": {
+          "type": "int",
+          "required": true
+        },
+        "enemy_hp_start": {
+          "type": "string",
+          "required": true
+        },
+        "phase_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 25,
+      "question": "Почему победила связка; урон, срез HP, регенерация и стаки",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "hero_down",
+      "priority": "P0",
+      "trigger": "Устойчивый переход Alive → Downed",
+      "parameters": {
+        "down_id": {
+          "type": "string",
+          "required": true
+        },
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "cause": {
+          "type": "string",
+          "required": true
+        },
+        "enemy_id": {
+          "type": "string",
+          "required": true
+        },
+        "combat_s": {
+          "type": "double",
+          "required": true
+        },
+        "recovery_eta_s": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "Опасность билдов и длительность восстановления",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "hero_revive",
+      "priority": "P0",
+      "trigger": "Фактический переход Downed → Alive",
+      "parameters": {
+        "down_id": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        },
+        "elapsed_s": {
+          "type": "double",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "hp_ratio": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 16,
+      "question": "Естественное восстановление отдельно от рекламы",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "wall_slice",
+      "priority": "P0",
+      "trigger": "Во время босса каждые 120 активных секунд и при фоне; для обычного застоя раз в 300 секунд. Сохраняет тренд незаконченной попытки без полного снимка",
+      "parameters": {
+        "wall_id": {
+          "type": "string",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "no_progress_s": {
+          "type": "double",
+          "required": true
+        },
+        "boss_hp_trend": {
+          "type": "string",
+          "required": true
+        },
+        "min_hp_ratio": {
+          "type": "double",
+          "required": true
+        },
+        "downed_share": {
+          "type": "double",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "interval_s": {
+          "type": "double",
+          "required": true
+        },
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Отличить настоящую стену от медленного успешного боя",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_header",
+      "priority": "P0",
+      "trigger": "Полный самодостаточный снимок только на контрольных точках build_policy; одинаковое состояние повторно не отправлять",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "power_count": {
+          "type": "int",
+          "required": true
+        },
+        "gear_count": {
+          "type": "int",
+          "required": true
+        },
+        "power_chunks": {
+          "type": "int",
+          "required": true
+        },
+        "primary_rows": {
+          "type": "int",
+          "required": true
+        },
+        "derived_rows": {
+          "type": "int",
+          "required": true
+        },
+        "meta_rows": {
+          "type": "int",
+          "required": true
+        },
+        "exp_unspent": {
+          "type": "string",
+          "required": true
+        },
+        "exp_spent": {
+          "type": "string",
+          "required": true
+        },
+        "reset_no": {
+          "type": "int",
+          "required": true
+        },
+        "affix_rows": {
+          "type": "int",
+          "required": true
+        },
+        "factor_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 23,
+      "question": "Проверка полноты снимка, бюджет сравниваемых билдов",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_powers",
+      "priority": "P0",
+      "trigger": "Строки полного контрольного снимка, не каждое изменение силы",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "chunk_index": {
+          "type": "int",
+          "required": true
+        },
+        "chunk_total": {
+          "type": "int",
+          "required": true
+        },
+        "power_ids": {
+          "type": "string",
+          "required": true
+        },
+        "carried_ids": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 15,
+      "question": "Какие силы и перенос сформировали билд",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_primary",
+      "priority": "P0",
+      "trigger": "Четыре строки полного контрольного снимка",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "stat_id": {
+          "type": "string",
+          "required": true
+        },
+        "purchases": {
+          "type": "int",
+          "required": true
+        },
+        "base_bought": {
+          "type": "string",
+          "required": true
+        },
+        "gear_flat": {
+          "type": "string",
+          "required": true
+        },
+        "flat_other": {
+          "type": "string",
+          "required": true
+        },
+        "final_value": {
+          "type": "string",
+          "required": true
+        },
+        "reset_level": {
+          "type": "int",
+          "required": true
+        },
+        "amp_level": {
+          "type": "int",
+          "required": true
+        },
+        "collection_factor": {
+          "type": "double",
+          "required": true
+        },
+        "shop_factor": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 21,
+      "question": "Отделить покупки, предметы и постоянные усиления",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_derived",
+      "priority": "P0",
+      "trigger": "Восемь строк полного контрольного снимка",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "stat_id": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 13,
+      "question": "HP, min/max урон, точность, уклонение, блок, регенерация, фактический APS",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_gear",
+      "priority": "P0",
+      "trigger": "Шесть слотов контрольного снимка ИЛИ одна строка нового надетого предмета под gear_decision.build_after",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "slot": {
+          "type": "string",
+          "required": true
+        },
+        "item_id": {
+          "type": "string",
+          "required": true
+        },
+        "item_token": {
+          "type": "string",
+          "required": true
+        },
+        "item_level": {
+          "type": "int",
+          "required": true
+        },
+        "rarity": {
+          "type": "int",
+          "required": true
+        },
+        "affix_ids": {
+          "type": "string",
+          "required": true
+        },
+        "named_effect": {
+          "type": "string",
+          "required": true
+        },
+        "affix_count": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Реальная ценность предметов и сочетаний с силами",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_meta",
+      "priority": "P0",
+      "trigger": "Уровни метапрогресса в полном контрольном снимке; включая нулевые reset-уровни",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "kind": {
+          "type": "string",
+          "required": true
+        },
+        "content_id": {
+          "type": "string",
+          "required": true
+        },
+        "level": {
+          "type": "int",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 15,
+      "question": "Полные reset/shop/collection/boost/progress уровни для равных сравнений",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "power_unlock",
+      "priority": "P0",
+      "trigger": "Фактическое первое открытие силы",
+      "parameters": {
+        "power_id": {
+          "type": "string",
+          "required": true
+        },
+        "condition_id": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 15,
+      "question": "Скорость открытия 79 сил, доступность новых архетипов",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "power_offer",
+      "priority": "P0",
+      "trigger": "Первый реально показанный оффер, не при каждой перерисовке",
+      "parameters": {
+        "offer_id": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        },
+        "options": {
+          "type": "string",
+          "required": true
+        },
+        "options_count": {
+          "type": "int",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "pool_size": {
+          "type": "int",
+          "required": true
+        },
+        "generated_active_s": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Доступность, ширина выбора, время от открытия до предложения",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "power_choice",
+      "priority": "P0",
+      "trigger": "После подтверждения и сохранения выбора",
+      "parameters": {
+        "offer_id": {
+          "type": "string",
+          "required": true
+        },
+        "power_id": {
+          "type": "string",
+          "required": true
+        },
+        "option_index": {
+          "type": "int",
+          "required": true
+        },
+        "decision_s": {
+          "type": "double",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "build_before": {
+          "type": "string",
+          "required": true
+        },
+        "build_after": {
+          "type": "string",
+          "required": true
+        },
+        "owned_count": {
+          "type": "int",
+          "required": true
+        },
+        "exp_unspent": {
+          "type": "string",
+          "required": true
+        },
+        "exp_spent_total": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 22,
+      "question": "Предпочтение среди доступных вариантов и эффект выбора",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "gear_found_slice",
+      "priority": "P0",
+      "trigger": "Каждые 300 активных секунд по источнику/локации/редкости, без нулевых групп; также перед ресетом/фоном",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "int",
+          "required": true
+        },
+        "rarity": {
+          "type": "int",
+          "required": true
+        },
+        "count": {
+          "type": "int",
+          "required": true
+        },
+        "named_count": {
+          "type": "int",
+          "required": true
+        },
+        "queued_count": {
+          "type": "int",
+          "required": true
+        },
+        "auto_sold": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "Избыток предметов, редкость, очередь без решений",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "gear_decision",
+      "priority": "P0",
+      "trigger": "После применения экипировки, продажи или отклонения",
+      "parameters": {
+        "decision_id": {
+          "type": "string",
+          "required": true
+        },
+        "action": {
+          "type": "string",
+          "required": true
+        },
+        "item_id": {
+          "type": "string",
+          "required": true
+        },
+        "slot": {
+          "type": "string",
+          "required": true
+        },
+        "rarity": {
+          "type": "int",
+          "required": true
+        },
+        "item_level": {
+          "type": "int",
+          "required": true
+        },
+        "source_location": {
+          "type": "int",
+          "required": true
+        },
+        "replaced_id": {
+          "type": "string",
+          "required": true
+        },
+        "build_before": {
+          "type": "string",
+          "required": true
+        },
+        "build_after": {
+          "type": "string",
+          "required": true
+        },
+        "exp_sale": {
+          "type": "string",
+          "required": true
+        },
+        "queue_size": {
+          "type": "int",
+          "required": true
+        },
+        "item_token": {
+          "type": "string",
+          "required": true
+        },
+        "replaced_token": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 24,
+      "question": "Как часто предмет улучшает билд; ценность лута",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "wallet_slice",
+      "priority": "P0",
+      "trigger": "Каждые 300 активных секунд для изменившегося кошелька; также до/после границы босса, ресета и при фоне; нулевые неизменные окна не отправлять",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "required": true
+        },
+        "before": {
+          "type": "string",
+          "required": true
+        },
+        "earned": {
+          "type": "string",
+          "required": true
+        },
+        "spent": {
+          "type": "string",
+          "required": true
+        },
+        "discarded": {
+          "type": "string",
+          "required": true
+        },
+        "after": {
+          "type": "string",
+          "required": true
+        },
+        "source_rows": {
+          "type": "int",
+          "required": true
+        },
+        "sink_rows": {
+          "type": "int",
+          "required": true
+        },
+        "interval_s": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 20,
+      "question": "Проверить сохранение ресурсов и скорость богатства",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "wallet_flow",
+      "priority": "P0",
+      "trigger": "Ненулевые агрегаты по причине/направлению внутри wallet_slice; не каждый доход",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "required": true
+        },
+        "direction": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "amount": {
+          "type": "string",
+          "required": true
+        },
+        "count": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 16,
+      "question": "EXP: бой/продажа/офлайн; RP, алмазы; без двойного дохода",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "exp_factors",
+      "priority": "P0",
+      "trigger": "Только при фактическом изменении составляющих EXP или восстановлении контекста; одинаковый factor_id повторно не отправлять",
+      "parameters": {
+        "factor_id": {
+          "type": "string",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "reset_factor": {
+          "type": "double",
+          "required": true
+        },
+        "progress_factor": {
+          "type": "double",
+          "required": true
+        },
+        "collection_factor": {
+          "type": "double",
+          "required": true
+        },
+        "power_factor": {
+          "type": "double",
+          "required": true
+        },
+        "boost_factor": {
+          "type": "double",
+          "required": true
+        },
+        "total_factor": {
+          "type": "double",
+          "required": true
+        },
+        "progress_tier": {
+          "type": "int",
+          "required": true
+        },
+        "reset_level": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 20,
+      "question": "Откуда берётся ускорение EXP; контроль нового потолка коллекций",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "stat_buy_slice",
+      "priority": "P0",
+      "trigger": "Каждые 300 активных секунд по изменившемуся стату; закрыть перед выбором силы, сменой экипировки, боссом, ресетом и фоном",
+      "parameters": {
+        "slice_id": {
+          "type": "string",
+          "required": true
+        },
+        "stat_id": {
+          "type": "string",
+          "required": true
+        },
+        "start_count": {
+          "type": "int",
+          "required": true
+        },
+        "end_count": {
+          "type": "int",
+          "required": true
+        },
+        "bought": {
+          "type": "int",
+          "required": true
+        },
+        "exp_cost": {
+          "type": "string",
+          "required": true
+        },
+        "clicks": {
+          "type": "int",
+          "required": true
+        },
+        "buy_mode": {
+          "type": "string",
+          "required": true
+        },
+        "build_before": {
+          "type": "string",
+          "required": true
+        },
+        "build_after": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 20,
+      "question": "Путь распределения EXP, без события на каждый уровень",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reset_preview",
+      "priority": "P0",
+      "trigger": "Первый показ подготовки за визит; повтор только после выхода и изменения контекста. Не каждый пересчёт UI",
+      "parameters": {
+        "preview_id": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "quote": {
+          "type": "string",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "carried_ids": {
+          "type": "string",
+          "required": true
+        },
+        "carry_capacity": {
+          "type": "int",
+          "required": true
+        },
+        "no_progress_s": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "Сравнить намерение и реальный ресет; отмены",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reset_commit",
+      "priority": "P0",
+      "trigger": "Только после устойчивого коммита ресета; контекст общего run_id — старый забег",
+      "parameters": {
+        "reset_id": {
+          "type": "string",
+          "required": true
+        },
+        "preview_id": {
+          "type": "string",
+          "required": true
+        },
+        "next_run_id": {
+          "type": "string",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "reward": {
+          "type": "string",
+          "required": true
+        },
+        "rp_before": {
+          "type": "string",
+          "required": true
+        },
+        "rp_after": {
+          "type": "string",
+          "required": true
+        },
+        "exp_discarded": {
+          "type": "string",
+          "required": true
+        },
+        "carried_ids": {
+          "type": "string",
+          "required": true
+        },
+        "kept_items": {
+          "type": "int",
+          "required": true
+        },
+        "lost_items": {
+          "type": "int",
+          "required": true
+        },
+        "no_progress_s": {
+          "type": "double",
+          "required": true
+        },
+        "previous_max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 25,
+      "question": "Награда и стоимость нового старта, в том числе нулевые ресеты",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reset_purchase",
+      "priority": "P0",
+      "trigger": "После успешной покупки",
+      "parameters": {
+        "purchase_id": {
+          "type": "string",
+          "required": true
+        },
+        "upgrade_id": {
+          "type": "string",
+          "required": true
+        },
+        "level_before": {
+          "type": "int",
+          "required": true
+        },
+        "level_after": {
+          "type": "int",
+          "required": true
+        },
+        "count": {
+          "type": "int",
+          "required": true
+        },
+        "cost": {
+          "type": "string",
+          "required": true
+        },
+        "wallet_before": {
+          "type": "string",
+          "required": true
+        },
+        "wallet_after": {
+          "type": "string",
+          "required": true
+        },
+        "effect_before": {
+          "type": "string",
+          "required": true
+        },
+        "effect_after": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 20,
+      "question": "Доступность первого/второго переноса, EXP и сжатия",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "offline_offer",
+      "priority": "P0",
+      "trigger": "Устойчивое создание расчёта офлайн-награды",
+      "parameters": {
+        "settlement_id": {
+          "type": "string",
+          "required": true
+        },
+        "absence_s": {
+          "type": "double",
+          "required": true
+        },
+        "eligible_s": {
+          "type": "double",
+          "required": true
+        },
+        "cap_s": {
+          "type": "double",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "exp_quote": {
+          "type": "string",
+          "required": true
+        },
+        "items_quote": {
+          "type": "int",
+          "required": true
+        },
+        "multiplier": {
+          "type": "double",
+          "required": true
+        },
+        "clock_quality": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Сколько показано и сколько ограничено лимитом",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "offline_claim",
+      "priority": "P0",
+      "trigger": "После фактического начисления ранее рассчитанной награды",
+      "parameters": {
+        "settlement_id": {
+          "type": "string",
+          "required": true
+        },
+        "exp_granted": {
+          "type": "string",
+          "required": true
+        },
+        "items_granted": {
+          "type": "int",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        },
+        "eligible_s": {
+          "type": "double",
+          "required": true
+        },
+        "multiplier": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 16,
+      "question": "Реальный офлайн-доход отдельно от обещанного",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "collection_progress",
+      "priority": "P1",
+      "trigger": "P1: однократные пересечения 25/50/75% компонента ступени; earned/claim остаются P0 без выборки",
+      "parameters": {
+        "collection_id": {
+          "type": "string",
+          "required": true
+        },
+        "tier": {
+          "type": "int",
+          "required": true
+        },
+        "fraction": {
+          "type": "double",
+          "required": true
+        },
+        "counter": {
+          "type": "int",
+          "required": true
+        },
+        "target": {
+          "type": "int",
+          "required": true
+        },
+        "rules_v": {
+          "type": "int",
+          "required": true
+        },
+        "component_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Недостижимые/быстрые коллекции, прогресс до ухода",
+      "collection_policy": "diagnostic_opt_in",
+      "enabled_by_default": false
+    },
+    {
+      "name": "collection_earned",
+      "priority": "P0",
+      "trigger": "Первое достижение условия ступени",
+      "parameters": {
+        "collection_id": {
+          "type": "string",
+          "required": true
+        },
+        "tier": {
+          "type": "int",
+          "required": true
+        },
+        "counter": {
+          "type": "int",
+          "required": true
+        },
+        "target": {
+          "type": "int",
+          "required": true
+        },
+        "rules_v": {
+          "type": "int",
+          "required": true
+        },
+        "reward_kind": {
+          "type": "string",
+          "required": true
+        },
+        "reward_value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Время заработанного EXP/алмазов/статов, не только нажатие получения",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "collection_claim",
+      "priority": "P0",
+      "trigger": "После устойчивого начисления одной ступени, в том числе Claim All",
+      "parameters": {
+        "claim_id": {
+          "type": "string",
+          "required": true
+        },
+        "collection_id": {
+          "type": "string",
+          "required": true
+        },
+        "tier": {
+          "type": "int",
+          "required": true
+        },
+        "reward_kind": {
+          "type": "string",
+          "required": true
+        },
+        "reward_value": {
+          "type": "string",
+          "required": true
+        },
+        "rules_v": {
+          "type": "int",
+          "required": true
+        },
+        "wait_active_s": {
+          "type": "double",
+          "required": true
+        },
+        "total_exp_factor": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "Получение награды, потолок EXP, забытые награды",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "reward_claim",
+      "priority": "P0",
+      "trigger": "Фактическая награда за день, активность, босса или ресеты",
+      "parameters": {
+        "claim_id": {
+          "type": "string",
+          "required": true
+        },
+        "track_id": {
+          "type": "string",
+          "required": true
+        },
+        "tier": {
+          "type": "int",
+          "required": true
+        },
+        "amount": {
+          "type": "int",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 16,
+      "question": "Алмазная экономика всех систем, не только коллекций",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "ad_flow",
+      "priority": "P0",
+      "trigger": "Один факт каждого этапа жизненного цикла рекламной попытки",
+      "parameters": {
+        "ad_attempt_id": {
+          "type": "string",
+          "required": true
+        },
+        "placement": {
+          "type": "string",
+          "required": true
+        },
+        "phase": {
+          "type": "string",
+          "required": true
+        },
+        "provider": {
+          "type": "string",
+          "required": true
+        },
+        "outcome": {
+          "type": "string",
+          "required": true
+        },
+        "reward_kind": {
+          "type": "string",
+          "required": true
+        },
+        "reward_value": {
+          "type": "string",
+          "required": true
+        },
+        "error_code": {
+          "type": "string",
+          "required": true
+        },
+        "simulated": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Отказы, доступность, просмотр и выдача; dev-заглушки отдельно",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "shop_purchase",
+      "priority": "P0",
+      "trigger": "Успешная покупка за алмазы",
+      "parameters": {
+        "purchase_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_id": {
+          "type": "string",
+          "required": true
+        },
+        "count": {
+          "type": "int",
+          "required": true
+        },
+        "cost": {
+          "type": "int",
+          "required": true
+        },
+        "wallet_before": {
+          "type": "int",
+          "required": true
+        },
+        "wallet_after": {
+          "type": "int",
+          "required": true
+        },
+        "level_after": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 17,
+      "question": "Алмазные траты, усиления и платёжные преимущества",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "action_rejected",
+      "priority": "P1",
+      "trigger": "P1: агрегат причины за 300 секунд; аварийная ошибка отдельно game_health",
+      "parameters": {
+        "action": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "screen": {
+          "type": "string",
+          "required": true
+        },
+        "count": {
+          "type": "int",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 15,
+      "question": "Недостаток средств отдельно от технической ошибки",
+      "collection_policy": "diagnostic_opt_in",
+      "enabled_by_default": false
+    },
+    {
+      "name": "game_health",
+      "priority": "P0",
+      "trigger": "Первый технический симптом каждой сигнатуры за визит; повторы агрегировать раз в 300 секунд",
+      "parameters": {
+        "signature": {
+          "type": "string",
+          "required": true
+        },
+        "kind": {
+          "type": "string",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "sim_s": {
+          "type": "double",
+          "required": true
+        },
+        "downed_s": {
+          "type": "double",
+          "required": true
+        },
+        "pending_count": {
+          "type": "int",
+          "required": true
+        },
+        "repeat_count": {
+          "type": "int",
+          "required": true
+        },
+        "save_status": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 19,
+      "question": "Зависание героя, отсутствие событий, повреждение сейва",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "telemetry_health",
+      "priority": "P0",
+      "trigger": "Раз в 300 активных секунд и при фоне, плюс первое переполнение/ошибка; содержит фактические потери и объём",
+      "parameters": {
+        "queued": {
+          "type": "int",
+          "required": true
+        },
+        "dropped": {
+          "type": "int",
+          "required": true
+        },
+        "queue_age_s": {
+          "type": "double",
+          "required": true
+        },
+        "invalid": {
+          "type": "int",
+          "required": true
+        },
+        "sdk_state": {
+          "type": "string",
+          "required": true
+        },
+        "recovered_end": {
+          "type": "int",
+          "required": true
+        },
+        "emitted": {
+          "type": "int",
+          "required": true
+        },
+        "payload_bytes": {
+          "type": "int",
+          "required": true
+        },
+        "omitted_p1": {
+          "type": "int",
+          "required": true
+        },
+        "dropped_core": {
+          "type": "int",
+          "required": true
+        },
+        "incomplete_windows": {
+          "type": "int",
+          "required": true
+        },
+        "checkpoint_pending": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 22,
+      "question": "Насколько можно доверять отсутствию событий",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    },
+    {
+      "name": "build_affix",
+      "priority": "P0",
+      "trigger": "Аффиксы строки build_gear; полная группа без выборки отдельных строк",
+      "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "item_token": {
+          "type": "string",
+          "required": true
+        },
+        "affix_index": {
+          "type": "int",
+          "required": true
+        },
+        "affix_id": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "question": "Величина аффикса без обрезки больших чисел",
+      "total_parameters": 15,
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true
+    }
+  ],
+  "encoding": {
+    "string_max": 100,
+    "event_name_max": 40,
+    "parameters_max": 25,
+    "big_number": "canonical signed decimal coefficient + e + signed exponent; no thousands separators",
+    "missing": "omit optional; required unavailable numeric uses documented sentinel, never invented zero"
+  },
+  "design_revision": "free-first-2026-11-05",
+  "deployment": {
+    "implemented": false,
+    "firebase_plan": "Spark",
+    "cloud_billing_allowed": false,
+    "streaming_export_allowed": false,
+    "bigquery_required_by_client": false,
+    "raw_analysis": "Optional BigQuery Sandbox for a bounded test, or opt-in tester JSONL export; aggregate GA4 reports do not replace raw build analysis",
+    "sampling": {
+      "core": 1.0,
+      "checkpoint_builds": 1.0,
+      "policy": "No automatic sampling or silent cap on core/balance events. P1 diagnostics disabled by default."
+    }
+  },
+  "budgets": {
+    "target_events_per_active_hour": [
+      300,
+      600
+    ],
+    "target_kind": "Measured median target, not a dropping limit or guaranteed upper bound",
+    "warn_events_per_active_hour": 1000,
+    "queue_max_serialized_bytes": 2097152,
+    "queue_max_events": 2000,
+    "tester_archive_max_bytes": 33554432,
+    "tester_archive_enabled_default": false,
+    "p1_enabled_default": false,
+    "daily_export_warn_events": 700000,
+    "daily_export_limit_events": 1000000,
+    "automatic_billing_upgrade": false
+  },
+  "build_policy": {
+    "full_checkpoints": [
+      "run_start",
+      "first_attempt_boss_in_run",
+      "changed_build_boss_entry",
+      "boss_win_if_changed",
+      "reset_commit_before_reset",
+      "visit_start_recovery_after_missing_context"
+    ],
+    "not_full_checkpoints": [
+      "power_choice",
+      "gear_decision",
+      "stat_buy_slice",
+      "effect_stack",
+      "ordinary_battle_clear"
+    ],
+    "repeat_snapshot": "Reuse same canonical permanent-state fingerprint; do not deduplicate on powers alone. Include relevant wallet-dependent stat input. Never hash/recompute full build per hit.",
+    "row_completeness": "All rows of an emitted checkpoint are required. Self-contained snapshot; no sampled rows or dependency on a remote cache.",
+    "gear_delta": "On equip emit one build_gear row plus its affixes under build_after. This is an item descriptor, not a full build checkpoint.",
+    "checkpoint_boundary": "Freeze immutable state before processing the next action; emission can span frames."
+  }
+}
