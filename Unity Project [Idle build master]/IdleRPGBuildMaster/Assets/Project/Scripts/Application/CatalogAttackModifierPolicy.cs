@@ -18,18 +18,71 @@ namespace IBM.Application
         private readonly List<EffectDefinition> _redirect = new List<EffectDefinition>();
         private readonly List<EffectDefinition> _ignoreBlock = new List<EffectDefinition>();
 
+        private readonly ContentCatalog _content;
+        private readonly HashSet<ContentId> _owned;
+        public ContentCatalog Content => _content;
+        public bool Owns(string id) => _owned.Contains(new ContentId(id));
+        public bool HasStance {get;}
+        public bool HasRhythm {get;}
+        public bool HasExcessPierce {get;}
+        public bool HasDodgeStrike {get;}
+        public bool HasAcid {get;}
+        public bool HasPrecision {get;}
+        public bool HasSilence { get; }
+        public bool HasGuardBarrier { get; }
+        public bool HasHarvest { get; }
+        public IReadOnlyList<ContentId> EnemyOnHit(ActorState enemy) => _content.Enemies.TryGetValue(enemy.DefinitionId,out var definition) ? definition.OnHitEffects : Array.Empty<ContentId>();
+        public bool HasSeal { get; }
+        public void ObserveSealHit(ActorState target)
+        {
+            if (!HasSeal || target.SealHits >= 5) return;
+            var passives = _content.Enemies[target.DefinitionId].PassiveEffects;
+            if (passives.Count < 2) return;
+            if (++target.SealHits == 5) target.SealedPassive = passives[0];
+        }
+
+        public EffectDefinition Breach { get; }
+        public GameNumber CoverLimit { get; }
+        public GameNumber HunterFraction { get; }
+        public bool HasMomentum { get; }
+        public bool HasAim { get; }
+        public double HeavySwingDelay { get; }
+        public bool RollDamageTwice { get; }
+        public int MirrorHitThreshold { get; }
+
         public CatalogAttackModifierPolicy(ContentCatalog catalog, RunState run)
         {
             if (catalog == null || run == null) throw new ArgumentNullException("Catalog and run are required.");
+            _content = catalog;
+            _owned = new HashSet<ContentId>(run.OwnedPowers);
+            HasStance = run.OwnedPowers.Contains(new ContentId("N09"));
+            HasRhythm = run.OwnedPowers.Contains(new ContentId("N12"));
+            HasExcessPierce = run.OwnedPowers.Contains(new ContentId("N44"));
+            HasDodgeStrike = run.OwnedPowers.Contains(new ContentId("N56"));
+            HasAcid = run.OwnedPowers.Contains(new ContentId("N57"));
+            HasPrecision = run.OwnedPowers.Contains(new ContentId("N60"));
+            HasSilence = run.OwnedPowers.Contains(new ContentId("N30"));
+            HasGuardBarrier = run.OwnedPowers.Contains(new ContentId("N42"));
+            HasHarvest = run.OwnedPowers.Contains(new ContentId("N28"));
+            HasSeal = run.OwnedPowers.Contains(new ContentId("N59"));
             var ids = new List<ContentId>(run.OwnedPowers);
             ids.Sort();
             foreach (var id in ids)
             {
                 if (!catalog.Powers.TryGetValue(id, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + id);
+                if (id.Value == "A02") HasMomentum = true;
+                if (id.Value == "A03") HasAim = true;
                 foreach (var effectId in power.EffectIds)
                 {
                     var effect = catalog.Effects[effectId];
+                    if (effectId.Value == "N02.breach") Breach = effect;
+                    if (effect.Operation == EffectOperation.Cover) CoverLimit = effect.Magnitude;
+                    if (effect.Operation == EffectOperation.HunterMark) HunterFraction = effect.Magnitude;
+                    if (effect.Operation == EffectOperation.HeavySwing) HeavySwingDelay = effect.Magnitude.ToBoundedDouble();
+                    if (effect.Operation == EffectOperation.RollDamageTwice) RollDamageTwice = true;
+                    if (effect.Operation == EffectOperation.ChargedRedirect)
+                        MirrorHitThreshold = checked((int)effect.Magnitude.ToBoundedDouble());
                     if (effect.Operation == EffectOperation.RedirectAttack)
                     {
                         if (effect.Trigger != EffectTrigger.OnIncomingAttack)

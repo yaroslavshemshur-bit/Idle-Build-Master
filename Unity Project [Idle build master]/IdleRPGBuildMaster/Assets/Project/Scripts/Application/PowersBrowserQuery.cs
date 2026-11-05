@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using IBM.Domain;
 
 namespace IBM.Application
 {
@@ -7,7 +8,10 @@ namespace IBM.Application
     {
         public PowerDescriptionData Power {get;}
         public bool Unlocked {get;}
-        internal PowerLibraryEntryData(PowerDescriptionData power,bool unlocked){Power=power;Unlocked=unlocked;}
+        public (GameNumber current, GameNumber required)? Progress {get;}
+        public bool? OverseerDefeated {get;}
+        internal PowerLibraryEntryData(PowerDescriptionData power, bool unlocked, (GameNumber, GameNumber)? progress = null, bool? overseerDefeated = null)
+        {Power=power;Unlocked=unlocked;Progress=progress;OverseerDefeated=overseerDefeated;}
     }
     public sealed class PowersBrowserScreenData
     {
@@ -21,6 +25,7 @@ namespace IBM.Application
     public sealed partial class GameSession
     {
         PowersBrowserScreenData cachedBrowser;
+        GameState browserProgressState;
         readonly HashSet<IBM.Domain.ContentId> cachedOwnedPowers=new HashSet<IBM.Domain.ContentId>();
         readonly HashSet<IBM.Domain.ContentId> cachedUnlockedPowers=new HashSet<IBM.Domain.ContentId>();
 
@@ -28,11 +33,13 @@ namespace IBM.Application
         // This is a read-only projection, not a new unlock or ownership policy.
         public PowersBrowserScreenData ReadPowersBrowser()
         {
-            if(cachedBrowser!=null && cachedBrowser.RunId==_state.Run.RunId &&
+            if(cachedBrowser!=null && (_achievements == null || ReferenceEquals(browserProgressState,_state)) && cachedBrowser.RunId==_state.Run.RunId &&
                 cachedOwnedPowers.SetEquals(_state.Run.OwnedPowers) && cachedUnlockedPowers.SetEquals(_state.Account.UnlockedPowers))
                 return cachedBrowser;
             var current=new List<PowerDescriptionData>();var library=new List<PowerLibraryEntryData>();
             var ids=new List<IBM.Domain.ContentId>(_catalog.Powers.Keys);ids.Sort();
+            var progress = _achievements?.ReadLockedProgress(_state);
+            browserProgressState = _state;
             var context=new System.Text.StringBuilder();
             Action<string> append=value=>context.Append(value.Length).Append(':').Append(value);
             append(_state.Run.RunId);append(_catalog.MechanicalHash);
@@ -41,9 +48,17 @@ namespace IBM.Application
                 var power=ReadPowerDescription(id.Value);
                 bool owned=_state.Run.OwnedPowers.Contains(id),unlocked=_state.Account.UnlockedPowers.Contains(id);
                 if(owned)current.Add(power);
-                library.Add(new PowerLibraryEntryData(power,unlocked));
+                if (progress != null && progress.TryGetValue(id, out var metric))
+                {
+                    bool? overseer = id.Value == "N69" ? (bool?)_state.Account.DefeatedBosses.Contains(new ContentId("location-02.boss")) : null;
+                    library.Add(new PowerLibraryEntryData(power, unlocked, metric, overseer));
+                    if (overseer.HasValue) append(overseer.Value ? "cleared" : "pending");
+                    append(metric.current.ToString());
+                }
+                else library.Add(new PowerLibraryEntryData(power, unlocked));
                 append(id.Value);append(owned?"owned":"absent");append(unlocked?"unlocked":"locked");
             }
+            if (cachedBrowser != null && cachedBrowser.ContextId == context.ToString()) return cachedBrowser;
             cachedOwnedPowers.Clear();cachedOwnedPowers.UnionWith(_state.Run.OwnedPowers);
             cachedUnlockedPowers.Clear();cachedUnlockedPowers.UnionWith(_state.Account.UnlockedPowers);
             return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library);

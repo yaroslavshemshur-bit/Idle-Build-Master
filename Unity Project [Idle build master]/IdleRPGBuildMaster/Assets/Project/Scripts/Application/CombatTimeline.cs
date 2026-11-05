@@ -26,9 +26,10 @@ namespace IBM.Application
         public SimTime Time { get; }
         public ulong AttackerId { get; }
         public ulong TargetId { get; }
+        public bool HeroRemovedHalfMaxHp { get; }
         public BasicAttackResult Result { get; }
-        public CombatAttackRecord(SimTime time, ulong attackerId, ulong targetId, BasicAttackResult result)
-        { Time = time; AttackerId = attackerId; TargetId = targetId; Result = result; }
+        public CombatAttackRecord(SimTime time, ulong attackerId, ulong targetId, BasicAttackResult result, bool heroRemovedHalfMaxHp = false)
+        { Time = time; AttackerId = attackerId; TargetId = targetId; Result = result; HeroRemovedHalfMaxHp = heroRemovedHalfMaxHp; }
     }
 
     // Committed observer facts, never replayed as gameplay commands or serialized into saves.
@@ -66,7 +67,7 @@ namespace IBM.Application
 
     // Exact ordinary-attack slice. It commits only complete attacks to a copied state.
     // Effects, phase changes and the downed lifecycle are separate scheduled policies.
-    public static class CombatTimeline
+    public static partial class CombatTimeline
     {
         public static CombatState StartOrdinaryAttacks(CombatState source, ICombatStatsProvider stats, int attackPriority)
         {
@@ -138,12 +139,14 @@ namespace IBM.Application
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
                 reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter,observeCommitted);
             draft.IsResolving = true;
+            handler.EnsurePeriodicTicks();
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.IsResolving = false;
             draft.Time = scheduler.Now;
             draft.NextScheduleSequence = scheduler.NextSequence;
             draft.PendingEvents.Clear();
             if (draft.Active || HasDownedHero(draft)) draft.PendingEvents.AddRange(scheduler.CapturePending());
+            else draft.DebtTicks.Clear();
             randomDraft.Combat.State = random.State;
             return new CombatTimelineResult(draft, randomDraft, advance,
                 handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray(),handler.Vitals.ToArray())
@@ -161,7 +164,7 @@ namespace IBM.Application
             CombatState combat) => provider is ICombatStateStatsProvider live
                 ? live.Resolve(actor, combat) : provider.Resolve(actor);
 
-        private sealed class OrdinaryAttackHandler : IScheduledEventHandler, IScheduledBoundary
+        private sealed partial class OrdinaryAttackHandler : IScheduledEventHandler, IScheduledBoundary
         {
             private readonly CombatState _combat;
             private readonly SimulationScheduler _scheduler;
@@ -234,6 +237,21 @@ namespace IBM.Application
                     var gain = rate.Multiply(duration);
                     var priorHp=actor.Hp;
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
+                    if (!actor.IsHero && !actor.ScarCap.IsZero) actor.Hp = GameNumber.Min(actor.Hp,actor.ScarCap);
+                    if (!actor.IsHero && actor.PoisonUntil.CompareTo(from) > 0)
+                    {
+                        var drain = rate.Multiply(GameNumber.Create(to.Microseconds - from.Microseconds, -6));
+                        actor.Hp = GameNumber.Max(GameNumber.Zero, priorHp.Subtract(drain));
+                        actor.RegenAnchorAt = to; actor.RegenAnchorHp = actor.Hp;
+                        if (actor.Hp.IsZero) FinishEnemy(actor);
+                    }
+                    else if (actor.Life == ActorLifeState.Alive && actor.IsHero)
+                    {
+                        var requested = rate.Multiply(GameNumber.Create(to.Microseconds - from.Microseconds,-6));
+                        ObserveHealing(actor,requested,GameNumber.Max(GameNumber.Zero,actor.Hp.Subtract(priorHp)));
+                        ObserveLowHealth(actor,priorHp,rate,from,to);
+                    }
+                    else if (!actor.IsHero && actor.Hp.CompareTo(priorHp) > 0) actor.HealedAmount = actor.HealedAmount.Add(actor.Hp.Subtract(priorHp));
                     if(actor.Hp.CompareTo(priorHp)>0)Vitals.Add(new CombatVitalFact(actor.InstanceId,actor.Hp.Subtract(priorHp),true,actor.IsHero));
                 }
                 _combat.Time=to;
@@ -244,13 +262,23 @@ namespace IBM.Application
             {
                 _combat.Time=scheduler.Now;
                 _incoming=GameNumber.Zero;
+                var build = _attackModifiers as CatalogAttackModifierPolicy;
+                var scalingHero = build != null && (build.Owns("N32") || build.Owns("N47")) ? _combat.Actors.Find(a => a.IsHero) : null;
+                var before = scalingHero == null ? default : ResolveStats(_stats, scalingHero, _combat);
+                long oldRevision = scalingHero?.AttackClockRevision ?? 0;
                 HandleCore(scheduled,scheduler);
+                if (!_combat.Active)
+                    foreach (var fury in _combat.Effects.FindAll(e => e.DefinitionId.Value == "N67.fury")) RemoveTimed(fury);
+                if (scalingHero != null && scalingHero.Life == ActorLifeState.Alive && scalingHero.AttackClockRevision == oldRevision &&
+                    scheduled.Owner.Value != scalingHero.InstanceId && _combat.Active)
+                    RelativeCombatClockAdjustment.RescaleAttack(scalingHero,scheduler,before,ResolveStats(_stats,scalingHero,_combat),_attackPriority);
                 // Part of the enclosing draft transaction, never an external observer.
                 _observeCommitted?.Invoke(_combat,_incoming);
             }
 
             private void HandleCore(ScheduledEvent scheduled, SimulationScheduler scheduler)
             {
+                if (scheduled.Kind == ScheduledEventKind.PeriodicTick) { HandlePowerTick(scheduled); return; }
                 if (scheduled.Kind == ScheduledEventKind.Revive)
                 {
                     Revive(scheduled, scheduler);
@@ -276,6 +304,8 @@ namespace IBM.Application
                         effectOwner = Find(owner);
                         before = ResolveStats(_stats, effectOwner, _combat);
                     }
+                    if (Abilities != null && scheduled.DefinitionId.Value.StartsWith("enemy.cast.",StringComparison.Ordinal) && effectOwner != null && effectOwner.IsHero)
+                        _combat.EnemyDebuffExpired = true;
                     _effects.HandleExpire(_combat, scheduled);
                     if (effectOwner != null)
                     {
@@ -298,17 +328,183 @@ namespace IBM.Application
                 if (target.Life != ActorLifeState.Alive ||
                     (target.IsHero == attacker.IsHero && !selfRedirect))
                     throw new InvalidOperationException("Target policy returned a dead or friendly actor.");
+                if (attacker.IsHero && EnemyTrait(target,"deflect") && !Has("N58") &&
+                    target.SilencedUntil.CompareTo(scheduler.Now) <= 0 && _random.NextUnitDouble() < .1)
+                {
+                    var self = ResolveStats(_stats,attacker,_combat);
+                    var deflected = BasicAttackResolver.Resolve(self,self,attacker.Hp,self.Block,_random,_balance);
+                    Attacks.Add(new CombatAttackRecord(scheduler.Now,attacker.InstanceId,attacker.InstanceId,deflected));
+                    if (deflected.Hit)
+                    {
+                        var prior = attacker.Hp;
+                        attacker.Hp = PreventDeath(attacker,deflected.Damage.FinalHp);
+                        attacker.RegenAnchorHp = attacker.Hp; attacker.RegenAnchorAt = scheduler.Now;
+                        if (prior.CompareTo(attacker.Hp) > 0) Vitals.Add(new CombatVitalFact(attacker.InstanceId,prior.Subtract(attacker.Hp),false,true));
+                    }
+                    if (attacker.Hp.IsZero) { attacker.Life = ActorLifeState.Downed; ResolveDowning(attacker,scheduler); }
+                    else
+                    {
+                        attacker.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(self));
+                        scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);
+                    }
+                    FinishOrdinaryAttack(attacker);
+                    _executingAttacker = 0;
+                    return;
+                }
+                if (attacker.IsHero && _combat.AimTarget != target.InstanceId)
+                {
+                    _combat.ConsecutiveHits = _combat.HunterCharges = 0;
+                    _combat.AimTarget = target.InstanceId;
+                    _combat.AimMisses = _combat.AimCharges = 0;
+                }
+                var powers = _attackModifiers as CatalogAttackModifierPolicy;
+                if (attacker.IsHero && powers?.Owns("N63") == true && !_combat.DuelStarted)
+                {
+                    _combat.DuelStarted = true;
+                    RefreshStat("N63.hero", attacker, attacker);
+                    RefreshStat("N63.enemy", attacker, target);
+                }
                 var attackerStats = ResolveStats(_stats, attacker, _combat);
                 var targetStats = ResolveStats(_stats, target, _combat);
                 var block = _bossCycle == null ? targetStats.Block :
                     _bossCycle.EffectiveBlock(_combat, target, targetStats.Block);
                 if (_attackModifiers != null)
                     block = _attackModifiers.ModifyBlock(attacker, target, block, _random);
-                var attack = BasicAttackResolver.Resolve(attackerStats, targetStats, target.Hp,
-                    block, _random, _balance);
+                bool heavyWeapon = attacker.IsHero && Has("N15") && _combat.HeavyPhase;
+                if (heavyWeapon && _combat.HeavyTarget == target.InstanceId) block = block.Multiply(GameNumber.Create(5,-1));
+                bool heavySwing = false;
+                if (attacker.IsHero && powers != null && powers.HeavySwingDelay > 0)
+                {
+                    _combat.SwingAttempts = (_combat.SwingAttempts + 1) % 3;
+                    heavySwing = _combat.SwingAttempts == 0;
+                }
+                double chance = CombatMath.HitChance(attackerStats, targetStats, _balance);
+                if (attacker.IsHero)
+                {
+                    var cap = _balance.Require(new ContentId("combat.hit.max"), BalanceValueKind.Number).Number;
+                    int excess = attackerStats.Accuracy.CompareRatioTo(targetStats.Evasion, cap);
+                    if (excess >= 0) target.CappedAccuracy = true;
+                    if (powers?.HasPrecision == true)
+                    {
+                        _combat.PrecisionAttempts = (_combat.PrecisionAttempts + 1) % 4;
+                        if (_combat.PrecisionAttempts == 0 && excess > 0)
+                            chance = attackerStats.Accuracy.CompareTo(targetStats.Evasion) >= 0 ? 1 :
+                                attackerStats.Accuracy.Divide(targetStats.Evasion).ToBoundedDouble();
+                    }
+                    if (powers?.HasExcessPierce == true && excess > 0)
+                    {
+                        var limit = GameNumber.Create(6,-1);
+                        var slope = Tune("N44.penetration_slope");
+                        var bypass = attackerStats.Accuracy.CompareRatioTo(targetStats.Evasion,cap.Add(limit.Divide(slope))) >= 0 ? limit :
+                            attackerStats.Accuracy.Divide(targetStats.Evasion).Subtract(cap).Multiply(slope);
+                        block = block.Multiply(GameNumber.One.Subtract(bypass));
+                    }
+                }
+                var attack = new BasicAttackResult(false, chance, default);
+                if (_random.NextUnitDouble() < chance)
+                {
+                    if (!attacker.IsHero && target.IsHero && powers != null && powers.MirrorHitThreshold > 0)
+                    {
+                        if (_combat.MirrorHits == powers.MirrorHitThreshold)
+                        {
+                            target = attacker;
+                            foreach (var other in _combat.Actors)
+                                if (!other.IsHero && other.Life == ActorLifeState.Alive && other.InstanceId != attacker.InstanceId &&
+                                    (target == attacker || other.InstanceId < target.InstanceId)) target = other;
+                            targetStats = ResolveStats(_stats, target, _combat);
+                            block = _bossCycle == null ? targetStats.Block : _bossCycle.EffectiveBlock(_combat, target, targetStats.Block);
+                            _combat.MirrorHits = 0;
+                        }
+                        else _combat.MirrorHits++;
+                    }
+                    var bonus = attacker.IsHero ? _combat.HarvestCharge : GameNumber.Zero;
+                    if (attacker.IsHero && powers?.Owns("N52") == true)
+                        bonus = bonus.Add(attackerStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2, .08 * attackerStats.AttacksPerSecond))));
+                    attack = BasicAttackResolver.ResolveHit(chance, attackerStats, targetStats, target.Hp, block,
+                        _random, _balance, attacker.IsHero && powers?.RollDamageTwice == true, maximumRoll: heavySwing || heavyWeapon,
+                        bonus: bonus);
+                    if (attacker.IsHero) _combat.HarvestCharge = GameNumber.Zero;
+                }
+                bool hunterProc = false;
+                if (attacker.IsHero && attack.Hit && _ordinary)
+                    _combat.LargestHeroHitShare = GameNumber.Max(_combat.LargestHeroHitShare,attack.Damage.ActualHpLost.Divide(target.MaxHp));
+                if (attacker.IsHero)
+                {
+                    _combat.ConsecutiveHits = attack.Hit ? Math.Min(12, _combat.ConsecutiveHits + 1) : 0;
+                    _combat.BestHitStreak = Math.Max(_combat.BestHitStreak, _combat.ConsecutiveHits);
+                    if (powers != null && !powers.HunterFraction.IsZero)
+                    {
+                        _combat.HunterCharges = attack.Hit ? _combat.HunterCharges + 1 : Math.Max(0, _combat.HunterCharges - checked((int)Tune("N07.miss_loss").ToBoundedDouble()));
+                        hunterProc = _combat.HunterCharges == 4;
+                        if (hunterProc) _combat.HunterCharges = 0;
+                    }
+                    if (attack.Hit && Has("N15"))
+                    {
+                        _combat.HeavyPhase = !heavyWeapon;
+                        _combat.HeavyTarget = heavyWeapon ? 0 : target.InstanceId;
+                    }
+                    if (attack.Hit && !attack.RolledDamage.IsZero)
+                    {
+                        var scale = attack.Damage.ResolvedDamage.Multiply(GameNumber.FromInt64(100));
+                        if (scale.CompareTo(attack.RolledDamage.Multiply(GameNumber.FromInt64(10))) <= 0) _combat.BlockedHits = Math.Min(10, _combat.BlockedHits + 1);
+                        if (Has("N40") && !attack.Damage.FinalHp.IsZero && scale.CompareTo(attack.RolledDamage.Multiply(GameNumber.FromInt64(5))) <= 0)
+                        {
+                            target.BleedPacket = attack.RolledDamage.Multiply(GameNumber.Create(1,-1)).Divide(GameNumber.FromInt64(3));
+                            target.BleedTicks = 3;
+                            ReplaceTick("N40", target, scheduler.Now.Add(SimDuration.FromSeconds(1)));
+                        }
+                    }
+                    if (attack.Hit && Has("N62") && ++target.InfectionHits == 5)
+                    {
+                        target.InfectionHits = 0;
+                        target.PoisonUntil = scheduler.Now.Add(SimDuration.FromSeconds(1));
+                        ReplaceTick("N62",target,target.PoisonUntil);
+                    }
+                    if (attack.Hit && target.ConnectedHits > 0) target.RepliesSinceHit = Math.Min(2, target.RepliesSinceHit + 1);
+                    if (!_combat.TookOpeningHit) _combat.OpeningAttacks = Math.Min(6, _combat.OpeningAttacks + 1);
+                    if (powers?.HasMomentum == true) _combat.Momentum = Math.Min(3, _combat.Momentum + 1);
+                    _combat.AimMisses = attack.Hit ? 0 : Math.Min(3, _combat.AimMisses + 1);
+                    if (powers?.HasAim == true) _combat.AimCharges = attack.Hit ? 0 : Math.Min(3, _combat.AimCharges + 1);
+                    if (_combat.AimMisses == 3) target.MissedThreeTimes = true;
+                }
+                else if (target.IsHero && attack.Hit)
+                {
+                    attack = ProtectHero(target,attack);
+                    if (!attack.Damage.FinalHp.IsZero) _combat.LargestSurvivedHitShare = GameNumber.Max(_combat.LargestSurvivedHitShare, attack.Damage.ActualHpLost.Divide(target.MaxHp));
+                    if (!attack.Damage.FinalHp.IsZero && attack.Damage.ActualHpLost.Multiply(GameNumber.FromInt64(2)).CompareTo(target.MaxHp) >= 0)
+                        _combat.SurvivedHeavyHit = true;
+                    attacker.ConnectedHits = Math.Min(10, attacker.ConnectedHits + 1);
+                    if (attacker.RepliesSinceHit != 2) attacker.RepliesSinceHit = 0;
+                    _combat.TookOpeningHit = true;
+                    if (_combat.Momentum > 0)
+                    {
+                        _combat.Momentum = 0;
+                        RelativeCombatClockAdjustment.RescaleAttack(target, scheduler, targetStats,
+                            ResolveStats(_stats, target, _combat), _attackPriority);
+                    }
+                }
                 var hpBefore=target.Hp;
-                Attacks.Add(new CombatAttackRecord(scheduler.Now, attacker.InstanceId, target.InstanceId, attack));
+                Attacks.Add(new CombatAttackRecord(scheduler.Now, attacker.InstanceId, target.InstanceId, attack, attacker.IsHero && attack.Hit &&
+                    attack.Damage.ActualHpLost.Multiply(GameNumber.FromInt64(2)).CompareTo(target.MaxHp) >= 0));
                 bool heroBecameDowned = false;
+                if (!attacker.IsHero && target.IsHero)
+                {
+                    attacker.DodgesByHero = attack.Hit ? 0 : Math.Min(3, attacker.DodgesByHero + 1);
+                    attacker.HitsAgainstHero = attack.Hit && !attack.Damage.FinalHp.IsZero ? Math.Min(3, attacker.HitsAgainstHero + 1) : 0;
+                    if (attacker.DodgesByHero == 3) attacker.DodgedThree = true;
+                    if (attacker.HitsAgainstHero == 3) attacker.HitThree = true;
+                    if (!attack.Hit) attacker.WasDodged = true;
+                    if (powers?.HasStance == true)
+                    {
+                        if (!attack.Hit) _combat.Stance = 1;
+                        else if (!block.IsZero && !attack.Damage.ResolvedDamage.IsZero) _combat.Stance = 2;
+                    }
+                    if (!attack.Hit && powers?.HasDodgeStrike == true && _combat.DodgeStrikeReady.CompareTo(scheduler.Now) <= 0)
+                    {
+                        _combat.DodgeStrikeReady = scheduler.Now.Add(SimDuration.FromSeconds(1));
+                        ApplyPacket(new ContentId("N56.dodge"), target, attacker, targetStats.MinDamage.Multiply(GameNumber.Create(15,-1)));
+                    }
+                }
                 if (attack.Hit)
                 {
                     if(target.IsHero)_incoming=_incoming.Add(attack.Damage.ResolvedDamage);
@@ -326,16 +522,76 @@ namespace IBM.Application
                         else
                         {
                             target.Life = ActorLifeState.Dead;
+                            if (attacker.IsHero)
+                            {
+                                if (attacker.Hp.Multiply(GameNumber.FromInt64(10)).CompareTo(attacker.MaxHp) < 0) _combat.LowHealthWindow = true;
+                                CreditHeroKill(attacker, target);
+                            }
                             bool enemyAlive = false;
                             foreach (var actor in _combat.Actors)
                                 if (!actor.IsHero && actor.Life == ActorLifeState.Alive) enemyAlive = true;
                             if (!enemyAlive) _combat.Active = false;
                         }
                     }
+                    if (!attacker.IsHero && target.IsHero && target.Life == ActorLifeState.Alive)
+                    {
+                        if (powers?.Owns("N49") == true) RefreshStat("N49.tempo", target, target);
+                        if (powers?.Owns("N51") == true && !_combat.FlashUsed && !attack.Damage.ActualHpLost.IsZero)
+                        {
+                            _combat.FlashUsed = true;
+                            foreach (var enemy in _combat.Actors)
+                                if (!enemy.IsHero && enemy.Life == ActorLifeState.Alive) RefreshStat("N51.blind", target, enemy);
+                        }
+                    }
+                    if (!attacker.IsHero && target.IsHero && powers?.HasAcid == true &&
+                        !_combat.Effects.Exists(e => e.OwnerActorId == attacker.InstanceId && e.DefinitionId.Value == "N57.acid"))
+                    {
+                        if (++attacker.AcidHits == 3)
+                        {
+                            attacker.AcidHits = 0;
+                            ApplyStat(new ContentId("N57.acid"), target, attacker);
+                        }
+                    }
+                    if (attacker.IsHero && powers?.HasSilence == true && !target.SilenceApplied)
+                    {
+                        target.SilenceApplied = true;
+                        target.SilencedUntil = scheduler.Now.Add(SimDuration.FromSeconds(4));
+                    }
+                    if (!attacker.IsHero && target.IsHero && target.Life == ActorLifeState.Alive &&
+                        powers != null && attacker.SilencedUntil.CompareTo(scheduler.Now) <= 0)
+                    {
+                        TryEnemyStun(attacker,target);
+                        foreach (var move in powers.EnemyOnHit(attacker))
+                        {
+                            bool debuff = Abilities.Effects[move].Recipient == EffectRecipient.HitTarget;
+                            var owner = debuff ? target : attacker;
+                            if (_combat.Effects.Exists(e => e.DefinitionId == move && e.OwnerActorId == owner.InstanceId)) continue;
+                            ApplyStat(move, attacker, owner);
+                            if (debuff) attacker.DebuffedHero = true;
+                        }
+                    }
+                    if (attacker.IsHero && powers?.HasSeal == true && target.Life == ActorLifeState.Alive)
+                    {
+                        int previousHits = target.SealHits;
+                        powers.ObserveSealHit(target);
+                        if (previousHits == 4 && target.SealHits == 5 && !string.IsNullOrEmpty(target.SealedPassive.Value))
+                            Transition(target, targetStats, ResolveStats(_stats, target, _combat));
+                    }
+                    if (attacker.IsHero && powers?.Breach != null && !target.Breached)
+                    {
+                        target.Breached = true;
+                        ApplyStat(powers.Breach.Id, attacker, target);
+                    }
+                    if (attacker.IsHero && target.Life == ActorLifeState.Alive)
+                    {
+                        target.MarkedByHero = true;
+                        if (Has("N55") && ++_combat.BuffCuts == 3) { _combat.BuffCuts = 0; CutEnemyBuff(target); }
+                        ApplyEnemyMirror(attacker,target,attack.Damage);
+                    }
                     if (attacker.IsHero && _bossCycle != null)
                         _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, target.InstanceId);
                     if (attacker.IsHero && _onHitControl != null && target.Life == ActorLifeState.Alive)
-                        _onHitControl.OnHeroHit(_combat, scheduler, target, targetStats, _random, _attackPriority);
+                        ObserveStun(attacker,target,targetStats);
                     if (attacker.IsHero && _hitTakenActions is ICommittedCombatEffectPolicy committed)
                         ApplyCommittedHit(committed, attacker, target, attack.Damage);
                     if (_reactions != null && !attacker.IsHero && target.IsHero)
@@ -396,18 +652,23 @@ namespace IBM.Application
                                 default:
                                     throw new NotSupportedException("Unsupported hit-taken action operation.");
                             }
+                            if (action.Operation == EffectOperation.DealDamage || action.Operation == EffectOperation.RepeatAttack)
+                                ObserveActionEcho(action.EffectId,target,attacker,action.Damage);
                             HitTakenActions.Add(action);
                         }
                     }
                     if (!attacker.IsHero && attacker.Hp.IsZero && attacker.Life == ActorLifeState.Alive)
                     {
                         attacker.Life = ActorLifeState.Dead;
+                        if (target.IsHero) CreditHeroKill(target, attacker);
                         bool enemyAlive = false;
                         foreach (var actor in _combat.Actors)
                             if (!actor.IsHero && actor.Life == ActorLifeState.Alive) enemyAlive = true;
                         if (!enemyAlive) _combat.Active = false;
                     }
                 }
+                if (hunterProc && target.Life == ActorLifeState.Alive)
+                    ApplyPacket(new ContentId("N07.mark"), attacker, target, target.MaxHp.Multiply(powers.HunterFraction), true);
                 if(attacker.IsHero&&_ordinary&&target.Life==ActorLifeState.Dead&&attack.Hit&&!attack.Damage.FatalPreventionApplied)
                 {
                     _combat.Time=scheduler.Now;
@@ -420,28 +681,42 @@ namespace IBM.Application
                     ResolveStats(_stats, attacker, _combat).AttacksPerSecond > 0d)
                 {
                     attackerStats = ResolveStats(_stats, attacker, _combat);
-                    attacker.NextAttackAt = scheduler.Now.Add(CombatMath.AttackInterval(attackerStats));
+                    var interval = CombatMath.AttackInterval(attackerStats);
+                    if (!attacker.IsHero && powers?.HasRhythm == true)
+                    {
+                        attacker.RhythmAttempts = (attacker.RhythmAttempts + 1) % 3;
+                        if (attacker.RhythmAttempts == 2) interval = new SimDuration(checked(2 * interval.Microseconds));
+                    }
+                    if (attacker.IsHero && Has("N15") && !_combat.HeavyPhase) interval = new SimDuration(Math.Max(1,checked((long)Math.Round(interval.Microseconds * (1 - Tune("N15.light_reduction").ToBoundedDouble())))));
+                    if (attacker.IsHero && _combat.InterceptCredit > 0)
+                    { interval = new SimDuration(Math.Max(1,interval.Microseconds - _combat.InterceptCredit)); _combat.InterceptCredit = 0; }
+                    if (attacker.IsHero && _combat.RepayRemaining > 0) { _combat.RepayRemaining--; interval = new SimDuration(0); }
+                    if (heavySwing) interval = new SimDuration(checked((long)Math.Ceiling(interval.Microseconds * (1 + powers.HeavySwingDelay))));
+                    attacker.NextAttackAt = scheduler.Now.Add(interval);
                     _scheduler.Schedule(attacker.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
                         new InstanceId(attacker.InstanceId), attacker.AttackClockRevision, attacker.DefinitionId);
                 }
                 _executingAttacker = 0;
-                if (heroBecameDowned)
-                {
-                    if (_hitTakenActions is ICommittedCombatEffectPolicy death)
-                        foreach (var effect in death.Select(EffectTrigger.OnDeath, _random))
-                        {
-                            // The resolved build is captured before EnterDowned removes temporary buffs.
-                            var captured = ResolveStats(_stats, target, _combat).MaxDamage.Multiply(effect.Magnitude);
-                            ActorState primary = null;
-                            foreach (var actor in _combat.Actors)
-                                if (!actor.IsHero && actor.Life == ActorLifeState.Alive && !actor.Hp.IsZero &&
-                                    (primary == null || actor.DistanceFromHero < primary.DistanceFromHero ||
-                                    actor.DistanceFromHero == primary.DistanceFromHero && actor.InstanceId < primary.InstanceId)) primary = actor;
-                            if (primary != null) ApplyPacket(effect.Id, target, primary, captured);
-                        }
-                    _observeCommitted?.Invoke(_combat,GameNumber.Zero);
-                    EnterDowned(target, scheduler);
-                }
+                if (heroBecameDowned) ResolveDowning(target, scheduler);
+                FinishOrdinaryAttack(attacker);
+            }
+
+            private void ResolveDowning(ActorState target, SimulationScheduler scheduler)
+            {
+                if (_hitTakenActions is ICommittedCombatEffectPolicy death)
+                    foreach (var effect in death.Select(EffectTrigger.OnDeath, _random))
+                    {
+                        // The resolved build is captured before EnterDowned removes temporary buffs.
+                        var captured = ResolveStats(_stats, target, _combat).MaxDamage.Multiply(effect.Magnitude);
+                        ActorState primary = null;
+                        foreach (var actor in _combat.Actors)
+                            if (!actor.IsHero && actor.Life == ActorLifeState.Alive && !actor.Hp.IsZero &&
+                                (primary == null || actor.DistanceFromHero < primary.DistanceFromHero ||
+                                actor.DistanceFromHero == primary.DistanceFromHero && actor.InstanceId < primary.InstanceId)) primary = actor;
+                        if (primary != null) ApplyPacket(effect.Id, target, primary, captured);
+                    }
+                _observeCommitted?.Invoke(_combat,GameNumber.Zero);
+                EnterDowned(target, scheduler);
             }
 
             private GameNumber Mitigate(ActorState source, ActorState recipient, GameNumber damage, bool bypass)
@@ -452,16 +727,47 @@ namespace IBM.Application
                 return CombatMath.ApplyBlock(damage, block, _balance);
             }
 
-            private void ApplyPacket(ContentId effectId, ActorState source, ActorState recipient, GameNumber damage)
+            private void CreditHeroKill(ActorState hero, ActorState enemy)
             {
-                var resolved = Mitigate(source, recipient, damage, true);
+                _combat.RecentKills.RemoveAll(t => _scheduler.Now.Microseconds - t > 30000000);
+                if (_combat.RecentKills.Count == 10) _combat.RecentKills.RemoveAt(0);
+                _combat.RecentKills.Add(_scheduler.Now.Microseconds);
+                if (Has("N64"))
+                {
+                    var before = ResolveStats(_stats,hero,_combat);
+                    if (_combat.FeastExpiries.Count == 5) _combat.FeastExpiries.RemoveAt(0);
+                    var expiry = _scheduler.Now.Add(SimDuration.FromSeconds(30));
+                    _combat.FeastExpiries.Add(expiry.Microseconds);
+                    ObserveBuffStack(hero);
+                    ScheduleTick("N64",hero,expiry);
+                    Transition(hero,before,ResolveStats(_stats,hero,_combat));
+                }
+                ObserveEnemyDeath(hero,enemy);
+                if (hero.Hp.Multiply(GameNumber.FromInt64(2)).CompareTo(hero.MaxHp) < 0)
+                    _combat.LowHealthKills = Math.Min(5, _combat.LowHealthKills + 1);
+                if (_combat.DeferralUsed && _combat.DeferralUntil.CompareTo(_scheduler.Now) > 0 && hero.Life == ActorLifeState.Alive)
+                {
+                    ApplyHealing(hero,hero.MaxHp);
+                    _combat.DeferredFatal = false;
+                }
+                if ((_attackModifiers as CatalogAttackModifierPolicy)?.HasHarvest == true)
+                    _combat.HarvestCharge = enemy.MaxHp.Multiply(GameNumber.Create(5,-2));
+            }
+
+            private void ApplyPacket(ContentId effectId, ActorState source, ActorState recipient, GameNumber damage, bool ignoreBlock = false)
+            {
+                var resolved = ignoreBlock ? damage : Mitigate(source, recipient, damage, true);
                 var lost = GameNumber.Min(recipient.Hp, resolved);
                 recipient.Hp = recipient.Hp.Subtract(lost);
                 recipient.RegenAnchorAt = _scheduler.Now;
                 recipient.RegenAnchorHp = recipient.Hp;
                 Reactions.Add(new ReactiveDamageRecord(effectId, source.InstanceId, recipient.InstanceId, resolved));
                 if (!lost.IsZero) Vitals.Add(new CombatVitalFact(recipient.InstanceId, lost, false, false, CombatEventOrigin.Reactive));
-                if (recipient.Hp.IsZero) recipient.Life = ActorLifeState.Dead;
+                if (recipient.Hp.IsZero)
+                {
+                    recipient.Life = ActorLifeState.Dead;
+                    if (source.IsHero) CreditHeroKill(source, recipient);
+                }
                 bool living = false;
                 foreach (var actor in _combat.Actors) if (!actor.IsHero && actor.Life == ActorLifeState.Alive) living = true;
                 if (!living) _combat.Active = false;
@@ -475,20 +781,30 @@ namespace IBM.Application
                     if (effect.Operation == EffectOperation.ModifyStat) ApplyStat(effect.Id, hero, target);
                     else if (effect.Operation == EffectOperation.Heal && hero.Life == ActorLifeState.Alive)
                     {
-                        var amount = GameNumber.Min(hero.MaxHp.Subtract(hero.Hp), damage.ResolvedDamage.Multiply(effect.Magnitude));
-                        hero.Hp = hero.Hp.Add(amount);
-                        hero.RegenAnchorAt = _scheduler.Now;
-                        hero.RegenAnchorHp = hero.Hp;
-                        if (!amount.IsZero) Vitals.Add(new CombatVitalFact(hero.InstanceId, amount, true, true, CombatEventOrigin.StateTransition));
+                        ApplyHealing(hero,damage.ResolvedDamage.Multiply(effect.Magnitude));
                     }
                 }
+            }
+
+            private void RefreshStat(string id, ActorState source, ActorState owner)
+            {
+                var definition = new ContentId(id);
+                var previous = _combat.Effects.Find(e => e.DefinitionId == definition && e.OwnerActorId == owner.InstanceId);
+                if (previous == null) { ApplyStat(definition, source, owner); return; }
+                var before = ResolveStats(_stats, owner, _combat);
+                _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.EffectExpire && e.Owner.Value == previous.InstanceId);
+                _combat.Effects.Remove(previous);
+                var applied = ApplyTimed(definition,source,owner);
+                ObserveTimed(source,owner,applied);
+                Transition(owner, before, ResolveStats(_stats, owner, _combat));
             }
 
             private void ApplyStat(ContentId effectId, ActorState source, ActorState owner)
             {
                 if (owner.Life == ActorLifeState.Dead || owner.Hp.IsZero && !owner.IsHero) return;
                 var before = ResolveStats(_stats, owner, _combat);
-                _effects.ApplyInPlace(_combat, _scheduler, effectId, source.InstanceId, owner.InstanceId);
+                var applied = ApplyTimed(effectId,source,owner);
+                ObserveTimed(source,owner,applied);
                 Transition(owner, before, ResolveStats(_stats, owner, _combat));
                 _observeCommitted?.Invoke(_combat,GameNumber.Zero);
             }
@@ -500,6 +816,14 @@ namespace IBM.Application
                 actor.MaxHp = after.MaxHp;
                 actor.RegenAnchorAt = _scheduler.Now;
                 actor.RegenAnchorHp = actor.Hp;
+                if (actor.IsHero && actor.Life == ActorLifeState.Downed && (before.MaxHp != after.MaxHp || before.RegenPerSecond != after.RegenPerSecond))
+                {
+                    _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Revive && e.Owner.Value == actor.InstanceId);
+                    var rate = CombatMath.DeathRegenerationPerSecond(after,_balance).Multiply(ResetRules.DeathFactor(_account));
+                    var missing = actor.MaxHp.Subtract(actor.Hp);
+                    long delay = missing.IsZero ? 0 : rate.Multiply(GameNumber.Create(1,-6)).CompareTo(missing)>=0 ? 1 : RecoveryTimeMicroseconds(missing,rate,_scheduler.Now);
+                    _scheduler.Schedule(_scheduler.Now.Add(new SimDuration(delay)),_revivePriority,ScheduledEventKind.Revive,new InstanceId(actor.InstanceId),actor.AttackClockRevision,actor.DefinitionId);
+                }
                 if (actor.InstanceId != _executingAttacker && !(HasDownedHero(_combat) && !actor.IsHero))
                     RelativeCombatClockAdjustment.RescaleAttack(actor, _scheduler, before, after, _attackPriority);
             }
@@ -541,6 +865,7 @@ namespace IBM.Application
                 if (enemy.Hp.IsZero)
                 {
                     enemy.Life = ActorLifeState.Dead;
+                    CreditHeroKill(hero, enemy);
                     bool alive = false;
                     foreach (var actor in _combat.Actors)
                         if (!actor.IsHero && actor.Life == ActorLifeState.Alive) alive = true;
@@ -553,6 +878,19 @@ namespace IBM.Application
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
             {
                 HeroWasDowned=true;OverkillPacket=GameNumber.Zero;
+                _combat.FuryLifeBroken = true;
+                if (_combat.FuryEligibleAttacks < 20) _combat.FuryEligibleAttacks = 0;
+                _combat.GuardBarrier = _combat.HealBarrier = _combat.BloodBarrier = GameNumber.Zero;
+                _combat.BelowHalfTime = 0;
+                if (Has("N13"))
+                {
+                    var target = _combat.Actors.Find(a => !a.IsHero && a.Life == ActorLifeState.Alive && a.InstanceId == _targets.ChooseTarget(hero,_combat.Actors));
+                    if (target != null)
+                    {
+                        var cap = target.MaxHp.Subtract(target.MaxHp.Subtract(target.Hp).Multiply(Tune("N13.scar")));
+                        target.ScarCap = target.ScarCap.IsZero ? cap : GameNumber.Min(cap,target.ScarCap);
+                    }
+                }
                 _combat.DownedStartedAt = scheduler.Now;
                 _combat.DownedAttackPolicy = _heroAttackPolicy;
                 var paused = scheduler.SuspendPending(entry =>
@@ -563,12 +901,11 @@ namespace IBM.Application
                 _combat.PausedEvents.AddRange(paused);
                 var cleared = new HashSet<ulong>();
                 foreach (var effect in _combat.Effects)
-                    if (effect.OwnerActorId == hero.InstanceId) cleared.Add(effect.InstanceId);
+                    if (effect.OwnerActorId == hero.InstanceId && effect.SourceActorId == hero.InstanceId && effect.DefinitionId.Value != "N64.charge") cleared.Add(effect.InstanceId);
                 if (cleared.Count != 0)
                 {
                     scheduler.SuspendPending(entry =>
-                        (entry.Kind == ScheduledEventKind.EffectExpire ||
-                         entry.Kind == ScheduledEventKind.PeriodicTick) && cleared.Contains(entry.Owner.Value));
+                        entry.Kind == ScheduledEventKind.EffectExpire && cleared.Contains(entry.Owner.Value));
                     _combat.Effects.RemoveAll(effect => cleared.Contains(effect.InstanceId));
                 }
                 var rate = CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, hero, _combat), _balance).Multiply(ResetRules.DeathFactor(_account));
@@ -635,6 +972,10 @@ namespace IBM.Application
                             new InstanceId(hero.InstanceId), hero.AttackClockRevision, hero.DefinitionId);
                     }
                 }
+                _combat.Revived = true;
+                _combat.LastRevive = scheduler.Now;
+                OnRealRevival(hero);
+                if ((_attackModifiers as CatalogAttackModifierPolicy)?.Owns("N61") == true) RefreshStat("N61.tempo", hero, hero);
             }
 
             private static void RequireStableClocksAndHp(DerivedStats before, DerivedStats after)

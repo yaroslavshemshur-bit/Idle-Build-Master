@@ -1,0 +1,330 @@
+[
+  {
+    "content": "e07e394e90b15a41060c2d5d39a2f3048af7cac949f705ceb227f4051fcb57fd",
+    "balance": "69da1a79f25b1527b78017c7226aae790a8665a6ea3a5795322c1b9eb0da5d26",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "config": {
+      "Strategy": "hybrid",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1500,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": true,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P004",
+        "N01",
+        "N04",
+        "N10",
+        "P022",
+        "P009",
+        "P005",
+        "P001",
+        "P003",
+        "P008",
+        "P014"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "exp",
+        "str",
+        "vit"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "stop": "virtual_limit",
+    "virtualSeconds": 604800,
+    "resets": 6,
+    "errors": null,
+    "rejections": 0,
+    "bossClears": {
+      "location-01.boss": 7,
+      "location-02.boss": 2,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstMilestones": {
+      "power-eligible:N01": 172858000000,
+      "power-eligible:N04": 172957000000,
+      "power-eligible:N10": 144400000000,
+      "power-owned:N04": 260287000000,
+      "power-owned:N10": 489627000000
+    },
+    "digest": "F88F728FE8ECDFB35EB2F700A67C5F2678BEC5227E9E287782D8D256E8475DBB"
+  },
+  {
+    "content": "6d86c33362a57e2fa776e4207d2d1c65706472aa7b1f7ec6ccc1bc9f928de3e3",
+    "balance": "a6c1e9123845b36c32bf75d3e6fbed27689a71435e1c192d416f618fe08f756a",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "config": {
+      "Strategy": "hybrid",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1500,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": true,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": true,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P004",
+        "N01",
+        "N04",
+        "N10",
+        "P022",
+        "P009",
+        "P005",
+        "P001",
+        "P003",
+        "P008",
+        "P014"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "exp",
+        "str",
+        "vit"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "stop": "virtual_limit",
+    "virtualSeconds": 604800,
+    "resets": 9,
+    "errors": null,
+    "rejections": 0,
+    "bossClears": {
+      "location-01.boss": 10,
+      "location-02.boss": 1,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "returns": [
+      {
+        "run": "run-1",
+        "previousWall": 119,
+        "depth": 119,
+        "surpassed": false,
+        "activeSeconds": 1029,
+        "previousBuild": [
+          "A01",
+          "P001",
+          "P005",
+          "P014"
+        ],
+        "build": [
+          "A03",
+          "P001",
+          "P008"
+        ]
+      },
+      {
+        "run": "run-1",
+        "previousWall": 119,
+        "depth": 120,
+        "surpassed": true,
+        "activeSeconds": 1277,
+        "previousBuild": [
+          "A01",
+          "P001",
+          "P005",
+          "P014"
+        ],
+        "build": [
+          "A03",
+          "P001",
+          "P008"
+        ]
+      },
+      {
+        "run": "run-3",
+        "previousWall": 119,
+        "depth": 119,
+        "surpassed": false,
+        "activeSeconds": 1038,
+        "previousBuild": [
+          "N01",
+          "P001",
+          "P004"
+        ],
+        "build": [
+          "N04",
+          "P001",
+          "P014"
+        ]
+      },
+      {
+        "run": "run-3",
+        "previousWall": 119,
+        "depth": 120,
+        "surpassed": true,
+        "activeSeconds": 1150,
+        "previousBuild": [
+          "N01",
+          "P001",
+          "P004"
+        ],
+        "build": [
+          "N04",
+          "P001",
+          "P014"
+        ]
+      },
+      {
+        "run": "run-5",
+        "previousWall": 119,
+        "depth": 119,
+        "surpassed": false,
+        "activeSeconds": 1191,
+        "previousBuild": [
+          "A02",
+          "P003",
+          "P017"
+        ],
+        "build": [
+          "A03",
+          "N04",
+          "P001"
+        ]
+      },
+      {
+        "run": "run-6",
+        "previousWall": 119,
+        "depth": 119,
+        "surpassed": false,
+        "activeSeconds": 2043,
+        "previousBuild": [
+          "A03",
+          "N04",
+          "P001"
+        ],
+        "build": [
+          "P001",
+          "P003",
+          "P009"
+        ]
+      },
+      {
+        "run": "run-6",
+        "previousWall": 119,
+        "depth": 120,
+        "surpassed": true,
+        "activeSeconds": 2176,
+        "previousBuild": [
+          "A03",
+          "N04",
+          "P001"
+        ],
+        "build": [
+          "P001",
+          "P003",
+          "P009"
+        ]
+      },
+      {
+        "run": "run-8",
+        "previousWall": 119,
+        "depth": 119,
+        "surpassed": false,
+        "activeSeconds": 1947,
+        "previousBuild": [
+          "N10",
+          "P001",
+          "P019"
+        ],
+        "build": [
+          "N01",
+          "P003",
+          "P005"
+        ]
+      },
+      {
+        "run": "run-8",
+        "previousWall": 119,
+        "depth": 120,
+        "surpassed": true,
+        "activeSeconds": 2258,
+        "previousBuild": [
+          "N10",
+          "P001",
+          "P019"
+        ],
+        "build": [
+          "N01",
+          "P003",
+          "P005"
+        ]
+      }
+    ],
+    "firstMilestones": {
+      "power-eligible:A01": 17000000,
+      "power-eligible:A02": 1173000000,
+      "power-eligible:A03": 894000000,
+      "power-eligible:N01": 29889000000,
+      "power-eligible:N04": 115747000000,
+      "power-eligible:N10": 346096000000,
+      "power-owned:A01": 634000000,
+      "power-owned:A02": 230638000000,
+      "power-owned:A03": 86918000000,
+      "power-owned:N01": 116192000000,
+      "power-owned:N04": 144858000000,
+      "power-owned:N10": 461611000000
+    },
+    "digest": "E86CB3E97468856A82C680F84306AB0847DA884844F0F9B79FA1C6FEB11C7039"
+  }
+]

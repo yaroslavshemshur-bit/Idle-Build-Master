@@ -1,0 +1,39 @@
+{
+  "Activity": "offline",
+  "BuyMax": true,
+  "ResetUpgradePriority": [
+    "exp",
+    "str",
+    "vit"
+  ],
+  "Seed": 1,
+  "ActiveSeconds": 1200,
+  "DailyClaims": true,
+  "VirtualSeconds": 604800,
+  "Strategy": "specialist",
+  "CycleSeconds": 28800,
+  "MaxSteps": 2000000,
+  "WallSeconds": 1200,
+  "MaxEvents": 2000000,
+  "LogLimit": 1500,
+  "MaxActions": 1000000,
+  "Specialty": "Strength",
+  "PurchaseIntervalSeconds": 5,
+  "TimeService": "verified_stub",
+  "ResetIntervalSeconds": 604801,
+  "PreferPrimaryAffixes": true,
+  "PowerPriority": [
+    "P013",
+    "P001",
+    "P008",
+    "P014",
+    "N07",
+    "N56"
+  ],
+  "ResetOnStallSeconds": 180,
+  "ShopPriority": [],
+  "AdService": "unavailable",
+  "CampaignGoal": "account_lifecycle",
+  "PreferPowerPairs": false,
+  "MeasureStallByDepth": true
+}

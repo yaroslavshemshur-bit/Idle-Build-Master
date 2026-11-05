@@ -13,22 +13,57 @@ namespace IBM.Domain
             bool self = legacy || e.Recipient == EffectRecipient.Hero;
             bool supported = false;
             if (e.ChildEffectIds.Count != 0 || e.Magnitude.CompareTo(GameNumber.Zero) < 0) Fail(e);
+            if (e.StatKind == StatModifierKind.ReplaceMinimum && (e.Trigger != EffectTrigger.Passive || e.Operation != EffectOperation.ModifyStat ||
+                e.StatTarget != CombatStat.MinDamage || e.Magnitude != GameNumber.One ||
+                (e.SourceStat != CombatStat.Dexterity && e.SourceStat != CombatStat.Accuracy))) Fail(e);
             switch (e.Trigger)
             {
                 case EffectTrigger.Passive:
+                    if (e.Operation == EffectOperation.ReservePrimaries)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(2);
+                        break;
+                    }
+                    if (e.Operation == EffectOperation.BalancePrimaries)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(5,-1);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.ModifyStat && instant && e.Probability == 1 && self &&
                         (plain || e.Basis == EffectBasis.PrimaryMissingHp && e.StatTarget == CombatStat.Strength && e.StatKind == StatModifierKind.Multiplier);
                     break;
                 case EffectTrigger.OnAttack:
+                    if (e.Operation == EffectOperation.HunterMark)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(5,-4);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.IgnoreBlock && instant && plain &&
-                        (legacy || e.Recipient == EffectRecipient.HitTarget) && e.Magnitude.CompareTo(GameNumber.One) <= 0;
+                        (legacy || e.Recipient == EffectRecipient.HitTarget) && e.Magnitude.CompareTo(GameNumber.One) <= 0 ||
+                        e.Operation == EffectOperation.RollDamageTwice && instant && plain && self &&
+                        e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(2) ||
+                        e.Operation == EffectOperation.HeavySwing && instant && plain && self && e.Probability == 1 &&
+                        e.Magnitude.CompareTo(GameNumber.Zero) > 0 && e.Magnitude.CompareTo(GameNumber.One) <= 0;
                     break;
                 case EffectTrigger.OnIncomingAttack:
+                    if (e.Operation == EffectOperation.SwitchStance)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(5);
+                        break;
+                    }
+                    if (e.Operation == EffectOperation.Cover)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(25,-2);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.RedirectAttack && instant && plain &&
-                        (legacy || e.Recipient == EffectRecipient.IncomingSource);
+                        (legacy || e.Recipient == EffectRecipient.IncomingSource) ||
+                        e.Operation == EffectOperation.ChargedRedirect && instant && plain &&
+                        e.Recipient == EffectRecipient.IncomingSource && e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(3);
                     break;
                 case EffectTrigger.OnEncounterStart:
-                    supported = e.Operation == EffectOperation.RepeatAttack && instant && plain && legacy;
+                    supported = e.Operation == EffectOperation.RepeatAttack && instant && plain && legacy ||
+                        e.Operation == EffectOperation.PeriodicBarrier && instant && plain && self && e.Magnitude == GameNumber.Create(5,-2);
                     break;
                 case EffectTrigger.OnHitTaken:
                     supported = e.Operation == EffectOperation.DealDamage && instant &&
@@ -41,8 +76,17 @@ namespace IBM.Domain
                     supported = e.Operation == EffectOperation.ApplyStatus && e.Duration.Microseconds > 0 && e.Cooldown.Microseconds > 0 && plain &&
                         (legacy || e.Recipient == EffectRecipient.HitTarget) ||
                         e.Operation == EffectOperation.ModifyStat && e.Duration.Microseconds > 0 && e.Cooldown.Microseconds == 0 && plain &&
-                        e.Recipient == EffectRecipient.HitTarget ||
+                        (e.Recipient == EffectRecipient.HitTarget || e.Recipient == EffectRecipient.Caster) ||
                         e.Operation == EffectOperation.Heal && instant && e.Recipient == EffectRecipient.Hero && e.Basis == EffectBasis.ResolvedDamage;
+                    break;
+                case EffectTrigger.CombatCondition:
+                    supported = e.Operation == EffectOperation.ModifyStat && (plain || e.Basis == EffectBasis.AttackFrequency) &&
+                        e.Duration.Microseconds > 0 && e.Cooldown.Microseconds == 0 && e.Probability == 1 &&
+                        (self || e.Recipient == EffectRecipient.HitTarget);
+                    break;
+                case EffectTrigger.OnEvade:
+                    supported = e.Operation == EffectOperation.DealDamage && self && plain && e.Duration.Microseconds == 0 &&
+                        e.Cooldown.Microseconds == 1000000 && e.Magnitude == GameNumber.Create(15,-1);
                     break;
                 case EffectTrigger.OnDeath:
                     supported = e.Operation == EffectOperation.DealDamage && instant && e.Probability == 1 &&

@@ -1,0 +1,96 @@
+mode,variant,seed,run,stage,encounter,enemy,hp_pct,hero_downed,active_fight_s,downed_s,hero_attempts,hits,direct_damage,powers
+old,accuracy,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,60.07,False,,,,,,N07 P001 P003
+old,accuracy,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,75.68,True,,,,,,N07 N31 P003
+old,accuracy,1,run-4,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,51.23,False,,,,,,N07 P003 P009
+old,accuracy,1,run-6,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,13.62,False,,,,,,N01 N30 P003
+old,accuracy,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,63.73,False,,,,,,N02 N12 P003
+old,balanced,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,66.65,False,,,,,,N02 N63 P001
+old,balanced,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,62.63,False,,,,,,N02 N28 P001
+old,balanced,1,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,65.48,False,,,,,,N01 N12 P003
+old,balanced,1,run-5,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,11.57,True,,,,,,N01 N30 P001
+old,balanced,1,run-8,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,2.51,False,,,,,,A02 N28 P002
+old,balanced,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,61.02,True,,,,,,A02 N49 P001 P002
+old,balanced,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,53.69,False,,,,,,A03 N28 P001
+old,balanced,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,65.51,False,,,,,,N02 N28 P003
+old,balanced,2,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,17.28,False,,,,,,N01 N31 P002
+old,balanced,2,run-7,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,5.17,False,,,,,,A02 N28 P002
+old,shield,1,run-2,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,59.11,False,,,,,,A03 N30 P001
+old,shield,1,run-6,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,21.94,False,,,,,,N01 N31 P002
+old,shield,1,run-8,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,49.76,False,,,,,,A02 N12 P002
+old,shield,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,81.72,True,,,,,,A02 N28 P001 P002
+old,shield,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,44.14,False,,,,,,A03 N28 P001
+old,shield,2,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,6.38,False,,,,,,A01 A03 P001
+old,shield,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,57.08,False,,,,,,N02 P003 P004
+old,shield,2,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,31.47,False,,,,,,N01 N31 P002
+old,shield,2,run-7,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,30.34,False,,,,,,A02 N12 P002
+old,shield,2,run-8,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,42.17,False,,,,,,N01 N04 P001
+old,shield,2,run-12,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,21.38,True,,,,,,N01 P002 P018
+old,strength,2,run-6,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,70.64,True,,,,,,P001 P008 P013
+old,tempo,1,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,68.91,True,,,,,,A02 A03 P002 P015
+old,tempo,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,67.65,True,,,,,,A03 N28 P002
+old,tempo,1,run-3,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,1.12,False,,,,,,A01 A03 P015
+old,tempo,1,run-7,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,0.99,False,,,,,,N32 P002 P017
+old,tempo,1,run-9,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,15.64,False,,,,,,N07 P002 P016
+old,tempo,2,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,12.41,False,,,,,,A01 A03 P015
+old,tempo,2,run-8,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,0.69,False,,,,,,N01 N07 P002
+old,wither,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,68.18,False,,,,,,N02 N28 P003
+old,wither,1,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,57.37,True,,,,,,A01 A03 P013
+old,wither,1,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,30.71,True,,,,,,N01 P009 P013
+old,wither,1,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,22.02,True,,,,,,N01 N30 P013
+old,wither,1,run-6,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,62.93,False,,,,,,N01 N31 P013
+old,wither,2,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,40.71,False,,,,,,A01 A03 P013
+old,wither,2,run-4,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,39.15,True,,,,,,N01 N28 P013
+old,wither,2,run-7,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,33.83,False,,,,,,A02 N12 P003
+old,wither,2,run-11,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,19.76,False,,,,,,A01 N42 P003
+hp+1,accuracy,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,60.07,False,180,117,166,158,106116.78057439487,N07 P001 P003
+hp+1,accuracy,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,75.68,True,180,133,159,153,64744.398995951575,N07 N31 P003
+hp+1,accuracy,1,run-4,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,51.23,False,180,100,272,261,132113.27759001762,N07 P003 P009
+hp+1,accuracy,1,run-6,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,13.62,False,180,113,319,300,220058.6635012087,N01 N30 P003
+hp+1,balanced,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,16.78,True,180,90,359,329,222148.390757689,A03 N28 P001
+hp+1,balanced,1,run-6,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,27.89,False,180,0,1316,1243,218118.71435560635,N01 N30 P002
+hp+1,balanced,1,run-8,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,35.6,False,180,0,2180,2063,205526.66536227605,A02 N12 P002
+hp+1,balanced,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,61.02,True,180,90,1121,578,116284.4894510158,A02 N49 P001 P002
+hp+1,balanced,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,53.69,False,180,118,238,224,126482.03247629263,A03 N28 P001
+hp+1,balanced,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,78.17,False,180,125,240,230,65490.74923108579,N02 N28 P003
+hp+1,shield,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,79.0,True,180,95,236,131,69555.4141621324,N02 N63 P001
+hp+1,shield,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,61.44,True,180,108,179,157,109058.295765452,N02 N30 P001
+hp+1,shield,1,run-4,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,59.56,False,180,110,236,224,118289.9171378078,N01 N30 P003
+hp+1,shield,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,81.72,True,180,132,368,186,55336.14828081342,A02 N28 P001 P002
+hp+1,shield,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,44.14,False,180,118,180,165,149954.37766333693,A03 N28 P001
+hp+1,shield,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,32.61,False,180,0,553,524,205432.1690709078,N02 P003 P004
+hp+1,shield,2,run-5,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,10.77,False,180,0,1203,1146,267968.36910203856,N02 N31 P002
+hp+1,shield,2,run-8,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,19.68,False,180,98,280,225,221626.99297782176,N01 N04 P001
+hp+1,shield,2,run-10,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,65.98,False,180,100,278,258,103998.29848933397,A03 N28 P003
+hp+1,shield,2,run-12,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,46.58,True,180,135,250,240,138640.7765164772,N01 P002 P018
+hp+1,strength,2,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,85.88,True,180,170,19,5,35941.02679706163,N02 P001 P013
+hp+1,tempo,1,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,68.91,True,180,101,1008,881,93613.13192950578,A02 A03 P002 P015
+hp+1,tempo,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,67.65,True,180,17,1080,1021,117620.4016495112,A03 N28 P002
+hp+1,wither,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,68.18,False,180,118,214,201,90712.97648032216,N02 N28 P003
+hp+1,wither,1,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,57.37,True,180,111,257,244,113721.8014656683,A01 A03 P013
+hp+1,wither,1,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,30.71,True,180,57,488,463,193362.27524242323,N01 P009 P013
+hp+1,wither,1,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,22.02,True,180,53,455,428,211603.85155267682,N01 N30 P013
+hp+1,wither,1,run-6,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,62.93,False,180,119,283,270,106645.66040651574,N01 N31 P013
+hp+1,wither,2,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,42.65,False,180,97,275,264,155452.6192834018,A01 A03 P013
+hp+1,wither,2,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,44.02,False,180,119,248,237,141586.45901541592,N01 N28 P013
+hp+2,accuracy,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,34.78,False,180,118,173,164,167523.96074246365,N07 P001 P003
+hp+2,accuracy,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,73.98,False,180,118,221,212,76728.88364472844,N02 N30 P003
+hp+2,accuracy,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,67.53,False,180,118,211,202,86845.39044158538,N07 N28 P003
+hp+2,balanced,1,run-1,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,31.26,True,180,48,393,269,202609.0141491771,N02 N63 P001
+hp+2,balanced,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,69.88,False,180,119,180,168,86575.88584713405,A03 N30 P001
+hp+2,balanced,1,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,54.91,True,180,110,357,343,124921.58493129666,N01 N28 P003
+hp+2,balanced,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,61.02,True,180,90,1121,578,116284.4894510158,A02 N49 P001 P002
+hp+2,balanced,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,10.76,True,180,79,418,394,238848.78375962752,A03 N28 P001
+hp+2,balanced,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,63.03,False,180,123,220,207,101444.74842751585,N02 N28 P003
+hp+2,shield,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,81.23,False,180,118,182,93,59496.17550074507,N02 N63 P001
+hp+2,shield,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,71.12,False,180,118,175,107,83559.31846713898,N02 N31 P001
+hp+2,shield,2,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,81.72,True,180,132,368,186,55336.14828081342,A02 N28 P001 P002
+hp+2,shield,2,run-1,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,57.95,False,180,119,188,168,118980.05269847871,A03 N28 P001
+hp+2,shield,2,run-4,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,12.53,False,180,120,204,194,225924.9926607194,N01 N30 P001
+hp+2,strength,2,run-5,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,52.02,True,180,161,35,16,120923.81189322945,N02 P001 P013
+hp+2,tempo,1,run-0,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,68.91,True,180,101,1008,881,93613.13192950578,A02 A03 P002 P015
+hp+2,tempo,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,23.61,False,180,0,1347,1281,227645.93638707043,N02 N59 P002
+hp+2,tempo,1,run-2,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,58.22,False,180,0,1298,1237,144753.03974377792,A03 N28 P002
+hp+2,wither,1,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,41.71,True,180,138,140,135,145455.65764961514,N07 P001 P003
+hp+2,wither,2,run-1,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,67.53,False,180,118,211,202,86845.39044158538,N07 N28 P003
+hp+2,wither,2,run-3,location-02.stage-08,location-02.encounter-071,location-02.slot-071.elite-armored-1,22.35,False,180,119,230,218,199460.95484021978,N01 P003 P013
+hp+2,wither,2,run-4,location-02.stage-08,location-02.encounter-072,location-02.slot-072.elite-armored-1,39.03,True,180,117,264,249,166134.07180736188,N01 N28 P013

@@ -73,7 +73,7 @@ namespace IBM.Application
             new CollectionDefinition("C009",null,"location-02.stage-01",CollectionBonus.Exp,101,10,50,200,1000,5000),
             new CollectionDefinition("C010",null,"location-03.stage-01",CollectionBonus.Vitality,101,10,50,200,1000,5000),
             new CollectionDefinition("C011",null,"location-04.stage-01",CollectionBonus.Reset,101,10,50,200,1000,5000),
-            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,75,100),
+            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,65,79),
             new CollectionDefinition("C013","goblin-warhorn","location-01.stage-06",CollectionBonus.Exp,105,1),
             new CollectionDefinition("C014","quarry-mail","location-02.stage-06",CollectionBonus.Vitality,105,1),
             new CollectionDefinition("C015","raider-blade","location-03.stage-06",CollectionBonus.Exp,105,1),
@@ -87,6 +87,11 @@ namespace IBM.Application
             new CollectionDefinition("C023","elder-root","location-08.stage-01",CollectionBonus.Vitality,105,1),
             new CollectionDefinition("C024","ruin-helm","location-08.stage-06",CollectionBonus.Vitality,105,1),
         });
+        public static bool IsNamedItem(ContentId id)
+        {
+            foreach (var track in All) if (track.Unique && track.ItemId == id.Value) return true;
+            return false;
+        }
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
         public static long Counter(AccountState account,string id)=>id==SpendingId?account.Rewards.CrystalsSpent:id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;

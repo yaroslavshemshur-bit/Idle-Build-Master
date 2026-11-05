@@ -115,7 +115,11 @@ namespace IBM.Tests.EditMode
             a.locations=a.locations.Where(x=>x.id=="location-01").ToArray();a.stages=a.stages.Where(x=>x.locationId=="location-01").ToArray();
             a.encounters=a.encounters.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.enemies=a.enemies.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();
             a.bossCycles=a.bossCycles.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.rewardProfiles=a.rewardProfiles.Where(x=>x.encounterId.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();a.lootTables=a.lootTables.Where(x=>x.id.StartsWith("location-01.",StringComparison.Ordinal)).ToArray();
-            a.powers=a.powers.Where(x=>string.CompareOrdinal(x.id,"P010")<=0).ToArray();a.items=a.items.Where(x=>x.id=="hobgoblin-bulwark"||x.id.StartsWith("procedural-",StringComparison.Ordinal)).ToArray();
+            a.powers=a.powers.Where(x=>x.id.StartsWith("P",StringComparison.Ordinal) && string.CompareOrdinal(x.id,"P010")<=0).ToArray();a.items=a.items.Where(x=>x.id=="hobgoblin-bulwark"||x.id.StartsWith("procedural-",StringComparison.Ordinal)).ToArray();
+            // CE04–CE11 reconstruct the historical ten-power fixture, including its original P008.
+            a.powers.Single(x=>x.id=="P008").effectIds=new[]{"P008.max-damage"};
+            a.effects.Single(x=>x.id=="P008.max-damage").magnitude.coefficient="10";
+            a.effects.Single(x=>x.id=="P008.max-damage").magnitude.exponent="0";
             var itemIds=new HashSet<string>(a.items.Select(x=>x.id));
             foreach(var profile in a.rewardProfiles)
                 if(a.stages.Any(stage=>stage.id=="location-01.stage-08"&&stage.encounterIds.Contains(profile.encounterId)))
@@ -125,6 +129,7 @@ namespace IBM.Tests.EditMode
             var tableIds=new HashSet<string>(a.lootTables.Select(x=>x.id));
             foreach(var profile in a.rewardProfiles)
                 profile.rolls=profile.rolls.Where(x=>tableIds.Contains(x.lootTableId)).ToArray();
+            foreach(var enemy in a.enemies) { enemy.passiveEffectIds=Array.Empty<string>(); enemy.onHitEffectIds=Array.Empty<string>(); }
             var ids=new HashSet<string>(a.powers.SelectMany(x=>x.effectIds).Concat(a.items.SelectMany(x=>x.effectIds)));a.effects=a.effects.Where(x=>ids.Contains(x.id)).ToArray();a.powerExpModifiers=a.powerExpModifiers.Where(x=>string.CompareOrdinal(x.powerId,"P010")<=0).ToArray();
         }
         [Serializable] public sealed class Publication {public string location01HashBefore,location01HashAfter,contentGuid,balanceGuid,mechanicalHash,balanceHash;}

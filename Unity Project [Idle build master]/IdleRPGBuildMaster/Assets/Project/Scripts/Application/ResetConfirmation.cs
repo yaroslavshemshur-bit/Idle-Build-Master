@@ -157,7 +157,7 @@ namespace IBM.Application
                 if(item==null)throw new InvalidOperationException("Reset equipped item is absent.");
                 bool keep=draft.Run.CarrySelection.Contains(item.InstanceId)||chance>0&&lottery.NextUnitDouble()<chance;
                 outcomes.Add(new ResetEquipmentOutcome(slot,item,keep));
-                if(keep){next.Inventory.Add(item.Copy());next.EquippedItems.Add(slot,item.InstanceId);}
+                if(keep){var carried = item.Copy(); carried.WeaponKills = 0; next.Inventory.Add(carried);next.EquippedItems.Add(slot,item.InstanceId);}
             }
             draft.Account.Rewards.Reset(reward);
             draft.Account.Shop.BestResetReward=GameNumber.Max(draft.Account.Shop.BestResetReward,reward);

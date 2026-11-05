@@ -10,7 +10,7 @@ namespace IBM.Domain
         AttackSpeedRating, RegenPerSecond
     }
 
-    public enum StatModifierKind { Flat, Multiplier, Conversion }
+    public enum StatModifierKind { Flat, Multiplier, Conversion, ReplaceMinimum }
 
     public readonly struct StatModifier
     {
@@ -72,14 +72,16 @@ namespace IBM.Domain
     public sealed class CombatStatResolver
     {
         private readonly StatMultiplierCache _multipliers;
+        private readonly double _attackRateFactor;
         private readonly PrimaryAttributes _primary;
         private readonly BalanceCatalog _balance;
         private readonly List<StatModifier> _modifiers;
         private readonly Dictionary<CombatStat, GameNumber> _resolved = new Dictionary<CombatStat, GameNumber>();
         private readonly HashSet<CombatStat> _visiting = new HashSet<CombatStat>();
 
-        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers, StatMultiplierCache multipliers = null)
+        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers, StatMultiplierCache multipliers = null, double attackRateFactor = 1)
         {
+            _attackRateFactor = attackRateFactor;
             _multipliers = multipliers;
             _primary = primary;
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
@@ -116,9 +118,25 @@ namespace IBM.Domain
         {
             var rating = GameNumber.Max(GameNumber.Zero, Resolve(CombatStat.AttackSpeedRating));
             double rate = rating.IsZero ? 0d : N("combat.attack_speed.rating_scale").Multiply(rating).Log2();
-            rate = Math.Max(0d, rate);
+            rate = Math.Max(0d, rate) * _attackRateFactor;
             if (double.IsNaN(rate) || double.IsInfinity(rate)) throw new InvalidOperationException("Attack speed cannot be represented.");
-            return new DerivedStats(Resolve(CombatStat.MinDamage), Resolve(CombatStat.MaxDamage),
+            // The ordinary maximum still depends on the ordinary minimum (including its conversions).
+            // Replace the bounds only after both ordinary values and the final source stats are available.
+            var minimum = Resolve(CombatStat.MinDamage);
+            var maximum = Resolve(CombatStat.MaxDamage);
+            GameNumber? replacement = null;
+            foreach (var modifier in _modifiers)
+            {
+                if (modifier.Kind != StatModifierKind.ReplaceMinimum) continue;
+                var source = Resolve(modifier.Source);
+                replacement = replacement.HasValue ? GameNumber.Max(replacement.Value, source) : source;
+            }
+            if (replacement.HasValue)
+            {
+                minimum = replacement.Value;
+                maximum = GameNumber.Max(maximum, minimum);
+            }
+            return new DerivedStats(minimum, maximum,
                 Resolve(CombatStat.MaxHp), Resolve(CombatStat.Block), Resolve(CombatStat.Accuracy),
                 Resolve(CombatStat.Evasion), Resolve(CombatStat.RegenPerSecond), rate);
         }

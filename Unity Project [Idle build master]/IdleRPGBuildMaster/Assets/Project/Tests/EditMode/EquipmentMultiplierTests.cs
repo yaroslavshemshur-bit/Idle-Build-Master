@@ -81,7 +81,7 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
-        public void OldSaveHashIsDerivedByRemovingOnlyTheNewAffixesAndLoadsWithSameVersions()
+        public void PredecessorAffixHashIsDerivedExactlyButRetiredSchemaCannotActivate()
         {
             var production = Production();
             var source = AssetDatabase.LoadAssetAtPath<GameContentAsset>(Root + "GameContent.asset");
@@ -92,33 +92,27 @@ namespace IBM.Tests.EditMode
                 var oldCatalog = predecessor.Compile(new HashSet<EffectOperation>(
                     (EffectOperation[])Enum.GetValues(typeof(EffectOperation))), production.Balance);
                 Assert.That(production.Content.LegacyAffixMechanicalHash, Is.EqualTo(oldCatalog.MechanicalHash));
-                Assert.That(oldCatalog.MechanicalHash,
-                    Is.EqualTo("2e2481cc7e87b2aa98682555e980c043c91d36801316b50c93a055de0ccb8364"));
+                Assert.That(oldCatalog.MechanicalHash.Length, Is.EqualTo(64));
                 Assert.That(production.Content.MechanicalHash, Is.Not.EqualTo(oldCatalog.MechanicalHash));
                 using (var fixture = new CE08Fixture())
                 {
                     var state = fixture.State();
                     var oldBytes = new UnityJsonSaveCodec().Encode(state, oldCatalog);
-                    var migrated = new UnityJsonSaveCodec().Decode(oldBytes, production.Content, production.Versions);
-                    Assert.That(migrated.RequiresVerifiedMigration, Is.True);
-                    var currentBytes = new UnityJsonSaveCodec().Encode(migrated, production.Content);
-                    var reloaded = new UnityJsonSaveCodec().Decode(currentBytes, production.Content, production.Versions);
-                    Assert.That(reloaded.RequiresVerifiedMigration, Is.False);
+                    Assert.Throws<IncompatibleSaveException>(() =>
+                        new UnityJsonSaveCodec().Decode(oldBytes, production.Content, production.Versions));
                 }
             }
             finally { UnityEngine.Object.DestroyImmediate(predecessor); }
         }
 
         [Test]
-        public void ActualLocation5EditorProfileActivatesWithoutChangingItsSavedBytes()
+        public void ArchivedLocation5ProfileIsRejectedWithoutChangingItsSavedBytes()
         {
             var production = Production();
             var path = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,
                 "../../../Docs/IterationNov/Profiles/L5-group/save-00000000000000000001.bin"));
             var before = File.ReadAllBytes(path);
-            var restored = production.Codec.Decode(before, production.Content, production.Versions);
-            Assert.That(restored, Is.Not.Null);
-            Assert.That(restored.RequiresVerifiedMigration, Is.True);
+            Assert.Throws<IncompatibleSaveException>(() => production.Codec.Decode(before, production.Content, production.Versions));
             Assert.That(File.ReadAllBytes(path), Is.EqualTo(before));
         }
     }

@@ -60,7 +60,7 @@ namespace IBM.Application
                     if (effect.Trigger == EffectTrigger.OnHit || effect.Trigger == EffectTrigger.OnDeath)
                     {
                         EffectCapabilities.Validate(effect);
-                        if (effect.Operation != EffectOperation.ApplyStatus) _committed.Add(effect);
+                        if (effect.Operation != EffectOperation.ApplyStatus && effect.Id.Value != "N02.breach" && effect.Id.Value != "N57.acid") _committed.Add(effect);
                     }
                     if (effect.Basis == EffectBasis.RecipientMitigatedDamage) _mitigated.Add(effect.Id);
                     if (effect.Trigger != EffectTrigger.OnHitTaken) continue;

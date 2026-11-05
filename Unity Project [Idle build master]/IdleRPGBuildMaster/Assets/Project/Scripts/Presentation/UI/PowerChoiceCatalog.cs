@@ -37,12 +37,14 @@ namespace IBM.Presentation.UI
         public int Level { get; }
         public IBM.Application.PowerDescriptionData Power { get; }
         public string StatusKey {get;}
+        public (IBM.Domain.GameNumber current, IBM.Domain.GameNumber required)? Progress {get;}
+        public bool? OverseerDefeated {get;}
         public bool Locked => StatusKey == "powers.browser.locked";
         public string Summary
         {
             get
             {
-                if (Locked) return Description;
+                if (Locked) return UnlockHint();
                 var text = GameLocalization.Text(DescriptionKey);
                 return StatusKey == null ? text : GameLocalization.Text(StatusKey) + "\n" + text;
             }
@@ -54,19 +56,27 @@ namespace IBM.Presentation.UI
                 string header=StatusKey==null?"":GameLocalization.Text(StatusKey)+"\n";
                 if(StatusKey=="powers.browser.locked")
                 {
-                    string condition=GameLocalization.Text(Id+".unlock","");
-                    return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
+                    return UnlockHint() + "\n" + (Power == null ? GameLocalization.Text(DescriptionKey) : PowerDescriptionText.Format(Power));
                 }
                 return header+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
             }
         }
-        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null)
+        string UnlockHint()
+        {
+            string condition=GameLocalization.Text(Id+".unlock","");
+            if (Progress.HasValue)
+                condition += "\n" + UiNumber.Format(Progress.Value.current) + " / " + UiNumber.Format(Progress.Value.required);
+            if (OverseerDefeated.HasValue)
+                condition += "\n" + GameLocalization.Text("N69.bossProgress").Replace("{count}",OverseerDefeated.Value ? "1" : "0");
+            return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
+        }
+        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null, (IBM.Domain.GameNumber, IBM.Domain.GameNumber)? progress=null,bool? overseerDefeated=null)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))
                 throw new ArgumentException("Power card requires stable presentation and text IDs.");
             if(tier<1||tier>6)throw new ArgumentOutOfRangeException(nameof(tier));
             if(level<1)throw new ArgumentOutOfRangeException(nameof(level));
-            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;StatusKey=statusKey;
+            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;StatusKey=statusKey;Progress=progress;OverseerDefeated=overseerDefeated;
         }
     }
 }

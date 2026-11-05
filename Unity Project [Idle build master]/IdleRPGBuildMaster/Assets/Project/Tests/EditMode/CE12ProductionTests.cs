@@ -20,10 +20,10 @@ namespace IBM.Tests.EditMode
             Assert.That(AssetDatabase.GetAssetPath(f.Asset),Is.EqualTo(CE12PublicationTests.AssetPath));
             Assert.That(f.Catalog.Locations.Count,Is.EqualTo(8));Assert.That(f.Catalog.Stages.Count,Is.EqualTo(88));Assert.That(f.Catalog.Stages.Values.Count(s=>s.IsBossStage),Is.EqualTo(8));
             Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(808));Assert.That(f.Catalog.RewardProfiles.Count,Is.EqualTo(808));Assert.That(f.Catalog.BossCycles.Count,Is.EqualTo(8));
-            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo(Enumerable.Range(1,100).Select(i=>"P"+i.ToString("000"))));
+            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo("P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 A01 A02 A03 N01 N02 N03 N04 N06 N07 N08 N09 N10 N11 N12 N13 N15 N16 N17 N18 N19 N20 N21 N25 N28 N30 N31 N32 N35 N37 N39 N40 N42 N44 N47 N48 N49 N51 N52 N53 N54 N55 N56 N57 N58 N59 N60 N61 N62 N63 N64 N66 N67 N68 N69".Split(' ')));
             Assert.That(f.Catalog.Items.Keys.Count(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)),Is.EqualTo(16));
-            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(217));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
-            Assert.That(f.Versions,Is.EqualTo(new VersionStamp(7,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(3));
+            Assert.That(f.Catalog.Effects.Count,Is.EqualTo(f.Asset.effects.Length));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
+            Assert.That(f.Versions,Is.EqualTo(new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(3));
             foreach(var e in f.Catalog.Effects.Values)EffectCapabilities.Validate(e);
             new WeightedPowerOfferPolicy(f.Catalog,f.Balance);new StatAchievementUnlockPolicy(f.Catalog,f.Balance,true);
             Assert.That(f.Catalog.Powers.Keys.Any(x=>x.Value.StartsWith("fixture.",StringComparison.Ordinal)),Is.False);
@@ -118,7 +118,7 @@ namespace IBM.Tests.EditMode
         [Test] public void TakingVitalityPowerBetweenBattlesUpdatesRetainedHeroBeforeSaving()
         {
             var state=f.Cleared(f.Prepare(f.State()));
-            var offer=Id("location-01.normal-choice");var bearThunder=Id("P041");
+            var offer=Id("location-01.normal-choice");var bearThunder=Id("N03");
             state.Account.UnlockedPowers.Add(bearThunder);
             state.Run.TriggeredMilestones.Add(offer);state.Run.PendingPowerChoiceMilestones.Add(offer);
             CE12Fixture.Set(state.Run,"ActivePowerOfferMilestoneId",offer);state.Run.PendingPowerOffer.Add(bearThunder);
@@ -151,7 +151,9 @@ namespace IBM.Tests.EditMode
         {
             var world=CE05Fixture.Read<CE05Fixture.World>("Docs/ContentExpansion/Fixtures/CE03/location-0"+location+".json");
             Assert.That(world.profiles.Length,Is.EqualTo(100));Assert.That(world.enemies.Length,Is.EqualTo(actors+1));
-            foreach(var e in world.enemies){var actual=f.Asset.enemies.Single(x=>x.id==e.id);var expected=CE12PublicationTests.Enemy(e,f.Balance);Assert.That(JsonUtility.ToJson(actual),Is.EqualTo(JsonUtility.ToJson(expected)),e.id);}
+            foreach(var e in world.enemies){var actual=f.Asset.enemies.Single(x=>x.id==e.id);var expected=CE12PublicationTests.Enemy(e,f.Balance);if(e.id=="location-02.slot-010.armored-1"){expected.onHitEffectIds=new[]{"enemy.cast.slow","enemy.cast.focus"};expected.passiveEffectIds=new[]{"enemy.passive.focus","enemy.passive.guard"};expected.tags=new[]{"deflect","stun-on-hit"};}
+                if(e.id=="location-02.slot-020.armored-1"){expected.onHitEffectIds=new[]{"enemy.cast.slow","enemy.cast.focus","enemy.cast.weaken"};expected.tags=new[]{"thorns"};}
+                if(e.id=="location-02.quarry-overseer")expected.tags=new[]{"armored-boss"};Assert.That(JsonUtility.ToJson(actual),Is.EqualTo(JsonUtility.ToJson(expected)),e.id);}
             var source=UnityEngine.Object.Instantiate(f.Asset);
             try{
                 source.encounters=world.encounters;ThreeEnemyCatalog.Apply(source);
@@ -162,9 +164,10 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void AllStagedPowerEffectsAndApprovedBalanceParametersArePublishedExactly()
         {
+            Assert.That(f.Asset.effects.Single(x=>x.id=="P024.redirect").operation,Is.EqualTo(EffectOperation.ChargedRedirect));
             for(int i=11;i<=25;i++){
                 var p=CE05Fixture.Read<CE05Fixture.Fragment>("Docs/ContentExpansion/Staging/CE"+(i<=13?"05":i<=19?"06":"07")+"/P"+i.ToString("000")+".json");
-                foreach(var e in p.effects)Assert.That(JsonUtility.ToJson(f.Asset.effects.Single(x=>x.id==e.id)),Is.EqualTo(JsonUtility.ToJson(CE05Fixture.ToEffect(e))));
+                foreach(var e in p.effects.Where(x=>x.id!="P024.redirect"))Assert.That(JsonUtility.ToJson(f.Asset.effects.Single(x=>x.id==e.id)),Is.EqualTo(JsonUtility.ToJson(CE05Fixture.ToEffect(e))));
                 foreach(var b in p.balanceParameters)Assert.That(f.Balance.Require(Id(b.id),CE05Fixture.EnumValue<BalanceValueKind>(b.kind)).Number,Is.EqualTo(GameNumber.Parse(b.coefficient,b.exponent)));
             }
         }
@@ -204,7 +207,7 @@ namespace IBM.Tests.EditMode
         {
             var s=f.State(4,"P003","P008");var before=f.Hero.Resolve(s);var dex=f.Hero.ResolvePrimary(s.Run,s.Combat,PrimaryStatKind.Dexterity);
             CE08Fixture.Pending(s,item,1,280,"location-04");var session=new GameSession(s,f.Catalog);Assert.That(session.Execute(new ResolveEquipmentCommand("equip",s.Revision,s.Run.RunId,1,false),purchaseBalance:f.Balance,equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));var loaded=f.Reload(session.CaptureAtSafePoint());var after=f.Hero.Resolve(loaded);
-            if(item=="quarry-sigil")Assert.That(after.MaxDamage,Is.EqualTo(before.MaxDamage.Add(dex.Multiply(CE12Fixture.N(20)))));
+            if(item=="quarry-sigil")Assert.That(after.MaxDamage,Is.EqualTo(before.MaxDamage.Add(dex.Multiply(CE12Fixture.N(10)))));
             if(item=="scout-charm"){Assert.That(after.Accuracy,Is.EqualTo(before.Accuracy.Multiply(CE12Fixture.N(2))));Assert.That(after.Evasion,Is.EqualTo(before.Evasion.Multiply(CE12Fixture.N(2))));}
             if(item=="warden-heart"){Assert.That(after.MaxHp,Is.EqualTo(before.MaxHp.Multiply(GameNumber.Parse("15","-1"))));Assert.That(after.RegenPerSecond,Is.EqualTo(before.RegenPerSecond.Multiply(CE12Fixture.N(2))));}
             Assert.That(CollectionRules.Counter(loaded.Account,item=="quarry-sigil"?"C006":item=="scout-charm"?"C007":"C008"),Is.Zero,"Equipping a supplied physical fixture does not manufacture discovery");

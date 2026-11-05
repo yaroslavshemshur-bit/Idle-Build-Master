@@ -22,7 +22,7 @@ namespace IBM.Tests.EditMode
                 {
                     panel.SelectTab(tab);panel.Refresh();panel.Reflow();
                     Assert.That(panel.title.text,Is.EqualTo(expected));
-                    Assert.That(panel.Data.Library.Count,Is.EqualTo(100));
+                    Assert.That(panel.Data.Library.Count,Is.EqualTo(79));
                 }
                 var presentation=UnityEngine.Object.Instantiate(panel.catalog.cardStyle.presentation);
                 try

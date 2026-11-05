@@ -31,7 +31,7 @@ namespace IBM.Presentation.UI
             presentation.Validate();
             var current=new List<PowerChoiceCardData>();var library=new List<PowerChoiceCardData>();
             foreach(var power in model.Current)current.Add(presentation.Project(power));
-            foreach(var entry in model.Library)library.Add(presentation.Project(entry.Power,entry.Unlocked?"powers.browser.unlocked":"powers.browser.locked"));
+            foreach(var entry in model.Library)library.Add(presentation.Project(entry.Power,entry.Unlocked?"powers.browser.unlocked":"powers.browser.locked",entry.Progress,entry.OverseerDefeated));
             return new PowersBrowserData(current,library);
         }
         static IReadOnlyList<PowerChoiceCardData> Copy(IReadOnlyList<PowerChoiceCardData> input)

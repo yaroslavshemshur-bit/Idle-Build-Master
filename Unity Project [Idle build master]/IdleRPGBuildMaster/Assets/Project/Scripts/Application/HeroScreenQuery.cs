@@ -154,6 +154,18 @@ namespace IBM.Application
                         effect.InstanceId,effect.CreatedAt.Microseconds,
                         Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
                 }
+                if (actor.IsHero)
+                {
+                    var fury = effects.FindAll(e => e.Id == "N67.fury");
+                    if (fury.Count > 0 || combat.Active && actor.Life == ActorLifeState.Alive && run.OwnedPowers.Contains(new ContentId("N67")))
+                    {
+                        // Each charge retains its own expiry in combat. The HUD shows the next one to expire.
+                        double firstExpiry = fury.Count == 0 ? 0 : double.MaxValue;
+                        foreach (var charge in fury) firstExpiry = Math.Min(firstExpiry,charge.Seconds);
+                        effects.RemoveAll(e => e.Id == "N67.fury");
+                        effects.Insert(0,new EffectData("N67.fury",fury.Count,firstExpiry,definition:_catalog.Effects[new ContentId("N67.fury")]));
+                    }
+                }
                 double rate=actor.IsHero?derived.AttacksPerSecond:screenEnemyStats.Resolve(actor).AttacksPerSecond;
                 double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-combat.Time.Microseconds)/1000000d);
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
