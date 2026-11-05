@@ -152,7 +152,7 @@ namespace IBM.Presentation.UI
         void ReflowLanguageDialog(float width,float height)
         {
             languagePanel.anchorMin=languagePanel.anchorMax=new Vector2(.5f,.5f);
-            languagePanel.sizeDelta=new Vector2(width,Mathf.Min(1130*Scale,height*.92f));
+            languagePanel.sizeDelta=new Vector2(Mathf.Min(width,820*Scale),Mathf.Min(1130*Scale,height*.92f));
             var title=(RectTransform)languagePanel.Find("Title");
             title.anchorMin=new Vector2(.06f,1);title.anchorMax=new Vector2(.94f,1);
             title.pivot=new Vector2(.5f,1);title.anchoredPosition=new Vector2(0,-20*Scale);title.sizeDelta=new Vector2(0,80*Scale);
