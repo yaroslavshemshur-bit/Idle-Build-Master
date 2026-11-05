@@ -24,7 +24,7 @@ namespace IBM.Application
         }
 
         public EffectInstanceState ApplyInPlace(CombatState draft, SimulationScheduler scheduler,
-            ContentId effectId, ulong sourceActorId, ulong ownerActorId)
+            ContentId effectId, ulong sourceActorId, ulong ownerActorId, SimDuration? duration = null)
         {
             if (draft == null || scheduler == null || (!draft.Active && !draft.IsResolving) ||
                 !_catalog.Effects.TryGetValue(effectId, out var definition) ||
@@ -40,7 +40,7 @@ namespace IBM.Application
                 throw new InvalidOperationException("Timed effect actors or sequence are invalid.");
             var effect = new EffectInstanceState { InstanceId = draft.NextEffectSequence++,
                 DefinitionId = effectId, SourceActorId = sourceActorId, OwnerActorId = ownerActorId,
-                CreatedAt = scheduler.Now, ExpiresAt = scheduler.Now.Add(definition.Duration), Stacks = 1,
+                CreatedAt = scheduler.Now, ExpiresAt = scheduler.Now.Add(duration ?? definition.Duration), Stacks = 1,
                 Revision = 1 };
             draft.Effects.Add(effect);
             scheduler.Schedule(effect.ExpiresAt, _expiryPriority, ScheduledEventKind.EffectExpire,
@@ -75,8 +75,8 @@ namespace IBM.Application
             {
                 if (effect.OwnerActorId != oldHero.InstanceId ||
                     effect.ExpiresAt.CompareTo(draft.Time) <= 0) continue;
-                if (effect.SourceActorId != oldHero.InstanceId ||
-                    !_catalog.Effects.TryGetValue(effect.DefinitionId, out var definition) ||
+                if (effect.SourceActorId != oldHero.InstanceId || _catalog.Effects[effect.DefinitionId].Trigger == EffectTrigger.CombatCondition) continue;
+                if (!_catalog.Effects.TryGetValue(effect.DefinitionId, out var definition) ||
                     definition.Duration.Microseconds <= 0 || draft.NextEffectSequence == ulong.MaxValue)
                     throw new NotSupportedException("Hero effect cannot be carried into the next encounter: " + effect.DefinitionId);
                 var carried = effect.Copy();
@@ -92,6 +92,8 @@ namespace IBM.Application
             draft.PendingEvents.AddRange(scheduler.CapturePending());
             return draft;
         }
+
+        public int ExpiryPriority => _expiryPriority;
 
         public void HandleExpire(CombatState combat, ScheduledEvent entry)
         {

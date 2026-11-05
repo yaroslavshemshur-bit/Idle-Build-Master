@@ -72,7 +72,8 @@ namespace IBM.Application
                 }
             }
             var combat = new CombatState(encounterId, state.Combat.Time, actors) {
-                CoverReady = heroHp == heroStats.MaxHp && state.Run.OwnedPowers.Contains(new ContentId("N03")) };
+                StartHp = heroStats.MaxHp, CoverReady = heroHp == heroStats.MaxHp && state.Run.OwnedPowers.Contains(new ContentId("N03")) };
+            combat.FeastExpiries.AddRange(state.Run.FeastExpiries);
             var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies,state.Account);
             combat = CombatTimeline.StartOrdinaryAttacks(combat, stats, _attackPriority);
             if (HasEncounterInitiative(state.Run))

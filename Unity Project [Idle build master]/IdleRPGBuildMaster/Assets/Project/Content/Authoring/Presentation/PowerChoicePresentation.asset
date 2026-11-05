@@ -164,3 +164,159 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 425dea3a578d44ef82a1cc1cb6a18e56, type: 3}
     style: 1
     displayedLevel: 1
+  - powerId: N28
+    icon: {fileID: 21300000, guid: bd8b3d82fa98461cbc3c296048a33e7b, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N30
+    icon: {fileID: 21300000, guid: 42fd0f87e546467e829b87276886ac2e, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N42
+    icon: {fileID: 21300000, guid: 1e8108fb764946f0910fdee0107818ce, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N09
+    icon: {fileID: 21300000, guid: 553ad1dcfa03478584376177da2dd8eb, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N12
+    icon: {fileID: 21300000, guid: f3097594068144f5a807e0fc1fc7abdb, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N44
+    icon: {fileID: 21300000, guid: 8302ae9f70b8461d910291d9e30a87ac, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N56
+    icon: {fileID: 21300000, guid: bbf8d64f0a9049fb97f7177707521d89, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N57
+    icon: {fileID: 21300000, guid: 0dc20ab8840548359ae487e00e0f7fb7, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N60
+    icon: {fileID: 21300000, guid: cb740795c58a43da959281cfefc5a32a, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N32
+    icon: {fileID: 21300000, guid: b1abcf2b94054d48b504c67cfe807402, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N35
+    icon: {fileID: 21300000, guid: bcfd43cf2deb405dbbcc898236a53c65, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N47
+    icon: {fileID: 21300000, guid: 50ce8898cd354de599ab0ce38572735a, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N49
+    icon: {fileID: 21300000, guid: 5d4e455529ba49b58ae8b1c4d9d69552, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N51
+    icon: {fileID: 21300000, guid: 812f0f4a9ef2400884eeb40bedab9b62, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N52
+    icon: {fileID: 21300000, guid: 4a52734c4ebc403ba15c83130159f4e6, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N53
+    icon: {fileID: 21300000, guid: 05b911a41b3a4badae547a5ea3101834, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N61
+    icon: {fileID: 21300000, guid: aab3034d016c48c2a14bf01b66a4501d, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N63
+    icon: {fileID: 21300000, guid: ae63a0d9d96b444b9ad7bcb3bdcfc794, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N06
+    icon: {fileID: 21300000, guid: 08cef94ad2844f2f983ceb6f8f389c05, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N08
+    icon: {fileID: 21300000, guid: 1b9f2ec7b5d3470ca44a043e85f5c525, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N11
+    icon: {fileID: 21300000, guid: e688edb868c04fcab78705d2fd993866, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N13
+    icon: {fileID: 21300000, guid: 857c29b321f74bb6b5afbb85da121702, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N15
+    icon: {fileID: 21300000, guid: 16bc904885fe4c6295d9a2c9be22e99b, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N16
+    icon: {fileID: 21300000, guid: 0b714852dbb746c0865f644f74a7330d, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N17
+    icon: {fileID: 21300000, guid: db68f3cad9b44e44863f00d1278af873, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N18
+    icon: {fileID: 21300000, guid: 40fef811cb554e6aad276358006a46fa, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N19
+    icon: {fileID: 21300000, guid: 6ef08ffc5f8f46af8867a1010e0c6198, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N20
+    icon: {fileID: 21300000, guid: 264ecae954c4456bb8e0cb265afb6b2e, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N21
+    icon: {fileID: 21300000, guid: 6762d79f3356414eb3f76a40354385dd, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N25
+    icon: {fileID: 21300000, guid: a06e48ce9acc406d839ef49ad9fd5a70, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N37
+    icon: {fileID: 21300000, guid: fd86e56839fe469e85780414b533e51f, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N39
+    icon: {fileID: 21300000, guid: 40d080e3a0cd419da8a49cee514ccfd9, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N40
+    icon: {fileID: 21300000, guid: 5bac8d92b5be4e0c828b0db6235d05bf, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N48
+    icon: {fileID: 21300000, guid: 246c5bf55d624df28004002387f3315c, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N54
+    icon: {fileID: 21300000, guid: 5e4e2ab1894d4a7d8d474ec633a23799, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N55
+    icon: {fileID: 21300000, guid: 8c0119e8c3b749ffa1ac2adc10d6321d, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N58
+    icon: {fileID: 21300000, guid: 30799225417b4ca1a9717e00e3916503, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N62
+    icon: {fileID: 21300000, guid: 3ce9a024e371469a8714676540bf777f, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: N64
+    icon: {fileID: 21300000, guid: 09912aeecfa94849923246063e820674, type: 3}
+    style: 1
+    displayedLevel: 1

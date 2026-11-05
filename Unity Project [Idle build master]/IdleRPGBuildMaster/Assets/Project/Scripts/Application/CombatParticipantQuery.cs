@@ -68,6 +68,11 @@ namespace IBM.Application
                 else if(_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy))
                 {
                     item.Primary=enemy.Primary;item.StunDurationMultiplier=enemy.StunDurationMultiplier;item.Tags=enemy.Tags;
+                    var features = new List<EffectDefinition>();
+                    foreach (var passive in enemy.PassiveEffects)
+                        if (passive != actor.SealedPassive) features.Add(_catalog.Effects[passive]);
+                    foreach (var cast in enemy.OnHitEffects) features.Add(_catalog.Effects[cast]);
+                    item.Features=features.AsReadOnly();
                     if(!string.IsNullOrEmpty(enemy.BehaviorId.Value)&&_catalog.BossCycles.TryGetValue(enemy.BehaviorId,out var cycle)&&!string.IsNullOrEmpty(combat.Boss.PhaseId.Value))
                     {
                         var phase=combat.Boss.PhaseId;int index=phase==cycle.NormalPhaseId?0:phase==cycle.FortifyPhaseId?1:2;

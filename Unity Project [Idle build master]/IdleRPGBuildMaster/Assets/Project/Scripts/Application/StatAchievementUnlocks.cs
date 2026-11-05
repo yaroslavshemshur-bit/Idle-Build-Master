@@ -53,10 +53,12 @@ namespace IBM.Application
             if (includeCe07)
             {
                 foreach (var rule in new[] {
-                    new StatAchievementDefinition("N01", CombatStat.Block, 2500),
+
                     new StatAchievementDefinition("N04", CombatStat.RegenPerSecond, 500),
                     new StatAchievementDefinition("N10", CombatStat.Accuracy, 10000) })
                     if (catalog.Powers.ContainsKey(rule.PowerId)) _rules.Add(rule);
+                if (catalog.Powers.ContainsKey(new ContentId("N01")))
+                    _rules.Add(new StatAchievementDefinition("N01",CombatStat.Block,checked((long)balance.Require(new ContentId("power.achievement.threshold.N01"),BalanceValueKind.Number).Number.ToBoundedDouble())));
             }
             foreach(var rule in _rules)
             {
@@ -95,12 +97,38 @@ namespace IBM.Application
 
         private void ObserveBuildGates(GameState state, Action<ContentId, long, long> observe)
         {
+            var stance = new ContentId("N09");
+            if (Catalog.Powers.ContainsKey(stance) && !state.Account.UnlockedPowers.Contains(stance))
+            {
+                var instances = new HashSet<ulong>(state.Run.EquippedItems.Values);
+                long count = 0;
+                foreach (var item in state.Run.Inventory) if (instances.Contains(item.InstanceId) && item.Rarity >= ItemRarity.Legendary) count++;
+                observe(stance, count, 4);
+            }
+            var armor = new ContentId("N32");
+            if (Catalog.Powers.ContainsKey(armor) && !state.Account.UnlockedPowers.Contains(armor))
+            {
+                long count = 0;
+                var equipped = new HashSet<ulong>(state.Run.EquippedItems.Values);
+                foreach (var item in state.Run.Inventory)
+                {
+                    if (!equipped.Contains(item.InstanceId)) continue;
+                    bool Defensive(CombatStat stat) => stat == CombatStat.Vitality || stat == CombatStat.MaxHp || stat == CombatStat.Block;
+                    bool defensive = Array.Exists(item.AffixIds, id => Defensive(Catalog.Affixes[id].Target));
+                    foreach (var id in Catalog.Items[item.DefinitionId].EffectIds)
+                        if (Defensive(Catalog.Effects[id].StatTarget)) defensive = true;
+                    if (defensive) count++;
+                }
+                observe(armor,count,4);
+            }
             var breach = new ContentId("N02");
             if (Catalog.Powers.ContainsKey(breach) && !state.Account.UnlockedPowers.Contains(breach))
                 observe(breach, CollectionRules.Counter(state.Account, "C003"), 1);
             var equilibrium = new ContentId("N31");
             if (Catalog.Powers.ContainsKey(equilibrium) && !state.Account.UnlockedPowers.Contains(equilibrium))
                 observe(equilibrium, FewestPrimaryPurchases(state.Run), 100);
+            var echo = new ContentId("N19");
+            if (Catalog.Powers.ContainsKey(echo) && !state.Account.UnlockedPowers.Contains(echo)) observe(echo,CompletedNamedCollections(state.Account),3);
             var relics = new ContentId("N66");
             if (Catalog.Powers.ContainsKey(relics) && !state.Account.UnlockedPowers.Contains(relics))
                 observe(relics, CompletedNamedCollections(state.Account), 8);
@@ -116,10 +144,19 @@ namespace IBM.Application
                 resolver ??= _stats.CreateResolver(state);
                 progress.Add(rule.PowerId, (resolver.Resolve(rule.Stat), rule.Threshold));
             }
+            var hearts = new ContentId("N47");
+            if (Catalog.Powers.ContainsKey(hearts) && !state.Account.UnlockedPowers.Contains(hearts)) progress.Add(hearts, (state.Account.TotalHpLost, GameNumber.FromInt64(100000)));
             var radiation = new ContentId("P025");
             if (IncludesCe07 && !state.Account.UnlockedPowers.Contains(radiation))
                 progress.Add(radiation, (state.Account.CumulativeDamageTaken, GameNumber.FromInt64(10000)));
             foreach (var gate in new[] {
+                (id: new ContentId("N28"), current: state.Run.LowHealthKills, required: 5),
+                (id: new ContentId("N30"), current: state.Account.DebuffVictories, required: 10),
+                (id: new ContentId("N49"), current: state.Account.DoubleHitEncounters, required: 20),
+                (id: new ContentId("N51"), current: state.Combat.Actors.FindAll(a => a.ConnectedHits > 0).Count, required: 3),
+                (id: new ContentId("N44"), current: state.Account.AccuracyBosses.Count, required: 2),
+                (id: new ContentId("N60"), current: state.Account.AccuracyBosses.Count, required: 3),
+                (id: new ContentId("N56"), current: state.Combat.Actors.FindAll(a => a.WasDodged).Count, required: 3),
                 (id: new ContentId("N59"), current: state.Run.DefeatedDualPassiveEnemies.Count, required: 2),
                 (id: new ContentId("N07"), current: state.Combat.BestHitStreak, required: 12),
                 (id: new ContentId("A02"), current: state.Combat.OpeningAttacks, required: 6),
@@ -127,7 +164,89 @@ namespace IBM.Application
                 if (Catalog.Powers.ContainsKey(gate.id) && !state.Account.UnlockedPowers.Contains(gate.id))
                     progress.Add(gate.id, (GameNumber.FromInt64(gate.current), GameNumber.FromInt64(gate.required)));
             ObserveBuildGates(state, (id, value, threshold) => progress.Add(id, (GameNumber.FromInt64(value), GameNumber.FromInt64(threshold))));
+            void Metric(string key, GameNumber value, GameNumber goal)
+            {
+                var id = new ContentId(key);
+                if (Catalog.Powers.ContainsKey(id) && !state.Account.UnlockedPowers.Contains(id))
+                    progress[id] = (GameNumber.Min(value,goal),goal);
+            }
+            void Count(string key,long value,long goal) => Metric(key,GameNumber.FromInt64(value),GameNumber.FromInt64(goal));
+            var combat = state.Combat;
+            var hundred = GameNumber.FromInt64(100);
+            foreach (var location in Catalog.Locations.Values)
+            {
+                double point = 0;
+                for (int i=0; i<location.ProgressStageCount; i++)
+                {
+                    var stage = Catalog.Stages[location.StageIds[i]];
+                    if (state.Run.CompletedStages.Contains(stage.Id)) point = 100d*(i+1)/location.ProgressStageCount;
+                    else if (state.Run.StageRequiredClears.TryGetValue(stage.Id,out var cleared) && cleared > 0)
+                    {
+                        int required = StageTraversal.Required(state.Run,stage,state.Account);
+                        double portion = stage.EncounterIds.Count == stage.BaseRequiredEncounters ?
+                            (StageTraversal.SourceIndex(stage,required,cleared-1)+1d)/stage.EncounterIds.Count : (double)cleared/required;
+                        point = 100d*(i+portion)/location.ProgressStageCount;
+                    }
+                }
+                foreach (var milestone in location.Milestones)
+                    if (milestone.Kind == ProgressMilestoneKind.UnlockPower)
+                        Count(milestone.RewardId.Value,(long)Math.Floor(point),milestone.Point);
+            }
+            Count("P004",state.Account.CompletedRunCount,1);
+            Metric("A01",combat.LargestHeroHitShare.Multiply(hundred),GameNumber.FromInt64(50));
+            Metric("N03",combat.LargestSurvivedHitShare.Multiply(hundred),GameNumber.FromInt64(50));
+            Count("N08",state.Account.StunnedBosses.Count,3);
+            if (!combat.StartHp.IsZero) Metric("N11",combat.Overheal,combat.StartHp);
+            Count("N12",combat.Actors.Exists(a=>a.DodgedThree)?3:MaxActor(a=>a.DodgesByHero),3);
+            Count("N13",combat.Revived?1:0,1);
+            Count("N15",string.IsNullOrEmpty(state.Account.FirstArmoredWeapon.Value)?0:1,2);
+            var buffTypes = new HashSet<(CombatStat,EffectBasis)>();
+            foreach (var effect in combat.Effects)
+            {
+                var def = Catalog.Effects[effect.DefinitionId];
+                if (combat.Actors.Exists(a=>a.IsHero && a.InstanceId==effect.OwnerActorId) && def.Magnitude.CompareTo(GameNumber.One)>0)
+                    buffTypes.Add((def.StatTarget,def.Basis));
+            }
+            if (combat.FeastExpiries.Count>0) buffTypes.Add((CombatStat.Vitality,EffectBasis.Authored));
+            Count("N16",buffTypes.Count,3);
+            Count("N17",combat.RevivedWeakened?1:0,1);
+            Count("N18",combat.MarkedDeaths,2);
+            Metric("N20",state.Run.HealedBars,GameNumber.FromInt64(10));
+            Count("N25",state.Account.CleanVictories,3);
+            Count("N35",state.Run.BossWeaponInstance==0?0:1,2);
+            Count("N37",combat.HeroStunned?1:0,1);
+            long affordable=0;
+            if (!state.Account.UnlockedPowers.Contains(new ContentId("N39")) || !state.Account.UnlockedPowers.Contains(new ContentId("N53")))
+                foreach (PrimaryStatKind primary in Enum.GetValues(typeof(PrimaryStatKind)))
+                {
+                    state.Run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(primary),out long bought);
+                    affordable=Math.Max(affordable,StatPurchaseQuote.Affordable(primary,bought,state.Run.Exp,Catalog.Balance));
+                }
+            Count("N39",affordable,100);
+            Count("N40",state.Run.BlockedStrikes,10);
+            Count("N48",(combat.SurvivedBelowHalf?12000000:combat.BelowHalfTime)/1000000,12);
+            resolver ??= _stats.CreateResolver(state);
+            Metric("N52",ResetRules.FromDouble(resolver.ResolveDerived().AttacksPerSecond),GameNumber.FromInt64(8));
+            Count("N53",affordable,20);
+            Count("N54",Catalog.Stages[state.Run.SelectedStageId].IsBossStage?buffTypes.Count:0,3);
+            Count("N55",state.Account.InterruptedEnemies.Count,2);
+            Count("N57",combat.Actors.Exists(a=>a.HitThree)?3:MaxActor(a=>a.HitsAgainstHero),3);
+            Count("N58",combat.ReflectedSurvived?1:0,1);
+            Count("N61",combat.Revived && combat.Time.Microseconds-combat.LastRevive.Microseconds<=10000000?1:0,1);
+            var healedShare=GameNumber.Zero;
+            foreach(var actor in combat.Actors) if(!actor.IsHero) healedShare=GameNumber.Max(healedShare,actor.HealedAmount.Divide(actor.MaxHp));
+            Metric("N62",healedShare.Multiply(hundred),GameNumber.FromInt64(10));
+            Count("N63",MaxActor(a=>a.ConnectedHits),10);
+            Count("N64",state.Run.RecentKills.FindAll(t=>combat.Time.Microseconds-t<=30000000).Count,10);
+            foreach (var id in Catalog.Powers.Keys)
+                if (!state.Account.UnlockedPowers.Contains(id) && !progress.ContainsKey(id)) Count(id.Value,0,1);
             return progress;
+            int MaxActor(Func<ActorState,int> metric)
+            {
+                int value=0;
+                foreach(var actor in combat.Actors) if(!actor.IsHero) value=Math.Max(value,metric(actor));
+                return value;
+            }
         }
 
         public IReadOnlyList<ContentId> NewlyEligible(GameState committed)
@@ -148,6 +267,12 @@ namespace IBM.Application
                     rule.Stage.HasValue && !committed.Account.DiscoveredStages.Contains(rule.Stage.Value)) continue;
                 resolver ??= combatStats == null ? _stats.CreateResolver(committed) : combatStats(committed.Combat);
                 if(resolver.Resolve(rule.Stat).CompareTo(rule.Threshold)>=0)result.Add(rule.PowerId);
+            }
+            var kinetic = new ContentId("N52");
+            if (Catalog.Powers.ContainsKey(kinetic) && !committed.Account.UnlockedPowers.Contains(kinetic))
+            {
+                resolver ??= combatStats == null ? _stats.CreateResolver(committed) : combatStats(committed.Combat);
+                if (resolver.ResolveDerived().AttacksPerSecond >= 8) result.Add(kinetic);
             }
             var radiation=new ContentId("P025");
             if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&

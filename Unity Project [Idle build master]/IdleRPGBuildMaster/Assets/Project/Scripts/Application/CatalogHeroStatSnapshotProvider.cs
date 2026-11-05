@@ -61,7 +61,7 @@ namespace IBM.Application
             AppendActive(modifiers, combat, sources);
             AppendCombatBoost(modifiers,account);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
-            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(combat));
+            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
         }
 
         // The timeline owns immutable copies of the run and account for one advance.
@@ -98,12 +98,37 @@ namespace IBM.Application
                 var modifiers = targetDependent ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null);
                 AppendCombatBoost(modifiers,account);
-                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(combat));
+                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
             };
         }
 
-        private double AttackRateFactor(CombatState combat) => combat.Momentum == 0 ? 1 :
-            1 + combat.Momentum * _balance.Require(new ContentId("power.momentum.step.A02"), BalanceValueKind.Number).Number.ToBoundedDouble();
+        private double AttackRateFactor(RunState run, CombatState combat)
+        {
+            double rate = combat.Momentum == 0 ? 1 : 1 + combat.Momentum *
+                _balance.Require(new ContentId("power.momentum.step.A02"), BalanceValueKind.Number).Number.ToBoundedDouble();
+            foreach (var active in combat.Effects)
+                if (IsHeroOwned(combat, active.OwnerActorId) && _catalog.Effects[active.DefinitionId].Basis == EffectBasis.AttackFrequency)
+                    rate *= _catalog.Effects[active.DefinitionId].Magnitude.ToBoundedDouble();
+            if (run.OwnedPowers.Contains(new ContentId("N32"))) rate *= 1 + (1-HpFraction(combat).ToBoundedDouble()) * _balance.Require(new ContentId("power.tune.N32.frequency"), BalanceValueKind.Number).Number.ToBoundedDouble();
+            if (run.OwnedPowers.Contains(new ContentId("P020")) && _catalog.Powers.ContainsKey(new ContentId("A01")))
+                rate *= _balance.Require(new ContentId("power.tune.P020.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble();
+            return rate;
+        }
+
+        private static GameNumber HpFraction(CombatState combat)
+        {
+            var hero = combat.Actors.Find(a => a.IsHero);
+            return hero == null || hero.MaxHp.IsZero ? GameNumber.One : hero.Hp.Divide(hero.MaxHp);
+        }
+
+        private static GameNumber FifthRootBonus(GameNumber exp)
+        {
+            if (exp.IsZero) return GameNumber.Zero;
+            long quotient = exp.Exponent / 5;
+            int remainder = (int)(exp.Exponent % 5);
+            var root = ResetRules.FromDouble(2 * Math.Pow((double)exp.Coefficient * Math.Pow(10, remainder), .2));
+            return GameNumber.Create(root.Coefficient, checked(root.Exponent + quotient));
+        }
 
         private List<StatModifier> BuildModifiers(RunState run, CombatState combat, AccountState account,
             List<HeroStatSource> sources, out bool targetDependent)
@@ -127,7 +152,44 @@ namespace IBM.Application
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 int start=modifiers.Count;
-                if (powerId.Value == "A02" || powerId.Value == "A03") targetDependent = true;
+                if (powerId.Value == "N64")
+                {
+                    targetDependent = true;
+                    int charges = combat.Actors.Count == 0 ? run.FeastExpiries.Count : combat.FeastExpiries.Count;
+                    var vit = PrimaryStatProgression.Resolve(run,_balance,account).Vitality;
+                    modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Flat,vit.Multiply(GameNumber.Create(15 * charges,-2))));
+                    Trace(sources,"power",powerId.Value,modifiers,start);
+                    start = modifiers.Count;
+                }
+                if (powerId.Value == "N17")
+                {
+                    targetDependent = true;
+                    modifiers.Add(new StatModifier(CombatStat.MaxHp,StatModifierKind.Multiplier,GameNumber.One.Subtract(_balance.Require(new ContentId("power.tune.N17.hp_loss"),BalanceValueKind.Number).Number.Multiply(GameNumber.FromInt64(combat.Molts)))));
+                    Trace(sources,"power",powerId.Value,modifiers,start);
+                    start = modifiers.Count;
+                }
+                if (powerId.Value == "N32" || powerId.Value == "N47")
+                {
+                    targetDependent = true;
+                    var ratio = HpFraction(combat);
+                    if (powerId.Value == "N32")
+                        modifiers.Add(new StatModifier(CombatStat.Block, StatModifierKind.Multiplier, GameNumber.One.Add(ratio)));
+                    else
+                    {
+                        var four = GameNumber.FromInt64(4);
+                        modifiers.Add(new StatModifier(CombatStat.Strength, StatModifierKind.Multiplier, GameNumber.One.Add(four.Multiply(ratio))));
+                        modifiers.Add(new StatModifier(CombatStat.Agility, StatModifierKind.Multiplier, GameNumber.One.Add(four.Multiply(GameNumber.One.Subtract(ratio)))));
+                    }
+                    Trace(sources,"power",powerId.Value,modifiers,start);
+                    start = modifiers.Count;
+                }
+                if (powerId.Value == "N09" && combat.Stance != 0)
+                {
+                    modifiers.Add(new StatModifier(combat.Stance == 1 ? CombatStat.Block : CombatStat.Evasion, StatModifierKind.Multiplier, GameNumber.FromInt64(5)));
+                    Trace(sources,"power",powerId.Value,modifiers,start);
+                    start = modifiers.Count;
+                }
+                if (powerId.Value == "N09" || powerId.Value == "A02" || powerId.Value == "A03") targetDependent = true;
                 if (powerId.Value == "A03" && combat.AimCharges > 0 &&
                     combat.Actors.Exists(actor => actor.InstanceId == combat.AimTarget && actor.Life == ActorLifeState.Alive))
                 {
@@ -154,7 +216,9 @@ namespace IBM.Application
                 int start=modifiers.Count;
                 var conditions=new List<string>();
                 AddPassive(definition.EffectIds, modifiers, combat,conditions,ref targetDependent, run, account,
-                    doubleNamedBonus: !item.Procedural && run.OwnedPowers.Contains(new ContentId("N66")));
+                    doubleNamedBonus: definition.EffectIds.Count != 0 && run.OwnedPowers.Contains(new ContentId("N66")));
+                if (definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")))
+                    for (int m = start; m < modifiers.Count; m++) modifiers[m] = ScaleWeaponBonus(modifiers[m], item.WeaponKills);
                 Trace(sources,"equipment",definition.Id.Value,modifiers,start,conditions);
                 if (item.Procedural)
                 {
@@ -162,12 +226,21 @@ namespace IBM.Application
                     foreach (var affixId in item.AffixIds)
                     {
                         start=modifiers.Count;
-                        modifiers.Add(gear.ResolveAffix(affixId, item.ItemLevel));
+                        var affix = gear.ResolveAffix(affixId, item.ItemLevel);
+                        modifiers.Add(ScaleWeaponBonus(affix, definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")) ? item.WeaponKills : 0));
                         Trace(sources,"equipment",definition.Id.Value,modifiers,start);
                     }
                 }
             }
             return modifiers;
+        }
+
+        private static StatModifier ScaleWeaponBonus(StatModifier modifier, long kills)
+        {
+            if (kills == 0) return modifier;
+            var factor = GameNumber.One.Add(GameNumber.Create(kills, 0).Multiply(GameNumber.Create(2,-2)));
+            var origin = modifier.Kind == StatModifierKind.Multiplier ? GameNumber.One : GameNumber.Zero;
+            return new StatModifier(modifier.Target, modifier.Kind, origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)), modifier.Source);
         }
 
         static void AppendCombatBoost(List<StatModifier> modifiers,AccountState account)
@@ -181,6 +254,7 @@ namespace IBM.Application
                 if (IsHeroOwned(combat, active.OwnerActorId))
                 {
                     var effect = _catalog.Effects[active.DefinitionId];
+                    if (effect.Basis == EffectBasis.AttackFrequency) continue;
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
                     int start=modifiers.Count;
@@ -205,6 +279,18 @@ namespace IBM.Application
             {
                 var effect = _catalog.Effects[id];
                 if (effect.Trigger != EffectTrigger.Passive) continue;
+                if (effect.Operation == EffectOperation.ReservePrimaries)
+                {
+                    var values = PrimaryStatProgression.Resolve(run, _balance, account);
+                    var raw = FifthRootBonus(run.Exp);
+                    int index = 0;
+                    foreach (var value in new[] {values.Strength, values.Vitality, values.Agility, values.Dexterity})
+                    {
+                        modifiers.Add(new StatModifier((CombatStat)index++, StatModifierKind.Flat, GameNumber.Min(raw, value.Multiply(GameNumber.Create(25,-2)))));
+                        conditions.Add("always");
+                    }
+                    continue;
+                }
                 if (effect.Operation == EffectOperation.BalancePrimaries)
                 {
                     var baseline = PrimaryStatProgression.Resolve(run, _balance, account);

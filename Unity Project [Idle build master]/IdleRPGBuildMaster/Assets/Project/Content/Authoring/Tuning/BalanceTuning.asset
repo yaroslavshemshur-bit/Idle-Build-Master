@@ -442,3 +442,207 @@ MonoBehaviour:
     kind: 0
     coefficient: 1
     exponent: 0
+  - id: power.offer.weight.N28
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N30
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N42
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N09
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N12
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N44
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N56
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N57
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N60
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N32
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N35
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N47
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N49
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N51
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N52
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N53
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N61
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N63
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N06
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N08
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N11
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N13
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N15
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N16
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N17
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N18
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N19
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N20
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N21
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N25
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N37
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N39
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N40
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N48
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N54
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N55
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N58
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N62
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N64
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.tune.N08.intercept
+    kind: 0
+    coefficient: 5
+    exponent: -1
+  - id: power.tune.N13.scar
+    kind: 0
+    coefficient: 5
+    exponent: -1
+  - id: power.tune.N15.light_reduction
+    kind: 0
+    coefficient: 25
+    exponent: -2
+  - id: power.tune.N17.hp_loss
+    kind: 0
+    coefficient: 1
+    exponent: -1
+  - id: power.tune.N20.debt
+    kind: 0
+    coefficient: 25
+    exponent: -2
+  - id: power.tune.N21.grace_seconds
+    kind: 0
+    coefficient: 2
+    exponent: 0
+  - id: power.tune.N39.exp_share
+    kind: 0
+    coefficient: 1
+    exponent: -1
+  - id: power.tune.N39.minimum
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.tune.N44.penetration_slope
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.tune.N32.frequency
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.tune.P020.frequency
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.tune.N07.miss_loss
+    kind: 0
+    coefficient: 1
+    exponent: 0

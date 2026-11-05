@@ -39,5 +39,6 @@
   "ShopPriority": [],
   "AdService": "unavailable",
   "CampaignGoal": "account_lifecycle",
-  "PreferPowerPairs": true
+  "PreferPowerPairs": true,
+  "MeasureStallByDepth": true
 }

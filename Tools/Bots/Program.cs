@@ -26,6 +26,7 @@ internal sealed record Config
     public int PurchaseIntervalSeconds { get; init; } = 1;
     public int ResetIntervalSeconds { get; init; } = 600;
     public int ResetOnStallSeconds { get; init; }
+    public bool MeasureStallByDepth { get; init; }
     public bool PreferPowerPairs { get; init; }
     public bool ProbeSchoolPairs { get; init; }
     public string AvoidOfferedPower { get; init; } = "";
@@ -147,6 +148,9 @@ internal static class Program
             if (args.Length == 1 && args[0] == "exp-reserve") return CatalogPairProbe.ExpReserve(root);
             if (args.Length == 2 && args[0] == "school-starters") return CatalogPairProbe.SchoolWall(root,args[1],true);
             if (args.Length == 2 && args[0] == "school-stacks") return CatalogPairProbe.SchoolWall(root,args[1],stackCheck:true);
+            if (args.Length == 1 && args[0] == "approved-unlocks") return ApprovedUnlockProbe.Run(root);
+            if (args.Length == 1 && args[0] == "approved-trials") return CatalogPairProbe.ApprovedTrials(root);
+            if (args.Length == 1 && args[0] == "approved-sweep") return CatalogPairProbe.ApprovedSweep(root);
             if (args.Length == 2 && args[0] == "approved-starters") return CatalogPairProbe.ApprovedStarters(root, args[1]);
             if (args.Length == 1 && args[0] == "approved-passives") return CatalogPairProbe.ApprovedPassives(root);
             if (args.Length == 1 && args[0] == "probe-controls") return CatalogPairProbe.Run(root, controls: true);
@@ -219,7 +223,7 @@ internal static class Program
         foreach (string id in c.PowerPriority)
             if (!engine.Content.Powers.ContainsKey(new ContentId(id))) throw new ArgumentException("Unknown Power priority: " + id);
         if (c.FarmStage.Length > 0 && (!engine.Content.Stages.TryGetValue(new ContentId(c.FarmStage), out var farm) || farm.IsBossStage)) throw new ArgumentException("Unknown or Boss farm target");
-        var r = new RunResult{MetricsObserved=true}; var session = initial ?? engine.Create(c.Seed); var policy = new Policy(c); var transition = engine.Transition();
+        var r = new RunResult{MetricsObserved=true}; var session = initial ?? engine.Create(c.Seed); var policy = new Policy(c.MeasureStallByDepth ? c with { ResetOnStallSeconds = 0 } : c); var transition = engine.Transition();
         foreach(var stage in engine.Content.Stages.Values.Where(x=>x.IsBossStage))r.BossClearCounts[stage.Id.Value]=0;
         foreach(var item in engine.Content.Items.Keys.Where(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)))r.NamedAcquisitions[item.Value]=0;
         long now = 0, lastPurchase = -c.PurchaseIntervalSeconds * 1_000_000L, lastReset = 0, lastProgress = 0, fightStart = 0;
@@ -228,6 +232,9 @@ internal static class Program
         GameNumber sampleDamage = GameNumber.Zero;
         var bossEntries = new HashSet<string>();
         int firstResetDepth=-1;bool returned=false;
+        string progressRun = "";
+        int bestDepth = -1;
+        long lastDepthAdvance = 0;
         int previousWall = -1;
         long resetActiveTime = 0;
         bool reachedWall = false;
@@ -377,7 +384,16 @@ internal static class Program
                 {
                     var o = new Observation(session.ReadHeroScreen(engine.Balance, 1), session.ReadPendingEquipment(engine.Balance), session.ReadResetPreparation(engine.Balance), session.ReadCollections(),
                         ShopCatalog.Products.Select(session.QuoteShop).ToArray(),session.ReadResetScreen(),session.ReadWorldScreen(),session.IsAuthoredWorldCompleted());
-                    var intent = policy.Decide(o, now, lastPurchase, lastReset, now-r.IdleMicroseconds);
+                    long activeTime = now - r.IdleMicroseconds;
+                    if (progressRun != before.Run.RunId || before.Run.HighestResetDepth > bestDepth)
+                    {
+                        progressRun = before.Run.RunId; bestDepth = before.Run.HighestResetDepth; lastDepthAdvance = activeTime;
+                    }
+                    var intent = policy.Decide(o, now, lastPurchase, lastReset, activeTime);
+                    if (c.MeasureStallByDepth && c.ResetOnStallSeconds > 0 && o.Reset.CanReset && o.Hero.PowerOffer.Count == 0 &&
+                        !o.WorldComplete && !c.ResetOnlyAfterWorld && activeTime-lastDepthAdvance >= c.ResetOnStallSeconds*1000000L)
+                        intent = new Intent("reset","depth-stall");
+
                     if (intent != null)
                     {
                         if(intent.Kind=="carry-ad"){if(!services.CarryAd(now))throw new InvalidOperationException("Authorized lab ad unavailable");continue;}

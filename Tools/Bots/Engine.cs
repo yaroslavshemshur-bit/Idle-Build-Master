@@ -14,7 +14,7 @@ internal sealed class Engine
     public readonly VersionStamp Versions;
     public readonly StatAchievementUnlockPolicy Achievements;
     public readonly SortedDictionary<string, string> Hashes = new(StringComparer.Ordinal);
-    public Engine(string root, string archivedCatalog = null)
+    public Engine(string root, string archivedCatalog = null, string trial = null, int trialCoefficient = 0, int trialExponent = 0)
     {
         T Load<T>(string relative) where T : new()
         {
@@ -23,8 +23,17 @@ internal sealed class Engine
             Hashes[Assets + relative] = Convert.ToHexString(SHA256.HashData(bytes));
             return AssetReader.Parse<T>(System.Text.Encoding.UTF8.GetString(bytes));
         }
-        Balance = Load<BalanceTuningAsset>("Content/Authoring/Tuning/BalanceTuning.asset").Compile();
+        var tuning = Load<BalanceTuningAsset>("Content/Authoring/Tuning/BalanceTuning.asset");
+        if (trial != null && !trial.StartsWith("effect:",StringComparison.Ordinal))
+        {
+            var value = tuning.Parameters.Single(p => p.id == trial);
+            value.coefficient = trialCoefficient.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            value.exponent = trialExponent.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        Balance = tuning.Compile();
         var authored = Load<GameContentAsset>("Content/Authoring/GameContent.asset");
+        if (trial != null && trial.StartsWith("effect:",StringComparison.Ordinal))
+            authored.effects.Single(x=>x.id==trial.Substring(7)).durationSeconds = trialCoefficient;
         if(archivedCatalog==null) Content = authored.Compile(Enum.GetValues<EffectOperation>().ToHashSet(), Balance);
         else
         {

@@ -18,6 +18,15 @@ namespace IBM.Application
         public Dictionary<ContentId, long> CollectionCounters { get; }
         public Dictionary<ContentId, long> CollectionClaims { get; }
         public long CompletedRunCount { get; internal set; }
+        public HashSet<ContentId> StunnedBosses {get;} = new HashSet<ContentId>();
+        public HashSet<ContentId> InterruptedEnemies {get;} = new HashSet<ContentId>();
+        public string FirstArmoredRun {get; internal set;}
+        public HashSet<ContentId> AccuracyBosses {get;} = new HashSet<ContentId>();
+        public int DoubleHitEncounters {get; internal set;}
+        public GameNumber TotalHpLost {get; internal set;}
+        public int CleanVictories {get; internal set;}
+        public ContentId FirstArmoredWeapon {get; internal set;}
+        public int DebuffVictories { get; internal set; }
         public GameNumber CumulativeDamageTaken { get; internal set; }
         // Contiguous account awards D10..D(10*tier); factor is derived, never multiplied into saved state.
         public int ProgressExpTier { get; internal set; }
@@ -44,7 +53,7 @@ namespace IBM.Application
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
-            ProgressExpTier=other.ProgressExpTier;
+            TotalHpLost = other.TotalHpLost; DoubleHitEncounters = other.DoubleHitEncounters; StunnedBosses.UnionWith(other.StunnedBosses); InterruptedEnemies.UnionWith(other.InterruptedEnemies); FirstArmoredRun=other.FirstArmoredRun; AccuracyBosses.UnionWith(other.AccuracyBosses);CleanVictories = other.CleanVictories; FirstArmoredWeapon = other.FirstArmoredWeapon; DebuffVictories=other.DebuffVictories;ProgressExpTier=other.ProgressExpTier;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
             HighestResetDepth=other.HighestResetDepth;LastReset=other.LastReset;
@@ -66,6 +75,14 @@ namespace IBM.Application
         public bool AutoPush { get; internal set; }
         public GameNumber Exp { get; internal set; }
         public Dictionary<ContentId, long> PurchasedStats { get; }
+        public GameNumber HealedBars {get; internal set;}
+        public int BlockedStrikes {get; internal set;}
+        public List<long> FeastExpiries {get;} = new List<long>();
+        public List<long> RecentKills {get;} = new List<long>();
+        public ulong BossWeaponInstance {get; internal set;}
+        public ContentId BossWeaponStage {get; internal set;}
+        public GameNumber HarvestCharge {get; internal set;}
+        public int LowHealthKills {get; internal set;}
         public HashSet<ContentId> DefeatedDualPassiveEnemies { get; } = new HashSet<ContentId>();
         public HashSet<ContentId> CompletedStages { get; }
         public List<ContentId> CompletedStageOrder { get; }
@@ -103,6 +120,9 @@ namespace IBM.Application
         {
             CarrySelection.UnionWith(other.CarrySelection);TemporaryCarry=other.TemporaryCarry;RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
             PurchasedStats = new Dictionary<ContentId, long>(other.PurchasedStats);
+HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;             FeastExpiries.AddRange(other.FeastExpiries); RecentKills.AddRange(other.RecentKills);
+            BossWeaponInstance = other.BossWeaponInstance; BossWeaponStage = other.BossWeaponStage;
+            HarvestCharge = other.HarvestCharge; LowHealthKills = other.LowHealthKills;
             DefeatedDualPassiveEnemies.UnionWith(other.DefeatedDualPassiveEnemies);
             CompletedStages = new HashSet<ContentId>(other.CompletedStages);
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
@@ -162,6 +182,55 @@ namespace IBM.Application
         public ulong NextActorSequence { get; internal set; } = 1;
         public ulong NextEffectSequence { get; internal set; } = 1;
         public BossState Boss { get; internal set; } = new BossState();
+        public int LowHealthKills { get; internal set; }
+        public GameNumber HarvestCharge { get; internal set; }
+        public GameNumber GuardBarrier { get; internal set; }
+        public SimTime LastRevive {get; internal set;}
+        public bool Revived {get; internal set;}
+        public bool DuelStarted {get; internal set;}
+        public bool FlashUsed {get; internal set;}
+        public bool DoubleHitRecorded {get; internal set;}
+        public int Stance {get; internal set;}
+        public int PrecisionAttempts {get; internal set;}
+        public SimTime DodgeStrikeReady {get; internal set;}
+        public GameNumber BloodBarrier {get; internal set;}
+        public GameNumber HealBarrier {get; internal set;}
+        public GameNumber Overheal {get; internal set;}
+        public GameNumber StartHp {get; internal set;}
+        public GameNumber HealBars {get; internal set;}
+        public GameNumber HarvestWallet {get; internal set;}
+        public GameNumber ExpensePaid {get; internal set;}
+        public bool LowHealthWindow {get; internal set;}
+        public bool SurvivedBelowHalf {get; internal set;}
+        public bool DeferralUsed {get; internal set;}
+        public bool DeferredFatal {get; internal set;}
+        public bool BoughtLife {get; internal set;}
+        public SimTime DeferralUntil {get; internal set;}
+        public long BelowHalfTime {get; internal set;}
+        public List<long> FeastExpiries {get;} = new List<long>();
+        public List<long> RecentKills {get;} = new List<long>();
+        public SortedDictionary<long,GameNumber> DebtTicks {get;} = new SortedDictionary<long,GameNumber>();
+        public int BlockedHits {get; internal set;}
+        public bool StunnedBoss {get; internal set;}
+        public bool BuffTrio {get; internal set;}
+        public bool RevivedWeakened {get; internal set;}
+        public bool HeroStunned {get; internal set;}
+        public bool RetaliationSpent {get; internal set;}
+        public bool EchoSpent {get; internal set;}
+        public bool HeavyPhase {get; internal set;}
+        public bool ReflectedSurvived {get; internal set;}
+        public bool EnemyDebuffExpired {get; internal set;}
+        public int MarkedDeaths {get; internal set;}
+        public int Molts {get; internal set;}
+        public int BuffCuts {get; internal set;}
+        public int RepayRemaining {get; internal set;}
+        public long InterceptCredit {get; internal set;}
+        public ulong HeavyTarget {get; internal set;}
+        public ulong EchoTarget {get; internal set;}
+        public ContentId EchoEffect {get; internal set;}
+        public GameNumber EchoDamage {get; internal set;}
+        public GameNumber LargestHeroHitShare {get; internal set;}
+        public GameNumber LargestSurvivedHitShare {get; internal set;}
         public bool CoverReady { get; internal set; }
         public bool SurvivedHeavyHit { get; internal set; }
         public int HunterCharges { get; internal set; }
@@ -182,10 +251,13 @@ namespace IBM.Application
         {
             var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
-                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), CoverReady = CoverReady, SurvivedHeavyHit = SurvivedHeavyHit, HunterCharges = HunterCharges,
+                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), LowHealthKills = LowHealthKills, HarvestCharge = HarvestCharge, GuardBarrier = GuardBarrier, Revived = Revived, LastRevive = LastRevive, DuelStarted = DuelStarted, FlashUsed = FlashUsed,
+                DoubleHitRecorded = DoubleHitRecorded, Stance = Stance, PrecisionAttempts = PrecisionAttempts, DodgeStrikeReady = DodgeStrikeReady, BloodBarrier = BloodBarrier, HealBarrier = HealBarrier, Overheal = Overheal, StartHp = StartHp, HealBars = HealBars, HarvestWallet = HarvestWallet, ExpensePaid = ExpensePaid, LowHealthWindow = LowHealthWindow, SurvivedBelowHalf = SurvivedBelowHalf, DeferralUsed = DeferralUsed, DeferredFatal = DeferredFatal, BoughtLife = BoughtLife, DeferralUntil = DeferralUntil, BelowHalfTime = BelowHalfTime, BlockedHits = BlockedHits, StunnedBoss = StunnedBoss, BuffTrio = BuffTrio, RevivedWeakened = RevivedWeakened, HeroStunned = HeroStunned, RetaliationSpent = RetaliationSpent, EchoSpent = EchoSpent, HeavyPhase = HeavyPhase, ReflectedSurvived = ReflectedSurvived, EnemyDebuffExpired = EnemyDebuffExpired, MarkedDeaths = MarkedDeaths, Molts = Molts, BuffCuts = BuffCuts, RepayRemaining = RepayRemaining, InterceptCredit = InterceptCredit, HeavyTarget = HeavyTarget, EchoTarget = EchoTarget, EchoEffect = EchoEffect, EchoDamage = EchoDamage, LargestHeroHitShare = LargestHeroHitShare, LargestSurvivedHitShare = LargestSurvivedHitShare, CoverReady = CoverReady, SurvivedHeavyHit = SurvivedHeavyHit, HunterCharges = HunterCharges,
                 ConsecutiveHits = ConsecutiveHits, BestHitStreak = BestHitStreak, OpeningAttacks = OpeningAttacks, TookOpeningHit = TookOpeningHit, Momentum = Momentum,
                 AimTarget = AimTarget, AimMisses = AimMisses, AimCharges = AimCharges, SwingAttempts = SwingAttempts, MirrorHits = MirrorHits, EncounterRewardClaimed = EncounterRewardClaimed,
                 ExpGrantedForKills = ExpGrantedForKills };
+            copy.FeastExpiries.AddRange(FeastExpiries); copy.RecentKills.AddRange(RecentKills);
+            foreach (var tick in DebtTicks) copy.DebtTicks.Add(tick.Key,tick.Value);
             copy.ExpCreditedEnemies.UnionWith(ExpCreditedEnemies);
             copy.DownedStartedAt = DownedStartedAt;
             copy.DownedAttackPolicy = DownedAttackPolicy;
@@ -213,8 +285,30 @@ namespace IBM.Application
         public SimTime NextAttackAt { get; set; }
         public SimTime RegenAnchorAt { get; set; }
         public GameNumber RegenAnchorHp { get; set; }
+        public SimTime SilencedUntil { get; internal set; }
+        public bool SilenceApplied { get; internal set; }
+        public bool DebuffedHero { get; internal set; }
         public int SealHits { get; internal set; }
         public ContentId SealedPassive { get; internal set; }
+        public int ConnectedHits {get; internal set;}
+        public int RepliesSinceHit {get; internal set;}
+        public int RhythmAttempts {get; internal set;}
+        public int AcidHits {get; internal set;}
+        public int HitsAgainstHero {get; internal set;}
+        public int DodgesByHero {get; internal set;}
+        public bool CappedAccuracy {get; internal set;}
+        public bool DodgedThree {get; internal set;}
+        public bool HitThree {get; internal set;}
+        public bool WasDodged {get; internal set;}
+        public GameNumber BleedPacket {get; internal set;}
+        public GameNumber HealedAmount {get; internal set;}
+        public GameNumber ScarCap {get; internal set;}
+        public int BleedTicks {get; internal set;}
+        public int InfectionHits {get; internal set;}
+        public SimTime PoisonUntil {get; internal set;}
+        public bool InterruptedBuff {get; internal set;}
+        public bool StunSpent {get; internal set;}
+        public bool MarkedByHero {get; internal set;}
         public bool Breached { get; internal set; }
         public bool MissedThreeTimes { get; internal set; }
         public ActorState Copy() => (ActorState)MemberwiseClone();
@@ -243,6 +337,7 @@ namespace IBM.Application
     {
         public ulong InstanceId { get; set; }
         public ContentId DefinitionId { get; set; }
+        public long WeaponKills {get; internal set;}
         public int ItemLevel { get; set; }
         public ContentId[] AffixIds { get; set; } = Array.Empty<ContentId>();
         public bool Procedural { get; set; }
@@ -250,7 +345,7 @@ namespace IBM.Application
         public bool Locked { get; set; }
         public ContentId SourceLocationId { get; set; }
         public ItemInstanceState Copy() => new ItemInstanceState { InstanceId = InstanceId, DefinitionId = DefinitionId,
-            ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
+            WeaponKills = WeaponKills, ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
             Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
     public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike }
@@ -744,6 +839,30 @@ namespace IBM.Application
             return new PowerOfferResult(true, draft.Revision, milestone.Id, draft.Run.PendingPowerOffer.ToArray());
         }
 
+        internal static bool EnemyHasTag(EnemyDefinition enemy, string name)
+        { foreach (var tag in enemy.Tags) if (tag == name) return true; return false; }
+
+        private bool CanBuyPrimaryLevels(GameState state, int count)
+        {
+            foreach (PrimaryStatKind stat in Enum.GetValues(typeof(PrimaryStatKind)))
+            {
+                state.Run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(stat), out long bought);
+                if (bought <= long.MaxValue-count && state.Run.Exp.CompareTo(StatPurchaseQuote.TotalCost(stat,bought,count,_catalog.Balance)) >= 0)
+                    return true;
+            }
+            return false;
+        }
+
+        private void ReconcilePowerBuild(GameState before, GameState after)
+        {
+            if (!RequiresBuildTransition(after.Combat)) return;
+            var balance = _catalog.Balance;
+            int Priority(string id) => checked((int)balance.Require(new ContentId(id), BalanceValueKind.Integer).Number.ToBoundedDouble());
+            var transition = new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(_catalog, balance),
+                new RelativeCombatClockAdjustment(balance, Priority("gameplay.priority.attack"), Priority("gameplay.priority.revive")));
+            transition.Apply(before, after, "power");
+        }
+
         private long combatPresentationSequence;
         private static GameNumber KillShare(GameNumber budget, int total, int creditedBefore)
         {
@@ -767,6 +886,14 @@ namespace IBM.Application
                 throw new InvalidOperationException("Cumulative damage requires expansion save schema.");
             if (_state.Combat.IsResolving) throw new InvalidOperationException("A combat action is still resolving.");
             var draft = _state.Copy();
+            draft.Combat.RecentKills.Clear(); draft.Combat.RecentKills.AddRange(draft.Run.RecentKills);
+            draft.Combat.FeastExpiries.Clear(); draft.Combat.FeastExpiries.AddRange(draft.Run.FeastExpiries);
+            draft.Combat.HarvestWallet = draft.Run.Exp;
+            draft.Combat.ExpensePaid = GameNumber.Zero;
+            draft.Combat.HealBars = draft.Run.HealedBars;
+            draft.Combat.BlockedHits = draft.Run.BlockedStrikes;
+            draft.Combat.HarvestCharge = draft.Run.HarvestCharge;
+            draft.Combat.LowHealthKills = draft.Run.LowHealthKills;
             var combatStats = achievements?.BindCombatBuild(draft);
             var result = CombatTimeline.Advance(draft.Combat, draft.Random, target, maxEvents,
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
@@ -786,6 +913,30 @@ namespace IBM.Application
                 draft.Account.UnlockedPowers.Add(new ContentId("N03"));
             if (draft.Combat.BestHitStreak == 12 && _catalog.Powers.ContainsKey(new ContentId("N07")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N07"));
+            if (!draft.Combat.ExpensePaid.IsZero)
+            {
+                var beforePayment = draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
+                draft.Run.Exp = draft.Run.Exp.Subtract(draft.Combat.ExpensePaid);
+                if (beforePayment != null) ReconcilePowerBuild(beforePayment,draft);
+            }
+            draft.Run.RecentKills.Clear(); draft.Run.RecentKills.AddRange(draft.Combat.RecentKills);
+            draft.Run.FeastExpiries.Clear(); draft.Run.FeastExpiries.AddRange(draft.Combat.FeastExpiries);
+            if (draft.Run.RecentKills.Count >= 10 && _catalog.Powers.ContainsKey(new ContentId("N64")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N64"));
+            draft.Run.HealedBars = draft.Combat.HealBars;
+            draft.Run.BlockedStrikes = draft.Combat.BlockedHits;
+            if (draft.Combat.StartHp.CompareTo(GameNumber.Zero) > 0 && draft.Combat.Overheal.CompareTo(draft.Combat.StartHp) >= 0 &&
+                _catalog.Powers.ContainsKey(new ContentId("N11"))) draft.Account.UnlockedPowers.Add(new ContentId("N11"));
+            if (draft.Run.HealedBars.CompareTo(GameNumber.FromInt64(10)) >= 0 && _catalog.Powers.ContainsKey(new ContentId("N20")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N20"));
+            if (draft.Run.BlockedStrikes >= 10 && _catalog.Powers.ContainsKey(new ContentId("N40")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N40"));
+            if (_catalog.Powers.ContainsKey(new ContentId("N62")) && draft.Combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Dead &&
+                a.HealedAmount.Multiply(GameNumber.FromInt64(10)).CompareTo(a.MaxHp) >= 0)) draft.Account.UnlockedPowers.Add(new ContentId("N62"));
+            draft.Run.HarvestCharge = draft.Combat.HarvestCharge;
+            draft.Run.LowHealthKills = draft.Combat.LowHealthKills;
+            if (draft.Run.LowHealthKills >= 5 && _catalog.Powers.ContainsKey(new ContentId("N28")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N28"));
             var seal = new ContentId("N59");
             if (_catalog.Powers.ContainsKey(seal) && !draft.Account.UnlockedPowers.Contains(seal))
                 foreach (var actor in draft.Combat.Actors)
@@ -794,6 +945,43 @@ namespace IBM.Application
                         draft.Run.DefeatedDualPassiveEnemies.Add(actor.DefinitionId);
                         if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }
                     }
+            foreach (var vital in result.Vitals)
+                if (vital.Hero && !vital.Healing) draft.Account.TotalHpLost = draft.Account.TotalHpLost.Add(vital.Amount);
+            if (_catalog.Powers.ContainsKey(new ContentId("N47")) && draft.Account.TotalHpLost.CompareTo(GameNumber.FromInt64(100000)) >= 0)
+                draft.Account.UnlockedPowers.Add(new ContentId("N47"));
+            if (!draft.Combat.DoubleHitRecorded && draft.Combat.Actors.Exists(a => a.RepliesSinceHit >= 2))
+            {
+                draft.Combat.DoubleHitRecorded = true;
+                draft.Account.DoubleHitEncounters = Math.Min(20, draft.Account.DoubleHitEncounters + 1);
+            }
+            if (draft.Account.DoubleHitEncounters == 20 && _catalog.Powers.ContainsKey(new ContentId("N49")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N49"));
+            if (draft.Combat.Actors.FindAll(a => a.ConnectedHits > 0).Count >= 3 && draft.Combat.Actors.Exists(a => a.IsHero && a.Life == ActorLifeState.Alive) &&
+                _catalog.Powers.ContainsKey(new ContentId("N51"))) draft.Account.UnlockedPowers.Add(new ContentId("N51"));
+            if (draft.Combat.BuffTrio)
+            {
+                if (_catalog.Powers.ContainsKey(new ContentId("N16"))) draft.Account.UnlockedPowers.Add(new ContentId("N16"));
+                if (_catalog.Stages[draft.Run.SelectedStageId].IsBossStage && _catalog.Powers.ContainsKey(new ContentId("N54"))) draft.Account.UnlockedPowers.Add(new ContentId("N54"));
+            }
+            if (_catalog.Stages[draft.Run.SelectedStageId].IsBossStage && draft.Combat.StunnedBoss && draft.Account.StunnedBosses.Count < 3)
+                draft.Account.StunnedBosses.Add(draft.Run.SelectedStageId);
+            if (draft.Account.StunnedBosses.Count >= 3 && _catalog.Powers.ContainsKey(new ContentId("N08"))) draft.Account.UnlockedPowers.Add(new ContentId("N08"));
+            if (draft.Combat.MarkedDeaths >= 2 && _catalog.Powers.ContainsKey(new ContentId("N18"))) draft.Account.UnlockedPowers.Add(new ContentId("N18"));
+            foreach (var actor in draft.Combat.Actors)
+                if (actor.InterruptedBuff && draft.Account.InterruptedEnemies.Count < 2) draft.Account.InterruptedEnemies.Add(actor.DefinitionId);
+            if (draft.Account.InterruptedEnemies.Count >= 2 && _catalog.Powers.ContainsKey(new ContentId("N55"))) draft.Account.UnlockedPowers.Add(new ContentId("N55"));
+            int dodged = 0;
+            foreach (var enemy in draft.Combat.Actors)
+            {
+                if (enemy.IsHero) continue;
+                if (enemy.WasDodged) dodged++;
+                if (!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage) continue;
+                if (enemy.DodgedThree && _catalog.Powers.ContainsKey(new ContentId("N12"))) draft.Account.UnlockedPowers.Add(new ContentId("N12"));
+                if (enemy.CappedAccuracy && draft.Account.AccuracyBosses.Count < 3) draft.Account.AccuracyBosses.Add(draft.Run.SelectedStageId);
+            }
+            if (dodged >= 3 && _catalog.Powers.ContainsKey(new ContentId("N56"))) draft.Account.UnlockedPowers.Add(new ContentId("N56"));
+            if (draft.Account.AccuracyBosses.Count >= 2 && _catalog.Powers.ContainsKey(new ContentId("N44"))) draft.Account.UnlockedPowers.Add(new ContentId("N44"));
+            if (draft.Account.AccuracyBosses.Count == 3 && _catalog.Powers.ContainsKey(new ContentId("N60"))) draft.Account.UnlockedPowers.Add(new ContentId("N60"));
             var inertia = new ContentId("A02");
             if (draft.Combat.OpeningAttacks == 6 && _catalog.Powers.ContainsKey(inertia))
                 draft.Account.UnlockedPowers.Add(inertia);
@@ -805,6 +993,11 @@ namespace IBM.Application
             if (_catalog.Powers.ContainsKey(swing) && !_catalog.Stages[draft.Run.SelectedStageId].IsBossStage)
                 foreach (var action in result.Attacks)
                     if (action.HeroRemovedHalfMaxHp) { draft.Account.UnlockedPowers.Add(swing); break; }
+            if (!draft.Combat.Active && _catalog.Stages[draft.Run.SelectedStageId].IsBossStage)
+            {
+                if (_catalog.Powers.ContainsKey(new ContentId("N53")) && CanBuyPrimaryLevels(draft,20)) draft.Account.UnlockedPowers.Add(new ContentId("N53"));
+                if (_catalog.Powers.ContainsKey(new ContentId("N39")) && CanBuyPrimaryLevels(draft,100)) draft.Account.UnlockedPowers.Add(new ContentId("N39"));
+            }
             if (!string.IsNullOrEmpty(draft.Combat.EncounterId.Value))
             {
                 var encounter = _catalog.Encounters[draft.Combat.EncounterId];
@@ -814,6 +1007,10 @@ namespace IBM.Application
                 {
                     var budget = CatalogEncounterRewardPolicy.ComputeExp(encounter, draft, _catalog);
                     bool allKillsInThisStep = draft.Combat.ExpCreditedEnemies.Count == 0;
+                    bool weaponPower = draft.Run.OwnedPowers.Contains(new ContentId("N35")) && draft.Run.EquippedItems.ContainsKey("Weapon");
+                    var priorBuild = (weaponPower || draft.Run.OwnedPowers.Contains(new ContentId("N53"))) &&
+                        draft.Combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Dead && !draft.Combat.ExpCreditedEnemies.Contains(a.InstanceId))
+                            ? draft.Copy() : null;
                     var stepAward = GameNumber.Zero;
                     foreach (var actor in draft.Combat.Actors)
                         if (!actor.IsHero && actor.Life == ActorLifeState.Dead && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
@@ -826,6 +1023,11 @@ namespace IBM.Application
                                 grantedEarlier == expectedEarlier
                                 ? budget.Subtract(grantedEarlier)
                                 : KillShare(budget, count, creditedBefore);
+                            if (weaponPower)
+                            {
+                                var weapon = draft.Run.Inventory.Find(item => item.InstanceId == draft.Run.EquippedItems["Weapon"]);
+                                weapon.WeaponKills = checked(weapon.WeaponKills + 1);
+                            }
                             stepAward = stepAward.Add(award);
                             draft.Revision = checked(draft.Revision + 1);
                         }
@@ -833,6 +1035,7 @@ namespace IBM.Application
                         stepAward = budget;
                     draft.Run.Exp = draft.Run.Exp.Add(stepAward);
                     draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(stepAward);
+                    if (priorBuild != null && !stepAward.IsZero) ReconcilePowerBuild(priorBuild, draft);
                 }
             }
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
@@ -915,13 +1118,38 @@ namespace IBM.Application
                 if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
                     finalExp = finalExp.Add(KillShare(reward.ExpGranted, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
             if (noEarlierCredits) finalExp = reward.ExpGranted;
+            var beforeWallet = !finalExp.IsZero && draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             draft.Run.Exp = draft.Run.Exp.Add(finalExp);
+            if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
             draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
             CollectionRules.Credit(draft,stage,grantedItems);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
             if (stage.IsBossStage)
             {
+                if (_catalog.Powers.ContainsKey(new ContentId("N35")) && draft.Run.EquippedItems.TryGetValue("Weapon", out var weaponInstance))
+                {
+                    if (draft.Run.BossWeaponInstance == weaponInstance && draft.Run.BossWeaponStage != stage.Id)
+                        draft.Account.UnlockedPowers.Add(new ContentId("N35"));
+                    draft.Run.BossWeaponInstance = weaponInstance;
+                    draft.Run.BossWeaponStage = stage.Id;
+                }
+                if (stage.IsBossStage && draft.Combat.Actors.Exists(a => !a.IsHero && EnemyHasTag(_catalog.Enemies[a.DefinitionId], "armored-boss")) &&
+                    draft.Run.EquippedItems.TryGetValue("Weapon",out var equippedWeapon))
+                {
+                    var item = draft.Run.Inventory.Find(x => x.InstanceId == equippedWeapon);
+                    if (item != null && CollectionRules.IsNamedItem(item.DefinitionId))
+                    {
+                        if (string.IsNullOrEmpty(draft.Account.FirstArmoredWeapon.Value))
+                        { draft.Account.FirstArmoredWeapon = item.DefinitionId; draft.Account.FirstArmoredRun = draft.Run.RunId; }
+                        else if (draft.Account.FirstArmoredWeapon != item.DefinitionId && draft.Account.FirstArmoredRun != draft.Run.RunId &&
+                            _catalog.Powers.ContainsKey(new ContentId("N15"))) draft.Account.UnlockedPowers.Add(new ContentId("N15"));
+                    }
+                }
+                var winner = draft.Combat.Actors.Find(a => a.IsHero);
+                if (_catalog.Powers.ContainsKey(new ContentId("N06")) && winner.Hp.Multiply(GameNumber.FromInt64(4)).CompareTo(winner.MaxHp) < 0)
+                    draft.Account.UnlockedPowers.Add(new ContentId("N06"));
+
                 draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
                 draft.Run.CompletedStages.Add(stage.Id);
@@ -1013,6 +1241,34 @@ namespace IBM.Application
                     }
                 }
             }
+            if (draft.Combat.HeroStunned && _catalog.Powers.ContainsKey(new ContentId("N37"))) draft.Account.UnlockedPowers.Add(new ContentId("N37"));
+            if (draft.Combat.RevivedWeakened && _catalog.Powers.ContainsKey(new ContentId("N17"))) draft.Account.UnlockedPowers.Add(new ContentId("N17"));
+            if (draft.Combat.ReflectedSurvived && _catalog.Powers.ContainsKey(new ContentId("N58"))) draft.Account.UnlockedPowers.Add(new ContentId("N58"));
+            if (draft.Combat.EnemyDebuffExpired && _catalog.Powers.ContainsKey(new ContentId("N25")))
+            {
+                draft.Account.CleanVictories = Math.Min(3,draft.Account.CleanVictories+1);
+                if (draft.Account.CleanVictories == 3) draft.Account.UnlockedPowers.Add(new ContentId("N25"));
+            }
+            if (_catalog.Powers.ContainsKey(new ContentId("N48")) && draft.Combat.SurvivedBelowHalf)
+                draft.Account.UnlockedPowers.Add(new ContentId("N48"));
+            if (stage.IsBossStage && draft.Combat.Revived && _catalog.Powers.ContainsKey(new ContentId("N13")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N13"));
+            if (stage.IsBossStage && draft.Combat.LowHealthWindow && _catalog.Powers.ContainsKey(new ContentId("N21")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N21"));
+            if (stage.IsBossStage && draft.Combat.Revived && draft.Combat.Time.Microseconds - draft.Combat.LastRevive.Microseconds <= 10000000 &&
+                _catalog.Powers.ContainsKey(new ContentId("N61"))) draft.Account.UnlockedPowers.Add(new ContentId("N61"));
+            if (stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.ConnectedHits >= 10) && _catalog.Powers.ContainsKey(new ContentId("N63")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N63"));
+            if (stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.HitThree) && _catalog.Powers.ContainsKey(new ContentId("N57")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N57"));
+            if (_catalog.Powers.ContainsKey(new ContentId("N30")) && draft.Combat.Actors.Exists(actor => !actor.IsHero && actor.DebuffedHero))
+            {
+                draft.Account.DebuffVictories = Math.Min(10, draft.Account.DebuffVictories + 1);
+                if (draft.Account.DebuffVictories == 10) draft.Account.UnlockedPowers.Add(new ContentId("N30"));
+            }
+            if (_catalog.Powers.ContainsKey(new ContentId("N42")) && draft.Combat.Effects.Exists(effect =>
+                effect.DefinitionId.Value == "enemy.cast.slow" && effect.ExpiresAt.CompareTo(draft.Combat.Time) > 0))
+                draft.Account.UnlockedPowers.Add(new ContentId("N42"));
             draft.Combat.EncounterRewardClaimed = true;
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
@@ -1081,6 +1337,7 @@ namespace IBM.Application
             if (carry && effects == null)
                 throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
             draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
+
             foreach (var cooldown in _state.Combat.PowerCooldowns)
                 if (cooldown.Value.CompareTo(prepared.Time) > 0)
                     draft.Combat.PowerCooldowns[cooldown.Key] = cooldown.Value;
@@ -1106,6 +1363,12 @@ namespace IBM.Application
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
+            if (draft.Run.BossWeaponInstance != 0 &&
+                (!draft.Run.EquippedItems.TryGetValue("Weapon", out var currentWeapon) || currentWeapon != draft.Run.BossWeaponInstance))
+            {
+                draft.Run.BossWeaponInstance = 0;
+                draft.Run.BossWeaponStage = default;
+            }
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
             draft.Run.CarrySelection.RemoveWhere(id=>!draft.Run.EquippedItems.ContainsValue(id));CarryoverRules.Validate(draft);draft.RecentOperationIds.Add(command.OperationId);

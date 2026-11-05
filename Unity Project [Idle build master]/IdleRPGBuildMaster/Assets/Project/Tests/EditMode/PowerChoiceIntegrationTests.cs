@@ -166,12 +166,76 @@ namespace IBM.Tests.EditMode
             }
         }
 
+        [TestCase("P001")]
+        [TestCase("P002")]
+        [TestCase("P003")]
+        [TestCase("P004")]
+        [TestCase("P005")]
+        [TestCase("P006")]
+        [TestCase("P007")]
+        [TestCase("P008")]
+        [TestCase("P009")]
+        [TestCase("P010")]
+        [TestCase("P011")]
+        [TestCase("P012")]
+        [TestCase("P013")]
+        [TestCase("P014")]
+        [TestCase("P015")]
+        [TestCase("P016")]
+        [TestCase("P017")]
+        [TestCase("P018")]
+        [TestCase("P019")]
+        [TestCase("P020")]
+        [TestCase("P021")]
+        [TestCase("P022")]
+        [TestCase("P023")]
+        [TestCase("P024")]
+        [TestCase("P025")]
         [TestCase("A01")]
         [TestCase("A02")]
         [TestCase("A03")]
         [TestCase("N02")]
         [TestCase("N03")]
         [TestCase("N07")]
+        [TestCase("N28")]
+        [TestCase("N30")]
+        [TestCase("N42")]
+        [TestCase("N06")]
+        [TestCase("N08")]
+        [TestCase("N11")]
+        [TestCase("N13")]
+        [TestCase("N15")]
+        [TestCase("N16")]
+        [TestCase("N17")]
+        [TestCase("N18")]
+        [TestCase("N19")]
+        [TestCase("N20")]
+        [TestCase("N21")]
+        [TestCase("N25")]
+        [TestCase("N37")]
+        [TestCase("N39")]
+        [TestCase("N40")]
+        [TestCase("N48")]
+        [TestCase("N54")]
+        [TestCase("N55")]
+        [TestCase("N58")]
+        [TestCase("N62")]
+        [TestCase("N64")]
+        [TestCase("N32")]
+        [TestCase("N35")]
+        [TestCase("N47")]
+        [TestCase("N49")]
+        [TestCase("N51")]
+        [TestCase("N52")]
+        [TestCase("N53")]
+        [TestCase("N61")]
+        [TestCase("N63")]
+        [TestCase("N09")]
+        [TestCase("N12")]
+        [TestCase("N44")]
+        [TestCase("N56")]
+        [TestCase("N57")]
+        [TestCase("N60")]
         [TestCase("N31")]
         [TestCase("N59")]
         [TestCase("N66")]
@@ -183,7 +247,8 @@ namespace IBM.Tests.EditMode
             var state = State(1);
             var id = new ContentId(power);
             state.Run.PendingPowerOffer[0] = id;
-            state.Run.OwnedPowers.Add(new ContentId("P024"));
+            bool mirror = power != "P024";
+            if (mirror) state.Run.OwnedPowers.Add(new ContentId("P024"));
             var session = new GameSession(state, content);
             var loop = new CatalogGameplayLoop(session, content, balance, new NearestCombatTargetPolicy(),
                 new WeightedPowerOfferPolicy(content, balance), new CatalogEncounterRewardPolicy(content,
@@ -191,7 +256,7 @@ namespace IBM.Tests.EditMode
                 0, 1, 2, 3, 1000);
             loop.Advance(SimDuration.FromSeconds(.1));
             state = session.CaptureAtSafePoint();
-            Set(state.Combat, "MirrorHits", 2);
+            Set(state.Combat, "MirrorHits", mirror ? 2 : 0);
             var codec = new UnityJsonSaveCodec();
             var dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ibm-power-" + Guid.NewGuid().ToString("N"));
             try
@@ -201,7 +266,7 @@ namespace IBM.Tests.EditMode
                 for (int generation = 0; generation < 2; generation++)
                 {
                     var loaded = new SaveCoordinator(codec, new FileSaveStore(dir), content, versions).RestoreOrThrow();
-                    Assert.That(loaded.Combat.MirrorHits, Is.EqualTo(2));
+                    Assert.That(loaded.Combat.MirrorHits, Is.EqualTo(mirror ? 2 : 0));
                     Assert.That(loaded.Run.PendingPowerOffer, Is.EqualTo(new[] {id}));
                     Assert.That(loaded.Account.UnlockedPowers, Does.Contain(id));
                     session = new GameSession(loaded, content);
@@ -214,6 +279,26 @@ namespace IBM.Tests.EditMode
                 var chosen = new SaveCoordinator(codec, new FileSaveStore(dir), content, versions).RestoreOrThrow();
                 Assert.That(chosen.Run.OwnedPowers, Does.Contain(id));
                 Assert.That(chosen.Run.PendingPowerOffer, Is.Empty);
+                Set(chosen.Account,"ResetUnlocked",true);
+                Set(chosen.Run,"HighestResetDepth",100);
+                chosen.Account.ResetUpgrades[new ContentId("powers")] = 1;
+                session = new GameSession(chosen,content);
+                var preparation = session.ReadResetPreparation(balance);
+                Assert.That(preparation.Powers.Any(p => p.Id == power), Is.True);
+                var reset = new ConfirmResetCommand("carry",session.ReadView().Revision,chosen.Run.RunId,preparation.ContextId,
+                    new[] { id },"after-reset",12,new DateTime(2026,1,1,0,0,0,DateTimeKind.Utc));
+                var result = session.Execute(reset,transition,balance,transition);
+                Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied),result.Reason);
+                store.Commit(Encode(session));
+                for (int generation=0;generation<2;generation++)
+                {
+                    var next = new SaveCoordinator(codec,new FileSaveStore(dir),content,versions).RestoreOrThrow();
+                    Assert.That(next.Run.OwnedPowers, Is.EquivalentTo(new[] {id}));
+                    Assert.That(next.Account.UnlockedPowers, Does.Contain(id));
+                    Assert.That(next.Combat.MirrorHits, Is.Zero);
+                    Assert.That(next.Run.FeastExpiries, Is.Empty);
+                    store.Commit(codec.Encode(next,content));
+                }
             }
             finally { if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true); }
         }

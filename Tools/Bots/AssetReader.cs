@@ -102,7 +102,7 @@ internal static class AssetReader
                 if (!map.TryGetValue(field.Name, out var value))
                 {
                     string key = type.Name + "." + field.Name;
-                    if (key == "AffixRecord.multiplier" || key == "EnemyRecord.passiveEffectIds") { AuthoredDefaults.Add(key); continue; }
+                    if (key == "AffixRecord.multiplier" || key == "EnemyRecord.passiveEffectIds" || key == "EnemyRecord.onHitEffectIds") { AuthoredDefaults.Add(key); continue; }
                     throw new FormatException("Missing field " + key);
                 }
                 field.SetValue(instance, Bind(field.FieldType, value));

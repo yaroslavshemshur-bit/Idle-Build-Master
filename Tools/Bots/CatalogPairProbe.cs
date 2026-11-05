@@ -17,6 +17,7 @@ internal static class CatalogPairProbe
         foreach (var stat in Enum.GetValues<PrimaryStatKind>())
             state.Run.PurchasedStats[PrimaryStatProgression.Id(stat)] = purchases;
         foreach (var id in powers) state.Run.OwnedPowers.Add(new ContentId(id));
+        state.Account.UnlockedPowers.UnionWith(state.Run.OwnedPowers);
         return state;
     }
 
@@ -60,6 +61,55 @@ internal static class CatalogPairProbe
         var fights = new List<object>();
         RunFights(engine, builds, true, fights);
         Console.WriteLine(JsonSerializer.Serialize(fights, Program.Json));
+        return 0;
+    }
+
+    public static int ApprovedTrials(string root)
+    {
+        var baseline = new Engine(root);
+        var rows = new List<object>();
+        foreach (var (power,key,coefficient,exponent) in new[] {
+            ("A02","power.momentum.step.A02",25,-2),("A03","power.aim.step.A03",25,-2),
+            ("N08","power.tune.N08.intercept",25,-2),("N13","power.tune.N13.scar",25,-2),
+            ("N15","power.tune.N15.light_reduction",15,-2),("N17","power.tune.N17.hp_loss",2,-1),
+            ("N20","power.tune.N20.debt",4,-1),("N21","power.tune.N21.grace_seconds",3,0),
+            ("N39","power.tune.N39.exp_share",25,-2),("N44","power.tune.N44.penetration_slope",5,-1),
+            ("N32","power.tune.N32.frequency",5,-1),("N07","power.tune.N07.miss_loss",3,0),
+            ("P013","effect:P013.str",1,0),("P013","effect:P013.str",2,0),
+            ("P020","effect:P020.debuff",1,0),("P020","power.tune.P020.frequency",7,-1) })
+        {
+            foreach (bool alternative in new[] {false,true})
+            {
+                var engine = alternative ? new Engine(root,trial:key,trialCoefficient:coefficient,trialExponent:exponent) : baseline;
+                var fights = new List<object>();
+                string partner = power == "N08" ? "P005" : power == "N44" || power == "A03" ? "P009" : "P004";
+                RunFights(engine,new[] {power,partner+"+"+power},true,fights,new[] {2},new[] {4000L});
+                rows.Add(new {power,key,alternative,coefficient,exponent,content=engine.Content.MechanicalHash,balance=engine.Balance.MechanicalHash,fights});
+            }
+        }
+        Console.WriteLine(JsonSerializer.Serialize(rows,Program.Compact));
+        return 0;
+    }
+
+    public static int ApprovedSweep(string root)
+    {
+        var engine = new Engine(root);
+        var combinations = new HashSet<string>(StringComparer.Ordinal) { "" };
+        foreach (var power in engine.Content.Powers.Keys)
+        {
+            string partner = power.Value switch {
+                "N04" => "P022", "N10" => "P009", "N56" => "P017", "N61" => "P025",
+                "N66" => "N35", "N06" => "N11", "N42" => "N06", "N54" => "P013",
+                "N63" => "N54", "P004" => "P001", _ => "P004" };
+            combinations.Add(power.Value);
+            combinations.Add(partner);
+            combinations.Add(power.Value + "+" + partner);
+        }
+        foreach (string build in new[] {"N06+N11+N42","P013+N54+N63","A01+P008","N20+N21+N39","P017+N56","P025+N61"})
+            combinations.Add(build);
+        var fights = new List<object>();
+        RunFights(engine,combinations,true,fights,new[] { 2 },new[] { 4000L }, verifyReload: true);
+        Console.WriteLine(JsonSerializer.Serialize(new { hash = engine.Content.MechanicalHash, count = engine.Content.Powers.Count, fights },Program.Compact));
         return 0;
     }
 
@@ -211,7 +261,7 @@ internal static class CatalogPairProbe
         return 0;
     }
 
-    private static void RunFights(Engine engine, IEnumerable<string> selected, bool controls, List<object> fights, int[] locations=null, long[] budgets=null)
+    private static void RunFights(Engine engine, IEnumerable<string> selected, bool controls, List<object> fights, int[] locations=null, long[] budgets=null, bool verifyReload=false)
     {
         foreach (int location in locations ?? (controls ? new[] { 7, 8 } : new[] { 8 }))
         foreach (long purchases in budgets ?? (controls ? new[] { 1_500_000L, 15_000_000L } : new[] { 15_000_000L }))
@@ -225,11 +275,31 @@ internal static class CatalogPairProbe
             double? firstHitChance = null;
             var sheet = new CatalogHeroStatSnapshotProvider(engine.Content, engine.Balance).Resolve(state);
             bool won = false;
+            int reloads = 0;
+            var initiallyUnlocked = new HashSet<ContentId>(state.Account.UnlockedPowers);
             string error = null;
             while (seconds < 120 && !won)
             {
                 try
                 {
+                    if (verifyReload && (seconds == 1 || seconds == 2 || seconds == 15 || seconds == 31))
+                    {
+                        var snapshot = session.CaptureAtSafePoint();
+                        string bytes = JsonSerializer.Serialize(GameSnapshotDto.FromState(snapshot,engine.Content.MechanicalHash),Program.Compact);
+                        var restored = JsonSerializer.Deserialize<GameSnapshotDto>(bytes,Program.Json).ToState(engine.Content,engine.Versions);
+                        string after = JsonSerializer.Serialize(GameSnapshotDto.FromState(restored,engine.Content.MechanicalHash),Program.Compact);
+                        if (bytes != after) throw new InvalidOperationException("DTO restore changed the saved state.");
+                        var uninterrupted = engine.Restore(snapshot);
+                        engine.Loop(uninterrupted,1000).Advance(SimDuration.FromSeconds(1));
+                        var resumed = engine.Restore(restored);
+                        engine.Loop(resumed,1000).Advance(SimDuration.FromSeconds(1));
+                        var expected = JsonSerializer.Serialize(GameSnapshotDto.FromState(uninterrupted.CaptureAtSafePoint(),engine.Content.MechanicalHash),Program.Compact);
+                        var actual = JsonSerializer.Serialize(GameSnapshotDto.FromState(resumed.CaptureAtSafePoint(),engine.Content.MechanicalHash),Program.Compact);
+                        if (actual != expected) throw new InvalidOperationException("Divergent combat after restore.");
+                        reloads++;
+                        session = engine.Restore(restored);
+                        loop = engine.Loop(session,1000);
+                    }
                     var slice = loop.Advance(SimDuration.FromSeconds(1));
                     if (slice?.HeroWasDowned == true) downs++;
                     if (slice != null)
@@ -251,7 +321,8 @@ internal static class CatalogPairProbe
                 seconds++;
                 won = session.CaptureAtSafePoint().Run.CompletedStages.Contains(state.Run.SelectedStageId);
             }
-            fights.Add(new { combo, seed, location, purchases, seconds, won, downs, error, firstHitChance, heroAttempts, heroHits,
+            var earnedBeforeOwnership = session.CaptureAtSafePoint().Account.UnlockedPowers.Where(id=>!initiallyUnlocked.Contains(id) && !state.Run.OwnedPowers.Contains(id)).Select(id=>id.Value).Order(StringComparer.Ordinal).ToArray();
+            fights.Add(new { combo, earnedBeforeOwnership, seed, location, purchases, seconds, won, downs, reloads, error, firstHitChance, heroAttempts, heroHits,
                 accuracy = sheet.Accuracy.ToBoundedDouble(), aps = sheet.AttacksPerSecond });
         }
     }

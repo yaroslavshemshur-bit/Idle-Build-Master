@@ -20,6 +20,7 @@ namespace IBM.Application
 
         public DerivedStats Resolve(ActorState actor, CombatState combat)
         {
+            double frequency = 1;
             var modifiers = new List<StatModifier>();
             foreach (var active in combat.Effects)
                 if (active.OwnerActorId == actor.InstanceId)
@@ -28,15 +29,16 @@ namespace IBM.Application
                     // Stun and other timed actions may be active on an enemy without
                     // changing its derived stats. Their handlers own those effects.
                     if (effect.Operation != EffectOperation.ModifyStat) continue;
+                    if (effect.Basis == EffectBasis.AttackFrequency) { frequency *= effect.Magnitude.ToBoundedDouble(); continue; }
                     for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
                         effect.StatKind, effect.Magnitude, effect.SourceStat));
                 }
-            if (modifiers.Count == 0 && string.IsNullOrEmpty(actor.SealedPassive.Value)) return Resolve(actor);
+            if (frequency == 1 && modifiers.Count == 0 && string.IsNullOrEmpty(actor.SealedPassive.Value)) return Resolve(actor);
             foreach (var passive in _content.Enemies[actor.DefinitionId].PassiveEffects)
                 if (passive != actor.SealedPassive) modifiers.Add(_content.Effects[passive].AuthoredModifier);
             if (!_content.Enemies[actor.DefinitionId].Primary.HasValue)
                 throw new NotSupportedException("Timed enemy stats require authored primary attributes.");
-            return new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers).ResolveDerived();
+            return new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers, attackRateFactor: frequency).ResolveDerived();
         }
 
         public DerivedStats Resolve(ActorState actor)

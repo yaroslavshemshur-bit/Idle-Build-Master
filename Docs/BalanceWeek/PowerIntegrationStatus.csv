@@ -31,47 +31,47 @@ N01,N01,Удар щитом,stat gate + paired bot fights + DTO reload + localiz
 N02,N02,Брешь,first target hit + timed block debuff and boss gate; localized UI and sprite; combat boundaries pending
 N03,N03,Укрытие,encounter cover and survived hit gate; localized UI and sprite; combat boundaries pending
 N04,N04,Второе дыхание,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
-N06,N06,Перекачка (ранее «Аванс кровью»),planned
+N06,N06,Перекачка (ранее «Аванс кровью»),combat and unlock implemented; verification pending
 N07,N07,Отметина охотника,target streak + separate HP packet and 12-hit gate; localized UI and sprite; combat boundaries pending
-N08,N08,Перехват,planned
-N09,N09,Смена стойки,planned
+N08,N08,Перехват,combat and unlock implemented; verification pending
+N09,N09,Смена стойки,combat + gate + localized UI and sprite; boundary checks pending
 N10,N10,Выверенный удар,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
-N11,N11,Сгусток,planned
-N12,N12,Разрыв ритма,planned
-N13,N13,Незаживающий шрам,planned
-N15,N15,Смена оружия,planned
-N16,N16,Перегрузка,planned
-N17,N17,Линька,planned
-N18,N18,Эстафета,planned
-N19,N19,Эхо приёма,planned
-N20,N20,Кровный договор,planned
-N21,N21,Обратный отсчёт,planned
-N25,N25,Быстрое очищение,planned
-N28,N28,Кровавая жатва,planned
-N30,N30,Сайленс,planned
+N11,N11,Сгусток,combat and unlock implemented; verification pending
+N12,N12,Разрыв ритма,combat + gate + localized UI and sprite; boundary checks pending
+N13,N13,Незаживающий шрам,combat and unlock implemented; verification pending
+N15,N15,Смена оружия,combat and unlock implemented; verification pending
+N16,N16,Перегрузка,combat and unlock implemented; verification pending
+N17,N17,Линька,combat and unlock implemented; verification pending
+N18,N18,Эстафета,combat and unlock implemented; verification pending
+N19,N19,Эхо приёма,combat and unlock implemented; verification pending
+N20,N20,Кровный договор,combat and unlock implemented; verification pending
+N21,N21,Обратный отсчёт,combat and unlock implemented; verification pending
+N25,N25,Быстрое очищение,combat and unlock implemented; verification pending
+N28,N28,Кровавая жатва,run-scoped harvest charge and low-HP kill gate; localized UI and sprite; boundary checks pending
+N30,N30,Сайленс,silence and enemy on-hit casts; account encounter gate; localized UI and sprite; boundary checks pending
 N31,N31,Равновесие,lowest primary bonus + purchase gate + localized UI and sprite; balance pending
-N32,N32,Неподъёмный доспех,planned
-N35,N35,Клятва оружейника,planned
-N37,N37,Резерв дыхания,planned
-N39,N39,Откуп,planned
-N40,N40,Ломаный клинок,planned
-N42,N42,Глухая оборона,planned
-N44,N44,Насквозь,planned
-N47,N47,Два сердца,planned
-N48,N48,Болевая волна,planned
-N49,N49,Текучее тело,planned
-N51,N51,Слепящая вспышка,planned
-N52,N52,Кинетический удар,planned
-N53,N53,Нерастраченный опыт,planned
-N54,N54,Долгое послевкусие,planned
-N55,N55,Рассечение чар,planned
-N56,N56,Смерч,planned
-N57,N57,Кислотный панцирь,planned
-N58,N58,Ясный разум,planned
+N32,N32,Неподъёмный доспех,combat + gate + localized UI and sprite; boundary checks pending
+N35,N35,Клятва оружейника,combat + gate + localized UI and sprite; boundary checks pending
+N37,N37,Резерв дыхания,combat and unlock implemented; verification pending
+N39,N39,Откуп,combat and unlock implemented; verification pending
+N40,N40,Ломаный клинок,combat and unlock implemented; verification pending
+N42,N42,Глухая оборона,post-hit guard barrier and victory under slow gate; localized UI and sprite; boundary checks pending
+N44,N44,Насквозь,combat + gate + localized UI and sprite; boundary checks pending
+N47,N47,Два сердца,combat + gate + localized UI and sprite; boundary checks pending
+N48,N48,Болевая волна,combat and unlock implemented; verification pending
+N49,N49,Текучее тело,combat + gate + localized UI and sprite; boundary checks pending
+N51,N51,Слепящая вспышка,combat + gate + localized UI and sprite; boundary checks pending
+N52,N52,Кинетический удар,combat + gate + localized UI and sprite; boundary checks pending
+N53,N53,Нерастраченный опыт,combat + gate + localized UI and sprite; boundary checks pending
+N54,N54,Долгое послевкусие,combat and unlock implemented; verification pending
+N55,N55,Рассечение чар,combat and unlock implemented; verification pending
+N56,N56,Смерч,combat + gate + localized UI and sprite; boundary checks pending
+N57,N57,Кислотный панцирь,combat + gate + localized UI and sprite; boundary checks pending
+N58,N58,Ясный разум,combat and unlock implemented; verification pending
 N59,N59,Печать забвения,authored enemy passives + fifth hit seal + two-enemy run gate; campaign verification pending
-N60,N60,Безошибочный выстрел,planned
-N61,N61,Ярость возвращения,planned
-N62,N62,Отравленное исцеление,planned
-N63,N63,Ускоренная дуэль,planned
-N64,N64,Пир победителя,planned
+N60,N60,Безошибочный выстрел,combat + gate + localized UI and sprite; boundary checks pending
+N61,N61,Ярость возвращения,combat + gate + localized UI and sprite; boundary checks pending
+N62,N62,Отравленное исцеление,combat and unlock implemented; verification pending
+N63,N63,Ускоренная дуэль,combat + gate + localized UI and sprite; boundary checks pending
+N64,N64,Пир победителя,combat and unlock implemented; verification pending
 N66,N66,Усиление реликвий,named item stat amplification + collection gate + localized UI and sprite; balance pending

@@ -43,7 +43,7 @@ namespace IBM.Presentation.UI
         {
             get
             {
-                if (Locked) return Description;
+                if (Locked) return UnlockHint();
                 var text = GameLocalization.Text(DescriptionKey);
                 return StatusKey == null ? text : GameLocalization.Text(StatusKey) + "\n" + text;
             }
@@ -55,13 +55,17 @@ namespace IBM.Presentation.UI
                 string header=StatusKey==null?"":GameLocalization.Text(StatusKey)+"\n";
                 if(StatusKey=="powers.browser.locked")
                 {
-                    string condition=GameLocalization.Text(Id+".unlock","");
-                    if (Progress.HasValue)
-                        condition += "\n" + UiNumber.Format(Progress.Value.current) + " / " + UiNumber.Format(Progress.Value.required);
-                    return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
+                    return UnlockHint() + "\n" + (Power == null ? GameLocalization.Text(DescriptionKey) : PowerDescriptionText.Format(Power));
                 }
                 return header+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
             }
+        }
+        string UnlockHint()
+        {
+            string condition=GameLocalization.Text(Id+".unlock","");
+            if (Progress.HasValue)
+                condition += "\n" + UiNumber.Format(Progress.Value.current) + " / " + UiNumber.Format(Progress.Value.required);
+            return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
         }
         public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null, (IBM.Domain.GameNumber, IBM.Domain.GameNumber)? progress=null)
         {

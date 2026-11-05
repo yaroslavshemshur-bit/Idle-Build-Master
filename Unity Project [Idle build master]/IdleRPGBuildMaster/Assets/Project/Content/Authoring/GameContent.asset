@@ -9032,6 +9032,9 @@ MonoBehaviour:
     - grunt
     behaviorId: 
   - id: location-01.slot-020.grunt-1
+    onHitEffectIds:
+    - enemy.cast.slow
+    - enemy.cast.focus
     passiveEffectIds:
     - enemy.passive.guard
     - enemy.passive.focus
@@ -10166,6 +10169,9 @@ MonoBehaviour:
     - scout
     behaviorId: 
   - id: location-01.slot-040.scout-1
+    onHitEffectIds:
+    - enemy.cast.slow
+    - enemy.cast.focus
     maxHp:
       coefficient: 527610701
       exponent: -6
@@ -10192,6 +10198,7 @@ MonoBehaviour:
       coefficient: 7809395
       exponent: -6
     tags:
+    - stun-on-hit
     - scout
     behaviorId: 
   - id: location-01.slot-040.scout-2
@@ -10485,6 +10492,10 @@ MonoBehaviour:
     - guard
     behaviorId: 
   - id: location-01.slot-050.guard-1
+    onHitEffectIds:
+    - enemy.cast.slow
+    - enemy.cast.focus
+    - enemy.cast.weaken
     maxHp:
       coefficient: 2957541911
       exponent: -6
@@ -10511,6 +10522,7 @@ MonoBehaviour:
       coefficient: 10910870
       exponent: -6
     tags:
+    - thorns
     - guard
     behaviorId: 
   - id: location-01.slot-051.guard-1
@@ -15977,6 +15989,9 @@ MonoBehaviour:
     tags: []
     behaviorId: 
   - id: location-02.slot-010.armored-1
+    onHitEffectIds:
+    - enemy.cast.slow
+    - enemy.cast.focus
     passiveEffectIds:
     - enemy.passive.focus
     - enemy.passive.guard
@@ -16005,7 +16020,9 @@ MonoBehaviour:
     dexterity:
       coefficient: 6633721835757486
       exponent: -14
-    tags: []
+    tags:
+    - deflect
+    - stun-on-hit
     behaviorId: 
   - id: location-02.slot-010.basic-2
     maxHp:
@@ -16288,6 +16305,10 @@ MonoBehaviour:
     tags: []
     behaviorId: 
   - id: location-02.slot-020.armored-1
+    onHitEffectIds:
+    - enemy.cast.slow
+    - enemy.cast.focus
+    - enemy.cast.weaken
     maxHp:
       coefficient: 35007285625720847
       exponent: -12
@@ -16313,7 +16334,8 @@ MonoBehaviour:
     dexterity:
       coefficient: 12995277518124888
       exponent: -14
-    tags: []
+    tags:
+    - thorns
     behaviorId: 
   - id: location-02.slot-021.armored-1
     maxHp:
@@ -22221,7 +22243,8 @@ MonoBehaviour:
     dexterity:
       coefficient: 28496998794137835
       exponent: -13
-    tags: []
+    tags:
+    - armored-boss
     behaviorId: location-02.quarry-overseer-cycle
   - id: location-03.slot-001.fast-1
     maxHp:
@@ -82882,7 +82905,898 @@ MonoBehaviour:
     sourceStat: 0
     durationSeconds: 0
     cooldownSeconds: 0
+  - id: N28.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N30.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N42.block
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: enemy.cast.slow
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 8
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: enemy.cast.focus
+    recipient: 5
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 11
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: N09.stance
+    recipient: 1
+    basis: 0
+    trigger: 7
+    operation: 17
+    magnitude:
+      coefficient: 5
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N12.ev
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N44.acc
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N56.ev
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N56.dodge
+    recipient: 1
+    basis: 0
+    trigger: 10
+    operation: 1
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 1
+  - id: N57.block
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N57.acid
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 2
+    cooldownSeconds: 0
+  - id: N60.acc
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N32.block
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N35.max
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 5
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N47.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N49.ev
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N49.block
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 7
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N49.tempo
+    recipient: 1
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 1
+    cooldownSeconds: 0
+  - id: N51.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N51.blind
+    recipient: 2
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 2
+    cooldownSeconds: 0
+  - id: N52.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N53.reserve
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 18
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N61.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N61.tempo
+    recipient: 1
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 4
+    cooldownSeconds: 0
+  - id: N63.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N63.hero
+    recipient: 1
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 4
+    cooldownSeconds: 0
+  - id: N63.enemy
+    recipient: 2
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 4
+    cooldownSeconds: 0
+  - id: N06.pump
+    recipient: 1
+    basis: 0
+    trigger: 14
+    operation: 19
+    magnitude:
+      coefficient: 5
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N08.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N11.regen
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N13.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N15.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N16.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N17.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N18.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N19.acc
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N20.regen
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N21.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N25.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N37.regen
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N39.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N40.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N48.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N48.regen
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 75
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N54.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N55.acc
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N58.acc
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N62.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N64.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: enemy.cast.weaken
+    recipient: 2
+    basis: 0
+    trigger: 2
+    operation: 0
+    magnitude:
+      coefficient: 8
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 30
+    cooldownSeconds: 0
   powers:
+  - id: N06
+    effectIds:
+    - N06.pump
+  - id: N08
+    effectIds:
+    - N08.str
+  - id: N11
+    effectIds:
+    - N11.regen
+  - id: N13
+    effectIds:
+    - N13.vit
+  - id: N15
+    effectIds:
+    - N15.agi
+  - id: N16
+    effectIds:
+    - N16.str
+  - id: N17
+    effectIds:
+    - N17.vit
+  - id: N18
+    effectIds:
+    - N18.dex
+  - id: N19
+    effectIds:
+    - N19.acc
+  - id: N20
+    effectIds:
+    - N20.regen
+  - id: N21
+    effectIds:
+    - N21.vit
+  - id: N25
+    effectIds:
+    - N25.vit
+  - id: N37
+    effectIds:
+    - N37.regen
+  - id: N39
+    effectIds:
+    - N39.vit
+  - id: N40
+    effectIds:
+    - N40.str
+  - id: N48
+    effectIds:
+    - N48.vit
+    - N48.regen
+  - id: N54
+    effectIds:
+    - N54.dex
+  - id: N55
+    effectIds:
+    - N55.acc
+  - id: N58
+    effectIds:
+    - N58.acc
+  - id: N62
+    effectIds:
+    - N62.dex
+  - id: N64
+    effectIds:
+    - N64.vit
+  - id: N32
+    effectIds:
+    - N32.block
+  - id: N35
+    effectIds:
+    - N35.max
+  - id: N47
+    effectIds:
+    - N47.vit
+  - id: N49
+    effectIds:
+    - N49.ev
+    - N49.block
+    - N49.tempo
+  - id: N51
+    effectIds:
+    - N51.dex
+    - N51.blind
+  - id: N52
+    effectIds:
+    - N52.agi
+  - id: N53
+    effectIds:
+    - N53.reserve
+  - id: N61
+    effectIds:
+    - N61.agi
+    - N61.tempo
+  - id: N63
+    effectIds:
+    - N63.vit
+    - N63.hero
+    - N63.enemy
+  - id: N09
+    effectIds:
+    - N09.stance
+  - id: N12
+    effectIds:
+    - N12.ev
+  - id: N44
+    effectIds:
+    - N44.acc
+  - id: N56
+    effectIds:
+    - N56.ev
+    - N56.dodge
+  - id: N57
+    effectIds:
+    - N57.block
+    - N57.acid
+  - id: N60
+    effectIds:
+    - N60.acc
+  - id: N28
+    effectIds:
+    - N28.str
+  - id: N30
+    effectIds:
+    - N30.dex
+  - id: N42
+    effectIds:
+    - N42.block
   - id: N59
     effectIds:
     - N59.dex
