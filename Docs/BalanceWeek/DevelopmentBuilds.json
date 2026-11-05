@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-05",
+  "branch": "dev",
+  "engineMerge": "0558539",
+  "androidBuildFix": "ba550e0",
+  "unity": "6000.6.5f1",
+  "options": [
+    "Development",
+    "DetailedBuildReport"
+  ],
+  "engineTests": {
+    "passed": 2276,
+    "failed": 0
+  },
+  "windows": {
+    "sourceCommit": "0558539",
+    "target": "StandaloneWindows64",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 4,
+    "buildTimeMs": 88602,
+    "zip": "Builds/Development-79Powers/IdleBuildMaster-Windows-Development.zip",
+    "bytes": 197445614,
+    "sha256": "a531fda16cfbcec0ea5dfd71467c481df0e4f06fffccc136f4da2e1251f6c3a5",
+    "verification": {
+      "WindowsDevelopmentPlayerMatches": true,
+      "sha256": "3AF47DB95147E714455A0E9727F12A0279132B4AC69BB0A6C029D5D0466AC1FD",
+      "peMachine": "0x8664",
+      "newPowerEffectDefinitions": {
+        "N67.fury": "sharedassets0.assets",
+        "N68.minimum": "sharedassets0.assets",
+        "N69.minimum": "sharedassets0.assets"
+      }
+    }
+  },
+  "android": {
+    "sourceCommit": "ba550e0",
+    "target": "Android",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 1,
+    "buildTimeMs": 138058,
+    "apk": "Builds/Development-79Powers/Android/IdleBuildMaster-Development.apk",
+    "bytes": 182466402,
+    "sha256": "5953340f66353b9153688d9dfd4b686acc6ea9327f7db00731b07c425cc4b195",
+    "package": "com.yagames.idlebuildmaster",
+    "architecture": "arm64-v8a",
+    "backend": "IL2CPP",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "debuggable": true,
+    "signatureVerified": true,
+    "signatureScheme": "v2",
+    "signer": "Android Debug"
+  },
+  "limitations": [
+    "No device or Player gameplay run by the agent.",
+    "Build binaries and full build reports remain ignored under Builds/.",
+    "Transient font/URP build caches restored to committed authoring data."
+  ]
+}

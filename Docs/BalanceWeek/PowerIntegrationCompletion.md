@@ -1,6 +1,6 @@
 # Интеграция 79 сил — 5 ноября 2026
 
-Интеграция завершена. Итоговый свод: **2276/2276 EditMode, 0 ошибок**. Ветка: feature/approved-power-roster. Основной контракт: [PowerIntegrationHandoff.md](PowerIntegrationHandoff.md).
+Интеграция завершена. Итоговый свод: **2276/2276 EditMode, 0 ошибок**. Интеграция перенесена из feature/approved-power-roster в dev (merge 0558539). [Development-билды Windows и Android](DevelopmentBuilds.md). Основной контракт: [PowerIntegrationHandoff.md](PowerIntegrationHandoff.md).
 
 ## Что интегрировано
 

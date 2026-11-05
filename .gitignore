@@ -1,6 +1,7 @@
 # Unity-generated data. Keep Assets (including .meta), Packages and ProjectSettings.
 **/[Ll]ibrary/
 **/[Tt]emp/
+**/.utmp/
 **/[Oo]bj/
 **/[Ll]ogs/
 **/[Bb]uild/
