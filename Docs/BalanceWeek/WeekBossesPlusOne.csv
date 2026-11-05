@@ -1,0 +1,13 @@
+build,seed,reached,defeated,max_depth,end_depth,resets,exp_factor,first_boss1_active_min,first_boss2_active_min,first_boss3_active_min,best_run_powers
+accuracy,1,2,2,161,143,9,9,18.45,307.58,,N01 N30 P003 P017
+accuracy,2,2,2,161,144,7,9,19.5,247.25,,N02 N28 P001 P017
+balanced,1,2,2,145,108,10,8,22.07,402.62,,N01 N02 P001
+balanced,2,2,1,140,124,13,8,10.13,,,A01 N42 P001
+shield,1,2,1,140,83,13,8,20.03,,,N01 P001 P004
+shield,2,2,1,140,131,13,8,12.42,,,N01 P001 P004
+strength,1,1,1,110,58,9,5,321.45,,,N28 P001 P013
+strength,2,1,1,119,97,9,6,62.52,,,P001 P008 P013
+tempo,1,2,2,153,142,12,9,8.78,375.57,,A03 N30 N32 P015
+tempo,2,2,1,140,39,11,8,30.12,,,N52 P002 P015
+wither,1,2,2,159,159,10,8,38.75,403.12,,N01 N10 P001 P020
+wither,2,2,2,161,120,12,9,19.5,329.45,,N01 N10 P001 P020

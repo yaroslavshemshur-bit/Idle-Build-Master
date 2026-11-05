@@ -11,18 +11,58 @@ internal sealed class Policy(Config config)
     string observedRun,observedStage;long observedClears=-1,lastStageProgress,farmUntil;bool recovering;
     string stallRun, stallStage;
     long stallClears, progressActiveTime;
+    string stallEncounter;
+    GameNumber? lowestEnemyHp;
+    GameNumber enemyFinishingHp;
+    long? lastEnemyProgress;
+
+    void ObservePushProgress(Observation o, long activeTime)
+    {
+        var hero = o.Hero;
+        if (stallRun != hero.RunId || stallStage != o.World.CurrentStageId ||
+            stallClears != hero.Clears || stallEncounter != hero.EncounterId)
+        {
+            stallRun = hero.RunId;
+            stallStage = o.World.CurrentStageId;
+            stallClears = hero.Clears;
+            stallEncounter = hero.EncounterId;
+            progressActiveTime = activeTime;
+            lowestEnemyHp = null;
+            lastEnemyProgress = null;
+        }
+        if (!hero.EncounterActive) return;
+        var remaining = GameNumber.Zero;
+        var maximum = GameNumber.Zero;
+        bool hasEnemy = false;
+        foreach (var actor in hero.Actors)
+        {
+            if (actor.Hero) continue;
+            hasEnemy = true;
+            remaining = remaining.Add(actor.Hp);
+            maximum = maximum.Add(actor.MaxHp);
+        }
+        if (!hasEnemy) return;
+        if (lowestEnemyHp.HasValue)
+        {
+            // Chipping away HP that the enemy has already regenerated is not net progress.
+            if (remaining.CompareTo(lowestEnemyHp.Value) >= 0) return;
+            // An ordinary pack should not keep a weak run alive for an entire
+            // session. Give it a finishing window; always respect boss progress.
+            if (hero.IsBoss || remaining.CompareTo(enemyFinishingHp) <= 0)
+            {
+                progressActiveTime = activeTime;
+                lastEnemyProgress = activeTime;
+            }
+        }
+        else enemyFinishingHp = maximum.Multiply(GameNumber.Create(1,-1));
+        lowestEnemyHp = remaining;
+    }
     static readonly (string first,string second)[] Pairs = [("P004","N01"),("P004","N04"),("P022","N04"),("P009","N10"),("P017","P020"),("P001","P008"),("P003","P017")];
     static readonly (string first,string second)[] SchoolPairs = [("P018","P033"),("P022","P052"),("P004","P033"),("P004","P052"),("P017","P067"),("P002","P067"),("P009","P093"),("P067","P093")];
     public Intent Decide(Observation o, long time, long lastPurchase, long lastReset, long activeTime=0)
     {
         var h = o.Hero;
-        if (config.ResetOnStallSeconds > 0 && (stallRun != h.RunId || stallStage != o.World.CurrentStageId || stallClears != h.Clears))
-        {
-            stallRun = h.RunId;
-            stallStage = o.World.CurrentStageId;
-            stallClears = h.Clears;
-            progressActiveTime = activeTime;
-        }
+        if (config.ResetOnStallSeconds > 0) ObservePushProgress(o, activeTime);
         if (o.WorldComplete && config.CampaignGoal == "account_lifecycle" && config.PostWorldAction == "wait") return null;
         if (h.PowerOffer.Count > 0)
         {
@@ -95,7 +135,9 @@ internal sealed class Policy(Config config)
         if (config.ResetOnStallSeconds > 0 && o.Reset.CanReset && !config.ResetOnlyAfterWorld && !o.WorldComplete
             && activeTime-progressActiveTime >= config.ResetOnStallSeconds * 1_000_000L)
             return new("reset","stall");
-        if (o.Reset.CanReset && (!config.ResetOnlyAfterWorld||o.WorldComplete) && o.Reset.Reward.CompareTo(GameNumber.Zero) > 0 && time - lastReset >= config.ResetIntervalSeconds * 1_000_000L)
+        bool progressingBoss = h.IsBoss && h.EncounterActive && lastEnemyProgress.HasValue &&
+            activeTime - lastEnemyProgress.Value < config.ResetOnStallSeconds * 1_000_000L;
+        if (o.Reset.CanReset && !progressingBoss && (!config.ResetOnlyAfterWorld||o.WorldComplete) && o.Reset.Reward.CompareTo(GameNumber.Zero) > 0 && time - lastReset >= config.ResetIntervalSeconds * 1_000_000L)
             return new("reset");
         if (config.FarmStage.Length > 0 && (o.World.AutoPush || o.World.CurrentStageId != config.FarmStage)
             && o.World.Locations.SelectMany(x => x.Stages).Any(x => x.Id == config.FarmStage && !x.Boss && x.Completed && x.Accessible))

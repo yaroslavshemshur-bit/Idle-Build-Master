@@ -1,0 +1,2513 @@
+[
+  {
+    "build": "accuracy",
+    "seed": 1,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "N10",
+        "P017",
+        "P009",
+        "A03",
+        "N56",
+        "P003"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "DD41081AFC9CD2E454F922F8CDBD11EC4B2E9980D65E1FE2B41D432DD1068061",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 10,
+      "location-02.boss": 3,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 18.45,
+        "day": 1,
+        "powers": [
+          "N07",
+          "P001",
+          "P003"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 307.58,
+        "day": 6,
+        "powers": [
+          "N30",
+          "P003",
+          "P017"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 106,
+        "powers": [
+          "N02",
+          "N07",
+          "P001",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N07",
+          "P001",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N07",
+          "N31",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 124,
+        "powers": [
+          "A01",
+          "N02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N07",
+          "P003",
+          "P009"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 123,
+        "powers": [
+          "N01",
+          "N28",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N30",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 161,
+        "powers": [
+          "N01",
+          "N30",
+          "P003",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 149,
+        "powers": [
+          "A02",
+          "N12",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 143,
+        "powers": [
+          "N01",
+          "N02",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P017",
+      "P009",
+      "P003"
+    ],
+    "preferredTaken": [
+      "P017",
+      "P009",
+      "P003"
+    ],
+    "expLevel": 8
+  },
+  {
+    "build": "accuracy",
+    "seed": 2,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "N10",
+        "P017",
+        "P009",
+        "A03",
+        "N56",
+        "P003"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "3C203561D3B7675F27C0DC390FE24D6384D2D562F2A6B54FBAF5A59EC6CEC0E4",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 8,
+      "location-02.boss": 3,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 19.5,
+        "day": 1,
+        "powers": [
+          "N07",
+          "P001",
+          "P003"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 247.25,
+        "day": 5,
+        "powers": [
+          "N02",
+          "N28",
+          "P001"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 115,
+        "powers": [
+          "N07",
+          "N51",
+          "P001",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 115,
+        "powers": [
+          "N07",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "A01",
+          "N02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "N12",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 161,
+        "powers": [
+          "N02",
+          "N28",
+          "P001",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 125,
+        "powers": [
+          "N01",
+          "N30",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 161,
+        "powers": [
+          "N01",
+          "N30",
+          "P003",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 144,
+        "powers": [
+          "A02",
+          "N12",
+          "P003"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P017",
+      "P003"
+    ],
+    "preferredTaken": [
+      "P017",
+      "P003"
+    ],
+    "expLevel": 8
+  },
+  {
+    "build": "balanced",
+    "seed": 1,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "8A4B6E2975BD3418ACAFAD8C8C6B1C1B60C63E7793DC0F9B7B602AD0EBFC5139",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 11,
+      "location-02.boss": 1,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 22.07,
+        "day": 1,
+        "powers": [
+          "N07",
+          "N42",
+          "P001"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 402.62,
+        "day": 7,
+        "powers": [
+          "N01",
+          "N02",
+          "P001"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 95,
+        "powers": [
+          "N07",
+          "N42",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "N63",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "N28",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 139,
+        "powers": [
+          "A01",
+          "A03",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N12",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N30",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 121,
+        "powers": [
+          "N01",
+          "N31",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 121,
+        "powers": [
+          "N31",
+          "P001",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N28",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 145,
+        "powers": [
+          "N01",
+          "N02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 108,
+        "powers": [
+          "N01",
+          "N30",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [],
+    "preferredTaken": [],
+    "expLevel": 7
+  },
+  {
+    "build": "balanced",
+    "seed": 2,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "A5EF5C3CDD0DEA30AF2EC1E99A29E6636CF95126539A5DC212678BBE2C9FF241",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 14,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 10.13,
+        "day": 1,
+        "powers": [
+          "A02",
+          "P001",
+          "P002"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N49",
+          "P001",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A03",
+          "N28",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "A01",
+          "A03",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 124,
+        "powers": [
+          "N02",
+          "N31",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N31",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "N31",
+          "P001",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N28",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 138,
+        "powers": [
+          "N01",
+          "N02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 135,
+        "powers": [
+          "N01",
+          "N30",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 123,
+        "powers": [
+          "A03",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "A01",
+          "N42",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "A02",
+          "A03",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 124,
+        "powers": [
+          "N02",
+          "N28",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [],
+    "preferredTaken": [],
+    "expLevel": 7
+  },
+  {
+    "build": "shield",
+    "seed": 1,
+    "config": {
+      "Strategy": "hybrid",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "N01",
+        "P018",
+        "P004",
+        "N04",
+        "P022"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "D5A8A297349A95D26B34F3C3971769B7B039A9D0B59F008303F914C5C9BFA66C",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 14,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 20.03,
+        "day": 1,
+        "powers": [
+          "N07",
+          "N42",
+          "P001"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 93,
+        "powers": [
+          "N07",
+          "N42",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 117,
+        "powers": [
+          "N02",
+          "N63",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A03",
+          "N30",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "A01",
+          "A03",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "A03",
+          "N30",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N02",
+          "N30",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N31",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 109,
+        "powers": [
+          "N30",
+          "P001",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N12",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N01",
+          "N02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "N01",
+          "P001",
+          "P004"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 121,
+        "powers": [
+          "A03",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 115,
+        "powers": [
+          "A01",
+          "P001",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 83,
+        "powers": [
+          "N01",
+          "P002"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "N01",
+      "P018",
+      "P004"
+    ],
+    "preferredTaken": [
+      "N01",
+      "P018",
+      "P004"
+    ],
+    "expLevel": 7
+  },
+  {
+    "build": "shield",
+    "seed": 2,
+    "config": {
+      "Strategy": "hybrid",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "N01",
+        "P018",
+        "P004",
+        "N04",
+        "P022"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "A2DEE16D7613D70A3AAFF9ED6DA54349BF14096269C2175F9F2E8EC2853254C9",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 14,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 12.42,
+        "day": 1,
+        "powers": [
+          "A02",
+          "P001",
+          "P002"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N28",
+          "P001",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A03",
+          "N28",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "A03",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "P003",
+          "P004"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N01",
+          "N28",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N31",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 109,
+        "powers": [
+          "N30",
+          "P001",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N12",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N04",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "N01",
+          "P001",
+          "P004"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "A03",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 115,
+        "powers": [
+          "A01",
+          "P001",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "P002",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 131,
+        "powers": [
+          "N04",
+          "N28",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "N01",
+      "P018",
+      "P004",
+      "N04"
+    ],
+    "preferredTaken": [
+      "N01",
+      "P018",
+      "P004",
+      "N04"
+    ],
+    "expLevel": 7
+  },
+  {
+    "build": "strength",
+    "seed": 1,
+    "config": {
+      "Strategy": "specialist",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P013",
+        "P001",
+        "P008",
+        "P014"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "B9D81778D3B9998D263C2266E286226C06106C732345DC423C8337E630314E8D",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss"
+    ],
+    "wins": {
+      "location-01.boss": 2,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 321.45,
+        "day": 6,
+        "powers": [
+          "N28",
+          "P001"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 66,
+        "powers": [
+          "N07",
+          "N49",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 70,
+        "powers": [
+          "P001",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 70,
+        "powers": [
+          "A02",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 70,
+        "powers": [
+          "A01",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 70,
+        "powers": [
+          "A03",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 49,
+        "powers": [
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 49,
+        "powers": [
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 110,
+        "powers": [
+          "N28",
+          "P001",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 82,
+        "powers": [
+          "A01",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 58,
+        "powers": [
+          "N01",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P013",
+      "P001",
+      "P014"
+    ],
+    "preferredTaken": [
+      "P013",
+      "P001"
+    ],
+    "expLevel": 4
+  },
+  {
+    "build": "strength",
+    "seed": 2,
+    "config": {
+      "Strategy": "specialist",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P013",
+        "P001",
+        "P008",
+        "P014"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "E7D8566C6737C0403ED65376F4429588B7CA4AAC9888DE43D8464E7C63957B26",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss"
+    ],
+    "wins": {
+      "location-01.boss": 7,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 62.52,
+        "day": 2,
+        "powers": [
+          "N07",
+          "P001"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 70,
+        "powers": [
+          "N07",
+          "P001",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 77,
+        "powers": [
+          "N07",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 49,
+        "powers": [
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 78,
+        "powers": [
+          "N02",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 81,
+        "powers": [
+          "N30",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 70,
+        "powers": [
+          "N32",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "P001",
+          "P008",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 81,
+        "powers": [
+          "A01",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 99,
+        "powers": [
+          "N01",
+          "P001"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 97,
+        "powers": [
+          "N01",
+          "P001"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P013",
+      "P001",
+      "P008",
+      "P014"
+    ],
+    "preferredTaken": [
+      "P013",
+      "P001",
+      "P008"
+    ],
+    "expLevel": 5
+  },
+  {
+    "build": "tempo",
+    "seed": 1,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P002",
+        "A02",
+        "N52",
+        "N07",
+        "P015",
+        "P016"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "8A61165517404322E4F83E20A568F9665BB25E9CD019C9AFFD8CB6DC3EC00826",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 13,
+      "location-02.boss": 2,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 8.78,
+        "day": 1,
+        "powers": [
+          "A02",
+          "P002",
+          "P015"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 375.57,
+        "day": 7,
+        "powers": [
+          "A03",
+          "N30",
+          "P015"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "A03",
+          "P002",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "N02",
+          "P001",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A03",
+          "N28",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "A03",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "A03",
+          "N28",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "N02",
+          "N31",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "N02",
+          "N42",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N32",
+          "P002",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N28",
+          "N52",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N07",
+          "P002",
+          "P016"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 124,
+        "powers": [
+          "N02",
+          "N30",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 153,
+        "powers": [
+          "A03",
+          "N30",
+          "N32",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 142,
+        "powers": [
+          "A01",
+          "N42",
+          "P015"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P002",
+      "A02",
+      "N52",
+      "N07",
+      "P015",
+      "P016"
+    ],
+    "preferredTaken": [
+      "P002",
+      "A02",
+      "N52",
+      "N07",
+      "P015",
+      "P016"
+    ],
+    "expLevel": 8
+  },
+  {
+    "build": "tempo",
+    "seed": 2,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P002",
+        "A02",
+        "N52",
+        "N07",
+        "P015",
+        "P016"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "C1014F83E8A83B8D1D7363A2D09962AA8C94C0B23E3E3B7196CD2C3A6E96F9FE",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 11,
+      "location-02.boss": 0,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 30.12,
+        "day": 1,
+        "powers": [
+          "A03",
+          "N49",
+          "P002"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 106,
+        "powers": [
+          "A03",
+          "N32",
+          "N49",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 111,
+        "powers": [
+          "N02",
+          "N28",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "A03",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N02",
+          "N28",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "N52",
+          "P002",
+          "P015"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "N02",
+          "N42",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 123,
+        "powers": [
+          "N32",
+          "P002",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "A02",
+          "P002",
+          "P016"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N07",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N01",
+          "N30",
+          "P002"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 140,
+        "powers": [
+          "A03",
+          "P015",
+          "P016"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 39,
+        "powers": [
+          "P015"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P002",
+      "A02",
+      "N52",
+      "N07",
+      "P015",
+      "P016"
+    ],
+    "preferredTaken": [
+      "P002",
+      "A02",
+      "N52",
+      "N07",
+      "P015",
+      "P016"
+    ],
+    "expLevel": 7
+  },
+  {
+    "build": "wither",
+    "seed": 1,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 1,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P020",
+        "P017",
+        "P013",
+        "P009",
+        "P003",
+        "P016"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "D5EA3C6466B6BC6EBF6A3B5063DF0DB60C891FDCACA8EF80C6F7F41C3A20EDA3",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 11,
+      "location-02.boss": 1,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 38.75,
+        "day": 1,
+        "powers": [
+          "N28",
+          "P003",
+          "P013"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 403.12,
+        "day": 7,
+        "powers": [
+          "N01",
+          "P001",
+          "P020"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 93,
+        "powers": [
+          "N28",
+          "P003",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 115,
+        "powers": [
+          "N07",
+          "P001",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N02",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "A03",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "P009",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N30",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N31",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 107,
+        "powers": [
+          "N31",
+          "P003",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 124,
+        "powers": [
+          "A02",
+          "P003",
+          "P009"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 139,
+        "powers": [
+          "N02",
+          "P001",
+          "P016"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 159,
+        "powers": [
+          "N01",
+          "N10",
+          "P001",
+          "P020"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P020",
+      "P013",
+      "P009",
+      "P003",
+      "P016"
+    ],
+    "preferredTaken": [
+      "P020",
+      "P013",
+      "P009",
+      "P003",
+      "P016"
+    ],
+    "expLevel": 7
+  },
+  {
+    "build": "wither",
+    "seed": 2,
+    "config": {
+      "Strategy": "balanced",
+      "Seed": 2,
+      "Activity": "offline",
+      "ActiveSeconds": 1200,
+      "CycleSeconds": 28800,
+      "VirtualSeconds": 604800,
+      "MaxActions": 1000000,
+      "MaxEvents": 2000000,
+      "MaxSteps": 2000000,
+      "WallSeconds": 1200,
+      "LogLimit": 1200,
+      "Specialty": "Strength",
+      "PreferPrimaryAffixes": false,
+      "BuyMax": true,
+      "PurchaseIntervalSeconds": 5,
+      "ResetIntervalSeconds": 604801,
+      "ResetOnStallSeconds": 180,
+      "PreferPowerPairs": false,
+      "ProbeSchoolPairs": false,
+      "AvoidOfferedPower": "",
+      "ReserveMultiple": 1,
+      "PowerPriority": [
+        "P020",
+        "P017",
+        "P013",
+        "P009",
+        "P003",
+        "P016"
+      ],
+      "CampaignGoal": "account_lifecycle",
+      "PostWorldAction": "farm_reset",
+      "TimeService": "verified_stub",
+      "AdService": "unavailable",
+      "DailyClaims": true,
+      "CarrySlots": 0,
+      "UseCarryAd": false,
+      "UseOfflineAd": false,
+      "ResetOnlyAfterWorld": false,
+      "FarmStage": "",
+      "ShopPriority": [],
+      "ResetUpgradePriority": [
+        "powers",
+        "exp",
+        "str",
+        "vit",
+        "agi",
+        "dex"
+      ],
+      "StalledFarmAfterSeconds": 0,
+      "StalledFarmSeconds": 600
+    },
+    "source": "01902332A06345B4AA4043674D741660EA17F6E42DC0AADCC0D8941A1610D26A",
+    "content": "c95c45bc2911ae6219aacd79f0ecb32c986ea872c79a9ff1ade259872642cf4b",
+    "balance": "517ccf1b872d40a1a5cbd55d89b2baba43bf4f400e938e586d41cc302c41f368",
+    "reset": "9da9767e4450f2d342a7a9c4b2c62cef031f9c33f28315921bf31f6ecd75fcb1",
+    "digest": "019C439F4C6855C17717CD78ABA475B114A33F8ADC787B236AC193FA4482B3C1",
+    "activeMin": 420.0,
+    "stop": "virtual_limit",
+    "rejected": 0,
+    "entries": [
+      "location-01.boss",
+      "location-02.boss"
+    ],
+    "wins": {
+      "location-01.boss": 13,
+      "location-02.boss": 1,
+      "location-03.boss": 0,
+      "location-04.boss": 0,
+      "location-05.boss": 0,
+      "location-06.boss": 0,
+      "location-07.boss": 0,
+      "location-08.boss": 0
+    },
+    "firstWins": {
+      "location-01.boss": {
+        "activeMin": 19.5,
+        "day": 1,
+        "powers": [
+          "N07",
+          "P001",
+          "P003"
+        ]
+      },
+      "location-02.boss": {
+        "activeMin": 329.45,
+        "day": 6,
+        "powers": [
+          "N01",
+          "P001",
+          "P020"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "depth": 115,
+        "powers": [
+          "N07",
+          "N51",
+          "P001",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 115,
+        "powers": [
+          "N07",
+          "N28",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "A03",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "P003",
+          "P009",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "N01",
+          "N28",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 121,
+        "powers": [
+          "P003",
+          "P009",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 103,
+        "powers": [
+          "N30",
+          "P003",
+          "P018"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A02",
+          "N12",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 122,
+        "powers": [
+          "N02",
+          "P001",
+          "P017"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 161,
+        "powers": [
+          "N01",
+          "N10",
+          "P001",
+          "P020"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "A03",
+          "N28",
+          "P013"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 119,
+        "powers": [
+          "A01",
+          "N42",
+          "P003"
+        ],
+        "reason": "stall"
+      },
+      {
+        "depth": 120,
+        "powers": [
+          "P013",
+          "P016",
+          "P017"
+        ],
+        "reason": "end"
+      }
+    ],
+    "preferredOffered": [
+      "P020",
+      "P017",
+      "P013",
+      "P009",
+      "P003",
+      "P016"
+    ],
+    "preferredTaken": [
+      "P020",
+      "P017",
+      "P013",
+      "P009",
+      "P003",
+      "P016"
+    ],
+    "expLevel": 8
+  }
+]
