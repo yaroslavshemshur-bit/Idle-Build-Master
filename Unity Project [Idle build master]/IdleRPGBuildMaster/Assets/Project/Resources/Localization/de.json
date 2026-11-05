@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "Standort 1, Stufen 1–5: unabhängige Chance von 5 % pro abgeschlossenem Kampf."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "Ort 2, Stufen 1–5: unabhängig, Chance von 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "Standort 3, Stufen 1–5: unabhängig 5 % Chance pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "Standort 4, Stufen 1–5: unabhängig 5 % Chance pro abgeschlossenem Kampf."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C008.effect",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "Standort 1-6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "Standort 1-6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "Standort 2-6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "Standort 2-6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "Standort 5-1–5: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "Standort 5–6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "Standort 6-1–5: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "Standort 6–6–10: 5 % pro abgeschlossenem Kampf."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "Standort 7-1–5: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "Standort 7-6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "Standort 8-1–5: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "Standort 8–6–10: 5 % pro abgeschlossener Schlacht."
+      "text": "Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."
     },
     {
       "key": "C024.effect",
@@ -17057,6 +17057,13 @@
     {"key":"N69.minimum.format","text":"Ersetzt den Minimalschaden durch die endgültige Genauigkeit. Ersetzt auch Geschicklichkeit den Minimalschaden, gilt der höhere Wert. Der Maximalschaden steigt bei Bedarf auf diesen Mindestwert."},
     {"key":"N69.unlock","text":"Erreiche 10.000 Genauigkeit und besiege den Steinbruchaufseher, in beliebiger Reihenfolge."},
     {"key":"N69.bossProgress","text":"Steinbruchaufseher {count}/1"},
-    {"key": "r03.total.multiplier", "text": "Gesamtmultiplikator"}
+    {"key": "r03.total.multiplier", "text": "Gesamtmultiplikator"},
+    {"key":"shop.product.auto-sell.name","text":"Automatisch verkaufen"},
+    {"key":"shop.product.auto-sell.description","text":"Verkauft Beute unter der gewählten Stufe automatisch, auch einzigartige Gegenstände. Kauf und Grenzwert bleiben nach einem Reset erhalten."},
+    {"key":"shop.auto-sell.level","text":"Verkaufen unter Stufe"},
+    {"key":"shop.auto-sell.off","text":"0 — aus"},
+    {"key":"equipment.rarity.Unique","text":"Einzigartig"},
+    {"key":"equipment.unique.locations","text":"Alle Gebiete"},
+    {"key":"equipment.unique.source","text":"Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."}
   ]
 }

@@ -72,7 +72,7 @@ namespace IBM.Presentation.UI
             allBonuses.onClick.AddListener(()=>{bonuses=true;detailId=null;OpenDetail();});
             claimAll.onClick.AddListener(()=>{if(allGuard.Consume())ClaimAll();});back.onClick.AddListener(CloseDetail);
             source.onClick.AddListener(()=>{var row=Find(detailId);if(row==null)return;
-                if(row.SourceImplemented&&row.Definition.SourceStageId!=null&&SourceRequested!=null)SourceRequested.Invoke(row.Definition.SourceStageId);
+                if(!row.Definition.Unique&&row.SourceImplemented&&row.Definition.SourceStageId!=null&&SourceRequested!=null)SourceRequested.Invoke(row.Definition.SourceStageId);
                 else Inspect?.Invoke(GameLocalization.Text(detailId),Source(row));});
             detailAction.onClick.AddListener(()=>{var row=Find(detailId);if(row!=null&&detailGuard.Consume())Claim(row.Definition.Id,row.Claimed+1);});
             clearFilter.onClick.AddListener(()=>SetFilter(0));
@@ -174,6 +174,7 @@ namespace IBM.Presentation.UI
         static void Top(RectTransform r,float x,float y,float w,float h){r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);}
         public static string ShortSource(CollectionDefinition track)
         {
+            if(track.Unique)return GameLocalization.Text("equipment.unique.locations");
             if(track.Id==CollectionRules.SpendingId)return GameLocalization.Text("r03.source.shop");
             if(track.SourceStageId==null)return GameLocalization.Text(track.Id=="C012"?"tab.2":"tab.1");
             string location=GameLocalization.Text(track.SourceStageId.Split('.')[0]);
@@ -185,7 +186,7 @@ namespace IBM.Presentation.UI
             }
             return location;
         }
-        public static string Source(CollectionData row)=>GameLocalization.Text(row.Definition.Id+".source")+"\n\n"+GameLocalization.Text(row.Definition.Id+".rule")+
+        public static string Source(CollectionData row)=>(row.Definition.Unique?GameLocalization.Text("equipment.unique.source"):GameLocalization.Text(row.Definition.Id+".source"))+"\n\n"+GameLocalization.Text(row.Definition.Id+".rule")+
             (row.SourceImplemented?"":"\n\n"+T("source.future"))+"\n\n"+T("source.safe");
         void RenderDetail()
         {

@@ -9,7 +9,9 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=29;
+        const int CurrentVisualVersion=30;
+        [SerializeField] TMP_InputField autoSellLevel;
+        string autoSellError;
         [SerializeField] TMP_Text treasurySubtitle,treasuryAction;
         [SerializeField] int visualVersion;
         public RectTransform shopContent;
@@ -155,6 +157,7 @@ namespace IBM.Presentation.UI
                 case "epic": return StoreArt("sack");
                 case "legendary": return StoreArt("coffer");
                 case "auto-power": return Art("icon_check");
+                case "auto-sell": return StoreArt("shards");
                 case "instant-reset": return catalog.Sprite("reset");
                 default: return catalog.Sprite(id);
             }
@@ -197,6 +200,7 @@ namespace IBM.Presentation.UI
                 buyButtons[i]=MakeButton("Buy_"+IBM.Domain.ShopCatalog.Products[i],card.transform,out rowLabels[i]);
                 Box((RectTransform)buyButtons[i].transform,w-224,h-80,202,68,w,h);
                 rowLabels[i].enableAutoSizing=true;rowLabels[i].fontSizeMax=34;rowLabels[i].fontSizeMin=26;
+                if(IBM.Domain.ShopCatalog.Products[i]=="auto-sell")BuildAutoSellInput(card.transform,w,h);
                 if(IsUnavailableProduct(IBM.Domain.ShopCatalog.Products[i]))
                 {card.gameObject.SetActive(false);buyButtons[i].interactable=false;}
             }
@@ -260,6 +264,7 @@ namespace IBM.Presentation.UI
                 buyButtons[i].interactable=(!q.Max||recallSwitch)&&q.Unlocked;
                 buyButtons[i].image.sprite=!buyButtons[i].interactable?Art("button_disabled"):Resources.Load<Sprite>("InfoPopup/button_gold");
                 cards[i].sprite=!buyButtons[i].interactable?Art("card_muted"):Art("card_normal");
+                if(product=="auto-sell")RenderAutoSell(q,i);
                 if(i>=6)
                 {
                     int compactIndex=0;
@@ -268,6 +273,56 @@ namespace IBM.Presentation.UI
                     Box(cards[i].rectTransform,12,UpgradeSectionsTop+1266+compactIndex*248,w,h,1146,ContentHeight);
                 }
             }
+        }
+        void BuildAutoSellInput(Transform parent,float width,float height)
+        {
+            var face=Picture("AutoSellLevel",parent,Art("icon_socket"),true);
+            face.raycastTarget=true;
+            Box(face.rectTransform,780,140,310,70,width,height);
+            autoSellLevel=face.gameObject.AddComponent<TMP_InputField>();
+            autoSellLevel.targetGraphic=face;
+            var viewport=Node("TextArea",face.transform);
+            LowerWindowLayout.Bounds(viewport,.06f,.08f,.94f,.92f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            autoSellLevel.textViewport=viewport;
+            var value=Label(viewport,38);value.alignment=TextAlignmentOptions.Center;
+            autoSellLevel.textComponent=value;
+            autoSellLevel.contentType=TMP_InputField.ContentType.IntegerNumber;
+            autoSellLevel.characterValidation=TMP_InputField.CharacterValidation.Digit;
+            autoSellLevel.characterLimit=10;
+            autoSellLevel.lineType=TMP_InputField.LineType.SingleLine;
+            autoSellLevel.onEndEdit.AddListener(SaveAutoSellLevel);
+        }
+        void SaveAutoSellLevel(string value)
+        {
+            if(!(port is IAutoSellSettingsPort settings))return;
+            if(!int.TryParse(value,NumberStyles.None,CultureInfo.InvariantCulture,out int level))
+            {autoSellLevel.SetTextWithoutNotify(Exact(port.QuoteShop("auto-sell").AutoSellBelowLevel));return;}
+            try
+            {
+                var result=settings.SetAutoSellLevel(level);
+                autoSellError=result.Status==CommandStatus.Applied||result.Status==CommandStatus.AlreadyApplied?null:result.Reason;
+            }
+            catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException)
+            {autoSellError=e is SaveRecoveryRequiredException?"RecoveryRequired":"SaveUnavailable";}
+            autoSellLevel.SetTextWithoutNotify(Exact(port.QuoteShop("auto-sell").AutoSellBelowLevel));
+            RefreshView(false);
+        }
+        void RenderAutoSell(ShopQuote quote,int index)
+        {
+            autoSellLevel.gameObject.SetActive(quote.Max);
+            buyButtons[index].gameObject.SetActive(!quote.Max);
+            if(!quote.Max)return;
+            autoSellLevel.interactable=port is IAutoSellSettingsPort;
+            if(!autoSellLevel.isFocused)autoSellLevel.SetTextWithoutNotify(Exact(quote.AutoSellBelowLevel));
+            Box(productNames[index].rectTransform,233,12,765,100,1120,234);
+            Box(effects[index].rectTransform,233,112,530,55,1120,234);
+            effects[index].text=GameLocalization.Text("shop.auto-sell.level");
+            effects[index].fontSizeMax=36;
+            Box(statuses[index].rectTransform,233,173,530,45,1120,234);
+            statuses[index].alignment=TextAlignmentOptions.MidlineLeft;
+            statuses[index].text=autoSellError==null?GameLocalization.Text("shop.auto-sell.off"):ErrorText(autoSellError);
+            cards[index].sprite=Art("card_normal");
         }
     }
 }

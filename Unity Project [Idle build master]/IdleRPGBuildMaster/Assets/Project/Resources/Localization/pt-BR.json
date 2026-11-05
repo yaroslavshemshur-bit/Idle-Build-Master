@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "Local 1, Estágios 1–5: chance independente de 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "Local 2, Estágios 1–5: chance independente de 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "Local 3, Estágios 1–5: independente 5% de chance por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "Local 4, estágios 1 a 5: chance independente de 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C008.effect",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "Local 1-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "Local 1-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "Local 2-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "Local 2-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "Local 5-1–5: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "Local 5-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "Local 6-1–5: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "Local 6-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "Local 7-1–5: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "Local 7-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "Local 8-1–5: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "Local 8-6–10: 5% por batalha concluída."
+      "text": "Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."
     },
     {
       "key": "C024.effect",
@@ -17057,6 +17057,13 @@
     {"key":"N69.minimum.format","text":"Substitui o dano mínimo pela precisão final. Se a destreza também o substituir, usa o maior valor. O dano máximo sobe até esse mínimo se necessário."},
     {"key":"N69.unlock","text":"Alcance 10.000 de precisão e derrote o supervisor da pedreira em qualquer ordem."},
     {"key":"N69.bossProgress","text":"Supervisor da pedreira {count}/1"},
-    {"key": "r03.total.multiplier", "text": "Multiplicador total"}
+    {"key": "r03.total.multiplier", "text": "Multiplicador total"},
+    {"key":"shop.product.auto-sell.name","text":"Venda automática"},
+    {"key":"shop.product.auto-sell.description","text":"Vende automaticamente os itens obtidos abaixo do nível escolhido, inclusive únicos. A melhoria e o limite são mantidos após um reset."},
+    {"key":"shop.auto-sell.level","text":"Vender abaixo do nível"},
+    {"key":"shop.auto-sell.off","text":"0 — desativada"},
+    {"key":"equipment.rarity.Unique","text":"Único"},
+    {"key":"equipment.unique.locations","text":"Todas as áreas"},
+    {"key":"equipment.unique.source","text":"Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."}
   ]
 }

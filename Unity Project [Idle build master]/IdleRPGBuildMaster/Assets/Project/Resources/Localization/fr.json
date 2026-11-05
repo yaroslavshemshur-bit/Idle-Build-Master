@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "Emplacement 1, étapes 1 à 5 : 5 % de chances indépendantes par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "Emplacement 2, étapes 1 à 5 : 5 % de chances indépendantes par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "Emplacement 3, étapes 1 à 5 : indépendant 5 % de chances par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "Emplacement 4, étapes 1 à 5 : 5 % de chances indépendantes par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C008.effect",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "Emplacements 1-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "Emplacements 1-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "Emplacement 2-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "Emplacement 2-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "Emplacement 5-1–5 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "Emplacement 5-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "Emplacement 6-1–5 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "Emplacement 6-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "Emplacement 7-1–5 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "Emplacement 7-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "Emplacement 8-1–5 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "Emplacement 8-6-10 : 5 % par bataille terminée."
+      "text": "Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."
     },
     {
       "key": "C024.effect",
@@ -17057,6 +17057,13 @@
     {"key":"N69.minimum.format","text":"Remplace les dégâts minimum par la précision finale. Si la dextérité les remplace aussi, retient la valeur la plus élevée. Les dégâts maximum sont relevés jusqu’à ce minimum si nécessaire."},
     {"key":"N69.unlock","text":"Atteignez 10 000 en précision et battez le contremaître de la carrière, dans n’importe quel ordre."},
     {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"},
-    {"key": "r03.total.multiplier", "text": "Multiplicateur total"}
+    {"key": "r03.total.multiplier", "text": "Multiplicateur total"},
+    {"key":"shop.product.auto-sell.name","text":"Vente automatique"},
+    {"key":"shop.product.auto-sell.description","text":"Vend automatiquement le butin sous le niveau choisi, objets uniques compris. L’achat et le seuil sont conservés après une réinitialisation."},
+    {"key":"shop.auto-sell.level","text":"Vendre sous le niveau"},
+    {"key":"shop.auto-sell.off","text":"0 — désactivée"},
+    {"key":"equipment.rarity.Unique","text":"Unique"},
+    {"key":"equipment.unique.locations","text":"Toutes les zones"},
+    {"key":"equipment.unique.source","text":"Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."}
   ]
 }

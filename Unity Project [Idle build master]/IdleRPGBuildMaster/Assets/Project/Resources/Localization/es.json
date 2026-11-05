@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "Ubicación 1, etapas 1 a 5: probabilidad independiente del 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "Ubicación 2, etapas 1 a 5: independiente, 5 % de probabilidad por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "Ubicación 3, etapas 1 a 5: independiente 5 % de probabilidad por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "Ubicación 4, etapas 1 a 5: probabilidad independiente del 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C008.effect",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "Ubicación 1-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "Ubicación 1-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "Ubicación 2-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "Ubicación 2-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "Ubicación 5-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "Ubicación 5-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "Ubicación 6-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "Ubicación 6-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "Ubicación 7-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "Ubicación 7-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "Ubicación 8-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "Ubicación 8-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C024.effect",
@@ -17057,6 +17057,13 @@
     {"key":"N69.minimum.format","text":"Sustituye el daño mínimo por la precisión final. Si la destreza también lo sustituye, usa el valor mayor. El daño máximo sube hasta este mínimo si es necesario."},
     {"key":"N69.unlock","text":"Alcanza 10 000 de precisión y derrota al supervisor de la cantera en cualquier orden."},
     {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"},
-    {"key": "r03.total.multiplier", "text": "Multiplicador total"}
+    {"key": "r03.total.multiplier", "text": "Multiplicador total"},
+    {"key":"shop.product.auto-sell.name","text":"Venta automática"},
+    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente los objetos obtenidos por debajo del nivel indicado, incluidos los únicos. La mejora y el umbral se conservan tras un reinicio."},
+    {"key":"shop.auto-sell.level","text":"Vender por debajo del nivel"},
+    {"key":"shop.auto-sell.off","text":"0 — desactivada"},
+    {"key":"equipment.rarity.Unique","text":"Único"},
+    {"key":"equipment.unique.locations","text":"Todas las zonas"},
+    {"key":"equipment.unique.source","text":"Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."}
   ]
 }

@@ -32,6 +32,7 @@ namespace IBM.Presentation.UI
         public float minimumCardHeight=444, spacing=14, minimumColumnWidth=300;
         public Skin FindSkin(ItemRarity rarity)
         {
+            if(rarity==ItemRarity.Unique)rarity=ItemRarity.Godlike;
             foreach(var skin in skins)if(skin.rarity==rarity)return skin;
             return skins.Length>0?skins[0]:null;
         }

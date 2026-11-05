@@ -16,6 +16,7 @@ namespace IBM.Presentation.UI
         void BuyNoAds();
         void RestoreNoAds();
     }
+    public interface IAutoSellSettingsPort { CommandResult SetAutoSellLevel(int level); }
     public interface IShopScreenPort
     {
         ShopQuote QuoteShop(string id);CommandResult BuyShop(ShopQuote quote);
@@ -101,6 +102,7 @@ namespace IBM.Presentation.UI
         }
         void Wire()
         {
+            if(autoSellLevel!=null){autoSellLevel.onEndEdit.RemoveAllListeners();autoSellLevel.onEndEdit.AddListener(SaveAutoSellLevel);}
             walletButton.onClick.RemoveAllListeners();walletButton.onClick.AddListener(OpenWallet);
             for(int i=0;i<buyButtons.Length;i++){string id=ShopCatalog.Products[i];buyButtons[i].onClick.RemoveAllListeners();buyButtons[i].onClick.AddListener(()=>OpenPurchase(id));}
             ButtonAt(offlineOpenLabel).onClick.RemoveAllListeners();ButtonAt(offlineOpenLabel).onClick.AddListener(OpenOffline);
@@ -175,6 +177,7 @@ namespace IBM.Presentation.UI
         static string RecallAction(ShopQuote quote)=>quote.AutoRecallEnabled?T("Выключить","Turn off"):T("Включить","Turn on");
         static string UpgradeEffect(ShopQuote quote)
         {
+            if(quote.Product=="auto-sell")return GameLocalization.Text("shop.auto-sell.off");
             if(quote.Product=="instant-reset")return "+"+UiNumber.Format(quote.ResetAward)+T(" очк. сброса"," reset points");
             if(quote.Product=="auto-power")return quote.Max?(quote.AutoRecallEnabled?T("Включено","Enabled"):T("Выключено","Disabled")):T("Запоминает выбор сил","Remembers your Power choices");
             string before=Effect(quote,quote.Before),after=Effect(quote,quote.After);

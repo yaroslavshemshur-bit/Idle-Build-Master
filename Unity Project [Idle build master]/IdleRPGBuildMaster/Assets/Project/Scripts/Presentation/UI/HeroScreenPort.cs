@@ -17,7 +17,7 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public bool OwnsNoAds=>root.OwnsNoAds;
@@ -26,6 +26,7 @@ namespace IBM.Presentation.UI
         public string NoAdsError=>root.Billing?.Error;
         public void BuyNoAds(){if(CanBuyNoAds)_=root.Billing.Request(false);}
         public void RestoreNoAds(){if(CanRestoreNoAds)_=root.Billing.Request(true);}
+        public CommandResult SetAutoSellLevel(int level)=>root.SetAutoSellLevel(level);
         public ShopQuote QuoteShop(string id)=>root.ReadConfirmedShopQuote(id);
         public CommandResult BuyShop(ShopQuote quote)=>root.BuyShop(quote);
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
