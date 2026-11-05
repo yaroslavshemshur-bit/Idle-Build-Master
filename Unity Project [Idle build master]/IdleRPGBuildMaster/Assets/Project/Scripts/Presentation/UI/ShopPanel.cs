@@ -172,7 +172,7 @@ namespace IBM.Presentation.UI
         }
         static string Name(string id)=>NewProduct(id)?GameLocalization.Text("shop.product."+id+".name"):id=="offline"?T("Предел офлайна","Offline limit"):id=="carry"?T("Перенос экипировки","Equipment carryover"):GameLocalization.Text("r03.primary."+(id=="str"?0:id=="vit"?1:id=="agi"?2:3));
         static bool NewProduct(string id)=>id!="str"&&id!="vit"&&id!="agi"&&id!="dex"&&id!="offline"&&id!="carry";
-        static string Effect(ShopQuote q,string value)=>q.Product=="offline"?value+T(" ч"," h"):q.Product=="carry"||NewProduct(q.Product)?value:"×"+value;
+        static string Effect(ShopQuote q,string value)=>q.Product=="auto-sell"?GameLocalization.Text(value=="0"?"shop.auto-sell.locked":"shop.auto-sell.available"):q.Product=="offline"?value+T(" ч"," h"):q.Product=="carry"||NewProduct(q.Product)?value:"×"+value;
         static bool IsRecallSwitch(ShopQuote quote)=>quote?.Product=="auto-power" && quote.Max;
         static string RecallAction(ShopQuote quote)=>quote.AutoRecallEnabled?T("Выключить","Turn off"):T("Включить","Turn on");
         static string UpgradeEffect(ShopQuote quote)

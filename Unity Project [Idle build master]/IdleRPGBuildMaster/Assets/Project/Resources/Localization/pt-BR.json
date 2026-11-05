@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0 — desativada"},
     {"key":"equipment.rarity.Unique","text":"Único"},
     {"key":"equipment.unique.locations","text":"Todas as áreas"},
-    {"key":"equipment.unique.source","text":"Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."}
+    {"key":"equipment.unique.source","text":"Pode cair em qualquer combate de qualquer área. A chance é igual à raridade vermelha; depois, um item é escolhido aleatoriamente entre todos os únicos, com chances iguais."},
+    {"key":"shop.auto-sell.summary","text":"Equipamento abaixo do limite → EXP. Inclui únicos."},
+    {"key":"shop.auto-sell.enabled","text":"Ativada"},
+    {"key":"shop.auto-sell.disabled","text":"Desativada"},
+    {"key":"shop.auto-sell.level.hint","text":"Vender abaixo do nível\n0 — desativar"},
+    {"key":"shop.auto-sell.after-purchase","text":"Defina o limite após a compra"},
+    {"key":"shop.auto-sell.locked","text":"Indisponível"},
+    {"key":"shop.auto-sell.available","text":"Disponível para sempre"}
   ]
 }

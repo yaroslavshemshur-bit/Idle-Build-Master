@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0 — desactivada"},
     {"key":"equipment.rarity.Unique","text":"Único"},
     {"key":"equipment.unique.locations","text":"Todas las zonas"},
-    {"key":"equipment.unique.source","text":"Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."}
+    {"key":"equipment.unique.source","text":"Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."},
+    {"key":"shop.auto-sell.summary","text":"Equipo bajo el umbral → EXP. Incluye únicos."},
+    {"key":"shop.auto-sell.enabled","text":"Activada"},
+    {"key":"shop.auto-sell.disabled","text":"Desactivada"},
+    {"key":"shop.auto-sell.level.hint","text":"Vender por debajo del nivel\n0 — desactivar"},
+    {"key":"shop.auto-sell.after-purchase","text":"Configura el umbral tras comprar"},
+    {"key":"shop.auto-sell.locked","text":"No disponible"},
+    {"key":"shop.auto-sell.available","text":"Disponible para siempre"}
   ]
 }

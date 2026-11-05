@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0 — désactivée"},
     {"key":"equipment.rarity.Unique","text":"Unique"},
     {"key":"equipment.unique.locations","text":"Toutes les zones"},
-    {"key":"equipment.unique.source","text":"Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."}
+    {"key":"equipment.unique.source","text":"Peut tomber dans tout combat, dans toute zone. La probabilité est celle de la rareté rouge ; un objet est ensuite choisi au hasard parmi tous les uniques, à chances égales."},
+    {"key":"shop.auto-sell.summary","text":"Équipement sous le seuil → EXP. Uniques inclus."},
+    {"key":"shop.auto-sell.enabled","text":"Activée"},
+    {"key":"shop.auto-sell.disabled","text":"Désactivée"},
+    {"key":"shop.auto-sell.level.hint","text":"Vendre sous le niveau\n0 — désactiver"},
+    {"key":"shop.auto-sell.after-purchase","text":"Réglez le seuil après l’achat"},
+    {"key":"shop.auto-sell.locked","text":"Indisponible"},
+    {"key":"shop.auto-sell.available","text":"Débloquée définitivement"}
   ]
 }

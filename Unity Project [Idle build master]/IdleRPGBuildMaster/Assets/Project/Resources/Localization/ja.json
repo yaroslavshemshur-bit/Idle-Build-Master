@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0：無効"},
     {"key":"equipment.rarity.Unique","text":"ユニーク"},
     {"key":"equipment.unique.locations","text":"すべてのエリア"},
-    {"key":"equipment.unique.source","text":"すべてのエリアの戦闘で入手可能。赤レアリティと同じ確率で抽選され、その後すべてのユニーク装備から等確率で1つ選ばれます。"}
+    {"key":"equipment.unique.source","text":"すべてのエリアの戦闘で入手可能。赤レアリティと同じ確率で抽選され、その後すべてのユニーク装備から等確率で1つ選ばれます。"},
+    {"key":"shop.auto-sell.summary","text":"設定レベル未満の装備 → EXP。ユニーク装備も対象。"},
+    {"key":"shop.auto-sell.enabled","text":"有効"},
+    {"key":"shop.auto-sell.disabled","text":"無効"},
+    {"key":"shop.auto-sell.level.hint","text":"このレベル未満を売却\n0：無効"},
+    {"key":"shop.auto-sell.after-purchase","text":"購入後にレベルを設定"},
+    {"key":"shop.auto-sell.locked","text":"利用不可"},
+    {"key":"shop.auto-sell.available","text":"永続解放"}
   ]
 }

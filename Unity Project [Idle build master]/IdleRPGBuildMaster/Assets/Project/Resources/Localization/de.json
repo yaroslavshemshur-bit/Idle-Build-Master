@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0 — aus"},
     {"key":"equipment.rarity.Unique","text":"Einzigartig"},
     {"key":"equipment.unique.locations","text":"Alle Gebiete"},
-    {"key":"equipment.unique.source","text":"Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."}
+    {"key":"equipment.unique.source","text":"Kann in jedem Kampf in jedem Gebiet fallen. Die Chance entspricht der roten Seltenheit; danach wird zufällig einer aller einzigartigen Gegenstände gewählt."},
+    {"key":"shop.auto-sell.summary","text":"Ausrüstung unter dem Grenzwert → EXP. Auch einzigartige."},
+    {"key":"shop.auto-sell.enabled","text":"Aktiv"},
+    {"key":"shop.auto-sell.disabled","text":"Inaktiv"},
+    {"key":"shop.auto-sell.level.hint","text":"Unter dieser Stufe verkaufen\n0 — ausschalten"},
+    {"key":"shop.auto-sell.after-purchase","text":"Grenzwert nach dem Kauf einstellen"},
+    {"key":"shop.auto-sell.locked","text":"Nicht verfügbar"},
+    {"key":"shop.auto-sell.available","text":"Dauerhaft freigeschaltet"}
   ]
 }

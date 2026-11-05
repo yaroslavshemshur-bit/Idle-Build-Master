@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0：关闭"},
     {"key":"equipment.rarity.Unique","text":"独特"},
     {"key":"equipment.unique.locations","text":"所有区域"},
-    {"key":"equipment.unique.source","text":"所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"}
+    {"key":"equipment.unique.source","text":"所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"},
+    {"key":"shop.auto-sell.summary","text":"低于设定等级的装备 → EXP，包括独特装备。"},
+    {"key":"shop.auto-sell.enabled","text":"已启用"},
+    {"key":"shop.auto-sell.disabled","text":"已关闭"},
+    {"key":"shop.auto-sell.level.hint","text":"出售低于此等级的装备\n0：关闭"},
+    {"key":"shop.auto-sell.after-purchase","text":"购买后可设置等级"},
+    {"key":"shop.auto-sell.locked","text":"未解锁"},
+    {"key":"shop.auto-sell.available","text":"永久解锁"}
   ]
 }

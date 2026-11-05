@@ -5833,6 +5833,13 @@
     {"key":"collections.bonus.maxdamage","text":"Макс. урон"},
     {"key":"collections.review.filter.0","text":"Все"},
     {"key":"collections.review.filter.1","text":"Можно получить"},
-    {"key":"collections.review.filter.2","text":"Завершены"}
+    {"key":"collections.review.filter.2","text":"Завершены"},
+    {"key":"shop.auto-sell.summary","text":"Экипировка ниже порога → EXP. Включая уники."},
+    {"key":"shop.auto-sell.enabled","text":"Включено"},
+    {"key":"shop.auto-sell.disabled","text":"Выключено"},
+    {"key":"shop.auto-sell.level.hint","text":"Уровень: ниже — продать\n0 — выключить"},
+    {"key":"shop.auto-sell.after-purchase","text":"Порог настраивается после покупки"},
+    {"key":"shop.auto-sell.locked","text":"Недоступна"},
+    {"key":"shop.auto-sell.available","text":"Доступна навсегда"}
   ]
 }

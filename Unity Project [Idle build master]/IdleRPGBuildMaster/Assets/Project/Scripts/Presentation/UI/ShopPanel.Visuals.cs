@@ -9,8 +9,9 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=30;
+        const int CurrentVisualVersion=31;
         [SerializeField] TMP_InputField autoSellLevel;
+        [SerializeField] TMP_Text autoSellHint;
         string autoSellError;
         [SerializeField] TMP_Text treasurySubtitle,treasuryAction;
         [SerializeField] int visualVersion;
@@ -157,7 +158,7 @@ namespace IBM.Presentation.UI
                 case "epic": return StoreArt("sack");
                 case "legendary": return StoreArt("coffer");
                 case "auto-power": return Art("icon_check");
-                case "auto-sell": return StoreArt("shards");
+                case "auto-sell": return StoreArt("auto_sell");
                 case "instant-reset": return catalog.Sprite("reset");
                 default: return catalog.Sprite(id);
             }
@@ -276,7 +277,9 @@ namespace IBM.Presentation.UI
         }
         void BuildAutoSellInput(Transform parent,float width,float height)
         {
-            var face=Picture("AutoSellLevel",parent,Art("icon_socket"),true);
+            autoSellHint=TextBox("AutoSellHint",parent,30,233,76,850,66,width,height);
+            autoSellHint.fontSizeMin=24;
+            var face=Picture("AutoSellLevel",parent,Art("level_chip"),true);
             face.raycastTarget=true;
             Box(face.rectTransform,780,140,310,70,width,height);
             autoSellLevel=face.gameObject.AddComponent<TMP_InputField>();
@@ -312,16 +315,23 @@ namespace IBM.Presentation.UI
         {
             autoSellLevel.gameObject.SetActive(quote.Max);
             buyButtons[index].gameObject.SetActive(!quote.Max);
+            levels[index].transform.parent.gameObject.SetActive(false);
+            Box(productNames[index].rectTransform,233,12,640,62,1120,234);
+            Box(statuses[index].rectTransform,885,20,205,46,1120,234);
+            statuses[index].alignment=TextAlignmentOptions.MidlineRight;
+            statuses[index].fontSizeMax=30;
+            bool enabled=quote.Max && quote.AutoSellBelowLevel>0;
+            statuses[index].text=quote.Max?GameLocalization.Text(enabled?"shop.auto-sell.enabled":"shop.auto-sell.disabled"):"";
+            statuses[index].color=enabled?new Color(.12f,.46f,.3f):catalog.ink;
+            autoSellHint.text=autoSellError==null?GameLocalization.Text("shop.auto-sell.summary"):ErrorText(autoSellError);
+            autoSellHint.color=autoSellError==null?catalog.ink:new Color(.65f,.22f,.18f);
+            Box(effects[index].rectTransform,233,150,530,64,1120,234);
+            effects[index].fontSizeMax=34;
+            effects[index].fontSizeMin=24;
+            effects[index].text=GameLocalization.Text(quote.Max?"shop.auto-sell.level.hint":"shop.auto-sell.after-purchase");
             if(!quote.Max)return;
             autoSellLevel.interactable=port is IAutoSellSettingsPort;
             if(!autoSellLevel.isFocused)autoSellLevel.SetTextWithoutNotify(Exact(quote.AutoSellBelowLevel));
-            Box(productNames[index].rectTransform,233,12,765,100,1120,234);
-            Box(effects[index].rectTransform,233,112,530,55,1120,234);
-            effects[index].text=GameLocalization.Text("shop.auto-sell.level");
-            effects[index].fontSizeMax=36;
-            Box(statuses[index].rectTransform,233,173,530,45,1120,234);
-            statuses[index].alignment=TextAlignmentOptions.MidlineLeft;
-            statuses[index].text=autoSellError==null?GameLocalization.Text("shop.auto-sell.off"):ErrorText(autoSellError);
             cards[index].sprite=Art("card_normal");
         }
     }

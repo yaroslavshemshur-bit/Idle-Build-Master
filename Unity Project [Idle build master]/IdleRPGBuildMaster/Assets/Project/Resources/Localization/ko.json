@@ -17064,6 +17064,13 @@
     {"key":"shop.auto-sell.off","text":"0 — 끄기"},
     {"key":"equipment.rarity.Unique","text":"고유"},
     {"key":"equipment.unique.locations","text":"모든 지역"},
-    {"key":"equipment.unique.source","text":"모든 지역의 모든 전투에서 획득할 수 있습니다. 빨간 등급과 같은 확률로 당첨된 뒤, 모든 고유 장비 중 하나가 동일한 확률로 선택됩니다."}
+    {"key":"equipment.unique.source","text":"모든 지역의 모든 전투에서 획득할 수 있습니다. 빨간 등급과 같은 확률로 당첨된 뒤, 모든 고유 장비 중 하나가 동일한 확률로 선택됩니다."},
+    {"key":"shop.auto-sell.summary","text":"기준 레벨 미만 장비 → EXP. 고유 장비 포함."},
+    {"key":"shop.auto-sell.enabled","text":"켜짐"},
+    {"key":"shop.auto-sell.disabled","text":"꺼짐"},
+    {"key":"shop.auto-sell.level.hint","text":"이 레벨 미만 판매\n0 — 끄기"},
+    {"key":"shop.auto-sell.after-purchase","text":"구매 후 기준 레벨 설정"},
+    {"key":"shop.auto-sell.locked","text":"사용 불가"},
+    {"key":"shop.auto-sell.available","text":"영구 해제"}
   ]
 }

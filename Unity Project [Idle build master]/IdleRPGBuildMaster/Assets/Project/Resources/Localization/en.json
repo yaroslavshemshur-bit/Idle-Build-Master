@@ -5833,6 +5833,13 @@
     {"key":"collections.bonus.maxdamage","text":"Max damage"},
     {"key":"collections.review.filter.0","text":"All"},
     {"key":"collections.review.filter.1","text":"Ready to claim"},
-    {"key":"collections.review.filter.2","text":"Completed"}
+    {"key":"collections.review.filter.2","text":"Completed"},
+    {"key":"shop.auto-sell.summary","text":"Gear below the threshold → EXP. Includes uniques."},
+    {"key":"shop.auto-sell.enabled","text":"Enabled"},
+    {"key":"shop.auto-sell.disabled","text":"Disabled"},
+    {"key":"shop.auto-sell.level.hint","text":"Sell below level\n0 — turn off"},
+    {"key":"shop.auto-sell.after-purchase","text":"Set the threshold after purchase"},
+    {"key":"shop.auto-sell.locked","text":"Unavailable"},
+    {"key":"shop.auto-sell.available","text":"Unlocked forever"}
   ]
 }
