@@ -23,7 +23,8 @@ namespace IBM.Presentation
                 if (!string.IsNullOrEmpty(isolated)) return ValidateOverride(isolated);
             }
 #endif
-            return Path.Combine(persistentDataPath, "saves");
+            // Owner approved a fresh profile for CollectionRules v4; prior saves remain untouched.
+            return Path.Combine(persistentDataPath, "saves-collections-v4");
         }
 
         public static string ValidateOverride(string value)

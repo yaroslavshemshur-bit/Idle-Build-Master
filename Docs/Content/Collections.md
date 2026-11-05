@@ -1,5 +1,7 @@
 # Starter Collections
 
+**Superseded 2026-11-05:** CollectionRules v4 replaces C001–C024 with 33 approved tracks; C025 remains. Current rules: [owner decisions](../BalanceWeek/CollectionDecisions.md), [integration](../BalanceWeek/CollectionIntegration.md). The earlier formulas and IDs below are historical; do not combine their rewards with v4.
+
 **November 2026 update:** [World and item package](../IterationNov/WorldItems.md) adds C013–C024 and moves C005–C008 sources to Stages 1–5. The rules below document the earlier starter set.
 
 **Status:** starter content connected to runtime; CollectionRules v2, 2026-10-31. Original selection: 2026-10-09. The owner approved one reward per tier and removed VIT from C002/3; the current rule and save policy are specified below. Numbers are our calibration, not copied reference tables.

@@ -9,6 +9,7 @@ namespace IBM.Application
     public sealed class AccountState
     {
         public string ProfileId { get; }
+        public CollectionHistory CollectionHistory {get;internal set;}=new CollectionHistory();
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public ShopState Shop {get;internal set;}=new ShopState();
         public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
@@ -50,6 +51,7 @@ namespace IBM.Application
         }
         private AccountState(AccountState other)
         {
+            CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
@@ -148,6 +150,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         // Session-local read-only view identity. Copies of the same fight share it; a new fight
         // (including a freshly restored session) gets another token. Not gameplay or save data.
         internal object InspectionIdentity { get; private set; } = new object();
+        public CollectionCombatRecord Collections {get;internal set;}=new CollectionCombatRecord();
         public CombatState() { }
         public CombatState(ContentId encounterId, SimTime startTime, IEnumerable<ActorState> actors, bool active = true)
         {
@@ -253,7 +256,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         {
             var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
-                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), LowHealthKills = LowHealthKills, HarvestCharge = HarvestCharge, GuardBarrier = GuardBarrier, Revived = Revived, LastRevive = LastRevive, DuelStarted = DuelStarted, FlashUsed = FlashUsed,
+                Collections=Collections.Copy(), NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), LowHealthKills = LowHealthKills, HarvestCharge = HarvestCharge, GuardBarrier = GuardBarrier, Revived = Revived, LastRevive = LastRevive, DuelStarted = DuelStarted, FlashUsed = FlashUsed,
                 DoubleHitRecorded = DoubleHitRecorded, Stance = Stance, PrecisionAttempts = PrecisionAttempts, DodgeStrikeReady = DodgeStrikeReady, BloodBarrier = BloodBarrier, HealBarrier = HealBarrier, Overheal = Overheal, StartHp = StartHp, HealBars = HealBars, HarvestWallet = HarvestWallet, ExpensePaid = ExpensePaid, LowHealthWindow = LowHealthWindow, SurvivedBelowHalf = SurvivedBelowHalf, DeferralUsed = DeferralUsed, DeferredFatal = DeferredFatal, BoughtLife = BoughtLife, DeferralUntil = DeferralUntil, BelowHalfTime = BelowHalfTime, BlockedHits = BlockedHits, StunnedBoss = StunnedBoss, BuffTrio = BuffTrio, RevivedWeakened = RevivedWeakened, HeroStunned = HeroStunned, RetaliationSpent = RetaliationSpent, EchoSpent = EchoSpent, HeavyPhase = HeavyPhase, ReflectedSurvived = ReflectedSurvived, EnemyDebuffExpired = EnemyDebuffExpired, MarkedDeaths = MarkedDeaths, Molts = Molts, BuffCuts = BuffCuts, RepayRemaining = RepayRemaining, InterceptCredit = InterceptCredit, HeavyTarget = HeavyTarget, EchoTarget = EchoTarget, EchoEffect = EchoEffect, EchoDamage = EchoDamage, LargestHeroHitShare = LargestHeroHitShare, LargestSurvivedHitShare = LargestSurvivedHitShare, FuryEligibleAttacks = FuryEligibleAttacks, FuryLifeBroken = FuryLifeBroken, CoverReady = CoverReady, SurvivedHeavyHit = SurvivedHeavyHit, HunterCharges = HunterCharges,
                 ConsecutiveHits = ConsecutiveHits, BestHitStreak = BestHitStreak, OpeningAttacks = OpeningAttacks, TookOpeningHit = TookOpeningHit, Momentum = Momentum,
                 AimTarget = AimTarget, AimMisses = AimMisses, AimCharges = AimCharges, SwingAttempts = SwingAttempts, MirrorHits = MirrorHits, EncounterRewardClaimed = EncounterRewardClaimed,
@@ -948,7 +951,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }
                     }
             foreach (var vital in result.Vitals)
-                if (vital.Hero && !vital.Healing) draft.Account.TotalHpLost = draft.Account.TotalHpLost.Add(vital.Amount);
+                if (vital.Hero && !vital.Healing) {draft.Account.TotalHpLost = draft.Account.TotalHpLost.Add(vital.Amount);draft.Combat.Collections.HpLost=draft.Combat.Collections.HpLost.Add(vital.Amount);}
             if (_catalog.Powers.ContainsKey(new ContentId("N47")) && draft.Account.TotalHpLost.CompareTo(GameNumber.FromInt64(100000)) >= 0)
                 draft.Account.UnlockedPowers.Add(new ContentId("N47"));
             if (!draft.Combat.DoubleHitRecorded && draft.Combat.Actors.Exists(a => a.RepliesSinceHit >= 2))
@@ -1124,6 +1127,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
             draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
             CollectionRules.Credit(draft,stage,grantedItems);
+            CollectionRules.Victory(draft,stage);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
             if (stage.IsBossStage)
@@ -1455,6 +1459,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
                 draft.Account.UnlockedPowers.Add(choice.PowerId);
+                draft.Account.CollectionHistory.ChosenPowers.Add(choice.PowerId);
                 draft.Account.Shop.LastPower=choice.PowerId.Value;
                 draft.Run.PendingPowerChoiceMilestones.Remove(draft.Run.ActivePowerOfferMilestoneId);
                 draft.Run.PendingPowerOffer.Clear();

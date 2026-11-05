@@ -46,6 +46,9 @@ namespace IBM.Presentation
             Debug.Log("[IBM.Dev] startup "+UnityEngine.Application.version+" profile="+LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath));
 #endif
             interfaceAsset.Validate();
+            var collectionTuning=Resources.Load<CollectionTuningAsset>("CollectionTuning");
+            if(collectionTuning==null)throw new InvalidOperationException("Authored CollectionTuning is required.");
+            collectionTuning.Apply();
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
             var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()));

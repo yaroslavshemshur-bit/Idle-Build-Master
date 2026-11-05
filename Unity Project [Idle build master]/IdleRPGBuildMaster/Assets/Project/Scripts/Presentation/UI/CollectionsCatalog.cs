@@ -29,6 +29,12 @@ namespace IBM.Presentation.UI
         }
         public Sprite DisplayIcon(string id)
         {
+            if(id!="C025"&&CollectionRules.Find(id)!=null)
+            {
+                var track=CollectionRules.Find(id);
+                string mapped=track.Section=="world"?"C001":track.Section=="boss"?"C003":track.Section=="gear"?"C004":track.Section=="powers"?"C012":"C002";
+                return DisplayIcon(mapped);
+            }
             if(id==CollectionRules.SpendingId)return Resources.Load<Sprite>("CrystalStore/pouch");
             if(displayIcons.TryGetValue(id,out var cached)&&cached!=null)return cached;
             foreach(var e in entries)if(e.id==id)
@@ -40,7 +46,16 @@ namespace IBM.Presentation.UI
             }
             return null;
         }
-        public Sprite BonusIcon(CollectionBonus bonus)=>bonus==CollectionBonus.Crystals?shared.Sprite("crystal"):bonus==CollectionBonus.CarrySlot?portable:bonus==CollectionBonus.Exp?exp:bonus==CollectionBonus.Vitality?vit:bonus==CollectionBonus.PortableEquip?portable:reset;
+        public Sprite BonusIcon(CollectionBonus bonus)
+        {
+            string stat=bonus==CollectionBonus.Strength?"str":bonus==CollectionBonus.Dexterity?"dex":bonus==CollectionBonus.Agility?"agi":bonus==CollectionBonus.Vitality?"vit":null;
+            if(stat!=null)return shared.Sprite(stat);
+            if(bonus==CollectionBonus.Crystals)return shared.Sprite("crystal");
+            if(bonus==CollectionBonus.Exp)return exp;
+            if(bonus==CollectionBonus.CarrySlot||bonus==CollectionBonus.PortableEquip||bonus==CollectionBonus.PowerUnlock)return portable;
+            return info; // neutral achievement icon; do not mislabel derived stats as reset currency
+        }
+
         void OnDisable(){foreach(var sprite in displayIcons.Values)if(sprite!=null){if(UnityEngine.Application.isPlaying)Destroy(sprite);else DestroyImmediate(sprite);}displayIcons.Clear();}
     }
 }

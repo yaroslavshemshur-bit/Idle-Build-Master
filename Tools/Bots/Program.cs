@@ -156,6 +156,7 @@ internal static class Program
             if (args.Length == 1 && args[0] == "probe-controls") return CatalogPairProbe.Run(root, controls: true);
             if (args.Length == 1 && args[0] == "probe-catalog") return CatalogPairProbe.Run(root);
             if (args.Length > 0 && args[0] == "probe-late") return LateWorldProbe.Run(root);
+            if (args.Length == 1 && args[0] == "check-collections") return CollectionChecks.Run(root);
             if (args.Length > 0 && args[0] == "check") return Checks.Run(root);
             if (args.Length > 0 && args[0] == "summarize") return Summarize(args.Skip(1).ToArray());
             var options = new Dictionary<string, string>();
