@@ -37,6 +37,7 @@ namespace IBM.Presentation.UI
         public int Level { get; }
         public IBM.Application.PowerDescriptionData Power { get; }
         public string StatusKey {get;}
+        public (IBM.Domain.GameNumber current, IBM.Domain.GameNumber required)? Progress {get;}
         public bool Locked => StatusKey == "powers.browser.locked";
         public string Summary
         {
@@ -55,18 +56,20 @@ namespace IBM.Presentation.UI
                 if(StatusKey=="powers.browser.locked")
                 {
                     string condition=GameLocalization.Text(Id+".unlock","");
+                    if (Progress.HasValue)
+                        condition += "\n" + UiNumber.Format(Progress.Value.current) + " / " + UiNumber.Format(Progress.Value.required);
                     return condition.Length>0?GameLocalization.Text("power.unlock.format").Replace("{condition}",condition):GameLocalization.Text(StatusKey);
                 }
                 return header+(Power==null?GameLocalization.Text(DescriptionKey):PowerDescriptionText.Format(Power));
             }
         }
-        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null)
+        public PowerChoiceCardData(string id,string nameKey,string descriptionKey,string iconId,int tier,int level,IBM.Application.PowerDescriptionData power=null,string statusKey=null, (IBM.Domain.GameNumber, IBM.Domain.GameNumber)? progress=null)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(nameKey)||string.IsNullOrWhiteSpace(descriptionKey))
                 throw new ArgumentException("Power card requires stable presentation and text IDs.");
             if(tier<1||tier>6)throw new ArgumentOutOfRangeException(nameof(tier));
             if(level<1)throw new ArgumentOutOfRangeException(nameof(level));
-            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;StatusKey=statusKey;
+            Id=id;NameKey=nameKey;DescriptionKey=descriptionKey;IconId=iconId;Tier=tier;Level=level;Power=power;StatusKey=statusKey;Progress=progress;
         }
     }
 }

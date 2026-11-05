@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "Dano máximo ×10."
+      "text": "Dano máximo ×5, dano mínimo ×0,5. Cada ataque normal sorteia o dano duas vezes e usa o maior valor."
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "Evasão ×5. 10% de chance de um inimigo atacante atingir a si mesmo."
+      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "Ganhe ×5 de evasão. Às vezes, os inimigos atacam a si mesmos."
+      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "Ataque recebido: {chance}% de chance de o atacante atacar a si mesmo. Apenas o primeiro redirecionamento bem-sucedido se aplica."
+      "text": "Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "Transferido para a nova jornada"},
     {"key": "reset.result.saved", "text": "Mantido"},
     {"key": "reset.result.empty.equipment", "text": "Nenhum item foi mantido"},
-    {"key": "reset.result.continue", "text": "Continuar jogando"}
+    {"key": "reset.result.continue", "text": "Continuar jogando"},
+    {"key":"N01","text":"Golpe de escudo"},
+    {"key":"N01.unlock","text":"Alcance 2.500 de bloqueio."},
+    {"key":"N01.description","text":"Bloqueio ×1,5 · Dano máximo + 1,5 × Bloqueio · Esquiva ×0,5"},
+    {"key":"N01.block.format","text":"Bloqueio ×{magnitude}"},
+    {"key":"N01.max.format","text":"Dano máximo + {magnitude} × Bloqueio"},
+    {"key":"N01.ev.format","text":"Esquiva ×{magnitude}"},
+    {"key":"N04","text":"Segundo fôlego"},
+    {"key":"N04.unlock","text":"Alcance 500 PV/s de regeneração."},
+    {"key":"N04.description","text":"Dano mínimo + 20 × Regeneração de PV/s · Bloqueio ×0,5"},
+    {"key":"N04.min.format","text":"Dano mínimo + {magnitude} × Regeneração de PV/s"},
+    {"key":"N04.block.format","text":"Bloqueio ×{magnitude}"},
+    {"key":"N10","text":"Golpe calculado"},
+    {"key":"N10.unlock","text":"Alcance 10.000 de precisão."},
+    {"key":"N10.description","text":"Dano máximo + 4 × Precisão · Esquiva ×0,5"},
+    {"key":"N10.max.format","text":"Dano máximo + {magnitude} × Precisão"},
+    {"key":"N10.ev.format","text":"Esquiva ×{magnitude}"},
+    {"key":"P008.min.format","text":"Dano mínimo ×{magnitude}."},
+    {"key":"P008.roll.format","text":"Cada ataque normal sorteia o dano duas vezes e usa o maior valor."},
+    {"key":"A01","text":"Golpe amplo"},
+    {"key":"A01.description","text":"Força ×2. Cada terceiro ataque normal causa dano máximo. O próximo ataque leva 25% mais tempo para ficar pronto."},
+    {"key":"A01.str.format","text":"Força ×{magnitude}."},
+    {"key":"A01.swing.format","text":"Cada terceiro ataque normal causa dano máximo. O próximo ataque leva {percent}% mais tempo para ficar pronto."},
+    {"key":"A01.unlock","text":"Remova pelo menos metade dos PV máximos de um inimigo comum com um ataque normal."},
+    {"key":"A02","text":"Inércia"},
+    {"key":"A02.description","text":"Agilidade ×2. Cada ataque normal aumenta a frequência de ataque em 15%, até três acúmulos. Sofrer um acerto remove as cargas."},
+    {"key":"A02.agi.format","text":"Agilidade ×{magnitude}. Cada ataque normal aumenta a frequência de ataque em 15%, até três acúmulos. Sofrer um acerto remove as cargas."},
+    {"key":"A02.unlock","text":"Faça 6 ataques normais em um encontro antes de ser atingido."},
+    {"key":"A03","text":"Tiro de ajuste"},
+    {"key":"A03.description","text":"Destreza ×2. Cada erro contra o mesmo alvo concede +50% de precisão, até três acúmulos. Acertar ou trocar de alvo remove as cargas."},
+    {"key":"A03.dex.format","text":"Destreza ×{magnitude}. Cada erro contra o mesmo alvo concede +50% de precisão, até três acúmulos. Acertar ou trocar de alvo remove as cargas."},
+    {"key":"A03.unlock","text":"Erre três vezes seguidas contra o mesmo alvo e derrote-o nesse encontro."},
+    {"key":"N31","text":"Equilíbrio"},
+    {"key":"N31.description","text":"O menor atributo base recebe metade do segundo menor."},
+    {"key":"N31.balance.format","text":"O menor atributo base recebe metade do segundo menor."},
+    {"key":"N31.unlock","text":"Compre 100 melhorias de cada um dos quatro atributos na mesma jornada."},
+    {"key":"N66","text":"Amplificação de relíquias"},
+    {"key":"N66.unlock","text":"Complete oito coleções de itens nomeados."},
+    {"key":"N66.description","text":"Dobra o bônus numérico da propriedade exclusiva de cada item nomeado equipado. STR/VIT/AGI/DEX ×1,5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. Dobra o bônus numérico da propriedade exclusiva de cada item nomeado equipado."},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"Brecha"},
+    {"key":"N02.description","text":"STR ×2. O primeiro acerto em cada alvo reduz o bloqueio dele em 40% por 4 s."},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"O primeiro acerto em cada alvo reduz o bloqueio dele em 40% por 4 s."},
+    {"key":"N02.unlock","text":"Derrote o primeiro chefe."},
+    {"key":"N03","text":"Abrigo"},
+    {"key":"N03.description","text":"VIT ×2. Se começar o encontro com PV cheios, o primeiro acerto recebido remove no máximo 25% dos PV máximos."},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"Se começar o encontro com PV cheios, o primeiro acerto recebido remove no máximo 25% dos PV máximos."},
+    {"key":"N03.unlock","text":"Sobreviva a um acerto que remova pelo menos metade dos PV máximos."},
+    {"key":"N07","text":"Marca do caçador"},
+    {"key":"N07.description","text":"DEX ×2. Quatro acertos normais no mesmo alvo removem mais 0,05% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"Quatro acertos normais no mesmo alvo removem mais 0,05% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
+    {"key":"N07.unlock","text":"Acerte 12 ataques normais seguidos no mesmo alvo."},
+    {"key":"N59","text":"Selo do esquecimento"},
+    {"key":"N59.description","text":"DEX ×2. O quinto acerto contra um inimigo com pelo menos dois poderes passivos desativa um deles até o fim do encontro."},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. O quinto acerto contra um inimigo com pelo menos dois poderes passivos desativa um deles até o fim do encontro."},
+    {"key":"N59.unlock","text":"Derrote dois inimigos diferentes com pelo menos dois poderes passivos cada na mesma jornada."}
   ]
 }

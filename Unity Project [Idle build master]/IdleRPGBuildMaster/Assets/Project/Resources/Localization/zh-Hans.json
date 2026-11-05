@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "Maximum damage ×10."
+      "text": "最大伤害×5，最小伤害×0.5。 普通攻击随机计算两次伤害，取较高值。"
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "闪避×5。攻击敌人有 10% 几率击中自身。"
+      "text": "闪避×5。 英雄被命中三次后，将下一次命中的攻击转移给另一名存活的敌人。若只有攻击者存活，则由其自身承受。未命中时保留充能。"
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "回避率增加×5。敌人有时会攻击自己。"
+      "text": "闪避×5。 英雄被命中三次后，将下一次命中的攻击转移给另一名存活的敌人。若只有攻击者存活，则由其自身承受。未命中时保留充能。"
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "传入攻击：攻击者有 {chance}% 几率攻击自己。仅适用第一个成功的重定向。"
+      "text": "英雄被命中三次后，将下一次命中的攻击转移给另一名存活的敌人。若只有攻击者存活，则由其自身承受。未命中时保留充能。"
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "已带入新一轮"},
     {"key": "reset.result.saved", "text": "已保留"},
     {"key": "reset.result.empty.equipment", "text": "未能保留物品"},
-    {"key": "reset.result.continue", "text": "继续游戏"}
+    {"key": "reset.result.continue", "text": "继续游戏"},
+    {"key":"N01","text":"盾击"},
+    {"key":"N01.unlock","text":"格挡达到 2500。"},
+    {"key":"N01.description","text":"格挡 ×1.5 · 最大伤害 + 1.5 × 格挡 · 闪避 ×0.5"},
+    {"key":"N01.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N01.max.format","text":"最大伤害 + {magnitude} × 格挡"},
+    {"key":"N01.ev.format","text":"闪避 ×{magnitude}"},
+    {"key":"N04","text":"重振旗鼓"},
+    {"key":"N04.unlock","text":"每秒生命回复达到 500。"},
+    {"key":"N04.description","text":"最小伤害 + 20 × 每秒生命回复 · 格挡 ×0.5"},
+    {"key":"N04.min.format","text":"最小伤害 + {magnitude} × 每秒生命回复"},
+    {"key":"N04.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N10","text":"精准打击"},
+    {"key":"N10.unlock","text":"命中达到 10000。"},
+    {"key":"N10.description","text":"最大伤害 + 4 × 命中 · 闪避 ×0.5"},
+    {"key":"N10.max.format","text":"最大伤害 + {magnitude} × 命中"},
+    {"key":"N10.ev.format","text":"闪避 ×{magnitude}"},
+    {"key":"P008.min.format","text":"最小伤害 ×{magnitude}."},
+    {"key":"P008.roll.format","text":"普通攻击随机计算两次伤害，取较高值。"},
+    {"key":"A01","text":"大回旋"},
+    {"key":"A01.description","text":"力量 ×2. 每第三次普通攻击造成最大伤害。下一次攻击的准备时间延长25%。"},
+    {"key":"A01.str.format","text":"力量 ×{magnitude}."},
+    {"key":"A01.swing.format","text":"每第三次普通攻击造成最大伤害。下一次攻击的准备时间延长{percent}%。"},
+    {"key":"A01.unlock","text":"用一次普通攻击使普通敌人失去至少一半的最大生命值。"},
+    {"key":"A02","text":"惯性"},
+    {"key":"A02.description","text":"敏捷 ×2. 每次普通攻击使攻击频率提高15%，最多叠加三层。被命中时清空。"},
+    {"key":"A02.agi.format","text":"敏捷 ×{magnitude}. 每次普通攻击使攻击频率提高15%，最多叠加三层。被命中时清空。"},
+    {"key":"A02.unlock","text":"在一场战斗中，在首次被命中前进行6次普通攻击。"},
+    {"key":"A03","text":"校准射击"},
+    {"key":"A03.description","text":"灵巧 ×2. 对同一目标每未命中一次，命中提高50%，最多叠加三层。命中或更换目标时清空。"},
+    {"key":"A03.dex.format","text":"灵巧 ×{magnitude}. 对同一目标每未命中一次，命中提高50%，最多叠加三层。命中或更换目标时清空。"},
+    {"key":"A03.unlock","text":"连续三次未命中同一目标，并在该场战斗中击败它。"},
+    {"key":"N31","text":"均衡"},
+    {"key":"N31.description","text":"最低的基础属性获得相当于第二低基础属性一半的加成。"},
+    {"key":"N31.balance.format","text":"最低的基础属性获得相当于第二低基础属性一半的加成。"},
+    {"key":"N31.unlock","text":"在同一轮中为四项属性各购买100次升级。"},
+    {"key":"N66","text":"遗物强化"},
+    {"key":"N66.unlock","text":"完成八个具名物品收藏。"},
+    {"key":"N66.description","text":"装备的每件具名物品的独有属性数值加成翻倍。 STR/VIT/AGI/DEX ×1.5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. 装备的每件具名物品的独有属性数值加成翻倍。"},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"破绽"},
+    {"key":"N02.description","text":"STR ×2. 首次命中每个目标时，使其格挡降低40%，持续4秒。"},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"首次命中每个目标时，使其格挡降低40%，持续4秒。"},
+    {"key":"N02.unlock","text":"击败首个首领。"},
+    {"key":"N03","text":"掩护"},
+    {"key":"N03.description","text":"VIT ×2. 若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
+    {"key":"N03.unlock","text":"承受一次使你损失至少一半最大生命值的攻击并存活。"},
+    {"key":"N07","text":"猎人印记"},
+    {"key":"N07.description","text":"DEX ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.unlock","text":"对同一目标连续命中12次普通攻击。"},
+    {"key":"N59","text":"遗忘封印"},
+    {"key":"N59.description","text":"DEX ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.unlock","text":"在同一轮中击败两种不同的敌人，每种敌人都须拥有至少两种被动能力。"}
   ]
 }

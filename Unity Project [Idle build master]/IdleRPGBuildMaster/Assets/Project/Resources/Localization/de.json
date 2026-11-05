@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "Maximaler Schaden ×10."
+      "text": "Maximalschaden ×5, Minimalschaden ×0,5. Würfle den Schaden jedes normalen Angriffs zweimal und verwende den höheren Wert."
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "Ausweichen ×5. 10 % Chance, dass ein angreifender Feind sich selbst trifft."
+      "text": "Ausweichen ×5. Nach drei Treffern gegen den Helden trifft der nächste erfolgreiche Angriff einen anderen lebenden Gegner oder den Angreifer selbst, falls er allein ist. Bei einem Fehlschlag bleibt die Ladung erhalten."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "Erhalten Sie 5x Ausweichen. Feinde schlagen manchmal sich selbst zu."
+      "text": "Ausweichen ×5. Nach drei Treffern gegen den Helden trifft der nächste erfolgreiche Angriff einen anderen lebenden Gegner oder den Angreifer selbst, falls er allein ist. Bei einem Fehlschlag bleibt die Ladung erhalten."
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "Eingehender Angriff: {chance} % Chance, dass der Angreifer sich selbst angreift. Es gilt nur die erste erfolgreiche Weiterleitung."
+      "text": "Nach drei Treffern gegen den Helden trifft der nächste erfolgreiche Angriff einen anderen lebenden Gegner oder den Angreifer selbst, falls er allein ist. Bei einem Fehlschlag bleibt die Ladung erhalten."
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "In den neuen Durchlauf übernommen"},
     {"key": "reset.result.saved", "text": "Behalten"},
     {"key": "reset.result.empty.equipment", "text": "Keine Gegenstände behalten"},
-    {"key": "reset.result.continue", "text": "Weiterspielen"}
+    {"key": "reset.result.continue", "text": "Weiterspielen"},
+    {"key":"N01","text":"Schildstoß"},
+    {"key":"N01.unlock","text":"Erreiche 2.500 Block."},
+    {"key":"N01.description","text":"Block ×1,5 · Maximalschaden + 1,5 × Block · Ausweichen ×0,5"},
+    {"key":"N01.block.format","text":"Block ×{magnitude}"},
+    {"key":"N01.max.format","text":"Maximalschaden + {magnitude} × Block"},
+    {"key":"N01.ev.format","text":"Ausweichen ×{magnitude}"},
+    {"key":"N04","text":"Zweiter Wind"},
+    {"key":"N04.unlock","text":"Erreiche 500 LP-Regeneration pro Sekunde."},
+    {"key":"N04.description","text":"Minimalschaden + 20 × LP-Regeneration pro Sekunde · Block ×0,5"},
+    {"key":"N04.min.format","text":"Minimalschaden + {magnitude} × LP-Regeneration pro Sekunde"},
+    {"key":"N04.block.format","text":"Block ×{magnitude}"},
+    {"key":"N10","text":"Gezielter Schlag"},
+    {"key":"N10.unlock","text":"Erreiche 10.000 Genauigkeit."},
+    {"key":"N10.description","text":"Maximalschaden + 4 × Genauigkeit · Ausweichen ×0,5"},
+    {"key":"N10.max.format","text":"Maximalschaden + {magnitude} × Genauigkeit"},
+    {"key":"N10.ev.format","text":"Ausweichen ×{magnitude}"},
+    {"key":"P008.min.format","text":"Minimalschaden ×{magnitude}."},
+    {"key":"P008.roll.format","text":"Würfle den Schaden jedes normalen Angriffs zweimal und verwende den höheren Wert."},
+    {"key":"A01","text":"Weit ausholen"},
+    {"key":"A01.description","text":"Stärke ×2. Jeder dritte normale Angriff verursacht maximalen Schaden. Der nächste Angriff braucht 25% länger zur Vorbereitung."},
+    {"key":"A01.str.format","text":"Stärke ×{magnitude}."},
+    {"key":"A01.swing.format","text":"Jeder dritte normale Angriff verursacht maximalen Schaden. Der nächste Angriff braucht {percent}% länger zur Vorbereitung."},
+    {"key":"A01.unlock","text":"Entziehe einem gewöhnlichen Gegner mit einem normalen Angriff mindestens die Hälfte seiner maximalen LP."},
+    {"key":"A02","text":"Schwung"},
+    {"key":"A02.description","text":"Beweglichkeit ×2. Jeder normale Angriff erhöht die Angriffsfrequenz um 15%, bis zu dreimal. Ein eingehender Treffer entfernt alle Ladungen."},
+    {"key":"A02.agi.format","text":"Beweglichkeit ×{magnitude}. Jeder normale Angriff erhöht die Angriffsfrequenz um 15%, bis zu dreimal. Ein eingehender Treffer entfernt alle Ladungen."},
+    {"key":"A02.unlock","text":"Führe in einem Kampf 6 normale Angriffe aus, bevor du getroffen wirst."},
+    {"key":"A03","text":"Einschießen"},
+    {"key":"A03.description","text":"Geschick ×2. Jeder Fehlschlag gegen dasselbe Ziel gewährt +50% Genauigkeit, bis zu dreimal. Ein Treffer oder Zielwechsel entfernt alle Ladungen."},
+    {"key":"A03.dex.format","text":"Geschick ×{magnitude}. Jeder Fehlschlag gegen dasselbe Ziel gewährt +50% Genauigkeit, bis zu dreimal. Ein Treffer oder Zielwechsel entfernt alle Ladungen."},
+    {"key":"A03.unlock","text":"Verfehle dasselbe Ziel dreimal in Folge und besiege es in diesem Kampf."},
+    {"key":"N31","text":"Gleichgewicht"},
+    {"key":"N31.description","text":"Das niedrigste Grundattribut erhält die Hälfte des zweitniedrigsten als Bonus."},
+    {"key":"N31.balance.format","text":"Das niedrigste Grundattribut erhält die Hälfte des zweitniedrigsten als Bonus."},
+    {"key":"N31.unlock","text":"Kaufe in einem Durchlauf je 100 Verbesserungen für alle vier Attribute."},
+    {"key":"N66","text":"Reliktverstärkung"},
+    {"key":"N66.unlock","text":"Schließe acht Sammlungen benannter Gegenstände ab."},
+    {"key":"N66.description","text":"Verdoppelt den Zahlenbonus der einzigartigen Eigenschaft jedes ausgerüsteten benannten Gegenstands. STR/VIT/AGI/DEX ×1,5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. Verdoppelt den Zahlenbonus der einzigartigen Eigenschaft jedes ausgerüsteten benannten Gegenstands."},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"Bresche"},
+    {"key":"N02.description","text":"STR ×2. Der erste Treffer gegen jedes Ziel senkt dessen Block für 4 s um 40%."},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"Der erste Treffer gegen jedes Ziel senkt dessen Block für 4 s um 40%."},
+    {"key":"N02.unlock","text":"Besiege den ersten Boss."},
+    {"key":"N03","text":"Deckung"},
+    {"key":"N03.description","text":"VIT ×2. Bei vollen LP zu Kampfbeginn kostet der erste eingehende Treffer höchstens 25% der maximalen LP."},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"Bei vollen LP zu Kampfbeginn kostet der erste eingehende Treffer höchstens 25% der maximalen LP."},
+    {"key":"N03.unlock","text":"Überlebe einen Treffer, der mindestens die Hälfte deiner maximalen LP kostet."},
+    {"key":"N07","text":"Jägermal"},
+    {"key":"N07.description","text":"DEX ×2. Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,05% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,05% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
+    {"key":"N07.unlock","text":"Triff dasselbe Ziel zwölfmal in Folge mit normalen Angriffen."},
+    {"key":"N59","text":"Siegel des Vergessens"},
+    {"key":"N59.description","text":"DEX ×2. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Kräften unterdrückt eine davon bis zum Kampfende."},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Kräften unterdrückt eine davon bis zum Kampfende."},
+    {"key":"N59.unlock","text":"Besiege in einem Durchlauf zwei verschiedene Gegner mit jeweils mindestens zwei passiven Kräften."}
   ]
 }

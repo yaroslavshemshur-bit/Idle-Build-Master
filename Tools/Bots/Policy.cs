@@ -11,7 +11,7 @@ internal sealed class Policy(Config config)
     string observedRun,observedStage;long observedClears=-1,lastStageProgress,farmUntil;bool recovering;
     string stallRun, stallStage;
     long stallClears, progressActiveTime;
-    static readonly (string first,string second)[] Pairs = [("P017","P020"),("P001","P008"),("P003","P017")];
+    static readonly (string first,string second)[] Pairs = [("P004","N01"),("P004","N04"),("P022","N04"),("P009","N10"),("P017","P020"),("P001","P008"),("P003","P017")];
     static readonly (string first,string second)[] SchoolPairs = [("P018","P033"),("P022","P052"),("P004","P033"),("P004","P052"),("P017","P067"),("P002","P067"),("P009","P093"),("P067","P093")];
     public Intent Decide(Observation o, long time, long lastPurchase, long lastReset, long activeTime=0)
     {

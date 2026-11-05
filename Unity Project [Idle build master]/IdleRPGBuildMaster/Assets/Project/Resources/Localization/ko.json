@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "최대 피해량이 10배입니다."
+      "text": "최대 피해 ×5, 최소 피해 ×0.5. 일반 공격의 피해를 두 번 굴려 더 큰 값을 적용합니다."
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "회피 ×5. 공격하는 적이 자폭할 확률은 10%입니다."
+      "text": "회피 ×5. 영웅이 세 번 피격되면 다음에 명중하는 공격을 살아 있는 다른 적에게 돌립니다. 적이 혼자라면 공격자 자신이 맞습니다. 빗나가면 충전을 유지합니다."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "회피가 5배 증가합니다. 적들은 때때로 자신을 공격합니다."
+      "text": "회피 ×5. 영웅이 세 번 피격되면 다음에 명중하는 공격을 살아 있는 다른 적에게 돌립니다. 적이 혼자라면 공격자 자신이 맞습니다. 빗나가면 충전을 유지합니다."
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "들어오는 공격: 공격자가 자신을 공격할 확률이 {chance}%입니다. 첫 번째 성공적인 리디렉션만 적용됩니다."
+      "text": "영웅이 세 번 피격되면 다음에 명중하는 공격을 살아 있는 다른 적에게 돌립니다. 적이 혼자라면 공격자 자신이 맞습니다. 빗나가면 충전을 유지합니다."
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "새 회차로 이전됨"},
     {"key": "reset.result.saved", "text": "유지됨"},
     {"key": "reset.result.empty.equipment", "text": "아이템을 유지하지 못했습니다"},
-    {"key": "reset.result.continue", "text": "게임 계속하기"}
+    {"key": "reset.result.continue", "text": "게임 계속하기"},
+    {"key":"N01","text":"방패 강타"},
+    {"key":"N01.unlock","text":"방어 2,500 달성."},
+    {"key":"N01.description","text":"방어 ×1.5 · 최대 피해 + 1.5 × 방어 · 회피 ×0.5"},
+    {"key":"N01.block.format","text":"방어 ×{magnitude}"},
+    {"key":"N01.max.format","text":"최대 피해 + {magnitude} × 방어"},
+    {"key":"N01.ev.format","text":"회피 ×{magnitude}"},
+    {"key":"N04","text":"두 번째 숨결"},
+    {"key":"N04.unlock","text":"초당 HP 회복량 500 달성."},
+    {"key":"N04.description","text":"최소 피해 + 20 × 초당 HP 회복량 · 방어 ×0.5"},
+    {"key":"N04.min.format","text":"최소 피해 + {magnitude} × 초당 HP 회복량"},
+    {"key":"N04.block.format","text":"방어 ×{magnitude}"},
+    {"key":"N10","text":"정밀 타격"},
+    {"key":"N10.unlock","text":"명중 10,000 달성."},
+    {"key":"N10.description","text":"최대 피해 + 4 × 명중 · 회피 ×0.5"},
+    {"key":"N10.max.format","text":"최대 피해 + {magnitude} × 명중"},
+    {"key":"N10.ev.format","text":"회피 ×{magnitude}"},
+    {"key":"P008.min.format","text":"최소 피해 ×{magnitude}."},
+    {"key":"P008.roll.format","text":"일반 공격의 피해를 두 번 굴려 더 큰 값을 적용합니다."},
+    {"key":"A01","text":"큰 휘두르기"},
+    {"key":"A01.description","text":"힘 ×2. 세 번째 일반 공격마다 최대 피해를 줍니다. 다음 공격 준비 시간이 25% 늘어납니다."},
+    {"key":"A01.str.format","text":"힘 ×{magnitude}."},
+    {"key":"A01.swing.format","text":"세 번째 일반 공격마다 최대 피해를 줍니다. 다음 공격 준비 시간이 {percent}% 늘어납니다."},
+    {"key":"A01.unlock","text":"일반 공격 한 번으로 일반 적의 최대 HP를 절반 이상 깎으세요."},
+    {"key":"A02","text":"관성"},
+    {"key":"A02.description","text":"민첩 ×2. 일반 공격마다 공격 빈도가 15% 증가하며 최대 3회 중첩됩니다. 피격 시 중첩이 사라집니다."},
+    {"key":"A02.agi.format","text":"민첩 ×{magnitude}. 일반 공격마다 공격 빈도가 15% 증가하며 최대 3회 중첩됩니다. 피격 시 중첩이 사라집니다."},
+    {"key":"A02.unlock","text":"한 전투에서 처음 피격되기 전에 일반 공격을 6번 하세요."},
+    {"key":"A03","text":"조준 사격"},
+    {"key":"A03.description","text":"재주 ×2. 같은 대상에게 빗나갈 때마다 명중이 50% 증가하며 최대 3회 중첩됩니다. 명중하거나 대상을 바꾸면 중첩이 사라집니다."},
+    {"key":"A03.dex.format","text":"재주 ×{magnitude}. 같은 대상에게 빗나갈 때마다 명중이 50% 증가하며 최대 3회 중첩됩니다. 명중하거나 대상을 바꾸면 중첩이 사라집니다."},
+    {"key":"A03.unlock","text":"같은 대상에게 세 번 연속 빗나간 후 같은 전투에서 처치하세요."},
+    {"key":"N31","text":"균형"},
+    {"key":"N31.description","text":"가장 낮은 기본 능력치에 두 번째로 낮은 기본 능력치의 절반을 더합니다."},
+    {"key":"N31.balance.format","text":"가장 낮은 기본 능력치에 두 번째로 낮은 기본 능력치의 절반을 더합니다."},
+    {"key":"N31.unlock","text":"한 번의 진행에서 네 가지 능력치를 각각 100회 강화하세요."},
+    {"key":"N66","text":"유물 증폭"},
+    {"key":"N66.unlock","text":"고유 이름 장비 컬렉션 8개를 완료하세요."},
+    {"key":"N66.description","text":"장착한 각 고유 이름 장비의 고유 효과가 주는 수치 보너스를 두 배로 늘립니다. STR/VIT/AGI/DEX ×1.5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. 장착한 각 고유 이름 장비의 고유 효과가 주는 수치 보너스를 두 배로 늘립니다."},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"균열"},
+    {"key":"N02.description","text":"STR ×2. 각 대상에 대한 첫 명중 시 4초간 대상의 방어가 40% 감소합니다."},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"각 대상에 대한 첫 명중 시 4초간 대상의 방어가 40% 감소합니다."},
+    {"key":"N02.unlock","text":"첫 보스를 처치하세요."},
+    {"key":"N03","text":"엄폐"},
+    {"key":"N03.description","text":"VIT ×2. 최대 HP로 전투를 시작하면 첫 피격으로 잃는 HP가 최대 HP의 25%를 넘지 않습니다."},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"최대 HP로 전투를 시작하면 첫 피격으로 잃는 HP가 최대 HP의 25%를 넘지 않습니다."},
+    {"key":"N03.unlock","text":"한 번의 피격으로 최대 HP의 절반 이상을 잃고 살아남으세요."},
+    {"key":"N07","text":"사냥꾼의 표식"},
+    {"key":"N07.description","text":"DEX ×2. 같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.unlock","text":"같은 대상에 일반 공격을 12회 연속 명중시키세요."},
+    {"key":"N59","text":"망각의 봉인"},
+    {"key":"N59.description","text":"DEX ×2. 지속 능력이 두 개 이상인 적에게 다섯 번째로 명중하면 전투 종료까지 능력 하나를 봉인합니다."},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. 지속 능력이 두 개 이상인 적에게 다섯 번째로 명중하면 전투 종료까지 능력 하나를 봉인합니다."},
+    {"key":"N59.unlock","text":"한 번의 진행에서 지속 능력이 각각 두 개 이상인 서로 다른 적 둘을 처치하세요."}
   ]
 }

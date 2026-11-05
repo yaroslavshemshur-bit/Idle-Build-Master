@@ -59,7 +59,7 @@ internal sealed record Config
             || !new[] { "unavailable", "verified_stub" }.Contains(AdService)
             || CarrySlots < 0 || CarrySlots > 2 || (UseCarryAd||UseOfflineAd) && AdService != "verified_stub"
             || PowerPriority == null || ShopPriority == null || ResetUpgradePriority == null || FarmStage == null
-            || PowerPriority.Any(x => !Enumerable.Range(1, 100).Select(i => "P" + i.ToString("000")).Contains(x))
+            || PowerPriority.Any(string.IsNullOrWhiteSpace)
             || ShopPriority.Any(x => !ShopCatalog.Products.Contains(x))
             || ResetUpgradePriority.Any(x => ResetRules.Find(x) == null))
             throw new ArgumentException("Invalid CE17 policy/service configuration");
@@ -79,6 +79,7 @@ internal sealed class RunResult
     public int Deaths { get; set; }
     public string DeathMetric { get; set; } = "Slices containing a downing; lower bound if multiple downings occur within one slice";
     public int Resets { get; set; }
+    public List<object> WallReturns { get; } = new();
     public int OrdinaryKept { get; set; }
     public int OrdinaryLost { get; set; }
     public int CompletedFights { get; set; }
@@ -146,6 +147,8 @@ internal static class Program
             if (args.Length == 1 && args[0] == "exp-reserve") return CatalogPairProbe.ExpReserve(root);
             if (args.Length == 2 && args[0] == "school-starters") return CatalogPairProbe.SchoolWall(root,args[1],true);
             if (args.Length == 2 && args[0] == "school-stacks") return CatalogPairProbe.SchoolWall(root,args[1],stackCheck:true);
+            if (args.Length == 2 && args[0] == "approved-starters") return CatalogPairProbe.ApprovedStarters(root, args[1]);
+            if (args.Length == 1 && args[0] == "approved-passives") return CatalogPairProbe.ApprovedPassives(root);
             if (args.Length == 1 && args[0] == "probe-controls") return CatalogPairProbe.Run(root, controls: true);
             if (args.Length == 1 && args[0] == "probe-catalog") return CatalogPairProbe.Run(root);
             if (args.Length > 0 && args[0] == "probe-late") return LateWorldProbe.Run(root);
@@ -213,6 +216,8 @@ internal static class Program
     internal static RunResult Simulate(Engine engine, Config c, Stopwatch watch, Func<bool> cancel, GameSession initial = null, Action<string> progressSink=null)
     {
         c.Validate();
+        foreach (string id in c.PowerPriority)
+            if (!engine.Content.Powers.ContainsKey(new ContentId(id))) throw new ArgumentException("Unknown Power priority: " + id);
         if (c.FarmStage.Length > 0 && (!engine.Content.Stages.TryGetValue(new ContentId(c.FarmStage), out var farm) || farm.IsBossStage)) throw new ArgumentException("Unknown or Boss farm target");
         var r = new RunResult{MetricsObserved=true}; var session = initial ?? engine.Create(c.Seed); var policy = new Policy(c); var transition = engine.Transition();
         foreach(var stage in engine.Content.Stages.Values.Where(x=>x.IsBossStage))r.BossClearCounts[stage.Id.Value]=0;
@@ -223,6 +228,10 @@ internal static class Program
         GameNumber sampleDamage = GameNumber.Zero;
         var bossEntries = new HashSet<string>();
         int firstResetDepth=-1;bool returned=false;
+        int previousWall = -1;
+        long resetActiveTime = 0;
+        bool reachedWall = false;
+        string[] previousBuild = Array.Empty<string>();
         long farmStart=-1;GameNumber farmExpStart=GameNumber.Zero;int farmItemsStart=0;
         var equippedSince = new Dictionary<ulong, long>();
         var earned = GameNumber.Zero; var spent = GameNumber.Zero; var discarded = GameNumber.Zero; var resetEarned = GameNumber.Zero;
@@ -262,6 +271,23 @@ internal static class Program
             r.ItemsGenerated+=newItems;
             if(!reset&&!before.Combat.Active&&!before.Combat.EncounterRewardClaimed&&!string.IsNullOrEmpty(before.Combat.EncounterId.Value)&&delta.CompareTo(GameNumber.Zero)>0)
                 r.PayoutSamples.Add(new{time=now,run=before.Run.RunId,stage=before.Run.SelectedStageId.Value,encounter=before.Combat.EncounterId.Value,exp=Number(delta),items=newItems,farm=!before.Run.AutoPush});
+            if (reset)
+            {
+                previousWall = before.Run.HighestResetDepth;
+                previousBuild = before.Run.OwnedPowers.Select(x => x.Value).Order(StringComparer.Ordinal).ToArray();
+                resetActiveTime = now - r.IdleMicroseconds;
+                reachedWall = false;
+            }
+            else if (previousWall >= 0 && after.Run.HighestResetDepth >= previousWall)
+            {
+                bool surpassed = after.Run.HighestResetDepth > previousWall;
+                if (!reachedWall || surpassed)
+                    r.WallReturns.Add(new { run = after.Run.RunId, previousWall, depth = after.Run.HighestResetDepth, surpassed,
+                        activeSeconds = (now - r.IdleMicroseconds - resetActiveTime) / 1e6, previousBuild,
+                        build = after.Run.OwnedPowers.Select(x => x.Value).Order(StringComparer.Ordinal).ToArray() });
+                reachedWall = true;
+                if (surpassed) previousWall = -1;
+            }
             if(reset&&firstResetDepth<0)firstResetDepth=before.Run.HighestResetDepth;
             if(firstResetDepth>=0&&!returned&&!reset&&after.Run.HighestResetDepth>=firstResetDepth)
             {returned=true;r.RouteSamples.Add(new{kind="return-depth",time=now,snapshot=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash)});}

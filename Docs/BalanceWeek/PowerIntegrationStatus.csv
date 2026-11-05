@@ -1,0 +1,77 @@
+design_id,runtime_id,name,implementation
+P001,P001,Мощь великана,existing; audit pending
+P002,P002,Шаг ветра,existing; audit pending
+P003,P003,Тренировка меткости,existing; audit pending
+P004,P004,Железное тело,existing; audit pending
+P005,P005,Клеймо бури,existing; audit pending
+P006,P006,Призрачный шаг,existing; audit pending
+P007,P007,Огненный оберег,existing; audit pending
+P008,P008,Силовая хватка,best of two rolls and min/max modifiers implemented; boundary test pending
+P009,P009,Боевое чутьё,existing; audit pending
+P010,P010,Облик трикстера,existing; audit pending
+P011,P011,Дыхание дракона,existing; audit pending
+P012,P012,Подчинение,existing; audit pending
+P013,P013,Сила сквозь боль,existing; audit pending
+P014,P014,Инстинкт палача,existing; audit pending
+P015,P015,Кошачья грация,existing; audit pending
+P016,P016,Паучий инстинкт,existing; audit pending
+P017,P017,Орлиный глаз,existing; audit pending
+P018,P018,Каменная форма,existing; audit pending
+P019,P019,Шипастая броня,existing; audit pending
+P020,P020,Подавляющее присутствие,existing; audit pending
+P021,P021,Спокойный страж,existing; audit pending
+P022,P022,Средоточие исцеления,existing; audit pending
+P023,P023,Кровопийца,existing; audit pending
+P024,P024,Зеркальная вуаль,charged redirect implemented; combat boundaries pending
+P025,P025,Проклятие излучения,existing; audit pending
+A01,A01,Размах,heavy swing and battle gate implemented; 25% trial delay; coefficient comparison pending; earned and chosen in seed 1 campaign
+A02,A02,Инерция,ordinary attack stacks and unlock implemented; 15% trial step; validation pending; earned and chosen in seed 1 campaign
+A03,A03,Пристрелка,targeted accuracy and miss streak unlock implemented; 50% trial step; validation pending; earned and chosen in seed 1 campaign
+N01,N01,Удар щитом,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
+N02,N02,Брешь,first target hit + timed block debuff and boss gate; localized UI and sprite; combat boundaries pending
+N03,N03,Укрытие,encounter cover and survived hit gate; localized UI and sprite; combat boundaries pending
+N04,N04,Второе дыхание,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
+N06,N06,Перекачка (ранее «Аванс кровью»),planned
+N07,N07,Отметина охотника,target streak + separate HP packet and 12-hit gate; localized UI and sprite; combat boundaries pending
+N08,N08,Перехват,planned
+N09,N09,Смена стойки,planned
+N10,N10,Выверенный удар,stat gate + paired bot fights + DTO reload + localized UI + sprite; earned and chosen in seed 1 campaign
+N11,N11,Сгусток,planned
+N12,N12,Разрыв ритма,planned
+N13,N13,Незаживающий шрам,planned
+N15,N15,Смена оружия,planned
+N16,N16,Перегрузка,planned
+N17,N17,Линька,planned
+N18,N18,Эстафета,planned
+N19,N19,Эхо приёма,planned
+N20,N20,Кровный договор,planned
+N21,N21,Обратный отсчёт,planned
+N25,N25,Быстрое очищение,planned
+N28,N28,Кровавая жатва,planned
+N30,N30,Сайленс,planned
+N31,N31,Равновесие,lowest primary bonus + purchase gate + localized UI and sprite; balance pending
+N32,N32,Неподъёмный доспех,planned
+N35,N35,Клятва оружейника,planned
+N37,N37,Резерв дыхания,planned
+N39,N39,Откуп,planned
+N40,N40,Ломаный клинок,planned
+N42,N42,Глухая оборона,planned
+N44,N44,Насквозь,planned
+N47,N47,Два сердца,planned
+N48,N48,Болевая волна,planned
+N49,N49,Текучее тело,planned
+N51,N51,Слепящая вспышка,planned
+N52,N52,Кинетический удар,planned
+N53,N53,Нерастраченный опыт,planned
+N54,N54,Долгое послевкусие,planned
+N55,N55,Рассечение чар,planned
+N56,N56,Смерч,planned
+N57,N57,Кислотный панцирь,planned
+N58,N58,Ясный разум,planned
+N59,N59,Печать забвения,authored enemy passives + fifth hit seal + two-enemy run gate; campaign verification pending
+N60,N60,Безошибочный выстрел,planned
+N61,N61,Ярость возвращения,planned
+N62,N62,Отравленное исцеление,planned
+N63,N63,Ускоренная дуэль,planned
+N64,N64,Пир победителя,planned
+N66,N66,Усиление реликвий,named item stat amplification + collection gate + localized UI and sprite; balance pending

@@ -16,16 +16,37 @@ namespace IBM.Domain
             switch (e.Trigger)
             {
                 case EffectTrigger.Passive:
+                    if (e.Operation == EffectOperation.BalancePrimaries)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(5,-1);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.ModifyStat && instant && e.Probability == 1 && self &&
                         (plain || e.Basis == EffectBasis.PrimaryMissingHp && e.StatTarget == CombatStat.Strength && e.StatKind == StatModifierKind.Multiplier);
                     break;
                 case EffectTrigger.OnAttack:
+                    if (e.Operation == EffectOperation.HunterMark)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(5,-4);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.IgnoreBlock && instant && plain &&
-                        (legacy || e.Recipient == EffectRecipient.HitTarget) && e.Magnitude.CompareTo(GameNumber.One) <= 0;
+                        (legacy || e.Recipient == EffectRecipient.HitTarget) && e.Magnitude.CompareTo(GameNumber.One) <= 0 ||
+                        e.Operation == EffectOperation.RollDamageTwice && instant && plain && self &&
+                        e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(2) ||
+                        e.Operation == EffectOperation.HeavySwing && instant && plain && self && e.Probability == 1 &&
+                        e.Magnitude.CompareTo(GameNumber.Zero) > 0 && e.Magnitude.CompareTo(GameNumber.One) <= 0;
                     break;
                 case EffectTrigger.OnIncomingAttack:
+                    if (e.Operation == EffectOperation.Cover)
+                    {
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(25,-2);
+                        break;
+                    }
                     supported = e.Operation == EffectOperation.RedirectAttack && instant && plain &&
-                        (legacy || e.Recipient == EffectRecipient.IncomingSource);
+                        (legacy || e.Recipient == EffectRecipient.IncomingSource) ||
+                        e.Operation == EffectOperation.ChargedRedirect && instant && plain &&
+                        e.Recipient == EffectRecipient.IncomingSource && e.Probability == 1 && e.Magnitude == GameNumber.FromInt64(3);
                     break;
                 case EffectTrigger.OnEncounterStart:
                     supported = e.Operation == EffectOperation.RepeatAttack && instant && plain && legacy;

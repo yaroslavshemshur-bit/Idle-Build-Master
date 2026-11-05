@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "Dégâts maximum ×10."
+      "text": "Dégâts max. ×5, dégâts min. ×0,5. Chaque attaque normale effectue deux jets de dégâts et garde le plus élevé."
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "Évasion ×5. 10 % de chances qu'un ennemi attaquant se touche."
+      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "Gagnez une évasion ×5. Les ennemis se frappent parfois eux-mêmes."
+      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "Attaque entrante : {chance} % de chances que l'attaquant s'attaque lui-même. Seule la première redirection réussie s'applique."
+      "text": "Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "Transféré dans la nouvelle partie"},
     {"key": "reset.result.saved", "text": "Conservé"},
     {"key": "reset.result.empty.equipment", "text": "Aucun objet conservé"},
-    {"key": "reset.result.continue", "text": "Continuer à jouer"}
+    {"key": "reset.result.continue", "text": "Continuer à jouer"},
+    {"key":"N01","text":"Coup de bouclier"},
+    {"key":"N01.unlock","text":"Atteignez 2 500 en blocage."},
+    {"key":"N01.description","text":"Blocage ×1,5 · Dégâts max. + 1,5 × Blocage · Esquive ×0,5"},
+    {"key":"N01.block.format","text":"Blocage ×{magnitude}"},
+    {"key":"N01.max.format","text":"Dégâts max. + {magnitude} × Blocage"},
+    {"key":"N01.ev.format","text":"Esquive ×{magnitude}"},
+    {"key":"N04","text":"Second souffle"},
+    {"key":"N04.unlock","text":"Atteignez une régénération de 500 PV/s."},
+    {"key":"N04.description","text":"Dégâts min. + 20 × Régénération de PV/s · Blocage ×0,5"},
+    {"key":"N04.min.format","text":"Dégâts min. + {magnitude} × Régénération de PV/s"},
+    {"key":"N04.block.format","text":"Blocage ×{magnitude}"},
+    {"key":"N10","text":"Frappe précise"},
+    {"key":"N10.unlock","text":"Atteignez 10 000 en précision."},
+    {"key":"N10.description","text":"Dégâts max. + 4 × Précision · Esquive ×0,5"},
+    {"key":"N10.max.format","text":"Dégâts max. + {magnitude} × Précision"},
+    {"key":"N10.ev.format","text":"Esquive ×{magnitude}"},
+    {"key":"P008.min.format","text":"Dégâts min. ×{magnitude}."},
+    {"key":"P008.roll.format","text":"Chaque attaque normale effectue deux jets de dégâts et garde le plus élevé."},
+    {"key":"A01","text":"Coup ample"},
+    {"key":"A01.description","text":"Force ×2. Chaque troisième attaque normale inflige les dégâts maximum. La préparation de l’attaque suivante dure 25% plus longtemps."},
+    {"key":"A01.str.format","text":"Force ×{magnitude}."},
+    {"key":"A01.swing.format","text":"Chaque troisième attaque normale inflige les dégâts maximum. La préparation de l’attaque suivante dure {percent}% plus longtemps."},
+    {"key":"A01.unlock","text":"Retirez au moins la moitié des PV maximum d’un ennemi ordinaire en une attaque normale."},
+    {"key":"A02","text":"Inertie"},
+    {"key":"A02.description","text":"Agilité ×2. Chaque attaque normale augmente la fréquence des attaques de 15 %, jusqu’à trois charges. Un coup reçu les supprime."},
+    {"key":"A02.agi.format","text":"Agilité ×{magnitude}. Chaque attaque normale augmente la fréquence des attaques de 15 %, jusqu’à trois charges. Un coup reçu les supprime."},
+    {"key":"A02.unlock","text":"Effectuez 6 attaques normales en un combat avant de subir un coup."},
+    {"key":"A03","text":"Tir de réglage"},
+    {"key":"A03.description","text":"Dextérité ×2. Chaque échec contre la même cible augmente la précision de 50 %, jusqu’à trois charges. Toucher ou changer de cible les supprime."},
+    {"key":"A03.dex.format","text":"Dextérité ×{magnitude}. Chaque échec contre la même cible augmente la précision de 50 %, jusqu’à trois charges. Toucher ou changer de cible les supprime."},
+    {"key":"A03.unlock","text":"Ratez trois fois de suite la même cible et battez-la dans ce combat."},
+    {"key":"N31","text":"Équilibre"},
+    {"key":"N31.description","text":"Le plus faible attribut de base gagne la moitié du deuxième plus faible."},
+    {"key":"N31.balance.format","text":"Le plus faible attribut de base gagne la moitié du deuxième plus faible."},
+    {"key":"N31.unlock","text":"Achetez 100 améliorations pour chacun des quatre attributs en une partie."},
+    {"key":"N66","text":"Amplification des reliques"},
+    {"key":"N66.unlock","text":"Terminez huit collections d’objets nommés."},
+    {"key":"N66.description","text":"Double le bonus numérique de la propriété unique de chaque objet nommé équipé. STR/VIT/AGI/DEX ×1,5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. Double le bonus numérique de la propriété unique de chaque objet nommé équipé."},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"Brèche"},
+    {"key":"N02.description","text":"STR ×2. Le premier coup porté à chaque cible réduit son blocage de 40 % pendant 4 s."},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"Le premier coup porté à chaque cible réduit son blocage de 40 % pendant 4 s."},
+    {"key":"N02.unlock","text":"Battez le premier boss."},
+    {"key":"N03","text":"Abri"},
+    {"key":"N03.description","text":"VIT ×2. Si le héros commence le combat avec tous ses PV, le premier coup reçu retire au plus 25 % de ses PV maximum."},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"Si le héros commence le combat avec tous ses PV, le premier coup reçu retire au plus 25 % de ses PV maximum."},
+    {"key":"N03.unlock","text":"Survivez à un coup qui retire au moins la moitié de vos PV maximum."},
+    {"key":"N07","text":"Marque du chasseur"},
+    {"key":"N07.description","text":"DEX ×2. Quatre attaques normales qui touchent la même cible lui retirent en plus 0,05 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"Quatre attaques normales qui touchent la même cible lui retirent en plus 0,05 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
+    {"key":"N07.unlock","text":"Touchez la même cible 12 fois de suite avec des attaques normales."},
+    {"key":"N59","text":"Sceau de l’oubli"},
+    {"key":"N59.description","text":"DEX ×2. Le cinquième coup porté à un ennemi doté d’au moins deux pouvoirs passifs en désactive un jusqu’à la fin du combat."},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. Le cinquième coup porté à un ennemi doté d’au moins deux pouvoirs passifs en désactive un jusqu’à la fin du combat."},
+    {"key":"N59.unlock","text":"Battez en une partie deux ennemis différents ayant chacun au moins deux pouvoirs passifs."}
   ]
 }

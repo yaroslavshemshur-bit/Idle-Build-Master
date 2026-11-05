@@ -37,6 +37,7 @@ namespace IBM.Authoring
         public AuthoredNumber maxHp = new AuthoredNumber();
         public AuthoredNumber minDamage = new AuthoredNumber();
         public AuthoredNumber maxDamage = new AuthoredNumber();
+        public string[] passiveEffectIds = Array.Empty<string>();
         public double attackIntervalSeconds;
         public double distanceFromHero = 1d;
         [Range(0f, 1f)] public double stunDurationMultiplier = 1d;
@@ -155,7 +156,7 @@ namespace IBM.Authoring
             });
             var enemyDefs = Convert(enemies, "enemy", x => new EnemyDefinition(Id(x.id), x.maxHp.Compile(), x.minDamage.Compile(), x.maxDamage.Compile(), SimDuration.FromSeconds(x.attackIntervalSeconds), x.tags, OptionalId(x.behaviorId),
                 x.usePrimaryAttributes ? new PrimaryAttributes(x.strength.Compile(), x.vitality.Compile(), x.agility.Compile(), x.dexterity.Compile()) : (PrimaryAttributes?)null,
-                x.distanceFromHero, x.stunDurationMultiplier));
+                x.distanceFromHero, x.stunDurationMultiplier, Ids(x.passiveEffectIds ?? Array.Empty<string>())));
             var effectDefs = Convert(effects, "effect", x => new EffectDefinition(Id(x.id), x.trigger,
                 x.operation, x.magnitude.Compile(), x.probability, Ids(x.childEffectIds),
                 x.statTarget, x.statKind, x.sourceStat, SimDuration.FromSeconds(x.durationSeconds),

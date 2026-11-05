@@ -562,7 +562,7 @@
     },
     {
       "key": "P008.description",
-      "text": "Maximum damage ×10."
+      "text": "最大ダメージ×5、最小ダメージ×0.5。 通常攻撃のダメージを2回抽選し、高い方を採用する。"
     },
     {
       "key": "P009.description",
@@ -2046,7 +2046,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "回避 × 5。 10% の確率で攻撃している敵が自身に命中します。"
+      "text": "回避×5。 英雄が3回被弾すると、次に命中する攻撃を他の生存中の敵にそらす。敵が1体なら攻撃者自身が受ける。ミスではチャージを消費しない。"
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -3638,7 +3638,7 @@
     },
     {
       "key": "P024.description",
-      "text": "回避率が 5 倍になります。敵は自分自身を攻撃することがあります。"
+      "text": "回避×5。 英雄が3回被弾すると、次に命中する攻撃を他の生存中の敵にそらす。敵が1体なら攻撃者自身が受ける。ミスではチャージを消費しない。"
     },
     {
       "key": "P024.ev.format",
@@ -3646,7 +3646,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "受信攻撃: {chance}% の確率で攻撃者は自分自身を攻撃します。最初に成功したリダイレクトのみが適用されます。"
+      "text": "英雄が3回被弾すると、次に命中する攻撃を他の生存中の敵にそらす。敵が1体なら攻撃者自身が受ける。ミスではチャージを消費しない。"
     },
     {
       "key": "P025",
@@ -16695,6 +16695,67 @@
     {"key": "reset.result.carried", "text": "新しい周回への引き継ぎ"},
     {"key": "reset.result.saved", "text": "保持済み"},
     {"key": "reset.result.empty.equipment", "text": "アイテムを引き継げませんでした"},
-    {"key": "reset.result.continue", "text": "ゲームを続ける"}
+    {"key": "reset.result.continue", "text": "ゲームを続ける"},
+    {"key":"N01","text":"シールドバッシュ"},
+    {"key":"N01.unlock","text":"ブロックが2,500に到達。"},
+    {"key":"N01.description","text":"ブロック ×1.5 · 最大ダメージ + 1.5 × ブロック · 回避 ×0.5"},
+    {"key":"N01.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N01.max.format","text":"最大ダメージ + {magnitude} × ブロック"},
+    {"key":"N01.ev.format","text":"回避 ×{magnitude}"},
+    {"key":"N04","text":"セカンドウィンド"},
+    {"key":"N04.unlock","text":"毎秒HP回復量が500に到達。"},
+    {"key":"N04.description","text":"最小ダメージ + 20 × 毎秒HP回復量 · ブロック ×0.5"},
+    {"key":"N04.min.format","text":"最小ダメージ + {magnitude} × 毎秒HP回復量"},
+    {"key":"N04.block.format","text":"ブロック ×{magnitude}"},
+    {"key":"N10","text":"狙いすました一撃"},
+    {"key":"N10.unlock","text":"命中が10,000に到達。"},
+    {"key":"N10.description","text":"最大ダメージ + 4 × 命中 · 回避 ×0.5"},
+    {"key":"N10.max.format","text":"最大ダメージ + {magnitude} × 命中"},
+    {"key":"N10.ev.format","text":"回避 ×{magnitude}"},
+    {"key":"P008.min.format","text":"最小ダメージ ×{magnitude}."},
+    {"key":"P008.roll.format","text":"通常攻撃のダメージを2回抽選し、高い方を採用する。"},
+    {"key":"A01","text":"大振り"},
+    {"key":"A01.description","text":"筋力 ×2. 通常攻撃の3回目ごとに最大ダメージを与える。次の攻撃の準備時間が25%長くなる。"},
+    {"key":"A01.str.format","text":"筋力 ×{magnitude}."},
+    {"key":"A01.swing.format","text":"通常攻撃の3回目ごとに最大ダメージを与える。次の攻撃の準備時間が{percent}%長くなる。"},
+    {"key":"A01.unlock","text":"通常攻撃1回で通常の敵の最大HPの半分以上を削る。"},
+    {"key":"A02","text":"慣性"},
+    {"key":"A02.description","text":"敏捷 ×2. 通常攻撃のたびに攻撃頻度が15%上昇する（最大3段階）。被弾で解除。"},
+    {"key":"A02.agi.format","text":"敏捷 ×{magnitude}. 通常攻撃のたびに攻撃頻度が15%上昇する（最大3段階）。被弾で解除。"},
+    {"key":"A02.unlock","text":"1回の戦闘で、最初に被弾するまでに通常攻撃を6回行う。"},
+    {"key":"A03","text":"試射"},
+    {"key":"A03.description","text":"器用さ ×2. 同じ敵への攻撃を外すたびに命中が50%上昇する（最大3段階）。命中または対象変更で解除。"},
+    {"key":"A03.dex.format","text":"器用さ ×{magnitude}. 同じ敵への攻撃を外すたびに命中が50%上昇する（最大3段階）。命中または対象変更で解除。"},
+    {"key":"A03.unlock","text":"同じ敵に3回連続で攻撃を外し、その戦闘で倒す。"},
+    {"key":"N31","text":"均衡"},
+    {"key":"N31.description","text":"最も低い基礎能力値に、2番目に低い基礎能力値の半分を加える。"},
+    {"key":"N31.balance.format","text":"最も低い基礎能力値に、2番目に低い基礎能力値の半分を加える。"},
+    {"key":"N31.unlock","text":"1回のランで4つの能力をそれぞれ100回強化する。"},
+    {"key":"N66","text":"遺物強化"},
+    {"key":"N66.unlock","text":"固有名付きアイテムのコレクションを8つ完成させる。"},
+    {"key":"N66.description","text":"装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。 STR/VIT/AGI/DEX ×1.5."},
+    {"key":"N66.str.format","text":"STR ×{magnitude}. 装備中の各固有名付きアイテムの固有効果による数値ボーナスを倍にする。"},
+    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
+    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N02","text":"突破口"},
+    {"key":"N02.description","text":"STR ×2. 各対象への最初の命中で、その敵のブロックを4秒間40%低下させる。"},
+    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.breach.format","text":"各対象への最初の命中で、その敵のブロックを4秒間40%低下させる。"},
+    {"key":"N02.unlock","text":"最初のボスを倒す。"},
+    {"key":"N03","text":"遮蔽"},
+    {"key":"N03.description","text":"VIT ×2. HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
+    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.cover.format","text":"HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
+    {"key":"N03.unlock","text":"最大HPの半分以上を失う一撃を受けて生き残る。"},
+    {"key":"N07","text":"狩人の印"},
+    {"key":"N07.description","text":"DEX ×2. 同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
+    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.mark.format","text":"同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
+    {"key":"N07.unlock","text":"同じ対象に通常攻撃を12回連続で命中させる。"},
+    {"key":"N59","text":"忘却の封印"},
+    {"key":"N59.description","text":"DEX ×2. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
+    {"key":"N59.dex.format","text":"DEX ×{magnitude}. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
+    {"key":"N59.unlock","text":"1回のランで、パッシブ能力をそれぞれ2つ以上持つ異なる敵を2種倒す。"}
   ]
 }

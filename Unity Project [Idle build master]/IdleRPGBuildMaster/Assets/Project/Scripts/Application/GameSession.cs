@@ -66,6 +66,7 @@ namespace IBM.Application
         public bool AutoPush { get; internal set; }
         public GameNumber Exp { get; internal set; }
         public Dictionary<ContentId, long> PurchasedStats { get; }
+        public HashSet<ContentId> DefeatedDualPassiveEnemies { get; } = new HashSet<ContentId>();
         public HashSet<ContentId> CompletedStages { get; }
         public List<ContentId> CompletedStageOrder { get; }
         public Dictionary<ContentId, long> StageRequiredClears { get; }
@@ -102,6 +103,7 @@ namespace IBM.Application
         {
             CarrySelection.UnionWith(other.CarrySelection);TemporaryCarry=other.TemporaryCarry;RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
             PurchasedStats = new Dictionary<ContentId, long>(other.PurchasedStats);
+            DefeatedDualPassiveEnemies.UnionWith(other.DefeatedDualPassiveEnemies);
             CompletedStages = new HashSet<ContentId>(other.CompletedStages);
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
             StageRequiredClears = new Dictionary<ContentId, long>(other.StageRequiredClears);
@@ -160,6 +162,19 @@ namespace IBM.Application
         public ulong NextActorSequence { get; internal set; } = 1;
         public ulong NextEffectSequence { get; internal set; } = 1;
         public BossState Boss { get; internal set; } = new BossState();
+        public bool CoverReady { get; internal set; }
+        public bool SurvivedHeavyHit { get; internal set; }
+        public int HunterCharges { get; internal set; }
+        public int ConsecutiveHits { get; internal set; }
+        public int BestHitStreak { get; internal set; }
+        public int OpeningAttacks { get; internal set; }
+        public bool TookOpeningHit { get; internal set; }
+        public int Momentum { get; internal set; }
+        public ulong AimTarget { get; internal set; }
+        public int AimMisses { get; internal set; }
+        public int AimCharges { get; internal set; }
+        public int SwingAttempts { get; internal set; }
+        public int MirrorHits { get; internal set; }
         public bool EncounterRewardClaimed { get; internal set; }
         public HashSet<ulong> ExpCreditedEnemies { get; } = new HashSet<ulong>();
         public GameNumber ExpGrantedForKills { get; internal set; }
@@ -167,7 +182,9 @@ namespace IBM.Application
         {
             var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
-                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), EncounterRewardClaimed = EncounterRewardClaimed,
+                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), CoverReady = CoverReady, SurvivedHeavyHit = SurvivedHeavyHit, HunterCharges = HunterCharges,
+                ConsecutiveHits = ConsecutiveHits, BestHitStreak = BestHitStreak, OpeningAttacks = OpeningAttacks, TookOpeningHit = TookOpeningHit, Momentum = Momentum,
+                AimTarget = AimTarget, AimMisses = AimMisses, AimCharges = AimCharges, SwingAttempts = SwingAttempts, MirrorHits = MirrorHits, EncounterRewardClaimed = EncounterRewardClaimed,
                 ExpGrantedForKills = ExpGrantedForKills };
             copy.ExpCreditedEnemies.UnionWith(ExpCreditedEnemies);
             copy.DownedStartedAt = DownedStartedAt;
@@ -196,6 +213,10 @@ namespace IBM.Application
         public SimTime NextAttackAt { get; set; }
         public SimTime RegenAnchorAt { get; set; }
         public GameNumber RegenAnchorHp { get; set; }
+        public int SealHits { get; internal set; }
+        public ContentId SealedPassive { get; internal set; }
+        public bool Breached { get; internal set; }
+        public bool MissedThreeTimes { get; internal set; }
         public ActorState Copy() => (ActorState)MemberwiseClone();
     }
     public sealed class EffectInstanceState
@@ -761,6 +782,29 @@ namespace IBM.Application
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
             draft.Random = result.Random;
+            if (draft.Combat.SurvivedHeavyHit && _catalog.Powers.ContainsKey(new ContentId("N03")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N03"));
+            if (draft.Combat.BestHitStreak == 12 && _catalog.Powers.ContainsKey(new ContentId("N07")))
+                draft.Account.UnlockedPowers.Add(new ContentId("N07"));
+            var seal = new ContentId("N59");
+            if (_catalog.Powers.ContainsKey(seal) && !draft.Account.UnlockedPowers.Contains(seal))
+                foreach (var actor in draft.Combat.Actors)
+                    if (!actor.IsHero && actor.Life == ActorLifeState.Dead && _catalog.Enemies[actor.DefinitionId].PassiveEffects.Count >= 2)
+                    {
+                        draft.Run.DefeatedDualPassiveEnemies.Add(actor.DefinitionId);
+                        if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }
+                    }
+            var inertia = new ContentId("A02");
+            if (draft.Combat.OpeningAttacks == 6 && _catalog.Powers.ContainsKey(inertia))
+                draft.Account.UnlockedPowers.Add(inertia);
+            var aim = new ContentId("A03");
+            if (_catalog.Powers.ContainsKey(aim))
+                foreach (var actor in draft.Combat.Actors)
+                    if (actor.MissedThreeTimes && actor.Life == ActorLifeState.Dead) draft.Account.UnlockedPowers.Add(aim);
+            var swing = new ContentId("A01");
+            if (_catalog.Powers.ContainsKey(swing) && !_catalog.Stages[draft.Run.SelectedStageId].IsBossStage)
+                foreach (var action in result.Attacks)
+                    if (action.HeroRemovedHalfMaxHp) { draft.Account.UnlockedPowers.Add(swing); break; }
             if (!string.IsNullOrEmpty(draft.Combat.EncounterId.Value))
             {
                 var encounter = _catalog.Encounters[draft.Combat.EncounterId];

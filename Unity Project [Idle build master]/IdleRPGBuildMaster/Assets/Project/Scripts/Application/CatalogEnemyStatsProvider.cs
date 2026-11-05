@@ -31,7 +31,9 @@ namespace IBM.Application
                     for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
                         effect.StatKind, effect.Magnitude, effect.SourceStat));
                 }
-            if (modifiers.Count == 0) return Resolve(actor);
+            if (modifiers.Count == 0 && string.IsNullOrEmpty(actor.SealedPassive.Value)) return Resolve(actor);
+            foreach (var passive in _content.Enemies[actor.DefinitionId].PassiveEffects)
+                if (passive != actor.SealedPassive) modifiers.Add(_content.Effects[passive].AuthoredModifier);
             if (!_content.Enemies[actor.DefinitionId].Primary.HasValue)
                 throw new NotSupportedException("Timed enemy stats require authored primary attributes.");
             return new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers).ResolveDerived();
@@ -45,7 +47,11 @@ namespace IBM.Application
             if (enemy.Primary.HasValue)
             {
                 if (!baseline.TryGetValue(enemy.Id, out var stats))
-                    baseline[enemy.Id] = stats = CombatMath.Baseline(enemy.Primary.Value, _balance);
+                {
+                    var passives = new List<StatModifier>();
+                    foreach (var id in enemy.PassiveEffects) passives.Add(_content.Effects[id].AuthoredModifier);
+                    baseline[enemy.Id] = stats = new CombatStatResolver(enemy.Primary.Value, _balance, passives).ResolveDerived();
+                }
                 return stats;
             }
             return new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,

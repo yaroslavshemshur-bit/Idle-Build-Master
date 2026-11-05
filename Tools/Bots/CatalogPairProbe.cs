@@ -63,6 +63,75 @@ internal static class CatalogPairProbe
         return 0;
     }
 
+    public static int ApprovedStarters(string root, string catalog)
+    {
+        var engine = new Engine(root, catalog == "base" ? null : catalog);
+        var fights = new List<object>();
+        RunFights(engine, new[] { "", "P008", "A01", "P008+A01", "P002", "A02", "P002+A02",
+            "P003", "A03", "P003+A03" }, true, fights, new[] { 2 }, new[] { 4000L });
+        Console.WriteLine(JsonSerializer.Serialize(new { engine.Content.MechanicalHash, fights }, Program.Json));
+        return 0;
+    }
+
+    public static int ApprovedPassives(string root)
+    {
+        var engine = new Engine(root);
+        var checks = new List<string>();
+        var fights = new List<object>();
+        foreach (var (power, partner, location, purchases) in new[] {
+            ("N01", "P004", 2, 8000L), ("N04", "P004", 3, 40000L),
+            ("N04", "P022", 3, 40000L), ("N10", "P009", 5, 1600000L) })
+        {
+            var state = Scenario(engine, 1, Array.Empty<string>(), location, purchases);
+            var session = engine.Restore(state);
+            session.ObserveStatAchievements(engine.Achievements);
+            state = session.CaptureAtSafePoint();
+            var id = new ContentId(power);
+            if (!state.Account.UnlockedPowers.Contains(id) || state.Run.OwnedPowers.Contains(id))
+                throw new InvalidOperationException("Gate failed before ownership: " + power);
+            for (int generation = 0; generation < 2; generation++)
+            {
+                var dto = GameSnapshotDto.FromState(state, engine.Content.MechanicalHash);
+                var json = JsonSerializer.Serialize(dto, Program.Json);
+                state = JsonSerializer.Deserialize<GameSnapshotDto>(json, Program.Json).ToState(engine.Content, engine.Versions);
+                if (!state.Account.UnlockedPowers.Contains(id) || state.Run.OwnedPowers.Contains(id))
+                    throw new InvalidOperationException("Lost unlock on reload: " + power);
+            }
+            checks.Add(power + ": gate before ownership and two DTO reloads");
+            RunFights(engine, new[] { "", partner, power, partner + "+" + power }, true,
+                fights, new[] { location }, new[] { purchases });
+        }
+        var gearState = Scenario(engine, 1, Array.Empty<string>(), 2, 100);
+        var provider = new CatalogHeroStatSnapshotProvider(engine.Content, engine.Balance);
+        var equilibrium = new ContentId("N31");
+        var relics = new ContentId("N66");
+        foreach (var track in CollectionRules.All.Where(d => d.Unique).Take(8))
+            gearState.Account.CollectionCounters[new ContentId(track.Id)] = 1;
+        var gates = engine.Achievements.NewlyEligible(gearState);
+        if (!gates.Contains(equilibrium) || !gates.Contains(relics))
+            throw new InvalidDataException("Purchase or completed collection gate failed before ownership.");
+        checks.Add("N31/N66: 100 purchases in all four stats and 8 earned named collections before ownership");
+        var baseline = provider.ResolvePrimary(gearState.Run, gearState.Combat, PrimaryStatKind.Strength, gearState.Account);
+        gearState.Run.OwnedPowers.Add(equilibrium);
+        if (provider.ResolvePrimary(gearState.Run, gearState.Combat, PrimaryStatKind.Strength, gearState.Account)
+            != baseline.Multiply(GameNumber.Create(15,-1))) throw new InvalidDataException("Equilibrium tie priority failed.");
+        gearState.Run.OwnedPowers.Clear();
+        gearState.Run.OwnedPowers.Add(relics);
+        var dex = provider.ResolvePrimary(gearState.Run, gearState.Combat, PrimaryStatKind.Dexterity, gearState.Account);
+        var maxDamage = provider.Resolve(gearState).MaxDamage;
+        gearState.Run.Inventory.Add(new ItemInstanceState { InstanceId = 1, DefinitionId = new ContentId("quarry-sigil") });
+        gearState.Run.EquippedItems["Accessory"] = 1;
+        var effect = engine.Content.Effects[new ContentId("I002.dex")].Magnitude;
+        var amplified = dex.Multiply(effect).Multiply(GameNumber.FromInt64(2));
+        if (provider.Resolve(gearState).MaxDamage != maxDamage.Add(amplified)) throw new InvalidDataException("Named property amplification failed.");
+        gearState.Run.EquippedItems.Clear();
+        if (provider.Resolve(gearState).MaxDamage != maxDamage)
+            throw new InvalidDataException("Unequipping retained an amplified bonus.");
+        checks.Add("N31 stable tie; N66 named conversion and removal");
+        Console.WriteLine(JsonSerializer.Serialize(new { checks, fights }, Program.Json));
+        return 0;
+    }
+
     public static int FourPowers(string root, string catalog)
     {
         var engine = new Engine(root, catalog == "base" ? null : catalog);

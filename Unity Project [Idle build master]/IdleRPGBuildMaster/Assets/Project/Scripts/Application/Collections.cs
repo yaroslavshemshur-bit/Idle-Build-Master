@@ -73,7 +73,7 @@ namespace IBM.Application
             new CollectionDefinition("C009",null,"location-02.stage-01",CollectionBonus.Exp,101,10,50,200,1000,5000),
             new CollectionDefinition("C010",null,"location-03.stage-01",CollectionBonus.Vitality,101,10,50,200,1000,5000),
             new CollectionDefinition("C011",null,"location-04.stage-01",CollectionBonus.Reset,101,10,50,200,1000,5000),
-            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,75,100),
+            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,65,76),
             new CollectionDefinition("C013","goblin-warhorn","location-01.stage-06",CollectionBonus.Exp,105,1),
             new CollectionDefinition("C014","quarry-mail","location-02.stage-06",CollectionBonus.Vitality,105,1),
             new CollectionDefinition("C015","raider-blade","location-03.stage-06",CollectionBonus.Exp,105,1),

@@ -23,7 +23,16 @@ namespace IBM.Domain
             double chance = CombatMath.HitChance(attacker, target, balance);
             if (random.NextUnitDouble() >= chance)
                 return new BasicAttackResult(false, chance, default);
-            var damage = CombatMath.ResolveDamage(CombatMath.RollDamage(attacker, random), effectiveBlock,
+            return ResolveHit(chance, attacker, target, targetHp, effectiveBlock, random, balance, false, fatalPrevention);
+        }
+
+        public static BasicAttackResult ResolveHit(double chance, DerivedStats attacker, DerivedStats target,
+            GameNumber targetHp, GameNumber effectiveBlock, IRandomStream random, BalanceCatalog balance,
+            bool rollTwice, Func<DamageResolution, GameNumber?> fatalPrevention = null, bool maximumRoll = false)
+        {
+            var roll = maximumRoll ? attacker.MaxDamage : CombatMath.RollDamage(attacker, random);
+            if (rollTwice && !maximumRoll) roll = GameNumber.Max(roll, CombatMath.RollDamage(attacker, random));
+            var damage = CombatMath.ResolveDamage(roll, effectiveBlock,
                 targetHp, target.MaxHp, balance, fatalPrevention);
             return new BasicAttackResult(true, chance, damage);
         }

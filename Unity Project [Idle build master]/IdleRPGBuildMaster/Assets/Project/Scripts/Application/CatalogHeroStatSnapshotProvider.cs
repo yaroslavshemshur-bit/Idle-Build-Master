@@ -61,7 +61,7 @@ namespace IBM.Application
             AppendActive(modifiers, combat, sources);
             AppendCombatBoost(modifiers,account);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
-            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers);
+            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(combat));
         }
 
         // The timeline owns immutable copies of the run and account for one advance.
@@ -98,9 +98,12 @@ namespace IBM.Application
                 var modifiers = targetDependent ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null);
                 AppendCombatBoost(modifiers,account);
-                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers);
+                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(combat));
             };
         }
+
+        private double AttackRateFactor(CombatState combat) => combat.Momentum == 0 ? 1 :
+            1 + combat.Momentum * _balance.Require(new ContentId("power.momentum.step.A02"), BalanceValueKind.Number).Number.ToBoundedDouble();
 
         private List<StatModifier> BuildModifiers(RunState run, CombatState combat, AccountState account,
             List<HeroStatSource> sources, out bool targetDependent)
@@ -124,8 +127,18 @@ namespace IBM.Application
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 int start=modifiers.Count;
+                if (powerId.Value == "A02" || powerId.Value == "A03") targetDependent = true;
+                if (powerId.Value == "A03" && combat.AimCharges > 0 &&
+                    combat.Actors.Exists(actor => actor.InstanceId == combat.AimTarget && actor.Life == ActorLifeState.Alive))
+                {
+                    var step = _balance.Require(new ContentId("power.aim.step.A03"), BalanceValueKind.Number).Number;
+                    modifiers.Add(new StatModifier(CombatStat.Accuracy, StatModifierKind.Multiplier,
+                        GameNumber.One.Add(step.Multiply(GameNumber.FromInt64(combat.AimCharges)))));
+                    Trace(sources,"power",powerId.Value,modifiers,start);
+                    start = modifiers.Count;
+                }
                 var conditions=new List<string>();
-                AddPassive(power.EffectIds, modifiers, combat,conditions,ref targetDependent);
+                AddPassive(power.EffectIds, modifiers, combat,conditions,ref targetDependent, run, account);
                 Trace(sources,"power",powerId.Value,modifiers,start,conditions);
             }
             var itemIds = new List<ulong>(run.EquippedItems.Values);
@@ -140,7 +153,8 @@ namespace IBM.Application
                     throw new InvalidOperationException("Equipped item is absent from inventory or catalog.");
                 int start=modifiers.Count;
                 var conditions=new List<string>();
-                AddPassive(definition.EffectIds, modifiers, combat,conditions,ref targetDependent);
+                AddPassive(definition.EffectIds, modifiers, combat,conditions,ref targetDependent, run, account,
+                    doubleNamedBonus: !item.Procedural && run.OwnedPowers.Contains(new ContentId("N66")));
                 Trace(sources,"equipment",definition.Id.Value,modifiers,start,conditions);
                 if (item.Procedural)
                 {
@@ -184,12 +198,23 @@ namespace IBM.Application
                     sources.Add(new HeroStatSource(category,id,modifiers[i],condition:conditions==null?condition:conditions[i-start]));
         }
 
-        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat,List<string> conditions,ref bool targetDependent)
+        private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat,List<string> conditions,ref bool targetDependent,
+            RunState run, AccountState account, bool doubleNamedBonus = false)
         {
             foreach (var id in effectIds)
             {
                 var effect = _catalog.Effects[id];
                 if (effect.Trigger != EffectTrigger.Passive) continue;
+                if (effect.Operation == EffectOperation.BalancePrimaries)
+                {
+                    var baseline = PrimaryStatProgression.Resolve(run, _balance, account);
+                    var values = new[] {baseline.Strength, baseline.Vitality, baseline.Agility, baseline.Dexterity};
+                    var order = new[] {0, 1, 2, 3};
+                    Array.Sort(order, (a, b) => values[a] == values[b] ? a.CompareTo(b) : values[a].CompareTo(values[b]));
+                    modifiers.Add(new StatModifier((CombatStat)order[0], StatModifierKind.Flat, values[order[1]].Multiply(effect.Magnitude)));
+                    conditions.Add("always");
+                    continue;
+                }
                 if (effect.Operation != EffectOperation.ModifyStat || effect.Probability != 1d)
                     throw new NotSupportedException("Unsupported passive effect operation: " + id);
                 var magnitude = effect.Magnitude;
@@ -205,6 +230,10 @@ namespace IBM.Application
                         GameNumber.Min(GameNumber.One, GameNumber.One.Subtract(target.Hp.Divide(target.MaxHp))));
                     magnitude = GameNumber.One.Add(magnitude.Multiply(missing));
                 }
+                if (doubleNamedBonus)
+                    magnitude = effect.StatKind == StatModifierKind.Multiplier ?
+                        GameNumber.One.Add(magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(2))) :
+                        magnitude.Multiply(GameNumber.FromInt64(2));
                 modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
                     magnitude, effect.SourceStat));
                 conditions.Add(effect.Basis==EffectBasis.PrimaryMissingHp?"primary_missing_hp":"always");

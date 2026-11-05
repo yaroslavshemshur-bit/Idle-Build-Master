@@ -38,7 +38,7 @@ namespace IBM.Tests.EditMode
             account.UnlockedPowers.UnionWith(content.Powers.Keys);
             var run=new RunState(runId,content.StartingStageId);
             var mark=new ContentId(milestone);run.TriggeredMilestones.Add(mark);run.PendingPowerChoiceMilestones.Add(mark);
-            run.PendingPowerOffer.AddRange(content.Powers.Keys.OrderBy(x=>x).Take(count));
+            run.PendingPowerOffer.AddRange(Enumerable.Range(1, count).Select(i => new ContentId("P" + i.ToString("000"))));
             typeof(RunState).GetProperty("ActivePowerOfferMilestoneId").SetValue(run,mark);
             return new GameState(account,run,new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
@@ -73,20 +73,20 @@ namespace IBM.Tests.EditMode
         {
             var session=new GameSession(State(),content);
             var catalog=AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoicePresentation.asset");catalog.Validate();
-            foreach(var language in new[]{"ru","en"})
+            foreach(var language in GameLocalization.SupportedLanguages)
             {
                 GameLocalization.SetLanguage(language);var table=GameLocalization.ReadTable(language);
                 foreach(var id in content.Powers.Keys)
                 {
                     var power=session.ReadPowerDescription(id.Value);var card=catalog.Project(power);
-                    var index=int.Parse(id.Value.Substring(1));Assert.That(card.Level,Is.EqualTo(1));
-                    Assert.That(card.Tier,Is.EqualTo(index<26?1:2+(index-26)/15));
-                    var arts=new[]{5,6,19,11,23,16,21,13,24,17,14,20,16,22,25};
-                    var iconId=index<26?id.Value:"P"+arts[(index-26)%15].ToString("000");
-                    var folder=int.Parse(iconId.Substring(1))<=10?"PowerIcons":"ContentExpansion";
-                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/"+folder+"/power_"+iconId+".png");
+                    Assert.That(card.Level, Is.EqualTo(1));
+                    Assert.That(catalog.Find(id.Value), Is.Not.Null);
+                    var folder = id.Value.StartsWith("P", StringComparison.Ordinal) &&
+                        int.Parse(id.Value.Substring(1)) <= 10 ? "PowerIcons" : "ContentExpansion";
+                    var expected = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/" + folder + "/power_" + id.Value + ".png");
                     Assert.That(expected,Is.Not.Null);Assert.That(catalog.IconFor(id.Value),Is.SameAs(expected));
-                    Assert.That(table.ContainsKey(id.Value),Is.True);
+                    Assert.That(table.ContainsKey(id.Value),Is.True, language + ": " + id);
+                    Assert.That(table.ContainsKey(id + ".description") && table.ContainsKey(id + ".unlock"), Is.True, language + ": " + id);
                     foreach(var effect in power.Effects)Assert.That(table.ContainsKey(effect.Id.Value+".format"),Is.True);
                     string description=card.Description;
                     Assert.That(description,Does.Not.Contain("{"));Assert.That(description,Does.Not.Contain("preview"));Assert.That(description,Does.Not.Contain(".format"));
@@ -135,6 +135,89 @@ namespace IBM.Tests.EditMode
             var codec=new UnityJsonSaveCodec();var loaded=codec.Decode(once,content,versions);
             Assert.That(loaded.Run.OwnedPowers,Does.Contain(new ContentId("P001")));Assert.That(loaded.Run.PendingPowerOffer,Is.Empty);
         }
+        [TestCase("location-01.slot-001.grunt-1", 0)]
+        [TestCase("location-01.slot-010.grunt-1", 1)]
+        [TestCase("location-01.slot-020.grunt-1", 2)]
+        [TestCase("location-02.slot-010.armored-1", 2)]
+        public void SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(string definition, int count)
+        {
+            var run = State().Run;
+            run.OwnedPowers.Add(new ContentId("N59"));
+            var id = new ContentId(definition);
+            var actor = new ActorState {InstanceId = 2, DefinitionId = id, Life = ActorLifeState.Alive};
+            var enemy = content.Enemies[id];
+            Assert.That(enemy.PassiveEffects.Count, Is.EqualTo(count));
+            Assert.That(content.Encounters.Values.Any(e => e.EnemyIds.Contains(id)), Is.True);
+            var policy = new CatalogAttackModifierPolicy(content, run);
+            var provider = new CatalogEnemyStatsProvider(content,balance);
+            var combat = new CombatState();
+            var before = provider.Resolve(actor,combat);
+            for (int i = 0; i < 4; i++) policy.ObserveSealHit(actor);
+            Assert.That(string.IsNullOrEmpty(actor.SealedPassive.Value), Is.True);
+            policy.ObserveSealHit(actor);
+            if (count < 2) Assert.That(string.IsNullOrEmpty(actor.SealedPassive.Value), Is.True);
+            else
+            {
+                Assert.That(actor.SealedPassive, Is.EqualTo(enemy.PassiveEffects[0]));
+                var after = provider.Resolve(actor,combat);
+                Assert.That(after.Accuracy.CompareTo(before.Accuracy) < 0 || after.Block.CompareTo(before.Block) < 0, Is.True);
+                policy.ObserveSealHit(actor);
+                Assert.That(actor.SealHits, Is.EqualTo(5));
+            }
+        }
+
+        [TestCase("A01")]
+        [TestCase("A02")]
+        [TestCase("A03")]
+        [TestCase("N02")]
+        [TestCase("N03")]
+        [TestCase("N07")]
+        [TestCase("N31")]
+        [TestCase("N59")]
+        [TestCase("N66")]
+        [TestCase("N01")]
+        [TestCase("N04")]
+        [TestCase("N10")]
+        public void ApprovedOfferAndChoiceSurviveTwoFileRestores(string power)
+        {
+            var state = State(1);
+            var id = new ContentId(power);
+            state.Run.PendingPowerOffer[0] = id;
+            state.Run.OwnedPowers.Add(new ContentId("P024"));
+            var session = new GameSession(state, content);
+            var loop = new CatalogGameplayLoop(session, content, balance, new NearestCombatTargetPolicy(),
+                new WeightedPowerOfferPolicy(content, balance), new CatalogEncounterRewardPolicy(content,
+                    new ProceduralGearGenerator(content, balance)), HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,
+                0, 1, 2, 3, 1000);
+            loop.Advance(SimDuration.FromSeconds(.1));
+            state = session.CaptureAtSafePoint();
+            Set(state.Combat, "MirrorHits", 2);
+            var codec = new UnityJsonSaveCodec();
+            var dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ibm-power-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var store = new FileSaveStore(dir);
+                store.Commit(codec.Encode(state, content));
+                for (int generation = 0; generation < 2; generation++)
+                {
+                    var loaded = new SaveCoordinator(codec, new FileSaveStore(dir), content, versions).RestoreOrThrow();
+                    Assert.That(loaded.Combat.MirrorHits, Is.EqualTo(2));
+                    Assert.That(loaded.Run.PendingPowerOffer, Is.EqualTo(new[] {id}));
+                    Assert.That(loaded.Account.UnlockedPowers, Does.Contain(id));
+                    session = new GameSession(loaded, content);
+                    store.Commit(Encode(session));
+                }
+                var transition = new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),
+                    new RelativeCombatClockAdjustment(balance,0,1));
+                Assert.That(session.Execute(Command(session,power), transition).Status, Is.EqualTo(CommandStatus.Applied));
+                store.Commit(Encode(session));
+                var chosen = new SaveCoordinator(codec, new FileSaveStore(dir), content, versions).RestoreOrThrow();
+                Assert.That(chosen.Run.OwnedPowers, Does.Contain(id));
+                Assert.That(chosen.Run.PendingPowerOffer, Is.Empty);
+            }
+            finally { if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true); }
+        }
+
         [Test] public void OldRunMilestoneOrCandidateSetCannotChooseOverlappingPower()
         {
             string context=new GameSession(State(),content).ReadHeroScreen(balance,1).PowerOfferContext;

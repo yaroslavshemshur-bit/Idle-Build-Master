@@ -50,6 +50,14 @@ namespace IBM.Application
             IncludesCe07=includeCe07;
             _rules=new List<StatAchievementDefinition>(PowerStatAchievementRules.Ce06);
             if(includeCe07)_rules.AddRange(PowerStatAchievementRules.Ce07);
+            if (includeCe07)
+            {
+                foreach (var rule in new[] {
+                    new StatAchievementDefinition("N01", CombatStat.Block, 2500),
+                    new StatAchievementDefinition("N04", CombatStat.RegenPerSecond, 500),
+                    new StatAchievementDefinition("N10", CombatStat.Accuracy, 10000) })
+                    if (catalog.Powers.ContainsKey(rule.PowerId)) _rules.Add(rule);
+            }
             foreach(var rule in _rules)
             {
                 if(!catalog.Powers.ContainsKey(rule.PowerId))
@@ -64,24 +72,64 @@ namespace IBM.Application
                 balance.Require(new ContentId("power.achievement.metric.P025"),BalanceValueKind.Integer).Number!=GameNumber.One ||
                 balance.Require(new ContentId("power.achievement.threshold.P025"),BalanceValueKind.Number).Number!=GameNumber.FromInt64(10000)))
                 throw new InvalidOperationException("Invalid approved cumulative ResolvedDamage gate P025.");
-            if(includeCe07)
-            {
-                // Historical scoped catalogs contain only the original Powers.
-                for(int index=26;index<=100;index++)
-                {
-                    var power=new ContentId("P"+index.ToString("000", System.Globalization.CultureInfo.InvariantCulture));
-                    if(!catalog.Powers.ContainsKey(power)) continue;
-                    var stat=(CombatStat)checked((int)balance.Require(new ContentId("power.achievement.stat."+power.Value),BalanceValueKind.Integer).Number.ToBoundedDouble());
-                    var threshold=balance.Require(new ContentId("power.achievement.threshold."+power.Value),BalanceValueKind.Number).Number;
-                    int stageNumber=checked((int)balance.Require(new ContentId("power.achievement.stage."+power.Value),BalanceValueKind.Integer).Number.ToBoundedDouble());
-                    var stage=new ContentId(string.Format(System.Globalization.CultureInfo.InvariantCulture,"location-{0:00}.stage-{1:00}",stageNumber/100,stageNumber%100));
-                    if(!catalog.Stages.ContainsKey(stage) || threshold.CompareTo(GameNumber.Zero)<=0)
-                        throw new InvalidOperationException("Invalid Power achievement: "+power);
-                    _rules.Add(new StatAchievementDefinition(power,stat,threshold,stage));
-                }
-            }
             _stats=new CatalogHeroStatSnapshotProvider(catalog,balance);
         }
+        private static long FewestPrimaryPurchases(RunState run)
+        {
+            long minimum = long.MaxValue;
+            for (int i = 0; i < 4; i++)
+            {
+                run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id((PrimaryStatKind)i), out long bought);
+                minimum = Math.Min(minimum, bought);
+            }
+            return minimum;
+        }
+
+        private static long CompletedNamedCollections(AccountState account)
+        {
+            long completed = 0;
+            foreach (var track in CollectionRules.All)
+                if (track.Unique && CollectionRules.Earned(account, track) > 0) completed++;
+            return completed;
+        }
+
+        private void ObserveBuildGates(GameState state, Action<ContentId, long, long> observe)
+        {
+            var breach = new ContentId("N02");
+            if (Catalog.Powers.ContainsKey(breach) && !state.Account.UnlockedPowers.Contains(breach))
+                observe(breach, CollectionRules.Counter(state.Account, "C003"), 1);
+            var equilibrium = new ContentId("N31");
+            if (Catalog.Powers.ContainsKey(equilibrium) && !state.Account.UnlockedPowers.Contains(equilibrium))
+                observe(equilibrium, FewestPrimaryPurchases(state.Run), 100);
+            var relics = new ContentId("N66");
+            if (Catalog.Powers.ContainsKey(relics) && !state.Account.UnlockedPowers.Contains(relics))
+                observe(relics, CompletedNamedCollections(state.Account), 8);
+        }
+
+        internal Dictionary<ContentId, (GameNumber current, GameNumber required)> ReadLockedProgress(GameState state)
+        {
+            var progress = new Dictionary<ContentId, (GameNumber, GameNumber)>();
+            CombatStatResolver resolver = null;
+            foreach (var rule in _rules)
+            {
+                if (state.Account.UnlockedPowers.Contains(rule.PowerId)) continue;
+                resolver ??= _stats.CreateResolver(state);
+                progress.Add(rule.PowerId, (resolver.Resolve(rule.Stat), rule.Threshold));
+            }
+            var radiation = new ContentId("P025");
+            if (IncludesCe07 && !state.Account.UnlockedPowers.Contains(radiation))
+                progress.Add(radiation, (state.Account.CumulativeDamageTaken, GameNumber.FromInt64(10000)));
+            foreach (var gate in new[] {
+                (id: new ContentId("N59"), current: state.Run.DefeatedDualPassiveEnemies.Count, required: 2),
+                (id: new ContentId("N07"), current: state.Combat.BestHitStreak, required: 12),
+                (id: new ContentId("A02"), current: state.Combat.OpeningAttacks, required: 6),
+                (id: new ContentId("A03"), current: state.Combat.Actors.Exists(a => a.MissedThreeTimes) ? 3 : state.Combat.AimMisses, required: 3) })
+                if (Catalog.Powers.ContainsKey(gate.id) && !state.Account.UnlockedPowers.Contains(gate.id))
+                    progress.Add(gate.id, (GameNumber.FromInt64(gate.current), GameNumber.FromInt64(gate.required)));
+            ObserveBuildGates(state, (id, value, threshold) => progress.Add(id, (GameNumber.FromInt64(value), GameNumber.FromInt64(threshold))));
+            return progress;
+        }
+
         public IReadOnlyList<ContentId> NewlyEligible(GameState committed)
             => NewlyEligible(committed,false);
 
@@ -104,6 +152,7 @@ namespace IBM.Application
             var radiation=new ContentId("P025");
             if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&
                 committed.Account.CumulativeDamageTaken.CompareTo(GameNumber.FromInt64(10000))>=0)result.Add(radiation);
+            if (!actionBoundary) ObserveBuildGates(committed, (id, value, threshold) => { if (value >= threshold) result.Add(id); });
             return result.AsReadOnly();
         }
     }

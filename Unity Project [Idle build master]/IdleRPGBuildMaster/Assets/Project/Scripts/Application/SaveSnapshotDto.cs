@@ -21,6 +21,9 @@ namespace IBM.Application
         public string stunnedUntil;
         public int life;
         public string attackClockRevision, nextAttackAt;
+        public int sealHits;
+        public string sealedPassive;
+        public bool breached, missedThreeTimes;
         public string regenAnchorAt, regenAnchorHpCoefficient, regenAnchorHpExponent;
     }
     [Serializable] public sealed class EffectInstanceDto
@@ -57,6 +60,7 @@ namespace IBM.Application
         public string nextItemSequence;
         public int schemaVersion, rulesVersion, numericVersion, rngVersion;
         public string[] discoveredStages, unlockedPowers, completedStages, completedStageOrder, ownedPowers, pendingPowerOffer;
+        public string[] defeatedDualPassiveEnemies;
         public string[] triggeredMilestones, pendingPowerChoiceMilestones;
         public string activePowerOfferMilestoneId;
         public string[] recentOperationIds;
@@ -77,6 +81,12 @@ namespace IBM.Application
         public CooldownDto[] powerCooldowns;
         public ScheduledEventDto[] pendingEvents;
         public ScheduledEventDto[] pausedEvents;
+        public bool coverReady, survivedHeavyHit, tookOpeningHit;
+        public int consecutiveHits, bestHitStreak, hunterCharges;
+        public int openingAttacks, momentum, aimMisses, aimCharges;
+        public string aimTarget;
+        public int swingAttempts;
+        public int mirrorHits;
         public string downedStartedAt;
         public int downedAttackPolicy;
         public string bossPhaseId, bossEnteredAt, bossCounter;
@@ -118,6 +128,7 @@ namespace IBM.Application
                 collectionRulesVersion=CollectionRules.Version,
                 completedStages = Ids(state.Run.CompletedStages), completedStageOrder = OrderedIds(state.Run.CompletedStageOrder),
                 stageRequiredClears = Counts(state.Run.StageRequiredClears),
+                defeatedDualPassiveEnemies = Ids(state.Run.DefeatedDualPassiveEnemies),
                 triggeredMilestones = Ids(state.Run.TriggeredMilestones),
                 pendingPowerChoiceMilestones = OrderedIds(state.Run.PendingPowerChoiceMilestones),
                 ownedPowers = Ids(state.Run.OwnedPowers), pendingPowerOffer = OrderedIds(state.Run.PendingPowerOffer),
@@ -137,6 +148,13 @@ namespace IBM.Application
                 powerCooldowns = new CooldownDto[state.Combat.PowerCooldowns.Count],
                 pendingEvents = new ScheduledEventDto[state.Combat.PendingEvents.Count],
                 pausedEvents = new ScheduledEventDto[state.Combat.PausedEvents.Count],
+                coverReady = state.Combat.CoverReady, survivedHeavyHit = state.Combat.SurvivedHeavyHit,
+                consecutiveHits = state.Combat.ConsecutiveHits, bestHitStreak = state.Combat.BestHitStreak, hunterCharges = state.Combat.HunterCharges,
+                openingAttacks = state.Combat.OpeningAttacks, tookOpeningHit = state.Combat.TookOpeningHit,
+                momentum = state.Combat.Momentum, aimMisses = state.Combat.AimMisses, aimCharges = state.Combat.AimCharges,
+                aimTarget = S(state.Combat.AimTarget),
+                swingAttempts = state.Combat.SwingAttempts,
+                mirrorHits = state.Combat.MirrorHits,
                 downedStartedAt = S(state.Combat.DownedStartedAt.Microseconds),
                 downedAttackPolicy = (int)state.Combat.DownedAttackPolicy,
                 bossPhaseId = state.Combat.Boss.PhaseId.Value, bossEnteredAt = S(state.Combat.Boss.EnteredAt.Microseconds),
@@ -157,7 +175,7 @@ namespace IBM.Application
             for (i = 0; i < dto.actors.Length; i++)
             {
                 var actor = state.Combat.Actors[i];
-                dto.actors[i] = new ActorDto { instanceId = S(actor.InstanceId), definitionId = actor.DefinitionId.Value,
+                dto.actors[i] = new ActorDto { sealHits = actor.SealHits, sealedPassive = actor.SealedPassive.Value, breached = actor.Breached, missedThreeTimes = actor.MissedThreeTimes, instanceId = S(actor.InstanceId), definitionId = actor.DefinitionId.Value,
                     hpCoefficient = S(actor.Hp.Coefficient), hpExponent = S(actor.Hp.Exponent),
                     maxHpCoefficient = S(actor.MaxHp.Coefficient), maxHpExponent = S(actor.MaxHp.Exponent),
                     isHero = actor.IsHero, distanceFromHero = actor.DistanceFromHero,
@@ -222,6 +240,11 @@ namespace IBM.Application
             if(schemaVersion>=4){long tiers=0;foreach(var pair in account.CollectionClaims)tiers=checked(tiers+pair.Value);if(tiers!=account.Rewards.CollectionTiers)throw new InvalidOperationException("Collection reward boundary mismatch.");}
             var run = new RunState(runId, new ContentId(selectedStageId)) { OfflineTargetStageId = Optional(offlineTargetStageId),
                 AutoPush = autoPush, Exp = V(exp) };
+            if (defeatedDualPassiveEnemies != null) Add(run.DefeatedDualPassiveEnemies, defeatedDualPassiveEnemies);
+            if (run.DefeatedDualPassiveEnemies.Count > 2) throw new InvalidOperationException("Invalid enemy passive achievement.");
+            foreach (var id in run.DefeatedDualPassiveEnemies)
+                if (!catalog.Enemies.TryGetValue(id, out var enemy) || enemy.PassiveEffects.Count < 2)
+                    throw new InvalidOperationException("Unknown enemy passive achievement target: " + id);
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
             if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
@@ -249,7 +272,21 @@ namespace IBM.Application
             }
             else run.NextItemSequence = U(nextItemSequence);
             foreach (var slot in equippedItems) run.EquippedItems.Add(slot.slot, U(slot.instanceId));
-            var combat = new CombatState { EncounterId = Optional(encounterId), Time = new SimTime(L(combatTime)), Active = combatActive,
+            if (mirrorHits < 0 || mirrorHits > 3 || mirrorHits != 0 && !run.OwnedPowers.Contains(new ContentId("P024")))
+                throw new InvalidOperationException("Invalid mirror hit count.");
+            if (swingAttempts < 0 || swingAttempts > 2 || swingAttempts != 0 && !run.OwnedPowers.Contains(new ContentId("A01")))
+                throw new InvalidOperationException("Invalid swing counter.");
+            if (openingAttacks < 0 || openingAttacks > 6 || momentum < 0 || momentum > 3 || aimMisses < 0 || aimMisses > 3 ||
+                aimCharges < 0 || aimCharges > aimMisses || momentum != 0 && !run.OwnedPowers.Contains(new ContentId("A02")) ||
+                aimCharges != 0 && !run.OwnedPowers.Contains(new ContentId("A03")))
+                throw new InvalidOperationException("Invalid ordinary attack counters.");
+            if (bestHitStreak < 0 || bestHitStreak > 12 || consecutiveHits < 0 || consecutiveHits > bestHitStreak ||
+                hunterCharges < 0 || hunterCharges > 3 || hunterCharges != 0 && !run.OwnedPowers.Contains(new ContentId("N07")) ||
+                coverReady && !run.OwnedPowers.Contains(new ContentId("N03")))
+                throw new InvalidOperationException("Invalid saved cover or hit streak.");
+            var combat = new CombatState { CoverReady = coverReady, SurvivedHeavyHit = survivedHeavyHit, HunterCharges = hunterCharges,
+                ConsecutiveHits = consecutiveHits, BestHitStreak = bestHitStreak, OpeningAttacks = openingAttacks, TookOpeningHit = tookOpeningHit, Momentum = momentum,
+                AimTarget = string.IsNullOrEmpty(aimTarget) ? 0 : U(aimTarget), AimMisses = aimMisses, AimCharges = aimCharges, SwingAttempts = swingAttempts, MirrorHits = mirrorHits, EncounterId = Optional(encounterId), Time = new SimTime(L(combatTime)), Active = combatActive,
                 EncounterRewardClaimed = encounterRewardClaimed, NextScheduleSequence = U(nextScheduleSequence),
                 NextActorSequence = U(nextActorSequence), NextEffectSequence = U(nextEffectSequence),
                 Boss = new BossState { PhaseId = Optional(bossPhaseId), EnteredAt = new SimTime(L(bossEnteredAt)),
@@ -268,7 +305,7 @@ namespace IBM.Application
                     combat.ExpGrantedForKills = GameNumber.ParseCanonical(expGrantedForKills.coefficient, expGrantedForKills.exponent);
             }
             foreach (var actor in actors)
-                combat.Actors.Add(new ActorState { InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
+                combat.Actors.Add(new ActorState { SealHits = actor.sealHits, SealedPassive = Optional(actor.sealedPassive), Breached = actor.breached, MissedThreeTimes = actor.missedThreeTimes, InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
                     Hp = GameNumber.ParseCanonical(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.ParseCanonical(actor.maxHpCoefficient, actor.maxHpExponent),
                     IsHero = actor.isHero, DistanceFromHero = actor.distanceFromHero,
                     StunnedUntil = string.IsNullOrEmpty(actor.stunnedUntil) ? new SimTime(0) : new SimTime(L(actor.stunnedUntil)),
@@ -414,6 +451,12 @@ namespace IBM.Application
             var actorIds = new HashSet<ulong>();
             foreach (var actor in state.Combat.Actors)
             {
+                if (actor.SealHits < 0 || actor.SealHits > 5 ||
+                    (actor.SealHits == 5) != !string.IsNullOrEmpty(actor.SealedPassive.Value) ||
+                    actor.SealHits != 0 && (actor.IsHero || !state.Run.OwnedPowers.Contains(new ContentId("N59")) ||
+                    !catalog.Enemies.TryGetValue(actor.DefinitionId, out var enemy) || enemy.PassiveEffects.Count < 2 ||
+                    actor.SealHits == 5 && enemy.PassiveEffects[0] != actor.SealedPassive))
+                    throw new InvalidOperationException("Invalid sealed enemy passive.");
                 if (!actorIds.Add(actor.InstanceId) || actor.Hp.CompareTo(GameNumber.Zero) < 0 || actor.Hp.CompareTo(actor.MaxHp) > 0)
                     throw new InvalidOperationException("Invalid actor identity or HP in save.");
                 if (actor.RegenAnchorAt.CompareTo(state.Combat.Time) > 0 || actor.RegenAnchorHp.CompareTo(GameNumber.Zero) < 0 ||
