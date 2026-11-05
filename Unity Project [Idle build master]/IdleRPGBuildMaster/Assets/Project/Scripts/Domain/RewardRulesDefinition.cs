@@ -21,8 +21,8 @@ namespace IBM.Domain
             LootTableId = lootTableId; Chance = chance; RollCount = rollCount;
             ItemLevel = itemLevel; Procedural = procedural;
             var weights = new List<double>(rarityWeights ?? Array.Empty<double>());
-            if (procedural && weights.Count != 6)
-                throw new ArgumentException("Procedural roll needs six rarity weights.");
+            if (procedural && weights.Count != 6 && weights.Count != 7)
+                throw new ArgumentException("Procedural roll needs six or seven rarity weights.");
             if (!procedural && weights.Count != 0)
                 throw new ArgumentException("Fixed-rarity roll cannot carry rarity weights.");
             double total = 0;

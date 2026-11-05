@@ -11,6 +11,7 @@ namespace IBM.Application
         public int Strength, Vitality, Agility, Dexterity, Offline, Carry;
         public int Appearance, Rare, Epic, Legendary, AutoPower, InstantReset;
         public int RecallChanges;
+        public int AutoSell, AutoSellBelowLevel;
         public bool NoAdsOwned {get; internal set;}
         public bool RecallEnabled=>AutoPower>0 && (RecallChanges&1)==0;
         public string LastPower;
@@ -21,6 +22,7 @@ namespace IBM.Application
                 case "dex":return Dexterity;case "offline":return Offline;case "carry":return Carry;
                 case "appearance":return Appearance; case "rare":return Rare; case "epic":return Epic;
                 case "legendary":return Legendary; case "auto-power":return AutoPower; case "instant-reset":return InstantReset;
+                case "auto-sell":return AutoSell;
                 default:return -1;}
         }
         internal void Set(string id,int n)
@@ -28,10 +30,12 @@ namespace IBM.Application
             case "dex":Dexterity=n;break;case "offline":Offline=n;break;case "carry":Carry=n;break;
             case "appearance":Appearance=n;break; case "rare":Rare=n;break; case "epic":Epic=n;break;
             case "legendary":Legendary=n;break; case "auto-power":AutoPower=n;break; case "instant-reset":InstantReset=n;break;
+            case "auto-sell":AutoSell=n;break;
             default:throw new ArgumentException(nameof(id));}}
         public ShopState Copy()=>(ShopState)MemberwiseClone();
         public void Validate()
-        {if(RecallChanges<0||AutoPower==0&&RecallChanges!=0)throw new InvalidOperationException("Invalid recall setting.");
+        {if(AutoSellBelowLevel<0||AutoSell==0&&AutoSellBelowLevel!=0)throw new InvalidOperationException("Invalid auto-sale setting.");
+            if(RecallChanges<0||AutoPower==0&&RecallChanges!=0)throw new InvalidOperationException("Invalid recall setting.");
             foreach(var id in ShopCatalog.Products){int n=Level(id);if(n<0||n>ShopCatalog.ProductCap(id))throw new InvalidOperationException("Invalid shop level.");}}
     }
 
@@ -39,6 +43,7 @@ namespace IBM.Application
     {
         public GameNumber ResetAward {get;}
         public bool AutoRecallEnabled {get;}
+        public int AutoSellBelowLevel {get;}
         internal int RecallChanges {get;}
         public int Cap {get;}
         public string ProfileId {get;} public string Product {get;} public int Level {get;}
@@ -49,6 +54,7 @@ namespace IBM.Application
         public ShopQuote(GameState s,ShopCatalog catalog,string product)
         {
             ProfileId=s.Account.ProfileId;Product=product;Level=s.Account.Shop.Level(product);
+            AutoSellBelowLevel=s.Account.Shop.AutoSellBelowLevel;
             if(Level<0)throw new ArgumentException("Unknown shop product.");
             Cap=catalog.Cap(product);CatalogSignature=catalog.Signature;Balance=s.Account.Rewards.Balance;
             ResetAward=s.Account.Shop.BestResetReward;AutoRecallEnabled=s.Account.Shop.RecallEnabled;RecallChanges=s.Account.Shop.RecallChanges;
@@ -67,8 +73,32 @@ namespace IBM.Application
         public ShopQuote Quote {get;}
         public PurchaseShopCommand(string operation,long revision,ShopQuote quote):base(operation,revision)=>Quote=quote??throw new ArgumentNullException(nameof(quote));
     }
+    public sealed class SetAutoSellLevelCommand:GameCommand
+    {
+        public int Level {get;}
+        public SetAutoSellLevelCommand(string operation,long revision,int level):base(operation,revision)=>Level=level;
+    }
     public sealed partial class GameSession
     {
+        string SetAutoSellLevel(GameState draft,SetAutoSellLevelCommand command)
+        {
+            if(draft.Account.Shop.AutoSell==0)return "ShopLocked";
+            if(command.Level<0)return "InvalidAutoSellLevel";
+            if(draft.Offline.Suspended)return "OfflineSettlementRequired";
+            draft.Account.Shop.AutoSellBelowLevel=command.Level;
+            return null;
+        }
+        // Called only for newly awarded loot. Discovery is credited separately, even when sold.
+        static void ReceiveEquipment(GameState draft,ItemInstanceState item)
+        {
+            if(draft.Account.Shop.AutoSell>0 && item.ItemLevel<draft.Account.Shop.AutoSellBelowLevel)
+                draft.Run.Exp=draft.Run.Exp.Add(EquipmentSaleRules.Quote(item.ItemLevel));
+            else
+            {
+                draft.Run.Inventory.Add(item);
+                draft.Run.PendingEquipment.Add(item.InstanceId);
+            }
+        }
         public ShopQuote QuoteShop(string product)=>new ShopQuote(_state,_state.Account.ShopCatalog,product);
         public ShopState ReadShop()=>_state.Account.Shop.Copy();
         string PurchaseShop(GameState draft,PurchaseShopCommand command,IEquipmentTransitionPolicy transition)

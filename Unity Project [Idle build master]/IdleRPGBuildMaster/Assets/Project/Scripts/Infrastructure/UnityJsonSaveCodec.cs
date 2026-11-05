@@ -85,7 +85,15 @@ namespace IBM.Infrastructure
                 && dto.schemaVersion == expectedVersions.Schema
                 && dto.rulesVersion == expectedVersions.Rules
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
-            if(addedPowers||threeEnemyFormation||addedMultiplierAffixes)dto.mechanicalHash=catalog.MechanicalHash;
+            // November loot/recovery update retains every saved content ID and item.
+            // Only this exact predecessor is accepted; old pending rewards remain payable.
+            bool lootRecovery = dto.mechanicalHash == "c464c305b8d063a61fd881bac7a520a6e0ba452ecd31456a58c72c860f74a327"
+                && catalog.MechanicalHash == "4563b5d8657f8684c8a8f585fc68e378cc464e2c21819e10145b8205c6358f6d"
+                && dto.contentVersion == expectedVersions.Content && dto.contentVersion == "content-expansion-v1"
+                && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 8
+                && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
+                && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
+            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||

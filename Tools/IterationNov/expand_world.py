@@ -109,6 +109,18 @@ for loc in range(1, 9):
         level = 70*(loc-1)+1+(69*(slot-1))//99
         side = 1 if slot <= 50 else 2
         out.append(f'  - encounterId: location-{loc:02d}.encounter-{slot:03d}\n    rolls:\n    - lootTableId: location-{loc:02d}.named-{side}\n      chance: 0.05\n      rollCount: 1\n      itemLevel: {level}\n      procedural: 1\n      rarityWeights:\n' + weights)
+# Current owner contract: uniques share the normal rarity draw, everywhere.
+for i, block in enumerate(out):
+    rolls = re.findall(r'^    - lootTableId:.*?(?=^    - lootTableId:|\Z)', block, re.M | re.S)
+    ordinary = [r for r in rolls if '.named-' not in r]
+    if not ordinary and rolls:
+        ordinary = [re.sub(r'\.named-[^\n]+', '.procedural', rolls[0])]
+    for j, roll in enumerate(ordinary):
+        match = re.search(r'(      rarityWeights:\n)((?:      - [^\n]+\n){6})(?!      - )', roll)
+        if match:
+            ordinary[j] = roll[:match.end()] + match[2].splitlines()[-1] + '\n' + roll[match.end():]
+    out[i] = block[:block.index('    rolls:')] + '    rolls:\n' + ''.join(ordinary)
+
 a, b = section('rewardProfiles')
 text = text[:a] + '  rewardProfiles:\n' + ''.join(out) + text[b:]
 ASSET.write_bytes(text.encode('utf-8'))

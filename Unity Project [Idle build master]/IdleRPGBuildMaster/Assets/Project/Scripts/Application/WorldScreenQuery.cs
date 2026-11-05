@@ -44,8 +44,12 @@ namespace IBM.Application
                 if (!_catalog.RewardProfiles.TryGetValue(encounterId, out var rewards)) continue;
                 foreach (var roll in rewards.Rolls)
                     if (roll.Chance > 0)
+                    {
+                        if(roll.RarityWeights.Count==7 && roll.RarityWeights[6]>0)
+                            foreach(var item in _catalog.Items.Keys)if(CollectionRules.IsNamedItem(item))finds.Add(item.Value);
                         foreach (var entry in _catalog.LootTables[roll.LootTableId].Entries)
                             if (_catalog.Items[entry.ItemId].EffectIds.Count > 0) finds.Add(entry.ItemId.Value);
+                    }
             }
             facts = (Array.AsReadOnly(enemies.OrderBy(id => id).ToArray()), Array.AsReadOnly(finds.OrderBy(id => id).ToArray()));
             worldFacts.Add(stage.Id, facts);

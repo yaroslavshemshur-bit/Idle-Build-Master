@@ -350,7 +350,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             WeaponKills = WeaponKills, ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
             Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
-    public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike }
+    public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike, Unique }
 
     public sealed class RngStreamState
     {
@@ -1094,6 +1094,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
                 : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)).Multiply(CombatBoostRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
+            var beforeWallet = draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
             {
@@ -1104,8 +1105,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 var granted = item.Copy();
                 granted.InstanceId = draft.Run.NextItemSequence++;
                 granted.SourceLocationId = stage.LocationId;
-                draft.Run.Inventory.Add(granted);
-                draft.Run.PendingEquipment.Add(granted.InstanceId);
+                ReceiveEquipment(draft,granted);
                 grantedItems.Add(granted.Copy());
             }
             draft.Random.Loot.State = lootRandom.State;
@@ -1120,7 +1120,6 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
                     finalExp = finalExp.Add(KillShare(reward.ExpGranted, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
             if (noEarlierCredits) finalExp = reward.ExpGranted;
-            var beforeWallet = !finalExp.IsZero && draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             draft.Run.Exp = draft.Run.Exp.Add(finalExp);
             if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
             draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
@@ -1382,6 +1381,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
         {
+            if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
             if(command is ActivateNoAdsCommand noAds)
             {
@@ -1527,9 +1527,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     throw new InvalidOperationException("Named item has procedural rarity or affixes.");
                 return;
             }
-            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Godlike ||
+            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Unique ||
                 item.AffixIds.Length != EquipmentAffixRules.Count(item.Rarity))
                 throw new InvalidOperationException("Procedural item rarity and affix count disagree.");
+            if(item.Rarity==ItemRarity.Unique && !CollectionRules.IsNamedItem(item.DefinitionId))
+                throw new InvalidOperationException("Unique rarity requires a named item.");
             var seen = new HashSet<ContentId>();
             for (int i = 0; i < item.AffixIds.Length; i++)
             {

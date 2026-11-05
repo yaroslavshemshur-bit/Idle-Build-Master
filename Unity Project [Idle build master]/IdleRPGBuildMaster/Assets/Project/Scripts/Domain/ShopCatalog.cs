@@ -6,7 +6,7 @@ namespace IBM.Domain
     // Prices stay Int64 end to end; only stat effects use the existing GameNumber.
     public sealed class ShopCatalog
     {
-        public static readonly IReadOnlyList<string> Products=Array.AsReadOnly(new[]{"str","vit","agi","dex","offline","carry","appearance","rare","epic","legendary","auto-power","instant-reset"});
+        public static readonly IReadOnlyList<string> Products=Array.AsReadOnly(new[]{"str","vit","agi","dex","offline","carry","appearance","rare","epic","legendary","auto-power","instant-reset","auto-sell"});
         public static readonly ShopCatalog Baseline=new ShopCatalog("r13.1",new long[]{50,100,200,400,800},
             new long[]{10,20,30,100,200},new long[]{200,2000},new[]{3,4,6,8,10,12},3,2);
         readonly long[] stats,offline,carry;readonly int[] hours;
@@ -21,7 +21,7 @@ namespace IBM.Domain
             for(int i=0;i<hours.Length;i++)if(hours[i]<=0||(i>0&&hours[i]<=hours[i-1]))throw new ArgumentException("Invalid offline caps.");
             Version=version;this.stats=(long[])stats.Clone();this.offline=(long[])offline.Clone();this.carry=(long[])carry.Clone();this.hours=(int[])hours.Clone();
             FactorNumerator=numerator;FactorDenominator=denominator;
-            Signature=version+"|wardrobe-loot-recall-v1|"+string.Join(",",stats)+"|"+string.Join(",",offline)+"|"+string.Join(",",carry)+"|"+string.Join(",",hours)+"|"+numerator+"/"+denominator;
+            Signature=version+"|wardrobe-loot-recall-autosell-v2|"+string.Join(",",stats)+"|"+string.Join(",",offline)+"|"+string.Join(",",carry)+"|"+string.Join(",",hours)+"|"+numerator+"/"+denominator;
         }
         public static int ProductCap(string id)
         {
@@ -30,7 +30,7 @@ namespace IBM.Domain
                 case "str": case "vit": case "agi": case "dex": case "offline": return 5;
                 case "carry": return 2;
                 case "appearance": case "instant-reset": return int.MaxValue;
-                case "rare": case "epic": case "legendary": case "auto-power": return 1;
+                case "rare": case "epic": case "legendary": case "auto-power": case "auto-sell": return 1;
                 default: throw new ArgumentException(nameof(id));
             }
         }
@@ -44,6 +44,7 @@ namespace IBM.Domain
                 case "epic": return 400;
                 case "legendary": return 1600;
                 case "instant-reset": return 200;
+                case "auto-sell": return 300;
                 default: return (id=="carry"?carry:id=="offline"?offline:stats)[level];
             }
         }
@@ -52,7 +53,7 @@ namespace IBM.Domain
         public string Effect(string id,int n)
         {
             if(id=="rare"||id=="epic"||id=="legendary")return n==0?"×1":"×2";
-            if(id=="auto-power")return n==0?"0":"1";
+            if(id=="auto-power"||id=="auto-sell")return n==0?"0":"1";
             if(id=="appearance")return "0";
             if(id=="instant-reset")return n.ToString(CultureInfo.InvariantCulture);
             return id=="offline"?hours[n].ToString(CultureInfo.InvariantCulture):id=="carry"?n.ToString(CultureInfo.InvariantCulture):StatFactor(n).ToBoundedDouble().ToString("0.#####",CultureInfo.InvariantCulture);

@@ -51,7 +51,7 @@ namespace IBM.Application
                         if (_procedural == null)
                             throw new NotSupportedException("Procedural reward group has no item generator.");
                         item = _procedural is ProceduralGearGenerator gear ? gear.Generate(itemId,group,lootRandom,snapshot.Account.Shop) : _procedural.Generate(itemId,group,lootRandom);
-                        if (item == null || item.DefinitionId != itemId || item.ItemLevel != group.ItemLevel)
+                        if (item == null || (item.DefinitionId != itemId && !(item.Rarity==ItemRarity.Unique && CollectionRules.IsNamedItem(item.DefinitionId) && _catalog.Items.ContainsKey(item.DefinitionId))) || item.ItemLevel != group.ItemLevel)
                             throw new InvalidOperationException("Procedural item generator returned a foreign item.");
                     }
                     else item = new ItemInstanceState { DefinitionId = itemId, ItemLevel = group.ItemLevel };

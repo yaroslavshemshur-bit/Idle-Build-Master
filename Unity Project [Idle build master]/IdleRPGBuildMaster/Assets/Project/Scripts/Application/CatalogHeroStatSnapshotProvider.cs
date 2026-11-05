@@ -135,6 +135,13 @@ namespace IBM.Application
         {
             targetDependent = false;
             var modifiers = new List<StatModifier>();
+            // Hero-only base; enemy regeneration continues to use the shared baseline.
+            var heroRegen=new ContentId("combat.hero.regen.base");
+            if(_balance.Contains(heroRegen))
+                modifiers.Add(new StatModifier(CombatStat.RegenPerSecond,StatModifierKind.Flat,
+                    _balance.Require(heroRegen,BalanceValueKind.Number).Number.Subtract(
+                        _balance.Require(new ContentId("combat.regen.base"),BalanceValueKind.Number).Number)));
+
             if(account!=null)for(int i=0;i<4;i++){int start=modifiers.Count;string id=ShopCatalog.Products[i];modifiers.Add(new StatModifier((CombatStat)i,StatModifierKind.Multiplier,account.ShopCatalog.StatFactor(account.Shop.Level(id))));Trace(sources,"shop",id,modifiers,start);}
             modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,CollectionBonus.Vitality)));
             Trace(sources,"collections","",modifiers,modifiers.Count-1);
