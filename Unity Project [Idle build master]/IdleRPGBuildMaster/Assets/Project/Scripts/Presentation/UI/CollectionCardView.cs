@@ -65,8 +65,8 @@ namespace IBM.Presentation.UI
             int tier=data.Available>0?data.Claimed+1:Math.Min(data.Earned+1,d.Thresholds.Count);
             long threshold=d.Thresholds[tier-1];
             bar.gameObject.SetActive(!d.Unique&&!data.Complete);
-            bar.Set((float)Math.Min(1,(double)data.Counter/threshold),data.Available>0?catalog.progressGreen:catalog.progressBlue);
-            progress.text=Math.Min(data.Counter,threshold).ToString("N0",UiNumber.Culture(GameLocalization.Language))+" / "+threshold.ToString("N0",UiNumber.Culture(GameLocalization.Language));
+            bar.Set((float)data.Progress(tier),data.Available>0?catalog.progressGreen:catalog.progressBlue);
+            progress.text=CollectionsPanelPresenter.ProgressText(data,tier);
             if(data.Complete)state.text+=" · "+CollectionsPanelPresenter.T("claimed.short");
             rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":ready?"ready":d.Unique?"reward.short":"next");
             reward.text=data.Complete?CollectionsPanelPresenter.TrackValue(data):CollectionsPanelPresenter.RewardValue(d,tier);

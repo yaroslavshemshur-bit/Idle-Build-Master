@@ -12,6 +12,7 @@
     <Compile Include="$(GameSources)/Authoring/ThreeEnemyCatalog.cs" />
     <Compile Include="$(GameSources)/Authoring/BalanceTuningAsset.cs" />
     <Compile Include="$(GameSources)/Authoring/ShopCatalogAsset.cs" />
+    <Compile Include="$(GameSources)/Authoring/CollectionTuningAsset.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(IntermediateOutputPath)ce17-sources.txt" LogicalName="Bots.BuildSources" />

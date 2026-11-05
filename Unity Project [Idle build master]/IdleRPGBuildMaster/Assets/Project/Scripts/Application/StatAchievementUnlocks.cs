@@ -90,10 +90,7 @@ namespace IBM.Application
 
         private static long CompletedNamedCollections(AccountState account)
         {
-            long completed = 0;
-            foreach (var track in CollectionRules.All)
-                if (track.Unique && CollectionRules.Earned(account, track) > 0) completed++;
-            return completed;
+            return account.CollectionHistory.NamedItems.Count;
         }
 
         private void ObserveBuildGates(GameState state, Action<ContentId, long, long> observe)
@@ -124,7 +121,7 @@ namespace IBM.Application
             }
             var breach = new ContentId("N02");
             if (Catalog.Powers.ContainsKey(breach) && !state.Account.UnlockedPowers.Contains(breach))
-                observe(breach, CollectionRules.Counter(state.Account, "C003"), 1);
+                observe(breach, CollectionRules.Counter(state.Account, "B1"), 1);
             var equilibrium = new ContentId("N31");
             if (Catalog.Powers.ContainsKey(equilibrium) && !state.Account.UnlockedPowers.Contains(equilibrium))
                 observe(equilibrium, FewestPrimaryPurchases(state.Run), 100);
@@ -308,6 +305,7 @@ namespace IBM.Application
     {
         private void ObserveDraft(GameState draft)
         {
+            CollectionRules.Observe(draft);
             if(_achievements==null)return;
             foreach(var id in _achievements.NewlyEligible(draft))draft.Account.UnlockedPowers.Add(id);
         }

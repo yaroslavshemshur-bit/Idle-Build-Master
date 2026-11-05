@@ -59,9 +59,7 @@ namespace IBM.Application
         public WorldScreenData ReadWorldScreen()
         {
             var discoveredItems = new HashSet<string>(_state.Run.Inventory.Select(item => item.DefinitionId.Value), StringComparer.Ordinal);
-            foreach (var collection in CollectionRules.All)
-                if (collection.ItemId != null && CollectionRules.Counter(_state.Account, collection.Id) > 0)
-                    discoveredItems.Add(collection.ItemId);
+            foreach(var item in _state.Account.CollectionHistory.NamedItems)discoveredItems.Add(item.Value);
             var locations=new List<WorldLocationData>();int number=0;
             foreach(var location in _catalog.Locations.Values.OrderBy(x=>x.Id))
             {

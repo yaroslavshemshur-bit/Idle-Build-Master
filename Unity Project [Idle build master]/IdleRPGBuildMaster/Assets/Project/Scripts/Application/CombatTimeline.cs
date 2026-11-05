@@ -483,6 +483,7 @@ namespace IBM.Application
                             ResolveStats(_stats, target, _combat), _attackPriority);
                     }
                 }
+                _combat.Collections.Attack(attacker,target,attack,_ordinary);
                 var hpBefore=target.Hp;
                 Attacks.Add(new CombatAttackRecord(scheduler.Now, attacker.InstanceId, target.InstanceId, attack, attacker.IsHero && attack.Hit &&
                     attack.Damage.ActualHpLost.Multiply(GameNumber.FromInt64(2)).CompareTo(target.MaxHp) >= 0));
@@ -878,6 +879,7 @@ namespace IBM.Application
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
             {
                 HeroWasDowned=true;OverkillPacket=GameNumber.Zero;
+                _combat.Collections.Died=true;_combat.Collections.Streak=0;
                 _combat.FuryLifeBroken = true;
                 if (_combat.FuryEligibleAttacks < 20) _combat.FuryEligibleAttacks = 0;
                 _combat.GuardBarrier = _combat.HealBarrier = _combat.BloodBarrier = GameNumber.Zero;
@@ -930,6 +932,7 @@ namespace IBM.Application
                     return;
                 }
                 var delay = new SimDuration(checked(scheduler.Now.Microseconds - _combat.DownedStartedAt.Microseconds));
+                _combat.Collections.DownedMicros=checked(_combat.Collections.DownedMicros+delay.Microseconds);
                 var resume = new List<ScheduledEvent>();
                 foreach (var entry in _combat.PausedEvents)
                     if (_heroAttackPolicy == HeroDownedAttackClockPolicy.PauseRemaining ||

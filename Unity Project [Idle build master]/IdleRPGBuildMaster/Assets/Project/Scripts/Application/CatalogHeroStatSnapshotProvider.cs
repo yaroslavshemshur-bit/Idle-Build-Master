@@ -143,8 +143,12 @@ namespace IBM.Application
                         _balance.Require(new ContentId("combat.regen.base"),BalanceValueKind.Number).Number)));
 
             if(account!=null)for(int i=0;i<4;i++){int start=modifiers.Count;string id=ShopCatalog.Products[i];modifiers.Add(new StatModifier((CombatStat)i,StatModifierKind.Multiplier,account.ShopCatalog.StatFactor(account.Shop.Level(id))));Trace(sources,"shop",id,modifiers,start);}
-            modifiers.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,CollectionBonus.Vitality)));
-            Trace(sources,"collections","",modifiers,modifiers.Count-1);
+            foreach(var bonus in new[]{CollectionBonus.Strength,CollectionBonus.Vitality,CollectionBonus.Agility,CollectionBonus.Dexterity,CollectionBonus.Accuracy,CollectionBonus.Block,CollectionBonus.Regen,CollectionBonus.Evasion,CollectionBonus.MaxDamage})
+            {
+                var stat=bonus==CollectionBonus.Regen?CombatStat.RegenPerSecond:(CombatStat)Enum.Parse(typeof(CombatStat),bonus.ToString());
+                modifiers.Add(new StatModifier(stat,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,bonus)));
+                Trace(sources,"collections","",modifiers,modifiers.Count-1);
+            }
             if(sources!=null)for(int i=0;i<4;i++)
             {
                 string suffix=ResetRules.StatSuffix((PrimaryStatKind)i);
