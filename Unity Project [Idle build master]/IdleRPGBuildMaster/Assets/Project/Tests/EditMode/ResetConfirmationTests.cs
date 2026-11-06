@@ -155,11 +155,13 @@ namespace IBM.Tests.EditMode
             Assert.That(result.Combat.Actors.Single(x=>x.IsHero).Hp.CompareTo(GameNumber.Zero),Is.GreaterThan(0));
             Assert.That(s.ReadHeroScreen(balance,1).Purchases.Count,Is.EqualTo(4));Assert.That(s.ReadEquipmentScreen(balance).Count,Is.EqualTo(4));
         }
-        [Test] public void ActionableChoiceBlocksResetButLaterZeroRewardResetIsLegal()
+        [Test] public void UnchosenCreditAllowsResetAndLaterZeroRewardResetIsLegal()
         {
             var state=State();var first=content.Locations.Values.SelectMany(x=>x.Milestones).First(x=>x.FixedOfferOptions.Count>0);
-            state.Run.TriggeredMilestones.Add(first.Id);state.Run.PendingPowerChoiceMilestones.Add(first.Id);var s=new GameSession(state,content);var bytes=Encode(s);
-            Assert.That(s.ReadResetPreparation(balance).CanReset,Is.False);Assert.That(Confirm(s,Command(s)).Reason,Is.EqualTo("PendingPowerChoice"));Assert.That(Encode(s),Is.EqualTo(bytes));
+            state.Run.TriggeredMilestones.Add(first.Id);state.Run.PendingPowerChoiceMilestones.Add(first.Id);var s=new GameSession(state,content);
+            Assert.That(s.ReadResetPreparation(balance).CanReset,Is.True);
+            Assert.That(Confirm(s,Command(s)).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(s.CaptureAtSafePoint().Run.PendingPowerChoiceMilestones,Is.Empty);
             s=new GameSession(State(),content);Confirm(s,Command(s));var balanceBefore=s.CaptureAtSafePoint().Account.ResetPoints;
             Assert.That(s.ReadResetPreparation(balance).Reward.IsZero,Is.True);Assert.That(Confirm(s,Command(s,operation:"zero-award",next:"third-run")).Status,Is.EqualTo(CommandStatus.Applied));
             Assert.That(s.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(balanceBefore));Assert.That(s.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(2));

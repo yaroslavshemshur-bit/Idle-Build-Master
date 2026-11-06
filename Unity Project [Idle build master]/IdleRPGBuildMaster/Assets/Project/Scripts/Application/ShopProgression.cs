@@ -89,14 +89,14 @@ namespace IBM.Application
             return null;
         }
         // Called only for newly awarded loot. Discovery is credited separately, even when sold.
-        static void ReceiveEquipment(GameState draft,ItemInstanceState item)
+        void ReceiveEquipment(GameState draft,ItemInstanceState item)
         {
             if(!CollectionRules.IsNamedItem(item.DefinitionId) && draft.Account.Shop.AutoSell>0 && item.ItemLevel<draft.Account.Shop.AutoSellBelowLevel)
                 draft.Run.Exp=draft.Run.Exp.Add(EquipmentSaleRules.Quote(item));
             else
             {
                 draft.Run.Inventory.Add(item);
-                draft.Run.PendingEquipment.Add(item.InstanceId);
+                EnqueueEquipment(draft,item);
             }
         }
         public ShopQuote QuoteShop(string product)=>new ShopQuote(_state,_state.Account.ShopCatalog,product);

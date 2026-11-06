@@ -66,6 +66,27 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        // Transient UI context, deliberately excluded from saves and gameplay revisions.
+        // Only the displayed queue head can be pinned; incoming loot never replaces it.
+        string equipmentInspectionRun;
+        ulong equipmentInspectionCandidate;
+        public void SetEquipmentInspection(string runId,ulong candidateId)
+        {
+            bool valid=candidateId!=0&&runId==_state.Run.RunId&&_state.Run.PendingEquipment.Count>0&&
+                _state.Run.PendingEquipment[0]==candidateId;
+            equipmentInspectionRun=valid?runId:null;
+            equipmentInspectionCandidate=valid?candidateId:0;
+        }
+        void EnqueueEquipment(GameState draft,ItemInstanceState item)
+        {
+            var queue=draft.Run.PendingEquipment;
+            int firstWaiting=equipmentInspectionRun==draft.Run.RunId&&queue.Count>0&&
+                queue[0]==equipmentInspectionCandidate?1:0;
+            var next=firstWaiting<queue.Count?FindItem(draft.Run,queue[firstWaiting]):null;
+            // One insertion, no repeated sorting. Equal levels retain arrival order.
+            if(next==null||item.ItemLevel>next.ItemLevel)queue.Insert(firstWaiting,item.InstanceId);
+            else queue.Add(item.InstanceId);
+        }
         internal static bool HasBuildClock(CombatState combat)
         {
             if(combat.Active)return true;
