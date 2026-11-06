@@ -1,0 +1,2930 @@
+{
+  "runtimeCommit": "21dc4d2",
+  "date": "2026-11-06",
+  "source": "save-00000000000000005166.bin",
+  "sourceSha256": "36092D1F1B1FE763A46AFFCD782AE296C90A43500C00DBE6C90C1D84CE676FCB",
+  "sourceUsage": "Target power IDs only. No source economy, stats or equipment imported.",
+  "targetPowers": [
+    "N07",
+    "N31",
+    "N44",
+    "N66",
+    "N68",
+    "P001",
+    "P002",
+    "P003",
+    "P009",
+    "P013",
+    "P015"
+  ],
+  "preparations": [
+    {
+      "seed": 1,
+      "seconds": 58493.137780999896,
+      "rpEarned": "222814e0",
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "0e0",
+        "potentialRp": "0e0",
+        "crystals": 0,
+        "resets": 0,
+        "upgrades": {},
+        "purchases": {},
+        "powers": [],
+        "unlocked": [
+          "P001",
+          "P002",
+          "P003"
+        ],
+        "hp": "12e1",
+        "gear": []
+      },
+      "final": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "10155e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "exp": 12,
+          "agi": 5,
+          "dex": 5,
+          "str": 5,
+          "vit": 5,
+          "regen": 3,
+          "compression": 2,
+          "choices": 1,
+          "powers": 1,
+          "overkill": 1,
+          "equipment": 8
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N11",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P024",
+          "P025"
+        ],
+        "hp": "7294e0",
+        "gear": [
+          {
+            "slot": "Chest",
+            "item": 140
+          }
+        ]
+      },
+      "cycles": [
+        {
+          "number": 1,
+          "seconds": 3763,
+          "at": 3763,
+          "reward": "239e0",
+          "depth": 119,
+          "powers": [
+            "A02",
+            "P001",
+            "P003",
+            "P015"
+          ]
+        },
+        {
+          "number": 2,
+          "seconds": 4528,
+          "at": 8291,
+          "reward": "301e0",
+          "depth": 124,
+          "powers": [
+            "N06",
+            "N62",
+            "P015"
+          ]
+        },
+        {
+          "number": 3,
+          "seconds": 6750,
+          "at": 15041,
+          "reward": "63e1",
+          "depth": 140,
+          "powers": [
+            "N02",
+            "N21",
+            "P001"
+          ]
+        },
+        {
+          "number": 4,
+          "seconds": 5988,
+          "at": 21029,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A01",
+            "P001",
+            "P009",
+            "P015"
+          ]
+        },
+        {
+          "number": 5,
+          "seconds": 5785,
+          "at": 26814,
+          "reward": "5011e0",
+          "depth": 185,
+          "powers": [
+            "N10",
+            "P001",
+            "P002",
+            "P015"
+          ]
+        },
+        {
+          "number": 6,
+          "seconds": 4533,
+          "at": 31347,
+          "reward": "1819e0",
+          "depth": 163,
+          "powers": [
+            "N02",
+            "N31",
+            "N48",
+            "P015"
+          ]
+        },
+        {
+          "number": 7,
+          "seconds": 3291,
+          "at": 34638,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A01",
+            "A03",
+            "N30",
+            "P013"
+          ]
+        },
+        {
+          "number": 8,
+          "seconds": 5005,
+          "at": 39643,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "N07",
+            "N25",
+            "P001",
+            "P015"
+          ]
+        },
+        {
+          "number": 9,
+          "seconds": 5336,
+          "at": 44979,
+          "reward": "6918e0",
+          "depth": 192,
+          "powers": [
+            "A01",
+            "A02",
+            "P003",
+            "P015"
+          ]
+        },
+        {
+          "number": 10,
+          "seconds": 5389,
+          "at": 50368,
+          "reward": "63095e0",
+          "depth": 240,
+          "powers": [
+            "N01",
+            "N02",
+            "N21",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 11,
+          "seconds": 5255.295688999955,
+          "at": 55623.295688999955,
+          "reward": "57543e0",
+          "depth": 238,
+          "powers": [
+            "N06",
+            "N10",
+            "P001",
+            "P002",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 12,
+          "seconds": 2869.8420919999407,
+          "at": 58493.137780999896,
+          "reward": "69183e0",
+          "depth": 242,
+          "powers": [
+            "A02",
+            "N01",
+            "N44",
+            "P009",
+            "P013",
+            "P015"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "seconds": 59902,
+      "rpEarned": "108603e0",
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "0e0",
+        "potentialRp": "0e0",
+        "crystals": 0,
+        "resets": 0,
+        "upgrades": {},
+        "purchases": {},
+        "powers": [],
+        "unlocked": [
+          "P001",
+          "P002",
+          "P003"
+        ],
+        "hp": "12e1",
+        "gear": []
+      },
+      "final": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "851e1",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "exp": 11,
+          "agi": 4,
+          "dex": 4,
+          "str": 4,
+          "vit": 4,
+          "regen": 3,
+          "compression": 1,
+          "choices": 1,
+          "powers": 1,
+          "equipment": 7,
+          "overkill": 1
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P025"
+        ],
+        "hp": "126e0",
+        "gear": []
+      },
+      "cycles": [
+        {
+          "number": 1,
+          "seconds": 7586,
+          "at": 7586,
+          "reward": "131e0",
+          "depth": 106,
+          "powers": [
+            "N07",
+            "N37",
+            "N62",
+            "P015"
+          ]
+        },
+        {
+          "number": 2,
+          "seconds": 2282,
+          "at": 9868,
+          "reward": "239e0",
+          "depth": 119,
+          "powers": [
+            "N02",
+            "N31",
+            "P001"
+          ]
+        },
+        {
+          "number": 3,
+          "seconds": 5518,
+          "at": 15386,
+          "reward": "549e0",
+          "depth": 137,
+          "powers": [
+            "A01",
+            "N02",
+            "P015"
+          ]
+        },
+        {
+          "number": 4,
+          "seconds": 8618,
+          "at": 24004,
+          "reward": "954e0",
+          "depth": 149,
+          "powers": [
+            "N12",
+            "P002",
+            "P015"
+          ]
+        },
+        {
+          "number": 5,
+          "seconds": 5434,
+          "at": 29438,
+          "reward": "2754e0",
+          "depth": 172,
+          "powers": [
+            "N28",
+            "N57",
+            "P001",
+            "P015"
+          ]
+        },
+        {
+          "number": 6,
+          "seconds": 3679,
+          "at": 33117,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A01",
+            "A03",
+            "N30",
+            "P013"
+          ]
+        },
+        {
+          "number": 7,
+          "seconds": 4831,
+          "at": 37948,
+          "reward": "5011e0",
+          "depth": 185,
+          "powers": [
+            "N02",
+            "N25",
+            "P001",
+            "P015"
+          ]
+        },
+        {
+          "number": 8,
+          "seconds": 4974,
+          "at": 42922,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A01",
+            "A02",
+            "P003",
+            "P015"
+          ]
+        },
+        {
+          "number": 9,
+          "seconds": 2541,
+          "at": 45463,
+          "reward": "6918e0",
+          "depth": 192,
+          "powers": [
+            "N01",
+            "N02",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 10,
+          "seconds": 4886,
+          "at": 50349,
+          "reward": "15848e0",
+          "depth": 210,
+          "powers": [
+            "N10",
+            "N31",
+            "P001",
+            "P003",
+            "P015"
+          ]
+        },
+        {
+          "number": 11,
+          "seconds": 6243,
+          "at": 56592,
+          "reward": "6606e0",
+          "depth": 191,
+          "powers": [
+            "A02",
+            "N01",
+            "P009",
+            "P015"
+          ]
+        },
+        {
+          "number": 12,
+          "seconds": 3310,
+          "at": 59902,
+          "reward": "57543e0",
+          "depth": 238,
+          "powers": [
+            "A01",
+            "N02",
+            "N07",
+            "P001",
+            "P013",
+            "P015"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "seconds": 63037,
+      "rpEarned": "114486e0",
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "0e0",
+        "potentialRp": "0e0",
+        "crystals": 0,
+        "resets": 0,
+        "upgrades": {},
+        "purchases": {},
+        "powers": [],
+        "unlocked": [
+          "P001",
+          "P002",
+          "P003"
+        ],
+        "hp": "12e1",
+        "gear": []
+      },
+      "final": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "1893e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 2,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4,
+          "overkill": 1
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P024",
+          "P025"
+        ],
+        "hp": "126e0",
+        "gear": [
+          {
+            "slot": "Weapon",
+            "item": 62
+          }
+        ]
+      },
+      "cycles": [
+        {
+          "number": 1,
+          "seconds": 5960,
+          "at": 5960,
+          "reward": "218e0",
+          "depth": 117,
+          "powers": [
+            "A01",
+            "N02",
+            "N28",
+            "P001"
+          ]
+        },
+        {
+          "number": 2,
+          "seconds": 2749,
+          "at": 8709,
+          "reward": "275e0",
+          "depth": 122,
+          "powers": [
+            "A01",
+            "N02",
+            "P015"
+          ]
+        },
+        {
+          "number": 3,
+          "seconds": 3144,
+          "at": 11853,
+          "reward": "301e0",
+          "depth": 124,
+          "powers": [
+            "N12",
+            "P002",
+            "P015"
+          ]
+        },
+        {
+          "number": 4,
+          "seconds": 8531,
+          "at": 20384,
+          "reward": "1819e0",
+          "depth": 163,
+          "powers": [
+            "N31",
+            "N56",
+            "P001",
+            "P015"
+          ]
+        },
+        {
+          "number": 5,
+          "seconds": 4885,
+          "at": 25269,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A01",
+            "A03",
+            "N31",
+            "P013"
+          ]
+        },
+        {
+          "number": 6,
+          "seconds": 5602,
+          "at": 30871,
+          "reward": "5011e0",
+          "depth": 185,
+          "powers": [
+            "N07",
+            "N25",
+            "P001",
+            "P015"
+          ]
+        },
+        {
+          "number": 7,
+          "seconds": 6207,
+          "at": 37078,
+          "reward": "6918e0",
+          "depth": 192,
+          "powers": [
+            "A01",
+            "A02",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 8,
+          "seconds": 3817,
+          "at": 40895,
+          "reward": "7585e0",
+          "depth": 194,
+          "powers": [
+            "N01",
+            "N07",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 9,
+          "seconds": 5116,
+          "at": 46011,
+          "reward": "6918e0",
+          "depth": 192,
+          "powers": [
+            "N10",
+            "P001",
+            "P002",
+            "P015"
+          ]
+        },
+        {
+          "number": 10,
+          "seconds": 5880,
+          "at": 51891,
+          "reward": "6025e0",
+          "depth": 189,
+          "powers": [
+            "A02",
+            "N01",
+            "P009",
+            "P015"
+          ]
+        },
+        {
+          "number": 11,
+          "seconds": 3959,
+          "at": 55850,
+          "reward": "15848e0",
+          "depth": 210,
+          "powers": [
+            "A01",
+            "N02",
+            "N10",
+            "P013",
+            "P015"
+          ]
+        },
+        {
+          "number": 12,
+          "seconds": 7187,
+          "at": 63037,
+          "reward": "57543e0",
+          "depth": 238,
+          "powers": [
+            "A02",
+            "N02",
+            "N47",
+            "N68",
+            "P013",
+            "P015"
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "mode": "natural",
+      "seed": 1,
+      "stop": "time_limit",
+      "seconds": 86403.25034299998,
+      "downs": 6251,
+      "earnedExp": "133587061350676997138178074936408e-23",
+      "saleExp": "9995631210990775263245372864096174e-26",
+      "spentExp": "14337536e2",
+      "items": 70,
+      "equipped": 21,
+      "sold": 49,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "10155e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 5,
+          "choices": 1,
+          "compression": 2,
+          "dex": 5,
+          "equipment": 8,
+          "exp": 12,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 5,
+          "vit": 5
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N11",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P024",
+          "P025"
+        ],
+        "hp": "7294e0",
+        "gear": [
+          {
+            "slot": "Chest",
+            "item": 140
+          }
+        ]
+      },
+      "final": {
+        "stage": "location-04.stage-08",
+        "depth": 259,
+        "endless": 0,
+        "exp": "207332561667772401423447800503485e-26",
+        "rp": "10155e0",
+        "potentialRp": "151356e0",
+        "crystals": 250,
+        "resets": 12,
+        "upgrades": {
+          "agi": 5,
+          "choices": 1,
+          "compression": 2,
+          "dex": 5,
+          "equipment": 8,
+          "exp": 12,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 5,
+          "vit": 5
+        },
+        "purchases": {
+          "primary.strength": 1024,
+          "primary.vitality": 1024,
+          "primary.agility": 1024,
+          "primary.dexterity": 1024
+        },
+        "powers": [
+          "A01",
+          "N04",
+          "N07",
+          "N32",
+          "P001",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N11",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P024",
+          "P025"
+        ],
+        "hp": "656478e0",
+        "gear": [
+          {
+            "slot": "Chest",
+            "item": 230
+          },
+          {
+            "slot": "Gloves",
+            "item": 45
+          },
+          {
+            "slot": "Boots",
+            "item": 70
+          },
+          {
+            "slot": "Accessory",
+            "item": 240
+          },
+          {
+            "slot": "Head",
+            "item": 80
+          },
+          {
+            "slot": "Weapon",
+            "item": 192
+          }
+        ]
+      },
+      "targetOwned": [
+        "N07",
+        "P001",
+        "P013",
+        "P015"
+      ],
+      "targetLocked": [
+        "N66"
+      ],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 41.294305000000016,
+          "at": 41.294305000000016,
+          "downs": 0,
+          "earned": "2349612627044115101689709306726184e-26",
+          "sales": "1897330982423011913040384382556877e-27"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 295.3944879999999,
+          "at": 336.6887929999999,
+          "downs": 0,
+          "earned": "1786868390906897768674157921421041e-25",
+          "sales": "1268643328906127053773379978232328e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 172.05146399999967,
+          "at": 508.7402569999996,
+          "downs": 2,
+          "earned": "5927771367256448623452334842513336e-25",
+          "sales": "4648709155755915816883165643297643e-26"
+        }
+      ],
+      "waves": [],
+      "blockers": [
+        {
+          "at": 26181.000042,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 29613.494462,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1587778366677425145096984612827751e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 33383.830107,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1588880030987533461310614194781861e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 36801.974667999995,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 40499.72057699999,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 43700.63233799999,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 47177.843147999985,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 50172.191621999984,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "158623227528577711702138399907024e-24",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 53282.79096999998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 56449.62420699998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15884875612104904416092046e-17",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 59299.46066899998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 62607.68060599998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 65379.29792999998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1586121768475992462770823098501761e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 68877.91874699997,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1584383729966332163977406571547595e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 71927.17350599998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 74900.45072199998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1583932442792280796344690083945193e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 77850.40420199998,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1588495494265039073713920193165284e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 81164.77351199997,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "1585259055134641594662507483406715e-25",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        },
+        {
+          "at": 83970.06639699997,
+          "stage": "location-04.stage-08",
+          "depth": 259,
+          "enemies": [
+            {
+              "id": "location-04.slot-072.elite-armored-1",
+              "hp": "15889011448997495e-8",
+              "max": "15889011448997495e-8"
+            }
+          ]
+        }
+      ],
+      "finalEnemies": [
+        {
+          "id": "location-04.slot-072.elite-armored-1",
+          "hp": "1585093759534557019453787879954309e-25",
+          "maxHp": "15889011448997495e-8"
+        }
+      ]
+    },
+    {
+      "mode": "natural",
+      "seed": 2,
+      "stop": "time_limit",
+      "seconds": 86404.44164099998,
+      "downs": 5654,
+      "earnedExp": "1173903627672130266328141758390413e-24",
+      "saleExp": "109102880151307599942494229884262e-24",
+      "spentExp": "1280058724e0",
+      "items": 81,
+      "equipped": 23,
+      "sold": 58,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "851e1",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 1,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P025"
+        ],
+        "hp": "126e0",
+        "gear": []
+      },
+      "final": {
+        "stage": "location-04.stage-05",
+        "depth": 244,
+        "endless": 0,
+        "exp": "2947783823437866270635988274681627e-27",
+        "rp": "851e1",
+        "potentialRp": "75857e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 1,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {
+          "primary.strength": 986,
+          "primary.vitality": 986,
+          "primary.agility": 986,
+          "primary.dexterity": 986
+        },
+        "powers": [
+          "A02",
+          "N02",
+          "N44",
+          "N68",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P025"
+        ],
+        "hp": "7945154310695e-7",
+        "gear": [
+          {
+            "slot": "Head",
+            "item": 238
+          },
+          {
+            "slot": "Chest",
+            "item": 140
+          },
+          {
+            "slot": "Gloves",
+            "item": 238
+          },
+          {
+            "slot": "Accessory",
+            "item": 174
+          },
+          {
+            "slot": "Boots",
+            "item": 238
+          },
+          {
+            "slot": "Weapon",
+            "item": 62
+          }
+        ]
+      },
+      "targetOwned": [
+        "N44",
+        "N68",
+        "P013",
+        "P015"
+      ],
+      "targetLocked": [
+        "N66"
+      ],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 48.99864899999997,
+          "at": 48.99864899999997,
+          "downs": 0,
+          "earned": "2123427503886982573585135543507304e-26",
+          "sales": "7220406442071402142562446519376999e-28"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 328.71812599999987,
+          "at": 377.71677499999987,
+          "downs": 0,
+          "earned": "1620359725953208794357846892603441e-25",
+          "sales": "1554518092348094703380868229942279e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 1899.0357930000005,
+          "at": 2276.7525680000003,
+          "downs": 38,
+          "earned": "538121049735111867715050713855908e-24",
+          "sales": "4512338928211493645201752753106548e-26"
+        }
+      ],
+      "waves": [],
+      "blockers": [
+        {
+          "at": 72178.80054899999,
+          "stage": "location-04.stage-05",
+          "depth": 242,
+          "enemies": [
+            {
+              "id": "location-04.slot-046.armored-1",
+              "hp": "5940514413338684416319910602271353e-27",
+              "max": "36428788071925297e-9"
+            },
+            {
+              "id": "location-04.slot-046.armored-2",
+              "hp": "36428788071925297e-9",
+              "max": "36428788071925297e-9"
+            }
+          ]
+        }
+      ],
+      "finalEnemies": [
+        {
+          "id": "location-04.slot-049.armored-1",
+          "hp": "8506245483596375792817859283498206e-27",
+          "maxHp": "4007239311384623e-8"
+        },
+        {
+          "id": "location-04.slot-049.armored-2",
+          "hp": "4007239311384623e-8",
+          "maxHp": "4007239311384623e-8"
+        }
+      ]
+    },
+    {
+      "mode": "natural",
+      "seed": 3,
+      "stop": "time_limit",
+      "seconds": 86402.586705,
+      "downs": 2329,
+      "earnedExp": "7177850663771935931309636369165376e-25",
+      "saleExp": "5397537085103152091702100929367429e-26",
+      "spentExp": "76929216e1",
+      "items": 67,
+      "equipped": 29,
+      "sold": 38,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "1893e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 2,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {},
+        "powers": [
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P024",
+          "P025"
+        ],
+        "hp": "126e0",
+        "gear": [
+          {
+            "slot": "Weapon",
+            "item": 62
+          }
+        ]
+      },
+      "final": {
+        "stage": "location-04.stage-05",
+        "depth": 242,
+        "endless": 0,
+        "exp": "246827722822511404798464621021194e-26",
+        "rp": "1893e0",
+        "potentialRp": "69183e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 2,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {
+          "primary.strength": 832,
+          "primary.vitality": 832,
+          "primary.agility": 832,
+          "primary.dexterity": 832
+        },
+        "powers": [
+          "N02",
+          "N06",
+          "N07",
+          "N21",
+          "P001",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P024",
+          "P025"
+        ],
+        "hp": "222655e1",
+        "gear": [
+          {
+            "slot": "Weapon",
+            "item": 182
+          },
+          {
+            "slot": "Boots",
+            "item": 93
+          },
+          {
+            "slot": "Accessory",
+            "item": 198
+          },
+          {
+            "slot": "Gloves",
+            "item": 242
+          },
+          {
+            "slot": "Chest",
+            "item": 140
+          },
+          {
+            "slot": "Head",
+            "item": 230
+          }
+        ]
+      },
+      "targetOwned": [
+        "N07",
+        "P001",
+        "P015"
+      ],
+      "targetLocked": [
+        "N66"
+      ],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 35.69100499999998,
+          "at": 35.69100499999998,
+          "downs": 0,
+          "earned": "1902863152454517231365997949014677e-26",
+          "sales": "1331050824704212264148742729244872e-27"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 165.969997,
+          "at": 201.661002,
+          "downs": 0,
+          "earned": "1446891277352728045812864564738248e-25",
+          "sales": "1247928464863340606771771216416761e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 5050.725098000001,
+          "at": 5252.386100000001,
+          "downs": 25,
+          "earned": "4741322962233256950478513676940608e-25",
+          "sales": "3496546533999807702915075470327663e-26"
+        }
+      ],
+      "waves": [],
+      "blockers": [],
+      "finalEnemies": [
+        {
+          "id": "location-04.slot-047.armored-1",
+          "hp": "2335403296476153433009722673585587e-26",
+          "maxHp": "37604941243030514e-9"
+        },
+        {
+          "id": "location-04.slot-047.armored-2",
+          "hp": "37604941243030514e-9",
+          "maxHp": "37604941243030514e-9"
+        }
+      ]
+    },
+    {
+      "mode": "forced",
+      "seed": 1,
+      "stop": "time_limit",
+      "seconds": 86400.52282900001,
+      "downs": 6319,
+      "earnedExp": "10120094101464752997542691431059e-20",
+      "saleExp": "1159892200153647505522500109712678e-23",
+      "spentExp": "11276748406e1",
+      "items": 112,
+      "equipped": 31,
+      "sold": 81,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "10155e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 5,
+          "choices": 1,
+          "compression": 2,
+          "dex": 5,
+          "equipment": 8,
+          "exp": 12,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 5,
+          "vit": 5
+        },
+        "purchases": {},
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N11",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P024",
+          "P025"
+        ],
+        "hp": "8831e0",
+        "gear": [
+          {
+            "slot": "Chest",
+            "item": 140
+          }
+        ]
+      },
+      "final": {
+        "stage": "location-06.stage-08",
+        "depth": 405,
+        "endless": 0,
+        "exp": "32378956184005030651915407716758e-24",
+        "rp": "10155e0",
+        "potentialRp": "13319199e0",
+        "crystals": 250,
+        "resets": 12,
+        "upgrades": {
+          "agi": 5,
+          "choices": 1,
+          "compression": 2,
+          "dex": 5,
+          "equipment": 8,
+          "exp": 12,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 5,
+          "vit": 5
+        },
+        "purchases": {
+          "primary.strength": 4389,
+          "primary.vitality": 4389,
+          "primary.agility": 4389,
+          "primary.dexterity": 4389
+        },
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N11",
+          "N12",
+          "N13",
+          "N20",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N60",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P023",
+          "P024",
+          "P025"
+        ],
+        "hp": "5538960218e-3",
+        "gear": [
+          {
+            "slot": "Chest",
+            "item": 230
+          },
+          {
+            "slot": "Gloves",
+            "item": 307
+          },
+          {
+            "slot": "Boots",
+            "item": 70
+          },
+          {
+            "slot": "Accessory",
+            "item": 400
+          },
+          {
+            "slot": "Head",
+            "item": 349
+          },
+          {
+            "slot": "Weapon",
+            "item": 371
+          }
+        ]
+      },
+      "targetOwned": [
+        "N07",
+        "N31",
+        "N44",
+        "N66",
+        "N68",
+        "P001",
+        "P002",
+        "P003",
+        "P009",
+        "P013",
+        "P015"
+      ],
+      "targetLocked": [],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 16.31400700000001,
+          "at": 16.31400700000001,
+          "downs": 0,
+          "earned": "1174806313522057550844854653363091e-25",
+          "sales": "9486654912115059565201921912784388e-27"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 18.29968700000005,
+          "at": 34.61369400000006,
+          "downs": 0,
+          "earned": "8934341954534488843370789607105215e-25",
+          "sales": "6343216644530635268866899891161638e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 172.93896799999993,
+          "at": 207.552662,
+          "downs": 1,
+          "earned": "2951839042707874702140150710002935e-24",
+          "sales": "2537165461382759715689513609348152e-25"
+        },
+        {
+          "boss": "location-04.boss",
+          "seconds": 5596.003369,
+          "at": 5803.556031,
+          "downs": 377,
+          "earned": "7559289541081825626378844112791572e-24",
+          "sales": "7143012358121173382908449546022556e-25"
+        },
+        {
+          "boss": "location-05.boss",
+          "seconds": 41133.299147000005,
+          "at": 46936.855178000005,
+          "downs": 3411,
+          "earned": "2954051723316680911834553861911955e-23",
+          "sales": "2590357637158421641730724377433371e-24"
+        }
+      ],
+      "waves": [],
+      "blockers": [],
+      "finalEnemies": [
+        {
+          "id": "location-06.slot-080.elite-armored-1",
+          "hp": "1613518043816085379113566883847204e-24",
+          "maxHp": "327806409379858512e-8"
+        }
+      ]
+    },
+    {
+      "mode": "forced",
+      "seed": 2,
+      "stop": "time_limit",
+      "seconds": 86402.90228300002,
+      "downs": 6217,
+      "earnedExp": "9436547325892095908615767896494774e-23",
+      "saleExp": "8592954567737081302414951775186686e-24",
+      "spentExp": "10289699706e1",
+      "items": 124,
+      "equipped": 27,
+      "sold": 97,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "851e1",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 1,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {},
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P025"
+        ],
+        "hp": "179e0",
+        "gear": []
+      },
+      "final": {
+        "stage": "location-06.stage-08",
+        "depth": 401,
+        "endless": 0,
+        "exp": "61430766658040388572630740134476e-24",
+        "rp": "851e1",
+        "potentialRp": "11950817e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 1,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {
+          "primary.strength": 4257,
+          "primary.vitality": 4257,
+          "primary.agility": 4257,
+          "primary.dexterity": 4257
+        },
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N39",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N60",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P023",
+          "P024",
+          "P025"
+        ],
+        "hp": "4571430272e-3",
+        "gear": [
+          {
+            "slot": "Head",
+            "item": 248
+          },
+          {
+            "slot": "Chest",
+            "item": 140
+          },
+          {
+            "slot": "Gloves",
+            "item": 298
+          },
+          {
+            "slot": "Accessory",
+            "item": 262
+          },
+          {
+            "slot": "Boots",
+            "item": 376
+          },
+          {
+            "slot": "Weapon",
+            "item": 62
+          }
+        ]
+      },
+      "targetOwned": [
+        "N07",
+        "N31",
+        "N44",
+        "N66",
+        "N68",
+        "P001",
+        "P002",
+        "P003",
+        "P009",
+        "P013",
+        "P015"
+      ],
+      "targetLocked": [],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 17.449274000000003,
+          "at": 17.449274000000003,
+          "downs": 0,
+          "earned": "1061713751943491286792567771753653e-25",
+          "sales": "457293129145522934282993323465009e-26"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 22.75701800000003,
+          "at": 40.20629200000003,
+          "downs": 0,
+          "earned": "8101798629766043971789234463017197e-25",
+          "sales": "7930032431146259742601126300056754e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 224.19502999999997,
+          "at": 264.401322,
+          "downs": 1,
+          "earned": "2671096518440175355440003834455689e-24",
+          "sales": "203268723661249068744777105238663e-24"
+        },
+        {
+          "boss": "location-04.boss",
+          "seconds": 7518.495535000001,
+          "at": 7782.896857000001,
+          "downs": 505,
+          "earned": "7286480471029205809352899926644085e-24",
+          "sales": "7186972603704014893443683123395433e-25"
+        },
+        {
+          "boss": "location-05.boss",
+          "seconds": 55423.868485000006,
+          "at": 63206.765342000006,
+          "downs": 4599,
+          "earned": "3008652719642542801914953099434802e-23",
+          "sales": "3288698560426126284795489628697659e-24"
+        }
+      ],
+      "waves": [],
+      "blockers": [],
+      "finalEnemies": [
+        {
+          "id": "location-06.slot-074.elite-armored-1",
+          "hp": "2015243821574622152194444029462929e-24",
+          "maxHp": "270904980844680592e-8"
+        }
+      ]
+    },
+    {
+      "mode": "forced",
+      "seed": 3,
+      "stop": "time_limit",
+      "seconds": 86401.43729300002,
+      "downs": 6304,
+      "earnedExp": "9292592164133894143869578865815136e-23",
+      "saleExp": "6880863268481135345791349508041808e-24",
+      "spentExp": "99739623676e0",
+      "items": 110,
+      "equipped": 37,
+      "sold": 73,
+      "initial": {
+        "stage": "location-01.stage-01",
+        "depth": 0,
+        "endless": 0,
+        "exp": "0e0",
+        "rp": "1893e0",
+        "potentialRp": "0e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 2,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {},
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P024",
+          "P025"
+        ],
+        "hp": "179e0",
+        "gear": [
+          {
+            "slot": "Weapon",
+            "item": 62
+          }
+        ]
+      },
+      "final": {
+        "stage": "location-06.stage-08",
+        "depth": 405,
+        "endless": 0,
+        "exp": "6716123382007678448713816619323e-23",
+        "rp": "1893e0",
+        "potentialRp": "13319199e0",
+        "crystals": 245,
+        "resets": 12,
+        "upgrades": {
+          "agi": 4,
+          "choices": 1,
+          "compression": 2,
+          "dex": 4,
+          "equipment": 7,
+          "exp": 11,
+          "overkill": 1,
+          "powers": 1,
+          "regen": 3,
+          "str": 4,
+          "vit": 4
+        },
+        "purchases": {
+          "primary.strength": 4213,
+          "primary.vitality": 4213,
+          "primary.agility": 4213,
+          "primary.dexterity": 4213
+        },
+        "powers": [
+          "N07",
+          "N31",
+          "N44",
+          "N66",
+          "N68",
+          "P001",
+          "P002",
+          "P003",
+          "P009",
+          "P013",
+          "P015"
+        ],
+        "unlocked": [
+          "A01",
+          "A02",
+          "A03",
+          "N01",
+          "N02",
+          "N04",
+          "N06",
+          "N07",
+          "N10",
+          "N12",
+          "N13",
+          "N21",
+          "N25",
+          "N28",
+          "N30",
+          "N31",
+          "N32",
+          "N35",
+          "N37",
+          "N40",
+          "N42",
+          "N44",
+          "N47",
+          "N48",
+          "N49",
+          "N51",
+          "N52",
+          "N53",
+          "N56",
+          "N57",
+          "N58",
+          "N59",
+          "N60",
+          "N61",
+          "N62",
+          "N63",
+          "N64",
+          "N66",
+          "N67",
+          "N68",
+          "N69",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P023",
+          "P024",
+          "P025"
+        ],
+        "hp": "5964490750463e-6",
+        "gear": [
+          {
+            "slot": "Weapon",
+            "item": 337
+          },
+          {
+            "slot": "Boots",
+            "item": 292
+          },
+          {
+            "slot": "Accessory",
+            "item": 198
+          },
+          {
+            "slot": "Gloves",
+            "item": 390
+          },
+          {
+            "slot": "Chest",
+            "item": 140
+          },
+          {
+            "slot": "Head",
+            "item": 230
+          }
+        ]
+      },
+      "targetOwned": [
+        "N07",
+        "N31",
+        "N44",
+        "N66",
+        "N68",
+        "P001",
+        "P002",
+        "P003",
+        "P009",
+        "P013",
+        "P015"
+      ],
+      "targetLocked": [],
+      "locations": [
+        {
+          "boss": "location-01.boss",
+          "seconds": 16.77248500000001,
+          "at": 16.77248500000001,
+          "downs": 0,
+          "earned": "9514315762272586156829989745073394e-26",
+          "sales": "5287265050580057587032160964870247e-27"
+        },
+        {
+          "boss": "location-02.boss",
+          "seconds": 20.949873000000018,
+          "at": 37.72235800000003,
+          "downs": 0,
+          "earned": "7234456386763640229064322823691242e-25",
+          "sales": "7612867364001676843493935819775583e-26"
+        },
+        {
+          "boss": "location-03.boss",
+          "seconds": 209.68242999999995,
+          "at": 247.40478799999997,
+          "downs": 1,
+          "earned": "2380415846234320466806881705882236e-24",
+          "sales": "1598084740788320939598333155248501e-25"
+        },
+        {
+          "boss": "location-04.boss",
+          "seconds": 6331.0559950000015,
+          "at": 6578.460783000001,
+          "downs": 439,
+          "earned": "6487474127278291270343723860183668e-24",
+          "sales": "7247391043927119824736162245401164e-25"
+        },
+        {
+          "boss": "location-05.boss",
+          "seconds": 35550.476676,
+          "at": 42128.937459,
+          "downs": 3030,
+          "earned": "2677783815074135295523605725064026e-23",
+          "sales": "2268469601437499104973124338189165e-24"
+        }
+      ],
+      "waves": [],
+      "blockers": [],
+      "finalEnemies": [
+        {
+          "id": "location-06.slot-080.elite-armored-1",
+          "hp": "1496007671770089562549036422210948e-24",
+          "maxHp": "327806409379858512e-8"
+        }
+      ]
+    }
+  ]
+}
