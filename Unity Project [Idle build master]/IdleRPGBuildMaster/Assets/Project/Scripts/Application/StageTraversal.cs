@@ -4,7 +4,7 @@ namespace IBM.Application
 {
     public static class StageTraversal
     {
-        public static int Required(RunState run,StageDefinition stage,AccountState account=null)=>stage.IsBossStage?stage.BaseRequiredEncounters:
+        public static int Required(RunState run,StageDefinition stage,AccountState account=null)=>EndlessContent.IsStage(stage.Id)?1:stage.IsBossStage?stage.BaseRequiredEncounters:
             run.StageEncounterRequirements.TryGetValue(stage.Id,out long saved)?checked((int)saved):
             run.StageRequiredClears.ContainsKey(stage.Id)?stage.BaseRequiredEncounters:
             Math.Max(1,stage.BaseRequiredEncounters-ResetRules.Level(account,"compression"));

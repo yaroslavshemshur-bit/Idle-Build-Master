@@ -59,18 +59,18 @@ namespace IBM.Presentation.UI
             rowFace.color=ready?new Color32(255,233,165,255):Color.white;
             title.text=GameLocalization.Text(d.Id);icon.sprite=catalog.DisplayIcon(d.Id);
             icon.color=d.Unique&&data.Earned==0?new Color(.38f,.38f,.38f):Color.white;
-            state.text=CollectionsPanelPresenter.ShortSource(d);
+            state.text=d.Repeats&&data.Claimed>=10?"Endless":CollectionsPanelPresenter.ShortSource(d);
             if(!data.SourceImplemented)state.text=CollectionsPanelPresenter.T("source.unavailable");
             check.gameObject.SetActive(data.Complete);
-            int tier=data.Available>0?data.Claimed+1:Math.Min(data.Earned+1,d.Thresholds.Count);
-            long threshold=d.Thresholds[tier-1];
+            int tier=data.Available>0?data.Claimed+1:(d.Repeats?data.Earned+1:Math.Min(data.Earned+1,d.Thresholds.Count));
+            long threshold=d.ThresholdAt(tier);
             bar.gameObject.SetActive(!d.Unique&&!data.Complete);
             bar.Set((float)data.Progress(tier),data.Available>0?catalog.progressGreen:catalog.progressBlue);
             progress.text=CollectionsPanelPresenter.ProgressText(data,tier);
-            if(data.Complete)state.text+=" · "+CollectionsPanelPresenter.T("claimed.short");
+            if(data.Complete)state.text+=" В· "+CollectionsPanelPresenter.T("claimed.short");
             rewardTitle.text=CollectionsPanelPresenter.T(data.Complete?"claimed.short":ready?"ready":d.Unique?"reward.short":"next");
             reward.text=data.Complete?CollectionsPanelPresenter.TrackValue(data):CollectionsPanelPresenter.RewardValue(d,tier);
-            rewardIcon.sprite=catalog.BonusIcon(d.Rewards[tier-1].Bonus);
+            rewardIcon.sprite=catalog.BonusIcon(d.RewardAt(tier).Bonus);
             Reflow();
         }
         void LateUpdate(){if(Mathf.Abs(((RectTransform)transform).rect.width-width)>1)Reflow();}

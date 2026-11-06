@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "Zona infinita"},
+    {"key": "location-09.endless", "text": "Zona infinita"},
+    {"key": "END", "text": "Más allá del mundo"},
+    {"key": "END.rule", "text": "Supera nuevos niveles infinitos. Hasta e-300: 400 cristales y +100% de EXP. Después, 100 cristales cada 100 niveles nuevos. Repetir no otorga recompensas de colección."},
+    {"key": "collections.section.endless", "text": "Zona infinita"},
+    {"key": "endless.enemy.power", "text": "Poder enemigo"},
     {"key":"boost.title","text":"Impulso de combate"},
     {"key":"boost.damage","text":"Daño máx. ×1,5"},
     {"key":"boost.experience","text":"EXP de combate ×1,5"},

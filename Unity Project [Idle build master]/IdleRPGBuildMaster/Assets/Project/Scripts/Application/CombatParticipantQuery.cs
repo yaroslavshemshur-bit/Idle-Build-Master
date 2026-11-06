@@ -31,6 +31,7 @@ namespace IBM.Application
         public BossInspectionData Boss {get;internal set;}
         public CombatComparisonData Comparison {get;internal set;}
         public double StunDurationMultiplier {get;internal set;}=1;
+        public IReadOnlyList<ContentId> Powers {get;internal set;}=Array.Empty<ContentId>();
         public IReadOnlyList<string> Tags {get;internal set;}=Array.Empty<string>();
         public IReadOnlyList<EffectDefinition> Features {get;internal set;}=Array.Empty<EffectDefinition>();
         public bool ClocksPaused {get;internal set;}
@@ -67,11 +68,16 @@ namespace IBM.Application
                 }
                 else if(_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy))
                 {
+                    item.Powers=enemy.PowerIds;
                     item.Primary=enemy.Primary;item.StunDurationMultiplier=enemy.StunDurationMultiplier;item.Tags=enemy.Tags;
                     var features = new List<EffectDefinition>();
                     foreach (var passive in enemy.PassiveEffects)
                         if (passive != actor.SealedPassive) features.Add(_catalog.Effects[passive]);
                     foreach (var cast in enemy.OnHitEffects) features.Add(_catalog.Effects[cast]);
+                    var featureIds = new HashSet<ContentId>(); foreach (var feature in features) featureIds.Add(feature.Id);
+                    foreach (var power in enemy.PowerIds)
+                        foreach (var id in _catalog.Powers[power].EffectIds)
+                            if (id != actor.SealedPassive && featureIds.Add(id)) features.Add(_catalog.Effects[id]);
                     item.Features=features.AsReadOnly();
                     if(!string.IsNullOrEmpty(enemy.BehaviorId.Value)&&_catalog.BossCycles.TryGetValue(enemy.BehaviorId,out var cycle)&&!string.IsNullOrEmpty(combat.Boss.PhaseId.Value))
                     {

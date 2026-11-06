@@ -1,0 +1,73 @@
+using System;
+using System.Linq;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public static class EndlessProgression
+    {
+        public static string Address(int level) => EndlessContent.StageId.Value + "@" + level.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        public static bool TryLevel(string address, out int level)
+        { level=0;return address!=null&&address.StartsWith(EndlessContent.StageId.Value+"@",StringComparison.Ordinal)&&int.TryParse(address.Substring(address.IndexOf('@')+1),out level)&&level>=1&&level<=EndlessContent.MaxLevel; }
+        public static string Current(RunState run) => EndlessContent.IsStage(run.SelectedStageId)?Address(run.EndlessLevel):run.SelectedStageId.Value;
+        public static bool Unlocked(AccountState account) => account.DefeatedBosses.Contains(EndlessContent.GateId);
+        public static bool Accessible(RunState run) => run.CompletedStages.Contains(EndlessContent.GateId);
+        public static ContentId Encounter(GameState state, ContentCatalog catalog, IRandomStream random)
+        {
+            int level = state.Run.EndlessLevel;
+            if (level < 1 || level > EndlessContent.MaxLevel) throw new InvalidOperationException("Invalid endless level.");
+            int maximum = level <= 10 ? 1 : level <= 30 ? 2 : 3;
+            var candidates = catalog.Stages[EndlessContent.StageId].EncounterIds
+                .Where(id => catalog.Encounters[id].EnemyIds.Count <= maximum &&
+                    catalog.Encounters[id].EnemyIds.All(enemyId => Models(state, catalog, catalog.Enemies[enemyId]).Any()))
+                .ToArray();
+            if (candidates.Length == 0) throw new InvalidOperationException("Endless requires encountered campaign models.");
+            return candidates[(int)random.NextBounded((uint)candidates.Length)];
+        }
+        public static ContentId Model(GameState state, ContentCatalog catalog, EnemyDefinition enemy, IRandomStream random)
+        {
+            var models = Models(state, catalog, enemy).ToArray();
+            if (models.Length == 0) throw new InvalidOperationException("No encountered model for endless role: " + enemy.Tags[0]);
+            return models[(int)random.NextBounded((uint)models.Length)];
+        }
+        static System.Collections.Generic.IEnumerable<ContentId> Models(GameState state, ContentCatalog catalog, EnemyDefinition enemy)
+        {
+            string role = enemy.Tags[0];
+            return state.Account.SeenEnemyModels.Where(id => catalog.Enemies.TryGetValue(id, out var e) &&
+                !EndlessContent.IsEnemy(id) && (e.Id.Value.Contains("." + role + "-") || e.Tags.Contains(role))).OrderBy(id => id);
+        }
+        public static void Credit(GameState state)
+        {
+            state.Run.EndlessCleared = Math.Max(state.Run.EndlessCleared, state.Run.EndlessLevel);
+            state.Account.EndlessBest = Math.Max(state.Account.EndlessBest, state.Run.EndlessCleared);
+            if (state.Run.AutoPush)
+            {
+                if (state.Run.EndlessCleared == EndlessContent.MaxLevel) state.Run.AutoPush = false;
+                else state.Run.EndlessLevel = state.Run.EndlessCleared + 1;
+            }
+        }
+        public static void Validate(GameState state)
+        {
+            if (state.Run.EndlessLevel < 1 || state.Run.EndlessLevel > EndlessContent.MaxLevel || state.Run.EndlessCleared < 0 ||
+                state.Run.EndlessCleared > state.Account.EndlessBest || state.Account.EndlessBest > EndlessContent.MaxLevel ||
+                state.Run.EndlessLevel > Math.Min(EndlessContent.MaxLevel, state.Run.EndlessCleared + 1))
+                throw new InvalidOperationException("Invalid endless progression.");
+            if ((EndlessContent.IsStage(state.Run.SelectedStageId) || state.Run.EndlessCleared > 0) && !Accessible(state.Run)) throw new InvalidOperationException("Endless gate not defeated in this run.");
+            if (state.Account.EndlessBest > 0 && !Unlocked(state.Account)) throw new InvalidOperationException("Endless record requires account unlock.");
+        }
+        public static long RepeatEarned(int best) => Math.Max(0, (best - 300) / 100);
+        public static GameNumber Reward(GameState state)
+        {
+            if (Accessible(state.Run)) return ResetRules.RoundInteger(GameNumber.FromInt64(1200000000)
+                .Multiply(EndlessContent.Power(EndlessContent.Tune(state.Account.ResetTuning.BalanceSource, "reward.step", 135, -2), state.Run.EndlessCleared / 10)), false);
+            int depth = state.Run.HighestResetDepth;
+            if (depth < 50) return GameNumber.Zero;
+            if (depth <= 280) return ResetRules.RoundInteger(GameNumber.FromInt64(10).Multiply(ResetRules.FromDouble(Math.Pow(10, (depth - 50) % 50 / 50d))).Multiply(GameNumber.Create(1, (depth - 50) / 50)).Multiply(CollectionRules.FactorNumber(state.Account, CollectionBonus.Reset)), false);
+            int[] boundaries = {280,350,420,490,560};
+            double[] amounts = {Math.Pow(10,5.6),3000000,20000000,150000000,900000000};
+            int segment = Math.Min(3, (Math.Min(depth, 560) - 280) / 70);
+            double t = (Math.Min(depth, 560) - boundaries[segment]) / 70d;
+            return ResetRules.RoundInteger(ResetRules.FromDouble(amounts[segment] * Math.Pow(amounts[segment+1] / amounts[segment], t)), false);
+        }
+    }
+}

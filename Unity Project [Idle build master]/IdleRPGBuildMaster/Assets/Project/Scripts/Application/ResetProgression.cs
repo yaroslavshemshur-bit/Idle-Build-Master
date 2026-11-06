@@ -139,10 +139,7 @@ namespace IBM.Application
             string s=value.ToString("E16",System.Globalization.CultureInfo.InvariantCulture);
             int e=s.IndexOf('E');return GameNumber.Parse(s.Substring(0,e).Replace(".",""),(int.Parse(s.Substring(e+1),System.Globalization.CultureInfo.InvariantCulture)-16).ToString(System.Globalization.CultureInfo.InvariantCulture));
         }
-        public static GameNumber Reward(GameState state)=>state.Run.HighestResetDepth<50?GameNumber.Zero:
-            RoundInteger(GameNumber.FromInt64(10).Multiply(FromDouble(Math.Pow(10,(state.Run.HighestResetDepth-50)%50/50d)))
-                .Multiply(GameNumber.Create(1,(state.Run.HighestResetDepth-50)/50))
-                .Multiply(CollectionRules.FactorNumber(state.Account,CollectionBonus.Reset)),false);
+        public static GameNumber Reward(GameState state)=>EndlessProgression.Reward(state);
         public static void Validate(AccountState a,bool caps=true)
         {
             if(a.ResetPoints.Coefficient.Sign<0)throw new InvalidOperationException("Negative reset balance.");

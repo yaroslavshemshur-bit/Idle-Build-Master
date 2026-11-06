@@ -611,7 +611,8 @@ namespace IBM.Application
                             RequireStableClocksAndHp(before, after);
                         }
                     }
-                    if (_hitTakenActions != null && !attacker.IsHero && target.IsHero)
+                    if (_hitTakenActions != null && attacker.IsHero != target.IsHero &&
+                        (target.IsHero || target.SilencedUntil.CompareTo(scheduler.Now) <= 0))
                     {
                         var actions = _hitTakenActions.Resolve(attacker, target, attack.Damage, _random);
                         var previousTier = CombatEventPriority.Replacement;
@@ -654,7 +655,7 @@ namespace IBM.Application
                                     throw new NotSupportedException("Unsupported hit-taken action operation.");
                             }
                             if (action.Operation == EffectOperation.DealDamage || action.Operation == EffectOperation.RepeatAttack)
-                                ObserveActionEcho(action.EffectId,target,attacker,action.Damage);
+                                if (target.IsHero) ObserveActionEcho(action.EffectId,target,attacker,action.Damage);
                             HitTakenActions.Add(action);
                         }
                     }
@@ -837,11 +838,22 @@ namespace IBM.Application
                     reaction.Damage.CompareTo(GameNumber.Zero) < 0)
                     throw new InvalidOperationException("Reactive damage policy returned an invalid action.");
                 Reactions.Add(reaction);
+                var damage = reaction.Damage;
+                if (attacker.IsHero && Has("N58")) damage = damage.Multiply(GameNumber.Create(25,-2));
                 var priorHp=attacker.Hp;
-                attacker.Hp = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(reaction.Damage));
+                var proposed = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(damage));
+                if (attacker.IsHero)
+                {
+                    var protectedHit = ProtectHero(attacker, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed, GameNumber.Min(attacker.Hp,damage), false), damage));
+                    attacker.Hp = protectedHit.Damage.FinalHp;
+                }
+                else attacker.Hp = proposed;
+                if (attacker.IsHero && !damage.IsZero && !attacker.Hp.IsZero) _combat.ReflectedSurvived = true;
                 if(priorHp.CompareTo(attacker.Hp)>0)Vitals.Add(new CombatVitalFact(attacker.InstanceId,priorHp.Subtract(attacker.Hp),false,attacker.IsHero,CombatEventOrigin.Reactive));
                 attacker.RegenAnchorAt = scheduler.Now;
                 attacker.RegenAnchorHp = attacker.Hp;
+                if (attacker.IsHero && attacker.Hp.IsZero && attacker.Life == ActorLifeState.Alive)
+                { attacker.Life = ActorLifeState.Downed; ResolveDowning(attacker,scheduler); }
             }
 
             private void ApplyCounterAttack(ActorState hero, ActorState enemy, SimulationScheduler scheduler)

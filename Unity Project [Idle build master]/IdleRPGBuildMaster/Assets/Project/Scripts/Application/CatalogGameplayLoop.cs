@@ -69,7 +69,7 @@ namespace IBM.Application
                 var stage = _content.Stages[state.Run.SelectedStageId];
                 if (stage.IsBossStage && state.Run.CompletedStages.Contains(stage.Id)) return null;
                 var prepared = _encounters.Prepare(state);
-                _session.BeginEncounter(prepared.Combat, _effects);
+                _session.BeginEncounter(prepared.Combat, _effects, prepared.GenerationRandom);
                 state = _session.CaptureAtSafePoint();
             }
             if (!state.Combat.Active && !IsDowned(state.Combat)) return null;
@@ -83,7 +83,7 @@ namespace IBM.Application
             var result = _session.AdvanceCombat(state.Combat.Time.Add(elapsed), _maxEvents, stats,
                 _targets, _balance, _attackPriority, _revivePriority, _downedClock,
                 boss, _effects, attackModifiers, null, null, hitActions, onHitControl);
-            var packet=result.OverkillPacket;
+            var packet=EndlessContent.IsStage(state.Run.SelectedStageId)?GameNumber.Zero:result.OverkillPacket;
             if(packet.IsZero)return result;
             var vitals=new System.Collections.Generic.List<CombatVitalFact>(result.Vitals);
             int remaining=ResetRules.OverkillLimit(state.Account);
@@ -95,9 +95,9 @@ namespace IBM.Application
                 GeneratePowerOffer();
                 state=_session.CaptureAtSafePoint();
                 if(packet.IsZero||remaining==0||!state.Run.AutoPush||state.Run.PendingPowerOffer.Count>0||
-                    _content.Stages[state.Run.SelectedStageId].IsBossStage)break;
+                    _content.Stages[state.Run.SelectedStageId].IsBossStage || EndlessContent.IsStage(state.Run.SelectedStageId))break;
                 var next=_encounters.Prepare(state);
-                _session.BeginEncounter(next.Combat,_effects);remaining--;
+                _session.BeginEncounter(next.Combat,_effects,next.GenerationRandom);remaining--;
                 packet=_session.ApplyOverkill(packet,_balance,_targets,vitals);
             }
             state=_session.CaptureAtSafePoint();

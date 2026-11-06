@@ -670,3 +670,51 @@ MonoBehaviour:
     kind: 0
     coefficient: 2500
     exponent: 0
+  - id: endless.entry.hp
+    kind: 0
+    coefficient: 15
+    exponent: -1
+  - id: endless.entry.damage
+    kind: 0
+    coefficient: 125
+    exponent: -2
+  - id: endless.hp.step
+    kind: 0
+    coefficient: 2
+    exponent: 0
+  - id: endless.damage.step
+    kind: 0
+    coefficient: 14
+    exponent: -1
+  - id: endless.campaign.5.hp
+    kind: 0
+    coefficient: 2
+    exponent: 0
+  - id: endless.campaign.5.damage
+    kind: 0
+    coefficient: 15
+    exponent: -1
+  - id: endless.campaign.6.hp
+    kind: 0
+    coefficient: 4
+    exponent: 0
+  - id: endless.campaign.6.damage
+    kind: 0
+    coefficient: 20
+    exponent: -1
+  - id: endless.campaign.7.hp
+    kind: 0
+    coefficient: 8
+    exponent: 0
+  - id: endless.campaign.7.damage
+    kind: 0
+    coefficient: 30
+    exponent: -1
+  - id: endless.campaign.8.hp
+    kind: 0
+    coefficient: 16
+    exponent: 0
+  - id: endless.campaign.8.damage
+    kind: 0
+    coefficient: 40
+    exponent: -1

@@ -39,6 +39,8 @@ namespace IBM.Application
     // Power ID and authored effect order provide FIFO within each tier.
     public sealed class CatalogHitTakenActionPolicy : IHitTakenActionPolicy, ICommittedCombatEffectPolicy
     {
+        private readonly ContentCatalog _catalog;
+        private readonly Dictionary<ContentId, CatalogHitTakenActionPolicy> _enemyPolicies = new Dictionary<ContentId, CatalogHitTakenActionPolicy>();
         private readonly List<EffectDefinition> _committed = new List<EffectDefinition>();
         private readonly HashSet<ContentId> _mitigated = new HashSet<ContentId>();
         private readonly List<EffectDefinition> _damage = new List<EffectDefinition>();
@@ -48,6 +50,7 @@ namespace IBM.Application
         public CatalogHitTakenActionPolicy(ContentCatalog catalog, RunState run)
         {
             if (catalog == null || run == null) throw new ArgumentNullException();
+            _catalog = catalog;
             var powers = new List<ContentId>(run.OwnedPowers);
             powers.Sort();
             foreach (var powerId in powers)
@@ -93,9 +96,18 @@ namespace IBM.Application
             DamageResolution directDamage, IRandomStream random)
         {
             if (attacker == null || defender == null || random == null) throw new ArgumentNullException();
+            if (attacker.InstanceId == defender.InstanceId || attacker.IsHero == defender.IsHero) return Array.Empty<HitTakenAction>();
+            if (!defender.IsHero)
+            {
+                if (!_enemyPolicies.TryGetValue(defender.DefinitionId, out var policy))
+                { var run = new RunState("enemy-policy", EndlessContent.StageId); run.OwnedPowers.UnionWith(_catalog.Enemies[defender.DefinitionId].PowerIds); policy = new CatalogHitTakenActionPolicy(_catalog, run); _enemyPolicies.Add(defender.DefinitionId, policy); }
+                return policy.ResolveOwned(attacker, defender, directDamage, random);
+            }
+            return ResolveOwned(attacker, defender, directDamage, random);
+        }
+        private IReadOnlyList<HitTakenAction> ResolveOwned(ActorState attacker, ActorState defender, DamageResolution directDamage, IRandomStream random)
+        {
             var result = new List<HitTakenAction>();
-            if (attacker.IsHero || !defender.IsHero || attacker.InstanceId == defender.InstanceId)
-                return result;
             foreach (var effect in _damage)
             {
                 if (!Proc(effect, random)) continue;

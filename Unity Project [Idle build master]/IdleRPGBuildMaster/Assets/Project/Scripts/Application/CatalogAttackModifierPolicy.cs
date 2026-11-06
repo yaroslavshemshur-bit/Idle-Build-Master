@@ -114,6 +114,13 @@ namespace IBM.Application
             GameNumber effectiveBlock, IRandomStream random)
         {
             if (attacker == null || target == null || random == null) throw new ArgumentNullException();
+            if (!attacker.IsHero && target.IsHero)
+            {
+                foreach (var powerId in _content.Enemies[attacker.DefinitionId].PowerIds)
+                    foreach (var id in _content.Powers[powerId].EffectIds)
+                    { var effect = _content.Effects[id]; if (effect.Operation == EffectOperation.IgnoreBlock && Proc(effect, random)) effectiveBlock = ApplyBypass(effectiveBlock,effect); }
+                return effectiveBlock;
+            }
             if (!attacker.IsHero || target.IsHero) return effectiveBlock;
             foreach (var effect in _ignoreBlock)
                 if (Proc(effect, random))

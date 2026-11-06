@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "무한 구역"},
+    {"key": "location-09.endless", "text": "무한 구역"},
+    {"key": "END", "text": "세계 너머"},
+    {"key": "END.rule", "text": "새로운 무한 레벨을 클리어하세요. e-300까지 수정 400개와 경험치 +100%. 이후 새 레벨 100개마다 수정 100개를 받습니다. 재클리어로는 컬렉션 보상을 받을 수 없습니다."},
+    {"key": "collections.section.endless", "text": "무한 구역"},
+    {"key": "endless.enemy.power", "text": "적의 힘"},
     {"key":"boost.title","text":"전투 부스트"},
     {"key":"boost.damage","text":"최대 피해 ×1.5"},
     {"key":"boost.experience","text":"전투 경험치 ×1.5"},

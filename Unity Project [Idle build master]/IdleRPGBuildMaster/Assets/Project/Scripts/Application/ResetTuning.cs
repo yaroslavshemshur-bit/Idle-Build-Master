@@ -10,12 +10,13 @@ namespace IBM.Application
         public IReadOnlyList<ResetUpgradeDefinition> Upgrades {get;}
         readonly Dictionary<string,GameNumber> effects;
         public string Hash {get;}
+        public BalanceCatalog BalanceSource {get;}
         public GameNumber Number(string id)=>effects[id];
         public double Scalar(string id)=>Number(id).ToBoundedDouble();
         public ResetUpgradeDefinition Find(string id){foreach(var d in Upgrades)if(d.Id==id)return d;return null;}
         public static readonly ResetTuning Baseline=Compile(BaselineBalance());
-        ResetTuning(IReadOnlyList<ResetUpgradeDefinition> rows,Dictionary<string,GameNumber> values,string hash)
-        {Upgrades=rows;effects=values;Hash=hash;}
+        ResetTuning(IReadOnlyList<ResetUpgradeDefinition> rows,Dictionary<string,GameNumber> values,BalanceCatalog source)
+        {Upgrades=rows;effects=values;Hash=source.MechanicalHash;BalanceSource=source;}
         public static string LegacyHash=>BaselineBalance(true).MechanicalHash;
         public static BalanceCatalog BaselineBalance(bool legacy=false)
         {
@@ -53,7 +54,7 @@ namespace IBM.Application
                     throw new InvalidOperationException("Invalid reset effect: "+id);
                 values.Add(id,n);
             }
-            return new ResetTuning(rows.AsReadOnly(),values,source.MechanicalHash);
+            return new ResetTuning(rows.AsReadOnly(),values,source);
         }
     }
 }

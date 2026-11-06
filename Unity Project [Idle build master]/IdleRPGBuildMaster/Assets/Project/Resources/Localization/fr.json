@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "Zone infinie"},
+    {"key": "location-09.endless", "text": "Zone infinie"},
+    {"key": "END", "text": "Au-delà du monde"},
+    {"key": "END.rule", "text": "Terminez de nouveaux niveaux infinis. Jusqu’à e-300 : 400 cristaux et +100% d’EXP. Ensuite, 100 cristaux tous les 100 nouveaux niveaux. Aucune récompense de collection en rejouant."},
+    {"key": "collections.section.endless", "text": "Zone infinie"},
+    {"key": "endless.enemy.power", "text": "Pouvoir ennemi"},
     {"key":"boost.title","text":"Bonus de combat"},
     {"key":"boost.damage","text":"Dégâts max. ×1,5"},
     {"key":"boost.experience","text":"EXP de combat ×1,5"},

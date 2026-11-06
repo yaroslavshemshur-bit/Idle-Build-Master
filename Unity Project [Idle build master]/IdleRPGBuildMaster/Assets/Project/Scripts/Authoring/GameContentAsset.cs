@@ -187,8 +187,8 @@ namespace IBM.Authoring
                 new PowerExpModifierDefinition(Id(x.powerId), x.multiplier.Compile()));
             var affixDefs = Convert(affixes, "affix", x => new AffixDefinition(Id(x.id),
                 x.target, x.magnitudePerPower.Compile(), x.primary, x.multiplier));
-            try { return new ContentCatalog(locationDefs, stageDefs, encounterDefs, enemyDefs, effectDefs, powerDefs, itemDefs, lootDefs,
-                Id(startingStageId), balance, bossDefs, rewardDefs, expDefs, affixDefs, affixRepeatPolicy); }
+            try { return EndlessContent.Extend(new ContentCatalog(locationDefs, stageDefs, encounterDefs, enemyDefs, effectDefs, powerDefs, itemDefs, lootDefs,
+                Id(startingStageId), balance, bossDefs, rewardDefs, expDefs, affixDefs, affixRepeatPolicy)); }
             catch (Exception error) when (error is ArgumentException || error is InvalidOperationException)
             { throw new InvalidOperationException(SourceLabel + ": content catalog validation failed: " + error.Message, error); }
         }

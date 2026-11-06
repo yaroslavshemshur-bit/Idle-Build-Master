@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "无尽区域"},
+    {"key": "location-09.endless", "text": "无尽区域"},
+    {"key": "END", "text": "世界之外"},
+    {"key": "END.rule", "text": "通关新的无尽关卡。到e-300可获得400水晶及+100%经验。此后每通关100个新关卡获得100水晶。重复通关不发放收藏奖励。"},
+    {"key": "collections.section.endless", "text": "无尽区域"},
+    {"key": "endless.enemy.power", "text": "敌人能力"},
     {"key":"boost.title","text":"战斗加成"},
     {"key":"boost.damage","text":"最大伤害 ×1.5"},
     {"key":"boost.experience","text":"战斗经验 ×1.5"},

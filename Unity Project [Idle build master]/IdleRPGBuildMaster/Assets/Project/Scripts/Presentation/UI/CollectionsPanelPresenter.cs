@@ -54,13 +54,13 @@ namespace IBM.Presentation.UI
         public static string ProgressText(CollectionData row,int tier)
         {
             string Count(long value,long goal)=>Math.Min(value,goal).ToString("N0",UiNumber.Culture(GameLocalization.Language))+" / "+goal.ToString("N0",UiNumber.Culture(GameLocalization.Language));
-            string value=Count(row.Counter,row.Definition.Thresholds[tier-1]);
-            if(row.Definition.SecondaryThresholds!=null)value+=" · "+Count(row.SecondaryCounter,row.Definition.SecondaryThresholds[tier-1]);
+            string value=Count(row.Counter,row.Definition.ThresholdAt(tier));
+            if(row.Definition.SecondaryThresholds!=null)value+=" В· "+Count(row.SecondaryCounter,row.Definition.SecondaryThresholds[tier-1]);
             return value;
         }
         public static string RewardValue(CollectionDefinition d,int tier)
-        {var reward=d.Rewards[tier-1];
-            if(reward.Bonus==CollectionBonus.Crystals)return reward.Crystals+" ♦";
+        {var reward=d.RewardAt(tier);
+            if(reward.Bonus==CollectionBonus.Crystals)return reward.Crystals+" в™¦";
             if(reward.Bonus==CollectionBonus.PowerUnlock)return GameLocalization.Text("N31");
             if(reward.Bonus==CollectionBonus.CarrySlot)return GameLocalization.Text("C025.slot");
             return reward.Bonus==CollectionBonus.PortableEquip?T("retention.label"):Bonus(reward.Bonus)+" "+Percent(reward.Factor);}
@@ -70,16 +70,16 @@ namespace IBM.Presentation.UI
             var parts=new List<string>();long crystals=0;
             foreach(CollectionBonus bonus in Enum.GetValues(typeof(CollectionBonus)))
             {double factor=TrackFactor(r,bonus);if(factor>1)parts.Add(Bonus(bonus)+" "+Percent(factor));}
-            for(int i=0;i<r.Claimed;i++)crystals+=r.Definition.Rewards[i].Crystals;
-            if(crystals>0)parts.Add(crystals+" ♦");
+            for(int i=0;i<r.Claimed;i++)crystals+=r.Definition.RewardAt(i+1).Crystals;
+            if(crystals>0)parts.Add(crystals+" в™¦");
             if(r.Definition.Id=="P4"&&r.Claimed>0)parts.Add(GameLocalization.Text("N31"));
             if(r.Definition.Id==CollectionRules.SpendingId&&r.Complete)parts.Add(GameLocalization.Text("C025.slot"));
-            return parts.Count>0?string.Join(" · ",parts):T("no.bonuses");
+            return parts.Count>0?string.Join(" В· ",parts):T("no.bonuses");
         }
         static double TrackFactor(CollectionData row,CollectionBonus bonus)
-        {double factor=1;for(int i=0;i<row.Claimed;i++)if(row.Definition.Rewards[i].Bonus==bonus)factor+=row.Definition.Rewards[i].Factor-1;return factor;}
+        {double factor=1;for(int i=0;i<row.Claimed;i++)if(row.Definition.RewardAt(i+1).Bonus==bonus)factor+=row.Definition.RewardAt(i+1).Factor-1;return factor;}
         static bool TrackUnlock(CollectionData row)
-        {for(int i=0;i<row.Claimed;i++)if(row.Definition.Rewards[i].Bonus==CollectionBonus.PortableEquip)return true;return false;}
+        {for(int i=0;i<row.Claimed;i++)if(row.Definition.RewardAt(i+1).Bonus==CollectionBonus.PortableEquip)return true;return false;}
         public static string TrackReward(CollectionData r)
         {return TrackValue(r)+(TrackUnlock(r)?"\n"+T("retention.ready"):"");}
         void Awake()
@@ -129,9 +129,9 @@ namespace IBM.Presentation.UI
             var claimContext=new List<string>();foreach(var r in Data.Rows)claimContext.Add(r.Definition.Id+":"+r.Claimed+":"+r.Earned);
             allGuard?.Bind(string.Join("|",claimContext));
             title.text=T("title");completed.text=T("completed")+" "+Data.Completed+" / "+Data.Rows.Count;
-            summaryTitle.text=T("bonus.title");summary.text=Summary(false);allBonusesText.text=T("all.bonuses")+" ›";
+            summaryTitle.text=T("bonus.title");summary.text=Summary(false);allBonusesText.text=T("all.bonuses")+" вЂє";
             RenderBonuses(bonusContent,bonusViews,Data.Exp,Data.Vitality,Data.Reset,Data.PortableEquip,Find(CollectionRules.SpendingId)?.Complete==true);
-            claimAllText.text=T("claim.all")+" · "+Data.Available;claimAll.interactable=Data.Available>0&&!busy;
+            claimAllText.text=T("claim.all")+" В· "+Data.Available;claimAll.interactable=Data.Available>0&&!busy;
             footer.text=T("footer");empty.text=T("empty");clearFilter.GetComponentInChildren<TMP_Text>().text=T("filter.clear");
             for(int i=0;i<3;i++){filterTexts[i].text=T("review.filter."+i);filters[i].image.sprite=i==Filter?catalog.selected:catalog.normal;filterTexts[i].color=i==Filter?Color.white:catalog.shared.ink;}
             int n=0,h=0;string section=null;foreach(var r in Data.Rows)
@@ -167,7 +167,7 @@ namespace IBM.Presentation.UI
             if(Data.PortableEquip)lines.Add(T(full?"retention.ready":"retention.short"));
             if(Find(CollectionRules.SpendingId)?.Complete==true)lines.Add(GameLocalization.Text("C025.slot"));
             if(lines.Count==0)lines.Add(T("no.bonuses"));
-            string text=string.Join(full?"\n\n":"     ·     ",lines);
+            string text=string.Join(full?"\n\n":"     В·     ",lines);
             if(full)text+="\n\n"+T("bonus.explanation");return text;
         }
         void RenderBonuses(RectTransform parent,List<CollectionBonusView> views,double exp,double vit,double reset,bool portable,bool extraSlot=false,long crystals=0)
@@ -191,7 +191,7 @@ namespace IBM.Presentation.UI
                 }
             if(portable)Add(catalog.portable,T("retention.label"));
             if(extraSlot)Add(catalog.portable,GameLocalization.Text("C025.slot"));
-            if(crystals>0)Add(catalog.BonusIcon(CollectionBonus.Crystals),crystals+" ♦");
+            if(crystals>0)Add(catalog.BonusIcon(CollectionBonus.Crystals),crystals+" в™¦");
             for(int i=n;i<views.Count;i++)views[i].gameObject.SetActive(false);
             if(parent==bonusContent){bonusEmpty.text=T("no.bonuses");bonusEmpty.gameObject.SetActive(n==0);bonusSubtitle.text=T("bonus.subtitle");}
         }
@@ -219,11 +219,11 @@ namespace IBM.Presentation.UI
             if(track.Id==CollectionRules.SpendingId)return GameLocalization.Text("r03.source.shop");
             if(track.SourceStageId==null)return GameLocalization.Text(track.Id=="C012"?"tab.2":"tab.1");
             string location=GameLocalization.Text(track.SourceStageId.Split('.')[0]);
-            if(track.Id=="C003")return location+" · "+GameLocalization.Text("boss");
-            if(track.Id=="C002")return location+" · "+GameLocalization.Text("stage")+" 8";
+            if(track.Id=="C003")return location+" В· "+GameLocalization.Text("boss");
+            if(track.Id=="C002")return location+" В· "+GameLocalization.Text("stage")+" 8";
             if(track.Unique||track.Id=="C001"){
-                string range=track.Unique?(track.SourceStageId.EndsWith("06",StringComparison.Ordinal)?"6–10":"1–5"):"1–10";
-                return location+" · "+GameLocalization.Text("world.stages")+" "+range;
+                string range=track.Unique?(track.SourceStageId.EndsWith("06",StringComparison.Ordinal)?"6вЂ“10":"1вЂ“5"):"1вЂ“10";
+                return location+" В· "+GameLocalization.Text("world.stages")+" "+range;
             }
             return location;
         }
@@ -231,24 +231,24 @@ namespace IBM.Presentation.UI
             (row.SourceImplemented?"":"\n\n"+T("source.future"))+"\n\n"+T("source.safe");
         void RenderDetail()
         {
-            backText.text="‹ "+T("back");sourceText.text=T("source");
+            backText.text="вЂ№ "+T("back");sourceText.text=T("source");
             source.gameObject.SetActive(!bonuses);detailAction.gameObject.SetActive(!bonuses);
             detailHeader.gameObject.SetActive(!bonuses);detailTiers.gameObject.SetActive(!bonuses);detailTierTitle.gameObject.SetActive(!bonuses);detailNotes.gameObject.SetActive(false);detailBody.gameObject.SetActive(bonuses);
             if(bonuses){detailTitle.text=T("bonuses");detailBody.text=Summary(true);return;}
             var r=Find(detailId);if(r==null){CloseDetail();return;}var d=r.Definition;
             detailGuard?.Bind(d.Id+":"+(r.Claimed+1));
             detailTitle.text=GameLocalization.Text(d.Id);
-            string body=GameLocalization.Text(d.Id+".rule")+"\n\n"+T("lifetime")+": "+r.Counter.ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+T("earned")+": "+r.Earned+"   ·   "+T("claimed")+": "+r.Claimed+"\n\n"+T("received")+": "+TrackReward(r)+"\n\n";
+            string body=GameLocalization.Text(d.Id+".rule")+"\n\n"+T("lifetime")+": "+r.Counter.ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+T("earned")+": "+r.Earned+"   В·   "+T("claimed")+": "+r.Claimed+"\n\n"+T("received")+": "+TrackReward(r)+"\n\n";
             if(d.Unique)body+=T(r.HasCopy?"copy.yes":"copy.no")+"\n"+GameLocalization.Text(d.Id+".effect")+"\n\n";
-            for(int i=1;i<=d.Thresholds.Count;i++)body+=T("tier")+" "+i+"  ·  "+d.Thresholds[i-1].ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+Reward(d,i)+"\n"+T(i<=r.Claimed?"received":i<=r.Earned?"ready":"later")+"\n\n";
+            for(int i=1;i<=d.Thresholds.Count;i++)body+=T("tier")+" "+i+"  В·  "+d.Thresholds[i-1].ToString("N0",UiNumber.Culture(GameLocalization.Language))+"\n"+Reward(d,i)+"\n"+T(i<=r.Claimed?"received":i<=r.Earned?"ready":"later")+"\n\n";
             body+=Source(r)+"\n\n"+T(d.Offline?"offline.yes":"offline.no")+"\n"+T("footer");
-            detailBody.text=body;detailActionText.text=r.Available>0?T("claim")+" · "+T("tier")+" "+(r.Claimed+1):T(r.Complete?"complete":"no.rewards");
+            detailBody.text=body;detailActionText.text=r.Available>0?T("claim")+" В· "+T("tier")+" "+(r.Claimed+1):T(r.Complete?"complete":"no.rewards");
             detailAction.interactable=r.Available>0&&!busy;
             detailIcon.sprite=catalog.DisplayIcon(d.Id);detailIcon.color=d.Unique&&r.Earned==0?new Color(.38f,.38f,.38f):Color.white;
             detailDescription.text=GameLocalization.Text(d.Id+".rule")+(!r.SourceImplemented?"\n"+T("source.unavailable"):"");
-            detailCounters.text=d.Unique?T(r.Earned==0?"notfound":r.Complete?"received":"found"):T("tier")+" "+r.Claimed+" / "+d.Thresholds.Count;
+            detailCounters.text=d.Unique?T(r.Earned==0?"notfound":r.Complete?"received":"found"):T("tier")+" "+Math.Min(r.Claimed,d.Thresholds.Count)+" / "+d.Thresholds.Count+(d.Repeats&&r.Claimed>=d.Thresholds.Count?" · Endless "+(r.Claimed-d.Thresholds.Count):"");
             if(d.Unique)detailCounters.text+="\n"+T(r.HasCopy?"copy.yes":"copy.no");
-            int tier=r.Available>0?r.Claimed+1:Math.Min(r.Earned+1,d.Thresholds.Count);long threshold=d.Thresholds[tier-1];
+            int tier=r.Available>0?r.Claimed+1:(d.Repeats?r.Earned+1:Math.Min(r.Earned+1,d.Thresholds.Count));long threshold=d.ThresholdAt(tier);
             detailProgress.Set((float)r.Progress(tier),r.Available>0?catalog.progressGreen:catalog.progressBlue);
             detailProgress.gameObject.SetActive(!d.Unique&&!r.Complete);
             detailProgressText.text=r.Complete?T("complete"):ProgressText(r,tier);
@@ -257,7 +257,7 @@ namespace IBM.Presentation.UI
             // clearly labelled as a preview until it is claimed.
             if(d.Unique&&r.Claimed==0){var preview=d.Rewards[0];if(preview.Bonus==CollectionBonus.Exp)exp=preview.Factor;else if(preview.Bonus==CollectionBonus.Vitality)vit=preview.Factor;else if(preview.Bonus==CollectionBonus.Reset)reset=preview.Factor;}
             long crystals=0;
-            for(int i=0;i<r.Claimed;i++)crystals+=d.Rewards[i].Crystals;
+            for(int i=0;i<r.Claimed;i++)crystals+=d.RewardAt(i+1).Crystals;
             RenderBonuses(detailBonuses,detailBonusViews,exp,vit,reset,TrackUnlock(r),d.Id==CollectionRules.SpendingId&&r.Complete,crystals);
             detailReceivedTitle.text=T(r.Claimed>0?"bonus.received":d.Unique?"reward.short":"no.bonuses");detailTierTitle.text=T("tiers.title");
             detailTiers.gameObject.SetActive(!d.Unique);detailTierTitle.gameObject.SetActive(!d.Unique);
@@ -276,9 +276,16 @@ namespace IBM.Presentation.UI
             for(int i=0;i<d.Thresholds.Count;i++)
             {
                 if(i==tierViews.Count)tierViews.Add(Instantiate(tierPrefab,detailTiers));
-                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind((d.Id==CollectionRules.SpendingId?GameLocalization.Text(d.Id+"."+(i+1)):T("tier")+" "+(i+1))+" · "+T("goal")+" "+(d.SecondaryThresholds==null?d.Thresholds[i].ToString("N0",UiNumber.Culture(GameLocalization.Language)):d.Thresholds[i]+" + "+d.SecondaryThresholds[i]),Reward(d,i+1),T(i<r.Claimed?"claimed.short":i<r.Earned?"ready.short":"later.short"),i<r.Claimed,width);
+                var view=tierViews[i];view.gameObject.SetActive(true);view.Bind((d.Id==CollectionRules.SpendingId?GameLocalization.Text(d.Id+"."+(i+1)):T("tier")+" "+(i+1))+" В· "+T("goal")+" "+(d.SecondaryThresholds==null?d.Thresholds[i].ToString("N0",UiNumber.Culture(GameLocalization.Language)):d.Thresholds[i]+" + "+d.SecondaryThresholds[i]),Reward(d,i+1),T(i<r.Claimed?"claimed.short":i<r.Earned?"ready.short":"later.short"),i<r.Claimed,width);
             }
-            for(int i=d.Thresholds.Count;i<tierViews.Count;i++)tierViews[i].gameObject.SetActive(false);
+            int shown=d.Thresholds.Count;
+            if(d.Repeats)
+            {
+                if(shown==tierViews.Count)tierViews.Add(Instantiate(tierPrefab,detailTiers));
+                int next=Math.Max(11,r.Claimed+1);var view=tierViews[shown++];view.gameObject.SetActive(true);
+                view.Bind("Endless · e-"+d.ThresholdAt(next),Reward(d,next),T(next<=r.Earned?"ready.short":"later.short"),false,width);
+            }
+            for(int i=shown;i<tierViews.Count;i++)tierViews[i].gameObject.SetActive(false);
         }
     }
 }

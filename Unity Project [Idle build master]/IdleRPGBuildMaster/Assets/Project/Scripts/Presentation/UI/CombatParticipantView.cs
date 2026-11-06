@@ -12,6 +12,7 @@ namespace IBM.Presentation.UI
     public sealed class CombatParticipantView:MonoBehaviour
     {
         public HeroScreenCatalog catalog;
+        public PowerPresentationCatalog powers;
         public RectTransform card,header,body,viewport,content,introduction,portraitRect,identityRect;
         public ScrollRect scroll;
         public Image portrait,targetIcon,hpFill,breakFill;
@@ -29,6 +30,8 @@ namespace IBM.Presentation.UI
         public CombatParticipantRow resistance;
         public Image phaseIcon;
         public Color rowLight=new Color(.965f,.914f,.847f),rowDark=new Color(.929f,.859f,.769f);
+        readonly List<CombatParticipantRow> powerRows=new List<CombatParticipantRow>();
+        RectTransform powerRoot;
         public readonly List<CombatParticipantRow> EffectRows=new List<CombatParticipantRow>();
         public CombatParticipantPresentation Data {get;private set;}
         string signature;
@@ -74,6 +77,17 @@ namespace IBM.Presentation.UI
             effectsTitle.text=T("effects");noEffects.text=T("no.effects");
             featuresTitle.text=T("features");bool features=d!=null&&d.Features.Count>0;featuresTitle.gameObject.SetActive(features);featuresText.transform.parent.gameObject.SetActive(features);
             if(features){var lines=new List<string>();foreach(var feature in d.Features)lines.Add(catalog.Text(feature.Id.Value)+"\n"+HeroScreenPresenter.EffectDescription(new EffectData(feature.Id.Value,0,0,definition:feature)));featuresText.text=string.Join("\n\n",lines);}
+            var owned=d?.Powers;
+            if(powerRoot==null)
+            {
+                var go=new GameObject("EnemyPowers",typeof(RectTransform),typeof(VerticalLayoutGroup),typeof(LayoutElement));
+                powerRoot=(RectTransform)go.transform;powerRoot.SetParent(content,false);powerRoot.SetSiblingIndex(Math.Min(2,content.childCount-1));
+                var layout=go.GetComponent<VerticalLayoutGroup>();layout.childControlHeight=true;layout.childControlWidth=true;layout.childForceExpandHeight=false;layout.spacing=8;
+            }
+            int powerCount=owned?.Count??0;powerRoot.gameObject.SetActive(!a.Hero&&powerCount>0);
+            while(powerRows.Count<powerCount){var row=Instantiate(rowPrefab,powerRoot);ApplyFonts(row.gameObject);powerRows.Add(row);}
+            for(int i=0;i<powerRows.Count;i++)
+            { var row=powerRows[i];row.gameObject.SetActive(i<powerCount);if(i<powerCount){string id=owned[i].Value;row.Bind(catalog.Text(id),GameLocalization.Text("endless.enemy.power"),powers?.IconFor(id)??Icon(id),rowLight);if(row.button!=null)row.button.interactable=false;} }
             var p=d?.Primary;
             var values=p.HasValue?new[]{p.Value.Strength,p.Value.Vitality,p.Value.Agility,p.Value.Dexterity}:null;
             var statKeys=new[]{"str","vit","agi","dex"};
@@ -153,6 +167,7 @@ namespace IBM.Presentation.UI
             portraitSize.preferredHeight=portraitWidth;
             introSize.preferredHeight=Mathf.Max(portraitWidth,nameLabel.GetPreferredValues(nameLabel.text,width-portraitWidth-24,Mathf.Infinity).y+280);
             foreach(var row in statRows)row.Reflow(width);foreach(var row in comparisonRows)if(row.gameObject.activeSelf)row.Reflow(width);
+            foreach(var row in powerRows)if(row.gameObject.activeSelf)row.Reflow(width);
             foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
             foreach(var phase in phases)phase.Reflow(width);
             // Reserve the icon slot and fit ordinary decimals as one number. Exceptional values can still wrap.

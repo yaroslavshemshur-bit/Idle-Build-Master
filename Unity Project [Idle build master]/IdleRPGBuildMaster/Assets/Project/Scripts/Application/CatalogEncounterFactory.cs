@@ -8,6 +8,7 @@ namespace IBM.Application
     {
         public CombatState Combat { get; }
         public BossCycleController BossCycle { get; }
+        public RngStreamState GenerationRandom { get; set; }
         public PreparedCatalogEncounter(CombatState combat, BossCycleController bossCycle)
         { Combat = combat; BossCycle = bossCycle; }
     }
@@ -33,8 +34,10 @@ namespace IBM.Application
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
             var stage = _content.Stages[state.Run.SelectedStageId];
+            var generation = Pcg32.Restore(state.Random.Combat.State, state.Random.Combat.Increment);
             ContentId encounterId;
-            if (stage.IsBossStage || state.Run.CompletedStages.Contains(stage.Id))
+            if (EndlessContent.IsStage(stage.Id)) encounterId = EndlessProgression.Encounter(state, _content, generation);
+            else if (stage.IsBossStage || state.Run.CompletedStages.Contains(stage.Id))
                 encounterId = stage.EncounterIds[stage.IsBossStage ? 0 : stage.EncounterIds.Count - 1];
             else
             {
@@ -61,6 +64,7 @@ namespace IBM.Application
                 ulong actorId = checked((ulong)i + 2);
                 var actor = new ActorState { InstanceId = actorId, DefinitionId = definition.Id,
                     Life = ActorLifeState.Alive, IsHero = false, DistanceFromHero = definition.DistanceFromHero };
+                if (EndlessContent.IsStage(stage.Id)) { actor.EndlessLevel = state.Run.EndlessLevel; actor.VisualDefinitionId = EndlessProgression.Model(state, _content, definition, generation); }
                 actor.MaxHp = enemies.Resolve(actor).MaxHp;
                 actor.Hp = actor.MaxHp;
                 actors.Add(actor);
@@ -91,7 +95,7 @@ namespace IBM.Application
                 combat.PendingEvents.AddRange(scheduler.CapturePending());
             }
             if (boss != null) combat = boss.Initialize(combat);
-            return new PreparedCatalogEncounter(combat, boss);
+            return new PreparedCatalogEncounter(combat, boss) { GenerationRandom = new RngStreamState { State = generation.State, Increment = generation.Increment } };
         }
 
         private bool HasEncounterInitiative(RunState run)

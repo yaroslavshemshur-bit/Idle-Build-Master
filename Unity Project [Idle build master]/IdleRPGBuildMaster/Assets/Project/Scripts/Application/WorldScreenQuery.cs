@@ -63,6 +63,17 @@ namespace IBM.Application
             var locations=new List<WorldLocationData>();int number=0;
             foreach(var location in _catalog.Locations.Values.OrderBy(x=>x.Id))
             {
+                if(location.Id==EndlessContent.LocationId)
+                {
+                    int frontier=Math.Min(EndlessContent.MaxLevel,_state.Run.EndlessCleared+1);
+                    var levels=new SortedSet<int>{1,frontier};
+                    if(_state.Run.EndlessCleared>0)levels.Add(_state.Run.EndlessCleared);
+                    for(int e=Math.Max(1,_state.Run.EndlessLevel-4);e<=Math.Min(frontier,_state.Run.EndlessLevel+5);e++)levels.Add(e);
+                    var endless=new List<WorldStageData>();
+                    foreach(int e in levels)endless.Add(new WorldStageData{Id=EndlessProgression.Address(e),LocationId=location.Id.Value,Number=e,Required=1,Clears=e<=_state.Run.EndlessCleared?1:0,Completed=e<=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId)&&e==_state.Run.EndlessLevel,Accessible=EndlessProgression.Accessible(_state.Run),Reason=EndlessProgression.Accessible(_state.Run)?null:"StageNotAccessible",Enemies=Array.Empty<string>(),KnownFinds=Array.Empty<string>()});
+                    locations.Add(new WorldLocationData{Id=location.Id.Value,Number=++number,Total=frontier,Completed=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId),Accessible=EndlessProgression.Accessible(_state.Run),Stages=endless.AsReadOnly()});
+                    continue;
+                }
                 var stages=new List<WorldStageData>();int ordinary=0;
                 foreach(var id in location.StageIds)
                 {
@@ -84,7 +95,7 @@ namespace IBM.Application
                     Completed=stages.Count(x=>!x.Boss&&x.Completed),Current=stages.Any(x=>x.Current),
                     BossDefeated=stages.Any(x=>x.Boss&&x.Completed),Accessible=stages.Any(x=>x.Accessible||x.Completed),Stages=stages.AsReadOnly()});
             }
-            return new WorldScreenData{RunId=_state.Run.RunId,CurrentStageId=_state.Run.SelectedStageId.Value,
+            return new WorldScreenData{RunId=_state.Run.RunId,CurrentStageId=EndlessProgression.Current(_state.Run),
                 MandatoryChoice=_state.Run.PendingPowerOffer.Count>0,AutoPush=_state.Run.AutoPush,Locations=locations.AsReadOnly()};
         }
         string WorldStageReason(ContentId id)
@@ -95,12 +106,18 @@ namespace IBM.Application
         }
         string FarmStage(GameState draft,FarmStageCommand command,BalanceCatalog balance)
         {
-            if(command.RunId!=draft.Run.RunId||command.ExpectedCurrentStage!=draft.Run.SelectedStageId.Value)return "StaleWorldTarget";
+            if(command.RunId!=draft.Run.RunId||command.ExpectedCurrentStage!=EndlessProgression.Current(draft.Run))return "StaleWorldTarget";
+            var targetId=command.StageId;
+            if(EndlessProgression.TryLevel(command.StageId.Value,out int endlessLevel))
+            {
+                if(!EndlessProgression.Accessible(draft.Run)||endlessLevel>Math.Min(EndlessContent.MaxLevel,draft.Run.EndlessCleared+1))return "StageNotAccessible";
+                targetId=EndlessContent.StageId;draft.Run.EndlessLevel=endlessLevel;
+            }
             if(draft.Run.PendingPowerOffer.Count>0)return "PowerChoiceRequired";
-            string reason=WorldStageReason(command.StageId);if(reason!=null)return reason;
+            string reason=WorldStageReason(targetId);if(reason!=null)return reason;
             if(balance==null)return "BalanceRequired";
-            draft.Run.SelectedStageId=command.StageId;draft.Run.AutoPush=false;
-            draft.Account.DiscoveredStages.Add(command.StageId);
+            draft.Run.SelectedStageId=targetId;draft.Run.AutoPush=false;
+            draft.Account.DiscoveredStages.Add(targetId);
             GameNumber? retainedHp=null;
             ActorState downedHero=null;
             ScheduledEvent? recovery=null;
@@ -117,11 +134,13 @@ namespace IBM.Application
                     if(entry.Kind==ScheduledEventKind.Revive&&entry.Owner.Value==downedHero.InstanceId)
                     {recovery=entry;break;}
             draft.Combat=new CombatState{Time=draft.Combat.Time};
-            var stage=_catalog.Stages[command.StageId];
+            var stage=_catalog.Stages[targetId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             int Priority(string key)=>checked((int)balance.Require(new ContentId(key),BalanceValueKind.Integer).Number.ToBoundedDouble());
-            draft.Combat=new CatalogEncounterFactory(_catalog,balance,Priority("gameplay.priority.attack"),Priority("gameplay.priority.boss")).Prepare(draft).Combat;
+            var prepared=new CatalogEncounterFactory(_catalog,balance,Priority("gameplay.priority.attack"),Priority("gameplay.priority.boss")).Prepare(draft);
+            draft.Combat=prepared.Combat;draft.Random.Combat=prepared.GenerationRandom.Copy();
+            foreach(var actor in draft.Combat.Actors)if(!actor.IsHero&&!EndlessContent.IsEnemy(actor.DefinitionId))draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
             if(downedHero!=null)
             {
                 if(!recovery.HasValue)throw new InvalidOperationException("Downed hero has no recovery event.");

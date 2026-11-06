@@ -46,7 +46,7 @@ namespace IBM.Application
         }
         internal void Collections(AccountState account)
         {
-            long count=0;foreach(var claim in account.CollectionClaims)count=checked(count+claim.Value);
+            long count=0;foreach(var claim in account.CollectionClaims)count=checked(count+(claim.Key.Value=="END"?Math.Min(10,claim.Value):claim.Value));
             if(count<CollectionTiers)throw new InvalidOperationException("Collection receipt regressed.");
             CollectionTiers=count;AwardThresholds();
         }

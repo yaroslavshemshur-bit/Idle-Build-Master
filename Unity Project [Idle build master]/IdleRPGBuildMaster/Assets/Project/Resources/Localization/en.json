@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "Endless Zone"},
+    {"key": "location-09.endless", "text": "Endless Zone"},
+    {"key": "END", "text": "Beyond the world"},
+    {"key": "END.rule", "text": "Clear new Endless levels. Through e-300: 400 crystals and +100% EXP. Then 100 crystals for every 100 new levels. Replays grant no collection rewards."},
+    {"key": "collections.section.endless", "text": "Endless Zone"},
+    {"key": "endless.enemy.power", "text": "Enemy power"},
     {"key":"boost.title","text":"Combat boost"},
     {"key":"boost.damage","text":"Max damage ×1.5"},
     {"key":"boost.experience","text":"Combat EXP ×1.5"},

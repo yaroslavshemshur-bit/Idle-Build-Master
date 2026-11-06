@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Late campaign / endless candidate — 2026-11-06
+
+Owner authorized implementation; current contract: Docs/BalanceWeek/LateCampaignEndless.md. Campaign 5–8 tuning, boss8 RP 1.2B, random endless templates using unchanged player powers, enemy power icons, hidden END collection (400 crystals / +100% EXP, then 100 crystals per 100 new levels) are implemented on feature/late-campaign-endless. Schema9 / CollectionRules5 / saves-endless-v1. Existing saves remain untouched. 140 scoped technical checks and runtime compilation are distinct from pending Unity visual acceptance and later bot balance calibration. Future encounter order must not be persisted. This supersedes the earlier planning-only state for this feature.
+
 ## Коллекции v4 — 2026-11-05
 
 Владелец утвердил все 33 новые коллекции, включая W1/W5/W6, и отказался от совместимости со старыми сейвами. Контракт: Docs/BalanceWeek/CollectionDecisions.md; реализация/проверки: CollectionIntegration.md рядом. C001–C024 заменены, C025 сохранена; EXP слоя коллекций максимум ×3, прямых алмазов 500. Настройки — Resources/CollectionTuning.asset. Стандартный профиль теперь saves-collections-v4, прежние файлы не удаляются. Условия сил и альбом реликвий независимы от новых наград. Это заменяет исторические правила стартовых коллекций ниже. Недельный баланс и визуальная приёмка ещё не заявлены.
