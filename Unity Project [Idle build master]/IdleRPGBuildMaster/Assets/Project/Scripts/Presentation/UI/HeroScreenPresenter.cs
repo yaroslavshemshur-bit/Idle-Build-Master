@@ -496,9 +496,10 @@ namespace IBM.Presentation.UI
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
             view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
             view.autoPush.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"AUTO":catalog.Text("auto.title");view.autoPushState.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?(model.AutoPush?"ON":"OFF"):catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
-            bool fortify=model.IsBoss&&model.BossPhase=="fortify";view.progress.transform.parent.gameObject.SetActive(fortify);view.stageTrack.SetActive(!fortify);
+            bool fortify=model.IsBoss&&model.BossPhase=="fortify";SlicedBarFill.SetTrackVisible(view.progress,fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
             if(view.combatHeader!=null){view.stageTrack.SetActive(false);view.battles.gameObject.SetActive(model.IsBoss);view.combatHeader.Refresh(model.IsBoss?1:model.Required,model.Clears,model.AutoPush);}
+            SlicedBarFill.Ensure(view.progress);
             view.progress.fillAmount=(float)model.Progress;
             if(model.IsBoss&&model.BossPhase=="fortify")view.progress.fillAmount=model.BossBreakRequired>0?(float)model.BossBreak/model.BossBreakRequired:0;
             for(int i=0;i<3;i++){var panel=view.modes[i].GetComponent<UiRoundedPanel>();panel.SetPalette(mode==new[]{1,10,0}[i]?UiPanelPalette.Blue:UiPanelPalette.Inset);panel.color=Color.white;view.modes[i].GetComponentInChildren<TMP_Text>().color=mode==new[]{1,10,0}[i]?Color.white:catalog.ink;}
@@ -625,6 +626,7 @@ namespace IBM.Presentation.UI
                 a.hud.title.text=data.Hero?catalog.Text("hero"):catalog.Text(data.DefinitionId);
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
+                SlicedBarFill.Ensure(a.hud.health);SlicedBarFill.Ensure(a.hud.readiness);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);
                 if (a.hud.effects.isActiveAndEnabled)
                 {
