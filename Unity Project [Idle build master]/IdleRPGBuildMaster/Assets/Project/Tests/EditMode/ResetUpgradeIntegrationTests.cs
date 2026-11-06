@@ -98,14 +98,15 @@ namespace IBM.Tests.EditMode
             Assert.That(R103TestQuotes.Total(d,0,q.Count+1).CompareTo(a.ResetPoints),Is.GreaterThan(0));
             Assert.That(watch.Elapsed.TotalSeconds,Is.LessThan(10));
         }
-        [Test] public void StatsRecomputeOnlyPurchasedGrowthAndAmplifierHasZeroOneEdges()
+        [Test] public void LinearRpAppliesAfterAdditionsAndAmplifierHasZeroOneEdges()
         {
             var state=State();var p=PrimaryStatProgression.Id(PrimaryStatKind.Strength);
             state.Account.ResetUpgrades[new ContentId("str")]=2;state.Account.ResetUpgrades[new ContentId("amp.str")]=30;
             Assert.That(ResetRules.Growth(0,PrimaryStatKind.Strength,state.Account),Is.EqualTo(GameNumber.Zero));
-            Assert.That(ResetRules.Growth(1,PrimaryStatKind.Strength,state.Account),Is.EqualTo(GameNumber.FromInt64(3)));
+            Assert.That(ResetRules.Growth(1,PrimaryStatKind.Strength,state.Account),Is.EqualTo(GameNumber.One));
             state.Run.PurchasedStats[p]=100;var stats=PrimaryStatProgression.Resolve(state.Run,balance,state.Account);
-            Assert.That(stats.Strength.ToBoundedDouble(),Is.EqualTo(1+300*Math.Pow(100,.5*(1-Math.Pow(.98,30)))).Within(1e-9));
+            Assert.That(stats.Strength.ToBoundedDouble(),Is.EqualTo(1+100*Math.Pow(100,.5*(1-Math.Pow(.98,30)))).Within(1e-9));
+            Assert.That(new CatalogHeroStatSnapshotProvider(content,balance).ResolvePrimary(state.Run,state.Combat,PrimaryStatKind.Strength,state.Account),Is.EqualTo(stats.Strength.Multiply(GameNumber.FromInt64(3))));
             Assert.That(ResetRules.AmplifierExponent(int.MaxValue),Is.LessThanOrEqualTo(.5));
         }
         [Test] public void LiveStatPurchasePreservesHpFractionAndRequiresTransition()
@@ -117,7 +118,7 @@ namespace IBM.Tests.EditMode
             Assert.That(ExecuteSettled(s,Buy(s,"vit")).Reason,Is.EqualTo("LiveBuildPolicyRequired"));
             var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
             Assert.That(ExecuteSettled(s,Buy(s,"vit"),transition).Status,Is.EqualTo(CommandStatus.Applied));
-            var hero=s.CaptureAtSafePoint().Combat.Actors[0];Assert.That(hero.Hp,Is.EqualTo(combat.Actors[0].Hp));
+            var hero=s.CaptureAtSafePoint().Combat.Actors[0];Assert.That(hero.Hp,Is.EqualTo(hero.MaxHp.Divide(GameNumber.FromInt64(2))));
             Assert.That(hero.MaxHp.CompareTo(combat.Actors[0].MaxHp),Is.GreaterThan(0));
         }
         [Test] public void CodecPersistsPermanentEconomySnapshotsAndRepeatProtectionAcrossNewRun()

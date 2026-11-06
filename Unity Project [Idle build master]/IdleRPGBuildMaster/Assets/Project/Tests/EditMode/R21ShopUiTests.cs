@@ -153,6 +153,14 @@ namespace IBM.Tests.EditMode
             shop.closeLabel.GetComponentInParent<Button>(true).onClick.Invoke();
             Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
             Assert.That(port.Session.ReadAdvertisements().Offer,Is.Null);
+            // A07: an acknowledged rewarded transaction consumes the offer and closes the same window.
+            var rewarded=new Port(new GameSession(state,content));shop.Bind(rewarded);shop.OpenOffline();
+            var before=rewarded.Session.CaptureAtSafePoint();
+            Assert.That(rewarded.Session.Execute(new StartAdvertisementCommand("offline-start",before.Revision,before.Account.ProfileId,before.Run.RunId,offer.SettlementId,0)).Status,Is.EqualTo(CommandStatus.Applied));
+            var attempt=rewarded.Session.ReadAdvertisements().Attempt;
+            Assert.That(rewarded.Session.Execute(new AdvertisementCommand("offline-success",rewarded.Session.ReadView().Revision,attempt.Id,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess)).Status,Is.EqualTo(CommandStatus.Applied));
+            shop.RefreshView(false);Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            Assert.That(rewarded.Session.ReadAdvertisements().Offer,Is.Null);
         }
         [TestCase("ru",1206,2622)][TestCase("en",1206,2622)][TestCase("ru",1080,1920)][TestCase("en",1080,1920)]
         public void AuthoredReferencesGridAndScrollStayInsideLowerWindow(string locale,int width,int height)

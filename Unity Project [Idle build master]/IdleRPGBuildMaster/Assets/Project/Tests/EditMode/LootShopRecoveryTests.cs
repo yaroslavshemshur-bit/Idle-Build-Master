@@ -32,7 +32,7 @@ namespace IBM.Tests.EditMode
             public double NextUnitDouble()=>value;
         }
         ItemInstanceState Unique(int level,uint index=0)=>new ProceduralGearGenerator(content,balance).Generate(new ContentId("procedural-head"),
-            new RewardRollDefinition(new ContentId("location-01.procedural"),1,1,level,true,new double[]{0,0,0,0,0,0,1}),new Draw(index));
+            new RewardRollDefinition(new ContentId("location-01.procedural"),1,1,level,true,new double[]{0,0,0,0,0,0,1}),new Draw(index,0));
         [Test] public void PurchaseThresholdRollbackReloadAndReset()
         {
             var s=Bought();Assert.That(s.ReadRewards().Balance,Is.Zero);
@@ -62,7 +62,7 @@ namespace IBM.Tests.EditMode
             readonly ItemInstanceState[] items;public Rewards(params ItemInstanceState[] items){this.items=items;}
             public EncounterRewardPlan Resolve(EncounterDefinition e,GameState s,IRandomStream random)=>new EncounterRewardPlan(GameNumber.One,items);
         }
-        [Test] public void OnlineSaleIncludesUniqueCreditsDiscoveryAndKeepsBoundary()
+        [Test] public void OnlineAutoSaleProtectsUniqueAndCreditsDiscovery()
         {
             var state=Bought().CaptureAtSafePoint();state.Account.Shop.AutoSellBelowLevel=10;
             var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
@@ -71,8 +71,8 @@ namespace IBM.Tests.EditMode
             state=new GameState(state.Account,state.Run,combat,state.Versions,state.Random,state.Offline);
             var sold=Unique(9);var s=new GameSession(state,content);var reward=new Rewards(sold,Unique(10),Unique(11));
             Assert.That(s.ResolveEncounterClear(reward).Applied,Is.True);
-            var after=s.CaptureAtSafePoint();Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.FromInt64(10)));
-            Assert.That(after.Run.Inventory.Select(i=>i.ItemLevel),Is.EqualTo(new[]{10,11}));Assert.That(after.Run.PendingEquipment.Count,Is.EqualTo(2));
+            var after=s.CaptureAtSafePoint();Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.One));
+            Assert.That(after.Run.Inventory.Select(i=>i.ItemLevel),Is.EqualTo(new[]{9,10,11}));Assert.That(after.Run.PendingEquipment.Count,Is.EqualTo(3));
             var track=CollectionRules.All.Single(c=>c.Unique&&c.ItemId==sold.DefinitionId.Value);
             Assert.That(CollectionRules.Counter(after.Account,track.Id),Is.EqualTo(1));
             Assert.That(s.ResolveEncounterClear(reward).Applied,Is.False);
@@ -86,27 +86,26 @@ namespace IBM.Tests.EditMode
             state.Account.Advertisements.SettlementSequence=1;state.Account.Advertisements.Offer=offer;
             var s=new GameSession(state,content);var claim=new ClaimOfflineRewardCommand("claim",s.ReadView().Revision,1);
             Assert.That(s.Execute(claim).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(s.Execute(claim).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
-            Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(59)));Assert.That(s.CaptureAtSafePoint().Run.Inventory.Count,Is.EqualTo(1));
+            Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(50)));Assert.That(s.CaptureAtSafePoint().Run.Inventory.Count,Is.EqualTo(2));
             Assert.That(s.Execute(new SetAutoSellLevelCommand("off",s.ReadView().Revision,0)).Status,Is.EqualTo(CommandStatus.Applied));
             state=s.CaptureAtSafePoint();offer.Sequence=2;offer.SettlementId="second";state.Account.Advertisements.SettlementSequence=2;state.Account.Advertisements.Offer=offer;
             s=new GameSession(state,content);Assert.That(s.Execute(new ClaimOfflineRewardCommand("claim2",s.ReadView().Revision,2)).Status,Is.EqualTo(CommandStatus.Applied));
-            Assert.That(s.CaptureAtSafePoint().Run.Inventory.Count,Is.EqualTo(3));Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(109)));
+            Assert.That(s.CaptureAtSafePoint().Run.Inventory.Count,Is.EqualTo(4));Assert.That(s.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));
         }
-        [Test] public void EveryEncounterOffersUniqueAtRedWeightAndEveryUniqueIsReachable()
+        [Test] public void EveryEncounterKeepsDropGateAndEveryUniqueIsReachableIndependentlyOfColor()
         {
             foreach(var encounter in content.Encounters.Values)
             {
                 Assert.That(content.RewardProfiles.ContainsKey(encounter.Id),Is.True,encounter.Id.Value);
                 var rolls=content.RewardProfiles[encounter.Id].Rolls;
                 Assert.That(rolls.Count,Is.EqualTo(1),encounter.Id.Value);
-                var roll=rolls[0];Assert.That(roll.Chance,Is.GreaterThan(0));Assert.That(roll.RarityWeights.Count,Is.EqualTo(7));
-                Assert.That(roll.RarityWeights[6],Is.EqualTo(roll.RarityWeights[5]).And.GreaterThan(0));
+                var roll=rolls[0];Assert.That(roll.Chance,Is.GreaterThan(0));Assert.That(roll.Procedural,Is.True);
                 Assert.That(content.LootTables[roll.LootTableId].Entries.All(e=>!CollectionRules.IsNamedItem(e.ItemId)),Is.True);
             }
             var pool=content.Items.Keys.Where(CollectionRules.IsNamedItem).OrderBy(x=>x).ToArray();Assert.That(pool.Length,Is.EqualTo(16));
-            for(uint i=0;i<pool.Length;i++){var item=Unique(1,i);Assert.That(item.DefinitionId,Is.EqualTo(pool[i]));Assert.That(item.Rarity,Is.EqualTo(ItemRarity.Unique));Assert.That(item.AffixIds.Length,Is.EqualTo(3));}
+            for(uint i=0;i<pool.Length;i++){var item=Unique(1,i);Assert.That(item.DefinitionId,Is.EqualTo(pool[i]));Assert.That(item.Rarity,Is.EqualTo(ItemRarity.Godlike));Assert.That(item.AffixIds.Length,Is.EqualTo(3));}
             var normal=new ProceduralGearGenerator(content,balance).Generate(new ContentId("procedural-head"),new RewardRollDefinition(new ContentId("location-01.procedural"),1,1,1,true,new double[]{0,0,0,0,0,1,1}),new Draw(value:.25));
-            Assert.That(normal.Rarity,Is.EqualTo(ItemRarity.Godlike));
+            Assert.That(normal.Rarity,Is.EqualTo(ItemRarity.Uncommon));
         }
         [Test] public void StartingReviveIsUnderTenSecondsButVitalityCanMakeItLonger()
         {
@@ -117,7 +116,7 @@ namespace IBM.Tests.EditMode
             stats=provider.Resolve(state);Assert.That(stats.MaxHp.Divide(CombatMath.DeathRegenerationPerSecond(stats,balance)).ToBoundedDouble(),Is.GreaterThan(10));
         }
         [Serializable] sealed class Envelope{public string formatId;public int schemaVersion;public string payloadChecksum,payloadJson;}
-        [Test] public void ExactPredecessorRetainsProgressAndOtherHashesAreRejected()
+        [Test] public void PreCorrectionSaveHashesAreRejectedWithoutReplacement()
         {
             var codec=new UnityJsonSaveCodec();var state=State();state.Run.Inventory.Add(Unique(20));state.Run.Inventory[0].Rarity=ItemRarity.Godlike;state.Run.Inventory[0].InstanceId=1;state.Run.NextItemSequence=2;
             var envelope=JsonUtility.FromJson<Envelope>(Encoding.UTF8.GetString(codec.Encode(state,content)));
@@ -128,8 +127,7 @@ namespace IBM.Tests.EditMode
                 using(var sha=SHA256.Create())envelope.payloadChecksum=BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(envelope.payloadJson))).Replace("-","").ToLowerInvariant();
                 return Encoding.UTF8.GetBytes(JsonUtility.ToJson(envelope));
             }
-            var restored=codec.Decode(Bytes("c464c305b8d063a61fd881bac7a520a6e0ba452ecd31456a58c72c860f74a327"),content,R10Fixture.Versions);
-            Assert.That(restored.Account.Rewards.Balance,Is.EqualTo(300));Assert.That(restored.Run.Inventory.Count,Is.EqualTo(1));
+            Assert.Throws<IncompatibleSaveException>(()=>codec.Decode(Bytes("c464c305b8d063a61fd881bac7a520a6e0ba452ecd31456a58c72c860f74a327"),content,R10Fixture.Versions));
             Assert.Throws<IncompatibleSaveException>(()=>codec.Decode(Bytes(new string('0',64)),content,R10Fixture.Versions));
         }
     }
