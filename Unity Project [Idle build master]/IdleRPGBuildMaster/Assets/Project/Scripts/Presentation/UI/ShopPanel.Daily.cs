@@ -14,6 +14,22 @@ namespace IBM.Presentation.UI
         static string Daily(string key)=>GameLocalization.Text("daily."+key);
         IRewardsScreenPort DailyPort=>port as IRewardsScreenPort;
 
+        static void BindGoldScrollbar(ScrollRect scroll,RectTransform root)
+        {
+            var hit=root.gameObject.AddComponent<Image>();hit.color=Color.clear;
+            var rail=Node("Track",root);LowerWindowLayout.Bounds(rail,.35f,0,.65f,1);
+            var track=rail.gameObject.AddComponent<UiRoundedPanel>();track.radius=8;track.color=new Color32(151,123,97,90);track.raycastTarget=false;
+            var area=Node("SlidingArea",root);LowerWindowLayout.Bounds(area,.15f,0,.85f,1);
+            var handle=Node("Handle",area);LowerWindowLayout.Bounds(handle,0,0,1,1);
+            var gold=handle.gameObject.AddComponent<UiRoundedPanel>();gold.radius=8;gold.color=new Color32(255,202,67,255);
+            var shine=Node("Highlight",handle);LowerWindowLayout.Bounds(shine,.18f,.02f,.42f,.98f);
+            var highlight=shine.gameObject.AddComponent<UiRoundedPanel>();highlight.radius=4;highlight.color=new Color32(255,240,144,180);highlight.raycastTarget=false;
+            var bar=root.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;bar.handleRect=handle;bar.targetGraphic=gold;
+            var colors=bar.colors;colors.highlightedColor=new Color(1,1,.92f);colors.pressedColor=new Color(.92f,.82f,.6f);bar.colors=colors;
+            bar.navigation=new Navigation{mode=Navigation.Mode.None};
+            scroll.verticalScrollbar=bar;scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+        }
+
         void BuildDailyTiles(float units)
         {
             var root=Node("FreeCrystals",storeRows);DesignRect(root,0,660*units,374,304);root.localScale=Vector3.one*units;

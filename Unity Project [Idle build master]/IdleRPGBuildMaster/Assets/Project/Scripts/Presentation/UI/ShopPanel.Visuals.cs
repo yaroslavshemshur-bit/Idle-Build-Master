@@ -177,6 +177,7 @@ namespace IBM.Presentation.UI
             viewport.gameObject.AddComponent<Image>().color=Color.clear;viewport.gameObject.AddComponent<RectMask2D>();
             shopContent=Node("Content",viewport);shopContent.anchorMin=new Vector2(0,1);shopContent.anchorMax=Vector2.one;shopContent.pivot=new Vector2(.5f,1);shopContent.sizeDelta=new Vector2(0,ContentHeight);
             var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=shopContent;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
+            var scrollbar=Node("GoldScrollbar",window);LowerWindowLayout.Bounds(scrollbar,.978f,.025f,.995f,.85f);BindGoldScrollbar(scroll,scrollbar);
             buyButtons=new Button[ProductCount];rowLabels=new TMP_Text[ProductCount];productNames=new TMP_Text[ProductCount];levels=new TMP_Text[ProductCount];effects=new TMP_Text[ProductCount];statuses=new TMP_Text[ProductCount];cards=new Image[ProductCount];
             float[] sectionY=ProductCount>6?new[]{0f,UpgradeSectionsTop,UpgradeSectionsTop+570,UpgradeSectionsTop+865,UpgradeSectionsTop+1190}:new[]{0f,UpgradeSectionsTop,UpgradeSectionsTop+570,UpgradeSectionsTop+865};
             sectionLabels=new TMP_Text[sectionY.Length];

@@ -78,6 +78,7 @@ namespace IBM.Presentation.UI
             storeViewport.gameObject.AddComponent<RectMask2D>();var hit=storeViewport.gameObject.AddComponent<Image>();hit.color=Color.clear;
             storeRows=Node("Content",storeViewport);
             storeScroll=storeViewport.gameObject.AddComponent<ScrollRect>();storeScroll.viewport=storeViewport;storeScroll.content=storeRows;storeScroll.horizontal=false;storeScroll.movementType=ScrollRect.MovementType.Clamped;
+            var scrollbar=Node("GoldScrollbar",card);DesignRect(scrollbar,390,131,10,644);BindGoldScrollbar(storeScroll,scrollbar);
         }
 
         internal static float TreasuryScale(Rect area)=>Mathf.Min(area.width*.94f/MosaicWidth,area.height*.95f/MosaicHeight);
