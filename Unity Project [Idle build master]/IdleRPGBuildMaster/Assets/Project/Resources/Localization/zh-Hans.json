@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"物品属性"},
+    {"key":"reset.upgrade.item-stats.description","text":"每级使所有物品的固定和百分比属性加成倍率提高0.1。立即应用于已有及未来获得的物品，不强化独特效果。"},
     {"key": "location-09", "text": "无尽区域"},
     {"key": "location-09.endless", "text": "无尽区域"},
     {"key": "END", "text": "世界之外"},

@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"アイテムの能力値"},
+    {"key":"reset.upgrade.item-stats.description","text":"レベルごとに全アイテムの固定値・割合ボーナスの倍率が0.1増加します。所持中と今後入手するアイテムに即座に適用されます。ユニーク効果は強化されません。"},
     {"key": "location-09", "text": "無限ゾーン"},
     {"key": "location-09.endless", "text": "無限ゾーン"},
     {"key": "END", "text": "世界の彼方"},

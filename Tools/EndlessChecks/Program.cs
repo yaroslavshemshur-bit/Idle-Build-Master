@@ -220,4 +220,52 @@ foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
  s.Run.EndlessLevel=1;
  Check(CatalogEncounterRewardPolicy.ComputeExp(encounter,s,engine.Content)==exp,"reward follows saved encounter not selected frontier");
 }
+// Reset item-stat upgrade: existing items, live combat, previews, named effects and persistence.
+{
+ var upgrade=engine.Reset.Find("item-stats");var experience=engine.Reset.Find("exp");
+ Check(upgrade.BasePrice==experience.BasePrice&&upgrade.Ratio==experience.Ratio&&upgrade.Cap==experience.Cap,"item pricing follows EXP");
+ foreach(int n in new[]{0,1,10,32})Check(ResetRules.Price(upgrade,n)==ResetRules.Price(experience,n),"item price level "+n);
+ var s=Ready();s.Account.CompletedRunCount=1;s.Account.ResetUnlocked=true;s.Account.ResetPoints=GameNumber.FromInt64(1000000);
+ var named=engine.Content.Items.Values.First(x=>x.EffectIds.Count>0);
+ var ids=new[]{engine.Content.Affixes.Values.First(x=>!x.Multiplier&&x.Target==CombatStat.Vitality).Id,
+  engine.Content.Affixes.Values.First(x=>!x.Multiplier&&x.Target==CombatStat.Strength).Id,
+  engine.Content.Affixes.Values.First(x=>x.Multiplier&&x.Target==CombatStat.Strength).Id};
+ var item=new ItemInstanceState{InstanceId=1,DefinitionId=named.Id,ItemLevel=560,Rarity=ItemRarity.Unique,Procedural=true,AffixIds=ids,SaleExp=GameNumber.FromInt64(1234)};
+ s.Run.Inventory.Add(item);s.Run.EquippedItems[named.Slot]=1;s.Run.NextItemSequence=2;
+ var provider=new CatalogHeroStatSnapshotProvider(engine.Content,engine.Balance);
+ var baseline=engine.Restore(s).ReadEquipmentScreen(engine.Balance).Single();
+ s.Combat=factory.Prepare(s).Combat;var oldHp=s.Combat.Actors.Single(a=>a.IsHero).MaxHp;
+ var session=engine.Restore(s);var transition=engine.Transition();
+ var purchase=session.Execute(new PurchaseResetUpgradeCommand("item-stat-1",s.Revision,s.Run.RunId,"item-stats",1,0),transition,engine.Balance,transition);
+ Check(purchase.Status==CommandStatus.Applied,"item upgrade purchased during combat");
+ var after=session.CaptureAtSafePoint();
+ Check(after.Account.ResetPoints==GameNumber.FromInt64(999990),"actual RP debit");
+ Check(after.Combat.Actors.Single(a=>a.IsHero).MaxHp==provider.Resolve(after).MaxHp&&provider.Resolve(after).MaxHp.CompareTo(oldHp)>0,"live hero HP rebased");
+ var projected=session.ReadEquipmentScreen(engine.Balance).Single();
+ for(int i=0;i<3;i++){
+  var before=baseline.Stats[i];var origin=before.Kind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero;
+  var expected=origin.Add(before.Value.Subtract(origin).Multiply(GameNumber.Create(11,-1)));
+  Check(projected.Stats[i].Value==expected,"equipped final affix "+i);
+  Check(session.ReadEquipmentPreview(item,engine.Balance).Stats[i].Value==expected,"future/offline preview final affix "+i);
+ }
+ Check(projected.EffectIds.SequenceEqual(baseline.EffectIds)&&projected.SaleExp==baseline.SaleExp,"unique text and sale price unchanged");
+ Check(after.Run.Inventory[0].AffixIds.SequenceEqual(ids)&&after.Run.Inventory[0].ItemLevel==560,"stored roll unchanged");
+ var purchase10=session.Execute(new PurchaseResetUpgradeCommand("item-stat-10",after.Revision,after.Run.RunId,"item-stats",10,1),transition,engine.Balance,transition);
+ Check(purchase10.Status==CommandStatus.Applied,"ten-level purchase");
+ after=session.CaptureAtSafePoint();Check(EquipmentAffixRules.Factor(ResetRules.Level(after.Account,"item-stats"))==GameNumber.Create(21,-1),"linear +0.1 per level");
+ var dto=GameSnapshotDto.FromState(after,engine.Content.MechanicalHash);
+ var loaded=engine.Restore(dto.ToState(engine.Content,engine.Versions));
+ Check(loaded.ReadEquipmentScreen(engine.Balance).Single().Stats[0].Value==session.ReadEquipmentScreen(engine.Balance).Single().Stats[0].Value,"save reload does not compound item multiplier");
+ // Remove ordinary affixes: a named item's passive contribution is identical at levels 0 and 11.
+ var onlyNamed=after.Copy();onlyNamed.Combat=new CombatState();onlyNamed.Run.Inventory[0].Procedural=false;onlyNamed.Run.Inventory[0].Rarity=ItemRarity.None;onlyNamed.Run.Inventory[0].AffixIds=Array.Empty<ContentId>();
+ var opts=new System.Text.Json.JsonSerializerOptions{IncludeFields=true};
+ var namedStats=System.Text.Json.JsonSerializer.Serialize(provider.Resolve(onlyNamed),opts);
+ onlyNamed.Account.ResetUpgrades[new ContentId("item-stats")]=0;
+ Check(System.Text.Json.JsonSerializer.Serialize(provider.Resolve(onlyNamed),opts)==namedStats,"unique passive unaffected");
+ var legacy=System.Text.Json.JsonSerializer.Deserialize<GameSnapshotDto>(File.ReadAllText(Path.Combine(root,"Tools/EndlessBalance/checkpoints/seed-1.json")),opts);
+ Check(ResetRules.Level(engine.Restore(legacy.ToState(engine.Content,engine.Versions)).CaptureAtSafePoint().Account,"item-stats")==0,"existing pre-upgrade save retains tuning compatibility");
+ var prep=loaded.ReadResetPreparation(engine.Balance);var preReset=loaded.CaptureAtSafePoint();
+ var reset=loaded.Execute(new ConfirmResetCommand("item-reset",preReset.Revision,prep.RunId,prep.ContextId,Array.Empty<ContentId>(),"item-next-run",51,Engine.Epoch.AddHours(1)),transition,engine.Balance,transition);
+ Check(reset.Status==CommandStatus.Applied&&ResetRules.Level(loaded.CaptureAtSafePoint().Account,"item-stats")==11,"item upgrade persists across reset");
+}
 Console.WriteLine($"PASS {checks} technical checks; no bot balance run.");

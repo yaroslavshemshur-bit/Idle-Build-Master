@@ -45,7 +45,7 @@ namespace IBM.Presentation.UI
         public static string Level(int level,int limit)=>limit==int.MaxValue?
             string.Format(GameLocalization.Text("r05.level"),level):string.Format(GameLocalization.Text("reset.level"),level,limit);
         static string IconId(string id)=>id.StartsWith("amp.",StringComparison.Ordinal)?id.Substring(4):
-            id=="choices"||id=="powers"?"powers":id=="compression"?"stage":id;
+            id=="item-stats"?"equipment":id=="choices"||id=="powers"?"powers":id=="compression"?"stage":id;
         public static InformationContent Information(ResetScreenSnapshot snapshot,string id,int mode,ResetScreenCatalog catalog)
         {
             if(snapshot==null||mode<0||mode>2)return null;

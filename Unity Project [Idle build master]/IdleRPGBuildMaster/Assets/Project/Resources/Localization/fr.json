@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"Statistiques des objets"},
+    {"key":"reset.upgrade.item-stats.description","text":"Chaque niveau ajoute 0,1 au multiplicateur des bonus fixes et en pourcentage de tous les objets. S'applique immédiatement aux objets actuels et futurs. Les propriétés uniques restent inchangées."},
     {"key": "location-09", "text": "Zone infinie"},
     {"key": "location-09.endless", "text": "Zone infinie"},
     {"key": "END", "text": "Au-delà du monde"},

@@ -19,6 +19,15 @@ namespace IBM.Application
     }
     public static class EquipmentAffixRules
     {
+        // Scale the bonus, not the neutral 1 in a percentage modifier. Named effects never enter here.
+        public static GameNumber Factor(int level)=>GameNumber.One.Add(GameNumber.Create(level,-1));
+        public static StatModifier Amplify(StatModifier modifier,AccountState account)
+        {
+            var factor=Factor(ResetRules.Level(account,"item-stats"));
+            var origin=modifier.Kind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero;
+            return new StatModifier(modifier.Target,modifier.Kind,
+                origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)),modifier.Source);
+        }
         public static int Count(ItemRarity rarity)
         {if(rarity==ItemRarity.Unique)return 3;int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
     }

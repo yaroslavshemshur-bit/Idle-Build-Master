@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"Atributos dos itens"},
+    {"key":"reset.upgrade.item-stats.description","text":"Cada nível adiciona 0,1 ao multiplicador dos bônus fixos e percentuais de todos os itens. Aplica-se imediatamente aos itens atuais e futuros. Propriedades únicas não são afetadas."},
     {"key": "location-09", "text": "Zona infinita"},
     {"key": "location-09.endless", "text": "Zona infinita"},
     {"key": "END", "text": "Além do mundo"},

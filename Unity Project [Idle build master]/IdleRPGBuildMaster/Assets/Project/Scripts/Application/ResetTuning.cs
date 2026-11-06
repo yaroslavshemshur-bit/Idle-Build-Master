@@ -23,6 +23,7 @@ namespace IBM.Application
             var values=new List<KeyValuePair<ContentId,BalanceValue>>();
             foreach(var d in ResetRules.All)
             {
+                if(d.Id=="item-stats")continue; // Shares EXP pricing; preserve existing tuning/save hashes.
                 Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,legacy&&d.Id=="equipment"?GameNumber.FromInt64(10):legacy&&d.Id=="exp"?GameNumber.Create(15,-1):d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(legacy&&d.Id=="equipment"?94:d.Cap));
             }
             Add(values,"effect.exp",legacy?GameNumber.Create(15,-1):GameNumber.FromInt64(2));Add(values,"effect.regen",GameNumber.FromInt64(2));
@@ -38,9 +39,10 @@ namespace IBM.Application
             var rows=new List<ResetUpgradeDefinition>();var values=new Dictionary<string,GameNumber>();
             foreach(var d in ResetRules.All)
             {
-                var price=source.Require(new ContentId("reset.price."+d.Id),BalanceValueKind.Number).Number;
-                var ratio=source.Require(new ContentId("reset.ratio."+d.Id),BalanceValueKind.Number).Number;
-                double cap=source.Require(new ContentId("reset.cap."+d.Id),BalanceValueKind.Number).Number.ToBoundedDouble();
+                string pricingId=d.Id=="item-stats"?"exp":d.Id;
+                var price=source.Require(new ContentId("reset.price."+pricingId),BalanceValueKind.Number).Number;
+                var ratio=source.Require(new ContentId("reset.ratio."+pricingId),BalanceValueKind.Number).Number;
+                double cap=source.Require(new ContentId("reset.cap."+pricingId),BalanceValueKind.Number).Number.ToBoundedDouble();
                 if(price.CompareTo(GameNumber.Zero)<=0||ratio.CompareTo(GameNumber.One)<=0||cap<0||cap>int.MaxValue||Math.Truncate(cap)!=cap)
                     throw new InvalidOperationException("Invalid reset price/ratio/cap: "+d.Id);
                 rows.Add(new ResetUpgradeDefinition(d.Id,price,ratio,d.Gate,(int)cap));

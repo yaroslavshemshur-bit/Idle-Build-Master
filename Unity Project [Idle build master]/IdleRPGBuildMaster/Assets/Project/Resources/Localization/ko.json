@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"아이템 능력치"},
+    {"key":"reset.upgrade.item-stats.description","text":"레벨마다 모든 아이템의 고정 및 백분율 보너스 배율이 0.1 증가합니다. 보유 중인 아이템과 앞으로 획득할 아이템에 즉시 적용됩니다. 고유 효과는 강화되지 않습니다."},
     {"key": "location-09", "text": "무한 구역"},
     {"key": "location-09.endless", "text": "무한 구역"},
     {"key": "END", "text": "세계 너머"},

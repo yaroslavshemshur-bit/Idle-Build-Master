@@ -72,7 +72,7 @@ namespace IBM.Application
                     var generator=new ProceduralGearGenerator(_catalog,balance);
                     foreach(var affix in item.AffixIds)
                     {
-                        var modifier=generator.ResolveAffix(affix,item.ItemLevel);
+                        var modifier=EquipmentAffixRules.Amplify(generator.ResolveAffix(affix,item.ItemLevel),_state.Account);
                         stats.Add(new EquipmentStatData(modifier.Target,modifier.Amount,modifier.Kind));
                     }
                 }
