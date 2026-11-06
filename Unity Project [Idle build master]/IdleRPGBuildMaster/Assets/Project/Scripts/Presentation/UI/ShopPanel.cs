@@ -251,7 +251,7 @@ namespace IBM.Presentation.UI
                     confirm.interactable=quoted.Unlocked&&!quoted.Max&&shortage==0;
                 }
             }
-            var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending?attempt.Reward:ads.Offer;
+            var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending&&attempt.Placement=="offline.exp"?attempt.Reward:ads.Offer;
             // A redeemed offer disappears only after its durable transaction commits.
             if(offlineWindow.gameObject.activeSelf&&!ads.Pending&&ads.Offer==null)offlineWindow.gameObject.SetActive(false);
             if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();

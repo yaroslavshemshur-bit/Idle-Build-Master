@@ -161,6 +161,10 @@ namespace IBM.Tests.EditMode
             Assert.That(rewarded.Session.Execute(new AdvertisementCommand("offline-success",rewarded.Session.ReadView().Revision,attempt.Id,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess)).Status,Is.EqualTo(CommandStatus.Applied));
             shop.RefreshView(false);Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
             Assert.That(rewarded.Session.ReadAdvertisements().Offer,Is.Null);
+            state.Account.Advertisements.AttemptSequence=1;
+            state.Account.Advertisements.Attempt=new AdvertisementAttempt{Sequence=1,Id=AdvertisementRewards.AttemptId(state.Account.ProfileId,1),ProfileId=state.Account.ProfileId,RunId=state.Run.RunId,TargetId=state.Run.RunId,Placement="reset.carry",State=AdvertisementState.Checking};
+            shop.Bind(new Port(new GameSession(state,content)));shop.OpenOffline();
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile/Amount").GetComponent<TMP_Text>().text,Does.Contain("40"),"Another ad placement must not hide a retained offline offer");
         }
         [TestCase("ru",1206,2622)][TestCase("en",1206,2622)][TestCase("ru",1080,1920)][TestCase("en",1080,1920)]
         public void AuthoredReferencesGridAndScrollStayInsideLowerWindow(string locale,int width,int height)
