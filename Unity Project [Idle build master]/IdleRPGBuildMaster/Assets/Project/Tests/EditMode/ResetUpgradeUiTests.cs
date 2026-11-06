@@ -49,7 +49,7 @@ namespace IBM.Tests.EditMode
             WithResetHero((hero,port)=>
             {
                 hero.view.tabs[3].onClick.Invoke();var panel=hero.view.reset;panel.Reflow();
-                Assert.That(hero.SelectedTab,Is.EqualTo(3));Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(panel.Rows.Count,Is.EqualTo(16));
+                Assert.That(hero.SelectedTab,Is.EqualTo(3));Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(panel.Rows.Count,Is.EqualTo(17));
                 Assert.That(panel.Data.Balance,Is.EqualTo(UiNumber.Format(port.session.ReadResetScreen().Balance)));
                 Assert.That(panel.Rows.Select(x=>x.Data.Id),Is.EqualTo(ResetRules.All.Select(x=>x.Id)));
                 panel.modeButtons[1].onClick.Invoke();Assert.That(panel.Batch,Is.EqualTo(10));

@@ -8282,6 +8282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17bc05990bec93043970c7a8205446bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.CombatParticipantView
+  powers: {fileID: 11400000, guid: 93f73efc8ab7a6e45b4a12979203df2b, type: 2}
   catalog: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
   card: {fileID: 339773508666553853}
   header: {fileID: 8693806483543277768}

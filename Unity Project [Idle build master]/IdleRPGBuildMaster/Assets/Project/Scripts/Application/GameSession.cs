@@ -30,6 +30,8 @@ namespace IBM.Application
         public int DebuffVictories { get; internal set; }
         public GameNumber CumulativeDamageTaken { get; internal set; }
         // Contiguous account awards D10..D(10*tier); factor is derived, never multiplied into saved state.
+        public int EndlessBest { get; internal set; }
+        public readonly HashSet<ContentId> SeenEnemyModels = new HashSet<ContentId>();
         public int ProgressExpTier { get; internal set; }
         public GameNumber ResetPoints { get; internal set; }
         public Dictionary<ContentId,long> ResetUpgrades { get; } = new Dictionary<ContentId,long>();
@@ -55,6 +57,7 @@ namespace IBM.Application
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
+            EndlessBest = other.EndlessBest; SeenEnemyModels.UnionWith(other.SeenEnemyModels);
             TotalHpLost = other.TotalHpLost; DoubleHitEncounters = other.DoubleHitEncounters; StunnedBosses.UnionWith(other.StunnedBosses); InterruptedEnemies.UnionWith(other.InterruptedEnemies); FirstArmoredRun=other.FirstArmoredRun; AccuracyBosses.UnionWith(other.AccuracyBosses);CleanVictories = other.CleanVictories; FirstArmoredWeapon = other.FirstArmoredWeapon; DebuffVictories=other.DebuffVictories;ProgressExpTier=other.ProgressExpTier;
             ResetPoints=other.ResetPoints;HeroWasDowned=other.HeroWasDowned;ResetUnlocked=other.ResetUnlocked;
             ResetTuning=other.ResetTuning;ResetTuningHash=other.ResetTuningHash;
@@ -71,6 +74,8 @@ namespace IBM.Application
 
     public sealed class RunState
     {
+        public int EndlessLevel { get; internal set; } = 1;
+        public int EndlessCleared { get; internal set; }
         public string RunId { get; }
         public ContentId SelectedStageId { get; internal set; }
         public ContentId OfflineTargetStageId { get; internal set; }
@@ -130,6 +135,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
             StageRequiredClears = new Dictionary<ContentId, long>(other.StageRequiredClears);
             foreach(var p in other.StageEncounterRequirements)StageEncounterRequirements.Add(p.Key,p.Value);
+            EndlessLevel=other.EndlessLevel; EndlessCleared=other.EndlessCleared;
             HighestResetDepth=other.HighestResetDepth;
             TriggeredMilestones = new HashSet<ContentId>(other.TriggeredMilestones);
             PendingPowerChoiceMilestones = new List<ContentId>(other.PendingPowerChoiceMilestones);
@@ -278,6 +284,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
     public enum ActorLifeState { Alive, Downed, Reviving, Dead }
     public sealed class ActorState
     {
+        public int EndlessLevel { get; internal set; }
+        public ContentId VisualDefinitionId { get; internal set; }
         public ulong InstanceId { get; set; }
         public ContentId DefinitionId { get; set; }
         public bool IsHero { get; set; }
@@ -344,13 +352,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public ContentId DefinitionId { get; set; }
         public long WeaponKills {get; internal set;}
         public int ItemLevel { get; set; }
+        public GameNumber? SaleExp { get; set; }
         public ContentId[] AffixIds { get; set; } = Array.Empty<ContentId>();
         public bool Procedural { get; set; }
         public ItemRarity Rarity { get; set; }
         public bool Locked { get; set; }
         public ContentId SourceLocationId { get; set; }
         public ItemInstanceState Copy() => new ItemInstanceState { InstanceId = InstanceId, DefinitionId = DefinitionId,
-            WeaponKills = WeaponKills, ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
+            WeaponKills = WeaponKills, ItemLevel = ItemLevel, SaleExp = SaleExp, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
             Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
     public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike, Unique }
@@ -1139,7 +1148,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             CollectionRules.Victory(draft,stage);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
-            if (stage.IsBossStage)
+            if (EndlessContent.IsStage(stage.Id)) { EndlessProgression.Credit(draft); stageCompleted = true; }
+            else if (stage.IsBossStage)
             {
                 if (_catalog.Powers.ContainsKey(new ContentId("N35")) && draft.Run.EquippedItems.TryGetValue("Weapon", out var weaponInstance))
                 {
@@ -1210,7 +1220,12 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     stageCompleted = true;
                 }
             }
-            if (stageCompleted && stage.IsBossStage && !draft.Run.AutoPush)
+            if (stageCompleted && stage.Id == EndlessContent.GateId && _catalog.Stages.ContainsKey(EndlessContent.StageId))
+            {
+                draft.Run.SelectedStageId = EndlessContent.StageId;
+                draft.Account.DiscoveredStages.Add(EndlessContent.StageId);
+            }
+            else if (stageCompleted && stage.IsBossStage && !draft.Run.AutoPush)
             {
                 // A completed Boss cannot be fought again. Manual progression returns to
                 // the last repeatable stage in that location.
@@ -1218,7 +1233,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (index > 0) draft.Run.SelectedStageId = location.StageIds[index - 1];
             }
-            if ((stageCompleted || wasCompleted && !stage.IsBossStage) && draft.Run.AutoPush)
+            if (!EndlessContent.IsStage(stage.Id) && (stageCompleted || wasCompleted && !stage.IsBossStage) && draft.Run.AutoPush)
             {
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
@@ -1294,7 +1309,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 stage.IsBossStage && stageCompleted);
         }
 
-        public void BeginEncounter(CombatState prepared, EffectLifetimeController effects = null)
+        public void BeginEncounter(CombatState prepared, EffectLifetimeController effects = null, RngStreamState generationRandom = null)
         {
             if (prepared == null || !prepared.Active || prepared.EncounterRewardClaimed)
                 throw new ArgumentException("A fresh active encounter is required.", nameof(prepared));
@@ -1310,7 +1325,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (stage.IsBossStage && _state.Run.CompletedStages.Contains(stage.Id))
                 throw new InvalidOperationException("Required Boss cannot be farmed again in this run.");
             ContentId expected;
-            if (stage.IsBossStage) expected = stage.EncounterIds[0];
+            if (EndlessContent.IsStage(stage.Id))
+            { if (!stage.EncounterIds.Contains(prepared.EncounterId)) throw new InvalidOperationException("Unknown endless encounter."); expected = prepared.EncounterId; }
+            else if (stage.IsBossStage) expected = stage.EncounterIds[0];
             else if (_state.Run.CompletedStages.Contains(stage.Id)) expected = stage.EncounterIds[stage.EncounterIds.Count - 1];
             else
             {
@@ -1352,7 +1369,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         carry = true;
             if (carry && effects == null)
                 throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
+            if (generationRandom != null) draft.Random.Combat = generationRandom.Copy();
             draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
+            foreach (var actor in prepared.Actors) if (!actor.IsHero && !EndlessContent.IsEnemy(actor.DefinitionId)) draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
 
             foreach (var cooldown in _state.Combat.PowerCooldowns)
                 if (cooldown.Value.CompareTo(prepared.Time) > 0)
@@ -1544,6 +1563,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
         internal static void ValidateItemAffixes(ItemInstanceState item, ContentCatalog catalog)
         {
+            if (item.SaleExp.HasValue && item.SaleExp.Value.CompareTo(GameNumber.Zero) < 0)
+                throw new InvalidOperationException("Negative item sale EXP.");
             if (!item.Procedural)
             {
                 if (item.Rarity != ItemRarity.None || item.AffixIds.Length != 0)
@@ -1596,6 +1617,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
         private bool IsAccessible(RunState run, ContentId stageId)
         {
+            if (EndlessContent.IsStage(stageId)) return EndlessProgression.Accessible(run);
             var stage = _catalog.Stages[stageId];
             var location = _catalog.Locations[stage.LocationId];
             var previous = AdjacentLocation(location.Id, false);

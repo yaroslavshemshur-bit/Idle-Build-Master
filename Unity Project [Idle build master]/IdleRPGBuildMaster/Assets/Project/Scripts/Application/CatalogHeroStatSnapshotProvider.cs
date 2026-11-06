@@ -237,7 +237,7 @@ namespace IBM.Application
                     foreach (var affixId in item.AffixIds)
                     {
                         start=modifiers.Count;
-                        var affix = gear.ResolveAffix(affixId, item.ItemLevel);
+                        var affix = EquipmentAffixRules.Amplify(gear.ResolveAffix(affixId, item.ItemLevel),account);
                         modifiers.Add(ScaleWeaponBonus(affix, definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")) ? item.WeaponKills : 0));
                         Trace(sources,"equipment",definition.Id.Value,modifiers,start);
                     }

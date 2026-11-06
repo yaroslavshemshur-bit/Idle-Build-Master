@@ -13,10 +13,24 @@ namespace IBM.Application
     [Serializable] public sealed class SlotDto { public string slot; public string instanceId; }
     [Serializable] public sealed class ItemDto
     { public string instanceId; public string definitionId; public string weaponKills; public int itemLevel; public string[] affixIds;
-      public bool procedural; public int rarity; public bool locked; public string sourceLocationId; }
+      public bool procedural; public int rarity; public bool locked; public string sourceLocationId;
+      public NumberDto saleExp;
+      public static NumberDto Sale(GameNumber? value) => value.HasValue ? new NumberDto {
+          coefficient=value.Value.Coefficient.ToString(CultureInfo.InvariantCulture),
+          exponent=value.Value.Exponent.ToString(CultureInfo.InvariantCulture) } : null;
+      public GameNumber? RestoreSale()
+      {
+          if (saleExp == null) return null;
+          var value=GameNumber.Parse(saleExp.coefficient,saleExp.exponent);
+          if(value.CompareTo(GameNumber.Zero)<0)throw new InvalidOperationException("Negative saved item sale EXP.");
+          return value;
+      }
+    }
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
+        public int endlessLevel;
+        public string visualDefinitionId;
         public bool isHero;
         public double distanceFromHero;
         public string stunnedUntil;
@@ -54,12 +68,14 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 8;
+        public const int CurrentSchemaVersion = 10;
         public const int ExpansionSchemaVersion = 7;
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
+        public int endlessLevel = 1, endlessCleared, endlessBest;
+        public string[] seenEnemyModels;
         public string completedRunCount;
         public NumberDto resetPoints;
         public NumberDto cumulativeDamageTaken;
@@ -198,6 +214,7 @@ namespace IBM.Application
                 discoveredStages = Ids(state.Account.DiscoveredStages), unlockedPowers = Ids(state.Account.UnlockedPowers),
                 collectionCounters = Counts(state.Account.CollectionCounters),
                 collectionClaims = Counts(state.Account.CollectionClaims),
+                endlessLevel=state.Run.EndlessLevel,endlessCleared=state.Run.EndlessCleared,endlessBest=state.Account.EndlessBest,seenEnemyModels=OrderedIds(state.Account.SeenEnemyModels),
                 collectionRulesVersion=CollectionRules.Version,collectionTuningSignature=CollectionRules.Signature,
                 collectionHistory=CollectionHistoryDto.From(state.Account.CollectionHistory),collectionCombat=CollectionCombatDto.From(state.Combat.Collections),
                 completedStages = Ids(state.Run.CompletedStages), completedStageOrder = OrderedIds(state.Run.CompletedStageOrder),
@@ -251,7 +268,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             };
             int i = 0;
             foreach (var item in state.Run.Inventory) dto.inventory[i++] = new ItemDto { instanceId = S(item.InstanceId),
-                definitionId = item.DefinitionId.Value, weaponKills = S(item.WeaponKills), itemLevel = item.ItemLevel, affixIds = OrderedIds(item.AffixIds),
+                definitionId = item.DefinitionId.Value, weaponKills = S(item.WeaponKills), itemLevel = item.ItemLevel, saleExp = ItemDto.Sale(item.SaleExp), affixIds = OrderedIds(item.AffixIds),
                 procedural = item.Procedural, rarity = (int)item.Rarity, locked = item.Locked, sourceLocationId=item.SourceLocationId.Value };
             i = 0;
             foreach (var slot in state.Run.EquippedItems) dto.equippedItems[i++] = new SlotDto { slot = slot.Key, instanceId = S(slot.Value) };
@@ -259,6 +276,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             {
                 var actor = state.Combat.Actors[i];
                 dto.actors[i] = new ActorDto { interruptedBuff = actor.InterruptedBuff, stunSpent = actor.StunSpent, markedByHero = actor.MarkedByHero, bleedPacket = N(actor.BleedPacket), healedAmount = N(actor.HealedAmount), scarCap = N(actor.ScarCap), bleedTicks = actor.BleedTicks, infectionHits = actor.InfectionHits, poisonUntil = S(actor.PoisonUntil.Microseconds), connectedHits = actor.ConnectedHits, repliesSinceHit = actor.RepliesSinceHit, rhythmAttempts = actor.RhythmAttempts, acidHits = actor.AcidHits, hitsAgainstHero = actor.HitsAgainstHero,
+                    endlessLevel = actor.EndlessLevel, visualDefinitionId = actor.VisualDefinitionId.Value,
                     dodgesByHero = actor.DodgesByHero, cappedAccuracy = actor.CappedAccuracy, dodgedThree = actor.DodgedThree, hitThree = actor.HitThree, wasDodged = actor.WasDodged, silencedUntil = S(actor.SilencedUntil.Microseconds), silenceApplied = actor.SilenceApplied, debuffedHero = actor.DebuffedHero, sealHits = actor.SealHits, sealedPassive = actor.SealedPassive.Value, breached = actor.Breached, missedThreeTimes = actor.MissedThreeTimes, instanceId = S(actor.InstanceId), definitionId = actor.DefinitionId.Value,
                     hpCoefficient = S(actor.Hp.Coefficient), hpExponent = S(actor.Hp.Exponent),
                     maxHpCoefficient = S(actor.MaxHp.Coefficient), maxHpExponent = S(actor.MaxHp.Exponent),
@@ -317,6 +335,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             if(defeatedBosses!=null)Add(account.DefeatedBosses,defeatedBosses);
             account.HeroWasDowned=heroWasDowned;account.ResetUnlocked=resetUnlocked;
             account.ResetTuningHash=resetTuningHash;
+            account.EndlessBest=endlessBest; if(seenEnemyModels!=null)foreach(var id in seenEnemyModels)account.SeenEnemyModels.Add(new ContentId(id));
             account.HighestResetDepth=highestAccountResetDepth;account.LastReset=hasResetReceipt?ReceiptState(lastReset,catalog):null;
             if(hasResetReceipt&&account.LastReset==null)throw new InvalidOperationException("Reset receipt marker has no receipt.");
             ResetRules.Validate(account,false);
@@ -327,7 +346,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             if(collectionHistory==null||collectionCombat==null)throw new IncompatibleSaveException("Collection v4 history is required.");
             account.CollectionHistory=collectionHistory.Restore(catalog);
             CollectionRules.Validate(account);
-            if(schemaVersion>=4){long tiers=0;foreach(var pair in account.CollectionClaims)tiers=checked(tiers+pair.Value);if(tiers!=account.Rewards.CollectionTiers)throw new InvalidOperationException("Collection reward boundary mismatch.");}
+            if(schemaVersion>=4){long tiers=0;foreach(var pair in account.CollectionClaims)tiers=checked(tiers+(pair.Key.Value=="END"?Math.Min(10,pair.Value):pair.Value));if(tiers!=account.Rewards.CollectionTiers)throw new InvalidOperationException("Collection reward boundary mismatch.");}
             var run = new RunState(runId, new ContentId(selectedStageId)) { OfflineTargetStageId = Optional(offlineTargetStageId),
                 AutoPush = autoPush, Exp = V(exp) };
             run.HealedBars = healedBars == null ? GameNumber.Zero : V(healedBars); run.BlockedStrikes = blockedStrikes;
@@ -341,6 +360,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
             if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
+            run.EndlessLevel=endlessLevel;run.EndlessCleared=endlessCleared;
             run.HighestResetDepth=highestResetDepth;
             if (triggeredMilestones != null) Add(run.TriggeredMilestones, triggeredMilestones);
             if (pendingPowerChoiceMilestones != null) Add(run.PendingPowerChoiceMilestones, pendingPowerChoiceMilestones);
@@ -349,7 +369,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             Add(run.PurchasedStats, purchasedStats);
             foreach (var item in inventory)
                 run.Inventory.Add(new ItemInstanceState { InstanceId = U(item.instanceId), DefinitionId = new ContentId(item.definitionId),
-                    WeaponKills = string.IsNullOrEmpty(item.weaponKills) ? 0 : L(item.weaponKills), ItemLevel = item.itemLevel, AffixIds = ParseIds(item.affixIds),
+                    WeaponKills = string.IsNullOrEmpty(item.weaponKills) ? 0 : L(item.weaponKills), ItemLevel = item.itemLevel, SaleExp = item.RestoreSale(), AffixIds = ParseIds(item.affixIds),
                     Procedural = item.procedural, Rarity = (ItemRarity)item.rarity, Locked = item.locked,SourceLocationId=Optional(item.sourceLocationId) });
             if(schemaVersion>=3)
             {
@@ -431,6 +451,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             }
             foreach (var actor in actors)
                 combat.Actors.Add(new ActorState { InterruptedBuff = actor.interruptedBuff, StunSpent = actor.stunSpent, MarkedByHero = actor.markedByHero, BleedPacket = actor.bleedPacket == null ? GameNumber.Zero : V(actor.bleedPacket), HealedAmount = actor.healedAmount == null ? GameNumber.Zero : V(actor.healedAmount), ScarCap = actor.scarCap == null ? GameNumber.Zero : V(actor.scarCap), BleedTicks = actor.bleedTicks, InfectionHits = actor.infectionHits, PoisonUntil = new SimTime(string.IsNullOrEmpty(actor.poisonUntil) ? 0 : L(actor.poisonUntil)), ConnectedHits = actor.connectedHits, RepliesSinceHit = actor.repliesSinceHit, RhythmAttempts = actor.rhythmAttempts, AcidHits = actor.acidHits, HitsAgainstHero = actor.hitsAgainstHero,
+                    EndlessLevel=actor.endlessLevel,VisualDefinitionId=Optional(actor.visualDefinitionId),
                     DodgesByHero = actor.dodgesByHero, CappedAccuracy = actor.cappedAccuracy, DodgedThree = actor.dodgedThree, HitThree = actor.hitThree, WasDodged = actor.wasDodged, SilencedUntil = new SimTime(string.IsNullOrEmpty(actor.silencedUntil) ? 0 : L(actor.silencedUntil)), SilenceApplied = actor.silenceApplied, DebuffedHero = actor.debuffedHero, SealHits = actor.sealHits, SealedPassive = Optional(actor.sealedPassive), Breached = actor.breached, MissedThreeTimes = actor.missedThreeTimes, InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
                     Hp = GameNumber.ParseCanonical(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.ParseCanonical(actor.maxHpCoefficient, actor.maxHpExponent),
                     IsHero = actor.isHero, DistanceFromHero = actor.distanceFromHero,
@@ -478,6 +499,8 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 state.Versions.Schema<7 && !state.Account.CumulativeDamageTaken.IsZero)
                 throw new InvalidOperationException("Invalid cumulative damage taken.");
             ResetRules.Validate(state.Account,false);
+            EndlessProgression.Validate(state);
+            foreach(var id in state.Account.SeenEnemyModels) if(!catalog.Enemies.ContainsKey(id)||EndlessContent.IsEnemy(id))throw new InvalidOperationException("Invalid encountered model.");
             if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
             if(state.Account.HighestResetDepth<0)throw new InvalidOperationException("Invalid account reset depth.");
             foreach(var pair in state.Run.StageEncounterRequirements)
@@ -647,6 +670,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 if (actor.InstanceId == 0 || actor.InstanceId >= combat.NextActorSequence ||
                     !Enum.IsDefined(typeof(ActorLifeState), actor.Life) || actor.MaxHp.CompareTo(GameNumber.Zero) <= 0)
                     throw new InvalidOperationException("Invalid expansion actor/allocator.");
+                if (EndlessContent.IsEnemy(actor.DefinitionId) && (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel || !state.Account.SeenEnemyModels.Contains(actor.VisualDefinitionId))) throw new InvalidOperationException("Invalid endless actor.");
                 actors.Add(actor.InstanceId, actor);
                 if (actor.MaxHp != stats.Resolve(actor, combat).MaxHp)
                     throw new InvalidOperationException("Expansion actor MaxHP disagrees with reconstructed effects/build.");
@@ -659,9 +683,9 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             var ids = new HashSet<ulong>();
             foreach (var effect in combat.Effects)
             {
-                bool enemyCast = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero &&
-                    Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
-                if (!enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
+                bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && catalog.Enemies[source.DefinitionId].PowerIds.Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
+                bool enemyCast = source != null && !source.IsHero && Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
+                if (!enemyPower && !enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
                     !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
                     effect.Stacks != 1 || effect.Revision <= 0 || effect.CreatedAt.Microseconds < 0 ||
                     effect.CreatedAt.CompareTo(combat.Time) > 0 || effect.ExpiresAt.CompareTo(effect.CreatedAt) <= 0)
@@ -670,8 +694,8 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 EffectCapabilities.Validate(definition);
                 var owner = actors[effect.OwnerActorId];
                 if (definition.Operation != EffectOperation.ModifyStat || definition.Duration.Microseconds <= 0 ||
-                    (!enemyCast && !source.IsHero || enemyCast && (definition.Recipient == EffectRecipient.HitTarget) != owner.IsHero) ||
-                    !enemyCast && (definition.Recipient == EffectRecipient.HitTarget || definition.Recipient == EffectRecipient.IncomingSource) == owner.IsHero)
+                    (!enemyPower && !enemyCast && !source.IsHero || enemyCast && (definition.Recipient == EffectRecipient.HitTarget) != owner.IsHero) ||
+                    !enemyPower && !enemyCast && (definition.Recipient == EffectRecipient.HitTarget || definition.Recipient == EffectRecipient.IncomingSource) == owner.IsHero || enemyPower && effect.OwnerActorId != effect.SourceActorId)
                     throw new InvalidOperationException("Invalid expansion effect ownership/capability.");
                 if (combat.Active || combat.Actors.Exists(a => a.IsHero && a.Life == ActorLifeState.Downed))
                 {

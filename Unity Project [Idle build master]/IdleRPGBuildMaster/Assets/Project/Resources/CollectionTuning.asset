@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f1652886cb14dcab3aa58ed4e363bfb, type: 3}
   m_Name: CollectionTuning
   m_EditorClassIdentifier:
-  rulesVersion: 4
+  rulesVersion: 5
   tracks:
   - id: W1
     tiers:
@@ -737,3 +737,55 @@ MonoBehaviour:
       bonus: 5
       percent: 0
       crystals: 0
+  - id: END
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 10
+      crystals: 0
+    - threshold: 10
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 40
+    - threshold: 20
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 10
+      crystals: 0
+    - threshold: 30
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 60
+    - threshold: 50
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 20
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 80
+    - threshold: 100
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 20
+      crystals: 0
+    - threshold: 150
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 100
+    - threshold: 200
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 40
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 120

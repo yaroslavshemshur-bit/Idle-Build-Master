@@ -1,5 +1,13 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"Gegenstandswerte"},
+    {"key":"reset.upgrade.item-stats.description","text":"Jede Stufe erhöht den Multiplikator für feste und prozentuale Boni aller Gegenstände um 0,1. Gilt sofort für vorhandene und zukünftige Gegenstände. Einzigartige Eigenschaften bleiben unverändert."},
+    {"key": "location-09", "text": "Endlose Zone"},
+    {"key": "location-09.endless", "text": "Endlose Zone"},
+    {"key": "END", "text": "Jenseits der Welt"},
+    {"key": "END.rule", "text": "Schließe neue Endlos-Stufen ab. Bis e-300: 400 Kristalle und +100% EP. Danach 100 Kristalle je 100 neue Stufen. Wiederholungen geben keine Sammlungsbelohnung."},
+    {"key": "collections.section.endless", "text": "Endlose Zone"},
+    {"key": "endless.enemy.power", "text": "Gegnerkraft"},
     {"key":"boost.title","text":"Kampfbonus"},
     {"key":"boost.damage","text":"Max. Schaden ×1,5"},
     {"key":"boost.experience","text":"Kampf-EP ×1,5"},

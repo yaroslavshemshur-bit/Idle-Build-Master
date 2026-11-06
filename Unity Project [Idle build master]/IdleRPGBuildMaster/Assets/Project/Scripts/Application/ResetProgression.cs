@@ -32,6 +32,7 @@ namespace IBM.Application
         public const int RulesVersion=4;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
             new ResetUpgradeDefinition("exp",10,2,"reset"),
+            new ResetUpgradeDefinition("item-stats",10,2,"reset"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
             new ResetUpgradeDefinition("agi",25,5,"boss1"), new ResetUpgradeDefinition("dex",25,5,"boss1"),
             new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
@@ -139,10 +140,7 @@ namespace IBM.Application
             string s=value.ToString("E16",System.Globalization.CultureInfo.InvariantCulture);
             int e=s.IndexOf('E');return GameNumber.Parse(s.Substring(0,e).Replace(".",""),(int.Parse(s.Substring(e+1),System.Globalization.CultureInfo.InvariantCulture)-16).ToString(System.Globalization.CultureInfo.InvariantCulture));
         }
-        public static GameNumber Reward(GameState state)=>state.Run.HighestResetDepth<50?GameNumber.Zero:
-            RoundInteger(GameNumber.FromInt64(10).Multiply(FromDouble(Math.Pow(10,(state.Run.HighestResetDepth-50)%50/50d)))
-                .Multiply(GameNumber.Create(1,(state.Run.HighestResetDepth-50)/50))
-                .Multiply(CollectionRules.FactorNumber(state.Account,CollectionBonus.Reset)),false);
+        public static GameNumber Reward(GameState state)=>EndlessProgression.Reward(state);
         public static void Validate(AccountState a,bool caps=true)
         {
             if(a.ResetPoints.Coefficient.Sign<0)throw new InvalidOperationException("Negative reset balance.");
@@ -185,7 +183,7 @@ namespace IBM.Application
             if(q.Count==0)return command.ExpectedLevel==d.Cap?"ResetUpgradeMax":"InsufficientResetPoints";
             if(q.Cost.Coefficient.Sign<=0||q.Count<0||q.Count>d.Cap-command.ExpectedLevel)return "InvalidResetQuote";
             if(draft.Account.ResetPoints.CompareTo(q.Cost)<0)return "InsufficientResetPoints";
-            bool live=RequiresBuildTransition(draft.Combat)&&(d.Id=="regen"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
+            bool live=RequiresBuildTransition(draft.Combat)&&(d.Id=="regen"||d.Id=="item-stats"||d.Id=="str"||d.Id=="vit"||d.Id=="agi"||d.Id=="dex"||d.Id.StartsWith("amp.",StringComparison.Ordinal));
             if(live&&transition==null)return "LiveBuildPolicyRequired";
             draft.Account.ResetPoints=draft.Account.ResetPoints.Subtract(q.Cost);
             draft.Account.ResetUpgrades[new ContentId(d.Id)]=checked(command.ExpectedLevel+q.Count);
@@ -294,6 +292,7 @@ namespace IBM.Application
             var t=a.ResetTuning;
             switch(d.Id)
             {
+                case "item-stats":return new ResetEffectValue(ResetEffectKind.Multiplier,EquipmentAffixRules.Factor(n));
                 case "exp":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.ExpFactor(n,t));
                 case "regen":return new ResetEffectValue(ResetEffectKind.Multiplier,ResetRules.Pow(t.Number("effect.regen"),n));
                 case "str":case "vit":case "agi":case "dex":return new ResetEffectValue(ResetEffectKind.Multiplier,GameNumber.FromInt64(1L+n));

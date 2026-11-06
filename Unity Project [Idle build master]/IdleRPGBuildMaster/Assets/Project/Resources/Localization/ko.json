@@ -1,5 +1,13 @@
 {
   "entries": [
+    {"key":"reset.upgrade.item-stats.name","text":"아이템 능력치"},
+    {"key":"reset.upgrade.item-stats.description","text":"레벨마다 모든 아이템의 고정 및 백분율 보너스 배율이 0.1 증가합니다. 보유 중인 아이템과 앞으로 획득할 아이템에 즉시 적용됩니다. 고유 효과는 강화되지 않습니다."},
+    {"key": "location-09", "text": "무한 구역"},
+    {"key": "location-09.endless", "text": "무한 구역"},
+    {"key": "END", "text": "세계 너머"},
+    {"key": "END.rule", "text": "새로운 무한 레벨을 클리어하세요. e-300까지 수정 400개와 경험치 +100%. 이후 새 레벨 100개마다 수정 100개를 받습니다. 재클리어로는 컬렉션 보상을 받을 수 없습니다."},
+    {"key": "collections.section.endless", "text": "무한 구역"},
+    {"key": "endless.enemy.power", "text": "적의 힘"},
     {"key":"boost.title","text":"전투 부스트"},
     {"key":"boost.damage","text":"최대 피해 ×1.5"},
     {"key":"boost.experience","text":"전투 경험치 ×1.5"},

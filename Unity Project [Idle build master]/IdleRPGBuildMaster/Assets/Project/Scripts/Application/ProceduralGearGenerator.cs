@@ -105,9 +105,9 @@ namespace IBM.Application
                 throw new InvalidOperationException("Unknown affix: " + affixId);
             if (affix.Multiplier)
             {
-                // The shipped stage range yields item levels 1..560. Saturate
-                // outside it so carried gear never exceeds the authored cap.
-                int level = Math.Min(itemLevel, 560);
+                // Continue the same slope for endless gear; level is durable on the
+                // item, so equip, sale, carryover and reload do not depend on current depth.
+                int level = itemLevel;
                 long maxBasisPoints = (long)Math.Round(affix.MagnitudePerPower.ToBoundedDouble() * 10000);
                 long bonus = 200 + (long)Math.Round(maxBasisPoints * (level - 1) / 559d,
                     MidpointRounding.AwayFromZero);

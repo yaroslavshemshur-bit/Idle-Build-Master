@@ -26,7 +26,7 @@ namespace IBM.Application
             for(int i=0;i<receipt.Equipment.Count;i++)
             {
                 var outcome=receipt.Equipment[i];var item=outcome.CopyItem();dto.slots[i]=outcome.Slot;dto.kept[i]=outcome.Kept;
-                dto.equipment[i]=new ItemDto{instanceId=S(item.InstanceId),definitionId=item.DefinitionId.Value,itemLevel=item.ItemLevel,
+                dto.equipment[i]=new ItemDto{instanceId=S(item.InstanceId),definitionId=item.DefinitionId.Value,itemLevel=item.ItemLevel,saleExp=ItemDto.Sale(item.SaleExp),
                     affixIds=OrderedIds(item.AffixIds),procedural=item.Procedural,rarity=(int)item.Rarity,locked=item.Locked,sourceLocationId=item.SourceLocationId.Value};
             }
             return dto;
@@ -47,7 +47,7 @@ namespace IBM.Application
             {
                 var value=dto.equipment[i];
                 if(value==null||value.affixIds==null)throw new InvalidOperationException("Missing reset receipt item.");
-                var item=new ItemInstanceState{InstanceId=U(value.instanceId),DefinitionId=new ContentId(value.definitionId),ItemLevel=value.itemLevel,
+                var item=new ItemInstanceState{InstanceId=U(value.instanceId),DefinitionId=new ContentId(value.definitionId),ItemLevel=value.itemLevel,SaleExp=value.RestoreSale(),
                     Procedural=value.procedural,Rarity=(ItemRarity)value.rarity,SourceLocationId=Optional(value.sourceLocationId),Locked=value.locked};
                 var affixes=new List<ContentId>();foreach(string id in value.affixIds)affixes.Add(new ContentId(id));item.AffixIds=affixes.ToArray();
                 if(item.InstanceId==0||item.ItemLevel<1||!ids.Add(item.InstanceId)||!slots.Add(dto.slots[i])||

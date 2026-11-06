@@ -38,7 +38,18 @@ namespace IBM.Application
                 if (passive != actor.SealedPassive) modifiers.Add(_content.Effects[passive].AuthoredModifier);
             if (!_content.Enemies[actor.DefinitionId].Primary.HasValue)
                 throw new NotSupportedException("Timed enemy stats require authored primary attributes.");
-            return new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers, attackRateFactor: frequency).ResolveDerived();
+            return Scale(actor, new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers, attackRateFactor: frequency).ResolveDerived());
+        }
+
+        private DerivedStats Scale(ActorState actor, DerivedStats stats)
+        {
+            var enemy = _content.Enemies[actor.DefinitionId];
+            stats = EndlessContent.Campaign(enemy.Id, stats, _balance);
+            if (!EndlessContent.IsEnemy(enemy.Id)) return stats;
+            if (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel) throw new InvalidOperationException("Invalid endless actor depth.");
+            int tier = (actor.EndlessLevel - 1) / 10;
+            return EndlessContent.Scale(stats, enemy.HpScale.Multiply(EndlessContent.Power(EndlessContent.Tune(_balance,"hp.step",2),tier)),
+                enemy.DamageScale.Multiply(EndlessContent.Power(EndlessContent.Tune(_balance,"damage.step",14,-1),tier)));
         }
 
         public DerivedStats Resolve(ActorState actor)
@@ -54,11 +65,11 @@ namespace IBM.Application
                     foreach (var id in enemy.PassiveEffects) passives.Add(_content.Effects[id].AuthoredModifier);
                     baseline[enemy.Id] = stats = new CombatStatResolver(enemy.Primary.Value, _balance, passives).ResolveDerived();
                 }
-                return stats;
+                return Scale(actor, stats);
             }
-            return new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,
+            return Scale(actor, new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,
                 GameNumber.Zero, GameNumber.One, GameNumber.One, GameNumber.Zero,
-                1000000d / enemy.AttackInterval.Microseconds);
+                1000000d / enemy.AttackInterval.Microseconds));
         }
     }
 }

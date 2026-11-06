@@ -5,12 +5,29 @@ namespace IBM.Application
 {
     public static class EquipmentSaleRules
     {
-        // Temporary owner-selected curve. All callers use this single replaceable rule.
+        public static GameNumber Quote(ItemInstanceState item)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            var value = item.SaleExp ?? Quote(item.ItemLevel);
+            if (value.CompareTo(GameNumber.Zero) < 0) throw new InvalidOperationException("Negative item sale EXP.");
+            return value;
+        }
+        // Legacy synthetic items without drop provenance retain their old quote.
+        // All production reward drops receive a durable per-enemy SaleExp.
         public static GameNumber Quote(int itemLevel)
         {if(itemLevel<1)throw new ArgumentOutOfRangeException(nameof(itemLevel));return GameNumber.FromInt64(itemLevel);}
     }
     public static class EquipmentAffixRules
     {
+        // Scale the bonus, not the neutral 1 in a percentage modifier. Named effects never enter here.
+        public static GameNumber Factor(int level)=>GameNumber.One.Add(GameNumber.Create(level,-1));
+        public static StatModifier Amplify(StatModifier modifier,AccountState account)
+        {
+            var factor=Factor(ResetRules.Level(account,"item-stats"));
+            var origin=modifier.Kind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero;
+            return new StatModifier(modifier.Target,modifier.Kind,
+                origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)),modifier.Source);
+        }
         public static int Count(ItemRarity rarity)
         {if(rarity==ItemRarity.Unique)return 3;int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
     }
@@ -33,7 +50,7 @@ namespace IBM.Application
         public PendingEquipmentData(string runId,int count,EquippedItemData candidate,EquippedItemData current)
         {
             RunId=runId;Count=count;Candidate=candidate;Current=current;
-            SaleExp=candidate==null?GameNumber.Zero:EquipmentSaleRules.Quote(candidate.Level);
+            SaleExp=candidate==null?GameNumber.Zero:candidate.SaleExp;
             ContextId=runId+"|"+(candidate?.InstanceId??0)+"|"+(current?.InstanceId??0)+"|"+SaleExp;
         }
     }
@@ -76,7 +93,7 @@ namespace IBM.Application
             if(candidate==null)return "CandidateMissing";
             if(command.Sell)
             {
-                run.Exp=run.Exp.Add(EquipmentSaleRules.Quote(candidate.ItemLevel));
+                run.Exp=run.Exp.Add(EquipmentSaleRules.Quote(candidate));
                 run.Inventory.Remove(candidate);
             }
             else

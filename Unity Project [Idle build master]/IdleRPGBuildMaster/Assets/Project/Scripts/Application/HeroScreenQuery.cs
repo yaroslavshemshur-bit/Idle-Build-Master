@@ -88,7 +88,7 @@ namespace IBM.Application
         public readonly IReadOnlyList<EffectData> Effects;
         public readonly CombatParticipantData Participant;
         public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null)
-        { Id=actor.InstanceId; DefinitionId=actor.DefinitionId.Value; Hero=actor.IsHero; Target=target;
+        { Id=actor.InstanceId; DefinitionId=string.IsNullOrEmpty(actor.VisualDefinitionId.Value)?actor.DefinitionId.Value:actor.VisualDefinitionId.Value; Hero=actor.IsHero; Target=target;
           Hp=actor.Hp; MaxHp=actor.MaxHp; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); Participant=participant; }
     }
     public sealed partial class GameSession
@@ -194,7 +194,7 @@ namespace IBM.Application
             return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,
-                Stage=index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
+                Stage=EndlessContent.IsStage(stage.Id)?_state.Run.EndlessLevel:index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
                 PrimaryParameters=primaryData,

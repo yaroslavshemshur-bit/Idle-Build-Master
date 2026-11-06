@@ -92,7 +92,7 @@ namespace IBM.Application
         static void ReceiveEquipment(GameState draft,ItemInstanceState item)
         {
             if(draft.Account.Shop.AutoSell>0 && item.ItemLevel<draft.Account.Shop.AutoSellBelowLevel)
-                draft.Run.Exp=draft.Run.Exp.Add(EquipmentSaleRules.Quote(item.ItemLevel));
+                draft.Run.Exp=draft.Run.Exp.Add(EquipmentSaleRules.Quote(item));
             else
             {
                 draft.Run.Inventory.Add(item);

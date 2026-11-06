@@ -41,7 +41,7 @@ namespace IBM.Presentation.UI
         LayoutElement stageListLayout,selectedDetailsLayout;
         public static string T(string key)=>GameLocalization.Text("world."+key);
         static float Position(float x)=>float.IsNaN(x)||float.IsInfinity(x)?1:Mathf.Clamp01(x);
-        public static string StageName(WorldStageData s)=>s==null?"":s.Boss?GameLocalization.Text("boss"):GameLocalization.Text("stage")+" "+s.Number;
+        public static string StageName(WorldStageData s)=>s==null?"":s.Id.StartsWith("location-09.endless@")?"e-"+s.Number:s.Boss?GameLocalization.Text("boss"):GameLocalization.Text("stage")+" "+s.Number;
         void Awake()
         {
             stageListLayout=stagesScroll.GetComponent<LayoutElement>();
@@ -153,7 +153,7 @@ namespace IBM.Presentation.UI
             var l=FindLocation();if(l==null)return;
             var current=Data.Locations.SelectMany(x=>x.Stages).FirstOrDefault(x=>x.Current);
             string access=T("open")+" "+l.Stages.Count(x=>!x.Boss&&(x.Accessible||x.Completed))+" / "+l.Total;
-            summary.text=T("now")+" "+StageName(current)+(accessibleSummary==null?"   ·   "+access:"");
+            summary.text=T("now")+" "+StageName(current)+(accessibleSummary==null?"   В·   "+access:"");
             if(accessibleSummary!=null)accessibleSummary.text=access;
             int i=0;foreach(var s in l.Stages)
             {
@@ -172,13 +172,14 @@ namespace IBM.Presentation.UI
                 row.marker.gameObject.SetActive(!s.Accessible&&!s.Completed||s.Boss);row.marker.sprite=catalog.Sprite(!s.Accessible&&!s.Completed?"world.lock":"hud.boss");
                 row.background.color=s.Id==SelectedStageId?Color.Lerp(Color.white,catalog.selected,.4f):s.Current?catalog.current:s.Boss?catalog.boss:s.Accessible||s.Completed?catalog.available:catalog.locked;
                 row.selection.gameObject.SetActive(s.Id==SelectedStageId);row.selection.color=catalog.selected;
-                row.actionText.text="›";
+                row.actionText.text="вЂє";
             }
             for(;i<stages.Count;i++)stages[i].gameObject.SetActive(false);
         }
         static string LocationName(WorldLocationData location)
         {
             string text=GameLocalization.Text(location.Id);
+            if(location.Id=="location-09")return text;
             if(text==location.Id)return T("location")+" "+location.Number;
             return text.StartsWith(location.Number+".",StringComparison.Ordinal)?text:location.Number+". "+text;
         }
@@ -202,7 +203,7 @@ namespace IBM.Presentation.UI
         void RenderDetails()
         {
             var s=FindStage(SelectedStageId);if(s==null)return;
-            detailsTitle.text=s.Boss?T("selected.boss"):string.Format(T("selected.stage"),s.Number);enemiesTitle.text=T("enemies");findsTitle.text=T("finds");
+            detailsTitle.text=s.Id.StartsWith("location-09.endless@")?"e-"+s.Number:s.Boss?T("selected.boss"):string.Format(T("selected.stage"),s.Number);enemiesTitle.text=T("enemies");findsTitle.text=T("finds");
             Icons(enemyIcons,enemiesRoot,s.Enemies.GroupBy(x=>GameLocalization.Text(x)).Select(g=>(g.First(),g.Key)).ToList(),T("unknown"),true);
             Icons(findIcons,findsRoot,s.KnownFinds.Select(x=>(x,GameLocalization.Text("item."+x))).ToList(),T(s.UnknownFinds?"unknown.finds":"no.finds"));
             float captionHeight=enemyIcons.Concat(findIcons).Where(x=>x.gameObject.activeSelf&&x.portraitSource!=null).Select(x=>x.CaptionHeight(x.GetComponent<LayoutElement>().preferredWidth)).DefaultIfEmpty(32).Max();

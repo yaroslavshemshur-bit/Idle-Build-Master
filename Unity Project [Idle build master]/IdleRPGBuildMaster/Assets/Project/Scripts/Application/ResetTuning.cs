@@ -10,18 +10,20 @@ namespace IBM.Application
         public IReadOnlyList<ResetUpgradeDefinition> Upgrades {get;}
         readonly Dictionary<string,GameNumber> effects;
         public string Hash {get;}
+        public BalanceCatalog BalanceSource {get;}
         public GameNumber Number(string id)=>effects[id];
         public double Scalar(string id)=>Number(id).ToBoundedDouble();
         public ResetUpgradeDefinition Find(string id){foreach(var d in Upgrades)if(d.Id==id)return d;return null;}
         public static readonly ResetTuning Baseline=Compile(BaselineBalance());
-        ResetTuning(IReadOnlyList<ResetUpgradeDefinition> rows,Dictionary<string,GameNumber> values,string hash)
-        {Upgrades=rows;effects=values;Hash=hash;}
+        ResetTuning(IReadOnlyList<ResetUpgradeDefinition> rows,Dictionary<string,GameNumber> values,BalanceCatalog source)
+        {Upgrades=rows;effects=values;Hash=source.MechanicalHash;BalanceSource=source;}
         public static string LegacyHash=>BaselineBalance(true).MechanicalHash;
         public static BalanceCatalog BaselineBalance(bool legacy=false)
         {
             var values=new List<KeyValuePair<ContentId,BalanceValue>>();
             foreach(var d in ResetRules.All)
             {
+                if(d.Id=="item-stats")continue; // Shares EXP pricing; preserve existing tuning/save hashes.
                 Add(values,"price."+d.Id,d.BasePrice);Add(values,"ratio."+d.Id,legacy&&d.Id=="equipment"?GameNumber.FromInt64(10):legacy&&d.Id=="exp"?GameNumber.Create(15,-1):d.Ratio);Add(values,"cap."+d.Id,GameNumber.FromInt64(legacy&&d.Id=="equipment"?94:d.Cap));
             }
             Add(values,"effect.exp",legacy?GameNumber.Create(15,-1):GameNumber.FromInt64(2));Add(values,"effect.regen",GameNumber.FromInt64(2));
@@ -37,9 +39,10 @@ namespace IBM.Application
             var rows=new List<ResetUpgradeDefinition>();var values=new Dictionary<string,GameNumber>();
             foreach(var d in ResetRules.All)
             {
-                var price=source.Require(new ContentId("reset.price."+d.Id),BalanceValueKind.Number).Number;
-                var ratio=source.Require(new ContentId("reset.ratio."+d.Id),BalanceValueKind.Number).Number;
-                double cap=source.Require(new ContentId("reset.cap."+d.Id),BalanceValueKind.Number).Number.ToBoundedDouble();
+                string pricingId=d.Id=="item-stats"?"exp":d.Id;
+                var price=source.Require(new ContentId("reset.price."+pricingId),BalanceValueKind.Number).Number;
+                var ratio=source.Require(new ContentId("reset.ratio."+pricingId),BalanceValueKind.Number).Number;
+                double cap=source.Require(new ContentId("reset.cap."+pricingId),BalanceValueKind.Number).Number.ToBoundedDouble();
                 if(price.CompareTo(GameNumber.Zero)<=0||ratio.CompareTo(GameNumber.One)<=0||cap<0||cap>int.MaxValue||Math.Truncate(cap)!=cap)
                     throw new InvalidOperationException("Invalid reset price/ratio/cap: "+d.Id);
                 rows.Add(new ResetUpgradeDefinition(d.Id,price,ratio,d.Gate,(int)cap));
@@ -53,7 +56,7 @@ namespace IBM.Application
                     throw new InvalidOperationException("Invalid reset effect: "+id);
                 values.Add(id,n);
             }
-            return new ResetTuning(rows.AsReadOnly(),values,source.MechanicalHash);
+            return new ResetTuning(rows.AsReadOnly(),values,source);
         }
     }
 }

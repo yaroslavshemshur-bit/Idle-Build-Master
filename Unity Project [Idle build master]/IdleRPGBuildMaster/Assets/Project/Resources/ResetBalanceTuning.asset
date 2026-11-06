@@ -234,3 +234,7 @@ MonoBehaviour:
     kind: 0
     coefficient: 5
     exponent: -1
+  - id: endless.reward.step
+    kind: 0
+    coefficient: 135
+    exponent: -2

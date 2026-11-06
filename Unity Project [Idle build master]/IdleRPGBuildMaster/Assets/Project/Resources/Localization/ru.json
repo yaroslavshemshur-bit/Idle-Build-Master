@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key": "location-09", "text": "Зона бесконечности"},
+    {"key": "location-09.endless", "text": "Зона бесконечности"},
+    {"key": "END", "text": "За пределами мира"},
+    {"key": "END.rule", "text": "Проходите новые уровни зоны бесконечности. До e-300: 400 кристаллов и +100% опыта. Далее за каждые 100 уровней: 100 кристаллов. Повторное прохождение награду не даёт."},
+    {"key": "collections.section.endless", "text": "Зона бесконечности"},
+    {"key": "endless.enemy.power", "text": "Сила противника"},
     {"key":"boost.title","text":"Боевой буст"},
     {"key":"boost.damage","text":"Макс. урон ×1,5"},
     {"key":"boost.experience","text":"Боевой опыт ×1,5"},
@@ -1694,6 +1700,8 @@
     {"key":"r05.short.amp.agi","text":"Усиление покупок ловкости за EXP"},
     {"key":"r05.short.dex","text":"Прирост сноровки за EXP"},
     {"key":"r05.short.amp.dex","text":"Усиление покупок сноровки за EXP"},
+    {"key":"reset.upgrade.item-stats.name","text":"Характеристики предметов"},
+    {"key":"reset.upgrade.item-stats.description","text":"Каждый уровень добавляет +0,1 к множителю плоских и процентных бонусов всех предметов. Действует сразу на имеющиеся и будущие предметы. Уникальные свойства не усиливаются."},
     {"key":"reset.upgrade.exp.name","text":"Множитель EXP"},
     {"key":"reset.upgrade.exp.description","text":"Увеличивает EXP, получаемый в следующих боях и за время вне игры. Уже полученные награды и цена продажи вещей не меняются."},
     {"key":"reset.upgrade.str.name","text":"Множитель силы"},

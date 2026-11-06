@@ -18,7 +18,7 @@ namespace IBM.Authoring
             public long crystals;
         }
         [Serializable] public sealed class Track { public string id; public Tier[] tiers; }
-        public int rulesVersion=4;
+        public int rulesVersion=5;
         public Track[] tracks=Array.Empty<Track>();
         public void Apply()
         {

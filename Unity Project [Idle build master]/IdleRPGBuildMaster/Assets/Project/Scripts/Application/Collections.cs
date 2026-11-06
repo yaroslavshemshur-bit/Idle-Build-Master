@@ -48,11 +48,14 @@ namespace IBM.Application
             if(tier<1||tier>rewards.Length||reward==null)throw new ArgumentException("A tier requires one reward.");
             var copy=(CollectionDefinition)MemberwiseClone();copy.rewards=(CollectionTierReward[])rewards.Clone();copy.rewards[tier-1]=reward;copy.Rewards=Array.AsReadOnly(copy.rewards);return copy;
         }
-        public double TierFactor(int tier) => Rewards[tier-1].Factor;
+        public bool Repeats => Id == "END";
+        public long ThresholdAt(int tier) => tier <= Thresholds.Count ? Thresholds[tier-1] : Repeats ? checked(300L + 100L * (tier-Thresholds.Count)) : throw new ArgumentOutOfRangeException(nameof(tier));
+        public CollectionTierReward RewardAt(int tier) => tier <= Rewards.Count ? Rewards[tier-1] : Repeats ? new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,100) : throw new ArgumentOutOfRangeException(nameof(tier));
+        public double TierFactor(int tier) => RewardAt(tier).Factor;
     }
     public static class CollectionRules
     {
-        public const int Version=4;
+        public const int Version=5;
         public const string SpendingId="C025";
         static readonly long[] spendingAmounts = {5,10,20,25,30,40,60,75,100,150,200,0};
         public static bool EarnedCarrySlot(AccountState account)=>Claimed(account,SpendingId)==spendingAmounts.Length;
@@ -98,8 +101,16 @@ namespace IBM.Application
             new CollectionDefinition("M7",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)),
             new CollectionDefinition("M8",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Accuracy,1+2/100d,GameNumber.Create(102,-2))),
             new CollectionDefinition("E1",null,"location-01.stage-08",CollectionBonus.Exp,100,2,15,100,1500,15000) { Section="gear", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,10)).WithReward(5,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
+            EndlessTrack(),
             SpendingTrack(),
         });
+        static CollectionDefinition EndlessTrack()
+        {
+            var d = new CollectionDefinition("END",null,null,CollectionBonus.Exp,100,1,10,20,30,50,75,100,150,200,300) {Section="endless", Offline=false};
+            int[] exp={10,10,20,20,40}; long[] crystals={40,60,80,100,120};
+            for(int i=0;i<5;i++) { d=d.WithReward(i*2+1,new CollectionTierReward(CollectionBonus.Exp,1+exp[i]/100d,GameNumber.Create(100+exp[i],-2))); d=d.WithReward(i*2+2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,crystals[i])); }
+            return d;
+        }
         public static string Signature => string.Join(";",All.Select(d=>d.Id+":"+string.Join(",",d.Thresholds)+":"+string.Join(",",d.SecondaryThresholds??Array.Empty<long>())+":"+string.Join(",",d.Rewards.Select(r=>((int)r.Bonus)+"/"+r.NumberFactor.Coefficient+"/"+r.NumberFactor.Exponent+"/"+r.Crystals))));
         public static void Configure(IReadOnlyList<CollectionDefinition> definitions)
         {
@@ -111,23 +122,23 @@ namespace IBM.Application
         public static readonly string[] NamedItemIds={"hobgoblin-bulwark","quarry-sigil","scout-charm","warden-heart","goblin-warhorn","quarry-mail","raider-blade","citadel-greaves","amber-bough","grove-crown","frostguard","winterstep","sunstone-edge","solar-focus","elder-root","ruin-helm"};
         public static bool IsNamedItem(ContentId id)=>Array.IndexOf(NamedItemIds,id.Value)>=0;
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
-        public static long Counter(AccountState account,string id)=>id==SpendingId?account.Rewards.CrystalsSpent:id=="P1"?account.UnlockedPowers.Count:id=="G2"?account.CollectionHistory.NamedItems.Count:id=="P2"?account.CollectionHistory.BossPowers.Count:id=="P3"?account.CollectionHistory.Builds.Count:id=="P4"?(account.UnlockedPowers.Contains(new ContentId("N31"))?100:0):account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        public static long Counter(AccountState account,string id)=>id=="END"?account.EndlessBest:id==SpendingId?account.Rewards.CrystalsSpent:id=="P1"?account.UnlockedPowers.Count:id=="G2"?account.CollectionHistory.NamedItems.Count:id=="P2"?account.CollectionHistory.BossPowers.Count:id=="P3"?account.CollectionHistory.Builds.Count:id=="P4"?(account.UnlockedPowers.Contains(new ContentId("N31"))?100:0):account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
         public static long SecondaryCounter(AccountState a,string id)=>id=="G2"?a.CollectionHistory.NamedFinds:id=="P1"?a.CollectionHistory.ChosenPowers.Count:0;
         public static int Earned(AccountState account,CollectionDefinition d)
-        {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t && (d.SecondaryThresholds==null||SecondaryCounter(account,d.Id)>=d.SecondaryThresholds[n]))n++;else break;return n;}
+        {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t && (d.SecondaryThresholds==null||SecondaryCounter(account,d.Id)>=d.SecondaryThresholds[n]))n++;else break;return n+(d.Repeats?(int)EndlessProgression.RepeatEarned(account.EndlessBest):0);}
         public static double TrackFactor(AccountState account,CollectionDefinition d)
-        {double f=1;for(int i=1;i<=Claimed(account,d.Id);i++)f+=d.TierFactor(i)-1;return f;}
+        {double f=1;for(int i=1;i<=Math.Min(Claimed(account,d.Id),d.Thresholds.Count);i++)f+=d.TierFactor(i)-1;return f;}
         public static double Factor(AccountState account,CollectionBonus bonus)
-        {double f=1;if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)f+=d.Rewards[i].Factor-1;return f;}
+        {double f=1;if(account!=null)foreach(var d in All)for(int i=0;i<Math.Min(Claimed(account,d.Id),d.Thresholds.Count);i++)if(d.Rewards[i].Bonus==bonus)f+=d.Rewards[i].Factor-1;return f;}
         public static GameNumber FactorNumber(AccountState account,CollectionBonus bonus)
         {
             var result=GameNumber.One;
-            if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)result=result.Add(d.Rewards[i].NumberFactor.Subtract(GameNumber.One));
+            if(account!=null)foreach(var d in All)for(int i=0;i<Math.Min(Claimed(account,d.Id),d.Thresholds.Count);i++)if(d.Rewards[i].Bonus==bonus)result=result.Add(d.Rewards[i].NumberFactor.Subtract(GameNumber.One));
             return result;
         }
         public static bool PortableEquipUnlocked(AccountState account)
-        {if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==CollectionBonus.PortableEquip)return true;return false;}
+        {if(account!=null)foreach(var d in All)for(int i=0;i<Math.Min(Claimed(account,d.Id),d.Thresholds.Count);i++)if(d.Rewards[i].Bonus==CollectionBonus.PortableEquip)return true;return false;}
         public static int Available(AccountState account)
         {int n=0;foreach(var d in All)n+=Earned(account,d)-Claimed(account,d.Id);return n;}
         public static void Validate(AccountState account)
@@ -194,8 +205,8 @@ namespace IBM.Application
         public int Claimed {get;}
         public bool HasCopy {get;}
         public bool SourceImplemented {get;}
-        public double Progress(int tier)=>Math.Min(1,Math.Min((double)Counter/Definition.Thresholds[tier-1],Definition.SecondaryThresholds==null?1:(double)SecondaryCounter/Definition.SecondaryThresholds[tier-1]));
-        public bool Complete=>Claimed==Definition.Thresholds.Count;
+        public double Progress(int tier)=>Math.Min(1,Math.Min((double)Counter/Definition.ThresholdAt(tier),Definition.SecondaryThresholds==null?1:(double)SecondaryCounter/Definition.SecondaryThresholds[tier-1]));
+        public bool Complete=>!Definition.Repeats&&Claimed==Definition.Thresholds.Count;
         public int Available=>Earned-Claimed;
         public CollectionData(CollectionDefinition d,AccountState account,RunState run,ContentCatalog catalog)
         {
@@ -215,7 +226,7 @@ namespace IBM.Application
         public bool PortableEquip {get;}
         static IReadOnlyList<CollectionData> BuildRows(GameState state,ContentCatalog catalog)
         {
-            var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
+            var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)if(!d.Repeats||EndlessProgression.Unlocked(state.Account))rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
         }
         public Dictionary<CollectionBonus,double> Factors {get;}=new Dictionary<CollectionBonus,double>();
         public CollectionsData(GameState state,ContentCatalog catalog):this(BuildRows(state,catalog),CollectionRules.Factor(state.Account,CollectionBonus.Exp),CollectionRules.Factor(state.Account,CollectionBonus.Vitality),CollectionRules.Factor(state.Account,CollectionBonus.Reset),CollectionRules.PortableEquipUnlocked(state.Account))
@@ -247,7 +258,7 @@ namespace IBM.Application
             }
             foreach(var definition in CollectionRules.All)
                 for(int tier=CollectionRules.Claimed(_state.Account,definition.Id)+1;tier<=CollectionRules.Claimed(draft.Account,definition.Id);tier++)
-                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,definition.Rewards[tier-1].Crystals);
+                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,definition.RewardAt(tier).Crystals);
             draft.Account.Rewards.Collections(draft.Account);
             if(RequiresBuildTransition(draft.Combat)&&Enum.GetValues(typeof(CollectionBonus)).Cast<CollectionBonus>().Any(b=>CollectionRules.Factor(_state.Account,b)!=CollectionRules.Factor(draft.Account,b)))
             {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}

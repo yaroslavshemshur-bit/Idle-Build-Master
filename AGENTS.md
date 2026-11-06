@@ -1,8 +1,25 @@
 # Engineering instructions
 
-## Поздний баланс и endless — планирование 2026-11-06
+## Ускоренная проверка с вложением RP — 2026-11-06
 
-Владелец согласовал числовую основу локаций 5–8 и endless; контракт и подробный план — Docs/BalanceWeek/LateCampaignEndless.md. Финал кампании: 1,2 млрд RP, второй перенос за 1 млрд; endless требует мини-билдов врагов с контрмеханиками, не только роста HP. Новая скрытая коллекция: 400 кристаллов и +100% EXP до e-300, далее Endless по100 кристаллов на e-400/500/600… за новые рекорды. Семейства врагов и распределение наград по ступеням в документе пока предложения. Сейчас разрешена только проработка/документация, не код или assets; боты — после проработки всей системы и реализации. Исторические разрешения автономной реализации не открывают эту задачу.
+По просьбе владельца использованы готовые профили с выдачей RP, без повторной подготовки с нуля. Отчёт: Docs/BalanceWeek/AcceleratedBalance20261106.md / .json. С полными 11 силами все три прошли 5–8; с бюджетом финала два завершили e100, третий подтвердил e92. Реинвестиция после e100 проверена до e113. Естественные сборки после настоящего дополнительного ресета дошли до босса6 / 7-1 / 7-5. Незавершённые прогоны остановлены владельцем и не являются найденными пределами. Игровой баланс и пользовательские сейвы не менялись. Новый запуск ботов не входит в завершение отчёта.
+
+
+## Улучшение предметов за ресет — 2026-11-06
+
+Реализовано согласованное item-stats: +0,1 к множителю обычных плоских/процентных аффиксов за уровень, цена и рост как EXP. Действует сразу на все предметы, уникальные свойства не усиливаются. Окна экипировки показывают только итоговые статы. Текущие сейвы совместимы, новая запись уровня по умолчанию 0. Контракт — Docs/BalanceWeek/LateCampaignEndless.md, раздел улучшения предметов; 281 техническая проверка и runtime compile прошли. Предыдущие результаты ботов остаются замером до этого улучшения.
+
+
+
+## Боты поздней кампании — 2026-11-06
+
+Владелец разрешил ботов: сейв задаёт только целевой набор сил. Выполнены 3 подготовки с нуля по 12 ранних ресетов и 6 парных суточных заходов с покупкой статов/сменой экипировки. Естественные сборки остановились в локации 4; принудительные 11 сил — на 6-8. Endless не достигнут, его темп ещё не измерен. Отчёт и числа: Docs/BalanceWeek/EndlessBotRuns20261106.md / .json; инструмент и подготовленные аккаунты — Tools/EndlessBalance/. Игровой баланс не менялся. Это ограниченная диагностика одной стратегии, не полная балансная или Unity-приёмка. Полный импорт старой прокачки/EXP исключён из выводов.
+
+
+
+## Late campaign / endless candidate — 2026-11-06
+
+Owner authorized implementation; current contract: Docs/BalanceWeek/LateCampaignEndless.md. Campaign 5–8 tuning, boss8 RP 1.2B, random endless templates using unchanged player powers, enemy power icons, hidden END collection (400 crystals / +100% EXP, then 100 crystals per 100 new levels) are implemented on feature/late-campaign-endless. Schema10 / CollectionRules5 / saves-endless-v2. Existing saves remain untouched. 259 scoped technical checks and runtime compilation are distinct from pending Unity visual acceptance and later bot balance calibration. Endless economy continues campaign square EXP and level-based flat/percentage affixes in ten-level bands. New item sale EXP equals one original enemy share of the encounter reward, stored at drop time for UI/manual/auto/offline/carryover. Future encounter order must not be persisted. This supersedes the earlier planning-only state for this feature.
 
 ## Локальная аналитика v2 — 2026-11-06
 

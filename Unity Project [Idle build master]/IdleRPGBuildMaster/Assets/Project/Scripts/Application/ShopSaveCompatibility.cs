@@ -15,7 +15,7 @@ namespace IBM.Application
                 var item=batch.Items[i];
                 var affixes=new string[item.AffixIds.Length];
                 for(int j=0;j<affixes.Length;j++)affixes[j]=item.AffixIds[j].Value;
-                result.items[i]=new ItemDto{definitionId=item.DefinitionId.Value,itemLevel=item.ItemLevel,affixIds=affixes,procedural=item.Procedural,rarity=(int)item.Rarity,locked=item.Locked};
+                result.items[i]=new ItemDto{definitionId=item.DefinitionId.Value,itemLevel=item.ItemLevel,saleExp=ItemDto.Sale(item.SaleExp),affixIds=affixes,procedural=item.Procedural,rarity=(int)item.Rarity,locked=item.Locked};
             }
             return result;
         }
@@ -26,7 +26,7 @@ namespace IBM.Application
             {
                 var affixes=new ContentId[item.affixIds.Length];
                 for(int j=0;j<affixes.Length;j++)affixes[j]=new ContentId(item.affixIds[j]);
-                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,AffixIds=affixes,Procedural=item.procedural,Rarity=(ItemRarity)item.rarity,Locked=item.locked});
+                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,SaleExp=item.RestoreSale(),AffixIds=affixes,Procedural=item.procedural,Rarity=(ItemRarity)item.rarity,Locked=item.locked});
             }
             return batch;
         }

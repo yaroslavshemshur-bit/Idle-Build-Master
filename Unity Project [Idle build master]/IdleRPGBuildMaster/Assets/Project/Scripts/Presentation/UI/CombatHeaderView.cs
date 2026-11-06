@@ -14,7 +14,7 @@ namespace IBM.Presentation.UI
         public Image dotTemplate;
         readonly System.Collections.Generic.List<Image> dots=new System.Collections.Generic.List<Image>();
         public static string StageLabel(string prefix,string location,int stage)
-        {int number;return prefix+" "+(int.TryParse(location?.Replace("location-",""),out number)?number.ToString():location)+"-"+stage;}
+        {if(location=="location-09")return "e-"+stage;int number;return prefix+" "+(int.TryParse(location?.Replace("location-",""),out number)?number.ToString():location)+"-"+stage;}
         public void Refresh(int required,long cleared,bool on)
         {
             autoIcon.sprite=on?autoOn:autoOff;
