@@ -249,6 +249,8 @@ namespace IBM.Presentation.UI
                 }
             }
             var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending?attempt.Reward:ads.Offer;
+            // A redeemed offer disappears only after its durable transaction commits.
+            if(offlineWindow.gameObject.activeSelf&&!ads.Pending&&ads.Offer==null)offlineWindow.gameObject.SetActive(false);
             if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();
             RenderOfflineReward(ads,offer);
         }
