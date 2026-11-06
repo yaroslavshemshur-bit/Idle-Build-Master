@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "duration": 2.51,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyAdvertisementCommitFailureKeepsReceiptAtomic(BeforePublish)",
+      "Status": "Passed",
+      "Duration": 0.8126372,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyAdvertisementCommitFailureKeepsReceiptAtomic(AfterPublish)",
+      "Status": "Passed",
+      "Duration": 0.4754699,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyCommitFailureAndCommitThenException(BeforePublish)",
+      "Status": "Passed",
+      "Duration": 0.4185099,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.DailyCommitFailureAndCommitThenException(AfterPublish)",
+      "Status": "Passed",
+      "Duration": 0.385032,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

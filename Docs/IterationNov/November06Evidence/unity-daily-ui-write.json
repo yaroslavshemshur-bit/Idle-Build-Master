@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "duration": 1.44,
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RewardIsVisibleImmediatelyAndPeriodicWriteRecovers(BeforePublish)",
+      "Status": "Passed",
+      "Duration": 0.5914307,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsPersistenceTests.RewardIsVisibleImmediatelyAndPeriodicWriteRecovers(AfterPublish)",
+      "Status": "Passed",
+      "Duration": 0.4493555,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

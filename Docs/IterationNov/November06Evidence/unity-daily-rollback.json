@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "duration": 1.32,
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.SaveFailureCannotPublishClaim(False)",
+      "Status": "Passed",
+      "Duration": 0.5038024,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R12RewardsTests.SaveFailureCannotPublishClaim(True)",
+      "Status": "Passed",
+      "Duration": 0.4118952,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
