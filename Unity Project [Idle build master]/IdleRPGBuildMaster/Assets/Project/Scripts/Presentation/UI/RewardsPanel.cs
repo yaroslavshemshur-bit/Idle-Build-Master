@@ -1,6 +1,6 @@
 using System;
 using System.Globalization;
-using System.Text;
+
 using IBM.Application;
 using TMPro;
 using UnityEngine;
@@ -12,9 +12,9 @@ namespace IBM.Presentation.UI
     public sealed class RewardsPanel:MonoBehaviour
     {
         HeroScreenView view;HeroScreenCatalog catalog;IRewardsScreenPort port;
-        RectTransform overlay,card;TMP_Text heading,body,openLabel,dailyLabel,achievementsLabel,retryLabel;
+        RectTransform overlay,card;TMP_Text heading,body,openLabel,dailyLabel,retryLabel;
         readonly Button[] claims=new Button[2];readonly TMP_Text[] claimLabels=new TMP_Text[2];
-        Button retry;bool achievements;
+        Button retry;
         static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
         static RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
@@ -29,7 +29,6 @@ namespace IBM.Presentation.UI
         {var p=view.GetComponent<RewardsPanel>();if(p==null){p=view.gameObject.AddComponent<RewardsPanel>();p.Build(view,catalog);}return p;}
         public void Bind(IRewardsScreenPort source){port=source;}
         public void Open()=>view.GetComponent<ShopPanel>()?.OpenStore();
-        public void OpenAchievements(){achievements=true;overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}
         void Build(HeroScreenView owner,HeroScreenCatalog skin)
         {
             view=owner;catalog=skin;
@@ -45,7 +44,6 @@ namespace IBM.Presentation.UI
             var close=Button(card,"button_close",()=>overlay.gameObject.SetActive(false),out var closeText);closeText.text="";
             var cr=(RectTransform)close.transform;cr.anchorMin=cr.anchorMax=new Vector2(1,1);cr.pivot=new Vector2(1,1);cr.anchoredPosition=new Vector2(-25,-25);cr.sizeDelta=new Vector2(70,70);
             var daily=Button(card,"button_gold",()=>{overlay.gameObject.SetActive(false);view.GetComponent<ShopPanel>()?.OpenStore();},out dailyLabel);Place((RectTransform)daily.transform,35,115,440,80);
-            var achievement=Button(card,"button_gold",()=>{achievements=true;Refresh();},out achievementsLabel);Place((RectTransform)achievement.transform,490,115,440,80);
             var viewport=Node("RewardsViewport",card);viewport.anchorMin=new Vector2(0,0);viewport.anchorMax=new Vector2(1,1);viewport.offsetMin=new Vector2(35,350);viewport.offsetMax=new Vector2(-35,-220);
             viewport.gameObject.AddComponent<RectMask2D>();var hit=viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;
             var content=Node("Content",viewport);content.anchorMin=new Vector2(0,1);content.anchorMax=new Vector2(1,1);content.pivot=new Vector2(.5f,1);content.sizeDelta=new Vector2(0,1000);
@@ -61,21 +59,11 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;var r=port.ReadRewards();
             heading.text=T("Награды","Rewards")+" • "+r.Balance.ToString(CultureInfo.InvariantCulture)+" ♦";
-            dailyLabel.text=T("Ежедневные","Daily");achievementsLabel.text=T("Достижения","Achievements");retryLabel.text=port.RewardsBusy?T("Проверяем время…","Checking time…"):T("Проверить время","Check time");retry.interactable=!port.RewardsBusy;
-            var text=new StringBuilder();
-            if(achievements)
-            {
-                Line(text,T("Положительные ресеты","Positive resets"),r.PositiveResets,r.PaidResets,AccountRewards.StandardThresholds,AccountRewards.StandardAmounts);
-                Line(text,T("Забеги с победой над боссом","Runs with a boss victory"),r.BossRuns,r.PaidBosses,AccountRewards.StandardThresholds,AccountRewards.StandardAmounts);
-                Line(text,T("Активные дни","Active days"),r.ActiveDays,r.PaidDays,AccountRewards.DayThresholds,AccountRewards.DayAmounts);
-                Line(text,T("Полученные уровни коллекций","Claimed collection tiers"),r.CollectionTiers,r.PaidCollections,AccountRewards.CollectionThresholds,AccountRewards.StandardAmounts);
-            }
-            body.text=text.ToString();body.rectTransform.parent.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Math.Max(650,body.preferredHeight+20));
+            dailyLabel.text=T("Ежедневные","Daily");retryLabel.text=port.RewardsBusy?T("Проверяем время…","Checking time…"):T("Проверить время","Check time");retry.interactable=!port.RewardsBusy;
+            body.text=ErrorText(port.RewardsError);body.rectTransform.parent.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Math.Max(650,body.preferredHeight+20));
             for(int i=0;i<2;i++)claims[i].gameObject.SetActive(false);
-            retry.gameObject.SetActive(!achievements);
+            retry.gameObject.SetActive(true);
         }
-        static void Line(StringBuilder b,string name,long count,long paid,long[] thresholds,long[] amounts)
-        {b.AppendLine(name+": "+count);for(int i=0;i<thresholds.Length;i++)b.Append(thresholds[i]+" → "+amounts[i]+" ♦"+(paid>=thresholds[i]?" ✓":"")+"   ");b.AppendLine();b.AppendLine();}
         static string ErrorText(string error)
         {
             if(string.IsNullOrEmpty(error))return T("Для получения проверяется время через интернет.","Claiming verifies time online.");

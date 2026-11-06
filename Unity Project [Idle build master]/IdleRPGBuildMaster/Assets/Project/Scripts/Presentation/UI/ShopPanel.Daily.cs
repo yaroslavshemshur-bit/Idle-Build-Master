@@ -41,9 +41,6 @@ namespace IBM.Presentation.UI
             dailyAbandon=MakeButton("AbandonDaily",root,out var abandonText);DesignRect((RectTransform)dailyAbandon.transform,193,302,181,32);
             abandonText.text=Daily("abandon");abandonText.fontSizeMin=12;abandonText.fontSizeMax=18;
             dailyAbandon.onClick.AddListener(()=>port.AbandonAd());
-            var achievements=MakeButton("Achievements",root,out var achievementsText);DesignRect((RectTransform)achievements.transform,0,302,181,32);
-            achievementsText.text=Daily("achievements");achievementsText.fontSizeMin=12;achievementsText.fontSizeMax=18;
-            achievements.onClick.AddListener(()=>RewardsPanel.Ensure(view,catalog).OpenAchievements());
             RefreshDailyTiles();
         }
         void RefreshDailyTiles()
@@ -74,7 +71,6 @@ namespace IBM.Presentation.UI
             bool visible=DailyPort?.ReadRewards().TreasuryNotification==true;
             TreasuryBadge(chestButton?.transform,visible);TreasuryBadge(view.crystals?.transform,visible);
             TreasuryBadge(packagesLabel?.transform.parent,visible);
-            TreasuryBadge(view.GetComponent<HeaderRewardView>()?.button?.transform,visible);
         }
     }
 }

@@ -35,7 +35,7 @@ namespace IBM.Presentation
         }
         public void Initialize(GameRoot owner){root=owner;lastMono=Mono();RefreshTime();}
         public void RefreshTime(){if(!busy&&root!=null)StartCoroutine(Synchronize(0));}
-        public void Claim(int kind){if(!busy&&Active&&(kind==1||kind==2))StartCoroutine(Synchronize(kind));}
+        public void Claim(int kind){if(!busy&&Active&&(kind==1||kind==2||kind==3))StartCoroutine(Synchronize(kind));}
         void Update()
         {
             if(root==null||root.PersistenceRecoveryRequired)return;

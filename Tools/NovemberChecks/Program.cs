@@ -114,10 +114,25 @@ foreach(bool adFirst in new[]{false,true}){
  Check(s.ReadRewards().TreasuryNotification&&s.ReadRewards().Balance==10,"one claim keeps badge");
  if(adFirst)Check(Time(1).Status==CommandStatus.Applied,"free after ad");else Ad();
  Check(!s.ReadRewards().TreasuryNotification&&s.ReadRewards().Balance==20,"both daily claims total twenty");
- Check(Time(2).Status==CommandStatus.Rejected,"old activity claim cannot pay");
+ Check(Time(2).Status==CommandStatus.Rejected,"advertisement cannot be claimed without ad");
+ Check(Time(3).Status==CommandStatus.Rejected,"activity cannot pay before fifteen minutes");
  var reloaded=engine.Restore(Saved(s.CaptureAtSafePoint()));
  Check(!reloaded.ReadRewards().TreasuryNotification&&reloaded.ReadRewards().Balance==20,"daily receipts reload");
+ long start=utc;utc+=AccountRewards.RequiredTicks;
+ Check(s.Execute(new RewardTimeCommand(Guid.NewGuid().ToString(),s.ReadView().Revision,start,utc,true,utc,3)).Status==CommandStatus.Applied,"activity pays after fifteen minutes");
+ Check(s.ReadRewards().Balance==35&&s.ReadRewards().ActivityRewardClaimed&&!s.ReadRewards().TreasuryNotification,"activity independent of both shop receipts");
+ s=engine.Restore(Saved(s.CaptureAtSafePoint()));
+ Check(s.ReadRewards().ActivityRewardClaimed&&Time(3).Status==CommandStatus.Rejected&&s.ReadRewards().Balance==35,"activity receipt prevents duplicate after reload");
  utc+=TimeSpan.TicksPerDay;Check(Time(0).Status==CommandStatus.Applied&&s.ReadRewards().TreasuryNotification,"new confirmed day badge");
+ Check(!s.ReadRewards().ActivityRewardClaimed&&s.ReadRewards().ActiveTicks==0,"activity resets on new UTC day");
+}
+{
+ var s=engine.Create(8);long start=Engine.Epoch.Ticks,end=start+AccountRewards.RequiredTicks;
+ CommandResult Activity(bool active,int kind)=>s.Execute(new RewardTimeCommand(Guid.NewGuid().ToString(),s.ReadView().Revision,start,end,active,end,kind));
+ Check(Activity(false,3).Status==CommandStatus.Rejected,"background interval cannot earn activity reward");
+ Check(Activity(true,3).Status==CommandStatus.Applied,"activity can be claimed before shop rewards");
+ Check(s.ReadRewards().Balance==15&&!s.ReadRewards().LoginClaimed&&!s.ReadRewards().ActiveClaimed&&s.ReadRewards().TreasuryNotification,"activity leaves both shop rewards available");
+ Check(Activity(true,1).Status==CommandStatus.Applied&&s.ReadRewards().Balance==25,"shop free reward available after activity");
 }
 foreach(long purchases in new[]{0L,1L,100L}){
  var state=engine.Create(1).CaptureAtSafePoint();state.Run.PendingPowerOffer.Clear();state.Run.PendingPowerChoiceMilestones.Clear();state.Run.ActivePowerOfferMilestoneId=default;

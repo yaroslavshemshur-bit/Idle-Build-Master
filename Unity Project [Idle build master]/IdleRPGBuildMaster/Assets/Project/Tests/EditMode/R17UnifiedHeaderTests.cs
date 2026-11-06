@@ -69,8 +69,8 @@ namespace IBM.Tests.EditMode
             var r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
             r.LoginClaimed=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);Assert.That(HeaderRewardView.Done(r),Is.False);
             r.ActiveTicks=AccountRewards.RequiredTicks;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero,"Timer reaching zero alone is not claim authority");
-            r.ActiveCompleted=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(2));
-            r.ActiveClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.True);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
+            r.ActiveCompleted=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(3));
+            r.ActiveClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.False,"Shop advertisement does not claim activity");r.ActivityRewardClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.True);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
             r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.Done(r),Is.False);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
         }
         [TestCase(0,"15:00")][TestCase(1,"15:00")][TestCase(10000000,"14:59")][TestCase(8999999999,"00:01")][TestCase(9000000000,"00:00")]

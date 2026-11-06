@@ -14,8 +14,8 @@ namespace IBM.Presentation.UI
         public Sprite clock,crystal;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
-        public static int ClaimKind(AccountRewards r)=>!r.LoginClaimed?1:!r.ActiveClaimed?2:0;
-        public static bool Done(AccountRewards r)=>r.LoginClaimed&&r.ActiveClaimed;
+        public static int ClaimKind(AccountRewards r)=>r.ActiveCompleted&&!r.ActivityRewardClaimed?3:0;
+        public static bool Done(AccountRewards r)=>r.ActivityRewardClaimed;
         public static string Countdown(long ticks)
         {long seconds=Math.Max(0,AccountRewards.RequiredTicks-Math.Max(0,ticks)+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
         static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
@@ -24,12 +24,18 @@ namespace IBM.Presentation.UI
         public void Click()
         {
             if(port==null||allowed!=null&&!allowed())return;
-            view.GetComponent<ShopPanel>()?.OpenStore();
+            int kind=ClaimKind(port.ReadRewards());
+            if(kind!=0&&!port.RewardsBusy&&string.IsNullOrEmpty(port.RewardsError)){port.ClaimDaily(kind);return;}
+            InformationPopup.Ensure(view,catalog).Show("daily:header",Information);
             if(!port.RewardsBusy&&!string.IsNullOrEmpty(port.RewardsError))port.CheckRewardTime();
         }
         public InformationContent Information()
         {
-            return new InformationContent(GameLocalization.Text("daily.title"),GameLocalization.Text("daily.utc"),crystal);
+            var r=port.ReadRewards();string body;
+            if(Done(r))body=T("Награды на сегодня получены. Возвращайтесь завтра!","Today's rewards have been collected. Come back tomorrow!");
+            else if(!string.IsNullOrEmpty(port.RewardsError))body=T("Не удалось проверить награду. Проверьте подключение к интернету и попробуйте ещё раз.","We couldn't check your reward. Check your internet connection and try again.");
+            else body=T("Заходите каждый день и проводите в игре 15 минут, чтобы получать кристаллы. Время считается, пока игра открыта и активна.\n\nДо награды: ","Visit every day and spend 15 minutes in the game to earn crystals. Time counts while the game is open and active.\n\nTime remaining: ")+Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
+            return new InformationContent(T("Ежедневные награды","Daily rewards")+" • 15 ♦",body,crystal);
         }
         public void EnsureCompletionIcon()
         {
@@ -54,8 +60,8 @@ namespace IBM.Presentation.UI
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
             if(!(completionIcon is RewardCompletionCheck))EnsureCompletionIcon();
             completionIcon.gameObject.SetActive(done);
-            icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=crystal;
-            label.gameObject.SetActive(false);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
+            icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=ready||done?crystal:clock;
+            label.gameObject.SetActive(!ready&&!done);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             label.fontSizeMax=done?72:40;
             label.color=done?new Color(.08f,.48f,.12f):catalog.ink;
             label.rectTransform.anchorMin=done?Vector2.zero:new Vector2(.06f,.14f);label.rectTransform.anchorMax=done?Vector2.one:new Vector2(.94f,.45f);
