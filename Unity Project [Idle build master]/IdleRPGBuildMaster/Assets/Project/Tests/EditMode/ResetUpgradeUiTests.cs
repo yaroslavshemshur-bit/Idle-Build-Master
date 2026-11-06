@@ -77,7 +77,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.ModeIndex,Is.Zero);hero.RestoreView(view);Assert.That(panel.ModeIndex,Is.Zero);
             });
         }
-        [Test] public void PrepareIsReadOnlyFutureRouteAndPendingChoiceBlocksPurchasesAndPreparation()
+        [Test] public void PrepareIsReadOnlyAndPendingChoiceDoesNotBlockThePreparationRoute()
         {
             WithResetHero((hero,port)=>
             {
@@ -88,7 +88,7 @@ namespace IBM.Tests.EditMode
                 var state=port.session.CaptureAtSafePoint();var milestone=content.Locations.Values.SelectMany(l=>l.Milestones).First(m=>m.Kind==ProgressMilestoneKind.PowerChoice);
                 state.Account.UnlockedPowers.UnionWith(milestone.FixedOfferOptions);state.Run.TriggeredMilestones.Add(milestone.Id);state.Run.PendingPowerChoiceMilestones.Add(milestone.Id);
                 state.Run.PendingPowerOffer.Add(milestone.FixedOfferOptions[0]);Set(state.Run,"ActivePowerOfferMilestoneId",milestone.Id);port.session=new GameSession(state,content);Call(hero,"Refresh");
-                panel.prepare.onClick.Invoke();hero.SelectTab(3);Assert.That(prepares,Is.EqualTo(1));
+                panel.prepare.onClick.Invoke();hero.SelectTab(3);Assert.That(prepares,Is.EqualTo(2));
                 Assert.That(port.session.ReadHeroScreen(balance,1).PowerOffer.Count,Is.EqualTo(1));
                 Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(port.commands,Is.Zero);
             });

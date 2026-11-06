@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "아이템 드롭 없음"},
+    {"key": "world.exp.per.battle", "text": "전투당 경험치: {0}"},
     {"key": "trait.thorns", "text": "가시"},
     {"key": "trait.thorns.description", "text": "확정된 명중 피해의 10%를 반사한 뒤 공격자의 방어를 적용합니다. 맑은 정신은 이 반사를 75% 줄입니다."},
     {"key": "trait.deflect", "text": "편향"},

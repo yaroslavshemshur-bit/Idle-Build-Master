@@ -17,7 +17,7 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
@@ -75,6 +75,13 @@ namespace IBM.Presentation.UI
         {
             var data=root.Session.ReadPendingEquipment(root.Balance);
             return new EquipmentQueueData(data.ContextId,data.Count,data.Candidate==null?null:new EquipmentSwapData(data.Current,data.Candidate,data.SaleExp));
+        }
+        public void SetEquipmentInspection(string contextId,ulong candidateId)
+        {
+            if(candidateId==0){root.Session.SetEquipmentInspection(null,0);return;}
+            var data=root.Session.ReadPendingEquipment(root.Balance);
+            if(data.ContextId==contextId&&data.Candidate?.InstanceId==candidateId)
+                root.Session.SetEquipmentInspection(data.RunId,candidateId);
         }
         public CommandResult DecideEquipment(string contextId,ulong candidateId,bool sell)
         {

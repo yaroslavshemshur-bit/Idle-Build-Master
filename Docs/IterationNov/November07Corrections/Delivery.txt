@@ -1,0 +1,39 @@
+November07Corrections — передача управляющему, 2026-11-07
+
+Ветка: feature/november07-corrections; база dev b2e515b.
+Контракт: Scope.txt. Согласованный эскиз: Preview/world-details-v1.png.
+
+Реализованы все три правки и дополнительное разрешение самого ресета до
+выбора силы. RP имел два прямых запрета PendingPowerChoice — сняты; у покупок
+за кристаллы такого запрета не было. Незабранная сила не выдаётся при ресете.
+Карточка открытого предмета закрепляется, остаток очереди не пересортировывается.
+Награды локаций выводятся из реальных профилей, без изменения правил добычи.
+Добавлены подписи во все 9 языков. Существующий prefab адаптируется в Awake;
+генератор экрана создаёт ту же геометрию.
+
+Проверено в этом worktree:
+- dotnet run --project Tools/November07Checks/November07Checks.csproj --no-restore
+  PASS 109: очередь/закрепление/сохранение/автопродажа, RP x1/x10/max,
+  EXP и кристаллы при выборе силы, пересборка активного боя, атомарный ресет
+  с незабранным предложением, реальные диапазоны добычи/EXP/бонусы/сжатие/endless,
+  отсутствие изменения состояния и RNG при чтении экрана.
+- dotnet run --project Tools/NovemberChecks/NovemberChecks.csproj --no-restore
+  PASS 669 scoped regression assertions.
+- powershell -NoLogo -NoProfile -File Tools/November07Checks/CompileRuntime.ps1
+  Runtime compilation against installed Unity API: 0 warnings / 0 errors.
+  Скрипт рассчитан на этот вложенный worktree и IDE references основного checkout.
+- git diff --check: чисто.
+- Content hash: a76e42cc5dde80986afc199aed8a07a1418a84a715eb85a3eb4ffce1e756658c.
+
+Обновлены ожидания 3 существующих NUnit-тестов ресета; Unity runner не запускался.
+Runtime compile не включает Editor/UI builder и не заменяет Unity import/test.
+Play Mode, игровые скриншоты и устройство в этой проверке не запускались.
+Эскиз не выдаётся за игровой кадр. Визуальная приёмка полного экрана и проверка
+жизненного цикла открытого сравнения в Unity остаются управляющему/владельцу.
+
+Диалог Windows November07Checks.exe на присланном скриншоте был вызван
+необработанным исключением вспомогательной проверки. Исправлены фикстуры и
+добавлен верхний catch: неуспех теперь сообщает FAIL в консоль и exit code 1.
+Игра не была источником этого диалога.
+
+Merge и push не выполнялись. Коммиты пакета: git log dev..HEAD в данной ветке.

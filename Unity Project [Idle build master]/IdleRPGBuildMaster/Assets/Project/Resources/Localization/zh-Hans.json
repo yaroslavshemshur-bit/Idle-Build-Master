@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "不掉落物品"},
+    {"key": "world.exp.per.battle", "text": "每场战斗经验：{0}"},
     {"key": "trait.thorns", "text": "荆棘"},
     {"key": "trait.thorns.description", "text": "反弹结算伤害的10%，然后应用攻击者的防御。清晰心智使此反伤降低75%。"},
     {"key": "trait.deflect", "text": "偏转"},

@@ -12,6 +12,8 @@ namespace IBM.Application
         public bool Boss,Completed,Current,Accessible;
         public IReadOnlyList<string> Enemies,KnownFinds;
         public bool UnknownFinds;
+        public int? MinItemLevel,MaxItemLevel;
+        public GameNumber MinBattleExp,MaxBattleExp;
     }
     public sealed class WorldLocationData
     {
@@ -31,6 +33,53 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        sealed class WorldRewardFacts
+        {
+            public EncounterDefinition MinExp,MaxExp;
+            public int? MinLevel,MaxLevel;
+        }
+        readonly Dictionary<(ContentId stage,int required,long clears,bool repeat),WorldRewardFacts> worldRewardFacts=
+            new Dictionary<(ContentId,int,long,bool),WorldRewardFacts>();
+        WorldRewardFacts RewardFacts(StageDefinition stage,int depth)
+        {
+            int required=StageTraversal.Required(_state.Run,stage,_state.Account);
+            _state.Run.StageRequiredClears.TryGetValue(stage.Id,out long clears);
+            bool repeat=_state.Run.CompletedStages.Contains(stage.Id);
+            var key=(stage.Id,required,repeat?0:Math.Min(clears,required-1),repeat);
+            if(depth==0&&worldRewardFacts.TryGetValue(key,out var cached))return cached;
+            var facts=new WorldRewardFacts();int maxEnemies=depth<=10?1:depth<=30?2:3;
+            IEnumerable<ContentId> ids=stage.EncounterIds;
+            if(depth==0&&!stage.IsBossStage&&stage.EncounterIds.Count>1)
+                ids=repeat?new[]{stage.EncounterIds[stage.EncounterIds.Count-1]}:
+                    Enumerable.Range((int)Math.Min(clears,required-1),required-(int)Math.Min(clears,required-1))
+                        .Select(clear=>stage.EncounterIds[StageTraversal.SourceIndex(stage,required,clear)]).Distinct();
+            foreach(var id in ids)
+            {
+                var encounter=_catalog.Encounters[id];
+                if(depth>0&&encounter.EnemyIds.Count>maxEnemies)continue;
+                if(facts.MinExp==null||encounter.ExpBudget.CompareTo(facts.MinExp.ExpBudget)<0)facts.MinExp=encounter;
+                if(facts.MaxExp==null||encounter.ExpBudget.CompareTo(facts.MaxExp.ExpBudget)>0)facts.MaxExp=encounter;
+                if(!_catalog.RewardProfiles.TryGetValue(id,out var profile))continue;
+                foreach(var roll in profile.Rolls)
+                {
+                    if(roll.Chance<=0||roll.RollCount<=0)continue;
+                    int level=depth>0?EndlessContent.EconomyLevel(depth,_catalog.Balance):roll.ItemLevel;
+                    facts.MinLevel=facts.MinLevel.HasValue?Math.Min(facts.MinLevel.Value,level):level;
+                    facts.MaxLevel=facts.MaxLevel.HasValue?Math.Max(facts.MaxLevel.Value,level):level;
+                }
+            }
+            if(depth==0)worldRewardFacts.Add(key,facts);
+            return facts;
+        }
+        WorldStageData WithRewards(WorldStageData data,StageDefinition stage,int depth=0)
+        {
+            var facts=RewardFacts(stage,depth);
+            data.MinItemLevel=facts.MinLevel;data.MaxItemLevel=facts.MaxLevel;
+            int? preview=depth>0?depth:(int?)null;
+            if(facts.MinExp!=null)data.MinBattleExp=CatalogEncounterRewardPolicy.ComputeExp(facts.MinExp,_state,_catalog,preview);
+            if(facts.MaxExp!=null)data.MaxBattleExp=CatalogEncounterRewardPolicy.ComputeExp(facts.MaxExp,_state,_catalog,preview);
+            return data;
+        }
         private readonly Dictionary<ContentId, (IReadOnlyList<string> enemies, IReadOnlyList<string> finds)> worldFacts = new Dictionary<ContentId, (IReadOnlyList<string>, IReadOnlyList<string>)>();
 
         private (IReadOnlyList<string> enemies, IReadOnlyList<string> finds) StageFacts(StageDefinition stage)
@@ -70,7 +119,7 @@ namespace IBM.Application
                     if(_state.Run.EndlessCleared>0)levels.Add(_state.Run.EndlessCleared);
                     for(int e=Math.Max(1,_state.Run.EndlessLevel-4);e<=Math.Min(frontier,_state.Run.EndlessLevel+5);e++)levels.Add(e);
                     var endless=new List<WorldStageData>();
-                    foreach(int e in levels)endless.Add(new WorldStageData{Id=EndlessProgression.Address(e),LocationId=location.Id.Value,Number=e,Required=1,Clears=e<=_state.Run.EndlessCleared?1:0,Completed=e<=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId)&&e==_state.Run.EndlessLevel,Accessible=EndlessProgression.Accessible(_state.Run),Reason=EndlessProgression.Accessible(_state.Run)?null:"StageNotAccessible",Enemies=Array.Empty<string>(),KnownFinds=Array.Empty<string>()});
+                    foreach(int e in levels)endless.Add(WithRewards(new WorldStageData{Id=EndlessProgression.Address(e),LocationId=location.Id.Value,Number=e,Required=1,Clears=e<=_state.Run.EndlessCleared?1:0,Completed=e<=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId)&&e==_state.Run.EndlessLevel,Accessible=EndlessProgression.Accessible(_state.Run),Reason=EndlessProgression.Accessible(_state.Run)?null:"StageNotAccessible",Enemies=Array.Empty<string>(),KnownFinds=Array.Empty<string>()},_catalog.Stages[EndlessContent.StageId],e));
                     locations.Add(new WorldLocationData{Id=location.Id.Value,Number=++number,Total=frontier,Completed=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId),Accessible=EndlessProgression.Accessible(_state.Run),Stages=endless.AsReadOnly()});
                     continue;
                 }
@@ -85,11 +134,11 @@ namespace IBM.Application
                     bool unknown = known.Count != facts.finds.Count;
                     string reason=WorldStageReason(id);int index=IndexOf(location.StageIds,id);
                     _state.Run.StageRequiredClears.TryGetValue(id,out long clears);
-                    stages.Add(new WorldStageData{Id=id.Value,LocationId=location.Id.Value,Number=stage.IsBossStage?ordinary+1:ordinary,
+                    stages.Add(WithRewards(new WorldStageData{Id=id.Value,LocationId=location.Id.Value,Number=stage.IsBossStage?ordinary+1:ordinary,
                         Boss=stage.IsBossStage,Current=id==_state.Run.SelectedStageId,Completed=_state.Run.CompletedStages.Contains(id),
                         Accessible=reason==null,Reason=reason,RequiredStageId=index>0?location.StageIds[index-1].Value:null,
                         Required=StageTraversal.Required(_state.Run,stage,_state.Account),Clears=clears,
-                        Enemies=facts.enemies,KnownFinds=known.AsReadOnly(),UnknownFinds=unknown});
+                        Enemies=facts.enemies,KnownFinds=known.AsReadOnly(),UnknownFinds=unknown},stage));
                 }
                 locations.Add(new WorldLocationData{Id=location.Id.Value,Number=++number,Total=ordinary,
                     Completed=stages.Count(x=>!x.Boss&&x.Completed),Current=stages.Any(x=>x.Current),

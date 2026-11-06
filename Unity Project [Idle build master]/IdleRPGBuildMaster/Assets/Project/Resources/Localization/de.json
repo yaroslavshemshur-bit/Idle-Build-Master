@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "Keine Gegenstände"},
+    {"key": "world.exp.per.battle", "text": "EXP pro Kampf: {0}"},
     {"key": "trait.thorns", "text": "Dornen"},
     {"key": "trait.thorns.description", "text": "Reflektiert 10% des aufgelösten Trefferschadens, danach wirkt der Schutz des Angreifers. Klarer Geist reduziert dies um 75%."},
     {"key": "trait.deflect", "text": "Umlenkung"},

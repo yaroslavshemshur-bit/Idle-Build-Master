@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "アイテムのドロップなし"},
+    {"key": "world.exp.per.battle", "text": "1戦の経験値：{0}"},
     {"key": "trait.thorns", "text": "棘"},
     {"key": "trait.thorns.description", "text": "確定した命中ダメージの10%を反射し、その後攻撃者の防御を適用します。明晰な心で反射が75%減少します。"},
     {"key": "trait.deflect", "text": "偏向"},

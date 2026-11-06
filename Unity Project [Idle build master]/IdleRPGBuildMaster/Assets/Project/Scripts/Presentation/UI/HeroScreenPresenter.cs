@@ -68,6 +68,7 @@ namespace IBM.Presentation.UI
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
             crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>shop?.OpenStore());
+            (equipmentQueue as IEquipmentInspectionPort)?.SetEquipmentInspection(null,0);
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -83,6 +84,7 @@ namespace IBM.Presentation.UI
         }
         public void BindEquipmentQueue(IEquipmentQueueScreenPort value)
         {
+            (equipmentQueue as IEquipmentInspectionPort)?.SetEquipmentInspection(null,0);
             equipmentQueue=value;queueData=null;swapPreview=false;view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
             Refresh();
@@ -178,6 +180,7 @@ namespace IBM.Presentation.UI
             }
             if(view.equipmentSwap!=null)
             {
+                view.equipmentSwap.VisibilityChanged+=SyncEquipmentInspection;
                 view.equipmentSwap.Inspect+=(title,body)=>ShowCardInformation(view.equipmentSwap.InspectionCard);
                 view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
                 view.equipmentSwap.EquipRequested+=id=>DecideEquipment(id,false);
@@ -361,6 +364,7 @@ namespace IBM.Presentation.UI
         }
         private void ReadEquipmentQueue()
         {
+            SyncEquipmentInspection();
             if(equipmentQueue!=null)
             {
                 var fresh=equipmentQueue.ReadEquipmentQueue();
@@ -370,12 +374,20 @@ namespace IBM.Presentation.UI
                 if(changed&&view.equipmentSwap!=null)view.equipmentSwap.Bind(fresh.Candidate);
                 if(fresh.Count==0&&view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)
                     ShowPanel(GameplayPanel.Equipment);
+                SyncEquipmentInspection();
             }
             if(view.pendingEquipmentCount!=null)
             {
                 view.pendingEquipmentCount.text=queueData?.Count.ToString()??"";
                 view.SetNavigationNotification((int)GameplayPanel.Equipment,queueData?.Count>0);
             }
+        }
+        void SyncEquipmentInspection()
+        {
+            if(!(equipmentQueue is IEquipmentInspectionPort inspection))return;
+            bool visible=view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeInHierarchy;
+            inspection.SetEquipmentInspection(visible?queueData?.ContextId:null,
+                visible?view.equipmentSwap.Data?.Candidate.InstanceId??0:0);
         }
         public bool ShowPowersBrowserPreview(PowersBrowserData data)
         {
@@ -464,7 +476,7 @@ namespace IBM.Presentation.UI
         }
         private void PrepareReset()
         {
-            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset||port.Read(mode).PowerOffer.Count>0)return;
+            if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
             if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();return;}
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));

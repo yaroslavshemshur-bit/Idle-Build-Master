@@ -174,7 +174,6 @@ namespace IBM.Application
             var d=draft.Account.ResetTuning.Find(command.Id);
             if(d==null)return "UnknownResetUpgrade";
             if(draft.Run.RunId!=command.RunId||ResetRules.Level(draft.Account,d.Id)!=command.ExpectedLevel)return "StaleResetUpgrade";
-            if(draft.Run.PendingPowerOffer.Count>0)return "PendingPowerChoice";
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
             if(!ResetRules.Accessible(draft.Account,d))return "ResetUpgradeLocked";
             if(command.Batch!=0&&command.Batch!=1&&command.Batch!=10)return "InvalidResetBatch";

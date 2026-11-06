@@ -67,10 +67,10 @@ namespace IBM.Application
             return new EncounterRewardPlan(exp, items);
         }
 
-        internal static GameNumber ComputeExp(EncounterDefinition encounter, GameState snapshot, ContentCatalog catalog)
+        internal static GameNumber ComputeExp(EncounterDefinition encounter, GameState snapshot, ContentCatalog catalog,int? previewEndlessDepth=null)
         {
             var exp = encounter.ExpBudget;
-            int depth = EndlessProgression.RewardDepth(encounter, snapshot);
+            int depth = previewEndlessDepth??EndlessProgression.RewardDepth(encounter, snapshot);
             if (depth != 0)
             {
                 var level = GameNumber.FromInt64(EndlessContent.EconomyLevel(depth, catalog.Balance));

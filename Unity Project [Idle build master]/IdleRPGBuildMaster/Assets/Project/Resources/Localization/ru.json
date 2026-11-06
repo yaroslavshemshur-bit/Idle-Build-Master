@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "Предметы не выпадают"},
+    {"key": "world.exp.per.battle", "text": "Опыт за бой: {0} EXP"},
     {"key": "trait.thorns", "text": "Шипы"},
     {"key": "trait.thorns.description", "text": "Отражает 10% урона попадания, затем применяется защита атакующего. Ясный разум уменьшает это отражение на 75%."},
     {"key": "trait.deflect", "text": "Перенаправление"},

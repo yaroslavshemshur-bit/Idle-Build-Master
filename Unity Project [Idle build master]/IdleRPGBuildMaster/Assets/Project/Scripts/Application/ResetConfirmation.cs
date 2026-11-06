@@ -53,11 +53,11 @@ namespace IBM.Application
         public bool UnlocksIronConstitution {get;}
         public IReadOnlyList<PowerDescriptionData> Powers {get;}
         public IReadOnlyList<EquippedItemData> Equipment {get;}
-        internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment,bool actionableChoice)
+        internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment)
         {
             RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
-            CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended&&!actionableChoice;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
+            CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
             CarryCapacity=CarryoverRules.Capacity(state);TemporaryCarry=state.Run.TemporaryCarry;var carry=new List<ulong>(state.Run.CarrySelection);carry.Sort();CarrySelected=carry.AsReadOnly();
             UnlocksIronConstitution=state.Account.CompletedRunCount==0&&!state.Account.UnlockedPowers.Contains(new ContentId("P004"));
             Powers=new List<PowerDescriptionData>(powers).AsReadOnly();Equipment=new List<EquippedItemData>(equipment).AsReadOnly();
@@ -114,7 +114,7 @@ namespace IBM.Application
             if(preparationSnapshot!=null&&preparationRevision==_state.Revision&&preparationBalance==balance)return preparationSnapshot;
             var powers=new List<PowerDescriptionData>();var ids=new List<ContentId>(_state.Run.OwnedPowers);ids.Sort();
             foreach(var id in ids)powers.Add(ReadPowerDescription(id.Value));
-            preparationSnapshot=new ResetPreparationData(_state,powers,ReadEquipmentScreen(balance),HasActionablePowerCredit(_state,balance));
+            preparationSnapshot=new ResetPreparationData(_state,powers,ReadEquipmentScreen(balance));
             preparationRevision=_state.Revision;preparationBalance=balance;return preparationSnapshot;
         }
         public ResetResultData ReadResetResult(BalanceCatalog balance)
@@ -133,7 +133,6 @@ namespace IBM.Application
             if(draft.Run.RunId!=command.RunId)return "StaleRun";
             if(!draft.Account.ResetUnlocked)return "ResetLocked";
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
-            if(HasActionablePowerCredit(draft,balance))return "PendingPowerChoice";
             if(string.IsNullOrWhiteSpace(command.NewRunId)||command.NewRunId==command.RunId)return "RunIdNotNew";
             if(draft.Account.CompletedRunCount==long.MaxValue)return "RunCountLimit";
             if(command.ContextId!=ReadResetPreparation(balance).ContextId)return "StaleResetSummary";

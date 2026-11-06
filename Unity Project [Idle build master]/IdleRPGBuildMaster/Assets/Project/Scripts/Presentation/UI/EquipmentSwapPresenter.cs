@@ -34,6 +34,7 @@ namespace IBM.Presentation.UI
         public EquipmentSwapData Data { get; private set; }
         public event Action<ulong> SellRequested,EquipRequested;
         public event Action EquipmentRequested;
+        public event Action VisibilityChanged;
         public event Action<string,string> Inspect;
         public EquipmentCardView InspectionCard {get;private set;}
         bool busy;
@@ -52,8 +53,8 @@ namespace IBM.Presentation.UI
             currentCard.inspect.onClick.AddListener(()=>{InspectionCard=currentCard;Inspect?.Invoke(currentCard.InspectionTitle(),currentCard.InspectionBody());});
             newCard.inspect.onClick.AddListener(()=>{InspectionCard=newCard;Inspect?.Invoke(newCard.InspectionTitle(),newCard.InspectionBody());});
         }
-        void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();}
-        void OnDisable(){GameLocalization.Changed-=Refresh;}
+        void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();VisibilityChanged?.Invoke();}
+        void OnDisable(){GameLocalization.Changed-=Refresh;VisibilityChanged?.Invoke();}
 
         public void Bind(EquipmentSwapData data)
         {
