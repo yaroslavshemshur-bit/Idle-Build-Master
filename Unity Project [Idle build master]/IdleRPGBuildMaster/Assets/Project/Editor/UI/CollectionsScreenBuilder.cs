@@ -29,10 +29,7 @@ namespace IBM.Editor.UI
             c=AssetDatabase.LoadAssetAtPath<CollectionsCatalog>(path);if(c==null){c=ScriptableObject.CreateInstance<CollectionsCatalog>();AssetDatabase.CreateAsset(c,path);}
             c.shared=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
             PrepareVisuals();
-            string[] icons={"goblin","guard","guard","equipment","armor","dex","agi","vit"};
-            var entries=new CollectionsCatalog.Entry[8];
-            for(int i=0;i<8;i++){var id="C00"+(i+1);var icon=c.Icon(id)??Shared.Sprite(icons[i]);entries[i]=new CollectionsCatalog.Entry{id=id,icon=icon,visiblePixels=VisiblePixels(icon)};}
-            c.entries=entries;
+            CollectionIconIntegration.Bind(c);
             var card=BuildCard();var bonus=BuildBonus();var tier=BuildTier();
             var root=Node("CollectionsPanel",null);Skin(root,Shared.Sprite("owner.cream"),.72f);LowerWindowLayout.Window(root);
             var p=root.gameObject.AddComponent<CollectionsPanelPresenter>();p.catalog=c;p.cardPrefab=card;p.bonusPrefab=bonus;p.tierPrefab=tier;

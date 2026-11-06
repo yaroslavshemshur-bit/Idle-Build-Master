@@ -1,0 +1,63 @@
+Docs/IterationNov/StatusEffectsAudit/ActivePowers.csv
+Docs/IterationNov/StatusEffectsAudit/AuthoredEffects.csv
+Docs/IterationNov/StatusEffectsAudit/ChangedFiles.txt
+Docs/IterationNov/StatusEffectsAudit/CoverageEffects.csv
+Docs/IterationNov/StatusEffectsAudit/CoverageEnemyTraits.csv
+Docs/IterationNov/StatusEffectsAudit/CoveragePowers.csv
+Docs/IterationNov/StatusEffectsAudit/CoverageRuntime.csv
+Docs/IterationNov/StatusEffectsAudit/Delivery.txt
+Docs/IterationNov/StatusEffectsAudit/ExistingIconReview.png
+Docs/IterationNov/StatusEffectsAudit/HANDOFF.txt
+Docs/IterationNov/StatusEffectsAudit/ImagePrompts.txt
+Docs/IterationNov/StatusEffectsAudit/PlayMode/Checks.json
+Docs/IterationNov/StatusEffectsAudit/PlayMode/ConsoleAudit.json
+Docs/IterationNov/StatusEffectsAudit/PlayMode/boss-active-en.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/enemy-active-ru.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/fury-deadlines-ru.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/fury-live-ru.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/hero-active-ru.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/hud-ru.png
+Docs/IterationNov/StatusEffectsAudit/PlayMode/momentum-details-ru.png
+Docs/IterationNov/StatusEffectsAudit/RuntimeSources.txt
+Docs/IterationNov/StatusEffectsAudit/Tests/ActiveStateDisplayTests.json
+Docs/IterationNov/StatusEffectsAudit/Tests/ApprovedPowerEngineTests.json
+Docs/IterationNov/StatusEffectsAudit/Tests/CombatParticipantTests.json
+Docs/IterationNov/StatusEffectsAudit/Tests/PowerChoiceIntegrationTests.json
+Tools/IterationNov/Play-StatusEffects.ps1
+Tools/IterationNov/Test-StatusEffects.ps1
+Tools/IterationNov/prepare_status_assets.py
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/accuracy_down.png
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/accuracy_down.png.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/evasion_web.png
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/evasion_web.png.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/focus.png
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/focus.png.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/slow.png
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/slow.png.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/vitality_down.png
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Art/UI/StatusIcons/vitality_down.png.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/StatusEffectsAuditTools.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Editor/StatusEffectsAuditTools.cs.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/de.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/en.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/es.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/fr.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/ja.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/ko.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/pt-BR.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/ru.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Resources/Localization/zh-Hans.json
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ActiveStateQuery.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/ActiveStateQuery.cs.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/CombatParticipantQuery.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Application/HeroScreenQuery.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ActiveStatePresentation.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ActiveStatePresentation.cs.meta
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/ActorHudView.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/CombatParticipantView.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroInformation.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/ActiveStateDisplayTests.cs
+Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Tests/EditMode/ActiveStateDisplayTests.cs.meta

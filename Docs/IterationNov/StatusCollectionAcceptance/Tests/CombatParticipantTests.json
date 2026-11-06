@@ -1,0 +1,125 @@
+{
+  "status": "completed",
+  "duration": 10.03,
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.BossCycleNumbersAndTransitionsFollowAuthoredMechanics",
+      "Status": "Passed",
+      "Duration": 0.4723337,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.DefeatAndEndStopEffectsAndComparisonAndDoNotPersistInspection",
+      "Status": "Passed",
+      "Duration": 1.6569277,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.DownedHeroUsesRealRecoveryAndFrozenEnemyTimers",
+      "Status": "Passed",
+      "Duration": 0.4194108,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.EffectDetailsReturnToSameParticipantAndScrollWithoutRebuildingRows",
+      "Status": "Passed",
+      "Duration": 0.6547944,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ExpectedBlockBypassUsesActualPolicyOutcomesWithoutRng",
+      "Status": "Passed",
+      "Duration": 0.4378047,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.NewFightWithSameIdsCannotReplaceSelectedParticipant",
+      "Status": "Passed",
+      "Duration": 0.6092213,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"ru\",False)",
+      "Status": "Passed",
+      "Duration": 0.8357383,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"en\",False)",
+      "Status": "Passed",
+      "Duration": 0.707173,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1206,2622,\"en\",True)",
+      "Status": "Passed",
+      "Duration": 0.6782334,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrefabLayoutFitsSafeAreaAndRowsFitTheirTexts(1080,1920,\"ru\",True)",
+      "Status": "Passed",
+      "Duration": 0.6949127,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"str\")",
+      "Status": "Passed",
+      "Duration": 0.5000975,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"vit\")",
+      "Status": "Passed",
+      "Duration": 0.3973879,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"agi\")",
+      "Status": "Passed",
+      "Duration": 0.4078477,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.PrimarySourceIconsAreTightAndHeroUsesThemWithoutUvAdjustment(\"dex\")",
+      "Status": "Passed",
+      "Duration": 0.3830286,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(False)",
+      "Status": "Passed",
+      "Duration": 0.4048232,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CombatParticipantTests.ProjectionMatchesCombatProvidersAndDoesNotChangeSave(True)",
+      "Status": "Passed",
+      "Duration": 0.4085958,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

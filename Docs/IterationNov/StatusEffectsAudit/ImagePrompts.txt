@@ -1,0 +1,51 @@
+Built-in image_gen, transparent_background=true. No CLI/API fallback.
+Five separate generation calls; original outputs retained in
+C:/Users/Ya/.codex/generated_images/01a1b179-fb2e-7f62-8282-1b52fc5e0d7a/.
+Final PNGs copied into Assets/Project/Art/UI/StatusIcons/ with stable .meta files,
+Sprite (2D/UI), alpha transparency, clamp, no mipmaps, max size 256, compression.
+Tools/IterationNov/prepare_status_assets.py records source filenames and bindings.
+
+slow.png
+Use case: stylized-concept. One game status icon, a blue boot tightly trapped in
+white spider web: reduced attack speed RATING, not faster movement. Match the
+reference project's chunky cartoon fantasy idle RPG style: very thick dark brown
+outline, clean saturated colors, simple large silhouette, subtle upper-left
+highlights. Genuine transparent background, square 1024x1024, object 80–85% of
+canvas. No letters, numbers, timers, frames, panels, watermarks, glows or smoke.
+Readable at 32–48px.
+
+evasion_web.png
+Use case: stylized-concept. One fantasy idle RPG game status icon: a white feather
+wing firmly tied in purple spiderweb, representing reduced evasion. Large simple
+cartoon silhouette, very thick dark-brown outline, saturated clean purple and
+white, soft upper-left highlights. Transparent background. Object 80% of square
+canvas. No text, numbers, frame, glow, haze or watermark. Readable at 32–48px.
+
+vitality_down.png
+Use case: stylized-concept. One fantasy idle RPG game status icon: a bright red
+heart compressed between two heavy violet iron clamps, representing reduced
+maximum health/vitality. Large simple cartoon silhouette, very thick dark-brown
+outline, saturated red/purple, soft upper-left highlights. Genuine transparent
+background. Object 80% of square canvas. No text, numbers, frame, glow, haze or
+watermark. Readable at 32–48px.
+
+focus.png
+Use case: stylized-concept. One fantasy idle RPG status icon: a golden eye inside
+a crisp red aiming reticle, meaning enemy focused accuracy buff. Very thick dark
+brown outline, saturated red and gold, simple bold cartoon shapes, soft upper-left
+highlight. True transparent background, square canvas, object 80–85% of canvas.
+No text, numbers, frame, glow, smoke, watermark. Readable at 32–48px.
+
+accuracy_down.png
+Use case: stylized-concept. One fantasy idle RPG status icon: a round golden
+archery target with a large jagged crack splitting its center, a short broken red
+arrow resting across it, representing reduced accuracy. Very thick dark brown
+outline, clean bold cartoon shapes, saturated colors, soft upper-left highlight.
+True transparent background. Square canvas, object 80% of canvas. No text,
+numbers, frame, glow, smoke or watermark. Readable at 32–48px.
+
+Existing art reviewed in ExistingIconReview.png. Power images are reused for
+states with the same semantic source. N09 block/evasion and N15 light/heavy use
+distinct silhouettes. Generated slow/evasion/vitality/focus/accuracy images are
+bound explicitly by semantic ID in HeroScreenCatalog.asset. Source identity and
+deadlines remain distinct even when two effects share a slow icon.

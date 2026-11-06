@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -35,6 +36,16 @@ namespace IBM.Application
         public IReadOnlyList<string> Tags {get;internal set;}=Array.Empty<string>();
         public IReadOnlyList<EffectDefinition> Features {get;internal set;}=Array.Empty<EffectDefinition>();
         public bool ClocksPaused {get;internal set;}
+        public IReadOnlyList<HeroStatSource> CurrentSources {get;internal set;}=Array.Empty<HeroStatSource>();
+        public IReadOnlyList<FeatureValueData> FeatureValues {get;internal set;}=Array.Empty<FeatureValueData>();
+    }
+    public readonly struct FeatureValueData
+    {
+        public readonly string Id,Label,Source;
+        public readonly GameNumber Value;
+        public readonly bool Multiplier,Percent;
+        public FeatureValueData(string id,string label,GameNumber value,bool multiplier=false,bool percent=false,string source=null)
+        {Id=id;Label=label;Value=value;Multiplier=multiplier;Percent=percent;Source=source;}
     }
     public sealed partial class GameSession
     {
@@ -96,6 +107,22 @@ namespace IBM.Application
                 result.Add(actor.InstanceId,item);
             }
             if(hero==null)return result;
+            var values=new List<FeatureValueData>();var heroStats=result[hero.InstanceId].Stats;var owned=_state.Run.OwnedPowers;
+            if(owned.Contains(new ContentId("N52")))values.Add(new FeatureValueData("N52","participant.damage",heroStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*heroStats.AttacksPerSecond)))));
+            if(owned.Contains(new ContentId("N44"))&&target!=null)
+            {
+                var evasion=result[target.InstanceId].Stats.Evasion;var cap=balance.Require(new ContentId("combat.hit.max"),BalanceValueKind.Number).Number;
+                var limit=GameNumber.Create(6,-1);var slope=balance.Require(new ContentId("power.tune.N44.penetration_slope"),BalanceValueKind.Number).Number;
+                var bypass=heroStats.Accuracy.CompareRatioTo(evasion,cap)<=0?GameNumber.Zero:
+                    heroStats.Accuracy.CompareRatioTo(evasion,cap.Add(limit.Divide(slope)))>=0?limit:heroStats.Accuracy.Divide(evasion).Subtract(cap).Multiply(slope);
+                values.Add(new FeatureValueData("N44","info.value",bypass,percent:true));
+            }
+            if(owned.Contains(new ContentId("N35")))foreach(var item in _state.Run.Inventory)
+                if(_state.Run.EquippedItems.Values.Contains(item.InstanceId)&&_catalog.Items.TryGetValue(item.DefinitionId,out var definition)&&definition.Slot=="Weapon")
+                {values.Add(new FeatureValueData("N35","info.stacks",GameNumber.FromInt64(item.WeaponKills),source:item.DefinitionId.Value));values.Add(new FeatureValueData("N35","info.value",GameNumber.One.Add(GameNumber.FromInt64(item.WeaponKills).Multiply(GameNumber.Create(2,-2))),multiplier:true));}
+            if(owned.Contains(new ContentId("N66")))values.Add(new FeatureValueData("N66","info.value",GameNumber.FromInt64(2),multiplier:true));
+            foreach(string id in new[]{"N68","N69"})if(owned.Contains(new ContentId(id)))values.Add(new FeatureValueData(id,"r03.field.MinDamage",heroStats.MinDamage));
+            result[hero.InstanceId].FeatureValues=values.AsReadOnly();
             var attackPolicy=new CatalogAttackModifierPolicy(_catalog,_state.Run);
             foreach(var actor in combat.Actors)
             {

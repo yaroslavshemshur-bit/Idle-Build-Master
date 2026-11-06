@@ -1,0 +1,265 @@
+{
+  "status": "completed",
+  "duration": 1.15,
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.CatalogCoversAllCurrentCollectionsWithoutDuplicateArt",
+      "Status": "Passed",
+      "Duration": 0.7779076,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W1\")",
+      "Status": "Passed",
+      "Duration": 0.0151286,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W2\")",
+      "Status": "Passed",
+      "Duration": 0.0004917,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W3\")",
+      "Status": "Passed",
+      "Duration": 0.0003235,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W4\")",
+      "Status": "Passed",
+      "Duration": 0.0002855,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W5\")",
+      "Status": "Passed",
+      "Duration": 0.0003082,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W6\")",
+      "Status": "Passed",
+      "Duration": 0.0002655,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W7\")",
+      "Status": "Passed",
+      "Duration": 0.0004145,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"W8\")",
+      "Status": "Passed",
+      "Duration": 0.0003115,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B1\")",
+      "Status": "Passed",
+      "Duration": 0.0002888,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B2\")",
+      "Status": "Passed",
+      "Duration": 0.0002848,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B3\")",
+      "Status": "Passed",
+      "Duration": 0.0003038,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B4\")",
+      "Status": "Passed",
+      "Duration": 0.0006083,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B5\")",
+      "Status": "Passed",
+      "Duration": 0.0003211,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B6\")",
+      "Status": "Passed",
+      "Duration": 0.0003659,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B7\")",
+      "Status": "Passed",
+      "Duration": 0.0003756,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"B8\")",
+      "Status": "Passed",
+      "Duration": 0.0003642,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"G1\")",
+      "Status": "Passed",
+      "Duration": 0.0002987,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"G2\")",
+      "Status": "Passed",
+      "Duration": 0.0002737,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"G3\")",
+      "Status": "Passed",
+      "Duration": 0.0003676,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"G4\")",
+      "Status": "Passed",
+      "Duration": 0.0003572,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"P1\")",
+      "Status": "Passed",
+      "Duration": 0.0005718,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"P2\")",
+      "Status": "Passed",
+      "Duration": 0.0003077,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"P3\")",
+      "Status": "Passed",
+      "Duration": 0.0003008,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"P4\")",
+      "Status": "Passed",
+      "Duration": 0.0002712,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M1\")",
+      "Status": "Passed",
+      "Duration": 0.0002865,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M2\")",
+      "Status": "Passed",
+      "Duration": 0.0003276,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M3\")",
+      "Status": "Passed",
+      "Duration": 0.0002818,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M4\")",
+      "Status": "Passed",
+      "Duration": 0.0005058,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M5\")",
+      "Status": "Passed",
+      "Duration": 0.0004443,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M6\")",
+      "Status": "Passed",
+      "Duration": 0.000409,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M7\")",
+      "Status": "Passed",
+      "Duration": 0.0003535,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"M8\")",
+      "Status": "Passed",
+      "Duration": 0.0004243,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"E1\")",
+      "Status": "Passed",
+      "Duration": 0.0003828,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"C025\")",
+      "Status": "Passed",
+      "Duration": 0.0003705,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionIconIntegrationTests.EveryCollectionDisplaysItsOwnUncroppedMobileSprite(\"END\")",
+      "Status": "Passed",
+      "Duration": 0.0003039,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

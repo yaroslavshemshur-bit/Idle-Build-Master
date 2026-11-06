@@ -1,0 +1,152 @@
+﻿id,name,power_ids,trigger,operation,recipient,basis,duration_seconds,cooldown_seconds,display_class,localized_format
+P001.strength,Сила,P001,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}.
+P002.agility,Ловкость,P002,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Ловкость ×{magnitude}.
+P003.dexterity,Сноровка,P003,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}.
+P004.vitality,Живучесть,P004,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+P005.block-bypass,Пробивание блока,P005,OnAttack,IgnoreBlock,Legacy,Authored,0,0,action_or_state_check_runtime,Каждая атака имеет {chance}% шанса проигнорировать {percent}% блока цели.
+P005.stun,Оглушение,P005,OnHit,ApplyStatus,Legacy,Authored,1,1,timed_status,При попадании: {chance}% шанса оглушить цель на {duration} с. Перезарядка: {cooldown} с.
+P006.counter,Контратака,P006,OnHitTaken,RepeatAttack,Legacy,Authored,0,0,action_or_state_check_runtime,"Когда по вам попадают, с шансом {chance}% контратакуйте нападавшего."
+P006.initiative,Инициатива,P006,OnEncounterStart,RepeatAttack,Legacy,Authored,0,0,action_or_state_check_runtime,В начале каждого боя выполните одну дополнительную атаку.
+P007.reflect,Отражение,P007,OnHitTaken,DealDamage,Legacy,Authored,0,0,action_or_state_check_runtime,Возвращает атакующему {percent}% урона попадания.
+P007.block-bypass,Пробивание блока,P007,OnAttack,IgnoreBlock,Legacy,Authored,0,0,action_or_state_check_runtime,При атаке игнорируйте {percent}% блока цели.
+P008.max-damage,Макс. урон,P008,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Макс. урон ×{magnitude}.
+P008.min,Силовая хватка,P008,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Мин. урон ×{magnitude}.
+P008.roll,Силовая хватка,P008,OnAttack,RollDamageTwice,Legacy,Authored,0,0,action_or_state_check_runtime,Для обычной атаки бросьте урон дважды и возьмите больший результат.
+P009.accuracy,Меткость,P009,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}.
+P010.self-attack,Самоатака,P010,OnIncomingAttack,RedirectAttack,Legacy,Authored,0,0,action_or_state_check_runtime,Каждая входящая атака имеет {chance}% шанса быть перенаправленной на самого атакующего.
+P010.initiative,Инициатива,P010,OnEncounterStart,RepeatAttack,Legacy,Authored,0,0,action_or_state_check_runtime,В начале каждого боя выполните одну дополнительную атаку.
+item.hobgoblin-bulwark,Оплот хобгоблина,,Passive,ModifyStat,Legacy,Authored,0,0,passive_or_dynamic,
+P011.bypass,Дыхание дракона,P011,OnAttack,IgnoreBlock,HitTarget,Authored,0,0,action_or_state_check_runtime,Каждая атака имеет {chance}% шанса проигнорировать {percent}% блока цели.
+P012.redirect,Подчинение,P012,OnIncomingAttack,RedirectAttack,IncomingSource,Authored,0,0,action_or_state_check_runtime,Каждая входящая атака имеет {chance}% шанса быть перенаправленной на самого атакующего.
+P013.str,Сила,P013,OnHitTaken,ModifyStat,Hero,Authored,5,0,timed_status,Каждое полученное попадание умножает силу на {magnitude} на {duration} с. Множители перемножаются; у каждого свой таймер.
+P014.str,Инстинкт палача,P014,Passive,ModifyStat,Hero,PrimaryMissingHp,0,0,passive_or_dynamic,За каждый 1% недостающего HP текущей цели получайте +{magnitude}% силы. Бонус меняется вместе с её HP; без живой цели бонуса нет.
+P015.agi,Кошачья грация,P015,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Ловкость ×{magnitude}.
+P015.max,Кошачья грация,P015,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Макс. урон ×{magnitude}.
+P016.agi,Паучий инстинкт,P016,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Ловкость ×{magnitude}.
+P016.as,Рейтинг скорости атаки,P016,OnHit,ModifyStat,HitTarget,Authored,1,0,timed_status,При попадании: отдельный шанс {chance}% умножить рейтинг скорости атаки цели на {magnitude} на {duration} с.
+P016.ev,Уклонение,P016,OnHit,ModifyStat,HitTarget,Authored,1,0,timed_status,При попадании: отдельный шанс {chance}% умножить уклонение цели на {magnitude} на {duration} с.
+P017.acc,Орлиный глаз,P017,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}.
+P017.min,Орлиный глаз,P017,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Добавьте к минимальному урону {percent}% текущей меткости, затем примените множители минимального урона."
+P018.str,Каменная форма,P018,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}.
+P018.block,Каменная форма,P018,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}.
+P018.as,Каменная форма,P018,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Рейтинг скорости атаки ×{magnitude}.
+P018.ev,Каменная форма,P018,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+P018.regen,Каменная форма,P018,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}.
+P019.reflect,Шипастая броня,P019,OnHitTaken,DealDamage,IncomingSource,RecipientMitigatedDamage,0,0,action_or_state_check_runtime,"При получении попадания: {chance}% шанса отразить {percent}% урона после вашей защиты, даже если урон превышает оставшееся HP. Защита атакующего затем уменьшает отражённый урон."
+P020.acc,Подавляющее присутствие,P020,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}.
+P020.vit,Подавляющее присутствие,P020,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+P020.debuff,Живучесть,P020,OnHit,ModifyStat,HitTarget,Authored,3,0,timed_status,При попадании: {chance}% шанса умножить живучесть цели на {magnitude} на {duration} с. Множители перемножаются; процент оставшегося HP сохраняется.
+P021.vit,Спокойный страж,P021,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+P021.as,Рейтинг скорости атаки,P021,OnHitTaken,ModifyStat,IncomingSource,Authored,1,0,timed_status,При получении попадания: {chance}% шанса умножить рейтинг скорости атаки атакующего на {magnitude} на {duration} с.
+P022.vit,Средоточие исцеления,P022,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+P022.regen,Средоточие исцеления,P022,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}.
+P022.min,Средоточие исцеления,P022,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Мин. урон ×{magnitude}.
+P022.max,Средоточие исцеления,P022,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Макс. урон ×{magnitude}.
+P023.vit,Кровопийца,P023,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+P023.regen,Кровопийца,P023,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}.
+P023.heal,Кровопийца,P023,OnHit,Heal,Hero,ResolvedDamage,0,0,action_or_state_check_runtime,"При попадании: {chance}% шанса восстановить HP в размере {percent}% урона после защиты цели, включая урон сверх её оставшегося HP. Лечение не воскрешает и не превышает максимальное HP."
+P024.ev,Зеркальная вуаль,P024,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+P024.redirect,Зеркальная вуаль,P024,OnIncomingAttack,ChargedRedirect,IncomingSource,Authored,0,0,action_or_state_check_runtime,"После трёх попаданий по герою следующий попавший удар получает другой живой враг или сам атакующий, если он один. Промах сохраняет заряд."
+P025.regen,Проклятие излучения,P025,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}.
+P025.reflect,Проклятие излучения,P025,OnHitTaken,DealDamage,IncomingSource,RecipientMitigatedDamage,0,0,action_or_state_check_runtime,"При получении попадания отразите {percent}% урона после вашей защиты, включая урон сверх оставшегося HP. Защита атакующего уменьшает отражённый урон."
+P025.bypass,Проклятие излучения,P025,OnAttack,IgnoreBlock,HitTarget,Authored,0,0,action_or_state_check_runtime,При атаке игнорируйте {percent}% блока цели.
+P025.death,Проклятие излучения,P025,OnDeath,DealDamage,PrimaryEnemy,MaxDamage,0,0,action_or_state_check_runtime,При гибели ударьте ближайшего живого врага на {magnitude} × максимальный урон с учётом ещё действовавших усилений. Учитываются защита и пробой блока. Удар поражает одну цель и не запускает ответные эффекты.
+I002.dex,,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+I003.acc,,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+I003.ev,,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+I004.hp,,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+I004.regen,,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.goblin-warhorn,Боевой рог гоблинов,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.quarry-mail,Кольчуга карьера,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.raider-blade,Клинок налётчика,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.citadel-greaves,Поножи цитадели,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.amber-bough,Янтарная ветвь,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.grove-crown,Корона рощи,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.frostguard,Морозная стража,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.winterstep,Зимний шаг,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.sunstone-edge,Лезвие солнечного камня,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.solar-focus,Солнечный фокус,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.elder-root,Древний корень,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+item.ruin-helm,Шлем руин,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,
+N01.block,Удар щитом,N01,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}.
+N01.max,Удар щитом,N01,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Максимальный урон растёт на {magnitude} × блок.
+N01.ev,Удар щитом,N01,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+N04.min,Второе дыхание,N04,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Минимальный урон растёт на {magnitude} × регенерация HP/с.
+N04.block,Второе дыхание,N04,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}.
+N10.max,Выверенный удар,N10,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Максимальный урон растёт на {magnitude} × меткость.
+N10.ev,Выверенный удар,N10,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+A01.str,Размах,A01,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}.
+A01.swing,Размах,A01,OnAttack,HeavySwing,Hero,Authored,0,0,action_or_state_check_runtime,Каждая третья обычная атака наносит максимальный урон. Подготовка следующей атаки дольше на {percent}%.
+A02.agi,Инерция,A02,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Ловкость ×{magnitude}. Каждая обычная атака даёт +15% к частоте атак, до трёх зарядов. Входящее попадание снимает заряды."
+A03.dex,Пристрелка,A03,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Сноровка ×{magnitude}. Каждый промах по той же цели даёт +50% меткости, до трёх зарядов. Попадание или смена цели снимает заряды."
+N31.balance,Равновесие,N31,Passive,BalancePrimaries,Hero,Authored,0,0,passive_or_dynamic,"Сравните силу, живучесть, ловкость и сноровку до бонусов снаряжения и сил, но с купленными уровнями. К наименьшей добавьте половину второй по возрастанию. Вторая характеристика не уменьшается."
+N66.str,Усиление реликвий,N66,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}. Удваивает числовую прибавку уникального свойства каждой надетой именованной вещи.
+N66.vit,Усиление реликвий,N66,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+N66.agi,Усиление реликвий,N66,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Ловкость ×{magnitude}.
+N66.dex,Усиление реликвий,N66,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}.
+N02.str,Брешь,N02,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}.
+N02.breach,Брешь,N02,OnHit,ModifyStat,HitTarget,Authored,4,0,timed_status,Первое попадание героя по каждой цели снижает её блок на 40% на 4 с.
+N03.vit,Укрытие,N03,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+N03.cover,Укрытие,N03,OnIncomingAttack,Cover,Hero,Authored,0,0,action_or_state_check_runtime,При полном здоровье в начале встречи первый полученный удар снимает не более 25% максимального HP.
+N07.dex,Отметина охотника,N07,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}.
+N07.mark,Отметина охотника,N07,OnAttack,HunterMark,Hero,Authored,0,0,action_or_state_check_runtime,"Четыре обычных попадания по одной цели дополнительно снимают 0,4% её максимального HP сквозь блок. Промах снимает один заряд, смена цели — все."
+N59.dex,Печать забвения,N59,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}. Пятое попадание по врагу с двумя и более пассивными силами отключает одну из них до конца встречи.
+enemy.passive.guard,Стойкая защита,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}
+enemy.passive.focus,Боевой фокус,,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Точность ×{magnitude}
+N28.str,Кровавая жатва,N28,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}. После убийства следующее обычное попадание получает бонус урона в 5% максимального HP убитого.
+N30.dex,Сайленс,N30,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}. Первое попадание по каждой цели на 4 с запрещает ей накладывать новые ослабления на героя и усиления на себя.
+N42.block,Глухая оборона,N42,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}. После поглощения старым барьером 10% оставшегося входящего урона превращается в барьер для следующих ударов.
+enemy.cast.slow,Замедление,,OnHit,ModifyStat,HitTarget,Authored,3,0,timed_status,Рейтинг скорости ×{magnitude} · {duration} s
+enemy.cast.focus,Прицеливание,,OnHit,ModifyStat,Caster,Authored,3,0,timed_status,Точность ×{magnitude} · {duration} s
+N09.stance,Смена стойки,N09,OnIncomingAttack,SwitchStance,Hero,Authored,0,0,action_or_state_check_runtime,"Уклонение даёт блок ×5. Попадание, ослабленное блоком, даёт уклонение ×5. Новая стойка заменяет предыдущую."
+N12.ev,Разрыв ритма,N12,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}. Каждую третью обычную атаку каждый враг готовит вдвое дольше.
+N44.acc,Насквозь,N44,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Меткость ×{magnitude}. Избыток меткости сверх потолка попадания даёт пробой блока, максимум 60%."
+N56.ev,Смерч,N56,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+N56.dodge,Смерч,N56,OnEvade,DealDamage,Hero,Authored,0,1,action_or_state_check_runtime,При уклонении ударить атакующего на 150% минимального урона. Не чаще раза в секунду.
+N57.block,Кислотный панцирь,N57,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}.
+N57.acid,Кислотный панцирь,N57,OnHit,ModifyStat,HitTarget,Authored,2,0,timed_status,После трёх попаданий одного врага его блок падает до 20% на 2 с. Счёт возобновляется после окончания эффекта.
+N60.acc,Безошибочный выстрел,N60,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}. При избытке меткости потолок попадания каждой четвёртой обычной атаки повышается до 100%.
+N32.block,Неподъёмный доспех,N32,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Блок ×{magnitude}. На полном HP блок удваивается. По мере потери HP дополнительный блок превращается в частоту атак, вплоть до ×2."
+N35.max,Клятва оружейника,N35,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Макс. урон ×{magnitude}. Каждое убийство добавляет 2% к бонусам надетого в этот момент оружия, включая уникальное свойство. Накопленный бонус закреплён за этим оружием и не переходит на другое при замене."
+N47.vit,Два сердца,N47,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Живучесть ×{magnitude}. Полная полоса HP увеличивает силу в 5 раз. По мере потери HP бонус переходит в ловкость, до ×5."
+N49.ev,Текучее тело,N49,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Уклонение ×{magnitude}.
+N49.block,Текучее тело,N49,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Блок ×{magnitude}.
+N49.tempo,Текучее тело,N49,CombatCondition,ModifyStat,Hero,AttackFrequency,1,0,timed_status,Входящее попадание удваивает фактическую частоту атак на 1 с. Повторное попадание обновляет таймер.
+N51.dex,Слепящая вспышка,N51,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}.
+N51.blind,Слепящая вспышка,N51,CombatCondition,ModifyStat,HitTarget,Authored,2,0,timed_status,После первого ранения за встречу меткость всех живых врагов падает до 30% на 2 с.
+N52.agi,Кинетический удар,N52,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Ловкость ×{magnitude}. Обычный удар получает +8% минимального урона за каждую атаку/с, максимум +120%."
+N53.reserve,Нерастраченный опыт,N53,Passive,ReservePrimaries,Hero,Authored,0,0,passive_or_dynamic,"Свободный опыт даёт силе, живучести, ловкости и сноровке прибавку: 2 × корень пятой степени из запаса опыта. Для каждой характеристики предел — 25% её значения с купленными уровнями, до бонусов снаряжения и сил. Трата опыта уменьшает прибавку."
+N61.agi,Ярость возвращения,N61,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Ловкость ×{magnitude}
+N61.tempo,Ярость возвращения,N61,CombatCondition,ModifyStat,Hero,AttackFrequency,4,0,timed_status,После восстановления частота атак удваивается на 4 с. Новое восстановление обновляет время.
+N63.vit,Ускоренная дуэль,N63,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+N63.hero,Ускоренная дуэль,N63,CombatCondition,ModifyStat,Hero,AttackFrequency,4,0,timed_status,"Первая обычная атака в каждом бою, даже при промахе, умножает вашу частоту атак на {magnitude} на {duration} с."
+N63.enemy,Ускоренная дуэль,N63,CombatCondition,ModifyStat,HitTarget,AttackFrequency,4,0,timed_status,Эта же атака умножает частоту атак цели на {magnitude} на {duration} с.
+N06.pump,Перекачка,N06,OnEncounterStart,PeriodicBarrier,Hero,Authored,0,0,action_or_state_check_runtime,Раз в секунду теряйте 5% текущего HP и добавляйте барьер на 5% максимального HP. Одновременно он вмещает не более 25% максимального HP и исчезает в конце боя. HP расходуется и при полном барьере.
+N08.str,Перехват,N08,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}. Оглушение приближает следующую обычную атаку на половину остатка подготовки врага.
+N11.regen,Сгусток,N11,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}. Избыточное лечение превращается в барьер до 10% максимального HP.
+N13.vit,Незаживающий шрам,N13,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}. При смерти половина недостающего HP текущей цели становится недоступна для лечения до конца встречи.
+N15.agi,Смена оружия,N15,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Ловкость ×{magnitude}. Лёгкая атака готовится на 25% быстрее и при попадании ставит метку. Следующее попадание тяжёлое, с максимальным уроном и 50% пробоя по меченой цели."
+N16.str,Перегрузка,N16,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}. При накоплении пяти временных усилений характеристик расходуйте все такие усиления и оглушите всех живых врагов на 3 с.
+N17.vit,Линька,N17,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Живучесть ×{magnitude}. Восстановление снимает одно вражеское ослабление и уменьшает максимум HP на 10% от исходного до конца боя, максимум два раза."
+N18.dex,Эстафета,N18,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Сноровка ×{magnitude}. Когда поражённая героем цель погибает, её ослабления переходят к следующей цели с остатком срока."
+N19.acc,Эхо приёма,N19,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Меткость ×{magnitude}. Раз за бой повторите через 2 с первый сработавший временный эффект характеристик, оглушение, контратаку или отражение урона. Герой и получатель должны оставаться живы. Заряды «Боевой ярости» и «Пира победителя» не повторяются."
+N20.regen,Кровный договор,N20,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Регенерация ×{magnitude}. Получайте 75% входящего урона после защиты сразу, а оставшиеся 25% — тремя равными частями через 1, 2 и 3 с. Отложенный урон не запускает повторные реакции на попадание."
+N21.vit,Обратный отсчёт,N21,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}. Раз за бой при падении с 20% HP или выше до уровня ниже 20% получите защиту от смерти на 5 с. Убийство врага в это время полностью восстанавливает HP и отменяет отложенную гибель. Иначе отложенный смертельный удар убьёт героя по окончании этих 5 с.
+N25.vit,Быстрое очищение,N25,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}. Длительность временных вражеских ослаблений вдвое меньше.
+N37.regen,Резерв дыхания,N37,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Регенерация ×{magnitude}. При выходе из первого оглушения выполнить пропущенные обычные атаки.
+N39.vit,Откуп,N39,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Живучесть ×{magnitude}. Раз за бой предотвратите смертельный урон и восстановите HP до 25% максимума, автоматически потратив 10% свободного опыта, но не менее 1 опыта. Срабатывает, только если опыта хватает на оплату."
+N40.str,Ломаный клинок,N40,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}. При блокировании 90% обычного удара кровотечение наносит 10% исходного урона за 3 с сквозь блок. Новое обновляет предыдущее.
+N48.vit,Болевая волна,N48,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Живучесть ×{magnitude}.
+N48.regen,Болевая волна,N48,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Регенерация ×{magnitude}. Пока герой жив, каждые 2 с наносите текущей цели отдельный удар в размере 5% недостающего HP героя."
+N54.dex,Долгое послевкусие,N54,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Сноровка ×{magnitude}. Новые временные баффы героя длятся в 1,5 раза дольше."
+N55.acc,Рассечение чар,N55,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}. Каждое третье обычное попадание сокращает на 2 с усиление цели с наибольшим оставшимся временем.
+N58.acc,Ясный разум,N58,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Меткость ×{magnitude}. Вражеское перенаправление не может обратить ваши обычные атаки против вас. Урон от шипов, сработавших на эти атаки, снижен на 75%."
+N62.dex,Отравленное исцеление,N62,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}. Каждое пятое обычное попадание по одному врагу превращает его естественную регенерацию HP в урон на 1 с. У каждого врага свой счётчик попаданий.
+N64.vit,Пир победителя,N64,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Живучесть ×{magnitude}. За убийство +15% базовой живучести на 30 с, до пяти независимых зарядов. Заряды сохраняются между боями забега."
+enemy.cast.weaken,Ослабление точности,,OnHit,ModifyStat,HitTarget,Authored,30,0,timed_status,Точность ×{magnitude} · {duration} s
+N67.str,Боевая ярость,N67,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сила ×{magnitude}.
+N67.fury,Боевая ярость,N67,CombatCondition,ModifyStat,Hero,Authored,4,0,timed_status,"После каждой обычной атаки, включая промах, получите на 4 с заряд, дающий +10% силы. До 10 зарядов с отдельными таймерами. Смерть и конец встречи снимают заряды."
+N68.dex,Ловкая рука,N68,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Сноровка ×{magnitude}.
+N68.minimum,Ловкая рука,N68,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Замените минимальный урон итоговой сноровкой. Если минимум также заменён меткостью, используйте большее значение. При необходимости максимальный урон поднимается до нового минимума."
+N69.accuracy,Безошибочный удар,N69,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,Меткость ×{magnitude}.
+N69.minimum,Безошибочный удар,N69,Passive,ModifyStat,Hero,Authored,0,0,passive_or_dynamic,"Замените минимальный урон итоговой меткостью. Если минимум также заменён сноровкой, используйте большее значение. При необходимости максимальный урон поднимается до нового минимума."

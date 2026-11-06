@@ -73,6 +73,13 @@ namespace IBM.Application
     }
     public readonly struct EffectData
     {
+        public readonly ActiveStateKind Kind;
+        public readonly StateDisposition Disposition;
+        public readonly string IconId, NameId, EndCondition, DetailId;
+        public readonly ulong OwnerId, SourceActorId, TargetId;
+        public readonly GameNumber Amount;
+        public readonly IReadOnlyList<StateDeadline> Deadlines;
+        public double? RemainingSeconds => Kind==ActiveStateKind.Timed || Deadlines?.Count>0 ? Seconds : (double?)null;
         public readonly string Id;
         public readonly int Stacks;
         public readonly double Seconds;
@@ -82,9 +89,15 @@ namespace IBM.Application
         public readonly string SourceId;
         public readonly EffectDefinition Definition;
         public EffectData(string id, int stacks, double seconds, ulong instanceId=0, long createdAt=0,
-            double duration=0, string sourceId=null, EffectDefinition definition=null)
+            double duration=0, string sourceId=null, EffectDefinition definition=null,
+            ActiveStateKind kind=ActiveStateKind.Timed, StateDisposition disposition=StateDisposition.Neutral,
+            string iconId=null,string nameId=null,string endCondition=null,string detailId=null,
+            ulong ownerId=0,ulong sourceActorId=0,ulong targetId=0,GameNumber amount=default,
+            IReadOnlyList<StateDeadline> deadlines=null)
         { Id=id; Stacks=stacks; Seconds=seconds; InstanceId=instanceId; CreatedAt=createdAt;
-          Duration=duration; SourceId=sourceId; Definition=definition; }
+          Duration=duration; SourceId=sourceId; Definition=definition; Kind=kind; Disposition=disposition;
+          IconId=iconId??id; NameId=nameId??id; EndCondition=endCondition; DetailId=detailId;
+          OwnerId=ownerId;SourceActorId=sourceActorId;TargetId=targetId;Amount=amount;Deadlines=deadlines; }
     }
     public readonly struct ActorData
     {
@@ -152,45 +165,12 @@ namespace IBM.Application
             foreach(var stat in new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating})
                 derivedFormulas.Add(resolver.DescribeBase(stat,balance.Contains(new ContentId("combat.hero.regen.base"))?balance.Require(new ContentId("combat.hero.regen.base"),BalanceValueKind.Number).Number:(GameNumber?)null)+(stat==CombatStat.AttackSpeedRating?"\n"+resolver.DescribeFrequency():""));
             var inspections = includeParticipants ? ReadCombatParticipants(balance, target) : null;
+            if(inspections!=null)foreach(var a in combat.Actors)if(a.IsHero)inspections[a.InstanceId].CurrentSources=statSources.AsReadOnly();
             foreach(var actor in combat.Actors)
             {
-                var effects=new List<EffectData>();
-                foreach(var effect in combat.Effects) if(effect.OwnerActorId==actor.InstanceId)
-                {
-                    string source=null;
-                    foreach(var from in combat.Actors)if(from.InstanceId==effect.SourceActorId)
-                    {source=from.IsHero?"hero":from.DefinitionId.Value;break;}
-                    _catalog.Effects.TryGetValue(effect.DefinitionId,out var definition);
-                    effects.Add(new EffectData(effect.DefinitionId.Value,effect.Stacks,
-                        Math.Max(0,(effect.ExpiresAt.Microseconds-InspectionClock(combat,actor.IsHero))/1000000d),
-                        effect.InstanceId,effect.CreatedAt.Microseconds,
-                        Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
-                }
-                if (actor.Life == ActorLifeState.Alive && actor.BleedTicks > 0)
-                {
-                    foreach (var tick in combat.PendingEvents)
-                        if (tick.Kind == ScheduledEventKind.PeriodicTick && tick.DefinitionId.Value == "N40" && tick.Owner.Value == actor.InstanceId)
-                        {
-                            long expiry = tick.Due.Microseconds + (actor.BleedTicks - 1) * 1000000L;
-                            effects.Add(new EffectData("N40",1,Math.Max(0,(expiry-InspectionClock(combat,actor.IsHero))/1000000d),
-                                actor.InstanceId,expiry-3000000L,3,"hero"));
-                            break;
-                        }
-                }
-                if (actor.IsHero)
-                {
-                    var fury = effects.FindAll(e => e.Id == "N67.fury");
-                    if (fury.Count > 0 || combat.Active && actor.Life == ActorLifeState.Alive && run.OwnedPowers.Contains(new ContentId("N67")))
-                    {
-                        // Each charge retains its own expiry in combat. The HUD shows the next one to expire.
-                        double firstExpiry = fury.Count == 0 ? 0 : double.MaxValue;
-                        foreach (var charge in fury) firstExpiry = Math.Min(firstExpiry,charge.Seconds);
-                        effects.RemoveAll(e => e.Id == "N67.fury");
-                        effects.Insert(0,new EffectData("N67.fury",fury.Count,firstExpiry,definition:_catalog.Effects[new ContentId("N67.fury")]));
-                    }
-                }
-                double rate=actor.IsHero?derived.AttacksPerSecond:screenEnemyStats.Resolve(actor).AttacksPerSecond;
-                double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-combat.Time.Microseconds)/1000000d);
+                var effects=ReadActiveStates(actor,balance,target);
+                double rate=actor.IsHero?derived.AttacksPerSecond:screenEnemyStats.Resolve(actor,combat).AttacksPerSecond;
+                double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-InspectionClock(combat,actor.IsHero))/1000000d);
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
                 actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId]));
             }

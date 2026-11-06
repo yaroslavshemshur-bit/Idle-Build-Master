@@ -211,13 +211,11 @@ namespace IBM.Presentation.UI
         {
                 EffectData? live=null;
                 if(model.EncounterActive&&model.EncounterId==encounter&&ReferenceEquals(model.EncounterToken,token))foreach(var actor in model.Actors)if(actor.Id==actorId&&actor.Life!=ActorLifeState.Dead)
-                    foreach(var effect in actor.Effects)if(effect.InstanceId==selected.InstanceId&&effect.CreatedAt==selected.CreatedAt&&effect.Id==selected.Id){live=effect;break;}
+                    foreach(var effect in actor.Effects)if(effect.InstanceId==selected.InstanceId&&effect.CreatedAt==selected.CreatedAt&&effect.Id==selected.Id&&effect.TargetId==selected.TargetId&&
+                        (selected.Definition==null||selected.Deadlines==null||effect.Deadlines.Any(d=>selected.Deadlines.Any(old=>old.InstanceId==d.InstanceId)))){live=effect;break;}
                 var e=live??selected;
-                var content=new InformationContent(catalog.Text(e.Id),EffectDescription(e),catalog.Sprite(e.Id));
-                content.Add(Info("duration"),Seconds(e.Duration)).Add(Info("remaining"),live.HasValue?Seconds(e.Seconds):Info("ended"));
-                content.Add(Info("stacks"),live.HasValue?e.Stacks.ToString():"0");
-                if(!string.IsNullOrEmpty(e.SourceId))content.Source=catalog.Text(e.SourceId);
-                return content;
+                return ActiveStatePresentation.Information(e,live.HasValue,catalog,view.powerChoice?.catalog?.presentation,
+                    id=>{foreach(var a in model.Actors)if(a.Id==id)return catalog.Text(a.Hero?"hero":a.DefinitionId);return Info("ended");});
         }
         public static string EffectDescription(EffectData data)
         {
@@ -225,7 +223,13 @@ namespace IBM.Presentation.UI
             if(data.Definition==null)return Info("effect.description");
             var d=data.Definition;
             var key=data.Id+".format";var text=GameLocalization.Text(key);
-            if(text==key)return Info("effect.description");
+            if(text==key)
+            {
+                if(d.Operation==EffectOperation.ModifyStat)return catalogStat(d.StatTarget)+" "+
+                    (d.StatKind==StatModifierKind.Multiplier?UiNumber.Multiplier(d.Magnitude,GameLocalization.Language):UiNumber.Format(d.Magnitude));
+                var power=data.Id.Split('.')[0]+".description";var description=GameLocalization.Text(power);
+                return description==power?Info("effect.description"):description;
+            }
             return text.Replace("×{magnitude}",UiNumber.Multiplier(d.Magnitude,GameLocalization.Language))
                 .Replace("{magnitude}",UiNumber.Format(d.Magnitude))
                 .Replace("{percent}",UiNumber.Format(d.Magnitude.Multiply(GameNumber.FromInt64(100))))
@@ -233,5 +237,6 @@ namespace IBM.Presentation.UI
                 .Replace("{duration}",(d.Duration.Microseconds/1000000d).ToString("0.#",UiNumber.Culture(GameLocalization.Language)))
                 .Replace("{cooldown}",(d.Cooldown.Microseconds/1000000d).ToString("0.#",UiNumber.Culture(GameLocalization.Language)));
         }
+        static string catalogStat(CombatStat stat)=>GameLocalization.Text((int)stat<4?"r03.primary."+(int)stat:"r03.field."+stat);
     }
 }

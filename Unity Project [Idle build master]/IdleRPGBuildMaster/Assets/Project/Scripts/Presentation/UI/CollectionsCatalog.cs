@@ -29,13 +29,6 @@ namespace IBM.Presentation.UI
         }
         public Sprite DisplayIcon(string id)
         {
-            if(id!="C025"&&CollectionRules.Find(id)!=null)
-            {
-                var track=CollectionRules.Find(id);
-                string mapped=track.Section=="world"?"C001":track.Section=="boss"?"C003":track.Section=="gear"?"C004":track.Section=="powers"?"C012":"C002";
-                return DisplayIcon(mapped);
-            }
-            if(id==CollectionRules.SpendingId)return Resources.Load<Sprite>("CrystalStore/pouch");
             if(displayIcons.TryGetValue(id,out var cached)&&cached!=null)return cached;
             foreach(var e in entries)if(e.id==id)
             {

@@ -1,0 +1,895 @@
+﻿{
+    "status":  "completed",
+    "duration":  71.21,
+    "summary":  {
+                    "total":  126,
+                    "passed":  126,
+                    "failed":  0,
+                    "skipped":  0,
+                    "inconclusive":  0
+                },
+    "results":  [
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N03\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5734613,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N07\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5081111,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N08\")",
+                        "Status":  "Passed",
+                        "Duration":  0.435534,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N11\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4196213,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N12\")",
+                        "Status":  "Passed",
+                        "Duration":  0.438868,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N16\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4237186,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N18\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5165921,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N20\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4776335,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N28\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4183676,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N40\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4162011,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N44\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4305076,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N47\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3976573,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N49\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5416937,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N54\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4057167,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N55\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4257435,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N60\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4639591,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N64\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4240502,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"N67\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5749265,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.CombatAchievementsObserveFactsWithoutOwningTheirReward(\"A02\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4676922,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.EquippingDexterityImmediatelyRecomputesTheReplacementRange(\"N68\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4930829,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.EquippingDexterityImmediatelyRecomputesTheReplacementRange(\"N69\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4192281,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N67",
+                        "Status":  "Passed",
+                        "Duration":  0.625289,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N68",
+                        "Status":  "Passed",
+                        "Duration":  0.6492608,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N69",
+                        "Status":  "Passed",
+                        "Duration":  0.5890094,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N06",
+                        "Status":  "Passed",
+                        "Duration":  0.6060586,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N08",
+                        "Status":  "Passed",
+                        "Duration":  0.5930219,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N11",
+                        "Status":  "Passed",
+                        "Duration":  0.6427298,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N13",
+                        "Status":  "Passed",
+                        "Duration":  0.6695926,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N15",
+                        "Status":  "Passed",
+                        "Duration":  0.5649007,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N16",
+                        "Status":  "Passed",
+                        "Duration":  0.6097171,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N17",
+                        "Status":  "Passed",
+                        "Duration":  0.712136,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N18",
+                        "Status":  "Passed",
+                        "Duration":  0.64939,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N19",
+                        "Status":  "Passed",
+                        "Duration":  0.5821069,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N20",
+                        "Status":  "Passed",
+                        "Duration":  0.6484432,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N21",
+                        "Status":  "Passed",
+                        "Duration":  0.5901298,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N25",
+                        "Status":  "Passed",
+                        "Duration":  0.5689223,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N37",
+                        "Status":  "Passed",
+                        "Duration":  0.7041004,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N39",
+                        "Status":  "Passed",
+                        "Duration":  0.6015991,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N40",
+                        "Status":  "Passed",
+                        "Duration":  0.5733693,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N48",
+                        "Status":  "Passed",
+                        "Duration":  0.5499607,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N54",
+                        "Status":  "Passed",
+                        "Duration":  0.6622754,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N55",
+                        "Status":  "Passed",
+                        "Duration":  0.5798783,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N58",
+                        "Status":  "Passed",
+                        "Duration":  0.5529781,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N62",
+                        "Status":  "Passed",
+                        "Duration":  0.5833302,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N64",
+                        "Status":  "Passed",
+                        "Duration":  0.7963219,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N32",
+                        "Status":  "Passed",
+                        "Duration":  1.0102915,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N35",
+                        "Status":  "Passed",
+                        "Duration":  0.6363678,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N47",
+                        "Status":  "Passed",
+                        "Duration":  0.8228554,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N49",
+                        "Status":  "Passed",
+                        "Duration":  0.6922686,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N51",
+                        "Status":  "Passed",
+                        "Duration":  0.5992314,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N52",
+                        "Status":  "Passed",
+                        "Duration":  0.5549734,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N53",
+                        "Status":  "Passed",
+                        "Duration":  0.591552,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N61",
+                        "Status":  "Passed",
+                        "Duration":  0.5456187,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N63",
+                        "Status":  "Passed",
+                        "Duration":  0.7251614,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N09",
+                        "Status":  "Passed",
+                        "Duration":  0.7048264,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N12",
+                        "Status":  "Passed",
+                        "Duration":  0.5870013,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N44",
+                        "Status":  "Passed",
+                        "Duration":  0.5643568,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N56",
+                        "Status":  "Passed",
+                        "Duration":  0.6301778,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N57",
+                        "Status":  "Passed",
+                        "Duration":  0.5985495,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N60",
+                        "Status":  "Passed",
+                        "Duration":  0.5530669,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N28",
+                        "Status":  "Passed",
+                        "Duration":  0.5241391,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N30",
+                        "Status":  "Passed",
+                        "Duration":  0.5617855,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N42",
+                        "Status":  "Passed",
+                        "Duration":  0.6936889,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N59",
+                        "Status":  "Passed",
+                        "Duration":  0.5337147,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N02",
+                        "Status":  "Passed",
+                        "Duration":  0.5360729,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N03",
+                        "Status":  "Passed",
+                        "Duration":  0.5532824,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N07",
+                        "Status":  "Passed",
+                        "Duration":  0.6351442,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N31",
+                        "Status":  "Passed",
+                        "Duration":  0.5938567,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N66",
+                        "Status":  "Passed",
+                        "Duration":  0.6562277,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_A02",
+                        "Status":  "Passed",
+                        "Duration":  0.7370428,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_A03",
+                        "Status":  "Passed",
+                        "Duration":  0.7729166,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_A01",
+                        "Status":  "Passed",
+                        "Duration":  0.5934615,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N01",
+                        "Status":  "Passed",
+                        "Duration":  0.5653341,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N04",
+                        "Status":  "Passed",
+                        "Duration":  0.6075161,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_N10",
+                        "Status":  "Passed",
+                        "Duration":  0.6123567,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P001",
+                        "Status":  "Passed",
+                        "Duration":  0.7336786,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P002",
+                        "Status":  "Passed",
+                        "Duration":  0.6862755,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P003",
+                        "Status":  "Passed",
+                        "Duration":  0.5971697,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P004",
+                        "Status":  "Passed",
+                        "Duration":  0.5978721,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P005",
+                        "Status":  "Passed",
+                        "Duration":  0.5904531,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P006",
+                        "Status":  "Passed",
+                        "Duration":  0.681648,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P007",
+                        "Status":  "Passed",
+                        "Duration":  0.5815709,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P008",
+                        "Status":  "Passed",
+                        "Duration":  0.5840368,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P009",
+                        "Status":  "Passed",
+                        "Duration":  0.5626497,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P010",
+                        "Status":  "Passed",
+                        "Duration":  0.6522074,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P011",
+                        "Status":  "Passed",
+                        "Duration":  0.5604012,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P012",
+                        "Status":  "Passed",
+                        "Duration":  0.5949795,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P013",
+                        "Status":  "Passed",
+                        "Duration":  0.5927781,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P014",
+                        "Status":  "Passed",
+                        "Duration":  0.7818786,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P015",
+                        "Status":  "Passed",
+                        "Duration":  0.6528526,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P016",
+                        "Status":  "Passed",
+                        "Duration":  0.6051701,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P017",
+                        "Status":  "Passed",
+                        "Duration":  0.5506252,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P018",
+                        "Status":  "Passed",
+                        "Duration":  0.5453298,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P019",
+                        "Status":  "Passed",
+                        "Duration":  0.681535,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P020",
+                        "Status":  "Passed",
+                        "Duration":  0.6252435,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P021",
+                        "Status":  "Passed",
+                        "Duration":  0.6227994,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P022",
+                        "Status":  "Passed",
+                        "Duration":  0.5374907,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P023",
+                        "Status":  "Passed",
+                        "Duration":  0.5472103,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P024",
+                        "Status":  "Passed",
+                        "Duration":  0.6376324,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.Replay_P025",
+                        "Status":  "Passed",
+                        "Duration":  0.5837638,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.FuryClearsOnDeathAndOnEncounterCompletion(True)",
+                        "Status":  "Passed",
+                        "Duration":  0.3930864,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.FuryClearsOnDeathAndOnEncounterCompletion(False)",
+                        "Status":  "Passed",
+                        "Duration":  0.3716197,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.FuryIsPostAttackCapsByReplacingOldestAndExpiresOneChargeAtATime",
+                        "Status":  "Passed",
+                        "Duration":  0.3995215,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.ReactiveAndPeriodicDamageNeverGeneratesFuryCharges(\"P006\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3956322,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.ReactiveAndPeriodicDamageNeverGeneratesFuryCharges(\"P019\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5468803,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.ReactiveAndPeriodicDamageNeverGeneratesFuryCharges(\"N48\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4343687,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.TemporaryFinalDexterityPeakPermanentlyUnlocksHandWithoutOwningIt",
+                        "Status":  "Passed",
+                        "Duration":  0.8152283,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.TwentyOrdinaryAttemptsUnlockFuryWithoutOwningItAndPersistTheFact",
+                        "Status":  "Passed",
+                        "Duration":  0.6142662,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N06\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4406094,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N13\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4006118,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N17\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4394599,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N21\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4199162,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N25\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5029185,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N30\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4259428,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N37\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4464228,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N48\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4395485,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N57\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4087791,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N58\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4482474,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N61\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5299288,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.VictoryAchievementsDoNotRequireTheirRewardPower(\"N63\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4022625,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N68\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4049596,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N69\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3854287,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N68,N69\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3881758,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N69,P017\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3828474,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N68,N10\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4856812,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ApprovedPowerEngineTests.WhirlwindConsumesExactlyTheEffectiveMinimum(\"N69,N04\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4081542,
+                        "Message":  null,
+                        "StackTrace":  null
+                    }
+                ]
+}

@@ -103,7 +103,7 @@ namespace IBM.Tests.EditMode
                 copy.effects.Single(x=>x.id=="P001.strength").magnitude.coefficient="17000000";
                 copy.powerExpModifiers.Single(x=>x.powerId=="P009").multiplier.coefficient="9000000";
                 var session=new GameSession(State(),Compile(copy));GameLocalization.SetLanguage("en");
-                Assert.That(PowerDescriptionText.Format(session.ReadPowerDescription("P005")),Does.Contain("37%").And.Contain("2.5s").And.Contain("4s"));
+                Assert.That(PowerDescriptionText.Format(session.ReadPowerDescription("P005")),Does.Contain("37%").And.Contain("2.5 s").And.Contain("4 s"));
                 Assert.That(PowerDescriptionText.Format(session.ReadPowerDescription("P001")),Does.Contain("×17"));
                 Assert.That(PowerDescriptionText.Format(session.ReadPowerDescription("P009")),Does.Contain("EXP income ×9"));
             }
@@ -317,9 +317,14 @@ namespace IBM.Tests.EditMode
             var current=new GameSession(State(),content);
             Assert.That(current.Execute(Command(current,"P010")).Reason,Is.EqualTo("PowerNotOffered"));
         }
-        [Test] public void OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsAbsoluteHp()
+        [Test] public void OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsHpFraction()
         {
-            var session=new GameSession(State(4),content);
+            var initial=State(4);
+            var prepared=new CatalogEncounterFactory(content,balance,0,1).Prepare(initial).Combat;
+            var wounded=prepared.Actors.Single(x=>x.IsHero);
+            wounded.Hp=wounded.MaxHp.Divide(GameNumber.FromInt64(2));
+            wounded.RegenAnchorHp=wounded.Hp;
+            var session=new GameSession(new GameState(initial.Account,initial.Run,prepared,versions,initial.Random,initial.Offline),content);
             var loop=new CatalogGameplayLoop(session,content,balance,new NearestCombatTargetPolicy(),new WeightedPowerOfferPolicy(content,balance),
                 new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,10000);
             string context=session.ReadHeroScreen(balance,1).PowerOfferContext;
@@ -332,7 +337,8 @@ namespace IBM.Tests.EditMode
             var snapshot=session.CaptureAtSafePoint();
             var expected=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(snapshot.Run,snapshot.Combat,snapshot.Account).MaxHp;
             Assert.That(after.MaxHp,Is.EqualTo(expected));Assert.That(after.MaxHp.CompareTo(hero.MaxHp),Is.GreaterThan(0));
-            Assert.That(after.Hp,Is.EqualTo(hero.Hp));
+            Assert.That(after.Hp.Divide(after.MaxHp).ToBoundedDouble(),Is.EqualTo(hero.Hp.Divide(hero.MaxHp).ToBoundedDouble()).Within(.000001));
+            Assert.That(after.Hp.CompareTo(after.MaxHp),Is.LessThan(0),"Choosing vitality must not heal a wounded hero to full.");
             loop.Advance(SimDuration.FromSeconds(.1));Assert.That(session.CombatMicroseconds,Is.GreaterThan(before));
         }
         sealed class FailedTransition:IEquipmentTransitionPolicy
@@ -387,7 +393,8 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.SelectedId,Is.EqualTo(id));Assert.That(panel.confirm.interactable,Is.True);
                 panel.confirm.onClick.Invoke();panel.confirm.onClick.Invoke();
                 Assert.That(port.calls,Is.EqualTo(1));Assert.That(port.saves,Is.EqualTo(1));Assert.That(port.Read(1).OwnedPowers,Is.EqualTo(new[]{id}));
-                Assert.That(panel.gameObject.activeSelf,Is.False);Assert.That(hero.view.panel.gameObject.activeSelf,Is.True);
+                Assert.That(panel.gameObject.activeSelf,Is.False);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.True);
+                Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Powers));
             });
         }
         [Test] public void InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer()

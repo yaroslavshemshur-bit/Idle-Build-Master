@@ -1,0 +1,304 @@
+{
+  "generation_date": "2026-11-06",
+  "tool": "built-in image_gen",
+  "integrated": false,
+  "export": "1024x1024 RGBA; max visible dimension approximately 870px; alpha preserved; centered geometric resize only",
+  "icons": [
+    {
+      "id": "W1",
+      "name": "Исследователь: Гоблинские окраины",
+      "file": "Final/collection_W1.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Green grassy hill, crooked wooden palisade and small red pennant, two simple stones.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Provided_B1-B8/preview_W1-B8.png"
+    },
+    {
+      "id": "W2",
+      "name": "Исследователь: Железный карьер",
+      "file": "Final/collection_W2.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Large steel pickaxe embedded in angular iron ore boulder, steel gray and ochre, broad metallic veins.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W3",
+      "name": "Исследователь: Перевал налётчиков",
+      "file": "Final/collection_W3.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Two pointed gray-purple cliffs, narrow winding ochre path between, small torn red banner. Forked tall silhouette.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W4",
+      "name": "Исследователь: Пепельная цитадель",
+      "file": "Final/collection_W4.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Massive squat charcoal crenellated tower, orange glowing gate and a few broad ember cracks.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W5",
+      "name": "Исследователь: Янтарная роща",
+      "file": "Final/collection_W5.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Small tree with broad honey-orange crown, short curved trunk and one large amber drop, small grassy base.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W6",
+      "name": "Исследователь: Ледяной рубеж",
+      "file": "Final/collection_W6.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Sharp blue ice crag with large white snow cap, two smaller ice points and small snowy base.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W7",
+      "name": "Исследователь: Солнечные руины",
+      "file": "Final/collection_W7.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: Cream sandstone arch and two pillars with large round golden sun disk over opening, small sandy base.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "W8",
+      "name": "Исследователь: Древние руины",
+      "file": "Final/collection_W8.png",
+      "source": "built-in image_gen",
+      "prompt_spec": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject: One tilted ancient gray monolith, large turquoise angular spiral abstract symbol, moss at top and base.",
+      "prompt_note": "Normalized production specification; image generation calls are recorded in the chat.",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "B1",
+      "name": "Покоритель локации 1",
+      "file": "Final/collection_B1.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B1.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: wooden club, red victory ribbon and green inset stone, diagonal asymmetric silhouette. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B2",
+      "name": "Покоритель локации 2",
+      "file": "Final/collection_B2.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B2.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: heavy squat iron helmet with broad cheek guards, a gold laurel leaf on the right, steel and copper. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B3",
+      "name": "Покоритель локации 3",
+      "file": "Final/collection_B3.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B3.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: two crossed curved silver blades, red ribbon at their crossing, broad X silhouette. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B4",
+      "name": "Покоритель локации 4",
+      "file": "Final/collection_B4.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B4.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: broken jagged black metal crown with orange embers inside, a tiny flame, heavy low silhouette. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B5",
+      "name": "Покоритель локации 5",
+      "file": "Final/collection_B5.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B5.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: single branched trophy antler with a LARGE amber gem at base, dark brown wood and gold, organic forked silhouette. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B6",
+      "name": "Покоритель локации 6",
+      "file": "Final/collection_B6.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B6.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: one large curved ICE FANG with a gold clasp at base, icy blue and white, crescent shape (organic fang, NOT a metal sword). Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B7",
+      "name": "Покоритель локации 7",
+      "file": "Final/collection_B7.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B7.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: round gold SUN SHIELD with broad rays and a small battle dent, radial silhouette. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "B8",
+      "name": "Покоритель локации 8",
+      "file": "Final/collection_B8.png",
+      "source": "built-in image_gen style-transfer variant based on user original; original preserved unchanged",
+      "original": "Provided_B1-B8/collection_B8.png",
+      "style_reference": "Generated/collection_W1.png",
+      "prompt": "Use case: style-transfer. ONE isolated square transparent PNG game icon 1024x1024. Image 1 is EDIT TARGET: a boss victory trophy. Image 2 (grass hill and palisade icon) is STYLE REFERENCE ONLY. Redraw the trophy from image 1 with the painted cartoon fantasy style of image 2: dark chocolate brown confident contours with SAME visual line weight as reference, soft volume shadows, warm saturated palette, bright neat upper-left highlights, large simple readable shapes. Keep the trophy's identity, overall silhouette and color family. Replace overly flat vector fill with gentle painted two-tone volume matching image 2. Do not copy any hill, fence, flag or scenery from image 2. No excessive decoration or extra objects. Subject: one cracked ancient gray STONE MASK with turquoise glow down its central fracture, vertical heavy shape. Center whole trophy within 82-85% of canvas, transparent margins all sides, no cropping. True alpha transparent background. No backdrop, ground, panel frame button text numbers letters IDs watermark checkerboard or huge aura. Readable at 64x64."
+    },
+    {
+      "id": "G1",
+      "name": "Оружейный запас",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for G1: An OPEN chunky orange-brown wooden equipment supply crate, one broad silver sword and one steel helmet visibly protruding. Crate is dominant main object, sword diagonal, helmet round. A simple compact equipment-stock silhouette. Only these three objects.",
+      "file": "Final/collection_G1.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "G2",
+      "name": "Собиратель реликвий",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for G2: An OPEN deep purple velvet-lined small jewelry case with warm golden clasps, one unusual large glowing turquoise amulet and one ancient gold ring displayed inside. Case is dominant object, amulet larger than ring. Few broad clean shapes, restrained local magic glow. Clearly discovered rare artifacts, no swords or crates.",
+      "file": "Final/collection_G2.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "G3",
+      "name": "Легендарное облачение",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for G3: One luxurious GOLDEN BREASTPLATE with a large RED gem in center, small integral symmetrical shoulder plates. Complete symmetrical equipped-armor silhouette. Dominant bright gold, orange shadows, red inset, broad steel gray neck opening. No helmet no case no extra objects.",
+      "file": "Final/collection_G3.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "G4",
+      "name": "Живые реликвии",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for G4: Exactly FOUR distinct LARGE magical artifacts in a tight balanced diamond cluster, a short blade at upper left, gold ring at upper right, turquoise amulet at lower right and purple armored glove at lower left. Four SHORT luminous turquoise links connect neighboring artifacts. No case, no container, no central fifth object, no spark scatter, all four shapes clear at 64px.",
+      "file": "Final/collection_G4.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "E1",
+      "name": "Страж лагеря",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for E1: One warm orange canvas camping TENT with a LARGE steel and blue shield standing in front of entrance, one SMALL orange campfire beside tent. Protected camp emblem, tent dominant triangular form, shield front, fire secondary. No full scenery, no weapons or characters.",
+      "file": "Final/collection_E1.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "P1",
+      "name": "Атлас сил",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for P1: One thick OPEN leather-bound magic BOOK, blank cream pages without writing. Exactly three large floating elemental symbols above book: orange flame, yellow lightning bolt and green leaf. Book dominant, symbols simple broad silhouettes, no text, no micro runes, no other symbols.",
+      "file": "Final/collection_P1.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "P2",
+      "name": "Проверка на практике",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for P2: One broad upright silver SWORD pointing DOWN and touching a small defeated golden CROWN below. Three SMALL magic emblems surround upper sword: red flame, yellow lightning and green leaf. Tight compact victory emblem, sword dominant, crown visibly under sword point, no full combat scene.",
+      "file": "Final/collection_P2.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "P3",
+      "name": "Новый подход",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for P3: Exactly THREE LARGE colorful magic TILES in a compact triangular cluster with simple symbols: red flame tile, blue lightning tile, green leaf tile. Exactly TWO broad curved golden rearrangement ARROWS wrap around cluster. Main idea new combination, chunky fantasy materials and warm dark outlines. No writing.",
+      "file": "Final/collection_P3.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "P4",
+      "name": "Гибкая подготовка",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for P4: One symmetrical four-pointed golden TALISMAN with exactly FOUR equally sized inset gemstones, red at top, blue at right, green at bottom and purple at left. Short broad equal arms, calm restrained gold glow in center, perfectly balanced development. No fifth central gem, no arrows, no text.",
+      "file": "Final/collection_P4.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M1",
+      "name": "Выдержать натиск",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M1: One intact broad dark STEEL BREASTPLATE with three broad RED impact streaks converging from three different sides, left right and top. Strong intact armor chest silhouette, no shield, no damage cracks on breastplate, cool gray metal with upper-left silver highlights. Exactly three clear hit marks, no tiny spark scatter.",
+      "file": "Final/collection_M1.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M2",
+      "name": "На грани",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M2: One cracked HEART nearly entirely DARK charcoal burgundy, only a SMALL bright living RED region at lower right edge and ONE tiny warm spark. Faint cracks, exhausted barely alive health. Heart shape dominant, dark 90% red 10% visually. No metal clamps, no green healing, no percentage or words.",
+      "file": "Final/collection_M2.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M3",
+      "name": "Несокрушимый",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M3: One LARGE bright RUBY RED HEART bound by three broad sturdy IRON CLAMPS, a few large cracks filled with vivid GREEN healing glow. Heart remains mostly bright red unlike a dark dying heart. Solid massive resilient silhouette, local green light only, no red tiny health sliver, no small sparks.",
+      "file": "Final/collection_M3.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M4",
+      "name": "Без единой царапины",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M4: One agile light turquoise and pale blue leather BOOT angled in a quick sidestep, one semi-transparent simple motion echo behind it. One wooden ARROW passes beside boot with clear empty gap, never touching it. Boot main object, airy dynamic evasive silhouette. No shield or heart.",
+      "file": "Final/collection_M4.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M5",
+      "name": "Держать оборону",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M5: One broad reinforced blue and steel SHIELD front-facing, powerful squat stable silhouette, thick gray steel rim. One impact bounces away from shield surface with one LARGE yellow star-shaped spark. Shield intact, no breastplate, no multiple hit streaks, no tiny sparks.",
+      "file": "Final/collection_M5.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M6",
+      "name": "Длинная дуэль",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M6: One large chunky HOURGLASS with golden sand inside and warm wood frame, exactly TWO short crossed silver BLADES behind it. Hourglass dominant vertical silhouette, swords secondary form a short broad X. No numbers no clock dial no extra swords.",
+      "file": "Final/collection_M6.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M7",
+      "name": "Возвращение",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M7: One brilliant orange-red PHOENIX rising UPWARD out of one SMALL mound of gray ASH, wings spread in a compact upward V, big expressive feather masses and golden chest, one simple curved tail. Bird dominant. No tiny feather clutter, no background flames or huge glow, no eggs or other objects.",
+      "file": "Final/collection_M7.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "M8",
+      "name": "Точная серия",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for M8: One round wooden archery TARGET with three broad red and cream concentric rings. Exactly THREE arrows tightly grouped in center, shafts angled to upper right, clear chunky arrow fletchings. Target dominant simple circle, grouped arrows distinct, no writing numbers extra arrows or micro detail.",
+      "file": "Final/collection_M8.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "C025",
+      "name": "Куда ушли кристаллы?",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for C025: One OPEN brown leather coin PURSE, one LARGE purple faceted CRYSTAL flying OUTWARD from its open mouth upper right, one SHORT broad golden curved ARROW clearly showing outward spending direction from purse toward crystal. Purse dominant, crystal secondary. No treasure chest, no coins, no reward sparkles, no text.",
+      "file": "Final/collection_C025.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    },
+    {
+      "id": "END",
+      "name": "За пределами мира",
+      "prompt": "Use case: stylized-concept. Generate ONE separate square 1024x1024 true transparent PNG collection icon for mobile fantasy idle RPG. Input image is STYLE reference ONLY; replace subject. Match its confident dark chocolate brown thick contour, saturated warm colors, large expressive simplified shapes, soft volume shadows with a few clean planes, neat highlights lit from upper left. Hand-painted polished cartoon fantasy, NOT realistic 3D or flat line art. Readable at 64x64, no tiny detail clutter. Main subject centered fills 82-85% canvas, full object with generous transparent margin on all sides. True alpha outside object. No text letters numbers ID watermark checkerboard, no panel button border frame square backdrop, no huge external aura.  Subject for END: One chunky ancient gray STONE PORTAL surrounding a violet and turquoise magical VORTEX. Inside opening a SHORT PATH recedes into one clear GLOWING INFINITY LOOP shape. Dominant solid portal outline with compact-contained magic, few broad simple shapes. No cosmic landscape or full background, no extra floating objects, no writing.",
+      "file": "Final/collection_END.png",
+      "source": "built-in image_gen",
+      "style_reference": "Generated/collection_W1.png"
+    }
+  ]
+}
