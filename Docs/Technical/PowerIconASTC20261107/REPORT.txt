@@ -1,0 +1,84 @@
+ASTC 4×4 для 79 иконок сил — замер APK, 2026-11-07
+
+Запрос владельца: проверить уменьшение APK; масштаб и положение сохранить.
+Сравнение качества до/после отложено явным решением владельца. Проверки
+видимой деградации, Play Mode и физического устройства не выполнялись.
+
+Изменение
+---------
+В PowerIcons.spriteatlas изменены только три поля Android override:
+RGBA32 → ASTC_4x4, Compression Uncompressed → CompressedHQ, quality 50 → 100.
+Default/Windows остаются RGBA32. Max Size 2048, размеры страниц, исходные PNG,
+sprite rect/pivot/PPU, GUID, ссылки и UI-код не менялись. Include in Build ON,
+поворот и polygon tight packing OFF, mipmaps/read-write OFF, padding 4.
+Размерные страницы прежние: 3 × 2048×2048 и 1 × 2048×1024.
+
+Результаты (МБ десятичные; МиБ = 1 048 576 байт)
+---------------------------------------------
+Вариант                                      Байты APK          МБ
+Исходная поставка до атласа                  188 987 691       188,988
+Атлас RGBA32, предыдущий замер               190 004 100       190,004
+Атлас RGBA32, повторный контроль             190 004 100       190,004
+Атлас ASTC 4×4                              182 462 907       182,463
+
+ASTC против контролируемого RGBA32: −7 541 193 байта / −7,541 МБ / −3,969%.
+ASTC против исходной поставки до атласа: −6 524 784 байта / −6,525 МБ / −3,452%.
+Чистый payload атласа: 58 720 256 → 14 680 064 байта (56 → 14 МиБ), −75%.
+Это объём texture data, а не профилирование всей RAM приложения.
+
+Построены Android ARM64 IL2CPP Development, Unity 6000.6.5f1, одним и тем же
+GameBuildWindow.Build. Для контроля RGBA32 временно применён к тому же
+Android override; после контроля возвращён ASTC и повторно выполнена упаковка.
+В процессе обнаружены параллельные правки company/product/package на диске,
+которые Editor при сборке перезаписал своим ранее загруженным состоянием.
+После эксперимента восстановлены замеченные holySheep / Reborn Stronger:
+Idle RPG / com.holysheep.rebornstronger, с синхронизацией Editor API. Они
+оставлены отдельными рабочими изменениями и не включены в коммит оптимизации.
+Измеренные APK создавались одним builder с com.yagames.idlebuildmaster;
+повторный RGBA32 контроль устраняет зависимость от метаданных между днями.
+Контроль APK совпал с предыдущим RGBA32 замером по размеру до байта.
+Native-библиотеки ASTC и контроля совпадают по CRC32 и длинам ZIP entries.
+Сжатые native и DEX/прочие ресурсы имеют одинаковые размеры. Основное
+изменение приходится на sharedassets0; итог APK также включает ZIP headers,
+выравнивание и подписи, поэтому не равен простой разности texture payload.
+
+Проверки
+--------
+BuildReport подтверждает именно 4 ASTC 4x4 Texture2D страницы (14 680 704
+байта с сериализацией), 79 Sprite; исходные текстуры дополнительно не включены.
+474/474 автоматических проверки геометрии: 79 иконок × 3 размера UI ×
+preserveAspect ON/OFF. Сохранены logical rect, pivot, PPU, поворот отсутствует;
+UV/offset дают прежний масштаб и положение в Image. Ни сцены, ни игровые
+объекты не сохранялись. Эта проверка не сравнивает качество изображения.
+В GeometryVerification.json pixelComparisonPerformed=false, visiblePixels=null.
+
+ASTC build Succeeded, 82,65 с; RGBA32 контроль Succeeded, 64,34 с.
+В обоих отчётах Errors 1 / Warnings 1. Единственное error-сообщение проверено
+через BuildReport.steps: "Failed to handle /api/exec request: Main thread
+operation timed out after 5000ms". Это тайм-аут управляющего Pipeline запроса,
+а не ошибка компиляции. Долгая сборка продолжилась и завершилась успешно.
+Служебные изменения шрифтов и URP восстановлены после сборок. В helper также
+добавлено сохранение исходных байтов ProjectSettings.asset для будущих запусков.
+
+Артефакты и воспроизведение
+--------------------------
+ASTC APK:
+Builds/PowerIconASTC-Nov07/Android/20261107-024309-5e7ea9/IdleBuildMaster.apk
+SHA256: a416cf34817b6d17827964116e8e405ad13faee8264352d2928794ab5ccbbade
+RGBA32 контроль и его BuildVerification.json:
+Builds/PowerIconASTC-Nov07/Control-RGBA32/
+Полные BuildReport JSON и APK игнорируются Git; компактные измерения и
+geometry verification находятся рядом с этим отчётом.
+
+Tools/Art/PackPowerIcons.cs — настройки и упаковка (Android ASTC4, quality100).
+Tools/Art/VerifyPowerIconAtlas.cs — ASTC: только геометрия; RGBA32: также pixels.
+Tools/Art/BuildPowerIconOptimization.cs — сборка, результат в format-specific
+Builds каталоге. Для повторного RGBA32 контроля создать пустой файл
+Builds/PowerIconASTC-Nov07/BuildRGBA32Control.flag и вызвать тот же скрипт;
+настройка восстанавливается, flag удаляется. После контроля запустить упаковку.
+Все C# инструменты вызываются Unity Pipeline eval_file в idle Edit Mode.
+Из корня репозитория: node Tools/Art/MeasurePowerIconApk.mjs — измерения из
+фактических APK и BuildReport, включая контроль формата/числа atlas textures.
+
+Изменения остаются в feature/power-icon-space-optimization, без merge в dev.
+Прежний аудит и November07Corrections не включены в коммит этой задачи.

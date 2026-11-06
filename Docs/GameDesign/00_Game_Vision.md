@@ -3,6 +3,12 @@
 **Status:** Draft v0.1  
 **Date:** 2026-09-27
 
+## Working title
+
+Owner decision, 2026-11-07: use **Reborn Stronger: Idle RPG** as the provisional public title. Short form: **Reborn Stronger**. The title remains a working choice, not a final release-name approval.
+
+Idle Build Master remains the internal project/repository name. This naming decision does not change Unity product settings, application identifiers, save paths or existing build names.
+
 ## High concept
 
 A portrait mobile idle RPG about **conscious progression and buildcraft**.

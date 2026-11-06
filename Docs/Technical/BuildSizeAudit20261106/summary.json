@@ -1,0 +1,361 @@
+{
+  "windowsTotalMiB": 630.1151351928711,
+  "assets": [
+    {
+      "platform": "Windows",
+      "count": 3107,
+      "categories": [
+        {
+          "name": "Textures",
+          "bytes": 447846809.6
+        },
+        {
+          "name": "Meshes",
+          "bytes": 0
+        },
+        {
+          "name": "Animations",
+          "bytes": 0
+        },
+        {
+          "name": "Sounds",
+          "bytes": 76083.2
+        },
+        {
+          "name": "Shaders",
+          "bytes": 538009.6
+        },
+        {
+          "name": "Other Assets",
+          "bytes": 27053260.8
+        },
+        {
+          "name": "Levels",
+          "bytes": 675328
+        },
+        {
+          "name": "File headers",
+          "bytes": 290816
+        },
+        {
+          "name": "Total User Assets",
+          "bytes": 476787507.2
+        },
+        {
+          "name": "Complete build size",
+          "bytes": 660707737.6
+        }
+      ]
+    },
+    {
+      "platform": "Android",
+      "count": 3107,
+      "categories": [
+        {
+          "name": "Textures",
+          "bytes": 439458201.6
+        },
+        {
+          "name": "Meshes",
+          "bytes": 0
+        },
+        {
+          "name": "Animations",
+          "bytes": 0
+        },
+        {
+          "name": "Sounds",
+          "bytes": 76083.2
+        },
+        {
+          "name": "Shaders",
+          "bytes": 755200
+        },
+        {
+          "name": "Other Assets",
+          "bytes": 27262976
+        },
+        {
+          "name": "Levels",
+          "bytes": 675328
+        },
+        {
+          "name": "File headers",
+          "bytes": 304537.6
+        },
+        {
+          "name": "Total User Assets",
+          "bytes": 468923187.2
+        },
+        {
+          "name": "Complete build size",
+          "bytes": 1503238553.6
+        }
+      ]
+    }
+  ],
+  "textureCount": 546,
+  "compression": [
+    {
+      "value": "0",
+      "count": 503
+    },
+    {
+      "value": "1",
+      "count": 43
+    }
+  ],
+  "mipmapped": 0,
+  "readable": 0,
+  "groups": [
+    {
+      "path": "Art/UI/ContentExpansion",
+      "count": 91,
+      "bytes": 132410470.40000002,
+      "astc4x4": 36915520,
+      "astc6x6": 16517760,
+      "sourceBytes": 30859326
+    },
+    {
+      "path": "Art/UI/EnemyPortraits",
+      "count": 44,
+      "bytes": 65840742.40000002,
+      "astc4x4": 16486608,
+      "astc6x6": 7355872,
+      "sourceBytes": 21048637
+    },
+    {
+      "path": "Art/UI/HeroScreen",
+      "count": 58,
+      "bytes": 45532774.4,
+      "astc4x4": 12304752,
+      "astc6x6": 5475536,
+      "sourceBytes": 8461249
+    },
+    {
+      "path": "Art/UI/EquipmentIcons",
+      "count": 43,
+      "bytes": 38256537.60000001,
+      "astc4x4": 9586256,
+      "astc6x6": 4290640,
+      "sourceBytes": 32808355
+    },
+    {
+      "path": "Art/UI/PowerChoice",
+      "count": 33,
+      "bytes": 27102924.799999997,
+      "astc4x4": 6805232,
+      "astc6x6": 3031040,
+      "sourceBytes": 2949746
+    },
+    {
+      "path": "Art/UI/EnemySprites",
+      "count": 41,
+      "bytes": 23792128,
+      "astc4x4": 5941120,
+      "astc6x6": 2668464,
+      "sourceBytes": 6889922
+    },
+    {
+      "path": "Art/UI/CombatR16R17",
+      "count": 4,
+      "bytes": 20173107.2,
+      "astc4x4": 6668288,
+      "astc6x6": 2969552,
+      "sourceBytes": 3917361
+    },
+    {
+      "path": "Art/UI/Settings",
+      "count": 30,
+      "bytes": 14740684.800000003,
+      "astc4x4": 3670160,
+      "astc6x6": 1641952,
+      "sourceBytes": 2653831
+    },
+    {
+      "path": "Resources/CrystalStore",
+      "count": 14,
+      "bytes": 8170598.4,
+      "astc4x4": 2055008,
+      "astc6x6": 919552,
+      "sourceBytes": 2405057
+    },
+    {
+      "path": "Resources/HeroStatIcons",
+      "count": 9,
+      "bytes": 7458099.2,
+      "astc4x4": 1885744,
+      "astc6x6": 840496,
+      "sourceBytes": 135244
+    },
+    {
+      "path": "Art/UI/CombatR17Unified",
+      "count": 8,
+      "bytes": 6857216,
+      "astc4x4": 1713184,
+      "astc6x6": 765216,
+      "sourceBytes": 1241646
+    },
+    {
+      "path": "Resources/ResetResult",
+      "count": 1,
+      "bytes": 6291456,
+      "astc4x4": 1577088,
+      "astc6x6": 700928,
+      "sourceBytes": 1013670
+    },
+    {
+      "path": "Art/UI/PowerIcons",
+      "count": 10,
+      "bytes": 5641011.2,
+      "astc4x4": 1413872,
+      "astc6x6": 635440,
+      "sourceBytes": 1303666
+    },
+    {
+      "path": "Resources/OfflineRewardB",
+      "count": 3,
+      "bytes": 4483891.2,
+      "astc4x4": 1472768,
+      "astc6x6": 656416,
+      "sourceBytes": 1466510
+    },
+    {
+      "path": "Resources/FindsIcons",
+      "count": 4,
+      "bytes": 4194304,
+      "astc4x4": 1048576,
+      "astc6x6": 473344,
+      "sourceBytes": 5647682
+    },
+    {
+      "path": "Art/UI/EquipmentScreen",
+      "count": 36,
+      "bytes": 3788492.8000000007,
+      "astc4x4": 962016,
+      "astc6x6": 431840,
+      "sourceBytes": 386348
+    },
+    {
+      "path": "Art/UI/World",
+      "count": 12,
+      "bytes": 3565977.5999999996,
+      "astc4x4": 904768,
+      "astc6x6": 404848,
+      "sourceBytes": 776821
+    },
+    {
+      "path": "Resources/InfoPopup",
+      "count": 9,
+      "bytes": 3278335.9999999995,
+      "astc4x4": 821024,
+      "astc6x6": 368224,
+      "sourceBytes": 188631
+    },
+    {
+      "path": "Art/UI/EquipmentSwap",
+      "count": 3,
+      "bytes": 2628915.2,
+      "astc4x4": 656640,
+      "astc6x6": 293760,
+      "sourceBytes": 499786
+    },
+    {
+      "path": "Art/UI/R21_Shop",
+      "count": 21,
+      "bytes": 2483097.6000000006,
+      "astc4x4": 620160,
+      "astc6x6": 280624,
+      "sourceBytes": 69621
+    },
+    {
+      "path": "Art/UI/ResetScreen",
+      "count": 4,
+      "bytes": 2264883.2,
+      "astc4x4": 565376,
+      "astc6x6": 253616,
+      "sourceBytes": 459664
+    },
+    {
+      "path": "Art/UI/LocationThumbnails",
+      "count": 2,
+      "bytes": 1817600,
+      "astc4x4": 614400,
+      "astc6x6": 274432,
+      "sourceBytes": 1202831
+    },
+    {
+      "path": "Art/UI/CollectionIcons",
+      "count": 35,
+      "bytes": 1087795.2000000002,
+      "astc4x4": 2293760,
+      "astc6x6": 1035440,
+      "sourceBytes": 31233165
+    },
+    {
+      "path": "Resources/RewardedRevive",
+      "count": 1,
+      "bytes": 961945.6,
+      "astc4x4": 239616,
+      "astc6x6": 107328,
+      "sourceBytes": 1021052
+    },
+    {
+      "path": "Resources/CombatBoost",
+      "count": 1,
+      "bytes": 960409.6,
+      "astc4x4": 239616,
+      "astc6x6": 107328,
+      "sourceBytes": 1185000
+    },
+    {
+      "path": "Resources/CombatParticipant",
+      "count": 11,
+      "bytes": 665088.0000000002,
+      "astc4x4": 242048,
+      "astc6x6": 110688,
+      "sourceBytes": 20731
+    },
+    {
+      "path": "Resources/LanguageFlags",
+      "count": 9,
+      "bytes": 336281.60000000003,
+      "astc4x4": 149760,
+      "astc6x6": 67824,
+      "sourceBytes": 6017
+    },
+    {
+      "path": "Art/UI/CombatR18",
+      "count": 1,
+      "bytes": 265216,
+      "astc4x4": 262144,
+      "astc6x6": 118336,
+      "sourceBytes": 591044
+    },
+    {
+      "path": "Art/UI/EffectIcons",
+      "count": 2,
+      "bytes": 249651.2,
+      "astc4x4": 63504,
+      "astc6x6": 28512,
+      "sourceBytes": 73460
+    },
+    {
+      "path": "Art/UI/StatusIcons",
+      "count": 5,
+      "bytes": 153395.2,
+      "astc4x4": 327680,
+      "astc6x6": 147920,
+      "sourceBytes": 5255481
+    },
+    {
+      "path": "Art/UI/Collections",
+      "count": 1,
+      "bytes": 49664,
+      "astc4x4": 12480,
+      "astc6x6": 5760,
+      "sourceBytes": 4044
+    }
+  ],
+  "duplicates": []
+}

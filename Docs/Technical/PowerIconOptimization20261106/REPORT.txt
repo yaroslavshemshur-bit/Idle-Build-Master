@@ -1,0 +1,92 @@
+79 иконок сил: обрезка прозрачного пространства без изменения UI
+2026-11-06. База dev / b2e515b, ветка feature/power-icon-space-optimization.
+
+Условие владельца: сохранить нынешний размер и положение рисунка на экране;
+уменьшать только хранимые текстуры, без ресайза и потери видимых пикселей.
+
+Результат и ограничение
+----------------------
+Подготовлен отдельный кандидат с native SpriteAtlas для 69 power_* из
+ContentExpansion и 10 power_P001–P010 из PowerIcons. Текстурный payload
+75 094 040 → 58 720 256 байт (71,615 → 56 МиБ): минус 15,615 МиБ / 21,8%.
+Это объём RGBA-текстур, не замер памяти всего приложения.
+
+Однако контрольный Android APK стал БОЛЬШЕ:
+  исходная поставка: 188 987 691 байт;
+  выбранный кандидат: 190 004 100 байт;
+  изменение: +1 016 409 байт / +0,54%.
+Уже сжатый ZIP почти не выигрывает от удаления пустых полей. Изменение
+размещения пикселей, разбиения данных и метаданные атласа перекрыли выгоду
+для размера APK. Native-библиотеки и прочие крупные группы APK не выросли;
+регрессия приходится на sharedassets0. Поэтому это кандидат на уменьшение
+объёма текстур, а НЕ принятая оптимизация размера скачивания. В dev не merged.
+Не переносить автоматически как решение исходной задачи уменьшения APK.
+
+Что изменено
+------------
+У 79 .png.meta изменён только spriteMeshType: FullRect → Tight.
+Добавлен Assets/Project/Art/UI/Atlases/PowerIcons.spriteatlas и его .meta.
+Рамки исходных Sprite, pivot, pixelsPerUnit, GUID/fileID, ссылки каталогов,
+размеры RectTransform и UI-код не менялись. Все 79 PNG побитово совпадают
+с исходными SHA256 из предыдущего BuildSizeAudit20261106/audit.json.
+Текстуры хранятся в четырёх страницах: 3 × 2048×2048 и 1 × 2048×1024.
+Формат RGBA32, без lossy compression, ресайза, mipmaps и Read/Write.
+Rotation и polygon tight packing выключены, padding 4, include in build ON.
+Tight source mesh позволяет native packer убрать поля; логическая рамка
+спрайта и textureRectOffset сохраняют прежнее отображение через UI Image.
+Пример N63: логические 512×512 остаются, хранимая область около 384×116.
+
+Проверки
+--------
+Unity 6000.6.5f1, idle Edit Mode; Play Mode и физическое устройство не запускались.
+79/79 PNG unchanged; 79/79 sprites packed, без поворота и смены rect/pivot/PPU.
+GPU readback исходного Texture2D и atlas pages: совпали все 6 357 022 пикселя
+с alpha>0, включая слабые тени/свечение. Проверяются RGBA, а не только alpha.
+Исходник читается через LoadAssetAtPath<Texture2D>, а не Sprite.texture:
+после binding последнее уже указывает на atlas page.
+474 проверки UI Image.OnPopulateMesh: 79 иконок × 3 размера (64×64,
+191×127, 250×250) × preserveAspect ON/OFF. Affine mapping UI↔исходные пиксели
+совпадает с atlas UV↔textureRectOffset; масштаб/смещение сохранены.
+Это автоматические проверки, не визуальная/device-приёмка владельцем.
+
+Контрольный Android ARM64 IL2CPP Development — Succeeded, 121,35 с,
+BuildResult: Errors 2 / Warnings 1. Во время BuildPlayer два CLI-запроса
+превысили main-thread лимит Pipeline 5 с; не считать их ошибками компиляции
+или причиной неуспешной сборки. Плеер не запускался.
+BuildReport подтверждает 4 Texture2D atlas pages и 79 Sprite; исходные
+79 Texture2D дополнительно не попадают в player. Runtime/API/баланс не менялись.
+
+Дополнительно проверен вариант прямоугольных контуров по alpha>0 с запасом
+2 пикселя. Те же pixel/geometry checks прошли; APK 191 568 606 байт — хуже.
+Этот вариант полностью удалён из исходников; возвращён первоначальный
+проверенный вариант Tight. Второй билд Succeeded, 34,12 с, Errors 1 /
+Warnings 1. Его единственная ошибка в BuildReport.steps.messages — именно
+тайм-аут Pipeline, текст проверен через API. Оба APK сохранены для сравнения.
+Никакого снижения качества ради уменьшения архива не применялось.
+
+Воспроизведение
+---------------
+Из корня репозитория вызывать подключённый Editor CLI:
+unity command --project-path <абсолютный Unity project> eval_file --file <абсолютный .cs>
+
+Tools/Art/PackPowerIcons.cs — конфигурация/перепаковка атласа.
+Tools/Art/VerifyPowerIconAtlas.cs — pixel/geometry validation, без изменения сцен.
+Tools/Art/BuildPowerIconOptimization.cs — контрольный Android Development build,
+восстанавливает исходные font assets и URP после служебных изменений сборки.
+Долгая упаковка/сборка может пережить ответ CLI с тайм-аутом; не запускать
+повторную сборку, пока первая работает. Итоги читать из JSON/BuildResult.
+
+Полные локальные артефакты (игнорируются Git):
+Builds/PowerIconOptimization-Nov06/AtlasVerification.json
+Builds/PowerIconOptimization-Nov06/BuildVerification-AutoOutline.json
+Builds/PowerIconOptimization-Nov06/BuildVerification-RectangularOutline.json
+Builds/PowerIconOptimization-Nov06/Android/20261106-214228-6a5feb/IdleBuildMaster.apk
+Builds/PowerIconOptimization-Nov06/Android/20261106-214914-f486f7/IdleBuildMaster.apk
+В этом каталоге отчёта сохранены компактные измерения и итоговые проверки.
+
+Git / передача
+--------------
+Изменения изолированы в feature/power-icon-space-optimization, без merge в dev.
+Аудит из предыдущего задания (Docs/Technical/BuildSizeAudit20261106/ и
+Tools/BuildSizeAudit/) оставлен отдельно, вне коммита этой оптимизации.
+Контракты игры, сцены, каталог иконок, шрифты и URP не изменены по содержимому.

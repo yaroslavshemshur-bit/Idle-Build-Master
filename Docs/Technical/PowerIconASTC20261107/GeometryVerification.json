@@ -1,0 +1,587 @@
+{
+  "success": true,
+  "target": "Android",
+  "icons": 79,
+  "pixelComparisonPerformed": false,
+  "visiblePixels": null,
+  "geometryCases": 474,
+  "originalBytes": 75094040,
+  "atlasBytes": 14680064,
+  "pages": [
+    {
+      "width": 2048,
+      "height": 2048,
+      "format": "ASTC_4x4"
+    },
+    {
+      "width": 2048,
+      "height": 1024,
+      "format": "ASTC_4x4"
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "format": "ASTC_4x4"
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "format": "ASTC_4x4"
+    }
+  ],
+  "rows": [
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_A01.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1522.03, y:776.08, width:383.90, height:366.87)",
+      "offset": "(64.03, 73.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_A02.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1557.08, y:384.08, width:378.90, height:383.85)",
+      "offset": "(66.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_A03.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:1169.03, width:369.90, height:383.90)",
+      "offset": "(71.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N01.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:388.04, width:383.90, height:284.91)",
+      "offset": "(64.08, 113.04)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N02.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:392.08, y:741.03, width:345.85, height:383.90)",
+      "offset": "(83.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N03.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1439.03, y:0.03, width:383.95, height:311.95)",
+      "offset": "(64.03, 100.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N04.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:581.03, y:0.08, width:383.90, height:281.85)",
+      "offset": "(64.03, 115.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N06.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1469.08, y:316.08, width:311.85, height:383.90)",
+      "offset": "(100.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N07.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:784.08, y:388.08, width:383.85, height:382.90)",
+      "offset": "(64.08, 65.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N08.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1556.04, y:0.03, width:383.88, height:379.90)",
+      "offset": "(64.04, 66.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N09.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:0.08, width:288.87, height:383.85)",
+      "offset": "(112.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N10.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:388.08, y:1129.03, width:341.85, height:383.90)",
+      "offset": "(85.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N11.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:1475.08, width:383.85, height:340.85)",
+      "offset": "(64.08, 85.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N12.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:1124.08, width:383.90, height:346.91)",
+      "offset": "(64.08, 83.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N13.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1743.08, y:1433.08, width:289.85, height:383.85)",
+      "offset": "(111.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N15.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:709.03, y:0.03, width:337.96, height:383.95)",
+      "offset": "(87.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N16.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1130.03, y:1050.08, width:301.95, height:383.90)",
+      "offset": "(105.03, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N17.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:293.08, y:0.08, width:283.85, height:383.85)",
+      "offset": "(114.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N18.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:775.08, y:1163.03, width:383.85, height:364.95)",
+      "offset": "(64.08, 73.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N19.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1154.08, y:1552.08, width:358.85, height:383.85)",
+      "offset": "(76.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N20.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:374.03, y:1536.08, width:383.95, height:362.90)",
+      "offset": "(64.03, 75.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N21.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:969.03, y:0.08, width:272.90, height:383.85)",
+      "offset": "(120.03, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N25.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1151.08, y:776.03, width:366.90, height:383.90)",
+      "offset": "(72.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N28.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:781.08, width:378.85, height:383.85)",
+      "offset": "(66.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N30.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1246.03, y:0.08, width:383.93, height:262.85)",
+      "offset": "(64.03, 125.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N31.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:388.03, y:1517.08, width:383.95, height:338.85)",
+      "offset": "(64.03, 87.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N32.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1049.03, y:388.03, width:383.95, height:261.95)",
+      "offset": "(64.03, 125.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N35.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:354.08, y:388.04, width:383.85, height:348.89)",
+      "offset": "(64.08, 81.04)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N37.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.03, y:0.03, width:350.90, height:383.95)",
+      "offset": "(80.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N39.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1517.08, y:1552.08, width:383.85, height:352.85)",
+      "offset": "(64.08, 79.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N40.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1163.08, y:1164.03, width:364.90, height:383.90)",
+      "offset": "(74.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N42.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:742.06, y:1110.08, width:383.87, height:315.85)",
+      "offset": "(64.06, 98.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N44.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1634.03, y:0.08, width:237.95, height:383.90)",
+      "offset": "(137.03, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N47.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:742.03, y:780.03, width:383.90, height:325.95)",
+      "offset": "(64.03, 93.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N48.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:388.08, y:388.08, width:383.85, height:276.85)",
+      "offset": "(64.08, 117.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N49.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1051.08, y:0.08, width:383.90, height:333.85)",
+      "offset": "(64.08, 89.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N51.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:782.03, y:0.03, width:383.90, height:383.95)",
+      "offset": "(64.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N52.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.03, y:677.03, width:383.90, height:194.95)",
+      "offset": "(64.03, 159.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N53.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1532.08, y:1147.08, width:358.85, height:383.90)",
+      "offset": "(76.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N54.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:776.03, y:388.04, width:268.90, height:383.93)",
+      "offset": "(122.03, 64.04)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N55.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:770.08, y:775.08, width:376.85, height:383.90)",
+      "offset": "(68.08, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N56.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1147.03, y:1438.08, width:295.90, height:383.85)",
+      "offset": "(108.03, 64.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N57.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1172.08, y:388.03, width:380.90, height:383.95)",
+      "offset": "(66.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N58.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:355.03, y:0.03, width:349.95, height:383.95)",
+      "offset": "(81.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N59.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1130.08, y:662.03, width:305.90, height:383.95)",
+      "offset": "(103.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N60.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1170.00, y:0.03, width:381.92, height:383.95)",
+      "offset": "(65.00, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N61.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.03, y:1557.03, width:365.90, height:383.95)",
+      "offset": "(73.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N62.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1440.03, y:704.03, width:298.90, height:383.90)",
+      "offset": "(106.03, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N63.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1049.03, y:654.03, width:383.95, height:115.95)",
+      "offset": "(64.03, 198.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N64.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:0.08, y:388.05, width:349.85, height:383.92)",
+      "offset": "(81.08, 64.05)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N66.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1447.08, y:1433.03, width:291.85, height:383.90)",
+      "offset": "(110.08, 64.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N67.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:776.08, y:1437.05, width:366.85, height:310.94)",
+      "offset": "(73.08, 69.05)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N68.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:1436.08, y:1092.03, width:339.85, height:336.96)",
+      "offset": "(85.08, 92.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_N69.png",
+      "logical": "(x:0.00, y:0.00, width:512.00, height:512.00)",
+      "stored": "(x:390.08, y:0.03, width:387.89, height:383.95)",
+      "offset": "(62.08, 63.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P011.png",
+      "logical": "(x:0.00, y:0.00, width:463.00, height:437.00)",
+      "stored": "(x:948.08, y:1422.01, width:462.85, height:436.97)",
+      "offset": "(0.08, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P012.png",
+      "logical": "(x:0.00, y:0.00, width:448.00, height:467.00)",
+      "stored": "(x:1421.08, y:0.08, width:447.85, height:466.90)",
+      "offset": "(0.08, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P013.png",
+      "logical": "(x:0.00, y:0.00, width:459.00, height:455.00)",
+      "stored": "(x:947.08, y:963.08, width:458.77, height:454.91)",
+      "offset": "(0.08, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P014.png",
+      "logical": "(x:0.00, y:0.00, width:475.00, height:479.00)",
+      "stored": "(x:486.08, y:0.04, width:474.85, height:478.88)",
+      "offset": "(0.08, 0.04)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P015.png",
+      "logical": "(x:0.00, y:0.00, width:452.00, height:467.00)",
+      "stored": "(x:965.01, y:0.08, width:451.93, height:466.85)",
+      "offset": "(0.01, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P016.png",
+      "logical": "(x:0.00, y:0.00, width:468.00, height:464.00)",
+      "stored": "(x:0.08, y:954.01, width:467.85, height:463.96)",
+      "offset": "(0.08, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P017.png",
+      "logical": "(x:0.00, y:0.00, width:482.00, height:484.00)",
+      "stored": "(x:0.01, y:0.01, width:481.97, height:483.96)",
+      "offset": "(0.01, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P018.png",
+      "logical": "(x:0.00, y:0.00, width:484.00, height:462.00)",
+      "stored": "(x:0.08, y:488.08, width:483.87, height:461.91)",
+      "offset": "(0.08, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P019.png",
+      "logical": "(x:0.00, y:0.00, width:464.00, height:455.00)",
+      "stored": "(x:480.01, y:1429.01, width:463.97, height:454.97)",
+      "offset": "(0.01, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P020.png",
+      "logical": "(x:0.00, y:0.00, width:460.00, height:476.00)",
+      "stored": "(x:488.04, y:483.01, width:459.89, height:475.91)",
+      "offset": "(0.04, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P021.png",
+      "logical": "(x:0.00, y:0.00, width:444.00, height:470.00)",
+      "stored": "(x:965.00, y:471.03, width:443.98, height:469.93)",
+      "offset": "(0.00, 0.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P022.png",
+      "logical": "(x:0.00, y:0.00, width:445.00, height:461.00)",
+      "stored": "(x:1413.00, y:471.03, width:444.92, height:460.96)",
+      "offset": "(0.00, 0.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P023.png",
+      "logical": "(x:0.00, y:0.00, width:438.00, height:460.00)",
+      "stored": "(x:1410.01, y:945.05, width:437.96, height:459.92)",
+      "offset": "(0.01, 0.05)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P024.png",
+      "logical": "(x:0.00, y:0.00, width:464.00, height:462.00)",
+      "stored": "(x:479.08, y:963.05, width:463.85, height:461.94)",
+      "offset": "(0.08, 0.05)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/ContentExpansion\\power_P025.png",
+      "logical": "(x:0.00, y:0.00, width:476.00, height:454.00)",
+      "stored": "(x:0.01, y:1422.01, width:475.91, height:453.97)",
+      "offset": "(0.01, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P001.png",
+      "logical": "(x:0.00, y:0.00, width:386.00, height:388.00)",
+      "stored": "(x:0.08, y:0.08, width:385.85, height:387.91)",
+      "offset": "(0.08, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P002.png",
+      "logical": "(x:0.00, y:0.00, width:387.00, height:388.00)",
+      "stored": "(x:1415.08, y:1409.05, width:386.85, height:387.87)",
+      "offset": "(0.08, 0.05)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P003.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:383.00)",
+      "stored": "(x:392.01, y:388.08, width:387.97, height:382.85)",
+      "offset": "(0.01, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P004.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:344.00)",
+      "stored": "(x:0.04, y:776.01, width:387.88, height:343.94)",
+      "offset": "(0.04, 0.01)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P005.png",
+      "logical": "(x:0.00, y:0.00, width:331.00, height:388.00)",
+      "stored": "(x:742.08, y:388.03, width:330.88, height:387.95)",
+      "offset": "(0.08, 0.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P006.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:356.00)",
+      "stored": "(x:762.00, y:1536.08, width:387.92, height:355.90)",
+      "offset": "(0.00, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P007.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:385.00)",
+      "stored": "(x:0.08, y:392.08, width:387.85, height:384.85)",
+      "offset": "(0.08, 0.08)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P008.png",
+      "logical": "(x:0.00, y:0.00, width:374.00, height:388.00)",
+      "stored": "(x:392.08, y:775.00, width:373.88, height:387.92)",
+      "offset": "(0.08, 0.00)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P009.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:320.00)",
+      "stored": "(x:1077.04, y:338.03, width:387.96, height:319.90)",
+      "offset": "(0.04, 0.03)",
+      "visiblePixels": null
+    },
+    {
+      "path": "Assets/Project/Art/UI/PowerIcons\\power_P010.png",
+      "logical": "(x:0.00, y:0.00, width:388.00, height:365.00)",
+      "stored": "(x:383.01, y:1167.01, width:387.91, height:364.91)",
+      "offset": "(0.01, 0.01)",
+      "visiblePixels": null
+    }
+  ]
+}
