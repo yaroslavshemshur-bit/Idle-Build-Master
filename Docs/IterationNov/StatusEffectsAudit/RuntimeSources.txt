@@ -1,0 +1,82 @@
+STATUS DISPLAY CONTRACT — 2026-11-06
+
+ReadActiveStates is a detached query in Application. It writes no CombatState,
+ActorState, RunState, scheduler, save data or RNG. EffectData is the shared model
+for HUD, participant popup and effect details. Icon resolution is shared and
+never uses EXP or PowerPresentationCatalog.fallbackIcon.
+
+Ownership: authored effects use actual OwnerActorId and SourceActorId. Hero-only
+counters are projected only for the hero, even when an enemy owns the same power.
+Raw StunnedUntil does not store attribution; show no invented source in that case.
+Enemy time uses InspectionClock while the hero is downed.
+
+Runtime ID                     Source / meaning
+state.momentum                 Combat.Momentum; current frequency factor from balance
+state.aim                      AimCharges / AimTarget; only living current target
+state.mirror                   MirrorHits; count, ready at the real third hit
+state.cover                    CoverReady + N03 ownership
+state.hunter                   HunterCharges / current target; preparation, not DOT
+state.stance.block/evasion      Stance == 1 / other nonzero; mutually exclusive
+state.barrier.blood             BloodBarrier (N06), current remaining HP absorption
+state.barrier.heal              HealBarrier (N11), separate remaining absorption
+state.barrier.guard             GuardBarrier (N42), separate remaining absorption
+state.harvest                  HarvestCharge, extra damage on next connected hit
+state.weapon.light/heavy       HeavyPhase / HeavyTarget; next attack phase
+state.scar                     Actor.ScarCap; maximum healable HP in this encounter
+state.molts                    Molts and balance N17.hp_loss; current maxHP multiplier
+state.silence                  Actor.SilencedUntil; prohibits new buffs/debuffs, not attacks
+state.seal                     Actor.SealedPassive; actual disabled definition in detail
+state.bleed                    BleedTicks / BleedPacket / N40 pending or paused tick
+state.infection                PoisonUntil; reversed natural regeneration, not generic DOT
+state.feast                    Combat.FeastExpiries; five independent clocks, baseline VIT gain
+state.debt                     DebtTicks; sum, next due, all scheduled amounts/deadlines
+state.deferral/fatal            DeferralUntil / DeferredFatal; separate pending-death warning
+state.stun                     StunnedUntil and authored P005.stun; one entry per actor
+state.fortify/exposed           BossState / BossCycleDefinition; hits or real timed exit
+state.echo                     Pending/Paused N19 tick / EchoTarget / EchoEffect
+state.repay                    Pending/Paused N37 tick / RepayRemaining
+state.ransom                   N39 owned, not BoughtLife, affordable actual HarvestWallet
+state.swing                    SwingAttempts, A01 preparation progress
+state.precision                PrecisionAttempts, N60 preparation progress
+state.cut                      BuffCuts, N55 preparation progress
+state.rhythm                   current target RhythmAttempts, N12 preparation progress
+state.acid.progress            current target AcidHits, N57 preparation progress
+state.seal.progress            current target SealHits, N59 until the passive is actually sealed
+state.infection.progress       current target InfectionHits, N62 preparation progress
+state.intercept                InterceptCredit, already earned reduction of preparation
+state.dodge.cooldown           DodgeStrikeReady, N56 cooldown
+state.cooldown.<definition>    actual PowerCooldowns deadline, separate prepared-action type
+
+Authored timed states: project actual definition, owner, source, remaining expiry,
+all individual deadlines, actual multiplicative or additive stack result. N67
+is explicitly linear bonus stacking, while P013 is multiplicative. Only identical
+definition + source + owner groups merge. Dead charge instances do not remain as
+zero stacks. N54/N25/N55 durations come from the resulting actual expiry.
+
+Permanent/conditional properties stay in participant Features and stat sources:
+P014 target HP; N32 HP-dependent block/frequency; N47 strength/agility split;
+N53 reserve EXP; N31 baseline balance; N35 weapon-bound kills; N66 named-item
+amplification; N52 attack frequency damage; N44 excess accuracy; N68/N69 minimum
+replacement. Current modifier traces accompany features, and actual participant
+primary/derived values remain available. They do not become fake timed buffs.
+
+N08/N16/N18/N25/N54/N58 transform other actions/states. N48 is a periodic damage
+source, represented in Features, without a fake poison/DOT. N39 readiness is
+conditional on the same wallet/price fields as simulation. CombatBoost keeps its
+existing HUD and clock. Item/RP/shop/collection bonuses stay stat sources.
+BuffTrio, StunnedBoss, MarkedDeaths, unlock statistics and historical flags are
+never projected as active statuses. Enemy tags are feature descriptions; actual
+received control/status belongs to the recipient. See CoverageEnemyTraits.csv.
+
+Owner clarification in this chat: exactly one row above each participant, icons
+only with charge counts preserved. Four 40-unit icons fit the existing 177-unit
+strip at 5-unit spacing. No second row, +N, or overflow button. Remaining states
+are hidden until space opens; all stay available in the scrolling participant
+popup reached by tapping the participant. Buff/debuff frames have distinct tints;
+popup text explicitly states the disposition. Ordering is stable by priority,
+ID and source, with control, harmful effects and charges first. Clicks read the current
+actor binding. Encounter token, actor, ID, source group, target and surviving
+instance membership guard effect details against pooled-slot reuse.
+
+No combat rules, balance values, schema, profile defaults, or content mechanics
+change in this package. Test fixtures are explicit editor-only detached sessions.

@@ -31,6 +31,8 @@ namespace IBM.Presentation.UI
         public Image phaseIcon;
         public Color rowLight=new Color(.965f,.914f,.847f),rowDark=new Color(.929f,.859f,.769f);
         readonly List<CombatParticipantRow> powerRows=new List<CombatParticipantRow>();
+        readonly List<CombatParticipantRow> featureRows=new List<CombatParticipantRow>();
+        readonly List<CombatParticipantRow> traitRows=new List<CombatParticipantRow>();
         RectTransform powerRoot;
         public readonly List<CombatParticipantRow> EffectRows=new List<CombatParticipantRow>();
         public CombatParticipantPresentation Data {get;private set;}
@@ -39,11 +41,18 @@ namespace IBM.Presentation.UI
         WorldScreenCatalog world;
         Action dismiss;
         readonly List<EffectData> effects=new List<EffectData>();
+        readonly bool[] detailedStats=new bool[7];
         public void Initialize(HeroScreenCatalog shared,WorldScreenCatalog portraits,Action onClose)
         {
             if(catalog==null)catalog=shared;world=portraits;dismiss=onClose;
             close.onClick.RemoveAllListeners();okay.onClick.RemoveAllListeners();close.onClick.AddListener(()=>dismiss());okay.onClick.AddListener(()=>dismiss());
             ApplyFonts(gameObject);
+            for(int i=0;i<statRows.Length;i++)
+            {
+                int index=i;var row=statRows[i];row.button=row.GetComponent<Button>()??row.gameObject.AddComponent<Button>();
+                row.button.targetGraphic=row.background;row.background.raycastTarget=true;row.button.onClick.RemoveAllListeners();
+                row.button.onClick.AddListener(()=>{detailedStats[index]=!detailedStats[index];if(Data!=null)Bind(Data);});
+            }
         }
         void ApplyFonts(GameObject subtree)
         {foreach(var text in subtree.GetComponentsInChildren<TMP_Text>(true))text.font=text.fontStyle.HasFlag(FontStyles.Bold)?catalog.font:catalog.bodyFont??catalog.font;}
@@ -51,7 +60,7 @@ namespace IBM.Presentation.UI
         static string N(GameNumber n)=>UiNumber.Format(n,NumberProfile.Participant,GameLocalization.Language);
         static string D(double n)=>n.ToString("0.#",UiNumber.Culture(GameLocalization.Language));
         static string Percent(double n)=>D(n*100)+"%";
-        Sprite Icon(string id)=>id=="N40"?powers?.IconFor(id):catalog.Sprite(id);
+        Sprite Icon(string id)=>ActiveStatePresentation.Icon(id,catalog,powers);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
         {row.Bind(label,value,Icon(icon),index%2==0?rowLight:rowDark);}
         public void Bind(CombatParticipantPresentation data)
@@ -67,8 +76,32 @@ namespace IBM.Presentation.UI
             hpLabel.text=T("hp");hpValue.text=N(a.Hp)+" / "+N(a.MaxHp);hpFill.fillAmount=UiNumber.Ratio(a.Hp,a.MaxHp);
             statsTitle.text=T("stats");comparisonTitle.text=T(a.Hero?"against.target":"against.hero");
             effectsTitle.text=T("effects");noEffects.text=T("no.effects");
-            featuresTitle.text=T("features");bool features=d!=null&&d.Features.Count>0;featuresTitle.gameObject.SetActive(features);featuresText.transform.parent.gameObject.SetActive(features);
-            if(features){var lines=new List<string>();foreach(var feature in d.Features)lines.Add(catalog.Text(feature.Id.Value)+"\n"+HeroScreenPresenter.EffectDescription(new EffectData(feature.Id.Value,0,0,definition:feature)));featuresText.text=string.Join("\n\n",lines);}
+            var traits=new List<string>();if(d!=null)foreach(var tag in d.Tags)if(tag=="thorns"||tag=="deflect"||tag=="stun-on-hit")traits.Add(tag);
+            featuresTitle.text=T("features");bool features=d!=null&&(d.Features.Count>0||traits.Count>0);featuresTitle.gameObject.SetActive(features);featuresText.transform.parent.gameObject.SetActive(features);
+            featuresText.gameObject.SetActive(false);
+            int featureCount=d?.Features.Count??0;
+            while(featureRows.Count<featureCount){var row=Instantiate(effectPrefab,featuresText.transform.parent);ApplyFonts(row.gameObject);featureRows.Add(row);}
+            for(int i=0;i<featureRows.Count;i++)
+            {
+                var row=featureRows[i];row.gameObject.SetActive(i<featureCount);if(i>=featureCount)continue;
+                var f=d.Features[i];var detail=HeroScreenPresenter.EffectDescription(new EffectData(f.Id.Value,0,0,definition:f));
+                string rootId=f.Id.Value.Split('.')[0];
+                foreach(var source in d.CurrentSources)if(source.Id==f.Id.Value||(source.Id==rootId&&source.Modifier.Target==f.StatTarget))
+                    detail+="\n"+catalog.Text((int)source.Modifier.Target<4?"r03.primary."+(int)source.Modifier.Target:"r03.field."+source.Modifier.Target)+" "+
+                        (source.Modifier.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language):UiNumber.Format(source.Modifier.Amount));
+                foreach(var current in d.FeatureValues)if(current.Id==rootId)detail+="\n"+catalog.Text(current.Label)+": "+
+                    (current.Multiplier?UiNumber.Multiplier(current.Value,GameLocalization.Language):current.Percent?UiNumber.Percent(current.Value.ToBoundedDouble(),GameLocalization.Language):UiNumber.Format(current.Value))+
+                    (string.IsNullOrEmpty(current.Source)?"":" · "+catalog.Text(current.Source));
+                row.Bind(catalog.Text(f.Id.Value),detail,ActiveStatePresentation.FeatureIcon(f,catalog,powers),rowLight);
+                if(row.button!=null)row.button.interactable=false;
+            }
+            while(traitRows.Count<traits.Count){var row=Instantiate(effectPrefab,featuresText.transform.parent);ApplyFonts(row.gameObject);traitRows.Add(row);}
+            for(int i=0;i<traitRows.Count;i++)
+            {
+                var row=traitRows[i];row.gameObject.SetActive(i<traits.Count);if(i>=traits.Count)continue;
+                string id="trait."+traits[i];row.Bind(GameLocalization.Text(id),GameLocalization.Text(id+".description"),Icon(id),rowLight);
+                if(row.button!=null)row.button.interactable=false;
+            }
             var owned=d?.Powers;
             if(powerRoot==null)
             {
@@ -87,7 +120,8 @@ namespace IBM.Presentation.UI
             if(d!=null)
             {
                 var s=d.Stats;
-                var nums=new[]{N(s.MinDamage)+"–"+N(s.MaxDamage),N(s.MaxHp),N(s.RegenPerSecond)+GameLocalization.Text("per.second"),D(s.AttacksPerSecond)+GameLocalization.Text("per.second"),N(s.Block),N(s.Accuracy),N(s.Evasion)};
+                string Number(int index,GameNumber n)=>UiNumber.Format(n,detailedStats[index]?NumberProfile.Detail:NumberProfile.Participant,GameLocalization.Language);
+                var nums=new[]{UiNumber.Range(s.MinDamage,s.MaxDamage,detailedStats[0]?NumberProfile.Detail:NumberProfile.Participant,GameLocalization.Language),Number(1,s.MaxHp),Number(2,s.RegenPerSecond)+GameLocalization.Text("per.second"),D(s.AttacksPerSecond)+GameLocalization.Text("per.second"),Number(4,s.Block),Number(5,s.Accuracy),Number(6,s.Evasion)};
                 var keys=new[]{"damage","max.hp","regen","speed","block","accuracy","evasion"};
                 var icons=new[]{"Sword","Heart","Regen","AttackSpeed","Shield","Accuracy","Evasion"};
                 for(int i=0;i<statRows.Length;i++)Row(statRows[i],T(keys[i]),nums[i],"derived.icon."+icons[i],i);
@@ -141,7 +175,8 @@ namespace IBM.Presentation.UI
             for(int i=0;i<EffectRows.Count;i++)
             {
                 var row=EffectRows[i];row.gameObject.SetActive(i<effects.Count);if(i>=effects.Count)continue;
-                var effect=effects[i];row.Bind(catalog.Text(effect.Id)+(effect.Stacks>1?" ×"+effect.Stacks:""),D(effect.Seconds)+GameLocalization.Text("seconds.short"),Icon(effect.Id),rowLight);
+                var effect=effects[i];row.Bind(ActiveStatePresentation.Name(effect,catalog),ActiveStatePresentation.Summary(effect)+
+                    (string.IsNullOrEmpty(effect.SourceId)?"":"\n"+GameLocalization.Text("info.source")+": "+catalog.Text(effect.SourceId)),Icon(effect.IconId),rowLight);
             }
             // Reflow only when text or available size changes. Instances and scroll position persist.
             var textKey=GameLocalization.Language+"|"+data.Terminal+"|"+compare+"|"+boss+"|"+resistant;
@@ -158,6 +193,8 @@ namespace IBM.Presentation.UI
             introSize.preferredHeight=Mathf.Max(portraitWidth,nameLabel.GetPreferredValues(nameLabel.text,width-portraitWidth-24,Mathf.Infinity).y+280);
             foreach(var row in statRows)row.Reflow(width);foreach(var row in comparisonRows)if(row.gameObject.activeSelf)row.Reflow(width);
             foreach(var row in powerRows)if(row.gameObject.activeSelf)row.Reflow(width);
+            foreach(var row in featureRows)if(row.gameObject.activeSelf)row.Reflow(width);
+            foreach(var row in traitRows)if(row.gameObject.activeSelf)row.Reflow(width);
             foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
             foreach(var phase in phases)phase.Reflow(width);
             // Reserve the icon slot and fit ordinary decimals as one number. Exceptional values can still wrap.

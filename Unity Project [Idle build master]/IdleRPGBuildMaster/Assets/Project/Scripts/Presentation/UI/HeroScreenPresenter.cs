@@ -617,7 +617,7 @@ namespace IBM.Presentation.UI
                 {a=pool.Count>0?pool.Pop():new ActorBinding{visual=Instantiate(actorPrefab,worldRoot),hud=Instantiate(hudPrefab,view.actorHudLayer)};
                  a.oldHp=data.Hp;a.flash=0;a.deathShown=false;actors.Add(data.Id,a);var binding=a;
                  a.hud.inspect.onClick.AddListener(()=>ShowActorInformation(binding.data));
-                 HookEffectInformation(a.hud);}
+                 a.hud.EnsureEffectSlots(4);HookEffectInformation(a.hud);}
                 a.data=data;a.slot=data.Hero?-1:combatSlots.Get(data.Id);
                 if(data.Life!=ActorLifeState.Alive)ResetMotion(a);
                 a.visual.gameObject.SetActive(data.Life!=ActorLifeState.Dead);a.hud.gameObject.SetActive(data.Life!=ActorLifeState.Dead);
@@ -641,8 +641,11 @@ namespace IBM.Presentation.UI
                 {
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);
                     if(!visible)continue;var effect=data.Effects[i];
-                    a.hud.effectIcons[i].sprite=effect.Id=="N67.fury" ? view.powerChoice.catalog.presentation.IconFor("N67") : effect.Id=="N40" ? PowerIcon("N40") : catalog.Sprite(effect.Id)??catalog.Sprite("exp");
-                    a.hud.effectCounts[i].text=effect.Stacks>1 || effect.Id=="N67.fury" ? effect.Stacks.ToString() : "";
+                    a.hud.effectIcons[i].sprite=ActiveStatePresentation.Icon(effect.IconId,catalog,view.powerChoice?.catalog?.presentation);
+                    a.hud.effectIcons[i].color=Color.white;
+                    a.hud.effectCounts[i].text=effect.Stacks>1||effect.Kind==ActiveStateKind.Charges?effect.Stacks.ToString():"";
+                    var frame=a.hud.effectIcons[i].transform.parent.GetComponent<Image>();
+                    if(frame!=null)frame.color=effect.Disposition==StateDisposition.Debuff?new Color(1,.65f,.65f):effect.Disposition==StateDisposition.Buff?new Color(.7f,1,.75f):Color.white;
                 }
                 if(data.Life==ActorLifeState.Downed||data.Life==ActorLifeState.Reviving)a.hud.title.text=catalog.Text("recovering");
                 if(combatFeedback!=null&&!combatFeedback.HasEventPort&&data.Hp.CompareTo(a.oldHp)<0)combatFeedback.Observe(data.Id,a.oldHp.Subtract(data.Hp),false,data.Hero);
