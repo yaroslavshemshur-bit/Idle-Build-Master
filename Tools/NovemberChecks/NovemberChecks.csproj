@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameSources>../../Unity Project [Idle build master]/IdleRPGBuildMaster/Assets/Project/Scripts</GameSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(GameSources)/Domain/**/*.cs" />
+    <Compile Include="$(GameSources)/Application/**/*.cs" />
+    <Compile Include="$(GameSources)/Authoring/GameContentAsset.cs" />
+    <Compile Include="$(GameSources)/Authoring/ThreeEnemyCatalog.cs" />
+    <Compile Include="$(GameSources)/Authoring/BalanceTuningAsset.cs" />
+    <Compile Include="$(GameSources)/Authoring/ShopCatalogAsset.cs" />
+    <Compile Include="$(GameSources)/Authoring/CollectionTuningAsset.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Bots/AssetReader.cs" Link="AssetReader.cs" />
+    <Compile Include="../Bots/AuthoringAttributes.cs" Link="AuthoringAttributes.cs" />
+    <Compile Include="../Bots/Engine.cs" Link="Engine.cs" />
+  </ItemGroup>
+</Project>
