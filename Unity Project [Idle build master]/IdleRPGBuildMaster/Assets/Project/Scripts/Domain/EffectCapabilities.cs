@@ -35,7 +35,7 @@ namespace IBM.Domain
                 case EffectTrigger.OnAttack:
                     if (e.Operation == EffectOperation.HunterMark)
                     {
-                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(5,-4);
+                        supported = instant && plain && self && e.Probability == 1 && e.Magnitude == GameNumber.Create(4,-3);
                         break;
                     }
                     supported = e.Operation == EffectOperation.IgnoreBlock && instant && plain &&
