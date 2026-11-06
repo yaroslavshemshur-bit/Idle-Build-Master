@@ -1581,11 +1581,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     throw new InvalidOperationException("Named item has procedural rarity or affixes.");
                 return;
             }
-            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Unique ||
+            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Godlike ||
                 item.AffixIds.Length != EquipmentAffixRules.Count(item.Rarity))
                 throw new InvalidOperationException("Procedural item rarity and affix count disagree.");
-            if(item.Rarity==ItemRarity.Unique && !CollectionRules.IsNamedItem(item.DefinitionId))
-                throw new InvalidOperationException("Unique rarity requires a named item.");
             var seen = new HashSet<ContentId>();
             for (int i = 0; i < item.AffixIds.Length; i++)
             {

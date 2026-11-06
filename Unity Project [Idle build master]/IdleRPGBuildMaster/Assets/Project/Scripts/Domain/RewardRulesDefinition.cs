@@ -10,6 +10,8 @@ namespace IBM.Domain
         public int RollCount { get; }
         public int ItemLevel { get; }
         public bool Procedural { get; }
+        // Legacy authoring field retained for catalog import/hash stability. The November
+        // sampler uses EquipmentRarityRules conditional chances, never normalized weights.
         public IReadOnlyList<double> RarityWeights { get; }
 
         public RewardRollDefinition(ContentId lootTableId, double chance, int rollCount,

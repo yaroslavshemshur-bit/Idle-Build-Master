@@ -26,7 +26,7 @@ namespace IBM.Application
             {
                 var affixes=new ContentId[item.affixIds.Length];
                 for(int j=0;j<affixes.Length;j++)affixes[j]=new ContentId(item.affixIds[j]);
-                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,SaleExp=item.RestoreSale(),AffixIds=affixes,Procedural=item.procedural,Rarity=item.rarity==(int)ItemRarity.Unique?ItemRarity.Godlike:(ItemRarity)item.rarity,Locked=item.locked});
+                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,SaleExp=item.RestoreSale(),AffixIds=affixes,Procedural=item.procedural,Rarity=(ItemRarity)item.rarity,Locked=item.locked});
             }
             return batch;
         }

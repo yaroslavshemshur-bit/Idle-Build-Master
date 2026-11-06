@@ -49,7 +49,7 @@ namespace IBM.Application
             if (roll == null || !roll.Procedural || lootRandom == null ||
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
-            bool unique = lootRandom.NextUnitDouble() < (shop?.Unique>0 ? .10 : .05);
+            bool unique = lootRandom.NextUnitDouble() < (EquipmentRarityRules.UniqueBaseChance*(shop?.Unique>0?2:1));
             int rarity = (int)SelectRarity(lootRandom, shop);
             if(unique)
             {
@@ -122,11 +122,11 @@ namespace IBM.Application
         // Independent conditional rolls, stopping at the first success. Common has no draw.
         internal static ItemRarity SelectRarity(IRandomStream random, ShopState shop)
         {
-            if(random.NextUnitDouble()<.01)return ItemRarity.Godlike;
-            if(random.NextUnitDouble()<(shop?.Legendary>0?.10:.05))return ItemRarity.Legendary;
-            if(random.NextUnitDouble()<(shop?.Epic>0?.20:.10))return ItemRarity.Epic;
-            if(random.NextUnitDouble()<(shop?.Rare>0?.40:.20))return ItemRarity.Rare;
-            if(random.NextUnitDouble()<.30)return ItemRarity.Uncommon;
+            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Godlike))return ItemRarity.Godlike;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Legendary)*(shop?.Legendary>0?2:1)))return ItemRarity.Legendary;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Epic)*(shop?.Epic>0?2:1)))return ItemRarity.Epic;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Rare)*(shop?.Rare>0?2:1)))return ItemRarity.Rare;
+            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Uncommon))return ItemRarity.Uncommon;
             return ItemRarity.Common;
         }
     }

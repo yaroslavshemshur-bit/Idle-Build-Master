@@ -370,7 +370,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             foreach (var item in inventory)
                 run.Inventory.Add(new ItemInstanceState { InstanceId = U(item.instanceId), DefinitionId = new ContentId(item.definitionId),
                     WeaponKills = string.IsNullOrEmpty(item.weaponKills) ? 0 : L(item.weaponKills), ItemLevel = item.itemLevel, SaleExp = item.RestoreSale(), AffixIds = ParseIds(item.affixIds),
-                    Procedural = item.procedural, Rarity = item.rarity==(int)ItemRarity.Unique?ItemRarity.Godlike:(ItemRarity)item.rarity, Locked = item.locked,SourceLocationId=Optional(item.sourceLocationId) });
+                    Procedural = item.procedural, Rarity = (ItemRarity)item.rarity, Locked = item.locked,SourceLocationId=Optional(item.sourceLocationId) });
             if(schemaVersion>=3)
             {
                 if(pendingEquipment==null)throw new InvalidOperationException("Saved pending queue is missing.");

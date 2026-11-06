@@ -29,7 +29,17 @@ namespace IBM.Application
                 origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)),modifier.Source);
         }
         public static int Count(ItemRarity rarity)
-        {if(rarity==ItemRarity.Unique)return 3;int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
+        {int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
+    }
+    public static class EquipmentRarityRules
+    {
+        public const double UniqueBaseChance=.05;
+        public static double BaseChance(ItemRarity color)
+        {
+            switch(color){case ItemRarity.Godlike:return .01;case ItemRarity.Legendary:return .05;
+                case ItemRarity.Epic:return .10;case ItemRarity.Rare:return .20;case ItemRarity.Uncommon:return .30;
+                default:throw new ArgumentOutOfRangeException(nameof(color));}
+        }
     }
     public sealed class ResolveEquipmentCommand:GameCommand
     {
