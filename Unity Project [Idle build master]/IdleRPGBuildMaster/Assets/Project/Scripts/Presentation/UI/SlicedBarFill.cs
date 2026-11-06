@@ -8,6 +8,24 @@ namespace IBM.Presentation.UI
     {
         Image fill,frame;
         RectTransform clip,track;
+        Image barrier;
+        float barrierFraction;
+        public static void SetBarrier(Image value,float fraction)
+        {
+            Ensure(value);
+            if(value==null)return;
+            var bar=value.GetComponent<SlicedBarFill>();
+            bar.barrierFraction=Mathf.Clamp01(fraction);
+            if(bar.barrier==null&&bar.barrierFraction>0)
+            {
+                bar.barrier=new GameObject("BarrierOverlay",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                bar.barrier.transform.SetParent(bar.track,false);
+                bar.barrier.transform.SetSiblingIndex(bar.clip.GetSiblingIndex()+1);
+                bar.barrier.color=new Color(.12f,.88f,.8f,1);
+                bar.barrier.raycastTarget=false;
+            }
+            bar.Refresh();
+        }
         Vector2 minimum,maximum,originalMin,originalMax,minAnchor,maxAnchor;
         public static void Ensure(Image value)
         {
@@ -44,6 +62,14 @@ namespace IBM.Presentation.UI
             clip.anchoredPosition=minimum;clip.sizeDelta=new Vector2(width*Mathf.Clamp01(fill.fillAmount),height);
             fill.rectTransform.sizeDelta=new Vector2(width,height);
             fill.enabled=fill.fillAmount>0;
+            if(barrier!=null)
+            {
+                barrier.enabled=barrierFraction>0;
+                var r=barrier.rectTransform;
+                r.anchorMin=r.anchorMax=Vector2.zero;r.pivot=new Vector2(1,0);
+                r.anchoredPosition=minimum+new Vector2(width,0);
+                r.sizeDelta=new Vector2(width*barrierFraction,height);
+            }
             if(fill.sprite!=null&&height>0)fill.pixelsPerUnitMultiplier=fill.sprite.rect.height/height;
             if(frame!=null&&frame.sprite!=null&&track.rect.height>0)frame.pixelsPerUnitMultiplier=frame.sprite.rect.height/track.rect.height;
         }
