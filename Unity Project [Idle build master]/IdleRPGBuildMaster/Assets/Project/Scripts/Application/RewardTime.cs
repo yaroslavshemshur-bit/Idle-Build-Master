@@ -69,9 +69,8 @@ namespace IBM.Application
             r.Interval(c.StartUtcTicks,c.EndUtcTicks,c.Active);
             if(c.HttpsTicks!=0)r.LastHttpsTicks=c.HttpsTicks;
             if(c.Claim==1)
-            {if(!r.LoginEligible||r.LoginClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,5);r.LoginClaimed=true;}
-            if(c.Claim==2)
-            {if(!r.ActiveCompleted||r.ActiveClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,15);r.ActiveClaimed=true;}
+            {if(!r.LoginEligible||r.LoginClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,10);r.LoginClaimed=true;}
+            if(c.Claim==2)return "DailyRequiresAdvertisement";
             return null;
         }
     }

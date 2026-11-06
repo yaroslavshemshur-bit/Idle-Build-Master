@@ -114,7 +114,8 @@ namespace IBM.Presentation
                         Pump();if(storageFailed)yield break;
                         // Storage work can cross midnight after the response was received.
                         if(!clock.CanClaimDay(server,Mono())){Error="MidnightUncertain";continue;}
-                        Flush(server,claim);
+                        if(claim==2){if(Flush(server))root.StartDailyAdvertisement(Read().Period,lastUtc);}
+                        else Flush(server,claim);
                     }
                     yield break;
                 }

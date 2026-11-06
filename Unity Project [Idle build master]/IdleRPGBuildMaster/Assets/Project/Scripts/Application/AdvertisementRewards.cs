@@ -56,7 +56,7 @@ namespace IBM.Application
             if(Attempt!=null)
             {
                 if(Attempt.Sequence!=AttemptSequence||Attempt.Sequence<=0||Attempt.Id!=AttemptId(profile,AttemptSequence)||Attempt.ProfileId!=profile||
-                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement)||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
+                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement&&Attempt.Placement!="daily.crystals")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
                     throw new InvalidOperationException("Invalid advertisement attempt.");
                 if(Attempt.Placement=="offline.exp")
                 {
@@ -64,6 +64,8 @@ namespace IBM.Application
                     ValidateOffer(Attempt.Reward,Attempt.Pending?run:Attempt.RunId);
                     if(Attempt.State==AdvertisementState.Succeeded&&PaidSettlementSequence<Attempt.Reward.Sequence)throw new InvalidOperationException("Missing ad receipt.");
                 }
+                else if(Attempt.Placement=="daily.crystals")
+                {if(!DateTime.TryParseExact(Attempt.TargetId,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out _)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid daily target.");}
                 else if(Attempt.Placement=="combat.revive")
                 {if(string.IsNullOrEmpty(Attempt.TargetId)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid revive target.");}
                 else if(Attempt.TargetId!=Attempt.RunId||Attempt.Reward!=null)throw new InvalidOperationException("Invalid carry target.");
@@ -145,6 +147,12 @@ namespace IBM.Application
             {if(!draft.Account.ResetUnlocked)return "ResetLocked";if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";}
             else if(c.Placement=="combat.revive")
             {if(c.SettlementId==null||c.SettlementId!=DeathTarget(draft))return "AdContextChanged";}
+            else if(c.Placement=="daily.crystals")
+            {
+                var daily=draft.Account.Rewards;
+                if(c.UtcTicks<=0||c.UtcTicks<daily.LastHttpsTicks||AccountRewards.Day(c.UtcTicks)!=daily.Period||c.SettlementId!=daily.Period)return "FreshTimeRequired";
+                if(!daily.LoginEligible||daily.ActiveClaimed)return "DailyUnavailable";
+            }
             else if(c.Placement==CombatBoostRules.Placement)
             {
                 if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";
@@ -156,7 +164,8 @@ namespace IBM.Application
             if(c.WithoutVideo)
             {
                 if(!draft.Account.Shop.NoAdsOwned)return "NoAdsRequired";
-                if(c.Placement=="combat.revive")RestoreDownedHero(draft);
+                if(c.Placement=="daily.crystals")GrantDailyAdvertisement(draft,c.SettlementId);
+                else if(c.Placement=="combat.revive")RestoreDownedHero(draft);
                 else if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
                 else if(c.Placement==CombatBoostRules.Placement)ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
                 else
@@ -171,6 +180,13 @@ namespace IBM.Application
             ads.Attempt=new AdvertisementAttempt{Sequence=ads.AttemptSequence,Id=AdvertisementRewards.AttemptId(c.ProfileId,ads.AttemptSequence),
                 ProfileId=c.ProfileId,RunId=c.RunId,Placement=c.Placement,TargetId=c.SettlementId,State=AdvertisementState.Showing,Reward=c.Placement=="offline.exp"?offer.Copy():null};
             return null;
+        }
+        static void GrantDailyAdvertisement(GameState draft,string period)
+        {
+            var daily=draft.Account.Rewards;
+            if(daily.Period==period&&daily.ActiveClaimed)throw new InvalidOperationException("Daily reward already paid.");
+            daily.Balance=AccountRewards.Credit(daily.Balance,10);
+            if(daily.Period==period)daily.ActiveClaimed=true;
         }
         string ClaimOfflineReward(GameState draft,ClaimOfflineRewardCommand c)
         {
@@ -222,7 +238,8 @@ namespace IBM.Application
                     if(c.Outcome==AdvertisementOutcome.Cancelled){a.State=AdvertisementState.Cancelled;return null;}
                     if(c.Outcome==AdvertisementOutcome.Failed){a.State=AdvertisementState.Failed;return null;}
                     if(c.Outcome!=AdvertisementOutcome.VerifiedSuccess)return "InvalidAdOutcome";
-                    if(a.Placement=="combat.revive")
+                    if(a.Placement=="daily.crystals")GrantDailyAdvertisement(draft,a.TargetId);
+                    else if(a.Placement=="combat.revive")
                     {if(a.TargetId==DeathTarget(draft))RestoreDownedHero(draft);}
                     else if(a.Placement=="reset.carry")
                     {if(a.TargetId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";draft.Run.TemporaryCarry=true;}

@@ -17,6 +17,7 @@ namespace IBM.Application
         public long ActiveTicks, LastHttpsTicks, ActivityThroughUtcTicks;
         public bool LoginEligible, LoginClaimed, ActiveClaimed, ActiveCompleted;
         public bool Initialized = true;
+        public bool TreasuryNotification=>!string.IsNullOrEmpty(Period)&&(!LoginClaimed||!ActiveClaimed);
         public AccountRewards Copy() => (AccountRewards)MemberwiseClone();
         public static readonly long[] StandardThresholds = {1,5,20,50,100};
         public static readonly long[] StandardAmounts = {10,20,30,40,50};
@@ -88,7 +89,7 @@ namespace IBM.Application
             if(!Initialized||CrystalsSpent<0||Balance<0||PositiveResets<0||BossRuns<0||ActiveDays<0||CollectionTiers<0||
                 ActiveTicks<0||ActiveTicks>RequiredTicks||LastHttpsTicks<0||LastHttpsTicks>DateTime.MaxValue.Ticks||
                 ActivityThroughUtcTicks<0||ActivityThroughUtcTicks>DateTime.MaxValue.Ticks||
-                ActiveCompleted!=(ActiveTicks==RequiredTicks)||ActiveClaimed&&!ActiveCompleted||LoginClaimed&&!LoginEligible)
+                ActiveCompleted!=(ActiveTicks==RequiredTicks)||LoginClaimed&&!LoginEligible)
                 throw new InvalidOperationException("Invalid rewards state.");
             if(!string.IsNullOrEmpty(Period)&&(!DateTime.TryParseExact(Period,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out _)))
                 throw new InvalidOperationException("Invalid rewards period.");

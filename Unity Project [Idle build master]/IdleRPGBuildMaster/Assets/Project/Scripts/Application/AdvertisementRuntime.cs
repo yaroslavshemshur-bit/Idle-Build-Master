@@ -40,14 +40,14 @@ namespace IBM.Application
             if(queuedAttempt==id&&queuedResult==AdvertisementOutcome.VerifiedSuccess)return;
             queuedAttempt=id;queuedResult=outcome;queuedUtcTicks=utcTicks();Tick();
         }
-        public async Task Start(string profile,string run,string placement="offline.exp",string target=null)
+        public async Task Start(string profile,string run,string placement="offline.exp",string target=null,long confirmedUtcTicks=0)
         {
             if(!Available){Error="AdUnavailable";return;}
             var a=read();if(a.Pending||Busy){Error="AdPending";return;}
             if(placement=="offline.exp"&&a.Offer==null){Error="OfflineOfferExpired";return;}
             bool withoutVideo=ownsNoAds();
             CommandResult r;
-            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="offline.exp"?a.Offer?.SettlementId:target??run,a.AttemptSequence,placement,withoutVideo,utcTicks()));}
+            try{r=execute(new StartAdvertisementCommand(Op(),revision(),profile,run,placement=="offline.exp"?a.Offer?.SettlementId:target??run,a.AttemptSequence,placement,withoutVideo,confirmedUtcTicks>0?confirmedUtcTicks:utcTicks()));}
             catch(Exception e)when(e is System.IO.IOException||e is UnauthorizedAccessException||e is SaveRecoveryRequiredException){Error="SaveUnavailable";return;}
             if(r.Status!=CommandStatus.Applied){Error=r.Reason;return;}
             if(withoutVideo){Error=null;return;}
