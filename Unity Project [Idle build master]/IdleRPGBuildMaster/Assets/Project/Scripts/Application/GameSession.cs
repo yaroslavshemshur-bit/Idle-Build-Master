@@ -738,6 +738,16 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 _state = empty;
                 return new OfflineSettlementResult(true, empty.Revision, default, 0, GameNumber.Zero, 0, false);
             }
+            if (now - through < TimeSpan.FromSeconds(OfflineCalculator.MinimumAbsenceSeconds))
+            {
+                // End this absence without adding time to a prior offer or its residual.
+                var shortAbsence = _state.Copy();
+                shortAbsence.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                shortAbsence.Offline.Suspended = false;
+                shortAbsence.Revision = checked(shortAbsence.Revision + 1);
+                _state = shortAbsence;
+                return new OfflineSettlementResult(true, shortAbsence.Revision, default, 0, GameNumber.Zero, 0, false);
+            }
             var draft = _state.Copy();
             var frozen = draft.Copy();
             var stageId = OfflineCalculator.ChooseTarget(frozen.Run, _catalog);

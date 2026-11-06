@@ -17,6 +17,7 @@ namespace IBM.Application
     // Pure analytical evaluator. Reward generation and idempotent application are separate transactions.
     public static class OfflineCalculator
     {
+        public const int MinimumAbsenceSeconds = 60;
         public static readonly ContentId MaxSecondsKey = new ContentId("offline.max_seconds");
         public static readonly ContentId EfficiencyKey = new ContentId("offline.base_efficiency");
         public static readonly ContentId MinEncounterSecondsKey = new ContentId("offline.min_encounter_seconds");
@@ -26,6 +27,8 @@ namespace IBM.Application
             if (balance == null) throw new ArgumentNullException(nameof(balance));
             if (previousResidual < 0 || previousResidual >= 1) throw new ArgumentOutOfRangeException(nameof(previousResidual));
             if (efficiencyModifier < 0) throw new ArgumentOutOfRangeException(nameof(efficiencyModifier));
+            if (absence < TimeSpan.FromSeconds(MinimumAbsenceSeconds))
+                return new OfflineCalculation(0, 0, previousResidual, false);
             decimal cap = frozenCapSeconds ?? Read(balance, MaxSecondsKey, BalanceValueKind.DurationSeconds);
             decimal baselineEfficiency = Read(balance, EfficiencyKey, BalanceValueKind.Probability);
             decimal minimum = Read(balance, MinEncounterSecondsKey, BalanceValueKind.DurationSeconds);
