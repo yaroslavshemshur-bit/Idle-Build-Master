@@ -21,7 +21,11 @@ UnityEditor.U2D.SpriteAtlasExtensions.SetIncludeInBuild(atlas, true);
 UnityEditor.U2D.SpriteAtlasExtensions.SetPackingSettings(atlas, new UnityEditor.U2D.SpriteAtlasPackingSettings { enableRotation = false, enableTightPacking = false, padding = 4 });
 UnityEditor.U2D.SpriteAtlasExtensions.SetTextureSettings(atlas, new UnityEditor.U2D.SpriteAtlasTextureSettings { readable = false, generateMipMaps = false, sRGB = true, filterMode = FilterMode.Bilinear, anisoLevel = 1 });
 foreach (var platform in new[] { "DefaultTexturePlatform", "Standalone", "Android" })
-    UnityEditor.U2D.SpriteAtlasExtensions.SetPlatformSettings(atlas, new TextureImporterPlatformSettings { name = platform, overridden = platform != "DefaultTexturePlatform", maxTextureSize = 2048, format = TextureImporterFormat.RGBA32, textureCompression = TextureImporterCompression.Uncompressed, crunchedCompression = false });
+    UnityEditor.U2D.SpriteAtlasExtensions.SetPlatformSettings(atlas, new TextureImporterPlatformSettings {
+        name = platform, overridden = platform != "DefaultTexturePlatform", maxTextureSize = 2048,
+        format = platform == "Android" ? TextureImporterFormat.ASTC_4x4 : TextureImporterFormat.RGBA32,
+        textureCompression = platform == "Android" ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed,
+        compressionQuality = platform == "Android" ? 100 : 50, crunchedCompression = false });
 EditorUtility.SetDirty(atlas); AssetDatabase.SaveAssetIfDirty(atlas);
 UnityEditor.U2D.SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget);
 AssetDatabase.SaveAssetIfDirty(atlas);

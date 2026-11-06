@@ -1,11 +1,15 @@
-// Execute with Unity Pipeline eval_file in idle Edit Mode. No scenes or assets are edited.
+// Execute with Unity Pipeline eval_file in idle Edit Mode. ASTC checks geometry only;
+// RGBA32 additionally checks pixel equality. No scenes or assets are edited.
 {
-    var output = System.IO.Path.GetFullPath("../../Builds/PowerIconOptimization-Nov06");
+    var atlas = AssetDatabase.LoadAssetAtPath<UnityEngine.U2D.SpriteAtlas>("Assets/Project/Art/UI/Atlases/PowerIcons.spriteatlas");
+    var format = UnityEditor.U2D.SpriteAtlasExtensions.GetPlatformSettings(atlas, "Android").format;
+    bool comparePixels = format == TextureImporterFormat.RGBA32;
+    if (!comparePixels && format != TextureImporterFormat.ASTC_4x4) throw new System.Exception("Unsupported verification format " + format);
+    var output = System.IO.Path.GetFullPath(comparePixels ? "../../Builds/PowerIconOptimization-Nov06" : "../../Builds/PowerIconASTC-Nov07");
     System.IO.Directory.CreateDirectory(output);
     var objects = new System.Collections.Generic.List<UnityEngine.Object>();
     try
     {
-        var atlas = AssetDatabase.LoadAssetAtPath<UnityEngine.U2D.SpriteAtlas>("Assets/Project/Art/UI/Atlases/PowerIcons.spriteatlas");
         var paths = System.IO.Directory.GetFiles("Assets/Project/Art/UI/ContentExpansion", "power_*.png")
             .Concat(System.IO.Directory.GetFiles("Assets/Project/Art/UI/PowerIcons", "power_*.png")).OrderBy(p => p).ToArray();
         if (paths.Length != 79 || atlas.spriteCount != 79) throw new System.Exception("Expected exactly 79 sprites");
@@ -39,21 +43,25 @@
             var packed = atlas.GetSprite(source.name); objects.Add(packed);
             if (packed == null || !packed.packed || packed.packingRotation != SpritePackingRotation.None || packed.rect != source.rect || packed.pivot != source.pivot || packed.pixelsPerUnit != source.pixelsPerUnit)
                 throw new System.Exception("Sprite identity/geometry changed: " + path);
-            if (packed.texture.format != TextureFormat.RGBA32 || packed.texture.mipmapCount != 1) throw new System.Exception("Unexpected atlas format");
+            if (packed.texture.format != (comparePixels ? TextureFormat.RGBA32 : TextureFormat.ASTC_4x4) || packed.texture.mipmapCount != 1) throw new System.Exception("Unexpected atlas format");
             originalBytes += (long)sourceTexture.width * sourceTexture.height * 4;
             pages.Add(packed.texture);
             var bounds = packed.textureRect; var offset = packed.textureRectOffset;
             float shiftX = bounds.x - offset.x, shiftY = bounds.y - offset.y;
             int dx = Mathf.RoundToInt(shiftX), dy = Mathf.RoundToInt(shiftY);
             if (Mathf.Abs(dx - shiftX) > .002f || Mathf.Abs(dy - shiftY) > .002f) throw new System.Exception("Resampled pixels: " + path);
-            var before = read(sourceTexture); var after = read(packed.texture); int count = 0;
-            for (int y = 0; y < sourceTexture.height; y++) for (int x = 0; x < sourceTexture.width; x++)
+            int count = 0;
+            if (comparePixels)
             {
-                var pixel = before[y * sourceTexture.width + x]; if (pixel.a == 0) continue;
-                int ax = x + dx, ay = y + dy;
-                if (ax < 0 || ay < 0 || ax >= packed.texture.width || ay >= packed.texture.height || !pixel.Equals(after[ay * packed.texture.width + ax]))
-                    throw new System.Exception("Visible pixel changed at " + path + " " + x + "," + y + " before=" + pixel + " after=" + (ax >= 0 && ay >= 0 && ax < packed.texture.width && ay < packed.texture.height ? after[ay * packed.texture.width + ax].ToString() : "outside") + " rect=" + bounds + " offset=" + offset + " shift=" + dx + "," + dy);
-                count++;
+                var before = read(sourceTexture); var after = read(packed.texture);
+                for (int y = 0; y < sourceTexture.height; y++) for (int x = 0; x < sourceTexture.width; x++)
+                {
+                    var pixel = before[y * sourceTexture.width + x]; if (pixel.a == 0) continue;
+                    int ax = x + dx, ay = y + dy;
+                    if (ax < 0 || ay < 0 || ax >= packed.texture.width || ay >= packed.texture.height || !pixel.Equals(after[ay * packed.texture.width + ax]))
+                        throw new System.Exception("Visible pixel changed at " + path + " " + x + "," + y + " before=" + pixel + " after=" + (ax >= 0 && ay >= 0 && ax < packed.texture.width && ay < packed.texture.height ? after[ay * packed.texture.width + ax].ToString() : "outside") + " rect=" + bounds + " offset=" + offset + " shift=" + dx + "," + dy);
+                    count++;
+                }
             }
             visiblePixels += count;
             foreach (var size in new[] { new Vector2(64, 64), new Vector2(191, 127), new Vector2(250, 250) })
@@ -76,10 +84,11 @@
                 }
                 geometryCases++;
             }
-            rows.Add(new { path, logical = source.rect.ToString(), stored = bounds.ToString(), offset = offset.ToString(), visiblePixels = count });
+            rows.Add(new { path, logical = source.rect.ToString(), stored = bounds.ToString(), offset = offset.ToString(), visiblePixels = comparePixels ? (int?)count : null });
         }
-        var result = new { success = true, target = EditorUserBuildSettings.activeBuildTarget.ToString(), icons = paths.Length, visiblePixels, geometryCases,
-            originalBytes, atlasBytes = pages.Sum(p => (long)p.width * p.height * 4), pages = pages.Select(p => new { p.width, p.height, format = p.format.ToString() }).ToArray(), rows };
+        var result = new { success = true, target = EditorUserBuildSettings.activeBuildTarget.ToString(), icons = paths.Length,
+            pixelComparisonPerformed = comparePixels, visiblePixels = comparePixels ? (long?)visiblePixels : null, geometryCases,
+            originalBytes, atlasBytes = pages.Sum(p => (long)p.width * p.height * (comparePixels ? 4 : 1)), pages = pages.Select(p => new { p.width, p.height, format = p.format.ToString() }).ToArray(), rows };
         System.IO.File.WriteAllText(System.IO.Path.Combine(output, "AtlasVerification.json"), Newtonsoft.Json.JsonConvert.SerializeObject(result, Newtonsoft.Json.Formatting.Indented));
     }
     catch (System.Exception ex)
@@ -89,4 +98,4 @@
     }
     finally { foreach (var obj in objects) if (obj != null) UnityEngine.Object.DestroyImmediate(obj); }
 }
-return "Finished Edit Mode pixel and Image geometry verification; see Builds/PowerIconOptimization-Nov06/AtlasVerification.json";
+return "Verification finished. See the format-specific AtlasVerification.json under Builds/PowerIconOptimization-Nov06 (RGBA32) or Builds/PowerIconASTC-Nov07 (ASTC).";

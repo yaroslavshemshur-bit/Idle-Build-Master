@@ -1,0 +1,331 @@
+{
+  "original": {
+    "file": "Builds/Development-Status-Barrier-Nov06/IdleBuildMaster-Android-Development.apk",
+    "bytes": 188987691,
+    "sha256": "9d8bd99745dc3d5ecf0824fb5a665e2080a42858ecbf2d37a6c1ca3bff274304",
+    "entries": 882,
+    "groups": {
+      "other": {
+        "bytes": 8226336,
+        "compressedBytes": 3502580
+      },
+      "nativeLibraries": {
+        "bytes": 111115120,
+        "compressedBytes": 36890096
+      },
+      "otherAssets": {
+        "bytes": 80496580,
+        "compressedBytes": 30704084
+      },
+      "sharedassets0": {
+        "bytes": 405065748,
+        "compressedBytes": 117333652
+      }
+    },
+    "nativeEntries": [
+      {
+        "name": "lib/arm64-v8a/lib_burst_generated.so",
+        "crc32": 1772715830,
+        "bytes": 663392,
+        "compressedBytes": 197197
+      },
+      {
+        "name": "lib/arm64-v8a/libc++_shared.so",
+        "crc32": 1373887708,
+        "bytes": 1292904,
+        "compressedBytes": 450940
+      },
+      {
+        "name": "lib/arm64-v8a/libgame.so",
+        "crc32": 496944061,
+        "bytes": 252056,
+        "compressedBytes": 92569
+      },
+      {
+        "name": "lib/arm64-v8a/libil2cpp.so",
+        "crc32": 1784870614,
+        "bytes": 67393752,
+        "compressedBytes": 19668423
+      },
+      {
+        "name": "lib/arm64-v8a/libmain.so",
+        "crc32": 1975448498,
+        "bytes": 8720,
+        "compressedBytes": 3451
+      },
+      {
+        "name": "lib/arm64-v8a/libswappywrapper.so",
+        "crc32": 2550446947,
+        "bytes": 227040,
+        "compressedBytes": 87165
+      },
+      {
+        "name": "lib/arm64-v8a/libunity.so",
+        "crc32": 4008077596,
+        "bytes": 41277256,
+        "compressedBytes": 16390351
+      }
+    ]
+  },
+  "rgbaAtlas": {
+    "file": "Builds/PowerIconOptimization-Nov06/Android/20261106-214228-6a5feb/IdleBuildMaster.apk",
+    "bytes": 190004100,
+    "sha256": "325503f4602df584b0e2c86eadddd0c4a098638c1d0d828b6bf9fcf600422c65",
+    "entries": 866,
+    "groups": {
+      "other": {
+        "bytes": 8226336,
+        "compressedBytes": 3502580
+      },
+      "nativeLibraries": {
+        "bytes": 111115120,
+        "compressedBytes": 36890096
+      },
+      "otherAssets": {
+        "bytes": 80496640,
+        "compressedBytes": 30704068
+      },
+      "sharedassets0": {
+        "bytes": 389009236,
+        "compressedBytes": 118565062
+      }
+    },
+    "nativeEntries": [
+      {
+        "name": "lib/arm64-v8a/lib_burst_generated.so",
+        "crc32": 1772715830,
+        "bytes": 663392,
+        "compressedBytes": 197197
+      },
+      {
+        "name": "lib/arm64-v8a/libc++_shared.so",
+        "crc32": 1373887708,
+        "bytes": 1292904,
+        "compressedBytes": 450940
+      },
+      {
+        "name": "lib/arm64-v8a/libgame.so",
+        "crc32": 496944061,
+        "bytes": 252056,
+        "compressedBytes": 92569
+      },
+      {
+        "name": "lib/arm64-v8a/libil2cpp.so",
+        "crc32": 1784870614,
+        "bytes": 67393752,
+        "compressedBytes": 19668423
+      },
+      {
+        "name": "lib/arm64-v8a/libmain.so",
+        "crc32": 1975448498,
+        "bytes": 8720,
+        "compressedBytes": 3451
+      },
+      {
+        "name": "lib/arm64-v8a/libswappywrapper.so",
+        "crc32": 2550446947,
+        "bytes": 227040,
+        "compressedBytes": 87165
+      },
+      {
+        "name": "lib/arm64-v8a/libunity.so",
+        "crc32": 4008077596,
+        "bytes": 41277256,
+        "compressedBytes": 16390351
+      }
+    ]
+  },
+  "rgbaControl": {
+    "file": "Builds/PowerIconASTC-Nov07/Control-RGBA32/Android/20261107-024604-0072b8/IdleBuildMaster.apk",
+    "bytes": 190004100,
+    "sha256": "ad24730e456eb27faaa698d237dd57637ef74bb5cbfcc33f401c41ea1a85170a",
+    "entries": 866,
+    "groups": {
+      "other": {
+        "bytes": 8226336,
+        "compressedBytes": 3502580
+      },
+      "nativeLibraries": {
+        "bytes": 111115120,
+        "compressedBytes": 36890096
+      },
+      "otherAssets": {
+        "bytes": 80496640,
+        "compressedBytes": 30704069
+      },
+      "sharedassets0": {
+        "bytes": 389009236,
+        "compressedBytes": 118565062
+      }
+    },
+    "nativeEntries": [
+      {
+        "name": "lib/arm64-v8a/lib_burst_generated.so",
+        "crc32": 1772715830,
+        "bytes": 663392,
+        "compressedBytes": 197197
+      },
+      {
+        "name": "lib/arm64-v8a/libc++_shared.so",
+        "crc32": 1373887708,
+        "bytes": 1292904,
+        "compressedBytes": 450940
+      },
+      {
+        "name": "lib/arm64-v8a/libgame.so",
+        "crc32": 496944061,
+        "bytes": 252056,
+        "compressedBytes": 92569
+      },
+      {
+        "name": "lib/arm64-v8a/libil2cpp.so",
+        "crc32": 1784870614,
+        "bytes": 67393752,
+        "compressedBytes": 19668423
+      },
+      {
+        "name": "lib/arm64-v8a/libmain.so",
+        "crc32": 1975448498,
+        "bytes": 8720,
+        "compressedBytes": 3451
+      },
+      {
+        "name": "lib/arm64-v8a/libswappywrapper.so",
+        "crc32": 2550446947,
+        "bytes": 227040,
+        "compressedBytes": 87165
+      },
+      {
+        "name": "lib/arm64-v8a/libunity.so",
+        "crc32": 4008077596,
+        "bytes": 41277256,
+        "compressedBytes": 16390351
+      }
+    ]
+  },
+  "astc": {
+    "file": "Builds/PowerIconASTC-Nov07/Android/20261107-024309-5e7ea9/IdleBuildMaster.apk",
+    "bytes": 182462907,
+    "sha256": "a416cf34817b6d17827964116e8e405ad13faee8264352d2928794ab5ccbbade",
+    "entries": 824,
+    "groups": {
+      "other": {
+        "bytes": 8226336,
+        "compressedBytes": 3502580
+      },
+      "nativeLibraries": {
+        "bytes": 111115120,
+        "compressedBytes": 36890096
+      },
+      "otherAssets": {
+        "bytes": 80496640,
+        "compressedBytes": 30704068
+      },
+      "sharedassets0": {
+        "bytes": 344968980,
+        "compressedBytes": 109046085
+      }
+    },
+    "nativeEntries": [
+      {
+        "name": "lib/arm64-v8a/lib_burst_generated.so",
+        "crc32": 1772715830,
+        "bytes": 663392,
+        "compressedBytes": 197197
+      },
+      {
+        "name": "lib/arm64-v8a/libc++_shared.so",
+        "crc32": 1373887708,
+        "bytes": 1292904,
+        "compressedBytes": 450940
+      },
+      {
+        "name": "lib/arm64-v8a/libgame.so",
+        "crc32": 496944061,
+        "bytes": 252056,
+        "compressedBytes": 92569
+      },
+      {
+        "name": "lib/arm64-v8a/libil2cpp.so",
+        "crc32": 1784870614,
+        "bytes": 67393752,
+        "compressedBytes": 19668423
+      },
+      {
+        "name": "lib/arm64-v8a/libmain.so",
+        "crc32": 1975448498,
+        "bytes": 8720,
+        "compressedBytes": 3451
+      },
+      {
+        "name": "lib/arm64-v8a/libswappywrapper.so",
+        "crc32": 2550446947,
+        "bytes": 227040,
+        "compressedBytes": 87165
+      },
+      {
+        "name": "lib/arm64-v8a/libunity.so",
+        "crc32": 4008077596,
+        "bytes": 41277256,
+        "compressedBytes": 16390351
+      }
+    ]
+  },
+  "savingsVsOriginal": {
+    "bytes": 6524784,
+    "percent": 3.452491517026895
+  },
+  "savingsVsRgbaAtlas": {
+    "bytes": 7541193,
+    "percent": 3.968963301318235
+  },
+  "savingsVsRgbaControl": {
+    "bytes": 7541193,
+    "percent": 3.968963301318235
+  },
+  "texturePayload": {
+    "originalRgbaBytes": 75094040,
+    "rgbaAtlasBytes": 58720256,
+    "astcAtlasBytes": 14680064
+  },
+  "build": {
+    "success": true,
+    "seconds": 82.6512006,
+    "errors": 1,
+    "warnings": 1,
+    "errorMessages": [
+      "Failed to handle /api/exec request: Main thread operation timed out after 5000ms"
+    ]
+  },
+  "geometry": {
+    "icons": 79,
+    "cases": 474,
+    "success": true,
+    "pixelComparisonPerformed": false
+  },
+  "nativeLibrariesMatchControl": true,
+  "packedTextures": [
+    {
+      "sourceAssetPath": "Built-in Texture2D: sactx-0-2048x2048-ASTC 4x4-PowerIcons-5005e5e1",
+      "packedSize": 4194464,
+      "type": "UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "sourceAssetPath": "Built-in Texture2D: sactx-1-2048x2048-ASTC 4x4-PowerIcons-5005e5e1",
+      "packedSize": 4194464,
+      "type": "UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "sourceAssetPath": "Built-in Texture2D: sactx-2-2048x2048-ASTC 4x4-PowerIcons-5005e5e1",
+      "packedSize": 4194464,
+      "type": "UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "sourceAssetPath": "Built-in Texture2D: sactx-3-2048x1024-ASTC 4x4-PowerIcons-5005e5e1",
+      "packedSize": 2097312,
+      "type": "UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    }
+  ],
+  "packedSpriteCount": 79,
+  "qualityComparison": "Deferred at owner request; no visual or device quality claim."
+}
