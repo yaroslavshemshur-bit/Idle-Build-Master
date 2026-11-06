@@ -50,6 +50,7 @@ namespace IBM.Editor.UI
             p.allBonuses=Button("AllBonuses",summary,null);p.allBonusesText=Text("Caption",p.allBonuses.transform,0,0,1,1,30,Shared.ink);p.allBonuses.gameObject.SetActive(false);
             p.summary=Text("OnlyClaimedBonuses",summary,0,0,1,1,32,Shared.ink);p.summary.gameObject.SetActive(false);
             var filters=Node("Filters",p.listRoot);var filterLayout=filters.gameObject.AddComponent<HorizontalLayoutGroup>();filterLayout.spacing=14;filterLayout.childForceExpandWidth=true;filterLayout.childControlWidth=filterLayout.childControlHeight=true;
+            filters.gameObject.SetActive(false);
             p.filters=new Button[3];p.filterTexts=new TMP_Text[3];
             for(int i=0;i<3;i++){p.filters[i]=Button("Filter_"+i,filters,c.normal);p.filters[i].gameObject.AddComponent<LayoutElement>().flexibleWidth=1;p.filterTexts[i]=Text("Caption",p.filters[i].transform,.03f,.04f,.97f,.96f,35,Shared.ink,true);p.filterTexts[i].alignment=TextAlignmentOptions.Center;}
             p.scroll=Scroll("CollectionsList",p.listRoot,out var content);Vertical(content,c.rowSpacing);
