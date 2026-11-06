@@ -144,15 +144,17 @@ namespace IBM.Tests.EditMode
                 Assert.That(game.Session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(before));Assert.That(game.Session.CaptureAtSafePoint().Account.CompletedRunCount,Is.EqualTo(2));
             });
         }
-        [Test] public void MandatoryChoicePreventsResetThenRestoresPreparationAndSelection()
+        [Test] public void OutstandingChoiceAllowsResetWithoutGrantingTheUnchosenPower()
         {
             WithFlow((hero,game,store)=>{
                 var flow=Open(hero);flow.Select("P001");var state=game.Session.CaptureAtSafePoint();var milestone=new ContentId("location-01.starter-choice");
                 state.Run.TriggeredMilestones.Add(milestone);state.Run.PendingPowerChoiceMilestones.Add(milestone);state.Run.PendingPowerOffer.Add(new ContentId("P003"));Set(state.Run,"ActivePowerOfferMilestoneId",milestone);
-                Set(game,"Session",new GameSession(state,content));flow.action.onClick.Invoke();Assert.That(store.Saved,Is.Empty);Invoke(hero,"Refresh");
-                Assert.That(game.ResetConfirmationPaused,Is.False);Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.True);Assert.That(flow.gameObject.activeSelf,Is.False);
-                hero.view.powerChoice.cards[0].button.onClick.Invoke();hero.view.powerChoice.confirm.onClick.Invoke();
-                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(flow.gameObject.activeSelf,Is.True);Assert.That(flow.Selected,Is.EquivalentTo(new[]{"P001"}));
+                Set(game,"Session",new GameSession(state,content));flow.action.onClick.Invoke();Invoke(hero,"Refresh");
+                Assert.That(store.Saved,Is.Not.Empty);Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));
+                Assert.That(game.Session.CaptureAtSafePoint().Run.OwnedPowers,Does.Contain(new ContentId("P001")));
+                Assert.That(game.Session.CaptureAtSafePoint().Run.OwnedPowers,Does.Not.Contain(new ContentId("P003")));
+                Assert.That(game.Session.CaptureAtSafePoint().Run.PendingPowerOffer,Is.Empty);
             });
         }
         [Test] public void PeriodicWriteFailureDoesNotRerollResetResult()

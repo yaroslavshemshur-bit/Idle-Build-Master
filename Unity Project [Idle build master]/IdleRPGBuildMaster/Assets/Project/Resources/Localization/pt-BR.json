@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "Não há itens para obter"},
+    {"key": "world.exp.per.battle", "text": "EXP por batalha: {0}"},
     {"key": "trait.thorns", "text": "Espinhos"},
     {"key": "trait.thorns.description", "text": "Reflete 10% do dano resolvido; depois aplica a proteção do atacante. Mente clara reduz este reflexo em 75%."},
     {"key": "trait.deflect", "text": "Desvio"},

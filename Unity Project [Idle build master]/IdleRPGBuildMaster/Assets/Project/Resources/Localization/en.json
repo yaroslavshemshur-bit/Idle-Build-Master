@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "world.no.item.drops", "text": "No item drops"},
+    {"key": "world.exp.per.battle", "text": "EXP per battle: {0}"},
     {"key": "trait.thorns", "text": "Thorns"},
     {"key": "trait.thorns.description", "text": "Reflects 10% of resolved hit damage, then applies the attacker’s protection. Clear Mind reduces this reflection by 75%."},
     {"key": "trait.deflect", "text": "Deflection"},

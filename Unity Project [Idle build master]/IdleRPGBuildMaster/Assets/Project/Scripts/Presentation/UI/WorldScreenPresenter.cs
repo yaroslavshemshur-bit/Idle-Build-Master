@@ -36,7 +36,7 @@ namespace IBM.Presentation.UI
         public string LocationId{get;private set;}
         public event Action CloseRequested,Committed;
         readonly List<WorldRowView> locations=new List<WorldRowView>(),stages=new List<WorldRowView>();
-        readonly List<WorldDetailIcon> enemyIcons=new List<WorldDetailIcon>(),findIcons=new List<WorldDetailIcon>();
+        readonly List<WorldDetailIcon> enemyIcons=new List<WorldDetailIcon>();
         IWorldScreenPort port;string fingerprint,error;float next,locationPosition=1;bool busy;
         LayoutElement stageListLayout,selectedDetailsLayout;
         public static string T(string key)=>GameLocalization.Text("world."+key);
@@ -46,6 +46,17 @@ namespace IBM.Presentation.UI
         {
             stageListLayout=stagesScroll.GetComponent<LayoutElement>();
             selectedDetailsLayout=detailsTitle.GetComponentInParent<LayoutElement>(true);
+            // Approved November 7 layout: enemies use both former columns; reward facts below.
+            void Bounds(RectTransform r,float x,float y,float x1,float y1)
+            {r.anchorMin=new Vector2(x,y);r.anchorMax=new Vector2(x1,y1);r.offsetMin=r.offsetMax=Vector2.zero;}
+            Bounds(enemiesTitle.rectTransform,.03f,.74f,.97f,.83f);
+            Bounds(enemiesRoot,.03f,.44f,.97f,.73f);
+            Bounds(findsTitle.rectTransform,.04f,.27f,.96f,.43f);
+            findsTitle.font=catalog.shared.bodyFont??catalog.shared.font;findsTitle.fontSize=32;
+            findsTitle.alignment=TextAlignmentOptions.Center;findsTitle.overflowMode=TextOverflowModes.Overflow;
+            findsRoot.gameObject.SetActive(false);
+            var divider=detailsTitle.transform.parent.Find("Divider");if(divider!=null)divider.gameObject.SetActive(false);
+            Bounds((RectTransform)farm.transform,.025f,.095f,.975f,.25f);
             summary.fontSize=36;
             if(accessibleSummary!=null)accessibleSummary.fontSize=36;
             previewNote.fontSize=33;
@@ -74,7 +85,7 @@ namespace IBM.Presentation.UI
             if(LocationId!=null&&!data.Locations.Any(x=>x.Id==LocationId)){LocationId=null;SelectedStageId=null;ShowLocations();}
             var selected=FindStage(SelectedStageId);if(selected==null&&LocationId!=null)SelectedStageId=FindLocation()?.Stages.FirstOrDefault()?.Id;
             string key=data.RunId+"|"+data.CurrentStageId+"|"+data.MandatoryChoice+"|"+data.AutoPush+"|"+GameLocalization.Language+"|"+
-                string.Join(";",data.Locations.SelectMany(x=>x.Stages).Select(s=>s.Id+":"+s.Completed+":"+s.Accessible+":"+s.Clears+":"+s.UnknownFinds+":"+string.Join(",",s.KnownFinds)));
+                string.Join(";",data.Locations.SelectMany(x=>x.Stages).Select(s=>s.Id+":"+s.Completed+":"+s.Accessible+":"+s.Clears+":"+s.MinItemLevel+":"+s.MaxItemLevel+":"+s.MinBattleExp+":"+s.MaxBattleExp));
             if(key==fingerprint)return;fingerprint=key;Render();
         }
         WorldLocationData FindLocation()=>Data?.Locations.FirstOrDefault(x=>x.Id==LocationId);
@@ -203,11 +214,14 @@ namespace IBM.Presentation.UI
         void RenderDetails()
         {
             var s=FindStage(SelectedStageId);if(s==null)return;
-            detailsTitle.text=s.Id.StartsWith("location-09.endless@")?"e-"+s.Number:s.Boss?T("selected.boss"):string.Format(T("selected.stage"),s.Number);enemiesTitle.text=T("enemies");findsTitle.text=T("finds");
+            detailsTitle.text=s.Id.StartsWith("location-09.endless@")?"e-"+s.Number:s.Boss?T("selected.boss"):string.Format(T("selected.stage"),s.Number);enemiesTitle.text=T("enemies");
             Icons(enemyIcons,enemiesRoot,s.Enemies.GroupBy(x=>GameLocalization.Text(x)).Select(g=>(g.First(),g.Key)).ToList(),T("unknown"),true);
-            Icons(findIcons,findsRoot,s.KnownFinds.Select(x=>(x,GameLocalization.Text("item."+x))).ToList(),T(s.UnknownFinds?"unknown.finds":"no.finds"));
-            float captionHeight=enemyIcons.Concat(findIcons).Where(x=>x.gameObject.activeSelf&&x.portraitSource!=null).Select(x=>x.CaptionHeight(x.GetComponent<LayoutElement>().preferredWidth)).DefaultIfEmpty(32).Max();
-            var layout=detailsTitle.GetComponentInParent<LayoutElement>();if(layout!=null)layout.preferredHeight=Mathf.Max(468,(captionHeight+100)/.37f);
+            string level=s.MinItemLevel.HasValue?catalog.shared.Text("equipment.level")+" "+s.MinItemLevel+
+                (s.MinItemLevel!=s.MaxItemLevel?"–"+s.MaxItemLevel:""):T("no.item.drops");
+            string exp=UiNumber.Format(s.MinBattleExp)+(s.MinBattleExp!=s.MaxBattleExp?"–"+UiNumber.Format(s.MaxBattleExp):"");
+            findsTitle.text=level+"\n"+string.Format(T("exp.per.battle"),exp);
+            float captionHeight=enemyIcons.Where(x=>x.gameObject.activeSelf&&x.portraitSource!=null).Select(x=>x.CaptionHeight(x.GetComponent<LayoutElement>().preferredWidth)).DefaultIfEmpty(32).Max();
+            var layout=detailsTitle.GetComponentInParent<LayoutElement>();if(layout!=null)layout.preferredHeight=Mathf.Max(540,(captionHeight+120)/.29f);
             message.text=error=="StageNotAccessible"?Reason(s):error!=null?T(error):Data.MandatoryChoice?T("PowerChoiceRequired"):s.Accessible?T("farm.note"):Reason(s);
             farm.interactable=!busy&&!Data.MandatoryChoice&&s.Accessible;
             farm.image.sprite=catalog.Sprite(farm.interactable?"button_gold_wide":"button_disabled");

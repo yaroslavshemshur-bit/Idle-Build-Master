@@ -1,0 +1,26 @@
+Built-in image_gen edit. transparent_background=false.
+Reference: Docs/IterationNov/November06Evidence/PlayMode/world.png
+Output: Preview/world-details-v1.png
+
+Use case: ui-mockup / precise-object-edit. Edit this existing Russian mobile
+fantasy idle RPG screenshot to preview a small UI layout change. Preserve the
+screenshot's established game art, fonts, colors, top header, World popup header,
+stage list styling, bottom navigation and all unrelated pixels. Only redesign
+the bottom selected-stage information card (currently 'Выбран этап 1', with two
+side-by-side columns 'Противники' and 'Известные находки'). The new card is for
+selected stage 2: header text exactly 'Выбран этап 2'. Completely remove the
+'Известные находки' column, its empty message, and the central vertical divider.
+Make the 'Противники' section occupy the FULL width of this card, with the
+existing single Goblin portrait centered prominently and caption exactly
+'Гоблин' beneath it. Beneath the monster portrait row, add one clean full-width
+parchment information strip with two well-separated readable lines:
+'Уровень предметов: 7–14' and 'Опыт за бой: 74–219 EXP'. These are UI text labels,
+no decorative badges. Keep the same fantasy parchment and blue card heading
+style, dark brown text. Keep the wide disabled 'Фармить здесь' button beneath
+these lines, and retain the small existing status message and bottom
+'Просмотр не меняет текущий бой'. Increase this selected-stage card upward a
+little into the scroll-list region if necessary to fit these elements at
+readable size, keeping every element inside the World popup and leaving the
+bottom navigation untouched. No new characters, currencies, effects, external
+annotations, watermarks, or additional buttons. One polished game screen,
+portrait aspect ratio matching the original.

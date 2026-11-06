@@ -14,6 +14,8 @@ namespace IBM.Presentation.UI
     }
     public interface IEquipmentDecisionPort:IEquipmentQueueScreenPort
     {CommandResult DecideEquipment(string contextId,ulong candidateId,bool sell);}
+    public interface IEquipmentInspectionPort
+    {void SetEquipmentInspection(string contextId,ulong candidateId);}
 
     public sealed class EquipmentQueueData
     {
