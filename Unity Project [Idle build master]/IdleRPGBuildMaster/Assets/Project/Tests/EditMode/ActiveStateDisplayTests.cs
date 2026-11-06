@@ -122,6 +122,7 @@ namespace IBM.Tests.EditMode
             var property=state.Combat.GetType().GetProperty(field);object value=property.PropertyType==typeof(bool)?(object)true:
                 property.PropertyType==typeof(GameNumber)?(object)N(25):(object)2;
             Set(state.Combat,field,value);
+            if(field=="HunterCharges")Set(state.Combat,"AimTarget",Enemy.InstanceId);
             if(field=="RepayRemaining"){
                 var q=SimulationScheduler.Restore(state.Combat.Time,state.Combat.NextScheduleSequence,state.Combat.PendingEvents);
                 q.Schedule(new SimTime(1000000),0,ScheduledEventKind.PeriodicTick,new InstanceId(Hero.InstanceId),1,Id("N37"));state.Combat.PendingEvents.Clear();state.Combat.PendingEvents.AddRange(q.CapturePending());}
@@ -129,6 +130,21 @@ namespace IBM.Tests.EditMode
             Set(state.Combat,field,Activator.CreateInstance(property.PropertyType));
             if(field=="RepayRemaining")state.Combat.PendingEvents.Clear();
             Assert.That(HeroEffects().Any(x=>x.Id==id),Is.False);
+        }
+        [Test] public void HunterDoesNotRelabelOldChargesAfterTheTargetDies()
+        {
+            Set(state.Combat,"HunterCharges",3);Set(state.Combat,"AimTarget",Enemy.InstanceId);
+            Assert.That(Get("state.hunter").TargetId,Is.EqualTo(Enemy.InstanceId));
+            Enemy.Life=ActorLifeState.Dead;Assert.That(HeroEffects().Any(e=>e.Id=="state.hunter"),Is.False);
+        }
+        [Test] public void PerEnemyPreparationKeepsAllRecipientsAndNeverCreatesEnemyOwnedHeroCharges()
+        {
+            state.Run.OwnedPowers.Add(Id("N62"));Set(Enemy,"InfectionHits",2);
+            var second=Enemy.Copy();second.InstanceId=99;second.DistanceFromHero=9;Set(second,"InfectionHits",4);state.Combat.Actors.Add(second);
+            var data=Read();var progress=data.Actors.Single(a=>a.Hero).Effects.Where(e=>e.IconId=="state.infection.progress").ToArray();
+            Assert.That(progress.Length,Is.EqualTo(2));Assert.That(progress.Select(e=>e.TargetId),Is.EquivalentTo(new[]{Enemy.InstanceId,99UL}));
+            Assert.That(progress.Select(e=>e.Stacks),Is.EquivalentTo(new[]{2,4}));Assert.That(progress.Select(e=>e.Id).Distinct().Count(),Is.EqualTo(2));
+            Assert.That(data.Actors.Where(a=>!a.Hero).SelectMany(a=>a.Effects).Any(e=>e.IconId=="state.infection.progress"),Is.False);
         }
         [Test] public void NumbersDoNotRoundMomentumAndPainIntoDifferentBonuses()
         {

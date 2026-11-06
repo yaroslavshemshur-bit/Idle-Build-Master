@@ -29,11 +29,11 @@ namespace IBM.Application
             string Source(ulong id){var a=c.Actors.Find(x=>x.InstanceId==id);return a==null?null:a.IsHero?"hero":a.DefinitionId.Value;}
             void Add(string id,string power,ActiveStateKind kind,StateDisposition disposition=StateDisposition.Neutral,
                 int count=1,GameNumber amount=default,long due=0,string end="encounter",ulong linked=0,
-                IReadOnlyList<StateDeadline> deadlines=null,long created=0,ulong source=0,string detail=null)
+                IReadOnlyList<StateDeadline> deadlines=null,long created=0,ulong source=0,string detail=null,string icon=null)
             {
                 if(due>0&&due<=now)return;
                 result.Add(new EffectData(id,count,due>0?Left(due):0,actor.InstanceId,created,0,Source(source==0?hero:source),
-                    kind:kind,disposition:disposition,iconId:id,nameId:power,endCondition:"state.end."+end,
+                    kind:kind,disposition:disposition,iconId:icon??id,nameId:power,endCondition:"state.end."+end,
                     detailId:detail,ownerId:actor.InstanceId,sourceActorId:source==0?hero:source,targetId:linked,
                     amount:amount,deadlines:deadlines??(due>0?Array.AsReadOnly(new[]{new StateDeadline(Left(due))}):null)));
             }
@@ -90,11 +90,15 @@ namespace IBM.Application
             }
             ulong targetId=target?.InstanceId??0;
             foreach(var progress in new[]{("state.swing","A01",c.SwingAttempts,3,0UL),("state.precision","N60",c.PrecisionAttempts,4,0UL),
-                ("state.cut","N55",c.BuffCuts,3,targetId),("state.acid.progress","N57",target?.AcidHits??0,3,targetId),
-                ("state.seal.progress","N59",target?.SealHits??0,5,targetId),("state.infection.progress","N62",target?.InfectionHits??0,5,targetId),
-                ("state.rhythm","N12",target?.RhythmAttempts??0,3,targetId)})
-                if(Has(progress.Item2)&&progress.Item3>0&&(progress.Item2!="N59"||string.IsNullOrEmpty(target?.SealedPassive.Value)))
+                ("state.cut","N55",c.BuffCuts,3,targetId)})
+                if(Has(progress.Item2)&&progress.Item3>0)
                     Add(progress.Item1,progress.Item2,ActiveStateKind.PreparedAction,count:progress.Item3,amount:GameNumber.FromInt64(progress.Item4),end:"action",linked:progress.Item5);
+            foreach(var recipient in c.Actors.Where(a=>!a.IsHero&&a.Life==ActorLifeState.Alive))
+                foreach(var progress in new[]{("state.acid.progress","N57",recipient.AcidHits,3),("state.seal.progress","N59",recipient.SealHits,5),
+                    ("state.infection.progress","N62",recipient.InfectionHits,5),("state.rhythm","N12",recipient.RhythmAttempts,3)})
+                    if(Has(progress.Item2)&&progress.Item3>0&&(progress.Item2!="N59"||string.IsNullOrEmpty(recipient.SealedPassive.Value)))
+                        Add(progress.Item1+"."+recipient.InstanceId,progress.Item2,ActiveStateKind.PreparedAction,count:progress.Item3,
+                            amount:GameNumber.FromInt64(progress.Item4),end:"action",linked:recipient.InstanceId,icon:progress.Item1);
             if(c.InterceptCredit>0)Add("state.intercept","N08",ActiveStateKind.PreparedAction,amount:GameNumber.Create(c.InterceptCredit,-6),end:"action");
             if(c.DodgeStrikeReady.Microseconds>now)Add("state.dodge.cooldown","N56",ActiveStateKind.PreparedAction,due:c.DodgeStrikeReady.Microseconds,end:"cooldown");
             foreach(var cooldown in c.PowerCooldowns)
@@ -106,7 +110,7 @@ namespace IBM.Application
                 GameNumber.One.Add(balance.Require(new ContentId("power.aim.step.A03"),BalanceValueKind.Number).Number.Multiply(GameNumber.FromInt64(c.AimCharges))),end:"aim",linked:c.AimTarget);
             if(c.MirrorHits>0)Add("state.mirror","P024",ActiveStateKind.Charges,count:c.MirrorHits,end:"mirror");
             if(c.CoverReady&&Has("N03"))Add("state.cover","N03",ActiveStateKind.UntilCondition,StateDisposition.Buff,end:"hit");
-            if(c.HunterCharges>0)Add("state.hunter","N07",ActiveStateKind.PreparedAction,count:c.HunterCharges,end:"target",linked:targetId);
+            if(c.HunterCharges>0&&targetId!=0&&c.AimTarget==targetId)Add("state.hunter","N07",ActiveStateKind.PreparedAction,count:c.HunterCharges,amount:GameNumber.FromInt64(4),end:"target",linked:c.AimTarget);
             if(c.Stance!=0)Add(c.Stance==1?"state.stance.block":"state.stance.evasion","N09",ActiveStateKind.UntilCondition,StateDisposition.Buff,amount:GameNumber.FromInt64(5),end:"stance");
             foreach(var pair in new[]{("state.barrier.blood","N06",c.BloodBarrier),("state.barrier.heal","N11",c.HealBarrier),("state.barrier.guard","N42",c.GuardBarrier)})
                 if(!pair.Item3.IsZero)Add(pair.Item1,pair.Item2,ActiveStateKind.Barrier,StateDisposition.Buff,amount:pair.Item3,end:"absorbed");

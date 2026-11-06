@@ -15,7 +15,7 @@ state.momentum                 Combat.Momentum; current frequency factor from ba
 state.aim                      AimCharges / AimTarget; only living current target
 state.mirror                   MirrorHits; count, ready at the real third hit
 state.cover                    CoverReady + N03 ownership
-state.hunter                   HunterCharges / current target; preparation, not DOT
+state.hunter                   HunterCharges / AimTarget; hidden after target death/change, not DOT
 state.stance.block/evasion      Stance == 1 / other nonzero; mutually exclusive
 state.barrier.blood             BloodBarrier (N06), current remaining HP absorption
 state.barrier.heal              HealBarrier (N11), separate remaining absorption
@@ -39,10 +39,10 @@ state.ransom                   N39 owned, not BoughtLife, affordable actual Harv
 state.swing                    SwingAttempts, A01 preparation progress
 state.precision                PrecisionAttempts, N60 preparation progress
 state.cut                      BuffCuts, N55 preparation progress
-state.rhythm                   current target RhythmAttempts, N12 preparation progress
-state.acid.progress            current target AcidHits, N57 preparation progress
-state.seal.progress            current target SealHits, N59 until the passive is actually sealed
-state.infection.progress       current target InfectionHits, N62 preparation progress
+state.rhythm.<actor>            each living enemy RhythmAttempts, N12 preparation progress
+state.acid.progress.<actor>     each living enemy AcidHits, N57 preparation progress
+state.seal.progress.<actor>     each living enemy SealHits, N59 until its passive is sealed
+state.infection.progress.<actor> each living enemy InfectionHits, N62 preparation progress
 state.intercept                InterceptCredit, already earned reduction of preparation
 state.dodge.cooldown           DodgeStrikeReady, N56 cooldown
 state.cooldown.<definition>    actual PowerCooldowns deadline, separate prepared-action type

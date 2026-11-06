@@ -78,11 +78,15 @@ namespace IBM.Presentation.UI
         public static string Summary(EffectData e)
         {
             var parts=new List<string>{T("state.kind."+e.Kind),T("state.disposition."+e.Disposition)};
+            bool progress=e.Id=="state.swing"||e.Id=="state.precision"||e.Id=="state.cut"||e.Id=="state.hunter"||
+                e.Id.StartsWith("state.acid.progress.",StringComparison.Ordinal)||e.Id.StartsWith("state.seal.progress.",StringComparison.Ordinal)||
+                e.Id.StartsWith("state.infection.progress.",StringComparison.Ordinal)||e.Id.StartsWith("state.rhythm.",StringComparison.Ordinal);
             if(e.Id=="state.mirror"&&e.Stacks>=3)parts.Add(T("state.ready"));
             if(e.Kind==ActiveStateKind.Charges)parts[0]+=" "+e.Stacks;
-            else if(e.Stacks>1||e.Kind==ActiveStateKind.PreparedAction)parts.Add(
+            else if(e.Stacks>1||progress)parts.Add(
                 T(e.Id=="state.debt"?"state.payments":e.Id=="state.bleed"?"state.ticks":e.Kind==ActiveStateKind.Charges?"state.kind.Charges":e.Kind==ActiveStateKind.PreparedAction?"state.progress":"info.stacks")+" "+e.Stacks);
-            if(!e.Amount.IsZero)parts.Add(e.Definition?.StatKind==StatModifierKind.Multiplier||e.Id=="state.momentum"||e.Id=="state.aim"||e.Id=="state.molts"||e.Id.StartsWith("state.stance.")?
+            if(progress&&!e.Amount.IsZero)parts[parts.Count-1]+=" / "+Precise(e.Amount);
+            if(!progress&&!e.Amount.IsZero)parts.Add(e.Definition?.StatKind==StatModifierKind.Multiplier||e.Id=="state.momentum"||e.Id=="state.aim"||e.Id=="state.molts"||e.Id.StartsWith("state.stance.")?
                 (e.Id=="state.momentum"||e.Id=="state.aim"?"+"+Precise(e.Amount.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(100)))+"%":"×"+Precise(e.Amount)):(e.Id=="state.feast"?"+":"")+Precise(e.Amount));
             if(e.RemainingSeconds.HasValue)parts.Add(Sec(e.RemainingSeconds.Value));
             else if(!string.IsNullOrEmpty(e.EndCondition))parts.Add(T(e.EndCondition));

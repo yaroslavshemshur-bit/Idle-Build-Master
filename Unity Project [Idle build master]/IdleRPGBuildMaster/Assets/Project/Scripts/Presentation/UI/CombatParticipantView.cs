@@ -86,8 +86,8 @@ namespace IBM.Presentation.UI
                 var row=featureRows[i];row.gameObject.SetActive(i<featureCount);if(i>=featureCount)continue;
                 var f=d.Features[i];var detail=HeroScreenPresenter.EffectDescription(new EffectData(f.Id.Value,0,0,definition:f));
                 string rootId=f.Id.Value.Split('.')[0];
-                foreach(var source in d.CurrentSources)if(source.Id==f.Id.Value||(source.Id==rootId&&source.Modifier.Target==f.StatTarget))
-                    detail+="\n"+catalog.Text((int)source.Modifier.Target<4?"r03.primary."+(int)source.Modifier.Target:"r03.field."+source.Modifier.Target)+" "+
+                foreach(var source in d.CurrentSources)if(source.Id==f.Id.Value||(source.Id==rootId&&(source.Modifier.Target==f.StatTarget||source.Condition=="frequency"||rootId=="N47"||rootId=="N53"||rootId=="N31")))
+                    detail+="\n"+catalog.Text(source.Condition=="frequency"?"participant.speed":(int)source.Modifier.Target<4?"r03.primary."+(int)source.Modifier.Target:"r03.field."+source.Modifier.Target)+" "+
                         (source.Modifier.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language):UiNumber.Format(source.Modifier.Amount));
                 foreach(var current in d.FeatureValues)if(current.Id==rootId)detail+="\n"+catalog.Text(current.Label)+": "+
                     (current.Multiplier?UiNumber.Multiplier(current.Value,GameLocalization.Language):current.Percent?UiNumber.Percent(current.Value.ToBoundedDouble(),GameLocalization.Language):UiNumber.Format(current.Value))+
