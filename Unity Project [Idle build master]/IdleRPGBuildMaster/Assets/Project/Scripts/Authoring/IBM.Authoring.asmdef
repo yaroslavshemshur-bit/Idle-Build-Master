@@ -1,6 +1,6 @@
 {
   "name": "IBM.Authoring",
   "rootNamespace": "IBM.Authoring",
-  "references": ["IBM.Domain"],
+  "references": ["IBM.Domain", "IBM.Application"],
   "autoReferenced": true
 }
