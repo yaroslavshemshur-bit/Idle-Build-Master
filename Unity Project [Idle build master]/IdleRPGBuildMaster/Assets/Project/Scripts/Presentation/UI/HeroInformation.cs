@@ -57,6 +57,19 @@ namespace IBM.Presentation.UI
                     }
                 }
                 if(!derived && model.PrimaryParameters!=null)AddTotalStatMultiplier(content,model.PrimaryParameters[index]);
+                if(derived&&model.DerivedFormulas!=null)
+                {
+                    string formula=model.DerivedFormulas[index];
+                    for(int primary=0;primary<4;primary++)
+                        if(formula.Contains("{"+((CombatStat)primary)+"}"))
+                            content.Add(catalog.Text("r03.primary."+primary),UiNumber.Format(model.PrimaryParameters[primary].Value));
+                    foreach(CombatStat stat in Enum.GetValues(typeof(CombatStat)))
+                        formula=formula.Replace("{"+stat+"}",catalog.Text((int)stat<4?"r03.primary."+(int)stat:"r03.field."+stat));
+                    content.Add(GameLocalization.Text("stat.formula"),formula);
+                    content.Add(GameLocalization.Text("stat.derived.note"),"");
+                    var target=new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating}[index];
+                    AddStatSources(content,model.StatSources.Where(x=>x.Modifier.Target==target).ToArray(),catalog);
+                }
                 return content;
             });
         }
@@ -71,41 +84,32 @@ namespace IBM.Presentation.UI
             var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
                 catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),HeroPrimaryParameters.Icon(index,false));
             content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
-            content.Add(GameLocalization.Text("r03.purchased"),UiNumber.Format(data.Purchases[index].Value));
-            content.Add(GameLocalization.Text("r03.baseline"),UiNumber.Format(parameter.Baseline));
-            var grouped=new System.Collections.Generic.Dictionary<string,GameNumber>();
-            var groupSources=new System.Collections.Generic.Dictionary<string,System.Collections.Generic.HashSet<string>>();
-            foreach(var source in parameter.Sources)
-            {
-                string label=GameLocalization.Text("r03.source."+source.Category);
-                if(!string.IsNullOrEmpty(source.Id))label+=" · "+catalog.Text(source.Id);
-                var m=source.Modifier;
-                if(m.Kind==StatModifierKind.Multiplier && source.Category!="reset")
-                {
-                    grouped[source.Condition]=grouped.TryGetValue(source.Condition,out var product)?product.Multiply(m.Amount):m.Amount;
-                    if(!groupSources.TryGetValue(source.Condition,out var labels))
-                        groupSources[source.Condition]=labels=new System.Collections.Generic.HashSet<string>();
-                    labels.Add(label);
-                    continue;
-                }
-                string value=source.Category=="reset"?
-                    (source.Id.Contains(".amp.")?"n^"+ResetRules.AmplifierExponent(source.Level).ToString("0.#",UiNumber.Culture(GameLocalization.Language)):
-                        "×"+UiNumber.Format(GameNumber.FromInt64(1+source.Level))):
-                    m.Kind==StatModifierKind.Conversion?UiNumber.Format(m.Amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
-                    (m.Amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(m.Amount);
-                content.Add(label,value);
-            }
-            foreach(var entry in grouped)
-            {
-                string condition=entry.Key;
-                string label=groupSources[condition].Count==1?groupSources[condition].First():
-                    GameLocalization.LegacyText("Множители","Multipliers");
-                if(condition=="primary_missing_hp")label+=" · "+GameLocalization.LegacyText("по недостающему HP врага","by enemy missing HP");
-                if(condition=="while_active")label+=" · "+GameLocalization.LegacyText("пока действует","while active");
-                content.Add(label,"×"+UiNumber.Format(entry.Value));
-            }
+            content.Add(GameLocalization.Text("stat.purchase.count"),parameter.PurchaseCount.ToString(UiNumber.Culture(GameLocalization.Language)));
+            content.Add(GameLocalization.Text("stat.purchase.power"),"N^"+parameter.GrowthExponent.ToString("0.####",UiNumber.Culture(GameLocalization.Language)));
+            content.Add(GameLocalization.Text("stat.purchase.result"),UiNumber.Format(parameter.PurchaseGrowth));
+            content.Add(GameLocalization.Text("stat.starting"),UiNumber.Format(parameter.Starting));
+            AddStatSources(content,parameter.Sources,catalog);
             AddTotalStatMultiplier(content,parameter);
             return content;
+        }
+        static void AddStatSources(InformationContent content,System.Collections.Generic.IReadOnlyList<HeroStatSource> sources,HeroScreenCatalog catalog)
+        {
+            foreach(var group in sources.GroupBy(x=>new{x.Category,x.Id,x.InstanceId,x.Condition,x.Modifier.Kind,x.Modifier.Source}))
+            {
+                var source=group.First();var m=source.Modifier;
+                string label=GameLocalization.Text("r03.source."+source.Category);
+                if(!string.IsNullOrEmpty(source.Id))label+=" · "+catalog.Text(source.Id);
+                if(source.InstanceId!=0)label+=" #"+source.InstanceId;
+                if(source.Condition=="primary_missing_hp")label+=" · "+GameLocalization.Text("stat.condition.missing.hp");
+                if(source.Condition=="while_active")label+=" · "+GameLocalization.Text("stat.condition.active");
+                var amount=group.Aggregate(m.Kind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero,
+                    (v,x)=>m.Kind==StatModifierKind.Multiplier?v.Multiply(x.Modifier.Amount):v.Add(x.Modifier.Amount));
+                string value=m.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(amount,GameLocalization.Language):
+                    m.Kind==StatModifierKind.Conversion?UiNumber.Format(amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
+                    m.Kind==StatModifierKind.ReplaceMinimum?GameLocalization.Text("stat.replacement")+" "+catalog.Text("r03.field."+m.Source):
+                    (amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(amount);
+                content.Add(label,value);
+            }
         }
         static void AddTotalStatMultiplier(InformationContent content,PrimaryParameterData parameter)
         {
@@ -113,8 +117,18 @@ namespace IBM.Presentation.UI
             foreach(var source in parameter.Sources)
                 if(source.Modifier.Kind==StatModifierKind.Multiplier)total=total.Multiply(source.Modifier.Amount);
             const string green="<color=#27843D>";
-            content.Add(green+GameLocalization.Text("r03.total.multiplier")+"</color>",
+            content.Add(green+GameLocalization.Text("stat.after.additions")+"</color>",
                 green+UiNumber.Multiplier(total,GameLocalization.Language)+"</color>");
+            content.Add(GameLocalization.Text("stat.purchase.note"),"");
+        }
+        void ShowExpInformation()
+        {
+            if(model==null||!BeginInformation())return;
+            OpenInformation("hero:exp-multiplier",()=>{
+                var content=new InformationContent(GameLocalization.Text("exp.multiplier"),GameLocalization.Text("exp.sources.scope"),catalog.Sprite("exp"));
+                foreach(var source in model.ExpSources)content.Add(string.IsNullOrEmpty(source.Id)?GameLocalization.Text("r03.source."+source.Category):catalog.Text(source.Id),UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language));
+                return content.Add(GameLocalization.Text("info.value"),UiNumber.Multiplier(model.ExpMultiplier,GameLocalization.Language));
+            });
         }
         void ShowCardInformation(EquipmentCardView card)
         {

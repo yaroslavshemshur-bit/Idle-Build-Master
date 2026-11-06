@@ -184,6 +184,8 @@ namespace IBM.Presentation.UI
                 view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
+            var multiplierButton=view.multiplier.GetComponent<Button>()??view.multiplier.gameObject.AddComponent<Button>();
+            view.multiplier.raycastTarget=true;multiplierButton.targetGraphic=view.multiplier;multiplierButton.onClick.AddListener(ShowExpInformation);
             view.expButton.onClick.AddListener(()=>{if(InputBusy())return;if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)ShowDialog(catalog.Text("exp"),catalog.Text("exp.info"),false);else SelectTab((int)GameplayPanel.Hero);});
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);

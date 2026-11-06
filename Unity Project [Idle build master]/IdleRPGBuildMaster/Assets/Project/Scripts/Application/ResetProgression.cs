@@ -132,7 +132,7 @@ namespace IBM.Application
         {
             if(count==0)return GameNumber.Zero;
             string id=StatSuffix(stat);
-            return GameNumber.FromInt64(count).Multiply(GameNumber.FromInt64(1L+Level(a,id)))
+            return GameNumber.FromInt64(count)
                 .Multiply(AmplifierFactor(count,Level(a,"amp."+id),a?.ResetTuning));
         }
         public static GameNumber FromDouble(double value)

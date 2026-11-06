@@ -124,7 +124,7 @@ namespace IBM.Domain
             if (oldMaxHp.CompareTo(GameNumber.Zero) <= 0 || newMaxHp.CompareTo(GameNumber.Zero) < 0 ||
                 currentHp.CompareTo(GameNumber.Zero) < 0 || currentHp.CompareTo(oldMaxHp) > 0)
                 throw new ArgumentOutOfRangeException(nameof(currentHp));
-            return GameNumber.Min(currentHp, newMaxHp);
+            return GameNumber.Min(newMaxHp,currentHp.Divide(oldMaxHp).Multiply(newMaxHp));
         }
 
         // Resolve mitigation before HP clamping. The prevention callback sees the post-damage proposal
