@@ -12,6 +12,28 @@ namespace IBM.Presentation.UI
     {
         public RectTransform carryControls;public TMP_Text carryStatus;public Button carryBuy,carryAd,carryCheck,carryAbandon;
         string carryError;
+        RectTransform carryAdRow;
+        Image carryAdCard,carryVideo;
+        TMP_Text carryAdTitle,carryAdSubtitle;
+        static string CarryText(string id)=>GameLocalization.Text("carry.ad."+id);
+        void EnsureCarryAdDesign()
+        {
+            if(carryAdRow!=null)return;
+            carryAdRow=new GameObject("CarryAdvertisementRow",typeof(RectTransform),typeof(LayoutElement)).GetComponent<RectTransform>();
+            carryAdRow.SetParent(carryControls,false);carryAdRow.SetSiblingIndex(carryAd.transform.GetSiblingIndex());
+            carryAdRow.GetComponent<LayoutElement>().preferredHeight=156;
+            Image Picture(string name,Transform parent,Sprite sprite)
+            {var image=new GameObject(name,typeof(RectTransform),typeof(Image)).GetComponent<Image>();image.transform.SetParent(parent,false);image.sprite=sprite;image.type=Image.Type.Sliced;image.raycastTarget=false;return image;}
+            carryAdCard=Picture("ShopStyleCard",carryAdRow,catalog.shared.Sprite("shop.card_normal"));
+            LowerWindowLayout.Bounds(carryAdCard.rectTransform,0,0,.82f,1);
+            var socket=Picture("VideoSocket",carryAdCard.transform,catalog.shared.Sprite("shop.icon_socket"));LowerWindowLayout.Bounds(socket.rectTransform,.02f,.12f,.17f,.88f);
+            carryVideo=Picture("Video",socket.transform,Resources.Load<Sprite>("OfflineRewardB/RewardedVideo"));carryVideo.type=Image.Type.Simple;carryVideo.preserveAspect=true;LowerWindowLayout.Bounds(carryVideo.rectTransform,.12f,.12f,.88f,.88f);
+            carryAdTitle=Instantiate(carryStatus,carryAdCard.transform);carryAdSubtitle=Instantiate(carryStatus,carryAdCard.transform);
+            foreach(var label in new[]{carryAdTitle,carryAdSubtitle}){label.color=catalog.ink;label.enableAutoSizing=true;label.fontSizeMin=20;label.fontSizeMax=32;label.raycastTarget=false;}
+            LowerWindowLayout.Bounds(carryAdTitle.rectTransform,.20f,.51f,.70f,.91f);LowerWindowLayout.Bounds(carryAdSubtitle.rectTransform,.20f,.10f,.70f,.51f);
+            carryAd.transform.SetParent(carryAdCard.transform,false);LowerWindowLayout.Bounds((RectTransform)carryAd.transform,.73f,.23f,.98f,.77f);
+            carryAd.image.sprite=catalog.shared.Sprite("owner.gold");carryAd.image.type=Image.Type.Sliced;
+        }
         public void EnsureCarryControls()
         {
             if(carryControls!=null)return;
@@ -25,7 +47,7 @@ namespace IBM.Presentation.UI
         ShopPanel Shop()=>GetComponentInParent<HeroScreenView>(true)?.GetComponent<ShopPanel>();
         void BindCarryControls()
         {
-            EnsureCarryControls();carryBuy.onClick.RemoveAllListeners();carryBuy.onClick.AddListener(()=>Shop()?.OpenPurchase("carry"));
+            EnsureCarryControls();EnsureCarryAdDesign();carryBuy.onClick.RemoveAllListeners();carryBuy.onClick.AddListener(()=>Shop()?.OpenPurchase("carry"));
             carryAd.onClick.RemoveAllListeners();carryAd.onClick.AddListener(()=>(port as ICarryScreenPort)?.StartCarryAd());
             carryCheck.onClick.RemoveAllListeners();carryCheck.onClick.AddListener(()=>(port as ICarryScreenPort)?.CheckAd());
             carryAbandon.onClick.RemoveAllListeners();carryAbandon.onClick.AddListener(()=>Shop()?.OpenAbandon());
@@ -43,9 +65,14 @@ namespace IBM.Presentation.UI
                 +(string.IsNullOrEmpty(status)?"":"\n"+status)+(string.IsNullOrEmpty(failure)?"":"\n"+failure);
             carryStatus.fontSize=28;
             Caption(carryBuy,"Купить постоянное место","Buy permanent slot");carryBuy.interactable=quote!=null&&!quote.Max;
-            if((p as INoAdsStorePort)?.OwnsNoAds==true)Caption(carryAd,"Забрать +1 место","Claim +1 slot");
-            else Caption(carryAd,"+1 место за рекламу","+1 slot with an ad");
-            carryAd.gameObject.SetActive(p.AdAvailable);carryAd.interactable=p.AdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
+            bool noAds=(p as INoAdsStorePort)?.OwnsNoAds==true;
+            carryAdTitle.text=CarryText("title");
+            carryAdSubtitle.text=CarryText(Data.TemporaryCarry?"received":ads.Pending?"pending":!p.AdAvailable?"unavailable":noAds?"without.video":"subtitle");
+            var adCaption=carryAd.GetComponentInChildren<TMP_Text>(true);adCaption.text=CarryText(Data.TemporaryCarry?"done":ads.Pending?"checking":!p.AdAvailable?"disabled":"action");
+            adCaption.color=catalog.ink;adCaption.enableAutoSizing=true;adCaption.fontSizeMin=20;adCaption.fontSizeMax=32;
+            carryAd.gameObject.SetActive(true);carryAd.interactable=p.AdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
+            carryAdCard.color=carryAd.interactable?Color.white:new Color(.86f,.85f,.83f);
+            carryVideo.sprite=noAds?catalog.shared.Sprite("shop.icon_carry"):Resources.Load<Sprite>("OfflineRewardB/RewardedVideo");
             carryCheck.gameObject.SetActive(ads.Pending);carryAbandon.gameObject.SetActive(ads.Pending);
             Caption(carryCheck,"Повторить проверку","Check again");carryCheck.interactable=ads.Pending&&ads.Attempt.CanAbandon;
             Caption(carryAbandon,"Отказаться от награды","Abandon reward");carryAbandon.interactable=ads.Pending&&ads.Attempt.CanAbandon;
@@ -54,8 +81,8 @@ namespace IBM.Presentation.UI
             float width=Mathf.Max(200,scroll.content.rect.width-28);
             float height=Mathf.Max(36,carryStatus.GetPreferredValues(carryStatus.text,width,0).y+12);
             carryStatus.GetComponent<LayoutElement>().preferredHeight=height;
-            int visibleCount=1;
-            foreach(var button in new[]{carryBuy,carryAd,carryCheck,carryAbandon})
+            height+=156;int visibleCount=2;
+            foreach(var button in new[]{carryBuy,carryCheck,carryAbandon})
             {
                 if(!button.gameObject.activeSelf)continue;
                 var text=button.GetComponentInChildren<TMP_Text>(true);
@@ -85,6 +112,11 @@ namespace IBM.Presentation.UI
             b.onClick.RemoveAllListeners();b.interactable=item!=null&&port is ICarryScreenPort;
             var guard=b.GetComponent<ResetPurchaseGuard>()??b.gameObject.AddComponent<ResetPurchaseGuard>();guard.Bind(Data.ContextId);
             if(item==null)return;bool chosen=Data.CarrySelected.Contains(item.InstanceId);string run=Data.RunId;ulong id=item.InstanceId;
+            b.interactable=!busy&&(chosen||Data.CarrySelected.Count<Data.CarryCapacity);
+            var toggle=preview.selectionBox.GetComponent<Button>()??preview.selectionBox.gameObject.AddComponent<Button>();
+            preview.selectionBox.raycastTarget=true;toggle.targetGraphic=preview.selectionBox;toggle.interactable=b.interactable;
+            toggle.onClick.RemoveAllListeners();toggle.onClick.AddListener(()=>b.onClick.Invoke());
+            var background=preview.root.GetComponent<Image>();if(background!=null)background.color=chosen?new Color(.82f,1,.8f):Color.white;
             preview.chance.text=F("r06.chance",Chance(chosen?1:Data.Retention));
             b.onClick.AddListener(()=>{if(!guard.Consume())return;SetCarryItem(run,id,!chosen);});
         }
