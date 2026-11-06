@@ -1,0 +1,98 @@
+{
+  "sourceCommit": "ba57185580c1e54d206c72e24859cd89d2423623",
+  "branch": "dev",
+  "unity": "6000.6.5f1",
+  "buildOptions": [
+    "Development",
+    "DetailedBuildReport"
+  ],
+  "artifacts": {
+    "windowsZip": {
+      "path": "Builds/Development-Endless-Nov06/IdleBuildMaster-Windows-Development.zip",
+      "bytes": 198160775,
+      "sha256": "a420cf239b41a3cc1dc75fbdbfb68050d2d632e675efc5e79e39c28c7f2fabd8"
+    },
+    "androidApk": {
+      "path": "Builds/Development-Endless-Nov06/Android/IdleBuildMaster-Development.apk",
+      "bytes": 202011468,
+      "sha256": "ee963f25df8a57d5cdf6f6d4347ac15e93e05acf98c21440ee604d3d3dac3cff"
+    }
+  },
+  "builds": {
+    "Windows": {
+      "result": "Succeeded",
+      "platform": "StandaloneWindows64",
+      "buildTimeMs": 110673,
+      "totalErrors": 0,
+      "totalWarnings": 4,
+      "warnings": [
+        {
+          "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+        },
+        {
+          "message": "warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+          "file": "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs"
+        },
+        {
+          "message": "warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+          "file": "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs"
+        },
+        {
+          "message": "Serialized file \"Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta\" contains a TrueTypeFontImporter object at version 2, below the supported minimum (4). Open and re-save the file to upgrade."
+        }
+      ]
+    },
+    "Android": {
+      "result": "Succeeded",
+      "platform": "Android",
+      "buildTimeMs": 550342,
+      "totalErrors": 0,
+      "totalWarnings": 6,
+      "warnings": [
+        {
+          "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+        },
+        {
+          "message": "warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+          "file": "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs"
+        },
+        {
+          "message": "warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+          "file": "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs"
+        },
+        {
+          "message": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Library\\Bee\\artifacts\\Android\\il2cppOutput\\cpp: [Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile"
+        },
+        {
+          "message": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Library\\Bee\\artifacts\\Android\\il2cppOutput\\cpp: [Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+        },
+        {
+          "message": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Library\\Bee\\artifacts\\Android\\il2cppOutput\\cpp: [Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "windowsPe": "AMD64",
+    "windowsDevelopmentPlayerSha256": "3af47db95147e714455a0e9727f12a0279132b4ac69bb0a6c029d5d0466ac1fd",
+    "installedDevelopmentPlayerMatches": true,
+    "zipCrc": "passed",
+    "androidSignature": "APK Signature Scheme v2; apksigner exit 0",
+    "androidAbi": "arm64-v8a",
+    "androidPackage": "com.yagames.idlebuildmaster",
+    "androidVersion": "1.0 (1)",
+    "androidMinSdk": 26,
+    "androidTargetSdk": 36,
+    "analyticsHarness": "32/32",
+    "endlessTechnicalChecks": "281/281",
+    "unityResetTests": "86/86; strengthened authored tuning 1/1",
+    "unityCompilation": "0 errors, 0 warnings",
+    "playerAndDeviceRun": "not performed"
+  },
+  "windowsProfiles": [
+    "Profile",
+    "Profile-1",
+    "Profile-2",
+    "Profile-3"
+  ]
+}
