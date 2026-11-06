@@ -31,10 +31,11 @@ for loc in range(1,9):
         encounter=f'{prefix}.encounter-{slot:03d}'
         assert encounter in data['encounters'] and encounter in data['rewardProfiles'],encounter
         profile=data['rewardProfiles'][encounter]
-        expected=prefix+'.named-'+('1' if slot<=50 else '2')
-        assert profile.count('lootTableId: '+expected)==1,(encounter,expected)
-        assert len(re.findall(r'lootTableId: '+prefix+r'\.named-[12]',profile))==1,encounter
-        assert 'rarityWeights:\n      - 60' in profile,encounter
+        assert profile.count('lootTableId: ')==1,encounter
+        assert 'lootTableId: '+prefix+'.procedural' in profile,encounter
+        weights=[float(v) for v in re.findall(r'^      - ([0-9.]+)$',profile,re.M)]
+        assert len(weights)==7 and weights[6]==weights[5]>0,encounter
+
 for stage in data['stages'].values():
     assert re.search(r'locationId: (location-\d\d)',stage)[1] in data['locations']
     for ref in re.findall(r'^    - (location-\d\d\.(?:encounter-\d+|boss-encounter))$',stage,re.M):

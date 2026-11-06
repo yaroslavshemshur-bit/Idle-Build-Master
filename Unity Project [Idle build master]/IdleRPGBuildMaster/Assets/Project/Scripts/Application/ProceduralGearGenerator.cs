@@ -8,6 +8,7 @@ namespace IBM.Application
     {
         private readonly ContentCatalog _catalog;
         private readonly BalanceCatalog _balance;
+        private readonly List<ContentId> _uniques = new List<ContentId>();
         private readonly List<ContentId> _primary = new List<ContentId>();
         private readonly List<ContentId> _all = new List<ContentId>();
         private readonly List<ContentId> _primaryMultipliers = new List<ContentId>();
@@ -17,6 +18,8 @@ namespace IBM.Application
         {
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
+            foreach(var id in catalog.Items.Keys)if(CollectionRules.IsNamedItem(id))_uniques.Add(id);
+            _uniques.Sort();
             if (catalog.AffixRepeatPolicy == AffixRepeatPolicy.Unspecified)
                 throw new InvalidOperationException("Affix repetition policy is not authored.");
             foreach (var affix in catalog.Affixes.Values)
@@ -47,6 +50,11 @@ namespace IBM.Application
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
             int rarity = SelectRarity(roll.RarityWeights, lootRandom, shop);
+            if(rarity==(int)ItemRarity.Unique)
+            {
+                if(_uniques.Count==0)throw new InvalidOperationException("Unique item pool is empty.");
+                itemDefinitionId=_uniques[(int)lootRandom.NextBounded((uint)_uniques.Count)];
+            }
             int count=EquipmentAffixRules.Count((ItemRarity)rarity);
             var affixes = new ContentId[count];
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
@@ -54,7 +62,7 @@ namespace IBM.Application
             if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.Remove(affixes[0]);
             // One percent affix at most. Its chance rises with rarity, while the
             // flat pool remains available for every remaining affix position.
-            uint chance=(uint)Math.Max(5,(rarity-1)*15);
+            uint chance=(uint)Math.Max(5,(Math.Min(rarity,6)-1)*15);
             var multiplierPool=count==1?_primaryMultipliers:_multipliers;
             bool multiplier = multiplierPool.Count>0 && lootRandom.NextBounded(100)<chance;
             if(multiplier && count==1)

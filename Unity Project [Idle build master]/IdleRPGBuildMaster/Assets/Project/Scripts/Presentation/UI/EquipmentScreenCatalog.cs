@@ -32,6 +32,7 @@ namespace IBM.Presentation.UI
         public float minimumCardHeight=444, spacing=14, minimumColumnWidth=300;
         public Skin FindSkin(ItemRarity rarity)
         {
+            if(rarity==ItemRarity.Unique)rarity=ItemRarity.Godlike;
             foreach(var skin in skins)if(skin.rarity==rarity)return skin;
             return skins.Length>0?skins[0]:null;
         }
@@ -42,10 +43,13 @@ namespace IBM.Presentation.UI
         public Sprite EquipmentSprite(EquippedItemData item)
         {
             if(item==null)return null;
+            // Named drops also roll procedural stats; their authored art takes priority.
+            var authored=ItemSprite(item.DefinitionId);
+            if(authored!=null && !item.DefinitionId.StartsWith("procedural-",StringComparison.Ordinal))return authored;
             if(item.Procedural && ProceduralEquipmentIconSelector.TrySelect(item.Stats,out var family))
                 foreach(var entry in proceduralIcons)
                     if(entry.slot==item.Slot && entry.family==family && entry.sprite!=null)return entry.sprite;
-            return ItemSprite(item.DefinitionId);
+            return authored;
         }
         public Sprite EffectSprite(string id)
         { foreach(var entry in effectIcons)if(entry.id==id)return entry.sprite;return null; }

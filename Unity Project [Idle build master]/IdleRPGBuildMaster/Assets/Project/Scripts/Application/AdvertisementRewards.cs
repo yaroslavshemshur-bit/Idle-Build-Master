@@ -184,6 +184,7 @@ namespace IBM.Application
         }
         void GrantOfflineReward(GameState draft,OfflineRewardOffer offer,bool doubled)
         {
+            var beforeWallet=draft.Run.OwnedPowers.Contains(new ContentId("N53"))?draft.Copy():null;
             draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
             if(doubled)draft.Run.Exp=draft.Run.Exp.Add(offer.Exp);
             foreach(var batch in offer.Batches)
@@ -196,10 +197,10 @@ namespace IBM.Application
                     var granted=item.Copy();
                     granted.InstanceId=draft.Run.NextItemSequence++;
                     granted.SourceLocationId=stage.LocationId;
-                    draft.Run.Inventory.Add(granted);
-                    draft.Run.PendingEquipment.Add(granted.InstanceId);
+                    ReceiveEquipment(draft,granted);
                 }
             }
+            if(beforeWallet!=null)ReconcilePowerBuild(beforeWallet,draft);
         }
         string ApplyAdvertisement(GameState draft,AdvertisementCommand c)
         {

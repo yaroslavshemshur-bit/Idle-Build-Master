@@ -1,0 +1,135 @@
+{
+  "runner": ".NET 9 production Domain/Application/Analytics; no Play Mode",
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "name": "manifest 45 / 41 P0 / 4 disabled P1 and exact fields",
+      "status": "PASS"
+    },
+    {
+      "name": "validator rejects bad names, extra fields, NaN and long strings",
+      "status": "PASS"
+    },
+    {
+      "name": "GameNumber exact roundtrip including huge exponent",
+      "status": "PASS"
+    },
+    {
+      "name": "disabled collection creates no state or payload",
+      "status": "PASS"
+    },
+    {
+      "name": "persist rollback, success once, and command duplicate",
+      "status": "PASS"
+    },
+    {
+      "name": "indeterminate persist blocks play and publishes no speculative success",
+      "status": "PASS"
+    },
+    {
+      "name": "AtomicStep rolls back nested facts",
+      "status": "PASS"
+    },
+    {
+      "name": "two providers: failure isolation, stable payload, retry without healthy duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "activity windows and duplicate Focus/Pause transitions",
+      "status": "PASS"
+    },
+    {
+      "name": "exact wallet and aggregated purchases versus local oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "reset atomic failure and old/new run ordering",
+      "status": "PASS"
+    },
+    {
+      "name": "long unfinished boss: periodic wall, background, restore same attempt",
+      "status": "PASS"
+    },
+    {
+      "name": "whole-outbox limit and atomic group overflow diagnostics",
+      "status": "PASS"
+    },
+    {
+      "name": "state restore preserves pending recipients and skips reserved IDs",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt telemetry and sequence reservation failure do not block game",
+      "status": "PASS"
+    },
+    {
+      "name": "consent revoke clears pending, profile isolation and delayed generation token",
+      "status": "PASS"
+    },
+    {
+      "name": "local JSONL is once before provider retry, export checksum and separate limit",
+      "status": "PASS"
+    },
+    {
+      "name": "determinism: NullObserver, normal and throwing provider",
+      "status": "PASS"
+    },
+    {
+      "name": "checkpoint completeness, unchanged reuse, temporary stacks excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "gear equip and immediate replacement preserve descriptors and affixes",
+      "status": "PASS"
+    },
+    {
+      "name": "real clear earns collection; Claim All and reload do not duplicate grants",
+      "status": "PASS"
+    },
+    {
+      "name": "offline offer never grants; failed claim and one successful claim",
+      "status": "PASS"
+    },
+    {
+      "name": "reset upgrade and shop purchase exact receipts with failure rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "boss damage categories, phase rows and transient down/revive in one batch",
+      "status": "PASS"
+    },
+    {
+      "name": "file generation corruption fallback cannot reuse sequence reservation",
+      "status": "PASS"
+    },
+    {
+      "name": "diagnostic ports: tutorial, P1 opt-in, bounded repeated symptoms",
+      "status": "PASS"
+    },
+    {
+      "name": "checkpoint group recovers after queue pressure with new build identity",
+      "status": "PASS"
+    },
+    {
+      "name": "schema-valid generated stream and duplicate fact after restoration",
+      "status": "PASS"
+    },
+    {
+      "name": "serialized outbox including metadata and Unicode stays within global byte bound",
+      "status": "PASS"
+    },
+    {
+      "name": "background state receives a detached aggregate snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded synthetic hour records honest local resource measurements",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest frequency: ten-depth milestones and once-per-visit UI",
+      "status": "PASS"
+    }
+  ]
+}

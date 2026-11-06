@@ -40,14 +40,14 @@ namespace IBM.Application
 
             private EffectInstanceState ApplyTimed(ContentId id, ActorState source, ActorState owner)
             {
-                if (Abilities == null) return _effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId);
+                if (Abilities == null){var result=_effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId);ObserveTelemetryStackPeaks();return result;}
                 var definition = Abilities.Effects[id];
                 long duration = definition.Duration.Microseconds;
                 if (owner.IsHero && source.IsHero && Has("N54") &&
                     (definition.StatKind != StatModifierKind.Multiplier || definition.Magnitude.CompareTo(GameNumber.One) > 0))
                     duration = checked(duration * 3 / 2);
                 if (owner.IsHero && !source.IsHero && Has("N25")) duration /= 2;
-                return _effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId,new SimDuration(duration));
+                var applied=_effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId,new SimDuration(duration));ObserveTelemetryStackPeaks();return applied;
             }
 
             private void RemoveTimed(EffectInstanceState effect)
@@ -225,7 +225,7 @@ namespace IBM.Application
                 hero.Hp = PreventDeath(hero,GameNumber.Max(GameNumber.Zero,hero.Hp.Subtract(damage)));
                 hero.RegenAnchorAt = _scheduler.Now; hero.RegenAnchorHp = hero.Hp;
                 if (previous.CompareTo(hero.Hp) > 0)
-                    Vitals.Add(new CombatVitalFact(hero.InstanceId,previous.Subtract(hero.Hp),false,true,CombatEventOrigin.Reactive));
+                    RecordVital(new CombatVitalFact(hero.InstanceId,previous.Subtract(hero.Hp),false,true,CombatEventOrigin.Reactive));
                 if (hero.Hp.IsZero) { hero.Life=ActorLifeState.Downed; ResolveDowning(hero,_scheduler); }
                 else if (!damage.IsZero) _combat.ReflectedSurvived = true;
             }

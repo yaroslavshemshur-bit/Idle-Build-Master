@@ -1,6 +1,6 @@
 {
   "name": "IBM.Infrastructure",
   "rootNamespace": "IBM.Infrastructure",
-  "references": ["IBM.Domain", "IBM.Application"],
+  "references": ["IBM.Domain", "IBM.Application", "IBM.Analytics"],
   "autoReferenced": true
 }

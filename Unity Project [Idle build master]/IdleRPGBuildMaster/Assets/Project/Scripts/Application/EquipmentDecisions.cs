@@ -12,7 +12,7 @@ namespace IBM.Application
     public static class EquipmentAffixRules
     {
         public static int Count(ItemRarity rarity)
-        {int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
+        {if(rarity==ItemRarity.Unique)return 3;int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
     }
     public sealed class ResolveEquipmentCommand:GameCommand
     {

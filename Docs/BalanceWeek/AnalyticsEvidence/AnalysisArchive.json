@@ -1,0 +1,20 @@
+{
+  "events": {
+    "build_derived": 8,
+    "build_gear": 6,
+    "build_header": 1,
+    "build_meta": 66,
+    "build_powers": 1,
+    "build_primary": 4,
+    "exp_factors": 1,
+    "profile_start": 1,
+    "visit_start": 1
+  },
+  "unique_events": 89,
+  "duplicates": 0,
+  "invalid_rows": [],
+  "wallet_errors": [],
+  "incomplete_builds": [],
+  "checksum_matches": true,
+  "complete_for_this_file": true
+}

@@ -550,15 +550,15 @@
     },
     {
       "key": "P005.description",
-      "text": "Perfora bloques y a veces aturde a tu enemigo."
+      "text": "Cada ataque tiene un 50% de probabilidad de ignorar el 50% del bloqueo del objetivo. Al acertar, 20% de probabilidad de aturdir al objetivo durante 1 s."
     },
     {
       "key": "P006.description",
-      "text": "Golpea primero y a veces contraataca cuando te golpean."
+      "text": "Realiza un ataque adicional al inicio de cada combate. Cuando te alcanzan, tienes un 20% de probabilidad de contraatacar al atacante."
     },
     {
       "key": "P007.description",
-      "text": "Refleja el 20 % del daño y perfora el 20 % del bloqueo."
+      "text": "Devuelve el 20% del daño del golpe al atacante. Al atacar, ignora el 20% del bloqueo del objetivo."
     },
     {
       "key": "P008.description",
@@ -566,11 +566,11 @@
     },
     {
       "key": "P009.description",
-      "text": "Gana ×5 de precisión y EXP."
+      "text": "Precisión ×5. EXP obtenido ×5."
     },
     {
       "key": "P010.description",
-      "text": "Golpea primero. Los enemigos a veces se golpean a sí mismos."
+      "text": "Realiza un ataque adicional al inicio de cada combate. Cada ataque recibido tiene un 10% de probabilidad de desviarse hacia el propio atacante."
     },
     {
       "key": "P001.strength",
@@ -1846,19 +1846,19 @@
     },
     {
       "key": "P005.block-bypass.format",
-      "text": "{chance}% de probabilidad de ignorar el {percent}% del bloqueo en el ataque."
+      "text": "Cada ataque tiene un {chance}% de probabilidad de ignorar el {percent}% del bloqueo del objetivo."
     },
     {
       "key": "P005.stun.format",
-      "text": "{chance}% de probabilidad de aturdir al golpear durante {duration}s; {cooldown} tiempo de reutilización compartido."
+      "text": "Al acertar, {chance}% de probabilidad de aturdir al objetivo durante {duration} s. Tiempo de reutilización: {cooldown} s."
     },
     {
       "key": "P006.counter.format",
-      "text": "{chance}% de probabilidad de contraatacar después de ser golpeado."
+      "text": "Cuando te alcanzan, tienes un {chance}% de probabilidad de contraatacar al atacante."
     },
     {
       "key": "P006.initiative.format",
-      "text": "Atacar primero al inicio del encuentro."
+      "text": "Realiza un ataque adicional al inicio de cada combate."
     },
     {
       "key": "P007.reflect.format",
@@ -1866,7 +1866,7 @@
     },
     {
       "key": "P007.block-bypass.format",
-      "text": "Ignora el {percent}% del bloqueo en el ataque."
+      "text": "Al atacar, ignora el {percent}% del bloqueo del objetivo."
     },
     {
       "key": "P008.max-damage.format",
@@ -1878,11 +1878,11 @@
     },
     {
       "key": "P010.self-attack.format",
-      "text": "{chance}% de probabilidad de que un atacante entrante se golpee a sí mismo."
+      "text": "Cada ataque recibido tiene un {chance}% de probabilidad de desviarse hacia el propio atacante."
     },
     {
       "key": "P010.initiative.format",
-      "text": "Atacar primero al inicio del encuentro."
+      "text": "Realiza un ataque adicional al inicio de cada combate."
     },
     {
       "key": "power.preview.whirlwind.name",
@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "Ubicación 1, etapas 1 a 5: probabilidad independiente del 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "Ubicación 2, etapas 1 a 5: independiente, 5 % de probabilidad por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "Ubicación 3, etapas 1 a 5: independiente 5 % de probabilidad por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "Ubicación 4, etapas 1 a 5: probabilidad independiente del 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C008.effect",
@@ -3418,11 +3418,11 @@
     },
     {
       "key": "P011.description",
-      "text": "La mitad de tus ataques perforan el 70% del bloqueo."
+      "text": "Cada ataque tiene un 50% de probabilidad de ignorar el 70% del bloqueo del objetivo."
     },
     {
       "key": "P011.bypass.format",
-      "text": "Cada ataque: {chance}% de probabilidad para ignorar el {percent}% del bloqueo del objetivo."
+      "text": "Cada ataque tiene un {chance}% de probabilidad de ignorar el {percent}% del bloqueo del objetivo."
     },
     {
       "key": "P012",
@@ -3430,11 +3430,11 @@
     },
     {
       "key": "P012.description",
-      "text": "Los enemigos pueden golpearse a sí mismos. Gana ×10 EXP."
+      "text": "Cada ataque recibido tiene un 30% de probabilidad de desviarse hacia el propio atacante. EXP obtenido ×10."
     },
     {
       "key": "P012.redirect.format",
-      "text": "Ataque entrante: {chance}% de probabilidad de que el atacante se ataque a sí mismo."
+      "text": "Cada ataque recibido tiene un {chance}% de probabilidad de desviarse hacia el propio atacante."
     },
     {
       "key": "P013",
@@ -3442,11 +3442,11 @@
     },
     {
       "key": "P013.description",
-      "text": "Cada golpe que recibes otorga +10 % de fuerza durante 5 s."
+      "text": "Cada impacto recibido multiplica la fuerza por 1,1 durante 5 s."
     },
     {
       "key": "P013.str.format",
-      "text": "Cada golpe enemigo multiplica la fuerza por {magnitude} durante {duration} s. Apilamiento y caducidad independientes."
+      "text": "Cada impacto recibido multiplica la fuerza por {magnitude} durante {duration} s. Los multiplicadores se multiplican entre sí y caducan por separado."
     },
     {
       "key": "P014",
@@ -3454,11 +3454,11 @@
     },
     {
       "key": "P014.description",
-      "text": "Gana fuerza a medida que tu objetivo pierde salud."
+      "text": "Gana un 20% de fuerza por cada 1% de PV máximos que le falte al objetivo actual."
     },
     {
       "key": "P014.str.format",
-      "text": "Fuerza ×(1 + {magnitude} × fracción de HP faltante del objetivo actual). Sin objetivo vivo: ×1."
+      "text": "Gana un {magnitude}% de fuerza por cada 1% de PV máximos que le falte al objetivo actual. Se recalcula cuando cambian sus PV; sin objetivo vivo no hay bono."
     },
     {
       "key": "P015",
@@ -3466,7 +3466,7 @@
     },
     {
       "key": "P015.description",
-      "text": "Gana ×5 de agilidad y daño máximo."
+      "text": "Agilidad ×5. Daño máximo ×5."
     },
     {
       "key": "P015.agi.format",
@@ -3482,7 +3482,7 @@
     },
     {
       "key": "P016.description",
-      "text": "Gana ×3 de agilidad. Los golpes pueden ralentizar a los enemigos y reducir su evasión."
+      "text": "Agilidad ×3. Los impactos pueden reducir temporalmente a la mitad el índice de velocidad de ataque y la evasión del objetivo; cada efecto tiene su propia probabilidad."
     },
     {
       "key": "P016.agi.format",
@@ -3490,11 +3490,11 @@
     },
     {
       "key": "P016.as.format",
-      "text": "Al golpear, {chance}% de probabilidad independiente: índice de velocidad de ataque del objetivo ×{magnitude} durante {duration}s."
+      "text": "Al acertar, una probabilidad independiente del {chance}% de multiplicar el índice de velocidad de ataque del objetivo por {magnitude} durante {duration} s."
     },
     {
       "key": "P016.ev.format",
-      "text": "Al golpear, {chance}% de probabilidad independiente: objetivo de evasión ×{magnitude} durante {duration}s."
+      "text": "Al acertar, una probabilidad independiente del {chance}% de multiplicar la evasión del objetivo por {magnitude} durante {duration} s."
     },
     {
       "key": "P017",
@@ -3502,7 +3502,7 @@
     },
     {
       "key": "P017.description",
-      "text": "Gana precisión de ×5. Una mayor precisión aumenta el daño mínimo."
+      "text": "Precisión ×5. Suma el 20% de la precisión actual al daño mínimo antes de aplicar sus multiplicadores."
     },
     {
       "key": "P017.acc.format",
@@ -3510,7 +3510,7 @@
     },
     {
       "key": "P017.min.format",
-      "text": "El daño mínimo gana un {percent} % de la precisión actual antes de los multiplicadores de daño mínimo."
+      "text": "Suma el {percent}% de la precisión actual al daño mínimo antes de aplicar sus multiplicadores."
     },
     {
       "key": "P018",
@@ -3518,7 +3518,7 @@
     },
     {
       "key": "P018.description",
-      "text": "Gana ×2 de fuerza y ×5 de bloqueo a costa de velocidad, evasión y curación."
+      "text": "Fuerza ×2. Bloqueo ×5. Índice de velocidad de ataque ×0,5. Evasión ×0,5. Regeneración ×0,25."
     },
     {
       "key": "P018.str.format",
@@ -3550,7 +3550,7 @@
     },
     {
       "key": "P019.reflect.format",
-      "text": "Al recibir un golpe, {chance}% de probabilidad de devolver el {percent}% del daño resuelto al atacante, antes de que HP se fije; la mitigación del destinatario se aplica una vez."
+      "text": "Al recibir un impacto, {chance}% de probabilidad de reflejar el {percent}% del daño tras tu defensa, aunque supere tus PV restantes. La defensa del atacante reduce después el daño reflejado."
     },
     {
       "key": "P020",
@@ -3558,7 +3558,7 @@
     },
     {
       "key": "P020.description",
-      "text": "Triplica la precisión pero reduce a la mitad la vitalidad. Tus golpes pueden debilitar la vitalidad de un enemigo."
+      "text": "Precisión ×3. Vitalidad ×0,5. Al acertar, 50% de probabilidad de multiplicar la vitalidad del objetivo por 0,75 durante 3 s."
     },
     {
       "key": "P020.acc.format",
@@ -3570,7 +3570,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "Al golpear, {chance}% de probabilidad: objetivo Vitalidad ×{magnitude} durante {duration}s. Los efectos independientes preservan la proporción de HP."
+      "text": "Al acertar, {chance}% de probabilidad de multiplicar la vitalidad del objetivo por {magnitude} durante {duration} s. Los efectos se acumulan multiplicándose y mantienen el porcentaje de PV restante."
     },
     {
       "key": "P021",
@@ -3578,7 +3578,7 @@
     },
     {
       "key": "P021.description",
-      "text": "Doble vitalidad. Los enemigos pueden reducir la velocidad después de golpearte."
+      "text": "Vitalidad ×2. Al recibir un impacto, 50% de probabilidad de multiplicar el índice de velocidad de ataque del atacante por 0,5 durante 1 s."
     },
     {
       "key": "P021.vit.format",
@@ -3586,7 +3586,7 @@
     },
     {
       "key": "P021.as.format",
-      "text": "Al recibir un golpe, {chance}% de probabilidad: índice de velocidad de ataque del atacante ×{magnitude} durante {duration} s."
+      "text": "Al recibir un impacto, {chance}% de probabilidad de multiplicar el índice de velocidad de ataque del atacante por {magnitude} durante {duration} s."
     },
     {
       "key": "P022",
@@ -3594,7 +3594,7 @@
     },
     {
       "key": "P022.description",
-      "text": "Gana ×5 de vitalidad y ×10 de regeneración, pero inflige la mitad del daño."
+      "text": "Vitalidad ×5. Regeneración ×10. Daño mínimo ×0,5. Daño máximo ×0,5."
     },
     {
       "key": "P022.vit.format",
@@ -3618,7 +3618,7 @@
     },
     {
       "key": "P023.description",
-      "text": "Gana ×5 de vitalidad y ×2 de regeneración. Tus golpes pueden curarte."
+      "text": "Vitalidad ×5. Regeneración ×2. Al acertar, un 25% de probabilidad de recuperar PV equivalentes al 10% del daño del golpe."
     },
     {
       "key": "P023.vit.format",
@@ -3630,7 +3630,7 @@
     },
     {
       "key": "P023.heal.format",
-      "text": "Al golpear, {chance}% de probabilidad de curar el {percent}% del daño resuelto antes de que el HP del objetivo se fije. No se puede revivir ni superar el HP máximo."
+      "text": "Al acertar, {chance}% de probabilidad de recuperar PV equivalentes al {percent}% del daño tras la defensa del objetivo, incluido el daño que supere sus PV restantes. No revive ni supera tus PV máximos."
     },
     {
       "key": "P024",
@@ -3654,7 +3654,7 @@
     },
     {
       "key": "P025.description",
-      "text": "Perfora el bloqueo, refleja el daño y golpea al morir. Regenera más lentamente."
+      "text": "Ignora la mitad del bloqueo del objetivo, refleja la mitad del daño recibido por impactos y golpea al enemigo más cercano al morir. Regeneración ×0,2."
     },
     {
       "key": "P025.regen.format",
@@ -3662,15 +3662,15 @@
     },
     {
       "key": "P025.reflect.format",
-      "text": "Al recibir un golpe, devuelve el {percent}% del daño resuelto al atacante; la mitigación del destinatario se aplica una vez."
+      "text": "Al recibir un impacto, refleja el {percent}% del daño tras tu defensa, incluido el daño que exceda tus PV restantes. La defensa del atacante reduce el daño reflejado."
     },
     {
       "key": "P025.bypass.format",
-      "text": "Ignora el {percent}% del bloqueo en el ataque."
+      "text": "Al atacar, ignora el {percent}% del bloqueo del objetivo."
     },
     {
       "key": "P025.death.format",
-      "text": "En caso de muerte no evitada, golpea al enemigo vivo más cercano con {magnitude} × daño máximo antes de limpiar la mejora. Se aplican la mitigación y derivación normales; sin daño de área ni cadenas de reacción."
+      "text": "Al morir, golpea al enemigo vivo más cercano con {magnitude} × daño máximo, contando los bonos aún activos. Se aplican la defensa y la penetración de bloqueo. Solo afecta a un objetivo y no provoca otras reacciones."
     },
     {
       "key": "quarry-sigil",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "Ubicación 1-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "Ubicación 1-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "Ubicación 2-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "Ubicación 2-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "Ubicación 5-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "Ubicación 5-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "Ubicación 6-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "Ubicación 6-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "Ubicación 7-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "Ubicación 7-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "Ubicación 8-1–5: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "Ubicación 8-6–10: 5 % por batalla completada."
+      "text": "Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."
     },
     {
       "key": "C024.effect",
@@ -16699,19 +16699,19 @@
     {"key":"N01","text":"Golpe de escudo"},
     {"key":"N01.unlock","text":"Alcanza 2500 de bloqueo."},
     {"key":"N01.description","text":"Bloqueo ×1,5 · Daño máximo + 1,5 × Bloqueo · Evasión ×0,5"},
-    {"key":"N01.block.format","text":"Bloqueo ×{magnitude}"},
+    {"key":"N01.block.format","text":"Bloqueo ×{magnitude}."},
     {"key":"N01.max.format","text":"Daño máximo + {magnitude} × Bloqueo"},
-    {"key":"N01.ev.format","text":"Evasión ×{magnitude}"},
+    {"key":"N01.ev.format","text":"Evasión ×{magnitude}."},
     {"key":"N04","text":"Segundo aliento"},
     {"key":"N04.unlock","text":"Alcanza una regeneración de 500 PV/s."},
     {"key":"N04.description","text":"Daño mínimo + 20 × Regeneración de PV/s · Bloqueo ×0,5"},
     {"key":"N04.min.format","text":"Daño mínimo + {magnitude} × Regeneración de PV/s"},
-    {"key":"N04.block.format","text":"Bloqueo ×{magnitude}"},
+    {"key":"N04.block.format","text":"Bloqueo ×{magnitude}."},
     {"key":"N10","text":"Golpe calculado"},
     {"key":"N10.unlock","text":"Alcanza 10 000 de precisión."},
     {"key":"N10.description","text":"Daño máximo + 4 × Precisión · Evasión ×0,5"},
     {"key":"N10.max.format","text":"Daño máximo + {magnitude} × Precisión"},
-    {"key":"N10.ev.format","text":"Evasión ×{magnitude}"},
+    {"key":"N10.ev.format","text":"Evasión ×{magnitude}."},
     {"key":"P008.min.format","text":"Daño mínimo ×{magnitude}."},
     {"key":"P008.roll.format","text":"Cada ataque normal tira el daño dos veces y usa el resultado mayor."},
     {"key":"A01","text":"Golpe amplio"},
@@ -16728,42 +16728,42 @@
     {"key":"A03.dex.format","text":"Destreza ×{magnitude}. Cada fallo contra el mismo objetivo aumenta la precisión un 50%, hasta tres veces. Acertar o cambiar de objetivo elimina las cargas."},
     {"key":"A03.unlock","text":"Falla tres veces seguidas contra el mismo enemigo y derrótalo en ese encuentro."},
     {"key":"N31","text":"Equilibrio"},
-    {"key":"N31.description","text":"El atributo base más bajo aumenta en la mitad del segundo más bajo."},
-    {"key":"N31.balance.format","text":"El atributo base más bajo aumenta en la mitad del segundo más bajo."},
+    {"key":"N31.description","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y poderes, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
+    {"key":"N31.balance.format","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y poderes, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
     {"key":"N31.unlock","text":"Compra 100 mejoras de cada uno de los cuatro atributos en una misma partida."},
     {"key":"N66","text":"Amplificación de reliquias"},
     {"key":"N66.unlock","text":"Completa ocho colecciones de objetos con nombre."},
-    {"key":"N66.description","text":"Duplica la bonificación numérica de la propiedad única de cada objeto con nombre equipado. STR/VIT/AGI/DEX ×1,5."},
-    {"key":"N66.str.format","text":"STR ×{magnitude}. Duplica la bonificación numérica de la propiedad única de cada objeto con nombre equipado."},
-    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
-    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
-    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N66.description","text":"Duplica la bonificación numérica de la propiedad única de cada objeto con nombre equipado. Fuerza/Vitalidad/Agilidad/Destreza ×1,5."},
+    {"key":"N66.str.format","text":"Fuerza ×{magnitude}. Duplica la bonificación numérica de la propiedad única de cada objeto con nombre equipado."},
+    {"key":"N66.vit.format","text":"Vitalidad ×{magnitude}."},
+    {"key":"N66.agi.format","text":"Agilidad ×{magnitude}."},
+    {"key":"N66.dex.format","text":"Destreza ×{magnitude}."},
     {"key":"N02","text":"Brecha"},
-    {"key":"N02.description","text":"STR ×2. El primer impacto contra cada objetivo reduce su bloqueo un 40% durante 4 s."},
-    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.description","text":"Fuerza ×2. El primer impacto contra cada objetivo reduce su bloqueo un 40% durante 4 s."},
+    {"key":"N02.str.format","text":"Fuerza ×{magnitude}."},
     {"key":"N02.breach.format","text":"El primer impacto contra cada objetivo reduce su bloqueo un 40% durante 4 s."},
     {"key":"N02.unlock","text":"Derrota al primer jefe."},
     {"key":"N03","text":"Refugio"},
-    {"key":"N03.description","text":"VIT ×2. Si empiezas el encuentro con todos tus PV, el primer impacto recibido quita como máximo el 25% de tus PV máximos."},
-    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.description","text":"Vitalidad ×2. Si empiezas el encuentro con todos tus PV, el primer impacto recibido quita como máximo el 25% de tus PV máximos."},
+    {"key":"N03.vit.format","text":"Vitalidad ×{magnitude}."},
     {"key":"N03.cover.format","text":"Si empiezas el encuentro con todos tus PV, el primer impacto recibido quita como máximo el 25% de tus PV máximos."},
     {"key":"N03.unlock","text":"Sobrevive a un impacto que te quite al menos la mitad de tus PV máximos."},
     {"key":"N07","text":"Marca de cazador"},
-    {"key":"N07.description","text":"DEX ×2. Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
-    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.description","text":"Destreza ×2. Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
+    {"key":"N07.dex.format","text":"Destreza ×{magnitude}."},
     {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.unlock","text":"Acierta 12 ataques normales consecutivos contra el mismo objetivo."},
     {"key":"N59","text":"Sello del olvido"},
-    {"key":"N59.description","text":"DEX ×2. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
-    {"key":"N59.dex.format","text":"DEX ×{magnitude}. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
+    {"key":"N59.description","text":"Destreza ×2. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
+    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
     {"key":"N59.unlock","text":"Derrota en una partida a dos enemigos diferentes con al menos dos poderes pasivos cada uno."},
     {"key":"N28","text":"Cosecha sangrienta"},
-    {"key":"N28.description","text":"STR ×1,5. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
-    {"key":"N28.str.format","text":"STR ×{magnitude}. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
+    {"key":"N28.description","text":"Fuerza ×1,5. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
+    {"key":"N28.str.format","text":"Fuerza ×{magnitude}. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
     {"key":"N28.unlock","text":"Derrota a 5 enemigos con menos de la mitad de tus PV en una partida."},
     {"key":"N30","text":"Silencio"},
-    {"key":"N30.description","text":"DEX ×2. El primer impacto contra cada objetivo le impide aplicar nuevas penalizaciones al héroe o mejoras a sí mismo durante 4 s."},
-    {"key":"N30.dex.format","text":"DEX ×{magnitude}. El primer impacto contra cada objetivo le impide aplicar nuevas penalizaciones al héroe o mejoras a sí mismo durante 4 s."},
+    {"key":"N30.description","text":"Destreza ×2. El primer impacto contra cada objetivo le impide aplicar nuevas penalizaciones al héroe o mejoras a sí mismo durante 4 s."},
+    {"key":"N30.dex.format","text":"Destreza ×{magnitude}. El primer impacto contra cada objetivo le impide aplicar nuevas penalizaciones al héroe o mejoras a sí mismo durante 4 s."},
     {"key":"N30.unlock","text":"Gana 10 encuentros contra un enemigo que haya debilitado al héroe."},
     {"key":"N42","text":"Guardia cerrada"},
     {"key":"N42.description","text":"Bloqueo ×1,5. Tras la absorción de la barrera, el 10% del daño restante se convierte en barrera contra futuros impactos."},
@@ -16784,12 +16784,12 @@
     {"key":"N56","text":"Torbellino"},
     {"key":"N56.unlock","text":"Esquiva a tres enemigos distintos en un encuentro."},
     {"key":"N56.description","text":"Evasión ×2. Al esquivar, golpea al atacante con el 150% del daño mínimo. Una vez por segundo."},
-    {"key":"N56.ev.format","text":"Evasión ×{magnitude}"},
+    {"key":"N56.ev.format","text":"Evasión ×{magnitude}."},
     {"key":"N56.dodge.format","text":"Al esquivar, golpea al atacante con el 150% del daño mínimo. Una vez por segundo."},
     {"key":"N57","text":"Coraza ácida"},
     {"key":"N57.unlock","text":"Derrota a un jefe tras sobrevivir a tres impactos suyos consecutivos sin esquivar."},
     {"key":"N57.description","text":"Bloqueo ×2. Tras tres impactos de un enemigo, su bloqueo baja al 20% durante 2 s. La cuenta se reanuda al expirar."},
-    {"key":"N57.block.format","text":"Bloqueo ×{magnitude}"},
+    {"key":"N57.block.format","text":"Bloqueo ×{magnitude}."},
     {"key":"N57.acid.format","text":"Tras tres impactos de un enemigo, su bloqueo baja al 20% durante 2 s. La cuenta se reanuda al expirar."},
     {"key":"N60","text":"Disparo infalible"},
     {"key":"N60.unlock","text":"Alcanza el límite de acierto contra tres jefes diferentes."},
@@ -16801,127 +16801,127 @@
     {"key":"N32.block.format","text":"Bloqueo ×{magnitude}. Con los PV al máximo, el bloqueo se duplica. Al perder PV, el bloqueo adicional se convierte en frecuencia de ataque, hasta ×2."},
     {"key":"N35","text":"Juramento del armero"},
     {"key":"N35.unlock","text":"Derrota a dos jefes distintos sin cambiar el arma equipada."},
-    {"key":"N35.description","text":"Daño máximo ×1,5. Cada baja añade un 2% a los bonos del arma equipada, incluida su propiedad única."},
-    {"key":"N35.max.format","text":"Daño máximo ×{magnitude}. Cada baja añade un 2% a los bonos del arma equipada, incluida su propiedad única."},
+    {"key":"N35.description","text":"Daño máximo ×1,5. Cada baja añade un 2% a los bonos del arma equipada en ese momento, incluida su propiedad única. El bono se guarda en esa arma y no pasa a otra al cambiarla."},
+    {"key":"N35.max.format","text":"Daño máximo ×{magnitude}. Cada baja añade un 2% a los bonos del arma equipada en ese momento, incluida su propiedad única. El bono se guarda en esa arma y no pasa a otra al cambiarla."},
     {"key":"N47","text":"Dos corazones"},
     {"key":"N47.unlock","text":"Pierde un total de 100 000 PV en combate entre partidas."},
-    {"key":"N47.description","text":"VIT ×1,5. Con todos los PV, fuerza ×5. Al perder PV, el bono pasa a agilidad, hasta ×5."},
-    {"key":"N47.vit.format","text":"VIT ×{magnitude}. Con todos los PV, fuerza ×5. Al perder PV, el bono pasa a agilidad, hasta ×5."},
+    {"key":"N47.description","text":"Vitalidad ×1,5. Con todos los PV, fuerza ×5. Al perder PV, el bono pasa a agilidad, hasta ×5."},
+    {"key":"N47.vit.format","text":"Vitalidad ×{magnitude}. Con todos los PV, fuerza ×5. Al perder PV, el bono pasa a agilidad, hasta ×5."},
     {"key":"N49","text":"Cuerpo fluido"},
     {"key":"N49.unlock","text":"En 20 encuentros, tras recibir un impacto, acierta dos golpes al atacante antes de su siguiente impacto."},
     {"key":"N49.description","text":"Evasión ×2. Bloqueo ×1,5. Recibir un impacto duplica la frecuencia de ataque durante 1 s. Otro impacto renueva el efecto."},
-    {"key":"N49.ev.format","text":"Evasión ×{magnitude}"},
-    {"key":"N49.block.format","text":"Bloqueo ×{magnitude}"},
+    {"key":"N49.ev.format","text":"Evasión ×{magnitude}."},
+    {"key":"N49.block.format","text":"Bloqueo ×{magnitude}."},
     {"key":"N49.tempo.format","text":"Recibir un impacto duplica la frecuencia de ataque durante 1 s. Otro impacto renueva el efecto."},
     {"key":"N51","text":"Destello cegador"},
     {"key":"N51.unlock","text":"Sobrevive a impactos de tres enemigos distintos en un encuentro."},
-    {"key":"N51.description","text":"DEX ×2. La primera herida de cada encuentro reduce la precisión de todos los enemigos vivos al 30% durante 2 s."},
-    {"key":"N51.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N51.description","text":"Destreza ×2. La primera herida de cada encuentro reduce la precisión de todos los enemigos vivos al 30% durante 2 s."},
+    {"key":"N51.dex.format","text":"Destreza ×{magnitude}."},
     {"key":"N51.blind.format","text":"La primera herida de cada encuentro reduce la precisión de todos los enemigos vivos al 30% durante 2 s."},
     {"key":"N52","text":"Impacto cinético"},
     {"key":"N52.unlock","text":"Alcanza 8 ataques reales por segundo."},
-    {"key":"N52.description","text":"AGI ×2. Los ataques normales suman un 8% del daño mínimo por cada ataque por segundo, hasta un 120%."},
-    {"key":"N52.agi.format","text":"AGI ×{magnitude}. Los ataques normales suman un 8% del daño mínimo por cada ataque por segundo, hasta un 120%."},
+    {"key":"N52.description","text":"Agilidad ×2. Los ataques normales suman un 8% del daño mínimo por cada ataque por segundo, hasta un 120%."},
+    {"key":"N52.agi.format","text":"Agilidad ×{magnitude}. Los ataques normales suman un 8% del daño mínimo por cada ataque por segundo, hasta un 120%."},
     {"key":"N53","text":"Experiencia sin gastar"},
     {"key":"N53.unlock","text":"Derrota a un jefe con EXP suficiente para 20 mejoras consecutivas del atributo más barato."},
-    {"key":"N53.description","text":"Cada atributo gana 2 × EXP disponible⁰·², hasta el 25% de su base con mejoras compradas."},
-    {"key":"N53.reserve.format","text":"Cada atributo gana 2 × EXP disponible⁰·², hasta el 25% de su base con mejoras compradas."},
+    {"key":"N53.description","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y poderes."},
+    {"key":"N53.reserve.format","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y poderes. Gastar EXP reduce el bono."},
     {"key":"N61","text":"Furia del retorno"},
     {"key":"N61.unlock","text":"Derrota a un jefe en los 10 s posteriores a revivir en ese encuentro."},
-    {"key":"N61.description","text":"AGI ×2. Revivir duplica la frecuencia de ataque durante 4 s. Revivir de nuevo renueva el efecto."},
-    {"key":"N61.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N61.description","text":"Agilidad ×2. Revivir duplica la frecuencia de ataque durante 4 s. Revivir de nuevo renueva el efecto."},
+    {"key":"N61.agi.format","text":"Agilidad ×{magnitude}"},
     {"key":"N61.tempo.format","text":"Revivir duplica la frecuencia de ataque durante 4 s. Revivir de nuevo renueva el efecto."},
     {"key":"N63","text":"Duelo acelerado"},
     {"key":"N63.unlock","text":"Sobrevive a 10 impactos de un jefe y derrótalo en ese encuentro."},
-    {"key":"N63.description","text":"VIT ×2. El primer ataque duplica la frecuencia de ataque del héroe y su objetivo durante 4 s."},
-    {"key":"N63.vit.format","text":"VIT ×{magnitude}"},
-    {"key":"N63.hero.format","text":"Héroe ×{magnitude}"},
-    {"key":"N63.enemy.format","text":"El primer ataque duplica la frecuencia de ataque del héroe y su objetivo durante 4 s."},
+    {"key":"N63.description","text":"Vitalidad ×2. El primer ataque duplica la frecuencia de ataque del héroe y su objetivo durante 4 s."},
+    {"key":"N63.vit.format","text":"Vitalidad ×{magnitude}."},
+    {"key":"N63.hero.format","text":"Tu primer ataque normal de cada combate multiplica tu frecuencia de ataque por {magnitude} durante {duration} s, aunque falle."},
+    {"key":"N63.enemy.format","text":"Ese ataque también multiplica la frecuencia de ataque del objetivo por {magnitude} durante {duration} s."},
     {"key":"N06","text":"Transfusión"},
     {"key":"N06.unlock","text":"Derrota a un jefe con menos del 25% de tus PV."},
-    {"key":"N06.description","text":"Cada segundo, paga el 5% de tus PV actuales para obtener una barrera del 5% de tus PV máximos. Límite del 25% por encuentro."},
-    {"key":"N06.pump.format","text":"Cada segundo, paga el 5% de tus PV actuales para obtener una barrera del 5% de tus PV máximos. Límite del 25% por encuentro."},
+    {"key":"N06.description","text":"Cada segundo, pierde el 5% de tus PV actuales y añade una barrera del 5% de tus PV máximos. Puede almacenar hasta el 25% de los PV máximos a la vez y desaparece al terminar el combate. El coste de PV se paga incluso si está llena."},
+    {"key":"N06.pump.format","text":"Cada segundo, pierde el 5% de tus PV actuales y añade una barrera del 5% de tus PV máximos. Puede almacenar hasta el 25% de los PV máximos a la vez y desaparece al terminar el combate. El coste de PV se paga incluso si está llena."},
     {"key":"N08","text":"Intercepción"},
     {"key":"N08.unlock","text":"Aturde a tres jefes diferentes."},
-    {"key":"N08.description","text":"STR ×1,5. Aturdir a un enemigo adelanta tu próximo ataque normal la mitad del tiempo que le faltaba para atacar."},
-    {"key":"N08.str.format","text":"STR ×{magnitude}. Aturdir a un enemigo adelanta tu próximo ataque normal la mitad del tiempo que le faltaba para atacar."},
+    {"key":"N08.description","text":"Fuerza ×1,5. Aturdir a un enemigo adelanta tu próximo ataque normal la mitad del tiempo que le faltaba para atacar."},
+    {"key":"N08.str.format","text":"Fuerza ×{magnitude}. Aturdir a un enemigo adelanta tu próximo ataque normal la mitad del tiempo que le faltaba para atacar."},
     {"key":"N11","text":"Coágulo"},
     {"key":"N11.unlock","text":"Acumula en un encuentro curación sobrante equivalente a tus PV máximos iniciales."},
     {"key":"N11.description","text":"Regeneración ×1,5. La curación sobrante genera una barrera de hasta el 10% de tus PV máximos."},
     {"key":"N11.regen.format","text":"Regeneración ×{magnitude}. La curación sobrante genera una barrera de hasta el 10% de tus PV máximos."},
     {"key":"N13","text":"Cicatriz incurable"},
     {"key":"N13.unlock","text":"Derrota a un jefe después de revivir en ese encuentro."},
-    {"key":"N13.description","text":"VIT ×2. Al morir, la mitad de los PV que le faltan a tu objetivo ya no se puede curar en ese combate."},
-    {"key":"N13.vit.format","text":"VIT ×{magnitude}. Al morir, la mitad de los PV que le faltan a tu objetivo ya no se puede curar en ese combate."},
+    {"key":"N13.description","text":"Vitalidad ×2. Al morir, la mitad de los PV que le faltan a tu objetivo ya no se puede curar en ese combate."},
+    {"key":"N13.vit.format","text":"Vitalidad ×{magnitude}. Al morir, la mitad de los PV que le faltan a tu objetivo ya no se puede curar en ese combate."},
     {"key":"N15","text":"Cambio de arma"},
     {"key":"N15.unlock","text":"Derrota a un jefe acorazado con dos armas con nombre distintas en partidas diferentes."},
-    {"key":"N15.description","text":"AGI ×1,5. El golpe ligero tarda un 25% menos en prepararse y marca al acertar. El siguiente acierto es pesado, inflige el daño máximo e ignora la mitad del bloqueo del objetivo marcado."},
-    {"key":"N15.agi.format","text":"AGI ×{magnitude}. El golpe ligero tarda un 25% menos en prepararse y marca al acertar. El siguiente acierto es pesado, inflige el daño máximo e ignora la mitad del bloqueo del objetivo marcado."},
+    {"key":"N15.description","text":"Agilidad ×1,5. El golpe ligero tarda un 25% menos en prepararse y marca al acertar. El siguiente acierto es pesado, inflige el daño máximo e ignora la mitad del bloqueo del objetivo marcado."},
+    {"key":"N15.agi.format","text":"Agilidad ×{magnitude}. El golpe ligero tarda un 25% menos en prepararse y marca al acertar. El siguiente acierto es pesado, inflige el daño máximo e ignora la mitad del bloqueo del objetivo marcado."},
     {"key":"N16","text":"Sobrecarga"},
     {"key":"N16.unlock","text":"Mantén simultáneamente tres tipos distintos de mejoras temporales."},
-    {"key":"N16.description","text":"STR ×2. Consume cinco mejoras activas y aturde a todos los enemigos vivos durante 3 s."},
-    {"key":"N16.str.format","text":"STR ×{magnitude}. Consume cinco mejoras activas y aturde a todos los enemigos vivos durante 3 s."},
+    {"key":"N16.description","text":"Fuerza ×2. Al acumular cinco mejoras temporales de atributos, consume todas esas mejoras y aturde a todos los enemigos vivos durante 3 s."},
+    {"key":"N16.str.format","text":"Fuerza ×{magnitude}. Al acumular cinco mejoras temporales de atributos, consume todas esas mejoras y aturde a todos los enemigos vivos durante 3 s."},
     {"key":"N17","text":"Muda"},
     {"key":"N17.unlock","text":"Revive bajo una penalización enemiga y gana el encuentro."},
-    {"key":"N17.description","text":"VIT ×2. Revivir elimina una penalización enemiga y reduce tus PV máximos en un 10% del valor inicial hasta el final del encuentro. Hasta dos veces."},
-    {"key":"N17.vit.format","text":"VIT ×{magnitude}. Revivir elimina una penalización enemiga y reduce tus PV máximos en un 10% del valor inicial hasta el final del encuentro. Hasta dos veces."},
+    {"key":"N17.description","text":"Vitalidad ×2. Revivir elimina una penalización enemiga y reduce tus PV máximos en un 10% del valor inicial hasta el final del encuentro. Hasta dos veces."},
+    {"key":"N17.vit.format","text":"Vitalidad ×{magnitude}. Revivir elimina una penalización enemiga y reduce tus PV máximos en un 10% del valor inicial hasta el final del encuentro. Hasta dos veces."},
     {"key":"N18","text":"Relevo"},
     {"key":"N18.unlock","text":"Derrota en un encuentro a dos enemigos que tengan al menos tres penalizaciones al morir."},
-    {"key":"N18.description","text":"DEX ×1,5. Al morir un enemigo que has golpeado, sus penalizaciones pasan al siguiente objetivo con la duración restante."},
-    {"key":"N18.dex.format","text":"DEX ×{magnitude}. Al morir un enemigo que has golpeado, sus penalizaciones pasan al siguiente objetivo con la duración restante."},
+    {"key":"N18.description","text":"Destreza ×1,5. Al morir un enemigo que has golpeado, sus penalizaciones pasan al siguiente objetivo con la duración restante."},
+    {"key":"N18.dex.format","text":"Destreza ×{magnitude}. Al morir un enemigo que has golpeado, sus penalizaciones pasan al siguiente objetivo con la duración restante."},
     {"key":"N19","text":"Eco de técnica"},
     {"key":"N19.unlock","text":"Completa tres colecciones de objetos con nombre."},
-    {"key":"N19.description","text":"Precisión ×1,5. El primer efecto activo apto se repite tras 2 s. No repite ecos, muertes ni entregas de recursos."},
-    {"key":"N19.acc.format","text":"Precisión ×{magnitude}. El primer efecto activo apto se repite tras 2 s. No repite ecos, muertes ni entregas de recursos."},
+    {"key":"N19.description","text":"Precisión ×1,5. Una vez por combate, repite tras 2 s el primer efecto temporal de atributos, aturdimiento, contraataque o reflejo de daño activado."},
+    {"key":"N19.acc.format","text":"Precisión ×{magnitude}. Una vez por combate, repite tras 2 s el primer efecto temporal de atributos, aturdimiento, contraataque o reflejo de daño activado. El héroe y el receptor deben seguir vivos. Se excluyen las cargas de furia por atacar y de vitalidad por bajas."},
     {"key":"N20","text":"Pacto de sangre"},
     {"key":"N20.unlock","text":"Recupera diez barras completas de PV en combate en una partida."},
-    {"key":"N20.description","text":"Regeneración ×2. Aplaza el 25% del daño tras la defensa en tres pagos separados por 1 s. Las reacciones al impacto se activan una vez."},
-    {"key":"N20.regen.format","text":"Regeneración ×{magnitude}. Aplaza el 25% del daño tras la defensa en tres pagos separados por 1 s. Las reacciones al impacto se activan una vez."},
+    {"key":"N20.description","text":"Regeneración ×2. Recibe de inmediato el 75% del daño tras la defensa y el 25% restante en tres partes iguales tras 1, 2 y 3 s. El daño aplazado no vuelve a activar reacciones al impacto."},
+    {"key":"N20.regen.format","text":"Regeneración ×{magnitude}. Recibe de inmediato el 75% del daño tras la defensa y el 25% restante en tres partes iguales tras 1, 2 y 3 s. El daño aplazado no vuelve a activar reacciones al impacto."},
     {"key":"N21","text":"Cuenta atrás"},
     {"key":"N21.unlock","text":"Derrota a un jefe con un ataque normal por debajo del 10% de tus PV."},
-    {"key":"N21.description","text":"VIT ×5. La primera caída por debajo del 20% de PV retrasa la muerte 2 s. Una baja en ese plazo restaura todos los PV."},
-    {"key":"N21.vit.format","text":"VIT ×{magnitude}. La primera caída por debajo del 20% de PV retrasa la muerte 2 s. Una baja en ese plazo restaura todos los PV."},
+    {"key":"N21.description","text":"Vitalidad ×5. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 2 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada."},
+    {"key":"N21.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 2 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada. Si no, un golpe mortal aplazado te mata al terminar el plazo."},
     {"key":"N25","text":"Purificación rápida"},
     {"key":"N25.unlock","text":"Gana tres encuentros en los que expire una penalización enemiga sobre el héroe."},
-    {"key":"N25.description","text":"VIT ×1,5. Las penalizaciones temporales recibidas duran la mitad."},
-    {"key":"N25.vit.format","text":"VIT ×{magnitude}. Las penalizaciones temporales recibidas duran la mitad."},
+    {"key":"N25.description","text":"Vitalidad ×1,5. Las penalizaciones temporales recibidas duran la mitad."},
+    {"key":"N25.vit.format","text":"Vitalidad ×{magnitude}. Las penalizaciones temporales recibidas duran la mitad."},
     {"key":"N37","text":"Reserva de aliento"},
     {"key":"N37.unlock","text":"Gana un encuentro después de sufrir un aturdimiento."},
     {"key":"N37.description","text":"Regeneración ×2. Al terminar el primer aturdimiento, ejecuta de inmediato los ataques normales perdidos."},
     {"key":"N37.regen.format","text":"Regeneración ×{magnitude}. Al terminar el primer aturdimiento, ejecuta de inmediato los ataques normales perdidos."},
     {"key":"N39","text":"Rescate"},
     {"key":"N39.unlock","text":"Derrota a un jefe con EXP para 100 compras consecutivas del atributo más barato."},
-    {"key":"N39.description","text":"VIT ×1,5. Una vez por encuentro, un golpe mortal te deja con el 25% de PV a cambio del 10% de tu EXP disponible, mínimo 1 EXP."},
-    {"key":"N39.vit.format","text":"VIT ×{magnitude}. Una vez por encuentro, un golpe mortal te deja con el 25% de PV a cambio del 10% de tu EXP disponible, mínimo 1 EXP."},
+    {"key":"N39.description","text":"Vitalidad ×1,5. Una vez por combate, evita el daño mortal y deja los PV al 25% del máximo gastando automáticamente el 10% de la EXP disponible, con un coste mínimo de 1 EXP. Requiere suficiente EXP para pagar."},
+    {"key":"N39.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, evita el daño mortal y deja los PV al 25% del máximo gastando automáticamente el 10% de la EXP disponible, con un coste mínimo de 1 EXP. Requiere suficiente EXP para pagar."},
     {"key":"N40","text":"Hoja quebrada"},
     {"key":"N40.unlock","text":"En una partida, asesta 10 golpes normales cuyo daño se reduzca al menos un 90% por bloqueo."},
-    {"key":"N40.description","text":"STR ×1,5. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
-    {"key":"N40.str.format","text":"STR ×{magnitude}. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.description","text":"Fuerza ×1,5. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.str.format","text":"Fuerza ×{magnitude}. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
     {"key":"N48","text":"Onda de dolor"},
     {"key":"N48.unlock","text":"Permanece 12 s seguidos por debajo de la mitad de PV y gana el encuentro."},
-    {"key":"N48.description","text":"VIT ×2. Regeneración ×0,75. Cada 2 s, golpea al objetivo actual por el 5% de los PV que le faltan al héroe vivo."},
-    {"key":"N48.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N48.description","text":"Vitalidad ×2. Regeneración ×0,75. Cada 2 s, golpea al objetivo actual por el 5% de los PV que le faltan al héroe vivo."},
+    {"key":"N48.vit.format","text":"Vitalidad ×{magnitude}."},
     {"key":"N48.regen.format","text":"Regeneración ×{magnitude}. Cada 2 s, golpea al objetivo actual por el 5% de los PV que le faltan al héroe vivo."},
     {"key":"N54","text":"Regusto persistente"},
     {"key":"N54.unlock","text":"Mantén tres mejoras temporales distintas simultáneamente contra un jefe."},
-    {"key":"N54.description","text":"DEX ×1,5. Las nuevas mejoras temporales del héroe duran un 50% más."},
-    {"key":"N54.dex.format","text":"DEX ×{magnitude}. Las nuevas mejoras temporales del héroe duran un 50% más."},
+    {"key":"N54.description","text":"Destreza ×1,5. Las nuevas mejoras temporales del héroe duran un 50% más."},
+    {"key":"N54.dex.format","text":"Destreza ×{magnitude}. Las nuevas mejoras temporales del héroe duran un 50% más."},
     {"key":"N55","text":"Corte de hechizos"},
     {"key":"N55.unlock","text":"Interrumpe con aturdimiento los ataques de dos enemigos diferentes mientras tengan una mejora temporal."},
     {"key":"N55.description","text":"Precisión ×3. Cada tercer acierto normal resta 2 s a la mejora activa más larga del objetivo."},
     {"key":"N55.acc.format","text":"Precisión ×{magnitude}. Cada tercer acierto normal resta 2 s a la mejora activa más larga del objetivo."},
     {"key":"N58","text":"Mente clara"},
     {"key":"N58.unlock","text":"Sobrevive al reflejo de tu propio ataque normal y gana el encuentro."},
-    {"key":"N58.description","text":"Precisión ×2. Los ataques normales del héroe no pueden desviarse hacia él. El daño de espinas por esos ataques se reduce un 75%."},
-    {"key":"N58.acc.format","text":"Precisión ×{magnitude}. Los ataques normales del héroe no pueden desviarse hacia él. El daño de espinas por esos ataques se reduce un 75%."},
+    {"key":"N58.description","text":"Precisión ×2. El desvío enemigo no puede volver tus ataques normales contra ti. El daño de espinas provocado por estos ataques se reduce un 75%."},
+    {"key":"N58.acc.format","text":"Precisión ×{magnitude}. El desvío enemigo no puede volver tus ataques normales contra ti. El daño de espinas provocado por estos ataques se reduce un 75%."},
     {"key":"N62","text":"Curación envenenada"},
     {"key":"N62.unlock","text":"Derrota a un enemigo que haya regenerado al menos el 10% de sus PV máximos en ese encuentro."},
-    {"key":"N62.description","text":"DEX ×2. Cada quinto acierto convierte la regeneración natural del objetivo en daño durante 1 s."},
-    {"key":"N62.dex.format","text":"DEX ×{magnitude}. Cada quinto acierto convierte la regeneración natural del objetivo en daño durante 1 s."},
+    {"key":"N62.description","text":"Destreza ×2. Cada quinto impacto normal contra un mismo enemigo convierte su regeneración natural de PV en daño durante 1 s. Cada enemigo tiene su propio contador."},
+    {"key":"N62.dex.format","text":"Destreza ×{magnitude}. Cada quinto impacto normal contra un mismo enemigo convierte su regeneración natural de PV en daño durante 1 s. Cada enemigo tiene su propio contador."},
     {"key":"N64","text":"Festín de la victoria"},
     {"key":"N64.unlock","text":"Derrota a diez enemigos seguidos en 30 s de tiempo activo."},
-    {"key":"N64.description","text":"VIT ×1,5. Cada baja otorga +15% de vitalidad base durante 30 s. Hasta cinco cargas con duración independiente se conservan entre encuentros."},
-    {"key":"N64.vit.format","text":"VIT ×{magnitude}. Cada baja otorga +15% de vitalidad base durante 30 s. Hasta cinco cargas con duración independiente se conservan entre encuentros."},
+    {"key":"N64.description","text":"Vitalidad ×1,5. Cada baja otorga +15% de vitalidad base durante 30 s. Hasta cinco cargas con duración independiente se conservan entre encuentros."},
+    {"key":"N64.vit.format","text":"Vitalidad ×{magnitude}. Cada baja otorga +15% de vitalidad base durante 30 s. Hasta cinco cargas con duración independiente se conservan entre encuentros."},
     {"key":"N06.pump","text":"Transfusión"},
     {"key":"N08.str","text":"Intercepción"},
     {"key":"N11.regen","text":"Coágulo"},
@@ -17038,24 +17038,39 @@
     {"key":"N67","text":"Furia de batalla"},
     {"key":"N67.str","text":"Furia de batalla"},
     {"key":"N67.fury","text":"Furia de batalla"},
-    {"key":"N67.str.format","text":"STR ×{magnitude}."},
-    {"key":"N67.fury.format","text":"Tras cada ataque normal, acierte o falle, obtén +10% de STR durante 4 s. Hasta diez cargas con duración independiente. Se pierden al morir o al terminar el encuentro."},
-    {"key":"N67.description","text":"STR ×1,5. Tras cada ataque normal, acierte o falle, obtén +10% de STR durante 4 s. Hasta diez cargas con duración independiente. Se pierden al morir o al terminar el encuentro."},
+    {"key":"N67.str.format","text":"Fuerza ×{magnitude}."},
+    {"key":"N67.fury.format","text":"Tras cada ataque normal, acierte o falle, obtén +10% de Fuerza durante 4 s. Hasta diez cargas con duración independiente. Se pierden al morir o al terminar el encuentro."},
+    {"key":"N67.description","text":"Fuerza ×1,5. Tras cada ataque normal, acierte o falle, obtén +10% de Fuerza durante 4 s. Hasta diez cargas con duración independiente. Se pierden al morir o al terminar el encuentro."},
     {"key":"N67.unlock","text":"Realiza 20 ataques normales en un encuentro sin morir."},
     {"key":"N68","text":"Mano hábil"},
     {"key":"N68.dex","text":"Mano hábil"},
     {"key":"N68.minimum","text":"Mano hábil"},
-    {"key":"N68.description","text":"DEX ×2. El daño mínimo pasa a ser igual a la DEX final. Si se aplican dos sustituciones, se usa el valor mayor."},
-    {"key":"N68.dex.format","text":"DEX ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"El daño mínimo pasa a ser igual a la DEX final. Si se aplican dos sustituciones, se usa el valor mayor."},
+    {"key":"N68.description","text":"Destreza ×2. Sustituye el daño mínimo por la destreza final."},
+    {"key":"N68.dex.format","text":"Destreza ×{magnitude}."},
+    {"key":"N68.minimum.format","text":"Sustituye el daño mínimo por la destreza final. Si la precisión también lo sustituye, usa el valor mayor. El daño máximo sube hasta este mínimo si es necesario."},
     {"key":"N68.unlock","text":"Alcanza 2500 de DEX final."},
     {"key":"N69","text":"Golpe infalible"},
     {"key":"N69.accuracy","text":"Golpe infalible"},
     {"key":"N69.minimum","text":"Golpe infalible"},
-    {"key":"N69.description","text":"Precisión ×1,5. El daño mínimo pasa a ser igual a la precisión final. Si se aplican dos sustituciones, se usa el valor mayor."},
+    {"key":"N69.description","text":"Precisión ×1,5. Sustituye el daño mínimo por la precisión final."},
     {"key":"N69.accuracy.format","text":"Precisión ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"El daño mínimo pasa a ser igual a la precisión final. Si se aplican dos sustituciones, se usa el valor mayor."},
+    {"key":"N69.minimum.format","text":"Sustituye el daño mínimo por la precisión final. Si la destreza también lo sustituye, usa el valor mayor. El daño máximo sube hasta este mínimo si es necesario."},
     {"key":"N69.unlock","text":"Alcanza 10 000 de precisión y derrota al supervisor de la cantera en cualquier orden."},
-    {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"}
+    {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"},
+    {"key": "r03.total.multiplier", "text": "Multiplicador total"},
+    {"key":"shop.product.auto-sell.name","text":"Venta automática"},
+    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente los objetos obtenidos por debajo del nivel indicado, incluidos los únicos. La mejora y el umbral se conservan tras un reinicio."},
+    {"key":"shop.auto-sell.level","text":"Vender por debajo del nivel"},
+    {"key":"shop.auto-sell.off","text":"0 — desactivada"},
+    {"key":"equipment.rarity.Unique","text":"Único"},
+    {"key":"equipment.unique.locations","text":"Todas las zonas"},
+    {"key":"equipment.unique.source","text":"Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."},
+    {"key":"shop.auto-sell.summary","text":"Equipo bajo el umbral → EXP. Incluye únicos."},
+    {"key":"shop.auto-sell.enabled","text":"Activada"},
+    {"key":"shop.auto-sell.disabled","text":"Desactivada"},
+    {"key":"shop.auto-sell.level.hint","text":"Vender por debajo del nivel\n0 — desactivar"},
+    {"key":"shop.auto-sell.after-purchase","text":"Configura el umbral tras comprar"},
+    {"key":"shop.auto-sell.locked","text":"No disponible"},
+    {"key":"shop.auto-sell.available","text":"Disponible para siempre"}
   ]
 }

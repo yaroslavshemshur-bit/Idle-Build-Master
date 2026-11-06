@@ -1,0 +1,23 @@
+Power text review — 2026-11-05
+
+Scope: current 79 powers; ru, en, es, pt-BR, de, fr, zh-Hans, ja, ko.
+Reviewed summaries and detailed effect formats against GameContent.asset,
+CombatTimeline, PowerStatusTimeline, PowerDamageTimeline and the stat providers.
+Only localization strings and the TMP global fallback list changed; no balance changes.
+
+Corrections include incoming versus outgoing hits, Strength versus Vitality,
+Agility versus Dexterity, cooldown seconds, independent multiplicative buffs,
+barrier capacity versus lifetime generation, N16 consuming all temporary buffs,
+N19 once-per-encounter echo eligibility, N21 deferred death, N35 per-weapon bonuses,
+N39 EXP requirement, N53 fifth-root formula, N58 thorns, N62 per-target hits,
+N63 actual attack frequency and N68/N69 minimum replacement rules.
+Full native attribute names replace untranslated abbreviations in descriptions.
+
+Validation: 79 summaries and 128 referenced effect formats in each of 9 locales;
+identical key sets, valid JSON and supported numeric placeholders. 1209 text entries
+updated, including the Chinese Dexterity tooltip. No full gameplay suite run.
+Unity FontEngine checked 1980 non-control characters across all current tables.
+Both interface fonts plus the bundled Noto CJK source cover all characters.
+Roboto Condensed and Nunito Sans additionally need U+03DF (lightning); existing
+InterfaceBodyFont is now registered as a global TMP fallback for this gap.
+This verifies character coverage, not every screen layout in all nine languages.

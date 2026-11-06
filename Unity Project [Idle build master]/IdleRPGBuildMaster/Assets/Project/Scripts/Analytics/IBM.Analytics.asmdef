@@ -1,0 +1,7 @@
+{
+  "name": "IBM.Analytics",
+  "rootNamespace": "IBM.Analytics",
+  "references": ["IBM.Domain", "IBM.Application"],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

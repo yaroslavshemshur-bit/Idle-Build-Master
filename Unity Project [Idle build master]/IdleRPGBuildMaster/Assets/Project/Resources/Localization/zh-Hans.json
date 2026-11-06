@@ -358,7 +358,7 @@
     },
     {
       "key": "stat.info.3",
-      "text": "敏捷增加最小伤害和准确度。"
+      "text": "灵巧增加最小伤害和命中精度。"
     },
     {
       "key": "derived.0",
@@ -534,31 +534,31 @@
     },
     {
       "key": "P001.description",
-      "text": "力量×10。"
+      "text": "力量 ×10."
     },
     {
       "key": "P002.description",
-      "text": "敏捷×10。"
+      "text": "敏捷 ×10."
     },
     {
       "key": "P003.description",
-      "text": "敏捷×10。"
+      "text": "灵巧 ×10."
     },
     {
       "key": "P004.description",
-      "text": "活力×10。"
+      "text": "活力 ×10."
     },
     {
       "key": "P005.description",
-      "text": "刺穿物块，有时会击晕你敌人。"
+      "text": "每次攻击有50%概率无视目标50%的格挡。 命中时有20%概率使目标眩晕1秒。"
     },
     {
       "key": "P006.description",
-      "text": "首先攻击，有时被击中时还击。"
+      "text": "每场战斗开始时额外攻击一次。 被命中时，有20%概率对攻击者进行反击。"
     },
     {
       "key": "P007.description",
-      "text": "反射 20% 的伤害并刺穿 20% 的物块。"
+      "text": "向攻击者返回 20% 的命中伤害。 攻击时无视目标20%的格挡。"
     },
     {
       "key": "P008.description",
@@ -566,11 +566,11 @@
     },
     {
       "key": "P009.description",
-      "text": "命中精度和获得的EXP提高至5倍。"
+      "text": "命中精度 ×5. 获得EXP ×5。"
     },
     {
       "key": "P010.description",
-      "text": "率先出手。敌人有时会击中自己。"
+      "text": "每场战斗开始时额外攻击一次。 每次来袭攻击有10%概率被转向攻击者自身。"
     },
     {
       "key": "P001.strength",
@@ -1838,27 +1838,27 @@
     },
     {
       "key": "P003.dexterity.format",
-      "text": "敏捷 × {magnitude}。"
+      "text": "灵巧 ×{magnitude}."
     },
     {
       "key": "P004.vitality.format",
-      "text": "活力 × {magnitude}。"
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P005.block-bypass.format",
-      "text": "{chance}% 几率在攻击时忽略 {percent}% 的格挡。"
+      "text": "每次攻击有{chance}%概率无视目标{percent}%的格挡。"
     },
     {
       "key": "P005.stun.format",
-      "text": "{chance}% 几率击中时眩晕 {duration} 秒； {cooldown}的共享冷却时间。"
+      "text": "命中时有{chance}%概率使目标眩晕{duration}秒。冷却时间：{cooldown}秒。"
     },
     {
       "key": "P006.counter.format",
-      "text": "被击中后有 {chance}% 几率反击。"
+      "text": "被命中时，有{chance}%概率对攻击者进行反击。"
     },
     {
       "key": "P006.initiative.format",
-      "text": "在遭遇开始时首先攻击。"
+      "text": "每场战斗开始时额外攻击一次。"
     },
     {
       "key": "P007.reflect.format",
@@ -1866,23 +1866,23 @@
     },
     {
       "key": "P007.block-bypass.format",
-      "text": "攻击时忽略 {percent}% 的格挡。"
+      "text": "攻击时无视目标{percent}%的格挡。"
     },
     {
       "key": "P008.max-damage.format",
-      "text": "最大伤害 ×{magnitude}。"
+      "text": "最大伤害 ×{magnitude}."
     },
     {
       "key": "P009.accuracy.format",
-      "text": "准确度×{magnitude}。"
+      "text": "命中精度 ×{magnitude}."
     },
     {
       "key": "P010.self-attack.format",
-      "text": "{chance}%几率来袭的攻击者击中自己。"
+      "text": "每次来袭攻击有{chance}%概率被转向攻击者自身。"
     },
     {
       "key": "P010.initiative.format",
-      "text": "在遭遇开始时首先攻击。"
+      "text": "每场战斗开始时额外攻击一次。"
     },
     {
       "key": "power.preview.whirlwind.name",
@@ -2894,7 +2894,7 @@
     },
     {
       "key": "C005.source",
-      "text": "地点 1，阶段 1-5：每次完成的战斗独立有 5% 的几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C005.effect",
@@ -2910,7 +2910,7 @@
     },
     {
       "key": "C006.source",
-      "text": "地点 2，阶段 1-5：每次完成的战斗有 5% 的独立几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C006.effect",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "C007.source",
-      "text": "地点 3，阶段1–5：每次完成的战斗有 5% 的独立几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C007.effect",
@@ -2942,7 +2942,7 @@
     },
     {
       "key": "C008.source",
-      "text": "地点 4，阶段 1-5：每次完成战斗有 5% 的独立几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C008.effect",
@@ -3418,11 +3418,11 @@
     },
     {
       "key": "P011.description",
-      "text": "你的一半攻击将穿透 70%格挡。"
+      "text": "每次攻击有50%概率无视目标70%的格挡。"
     },
     {
       "key": "P011.bypass.format",
-      "text": "每次攻击：{chance}% 几率忽略目标格挡的 {percent}%。"
+      "text": "每次攻击有{chance}%概率无视目标{percent}%的格挡。"
     },
     {
       "key": "P012",
@@ -3430,11 +3430,11 @@
     },
     {
       "key": "P012.description",
-      "text": "敌人可能会击中自己。获得 ×10 EXP。"
+      "text": "每次来袭攻击有30%概率被转向攻击者自身。 获得EXP ×10。"
     },
     {
       "key": "P012.redirect.format",
-      "text": "传入攻击：攻击者有 {chance}% 几率攻击自己。"
+      "text": "每次来袭攻击有{chance}%概率被转向攻击者自身。"
     },
     {
       "key": "P013",
@@ -3442,11 +3442,11 @@
     },
     {
       "key": "P013.description",
-      "text": "你受到的每次击中都会使力量 +10%，持续 5 秒。"
+      "text": "每次被命中，力量乘以1.1，持续5秒。"
     },
     {
       "key": "P013.str.format",
-      "text": "每次击中敌人都会将力量乘以 {magnitude}，持续 {duration} 秒。独立叠加和过期。"
+      "text": "每次被命中，力量乘以{magnitude}，持续{duration}秒。各层倍率相乘，分别计时。"
     },
     {
       "key": "P014",
@@ -3454,11 +3454,11 @@
     },
     {
       "key": "P014.description",
-      "text": "当你的目标失去生命值时获得力量。"
+      "text": "当前目标每损失最大生命值的1%，自身力量增加20%。"
     },
     {
       "key": "P014.str.format",
-      "text": "力量×（1 + {magnitude} ×当前目标的缺失HP分数）。没有活着的目标：×1。"
+      "text": "当前目标每损失最大生命值的1%，自身力量增加{magnitude}%。加成随目标生命值变化；没有存活目标时无加成。"
     },
     {
       "key": "P015",
@@ -3466,7 +3466,7 @@
     },
     {
       "key": "P015.description",
-      "text": "获得×5敏捷性和最大伤害。"
+      "text": "敏捷 ×5. 最大伤害 ×5."
     },
     {
       "key": "P015.agi.format",
@@ -3474,7 +3474,7 @@
     },
     {
       "key": "P015.max.format",
-      "text": "最大伤害×{magnitude}。"
+      "text": "最大伤害 ×{magnitude}."
     },
     {
       "key": "P016",
@@ -3482,7 +3482,7 @@
     },
     {
       "key": "P016.description",
-      "text": "获得×3敏捷性。击中可以减缓敌人的速度并减少他们的躲避。"
+      "text": "敏捷×3。命中时可能暂时使目标的攻击速度评级和闪避减半，两种效果分别判定。"
     },
     {
       "key": "P016.agi.format",
@@ -3490,11 +3490,11 @@
     },
     {
       "key": "P016.as.format",
-      "text": "击中时，独立的 {chance}% 几率：目标攻击速度等级 ×{magnitude}，持续 {duration} 秒。"
+      "text": "命中时独立判定：有{chance}%概率使目标的攻击速度评级乘以{magnitude}，持续{duration}秒。"
     },
     {
       "key": "P016.ev.format",
-      "text": "击中时，独立的 {chance}% 几率：目标闪避 ×{magnitude}，持续 {duration} 秒。"
+      "text": "命中时独立判定：有{chance}%概率使目标的闪避乘以{magnitude}，持续{duration}秒。"
     },
     {
       "key": "P017",
@@ -3502,15 +3502,15 @@
     },
     {
       "key": "P017.description",
-      "text": "准确度提高 ×5。更高的准确度会提高您的最小伤害。"
+      "text": "命中精度 ×5. 先将当前命中精度的20%加到最小伤害，再应用最小伤害倍率。"
     },
     {
       "key": "P017.acc.format",
-      "text": "准确度×{magnitude}。"
+      "text": "命中精度 ×{magnitude}."
     },
     {
       "key": "P017.min.format",
-      "text": "最小伤害在最小伤害乘数之前获得当前准确度的 {percent}%。"
+      "text": "先将当前命中精度的{percent}%加到最小伤害，再应用最小伤害倍率。"
     },
     {
       "key": "P018",
@@ -3518,7 +3518,7 @@
     },
     {
       "key": "P018.description",
-      "text": "以速度、躲避和治疗为代价获得 ×2 力量和 ×5 格挡。"
+      "text": "力量 ×2. 格挡 ×5. 攻击速度评级 ×0.5. 闪避 ×0.5. 生命回复 ×0.25."
     },
     {
       "key": "P018.str.format",
@@ -3530,7 +3530,7 @@
     },
     {
       "key": "P018.as.format",
-      "text": "攻击速度评级 ×{magnitude}。"
+      "text": "攻击速度评级 ×{magnitude}."
     },
     {
       "key": "P018.ev.format",
@@ -3538,7 +3538,7 @@
     },
     {
       "key": "P018.regen.format",
-      "text": "恢复 ×{magnitude}."
+      "text": "生命回复 ×{magnitude}."
     },
     {
       "key": "P019",
@@ -3550,7 +3550,7 @@
     },
     {
       "key": "P019.reflect.format",
-      "text": "受到击中时，在 HP 限制之前，有 {chance}% 的几率向攻击者返回 {percent}% 已解决的伤害；接收者缓解效果适用一次。"
+      "text": "被命中时，有{chance}%概率反弹经自身防御减免后伤害的{percent}%，计算时不受剩余生命值限制。反弹伤害还会受到攻击者防御的减免。"
     },
     {
       "key": "P020",
@@ -3558,19 +3558,19 @@
     },
     {
       "key": "P020.description",
-      "text": "准确度提高三倍，但活力减半。你的攻击可以削弱敌人的生命力。"
+      "text": "命中精度 ×3. 活力 ×0.5. 命中时有50%概率使目标的活力乘以0.75，持续3秒。"
     },
     {
       "key": "P020.acc.format",
-      "text": "准确度×{magnitude}。"
+      "text": "命中精度 ×{magnitude}."
     },
     {
       "key": "P020.vit.format",
-      "text": "活力 × {magnitude}。"
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P020.debuff.format",
-      "text": "击中时，有 {chance}% 几率：目标生命力 ×{magnitude}，持续 {duration} 秒。独立效果保持生命值比率。"
+      "text": "命中时有{chance}%概率使目标的活力乘以{magnitude}，持续{duration}秒。各层倍率相乘，剩余生命值的百分比保持不变。"
     },
     {
       "key": "P021",
@@ -3578,15 +3578,15 @@
     },
     {
       "key": "P021.description",
-      "text": "双重活力。敌人击中你后可能会减速。"
+      "text": "活力 ×2. 被命中时有50%概率使攻击者的攻击速度评级乘以0.5，持续1秒。"
     },
     {
       "key": "P021.vit.format",
-      "text": "活力 × {magnitude}。"
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P021.as.format",
-      "text": "受到攻击时，有 {chance}% 几率：攻击者攻击速度等级 ×{magnitude}，持续 {duration} 秒。"
+      "text": "被命中时有{chance}%概率使攻击者的攻击速度评级乘以{magnitude}，持续{duration}秒。"
     },
     {
       "key": "P022",
@@ -3594,23 +3594,23 @@
     },
     {
       "key": "P022.description",
-      "text": "获得 ×5 生命力和 ×10 再生，但造成一半伤害。"
+      "text": "活力 ×5. 生命回复 ×10. 最小伤害 ×0.5. 最大伤害 ×0.5."
     },
     {
       "key": "P022.vit.format",
-      "text": "活力 × {magnitude}。"
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P022.regen.format",
-      "text": "恢复 ×{magnitude}."
+      "text": "生命回复 ×{magnitude}."
     },
     {
       "key": "P022.min.format",
-      "text": "最小伤害 ×{magnitude}。"
+      "text": "最小伤害 ×{magnitude}."
     },
     {
       "key": "P022.max.format",
-      "text": "最大伤害×{magnitude}。"
+      "text": "最大伤害 ×{magnitude}."
     },
     {
       "key": "P023",
@@ -3618,19 +3618,19 @@
     },
     {
       "key": "P023.description",
-      "text": "获得 ×5 生命力和 ×2 再生。你的击中可能会治愈你。"
+      "text": "活力×5。生命回复×2。命中时有25%概率回复相当于该次攻击伤害10%的生命值。"
     },
     {
       "key": "P023.vit.format",
-      "text": "活力 × {magnitude}。"
+      "text": "活力 ×{magnitude}."
     },
     {
       "key": "P023.regen.format",
-      "text": "恢复 ×{magnitude}."
+      "text": "生命回复 ×{magnitude}."
     },
     {
       "key": "P023.heal.format",
-      "text": "击中时，有 {chance}% 几率在目标生命值限制之前治愈已解决伤害的 {percent}%。无法复活或超过最大生命值。"
+      "text": "命中时有{chance}%概率回复相当于目标防御减免后伤害{percent}%的生命值，超过目标剩余生命值的伤害也计入。不能复活，也不能超过自身最大生命值。"
     },
     {
       "key": "P024",
@@ -3654,23 +3654,23 @@
     },
     {
       "key": "P025.description",
-      "text": "刺穿格挡、反射伤害并击毙。再生速度更慢。"
+      "text": "无视目标一半的格挡，反弹所受攻击伤害的一半，并在死亡时攻击最近的敌人。生命回复×0.2。"
     },
     {
       "key": "P025.regen.format",
-      "text": "恢复 ×{magnitude}."
+      "text": "生命回复 ×{magnitude}."
     },
     {
       "key": "P025.reflect.format",
-      "text": "受到攻击时，将已解决伤害的 {percent}% 返回给攻击者；接收者缓解效果适用一次。"
+      "text": "被命中时，反弹自身防御减免后伤害的{percent}%，计算时不受剩余生命值限制。反弹伤害会受到攻击者防御的减免。"
     },
     {
       "key": "P025.bypass.format",
-      "text": "攻击时忽略 {percent}% 的格挡。"
+      "text": "攻击时无视目标{percent}%的格挡。"
     },
     {
       "key": "P025.death.format",
-      "text": "在意外死亡时，在增益清理之前攻击最近的活体敌人，造成 {magnitude} × 最大伤害。适用正常缓解和旁路；无区域伤害或反应链。"
+      "text": "英雄死亡时，对最近的存活敌人造成{magnitude}×最大伤害的一击，使用增益移除前的属性。防御和格挡穿透照常生效。仅攻击一个目标，不触发其他反应效果。"
     },
     {
       "key": "quarry-sigil",
@@ -16134,7 +16134,7 @@
     },
     {
       "key": "C013.source",
-      "text": "地区 1 的第 6–10 阶段：每场完成的战斗有 5% 几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C013.effect",
@@ -16166,7 +16166,7 @@
     },
     {
       "key": "C014.source",
-      "text": "地区 1 的第 6–10 阶段：每场完成的战斗有 5% 几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C014.effect",
@@ -16198,7 +16198,7 @@
     },
     {
       "key": "C015.source",
-      "text": "地区 2 的第 6–10 阶段：每场完成的战斗有 5% 几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C015.effect",
@@ -16230,7 +16230,7 @@
     },
     {
       "key": "C016.source",
-      "text": "地区 2 的第 6–10 阶段：每场完成的战斗有 5% 几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C016.effect",
@@ -16262,7 +16262,7 @@
     },
     {
       "key": "C017.source",
-      "text": "地区 5 的第 1–5 阶段：每场完成的战斗有 5% 几率。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C017.effect",
@@ -16294,7 +16294,7 @@
     },
     {
       "key": "C018.source",
-      "text": "地点 5-6–10：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C018.effect",
@@ -16326,7 +16326,7 @@
     },
     {
       "key": "C019.source",
-      "text": "地点 6-1–5：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C019.effect",
@@ -16358,7 +16358,7 @@
     },
     {
       "key": "C020.source",
-      "text": "地点 6-6-10：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C020.effect",
@@ -16390,7 +16390,7 @@
     },
     {
       "key": "C021.source",
-      "text": "地点 7-1-5：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C021.effect",
@@ -16422,7 +16422,7 @@
     },
     {
       "key": "C022.source",
-      "text": "地点 7-6–10：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C022.effect",
@@ -16454,7 +16454,7 @@
     },
     {
       "key": "C023.source",
-      "text": "地点 8-1-5：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C023.effect",
@@ -16486,7 +16486,7 @@
     },
     {
       "key": "C024.source",
-      "text": "地点 8-6–10：每完成一场战斗 5%。"
+      "text": "所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"
     },
     {
       "key": "C024.effect",
@@ -16699,19 +16699,19 @@
     {"key":"N01","text":"盾击"},
     {"key":"N01.unlock","text":"格挡达到 2500。"},
     {"key":"N01.description","text":"格挡 ×1.5 · 最大伤害 + 1.5 × 格挡 · 闪避 ×0.5"},
-    {"key":"N01.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N01.block.format","text":"格挡 ×{magnitude}."},
     {"key":"N01.max.format","text":"最大伤害 + {magnitude} × 格挡"},
-    {"key":"N01.ev.format","text":"闪避 ×{magnitude}"},
+    {"key":"N01.ev.format","text":"闪避 ×{magnitude}."},
     {"key":"N04","text":"重振旗鼓"},
     {"key":"N04.unlock","text":"每秒生命回复达到 500。"},
     {"key":"N04.description","text":"最小伤害 + 20 × 每秒生命回复 · 格挡 ×0.5"},
     {"key":"N04.min.format","text":"最小伤害 + {magnitude} × 每秒生命回复"},
-    {"key":"N04.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N04.block.format","text":"格挡 ×{magnitude}."},
     {"key":"N10","text":"精准打击"},
     {"key":"N10.unlock","text":"命中达到 10000。"},
     {"key":"N10.description","text":"最大伤害 + 4 × 命中 · 闪避 ×0.5"},
     {"key":"N10.max.format","text":"最大伤害 + {magnitude} × 命中"},
-    {"key":"N10.ev.format","text":"闪避 ×{magnitude}"},
+    {"key":"N10.ev.format","text":"闪避 ×{magnitude}."},
     {"key":"P008.min.format","text":"最小伤害 ×{magnitude}."},
     {"key":"P008.roll.format","text":"普通攻击随机计算两次伤害，取较高值。"},
     {"key":"A01","text":"大回旋"},
@@ -16728,42 +16728,42 @@
     {"key":"A03.dex.format","text":"灵巧 ×{magnitude}. 对同一目标每未命中一次，命中提高50%，最多叠加三层。命中或更换目标时清空。"},
     {"key":"A03.unlock","text":"连续三次未命中同一目标，并在该场战斗中击败它。"},
     {"key":"N31","text":"均衡"},
-    {"key":"N31.description","text":"最低的基础属性获得相当于第二低基础属性一半的加成。"},
-    {"key":"N31.balance.format","text":"最低的基础属性获得相当于第二低基础属性一半的加成。"},
+    {"key":"N31.description","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和能力加成。 最低属性增加第二低属性的一半，第二低属性不会减少。"},
+    {"key":"N31.balance.format","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和能力加成。最低属性增加第二低属性的一半，第二低属性不会减少。"},
     {"key":"N31.unlock","text":"在同一轮中为四项属性各购买100次升级。"},
     {"key":"N66","text":"遗物强化"},
     {"key":"N66.unlock","text":"完成八个具名物品收藏。"},
-    {"key":"N66.description","text":"装备的每件具名物品的独有属性数值加成翻倍。 STR/VIT/AGI/DEX ×1.5."},
-    {"key":"N66.str.format","text":"STR ×{magnitude}. 装备的每件具名物品的独有属性数值加成翻倍。"},
-    {"key":"N66.vit.format","text":"VIT ×{magnitude}."},
-    {"key":"N66.agi.format","text":"AGI ×{magnitude}."},
-    {"key":"N66.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N66.description","text":"装备的每件具名物品的独有属性数值加成翻倍。 力量/活力/敏捷/灵巧 ×1.5."},
+    {"key":"N66.str.format","text":"力量 ×{magnitude}. 装备的每件具名物品的独有属性数值加成翻倍。"},
+    {"key":"N66.vit.format","text":"活力 ×{magnitude}."},
+    {"key":"N66.agi.format","text":"敏捷 ×{magnitude}."},
+    {"key":"N66.dex.format","text":"灵巧 ×{magnitude}."},
     {"key":"N02","text":"破绽"},
-    {"key":"N02.description","text":"STR ×2. 首次命中每个目标时，使其格挡降低40%，持续4秒。"},
-    {"key":"N02.str.format","text":"STR ×{magnitude}."},
+    {"key":"N02.description","text":"力量 ×2. 首次命中每个目标时，使其格挡降低40%，持续4秒。"},
+    {"key":"N02.str.format","text":"力量 ×{magnitude}."},
     {"key":"N02.breach.format","text":"首次命中每个目标时，使其格挡降低40%，持续4秒。"},
     {"key":"N02.unlock","text":"击败首个首领。"},
     {"key":"N03","text":"掩护"},
-    {"key":"N03.description","text":"VIT ×2. 若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
-    {"key":"N03.vit.format","text":"VIT ×{magnitude}."},
+    {"key":"N03.description","text":"活力 ×2. 若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
+    {"key":"N03.vit.format","text":"活力 ×{magnitude}."},
     {"key":"N03.cover.format","text":"若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
     {"key":"N03.unlock","text":"承受一次使你损失至少一半最大生命值的攻击并存活。"},
     {"key":"N07","text":"猎人印记"},
-    {"key":"N07.description","text":"DEX ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
-    {"key":"N07.dex.format","text":"DEX ×{magnitude}."},
+    {"key":"N07.description","text":"灵巧 ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.dex.format","text":"灵巧 ×{magnitude}."},
     {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.unlock","text":"对同一目标连续命中12次普通攻击。"},
     {"key":"N59","text":"遗忘封印"},
-    {"key":"N59.description","text":"DEX ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
-    {"key":"N59.dex.format","text":"DEX ×{magnitude}. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.description","text":"灵巧 ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.dex.format","text":"灵巧 ×{magnitude}. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
     {"key":"N59.unlock","text":"在同一轮中击败两种不同的敌人，每种敌人都须拥有至少两种被动能力。"},
     {"key":"N28","text":"鲜血收割"},
-    {"key":"N28.description","text":"STR ×1.5. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
-    {"key":"N28.str.format","text":"STR ×{magnitude}. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
+    {"key":"N28.description","text":"力量 ×1.5. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
+    {"key":"N28.str.format","text":"力量 ×{magnitude}. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
     {"key":"N28.unlock","text":"在同一轮中，在生命低于一半时击杀5名敌人。"},
     {"key":"N30","text":"沉默"},
-    {"key":"N30.description","text":"DEX ×2. 首次命中每个目标时，使其在4秒内无法对英雄施加新的减益或对自己施加新的增益。"},
-    {"key":"N30.dex.format","text":"DEX ×{magnitude}. 首次命中每个目标时，使其在4秒内无法对英雄施加新的减益或对自己施加新的增益。"},
+    {"key":"N30.description","text":"灵巧 ×2. 首次命中每个目标时，使其在4秒内无法对英雄施加新的减益或对自己施加新的增益。"},
+    {"key":"N30.dex.format","text":"灵巧 ×{magnitude}. 首次命中每个目标时，使其在4秒内无法对英雄施加新的减益或对自己施加新的增益。"},
     {"key":"N30.unlock","text":"在10场战斗中击败曾对英雄施加减益的敌人。"},
     {"key":"N42","text":"严密防御"},
     {"key":"N42.description","text":"格挡 ×1.5. 已有屏障吸收伤害后，将剩余伤害的10%转为抵挡后续攻击的屏障。"},
@@ -16784,12 +16784,12 @@
     {"key":"N56","text":"旋风"},
     {"key":"N56.unlock","text":"在一场战斗中分别闪避三个敌人的攻击。"},
     {"key":"N56.description","text":"闪避 ×2. 闪避时对攻击者造成最小伤害150%的伤害，每秒最多一次。"},
-    {"key":"N56.ev.format","text":"闪避 ×{magnitude}"},
+    {"key":"N56.ev.format","text":"闪避 ×{magnitude}."},
     {"key":"N56.dodge.format","text":"闪避时对攻击者造成最小伤害150%的伤害，每秒最多一次。"},
     {"key":"N57","text":"酸蚀甲壳"},
     {"key":"N57.unlock","text":"连续承受同一首领三次命中并存活，然后击败它。"},
     {"key":"N57.description","text":"格挡 ×2. 同一敌人命中三次后，其格挡降至20%，持续2秒。效果结束后重新计数。"},
-    {"key":"N57.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N57.block.format","text":"格挡 ×{magnitude}."},
     {"key":"N57.acid.format","text":"同一敌人命中三次后，其格挡降至20%，持续2秒。效果结束后重新计数。"},
     {"key":"N60","text":"必中射击"},
     {"key":"N60.unlock","text":"对三个不同首领达到命中率上限。"},
@@ -16801,127 +16801,127 @@
     {"key":"N32.block.format","text":"格挡 ×{magnitude}. 满生命时格挡翻倍。生命越低，额外格挡越多地转为攻击频率，最高2倍。"},
     {"key":"N35","text":"铸刃誓约"},
     {"key":"N35.unlock","text":"不更换武器，击败两个不同的首领。"},
-    {"key":"N35.description","text":"最大伤害 ×1.5. 每次击杀使当前武器的属性加成提高2%，包括独有属性。"},
-    {"key":"N35.max.format","text":"最大伤害 ×{magnitude}. 每次击杀使当前武器的属性加成提高2%，包括独有属性。"},
+    {"key":"N35.description","text":"最大伤害 ×1.5. 每次击杀使当时装备的武器加成增加2%，包括独有属性。加成保存在该武器上，换武器时不会转移。"},
+    {"key":"N35.max.format","text":"最大伤害 ×{magnitude}. 每次击杀使当时装备的武器加成增加2%，包括独有属性。加成保存在该武器上，换武器时不会转移。"},
     {"key":"N47","text":"双心"},
     {"key":"N47.unlock","text":"账号累计在战斗中实际损失100000生命值。"},
-    {"key":"N47.description","text":"VIT ×1.5. 满生命时力量为5倍。生命越低，加成越多地转给敏捷，最高5倍。"},
-    {"key":"N47.vit.format","text":"VIT ×{magnitude}. 满生命时力量为5倍。生命越低，加成越多地转给敏捷，最高5倍。"},
+    {"key":"N47.description","text":"活力 ×1.5. 满生命时力量为5倍。生命越低，加成越多地转给敏捷，最高5倍。"},
+    {"key":"N47.vit.format","text":"活力 ×{magnitude}. 满生命时力量为5倍。生命越低，加成越多地转给敏捷，最高5倍。"},
     {"key":"N49","text":"流动之躯"},
     {"key":"N49.unlock","text":"在20场不同战斗中，被敌人命中后，在其下次命中前命中它两次。"},
     {"key":"N49.description","text":"闪避 ×2. 格挡 ×1.5. 被命中后攻击频率翻倍，持续1秒。再次被命中刷新时间。"},
-    {"key":"N49.ev.format","text":"闪避 ×{magnitude}"},
-    {"key":"N49.block.format","text":"格挡 ×{magnitude}"},
+    {"key":"N49.ev.format","text":"闪避 ×{magnitude}."},
+    {"key":"N49.block.format","text":"格挡 ×{magnitude}."},
     {"key":"N49.tempo.format","text":"被命中后攻击频率翻倍，持续1秒。再次被命中刷新时间。"},
     {"key":"N51","text":"致盲闪光"},
     {"key":"N51.unlock","text":"在同一场战斗中承受三个不同敌人的命中并存活。"},
-    {"key":"N51.description","text":"DEX ×2. 每场战斗首次受伤时，所有存活敌人的命中降至30%，持续2秒。"},
-    {"key":"N51.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N51.description","text":"灵巧 ×2. 每场战斗首次受伤时，所有存活敌人的命中降至30%，持续2秒。"},
+    {"key":"N51.dex.format","text":"灵巧 ×{magnitude}."},
     {"key":"N51.blind.format","text":"每场战斗首次受伤时，所有存活敌人的命中降至30%，持续2秒。"},
     {"key":"N52","text":"动能一击"},
     {"key":"N52.unlock","text":"实际攻击频率达到每秒8次。"},
-    {"key":"N52.description","text":"AGI ×2. 普通攻击每有1次每秒攻击次数就增加最小伤害的8%，最多120%。"},
-    {"key":"N52.agi.format","text":"AGI ×{magnitude}. 普通攻击每有1次每秒攻击次数就增加最小伤害的8%，最多120%。"},
+    {"key":"N52.description","text":"敏捷 ×2. 普通攻击每有1次每秒攻击次数就增加最小伤害的8%，最多120%。"},
+    {"key":"N52.agi.format","text":"敏捷 ×{magnitude}. 普通攻击每有1次每秒攻击次数就增加最小伤害的8%，最多120%。"},
     {"key":"N53","text":"未用经验"},
     {"key":"N53.unlock","text":"击败首领时保留足够经验，可连续购买20次最便宜的属性升级。"},
-    {"key":"N53.description","text":"四项基础属性各增加2 × 可用经验⁰·²，但各自最多增加含已购升级的基础值的25%。"},
-    {"key":"N53.reserve.format","text":"四项基础属性各增加2 × 可用经验⁰·²，但各自最多增加含已购升级的基础值的25%。"},
+    {"key":"N53.description","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。 每项最多增加该属性含已购等级、但不含装备和能力加成时数值的25%。"},
+    {"key":"N53.reserve.format","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。每项最多增加该属性含已购等级、但不含装备和能力加成时数值的25%。消耗经验会降低加成。"},
     {"key":"N61","text":"归来之怒"},
     {"key":"N61.unlock","text":"在同一场战斗中复起后10秒内击败首领。"},
-    {"key":"N61.description","text":"AGI ×2. 复起后攻击频率翻倍，持续4秒。再次复起刷新时间。"},
-    {"key":"N61.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N61.description","text":"敏捷 ×2. 复起后攻击频率翻倍，持续4秒。再次复起刷新时间。"},
+    {"key":"N61.agi.format","text":"敏捷 ×{magnitude}"},
     {"key":"N61.tempo.format","text":"复起后攻击频率翻倍，持续4秒。再次复起刷新时间。"},
     {"key":"N63","text":"加速决斗"},
     {"key":"N63.unlock","text":"在同一战斗中承受同一首领10次命中并击败它。"},
-    {"key":"N63.description","text":"VIT ×2. 英雄首次攻击时，自身和目标的攻击频率均翻倍，持续4秒。"},
-    {"key":"N63.vit.format","text":"VIT ×{magnitude}"},
-    {"key":"N63.hero.format","text":"英雄 ×{magnitude}"},
-    {"key":"N63.enemy.format","text":"英雄首次攻击时，自身和目标的攻击频率均翻倍，持续4秒。"},
+    {"key":"N63.description","text":"活力 ×2. 英雄首次攻击时，自身和目标的攻击频率均翻倍，持续4秒。"},
+    {"key":"N63.vit.format","text":"活力 ×{magnitude}."},
+    {"key":"N63.hero.format","text":"每场战斗的首次普通攻击使自身攻击频率乘以{magnitude}，持续{duration}秒，未命中也会触发。"},
+    {"key":"N63.enemy.format","text":"该次攻击也使目标的攻击频率乘以{magnitude}，持续{duration}秒。"},
     {"key":"N06","text":"输血"},
     {"key":"N06.unlock","text":"以低于25%的生命值击败首领。"},
-    {"key":"N06.description","text":"每秒支付当前生命值的5%，获得相当于最大生命值5%的屏障，本场上限为25%。"},
-    {"key":"N06.pump.format","text":"每秒支付当前生命值的5%，获得相当于最大生命值5%的屏障，本场上限为25%。"},
+    {"key":"N06.description","text":"每秒损失当前生命值的5%，并增加相当于最大生命值5%的屏障。屏障当前总量最多为最大生命值的25%，战斗结束时清空。屏障已满时仍会消耗生命值。"},
+    {"key":"N06.pump.format","text":"每秒损失当前生命值的5%，并增加相当于最大生命值5%的屏障。屏障当前总量最多为最大生命值的25%，战斗结束时清空。屏障已满时仍会消耗生命值。"},
     {"key":"N08","text":"截击"},
     {"key":"N08.unlock","text":"击晕三个不同的首领。"},
-    {"key":"N08.description","text":"STR ×1.5. 击晕敌人时，下次普通攻击提前，提前量为敌人剩余攻击准备时间的一半。"},
-    {"key":"N08.str.format","text":"STR ×{magnitude}. 击晕敌人时，下次普通攻击提前，提前量为敌人剩余攻击准备时间的一半。"},
+    {"key":"N08.description","text":"力量 ×1.5. 击晕敌人时，下次普通攻击提前，提前量为敌人剩余攻击准备时间的一半。"},
+    {"key":"N08.str.format","text":"力量 ×{magnitude}. 击晕敌人时，下次普通攻击提前，提前量为敌人剩余攻击准备时间的一半。"},
     {"key":"N11","text":"凝块"},
     {"key":"N11.unlock","text":"在一场战斗中累计过量治疗达到开战时的最大生命值。"},
     {"key":"N11.description","text":"恢复 ×1.5. 过量治疗转为屏障，上限为最大生命值的10%。"},
     {"key":"N11.regen.format","text":"恢复 ×{magnitude}. 过量治疗转为屏障，上限为最大生命值的10%。"},
     {"key":"N13","text":"不愈之疤"},
     {"key":"N13.unlock","text":"在同一场战斗中复起后击败首领。"},
-    {"key":"N13.description","text":"VIT ×2. 英雄死亡时，当前目标已损失生命值的一半在本场战斗中无法再回复。"},
-    {"key":"N13.vit.format","text":"VIT ×{magnitude}. 英雄死亡时，当前目标已损失生命值的一半在本场战斗中无法再回复。"},
+    {"key":"N13.description","text":"活力 ×2. 英雄死亡时，当前目标已损失生命值的一半在本场战斗中无法再回复。"},
+    {"key":"N13.vit.format","text":"活力 ×{magnitude}. 英雄死亡时，当前目标已损失生命值的一半在本场战斗中无法再回复。"},
     {"key":"N15","text":"切换武器"},
     {"key":"N15.unlock","text":"在不同轮次中使用两件不同的具名武器击败装甲首领。"},
-    {"key":"N15.description","text":"AGI ×1.5. 轻击准备时间缩短25%，命中时标记目标。下次命中为重击，造成最大伤害并无视标记目标一半的格挡。"},
-    {"key":"N15.agi.format","text":"AGI ×{magnitude}. 轻击准备时间缩短25%，命中时标记目标。下次命中为重击，造成最大伤害并无视标记目标一半的格挡。"},
+    {"key":"N15.description","text":"敏捷 ×1.5. 轻击准备时间缩短25%，命中时标记目标。下次命中为重击，造成最大伤害并无视标记目标一半的格挡。"},
+    {"key":"N15.agi.format","text":"敏捷 ×{magnitude}. 轻击准备时间缩短25%，命中时标记目标。下次命中为重击，造成最大伤害并无视标记目标一半的格挡。"},
     {"key":"N16","text":"过载"},
     {"key":"N16.unlock","text":"同时维持三种不同类型的临时战斗增益。"},
-    {"key":"N16.description","text":"STR ×2. 消耗五个生效中的增益，使所有存活敌人眩晕3秒。"},
-    {"key":"N16.str.format","text":"STR ×{magnitude}. 消耗五个生效中的增益，使所有存活敌人眩晕3秒。"},
+    {"key":"N16.description","text":"力量 ×2. 临时属性增益达到五层时，消耗所有此类增益，使所有存活敌人眩晕3秒。"},
+    {"key":"N16.str.format","text":"力量 ×{magnitude}. 临时属性增益达到五层时，消耗所有此类增益，使所有存活敌人眩晕3秒。"},
     {"key":"N17","text":"蜕皮"},
     {"key":"N17.unlock","text":"在敌方减益生效时复起并赢得战斗。"},
-    {"key":"N17.description","text":"VIT ×2. 每次复起移除一个敌方减益，并使本场最大生命值减少初始值的10%，最多两次。"},
-    {"key":"N17.vit.format","text":"VIT ×{magnitude}. 每次复起移除一个敌方减益，并使本场最大生命值减少初始值的10%，最多两次。"},
+    {"key":"N17.description","text":"活力 ×2. 每次复起移除一个敌方减益，并使本场最大生命值减少初始值的10%，最多两次。"},
+    {"key":"N17.vit.format","text":"活力 ×{magnitude}. 每次复起移除一个敌方减益，并使本场最大生命值减少初始值的10%，最多两次。"},
     {"key":"N18","text":"接力"},
     {"key":"N18.unlock","text":"在一场战斗中击败两个敌人，每个敌人死亡时都至少有三个减益。"},
-    {"key":"N18.description","text":"DEX ×1.5. 被英雄命中过的目标死亡时，其减益以剩余时长转移给下一目标。"},
-    {"key":"N18.dex.format","text":"DEX ×{magnitude}. 被英雄命中过的目标死亡时，其减益以剩余时长转移给下一目标。"},
+    {"key":"N18.description","text":"灵巧 ×1.5. 被英雄命中过的目标死亡时，其减益以剩余时长转移给下一目标。"},
+    {"key":"N18.dex.format","text":"灵巧 ×{magnitude}. 被英雄命中过的目标死亡时，其减益以剩余时长转移给下一目标。"},
     {"key":"N19","text":"招式回响"},
     {"key":"N19.unlock","text":"完成三个具名物品收藏。"},
-    {"key":"N19.description","text":"准确度 ×1.5. 首个符合条件的力量主动效果在2秒后重现。回响、死亡和资源发放不重复。"},
-    {"key":"N19.acc.format","text":"准确度 ×{magnitude}. 首个符合条件的力量主动效果在2秒后重现。回响、死亡和资源发放不重复。"},
+    {"key":"N19.description","text":"命中精度 ×1.5. 每场战斗一次，在2秒后重复首次触发的临时属性效果、眩晕、反击或伤害反弹。"},
+    {"key":"N19.acc.format","text":"命中精度 ×{magnitude}. 每场战斗一次，在2秒后重复首次触发的临时属性效果、眩晕、反击或伤害反弹。英雄与效果目标必须仍然存活。不重复攻击产生的狂怒层数或击杀产生的活力层数。"},
     {"key":"N20","text":"血契"},
     {"key":"N20.unlock","text":"同一轮战斗中实际回复总计十条生命。"},
-    {"key":"N20.description","text":"恢复 ×2. 防御结算后，25%的所受伤害延后分三次支付，每次间隔1秒。受击反应只触发一次。"},
-    {"key":"N20.regen.format","text":"恢复 ×{magnitude}. 防御结算后，25%的所受伤害延后分三次支付，每次间隔1秒。受击反应只触发一次。"},
+    {"key":"N20.description","text":"生命回复 ×2. 防御结算后的伤害立即承受75%，剩余25%平均分为三份，分别在1、2、3秒后承受。延后伤害不会再次触发受击效果。"},
+    {"key":"N20.regen.format","text":"生命回复 ×{magnitude}. 防御结算后的伤害立即承受75%，剩余25%平均分为三份，分别在1、2、3秒后承受。延后伤害不会再次触发受击效果。"},
     {"key":"N21","text":"倒计时"},
     {"key":"N21.unlock","text":"在生命低于10%时用普通攻击击败首领。"},
-    {"key":"N21.description","text":"VIT ×5. 首次跌至20%生命以下时，推迟死亡2秒。期间击杀可回满生命。"},
-    {"key":"N21.vit.format","text":"VIT ×{magnitude}. 首次跌至20%生命以下时，推迟死亡2秒。期间击杀可回满生命。"},
+    {"key":"N21.description","text":"活力 ×5. 每场战斗一次，当生命值从至少20%降至20%以下时，获得2秒死亡保护。 期间击杀敌人会回满生命并取消延后的死亡。"},
+    {"key":"N21.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，当生命值从至少20%降至20%以下时，获得2秒死亡保护。期间击杀敌人会回满生命并取消延后的死亡。否则，已被延后的致命伤害会在保护结束时使英雄死亡。"},
     {"key":"N25","text":"快速净化"},
     {"key":"N25.unlock","text":"赢得三场战斗，每场都有一个敌方减益在英雄身上自然结束。"},
-    {"key":"N25.description","text":"VIT ×1.5. 受到的临时减益持续时间减半。"},
-    {"key":"N25.vit.format","text":"VIT ×{magnitude}. 受到的临时减益持续时间减半。"},
+    {"key":"N25.description","text":"活力 ×1.5. 受到的临时减益持续时间减半。"},
+    {"key":"N25.vit.format","text":"活力 ×{magnitude}. 受到的临时减益持续时间减半。"},
     {"key":"N37","text":"蓄息"},
     {"key":"N37.unlock","text":"英雄受到过眩晕后赢得战斗。"},
     {"key":"N37.description","text":"恢复 ×2. 首次眩晕结束时，立即补上眩晕期间错过的普通攻击。"},
     {"key":"N37.regen.format","text":"恢复 ×{magnitude}. 首次眩晕结束时，立即补上眩晕期间错过的普通攻击。"},
     {"key":"N39","text":"赎命"},
     {"key":"N39.unlock","text":"击败首领时保留足够经验，可连续购买100次最便宜的属性升级。"},
-    {"key":"N39.description","text":"VIT ×1.5. 每场战斗一次，受到致命一击时消耗10%的可用经验并保留25%生命，最低花费1经验。"},
-    {"key":"N39.vit.format","text":"VIT ×{magnitude}. 每场战斗一次，受到致命一击时消耗10%的可用经验并保留25%生命，最低花费1经验。"},
+    {"key":"N39.description","text":"活力 ×1.5. 每场战斗一次，自动消耗可用经验的10%来抵挡致命伤害，并将生命值恢复到最大值的25%。 最低消耗1点经验，经验不足时不触发。"},
+    {"key":"N39.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，自动消耗可用经验的10%来抵挡致命伤害，并将生命值恢复到最大值的25%。最低消耗1点经验，经验不足时不触发。"},
     {"key":"N40","text":"断刃"},
     {"key":"N40.unlock","text":"同一轮中有十次普通攻击被格挡至少90%的伤害。"},
-    {"key":"N40.description","text":"STR ×1.5. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
-    {"key":"N40.str.format","text":"STR ×{magnitude}. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.description","text":"力量 ×1.5. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.str.format","text":"力量 ×{magnitude}. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
     {"key":"N48","text":"痛苦波动"},
     {"key":"N48.unlock","text":"连续12秒保持在半血以下并获胜。"},
-    {"key":"N48.description","text":"VIT ×2. 恢复 ×0.75. 英雄存活时每2秒对当前目标造成相当于自身已损失生命值5%的伤害。"},
-    {"key":"N48.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N48.description","text":"活力 ×2. 恢复 ×0.75. 英雄存活时每2秒对当前目标造成相当于自身已损失生命值5%的伤害。"},
+    {"key":"N48.vit.format","text":"活力 ×{magnitude}."},
     {"key":"N48.regen.format","text":"恢复 ×{magnitude}. 英雄存活时每2秒对当前目标造成相当于自身已损失生命值5%的伤害。"},
     {"key":"N54","text":"悠长余韵"},
     {"key":"N54.unlock","text":"与首领战斗时同时维持三个不同的临时增益。"},
-    {"key":"N54.description","text":"DEX ×1.5. 新获得的临时增益持续时间延长50%。"},
-    {"key":"N54.dex.format","text":"DEX ×{magnitude}. 新获得的临时增益持续时间延长50%。"},
+    {"key":"N54.description","text":"灵巧 ×1.5. 新获得的临时增益持续时间延长50%。"},
+    {"key":"N54.dex.format","text":"灵巧 ×{magnitude}. 新获得的临时增益持续时间延长50%。"},
     {"key":"N55","text":"斩咒"},
     {"key":"N55.unlock","text":"在两个不同敌人的临时增益生效时用眩晕打断其攻击。"},
     {"key":"N55.description","text":"准确度 ×3. 每第三次普通攻击命中，使目标剩余时间最长的增益缩短2秒。"},
     {"key":"N55.acc.format","text":"准确度 ×{magnitude}. 每第三次普通攻击命中，使目标剩余时间最长的增益缩短2秒。"},
     {"key":"N58","text":"明镜止水"},
     {"key":"N58.unlock","text":"承受自身普通攻击触发的反伤并赢得该场战斗。"},
-    {"key":"N58.description","text":"准确度 ×2. 英雄的普通攻击不能被转向自身。这些攻击触发的荆棘伤害降低75%。"},
-    {"key":"N58.acc.format","text":"准确度 ×{magnitude}. 英雄的普通攻击不能被转向自身。这些攻击触发的荆棘伤害降低75%。"},
+    {"key":"N58.description","text":"命中精度 ×2. 敌人的偏转效果无法将英雄的普通攻击转向英雄自身。这些攻击触发的荆棘伤害降低75%。"},
+    {"key":"N58.acc.format","text":"命中精度 ×{magnitude}. 敌人的偏转效果无法将英雄的普通攻击转向英雄自身。这些攻击触发的荆棘伤害降低75%。"},
     {"key":"N62","text":"疗愈之毒"},
     {"key":"N62.unlock","text":"击败在该场战斗中通过自然回复恢复了至少10%最大生命值的敌人。"},
-    {"key":"N62.description","text":"DEX ×2. 每第五次命中使目标的自然生命回复转为伤害，持续1秒。"},
-    {"key":"N62.dex.format","text":"DEX ×{magnitude}. 每第五次命中使目标的自然生命回复转为伤害，持续1秒。"},
+    {"key":"N62.description","text":"灵巧 ×2. 对同一敌人的每第五次普通攻击命中，会使其自然生命回复转为伤害，持续1秒。各敌人分别计数。"},
+    {"key":"N62.dex.format","text":"灵巧 ×{magnitude}. 对同一敌人的每第五次普通攻击命中，会使其自然生命回复转为伤害，持续1秒。各敌人分别计数。"},
     {"key":"N64","text":"胜者盛宴"},
     {"key":"N64.unlock","text":"在30秒有效战斗时间内连续击败十个敌人。"},
-    {"key":"N64.description","text":"VIT ×1.5. 击杀使基础体力提高15%，持续30秒。最多五层，各自计时，可带入同一轮的下一场战斗。"},
-    {"key":"N64.vit.format","text":"VIT ×{magnitude}. 击杀使基础体力提高15%，持续30秒。最多五层，各自计时，可带入同一轮的下一场战斗。"},
+    {"key":"N64.description","text":"活力 ×1.5. 击杀使基础体力提高15%，持续30秒。最多五层，各自计时，可带入同一轮的下一场战斗。"},
+    {"key":"N64.vit.format","text":"活力 ×{magnitude}. 击杀使基础体力提高15%，持续30秒。最多五层，各自计时，可带入同一轮的下一场战斗。"},
     {"key":"N06.pump","text":"输血"},
     {"key":"N08.str","text":"截击"},
     {"key":"N11.regen","text":"凝块"},
@@ -17038,24 +17038,39 @@
     {"key":"N67","text":"战斗狂怒"},
     {"key":"N67.str","text":"战斗狂怒"},
     {"key":"N67.fury","text":"战斗狂怒"},
-    {"key":"N67.str.format","text":"STR ×{magnitude}."},
+    {"key":"N67.str.format","text":"力量 ×{magnitude}."},
     {"key":"N67.fury.format","text":"每次普通攻击结算后，无论是否命中，力量提高10%，持续4秒。最多十层，各自计时。死亡或战斗结束时清空。"},
-    {"key":"N67.description","text":"STR ×1.5. 每次普通攻击结算后，无论是否命中，力量提高10%，持续4秒。最多十层，各自计时。死亡或战斗结束时清空。"},
+    {"key":"N67.description","text":"力量 ×1.5. 每次普通攻击结算后，无论是否命中，力量提高10%，持续4秒。最多十层，各自计时。死亡或战斗结束时清空。"},
     {"key":"N67.unlock","text":"在一场战斗中进行20次普通攻击且从未死亡。"},
     {"key":"N68","text":"巧手"},
     {"key":"N68.dex","text":"巧手"},
     {"key":"N68.minimum","text":"巧手"},
-    {"key":"N68.description","text":"DEX ×2. 最小伤害等于最终灵巧。若两种替换均生效，取较高值。"},
-    {"key":"N68.dex.format","text":"DEX ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"最小伤害等于最终灵巧。若两种替换均生效，取较高值。"},
+    {"key":"N68.description","text":"灵巧 ×2. 用最终灵巧替换最小伤害。"},
+    {"key":"N68.dex.format","text":"灵巧 ×{magnitude}."},
+    {"key":"N68.minimum.format","text":"用最终灵巧替换最小伤害。若命中精度也替换最小伤害，则取较高值。必要时最大伤害也会提高至该最小值。"},
     {"key":"N68.unlock","text":"最终灵巧达到2500。"},
     {"key":"N69","text":"无误一击"},
     {"key":"N69.accuracy","text":"无误一击"},
     {"key":"N69.minimum","text":"无误一击"},
-    {"key":"N69.description","text":"命中 ×1.5. 最小伤害等于最终命中数值。若两种替换均生效，取较高值。"},
-    {"key":"N69.accuracy.format","text":"命中 ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"最小伤害等于最终命中数值。若两种替换均生效，取较高值。"},
+    {"key":"N69.description","text":"命中精度 ×1.5. 用最终命中精度替换最小伤害。"},
+    {"key":"N69.accuracy.format","text":"命中精度 ×{magnitude}."},
+    {"key":"N69.minimum.format","text":"用最终命中精度替换最小伤害。若灵巧也替换最小伤害，则取较高值。必要时最大伤害也会提高至该最小值。"},
     {"key":"N69.unlock","text":"命中达到10000并击败采石场监工，顺序不限。"},
-    {"key":"N69.bossProgress","text":"采石场监工 {count}/1"}
+    {"key":"N69.bossProgress","text":"采石场监工 {count}/1"},
+    {"key": "r03.total.multiplier", "text": "总倍率"},
+    {"key":"shop.product.auto-sell.name","text":"自动出售"},
+    {"key":"shop.product.auto-sell.description","text":"自动出售低于指定等级的掉落装备，包括独特装备。购买状态和等级设置在重置后保留。"},
+    {"key":"shop.auto-sell.level","text":"出售低于此等级的装备"},
+    {"key":"shop.auto-sell.off","text":"0：关闭"},
+    {"key":"equipment.rarity.Unique","text":"独特"},
+    {"key":"equipment.unique.locations","text":"所有区域"},
+    {"key":"equipment.unique.source","text":"所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"},
+    {"key":"shop.auto-sell.summary","text":"低于设定等级的装备 → EXP，包括独特装备。"},
+    {"key":"shop.auto-sell.enabled","text":"已启用"},
+    {"key":"shop.auto-sell.disabled","text":"已关闭"},
+    {"key":"shop.auto-sell.level.hint","text":"出售低于此等级的装备\n0：关闭"},
+    {"key":"shop.auto-sell.after-purchase","text":"购买后可设置等级"},
+    {"key":"shop.auto-sell.locked","text":"未解锁"},
+    {"key":"shop.auto-sell.available","text":"永久解锁"}
   ]
 }

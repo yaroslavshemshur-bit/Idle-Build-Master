@@ -1,0 +1,123 @@
+{
+  "source_sha256": "2347835abfd4c0a7f8abf735bb3f5a262ce0b08a84608be889460cd9d6f35020",
+  "scope": "Authored values and analytical formulas only; no current gameplay timing measured.",
+  "locations": [
+    {
+      "location": 1,
+      "depth": 70,
+      "base_reset_points": 25,
+      "progress_exp_factor": 1.3142290163184,
+      "choices_first_run": 3,
+      "choices_repeat_run": 2,
+      "choice_depths": [
+        2,
+        31,
+        51
+      ],
+      "first_encounter_base_exp": 2.8561
+    },
+    {
+      "location": 2,
+      "depth": 140,
+      "base_reset_points": 630,
+      "progress_exp_factor": 2.725450422877121,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        101
+      ],
+      "first_encounter_base_exp": 5139.4560999999985
+    },
+    {
+      "location": 3,
+      "depth": 210,
+      "base_reset_points": 15848,
+      "progress_exp_factor": 6.819809535365491,
+      "choices_first_run": 2,
+      "choices_repeat_run": 2,
+      "choice_depths": [
+        151,
+        201
+      ],
+      "first_encounter_base_exp": 20076.056099999998
+    },
+    {
+      "location": 4,
+      "depth": 280,
+      "base_reset_points": 398107,
+      "progress_exp_factor": 17.064996562866853,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        251
+      ],
+      "first_encounter_base_exp": 44812.6561
+    },
+    {
+      "location": 5,
+      "depth": 350,
+      "base_reset_points": 10000000,
+      "progress_exp_factor": 42.70120832268237,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        321
+      ],
+      "first_encounter_base_exp": 89625.3122
+    },
+    {
+      "location": 6,
+      "depth": 420,
+      "base_reset_points": 251188643,
+      "progress_exp_factor": 106.8499009360946,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        391
+      ],
+      "first_encounter_base_exp": 179250.6244
+    },
+    {
+      "location": 7,
+      "depth": 490,
+      "base_reset_points": 6309573444,
+      "progress_exp_factor": 267.3671724645016,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        461
+      ],
+      "first_encounter_base_exp": 358501.2488
+    },
+    {
+      "location": 8,
+      "depth": 560,
+      "base_reset_points": 158489319246,
+      "progress_exp_factor": 669.0245314725823,
+      "choices_first_run": 1,
+      "choices_repeat_run": 1,
+      "choice_depths": [
+        531
+      ],
+      "first_encounter_base_exp": 717002.4976
+    }
+  ],
+  "verified_ratios": {
+    "5": {
+      "ordinary_enemy_profiles_checked": 360,
+      "primary_ratio_to_location4": 2
+    },
+    "6": {
+      "ordinary_enemy_profiles_checked": 360,
+      "primary_ratio_to_location4": 4
+    },
+    "7": {
+      "ordinary_enemy_profiles_checked": 360,
+      "primary_ratio_to_location4": 8
+    },
+    "8": {
+      "ordinary_enemy_profiles_checked": 360,
+      "primary_ratio_to_location4": 16
+    }
+  }
+}

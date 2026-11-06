@@ -124,7 +124,7 @@ namespace IBM.Application
                 hero.RegenAnchorAt = _scheduler.Now;
                 hero.RegenAnchorHp = hero.Hp;
                 ObserveHealing(hero,requested,amount);
-                if (!amount.IsZero) Vitals.Add(new CombatVitalFact(hero.InstanceId,amount,true,true,CombatEventOrigin.StateTransition));
+                if (!amount.IsZero) RecordVital(new CombatVitalFact(hero.InstanceId,amount,true,true,CombatEventOrigin.StateTransition));
             }
 
             private void ObserveLowHealth(ActorState hero,GameNumber prior,GameNumber rate,SimTime from,SimTime to)
@@ -164,7 +164,7 @@ namespace IBM.Application
                             hero.RegenAnchorHp = hero.Hp; hero.RegenAnchorAt = tick.Due;
                             _combat.BloodBarrier = GameNumber.Min(hero.MaxHp.Multiply(GameNumber.Create(25,-2)),
                                 _combat.BloodBarrier.Add(hero.MaxHp.Multiply(GameNumber.Create(5,-2))));
-                            Vitals.Add(new CombatVitalFact(hero.InstanceId,cost,false,true,CombatEventOrigin.StateTransition));
+                            RecordVital(new CombatVitalFact(hero.InstanceId,cost,false,true,CombatEventOrigin.StateTransition));
                         }
                         ScheduleTick("N06",hero,tick.Due.Add(SimDuration.FromSeconds(1)));
                         break;
@@ -172,7 +172,7 @@ namespace IBM.Application
                         if (hero.Life == ActorLifeState.Alive)
                         {
                             var target = Find(_targets.ChooseTarget(hero,_combat.Actors));
-                            ApplyPacket(tick.DefinitionId,hero,target,hero.MaxHp.Subtract(hero.Hp).Multiply(GameNumber.Create(5,-2)));
+                            ApplyPacket(tick.DefinitionId,hero,target,hero.MaxHp.Subtract(hero.Hp).Multiply(GameNumber.Create(5,-2)),origin:CombatEventOrigin.Periodic);
                         }
                         if (_combat.Active) ScheduleTick("N48",hero,tick.Due.Add(SimDuration.FromSeconds(2)));
                         break;
@@ -184,7 +184,7 @@ namespace IBM.Application
                             var before = hero.Hp;
                             hero.Hp = PreventDeath(hero,GameNumber.Max(GameNumber.Zero,before.Subtract(debt)));
                             hero.RegenAnchorHp = hero.Hp; hero.RegenAnchorAt = tick.Due;
-                            if (before.CompareTo(hero.Hp) > 0) Vitals.Add(new CombatVitalFact(hero.InstanceId,before.Subtract(hero.Hp),false,true,CombatEventOrigin.StateTransition));
+                            if (before.CompareTo(hero.Hp) > 0) RecordVital(new CombatVitalFact(hero.InstanceId,before.Subtract(hero.Hp),false,true,CombatEventOrigin.StateTransition));
                             if (hero.Hp.IsZero) { hero.Life = ActorLifeState.Downed; ResolveDowning(hero,_scheduler); }
                         }
                         break;
@@ -199,7 +199,7 @@ namespace IBM.Application
                         break;
                     case "N40":
                         if (owner.Life != ActorLifeState.Alive || owner.BleedTicks == 0) break;
-                        ApplyPacket(tick.DefinitionId,hero,owner,owner.BleedPacket,true);
+                        ApplyPacket(tick.DefinitionId,hero,owner,owner.BleedPacket,true,CombatEventOrigin.Periodic);
                         if (--owner.BleedTicks > 0 && owner.Life == ActorLifeState.Alive) ScheduleTick("N40",owner,tick.Due.Add(SimDuration.FromSeconds(1)));
                         break;
                     case "N19": ReplayEcho(hero); break;

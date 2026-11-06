@@ -46,6 +46,9 @@ namespace IBM.Presentation
             Debug.Log("[IBM.Dev] startup "+UnityEngine.Application.version+" profile="+LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath));
 #endif
             interfaceAsset.Validate();
+            var collectionTuning=Resources.Load<CollectionTuningAsset>("CollectionTuning");
+            if(collectionTuning==null)throw new InvalidOperationException("Authored CollectionTuning is required.");
+            collectionTuning.Apply();
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
             var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()));
@@ -68,6 +71,7 @@ namespace IBM.Presentation
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
             Session = binding.CreateSession(state,shopAsset.Compile());
+            InitializeAnalytics(restoring);
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
@@ -123,6 +127,7 @@ namespace IBM.Presentation
             catch (System.IO.IOException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
             catch (UnauthorizedAccessException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
             if (result.Status == CommandStatus.Applied) ViewChanged?.Invoke(Session.ReadView());
+            if(result.Status==CommandStatus.Rejected)Analytics?.ObserveRejected(command.GetType().Name,result.Reason,"gameplay");
             return result;
         }
 
@@ -152,7 +157,7 @@ namespace IBM.Presentation
             }
             long count=Math.Min(batch,long.MaxValue-owned);
             if(count==0)return new CommandResult(CommandStatus.Rejected,state.Revision,"InsufficientExp");
-            return Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),state.Revision,stat,count));
+            return Execute(new BuyStatUpgradeCommand(Guid.NewGuid().ToString("N"),state.Revision,stat,count,batch.ToString(System.Globalization.CultureInfo.InvariantCulture)));
         }
         CommandResult? AdvanceStatPurchaseCalculation()
         {
@@ -167,7 +172,7 @@ namespace IBM.Presentation
             var state=Session.CaptureAtSafePoint();state.Run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(pendingStatKind),out long owned);
             if(state.Run.RunId!=pendingStatRun||owned!=pendingStatOwned)return new CommandResult(CommandStatus.Rejected,state.Revision,"StaleStatPurchase");
             if(count==0)return new CommandResult(CommandStatus.Rejected,state.Revision,"InsufficientExp");
-            return Execute(new BuyStatUpgradeCommand(pendingStatOperation,state.Revision,pendingStatKind,count));
+            return Execute(new BuyStatUpgradeCommand(pendingStatOperation,state.Revision,pendingStatKind,count,"max"));
         }
         // The old production shortcut cannot bypass preparation, payout or retention.
         [Obsolete("Use Reset preparation and ConfirmReset.")]
@@ -185,7 +190,7 @@ namespace IBM.Presentation
             var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
             var command=new ConfirmResetCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,runId,summaryContext,powers,
                 Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow);
-            var result=Session.Execute(command, purchaseBalance: Balance);
+            var result=Session.ExecutePersisted(command,SaveImmediately,Balance);
             if(result.Status==CommandStatus.Applied)
             {
                 ResetConfirmationPaused=false;
@@ -323,7 +328,9 @@ namespace IBM.Presentation
             FinishAutosave();
             EnsurePersistenceReady();
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
-            _saves.SaveSnapshot(snapshot);
+            try{_saves.SaveSnapshot(snapshot);}
+            catch(Exception error) when(error is IOException||error is UnauthorizedAccessException||error is SaveRecoveryRequiredException)
+            {ReportAnalyticsGameHealth("save_write_failed","persistence",error is SaveRecoveryRequiredException?"recovery_required":"failed");throw;}
             NotifySaving();
         }
 

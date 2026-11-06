@@ -34,6 +34,7 @@ namespace IBM.Presentation
                 ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds,()=>DateTime.UtcNow.Ticks);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();
         }
+        public CommandResult SetAutoSellLevel(int level)=>Execute(new SetAutoSellLevelCommand(Guid.NewGuid().ToString("N"),CommandRevision,level));
         public CommandResult BuyShop(ShopQuote quote)
         {
             if(quote==null)return new CommandResult(CommandStatus.Rejected,CommandRevision,"StaleShopQuote");

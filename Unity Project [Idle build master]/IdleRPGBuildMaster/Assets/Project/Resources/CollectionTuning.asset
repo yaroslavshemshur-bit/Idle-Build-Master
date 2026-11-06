@@ -1,0 +1,739 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1652886cb14dcab3aa58ed4e363bfb, type: 3}
+  m_Name: CollectionTuning
+  m_EditorClassIdentifier:
+  rulesVersion: 4
+  tracks:
+  - id: W1
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 150
+      secondaryThreshold: 0
+      bonus: 6
+      percent: 1
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 15000
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 150000
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W2
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W3
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 7
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W4
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 8
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W5
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W6
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 10
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W7
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 11
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: W8
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 75
+      secondaryThreshold: 0
+      bonus: 12
+      percent: 1
+      crystals: 0
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 4
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 9
+      crystals: 0
+  - id: B1
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 6
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 6
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 6
+      percent: 2
+      crystals: 0
+  - id: B2
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 2
+      crystals: 0
+  - id: B3
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 7
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 7
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 7
+      percent: 2
+      crystals: 0
+  - id: B4
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 8
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 8
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 8
+      percent: 2
+      crystals: 0
+  - id: B5
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 2
+      crystals: 0
+  - id: B6
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 10
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 10
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 10
+      percent: 2
+      crystals: 0
+  - id: B7
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 11
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 11
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 11
+      percent: 2
+      crystals: 0
+  - id: B8
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 12
+      percent: 1
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 12
+      secondaryThreshold: 0
+      bonus: 12
+      percent: 1
+      crystals: 0
+    - threshold: 35
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 110
+      secondaryThreshold: 0
+      bonus: 12
+      percent: 2
+      crystals: 0
+  - id: G1
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 150
+      secondaryThreshold: 0
+      bonus: 13
+      percent: 1
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 6
+      crystals: 0
+    - threshold: 15000
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 25
+    - threshold: 150000
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 12
+      crystals: 0
+  - id: G2
+    tiers:
+    - threshold: 2
+      secondaryThreshold: 3
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 4
+      secondaryThreshold: 8
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 8
+      secondaryThreshold: 20
+      bonus: 0
+      percent: 6
+      crystals: 0
+    - threshold: 12
+      secondaryThreshold: 40
+      bonus: 4
+      percent: 0
+      crystals: 25
+    - threshold: 16
+      secondaryThreshold: 70
+      bonus: 0
+      percent: 12
+      crystals: 0
+  - id: G3
+    tiers:
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 2
+      crystals: 0
+  - id: G4
+    tiers:
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 10
+  - id: P1
+    tiers:
+    - threshold: 15
+      secondaryThreshold: 5
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 30
+      secondaryThreshold: 15
+      bonus: 7
+      percent: 1
+      crystals: 0
+    - threshold: 50
+      secondaryThreshold: 30
+      bonus: 0
+      percent: 6
+      crystals: 0
+    - threshold: 65
+      secondaryThreshold: 45
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 79
+      secondaryThreshold: 60
+      bonus: 0
+      percent: 12
+      crystals: 0
+  - id: P2
+    tiers:
+    - threshold: 10
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 2
+      crystals: 0
+    - threshold: 20
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 1
+      crystals: 0
+    - threshold: 30
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 6
+      crystals: 0
+    - threshold: 45
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 60
+      secondaryThreshold: 0
+      bonus: 0
+      percent: 12
+      crystals: 0
+  - id: P3
+    tiers:
+    - threshold: 2
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 4
+      secondaryThreshold: 0
+      bonus: 7
+      percent: 1
+      crystals: 0
+    - threshold: 8
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 10
+  - id: P4
+    tiers:
+    - threshold: 100
+      secondaryThreshold: 0
+      bonus: 14
+      percent: 0
+      crystals: 0
+  - id: M1
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 2
+      crystals: 0
+  - id: M2
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+  - id: M3
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 11
+      percent: 2
+      crystals: 0
+  - id: M4
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 12
+      percent: 2
+      crystals: 0
+  - id: M5
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 10
+      percent: 2
+      crystals: 0
+  - id: M6
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+  - id: M7
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+  - id: M8
+    tiers:
+    - threshold: 1
+      secondaryThreshold: 0
+      bonus: 9
+      percent: 2
+      crystals: 0
+  - id: E1
+    tiers:
+    - threshold: 2
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 15
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 1
+      crystals: 0
+    - threshold: 100
+      secondaryThreshold: 0
+      bonus: 3
+      percent: 0
+      crystals: 0
+    - threshold: 1500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 10
+    - threshold: 15000
+      secondaryThreshold: 0
+      bonus: 1
+      percent: 2
+      crystals: 0
+  - id: C025
+    tiers:
+    - threshold: 50
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 5
+    - threshold: 150
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 10
+    - threshold: 300
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 20
+    - threshold: 500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 25
+    - threshold: 800
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 30
+    - threshold: 1200
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 40
+    - threshold: 1800
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 60
+    - threshold: 2500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 75
+    - threshold: 3500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 100
+    - threshold: 5000
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 150
+    - threshold: 7500
+      secondaryThreshold: 0
+      bonus: 4
+      percent: 0
+      crystals: 200
+    - threshold: 10000
+      secondaryThreshold: 0
+      bonus: 5
+      percent: 0
+      crystals: 0

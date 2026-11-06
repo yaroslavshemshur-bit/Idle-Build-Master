@@ -9,6 +9,7 @@ namespace IBM.Application
     public sealed class AccountState
     {
         public string ProfileId { get; }
+        public CollectionHistory CollectionHistory {get;internal set;}=new CollectionHistory();
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public ShopState Shop {get;internal set;}=new ShopState();
         public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
@@ -50,6 +51,7 @@ namespace IBM.Application
         }
         private AccountState(AccountState other)
         {
+            CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
@@ -148,6 +150,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         // Session-local read-only view identity. Copies of the same fight share it; a new fight
         // (including a freshly restored session) gets another token. Not gameplay or save data.
         internal object InspectionIdentity { get; private set; } = new object();
+        public CollectionCombatRecord Collections {get;internal set;}=new CollectionCombatRecord();
         public CombatState() { }
         public CombatState(ContentId encounterId, SimTime startTime, IEnumerable<ActorState> actors, bool active = true)
         {
@@ -253,7 +256,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         {
             var copy = new CombatState { InspectionIdentity=InspectionIdentity, EncounterId = EncounterId, Time = Time, Active = Active, IsResolving = IsResolving,
                 NextScheduleSequence = NextScheduleSequence, NextActorSequence = NextActorSequence,
-                NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), LowHealthKills = LowHealthKills, HarvestCharge = HarvestCharge, GuardBarrier = GuardBarrier, Revived = Revived, LastRevive = LastRevive, DuelStarted = DuelStarted, FlashUsed = FlashUsed,
+                Collections=Collections.Copy(), NextEffectSequence = NextEffectSequence, Boss = Boss.Copy(), LowHealthKills = LowHealthKills, HarvestCharge = HarvestCharge, GuardBarrier = GuardBarrier, Revived = Revived, LastRevive = LastRevive, DuelStarted = DuelStarted, FlashUsed = FlashUsed,
                 DoubleHitRecorded = DoubleHitRecorded, Stance = Stance, PrecisionAttempts = PrecisionAttempts, DodgeStrikeReady = DodgeStrikeReady, BloodBarrier = BloodBarrier, HealBarrier = HealBarrier, Overheal = Overheal, StartHp = StartHp, HealBars = HealBars, HarvestWallet = HarvestWallet, ExpensePaid = ExpensePaid, LowHealthWindow = LowHealthWindow, SurvivedBelowHalf = SurvivedBelowHalf, DeferralUsed = DeferralUsed, DeferredFatal = DeferredFatal, BoughtLife = BoughtLife, DeferralUntil = DeferralUntil, BelowHalfTime = BelowHalfTime, BlockedHits = BlockedHits, StunnedBoss = StunnedBoss, BuffTrio = BuffTrio, RevivedWeakened = RevivedWeakened, HeroStunned = HeroStunned, RetaliationSpent = RetaliationSpent, EchoSpent = EchoSpent, HeavyPhase = HeavyPhase, ReflectedSurvived = ReflectedSurvived, EnemyDebuffExpired = EnemyDebuffExpired, MarkedDeaths = MarkedDeaths, Molts = Molts, BuffCuts = BuffCuts, RepayRemaining = RepayRemaining, InterceptCredit = InterceptCredit, HeavyTarget = HeavyTarget, EchoTarget = EchoTarget, EchoEffect = EchoEffect, EchoDamage = EchoDamage, LargestHeroHitShare = LargestHeroHitShare, LargestSurvivedHitShare = LargestSurvivedHitShare, FuryEligibleAttacks = FuryEligibleAttacks, FuryLifeBroken = FuryLifeBroken, CoverReady = CoverReady, SurvivedHeavyHit = SurvivedHeavyHit, HunterCharges = HunterCharges,
                 ConsecutiveHits = ConsecutiveHits, BestHitStreak = BestHitStreak, OpeningAttacks = OpeningAttacks, TookOpeningHit = TookOpeningHit, Momentum = Momentum,
                 AimTarget = AimTarget, AimMisses = AimMisses, AimCharges = AimCharges, SwingAttempts = SwingAttempts, MirrorHits = MirrorHits, EncounterRewardClaimed = EncounterRewardClaimed,
@@ -350,7 +353,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             WeaponKills = WeaponKills, ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
             Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
-    public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike }
+    public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike, Unique }
 
     public sealed class RngStreamState
     {
@@ -483,8 +486,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
     {
         public PrimaryStatKind Stat { get; }
         public long Count { get; }
-        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat, long count = 1)
-            : base(operationId, expectedRevision) { Stat = stat; Count = count; }
+        public string BuyMode {get;}
+        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat, long count = 1,string buyMode="count")
+            : base(operationId, expectedRevision) { Stat = stat; Count = count;BuyMode=buyMode; }
     }
     public sealed class StartNewRunCommand : GameCommand
     {
@@ -782,7 +786,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.OfflineOffer);
             return new OfflineSettlementResult(true, draft.Revision, stageId, clears, exp, itemCount, capped);
         }
 
@@ -837,7 +843,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Run.ActivePowerOfferMilestoneId = milestone.Id;
             draft.Random.Offers.State = random.State;
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.PowerOffer,poolSize:eligible.Count);
             return new PowerOfferResult(true, draft.Revision, milestone.Id, draft.Run.PendingPowerOffer.ToArray());
         }
 
@@ -907,6 +915,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
                     foreach(var id in achievements.NewlyEligible(draft,true,combatStats))draft.Account.UnlockedPowers.Add(id);
                 }));
+            var telemetryExpAward=GameNumber.Zero;
             result.PresentationRunId = draft.Run.RunId;
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
@@ -948,7 +957,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }
                     }
             foreach (var vital in result.Vitals)
-                if (vital.Hero && !vital.Healing) draft.Account.TotalHpLost = draft.Account.TotalHpLost.Add(vital.Amount);
+                if (vital.Hero && !vital.Healing) {draft.Account.TotalHpLost = draft.Account.TotalHpLost.Add(vital.Amount);draft.Combat.Collections.HpLost=draft.Combat.Collections.HpLost.Add(vital.Amount);}
             if (_catalog.Powers.ContainsKey(new ContentId("N47")) && draft.Account.TotalHpLost.CompareTo(GameNumber.FromInt64(100000)) >= 0)
                 draft.Account.UnlockedPowers.Add(new ContentId("N47"));
             if (!draft.Combat.DoubleHitRecorded && draft.Combat.Actors.Exists(a => a.RepliesSinceHit >= 2))
@@ -1036,6 +1045,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if (allKillsInThisStep && draft.Combat.ExpCreditedEnemies.Count == count)
                         stepAward = budget;
                     draft.Run.Exp = draft.Run.Exp.Add(stepAward);
+                    telemetryExpAward=telemetryExpAward.Add(stepAward);
                     draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(stepAward);
                     if (priorBuild != null && !stepAward.IsZero) ReconcilePowerBuild(priorBuild, draft);
                 }
@@ -1050,7 +1060,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(!draft.Account.UnlockedPowers.SetEquals(_state.Account.UnlockedPowers) || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
                     draft.Revision=checked(draft.Revision+1);
             }
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.CombatStep, combat: result,grantedExp:telemetryExpAward);
             return result;
         }
 
@@ -1094,6 +1106,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
                 : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)).Multiply(CombatBoostRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
+            var beforeWallet = draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
             {
@@ -1104,8 +1117,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 var granted = item.Copy();
                 granted.InstanceId = draft.Run.NextItemSequence++;
                 granted.SourceLocationId = stage.LocationId;
-                draft.Run.Inventory.Add(granted);
-                draft.Run.PendingEquipment.Add(granted.InstanceId);
+                ReceiveEquipment(draft,granted);
                 grantedItems.Add(granted.Copy());
             }
             draft.Random.Loot.State = lootRandom.State;
@@ -1120,11 +1132,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
                     finalExp = finalExp.Add(KillShare(reward.ExpGranted, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
             if (noEarlierCredits) finalExp = reward.ExpGranted;
-            var beforeWallet = !finalExp.IsZero && draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             draft.Run.Exp = draft.Run.Exp.Add(finalExp);
             if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
             draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
             CollectionRules.Credit(draft,stage,grantedItems);
+            CollectionRules.Victory(draft,stage);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
             if (stage.IsBossStage)
@@ -1274,7 +1286,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Combat.EncounterRewardClaimed = true;
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.EncounterClear,items:grantedItems,grantedExp:finalExp);
             return new EncounterClearResult(true, draft.Revision, finalExp,
                 grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId,
                 stage.IsBossStage && stageCompleted);
@@ -1345,7 +1359,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     draft.Combat.PowerCooldowns[cooldown.Key] = cooldown.Value;
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.EncounterStart);
         }
         public GameState CaptureAtSafePoint()
         {
@@ -1363,7 +1379,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if(command is PurchaseResetUpgradeCommand resetRequest && !readyResetQuote.HasValue)
                 return BeginResetPurchase(resetRequest,equipmentTransition,purchaseBalance,primaryStatTransition);
             var draft = _state.Copy();
-            string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
+            string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition,out var confirmedTelemetryCost);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
             if (draft.Run.BossWeaponInstance != 0 &&
                 (!draft.Run.EquippedItems.TryGetValue("Weapon", out var currentWeapon) || currentWeapon != draft.Run.BossWeaponInstance))
@@ -1375,13 +1391,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Revision = checked(draft.Revision + 1);
             draft.Run.CarrySelection.RemoveWhere(id=>!draft.Run.EquippedItems.ContainsValue(id));CarryoverRules.Validate(draft);draft.RecentOperationIds.Add(command.OperationId);
             if (draft.RecentOperationIds.Count > RecentOperationLimit) draft.RecentOperationIds.RemoveAt(0);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.Command, command: command,
+                confirmedCost:command is PurchaseResetUpgradeCommand?readyResetQuote?.Cost??GameNumber.Zero:confirmedTelemetryCost);
             return new CommandResult(CommandStatus.Applied, _state.Revision, "");
         }
 
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
-            BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
+            BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition,out GameNumber confirmedTelemetryCost)
         {
+            confirmedTelemetryCost=GameNumber.Zero;
+            if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
             if(command is ActivateNoAdsCommand noAds)
             {
@@ -1455,6 +1476,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
                 draft.Account.UnlockedPowers.Add(choice.PowerId);
+                draft.Account.CollectionHistory.ChosenPowers.Add(choice.PowerId);
                 draft.Account.Shop.LastPower=choice.PowerId.Value;
                 draft.Run.PendingPowerChoiceMilestones.Remove(draft.Run.ActivePowerOfferMilestoneId);
                 draft.Run.PendingPowerOffer.Clear();
@@ -1491,6 +1513,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 catch(InvalidOperationException){return "InvalidStatPrice";}
                 if(cost.Coefficient.Sign<=0)return "InvalidStatPrice";
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
+                confirmedTelemetryCost=cost;
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;
                 if (RequiresBuildTransition(draft.Combat)) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);
@@ -1527,9 +1550,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     throw new InvalidOperationException("Named item has procedural rarity or affixes.");
                 return;
             }
-            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Godlike ||
+            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Unique ||
                 item.AffixIds.Length != EquipmentAffixRules.Count(item.Rarity))
                 throw new InvalidOperationException("Procedural item rarity and affix count disagree.");
+            if(item.Rarity==ItemRarity.Unique && !CollectionRules.IsNamedItem(item.DefinitionId))
+                throw new InvalidOperationException("Unique rarity requires a named item.");
             var seen = new HashSet<ContentId>();
             for (int i = 0; i < item.AffixIds.Length; i++)
             {

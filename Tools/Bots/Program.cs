@@ -138,6 +138,9 @@ internal static class Program
         {
             string root = FindRoot();
             VerifyBuildSources(root);
+            if (args.Length == 2 && args[0] == "owner-latest") return OwnerLatestProbe.Run(root, args[1]);
+            if (args.Length == 2 && args[0] == "owner-latest-extra") return OwnerLatestProbe.Run(root, args[1], true);
+            if (args.Length == 2 && args[0] == "owner-latest-items") return OwnerLatestProbe.Run(root, args[1], items: true);
             if (args.Length == 2 && args[0] == "probe-subsets") return SavedBuildProbe.Run(root, args[1], subsets: true);
             if (args.Length == 2 && args[0] == "probe-exp-budget") return SavedBuildProbe.Run(root, args[1], expBudgets: true);
             if (args.Length == 2 && args[0] == "probe-build") return SavedBuildProbe.Run(root, args[1]);
@@ -156,6 +159,7 @@ internal static class Program
             if (args.Length == 1 && args[0] == "probe-controls") return CatalogPairProbe.Run(root, controls: true);
             if (args.Length == 1 && args[0] == "probe-catalog") return CatalogPairProbe.Run(root);
             if (args.Length > 0 && args[0] == "probe-late") return LateWorldProbe.Run(root);
+            if (args.Length == 1 && args[0] == "check-collections") return CollectionChecks.Run(root);
             if (args.Length > 0 && args[0] == "check") return Checks.Run(root);
             if (args.Length > 0 && args[0] == "summarize") return Summarize(args.Skip(1).ToArray());
             var options = new Dictionary<string, string>();

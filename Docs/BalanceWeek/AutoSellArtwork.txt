@@ -1,0 +1,6 @@
+Auto-sale UI polish — 2026-11-05
+Built-in image_gen; transparent PNG copied into Assets/Project/Resources/CrystalStore/auto_sell.png. Style reference: R21_Shop/icon_carry.png. Unity import caps texture at 512 pixels.
+Prompt: Create one polished game UI upgrade icon for automatic equipment selling, transparent background. Match the brown carry icon: warm tan leather, dark brown bold outlines, simple beveled cartoon finish. Short silver-blue sword across a tan sales pouch with a blank price tag; green clockwise curved arrow. No crystals, coins, lettering, border tile or background. Few readable shapes, centered square composition, about 85% fill, readable at 90px on cream UI.
+UI: dedicated icon in shop and purchase details; concise equipment-to-EXP summary including uniques; visible enabled/disabled status; threshold and zero-disable hint; localized purchase availability rather than raw 0/1. All nine languages. Existing purchase, persistence and sale behavior unchanged.
+
+Verification: diff whitespace clean. Unity recompile blocked by concurrent CollectionTuningAsset.cs dependency errors CS0234/CS0246 (IBM.Authoring references Domain only, while that separate asset imports Application). No gameplay tests repeated. UI visual verification awaits a compiling Editor.

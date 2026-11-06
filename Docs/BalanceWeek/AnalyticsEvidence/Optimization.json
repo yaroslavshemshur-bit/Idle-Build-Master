@@ -1,0 +1,11 @@
+{
+  "scenario": "20 confirmed stat purchase commands / 340 active seconds",
+  "rawPurchaseFacts": 20,
+  "canonicalStatSlices": 2,
+  "walletHeaders": 2,
+  "walletFlowRows": 4,
+  "oracleEqual": true,
+  "initialWallet": "98765432101234567890123456789e11",
+  "exactCost": "449735e0",
+  "finalWallet": "98765432101234567890123456789e11"
+}

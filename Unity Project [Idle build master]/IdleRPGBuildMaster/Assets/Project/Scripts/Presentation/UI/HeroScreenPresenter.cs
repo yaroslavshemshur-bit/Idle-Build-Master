@@ -304,6 +304,7 @@ namespace IBM.Presentation.UI
         }
         private void ShowPanel(GameplayPanel panel,bool candidate=false)
         {
+            (port as IUiAnalyticsPort)?.ViewShown(panel.ToString(),((GameplayPanel)SelectedTab).ToString());
             view.world?.gameObject.SetActive(false);HighlightWorld(false);
             CloseEquipmentInspection();
             choiceDialog=false;powerInfoId=null;SetPowerInfo(false);

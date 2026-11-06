@@ -77,6 +77,8 @@ namespace IBM.Domain
             }
         }
 
+        public bool Contains(ContentId id)=>_values.ContainsKey(id);
+
         public BalanceValue Require(ContentId id, BalanceValueKind expectedKind)
         {
             if (!_values.TryGetValue(id, out var value)) throw new KeyNotFoundException("Missing balance key: " + id);

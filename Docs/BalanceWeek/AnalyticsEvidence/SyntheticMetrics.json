@@ -1,0 +1,16 @@
+{
+  "scope": ".NET 9, FakeClock, MemoryStore, no game simulation; NOT Android/Editor frame acceptance",
+  "activeSeconds": 3600,
+  "events": 206,
+  "payloadBytes": 120230,
+  "peakSerializedOutboxBytes": 175529,
+  "pumpP50ms": 0.0009,
+  "pumpP95ms": 0.0014,
+  "pumpP99ms": 0.0593,
+  "mainThreadAllocatedBytes": 4597656,
+  "managedHeapChangeBytes": 4646736,
+  "networkBytes": 0,
+  "androidPerformanceVerified": false,
+  "eventsPerHourPopulationPercentilesVerified": false,
+  "maximumRealEventsPerDayVerified": false
+}

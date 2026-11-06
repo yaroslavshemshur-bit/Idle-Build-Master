@@ -3,6 +3,7 @@ using IBM.Application;
 
 namespace IBM.Presentation.UI
 {
+    public interface IUiAnalyticsPort { void ViewShown(string current,string previous); }
     public enum GameplayPanel { Hero, Equipment, Powers, Reset, Collections, Shop }
 
     // Optional production adapter implemented by integration task 3. Absence means

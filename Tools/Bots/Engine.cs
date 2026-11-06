@@ -23,6 +23,7 @@ internal sealed class Engine
             Hashes[Assets + relative] = Convert.ToHexString(SHA256.HashData(bytes));
             return AssetReader.Parse<T>(System.Text.Encoding.UTF8.GetString(bytes));
         }
+        Load<CollectionTuningAsset>("Resources/CollectionTuning.asset").Apply();
         var tuning = Load<BalanceTuningAsset>("Content/Authoring/Tuning/BalanceTuning.asset");
         if (trial != null && !trial.StartsWith("effect:",StringComparison.Ordinal))
         {

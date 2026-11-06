@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip, Crystals, CarrySlot }
+    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip, Crystals, CarrySlot, Strength, Dexterity, Agility, Accuracy, Block, Regen, Evasion, MaxDamage, PowerUnlock }
     // One immutable reward per tier: a factor OR an unlock, never a bundle.
     public sealed class CollectionTierReward
     {
@@ -23,6 +24,9 @@ namespace IBM.Application
     public sealed class CollectionDefinition
     {
         public string Id { get; }
+        public string Section {get;set;}
+        public long[] SecondaryThresholds {get;set;}
+        public bool Offline {get;set;}
         public string ItemId { get; }
         public string SourceStageId { get; }
         public CollectionBonus Bonus { get; }
@@ -48,63 +52,78 @@ namespace IBM.Application
     }
     public static class CollectionRules
     {
-        public const int Version=3;
+        public const int Version=4;
         public const string SpendingId="C025";
         static readonly long[] spendingAmounts = {5,10,20,25,30,40,60,75,100,150,200,0};
         public static bool EarnedCarrySlot(AccountState account)=>Claimed(account,SpendingId)==spendingAmounts.Length;
         static CollectionDefinition SpendingTrack()
         {
             var track=new CollectionDefinition(SpendingId,null,null,CollectionBonus.Crystals,100,
-                50,150,300,500,800,1200,1800,2500,3500,5000,7500,10000);
+                50,150,300,500,800,1200,1800,2500,3500,5000,7500,10000) {Section="legacy"};
             for(int i=0;i<spendingAmounts.Length-1;i++)
                 track=track.WithReward(i+1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,spendingAmounts[i]));
             return track.WithReward(spendingAmounts.Length,new CollectionTierReward(CollectionBonus.CarrySlot,1,GameNumber.One));
         }
-        public static readonly IReadOnlyList<CollectionDefinition> All=Array.AsReadOnly(new[] {
-            new CollectionDefinition("C001",null,"location-01.stage-01",CollectionBonus.Exp,101,10,100,1000,10000,100000),
-            new CollectionDefinition("C002",null,"location-01.stage-08",CollectionBonus.Vitality,101,1,10,100,1000,10000).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)),
-            new CollectionDefinition("C003",null,"location-01.boss",CollectionBonus.Reset,102,1,3,10,30,100),
+        public static IReadOnlyList<CollectionDefinition> All {get;private set;}=Array.AsReadOnly(new[] {
+            new CollectionDefinition("W1",null,"location-01.stage-01",CollectionBonus.Exp,100,15,150,1500,15000,150000) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Strength,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W2",null,"location-02.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W3",null,"location-03.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Dexterity,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W4",null,"location-04.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Agility,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W5",null,"location-05.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Accuracy,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W6",null,"location-06.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Block,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W7",null,"location-07.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Regen,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("W8",null,"location-08.stage-01",CollectionBonus.Exp,100,15,75,300,1500,7500) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Evasion,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
+            new CollectionDefinition("B1",null,"location-01.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Strength,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Strength,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Strength,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B2",null,"location-02.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B3",null,"location-03.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Dexterity,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Dexterity,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Dexterity,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B4",null,"location-04.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Agility,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Agility,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Agility,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B5",null,"location-05.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Accuracy,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Accuracy,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Accuracy,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B6",null,"location-06.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Block,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Block,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Block,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B7",null,"location-07.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Regen,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Regen,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Regen,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("B8",null,"location-08.boss",CollectionBonus.Exp,100,1,4,12,35,110) { Section="boss", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Evasion,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(3,new CollectionTierReward(CollectionBonus.Evasion,1+1/100d,GameNumber.Create(101,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Evasion,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("G1",null,null,CollectionBonus.Exp,100,15,150,1500,15000,150000) { Section="gear", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.MaxDamage,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+6/100d,GameNumber.Create(106,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,25)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+12/100d,GameNumber.Create(112,-2))),
+            new CollectionDefinition("G2",null,null,CollectionBonus.Exp,100,2,4,8,12,16) { Section="gear", Offline=true, SecondaryThresholds=new long[]{3,8,20,40,70} }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+6/100d,GameNumber.Create(106,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,25)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+12/100d,GameNumber.Create(112,-2))),
+            new CollectionDefinition("G3",null,null,CollectionBonus.Exp,100,4) { Section="gear", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("G4",null,null,CollectionBonus.Exp,100,4) { Section="gear", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,10)),
+            new CollectionDefinition("P1",null,null,CollectionBonus.Exp,100,15,30,50,65,79) { Section="powers", Offline=false, SecondaryThresholds=new long[]{5,15,30,45,60} }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Dexterity,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+6/100d,GameNumber.Create(106,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+12/100d,GameNumber.Create(112,-2))),
+            new CollectionDefinition("P2",null,null,CollectionBonus.Exp,100,10,20,30,45,60) { Section="powers", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Accuracy,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+6/100d,GameNumber.Create(106,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+12/100d,GameNumber.Create(112,-2))),
+            new CollectionDefinition("P3",null,null,CollectionBonus.Exp,100,2,4,8) { Section="powers", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)).WithReward(2,new CollectionTierReward(CollectionBonus.Dexterity,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,10)),
+            new CollectionDefinition("P4",null,null,CollectionBonus.Exp,100,100) { Section="powers", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.PowerUnlock,1,GameNumber.One)),
+            new CollectionDefinition("M1",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("M2",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)),
+            new CollectionDefinition("M3",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Regen,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("M4",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Evasion,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("M5",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Block,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("M6",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)),
+            new CollectionDefinition("M7",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,5)),
+            new CollectionDefinition("M8",null,null,CollectionBonus.Exp,100,1) { Section="combat", Offline=false }.WithReward(1,new CollectionTierReward(CollectionBonus.Accuracy,1+2/100d,GameNumber.Create(102,-2))),
+            new CollectionDefinition("E1",null,"location-01.stage-08",CollectionBonus.Exp,100,2,15,100,1500,15000) { Section="gear", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,10)).WithReward(5,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
             SpendingTrack(),
-            new CollectionDefinition("C004",null,null,CollectionBonus.Exp,101,10,100,1000,10000,100000),
-            new CollectionDefinition("C005","hobgoblin-bulwark","location-01.stage-01",CollectionBonus.Vitality,110,1),
-            new CollectionDefinition("C006","quarry-sigil","location-02.stage-01",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C007","scout-charm","location-03.stage-01",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C008","warden-heart","location-04.stage-01",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C009",null,"location-02.stage-01",CollectionBonus.Exp,101,10,50,200,1000,5000),
-            new CollectionDefinition("C010",null,"location-03.stage-01",CollectionBonus.Vitality,101,10,50,200,1000,5000),
-            new CollectionDefinition("C011",null,"location-04.stage-01",CollectionBonus.Reset,101,10,50,200,1000,5000),
-            new CollectionDefinition("C012",null,null,CollectionBonus.Exp,102,10,25,50,65,79),
-            new CollectionDefinition("C013","goblin-warhorn","location-01.stage-06",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C014","quarry-mail","location-02.stage-06",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C015","raider-blade","location-03.stage-06",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C016","citadel-greaves","location-04.stage-06",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C017","amber-bough","location-05.stage-01",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C018","grove-crown","location-05.stage-06",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C019","frostguard","location-06.stage-01",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C020","winterstep","location-06.stage-06",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C021","sunstone-edge","location-07.stage-01",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C022","solar-focus","location-07.stage-06",CollectionBonus.Exp,105,1),
-            new CollectionDefinition("C023","elder-root","location-08.stage-01",CollectionBonus.Vitality,105,1),
-            new CollectionDefinition("C024","ruin-helm","location-08.stage-06",CollectionBonus.Vitality,105,1),
         });
-        public static bool IsNamedItem(ContentId id)
+        public static string Signature => string.Join(";",All.Select(d=>d.Id+":"+string.Join(",",d.Thresholds)+":"+string.Join(",",d.SecondaryThresholds??Array.Empty<long>())+":"+string.Join(",",d.Rewards.Select(r=>((int)r.Bonus)+"/"+r.NumberFactor.Coefficient+"/"+r.NumberFactor.Exponent+"/"+r.Crystals))));
+        public static void Configure(IReadOnlyList<CollectionDefinition> definitions)
         {
-            foreach (var track in All) if (track.Unique && track.ItemId == id.Value) return true;
-            return false;
+            if(definitions==null||definitions.Count!=All.Count)throw new ArgumentException("Collection definition count mismatch.");
+            var ordered=new List<CollectionDefinition>();
+            foreach(var old in All){var found=definitions.Single(x=>x.Id==old.Id);ordered.Add(found);}
+            All=ordered.AsReadOnly();
         }
+        public static readonly string[] NamedItemIds={"hobgoblin-bulwark","quarry-sigil","scout-charm","warden-heart","goblin-warhorn","quarry-mail","raider-blade","citadel-greaves","amber-bough","grove-crown","frostguard","winterstep","sunstone-edge","solar-focus","elder-root","ruin-helm"};
+        public static bool IsNamedItem(ContentId id)=>Array.IndexOf(NamedItemIds,id.Value)>=0;
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
-        public static long Counter(AccountState account,string id)=>id==SpendingId?account.Rewards.CrystalsSpent:id=="C012"?account.UnlockedPowers.Count:account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        public static long Counter(AccountState account,string id)=>id==SpendingId?account.Rewards.CrystalsSpent:id=="P1"?account.UnlockedPowers.Count:id=="G2"?account.CollectionHistory.NamedItems.Count:id=="P2"?account.CollectionHistory.BossPowers.Count:id=="P3"?account.CollectionHistory.Builds.Count:id=="P4"?(account.UnlockedPowers.Contains(new ContentId("N31"))?100:0):account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
+        public static long SecondaryCounter(AccountState a,string id)=>id=="G2"?a.CollectionHistory.NamedFinds:id=="P1"?a.CollectionHistory.ChosenPowers.Count:0;
         public static int Earned(AccountState account,CollectionDefinition d)
-        {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t)n++;return n;}
+        {int n=0;long value=Counter(account,d.Id);foreach(long t in d.Thresholds)if(value>=t && (d.SecondaryThresholds==null||SecondaryCounter(account,d.Id)>=d.SecondaryThresholds[n]))n++;else break;return n;}
         public static double TrackFactor(AccountState account,CollectionDefinition d)
-        {double f=1;for(int i=1;i<=Claimed(account,d.Id);i++)f*=d.TierFactor(i);return f;}
+        {double f=1;for(int i=1;i<=Claimed(account,d.Id);i++)f+=d.TierFactor(i)-1;return f;}
         public static double Factor(AccountState account,CollectionBonus bonus)
-        {double f=1;if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)f*=d.Rewards[i].Factor;return f;}
+        {double f=1;if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)f+=d.Rewards[i].Factor-1;return f;}
         public static GameNumber FactorNumber(AccountState account,CollectionBonus bonus)
         {
             var result=GameNumber.One;
-            if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)result=result.Multiply(d.Rewards[i].NumberFactor);
+            if(account!=null)foreach(var d in All)for(int i=0;i<Claimed(account,d.Id);i++)if(d.Rewards[i].Bonus==bonus)result=result.Add(d.Rewards[i].NumberFactor.Subtract(GameNumber.One));
             return result;
         }
         public static bool PortableEquipUnlocked(AccountState account)
@@ -122,21 +141,39 @@ namespace IBM.Application
         // Called inside the existing successful reward transaction, after payout calculation.
         internal static void Credit(GameState state,StageDefinition stage,IReadOnlyList<ItemInstanceState> items,long clears=1)
         {
-            if(stage.LocationId.Value=="location-01")
+            if(int.TryParse(stage.LocationId.Value.Replace("location-",""),out int location)&&location>=1&&location<=8)
+                Add(state.Account,(stage.IsBossStage?"B":"W")+location,clears);
+            if(stage.Id.Value=="location-01.stage-08")Add(state.Account,"E1",clears);
+            Add(state.Account,"G1",items.Count);
+            foreach(var item in items)if(IsNamedItem(item.DefinitionId))
             {
-                if(stage.IsBossStage)Add(state.Account,"C003",clears);
-                else Add(state.Account,"C001",clears);
-                if(stage.Id.Value=="location-01.stage-08")Add(state.Account,"C002",clears);
+                state.Account.CollectionHistory.NamedItems.Add(item.DefinitionId);
+                if(state.Account.CollectionHistory.NamedFinds<long.MaxValue)state.Account.CollectionHistory.NamedFinds++;
             }
-            switch(stage.LocationId.Value)
-            {
-                case "location-02":Add(state.Account,"C009",clears);break;
-                case "location-03":Add(state.Account,"C010",clears);break;
-                case "location-04":Add(state.Account,"C011",clears);break;
-            }
-            Add(state.Account,"C004",items.Count);
-            foreach(var item in items)foreach(var d in All)
-                if(d.Unique&&d.ItemId==item.DefinitionId.Value)state.Account.CollectionCounters[new ContentId(d.Id)]=1;
+        }
+        internal static void Observe(GameState state)
+        {
+            var equipped=new HashSet<ulong>(state.Run.EquippedItems.Values);
+            var items=state.Run.Inventory.Where(x=>equipped.Contains(x.InstanceId)).ToArray();
+            if(items.Count(x=>x.Rarity>=ItemRarity.Legendary)>=4)Set(state.Account,"G3",4);
+            if(items.Where(x=>IsNamedItem(x.DefinitionId)).Select(x=>x.DefinitionId).Distinct().Count()>=4)Set(state.Account,"G4",4);
+        }
+        static void Set(AccountState a,string id,long value)=>a.CollectionCounters[new ContentId(id)]=Math.Max(Counter(a,id),value);
+        internal static void Victory(GameState state,StageDefinition stage)
+        {
+            var c=state.Combat;var r=c.Collections;var a=state.Account;
+            var enemies=c.Actors.Where(x=>!x.IsHero).ToArray();
+            if(enemies.Length==3&&!r.Died&&enemies.All(x=>x.ConnectedHits>0))Set(a,"M1",1);
+            if(!stage.IsBossStage)return;
+            a.CollectionHistory.BossPowers.UnionWith(state.Run.OwnedPowers);
+            if(stage.LocationId.Value=="location-01")a.CollectionHistory.ObserveFirstBoss(state.Run.OwnedPowers);
+            if(r.LowHpFinisher)Set(a,"M2",1);
+            if(!r.Died&&!c.StartHp.IsZero&&r.HpLost.CompareTo(c.StartHp.Multiply(GameNumber.FromInt64(3)))>=0)Set(a,"M3",1);
+            if(r.Dodges>=10&&r.HpLost.IsZero&&!r.Died)Set(a,"M4",1);
+            if(r.Blocks>=20)Set(a,"M5",1);
+            if(c.Time.Microseconds-r.StartedAt-r.DownedMicros>=60000000)Set(a,"M6",1);
+            if(c.Revived)Set(a,"M7",1);
+            if(r.BestStreak>=20)Set(a,"M8",1);
         }
     }
     public sealed class ClaimCollectionCommand : GameCommand
@@ -152,15 +189,17 @@ namespace IBM.Application
     {
         public CollectionDefinition Definition {get;}
         public long Counter {get;}
+        public long SecondaryCounter {get;}
         public int Earned {get;}
         public int Claimed {get;}
         public bool HasCopy {get;}
         public bool SourceImplemented {get;}
+        public double Progress(int tier)=>Math.Min(1,Math.Min((double)Counter/Definition.Thresholds[tier-1],Definition.SecondaryThresholds==null?1:(double)SecondaryCounter/Definition.SecondaryThresholds[tier-1]));
         public bool Complete=>Claimed==Definition.Thresholds.Count;
         public int Available=>Earned-Claimed;
         public CollectionData(CollectionDefinition d,AccountState account,RunState run,ContentCatalog catalog)
         {
-            Definition=d;Counter=CollectionRules.Counter(account,d.Id);Earned=CollectionRules.Earned(account,d);Claimed=CollectionRules.Claimed(account,d.Id);
+            SecondaryCounter=CollectionRules.SecondaryCounter(account,d.Id);Definition=d;Counter=CollectionRules.Counter(account,d.Id);Earned=CollectionRules.Earned(account,d);Claimed=CollectionRules.Claimed(account,d.Id);
             foreach(var item in run.Inventory)if(item.DefinitionId.Value==d.ItemId)HasCopy=true;
             SourceImplemented=d.SourceStageId==null||catalog.Stages.ContainsKey(new ContentId(d.SourceStageId))&&(!d.Unique||catalog.Items.ContainsKey(new ContentId(d.ItemId)));
         }
@@ -178,7 +217,9 @@ namespace IBM.Application
         {
             var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
         }
-        public CollectionsData(GameState state,ContentCatalog catalog):this(BuildRows(state,catalog),CollectionRules.Factor(state.Account,CollectionBonus.Exp),CollectionRules.Factor(state.Account,CollectionBonus.Vitality),CollectionRules.Factor(state.Account,CollectionBonus.Reset),CollectionRules.PortableEquipUnlocked(state.Account)){}
+        public Dictionary<CollectionBonus,double> Factors {get;}=new Dictionary<CollectionBonus,double>();
+        public CollectionsData(GameState state,ContentCatalog catalog):this(BuildRows(state,catalog),CollectionRules.Factor(state.Account,CollectionBonus.Exp),CollectionRules.Factor(state.Account,CollectionBonus.Vitality),CollectionRules.Factor(state.Account,CollectionBonus.Reset),CollectionRules.PortableEquipUnlocked(state.Account))
+        {foreach(CollectionBonus b in Enum.GetValues(typeof(CollectionBonus)))Factors[b]=CollectionRules.Factor(state.Account,b);}
         public CollectionsData(IReadOnlyList<CollectionData> rows,double exp=1,double vitality=1,double reset=1,bool portableEquip=false)
         {var copied=new List<CollectionData>(rows);Rows=copied.AsReadOnly();foreach(var r in Rows){if(r.Complete)Completed++;Available+=r.Available;}Exp=exp;Vitality=vitality;Reset=reset;PortableEquip=portableEquip;}
     }
@@ -204,11 +245,11 @@ namespace IBM.Application
                 if(command.Tier!=claimed+1||command.Tier>CollectionRules.Earned(draft.Account,d))return "CollectionRewardUnavailable";
                 draft.Account.CollectionClaims[new ContentId(d.Id)]=command.Tier;
             }
-            for(int tier=CollectionRules.Claimed(_state.Account,CollectionRules.SpendingId)+1;
-                tier<=CollectionRules.Claimed(draft.Account,CollectionRules.SpendingId);tier++)
-                draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,CollectionRules.Find(CollectionRules.SpendingId).Rewards[tier-1].Crystals);
+            foreach(var definition in CollectionRules.All)
+                for(int tier=CollectionRules.Claimed(_state.Account,definition.Id)+1;tier<=CollectionRules.Claimed(draft.Account,definition.Id);tier++)
+                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,definition.Rewards[tier-1].Crystals);
             draft.Account.Rewards.Collections(draft.Account);
-            if(RequiresBuildTransition(draft.Combat)&&CollectionRules.Factor(_state.Account,CollectionBonus.Vitality)!=CollectionRules.Factor(draft.Account,CollectionBonus.Vitality))
+            if(RequiresBuildTransition(draft.Combat)&&Enum.GetValues(typeof(CollectionBonus)).Cast<CollectionBonus>().Any(b=>CollectionRules.Factor(_state.Account,b)!=CollectionRules.Factor(draft.Account,b)))
             {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}
             return null;
         }

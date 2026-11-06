@@ -32,6 +32,8 @@ namespace IBM.Presentation.UI
         public RectTransform accountColumn;
         public GameObject languageDialog;
         SettingsRuntime runtime;bool wired;float oldWidth=-1,oldHeight=-1;bool dirty=true;
+        RectTransform languageList;
+        ScrollRect languageScroll;
         public bool IsLanguageOpen=>languageDialog.activeSelf;
         public float Scale{get;private set;}=1;
         public void Open(SettingsRuntime services)
@@ -100,6 +102,8 @@ namespace IBM.Presentation.UI
         public static string T(string key)=>GameLocalization.Text("settings."+key);
         void EnsureLanguageChoices()
         {
+            // All native language names must render even before selecting a CJK locale.
+            LocalizationFontFallback.Ensure("zh-Hans");
             int count=GameLocalization.SupportedLanguages.Length;
             if(languageChoices.Length<count)
             {
@@ -113,12 +117,62 @@ namespace IBM.Presentation.UI
                     languageChecks[i]=clone.transform.Find("Selected").GetComponent<Image>();
                 }
             }
+            var view=new GameObject("LanguageViewport",typeof(RectTransform),typeof(RectMask2D));
+            var viewportRect=(RectTransform)view.transform;
+            viewportRect.SetParent(languagePanel,false);
+            viewportRect.anchorMin=Vector2.zero;viewportRect.anchorMax=Vector2.one;
+            languageList=new GameObject("Languages",typeof(RectTransform)).GetComponent<RectTransform>();
+            languageList.SetParent(viewportRect,false);
+            languageList.anchorMin=new Vector2(0,1);languageList.anchorMax=Vector2.one;
+            languageList.pivot=new Vector2(.5f,1);
+            languageScroll=view.AddComponent<ScrollRect>();
+            languageScroll.viewport=viewportRect;languageScroll.content=languageList;
+            languageScroll.horizontal=false;languageScroll.movementType=ScrollRect.MovementType.Clamped;
             for(int i=0;i<count;i++)
             {
                 var rect=(RectTransform)languageChoices[i].transform;
-                float top=.88f-i*.072f;
-                rect.anchorMin=new Vector2(.06f,top-.064f);rect.anchorMax=new Vector2(.94f,top);
-                rect.offsetMin=rect.offsetMax=Vector2.zero;
+                rect.SetParent(languageList,false);
+                rect.anchorMin=new Vector2(0,1);rect.anchorMax=Vector2.one;rect.pivot=new Vector2(.5f,1);
+                var nameRect=languageNames[i].rectTransform;
+                nameRect.anchorMin=new Vector2(.12f,0);nameRect.anchorMax=new Vector2(.76f,1);
+                nameRect.offsetMin=nameRect.offsetMax=Vector2.zero;
+                languageNames[i].enableAutoSizing=true;
+                languageNames[i].textWrappingMode=TextWrappingModes.NoWrap;
+                var check=languageChecks[i].rectTransform;
+                check.anchorMin=new Vector2(.025f,.28f);check.anchorMax=new Vector2(.095f,.72f);
+                check.offsetMin=check.offsetMax=Vector2.zero;
+                languageChecks[i].preserveAspect=true;
+                var flag=new GameObject("Flag",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
+                flag.transform.SetParent(rect,false);
+                flag.texture=Resources.Load<Texture2D>("LanguageFlags/"+GameLocalization.SupportedLanguages[i]);
+                flag.raycastTarget=false;
+                flag.rectTransform.anchorMin=flag.rectTransform.anchorMax=new Vector2(.88f,.5f);
+            }
+        }
+        void ReflowLanguageDialog(float width,float height)
+        {
+            languagePanel.anchorMin=languagePanel.anchorMax=new Vector2(.5f,.5f);
+            languagePanel.sizeDelta=new Vector2(Mathf.Min(width,820*Scale),Mathf.Min(1130*Scale,height*.92f));
+            var title=(RectTransform)languagePanel.Find("Title");
+            title.anchorMin=new Vector2(.06f,1);title.anchorMax=new Vector2(.94f,1);
+            title.pivot=new Vector2(.5f,1);title.anchoredPosition=new Vector2(0,-20*Scale);title.sizeDelta=new Vector2(0,80*Scale);
+            var closeRect=(RectTransform)languageClose.transform;
+            closeRect.anchorMin=new Vector2(.27f,0);closeRect.anchorMax=new Vector2(.73f,0);
+            closeRect.pivot=new Vector2(.5f,0);closeRect.anchoredPosition=new Vector2(0,24*Scale);closeRect.sizeDelta=new Vector2(0,76*Scale);
+            if(languageList==null)return;
+            languageScroll.viewport.offsetMin=new Vector2(28*Scale,120*Scale);
+            languageScroll.viewport.offsetMax=new Vector2(-28*Scale,-110*Scale);
+            languageList.sizeDelta=new Vector2(0,(languageChoices.Length*98-10)*Scale);
+            for(int i=0;i<languageChoices.Length;i++)
+            {
+                var rect=(RectTransform)languageChoices[i].transform;
+                rect.sizeDelta=new Vector2(0,88*Scale);rect.anchoredPosition=new Vector2(0,-i*98*Scale);
+                languageNames[i].fontSize=catalog.bodySize*Scale;
+                languageNames[i].fontSizeMax=catalog.bodySize*Scale;
+                languageNames[i].fontSizeMin=24*Scale;
+                var flag=rect.Find("Flag").GetComponent<RawImage>();
+                float aspect=flag.texture!=null?(float)flag.texture.width/flag.texture.height:1.5f;
+                flag.rectTransform.sizeDelta=new Vector2(64,64/aspect)*Scale;
             }
         }
         void Update()
@@ -152,7 +206,7 @@ namespace IBM.Presentation.UI
             {float size=b.role==0?catalog.titleSize:b.role==1?catalog.headingSize:b.role==2?catalog.bodySize:catalog.smallSize;b.text.fontSize=size*Scale;}
             foreach(var knob in toggleKnobs)knob.sizeDelta=new Vector2(64,64)*Scale;
             foreach(var slider in volumes)slider.handleRect.sizeDelta=new Vector2(64,64)*Scale;
-            languagePanel.anchorMin=languagePanel.anchorMax=new Vector2(.5f,.5f);languagePanel.sizeDelta=new Vector2(width*.88f,Mathf.Min(760*Scale,parent.rect.height*.92f));
+            ReflowLanguageDialog(width,parent.rect.height);
             // One bounded rebuild for a resize/data update, never per actor or frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());
             foreach(var row in rows)

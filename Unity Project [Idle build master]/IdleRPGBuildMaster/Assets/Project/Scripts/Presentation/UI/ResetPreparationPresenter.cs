@@ -11,6 +11,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 namespace IBM.Presentation.UI
 {
+    public interface IResetAnalyticsPort { void ResetPreviewShown(ResetPreparationData data,IReadOnlyList<string> selected); }
     public interface IResetPreparationScreenPort
     {
         ResetPreparationData ReadResetPreparation();
@@ -87,10 +88,10 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return false;RefreshFromPort();if(Data?.CanPrepare!=true)return false;
             Phase=ResetFlowPhase.Preparation;EquipmentReturn=false;InfoId=null;problem=null;signature=null;
-            OpenRequested?.Invoke();Render();return true;
+            OpenRequested?.Invoke();Render();(port as IResetAnalyticsPort)?.ResetPreviewShown(Data,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());return true;
         }
         public void ShowInResetTab(bool visible)
-        {gameObject.SetActive(visible&&Active);if(visible&&Active){EquipmentReturn=false;RefreshFromPort();Render();}}
+        {bool wasVisible=gameObject.activeSelf;gameObject.SetActive(visible&&Active);if(visible&&Active){EquipmentReturn=false;RefreshFromPort();Render();if(!wasVisible&&Phase==ResetFlowPhase.Preparation)(port as IResetAnalyticsPort)?.ResetPreviewShown(Data,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());}}
         public void RefreshFromPort()
         {
             if(port==null)return;
