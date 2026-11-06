@@ -1,0 +1,64 @@
+{
+  "baselineApkBytes": 188987691,
+  "selectedVariant": 0,
+  "variants": [
+    {
+      "report": "Builds/PowerIconOptimization-Nov06/BuildVerification-AutoOutline.json",
+      "success": true,
+      "seconds": 121.34875339999999,
+      "totalErrors": 2,
+      "totalWarnings": 1,
+      "apk": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/PowerIconOptimization-Nov06/Android/20261106-214228-6a5feb/IdleBuildMaster.apk",
+      "bytes": 190004100,
+      "sha256": "325503f4602df584b0e2c86eadddd0c4a098638c1d0d828b6bf9fcf600422c65",
+      "iconTextureEntries": [
+        {
+          "path": "Built-in Texture2D: sactx-0-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-1-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-2-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-3-2048x1024-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 8388772
+        }
+      ],
+      "iconSpriteCount": 79
+    },
+    {
+      "report": "Builds/PowerIconOptimization-Nov06/BuildVerification-RectangularOutline.json",
+      "success": true,
+      "seconds": 34.1185233,
+      "totalErrors": 1,
+      "totalWarnings": 1,
+      "apk": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/PowerIconOptimization-Nov06/Android/20261106-214914-f486f7/IdleBuildMaster.apk",
+      "bytes": 191568606,
+      "sha256": "623273e0a4f8162a8c212ad4b38bbe5163feb2298dad4a7e908780797012c79f",
+      "iconTextureEntries": [
+        {
+          "path": "Built-in Texture2D: sactx-0-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-1-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-2-2048x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 16777380
+        },
+        {
+          "path": "Built-in Texture2D: sactx-3-1024x2048-Uncompressed-PowerIcons-5005e5e1",
+          "bytes": 8388772
+        }
+      ],
+      "iconSpriteCount": 79
+    }
+  ]
+}
