@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Барьер принят и Development-сборки обновлены — 2026-11-06
+
+По разрешению владельца барьер объединён в dev (e6a25b2). Бирюзовое покрытие HP справа налево показывает сумму барьеров / maxHP. Вместе со статусами и 35 иконками коллекций поставлены Windows x64 и Android ARM64 Development: Builds/Development-Status-Barrier-Nov06/. Итоги и контрольные суммы — Docs/IterationNov/BarrierOverlay/Builds.txt и Builds.json. Обе сборки Succeeded, ZIP CRC и подпись APK проверены; физический Android не проверялся.
+
 ## Приёмка статусов и иконок коллекций — 2026-11-06
 
 Управляющий принял status-effects-display и collection-icons-art, интегрировал 35 отдельных иконок в Unity и устранил устаревшие ожидания трёх PowerChoice-тестов. Итог — Docs/IterationNov/StatusCollectionAcceptance/REPORT.txt: 359/359 целевых Unity, 669/669 .NET, изолированный Play Mode RU/EN. Одна строка статусов до 4 иконок, полный список в попапе; Инерция показывает 3 заряда. Работа объединяется в dev; новые сборки и физический Android в этот объём не входят.

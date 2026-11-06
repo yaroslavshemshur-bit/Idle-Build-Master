@@ -1,0 +1,23 @@
+Development-поставка 2026-11-06
+Владелец принял барьер и разрешил merge и обе сборки.
+dev merge e6a25b2 (барьер ca4643e, статусы/коллекции a0b3bd7).
+Unity 6000.6.5f1. Выход: Builds/Development-Status-Barrier-Nov06/.
+
+Windows: IdleBuildMaster-Windows-Development.zip, x64 Mono Development.
+Succeeded, 89 секунд, 8 предупреждений. ZIP CRC OK (369 файлов).
+UnityPlayer.dll совпадает по SHA256 с win64_player_development_mono.
+Распаковать ZIP, запустить Launch-Development.cmd во вложенной папке;
+он использует отдельный Profile рядом с EXE. Также есть Launch-Profile-1/2/3.
+
+Android: IdleBuildMaster-Android-Development.apk, ARM64 IL2CPP Development.
+Succeeded, 400,5 секунды, 11 предупреждений. apksigner verify: v2 OK.
+application-debuggable, com.yagames.idlebuildmaster, minSdk26/targetSdk36.
+В настройках доступна кнопка DEV · Читы.
+
+BuildResult обеих сборок сообщает Errors: 1 при результате Succeeded.
+Во время каждой сборки управляющий eval-запрос превысил лимит 5 секунд;
+для Android содержимое ошибки проверено через BuildReport: именно этот
+тайм-аут Pipeline, а не ошибка компиляции. Полный лог сохранён рядом с ZIP.
+Размеры и SHA256 — Builds.json. Генерируемые шрифты/URP восстановлены.
+Плееры/физический Android в этой поставке не запускались. Предыдущая
+приёмка Play Mode и целевые тесты описаны в соседних отчётах.

@@ -1,0 +1,17 @@
+{
+  "source": "e6a25b2",
+  "development": true,
+  "unity": "6000.6.5f1",
+  "files": [
+    {
+      "file": "IdleBuildMaster-Windows-Development.zip",
+      "bytes": 202824453,
+      "sha256": "14A12DC36501FA1BB61B7FFB1B9786CA50892BF5CA9B2E6C6B7FF4471FD96378"
+    },
+    {
+      "file": "IdleBuildMaster-Android-Development.apk",
+      "bytes": 188987691,
+      "sha256": "9D8BD99745DC3D5ECF0824FB5A665E2080A42858ECBF2D37A6C1CA3BFF274304"
+    }
+  ]
+}
