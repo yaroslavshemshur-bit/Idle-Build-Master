@@ -144,7 +144,7 @@ namespace IBM.Presentation.UI
                     {
                         var header=Instantiate(title,scroll.content);header.raycastTarget=false;
                         var layout=header.GetComponent<LayoutElement>()??header.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=70;
-                        header.fontSize=32;header.enableAutoSizing=true;header.fontSizeMin=20;header.fontSizeMax=32;
+                        header.fontSize=32;header.enableAutoSizing=true;header.fontSizeMin=20;header.fontSizeMax=32;header.color=catalog.shared.ink;
                         sectionHeaders.Add(header);
                     }
                     var label=sectionHeaders[h++];label.gameObject.SetActive(true);label.text=T("section."+section);label.transform.SetAsLastSibling();

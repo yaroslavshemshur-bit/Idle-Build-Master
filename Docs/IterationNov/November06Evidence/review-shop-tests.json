@@ -1,0 +1,216 @@
+{
+  "status": "completed",
+  "duration": 16.97,
+  "summary": {
+    "total": 29,
+    "passed": 21,
+    "failed": 8,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1206,2622)",
+      "Status": "Failed",
+      "Duration": 1.2431698,
+      "Message": "  AutoSellHint\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow (System.String locale, System.Int32 width, System.Int32 height) [0x005f8] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:203\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1206,2622)",
+      "Status": "Failed",
+      "Duration": 0.6519629,
+      "Message": "  AutoSellHint\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow (System.String locale, System.Int32 width, System.Int32 height) [0x005f8] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:203\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"ru\",1080,1920)",
+      "Status": "Failed",
+      "Duration": 0.5563817,
+      "Message": "  AutoSellHint\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow (System.String locale, System.Int32 width, System.Int32 height) [0x005f8] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:203\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow(\"en\",1080,1920)",
+      "Status": "Failed",
+      "Duration": 0.4904919,
+      "Message": "  AutoSellHint\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.AuthoredReferencesGridAndScrollStayInsideLowerWindow (System.String locale, System.Int32 width, System.Int32 height) [0x005f8] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:203\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactMiniBattleLoopsWithoutChangingRewardsAndResetsOnReopen",
+      "Status": "Passed",
+      "Duration": 0.4954897,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.5083053,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.CompactWalletExactConfirmationAndRealPurchaseFailureRetry(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.5643409,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays(\"ru\")",
+      "Status": "Failed",
+      "Duration": 0.4946424,
+      "Message": "  Power Recall card is hidden\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays (System.String locale) [0x000a9] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:236\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays(\"en\")",
+      "Status": "Failed",
+      "Duration": 0.5452662,
+      "Message": "  Power Recall card is hidden\r\n  Expected: False\r\n  But was:  True\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.R21ShopUiTests.DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays (System.String locale) [0x000a9] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:236\r\n"
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.566365,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.6041479,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"es\")",
+      "Status": "Passed",
+      "Duration": 0.6034074,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"pt-BR\")",
+      "Status": "Passed",
+      "Duration": 0.5036874,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"de\")",
+      "Status": "Passed",
+      "Duration": 0.5888592,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"fr\")",
+      "Status": "Passed",
+      "Duration": 0.6651983,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"zh-Hans\")",
+      "Status": "Passed",
+      "Duration": 0.6255658,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"ja\")",
+      "Status": "Passed",
+      "Duration": 0.5395421,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineActionsKeepPriorityAndNoAdsHidesVideo(\"ko\")",
+      "Status": "Passed",
+      "Duration": 0.5432938,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineMultipleBatchesShowFirstItemAndSumWithoutMutatingOffer",
+      "Status": "Passed",
+      "Duration": 0.5558291,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineRussianPluralAndCreditedInterval(1,\"1 предмет\")",
+      "Status": "Passed",
+      "Duration": 0.4315029,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineRussianPluralAndCreditedInterval(2,\"2 предмета\")",
+      "Status": "Passed",
+      "Duration": 0.4416663,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineRussianPluralAndCreditedInterval(5,\"5 предметов\")",
+      "Status": "Passed",
+      "Duration": 0.4609967,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.OfflineRussianPluralAndCreditedInterval(11,\"11 предметов\")",
+      "Status": "Passed",
+      "Duration": 0.4374465,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.PendingOfflineWindowReopensAfterInputBlockAndRetainsFailedClaim",
+      "Status": "Passed",
+      "Duration": 0.5481164,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"ru\")",
+      "Status": "Passed",
+      "Duration": 0.7365359,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RealPendingAdStatesAndUnavailablePacksHaveNoGrant(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.5085755,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.RuntimeRebuildRebindAndStaleQuoteUseProductionCommand",
+      "Status": "Passed",
+      "Duration": 0.5049711,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.TreasuryDisplaysApprovedPricesAndClosesWithoutChangingWallet(\"ru\")",
+      "Status": "Failed",
+      "Duration": 0.5167516,
+      "Message": "System.NullReferenceException : Object reference not set to an instance of an object",
+      "StackTrace": "  at IBM.Tests.EditMode.R21ShopUiTests.TreasuryDisplaysApprovedPricesAndClosesWithoutChangingWallet (System.String locale) [0x0013f] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:288 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.R21ShopUiTests.TreasuryDisplaysApprovedPricesAndClosesWithoutChangingWallet(\"en\")",
+      "Status": "Failed",
+      "Duration": 0.5808745,
+      "Message": "System.NullReferenceException : Object reference not set to an instance of an object",
+      "StackTrace": "  at IBM.Tests.EditMode.R21ShopUiTests.TreasuryDisplaysApprovedPricesAndClosesWithoutChangingWallet (System.String locale) [0x0013f] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\R21ShopUiTests.cs:288 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 "
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "duration": 11.54,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"ru\")",
+      "Status": "Passed",
+      "Duration": 2.2953206,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"en\")",
+      "Status": "Passed",
+      "Duration": 0.8429252,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"de\")",
+      "Status": "Passed",
+      "Duration": 0.9538484,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"es\")",
+      "Status": "Passed",
+      "Duration": 0.8411673,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"fr\")",
+      "Status": "Passed",
+      "Duration": 0.9710858,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"pt-BR\")",
+      "Status": "Passed",
+      "Duration": 0.863952,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"ja\")",
+      "Status": "Passed",
+      "Duration": 1.1749363,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"ko\")",
+      "Status": "Passed",
+      "Duration": 1.3372783,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "IBM.Tests.EditMode.CollectionsIntegrationTests.NovemberCollectionTitlesFitAndReopenAtList(\"zh-Hans\")",
+      "Status": "Passed",
+      "Duration": 1.8287617,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

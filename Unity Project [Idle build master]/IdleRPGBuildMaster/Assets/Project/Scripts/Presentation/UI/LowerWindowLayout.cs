@@ -230,6 +230,9 @@ namespace IBM.Presentation.UI
                 }
                 Icon(header, shared, "collection");
                 Header(header, collections.detailTitle, shared, .67f,LargeHeaderFraction);
+                collections.detailTitle.textWrappingMode = TextWrappingModes.Normal;
+                collections.detailTitle.fontSizeMin = 28;
+                collections.detailTitle.fontSizeMax = 48;
                 Bounds((RectTransform)collections.back.transform, .69f, .927f, .856f, .987f);
             }
             if (view.world != null)

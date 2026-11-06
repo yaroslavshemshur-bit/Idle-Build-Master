@@ -64,7 +64,7 @@ namespace IBM.Presentation.UI
                     {
                         formula=formula.Replace("{MinDamage}",GameLocalization.Text("stat.minimum.before.replacement"));
                         content.Add(GameLocalization.Text("stat.minimum.before.replacement"),UiNumber.Format(model.OrdinaryMinDamage));
-                        if(model.MinimumReplaced)content.Add(GameLocalization.Text("stat.maximum.floor"),"");
+                        if(model.MinimumReplaced)content.Description+="\n\n"+GameLocalization.Text("stat.maximum.floor");
                     }
                     for(int primary=0;primary<4;primary++)
                         if(formula.Contains("{"+((CombatStat)primary)+"}"))
@@ -72,10 +72,10 @@ namespace IBM.Presentation.UI
                     foreach(CombatStat stat in Enum.GetValues(typeof(CombatStat)))
                         formula=formula.Replace("{"+stat+"}",catalog.Text((int)stat<4?"r03.primary."+(int)stat:"r03.field."+stat));
                     content.Add(GameLocalization.Text("stat.formula"),formula);
-                    content.Add(GameLocalization.Text("stat.derived.note"),"");
+                    content.Description+="\n\n"+GameLocalization.Text("stat.derived.note");
                     var target=new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating}[index];
                     AddStatSources(content,model.StatSources.Where(x=>x.Modifier.Target==target&&x.Condition!="frequency").ToArray(),catalog);
-                    if(index==7){content.Add(GameLocalization.Text("stat.frequency.note"),"");AddStatSources(content,model.StatSources.Where(x=>x.Condition=="frequency").ToArray(),catalog);}
+                    if(index==7){content.Description+="\n\n"+GameLocalization.Text("stat.frequency.note");AddStatSources(content,model.StatSources.Where(x=>x.Condition=="frequency").ToArray(),catalog);}
                 }
                 return content;
             });
@@ -126,7 +126,7 @@ namespace IBM.Presentation.UI
             const string green="<color=#27843D>";
             content.Add(green+GameLocalization.Text("stat.after.additions")+"</color>",
                 green+UiNumber.Multiplier(total,GameLocalization.Language)+"</color>");
-            content.Add(GameLocalization.Text("stat.purchase.note"),"");
+            content.Description+="\n\n"+GameLocalization.Text("stat.purchase.note");
         }
         void ShowExpInformation()
         {

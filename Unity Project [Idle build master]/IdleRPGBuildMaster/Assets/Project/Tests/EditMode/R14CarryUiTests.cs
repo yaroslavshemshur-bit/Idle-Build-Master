@@ -26,7 +26,7 @@ namespace IBM.Tests.EditMode
             try
             {
                 GameLocalization.SetLanguage(language);var b=R10Fixture.Balance();var c=R10Fixture.Content(b);var state=R10Fixture.State(c,GameNumber.Zero);R10Fixture.Set(state.Account,"ResetUnlocked",true);R10Fixture.Set(state.Run,"HighestResetDepth",50);state.Account.Shop.Carry=1;state.Account.Rewards.Balance=3000;
-                state.Account.CollectionClaims[new ContentId("C002")]=3;state.Account.CollectionCounters[new ContentId("C002")]=100;state.Account.Rewards.CollectionTiers=3;state.Account.Rewards.PaidCollections=3;
+                state.Account.CollectionClaims[new ContentId("E1")]=3;state.Account.CollectionCounters[new ContentId("E1")]=100;state.Account.Rewards.CollectionTiers=3;state.Account.Rewards.PaidCollections=3;
                 state.Run.Inventory.Add(new ItemInstanceState{InstanceId=1,DefinitionId=new ContentId("procedural-head"),ItemLevel=10,Procedural=true,Rarity=ItemRarity.Common,AffixIds=new[]{new ContentId("affix.vitality")}});state.Run.EquippedItems["Head"]=1;state.Run.NextItemSequence=2;
                 var game=go.AddComponent<GameRoot>();R10Fixture.Set(game,"Session",new GameSession(state,c));R10Fixture.Set(game,"Content",c);R10Fixture.Set(game,"Balance",b);var store=new Store();typeof(GameRoot).GetField("_saves",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(game,new SaveCoordinator(new UnityJsonSaveCodec(),store,c,R10Fixture.Versions));R10Fixture.TickSave(game,0);game.InitializeAdvertisements();
                 root.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)root.transform).sizeDelta=new Vector2(1206,height*1206f/width);

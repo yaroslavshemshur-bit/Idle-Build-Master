@@ -52,6 +52,31 @@ namespace IBM.Tests.EditMode
                 if(had)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);PlayerPrefs.Save();
             }
         }
+        [TestCase("ru")][TestCase("en")][TestCase("de")][TestCase("es")][TestCase("fr")]
+        [TestCase("pt-BR")][TestCase("ja")][TestCase("ko")][TestCase("zh-Hans")]
+        public void NovemberCollectionTitlesFitAndReopenAtList(string locale)
+        {
+            WithUI((hero,game,store)=>{
+                GameLocalization.SetLanguage(locale);hero.SelectTab((int)GameplayPanel.Collections);
+                var panel=hero.view.collections;
+                foreach(var size in new[]{new Vector2(1206,2622),new Vector2(1206,2144)})
+                {
+                    ((RectTransform)hero.GetComponentInParent<Canvas>().transform).sizeDelta=size;
+                    LowerWindowLayout.Apply(hero.view);
+                    foreach(var definition in CollectionRules.All)
+                    {
+                        if(!panel.Data.Rows.Any(row=>row.Definition.Id==definition.Id))continue;
+                        panel.Open(definition.Id);Canvas.ForceUpdateCanvases();panel.detailTitle.ForceMeshUpdate();
+                        Assert.That(panel.detailTitle.isTextTruncated,Is.False,locale+" "+definition.Id);
+                        Assert.That(panel.detailTitle.isTextOverflowing,Is.False,locale+" "+definition.Id);
+                    }
+                }
+                hero.SelectTab(0);hero.SelectTab((int)GameplayPanel.Collections);
+                // Prefab contents in an isolated EditMode scene do not dispatch MonoBehaviour lifecycle.
+                Call(panel,"OnEnable");
+                Assert.That(panel.listRoot.gameObject.activeSelf,Is.True);Assert.That(panel.detailRoot.gameObject.activeSelf,Is.False);
+            },State());
+        }
         [Test] public void RewardInsetClaimsTheDisplayedTierAndClearsRowHighlight()
         {
             var profile=State();

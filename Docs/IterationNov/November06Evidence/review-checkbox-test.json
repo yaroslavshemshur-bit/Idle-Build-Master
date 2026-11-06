@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "duration": 2.06,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.NovemberManagementReviewTests.CarryCheckboxRejectsSelectionChangedAfterPointerDown",
+      "Status": "Failed",
+      "Duration": 1.73022,
+      "Message": "  The old press must not toggle the newly bound selection.\r\n  Expected: True\r\n  But was:  False\r\n",
+      "StackTrace": "at IBM.Tests.EditMode.NovemberManagementReviewTests.CarryCheckboxRejectsSelectionChangedAfterPointerDown () [0x00314] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\NovemberManagementReviewTests.cs:56\r\n"
+    }
+  ]
+}

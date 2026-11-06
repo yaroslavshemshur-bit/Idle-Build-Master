@@ -115,7 +115,8 @@ namespace IBM.Presentation.UI
             b.interactable=!busy&&(chosen||Data.CarrySelected.Count<Data.CarryCapacity);
             var toggle=preview.selectionBox.GetComponent<Button>()??preview.selectionBox.gameObject.AddComponent<Button>();
             preview.selectionBox.raycastTarget=true;toggle.targetGraphic=preview.selectionBox;toggle.interactable=b.interactable;
-            toggle.onClick.RemoveAllListeners();toggle.onClick.AddListener(()=>b.onClick.Invoke());
+            var toggleGuard=toggle.GetComponent<ResetPurchaseGuard>()??toggle.gameObject.AddComponent<ResetPurchaseGuard>();toggleGuard.Bind(Data.ContextId);
+            toggle.onClick.RemoveAllListeners();toggle.onClick.AddListener(()=>{if(!toggleGuard.Consume())return;SetCarryItem(run,id,!chosen);});
             var background=preview.root.GetComponent<Image>();if(background!=null)background.color=chosen?new Color(.82f,1,.8f):Color.white;
             preview.chance.text=F("r06.chance",Chance(chosen?1:Data.Retention));
             b.onClick.AddListener(()=>{if(!guard.Consume())return;SetCarryItem(run,id,!chosen);});
