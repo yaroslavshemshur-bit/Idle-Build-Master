@@ -96,7 +96,7 @@ namespace IBM.Presentation.UI
             clearFilter.onClick.AddListener(()=>SetFilter(0));
             if(Data!=null)Render();
         }
-        void OnEnable(){detailId=null;bonuses=false;Filter=0;detailRoot.gameObject.SetActive(false);listRoot.gameObject.SetActive(true);GameLocalization.Changed+=Render;next=0;if(Data!=null)Render();}
+        void OnEnable(){detailId=null;bonuses=false;Filter=0;if(detailRoot!=null)detailRoot.gameObject.SetActive(false);if(listRoot!=null)listRoot.gameObject.SetActive(true);GameLocalization.Changed+=Render;next=0;if(Data!=null)Render();}
         void OnDisable(){GameLocalization.Changed-=Render;}
         public void Bind(ICollectionsScreenPort value){port=value;Refresh();}
         void Update(){if(port!=null&&Time.unscaledTime>=next){next=Time.unscaledTime+.2f;Refresh();}}
@@ -246,7 +246,7 @@ namespace IBM.Presentation.UI
             detailAction.interactable=r.Available>0&&!busy;
             detailIcon.sprite=catalog.DisplayIcon(d.Id);detailIcon.color=d.Unique&&r.Earned==0?new Color(.38f,.38f,.38f):Color.white;
             detailDescription.text=GameLocalization.Text(d.Id+".rule")+(!r.SourceImplemented?"\n"+T("source.unavailable"):"");
-            detailCounters.text=d.Unique?T(r.Earned==0?"notfound":r.Complete?"received":"found"):T("tier")+" "+Math.Min(r.Claimed,d.Thresholds.Count)+" / "+d.Thresholds.Count+(d.Repeats&&r.Claimed>=d.Thresholds.Count?" · Endless "+(r.Claimed-d.Thresholds.Count):"");
+            detailCounters.text=d.Unique?T(r.Earned==0?"notfound":r.Complete?"received":"found"):T("tier")+" "+Math.Min(r.Claimed,d.Thresholds.Count)+" / "+d.Thresholds.Count+(d.Repeats&&r.Claimed>=d.Thresholds.Count?" · "+GameLocalization.Text("location-09")+" "+(r.Claimed-d.Thresholds.Count):"");
             if(d.Unique)detailCounters.text+="\n"+T(r.HasCopy?"copy.yes":"copy.no");
             int tier=r.Available>0?r.Claimed+1:(d.Repeats?r.Earned+1:Math.Min(r.Earned+1,d.Thresholds.Count));long threshold=d.ThresholdAt(tier);
             detailProgress.Set((float)r.Progress(tier),r.Available>0?catalog.progressGreen:catalog.progressBlue);
@@ -283,7 +283,7 @@ namespace IBM.Presentation.UI
             {
                 if(shown==tierViews.Count)tierViews.Add(Instantiate(tierPrefab,detailTiers));
                 int next=Math.Max(11,r.Claimed+1);var view=tierViews[shown++];view.gameObject.SetActive(true);
-                view.Bind("Endless · e-"+d.ThresholdAt(next),Reward(d,next),T(next<=r.Earned?"ready.short":"later.short"),false,width);
+                view.Bind(GameLocalization.Text("location-09")+" · e-"+d.ThresholdAt(next),Reward(d,next),T(next<=r.Earned?"ready.short":"later.short"),false,width);
             }
             for(int i=shown;i<tierViews.Count;i++)tierViews[i].gameObject.SetActive(false);
         }
