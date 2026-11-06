@@ -1,0 +1,45 @@
+{
+  "method": "built-in image_gen",
+  "references": [
+    "01-hero.png",
+    "06-prestige.png",
+    "09-breakthrough.png"
+  ],
+  "variants": [
+    {
+      "id": "11-sky-guard",
+      "title": "Небесный страж",
+      "prompt": "Use case: ads-marketing. Create ONE new square full-bleed Google Play icon concept for Idle Build Master. The three input images are approved STYLE AND CHARACTER references, not edit targets. User likes reference 1's clean friendly hero portrait, reference 2's renewal energy, reference 3's powerful sword slash. Create a genuinely different composition in their same polished 2D casual fantasy illustration style: thick dark brown outlines, simple chunky shapes, soft clean shading. Preserve SAME hero: spiky brown hair, pale face, black oval dot eyes, vivid red scarf, dark steel shoulder armor, silver sword with gold guard. Large readable character face, no helmet. No text or numbers, logo, UI, badges, frames, pre-rounded corners, watermarks, photorealism or 3D. Opaque background covers full square. Keep essential face central to survive rounded masking. Prioritize 48px readability. Specific new composition: An especially close confident smiling portrait, face in upper middle. Hero holds his silver sword horizontally across the lower foreground, blade sweeping toward viewer on a slight diagonal, gold guard clearly visible at left. Red scarf streams to right. Bright saturated sky blue background with a single soft white cloud-like light patch; clean gold rimlight. NO arrows, NO circular effects. Very simple two-object composition, 70 percent hero, much less busy than reference 3.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-2f5e69e7-638e-4f81-b2d4-0af81cb0b873.png",
+      "file": "11-sky-guard.png"
+    },
+    {
+      "id": "12-prestige-rise",
+      "title": "Восхождение",
+      "prompt": "Use case: ads-marketing. Create ONE new square full-bleed Google Play icon concept for Idle Build Master. The three input images are approved STYLE AND CHARACTER references, not edit targets. User likes reference 1's clean friendly hero portrait, reference 2's renewal energy, reference 3's powerful sword slash. Create a genuinely different composition in their same polished 2D casual fantasy illustration style: thick dark brown outlines, simple chunky shapes, soft clean shading. Preserve SAME hero: spiky brown hair, pale face, black oval dot eyes, vivid red scarf, dark steel shoulder armor, silver sword with gold guard. Large readable character face, no helmet. No text or numbers, logo, UI, badges, frames, pre-rounded corners, watermarks, photorealism or 3D. Opaque background covers full square. Keep essential face central to survive rounded masking. Prioritize 48px readability. Specific new composition: Three-quarter hero portrait turned slightly right, gripping an upright silver sword on LEFT side of image. A single thick gold magical arrow starts low at right, curves behind shoulder and head, and ends pointing UP at upper right; exactly ONE visible arrowhead. Deep indigo background transitioning to vivid turquoise toward upper right. Warm confident face, flowing red scarf. The gold arrow expresses coming back stronger; open upward composition, NOT a closed ring.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-ceeead6c-1d12-496f-aea0-2257aa574fdd.png",
+      "file": "12-prestige-rise.png"
+    },
+    {
+      "id": "13-crimson-impact",
+      "title": "Алый удар",
+      "prompt": "Use case: ads-marketing. Create ONE new square full-bleed Google Play icon concept for Idle Build Master. The three input images are approved STYLE AND CHARACTER references, not edit targets. User likes reference 1's clean friendly hero portrait, reference 2's renewal energy, reference 3's powerful sword slash. Create a genuinely different composition in their same polished 2D casual fantasy illustration style: thick dark brown outlines, simple chunky shapes, soft clean shading. Preserve SAME hero: spiky brown hair, pale face, black oval dot eyes, vivid red scarf, dark steel shoulder armor, silver sword with gold guard. Large readable character face, no helmet. No text or numbers, logo, UI, badges, frames, pre-rounded corners, watermarks, photorealism or 3D. Opaque background covers full square. Keep essential face central to survive rounded masking. Prioritize 48px readability. Specific new composition: Dynamic closeup hero leans slightly toward viewer, silver sword crosses foreground diagonally from upper LEFT to lower RIGHT, an opposing diagonal to reference 3. ONE bold orange-gold crescent swoosh across lower foreground. Rich burgundy and scarlet background, strong cream light around silver blade, saturated red scarf clearly separated with dark outline. Face at upper right-center, confident determined eyes, no screaming. Use foreshortening but no full body, no secondary character.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-b55f56eb-c4e1-4bb3-841f-e475a33dd813.png",
+      "file": "13-crimson-impact.png"
+    },
+    {
+      "id": "14-golden-return",
+      "title": "Золотое возвращение",
+      "prompt": "Use case: ads-marketing. Create ONE new square full-bleed Google Play icon concept for Idle Build Master. The three input images are approved STYLE AND CHARACTER references, not edit targets. User likes reference 1's clean friendly hero portrait, reference 2's renewal energy, reference 3's powerful sword slash. Create a genuinely different composition in their same polished 2D casual fantasy illustration style: thick dark brown outlines, simple chunky shapes, soft clean shading. Preserve SAME hero: spiky brown hair, pale face, black oval dot eyes, vivid red scarf, dark steel shoulder armor, silver sword with gold guard. Large readable character face, no helmet. No text or numbers, logo, UI, badges, frames, pre-rounded corners, watermarks, photorealism or 3D. Opaque background covers full square. Keep essential face central to survive rounded masking. Prioritize 48px readability. Specific new composition: Hero centered in a stable frontal bust portrait with a small confident smile; large silver sword rises beside his RIGHT cheek. Behind the head and shoulders, ONE broad incomplete circular golden energy loop with exactly ONE arrowhead pointing clockwise, tilted slightly in perspective, wrapping BEHIND hero and not obscuring face. Rich deep violet background, cyan rimlight on armor, gold highlights on hair. Face larger than reference 2, cleaner single loop, no extra symbols or powers.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-346f272d-6da8-45f2-8011-3200dbafa5b1.png",
+      "file": "14-golden-return.png"
+    },
+    {
+      "id": "15-cyan-breakthrough",
+      "title": "Бирюзовый прорыв",
+      "prompt": "Use case: ads-marketing. Create ONE new square full-bleed Google Play icon concept for Idle Build Master. The three input images are approved STYLE AND CHARACTER references, not edit targets. User likes reference 1's clean friendly hero portrait, reference 2's renewal energy, reference 3's powerful sword slash. Create a genuinely different composition in their same polished 2D casual fantasy illustration style: thick dark brown outlines, simple chunky shapes, soft clean shading. Preserve SAME hero: spiky brown hair, pale face, black oval dot eyes, vivid red scarf, dark steel shoulder armor, silver sword with gold guard. Large readable character face, no helmet. No text or numbers, logo, UI, badges, frames, pre-rounded corners, watermarks, photorealism or 3D. Opaque background covers full square. Keep essential face central to survive rounded masking. Prioritize 48px readability. Specific new composition: Hero's face slightly left of center, very large, confident determined oval eyes. Both gloved hands grip a giant silver sword at lower center; blade points toward upper RIGHT. ONE strong turquoise-white energy slash arcs behind sword from lower right toward upper left. Background deep royal blue with bright turquoise center and a small warm gold glow behind red scarf. Emphasize cool blue energy versus warm red scarf, distinct from orange reference 3. No arrows and no circular ring. Clean close crop, no full body.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-01020920-5123-4310-971f-b66d8acffd22.png",
+      "file": "15-cyan-breakthrough.png"
+    }
+  ]
+}

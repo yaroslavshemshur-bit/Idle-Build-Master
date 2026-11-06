@@ -4,6 +4,7 @@ Source of truth for game design and production decisions.
 
 ## Project snapshot
 
+- **Working public title:** Reborn Stronger: Idle RPG; short form: Reborn Stronger. Owner selected provisionally on 2026-11-07; [naming decision](GameDesign/00_Game_Vision.md#working-title). Internal project name: Idle Build Master.
 - **Platform:** Mobile
 - **Orientation:** Portrait
 - **Genre:** Idle RPG / buildcraft / progression

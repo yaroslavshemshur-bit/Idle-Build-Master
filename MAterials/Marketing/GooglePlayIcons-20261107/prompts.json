@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-07",
+  "method": "built-in image_gen",
+  "reference": "Assets/Project/Art/UI/HeroScreen/HeroPortrait.png",
+  "variants": [
+    {
+      "id": "01-hero",
+      "name": "Hero portrait",
+      "prompt": "Use case: ads-marketing. Asset type: single square Google Play store icon concept for Idle Build Master, an idle RPG about one hero, combinable powers, varied runs and permanent incremental development. Input image is STYLE AND CHARACTER REFERENCE ONLY: preserve the brown spiky hair, black oval dot eyes, red scarf and dark steel shoulder armor from it, but redraw for requested square icon. Style: polished 2D casual fantasy illustration, thick dark brown contours, bold simple volumes, restrained soft shading, matching the actual game; no photorealism, no anime eyes, no 3D render. Square full-bleed opaque background edge to edge. Main focal content in central 70 percent to survive Google Play rounded mask. Strong small-size readability at 48px. No text, no logo, no letters, no numbers, no ranking badges, no fake notifications, no border, no pre-rounded corners, no external drop shadow, no extra small particles. Output ONE icon only, no sheet or mockup. Specific concept: The established brown spiky-haired hero, dot eyes, red scarf, charcoal armor, in extreme closeup, face occupying 65 percent, a large clean silver sword diagonally along the right side. Bright cyan sky background, warm gold rim lighting. Confident friendly expression. This is the clean recognizable character-led baseline.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-68f0f92c-9266-4f57-9daf-e0647ee07fb8.png",
+      "file": "01-hero.png",
+      "title": "Герой и меч",
+      "rationale": "Чистый контрольный вариант: лицо связывает магазин с реальным героем, меч быстро сообщает жанр.",
+      "risk": "Не объясняет вариативность забегов. Для первого теста."
+    },
+    {
+      "id": "06-prestige",
+      "name": "Return stronger",
+      "prompt": "Use case: ads-marketing. Asset type: single square Google Play store icon concept for Idle Build Master, an idle RPG about one hero, combinable powers, varied runs and permanent incremental development. Input image is STYLE AND CHARACTER REFERENCE ONLY: preserve the brown spiky hair, black oval dot eyes, red scarf and dark steel shoulder armor from it, but redraw for requested square icon. Style: polished 2D casual fantasy illustration, thick dark brown contours, bold simple volumes, restrained soft shading, matching the actual game; no photorealism, no anime eyes, no 3D render. Square full-bleed opaque background edge to edge. Main focal content in central 70 percent to survive Google Play rounded mask. Strong small-size readability at 48px. No text, no logo, no letters, no numbers, no ranking badges, no fake notifications, no border, no pre-rounded corners, no external drop shadow, no extra small particles. Output ONE icon only, no sheet or mockup. Specific concept: The established brown-haired red-scarf hero face and shoulders centered with a bright silver sword. One large thick nearly circular golden arrow of magical light encircles his upper body behind him, ends visible and clearly indicating renewal. Deep turquoise background, purple secondary rimlight. Rebirth and permanent progress, not a phoenix, not an angel, no wings.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-945c316e-07ae-489e-869a-79a8e3058dd0.png",
+      "file": "06-prestige.png",
+      "title": "Новый забег — сильнее",
+      "rationale": "Круговые стрелки обозначают повторный забег и усиление.",
+      "risk": "Знак может означать загрузку или повтор; вокруг героя слишком много золота. Вторая очередь."
+    },
+    {
+      "id": "09-breakthrough",
+      "name": "Power breakthrough",
+      "prompt": "Use case: ads-marketing. Asset type: single square Google Play store icon concept for Idle Build Master, an idle RPG about one hero, combinable powers, varied runs and permanent incremental development. Input image is STYLE AND CHARACTER REFERENCE ONLY: preserve the brown spiky hair, black oval dot eyes, red scarf and dark steel shoulder armor from it, but redraw for requested square icon. Style: polished 2D casual fantasy illustration, thick dark brown contours, bold simple volumes, restrained soft shading, matching the actual game; no photorealism, no anime eyes, no 3D render. Square full-bleed opaque background edge to edge. Main focal content in central 70 percent to survive Google Play rounded mask. Strong small-size readability at 48px. No text, no logo, no letters, no numbers, no ranking badges, no fake notifications, no border, no pre-rounded corners, no external drop shadow, no extra small particles. Output ONE icon only, no sheet or mockup. Specific concept: The established brown-haired red-scarf hero in three-quarter closeup, gripping a huge silver sword. A single bright golden slash curves from lower left to upper right, powerful clean motion, orange-red background with dark purple corners. Confident oval eyes, no angry screaming face. Only hero, sword and broad slash. Communicate strength and a satisfying breakthrough.",
+      "source": "C:\\Users\\Ya\\.codex\\generated_images\\01a1b2fd-4ccb-7730-9f8e-92f9a19b044a\\exec-dc4c388a-4d15-4853-9ec8-21de07320bc3.png",
+      "file": "09-breakthrough.png",
+      "title": "Прорыв",
+      "rationale": "Крупный герой, меч и световой удар передают ощущение силы и прорыва.",
+      "risk": "Может обещать ручной экшен; проверять качество привлечённых игроков. Для первого теста."
+    }
+  ]
+}
