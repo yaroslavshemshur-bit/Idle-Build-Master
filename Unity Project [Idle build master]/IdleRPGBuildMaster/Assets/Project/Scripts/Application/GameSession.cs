@@ -486,8 +486,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
     {
         public PrimaryStatKind Stat { get; }
         public long Count { get; }
-        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat, long count = 1)
-            : base(operationId, expectedRevision) { Stat = stat; Count = count; }
+        public string BuyMode {get;}
+        public BuyStatUpgradeCommand(string operationId, long expectedRevision, PrimaryStatKind stat, long count = 1,string buyMode="count")
+            : base(operationId, expectedRevision) { Stat = stat; Count = count;BuyMode=buyMode; }
     }
     public sealed class StartNewRunCommand : GameCommand
     {
@@ -785,7 +786,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.OfflineOffer);
             return new OfflineSettlementResult(true, draft.Revision, stageId, clears, exp, itemCount, capped);
         }
 
@@ -840,7 +843,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Run.ActivePowerOfferMilestoneId = milestone.Id;
             draft.Random.Offers.State = random.State;
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.PowerOffer,poolSize:eligible.Count);
             return new PowerOfferResult(true, draft.Revision, milestone.Id, draft.Run.PendingPowerOffer.ToArray());
         }
 
@@ -910,6 +915,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
                     foreach(var id in achievements.NewlyEligible(draft,true,combatStats))draft.Account.UnlockedPowers.Add(id);
                 }));
+            var telemetryExpAward=GameNumber.Zero;
             result.PresentationRunId = draft.Run.RunId;
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
@@ -1039,6 +1045,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if (allKillsInThisStep && draft.Combat.ExpCreditedEnemies.Count == count)
                         stepAward = budget;
                     draft.Run.Exp = draft.Run.Exp.Add(stepAward);
+                    telemetryExpAward=telemetryExpAward.Add(stepAward);
                     draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(stepAward);
                     if (priorBuild != null && !stepAward.IsZero) ReconcilePowerBuild(priorBuild, draft);
                 }
@@ -1053,7 +1060,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(!draft.Account.UnlockedPowers.SetEquals(_state.Account.UnlockedPowers) || draft.Account.CumulativeDamageTaken!=_state.Account.CumulativeDamageTaken)
                     draft.Revision=checked(draft.Revision+1);
             }
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.CombatStep, combat: result,grantedExp:telemetryExpAward);
             return result;
         }
 
@@ -1277,7 +1286,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Combat.EncounterRewardClaimed = true;
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.EncounterClear,items:grantedItems,grantedExp:finalExp);
             return new EncounterClearResult(true, draft.Revision, finalExp,
                 grantedItems.AsReadOnly(), milestones.AsReadOnly(), stageCompleted, draft.Run.SelectedStageId,
                 stage.IsBossStage && stageCompleted);
@@ -1348,7 +1359,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     draft.Combat.PowerCooldowns[cooldown.Key] = cooldown.Value;
             ObserveDraft(draft);
             draft.Revision = checked(draft.Revision + 1);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.EncounterStart);
         }
         public GameState CaptureAtSafePoint()
         {
@@ -1366,7 +1379,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if(command is PurchaseResetUpgradeCommand resetRequest && !readyResetQuote.HasValue)
                 return BeginResetPurchase(resetRequest,equipmentTransition,purchaseBalance,primaryStatTransition);
             var draft = _state.Copy();
-            string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition);
+            string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition,out var confirmedTelemetryCost);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
             if (draft.Run.BossWeaponInstance != 0 &&
                 (!draft.Run.EquippedItems.TryGetValue("Weapon", out var currentWeapon) || currentWeapon != draft.Run.BossWeaponInstance))
@@ -1378,13 +1391,17 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Revision = checked(draft.Revision + 1);
             draft.Run.CarrySelection.RemoveWhere(id=>!draft.Run.EquippedItems.ContainsValue(id));CarryoverRules.Validate(draft);draft.RecentOperationIds.Add(command.OperationId);
             if (draft.RecentOperationIds.Count > RecentOperationLimit) draft.RecentOperationIds.RemoveAt(0);
+            var telemetryBefore = _state;
             _state = draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.Command, command: command,
+                confirmedCost:command is PurchaseResetUpgradeCommand?readyResetQuote?.Cost??GameNumber.Zero:confirmedTelemetryCost);
             return new CommandResult(CommandStatus.Applied, _state.Revision, "");
         }
 
         private string Apply(GameState draft, GameCommand command, IEquipmentTransitionPolicy equipmentTransition,
-            BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition)
+            BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition,out GameNumber confirmedTelemetryCost)
         {
+            confirmedTelemetryCost=GameNumber.Zero;
             if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
             if(command is ActivateNoAdsCommand noAds)
@@ -1496,6 +1513,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 catch(InvalidOperationException){return "InvalidStatPrice";}
                 if(cost.Coefficient.Sign<=0)return "InvalidStatPrice";
                 if (draft.Run.Exp.CompareTo(cost) < 0) return "InsufficientExp";
+                confirmedTelemetryCost=cost;
                 draft.Run.Exp = draft.Run.Exp.Subtract(cost);
                 draft.Run.PurchasedStats[id] = next;
                 if (RequiresBuildTransition(draft.Combat)) primaryStatTransition.Apply(_state.Copy(), draft, buy.Stat);

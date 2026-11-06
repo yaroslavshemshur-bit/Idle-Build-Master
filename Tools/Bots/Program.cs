@@ -138,6 +138,9 @@ internal static class Program
         {
             string root = FindRoot();
             VerifyBuildSources(root);
+            if (args.Length == 2 && args[0] == "owner-latest") return OwnerLatestProbe.Run(root, args[1]);
+            if (args.Length == 2 && args[0] == "owner-latest-extra") return OwnerLatestProbe.Run(root, args[1], true);
+            if (args.Length == 2 && args[0] == "owner-latest-items") return OwnerLatestProbe.Run(root, args[1], items: true);
             if (args.Length == 2 && args[0] == "probe-subsets") return SavedBuildProbe.Run(root, args[1], subsets: true);
             if (args.Length == 2 && args[0] == "probe-exp-budget") return SavedBuildProbe.Run(root, args[1], expBudgets: true);
             if (args.Length == 2 && args[0] == "probe-build") return SavedBuildProbe.Run(root, args[1]);

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "status": "IMPLEMENTED_LOCAL_NO_EXTERNAL_SERVICES",
   "common_parameters": {
     "schema_v": {
       "type": "int",
@@ -2041,11 +2041,20 @@
     "event_name_max": 40,
     "parameters_max": 25,
     "big_number": "canonical signed decimal coefficient + e + signed exponent; no thousands separators",
-    "missing": "omit optional; required unavailable numeric uses documented sentinel, never invented zero"
+    "missing": "omit optional; required unavailable numeric uses documented sentinel, never invented zero",
+    "unavailable_numeric_sentinels": {
+      "profile_age_s": -1,
+      "absence_s": -1,
+      "recovered_offer_pool_size": -1,
+      "recovered_offer_generated_active_s": -1,
+      "unknown_collection_wait_active_s": -1,
+      "unknown_recovery_eta_s": -1,
+      "recovered_boss_elapsed_s_active_s_downed_s_downs_phases_seen_won_before_mechanic": -1
+    }
   },
   "design_revision": "free-first-2026-11-05",
   "deployment": {
-    "implemented": false,
+    "implemented": true,
     "firebase_plan": "Spark",
     "cloud_billing_allowed": false,
     "streaming_export_allowed": false,
@@ -2055,7 +2064,9 @@
       "core": 1.0,
       "checkpoint_builds": 1.0,
       "policy": "No automatic sampling or silent cap on core/balance events. P1 diagnostics disabled by default."
-    }
+    },
+    "firebase_connected": false,
+    "local_implementation": "AnalyticsImplementation.md"
   },
   "budgets": {
     "target_events_per_active_hour": [

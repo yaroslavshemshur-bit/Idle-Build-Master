@@ -1,0 +1,29 @@
+{
+  "events": {
+    "activity_slice": 6,
+    "build_derived": 8,
+    "build_gear": 6,
+    "build_header": 1,
+    "build_meta": 66,
+    "build_powers": 1,
+    "build_primary": 4,
+    "exp_factors": 1,
+    "profile_start": 1,
+    "progress_milestone": 1,
+    "run_start": 1,
+    "stage_slice": 3,
+    "stat_buy_slice": 2,
+    "telemetry_health": 2,
+    "visit_start": 1,
+    "wall_slice": 1,
+    "wallet_flow": 4,
+    "wallet_slice": 2
+  },
+  "unique_events": 111,
+  "duplicates": 0,
+  "invalid_rows": [],
+  "wallet_errors": [],
+  "incomplete_builds": [],
+  "checksum_matches": null,
+  "complete_for_this_file": true
+}

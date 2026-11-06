@@ -36,8 +36,10 @@ namespace IBM.Application
         internal CombatTimelineResult AtomicStep(Func<CombatTimelineResult> work)
         {
             var before = _state;
-            try { return work(); }
+            int marker=BeginTelemetryTransaction();bool committed=false;
+            try { var result=work();committed=true;return result; }
             catch { _state = before; resetSnapshot = null; throw; }
+            finally { EndTelemetryTransaction(marker,committed); }
         }
 
         internal GameNumber ApplyOverkill(GameNumber packet,BalanceCatalog balance,ICombatTargetPolicy targets,List<CombatVitalFact> vitals)

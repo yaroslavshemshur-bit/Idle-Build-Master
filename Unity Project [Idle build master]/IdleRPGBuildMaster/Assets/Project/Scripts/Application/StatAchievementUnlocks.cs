@@ -322,7 +322,9 @@ namespace IBM.Application
             var draft=_state.Copy();
             foreach(var id in eligible)draft.Account.UnlockedPowers.Add(id);
             draft.Revision=checked(draft.Revision+1);
+            var telemetryBefore=_state;
             _state=draft;
+            PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.Eligibility);
             return new StatAchievementUnlockResult(draft.Revision,eligible);
         }
     }

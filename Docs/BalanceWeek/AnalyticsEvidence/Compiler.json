@@ -1,0 +1,16 @@
+{
+  "runner": "dotnet build isolated UnityRuntimeCompile.csproj",
+  "exit_code": 0,
+  "errors": 0,
+  "warnings": 0,
+  "suppressed_unity_serialization_warnings": [
+    "CS0649",
+    "CS0414"
+  ],
+  "scope": "Assets/Project/Scripts runtime sources except Editor; installed Unity 6000.6.5f1 API references",
+  "unity_build": false,
+  "unity_editor_tests": "NOT_RUN: STATUS_NO_INSTANCES",
+  "play_mode": "NOT_RUN",
+  "device_checks": "NOT_RUN",
+  "android_performance": "NOT_VERIFIED"
+}

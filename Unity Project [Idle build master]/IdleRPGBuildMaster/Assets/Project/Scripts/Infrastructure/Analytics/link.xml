@@ -1,0 +1,14 @@
+<linker>
+  <assembly fullname="IBM.Analytics">
+    <type fullname="IBM.Analytics.TelemetryState" preserve="all" />
+    <type fullname="IBM.Analytics.WalletWindow" preserve="all" />
+    <type fullname="IBM.Analytics.FlowWindow" preserve="all" />
+    <type fullname="IBM.Analytics.StatWindow" preserve="all" />
+    <type fullname="IBM.Analytics.GearWindow" preserve="all" />
+    <type fullname="IBM.Analytics.BossWindow" preserve="all" />
+    <type fullname="IBM.Analytics.DiagnosticWindow" preserve="all" />
+    <type fullname="IBM.Analytics.StoredEvent" preserve="all" />
+    <type fullname="IBM.Analytics.StoredParameter" preserve="all" />
+    <type fullname="IBM.Analytics.StoredProvider" preserve="all" />
+  </assembly>
+</linker>

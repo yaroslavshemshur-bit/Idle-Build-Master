@@ -188,12 +188,19 @@ namespace IBM.Application
         {
             if(persist==null)throw new ArgumentNullException(nameof(persist));
             var before=_state;
-            var result=Execute(command,equipmentTransition,balance,primaryStatTransition);
-            if(result.Status!=CommandStatus.Applied)return result;
-            try{persist(_state.Copy());}
-            catch(SaveRecoveryRequiredException){PersistenceRecoveryRequired=true;throw;}
-            catch{_state=before;resetSnapshot=null;preparationSnapshot=null;throw;}
-            return result;
+            int telemetryMarker=BeginTelemetryTransaction();
+            bool confirmed=false;
+            try
+            {
+                var result=Execute(command,equipmentTransition,balance,primaryStatTransition);
+                if(result.Status!=CommandStatus.Applied)return result;
+                try{persist(_state.Copy());}
+                catch(SaveRecoveryRequiredException){PersistenceRecoveryRequired=true;throw;}
+                catch{_state=before;resetSnapshot=null;preparationSnapshot=null;throw;}
+                confirmed=true;
+                return result;
+            }
+            finally{EndTelemetryTransaction(telemetryMarker,confirmed);}
         }
     }
 }
