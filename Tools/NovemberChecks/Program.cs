@@ -287,6 +287,55 @@ foreach(long seconds in new[]{60L,90L,999999L}){
  var kept=Saved(s.CaptureAtSafePoint()).Run.Inventory.Single();
  Check(kept.DefinitionId==carried.DefinitionId&&kept.Rarity==carried.Rarity&&kept.AffixIds.SequenceEqual(carried.AffixIds),"reset retains unique identity color and roll");
 }
+CombatState AttackAt(CombatState source,ulong id,long at){
+ var c=source.Copy();c.PendingEvents.RemoveAll(e=>e.Kind==ScheduledEventKind.Attack);var actor=c.Actors.Single(a=>a.InstanceId==id);
+ actor.AttackClockRevision++;actor.NextAttackAt=new SimTime(at);
+ var scheduler=SimulationScheduler.Restore(c.Time,c.NextScheduleSequence,c.PendingEvents);
+ scheduler.Schedule(actor.NextAttackAt,0,ScheduledEventKind.Attack,new InstanceId(id),actor.AttackClockRevision,actor.DefinitionId);
+ c.NextScheduleSequence=scheduler.NextSequence;c.PendingEvents.Clear();c.PendingEvents.AddRange(scheduler.CapturePending());return c;
+}
+SessionRandomState MissRandom(){
+ double maximum=engine.Balance.Require(new ContentId("combat.hit.max"),BalanceValueKind.Number).Number.ToBoundedDouble();
+ for(ulong seed=1;seed<100000;seed++){var rng=SessionRandomState.Create(seed);if(Pcg32.Restore(rng.Combat.State,rng.Combat.Increment).NextUnitDouble()>=maximum)return rng;}
+ throw new Exception("No deterministic miss seed");
+}
+{
+ var stats=new FixedStats(N(100),reference.Multiply(N(9)));var c=Battle(true);
+ Check(Step(c,"N40",stats,0,MissRandom()).Combat.Actors[1].BleedTicks==0,"N40 miss never applies bleed");
+ var dying=c.Copy();dying.Actors[1].Hp=dying.Actors[1].RegenAnchorHp=N(1);
+ Check(Step(dying,"N40",stats,0).Combat.Actors[1].BleedTicks==0,"N40 killing hit does not bleed dead target");
+ var first=Step(c,"N40",stats,0);var reapplied=Step(AttackAt(first.Combat,1,500000),"N40",stats,500000);
+ Check(reapplied.Combat.Actors[1].BleedTicks==3,"N40 reapplication refreshes three ticks");
+ var ticks=reapplied.Combat.PendingEvents.Where(e=>e.DefinitionId.Value=="N40").ToArray();
+ Check(ticks.Length==1&&ticks[0].Due.Microseconds==1500000,"N40 replaces old deadline without duplicate damage");
+ var hp=reapplied.Combat.Actors[1].Hp;reapplied.Combat.PendingEvents.RemoveAll(e=>e.Kind==ScheduledEventKind.Attack);
+ var finished=Step(reapplied.Combat,"N40",stats,3500000);
+ Check(finished.Combat.Actors[1].BleedTicks==0&&Math.Abs(hp.Subtract(finished.Combat.Actors[1].Hp).ToBoundedDouble()-10)<1e-10,"N40 refreshed bleed expires after its own three packets");
+}
+{
+ var c=Battle(false);c.Actors[0].Hp=c.Actors[0].RegenAnchorHp=N(2000);var stats=new FixedStats(N(20000),GameNumber.Zero);
+ var first=Step(c,"N21",stats,0);var repeated=Step(AttackAt(first.Combat,2,1000000),"N21",stats,1000000);
+ Check(repeated.Combat.DeferralUntil.Microseconds==5000000&&repeated.Combat.PendingEvents.Count(e=>e.DefinitionId.Value=="N21")==1,"N21 incoming hits do not extend or duplicate window");
+ c=repeated.Combat;var third=c.Actors[1].Copy();third.InstanceId=3;third.DistanceFromHero=2;c.Actors.Add(third);c.NextActorSequence=4;
+ c.Actors[1].Hp=c.Actors[1].RegenAnchorHp=N(1);
+ var rescued=Step(AttackAt(c,1,2000000),"N21",stats,2000000);
+ Check(rescued.Combat.Actors[0].Hp==rescued.Combat.Actors[0].MaxHp&&!rescued.Combat.DeferredFatal,"N21 kill restores full HP and cancels fatal debt");
+ Check(rescued.Combat.DeferralUsed,"N21 rescue retains once-per-encounter receipt");
+ rescued.Combat.Actors[0].Hp=rescued.Combat.Actors[0].RegenAnchorHp=N(1);
+ var secondFatal=Step(AttackAt(rescued.Combat,3,6000000),"N21",stats,6000000);
+ Check(secondFatal.Combat.Actors[0].Life!=ActorLifeState.Alive,"N21 cannot reopen after rescue in same encounter");
+}
+{
+ var stats=new FixedStats(N(100),GameNumber.Zero);var c=Battle(true);var third=c.Actors[1].Copy();third.InstanceId=3;third.DistanceFromHero=2;c.Actors.Add(third);c.NextActorSequence=4;
+ var first=Step(c,"N07",stats,0);Check(first.Combat.HunterCharges==1,"N07 first hit gives one charge");
+ c=first.Combat;c.Actors[1].DistanceFromHero=3;c.Actors[2].DistanceFromHero=1;
+ var changed=Step(AttackAt(c,1,1000000),"N07",stats,1000000);
+ Check(changed.Attacks.Single().TargetId==3&&changed.Combat.HunterCharges==1,"N07 target change resets old charges");
+ c=changed.Combat;c.HunterCharges=2;
+ var miss=Step(AttackAt(c,1,2000000),"N07",stats,2000000,MissRandom());
+ Check(!miss.Attacks.Single().Result.Hit&&miss.Combat.HunterCharges==1,"N07 miss removes one charge");
+ Check(Step(Battle(true),null,stats,0).Combat.HunterCharges==0,"N07 absent gives no charges");
+}
 Console.WriteLine($"PASS {checks} scoped November checks; no Play, device, advertising SDK or balance run.");
 }
 catch(Exception error){System.Console.Error.WriteLine(error);System.Environment.ExitCode=1;}
