@@ -31,12 +31,17 @@ namespace IBM.Tests.EditMode
         [Test]public void BothDailyClaimsAreSeparateAndPersisted()
         {
             Assert.That(Time(Day,Day,https:Day,claim:1).Status,Is.EqualTo(CommandStatus.Applied));
-            Assert.That(session.ReadRewards().Balance,Is.EqualTo(5));Reload();
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));Reload();
             Assert.That(Time(Day,Day,https:Day,claim:1).Status,Is.EqualTo(CommandStatus.Rejected));
             Assert.That(Time(Day,Day,https:Day,claim:2).Status,Is.EqualTo(CommandStatus.Rejected));
             Time(Day,Day+900*Second);Assert.That(session.ReadRewards().ActiveDays,Is.EqualTo(1));
             Assert.That(Time(Day+900*Second,Day+900*Second,claim:2).Status,Is.EqualTo(CommandStatus.Rejected));
-            Time(Day+900*Second,Day+900*Second,https:Day+900*Second,claim:2);Reload();
+            Time(Day+900*Second,Day+900*Second,https:Day+900*Second);
+            var state=session.CaptureAtSafePoint();
+            Assert.That(session.ExecutePersisted(new StartAdvertisementCommand("daily-ad",session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,session.ReadRewards().Period,0,"daily.crystals",utcTicks:Day+900*Second),_=>{},balance).Status,Is.EqualTo(CommandStatus.Applied));
+            string attempt=session.ReadAdvertisements().Attempt.Id;
+            Assert.That(session.ExecutePersisted(new AdvertisementCommand("daily-success",session.ReadView().Revision,attempt,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess),_=>{},balance).Status,Is.EqualTo(CommandStatus.Applied));
+            Reload();
             Assert.That(session.ReadRewards().Balance,Is.EqualTo(20));
             Assert.That(Time(Day+900*Second,Day+900*Second,https:Day+900*Second,claim:2).Status,Is.EqualTo(CommandStatus.Rejected));
         }
@@ -57,7 +62,7 @@ namespace IBM.Tests.EditMode
             var before=codec.Encode(session.CaptureAtSafePoint(),content);
             Assert.Catch(()=>Time(Day,Day,https:Day,claim:1,save:_=>throw new IOException("fault")));
             CollectionAssert.AreEqual(before,codec.Encode(session.CaptureAtSafePoint(),content));
-            if(!overflow){Assert.That(Time(Day,Day,https:Day,claim:1).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(session.ReadRewards().Balance,Is.EqualTo(5));}
+            if(!overflow){Assert.That(Time(Day,Day,https:Day,claim:1).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));}
         }
         [Test]public void TinyPositiveResetAndZeroPayout()
         {var r=new AccountRewards();Invoke(r,"Reset",GameNumber.Create(1,-100));Assert.That(r.PositiveResets,Is.EqualTo(1));Assert.That(r.Balance,Is.EqualTo(10));Invoke(r,"Reset",GameNumber.Zero);Assert.That(r.PositiveResets,Is.EqualTo(1));}

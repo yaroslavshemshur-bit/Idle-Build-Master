@@ -117,7 +117,7 @@ namespace IBM.Tests.EditMode
             {
                 var root=go.AddComponent<GameRoot>();R10Fixture.Set(root,"Session",session);R10Fixture.Set(root,"Balance",balance);
                 typeof(GameRoot).GetField("_saves",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(root,saves);
-                int successes=0;root.ViewChanged+=_=>{successes++;Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(5));};
+                int successes=0;root.ViewChanged+=_=>{successes++;Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(10));};
                 R10Fixture.TickSave(root,0);
                 armed=true;var result=root.Execute(new RewardTimeCommand("UI",session.ReadView().Revision,Day,Day,true,Day,1));
                 Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied));
@@ -125,10 +125,10 @@ namespace IBM.Tests.EditMode
                 Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.Zero);
                 R10Fixture.TickSave(root,5);
                 Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,
-                    Is.EqualTo(fault == SaveWriteStage.AfterPublish ? 5 : 0));
+                    Is.EqualTo(fault == SaveWriteStage.AfterPublish ? 10 : 0));
                 armed = false;
                 R10Fixture.TickSave(root,10);
-                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.EqualTo(5));
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.EqualTo(10));
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }
