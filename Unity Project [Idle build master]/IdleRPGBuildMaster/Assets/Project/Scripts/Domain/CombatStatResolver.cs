@@ -142,9 +142,9 @@ namespace IBM.Domain
         }
 
         // Presentation reads this alongside Resolve; coefficients stay owned by the combat graph.
-        public string DescribeBase(CombatStat stat)
+        public string DescribeBase(CombatStat stat,GameNumber? regenBase=null)
         {
-            string C(string key)=>N("combat."+key).ToBoundedDouble().ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
+            string C(string key)=>(key=="regen.base"&&regenBase.HasValue?regenBase.Value:N("combat."+key)).ToBoundedDouble().ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
             switch(stat)
             {
                 case CombatStat.MinDamage:return C("min_damage.base")+" + {Dexterity} × "+C("min_damage.dex_factor");

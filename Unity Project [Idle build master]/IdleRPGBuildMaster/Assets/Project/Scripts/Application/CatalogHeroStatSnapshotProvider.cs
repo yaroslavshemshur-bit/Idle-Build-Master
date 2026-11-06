@@ -68,7 +68,7 @@ namespace IBM.Application
             AppendActive(modifiers, combat, sources);
             AppendCombatBoost(modifiers,account,sources);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
-            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
+            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat,sources));
         }
 
         // The timeline owns immutable copies of the run and account for one advance.
@@ -109,16 +109,21 @@ namespace IBM.Application
             };
         }
 
-        private double AttackRateFactor(RunState run, CombatState combat)
+        private double AttackRateFactor(RunState run, CombatState combat,List<HeroStatSource> sources=null)
         {
-            double rate = combat.Momentum == 0 ? 1 : 1 + combat.Momentum *
-                _balance.Require(new ContentId("power.momentum.step.A02"), BalanceValueKind.Number).Number.ToBoundedDouble();
-            foreach (var active in combat.Effects)
-                if (IsHeroOwned(combat, active.OwnerActorId) && _catalog.Effects[active.DefinitionId].Basis == EffectBasis.AttackFrequency)
-                    rate *= _catalog.Effects[active.DefinitionId].Magnitude.ToBoundedDouble();
-            if (run.OwnedPowers.Contains(new ContentId("N32"))) rate *= 1 + (1-HpFraction(combat).ToBoundedDouble()) * _balance.Require(new ContentId("power.tune.N32.frequency"), BalanceValueKind.Number).Number.ToBoundedDouble();
-            if (run.OwnedPowers.Contains(new ContentId("P020")) && _catalog.Powers.ContainsKey(new ContentId("A01")))
-                rate *= _balance.Require(new ContentId("power.tune.P020.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble();
+            double rate=1;
+            void Factor(string category,string id,double factor)
+            {
+                rate*=factor;
+                if(sources!=null&&factor!=1)sources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.AttackSpeedRating,StatModifierKind.Multiplier,ResetRules.FromDouble(factor)),condition:"frequency"));
+            }
+            if(combat.Momentum>0)Factor("power","A02",1+combat.Momentum*_balance.Require(new ContentId("power.momentum.step.A02"),BalanceValueKind.Number).Number.ToBoundedDouble());
+            foreach(var active in combat.Effects)
+                if(IsHeroOwned(combat,active.OwnerActorId)&&_catalog.Effects[active.DefinitionId].Basis==EffectBasis.AttackFrequency)
+                    Factor("effect",active.DefinitionId.Value,_catalog.Effects[active.DefinitionId].Magnitude.ToBoundedDouble());
+            if(run.OwnedPowers.Contains(new ContentId("N32")))Factor("power","N32",1+(1-HpFraction(combat).ToBoundedDouble())*_balance.Require(new ContentId("power.tune.N32.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble());
+            if(run.OwnedPowers.Contains(new ContentId("P020"))&&_catalog.Powers.ContainsKey(new ContentId("A01")))
+                Factor("power","P020",_balance.Require(new ContentId("power.tune.P020.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble());
             return rate;
         }
 

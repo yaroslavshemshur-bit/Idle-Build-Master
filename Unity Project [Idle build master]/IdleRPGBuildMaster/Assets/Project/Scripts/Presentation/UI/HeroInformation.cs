@@ -60,6 +60,12 @@ namespace IBM.Presentation.UI
                 if(derived&&model.DerivedFormulas!=null)
                 {
                     string formula=model.DerivedFormulas[index];
+                    if(index==1)
+                    {
+                        formula=formula.Replace("{MinDamage}",GameLocalization.Text("stat.minimum.before.replacement"));
+                        content.Add(GameLocalization.Text("stat.minimum.before.replacement"),UiNumber.Format(model.OrdinaryMinDamage));
+                        if(model.MinimumReplaced)content.Add(GameLocalization.Text("stat.maximum.floor"),"");
+                    }
                     for(int primary=0;primary<4;primary++)
                         if(formula.Contains("{"+((CombatStat)primary)+"}"))
                             content.Add(catalog.Text("r03.primary."+primary),UiNumber.Format(model.PrimaryParameters[primary].Value));
@@ -68,7 +74,8 @@ namespace IBM.Presentation.UI
                     content.Add(GameLocalization.Text("stat.formula"),formula);
                     content.Add(GameLocalization.Text("stat.derived.note"),"");
                     var target=new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating}[index];
-                    AddStatSources(content,model.StatSources.Where(x=>x.Modifier.Target==target).ToArray(),catalog);
+                    AddStatSources(content,model.StatSources.Where(x=>x.Modifier.Target==target&&x.Condition!="frequency").ToArray(),catalog);
+                    if(index==7){content.Add(GameLocalization.Text("stat.frequency.note"),"");AddStatSources(content,model.StatSources.Where(x=>x.Condition=="frequency").ToArray(),catalog);}
                 }
                 return content;
             });
@@ -84,7 +91,7 @@ namespace IBM.Presentation.UI
             var content=new InformationContent(GameLocalization.Text("r03.primary."+index),
                 catalog.Text("stat.info."+index)+"\n\n"+GameLocalization.Text("r03.total.info"),HeroPrimaryParameters.Icon(index,false));
             content.Add(GameLocalization.Text("r03.current"),UiNumber.Format(parameter.Value));
-            content.Add(GameLocalization.Text("stat.purchase.count"),parameter.PurchaseCount.ToString(UiNumber.Culture(GameLocalization.Language)));
+            content.Add(GameLocalization.Text("stat.purchase.count"),UiNumber.Format(GameNumber.FromInt64(parameter.PurchaseCount)));
             content.Add(GameLocalization.Text("stat.purchase.power"),"N^"+parameter.GrowthExponent.ToString("0.####",UiNumber.Culture(GameLocalization.Language)));
             content.Add(GameLocalization.Text("stat.purchase.result"),UiNumber.Format(parameter.PurchaseGrowth));
             content.Add(GameLocalization.Text("stat.starting"),UiNumber.Format(parameter.Starting));
@@ -106,7 +113,7 @@ namespace IBM.Presentation.UI
                     (v,x)=>m.Kind==StatModifierKind.Multiplier?v.Multiply(x.Modifier.Amount):v.Add(x.Modifier.Amount));
                 string value=m.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(amount,GameLocalization.Language):
                     m.Kind==StatModifierKind.Conversion?UiNumber.Format(amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
-                    m.Kind==StatModifierKind.ReplaceMinimum?GameLocalization.Text("stat.replacement")+" "+catalog.Text("r03.field."+m.Source):
+                    m.Kind==StatModifierKind.ReplaceMinimum?GameLocalization.Text("stat.replacement")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     (amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(amount);
                 content.Add(label,value);
             }
@@ -126,7 +133,7 @@ namespace IBM.Presentation.UI
             if(model==null||!BeginInformation())return;
             OpenInformation("hero:exp-multiplier",()=>{
                 var content=new InformationContent(GameLocalization.Text("exp.multiplier"),GameLocalization.Text("exp.sources.scope"),catalog.Sprite("exp"));
-                foreach(var source in model.ExpSources)content.Add(string.IsNullOrEmpty(source.Id)?GameLocalization.Text("r03.source."+source.Category):catalog.Text(source.Id),UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language));
+                foreach(var source in model.ExpSources??Array.Empty<HeroStatSource>())content.Add(string.IsNullOrEmpty(source.Id)?GameLocalization.Text("r03.source."+source.Category):catalog.Text(source.Id),UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language));
                 return content.Add(GameLocalization.Text("info.value"),UiNumber.Multiplier(model.ExpMultiplier,GameLocalization.Language));
             });
         }
