@@ -8,7 +8,7 @@ namespace IBM.Presentation.UI
     {
         Image fill,frame;
         RectTransform clip,track;
-        Vector2 minimum,maximum;
+        Vector2 minimum,maximum,originalMin,originalMax,minAnchor,maxAnchor;
         public static void Ensure(Image value)
         {
             if(value==null||value.GetComponent<SlicedBarFill>()!=null)return;
@@ -22,7 +22,8 @@ namespace IBM.Presentation.UI
         void Initialize(Image value)
         {
             fill=value;track=(RectTransform)value.transform.parent;frame=track.GetComponent<Image>();
-            var rect=value.rectTransform;minimum=rect.offsetMin;maximum=rect.offsetMax;
+            var rect=value.rectTransform;originalMin=rect.offsetMin;originalMax=rect.offsetMax;minAnchor=rect.anchorMin;maxAnchor=rect.anchorMax;
+            minimum=originalMin;maximum=originalMax;
             clip=new GameObject("FillClip",typeof(RectTransform),typeof(RectMask2D)).GetComponent<RectTransform>();
             clip.SetParent(track,false);clip.SetSiblingIndex(value.transform.GetSiblingIndex());
             clip.anchorMin=Vector2.zero;clip.anchorMax=Vector2.one;clip.offsetMin=minimum;clip.offsetMax=maximum;
@@ -35,6 +36,8 @@ namespace IBM.Presentation.UI
         void Refresh()
         {
             if(fill==null||clip==null)return;
+            minimum=Vector2.Scale(minAnchor,track.rect.size)+originalMin;
+            maximum=Vector2.Scale(maxAnchor-Vector2.one,track.rect.size)+originalMax;
             float height=Mathf.Max(0,track.rect.height+maximum.y-minimum.y);
             float width=Mathf.Max(0,track.rect.width+maximum.x-minimum.x);
             clip.anchorMin=clip.anchorMax=Vector2.zero;clip.pivot=Vector2.zero;
