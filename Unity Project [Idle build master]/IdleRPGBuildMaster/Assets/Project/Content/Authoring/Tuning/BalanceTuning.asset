@@ -718,3 +718,7 @@ MonoBehaviour:
     kind: 0
     coefficient: 40
     exponent: -1
+  - id: endless.economy.level_step
+    kind: 0
+    coefficient: 10
+    exponent: 0

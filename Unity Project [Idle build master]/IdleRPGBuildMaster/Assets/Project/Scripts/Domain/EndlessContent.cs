@@ -12,6 +12,16 @@ namespace IBM.Domain
         public static readonly ContentId StageId = new ContentId("location-09.endless");
         public static readonly ContentId GateId = new ContentId("location-08.boss");
         public const int MaxLevel = 1000000;
+        public const int CampaignItemLevel = 560;
+        // Continue campaign reward formulas in ten-level bands, with an authored step.
+        public static int EconomyLevel(int depth, BalanceCatalog balance)
+        {
+            if (depth < 1 || depth > MaxLevel) throw new ArgumentOutOfRangeException(nameof(depth));
+            double step = Tune(balance, "economy.level_step", 10).ToBoundedDouble();
+            if (step < 1 || step != Math.Truncate(step) || step > (int.MaxValue - CampaignItemLevel) / ((MaxLevel + 9) / 10))
+                throw new InvalidOperationException("Invalid endless economy level step.");
+            return checked(CampaignItemLevel + ((depth - 1) / 10 + 1) * (int)step);
+        }
         public static bool IsStage(ContentId id) => id == StageId;
         public static bool IsEnemy(ContentId id) => id.Value != null && id.Value.StartsWith("endless.", StringComparison.Ordinal);
         public static GameNumber Power(GameNumber value, int exponent)

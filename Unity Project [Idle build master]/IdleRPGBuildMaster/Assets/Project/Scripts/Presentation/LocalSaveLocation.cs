@@ -24,7 +24,7 @@ namespace IBM.Presentation
             }
 #endif
             // Owner approved a fresh profile for CollectionRules v4; prior saves remain untouched.
-            return Path.Combine(persistentDataPath, "saves-endless-v1");
+            return Path.Combine(persistentDataPath, "saves-endless-v2");
         }
 
         public static string ValidateOverride(string value)

@@ -2,7 +2,7 @@
 
 ## Late campaign / endless candidate — 2026-11-06
 
-Owner authorized implementation; current contract: Docs/BalanceWeek/LateCampaignEndless.md. Campaign 5–8 tuning, boss8 RP 1.2B, random endless templates using unchanged player powers, enemy power icons, hidden END collection (400 crystals / +100% EXP, then 100 crystals per 100 new levels) are implemented on feature/late-campaign-endless. Schema9 / CollectionRules5 / saves-endless-v1. Existing saves remain untouched. 140 scoped technical checks and runtime compilation are distinct from pending Unity visual acceptance and later bot balance calibration. Future encounter order must not be persisted. This supersedes the earlier planning-only state for this feature.
+Owner authorized implementation; current contract: Docs/BalanceWeek/LateCampaignEndless.md. Campaign 5–8 tuning, boss8 RP 1.2B, random endless templates using unchanged player powers, enemy power icons, hidden END collection (400 crystals / +100% EXP, then 100 crystals per 100 new levels) are implemented on feature/late-campaign-endless. Schema10 / CollectionRules5 / saves-endless-v2. Existing saves remain untouched. 259 scoped technical checks and runtime compilation are distinct from pending Unity visual acceptance and later bot balance calibration. Endless economy continues campaign square EXP and level-based flat/percentage affixes in ten-level bands. New item sale EXP equals one original enemy share of the encounter reward, stored at drop time for UI/manual/auto/offline/carryover. Future encounter order must not be persisted. This supersedes the earlier planning-only state for this feature.
 
 ## Коллекции v4 — 2026-11-05
 

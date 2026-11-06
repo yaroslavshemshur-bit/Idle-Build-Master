@@ -19,6 +19,7 @@ namespace IBM.Application
         public readonly string Slot, DefinitionId;
         public readonly ulong InstanceId;
         public readonly int Level;
+        public readonly GameNumber SaleExp;
         public readonly ItemRarity Rarity;
         public readonly bool Procedural;
         public readonly string SourceLocationId;
@@ -26,11 +27,11 @@ namespace IBM.Application
         public readonly IReadOnlyList<string> EffectIds;
         public EquippedItemData(string slot, string definitionId, ulong instanceId, int level,
             ItemRarity rarity, bool procedural, IReadOnlyList<EquipmentStatData> stats,
-            IReadOnlyList<string> effectIds,string sourceLocationId=null)
+            IReadOnlyList<string> effectIds,string sourceLocationId=null,GameNumber? saleExp=null)
         {
             Slot=slot; DefinitionId=definitionId; InstanceId=instanceId; Level=level;
             Rarity=rarity; Procedural=procedural;
-            SourceLocationId=sourceLocationId;
+            SourceLocationId=sourceLocationId; SaleExp=saleExp??EquipmentSaleRules.Quote(level);
             Stats=new List<EquipmentStatData>(stats).AsReadOnly();
             EffectIds=new List<string>(effectIds).AsReadOnly();
         }
@@ -78,7 +79,7 @@ namespace IBM.Application
                 var effects=new List<string>();
                 foreach(var id in definition.EffectIds)effects.Add(id.Value);
                 return new EquippedItemData(slot,item.DefinitionId.Value,item.InstanceId,
-                    item.ItemLevel,item.Rarity,item.Procedural,stats,effects,item.SourceLocationId.Value);
+                    item.ItemLevel,item.Rarity,item.Procedural,stats,effects,item.SourceLocationId.Value,EquipmentSaleRules.Quote(item));
         }
     }
 }

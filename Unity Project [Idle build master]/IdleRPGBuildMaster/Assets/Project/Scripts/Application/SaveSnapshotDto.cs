@@ -13,7 +13,19 @@ namespace IBM.Application
     [Serializable] public sealed class SlotDto { public string slot; public string instanceId; }
     [Serializable] public sealed class ItemDto
     { public string instanceId; public string definitionId; public string weaponKills; public int itemLevel; public string[] affixIds;
-      public bool procedural; public int rarity; public bool locked; public string sourceLocationId; }
+      public bool procedural; public int rarity; public bool locked; public string sourceLocationId;
+      public NumberDto saleExp;
+      public static NumberDto Sale(GameNumber? value) => value.HasValue ? new NumberDto {
+          coefficient=value.Value.Coefficient.ToString(CultureInfo.InvariantCulture),
+          exponent=value.Value.Exponent.ToString(CultureInfo.InvariantCulture) } : null;
+      public GameNumber? RestoreSale()
+      {
+          if (saleExp == null) return null;
+          var value=GameNumber.Parse(saleExp.coefficient,saleExp.exponent);
+          if(value.CompareTo(GameNumber.Zero)<0)throw new InvalidOperationException("Negative saved item sale EXP.");
+          return value;
+      }
+    }
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
@@ -56,7 +68,7 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 9;
+        public const int CurrentSchemaVersion = 10;
         public const int ExpansionSchemaVersion = 7;
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
@@ -256,7 +268,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             };
             int i = 0;
             foreach (var item in state.Run.Inventory) dto.inventory[i++] = new ItemDto { instanceId = S(item.InstanceId),
-                definitionId = item.DefinitionId.Value, weaponKills = S(item.WeaponKills), itemLevel = item.ItemLevel, affixIds = OrderedIds(item.AffixIds),
+                definitionId = item.DefinitionId.Value, weaponKills = S(item.WeaponKills), itemLevel = item.ItemLevel, saleExp = ItemDto.Sale(item.SaleExp), affixIds = OrderedIds(item.AffixIds),
                 procedural = item.Procedural, rarity = (int)item.Rarity, locked = item.Locked, sourceLocationId=item.SourceLocationId.Value };
             i = 0;
             foreach (var slot in state.Run.EquippedItems) dto.equippedItems[i++] = new SlotDto { slot = slot.Key, instanceId = S(slot.Value) };
@@ -357,7 +369,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             Add(run.PurchasedStats, purchasedStats);
             foreach (var item in inventory)
                 run.Inventory.Add(new ItemInstanceState { InstanceId = U(item.instanceId), DefinitionId = new ContentId(item.definitionId),
-                    WeaponKills = string.IsNullOrEmpty(item.weaponKills) ? 0 : L(item.weaponKills), ItemLevel = item.itemLevel, AffixIds = ParseIds(item.affixIds),
+                    WeaponKills = string.IsNullOrEmpty(item.weaponKills) ? 0 : L(item.weaponKills), ItemLevel = item.itemLevel, SaleExp = item.RestoreSale(), AffixIds = ParseIds(item.affixIds),
                     Procedural = item.procedural, Rarity = (ItemRarity)item.rarity, Locked = item.locked,SourceLocationId=Optional(item.sourceLocationId) });
             if(schemaVersion>=3)
             {

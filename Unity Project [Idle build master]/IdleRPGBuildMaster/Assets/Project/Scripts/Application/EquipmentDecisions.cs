@@ -5,7 +5,15 @@ namespace IBM.Application
 {
     public static class EquipmentSaleRules
     {
-        // Temporary owner-selected curve. All callers use this single replaceable rule.
+        public static GameNumber Quote(ItemInstanceState item)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            var value = item.SaleExp ?? Quote(item.ItemLevel);
+            if (value.CompareTo(GameNumber.Zero) < 0) throw new InvalidOperationException("Negative item sale EXP.");
+            return value;
+        }
+        // Legacy synthetic items without drop provenance retain their old quote.
+        // All production reward drops receive a durable per-enemy SaleExp.
         public static GameNumber Quote(int itemLevel)
         {if(itemLevel<1)throw new ArgumentOutOfRangeException(nameof(itemLevel));return GameNumber.FromInt64(itemLevel);}
     }
@@ -33,7 +41,7 @@ namespace IBM.Application
         public PendingEquipmentData(string runId,int count,EquippedItemData candidate,EquippedItemData current)
         {
             RunId=runId;Count=count;Candidate=candidate;Current=current;
-            SaleExp=candidate==null?GameNumber.Zero:EquipmentSaleRules.Quote(candidate.Level);
+            SaleExp=candidate==null?GameNumber.Zero:candidate.SaleExp;
             ContextId=runId+"|"+(candidate?.InstanceId??0)+"|"+(current?.InstanceId??0)+"|"+SaleExp;
         }
     }
@@ -76,7 +84,7 @@ namespace IBM.Application
             if(candidate==null)return "CandidateMissing";
             if(command.Sell)
             {
-                run.Exp=run.Exp.Add(EquipmentSaleRules.Quote(candidate.ItemLevel));
+                run.Exp=run.Exp.Add(EquipmentSaleRules.Quote(candidate));
                 run.Inventory.Remove(candidate);
             }
             else

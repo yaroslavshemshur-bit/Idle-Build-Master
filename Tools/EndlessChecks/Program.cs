@@ -157,4 +157,67 @@ foreach(int family in new[]{0,2}){
  }
  Check(hit,"direct hit fixture");
 }
+
+// Economy: depth bands, real reward generator, stored prices and both sale routes.
+var gear=new ProceduralGearGenerator(engine.Content,engine.Balance);
+var flat=engine.Content.Affixes.Values.First(x=>!x.Multiplier);
+var percent=engine.Content.Affixes.Values.First(x=>x.Multiplier);
+var campaign=engine.Content.Encounters[new ContentId("location-08.encounter-100")];
+Check(CatalogEncounterRewardPolicy.ComputeExp(campaign,Fresh(),engine.Content)==campaign.ExpBudget,"campaign EXP unchanged");
+foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
+ var s=Ready(depth);var prepared=factory.Prepare(s);s.Combat=prepared.Combat;
+ var encounter=engine.Content.Encounters[s.Combat.EncounterId];
+ int level=560+10*((depth-1)/10+1);
+ Check(EndlessContent.EconomyLevel(depth,engine.Balance)==level,"economy band "+depth);
+ var expected=GameNumber.FromInt64(level).Multiply(GameNumber.FromInt64(level)).Multiply(GameNumber.FromInt64(4));
+ Check(CatalogEncounterRewardPolicy.ComputeExp(encounter,s,engine.Content)==expected,"continued square EXP "+depth);
+ EncounterRewardPlan loot=null;RngStreamState lootStart=null;
+ for(ulong seed=1;seed<=100;seed++){
+  lootStart=SessionRandomState.Create(seed).Loot;loot=engine.Rewards.Resolve(encounter,s,Pcg32.Restore(lootStart.State,lootStart.Increment));
+  if(loot.Items.Count>0)break;
+ }
+ Check(loot.Items.Count>0&&loot.Items.All(i=>i.ItemLevel==level),"scaled loot level "+depth);
+ var price=expected.Divide(GameNumber.FromInt64(encounter.EnemyIds.Count));
+ Check(loot.Items.All(i=>i.SaleExp==price&&EquipmentSaleRules.Quote(i)==price),"drop equals one enemy EXP "+depth);
+ Check(gear.ResolveAffix(flat.Id,level).Amount.CompareTo(gear.ResolveAffix(flat.Id,560).Amount)>0,"flat growth "+depth);
+ Check(gear.ResolveAffix(percent.Id,level).Amount.CompareTo(gear.ResolveAffix(percent.Id,560).Amount)>0,"percent growth beyond 560 "+depth);
+ s.Random.Loot=lootStart.Copy();
+ foreach(var a in s.Combat.Actors.Where(a=>!a.IsHero)){a.Life=ActorLifeState.Dead;a.Hp=GameNumber.Zero;}
+ s.Combat.Active=false;s.Combat.PendingEvents.Clear();s.Run.AutoPush=true;
+ var auto=s.Copy();auto.Account.Shop.AutoSell=1;auto.Account.Shop.AutoSellBelowLevel=level+1;
+ var autoSession=engine.Restore(auto);autoSession.ResolveEncounterClear(engine.Rewards);
+ var total=expected.Add(price.Multiply(GameNumber.FromInt64(loot.Items.Count)));
+ Check(autoSession.CaptureAtSafePoint().Run.Exp==total&&autoSession.CaptureAtSafePoint().Run.Inventory.Count==0,"auto sale price "+depth);
+ var session=engine.Restore(s);session.ResolveEncounterClear(engine.Rewards);
+ var awarded=session.CaptureAtSafePoint();
+ var restored=GameSnapshotDto.FromState(awarded,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
+ Check(restored.Run.Inventory.All(i=>i.ItemLevel==level&&i.SaleExp==price),"inventory roundtrip "+depth);
+ var kept=restored.Run.Inventory[0];
+ restored.Account.LastReset=new ResetReceipt("receipt","old-run",restored.Run.RunId,GameNumber.Zero,GameNumber.Zero,1,
+  Array.Empty<ContentId>(),new[]{new ResetEquipmentOutcome(engine.Content.Items[kept.DefinitionId].Slot,kept,true)},0,false);
+ var receiptSaved=GameSnapshotDto.FromState(restored,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
+ Check(receiptSaved.Account.LastReset.Equipment[0].CopyItem().SaleExp==price,"reset receipt price roundtrip "+depth);
+ restored.Account.LastReset=null;
+
+ var pending=engine.Restore(restored).ReadPendingEquipment(engine.Balance);
+ Check(pending.SaleExp==price&&pending.Candidate.SaleExp==price,"UI sale quote "+depth);
+ // Bonuses/depth can change after the drop; they must not reprice an existing item.
+ restored.Account.ResetUpgrades[new ContentId("exp")]=5;
+ session=engine.Restore(restored);
+ foreach(var item in restored.Run.Inventory){
+  var current=session.CaptureAtSafePoint();
+  var result=session.Execute(new ResolveEquipmentCommand("sale-"+item.InstanceId,current.Revision,current.Run.RunId,item.InstanceId,true));
+  Check(result.Status==CommandStatus.Applied,"manual sale "+depth);
+ }
+ Check(session.CaptureAtSafePoint().Run.Exp==total,"manual/auto parity "+depth);
+ var batch=new OfflineRewardBatch{StageId=EndlessContent.StageId,Clears=1};batch.Items.Add(loot.Items[0]);
+ Check(OfflineBatchDto.From(batch).ToState().Items[0].SaleExp==price,"offline offer item price roundtrip "+depth);
+}
+{
+ var s=Ready(11);s.Combat=factory.Prepare(s).Combat;
+ var encounter=engine.Content.Encounters[s.Combat.EncounterId];
+ var exp=CatalogEncounterRewardPolicy.ComputeExp(encounter,s,engine.Content);
+ s.Run.EndlessLevel=1;
+ Check(CatalogEncounterRewardPolicy.ComputeExp(encounter,s,engine.Content)==exp,"reward follows saved encounter not selected frontier");
+}
 Console.WriteLine($"PASS {checks} technical checks; no bot balance run.");

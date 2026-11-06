@@ -6,6 +6,22 @@ namespace IBM.Application
 {
     public static class EndlessProgression
     {
+        // Prefer the saved encounter depth, never the new AutoPush frontier.
+        public static int RewardDepth(EncounterDefinition encounter, GameState state)
+        {
+            if (!encounter.Id.Value.StartsWith("endless.encounter.", StringComparison.Ordinal)) return 0;
+            int depth = 0;
+            if (state.Combat.EncounterId == encounter.Id)
+                foreach (var actor in state.Combat.Actors)
+                    if (!actor.IsHero)
+                    {
+                        if (depth != 0 && depth != actor.EndlessLevel) throw new InvalidOperationException("Mixed endless reward depths.");
+                        depth = actor.EndlessLevel;
+                    }
+            if (depth == 0 && EndlessContent.IsStage(state.Run.SelectedStageId)) depth = state.Run.EndlessLevel;
+            if (depth < 1 || depth > EndlessContent.MaxLevel) throw new InvalidOperationException("Missing endless reward depth.");
+            return depth;
+        }
         public static string Address(int level) => EndlessContent.StageId.Value + "@" + level.ToString(System.Globalization.CultureInfo.InvariantCulture);
         public static bool TryLevel(string address, out int level)
         { level=0;return address!=null&&address.StartsWith(EndlessContent.StageId.Value+"@",StringComparison.Ordinal)&&int.TryParse(address.Substring(address.IndexOf('@')+1),out level)&&level>=1&&level<=EndlessContent.MaxLevel; }

@@ -352,13 +352,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public ContentId DefinitionId { get; set; }
         public long WeaponKills {get; internal set;}
         public int ItemLevel { get; set; }
+        public GameNumber? SaleExp { get; set; }
         public ContentId[] AffixIds { get; set; } = Array.Empty<ContentId>();
         public bool Procedural { get; set; }
         public ItemRarity Rarity { get; set; }
         public bool Locked { get; set; }
         public ContentId SourceLocationId { get; set; }
         public ItemInstanceState Copy() => new ItemInstanceState { InstanceId = InstanceId, DefinitionId = DefinitionId,
-            WeaponKills = WeaponKills, ItemLevel = ItemLevel, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
+            WeaponKills = WeaponKills, ItemLevel = ItemLevel, SaleExp = SaleExp, AffixIds = (ContentId[])AffixIds.Clone(), Procedural = Procedural,
             Rarity = Rarity, Locked = Locked, SourceLocationId = SourceLocationId };
     }
     public enum ItemRarity { None, Common, Uncommon, Rare, Epic, Legendary, Godlike, Unique }
@@ -1544,6 +1545,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
         internal static void ValidateItemAffixes(ItemInstanceState item, ContentCatalog catalog)
         {
+            if (item.SaleExp.HasValue && item.SaleExp.Value.CompareTo(GameNumber.Zero) < 0)
+                throw new InvalidOperationException("Negative item sale EXP.");
             if (!item.Procedural)
             {
                 if (item.Rarity != ItemRarity.None || item.AffixIds.Length != 0)

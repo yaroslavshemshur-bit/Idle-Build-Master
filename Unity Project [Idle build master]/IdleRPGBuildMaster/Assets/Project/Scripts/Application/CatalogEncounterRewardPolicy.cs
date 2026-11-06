@@ -37,8 +37,11 @@ namespace IBM.Application
                     throw new InvalidOperationException("Encounter loot has no authored reward profile.");
                 return new EncounterRewardPlan(exp, items);
             }
-            foreach (var group in profile.Rolls)
+            int depth = EndlessProgression.RewardDepth(encounter, snapshot);
+            foreach (var authored in profile.Rolls)
             {
+                var group = depth == 0 ? authored : new RewardRollDefinition(authored.LootTableId, authored.Chance,
+                    authored.RollCount, EndlessContent.EconomyLevel(depth, _catalog.Balance), authored.Procedural, authored.RarityWeights);
                 var table = _catalog.LootTables[group.LootTableId];
                 for (int i = 0; i < group.RollCount; i++)
                 {
@@ -55,6 +58,9 @@ namespace IBM.Application
                             throw new InvalidOperationException("Procedural item generator returned a foreign item.");
                     }
                     else item = new ItemInstanceState { DefinitionId = itemId, ItemLevel = group.ItemLevel };
+                    // A drop is worth one original enemy's share of this encounter's EXP,
+                    // frozen with the bonuses active at award time (also used offline).
+                    item.SaleExp = exp.Divide(GameNumber.FromInt64(encounter.EnemyIds.Count));
                     items.Add(item);
                 }
             }
@@ -64,6 +70,13 @@ namespace IBM.Application
         internal static GameNumber ComputeExp(EncounterDefinition encounter, GameState snapshot, ContentCatalog catalog)
         {
             var exp = encounter.ExpBudget;
+            int depth = EndlessProgression.RewardDepth(encounter, snapshot);
+            if (depth != 0)
+            {
+                var level = GameNumber.FromInt64(EndlessContent.EconomyLevel(depth, catalog.Balance));
+                var baseline = GameNumber.FromInt64(EndlessContent.CampaignItemLevel);
+                exp = exp.Multiply(level.Multiply(level)).Divide(baseline.Multiply(baseline));
+            }
             exp=exp.Multiply(CollectionRules.FactorNumber(snapshot.Account,CollectionBonus.Exp));
             exp=exp.Multiply(ResetRules.ExpFactor(snapshot.Account));
             exp=exp.Multiply(ProgressExpRules.Factor(snapshot.Account));
