@@ -1700,6 +1700,7 @@
     {"key":"r05.short.amp.agi","text":"Amplifies Agility purchases with EXP"},
     {"key":"r05.short.dex","text":"Dexterity growth bought with EXP"},
     {"key":"r05.short.amp.dex","text":"Amplifies Dexterity purchases with EXP"},
+    {"key":"r05.short.item-stats","text":"Boosts ordinary stats on all items."},
     {"key":"reset.upgrade.item-stats.name","text":"Item stats"},
     {"key":"reset.upgrade.item-stats.description","text":"Each level adds +0.1 to the multiplier for flat and percentage bonuses on all items. Applies immediately to existing and future items. Unique properties are unaffected."},
     {"key":"reset.upgrade.exp.name","text":"EXP Multiplier"},

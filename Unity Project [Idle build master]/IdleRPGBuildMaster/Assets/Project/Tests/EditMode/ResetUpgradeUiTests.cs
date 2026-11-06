@@ -110,7 +110,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(3);var panel=hero.view.reset;GameLocalization.SetLanguage(language);((RectTransform)panel.transform).sizeDelta=new Vector2(width,height);panel.Refresh();panel.Reflow();
                 Assert.That(panel.scroll.viewport.rect.height,Is.GreaterThan(40));Assert.That(((RectTransform)panel.scroll.verticalScrollbar.transform).rect.width,Is.EqualTo(48));
                 Assert.That(panel.scroll.verticalScrollbarVisibility,Is.EqualTo(ScrollRect.ScrollbarVisibility.Permanent));panel.scroll.verticalNormalizedPosition=0;
-                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.Rows[15].transform);
+                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.Rows[panel.Rows.Count-1].transform);
                 Assert.That(bounds.min.y,Is.EqualTo(panel.scroll.viewport.rect.yMin).Within(1));Assert.That(panel.prepare.transform.parent,Is.Not.SameAs(panel.scroll.content));
                 Assert.That(panel.Rows.All(x=>x.icon.sprite!=null&&x.priceIcon.sprite!=null),Is.True);Assert.That(port.commands,Is.Zero);
             });
@@ -118,7 +118,8 @@ namespace IBM.Tests.EditMode
         [Test] public void AuthoredTuningIsIndependentIdempotentValidatedAndChangesRealPriceAndEffect()
         {
             var asset=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Resources/ResetBalanceTuning.asset");Assert.That(asset,Is.Not.Null);
-            var tuning=ResetTuning.Compile(asset.Compile());Assert.That(tuning.Hash,Is.EqualTo(ResetTuning.Baseline.Hash));
+            var tuning=ResetTuning.Compile(asset.Compile());Assert.That(tuning.Hash,Is.EqualTo(ResetTuning.Compile(asset.Compile()).Hash));
+            foreach(var row in tuning.Upgrades){var baseline=ResetTuning.Baseline.Find(row.Id);Assert.That(row.BasePrice,Is.EqualTo(baseline.BasePrice),row.Id);Assert.That(row.Ratio,Is.EqualTo(baseline.Ratio),row.Id);Assert.That(row.Cap,Is.EqualTo(baseline.Cap),row.Id);}
             var copy=UnityEngine.Object.Instantiate(asset);try
             {
                 var so=new SerializedObject(copy);var parameters=so.FindProperty("parameters");

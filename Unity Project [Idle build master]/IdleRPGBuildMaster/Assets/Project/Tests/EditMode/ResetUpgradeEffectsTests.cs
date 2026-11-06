@@ -134,7 +134,7 @@ namespace IBM.Tests.EditMode
             var s=StrongSession(auto,limit);var loop=Loop(s);CombatTimelineResult result=null;
             for(int i=0;i<15;i++){result=loop.Advance(SimDuration.FromSeconds(1));if(s.CaptureAtSafePoint().Run.StageRequiredClears.Count>0)break;}
             var state=s.CaptureAtSafePoint();Assert.That(state.Run.StageRequiredClears[content.Locations.Values.First().StageIds[1]],Is.EqualTo(count));
-            Assert.That(CollectionRules.Counter(state.Account,"C001"),Is.EqualTo(count));Assert.That(state.Run.Exp.CompareTo(GameNumber.Zero),Is.GreaterThan(0));
+            Assert.That(CollectionRules.Counter(state.Account,"W1"),Is.EqualTo(count));Assert.That(state.Run.Exp.CompareTo(GameNumber.Zero),Is.GreaterThan(0));
             Assert.That(result.OverkillPacket.IsZero,Is.True,"No packet escapes the synchronous transaction");
             var loaded=new GameSession(new UnityJsonSaveCodec().Decode(Encode(s),content,versions),content);Assert.That(loaded.CaptureAtSafePoint().Run.Exp,Is.EqualTo(state.Run.Exp));
         }
@@ -147,15 +147,15 @@ namespace IBM.Tests.EditMode
             // The last ordinary profile enters the mandatory boss, with no damage or reward for it.
             s=StrongSession(true,98,9,9);loop=Loop(s);for(int i=0;i<15;i++){loop.Advance(SimDuration.FromSeconds(1));if(content.Stages[s.CaptureAtSafePoint().Run.SelectedStageId].IsBossStage)break;}
             var state=s.CaptureAtSafePoint();Assert.That(content.Stages[state.Run.SelectedStageId].IsBossStage,Is.True);
-            Assert.That(state.Run.CompletedStages.Contains(state.Run.SelectedStageId),Is.False);Assert.That(CollectionRules.Counter(state.Account,"C003"),Is.Zero);
+            Assert.That(state.Run.CompletedStages.Contains(state.Run.SelectedStageId),Is.False);Assert.That(CollectionRules.Counter(state.Account,"B1"),Is.Zero);
         }
-        [Test] public void RewardUsesCreditedRunRecordAndOnlyClaimedCollectionMultiplier()
+        [Test] public void RewardUsesCreditedRunRecordAndCurrentCollectionsDoNotIncreaseRp()
         {
             var state=State(0);Set(state.Run,"HighestResetDepth",49);Assert.That(ResetRules.Reward(state),Is.EqualTo(GameNumber.Zero));
             Set(state.Run,"HighestResetDepth",50);Assert.That(ResetRules.Reward(state),Is.EqualTo(GameNumber.FromInt64(10)));
-            Set(state.Run,"HighestResetDepth",100);state.Account.CollectionCounters[new ContentId("C003")]=100;
+            Set(state.Run,"HighestResetDepth",100);state.Account.CollectionCounters[new ContentId("B1")]=100;
             Assert.That(ResetRules.Reward(state),Is.EqualTo(GameNumber.FromInt64(100)),"Unclaimed rewards are excluded");
-            state.Account.CollectionClaims[new ContentId("C003")]=1;Assert.That(ResetRules.Reward(state),Is.EqualTo(GameNumber.FromInt64(102)));
+            state.Account.CollectionClaims[new ContentId("B1")]=1;Assert.That(ResetRules.Reward(state),Is.EqualTo(GameNumber.FromInt64(100)));
             // Selection alone never credits current-run depth.
             state=State(0);Set(state.Run,"SelectedStageId",content.Locations.Values.First().StageIds[7]);
             Assert.That(new GameSession(state,content).ReadResetScreen().Reward.IsZero,Is.True);
@@ -172,7 +172,7 @@ namespace IBM.Tests.EditMode
             var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));
             var expected=policy.Resolve(content.Encounters[stage.EncounterIds[9]],state,Pcg32.Restore(state.Random.Loot.State,state.Random.Loot.Increment)).ExpGranted;
             var clear=s.ResolveEncounterClear(policy);Assert.That(clear.StageCompleted,Is.True);Assert.That(clear.ExpGranted,Is.EqualTo(expected));
-            state=s.CaptureAtSafePoint();Assert.That(state.Run.StageRequiredClears[stage.Id],Is.EqualTo(1));Assert.That(CollectionRules.Counter(state.Account,"C001"),Is.EqualTo(1));
+            state=s.CaptureAtSafePoint();Assert.That(state.Run.StageRequiredClears[stage.Id],Is.EqualTo(1));Assert.That(CollectionRules.Counter(state.Account,"W1"),Is.EqualTo(1));
             Assert.That(state.Account.ResetUnlocked,Is.True);Assert.That(state.Run.HighestResetDepth,Is.EqualTo(56));
             Assert.That(state.Run.PendingPowerChoiceMilestones.Contains(new ContentId("location-01.normal-choice")),Is.True);
             Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P008")),Is.True);

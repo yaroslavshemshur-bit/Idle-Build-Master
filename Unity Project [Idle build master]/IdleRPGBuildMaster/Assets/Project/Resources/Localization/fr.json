@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"r05.short.item-stats","text":"Améliore les caractéristiques ordinaires de tous les objets."},
     {"key":"reset.upgrade.item-stats.name","text":"Statistiques des objets"},
     {"key":"reset.upgrade.item-stats.description","text":"Chaque niveau ajoute 0,1 au multiplicateur des bonus fixes et en pourcentage de tous les objets. S'applique immédiatement aux objets actuels et futurs. Les propriétés uniques restent inchangées."},
     {"key": "location-09", "text": "Zone infinie"},

@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"r05.short.item-stats","text":"Mejora los atributos normales de todos los objetos."},
     {"key":"reset.upgrade.item-stats.name","text":"Estadísticas de objetos"},
     {"key":"reset.upgrade.item-stats.description","text":"Cada nivel añade 0,1 al multiplicador de las bonificaciones fijas y porcentuales de todos los objetos. Se aplica de inmediato a los objetos actuales y futuros. No afecta a las propiedades únicas."},
     {"key": "location-09", "text": "Zona infinita"},

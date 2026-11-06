@@ -27,7 +27,7 @@ namespace IBM.Tests.EditMode
             Set(a,"HeroWasDowned",true);Set(a,"ResetUnlocked",true);
             a.DiscoveredStages.Add(content.StartingStageId);
             for(int i=1;i<=4;i++)a.DefeatedBosses.Add(new ContentId("location-0"+i+".boss"));
-            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
+            a.CollectionCounters[new ContentId("E1")]=100;a.CollectionClaims[new ContentId("E1")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
             return new GameState(a,new RunState("reset-run",content.StartingStageId),new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
         }
         PurchaseResetUpgradeCommand Buy(GameSession s,string id,int batch=1,int? level=null,string op=null)=>
@@ -66,7 +66,7 @@ namespace IBM.Tests.EditMode
             foreach(string id in new[]{"str","vit","agi","dex","choices","compression","overkill","amp.str","amp.vit","amp.agi","amp.dex"})Assert.That(ResetRules.Accessible(a,ResetRules.Find(id)),Is.True,id);
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.False);a.ResetUpgrades[new ContentId("overkill")]=1;
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.True);
-            a.CollectionCounters[new ContentId("C002")]=100;a.CollectionClaims[new ContentId("C002")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
+            a.CollectionCounters[new ContentId("E1")]=100;a.CollectionClaims[new ContentId("E1")]=3;a.Rewards.CollectionTiers=3;a.Rewards.PaidCollections=3;a.Rewards.Balance=30;
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("equipment")),Is.True);Assert.That(ResetRules.Level(a,"equipment"),Is.Zero);
         }
         [Test] public void DuplicateStaleWrongRunInvalidAndLockedCommandsCannotSpend()
@@ -145,7 +145,7 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void CombatRewardsAndOfflineRewardsUseNewExpFactorOnce()
         {
-            var state=State();var encounter=content.Encounters.Values.First();var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));
+            var state=State();var encounter=content.Encounters[content.Stages[content.StartingStageId].EncounterIds[0]];var policy=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));
             var before=policy.Resolve(encounter,state,new Pcg32(1,3)).ExpGranted;
             state.Account.ResetUpgrades[new ContentId("exp")]=2;
             Assert.That(policy.Resolve(encounter,state,new Pcg32(1,3)).ExpGranted,Is.EqualTo(before.Multiply(GameNumber.FromInt64(3))));
