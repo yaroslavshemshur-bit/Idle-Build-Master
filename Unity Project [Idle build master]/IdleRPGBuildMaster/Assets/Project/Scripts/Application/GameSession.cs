@@ -482,7 +482,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public UnequipItemCommand(string operationId, long expectedRevision, string slot)
             : base(operationId, expectedRevision) => Slot = slot;
     }
-#if UNITY_EDITOR || DEBUG
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
     public sealed class DevelopmentGrantCommand : GameCommand
     {
         public bool Crystals { get; }
@@ -1514,7 +1514,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 return null;
             }
             if (command is SetItemLockCommand)return "ItemLockUnavailable";
-#if UNITY_EDITOR || DEBUG
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
             if(command is DevelopmentGrantCommand grant)
             {
                 if(grant.Amount<=0)return "InvalidAmount";

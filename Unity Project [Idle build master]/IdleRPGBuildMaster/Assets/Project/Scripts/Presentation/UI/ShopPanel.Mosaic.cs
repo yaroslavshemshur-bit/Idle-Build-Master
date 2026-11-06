@@ -102,7 +102,7 @@ namespace IBM.Presentation.UI
             gemsTabLabel.color=Ink(bundles?"756052":"3B2A2B");bundlesTabLabel.color=Ink(bundles?"3B2A2B":"756052");
             // Relic cards keep their original 3x reference typography.
             float units=bundles?3:1;
-            DesignRect(storeRows,0,0,374*units,1010*units);
+            DesignRect(storeRows,0,0,374*units,(bundles?644:956)*units);
             storeRows.localScale=Vector3.one/units;
         }
 

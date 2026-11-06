@@ -92,9 +92,11 @@ namespace IBM.Presentation.UI
                 if (UnityEngine.Application.isPlaying) Destroy(child); else DestroyImmediate(child);
             }
             noAdsPurchase=null;noAdsRestore=null;noAdsPrice=null;noAdsDescription=null;
+            dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=null;
             float units=bundles?3:1;
             offersRoot=Node("Offers",storeRows);DesignRect(offersRoot,0,0,374*units,644*units);
-            BuildDailyTiles(units);storeScroll.StopMovement();storeScroll.verticalNormalizedPosition=1;
+            if(!bundles)BuildDailyTiles(units);
+            storeScroll.StopMovement();storeScroll.verticalNormalizedPosition=1;
             if(bundles)
             {
                 for(int i=0;i<BundleOffers.Length;i++) RelicRow(i);

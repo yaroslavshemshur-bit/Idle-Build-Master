@@ -69,6 +69,7 @@ namespace IBM.Presentation.UI
             dailyAdText.text=r.ActiveClaimed?Daily("claimed"):pending?Daily("check"):busy?Daily("checking"):OwnsNoAds?Daily("claim"):Daily("watch");
             dailyAd.interactable=!r.ActiveClaimed&&!busy&&(pending||port.AdAvailable);
             dailyAbandon.gameObject.SetActive(pending&&ads.Attempt.Placement=="daily.crystals");dailyAbandon.interactable=pending&&ads.Attempt.CanAbandon;
+            storeRows.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,dailyAbandon.gameObject.activeSelf?1002:956);
             dailyState.text=pending?Daily("pending"):!string.IsNullOrEmpty(DailyPort.RewardsError)?Daily("time.required"):!port.AdAvailable&&!r.ActiveClaimed?Daily("unavailable"):!string.IsNullOrEmpty(port.AdError)?ErrorText(port.AdError):Daily("utc");
         }
         void TreasuryBadge(Transform parent,bool visible)

@@ -292,6 +292,7 @@ namespace IBM.Tests.EditMode
             Assert.That(scroll.vertical,Is.True);Assert.That(scroll.horizontal,Is.False);
             Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
             var daily=scroll.content.Find("FreeCrystals");
+            Assert.That(scroll.content.rect.height,Is.EqualTo(956));
             Assert.That(daily.Find("Achievements"),Is.Null);
             var free=(RectTransform)daily.Find("DailyFree");var video=(RectTransform)daily.Find("DailyAdvertisement");
             Assert.That(free.anchoredPosition.y,Is.EqualTo(video.anchoredPosition.y));
@@ -311,6 +312,8 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.confirmCrystal.transform.parent,Is.SameAs(shop.confirm.transform));
             var controls=shop.storefront.GetComponentsInChildren<Button>(true);
             controls.Single(button=>button.name=="BundleOffers").onClick.Invoke();
+            Assert.That(scroll.content.Find("FreeCrystals"),Is.Null,"Daily rewards belong only to the Crystals tab");
+            Assert.That(scroll.content.rect.height*scroll.content.localScale.y,Is.EqualTo(644).Within(.01f));
             Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(label=>label.text=="$40"),Is.True);
             var pass=shop.storefront.GetComponentsInChildren<Image>().Single(image=>image.name=="Offer_ad-shield");
             Assert.That(pass.GetComponentsInChildren<Image>().Single(image=>image.name=="Illustration").sprite,Is.Not.Null);
