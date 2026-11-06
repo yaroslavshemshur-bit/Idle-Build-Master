@@ -82,12 +82,14 @@ namespace IBM.Presentation.UI
         float ArrangeEquipmentRow(EquipmentPreview slot,float width)
         {
             float chanceWidth=Mathf.Clamp(width*.30f,180,280),chanceX=width-24-chanceWidth,nameX=140;
-            float nameWidth=Mathf.Max(60,chanceX-20-nameX);
+            float checkWidth=slot.selectionBox!=null?116:0;
+            float nameWidth=Mathf.Max(60,chanceX-checkWidth-20-nameX);
             float height=Mathf.Max(136,Mathf.Max(slot.name.GetPreferredValues(slot.name.text,nameWidth,0).y,
                 slot.chance.GetPreferredValues(slot.chance.text,chanceWidth,0).y)+32);
             slot.root.GetComponent<LayoutElement>().preferredHeight=height;
             Top(slot.icon.rectTransform,24,(height-96)/2,96,96);
             Top(slot.name.rectTransform,nameX,16,nameWidth,height-32);
+            if(slot.selectionBox!=null)Top(slot.selectionBox.rectTransform,chanceX-116,(height-96)/2,96,96);
             Top(slot.chance.rectTransform,chanceX,16,chanceWidth,height-32);return height;
         }
         void ArrangeResultContent(float width)

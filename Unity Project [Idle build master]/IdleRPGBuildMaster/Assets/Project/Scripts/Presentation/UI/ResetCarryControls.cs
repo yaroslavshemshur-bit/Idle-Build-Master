@@ -70,11 +70,22 @@ namespace IBM.Presentation.UI
         }
         void BindCarryItem(EquipmentPreview preview,EquippedItemData item)
         {
+            if(preview.selectionBox==null)
+            {
+                preview.selectionBox=Instantiate(rowPrefab.selectionBox,preview.root);
+                preview.selectionBox.name="CarrySelection";preview.selectionBox.raycastTarget=false;
+                preview.checkmark=preview.selectionBox.transform.Find("Checkmark")?.GetComponent<Image>();
+                if(preview.checkmark==null)preview.checkmark=Instantiate(rowPrefab.checkmark,preview.selectionBox.transform);
+                preview.checkmark.raycastTarget=false;
+            }
+            preview.selectionBox.gameObject.SetActive(item!=null);
+            preview.checkmark.gameObject.SetActive(item!=null&&Data.CarrySelected.Contains(item.InstanceId));
+            preview.selectionBox.color=item!=null&&Data.CarrySelected.Contains(item.InstanceId)?new Color(.85f,1,.8f):Color.white;
             var b=preview.chance.GetComponent<Button>()??preview.chance.gameObject.AddComponent<Button>();b.targetGraphic=preview.chance;preview.chance.raycastTarget=true;
             b.onClick.RemoveAllListeners();b.interactable=item!=null&&port is ICarryScreenPort;
             var guard=b.GetComponent<ResetPurchaseGuard>()??b.gameObject.AddComponent<ResetPurchaseGuard>();guard.Bind(Data.ContextId);
             if(item==null)return;bool chosen=Data.CarrySelected.Contains(item.InstanceId);string run=Data.RunId;ulong id=item.InstanceId;
-            preview.chance.text=(chosen?"✓ ":"")+F("r06.chance",Chance(chosen?1:Data.Retention));
+            preview.chance.text=F("r06.chance",Chance(chosen?1:Data.Retention));
             b.onClick.AddListener(()=>{if(!guard.Consume())return;SetCarryItem(run,id,!chosen);});
         }
         public void SetCarryItem(string run,ulong id,bool chosen)
