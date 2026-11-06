@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "增加本次运行中用经验值购买的所有力量增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "增加本次运行中用经验值购买的所有活力增长。立即适用于之前和将来的购买。初始值和物品奖励不会放大。保留剩余生命值的比例。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "增加本次运行中用 EXP 购买的所有敏捷增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "增加本次运行中用经验值购买的所有敏捷增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
     {"key":"N03.unlock","text":"承受一次使你损失至少一半最大生命值的攻击并存活。"},
     {"key":"N07","text":"猎人印记"},
-    {"key":"N07.description","text":"灵巧 ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.description","text":"灵巧 ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.4%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.dex.format","text":"灵巧 ×{magnitude}."},
-    {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.4%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.unlock","text":"对同一目标连续命中12次普通攻击。"},
     {"key":"N59","text":"遗忘封印"},
     {"key":"N59.description","text":"灵巧 ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"采石场监工 {count}/1"},
     {"key": "r03.total.multiplier", "text": "总倍率"},
     {"key":"shop.product.auto-sell.name","text":"自动出售"},
-    {"key":"shop.product.auto-sell.description","text":"自动出售低于指定等级的掉落装备，包括独特装备。购买状态和等级设置在重置后保留。"},
+    {"key":"shop.product.auto-sell.description","text":"自动出售低于所选等级的普通类型物品。重置后保留设置。\n独特物品永远不会被自动出售。"},
     {"key":"shop.auto-sell.level","text":"出售低于此等级的装备"},
     {"key":"shop.auto-sell.off","text":"0：关闭"},
     {"key":"equipment.rarity.Unique","text":"独特"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"购买后可设置等级"},
     {"key":"shop.auto-sell.locked","text":"未解锁"},
     {"key":"shop.auto-sell.available","text":"永久解锁"},
-    {"key": "N40.bleed.description", "text": "流血：在3秒内造成原始攻击伤害的10%，无视格挡。再次施加会刷新效果。"}
+    {"key": "N40.bleed.description", "text": "流血：在3秒内造成原始攻击伤害的10%，无视格挡。再次施加会刷新效果。"},
+    {"key": "stat.purchase.count", "text": "EXP购买次数"},
+    {"key": "stat.purchase.power", "text": "购买次数指数加成"},
+    {"key": "stat.purchase.result", "text": "购买贡献"},
+    {"key": "stat.starting", "text": "初始值"},
+    {"key": "stat.after.additions", "text": "加算后的总倍率"},
+    {"key": "stat.purchase.note", "text": "购买指数已计入购买成长，不包含在总倍率中。"},
+    {"key": "stat.condition.missing.hp", "text": "根据敌人已损失的生命值"},
+    {"key": "stat.condition.active", "text": "效果持续期间"},
+    {"key": "stat.replacement", "text": "将最小值替换为"},
+    {"key": "stat.formula", "text": "基础公式"},
+    {"key": "stat.derived.note", "text": "主要属性已包含其加成。以下仅列出对此衍生属性的直接影响。"},
+    {"key": "exp.sources.scope", "text": "战斗EXP倍率。物品出售不使用此倍率。离线效率和时间上限另行计算。"},
+    {"key": "exp.progress", "text": "世界进度"},
+    {"key": "exp.boost", "text": "临时EXP加成"},
+    {"key": "shop.product.unique.name", "text": "独特发现"},
+    {"key": "shop.product.unique.description", "text": "永久将掉落物品的独特类型概率翻倍：5% → 10%。颜色稀有度单独抽取。"},
+    {"key": "autosell.unique.safe", "text": "独特物品永远不会被自动出售"},
+    {"key": "reset.linear.description", "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"}
   ]
 }

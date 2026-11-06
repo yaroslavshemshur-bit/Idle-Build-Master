@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "Augmente toute croissance de force achetée avec de l'EXP au cours de cette série. S'applique immédiatement aux achats antérieurs et futurs. Les valeurs de départ et les bonus d'objet ne sont pas amplifiés."
+      "text": "Multiplie toute la statistique concernée après la valeur initiale, les achats, les ajouts fixes et les conversions, équipement compris. Effet immédiat."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "Augmente toute croissance de vitalité achetée avec de l'EXP dans cette partie. S'applique immédiatement aux achats antérieurs et futurs. Les valeurs de départ et les bonus d’objets ne sont pas amplifiés. La proportion de santé restante est préservée."
+      "text": "Multiplie toute la statistique concernée après la valeur initiale, les achats, les ajouts fixes et les conversions, équipement compris. Effet immédiat."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "Augmente toute la croissance d'Agilité achetée avec de l'EXP dans cette partie. S'applique immédiatement aux achats antérieurs et futurs. Les valeurs de départ et les bonus d'objet ne sont pas amplifiés."
+      "text": "Multiplie toute la statistique concernée après la valeur initiale, les achats, les ajouts fixes et les conversions, équipement compris. Effet immédiat."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "Augmente toute croissance de dextérité achetée avec de l'EXP dans cette partie. S'applique immédiatement aux achats antérieurs et futurs. Les valeurs de départ et les bonus d'objet ne sont pas amplifiés."
+      "text": "Multiplie toute la statistique concernée après la valeur initiale, les achats, les ajouts fixes et les conversions, équipement compris. Effet immédiat."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"Si le héros commence le combat avec tous ses PV, le premier coup reçu retire au plus 25 % de ses PV maximum."},
     {"key":"N03.unlock","text":"Survivez à un coup qui retire au moins la moitié de vos PV maximum."},
     {"key":"N07","text":"Marque du chasseur"},
-    {"key":"N07.description","text":"Dextérité ×2. Quatre attaques normales qui touchent la même cible lui retirent en plus 0,05 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
+    {"key":"N07.description","text":"Dextérité ×2. Quatre attaques normales qui touchent la même cible lui retirent en plus 0,4 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
     {"key":"N07.dex.format","text":"Dextérité ×{magnitude}."},
-    {"key":"N07.mark.format","text":"Quatre attaques normales qui touchent la même cible lui retirent en plus 0,05 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
+    {"key":"N07.mark.format","text":"Quatre attaques normales qui touchent la même cible lui retirent en plus 0,4 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
     {"key":"N07.unlock","text":"Touchez la même cible 12 fois de suite avec des attaques normales."},
     {"key":"N59","text":"Sceau de l’oubli"},
     {"key":"N59.description","text":"Dextérité ×2. Le cinquième coup porté à un ennemi doté d’au moins deux pouvoirs passifs en désactive un jusqu’à la fin du combat."},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicateur total"},
     {"key":"shop.product.auto-sell.name","text":"Vente automatique"},
-    {"key":"shop.product.auto-sell.description","text":"Vend automatiquement le butin sous le niveau choisi, objets uniques compris. L’achat et le seuil sont conservés après une réinitialisation."},
+    {"key":"shop.product.auto-sell.description","text":"Vend automatiquement les objets ordinaires sous le niveau choisi. Le réglage persiste après réinitialisation.\nLes objets uniques ne sont jamais vendus automatiquement."},
     {"key":"shop.auto-sell.level","text":"Vendre sous le niveau"},
     {"key":"shop.auto-sell.off","text":"0 — désactivée"},
     {"key":"equipment.rarity.Unique","text":"Unique"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"Réglez le seuil après l’achat"},
     {"key":"shop.auto-sell.locked","text":"Indisponible"},
     {"key":"shop.auto-sell.available","text":"Débloquée définitivement"},
-    {"key": "N40.bleed.description", "text": "Saignement : 10% des dégâts initiaux en 3 secondes, sans tenir compte du blocage. Une nouvelle application renouvelle l’effet."}
+    {"key": "N40.bleed.description", "text": "Saignement : 10% des dégâts initiaux en 3 secondes, sans tenir compte du blocage. Une nouvelle application renouvelle l’effet."},
+    {"key": "stat.purchase.count", "text": "Achats en EXP"},
+    {"key": "stat.purchase.power", "text": "Bonus d’exposant des achats"},
+    {"key": "stat.purchase.result", "text": "Apport des achats"},
+    {"key": "stat.starting", "text": "Valeur initiale"},
+    {"key": "stat.after.additions", "text": "Multiplicateur total après les ajouts"},
+    {"key": "stat.purchase.note", "text": "L’exposant est déjà inclus dans la croissance des achats et ne fait pas partie du multiplicateur total."},
+    {"key": "stat.condition.missing.hp", "text": "selon les PV manquants de l’ennemi"},
+    {"key": "stat.condition.active", "text": "pendant l’effet"},
+    {"key": "stat.replacement", "text": "Remplace le minimum par"},
+    {"key": "stat.formula", "text": "Formule de base"},
+    {"key": "stat.derived.note", "text": "Les attributs principaux incluent déjà leurs bonus. Seuls les effets directs sur cette statistique sont indiqués ci-dessous."},
+    {"key": "exp.sources.scope", "text": "Multiplicateur d’EXP de combat. La vente d’objets ne l’utilise pas. L’efficacité et la durée hors ligne s’appliquent séparément."},
+    {"key": "exp.progress", "text": "Progression du monde"},
+    {"key": "exp.boost", "text": "Bonus d’EXP temporaire"},
+    {"key": "shop.product.unique.name", "text": "Trouvailles uniques"},
+    {"key": "shop.product.unique.description", "text": "Double définitivement la chance d’un type unique parmi les objets trouvés : 5% → 10%. La rareté de couleur est tirée séparément."},
+    {"key": "autosell.unique.safe", "text": "Les objets uniques ne sont jamais vendus automatiquement"},
+    {"key": "reset.linear.description", "text": "Multiplie toute la statistique concernée après la valeur initiale, les achats, les ajouts fixes et les conversions, équipement compris. Effet immédiat."}
   ]
 }

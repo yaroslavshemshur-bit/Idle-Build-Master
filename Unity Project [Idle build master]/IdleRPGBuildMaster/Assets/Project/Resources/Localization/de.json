@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "Erhöht alle mit EXP gekauften Stärkezuwächse in diesem Lauf. Gilt sofort für frühere und zukünftige Einkäufe. Startwerte und Gegenstandsboni werden nicht verstärkt."
+      "text": "Multipliziert den gesamten zugehörigen Wert nach Startwert, Käufen, flachen Boni und Umwandlungen, einschließlich Ausrüstung. Wirkt sofort."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "Erhöht das gesamte mit EXP erworbene Vitalitätswachstum in diesem Lauf. Gilt sofort für frühere und zukünftige Einkäufe. Startwerte und Gegenstandsboni werden nicht erhöht. Der Anteil der verbleibenden Gesundheit bleibt erhalten."
+      "text": "Multipliziert den gesamten zugehörigen Wert nach Startwert, Käufen, flachen Boni und Umwandlungen, einschließlich Ausrüstung. Wirkt sofort."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "Erhöht das gesamte mit EXP erworbene Beweglichkeitswachstum in diesem Lauf. Gilt sofort für frühere und zukünftige Einkäufe. Startwerte und Gegenstandsboni werden nicht erhöht."
+      "text": "Multipliziert den gesamten zugehörigen Wert nach Startwert, Käufen, flachen Boni und Umwandlungen, einschließlich Ausrüstung. Wirkt sofort."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "Erhöht alle mit EXP erworbenen Geschicklichkeitszuwächse in diesem Lauf. Gilt sofort für frühere und zukünftige Einkäufe. Startwerte und Gegenstandsboni werden nicht erhöht."
+      "text": "Multipliziert den gesamten zugehörigen Wert nach Startwert, Käufen, flachen Boni und Umwandlungen, einschließlich Ausrüstung. Wirkt sofort."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"Bei vollen LP zu Kampfbeginn kostet der erste eingehende Treffer höchstens 25% der maximalen LP."},
     {"key":"N03.unlock","text":"Überlebe einen Treffer, der mindestens die Hälfte deiner maximalen LP kostet."},
     {"key":"N07","text":"Jägermal"},
-    {"key":"N07.description","text":"Geschicklichkeit ×2. Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,05% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
+    {"key":"N07.description","text":"Geschicklichkeit ×2. Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,4% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
     {"key":"N07.dex.format","text":"Geschicklichkeit ×{magnitude}."},
-    {"key":"N07.mark.format","text":"Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,05% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
+    {"key":"N07.mark.format","text":"Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,4% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
     {"key":"N07.unlock","text":"Triff dasselbe Ziel zwölfmal in Folge mit normalen Angriffen."},
     {"key":"N59","text":"Siegel des Vergessens"},
     {"key":"N59.description","text":"Geschicklichkeit ×2. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Kräften unterdrückt eine davon bis zum Kampfende."},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"Steinbruchaufseher {count}/1"},
     {"key": "r03.total.multiplier", "text": "Gesamtmultiplikator"},
     {"key":"shop.product.auto-sell.name","text":"Automatisch verkaufen"},
-    {"key":"shop.product.auto-sell.description","text":"Verkauft Beute unter der gewählten Stufe automatisch, auch einzigartige Gegenstände. Kauf und Grenzwert bleiben nach einem Reset erhalten."},
+    {"key":"shop.product.auto-sell.description","text":"Verkauft gewöhnliche Gegenstände unter der gewählten Stufe automatisch. Die Einstellung bleibt nach einem Reset erhalten.\nEinzigartige Gegenstände werden niemals automatisch verkauft."},
     {"key":"shop.auto-sell.level","text":"Verkaufen unter Stufe"},
     {"key":"shop.auto-sell.off","text":"0 — aus"},
     {"key":"equipment.rarity.Unique","text":"Einzigartig"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"Grenzwert nach dem Kauf einstellen"},
     {"key":"shop.auto-sell.locked","text":"Nicht verfügbar"},
     {"key":"shop.auto-sell.available","text":"Dauerhaft freigeschaltet"},
-    {"key": "N40.bleed.description", "text": "Blutung: 10% des ursprünglichen Trefferschadens über 3 Sekunden, umgeht Block. Erneutes Auslösen erneuert den Effekt."}
+    {"key": "N40.bleed.description", "text": "Blutung: 10% des ursprünglichen Trefferschadens über 3 Sekunden, umgeht Block. Erneutes Auslösen erneuert den Effekt."},
+    {"key": "stat.purchase.count", "text": "EXP-Käufe"},
+    {"key": "stat.purchase.power", "text": "Exponentbonus der Käufe"},
+    {"key": "stat.purchase.result", "text": "Beitrag der Käufe"},
+    {"key": "stat.starting", "text": "Startwert"},
+    {"key": "stat.after.additions", "text": "Gesamtmultiplikator nach Additionen"},
+    {"key": "stat.purchase.note", "text": "Der Kaufexponent ist bereits im Kaufwachstum enthalten und zählt nicht zum Gesamtmultiplikator."},
+    {"key": "stat.condition.missing.hp", "text": "nach fehlenden Gegner-LP"},
+    {"key": "stat.condition.active", "text": "solange aktiv"},
+    {"key": "stat.replacement", "text": "Ersetzt Minimum durch"},
+    {"key": "stat.formula", "text": "Basisformel"},
+    {"key": "stat.derived.note", "text": "Hauptwerte enthalten ihre Boni bereits. Unten stehen nur direkte Änderungen dieses abgeleiteten Werts."},
+    {"key": "exp.sources.scope", "text": "Multiplikator für Kampf-EXP. Gegenstandsverkäufe nutzen ihn nicht. Offline-Effizienz und Zeitlimit gelten separat."},
+    {"key": "exp.progress", "text": "Weltfortschritt"},
+    {"key": "exp.boost", "text": "Temporärer EXP-Bonus"},
+    {"key": "shop.product.unique.name", "text": "Einzigartige Funde"},
+    {"key": "shop.product.unique.description", "text": "Verdoppelt dauerhaft die Chance auf einzigartige Gegenstände unter allen Funden: 5% → 10%. Die Farbrarität wird separat gewürfelt."},
+    {"key": "autosell.unique.safe", "text": "Einzigartige Gegenstände werden niemals automatisch verkauft"},
+    {"key": "reset.linear.description", "text": "Multipliziert den gesamten zugehörigen Wert nach Startwert, Käufen, flachen Boni und Umwandlungen, einschließlich Ausrüstung. Wirkt sofort."}
   ]
 }

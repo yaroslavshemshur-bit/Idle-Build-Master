@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "이번 실행에서 경험치로 구입한 모든 힘 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "이번 실행에서 EXP로 구매한 모든 활력 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다. 남은 체력의 비율은 유지됩니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "이 실행에서 EXP로 구매한 모든 민첩성 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "이번 실행에서 EXP로 구매한 모든 민첩 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"최대 HP로 전투를 시작하면 첫 피격으로 잃는 HP가 최대 HP의 25%를 넘지 않습니다."},
     {"key":"N03.unlock","text":"한 번의 피격으로 최대 HP의 절반 이상을 잃고 살아남으세요."},
     {"key":"N07","text":"사냥꾼의 표식"},
-    {"key":"N07.description","text":"손재주 ×2. 같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.description","text":"손재주 ×2. 같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.4%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
     {"key":"N07.dex.format","text":"손재주 ×{magnitude}."},
-    {"key":"N07.mark.format","text":"같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.mark.format","text":"같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.4%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
     {"key":"N07.unlock","text":"같은 대상에 일반 공격을 12회 연속 명중시키세요."},
     {"key":"N59","text":"망각의 봉인"},
     {"key":"N59.description","text":"손재주 ×2. 지속 능력이 두 개 이상인 적에게 다섯 번째로 명중하면 전투 종료까지 능력 하나를 봉인합니다."},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"채석장 감독관 {count}/1"},
     {"key": "r03.total.multiplier", "text": "총 배율"},
     {"key":"shop.product.auto-sell.name","text":"자동 판매"},
-    {"key":"shop.product.auto-sell.description","text":"지정 레벨 미만으로 획득한 장비를 고유 장비까지 자동 판매합니다. 구매 상태와 기준 레벨은 초기화 후에도 유지됩니다."},
+    {"key":"shop.product.auto-sell.description","text":"선택한 레벨 미만의 일반 아이템을 자동 판매합니다. 초기화 후에도 설정이 유지됩니다.\n고유 아이템은 절대 자동 판매되지 않습니다."},
     {"key":"shop.auto-sell.level","text":"이 레벨 미만 판매"},
     {"key":"shop.auto-sell.off","text":"0 — 끄기"},
     {"key":"equipment.rarity.Unique","text":"고유"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"구매 후 기준 레벨 설정"},
     {"key":"shop.auto-sell.locked","text":"사용 불가"},
     {"key":"shop.auto-sell.available","text":"영구 해제"},
-    {"key": "N40.bleed.description", "text": "출혈: 원래 공격 피해의 10%를 3초에 걸쳐 방어를 무시하고 가합니다. 다시 적용하면 지속 시간이 갱신됩니다."}
+    {"key": "N40.bleed.description", "text": "출혈: 원래 공격 피해의 10%를 3초에 걸쳐 방어를 무시하고 가합니다. 다시 적용하면 지속 시간이 갱신됩니다."},
+    {"key": "stat.purchase.count", "text": "EXP 구매 횟수"},
+    {"key": "stat.purchase.power", "text": "구매 횟수 지수 보너스"},
+    {"key": "stat.purchase.result", "text": "구매 기여량"},
+    {"key": "stat.starting", "text": "시작 수치"},
+    {"key": "stat.after.additions", "text": "가산 후 총 배율"},
+    {"key": "stat.purchase.note", "text": "구매 지수는 구매 성장에 이미 반영되며 총 배율에는 포함되지 않습니다."},
+    {"key": "stat.condition.missing.hp", "text": "적의 잃은 HP에 따라"},
+    {"key": "stat.condition.active", "text": "효과 지속 중"},
+    {"key": "stat.replacement", "text": "최소값 대체"},
+    {"key": "stat.formula", "text": "기본 공식"},
+    {"key": "stat.derived.note", "text": "기본 능력치에는 보너스가 이미 반영되어 있습니다. 아래에는 이 파생 능력치에 대한 직접 효과만 표시됩니다."},
+    {"key": "exp.sources.scope", "text": "전투 EXP 배율입니다. 아이템 판매에는 적용되지 않습니다. 오프라인 효율과 시간 한도는 별도로 적용됩니다."},
+    {"key": "exp.progress", "text": "월드 진행"},
+    {"key": "exp.boost", "text": "일시적 EXP 강화"},
+    {"key": "shop.product.unique.name", "text": "고유 아이템 발견"},
+    {"key": "shop.product.unique.description", "text": "드롭된 아이템 중 고유 유형 확률을 영구적으로 두 배로 높입니다: 5% → 10%. 색상 희귀도는 별도로 추첨합니다."},
+    {"key": "autosell.unique.safe", "text": "고유 아이템은 절대 자동 판매되지 않습니다"},
+    {"key": "reset.linear.description", "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."}
   ]
 }

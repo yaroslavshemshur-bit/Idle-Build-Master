@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "この周回でEXPを使って購入した筋力の成長量を増やす。過去と今後の購入分に直ちに適用される。初期値と装備ボーナスは増幅されない。"
+      "text": "初期値、購入、固定加算、変換を合計した後、装備を含む該当能力全体に倍率を適用します。即時反映されます。"
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "この周回でEXPを使って購入した生命力の成長量を増やす。過去と今後の購入分に直ちに適用される。初期値と装備ボーナスは増幅されない。残りHPの割合は維持される。"
+      "text": "初期値、購入、固定加算、変換を合計した後、装備を含む該当能力全体に倍率を適用します。即時反映されます。"
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "この周回でEXPを使って購入した敏捷性の成長量を増やす。過去と今後の購入分に直ちに適用される。初期値と装備ボーナスは増幅されない。"
+      "text": "初期値、購入、固定加算、変換を合計した後、装備を含む該当能力全体に倍率を適用します。即時反映されます。"
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "この周回でEXPを使って購入した器用さの成長量を増やす。過去と今後の購入分に直ちに適用される。初期値と装備ボーナスは増幅されない。"
+      "text": "初期値、購入、固定加算、変換を合計した後、装備を含む該当能力全体に倍率を適用します。即時反映されます。"
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"HP満タンで戦闘を開始した場合、最初の被弾で失うHPは最大HPの25%まで。"},
     {"key":"N03.unlock","text":"最大HPの半分以上を失う一撃を受けて生き残る。"},
     {"key":"N07","text":"狩人の印"},
-    {"key":"N07.description","text":"器用さ ×2. 同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
+    {"key":"N07.description","text":"器用さ ×2. 同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.4%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
     {"key":"N07.dex.format","text":"器用さ ×{magnitude}."},
-    {"key":"N07.mark.format","text":"同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.05%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
+    {"key":"N07.mark.format","text":"同じ対象に通常攻撃が4回命中すると、ブロックを無視してその最大HPの0.4%を追加で奪う。ミスで1段階減少し、対象変更で全解除。"},
     {"key":"N07.unlock","text":"同じ対象に通常攻撃を12回連続で命中させる。"},
     {"key":"N59","text":"忘却の封印"},
     {"key":"N59.description","text":"器用さ ×2. パッシブ能力を2つ以上持つ敵に5回命中させると、そのうち1つを戦闘終了まで封じる。"},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"採石場の監督官 {count}/1"},
     {"key": "r03.total.multiplier", "text": "合計倍率"},
     {"key":"shop.product.auto-sell.name","text":"自動売却"},
-    {"key":"shop.product.auto-sell.description","text":"指定レベル未満のドロップ品をユニーク装備も含めて自動売却します。購入状態と設定値はリセット後も維持されます。"},
+    {"key":"shop.product.auto-sell.description","text":"選択したレベル未満の通常アイテムを自動売却します。設定はリセット後も保持されます。\nユニークアイテムは自動売却されません。"},
     {"key":"shop.auto-sell.level","text":"このレベル未満を売却"},
     {"key":"shop.auto-sell.off","text":"0：無効"},
     {"key":"equipment.rarity.Unique","text":"ユニーク"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"購入後にレベルを設定"},
     {"key":"shop.auto-sell.locked","text":"利用不可"},
     {"key":"shop.auto-sell.available","text":"永続解放"},
-    {"key": "N40.bleed.description", "text": "出血：元の攻撃ダメージの10%を3秒間で与え、ブロックを無視する。再付与で効果を更新する。"}
+    {"key": "N40.bleed.description", "text": "出血：元の攻撃ダメージの10%を3秒間で与え、ブロックを無視する。再付与で効果を更新する。"},
+    {"key": "stat.purchase.count", "text": "EXPでの購入回数"},
+    {"key": "stat.purchase.power", "text": "購入数の指数ボーナス"},
+    {"key": "stat.purchase.result", "text": "購入による増加"},
+    {"key": "stat.starting", "text": "初期値"},
+    {"key": "stat.after.additions", "text": "加算後の合計倍率"},
+    {"key": "stat.purchase.note", "text": "購入数の指数は購入による増加に反映済みで、合計倍率には含まれません。"},
+    {"key": "stat.condition.missing.hp", "text": "敵の失ったHPに応じて"},
+    {"key": "stat.condition.active", "text": "効果中"},
+    {"key": "stat.replacement", "text": "最小値を置換"},
+    {"key": "stat.formula", "text": "基本式"},
+    {"key": "stat.derived.note", "text": "基本能力には既にボーナスが含まれています。以下にはこの派生能力への直接効果だけを表示します。"},
+    {"key": "exp.sources.scope", "text": "戦闘EXPの倍率です。アイテム売却には適用されません。オフライン効率と時間上限は別に適用されます。"},
+    {"key": "exp.progress", "text": "ワールド進行"},
+    {"key": "exp.boost", "text": "一時的なEXP強化"},
+    {"key": "shop.product.unique.name", "text": "ユニーク発見"},
+    {"key": "shop.product.unique.description", "text": "ドロップした装備のユニーク型確率を恒久的に2倍にします：5% → 10%。色のレア度は別に抽選します。"},
+    {"key": "autosell.unique.safe", "text": "ユニークアイテムは自動売却されません"},
+    {"key": "reset.linear.description", "text": "初期値、購入、固定加算、変換を合計した後、装備を含む該当能力全体に倍率を適用します。即時反映されます。"}
   ]
 }

@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "Aumenta todo el crecimiento de fuerza comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "Aumenta todo el crecimiento de vitalidad comprado con EXP en esta ejecución. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican. Se conserva la proporción de salud restante."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "Aumenta todo el crecimiento de agilidad comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de elementos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "Aumenta todo el crecimiento de destreza comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"Si empiezas el encuentro con todos tus PV, el primer impacto recibido quita como máximo el 25% de tus PV máximos."},
     {"key":"N03.unlock","text":"Sobrevive a un impacto que te quite al menos la mitad de tus PV máximos."},
     {"key":"N07","text":"Marca de cazador"},
-    {"key":"N07.description","text":"Destreza ×2. Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
+    {"key":"N07.description","text":"Destreza ×2. Cuatro impactos normales sobre un objetivo quitan un 0,4% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
+    {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,4% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.unlock","text":"Acierta 12 ataques normales consecutivos contra el mismo objetivo."},
     {"key":"N59","text":"Sello del olvido"},
     {"key":"N59.description","text":"Destreza ×2. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
     {"key":"shop.product.auto-sell.name","text":"Venta automática"},
-    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente los objetos obtenidos por debajo del nivel indicado, incluidos los únicos. La mejora y el umbral se conservan tras un reinicio."},
+    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente objetos normales por debajo del nivel elegido. El ajuste se conserva tras reiniciar.\nLos objetos únicos nunca se venden automáticamente."},
     {"key":"shop.auto-sell.level","text":"Vender por debajo del nivel"},
     {"key":"shop.auto-sell.off","text":"0 — desactivada"},
     {"key":"equipment.rarity.Unique","text":"Único"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"Configura el umbral tras comprar"},
     {"key":"shop.auto-sell.locked","text":"No disponible"},
     {"key":"shop.auto-sell.available","text":"Disponible para siempre"},
-    {"key": "N40.bleed.description", "text": "Sangrado: 10% del daño original durante 3 segundos, ignorando el bloqueo. Aplicarlo de nuevo renueva el efecto."}
+    {"key": "N40.bleed.description", "text": "Sangrado: 10% del daño original durante 3 segundos, ignorando el bloqueo. Aplicarlo de nuevo renueva el efecto."},
+    {"key": "stat.purchase.count", "text": "Compras con EXP"},
+    {"key": "stat.purchase.power", "text": "Bonificación del exponente de compras"},
+    {"key": "stat.purchase.result", "text": "Aporte de compras"},
+    {"key": "stat.starting", "text": "Valor inicial"},
+    {"key": "stat.after.additions", "text": "Multiplicador total tras las sumas"},
+    {"key": "stat.purchase.note", "text": "El exponente ya se incluye en el crecimiento de compras y no forma parte del multiplicador total."},
+    {"key": "stat.condition.missing.hp", "text": "según la vida faltante del enemigo"},
+    {"key": "stat.condition.active", "text": "mientras esté activo"},
+    {"key": "stat.replacement", "text": "Sustituye el mínimo por"},
+    {"key": "stat.formula", "text": "Fórmula base"},
+    {"key": "stat.derived.note", "text": "Los atributos principales ya incluyen sus bonificaciones. Abajo solo aparecen los cambios directos de esta estadística."},
+    {"key": "exp.sources.scope", "text": "Multiplicador de EXP de combate. No se aplica a la venta de objetos. La eficiencia y el límite sin conexión se aplican por separado."},
+    {"key": "exp.progress", "text": "Progreso del mundo"},
+    {"key": "exp.boost", "text": "Bonificación temporal de EXP"},
+    {"key": "shop.product.unique.name", "text": "Hallazgos únicos"},
+    {"key": "shop.product.unique.description", "text": "Duplica permanentemente la probabilidad de tipo único entre los objetos obtenidos: 5% → 10%. La rareza de color se calcula por separado."},
+    {"key": "autosell.unique.safe", "text": "Los objetos únicos nunca se venden automáticamente"},
+    {"key": "reset.linear.description", "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."}
   ]
 }

@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "Aumenta todo o crescimento de Força comprado com EXP nesta execução. Aplica-se imediatamente a compras anteriores e futuras. Os valores iniciais e os bônus de itens não são amplificados."
+      "text": "Multiplica todo o atributo correspondente após valor inicial, compras, adições fixas e conversões, incluindo equipamentos. Efeito imediato."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "Aumenta todo o crescimento de Vitalidade adquirido com EXP nesta execução. Aplica-se imediatamente a compras anteriores e futuras. Os valores iniciais e os bônus de itens não são ampliados. A proporção de saúde restante é preservada."
+      "text": "Multiplica todo o atributo correspondente após valor inicial, compras, adições fixas e conversões, incluindo equipamentos. Efeito imediato."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "Aumenta todo o crescimento de Agilidade adquirido com EXP nesta execução. Aplica-se imediatamente a compras anteriores e futuras. Os valores iniciais e os bônus de itens não são amplificados."
+      "text": "Multiplica todo o atributo correspondente após valor inicial, compras, adições fixas e conversões, incluindo equipamentos. Efeito imediato."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "Aumenta todo o crescimento de Destreza adquirido com EXP nesta execução. Aplica-se imediatamente a compras anteriores e futuras. Os valores iniciais e os bônus de itens não são ampliados."
+      "text": "Multiplica todo o atributo correspondente após valor inicial, compras, adições fixas e conversões, incluindo equipamentos. Efeito imediato."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"Se começar o encontro com PV cheios, o primeiro acerto recebido remove no máximo 25% dos PV máximos."},
     {"key":"N03.unlock","text":"Sobreviva a um acerto que remova pelo menos metade dos PV máximos."},
     {"key":"N07","text":"Marca do caçador"},
-    {"key":"N07.description","text":"Destreza ×2. Quatro acertos normais no mesmo alvo removem mais 0,05% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
+    {"key":"N07.description","text":"Destreza ×2. Quatro acertos normais no mesmo alvo removem mais 0,4% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
     {"key":"N07.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N07.mark.format","text":"Quatro acertos normais no mesmo alvo removem mais 0,05% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
+    {"key":"N07.mark.format","text":"Quatro acertos normais no mesmo alvo removem mais 0,4% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
     {"key":"N07.unlock","text":"Acerte 12 ataques normais seguidos no mesmo alvo."},
     {"key":"N59","text":"Selo do esquecimento"},
     {"key":"N59.description","text":"Destreza ×2. O quinto acerto contra um inimigo com pelo menos dois poderes passivos desativa um deles até o fim do encontro."},
@@ -17068,7 +17068,7 @@
     {"key":"N69.bossProgress","text":"Supervisor da pedreira {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
     {"key":"shop.product.auto-sell.name","text":"Venda automática"},
-    {"key":"shop.product.auto-sell.description","text":"Vende automaticamente os itens obtidos abaixo do nível escolhido, inclusive únicos. A melhoria e o limite são mantidos após um reset."},
+    {"key":"shop.product.auto-sell.description","text":"Vende automaticamente itens comuns abaixo do nível escolhido. A configuração permanece após o reset.\nItens únicos nunca são vendidos automaticamente."},
     {"key":"shop.auto-sell.level","text":"Vender abaixo do nível"},
     {"key":"shop.auto-sell.off","text":"0 — desativada"},
     {"key":"equipment.rarity.Unique","text":"Único"},
@@ -17081,6 +17081,24 @@
     {"key":"shop.auto-sell.after-purchase","text":"Defina o limite após a compra"},
     {"key":"shop.auto-sell.locked","text":"Indisponível"},
     {"key":"shop.auto-sell.available","text":"Disponível para sempre"},
-    {"key": "N40.bleed.description", "text": "Sangramento: 10% do dano original em 3 segundos, ignorando o bloqueio. Reaplicar renova o efeito."}
+    {"key": "N40.bleed.description", "text": "Sangramento: 10% do dano original em 3 segundos, ignorando o bloqueio. Reaplicar renova o efeito."},
+    {"key": "stat.purchase.count", "text": "Compras com EXP"},
+    {"key": "stat.purchase.power", "text": "Bônus do expoente das compras"},
+    {"key": "stat.purchase.result", "text": "Contribuição das compras"},
+    {"key": "stat.starting", "text": "Valor inicial"},
+    {"key": "stat.after.additions", "text": "Multiplicador total após adições"},
+    {"key": "stat.purchase.note", "text": "O expoente já está incluído no crescimento das compras e não integra o multiplicador total."},
+    {"key": "stat.condition.missing.hp", "text": "pela vida que falta ao inimigo"},
+    {"key": "stat.condition.active", "text": "enquanto ativo"},
+    {"key": "stat.replacement", "text": "Substitui o mínimo por"},
+    {"key": "stat.formula", "text": "Fórmula base"},
+    {"key": "stat.derived.note", "text": "Os atributos principais já incluem seus bônus. Abaixo aparecem apenas mudanças diretas deste atributo derivado."},
+    {"key": "exp.sources.scope", "text": "Multiplicador de EXP de combate. A venda de itens não o utiliza. A eficiência e o limite de tempo offline são separados."},
+    {"key": "exp.progress", "text": "Progresso do mundo"},
+    {"key": "exp.boost", "text": "Bônus temporário de EXP"},
+    {"key": "shop.product.unique.name", "text": "Achados únicos"},
+    {"key": "shop.product.unique.description", "text": "Dobra permanentemente a chance de tipo único entre os itens obtidos: 5% → 10%. A raridade de cor é sorteada separadamente."},
+    {"key": "autosell.unique.safe", "text": "Itens únicos nunca são vendidos automaticamente"},
+    {"key": "reset.linear.description", "text": "Multiplica todo o atributo correspondente após valor inicial, compras, adições fixas e conversões, incluindo equipamentos. Efeito imediato."}
   ]
 }
