@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, evita el daño mortal y deja los PV al 25% del máximo gastando automáticamente el 10% de la EXP disponible, con un coste mínimo de 1 EXP. Requiere suficiente EXP para pagar."},
     {"key":"N40","text":"Hoja quebrada"},
     {"key":"N40.unlock","text":"En una partida, asesta 10 golpes normales cuyo daño se reduzca al menos un 90% por bloqueo."},
-    {"key":"N40.description","text":"Fuerza ×1,5. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
-    {"key":"N40.str.format","text":"Fuerza ×{magnitude}. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.description","text":"Fuerza ×1,5. Si el bloqueo absorbe al menos el 90% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.str.format","text":"Fuerza ×{magnitude}. Si el bloqueo absorbe al menos el 90% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
     {"key":"N48","text":"Onda de dolor"},
     {"key":"N48.unlock","text":"Permanece 12 s seguidos por debajo de la mitad de PV y gana el encuentro."},
     {"key":"N48.description","text":"Vitalidad ×2. Regeneración ×0,75. Cada 2 s, golpea al objetivo actual por el 5% de los PV que le faltan al héroe vivo."},
@@ -17080,6 +17080,7 @@
     {"key":"shop.auto-sell.level.hint","text":"Vender por debajo del nivel\n0 — desactivar"},
     {"key":"shop.auto-sell.after-purchase","text":"Configura el umbral tras comprar"},
     {"key":"shop.auto-sell.locked","text":"No disponible"},
-    {"key":"shop.auto-sell.available","text":"Disponible para siempre"}
+    {"key":"shop.auto-sell.available","text":"Disponible para siempre"},
+    {"key": "N40.bleed.description", "text": "Sangrado: 10% del daño original durante 3 segundos, ignorando el bloqueo. Aplicarlo de nuevo renueva el efecto."}
   ]
 }

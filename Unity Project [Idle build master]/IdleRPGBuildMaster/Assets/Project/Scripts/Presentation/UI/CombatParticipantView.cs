@@ -51,7 +51,7 @@ namespace IBM.Presentation.UI
         static string N(GameNumber n)=>UiNumber.Format(n,NumberProfile.Participant,GameLocalization.Language);
         static string D(double n)=>n.ToString("0.#",UiNumber.Culture(GameLocalization.Language));
         static string Percent(double n)=>D(n*100)+"%";
-        Sprite Icon(string id)=>catalog.Sprite(id);
+        Sprite Icon(string id)=>id=="N40"?powers?.IconFor(id):catalog.Sprite(id);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
         {row.Bind(label,value,Icon(icon),index%2==0?rowLight:rowDark);}
         public void Bind(CombatParticipantPresentation data)

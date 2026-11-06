@@ -154,6 +154,17 @@ namespace IBM.Application
                         effect.InstanceId,effect.CreatedAt.Microseconds,
                         Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
                 }
+                if (actor.Life == ActorLifeState.Alive && actor.BleedTicks > 0)
+                {
+                    foreach (var tick in combat.PendingEvents)
+                        if (tick.Kind == ScheduledEventKind.PeriodicTick && tick.DefinitionId.Value == "N40" && tick.Owner.Value == actor.InstanceId)
+                        {
+                            long expiry = tick.Due.Microseconds + (actor.BleedTicks - 1) * 1000000L;
+                            effects.Add(new EffectData("N40",1,Math.Max(0,(expiry-InspectionClock(combat,actor.IsHero))/1000000d),
+                                actor.InstanceId,expiry-3000000L,3,"hero"));
+                            break;
+                        }
+                }
                 if (actor.IsHero)
                 {
                     var fury = effects.FindAll(e => e.Id == "N67.fury");

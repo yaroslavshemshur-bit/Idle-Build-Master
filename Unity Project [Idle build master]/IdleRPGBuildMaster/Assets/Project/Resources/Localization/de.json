@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"Vitalität ×{magnitude}. Verhindert einmal pro Kampf tödlichen Schaden und setzt die LP auf 25% des Maximums. Verbraucht automatisch 10% der freien EXP, mindestens 1 EXP. Nur bei ausreichenden EXP."},
     {"key":"N40","text":"Gebrochene Klinge"},
     {"key":"N40.unlock","text":"Führe in einem Durchlauf zehn normale Treffer aus, bei denen Block mindestens 90% des Schadens abfängt."},
-    {"key":"N40.description","text":"Stärke ×1,5. Fängt Block mindestens 95% eines normalen Treffers ab, verursacht eine Blutung über 3 s insgesamt 10% des ursprünglichen Schadens und umgeht Block. Erneutes Auslösen erneuert die Blutung."},
-    {"key":"N40.str.format","text":"Stärke ×{magnitude}. Fängt Block mindestens 95% eines normalen Treffers ab, verursacht eine Blutung über 3 s insgesamt 10% des ursprünglichen Schadens und umgeht Block. Erneutes Auslösen erneuert die Blutung."},
+    {"key":"N40.description","text":"Stärke ×1,5. Fängt Block mindestens 90% eines normalen Treffers ab, verursacht eine Blutung über 3 s insgesamt 10% des ursprünglichen Schadens und umgeht Block. Erneutes Auslösen erneuert die Blutung."},
+    {"key":"N40.str.format","text":"Stärke ×{magnitude}. Fängt Block mindestens 90% eines normalen Treffers ab, verursacht eine Blutung über 3 s insgesamt 10% des ursprünglichen Schadens und umgeht Block. Erneutes Auslösen erneuert die Blutung."},
     {"key":"N48","text":"Schmerzwelle"},
     {"key":"N48.unlock","text":"Bleibe 12 s am Stück unter der Hälfte der LP und gewinne den Kampf."},
     {"key":"N48.description","text":"Vitalität ×2. Regeneration ×0,75. Triff alle 2 s das aktuelle Ziel für 5% der fehlenden LP des lebenden Helden."},
@@ -17080,6 +17080,7 @@
     {"key":"shop.auto-sell.level.hint","text":"Unter dieser Stufe verkaufen\n0 — ausschalten"},
     {"key":"shop.auto-sell.after-purchase","text":"Grenzwert nach dem Kauf einstellen"},
     {"key":"shop.auto-sell.locked","text":"Nicht verfügbar"},
-    {"key":"shop.auto-sell.available","text":"Dauerhaft freigeschaltet"}
+    {"key":"shop.auto-sell.available","text":"Dauerhaft freigeschaltet"},
+    {"key": "N40.bleed.description", "text": "Blutung: 10% des ursprünglichen Trefferschadens über 3 Sekunden, umgeht Block. Erneutes Auslösen erneuert den Effekt."}
   ]
 }

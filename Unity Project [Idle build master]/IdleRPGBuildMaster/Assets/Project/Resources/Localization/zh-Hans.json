@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，自动消耗可用经验的10%来抵挡致命伤害，并将生命值恢复到最大值的25%。最低消耗1点经验，经验不足时不触发。"},
     {"key":"N40","text":"断刃"},
     {"key":"N40.unlock","text":"同一轮中有十次普通攻击被格挡至少90%的伤害。"},
-    {"key":"N40.description","text":"力量 ×1.5. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
-    {"key":"N40.str.format","text":"力量 ×{magnitude}. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.description","text":"力量 ×1.5. 普通攻击的伤害被格挡至少90%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.str.format","text":"力量 ×{magnitude}. 普通攻击的伤害被格挡至少90%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
     {"key":"N48","text":"痛苦波动"},
     {"key":"N48.unlock","text":"连续12秒保持在半血以下并获胜。"},
     {"key":"N48.description","text":"活力 ×2. 恢复 ×0.75. 英雄存活时每2秒对当前目标造成相当于自身已损失生命值5%的伤害。"},
@@ -17080,6 +17080,7 @@
     {"key":"shop.auto-sell.level.hint","text":"出售低于此等级的装备\n0：关闭"},
     {"key":"shop.auto-sell.after-purchase","text":"购买后可设置等级"},
     {"key":"shop.auto-sell.locked","text":"未解锁"},
-    {"key":"shop.auto-sell.available","text":"永久解锁"}
+    {"key":"shop.auto-sell.available","text":"永久解锁"},
+    {"key": "N40.bleed.description", "text": "流血：在3秒内造成原始攻击伤害的10%，无视格挡。再次施加会刷新效果。"}
   ]
 }

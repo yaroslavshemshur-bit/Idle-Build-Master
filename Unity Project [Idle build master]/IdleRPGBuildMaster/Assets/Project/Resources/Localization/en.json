@@ -5556,8 +5556,8 @@
     {"key":"N39.vit.format","text":"Vitality ×{magnitude}. Once per encounter, prevent lethal damage and restore HP to 25% of maximum by automatically spending 10% of unspent EXP, with a minimum cost of 1 EXP. Requires enough EXP to pay the cost."},
     {"key":"N40","text":"Broken Blade"},
     {"key":"N40.unlock","text":"Land 10 ordinary hits in one run that each lose at least 90% of their damage to Block."},
-    {"key":"N40.description","text":"Strength ×1.5. If Block absorbs at least 95% of an ordinary hit, bleed for 10% of its raw damage over 3 s, bypassing Block. Reapplication refreshes the bleed."},
-    {"key":"N40.str.format","text":"Strength ×{magnitude}. If Block absorbs at least 95% of an ordinary hit, bleed for 10% of its raw damage over 3 s, bypassing Block. Reapplication refreshes the bleed."},
+    {"key":"N40.description","text":"Strength ×1.5. If Block absorbs at least 90% of an ordinary hit, bleed for 10% of its raw damage over 3 s, bypassing Block. Reapplication refreshes the bleed."},
+    {"key":"N40.str.format","text":"Strength ×{magnitude}. If Block absorbs at least 90% of an ordinary hit, bleed for 10% of its raw damage over 3 s, bypassing Block. Reapplication refreshes the bleed."},
     {"key":"N48","text":"Pain Wave"},
     {"key":"N48.unlock","text":"Spend 12 consecutive seconds below half HP and win the encounter."},
     {"key":"N48.description","text":"Vitality ×2. Regeneration ×0.75. Every 2 s, strike the current target for 5% of the living hero’s missing HP."},
@@ -5849,6 +5849,7 @@
     {"key":"shop.auto-sell.level.hint","text":"Sell below level\n0 — turn off"},
     {"key":"shop.auto-sell.after-purchase","text":"Set the threshold after purchase"},
     {"key":"shop.auto-sell.locked","text":"Unavailable"},
-    {"key":"shop.auto-sell.available","text":"Unlocked forever"}
+    {"key":"shop.auto-sell.available","text":"Unlocked forever"},
+    {"key": "N40.bleed.description", "text": "Bleeding: 10% of the original hit damage over 3 seconds, bypassing Block. Reapplication refreshes the effect."}
   ]
 }

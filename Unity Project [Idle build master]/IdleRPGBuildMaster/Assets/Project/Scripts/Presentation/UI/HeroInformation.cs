@@ -200,6 +200,7 @@ namespace IBM.Presentation.UI
         }
         public static string EffectDescription(EffectData data)
         {
+            if(data.Id=="N40")return GameLocalization.Text("N40.bleed.description");
             if(data.Definition==null)return Info("effect.description");
             var d=data.Definition;
             var key=data.Id+".format";var text=GameLocalization.Text(key);

@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"Vitalité ×{magnitude}. Une fois par combat, empêche les dégâts mortels et ramène les PV à 25% du maximum en dépensant automatiquement 10% de l’EXP disponible, au minimum 1 EXP. Nécessite assez d’EXP pour payer."},
     {"key":"N40","text":"Lame brisée"},
     {"key":"N40.unlock","text":"En une partie, portez dix coups normaux dont au moins 90 % des dégâts sont bloqués."},
-    {"key":"N40.description","text":"Force ×1,5. Si le blocage absorbe au moins 95 % d’un coup normal, un saignement inflige 10 % des dégâts initiaux en 3 s sans blocage. Une nouvelle application renouvelle le saignement."},
-    {"key":"N40.str.format","text":"Force ×{magnitude}. Si le blocage absorbe au moins 95 % d’un coup normal, un saignement inflige 10 % des dégâts initiaux en 3 s sans blocage. Une nouvelle application renouvelle le saignement."},
+    {"key":"N40.description","text":"Force ×1,5. Si le blocage absorbe au moins 90 % d’un coup normal, un saignement inflige 10 % des dégâts initiaux en 3 s sans blocage. Une nouvelle application renouvelle le saignement."},
+    {"key":"N40.str.format","text":"Force ×{magnitude}. Si le blocage absorbe au moins 90 % d’un coup normal, un saignement inflige 10 % des dégâts initiaux en 3 s sans blocage. Une nouvelle application renouvelle le saignement."},
     {"key":"N48","text":"Onde de douleur"},
     {"key":"N48.unlock","text":"Restez 12 s consécutives sous la moitié de vos PV et gagnez le combat."},
     {"key":"N48.description","text":"Vitalité ×2. Régénération ×0,75. Toutes les 2 s, frappez la cible actuelle à hauteur de 5 % des PV manquants du héros vivant."},
@@ -17080,6 +17080,7 @@
     {"key":"shop.auto-sell.level.hint","text":"Vendre sous le niveau\n0 — désactiver"},
     {"key":"shop.auto-sell.after-purchase","text":"Réglez le seuil après l’achat"},
     {"key":"shop.auto-sell.locked","text":"Indisponible"},
-    {"key":"shop.auto-sell.available","text":"Débloquée définitivement"}
+    {"key":"shop.auto-sell.available","text":"Débloquée définitivement"},
+    {"key": "N40.bleed.description", "text": "Saignement : 10% des dégâts initiaux en 3 secondes, sans tenir compte du blocage. Une nouvelle application renouvelle l’effet."}
   ]
 }

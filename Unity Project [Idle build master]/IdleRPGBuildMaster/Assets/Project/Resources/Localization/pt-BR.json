@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"Vitalidade ×{magnitude}. Uma vez por combate, impede dano fatal e deixa os PV em 25% do máximo gastando automaticamente 10% da EXP disponível, no mínimo 1 EXP. É preciso ter EXP suficiente para pagar."},
     {"key":"N40","text":"Lâmina quebrada"},
     {"key":"N40.unlock","text":"Desfira 10 golpes normais na mesma jornada que percam pelo menos 90% do dano por bloqueio."},
-    {"key":"N40.description","text":"Força ×1,5. Se o bloqueio absorver pelo menos 95% de um golpe normal, o sangramento causa 10% do dano original em 3 s e ignora bloqueio. Reaplicar renova o efeito."},
-    {"key":"N40.str.format","text":"Força ×{magnitude}. Se o bloqueio absorver pelo menos 95% de um golpe normal, o sangramento causa 10% do dano original em 3 s e ignora bloqueio. Reaplicar renova o efeito."},
+    {"key":"N40.description","text":"Força ×1,5. Se o bloqueio absorver pelo menos 90% de um golpe normal, o sangramento causa 10% do dano original em 3 s e ignora bloqueio. Reaplicar renova o efeito."},
+    {"key":"N40.str.format","text":"Força ×{magnitude}. Se o bloqueio absorver pelo menos 90% de um golpe normal, o sangramento causa 10% do dano original em 3 s e ignora bloqueio. Reaplicar renova o efeito."},
     {"key":"N48","text":"Onda de dor"},
     {"key":"N48.unlock","text":"Passe 12 s seguidos abaixo de metade dos PV e vença o encontro."},
     {"key":"N48.description","text":"Vitalidade ×2. Regeneração ×0,75. A cada 2 s, atinge o alvo atual em 5% dos PV que faltam ao herói vivo."},
@@ -17080,6 +17080,7 @@
     {"key":"shop.auto-sell.level.hint","text":"Vender abaixo do nível\n0 — desativar"},
     {"key":"shop.auto-sell.after-purchase","text":"Defina o limite após a compra"},
     {"key":"shop.auto-sell.locked","text":"Indisponível"},
-    {"key":"shop.auto-sell.available","text":"Disponível para sempre"}
+    {"key":"shop.auto-sell.available","text":"Disponível para sempre"},
+    {"key": "N40.bleed.description", "text": "Sangramento: 10% do dano original em 3 segundos, ignorando o bloqueio. Reaplicar renova o efeito."}
   ]
 }

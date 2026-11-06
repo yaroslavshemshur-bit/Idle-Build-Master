@@ -637,7 +637,7 @@ namespace IBM.Presentation.UI
                 {
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);
                     if(!visible)continue;var effect=data.Effects[i];
-                    a.hud.effectIcons[i].sprite=effect.Id=="N67.fury" ? view.powerChoice.catalog.presentation.IconFor("N67") : catalog.Sprite(effect.Id)??catalog.Sprite("exp");
+                    a.hud.effectIcons[i].sprite=effect.Id=="N67.fury" ? view.powerChoice.catalog.presentation.IconFor("N67") : effect.Id=="N40" ? PowerIcon("N40") : catalog.Sprite(effect.Id)??catalog.Sprite("exp");
                     a.hud.effectCounts[i].text=effect.Stacks>1 || effect.Id=="N67.fury" ? effect.Stacks.ToString() : "";
                 }
                 if(data.Life==ActorLifeState.Downed||data.Life==ActorLifeState.Reviving)a.hud.title.text=catalog.Text("recovering");
