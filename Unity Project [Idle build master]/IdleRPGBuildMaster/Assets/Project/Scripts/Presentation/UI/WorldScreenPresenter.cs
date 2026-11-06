@@ -153,7 +153,7 @@ namespace IBM.Presentation.UI
             var l=FindLocation();if(l==null)return;
             var current=Data.Locations.SelectMany(x=>x.Stages).FirstOrDefault(x=>x.Current);
             string access=T("open")+" "+l.Stages.Count(x=>!x.Boss&&(x.Accessible||x.Completed))+" / "+l.Total;
-            summary.text=T("now")+" "+StageName(current)+(accessibleSummary==null?"   В·   "+access:"");
+            summary.text=T("now")+" "+StageName(current)+(accessibleSummary==null?"   ·   "+access:"");
             if(accessibleSummary!=null)accessibleSummary.text=access;
             int i=0;foreach(var s in l.Stages)
             {
@@ -172,7 +172,7 @@ namespace IBM.Presentation.UI
                 row.marker.gameObject.SetActive(!s.Accessible&&!s.Completed||s.Boss);row.marker.sprite=catalog.Sprite(!s.Accessible&&!s.Completed?"world.lock":"hud.boss");
                 row.background.color=s.Id==SelectedStageId?Color.Lerp(Color.white,catalog.selected,.4f):s.Current?catalog.current:s.Boss?catalog.boss:s.Accessible||s.Completed?catalog.available:catalog.locked;
                 row.selection.gameObject.SetActive(s.Id==SelectedStageId);row.selection.color=catalog.selected;
-                row.actionText.text="вЂє";
+                row.actionText.text="›";
             }
             for(;i<stages.Count;i++)stages[i].gameObject.SetActive(false);
         }
