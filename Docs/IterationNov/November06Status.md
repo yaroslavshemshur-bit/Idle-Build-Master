@@ -1,3 +1,14 @@
+## Поставка dev — финал 6 ноября
+
+Правки закоммичены как3b2d4cd, feature объединена в dev merge-коммитом **0cb6df0** без конфликтов. Это исходный код обеих Development-сборок Unity6000.6.5f1. Внешний push не выполнялся.
+
+- Windows x64 / Mono: Builds/Development-November06-Corrections/IdleBuildMaster-Windows-Development.zip. Succeeded за69,5с;8 предупреждений. Единственная ошибка отчёта — тайм-аут запроса Pipeline через5с, сборка продолжилась и завершилась. UnityPlayer.dll совпадает с установленным win64_player_development_mono; ZIP CRC проверен.
+- Android ARM64 / IL2CPP: Builds/Development-November06-Corrections/IdleBuildMaster-Android-Development.apk. Succeeded за361,8с,0 ошибок/11 предупреждений. Подпись APK v2 проверена, application-debuggable, package com.yagames.idlebuildmaster, minSdk26/target36.
+- Предупреждения: необязательный RuntimePipelineConfig, устаревающая директива DEVELOPMENT_BUILD, метаданные LiberationSans, большие методы TMP; Windows также сообщил о несобранных изменениях Editor перед своей компиляцией. Сборки завершены успешно.
+- Windows: распаковать ZIP, открыть вложенную папку, запускать Launch-Development.cmd либо Launch-Profile-1/2/3.cmd. Они создают отдельные профили рядом с EXE. Android: Настройки → DEV · Читы / Cheats. В Windows панель открывается F8. Кнопка Android отсутствует в release по условию компиляции; release отдельно не собирался.
+- Последняя проверка интерфейса: ru/en2/2 EditMode и изолированный Editor Play. Запуск поставленных плееров и приёмка на физическом Android не выполнялись. Прежние результаты54/54 и669 проверок относятся к пакетной проверке выше по истории.
+- Генерируемые Unity изменения шрифтов/URP возвращены к исходному содержимому. Пользовательские сохранения не изменялись. [Размеры и SHA-256](November06Evidence/development-builds.json); отчёты сборки — в той же Builds-папке.
+
 ## Финальные правки магазина и Android Development
 
 Убран пустой хвост сокровищницы: высота контента956, с ожидающей рекламой1002 для кнопки отмены. Бесплатные10+10 находятся только в Кристаллах; Наборы ограничены своими предложениями. После получения кнопки показывают Получено и отключаются независимо. В настройках Android Development (и Editor для проверки) добавлен вход в существующую панель читов; release-кнопка не компилируется. Панель масштабируется под экран и имеет кнопку закрытия.

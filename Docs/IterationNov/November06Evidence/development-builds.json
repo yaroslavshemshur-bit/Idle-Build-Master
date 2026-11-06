@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "0cb6df0009e7f2760c7da0fd53d2fa8dcdbf8385",
+  "unity": "6000.6.5f1",
+  "development": true,
+  "artifacts": [
+    {
+      "path": "Builds/Development-November06-Corrections/IdleBuildMaster-Windows-Development.zip",
+      "bytes": 200091731,
+      "sha256": "5D109BB74F16CE2FD92DDAA219696876179C2C98F11824B19549B944C5CF6230"
+    },
+    {
+      "path": "Builds/Development-November06-Corrections/IdleBuildMaster-Android-Development.apk",
+      "bytes": 202048060,
+      "sha256": "E378F170DC5A0B9E3DA2CC833886E4A026704773FF1E281BEA98F197EA1EADA8"
+    }
+  ],
+  "windows": {
+    "result": "Succeeded",
+    "seconds": 69.479,
+    "errors": 1,
+    "errorExplanation": "Pipeline request timeout after 5000ms; build completed successfully",
+    "warnings": 8,
+    "zipCrc": "passed",
+    "developmentPlayerHashVerified": true
+  },
+  "android": {
+    "result": "Succeeded",
+    "seconds": 361.841,
+    "errors": 0,
+    "warnings": 11,
+    "abi": "arm64-v8a",
+    "debuggable": true,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "signatureV2": "verified"
+  },
+  "deviceAcceptance": false
+}
