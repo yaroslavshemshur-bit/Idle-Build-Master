@@ -1,0 +1,17 @@
+﻿{
+    "profile":  "C:\\Users\\Ya\\AppData\\Local\\Temp\\IBM-Editor-Nov-dc3ab2ecce7d4e48b779ae0aa8a3f8fc",
+    "isolated":  true,
+    "runner":  "Unity Editor Play Mode, detached actual-state fixtures and real UI",
+    "checks":  [
+                   "Detached test fixture: 4 participants; hero statuses 7",
+                   "4 icons in one row; Inertia 3 visible; full model has 7 states",
+                   "Seven active rows, all with semantic icons",
+                   "Clicked Inertia: 3 charges, +45%, until incoming hit; no invented seconds",
+                   "Enemy has six active rows; stun is not duplicated; generated icons rendered",
+                   "Open fury detail updated from ten to nine independent timers",
+                   "Expired selected group shows ended; no slot-reuse substitution",
+                   "English boss fortification uses remaining hits, not an invented timer",
+                   "Actual Game View 540x1174"
+               ],
+    "physical_android":  false
+}

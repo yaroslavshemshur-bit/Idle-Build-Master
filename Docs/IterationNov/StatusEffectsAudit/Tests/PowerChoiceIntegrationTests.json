@@ -1,0 +1,909 @@
+﻿{
+    "status":  "completed",
+    "duration":  71.13,
+    "summary":  {
+                    "total":  128,
+                    "passed":  125,
+                    "failed":  3,
+                    "skipped":  0,
+                    "inconclusive":  0
+                },
+    "results":  [
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.AllRealPowersHaveLocalizedContentAndDedicatedSOPresentation",
+                        "Status":  "Passed",
+                        "Duration":  1.0902821,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P001\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5642404,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P002\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5783926,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P003\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5364618,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P004\")",
+                        "Status":  "Passed",
+                        "Duration":  0.617778,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P005\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5251324,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P006\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5306414,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P007\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5291883,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P008\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5258055,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P009\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5097908,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P010\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6229161,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P011\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5251631,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P012\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5527504,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P013\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5324705,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P014\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5729605,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P015\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5581965,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P016\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5192801,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P017\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6634224,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P018\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5942378,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P019\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5422837,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P020\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5461147,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P021\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5166674,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P022\")",
+                        "Status":  "Passed",
+                        "Duration":  0.550096,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P023\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6091076,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P024\")",
+                        "Status":  "Passed",
+                        "Duration":  0.514075,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"P025\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5240777,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"A01\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5488616,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"A02\")",
+                        "Status":  "Passed",
+                        "Duration":  0.553711,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"A03\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5273931,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N02\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6648681,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N03\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5142979,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N07\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5660011,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N28\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5263098,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N30\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5674728,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N67\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5557465,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N68\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4991038,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N69\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6311759,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N42\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5728218,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N06\")",
+                        "Status":  "Passed",
+                        "Duration":  0.533989,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N08\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5137025,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N11\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5112162,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N13\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5648013,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N15\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5057333,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N16\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6204585,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N17\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5495877,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N18\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5049096,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N19\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5181448,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N20\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5582133,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N21\")",
+                        "Status":  "Passed",
+                        "Duration":  0.7257849,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N25\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6149076,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N37\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6428071,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N39\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6497767,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N40\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5528045,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N48\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5932901,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N54\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6144315,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N55\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6046757,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N58\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5395448,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N62\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5827666,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N64\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5199429,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N32\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4913694,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N35\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5193461,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N47\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6239583,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N49\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5641577,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N51\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5441031,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N52\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5173461,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N53\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5198829,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N61\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6040119,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N63\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5349178,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N09\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5089018,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N12\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5321968,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N44\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5119402,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N56\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4998361,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N57\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6228031,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N60\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5189953,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N31\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5126621,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N59\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5536157,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N66\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5105644,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N01\")",
+                        "Status":  "Passed",
+                        "Duration":  0.494088,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N04\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5278119,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ApprovedOfferAndChoiceSurviveTwoFileRestores(\"N10\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6463686,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ChoiceIsAtomicAndDuplicateCommandsGrantOnlyOnce",
+                        "Status":  "Passed",
+                        "Duration":  0.4274695,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.CombatTickProjectionDoesNotRebindTheOpenChoice",
+                        "Status":  "Passed",
+                        "Duration":  1.817872,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation",
+                        "Status":  "Failed",
+                        "Duration":  0.7257391,
+                        "Message":  "  Expected: True\r\n  But was:  False\r\n",
+                        "StackTrace":  "at IBM.Tests.EditMode.PowerChoiceIntegrationTests+\u003c\u003ec.\u003cDeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation\u003eb__27_0 (IBM.Presentation.UI.HeroScreenPresenter hero, IBM.Tests.EditMode.PowerChoiceIntegrationTests+Port port) [0x001f7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\PowerChoiceIntegrationTests.cs:390\r\nat IBM.Tests.EditMode.PowerChoiceIntegrationTests.WithHero (System.Action`2[T1,T2] action) [0x000a7] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\PowerChoiceIntegrationTests.cs:371\r\nat IBM.Tests.EditMode.PowerChoiceIntegrationTests.DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation () [0x00000] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\PowerChoiceIntegrationTests.cs:377\r\n"
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.EffectNumbersAndExpDescriptionsFollowActualGameSO",
+                        "Status":  "Failed",
+                        "Duration":  0.973972,
+                        "Message":  "  Expected: String containing \"37%\" and String containing \"2.5s\" and containing \"4s\"\r\n  But was:  \"Each attack has a 50% chance to ignore 50% of the target’s Block. On hit, 37% chance to stun the target for 2.5 s. Cooldown: 4 s.\"\r\n",
+                        "StackTrace":  "at IBM.Tests.EditMode.PowerChoiceIntegrationTests.EffectNumbersAndExpDescriptionsFollowActualGameSO () [0x00104] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\PowerChoiceIntegrationTests.cs:106\r\n"
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FailedChoiceTransitionDoesNotConsumeOfferOrGrantPower",
+                        "Status":  "Passed",
+                        "Duration":  0.4127589,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FuryIsEarnedByActualOrdinaryAttacksAndItsIndependentChargesExpire",
+                        "Status":  "Passed",
+                        "Duration":  0.4847933,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FuryStacksAddTheirBonusesAndCoexistWithPain(0)",
+                        "Status":  "Passed",
+                        "Duration":  0.4098778,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FuryStacksAddTheirBonusesAndCoexistWithPain(1)",
+                        "Status":  "Passed",
+                        "Duration":  0.378255,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FuryStacksAddTheirBonusesAndCoexistWithPain(5)",
+                        "Status":  "Passed",
+                        "Duration":  0.3626647,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.FuryStacksAddTheirBonusesAndCoexistWithPain(10)",
+                        "Status":  "Passed",
+                        "Duration":  0.4658924,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer",
+                        "Status":  "Passed",
+                        "Duration":  0.8282958,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N68\",\"P003\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3979293,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N68\",\"P017\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3978314,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N68\",\"N04\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3475003,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N68\",\"N10\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4014502,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N69\",\"P017\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4728688,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N69\",\"N04\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4298508,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N69\",\"N10\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3644001,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.NewMinimumUsesTheFinalSourceAndClampsTheMaximum(\"N68\",\"N69\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3640333,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsAbsoluteHp",
+                        "Status":  "Failed",
+                        "Duration":  0.3872259,
+                        "Message":  "  Expected: 12e1\r\n  But was:  102e1\r\n",
+                        "StackTrace":  "at IBM.Tests.EditMode.PowerChoiceIntegrationTests.OfferAndLiveChoiceDoNotPauseCombatAndVitalityTransitionKeepsAbsoluteHp () [0x0020a] in W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster\\Assets\\Project\\Tests\\EditMode\\PowerChoiceIntegrationTests.cs:335\r\n"
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.OldRunMilestoneOrCandidateSetCannotChooseOverlappingPower",
+                        "Status":  "Passed",
+                        "Duration":  0.417773,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.PointerRebindAndFreshReadRejectStaleConfirmationAndAllowFailureRetry",
+                        "Status":  "Passed",
+                        "Duration":  0.8152997,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.PrecisionAndOverseerGatesAreRememberedInEitherOrder(True)",
+                        "Status":  "Passed",
+                        "Duration":  0.4018676,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.PrecisionAndOverseerGatesAreRememberedInEitherOrder(False)",
+                        "Status":  "Passed",
+                        "Duration":  0.3548543,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.PresentationSetsAreSwappableWithFallbackAndNoMechanicalChange",
+                        "Status":  "Passed",
+                        "Duration":  0.4087542,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19AllRealNamesAndTwoGoldActionsFitOriginalWindow(1206,2622,\"ru\",False)",
+                        "Status":  "Passed",
+                        "Duration":  1.2329987,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19AllRealNamesAndTwoGoldActionsFitOriginalWindow(1206,2622,\"en\",True)",
+                        "Status":  "Passed",
+                        "Duration":  1.0785692,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19AllRealNamesAndTwoGoldActionsFitOriginalWindow(1080,1920,\"ru\",True)",
+                        "Status":  "Passed",
+                        "Duration":  0.5913553,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19AllRealNamesAndTwoGoldActionsFitOriginalWindow(1080,1920,\"en\",False)",
+                        "Status":  "Passed",
+                        "Duration":  0.5640705,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19ExtremeNameOverflowsRightWithoutGrowingPlateOrCrossingLevelWithItsBackground",
+                        "Status":  "Passed",
+                        "Duration":  0.4108738,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19MyPowersAndNavigationReturnToSameCandidateAndScroll",
+                        "Status":  "Passed",
+                        "Duration":  0.8188136,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.R19NewOfferInterruptsMyPowersAndClearsOldSelection",
+                        "Status":  "Passed",
+                        "Duration":  0.7761588,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.ReplacementCanLowerTheOrdinaryMinimumAndDoesNotAddEagleEyeTwice",
+                        "Status":  "Passed",
+                        "Duration":  0.3902649,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(1)",
+                        "Status":  "Passed",
+                        "Duration":  0.4268536,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(2)",
+                        "Status":  "Passed",
+                        "Duration":  0.384295,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(3)",
+                        "Status":  "Passed",
+                        "Duration":  0.420121,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(4)",
+                        "Status":  "Passed",
+                        "Duration":  0.4368897,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(5)",
+                        "Status":  "Passed",
+                        "Duration":  0.5422275,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(6)",
+                        "Status":  "Passed",
+                        "Duration":  0.4946439,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(7)",
+                        "Status":  "Passed",
+                        "Duration":  0.4306653,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(\"location-01.slot-001.grunt-1\",0)",
+                        "Status":  "Passed",
+                        "Duration":  0.401758,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(\"location-01.slot-010.grunt-1\",1)",
+                        "Status":  "Passed",
+                        "Duration":  0.3850058,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(\"location-01.slot-020.grunt-1\",2)",
+                        "Status":  "Passed",
+                        "Duration":  0.3602279,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(\"location-02.slot-010.armored-1\",2)",
+                        "Status":  "Passed",
+                        "Duration":  0.4968106,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SevenCandidateGeometryKeepsConfirmationOutsideScrollAndLastCardReachable(1206,1122,\"ru\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4276059,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SevenCandidateGeometryKeepsConfirmationOutsideScrollAndLastCardReachable(1206,918,\"en\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4103452,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SevenCandidateGeometryKeepsConfirmationOutsideScrollAndLastCardReachable(680,825,\"ru\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4104442,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.PowerChoiceIntegrationTests.SevenCandidateGeometryKeepsConfirmationOutsideScrollAndLastCardReachable(680,825,\"en\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4285531,
+                        "Message":  null,
+                        "StackTrace":  null
+                    }
+                ]
+}

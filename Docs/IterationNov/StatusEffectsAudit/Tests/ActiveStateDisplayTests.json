@@ -1,0 +1,321 @@
+﻿{
+    "status":  "completed",
+    "duration":  25.46,
+    "summary":  {
+                    "total":  44,
+                    "passed":  44,
+                    "failed":  0,
+                    "skipped":  0,
+                    "inconclusive":  0
+                },
+    "results":  [
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.AimIsBoundToALivingCurrentTarget",
+                        "Status":  "Passed",
+                        "Duration":  3.1016159,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.AllRuntimeAliasesResolveAndNineLocalesHaveStateLabels",
+                        "Status":  "Passed",
+                        "Duration":  0.722903,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.ChargePriorityKeepsActualMomentumWithinTheSingleHudRow",
+                        "Status":  "Passed",
+                        "Duration":  0.6161449,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EnemyClocksFreezeAtDowningAndProjectionCannotMutateSimulation",
+                        "Status":  "Passed",
+                        "Duration":  0.5833654,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P005.stun\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5550046,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P013.str\")",
+                        "Status":  "Passed",
+                        "Duration":  0.6643229,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P016.as\")",
+                        "Status":  "Passed",
+                        "Duration":  1.6620793,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P016.ev\")",
+                        "Status":  "Passed",
+                        "Duration":  0.8951076,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P020.debuff\")",
+                        "Status":  "Passed",
+                        "Duration":  0.7388848,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"P021.as\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5076165,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N02.breach\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5367694,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"enemy.cast.slow\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4694955,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"enemy.cast.focus\")",
+                        "Status":  "Passed",
+                        "Duration":  0.496155,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N57.acid\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4625266,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N49.tempo\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5339399,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N51.blind\")",
+                        "Status":  "Passed",
+                        "Duration":  0.5361165,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N61.tempo\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4392091,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N63.hero\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3830901,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N63.enemy\")",
+                        "Status":  "Passed",
+                        "Duration":  0.442936,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"enemy.cast.weaken\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4779335,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryAuthoredTimedStateHasActualOwnerExpiryIconAndRemoval(\"N67.fury\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4009976,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.EveryDefinitionHasASemanticIconAndGeneratedSpritesHaveTransparentCorners",
+                        "Status":  "Passed",
+                        "Duration":  0.6601321,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.FeastUsesRunBaselineAndFiveIndependentDeadlines",
+                        "Status":  "Passed",
+                        "Duration":  0.4213846,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.HudPoolGrowsPastThreeWithoutReplacingExistingBindings",
+                        "Status":  "Passed",
+                        "Duration":  0.5153678,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.HunterDoesNotRelabelOldChargesAfterTheTargetDies",
+                        "Status":  "Passed",
+                        "Duration":  0.4481229,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.IndependentFuryAndPainKeepDifferentStackingRulesAndDeadlines",
+                        "Status":  "Passed",
+                        "Duration":  0.4491444,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.MomentumShowsActualChargesWithoutInventingATimer(0)",
+                        "Status":  "Passed",
+                        "Duration":  0.4110552,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.MomentumShowsActualChargesWithoutInventingATimer(1)",
+                        "Status":  "Passed",
+                        "Duration":  0.3771654,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.MomentumShowsActualChargesWithoutInventingATimer(2)",
+                        "Status":  "Passed",
+                        "Duration":  0.4030229,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.MomentumShowsActualChargesWithoutInventingATimer(3)",
+                        "Status":  "Passed",
+                        "Duration":  0.4569997,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.NumbersDoNotRoundMomentumAndPainIntoDifferentBonuses",
+                        "Status":  "Passed",
+                        "Duration":  0.4411754,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.PerEnemyPreparationKeepsAllRecipientsAndNeverCreatesEnemyOwnedHeroCharges",
+                        "Status":  "Passed",
+                        "Duration":  0.4106344,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeControlAndConditionalStatesHaveNoDuplicatesOrFalseTimers",
+                        "Status":  "Passed",
+                        "Duration":  0.3816219,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"CoverReady\",\"state.cover\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4017326,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"HunterCharges\",\"state.hunter\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4561451,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"MirrorHits\",\"state.mirror\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4170176,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"HeavyPhase\",\"state.weapon.heavy\")",
+                        "Status":  "Passed",
+                        "Duration":  0.376329,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"Molts\",\"state.molts\")",
+                        "Status":  "Passed",
+                        "Duration":  0.432802,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"HarvestCharge\",\"state.harvest\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3729107,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"SwingAttempts\",\"state.swing\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4037062,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"PrecisionAttempts\",\"state.precision\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4806267,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"BuffCuts\",\"state.cut\")",
+                        "Status":  "Passed",
+                        "Duration":  0.3824316,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.RuntimeFieldsAppearOnlyWhenActuallyActive(\"RepayRemaining\",\"state.repay\")",
+                        "Status":  "Passed",
+                        "Duration":  0.4162731,
+                        "Message":  null,
+                        "StackTrace":  null
+                    },
+                    {
+                        "FullName":  "IBM.Tests.EditMode.ActiveStateDisplayTests.SeparateBarriersDebtAndDeferralExposeTheirRealAmounts",
+                        "Status":  "Passed",
+                        "Duration":  0.3996185,
+                        "Message":  null,
+                        "StackTrace":  null
+                    }
+                ]
+}
