@@ -9,7 +9,7 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class ShopPanel
     {
-        const int CurrentVisualVersion=31;
+        const int CurrentVisualVersion=32;
         [SerializeField] TMP_InputField autoSellLevel;
         [SerializeField] TMP_Text autoSellHint;
         string autoSellError;
@@ -154,9 +154,10 @@ namespace IBM.Presentation.UI
                 case "offline": return Art("icon_clock");
                 case "carry": return Art("icon_carry");
                 case "appearance": return StoreArt("upgrade");
-                case "rare": return StoreArt("shards");
-                case "epic": return StoreArt("sack");
-                case "legendary": return StoreArt("coffer");
+                case "rare": return Resources.Load<Sprite>("FindsIcons/rare");
+                case "epic": return Resources.Load<Sprite>("FindsIcons/epic");
+                case "legendary": return Resources.Load<Sprite>("FindsIcons/legendary");
+                case "unique": return Resources.Load<Sprite>("FindsIcons/unique");
                 case "auto-power": return Art("icon_check");
                 case "auto-sell": return StoreArt("auto_sell");
                 case "instant-reset": return catalog.Sprite("reset");
@@ -251,12 +252,12 @@ namespace IBM.Presentation.UI
                 if(i>=4)levels[i].transform.parent.gameObject.SetActive(q.Cap!=int.MaxValue);
                 effects[i].text=UpgradeEffect(q);
                 long shortage=q.Price>q.Balance?q.Price-q.Balance:0;
-                statuses[i].text=q.Max?T("Максимум","Maximum"):!q.Unlocked?LockedHint(q.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
+                statuses[i].text=q.Max?(IsFindProduct(product)?GameLocalization.Text("shop.finds.owned"):T("Максимум","Maximum")):!q.Unlocked?LockedHint(q.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):i==4?T("Со следующего отсутствия","From your next absence"):i==5?T("Выбранная экипировка сохранится","Keep your selected equipment"):T("Постоянный бонус","Permanent bonus");
                 if(NewProduct(q.Product)&&q.Unlocked&&!q.Max&&shortage==0)
                     statuses[i].text=GameLocalization.Text("shop.product."+q.Product+".description");
                 statuses[i].fontSizeMin=22;
                 statuses[i].color=q.Max?new Color(.12f,.46f,.3f):shortage>0&&q.Unlocked?new Color(.65f,.22f,.18f):catalog.ink;
-                rowLabels[i].text=q.Max?T("МАКС","MAX"):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price);
+                rowLabels[i].text=q.Max?(IsFindProduct(product)?GameLocalization.Text("shop.finds.owned"):T("МАКС","MAX")):!q.Unlocked?T("Закрыто","Locked"):Exact(q.Price);
                 bool recallSwitch=IsRecallSwitch(q);
                 if(recallSwitch){rowLabels[i].text=RecallAction(q);statuses[i].text=T("Можно переключать бесплатно","Switch at any time");}
                 bool showPrice=!q.Max&&q.Unlocked;
@@ -279,6 +280,10 @@ namespace IBM.Presentation.UI
         {
             autoSellHint=TextBox("AutoSellHint",parent,30,233,76,850,66,width,height);
             autoSellHint.fontSizeMin=24;
+            autoSellHint.raycastTarget=true;
+            var information=autoSellHint.gameObject.AddComponent<Button>();information.targetGraphic=autoSellHint;
+            information.onClick.AddListener(()=>InformationPopup.Ensure(view,catalog).Show("shop:auto-sell",()=>
+                new InformationContent(Name("auto-sell"),GameLocalization.Text("shop.product.auto-sell.description"),ProductIcon("auto-sell"))));
             var face=Picture("AutoSellLevel",parent,Art("level_chip"),true);
             face.raycastTarget=true;
             Box(face.rectTransform,780,140,310,70,width,height);

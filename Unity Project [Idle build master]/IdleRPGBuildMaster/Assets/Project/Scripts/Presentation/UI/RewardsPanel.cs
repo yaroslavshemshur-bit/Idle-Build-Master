@@ -28,7 +28,8 @@ namespace IBM.Presentation.UI
         public static RewardsPanel Ensure(HeroScreenView view,HeroScreenCatalog catalog)
         {var p=view.GetComponent<RewardsPanel>();if(p==null){p=view.gameObject.AddComponent<RewardsPanel>();p.Build(view,catalog);}return p;}
         public void Bind(IRewardsScreenPort source){port=source;}
-        public void Open(){overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}
+        public void Open()=>view.GetComponent<ShopPanel>()?.OpenStore();
+        public void OpenAchievements(){achievements=true;overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();Refresh();}
         void Build(HeroScreenView owner,HeroScreenCatalog skin)
         {
             view=owner;catalog=skin;
@@ -43,7 +44,7 @@ namespace IBM.Presentation.UI
             heading=Text(card,48);Place(heading.rectTransform,35,25,750,75);
             var close=Button(card,"button_close",()=>overlay.gameObject.SetActive(false),out var closeText);closeText.text="";
             var cr=(RectTransform)close.transform;cr.anchorMin=cr.anchorMax=new Vector2(1,1);cr.pivot=new Vector2(1,1);cr.anchoredPosition=new Vector2(-25,-25);cr.sizeDelta=new Vector2(70,70);
-            var daily=Button(card,"button_gold",()=>{achievements=false;Refresh();},out dailyLabel);Place((RectTransform)daily.transform,35,115,440,80);
+            var daily=Button(card,"button_gold",()=>{overlay.gameObject.SetActive(false);view.GetComponent<ShopPanel>()?.OpenStore();},out dailyLabel);Place((RectTransform)daily.transform,35,115,440,80);
             var achievement=Button(card,"button_gold",()=>{achievements=true;Refresh();},out achievementsLabel);Place((RectTransform)achievement.transform,490,115,440,80);
             var viewport=Node("RewardsViewport",card);viewport.anchorMin=new Vector2(0,0);viewport.anchorMax=new Vector2(1,1);viewport.offsetMin=new Vector2(35,350);viewport.offsetMax=new Vector2(-35,-220);
             viewport.gameObject.AddComponent<RectMask2D>();var hit=viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;
@@ -69,17 +70,8 @@ namespace IBM.Presentation.UI
                 Line(text,T("Активные дни","Active days"),r.ActiveDays,r.PaidDays,AccountRewards.DayThresholds,AccountRewards.DayAmounts);
                 Line(text,T("Полученные уровни коллекций","Claimed collection tiers"),r.CollectionTiers,r.PaidCollections,AccountRewards.CollectionThresholds,AccountRewards.StandardAmounts);
             }
-            else
-            {
-                long seconds=r.ActiveTicks/TimeSpan.TicksPerSecond;
-                text.AppendLine(T("День UTC: ","UTC day: ")+(r.Period??"—"));
-                text.AppendLine(T("Активный вход: 5 ♦","Active login: 5 ♦"));
-                text.AppendLine(T("Активность: ","Activity: ")+(seconds/60)+":"+(seconds%60).ToString("D2")+" / 15:00 • 15 ♦");
-                text.AppendLine(T("Награды и незавершённые минуты истекают в 00:00 UTC.","Rewards and incomplete minutes expire at 00:00 UTC."));
-                text.AppendLine(ErrorText(port.RewardsError));
-            }
             body.text=text.ToString();body.rectTransform.parent.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Math.Max(650,body.preferredHeight+20));
-            for(int i=0;i<2;i++){bool claimed=i==0?r.LoginClaimed:r.ActiveClaimed,eligible=i==0?r.LoginEligible:r.ActiveCompleted;claims[i].gameObject.SetActive(!achievements);claimLabels[i].text=claimed?T("Получено","Claimed"):(eligible?T("Забрать","Claim"):T("Недоступно","Unavailable"))+" • "+(i==0?5:15)+" ♦";claims[i].interactable=eligible&&!claimed&&!port.RewardsBusy;}
+            for(int i=0;i<2;i++)claims[i].gameObject.SetActive(false);
             retry.gameObject.SetActive(!achievements);
         }
         static void Line(StringBuilder b,string name,long count,long paid,long[] thresholds,long[] amounts)
