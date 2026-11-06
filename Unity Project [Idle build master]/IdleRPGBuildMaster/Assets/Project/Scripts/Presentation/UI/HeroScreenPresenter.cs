@@ -628,6 +628,10 @@ namespace IBM.Presentation.UI
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
                 SlicedBarFill.Ensure(a.hud.health);SlicedBarFill.Ensure(a.hud.readiness);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);
+                var barrier=GameNumber.Zero;
+                foreach(var effect in data.Effects)
+                    if(effect.Kind==ActiveStateKind.Barrier)barrier=barrier.Add(effect.Amount);
+                SlicedBarFill.SetBarrier(a.hud.health,UiNumber.Ratio(barrier,data.MaxHp));
                 if (a.hud.effects.isActiveAndEnabled)
                 {
                     var labels = new List<string>();
