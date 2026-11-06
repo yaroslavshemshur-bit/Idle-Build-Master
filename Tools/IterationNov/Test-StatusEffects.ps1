@@ -1,8 +1,9 @@
-param([string[]]$Classes=@('ActiveStateDisplayTests','CombatParticipantTests','ApprovedPowerEngineTests','PowerChoiceIntegrationTests'))
+param([string[]]$Classes=@('ActiveStateDisplayTests','CombatParticipantTests','ApprovedPowerEngineTests','PowerChoiceIntegrationTests'),[string]$ReportsDirectory)
 $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $project=Join-Path $repo 'Unity Project [Idle build master]/IdleRPGBuildMaster'
 $reports=Join-Path $repo 'Docs/IterationNov/StatusEffectsAudit/Tests'
+if($ReportsDirectory){$reports=$ReportsDirectory}
 [IO.Directory]::CreateDirectory($reports)|Out-Null
 $failed=0
 foreach($class in $Classes){

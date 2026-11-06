@@ -1,7 +1,9 @@
+param([string]$ReportsDirectory)
 $ErrorActionPreference='Stop'
 $repo=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $project=Join-Path $repo 'Unity Project [Idle build master]/IdleRPGBuildMaster'
 $output=Join-Path $repo 'Docs/IterationNov/StatusEffectsAudit/PlayMode'
+if($ReportsDirectory){$output=$ReportsDirectory}
 [IO.Directory]::CreateDirectory($output)|Out-Null
 function Eval([string]$code){
  if($PSVersionTable.PSVersion.Major -lt 7){$code=$code.Replace('"','\"')}

@@ -59,15 +59,6 @@ namespace IBM.Presentation.UI
         static string Sec(double value)=>value.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+T("seconds.short");
         static string Precise(GameNumber value)=>value.IsZero?"0":value.Order>=-3&&value.Order<=6?
             value.ToBoundedDouble().ToString("0.###",UiNumber.Culture(GameLocalization.Language)):UiNumber.Format(value,NumberProfile.Detail,GameLocalization.Language);
-        static string Exact(GameNumber value)
-        {
-            if(value.IsZero)return "0";
-            if(value.Order < -3||value.Order>6)return UiNumber.Format(value,NumberProfile.Detail,GameLocalization.Language);
-            string digits=System.Numerics.BigInteger.Abs(value.Coefficient).ToString(System.Globalization.CultureInfo.InvariantCulture);
-            int point=checked(digits.Length+(int)value.Exponent);
-            string number=point<=0?"0."+new string('0',-point)+digits:point>=digits.Length?digits+new string('0',point-digits.Length):digits.Insert(point,".");
-            return (value.Coefficient.Sign<0?"−":"")+number.Replace(".",UiNumber.Culture(GameLocalization.Language).NumberFormat.NumberDecimalSeparator);
-        }
         public static string Name(EffectData e,HeroScreenCatalog catalog)
         {
             if(e.Id=="state.stun")return catalog.Text("P005.stun");
@@ -109,7 +100,6 @@ namespace IBM.Presentation.UI
             content.Add(T("info.value"),live?Summary(e):T("info.ended"));
             content.Add(T("info.remaining"),!live?T("info.ended"):e.RemainingSeconds.HasValue?Sec(e.RemainingSeconds.Value):T(e.EndCondition??"state.end.encounter"));
             if(e.Duration>0)content.Add(T("info.duration"),Sec(e.Duration));
-            if(live&&!e.Amount.IsZero)content.Add(T("state.exact"),Exact(e.Amount));
             if(e.TargetId!=0)content.Add(T("state.target"),actorName?.Invoke(e.TargetId)??T("participant.target"));
             if(!string.IsNullOrEmpty(e.DetailId))content.Add(T("info.context"),catalog.Text(e.DetailId));
             if(live&&e.Deadlines!=null)for(int i=0;i<e.Deadlines.Count;i++)
