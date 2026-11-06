@@ -14,8 +14,8 @@ namespace IBM.Presentation.UI
         public Sprite clock,crystal;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
-        public static int ClaimKind(AccountRewards r)=>r.ActiveCompleted&&!r.ActiveClaimed?2:0;
-        public static bool Done(AccountRewards r)=>r.ActiveClaimed;
+        public static int ClaimKind(AccountRewards r)=>r.ActiveCompleted&&!r.ActivityRewardClaimed?3:0;
+        public static bool Done(AccountRewards r)=>r.ActivityRewardClaimed;
         public static string Countdown(long ticks)
         {long seconds=Math.Max(0,AccountRewards.RequiredTicks-Math.Max(0,ticks)+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;return (seconds/60).ToString("00")+":"+(seconds%60).ToString("00");}
         static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
@@ -35,7 +35,7 @@ namespace IBM.Presentation.UI
             if(Done(r))body=T("Награды на сегодня получены. Возвращайтесь завтра!","Today's rewards have been collected. Come back tomorrow!");
             else if(!string.IsNullOrEmpty(port.RewardsError))body=T("Не удалось проверить награду. Проверьте подключение к интернету и попробуйте ещё раз.","We couldn't check your reward. Check your internet connection and try again.");
             else body=T("Заходите каждый день и проводите в игре 15 минут, чтобы получать кристаллы. Время считается, пока игра открыта и активна.\n\nДо награды: ","Visit every day and spend 15 minutes in the game to earn crystals. Time counts while the game is open and active.\n\nTime remaining: ")+Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
-            return new InformationContent(T("Ежедневные награды","Daily rewards"),body,crystal);
+            return new InformationContent(T("Ежедневные награды","Daily rewards")+" • 15 ♦",body,crystal);
         }
         public void EnsureCompletionIcon()
         {

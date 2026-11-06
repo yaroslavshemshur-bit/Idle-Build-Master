@@ -153,6 +153,18 @@ namespace IBM.Tests.EditMode
             shop.closeLabel.GetComponentInParent<Button>(true).onClick.Invoke();
             Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
             Assert.That(port.Session.ReadAdvertisements().Offer,Is.Null);
+            // A07: an acknowledged rewarded transaction consumes the offer and closes the same window.
+            var rewarded=new Port(new GameSession(state,content));shop.Bind(rewarded);shop.OpenOffline();
+            var before=rewarded.Session.CaptureAtSafePoint();
+            Assert.That(rewarded.Session.Execute(new StartAdvertisementCommand("offline-start",before.Revision,before.Account.ProfileId,before.Run.RunId,offer.SettlementId,0)).Status,Is.EqualTo(CommandStatus.Applied));
+            var attempt=rewarded.Session.ReadAdvertisements().Attempt;
+            Assert.That(rewarded.Session.Execute(new AdvertisementCommand("offline-success",rewarded.Session.ReadView().Revision,attempt.Id,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess)).Status,Is.EqualTo(CommandStatus.Applied));
+            shop.RefreshView(false);Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            Assert.That(rewarded.Session.ReadAdvertisements().Offer,Is.Null);
+            state.Account.Advertisements.AttemptSequence=1;
+            state.Account.Advertisements.Attempt=new AdvertisementAttempt{Sequence=1,Id=AdvertisementRewards.AttemptId(state.Account.ProfileId,1),ProfileId=state.Account.ProfileId,RunId=state.Run.RunId,TargetId=state.Run.RunId,Placement="reset.carry",State=AdvertisementState.Checking};
+            shop.Bind(new Port(new GameSession(state,content)));shop.OpenOffline();
+            Assert.That(shop.offlineWindow.Find("Card/ExperienceTile/Amount").GetComponent<TMP_Text>().text,Does.Contain("40"),"Another ad placement must not hide a retained offline offer");
         }
         [TestCase("ru",1206,2622)][TestCase("en",1206,2622)][TestCase("ru",1080,1920)][TestCase("en",1080,1920)]
         public void AuthoredReferencesGridAndScrollStayInsideLowerWindow(string locale,int width,int height)
@@ -188,7 +200,10 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.effects[5].text,Does.Contain(ShopPanel.T("Вещей после ресета:","Items kept after Reset:")));
             Assert.That(shop.statuses[5].text,Does.Contain(GameLocalization.Text("C002")));Assert.That(shop.buyButtons[5].interactable,Is.False);
             Assert.That(shop.confirmation.GetComponent<Image>().raycastTarget,Is.True);
-            foreach(var text in shop.window.GetComponentsInChildren<TMP_Text>(true))Assert.That(text.raycastTarget,Is.False,text.name);
+            foreach(var text in shop.window.GetComponentsInChildren<TMP_Text>(true))Assert.That(text.raycastTarget,Is.EqualTo(text.name=="AutoSellHint"),text.name);
+            shop.window.GetComponentsInChildren<TMP_Text>(true).Single(text=>text.name=="AutoSellHint").GetComponent<Button>().onClick.Invoke();
+            Assert.That(view.dialog.gameObject.activeSelf,Is.True);
+            Assert.That(view.dialog.GetComponentsInChildren<TMP_Text>().Any(text=>text.text.Contains(GameLocalization.Text("shop.product.auto-sell.description"))),Is.True);
             foreach(var component in root.GetComponentsInChildren<Component>(true))
             {
                 Assert.That(component,Is.Not.Null,"Missing script");
@@ -220,12 +235,12 @@ namespace IBM.Tests.EditMode
             GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);
             var state=State(1000);state.Account.Shop.Appearance=3;state.Account.Shop.AutoPower=1;
             var port=new Port(new GameSession(state,content));shop.Bind(port);shop.SetVisible(true);Canvas.ForceUpdateCanvases();
-            Assert.That(shop.cards[6].gameObject.activeSelf,Is.False,"Armor Dye card is hidden");
-            Assert.That(shop.cards[10].gameObject.activeSelf,Is.False,"Power Recall card is hidden");
+            Assert.That(shop.cards[ShopCatalog.Products.ToList().IndexOf("appearance")].gameObject.activeSelf,Is.False,"Armor Dye card is hidden");
+            Assert.That(shop.cards[ShopCatalog.Products.ToList().IndexOf("auto-power")].gameObject.activeSelf,Is.False,"Power Recall card is hidden");
             Assert.That(port.Session.ReadShop().AutoPower,Is.EqualTo(1),"Hiding the purchase row does not revoke a previously purchased Power Recall");
             Assert.That(port.Session.QuoteShop("auto-power").AutoRecallEnabled,Is.True);
-            foreach(var i in new[]{7,8,9,11})Assert.That(shop.cards[i].gameObject.activeSelf,Is.True);
-            foreach(var pair in new[]{new[]{7,8},new[]{8,9},new[]{9,11}})
+            foreach(var i in new[]{"rare","epic","legendary","unique","instant-reset"}.Select(id=>ShopCatalog.Products.ToList().IndexOf(id)))Assert.That(shop.cards[i].gameObject.activeSelf,Is.True);
+            foreach(var pair in new[]{new[]{"rare","epic"},new[]{"epic","legendary"},new[]{"legendary","unique"},new[]{"unique","instant-reset"}}.Select(ids=>ids.Select(id=>ShopCatalog.Products.ToList().IndexOf(id)).ToArray()))
                 {
                 var current=shop.cards[pair[0]].rectTransform;
                 var next=shop.cards[pair[1]].rectTransform;
@@ -272,7 +287,16 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.HasOpenOverlay,Is.True);
             var labels=shop.storefront.GetComponentsInChildren<TMP_Text>().Select(label=>label.text).ToArray();
             foreach(var price in new[]{"$5","$10","$20","$50","$100"})Assert.That(labels,Does.Contain(price));
-            var offers=shop.storefront.Find("Card/Offers");
+            var offers=shop.storefront.Find("Card/OffersViewport/Content/Offers");
+            var scroll=shop.storefront.GetComponentInChildren<ScrollRect>();
+            Assert.That(scroll.vertical,Is.True);Assert.That(scroll.horizontal,Is.False);
+            Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
+            var daily=scroll.content.Find("FreeCrystals");
+            Assert.That(scroll.content.rect.height,Is.EqualTo(956));
+            Assert.That(daily.Find("Achievements"),Is.Null);
+            var free=(RectTransform)daily.Find("DailyFree");var video=(RectTransform)daily.Find("DailyAdvertisement");
+            Assert.That(free.anchoredPosition.y,Is.EqualTo(video.anchoredPosition.y));
+            Assert.That(video.anchoredPosition.x,Is.GreaterThan(free.anchoredPosition.x+free.rect.width));
             var small=(RectTransform)offers.Find("Offer_shards");
             var second=(RectTransform)offers.Find("Offer_pouch");
             var last=(RectTransform)offers.Find("Offer_coffer");
@@ -288,6 +312,8 @@ namespace IBM.Tests.EditMode
             Assert.That(shop.confirmCrystal.transform.parent,Is.SameAs(shop.confirm.transform));
             var controls=shop.storefront.GetComponentsInChildren<Button>(true);
             controls.Single(button=>button.name=="BundleOffers").onClick.Invoke();
+            Assert.That(scroll.content.Find("FreeCrystals"),Is.Null,"Daily rewards belong only to the Crystals tab");
+            Assert.That(scroll.content.rect.height*scroll.content.localScale.y,Is.EqualTo(644).Within(.01f));
             Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(label=>label.text=="$40"),Is.True);
             var pass=shop.storefront.GetComponentsInChildren<Image>().Single(image=>image.name=="Offer_ad-shield");
             Assert.That(pass.GetComponentsInChildren<Image>().Single(image=>image.name=="Illustration").sprite,Is.Not.Null);
@@ -295,7 +321,7 @@ namespace IBM.Tests.EditMode
             Assert.That(pass.GetComponentsInChildren<TMP_Text>().Select(label=>label.text),Does.Contain(locale=="ru"?"Навсегда":"Permanent"));
             Assert.That(pass.GetComponentInChildren<Button>().interactable,Is.False);
 
-            controls.Single(button=>button.name=="CloseStore").onClick.Invoke();
+            shop.storefront.GetComponentsInChildren<Button>(true).Single(button=>button.name=="CloseStore").onClick.Invoke();
             Assert.That(shop.HasOpenOverlay,Is.False);
             Assert.That(port.Calls,Is.Zero);Assert.That(port.QuoteShop("str").Balance,Is.EqualTo(1234));
         }

@@ -482,7 +482,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public UnequipItemCommand(string operationId, long expectedRevision, string slot)
             : base(operationId, expectedRevision) => Slot = slot;
     }
-#if UNITY_EDITOR || DEBUG
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
     public sealed class DevelopmentGrantCommand : GameCommand
     {
         public bool Crystals { get; }
@@ -737,6 +737,16 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 empty.Revision = checked(empty.Revision + 1);
                 _state = empty;
                 return new OfflineSettlementResult(true, empty.Revision, default, 0, GameNumber.Zero, 0, false);
+            }
+            if (now - through < TimeSpan.FromSeconds(OfflineCalculator.MinimumAbsenceSeconds))
+            {
+                // End this absence without adding time to a prior offer or its residual.
+                var shortAbsence = _state.Copy();
+                shortAbsence.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                shortAbsence.Offline.Suspended = false;
+                shortAbsence.Revision = checked(shortAbsence.Revision + 1);
+                _state = shortAbsence;
+                return new OfflineSettlementResult(true, shortAbsence.Revision, default, 0, GameNumber.Zero, 0, false);
             }
             var draft = _state.Copy();
             var frozen = draft.Copy();
@@ -1504,7 +1514,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 return null;
             }
             if (command is SetItemLockCommand)return "ItemLockUnavailable";
-#if UNITY_EDITOR || DEBUG
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
             if(command is DevelopmentGrantCommand grant)
             {
                 if(grant.Amount<=0)return "InvalidAmount";
@@ -1571,11 +1581,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     throw new InvalidOperationException("Named item has procedural rarity or affixes.");
                 return;
             }
-            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Unique ||
+            if (item.Rarity < ItemRarity.Common || item.Rarity > ItemRarity.Godlike ||
                 item.AffixIds.Length != EquipmentAffixRules.Count(item.Rarity))
                 throw new InvalidOperationException("Procedural item rarity and affix count disagree.");
-            if(item.Rarity==ItemRarity.Unique && !CollectionRules.IsNamedItem(item.DefinitionId))
-                throw new InvalidOperationException("Unique rarity requires a named item.");
             var seen = new HashSet<ContentId>();
             for (int i = 0; i < item.AffixIds.Length; i++)
             {

@@ -2479,7 +2479,7 @@
     },
     {
       "key": "r05.short.str",
-      "text": "Crecimiento de fuerza comprado con EXP"
+      "text": "Multiplicador de fuerza"
     },
     {
       "key": "r05.short.amp.str",
@@ -2487,7 +2487,7 @@
     },
     {
       "key": "r05.short.vit",
-      "text": "Crecimiento de vitalidad comprado con EXP"
+      "text": "Multiplicador de vitalidad"
     },
     {
       "key": "r05.short.amp.vit",
@@ -2495,7 +2495,7 @@
     },
     {
       "key": "r05.short.agi",
-      "text": "Crecimiento de agilidad comprado con EXP"
+      "text": "Multiplicador de agilidad"
     },
     {
       "key": "r05.short.amp.agi",
@@ -2503,7 +2503,7 @@
     },
     {
       "key": "r05.short.dex",
-      "text": "Crecimiento de destreza comprado con EXP"
+      "text": "Multiplicador de destreza"
     },
     {
       "key": "r05.short.amp.dex",
@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "Aumenta todo el crecimiento de fuerza comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "Aumenta todo el crecimiento de vitalidad comprado con EXP en esta ejecución. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican. Se conserva la proporción de salud restante."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "Aumenta todo el crecimiento de agilidad comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de elementos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "Aumenta todo el crecimiento de destreza comprado con EXP en esta carrera. Aplica inmediatamente a compras anteriores y futuras. Los valores iniciales y las bonificaciones de artículos no se amplifican."
+      "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -9639,7 +9639,7 @@
     },
     {
       "key": "shop.product.rare.description",
-      "text": "El equipo raro aparece con más frecuencia."
+      "text": "Duplica permanentemente la probabilidad condicional de este color en su paso: 20% → 40%. La probabilidad total de obtener un objeto no cambia."
     },
     {
       "key": "shop.product.epic.name",
@@ -9647,7 +9647,7 @@
     },
     {
       "key": "shop.product.epic.description",
-      "text": "El equipo épico aparece con más frecuencia."
+      "text": "Duplica permanentemente la probabilidad condicional de este color en su paso: 10% → 20%. La probabilidad total de obtener un objeto no cambia."
     },
     {
       "key": "shop.product.legendary.name",
@@ -9655,7 +9655,7 @@
     },
     {
       "key": "shop.product.legendary.description",
-      "text": "El equipo legendario aparece con más frecuencia."
+      "text": "Duplica permanentemente la probabilidad condicional de este color en su paso: 5% → 10%. La probabilidad total de obtener un objeto no cambia."
     },
     {
       "key": "shop.product.auto-power.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"Si empiezas el encuentro con todos tus PV, el primer impacto recibido quita como máximo el 25% de tus PV máximos."},
     {"key":"N03.unlock","text":"Sobrevive a un impacto que te quite al menos la mitad de tus PV máximos."},
     {"key":"N07","text":"Marca de cazador"},
-    {"key":"N07.description","text":"Destreza ×2. Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
+    {"key":"N07.description","text":"Destreza ×2. Cuatro impactos normales sobre un objetivo quitan un 0,4% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,05% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
+    {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,4% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.unlock","text":"Acierta 12 ataques normales consecutivos contra el mismo objetivo."},
     {"key":"N59","text":"Sello del olvido"},
     {"key":"N59.description","text":"Destreza ×2. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
@@ -16888,8 +16888,8 @@
     {"key":"N20.regen.format","text":"Regeneración ×{magnitude}. Recibe de inmediato el 75% del daño tras la defensa y el 25% restante en tres partes iguales tras 1, 2 y 3 s. El daño aplazado no vuelve a activar reacciones al impacto."},
     {"key":"N21","text":"Cuenta atrás"},
     {"key":"N21.unlock","text":"Derrota a un jefe con un ataque normal por debajo del 10% de tus PV."},
-    {"key":"N21.description","text":"Vitalidad ×5. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 2 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada."},
-    {"key":"N21.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 2 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada. Si no, un golpe mortal aplazado te mata al terminar el plazo."},
+    {"key":"N21.description","text":"Vitalidad ×5. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 5 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada."},
+    {"key":"N21.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, al pasar de al menos el 20% de PV a menos del 20%, evita la muerte durante 5 s. Derrotar a un enemigo en ese plazo restaura todos los PV y cancela la muerte aplazada. Si no, un golpe mortal aplazado te mata al terminar el plazo."},
     {"key":"N25","text":"Purificación rápida"},
     {"key":"N25.unlock","text":"Gana tres encuentros en los que expire una penalización enemiga sobre el héroe."},
     {"key":"N25.description","text":"Vitalidad ×1,5. Las penalizaciones temporales recibidas duran la mitad."},
@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"Vitalidad ×{magnitude}. Una vez por combate, evita el daño mortal y deja los PV al 25% del máximo gastando automáticamente el 10% de la EXP disponible, con un coste mínimo de 1 EXP. Requiere suficiente EXP para pagar."},
     {"key":"N40","text":"Hoja quebrada"},
     {"key":"N40.unlock","text":"En una partida, asesta 10 golpes normales cuyo daño se reduzca al menos un 90% por bloqueo."},
-    {"key":"N40.description","text":"Fuerza ×1,5. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
-    {"key":"N40.str.format","text":"Fuerza ×{magnitude}. Si el bloqueo absorbe al menos el 95% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.description","text":"Fuerza ×1,5. Si el bloqueo absorbe al menos el 90% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
+    {"key":"N40.str.format","text":"Fuerza ×{magnitude}. Si el bloqueo absorbe al menos el 90% de un golpe normal, el sangrado inflige el 10% del daño original en 3 s e ignora el bloqueo. Un nuevo sangrado renueva el anterior."},
     {"key":"N48","text":"Onda de dolor"},
     {"key":"N48.unlock","text":"Permanece 12 s seguidos por debajo de la mitad de PV y gana el encuentro."},
     {"key":"N48.description","text":"Vitalidad ×2. Regeneración ×0,75. Cada 2 s, golpea al objetivo actual por el 5% de los PV que le faltan al héroe vivo."},
@@ -17068,18 +17068,179 @@
     {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
     {"key":"shop.product.auto-sell.name","text":"Venta automática"},
-    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente los objetos obtenidos por debajo del nivel indicado, incluidos los únicos. La mejora y el umbral se conservan tras un reinicio."},
+    {"key":"shop.product.auto-sell.description","text":"Vende automáticamente objetos normales por debajo del nivel elegido. El ajuste se conserva tras reiniciar.\nLos objetos únicos nunca se venden automáticamente."},
     {"key":"shop.auto-sell.level","text":"Vender por debajo del nivel"},
     {"key":"shop.auto-sell.off","text":"0 — desactivada"},
     {"key":"equipment.rarity.Unique","text":"Único"},
     {"key":"equipment.unique.locations","text":"Todas las zonas"},
     {"key":"equipment.unique.source","text":"Puede aparecer en cualquier combate y zona. La probabilidad es igual a la rareza roja; después se elige un objeto al azar entre todos los únicos, con igual probabilidad."},
-    {"key":"shop.auto-sell.summary","text":"Equipo bajo el umbral → EXP. Incluye únicos."},
+    {"key":"shop.auto-sell.summary","text":"Los objetos únicos nunca se venden automáticamente"},
     {"key":"shop.auto-sell.enabled","text":"Activada"},
     {"key":"shop.auto-sell.disabled","text":"Desactivada"},
     {"key":"shop.auto-sell.level.hint","text":"Vender por debajo del nivel\n0 — desactivar"},
     {"key":"shop.auto-sell.after-purchase","text":"Configura el umbral tras comprar"},
     {"key":"shop.auto-sell.locked","text":"No disponible"},
-    {"key":"shop.auto-sell.available","text":"Disponible para siempre"}
+    {"key":"shop.auto-sell.available","text":"Disponible para siempre"},
+    {"key": "N40.bleed.description", "text": "Sangrado: 10% del daño original durante 3 segundos, ignorando el bloqueo. Aplicarlo de nuevo renueva el efecto."},
+    {"key": "stat.purchase.count", "text": "Compras con EXP"},
+    {"key": "stat.purchase.power", "text": "Bonificación del exponente de compras"},
+    {"key": "stat.purchase.result", "text": "Aporte de compras"},
+    {"key": "stat.starting", "text": "Valor inicial"},
+    {"key": "stat.after.additions", "text": "Multiplicador total tras las sumas"},
+    {"key": "stat.purchase.note", "text": "El exponente ya se incluye en el crecimiento de compras y no forma parte del multiplicador total."},
+    {"key": "stat.condition.missing.hp", "text": "según la vida faltante del enemigo"},
+    {"key": "stat.condition.active", "text": "mientras esté activo"},
+    {"key": "stat.replacement", "text": "Sustituye el mínimo por"},
+    {"key": "stat.formula", "text": "Fórmula base"},
+    {"key": "stat.derived.note", "text": "Los atributos principales ya incluyen sus bonificaciones. Abajo solo aparecen los cambios directos de esta estadística."},
+    {"key": "exp.sources.scope", "text": "Multiplicador de EXP de combate. No se aplica a la venta de objetos. La eficiencia y el límite sin conexión se aplican por separado."},
+    {"key": "exp.progress", "text": "Progreso del mundo"},
+    {"key": "exp.boost", "text": "Bonificación temporal de EXP"},
+    {"key": "shop.product.unique.name", "text": "Hallazgos únicos"},
+    {"key": "shop.product.unique.description", "text": "Duplica permanentemente la probabilidad de tipo único entre los objetos obtenidos: 5% → 10%. La rareza de color se calcula por separado."},
+    {"key": "autosell.unique.safe", "text": "Los objetos únicos nunca se venden automáticamente"},
+    {"key": "reset.linear.description", "text": "Multiplica toda la estadística correspondiente tras el valor inicial, compras, sumas fijas y conversiones, incluido el equipo. Se aplica inmediatamente."},
+    {"key": "daily.title", "text": "Cristales gratis"},
+    {"key": "daily.advertisement", "text": "Con anuncio"},
+    {"key": "daily.free", "text": "A diario"},
+    {"key": "daily.claimed", "text": "Recibido"},
+    {"key": "daily.checking", "text": "Verificando…"},
+    {"key": "daily.claim", "text": "Recoger"},
+    {"key": "daily.watch", "text": "Ver"},
+    {"key": "daily.check", "text": "Verificar"},
+    {"key": "daily.abandon", "text": "Renunciar"},
+    {"key": "daily.achievements", "text": "Logros"},
+    {"key": "daily.pending", "text": "Verificando recompensa del anuncio"},
+    {"key": "daily.time.required", "text": "Se requiere verificar la hora por internet"},
+    {"key": "daily.unavailable", "text": "Anuncios no disponibles por ahora"},
+    {"key": "daily.utc", "text": "Se renueva a las 00:00 UTC"},
+    {"key": "W1", "text": "Explorador: 1. Campos Verdes"},
+    {"key": "W1.source", "text": "1. Campos Verdes"},
+    {"key": "W1.rule", "text": "Gana combates normales en 1. Campos Verdes. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B1", "text": "Conquistador: 1. Campos Verdes"},
+    {"key": "B1.source", "text": "1. Campos Verdes"},
+    {"key": "B1.rule", "text": "Derrota al jefe de 1. Campos Verdes en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W2", "text": "Explorador: Cantera de Hierro"},
+    {"key": "W2.source", "text": "Cantera de Hierro"},
+    {"key": "W2.rule", "text": "Gana combates normales en Cantera de Hierro. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B2", "text": "Conquistador: Cantera de Hierro"},
+    {"key": "B2.source", "text": "Cantera de Hierro"},
+    {"key": "B2.rule", "text": "Derrota al jefe de Cantera de Hierro en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W3", "text": "Explorador: Pase de Asaltante"},
+    {"key": "W3.source", "text": "Pase de Asaltante"},
+    {"key": "W3.rule", "text": "Gana combates normales en Pase de Asaltante. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B3", "text": "Conquistador: Pase de Asaltante"},
+    {"key": "B3.source", "text": "Pase de Asaltante"},
+    {"key": "B3.rule", "text": "Derrota al jefe de Pase de Asaltante en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W4", "text": "Explorador: Ciudadela de Ash"},
+    {"key": "W4.source", "text": "Ciudadela de Ash"},
+    {"key": "W4.rule", "text": "Gana combates normales en Ciudadela de Ash. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B4", "text": "Conquistador: Ciudadela de Ash"},
+    {"key": "B4.source", "text": "Ciudadela de Ash"},
+    {"key": "B4.rule", "text": "Derrota al jefe de Ciudadela de Ash en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W5", "text": "Explorador: Amber Grove"},
+    {"key": "W5.source", "text": "Amber Grove"},
+    {"key": "W5.rule", "text": "Gana combates normales en Amber Grove. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B5", "text": "Conquistador: Amber Grove"},
+    {"key": "B5.source", "text": "Amber Grove"},
+    {"key": "B5.rule", "text": "Derrota al jefe de Amber Grove en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W6", "text": "Explorador: Valle Helado"},
+    {"key": "W6.source", "text": "Valle Helado"},
+    {"key": "W6.rule", "text": "Gana combates normales en Valle Helado. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B6", "text": "Conquistador: Valle Helado"},
+    {"key": "B6.source", "text": "Valle Helado"},
+    {"key": "B6.rule", "text": "Derrota al jefe de Valle Helado en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W7", "text": "Explorador: Cuenca de Piedra del Sol"},
+    {"key": "W7.source", "text": "Cuenca de Piedra del Sol"},
+    {"key": "W7.rule", "text": "Gana combates normales en Cuenca de Piedra del Sol. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B7", "text": "Conquistador: Cuenca de Piedra del Sol"},
+    {"key": "B7.source", "text": "Cuenca de Piedra del Sol"},
+    {"key": "B7.rule", "text": "Derrota al jefe de Cuenca de Piedra del Sol en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "W8", "text": "Explorador: Valle de Elderstone"},
+    {"key": "W8.source", "text": "Valle de Elderstone"},
+    {"key": "W8.rule", "text": "Gana combates normales en Valle de Elderstone. Cada victoria cuenta una vez. Cuentan las repeticiones y victorias sin conexión, pero no los combates omitidos. El progreso se conserva al reiniciar."},
+    {"key": "B8", "text": "Conquistador: Valle de Elderstone"},
+    {"key": "B8.source", "text": "Valle de Elderstone"},
+    {"key": "B8.rule", "text": "Derrota al jefe de Valle de Elderstone en distintas partidas. Cuenta una vez por partida; sin progreso sin conexión."},
+    {"key": "G1", "text": "Reserva de equipo"},
+    {"key": "G1.rule", "text": "Obtén nuevos equipos en línea o sin conexión. Equipar, trasladar y cargar objetos existentes no cuenta."},
+    {"key": "G1.source", "text": "Reserva de equipo"},
+    {"key": "G2", "text": "Coleccionista de reliquias"},
+    {"key": "G2.rule", "text": "Encuentra 2 / 4 / 8 / 12 / 16 objetos únicos distintos Y 3 / 8 / 20 / 40 / 70 objetos únicos en total. Se requieren ambas metas; los duplicados solo cuentan para el total."},
+    {"key": "G2.source", "text": "Coleccionista de reliquias"},
+    {"key": "G3", "text": "Atuendo legendario"},
+    {"key": "G3.rule", "text": "Equipa cuatro objetos de rareza legendaria o superior al mismo tiempo. Una vez por cuenta."},
+    {"key": "G3.source", "text": "Atuendo legendario"},
+    {"key": "G4", "text": "Reliquias vivas"},
+    {"key": "G4.rule", "text": "Equipa cuatro objetos únicos distintos al mismo tiempo. Una vez por cuenta."},
+    {"key": "G4.source", "text": "Reliquias vivas"},
+    {"key": "P1", "text": "Atlas de poderes"},
+    {"key": "P1.rule", "text": "Desbloquea 15 / 30 / 50 / 65 / 79 poderes distintos Y elige 5 / 15 / 30 / 45 / 60 poderes distintos en tus partidas. Trasladar un poder no es una nueva elección."},
+    {"key": "P1.source", "text": "Atlas de poderes"},
+    {"key": "P2", "text": "Probado en combate"},
+    {"key": "P2.rule", "text": "Derrota a un jefe con 10 / 20 / 30 / 45 / 60 poderes distintos entre todas tus partidas. Cada poder presente al ganar cuenta una vez."},
+    {"key": "P2.source", "text": "Probado en combate"},
+    {"key": "P3", "text": "Un nuevo enfoque"},
+    {"key": "P3.rule", "text": "Derrota al primer jefe con 2 / 4 / 8 combinaciones distintas de poderes. Cada combinación nueva debe diferir de todas las ya contadas en al menos dos poderes. Una vez por partida; el orden no importa."},
+    {"key": "P3.source", "text": "Un nuevo enfoque"},
+    {"key": "P4", "text": "Preparación flexible"},
+    {"key": "P4.rule", "text": "Compra al menos 100 mejoras de cada uno de los cuatro atributos principales en una partida. Desbloquea Equilibrio."},
+    {"key": "P4.source", "text": "Preparación flexible"},
+    {"key": "M1", "text": "Resistir el asalto"},
+    {"key": "M1.rule", "text": "Derrota a tres enemigos en un combate tras recibir un golpe de cada uno, sin morir. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M1.source", "text": "Resistir el asalto"},
+    {"key": "M2", "text": "Al límite"},
+    {"key": "M2.rule", "text": "Derrota a un jefe con un ataque normal final teniendo menos del 10% de vida. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M2.source", "text": "Al límite"},
+    {"key": "M3", "text": "Inquebrantable"},
+    {"key": "M3.rule", "text": "Derrota a un jefe sin morir tras perder en daño real al menos tres veces tu vida máxima inicial. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M3.source", "text": "Inquebrantable"},
+    {"key": "M4", "text": "Sin un rasguño"},
+    {"key": "M4.rule", "text": "Derrota a un jefe tras esquivar diez de sus ataques sin perder vida en el combate. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M4.source", "text": "Sin un rasguño"},
+    {"key": "M5", "text": "Mantener la línea"},
+    {"key": "M5.rule", "text": "Derrota a un jefe tras sobrevivir a 20 golpes con al menos el 50% de cada uno absorbido por bloqueo. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M5.source", "text": "Mantener la línea"},
+    {"key": "M6", "text": "Duelo largo"},
+    {"key": "M6.rule", "text": "Derrota a un jefe tras al menos 60 segundos de combate activo. El tiempo caído y esperando revivir no cuenta. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M6.source", "text": "Duelo largo"},
+    {"key": "M7", "text": "Remontada"},
+    {"key": "M7.rule", "text": "Derrota a un jefe tras revivir realmente en ese mismo combate. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M7.source", "text": "Remontada"},
+    {"key": "M8", "text": "Racha precisa"},
+    {"key": "M8.rule", "text": "Acierta 20 ataques normales consecutivos al mismo jefe y derrótalo. Fallar o morir reinicia la racha. Una vez por cuenta; no cuenta sin conexión."},
+    {"key": "M8.source", "text": "Racha precisa"},
+    {"key": "E1", "text": "Guardián del campamento"},
+    {"key": "E1.rule", "text": "Gana combates en la etapa 8 de la zona 1, en línea o sin conexión. El tercer nivel desbloquea la compra de traslado de equipo a las 100 victorias, sin otorgar un nivel gratis."},
+    {"key": "E1.source", "text": "Guardián del campamento"},
+    {"key": "collections.section.world", "text": "Viaje del héroe"},
+    {"key": "collections.section.boss", "text": "Crónica de victorias"},
+    {"key": "collections.section.gear", "text": "Arsenal y reliquias"},
+    {"key": "collections.section.powers", "text": "Poderes y combinaciones"},
+    {"key": "collections.section.combat", "text": "Maestría de combate"},
+    {"key": "collections.section.legacy", "text": "Recompensas especiales"},
+    {"key": "collections.bonus.strength", "text": "STR"},
+    {"key": "collections.bonus.vitality", "text": "VIT"},
+    {"key": "collections.bonus.agility", "text": "AGI"},
+    {"key": "collections.bonus.dexterity", "text": "DEX"},
+    {"key": "collections.bonus.accuracy", "text": "Precisión"},
+    {"key": "collections.bonus.block", "text": "Bloque"},
+    {"key": "collections.bonus.regen", "text": "Regeneración"},
+    {"key": "collections.bonus.evasion", "text": "Evasión"},
+    {"key": "collections.bonus.maxdamage", "text": "Daño máximo"},
+    {"key": "stat.frequency.note", "text": "Los siguientes multiplicadores de frecuencia se aplican tras el logaritmo mientras se cumplan sus condiciones."},
+    {"key": "carry.ad.title", "text": "Traslado de equipo"},
+    {"key": "carry.ad.subtitle", "text": "+1 espacio con anuncio"},
+    {"key": "carry.ad.without.video", "text": "+1 espacio sin vídeo"},
+    {"key": "carry.ad.received", "text": "+1 espacio recibido"},
+    {"key": "carry.ad.pending", "text": "Esperando confirmación"},
+    {"key": "carry.ad.unavailable", "text": "Anuncios no disponibles"},
+    {"key": "carry.ad.done", "text": "Recibido"},
+    {"key": "carry.ad.checking", "text": "Verificando"},
+    {"key": "carry.ad.disabled", "text": "No disponible"},
+    {"key": "carry.ad.action", "text": "Recoger"},
+    {"key": "shop.finds.owned", "text": "Comprado"},
+    {"key": "stat.minimum.before.replacement", "text": "Daño mínimo antes de sustituirlo con un poder"},
+    {"key": "stat.maximum.floor", "text": "El daño máximo no puede ser menor que el daño mínimo final."}
   ]
 }

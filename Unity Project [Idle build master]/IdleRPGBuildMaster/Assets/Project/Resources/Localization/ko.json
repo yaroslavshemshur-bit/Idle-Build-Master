@@ -2479,7 +2479,7 @@
     },
     {
       "key": "r05.short.str",
-      "text": "EXP로 구매한 힘 증가"
+      "text": "힘 승수"
     },
     {
       "key": "r05.short.amp.str",
@@ -2487,7 +2487,7 @@
     },
     {
       "key": "r05.short.vit",
-      "text": "EXP로 구매한 활력 증가"
+      "text": "활력 배율"
     },
     {
       "key": "r05.short.amp.vit",
@@ -2495,7 +2495,7 @@
     },
     {
       "key": "r05.short.agi",
-      "text": "EXP로 구매한 민첩성 증가"
+      "text": "민첩성 승수"
     },
     {
       "key": "r05.short.amp.agi",
@@ -2503,7 +2503,7 @@
     },
     {
       "key": "r05.short.dex",
-      "text": "EXP로 구입한 민첩 성장"
+      "text": "민첩 승수"
     },
     {
       "key": "r05.short.amp.dex",
@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "이번 실행에서 경험치로 구입한 모든 힘 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "이번 실행에서 EXP로 구매한 모든 활력 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다. 남은 체력의 비율은 유지됩니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "이 실행에서 EXP로 구매한 모든 민첩성 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "이번 실행에서 EXP로 구매한 모든 민첩 성장이 증가합니다. 이전 및 향후 구매에 즉시 적용됩니다. 시작 값과 아이템 보너스는 증폭되지 않습니다."
+      "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -9639,7 +9639,7 @@
     },
     {
       "key": "shop.product.rare.description",
-      "text": "희귀한 장비가 더 자주 떨어집니다."
+      "text": "해당 단계에서 이 색상이 나올 조건부 확률을 영구적으로 두 배로 높입니다: 20% → 40%. 전체 아이템 드롭 확률은 변하지 않습니다."
     },
     {
       "key": "shop.product.epic.name",
@@ -9647,7 +9647,7 @@
     },
     {
       "key": "shop.product.epic.description",
-      "text": "에픽 장비가 더 자주 떨어집니다."
+      "text": "해당 단계에서 이 색상이 나올 조건부 확률을 영구적으로 두 배로 높입니다: 10% → 20%. 전체 아이템 드롭 확률은 변하지 않습니다."
     },
     {
       "key": "shop.product.legendary.name",
@@ -9655,7 +9655,7 @@
     },
     {
       "key": "shop.product.legendary.description",
-      "text": "전설 장비가 더 자주 떨어집니다."
+      "text": "해당 단계에서 이 색상이 나올 조건부 확률을 영구적으로 두 배로 높입니다: 5% → 10%. 전체 아이템 드롭 확률은 변하지 않습니다."
     },
     {
       "key": "shop.product.auto-power.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"최대 HP로 전투를 시작하면 첫 피격으로 잃는 HP가 최대 HP의 25%를 넘지 않습니다."},
     {"key":"N03.unlock","text":"한 번의 피격으로 최대 HP의 절반 이상을 잃고 살아남으세요."},
     {"key":"N07","text":"사냥꾼의 표식"},
-    {"key":"N07.description","text":"손재주 ×2. 같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.description","text":"손재주 ×2. 같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.4%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
     {"key":"N07.dex.format","text":"손재주 ×{magnitude}."},
-    {"key":"N07.mark.format","text":"같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.05%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
+    {"key":"N07.mark.format","text":"같은 대상에 일반 공격이 네 번 명중하면 방어를 무시하고 대상 최대 HP의 0.4%를 추가로 깎습니다. 빗나가면 중첩이 1회 줄고 대상을 바꾸면 모두 사라집니다."},
     {"key":"N07.unlock","text":"같은 대상에 일반 공격을 12회 연속 명중시키세요."},
     {"key":"N59","text":"망각의 봉인"},
     {"key":"N59.description","text":"손재주 ×2. 지속 능력이 두 개 이상인 적에게 다섯 번째로 명중하면 전투 종료까지 능력 하나를 봉인합니다."},
@@ -16888,8 +16888,8 @@
     {"key":"N20.regen.format","text":"재생 ×{magnitude}. 방어 적용 후 피해의 75%는 즉시 받고 나머지 25%는 3등분하여 1초, 2초, 3초 후에 받습니다. 지연 피해는 피격 반응을 다시 발동시키지 않습니다."},
     {"key":"N21","text":"초읽기"},
     {"key":"N21.unlock","text":"HP 10% 미만일 때 일반 공격으로 보스를 처치하세요."},
-    {"key":"N21.description","text":"활력 ×5. 전투당 한 번, HP가 20% 이상에서 20% 미만으로 떨어지면 2초간 사망을 막습니다. 이때 적을 처치하면 HP를 전부 회복하고 유예된 사망도 취소합니다."},
-    {"key":"N21.vit.format","text":"활력 ×{magnitude}. 전투당 한 번, HP가 20% 이상에서 20% 미만으로 떨어지면 2초간 사망을 막습니다. 이때 적을 처치하면 HP를 전부 회복하고 유예된 사망도 취소합니다. 그렇지 않으면 유예된 치명적 피해로 보호 종료 시 사망합니다."},
+    {"key":"N21.description","text":"활력 ×5. 전투당 한 번, HP가 20% 이상에서 20% 미만으로 떨어지면 5초간 사망을 막습니다. 이때 적을 처치하면 HP를 전부 회복하고 유예된 사망도 취소합니다."},
+    {"key":"N21.vit.format","text":"활력 ×{magnitude}. 전투당 한 번, HP가 20% 이상에서 20% 미만으로 떨어지면 5초간 사망을 막습니다. 이때 적을 처치하면 HP를 전부 회복하고 유예된 사망도 취소합니다. 그렇지 않으면 유예된 치명적 피해로 보호 종료 시 사망합니다."},
     {"key":"N25","text":"빠른 정화"},
     {"key":"N25.unlock","text":"영웅에게 걸린 적의 약화 효과가 자연히 끝난 전투에서 세 번 승리하세요."},
     {"key":"N25.description","text":"활력 ×1.5. 받는 임시 약화 효과의 지속 시간이 절반이 됩니다."},
@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"활력 ×{magnitude}. 전투당 한 번, 미사용 경험치의 10%를 자동으로 소모하여 사망에 이르는 피해를 막고 HP를 최대치의 25%로 만듭니다. 최소 비용은 경험치 1이며, 지불할 경험치가 있어야 발동합니다."},
     {"key":"N40","text":"부러진 칼날"},
     {"key":"N40.unlock","text":"한 번의 진행에서 피해의 90% 이상이 방어된 일반 공격을 10번 명중시키세요."},
-    {"key":"N40.description","text":"힘 ×1.5. 일반 공격 피해의 95% 이상이 방어되면 3초간 원래 피해의 10%에 해당하는 방어 무시 출혈을 부여합니다. 다시 걸면 갱신됩니다."},
-    {"key":"N40.str.format","text":"힘 ×{magnitude}. 일반 공격 피해의 95% 이상이 방어되면 3초간 원래 피해의 10%에 해당하는 방어 무시 출혈을 부여합니다. 다시 걸면 갱신됩니다."},
+    {"key":"N40.description","text":"힘 ×1.5. 일반 공격 피해의 90% 이상이 방어되면 3초간 원래 피해의 10%에 해당하는 방어 무시 출혈을 부여합니다. 다시 걸면 갱신됩니다."},
+    {"key":"N40.str.format","text":"힘 ×{magnitude}. 일반 공격 피해의 90% 이상이 방어되면 3초간 원래 피해의 10%에 해당하는 방어 무시 출혈을 부여합니다. 다시 걸면 갱신됩니다."},
     {"key":"N48","text":"고통의 파동"},
     {"key":"N48.unlock","text":"12초 연속으로 HP를 절반 미만으로 유지하고 그 전투에서 승리하세요."},
     {"key":"N48.description","text":"활력 ×2. 재생 ×0.75. 영웅이 살아 있으면 2초마다 현재 대상에게 영웅이 잃은 HP의 5%만큼 별도의 일격을 가합니다."},
@@ -17068,18 +17068,179 @@
     {"key":"N69.bossProgress","text":"채석장 감독관 {count}/1"},
     {"key": "r03.total.multiplier", "text": "총 배율"},
     {"key":"shop.product.auto-sell.name","text":"자동 판매"},
-    {"key":"shop.product.auto-sell.description","text":"지정 레벨 미만으로 획득한 장비를 고유 장비까지 자동 판매합니다. 구매 상태와 기준 레벨은 초기화 후에도 유지됩니다."},
+    {"key":"shop.product.auto-sell.description","text":"선택한 레벨 미만의 일반 아이템을 자동 판매합니다. 초기화 후에도 설정이 유지됩니다.\n고유 아이템은 절대 자동 판매되지 않습니다."},
     {"key":"shop.auto-sell.level","text":"이 레벨 미만 판매"},
     {"key":"shop.auto-sell.off","text":"0 — 끄기"},
     {"key":"equipment.rarity.Unique","text":"고유"},
     {"key":"equipment.unique.locations","text":"모든 지역"},
     {"key":"equipment.unique.source","text":"모든 지역의 모든 전투에서 획득할 수 있습니다. 빨간 등급과 같은 확률로 당첨된 뒤, 모든 고유 장비 중 하나가 동일한 확률로 선택됩니다."},
-    {"key":"shop.auto-sell.summary","text":"기준 레벨 미만 장비 → EXP. 고유 장비 포함."},
+    {"key":"shop.auto-sell.summary","text":"고유 아이템은 절대 자동 판매되지 않습니다"},
     {"key":"shop.auto-sell.enabled","text":"켜짐"},
     {"key":"shop.auto-sell.disabled","text":"꺼짐"},
     {"key":"shop.auto-sell.level.hint","text":"이 레벨 미만 판매\n0 — 끄기"},
     {"key":"shop.auto-sell.after-purchase","text":"구매 후 기준 레벨 설정"},
     {"key":"shop.auto-sell.locked","text":"사용 불가"},
-    {"key":"shop.auto-sell.available","text":"영구 해제"}
+    {"key":"shop.auto-sell.available","text":"영구 해제"},
+    {"key": "N40.bleed.description", "text": "출혈: 원래 공격 피해의 10%를 3초에 걸쳐 방어를 무시하고 가합니다. 다시 적용하면 지속 시간이 갱신됩니다."},
+    {"key": "stat.purchase.count", "text": "EXP 구매 횟수"},
+    {"key": "stat.purchase.power", "text": "구매 횟수 지수 보너스"},
+    {"key": "stat.purchase.result", "text": "구매 기여량"},
+    {"key": "stat.starting", "text": "시작 수치"},
+    {"key": "stat.after.additions", "text": "가산 후 총 배율"},
+    {"key": "stat.purchase.note", "text": "구매 지수는 구매 성장에 이미 반영되며 총 배율에는 포함되지 않습니다."},
+    {"key": "stat.condition.missing.hp", "text": "적의 잃은 HP에 따라"},
+    {"key": "stat.condition.active", "text": "효과 지속 중"},
+    {"key": "stat.replacement", "text": "최소값 대체"},
+    {"key": "stat.formula", "text": "기본 공식"},
+    {"key": "stat.derived.note", "text": "기본 능력치에는 보너스가 이미 반영되어 있습니다. 아래에는 이 파생 능력치에 대한 직접 효과만 표시됩니다."},
+    {"key": "exp.sources.scope", "text": "전투 EXP 배율입니다. 아이템 판매에는 적용되지 않습니다. 오프라인 효율과 시간 한도는 별도로 적용됩니다."},
+    {"key": "exp.progress", "text": "월드 진행"},
+    {"key": "exp.boost", "text": "일시적 EXP 강화"},
+    {"key": "shop.product.unique.name", "text": "고유 아이템 발견"},
+    {"key": "shop.product.unique.description", "text": "드롭된 아이템 중 고유 유형 확률을 영구적으로 두 배로 높입니다: 5% → 10%. 색상 희귀도는 별도로 추첨합니다."},
+    {"key": "autosell.unique.safe", "text": "고유 아이템은 절대 자동 판매되지 않습니다"},
+    {"key": "reset.linear.description", "text": "시작 수치, 구매, 고정 가산 및 전환을 합산한 뒤 장비를 포함한 해당 능력치 전체에 배율을 적용합니다. 즉시 적용됩니다."},
+    {"key": "daily.title", "text": "무료 크리스탈"},
+    {"key": "daily.advertisement", "text": "광고 보상"},
+    {"key": "daily.free", "text": "매일"},
+    {"key": "daily.claimed", "text": "수령 완료"},
+    {"key": "daily.checking", "text": "확인 중…"},
+    {"key": "daily.claim", "text": "받기"},
+    {"key": "daily.watch", "text": "시청"},
+    {"key": "daily.check", "text": "확인"},
+    {"key": "daily.abandon", "text": "포기"},
+    {"key": "daily.achievements", "text": "업적"},
+    {"key": "daily.pending", "text": "광고 보상 확인 중"},
+    {"key": "daily.time.required", "text": "수령하려면 온라인 시간 확인이 필요합니다"},
+    {"key": "daily.unavailable", "text": "현재 광고를 이용할 수 없습니다"},
+    {"key": "daily.utc", "text": "UTC 00:00에 갱신"},
+    {"key": "W1", "text": "탐험가: 1. 그린 필드"},
+    {"key": "W1.source", "text": "1. 그린 필드"},
+    {"key": "W1.rule", "text": "1. 그린 필드의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B1", "text": "정복자: 1. 그린 필드"},
+    {"key": "B1.source", "text": "1. 그린 필드"},
+    {"key": "B1.rule", "text": "여러 회차에서 1. 그린 필드의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W2", "text": "탐험가: Iron Quarry"},
+    {"key": "W2.source", "text": "Iron Quarry"},
+    {"key": "W2.rule", "text": "Iron Quarry의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B2", "text": "정복자: Iron Quarry"},
+    {"key": "B2.source", "text": "Iron Quarry"},
+    {"key": "B2.rule", "text": "여러 회차에서 Iron Quarry의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W3", "text": "탐험가: Raider Pass"},
+    {"key": "W3.source", "text": "Raider Pass"},
+    {"key": "W3.rule", "text": "Raider Pass의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B3", "text": "정복자: Raider Pass"},
+    {"key": "B3.source", "text": "Raider Pass"},
+    {"key": "B3.rule", "text": "여러 회차에서 Raider Pass의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W4", "text": "탐험가: 애쉬 성채"},
+    {"key": "W4.source", "text": "애쉬 성채"},
+    {"key": "W4.rule", "text": "애쉬 성채의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B4", "text": "정복자: 애쉬 성채"},
+    {"key": "B4.source", "text": "애쉬 성채"},
+    {"key": "B4.rule", "text": "여러 회차에서 애쉬 성채의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W5", "text": "탐험가: 앰버 숲"},
+    {"key": "W5.source", "text": "앰버 숲"},
+    {"key": "W5.rule", "text": "앰버 숲의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B5", "text": "정복자: 앰버 숲"},
+    {"key": "B5.source", "text": "앰버 숲"},
+    {"key": "B5.rule", "text": "여러 회차에서 앰버 숲의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W6", "text": "탐험가: 프로스트베일"},
+    {"key": "W6.source", "text": "프로스트베일"},
+    {"key": "W6.rule", "text": "프로스트베일의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B6", "text": "정복자: 프로스트베일"},
+    {"key": "B6.source", "text": "프로스트베일"},
+    {"key": "B6.rule", "text": "여러 회차에서 프로스트베일의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W7", "text": "탐험가: Sunstone 분지"},
+    {"key": "W7.source", "text": "Sunstone 분지"},
+    {"key": "W7.rule", "text": "Sunstone 분지의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B7", "text": "정복자: Sunstone 분지"},
+    {"key": "B7.source", "text": "Sunstone 분지"},
+    {"key": "B7.rule", "text": "여러 회차에서 Sunstone 분지의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "W8", "text": "탐험가: 엘더스톤 베일"},
+    {"key": "W8.source", "text": "엘더스톤 베일"},
+    {"key": "W8.rule", "text": "엘더스톤 베일의 일반 전투에서 승리하세요. 전투당 한 번 집계됩니다. 반복 및 오프라인 승리는 포함되지만 건너뛴 전투는 제외됩니다. 초기화 후에도 진행이 유지됩니다."},
+    {"key": "B8", "text": "정복자: 엘더스톤 베일"},
+    {"key": "B8.source", "text": "엘더스톤 베일"},
+    {"key": "B8.rule", "text": "여러 회차에서 엘더스톤 베일의 보스를 처치하세요. 회차당 한 번 집계되며 오프라인은 제외됩니다."},
+    {"key": "G1", "text": "장비 비축"},
+    {"key": "G1.rule", "text": "온라인 또는 오프라인에서 새 장비를 획득하세요. 기존 장비의 착용, 이전, 불러오기는 집계되지 않습니다."},
+    {"key": "G1.source", "text": "장비 비축"},
+    {"key": "G2", "text": "유물 수집가"},
+    {"key": "G2.rule", "text": "서로 다른 고유 아이템 2 / 4 / 8 / 12 / 16종과 누적 고유 아이템 3 / 8 / 20 / 40 / 70개를 모두 획득하세요. 중복 아이템은 누적 개수에만 포함됩니다."},
+    {"key": "G2.source", "text": "유물 수집가"},
+    {"key": "G3", "text": "전설의 의상"},
+    {"key": "G3.rule", "text": "전설 이상 희귀도 장비 네 개를 동시에 착용하세요. 계정당 한 번입니다."},
+    {"key": "G3.source", "text": "전설의 의상"},
+    {"key": "G4", "text": "살아 있는 유물"},
+    {"key": "G4.rule", "text": "서로 다른 고유 아이템 네 개를 동시에 착용하세요. 계정당 한 번입니다."},
+    {"key": "G4.source", "text": "살아 있는 유물"},
+    {"key": "P1", "text": "능력 도감"},
+    {"key": "P1.rule", "text": "서로 다른 능력 15 / 30 / 50 / 65 / 79개를 해금하고 여러 회차에서 서로 다른 능력 5 / 15 / 30 / 45 / 60개를 선택하세요. 이전은 새 선택이 아닙니다."},
+    {"key": "P1.source", "text": "능력 도감"},
+    {"key": "P2", "text": "실전 검증"},
+    {"key": "P2.rule", "text": "여러 회차에 걸쳐 서로 다른 능력 10 / 20 / 30 / 45 / 60개를 보유한 채 보스를 처치하세요. 승리 시 보유한 각 능력은 한 번 집계됩니다."},
+    {"key": "P2.source", "text": "실전 검증"},
+    {"key": "P3", "text": "새로운 전술"},
+    {"key": "P3.rule", "text": "첫 보스를 서로 다른 능력 조합 2 / 4 / 8개로 처치하세요. 새 조합은 이전에 집계된 모든 조합과 능력이 두 개 이상 달라야 합니다. 회차당 한 번이며 순서는 무관합니다."},
+    {"key": "P3.source", "text": "새로운 전술"},
+    {"key": "P4", "text": "유연한 준비"},
+    {"key": "P4.rule", "text": "한 회차에서 네 가지 기본 능력치를 각각 100회 이상 구매 강화하세요. 균형을 해금합니다."},
+    {"key": "P4.source", "text": "유연한 준비"},
+    {"key": "M1", "text": "맹공 견디기"},
+    {"key": "M1.rule", "text": "세 적에게 각각 공격받은 뒤 죽지 않고 같은 전투에서 모두 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M1.source", "text": "맹공 견디기"},
+    {"key": "M2", "text": "벼랑 끝"},
+    {"key": "M2.rule", "text": "HP 10% 미만에서 일반 공격으로 마지막 타격을 가해 보스를 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M2.source", "text": "벼랑 끝"},
+    {"key": "M3", "text": "불굴"},
+    {"key": "M3.rule", "text": "전투 시작 시 최대 HP의 세 배 이상 실제 피해를 받은 뒤 죽지 않고 보스를 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M3.source", "text": "불굴"},
+    {"key": "M4", "text": "상처 없이"},
+    {"key": "M4.rule", "text": "전투 중 HP를 잃지 않고 보스의 공격을 열 번 회피한 뒤 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M4.source", "text": "상처 없이"},
+    {"key": "M5", "text": "전선 유지"},
+    {"key": "M5.rule", "text": "각 타격의 50% 이상을 방어로 흡수한 공격을 20회 버틴 뒤 보스를 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M5.source", "text": "전선 유지"},
+    {"key": "M6", "text": "긴 결투"},
+    {"key": "M6.rule", "text": "실제 전투 시간 60초 이상이 지난 뒤 보스를 처치하세요. 쓰러져 부활을 기다린 시간은 제외됩니다. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M6.source", "text": "긴 결투"},
+    {"key": "M7", "text": "역전"},
+    {"key": "M7.rule", "text": "같은 전투에서 실제로 부활한 뒤 보스를 처치하세요. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M7.source", "text": "역전"},
+    {"key": "M8", "text": "명중 연속"},
+    {"key": "M8.rule", "text": "같은 보스에게 일반 공격을 20회 연속 명중시킨 뒤 처치하세요. 빗나가거나 죽으면 연속 횟수가 초기화됩니다. 계정당 한 번이며 오프라인은 제외됩니다."},
+    {"key": "M8.source", "text": "명중 연속"},
+    {"key": "E1", "text": "야영지 수호자"},
+    {"key": "E1.rule", "text": "지역 1의 8단계 전투에서 온라인 또는 오프라인으로 승리하세요. 3단계인 100승에 장비 이전 구매가 해금되며 무료 이전 레벨은 지급되지 않습니다."},
+    {"key": "E1.source", "text": "야영지 수호자"},
+    {"key": "collections.section.world", "text": "영웅의 여정"},
+    {"key": "collections.section.boss", "text": "승리의 기록"},
+    {"key": "collections.section.gear", "text": "무기고와 유물"},
+    {"key": "collections.section.powers", "text": "능력과 조합"},
+    {"key": "collections.section.combat", "text": "전투 숙련"},
+    {"key": "collections.section.legacy", "text": "특별 보상"},
+    {"key": "collections.bonus.strength", "text": "STR"},
+    {"key": "collections.bonus.vitality", "text": "VIT"},
+    {"key": "collections.bonus.agility", "text": "AGI"},
+    {"key": "collections.bonus.dexterity", "text": "DEX"},
+    {"key": "collections.bonus.accuracy", "text": "명중 능력"},
+    {"key": "collections.bonus.block", "text": "차단"},
+    {"key": "collections.bonus.regen", "text": "Regen"},
+    {"key": "collections.bonus.evasion", "text": "회피"},
+    {"key": "collections.bonus.maxdamage", "text": "최대 피해"},
+    {"key": "stat.frequency.note", "text": "아래 공격 빈도 배율은 조건이 충족되는 동안 로그 계산 후 적용됩니다."},
+    {"key": "carry.ad.title", "text": "장비 이전"},
+    {"key": "carry.ad.subtitle", "text": "광고로 슬롯 +1"},
+    {"key": "carry.ad.without.video", "text": "영상 없이 슬롯 +1"},
+    {"key": "carry.ad.received", "text": "슬롯 +1 획득"},
+    {"key": "carry.ad.pending", "text": "확인 대기 중"},
+    {"key": "carry.ad.unavailable", "text": "광고 이용 불가"},
+    {"key": "carry.ad.done", "text": "획득 완료"},
+    {"key": "carry.ad.checking", "text": "확인 중"},
+    {"key": "carry.ad.disabled", "text": "이용 불가"},
+    {"key": "carry.ad.action", "text": "받기"},
+    {"key": "shop.finds.owned", "text": "구매 완료"},
+    {"key": "stat.minimum.before.replacement", "text": "능력으로 대체하기 전 최소 피해"},
+    {"key": "stat.maximum.floor", "text": "최대 피해는 최종 최소 피해보다 낮을 수 없습니다."}
   ]
 }

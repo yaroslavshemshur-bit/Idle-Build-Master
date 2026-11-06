@@ -27,6 +27,11 @@ namespace IBM.Application
         public GameNumber ExpMultiplier { get; internal set; }
         public DerivedStats Derived { get; internal set; }
         public IReadOnlyList<PrimaryParameterData> PrimaryParameters { get; internal set; }
+        public IReadOnlyList<HeroStatSource> StatSources { get; internal set; }
+        public IReadOnlyList<HeroStatSource> ExpSources { get; internal set; }
+        public IReadOnlyList<string> DerivedFormulas { get; internal set; }
+        public GameNumber OrdinaryMinDamage { get; internal set; }
+        public bool MinimumReplaced { get; internal set; }
         public IReadOnlyList<PurchaseData> Purchases { get; internal set; }
         public IReadOnlyList<ActorData> Actors { get; internal set; }
         public IReadOnlyList<string> OwnedPowers { get; internal set; }
@@ -41,17 +46,21 @@ namespace IBM.Application
     {
         public readonly PrimaryStatKind Stat;
         public readonly GameNumber Value, Baseline;
+        public readonly long PurchaseCount;
+        public readonly GameNumber PurchaseGrowth,LinearGrowthFactor,Starting;
+        public readonly double GrowthExponent;
         public readonly IReadOnlyList<HeroStatSource> Sources;
-        public PrimaryParameterData(PrimaryStatKind stat, GameNumber value, GameNumber baseline, IReadOnlyList<HeroStatSource> sources)
-        { Stat=stat; Value=value; Baseline=baseline; Sources=sources; }
+        public PrimaryParameterData(PrimaryStatKind stat, GameNumber value, GameNumber baseline, IReadOnlyList<HeroStatSource> sources,long purchaseCount=0,GameNumber purchaseGrowth=default,GameNumber linearGrowthFactor=default,double growthExponent=0)
+        { Stat=stat; Value=value; Baseline=baseline; Sources=sources; PurchaseCount=purchaseCount;PurchaseGrowth=purchaseGrowth;LinearGrowthFactor=linearGrowthFactor;GrowthExponent=growthExponent;Starting=baseline.Subtract(purchaseGrowth); }
     }
     public readonly struct HeroStatSource
     {
         public readonly string Category, Id, Condition;
         public readonly StatModifier Modifier;
         public readonly int Level;
-        public HeroStatSource(string category,string id,StatModifier modifier,int level=0,string condition="always")
-        { Category=category; Id=id; Modifier=modifier; Level=level; Condition=condition; }
+        public readonly ulong InstanceId;
+        public HeroStatSource(string category,string id,StatModifier modifier,int level=0,string condition="always",ulong instanceId=0)
+        { Category=category; Id=id; Modifier=modifier; Level=level; Condition=condition;InstanceId=instanceId; }
     }
     public readonly struct PurchaseData
     {
@@ -137,8 +146,11 @@ namespace IBM.Application
                    (target==null||actor.DistanceFromHero<target.DistanceFromHero||
                     (actor.DistanceFromHero==target.DistanceFromHero&&actor.InstanceId<target.InstanceId))) target=actor;
             var actors=new List<ActorData>();
-            var primaryData = screenHeroStats.ReadPrimaryParameters(run, combat, _state.Account, out var resolver);
+            var primaryData = screenHeroStats.ReadPrimaryParameters(run, combat, _state.Account, out var resolver,out var statSources);
             var derived = resolver.ResolveDerived();
+            var derivedFormulas=new List<string>();
+            foreach(var stat in new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating})
+                derivedFormulas.Add(resolver.DescribeBase(stat,balance.Contains(new ContentId("combat.hero.regen.base"))?balance.Require(new ContentId("combat.hero.regen.base"),BalanceValueKind.Number).Number:(GameNumber?)null)+(stat==CombatStat.AttackSpeedRating?"\n"+resolver.DescribeFrequency():""));
             var inspections = includeParticipants ? ReadCombatParticipants(balance, target) : null;
             foreach(var actor in combat.Actors)
             {
@@ -153,6 +165,17 @@ namespace IBM.Application
                         Math.Max(0,(effect.ExpiresAt.Microseconds-InspectionClock(combat,actor.IsHero))/1000000d),
                         effect.InstanceId,effect.CreatedAt.Microseconds,
                         Math.Max(0,(effect.ExpiresAt.Microseconds-effect.CreatedAt.Microseconds)/1000000d),source,definition));
+                }
+                if (actor.Life == ActorLifeState.Alive && actor.BleedTicks > 0)
+                {
+                    foreach (var tick in combat.PendingEvents)
+                        if (tick.Kind == ScheduledEventKind.PeriodicTick && tick.DefinitionId.Value == "N40" && tick.Owner.Value == actor.InstanceId)
+                        {
+                            long expiry = tick.Due.Microseconds + (actor.BleedTicks - 1) * 1000000L;
+                            effects.Add(new EffectData("N40",1,Math.Max(0,(expiry-InspectionClock(combat,actor.IsHero))/1000000d),
+                                actor.InstanceId,expiry-3000000L,3,"hero"));
+                            break;
+                        }
                 }
                 if (actor.IsHero)
                 {
@@ -171,8 +194,14 @@ namespace IBM.Application
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
                 actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId]));
             }
+            var expSources=new List<HeroStatSource>();
+            void ExpSource(string category,string id,GameNumber factor){if(factor!=GameNumber.One)expSources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,factor)));}
+            ExpSource("collections","",CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp));
+            ExpSource("reset","reset.upgrade.exp.name",ResetRules.ExpFactor(_state.Account));
+            ExpSource("effect","exp.progress",ProgressExpRules.Factor(_state.Account));
+            ExpSource("effect","boost.title",CombatBoostRules.Factor(_state.Account));
             var powers=new List<string>(); var offers=new List<string>(); var multiplier=CollectionRules.FactorNumber(_state.Account,CollectionBonus.Exp);
-            foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) multiplier=multiplier.Multiply(mod.Multiplier); }
+            foreach(var id in run.OwnedPowers) { powers.Add(id.Value); if(_catalog.PowerExpModifiers.TryGetValue(id,out var mod)) {multiplier=multiplier.Multiply(mod.Multiplier);ExpSource("power",id.Value,mod.Multiplier);} }
             powers.Sort(StringComparer.Ordinal);
             multiplier=multiplier.Multiply(ResetRules.ExpFactor(_state.Account));
             multiplier=multiplier.Multiply(ProgressExpRules.Factor(_state.Account));
@@ -197,7 +226,8 @@ namespace IBM.Application
                 Stage=EndlessContent.IsStage(stage.Id)?_state.Run.EndlessLevel:index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
-                PrimaryParameters=primaryData,
+                PrimaryParameters=primaryData,StatSources=statSources,ExpSources=expSources,DerivedFormulas=derivedFormulas,
+                OrdinaryMinDamage=resolver.Resolve(CombatStat.MinDamage),MinimumReplaced=statSources.Exists(x=>x.Modifier.Kind==StatModifierKind.ReplaceMinimum),
                 Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
                 IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };
         }

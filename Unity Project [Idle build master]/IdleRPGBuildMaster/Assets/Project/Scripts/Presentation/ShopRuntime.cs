@@ -63,6 +63,11 @@ namespace IBM.Presentation
             if(end>0&&now>=end)
                 Execute(new ExpireCombatBoostCommand(Guid.NewGuid().ToString("N"),CommandRevision,now));
         }
+        public void StartDailyAdvertisement(string period,long confirmedUtcTicks)
+        {
+            if(Session!=null&&Advertisements!=null)
+                _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,"daily.crystals",period,confirmedUtcTicks);
+        }
         public void StartOfflineAdvertisement()
         {
             if (Session != null && Advertisements != null)

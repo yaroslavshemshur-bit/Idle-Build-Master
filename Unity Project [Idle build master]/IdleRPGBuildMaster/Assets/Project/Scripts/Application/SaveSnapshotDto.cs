@@ -20,7 +20,8 @@ namespace IBM.Application
           exponent=value.Value.Exponent.ToString(CultureInfo.InvariantCulture) } : null;
       public GameNumber? RestoreSale()
       {
-          if (saleExp == null) return null;
+          // JsonUtility materializes an omitted/null inline object as an empty DTO.
+          if (saleExp == null || string.IsNullOrEmpty(saleExp.coefficient) && string.IsNullOrEmpty(saleExp.exponent)) return null;
           var value=GameNumber.Parse(saleExp.coefficient,saleExp.exponent);
           if(value.CompareTo(GameNumber.Zero)<0)throw new InvalidOperationException("Negative saved item sale EXP.");
           return value;
@@ -68,7 +69,7 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 10;
+        public const int CurrentSchemaVersion = 11;
         public const int ExpansionSchemaVersion = 7;
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;

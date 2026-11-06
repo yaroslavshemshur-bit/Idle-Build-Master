@@ -67,7 +67,7 @@ namespace IBM.Presentation.UI
             CombatBoostView.Ensure(view,catalog).Bind(value,()=>!InputBusy());
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
-            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>RewardsPanel.Ensure(view,catalog).Open());
+            crystalButton.onClick.RemoveAllListeners();crystalButton.onClick.AddListener(()=>shop?.OpenStore());
             port=value;equipmentQueue=value as IEquipmentQueueScreenPort;queueData=null;swapPreview=false;
             view.equipmentSwap?.Bind(null);
             if(view.equipmentSwap!=null&&view.equipmentSwap.gameObject.activeSelf)ShowPanel(GameplayPanel.Equipment);
@@ -184,6 +184,8 @@ namespace IBM.Presentation.UI
                 view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
+            var multiplierButton=view.multiplier.GetComponent<Button>()??view.multiplier.gameObject.AddComponent<Button>();
+            view.multiplier.raycastTarget=true;multiplierButton.targetGraphic=view.multiplier;multiplierButton.onClick.AddListener(ShowExpInformation);
             view.expButton.onClick.AddListener(()=>{if(InputBusy())return;if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)ShowDialog(catalog.Text("exp"),catalog.Text("exp.info"),false);else SelectTab((int)GameplayPanel.Hero);});
             for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);
@@ -329,6 +331,10 @@ namespace IBM.Presentation.UI
             view.collections?.gameObject.SetActive(panel==GameplayPanel.Collections);
             // The bottom Equipment tab is the return route under the new contract.
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
+            HighlightNavigation();
+        }
+        void HighlightNavigation()
+        {
             for(int i=0;i<view.tabs.Length;i++)
             {
                 var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite((i==SelectedTab&&SelectedTab!=4||i==4&&SelectedTab==(int)GameplayPanel.Shop)?"owner.nav.selected":"owner.nav");
@@ -490,9 +496,10 @@ namespace IBM.Presentation.UI
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
             view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
             view.autoPush.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"AUTO":catalog.Text("auto.title");view.autoPushState.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?(model.AutoPush?"ON":"OFF"):catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
-            bool fortify=model.IsBoss&&model.BossPhase=="fortify";view.progress.transform.parent.gameObject.SetActive(fortify);view.stageTrack.SetActive(!fortify);
+            bool fortify=model.IsBoss&&model.BossPhase=="fortify";SlicedBarFill.SetTrackVisible(view.progress,fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
             if(view.combatHeader!=null){view.stageTrack.SetActive(false);view.battles.gameObject.SetActive(model.IsBoss);view.combatHeader.Refresh(model.IsBoss?1:model.Required,model.Clears,model.AutoPush);}
+            SlicedBarFill.Ensure(view.progress);
             view.progress.fillAmount=(float)model.Progress;
             if(model.IsBoss&&model.BossPhase=="fortify")view.progress.fillAmount=model.BossBreakRequired>0?(float)model.BossBreak/model.BossBreakRequired:0;
             for(int i=0;i<3;i++){var panel=view.modes[i].GetComponent<UiRoundedPanel>();panel.SetPalette(mode==new[]{1,10,0}[i]?UiPanelPalette.Blue:UiPanelPalette.Inset);panel.color=Color.white;view.modes[i].GetComponentInChildren<TMP_Text>().color=mode==new[]{1,10,0}[i]?Color.white:catalog.ink;}
@@ -553,6 +560,8 @@ namespace IBM.Presentation.UI
         }
         private void PowerChoice()
         {
+            SelectedTab=(int)GameplayPanel.Powers;HighlightNavigation();
+            view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
             view.world?.gameObject.SetActive(false);HighlightWorld(false);
             view.resetFlow?.SuspendForChoice();
             CloseEquipmentInspection();
@@ -617,6 +626,7 @@ namespace IBM.Presentation.UI
                 a.hud.title.text=data.Hero?catalog.Text("hero"):catalog.Text(data.DefinitionId);
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
+                SlicedBarFill.Ensure(a.hud.health);SlicedBarFill.Ensure(a.hud.readiness);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);
                 if (a.hud.effects.isActiveAndEnabled)
                 {
@@ -631,7 +641,7 @@ namespace IBM.Presentation.UI
                 {
                     bool visible=i<data.Effects.Count;a.hud.effectIcons[i].transform.parent.gameObject.SetActive(visible);
                     if(!visible)continue;var effect=data.Effects[i];
-                    a.hud.effectIcons[i].sprite=effect.Id=="N67.fury" ? view.powerChoice.catalog.presentation.IconFor("N67") : catalog.Sprite(effect.Id)??catalog.Sprite("exp");
+                    a.hud.effectIcons[i].sprite=effect.Id=="N67.fury" ? view.powerChoice.catalog.presentation.IconFor("N67") : effect.Id=="N40" ? PowerIcon("N40") : catalog.Sprite(effect.Id)??catalog.Sprite("exp");
                     a.hud.effectCounts[i].text=effect.Stacks>1 || effect.Id=="N67.fury" ? effect.Stacks.ToString() : "";
                 }
                 if(data.Life==ActorLifeState.Downed||data.Life==ActorLifeState.Reviving)a.hud.title.text=catalog.Text("recovering");

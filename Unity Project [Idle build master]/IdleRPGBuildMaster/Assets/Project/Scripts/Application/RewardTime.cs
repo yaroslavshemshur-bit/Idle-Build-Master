@@ -63,15 +63,16 @@ namespace IBM.Application
         string ApplyRewardTime(GameState draft,RewardTimeCommand c)
         {
             var r=draft.Account.Rewards;
-            if(c.StartUtcTicks<=0||c.EndUtcTicks<c.StartUtcTicks||c.EndUtcTicks>DateTime.MaxValue.Ticks||c.Claim<0||c.Claim>2)return "InvalidTimeInterval";
+            if(c.StartUtcTicks<=0||c.EndUtcTicks<c.StartUtcTicks||c.EndUtcTicks>DateTime.MaxValue.Ticks||c.Claim<0||c.Claim>3)return "InvalidTimeInterval";
             if(c.HttpsTicks!=0&&c.HttpsTicks<r.LastHttpsTicks)return "TimeContradiction";
             if(c.Claim!=0&&(c.HttpsTicks==0||AccountRewards.Day(c.HttpsTicks)!=AccountRewards.Day(c.EndUtcTicks)))return "FreshTimeRequired";
             r.Interval(c.StartUtcTicks,c.EndUtcTicks,c.Active);
             if(c.HttpsTicks!=0)r.LastHttpsTicks=c.HttpsTicks;
             if(c.Claim==1)
-            {if(!r.LoginEligible||r.LoginClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,5);r.LoginClaimed=true;}
-            if(c.Claim==2)
-            {if(!r.ActiveCompleted||r.ActiveClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,15);r.ActiveClaimed=true;}
+            {if(!r.LoginEligible||r.LoginClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,10);r.LoginClaimed=true;}
+            if(c.Claim==2)return "DailyRequiresAdvertisement";
+            if(c.Claim==3)
+            {if(!c.Active||!r.ActiveCompleted||r.ActivityRewardClaimed)return "DailyUnavailable";r.Balance=AccountRewards.Credit(r.Balance,15);r.ActivityRewardClaimed=true;}
             return null;
         }
     }

@@ -49,8 +49,9 @@ namespace IBM.Application
             if (roll == null || !roll.Procedural || lootRandom == null ||
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
-            int rarity = SelectRarity(roll.RarityWeights, lootRandom, shop);
-            if(rarity==(int)ItemRarity.Unique)
+            bool unique = lootRandom.NextUnitDouble() < (EquipmentRarityRules.UniqueBaseChance*(shop?.Unique>0?2:1));
+            int rarity = (int)SelectRarity(lootRandom, shop);
+            if(unique)
             {
                 if(_uniques.Count==0)throw new InvalidOperationException("Unique item pool is empty.");
                 itemDefinitionId=_uniques[(int)lootRandom.NextBounded((uint)_uniques.Count)];
@@ -118,24 +119,15 @@ namespace IBM.Application
                 affix.MagnitudePerPower.Multiply(AffixPower(itemLevel)));
         }
 
-        private static double AdjustedWeight(double weight,ItemRarity rarity,ShopState shop)
+        // Independent conditional rolls, stopping at the first success. Common has no draw.
+        internal static ItemRarity SelectRarity(IRandomStream random, ShopState shop)
         {
-            if(shop==null)return weight;
-            if(rarity==ItemRarity.Rare&&shop.Rare>0 || rarity==ItemRarity.Epic&&shop.Epic>0 || rarity==ItemRarity.Legendary&&shop.Legendary>0)return weight*2;
-            return weight;
-        }
-
-        private static int SelectRarity(IReadOnlyList<double> weights, IRandomStream random, ShopState shop)
-        {
-            double total = 0;
-            for(int i=0;i<weights.Count;i++)total+=AdjustedWeight(weights[i],(ItemRarity)(i+1),shop);
-            double draw = random.NextUnitDouble() * total;
-            for (int i = 0; i < weights.Count; i++)
-            {
-                draw -= AdjustedWeight(weights[i],(ItemRarity)(i+1),shop);
-                if (draw < 0) return i + 1;
-            }
-            return weights.Count;
+            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Godlike))return ItemRarity.Godlike;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Legendary)*(shop?.Legendary>0?2:1)))return ItemRarity.Legendary;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Epic)*(shop?.Epic>0?2:1)))return ItemRarity.Epic;
+            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Rare)*(shop?.Rare>0?2:1)))return ItemRarity.Rare;
+            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Uncommon))return ItemRarity.Uncommon;
+            return ItemRarity.Common;
         }
     }
 }

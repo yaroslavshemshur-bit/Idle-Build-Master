@@ -8,20 +8,20 @@ namespace IBM.Application
         public string crystalsSpent;
         public string balance, resets, bosses, days, collections, paidResets, paidBosses, paidDays, paidCollections;
         public string bossRunId, period, activeTicks, lastHttpsTicks, activityThrough;
-        public bool initialized, loginEligible, loginClaimed, activeClaimed, activeCompleted;
+        public bool initialized, loginEligible, loginClaimed, activeClaimed, activeCompleted, activityRewardClaimed;
         static string S(long n)=>n.ToString(CultureInfo.InvariantCulture);
         static long L(string s)=>long.Parse(s,NumberStyles.None,CultureInfo.InvariantCulture);
         public static RewardsDto From(AccountRewards r)=>new RewardsDto {
             crystalsSpent=S(r.CrystalsSpent),balance=S(r.Balance),resets=S(r.PositiveResets),bosses=S(r.BossRuns),days=S(r.ActiveDays),collections=S(r.CollectionTiers),
             paidResets=S(r.PaidResets),paidBosses=S(r.PaidBosses),paidDays=S(r.PaidDays),paidCollections=S(r.PaidCollections),
             bossRunId=r.BossRunId,period=r.Period,activeTicks=S(r.ActiveTicks),lastHttpsTicks=S(r.LastHttpsTicks),activityThrough=S(r.ActivityThroughUtcTicks),
-            initialized=r.Initialized,loginEligible=r.LoginEligible,loginClaimed=r.LoginClaimed,activeClaimed=r.ActiveClaimed,activeCompleted=r.ActiveCompleted};
+            initialized=r.Initialized,loginEligible=r.LoginEligible,loginClaimed=r.LoginClaimed,activeClaimed=r.ActiveClaimed,activeCompleted=r.ActiveCompleted,activityRewardClaimed=r.ActivityRewardClaimed};
         public AccountRewards ToState()
         {
             var r=new AccountRewards{CrystalsSpent=string.IsNullOrEmpty(crystalsSpent)?0:L(crystalsSpent),Balance=L(balance),PositiveResets=L(resets),BossRuns=L(bosses),ActiveDays=L(days),CollectionTiers=L(collections),
                 PaidResets=L(paidResets),PaidBosses=L(paidBosses),PaidDays=L(paidDays),PaidCollections=L(paidCollections),BossRunId=bossRunId,
                 Period=period,ActiveTicks=L(activeTicks),LastHttpsTicks=L(lastHttpsTicks),ActivityThroughUtcTicks=L(activityThrough),Initialized=initialized,LoginEligible=loginEligible,
-                LoginClaimed=loginClaimed,ActiveClaimed=activeClaimed,ActiveCompleted=activeCompleted};
+                LoginClaimed=loginClaimed,ActiveClaimed=activeClaimed,ActiveCompleted=activeCompleted,ActivityRewardClaimed=activityRewardClaimed};
             r.Validate();return r;
         }
     }

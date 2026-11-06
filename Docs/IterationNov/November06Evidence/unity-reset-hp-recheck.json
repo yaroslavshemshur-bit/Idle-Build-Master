@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "duration": 1.18,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "IBM.Tests.EditMode.ResetUpgradeIntegrationTests.LiveStatPurchasePreservesHpFractionAndRequiresTransition",
+      "Status": "Passed",
+      "Duration": 0.8557307,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR || DEBUG
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
 using System;
 using System.IO;
 using IBM.Application;
@@ -56,16 +56,24 @@ namespace IBM.Presentation
                 Event.current.Use();
             }
             if(!developmentPanel || Session==null)return;
-            GUILayout.BeginArea(new Rect(12,12,250,185),GUI.skin.window);
+            var oldMatrix=GUI.matrix;
+            float scale=Mathf.Clamp(Mathf.Min(Screen.width/380f,Screen.height/600f),.75f,3);
+            GUI.matrix=Matrix4x4.TRS(Vector3.zero,Quaternion.identity,Vector3.one*scale);
+            var safe=Screen.safeArea;
+            GUILayout.BeginArea(new Rect(safe.xMin/scale+12,(Screen.height-safe.yMax)/scale+12,320,265),GUI.skin.window);
             GUILayout.Label("Development · F8");
-            grantAmount=GUILayout.TextField(grantAmount,18);
+            if(GUILayout.Button("Закрыть / Close",GUILayout.Height(34)))developmentPanel=false;
+            grantAmount=GUILayout.TextField(grantAmount,18,GUILayout.Height(34));
             GUI.enabled=long.TryParse(grantAmount,out long amount) && amount>0;
-            if(GUILayout.Button("+ Кристаллы"))GrantDevelopmentCurrency(true,amount);
-            if(GUILayout.Button("+ Опыт"))GrantDevelopmentCurrency(false,amount);
+            if(GUILayout.Button("+ Кристаллы",GUILayout.Height(38)))GrantDevelopmentCurrency(true,amount);
+            if(GUILayout.Button("+ Опыт",GUILayout.Height(38)))GrantDevelopmentCurrency(false,amount);
             GUI.enabled=true;
             GUILayout.Label(grantStatus);
             GUILayout.EndArea();
+            GUI.matrix=oldMatrix;
         }
+
+        public void OpenDevelopmentPanel()=>developmentPanel=true;
 
         internal bool ShowDevelopmentPanel { get=>developmentPanel; set=>developmentPanel=value; }
 

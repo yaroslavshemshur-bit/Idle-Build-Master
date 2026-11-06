@@ -36,8 +36,11 @@ namespace IBM.Application
 
         internal IReadOnlyList<PrimaryParameterData> ReadPrimaryParameters(RunState run, CombatState combat,
             AccountState account, out CombatStatResolver resolver)
+            => ReadPrimaryParameters(run,combat,account,out resolver,out _);
+        internal IReadOnlyList<PrimaryParameterData> ReadPrimaryParameters(RunState run,CombatState combat,AccountState account,
+            out CombatStatResolver resolver,out List<HeroStatSource> sources)
         {
-            var sources=new List<HeroStatSource>();
+            sources=new List<HeroStatSource>();
             resolver = Resolver(run, combat, account, sources, out var baseline);
             var result=new List<PrimaryParameterData>();
             var values=new[]{baseline.Strength,baseline.Vitality,baseline.Agility,baseline.Dexterity};
@@ -45,7 +48,11 @@ namespace IBM.Application
             {
                 var selected=new List<HeroStatSource>();
                 foreach(var source in sources)if(source.Modifier.Target==(CombatStat)i)selected.Add(source);
-                result.Add(new PrimaryParameterData((PrimaryStatKind)i,resolver.Resolve((CombatStat)i),values[i],selected.AsReadOnly()));
+                run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id((PrimaryStatKind)i),out long count);
+                string suffix=ResetRules.StatSuffix((PrimaryStatKind)i);
+                result.Add(new PrimaryParameterData((PrimaryStatKind)i,resolver.Resolve((CombatStat)i),values[i],selected.AsReadOnly(),
+                    count,ResetRules.Growth(count,(PrimaryStatKind)i,account),GameNumber.FromInt64(1L+ResetRules.Level(account,suffix)),
+                    ResetRules.AmplifierExponent(ResetRules.Level(account,"amp."+suffix),account?.ResetTuning)));
             }
             return result.AsReadOnly();
         }
@@ -59,9 +66,9 @@ namespace IBM.Application
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = BuildModifiers(run, combat, account, sources, out _);
             AppendActive(modifiers, combat, sources);
-            AppendCombatBoost(modifiers,account);
+            AppendCombatBoost(modifiers,account,sources);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
-            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
+            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat,sources));
         }
 
         // The timeline owns immutable copies of the run and account for one advance.
@@ -102,16 +109,21 @@ namespace IBM.Application
             };
         }
 
-        private double AttackRateFactor(RunState run, CombatState combat)
+        private double AttackRateFactor(RunState run, CombatState combat,List<HeroStatSource> sources=null)
         {
-            double rate = combat.Momentum == 0 ? 1 : 1 + combat.Momentum *
-                _balance.Require(new ContentId("power.momentum.step.A02"), BalanceValueKind.Number).Number.ToBoundedDouble();
-            foreach (var active in combat.Effects)
-                if (IsHeroOwned(combat, active.OwnerActorId) && _catalog.Effects[active.DefinitionId].Basis == EffectBasis.AttackFrequency)
-                    rate *= _catalog.Effects[active.DefinitionId].Magnitude.ToBoundedDouble();
-            if (run.OwnedPowers.Contains(new ContentId("N32"))) rate *= 1 + (1-HpFraction(combat).ToBoundedDouble()) * _balance.Require(new ContentId("power.tune.N32.frequency"), BalanceValueKind.Number).Number.ToBoundedDouble();
-            if (run.OwnedPowers.Contains(new ContentId("P020")) && _catalog.Powers.ContainsKey(new ContentId("A01")))
-                rate *= _balance.Require(new ContentId("power.tune.P020.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble();
+            double rate=1;
+            void Factor(string category,string id,double factor)
+            {
+                rate*=factor;
+                if(sources!=null&&factor!=1)sources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.AttackSpeedRating,StatModifierKind.Multiplier,ResetRules.FromDouble(factor)),condition:"frequency"));
+            }
+            if(combat.Momentum>0)Factor("power","A02",1+combat.Momentum*_balance.Require(new ContentId("power.momentum.step.A02"),BalanceValueKind.Number).Number.ToBoundedDouble());
+            foreach(var active in combat.Effects)
+                if(IsHeroOwned(combat,active.OwnerActorId)&&_catalog.Effects[active.DefinitionId].Basis==EffectBasis.AttackFrequency)
+                    Factor("effect",active.DefinitionId.Value,_catalog.Effects[active.DefinitionId].Magnitude.ToBoundedDouble());
+            if(run.OwnedPowers.Contains(new ContentId("N32")))Factor("power","N32",1+(1-HpFraction(combat).ToBoundedDouble())*_balance.Require(new ContentId("power.tune.N32.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble());
+            if(run.OwnedPowers.Contains(new ContentId("P020"))&&_catalog.Powers.ContainsKey(new ContentId("A01")))
+                Factor("power","P020",_balance.Require(new ContentId("power.tune.P020.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble());
             return rate;
         }
 
@@ -149,12 +161,12 @@ namespace IBM.Application
                 modifiers.Add(new StatModifier(stat,StatModifierKind.Multiplier,CollectionRules.FactorNumber(account,bonus)));
                 Trace(sources,"collections","",modifiers,modifiers.Count-1);
             }
-            if(sources!=null)for(int i=0;i<4;i++)
+            for(int i=0;i<4;i++)
             {
                 string suffix=ResetRules.StatSuffix((PrimaryStatKind)i);
-                foreach(var id in new[]{suffix,"amp."+suffix})
-                    if(ResetRules.Level(account,id)>0)sources.Add(new HeroStatSource("reset","reset.upgrade."+id+".name",
-                        new StatModifier((CombatStat)i,StatModifierKind.Flat,GameNumber.Zero),ResetRules.Level(account,id)));
+                int start=modifiers.Count;
+                modifiers.Add(new StatModifier((CombatStat)i,StatModifierKind.Multiplier,GameNumber.FromInt64(1L+ResetRules.Level(account,suffix))));
+                Trace(sources,"reset","reset.upgrade."+suffix+".name",modifiers,start);
             }
             var powers = new List<ContentId>(run.OwnedPowers);
             powers.Sort();
@@ -230,7 +242,7 @@ namespace IBM.Application
                     doubleNamedBonus: definition.EffectIds.Count != 0 && run.OwnedPowers.Contains(new ContentId("N66")));
                 if (definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")))
                     for (int m = start; m < modifiers.Count; m++) modifiers[m] = ScaleWeaponBonus(modifiers[m], item.WeaponKills);
-                Trace(sources,"equipment",definition.Id.Value,modifiers,start,conditions);
+                Trace(sources,"equipment",definition.Id.Value,modifiers,start,conditions,instanceId:id);
                 if (item.Procedural)
                 {
                     gear = gear ?? new ProceduralGearGenerator(_catalog, _balance);
@@ -239,7 +251,7 @@ namespace IBM.Application
                         start=modifiers.Count;
                         var affix = EquipmentAffixRules.Amplify(gear.ResolveAffix(affixId, item.ItemLevel),account);
                         modifiers.Add(ScaleWeaponBonus(affix, definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")) ? item.WeaponKills : 0));
-                        Trace(sources,"equipment",definition.Id.Value,modifiers,start);
+                        Trace(sources,"equipment",definition.Id.Value,modifiers,start,instanceId:id);
                     }
                 }
             }
@@ -254,9 +266,11 @@ namespace IBM.Application
             return new StatModifier(modifier.Target, modifier.Kind, origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)), modifier.Source);
         }
 
-        static void AppendCombatBoost(List<StatModifier> modifiers,AccountState account)
+        static void AppendCombatBoost(List<StatModifier> modifiers,AccountState account,List<HeroStatSource> sources=null)
         {
+            int start=modifiers.Count;
             if(CombatBoostRules.Active(account))modifiers.Add(new StatModifier(CombatStat.MaxDamage,StatModifierKind.Multiplier,CombatBoostRules.Multiplier));
+            Trace(sources,"effect","boost.title",modifiers,start,condition:"while_active");
         }
 
         private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources)
@@ -284,12 +298,12 @@ namespace IBM.Application
             }
         }
 
-        private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start,List<string> conditions=null,string condition="always")
+        private static void Trace(List<HeroStatSource> sources,string category,string id,List<StatModifier> modifiers,int start,List<string> conditions=null,string condition="always",ulong instanceId=0)
         {
             if(sources==null)return;
             for(int i=start;i<modifiers.Count;i++)
                 if(modifiers[i].Kind!=StatModifierKind.Multiplier||modifiers[i].Amount!=GameNumber.One)
-                    sources.Add(new HeroStatSource(category,id,modifiers[i],condition:conditions==null?condition:conditions[i-start]));
+                    sources.Add(new HeroStatSource(category,id,modifiers[i],condition:conditions==null?condition:conditions[i-start],instanceId:instanceId));
         }
 
         private void AddPassive(IReadOnlyList<ContentId> effectIds, List<StatModifier> modifiers, CombatState combat,List<string> conditions,ref bool targetDependent,

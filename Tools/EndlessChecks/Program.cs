@@ -230,7 +230,7 @@ foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
  var ids=new[]{engine.Content.Affixes.Values.First(x=>!x.Multiplier&&x.Target==CombatStat.Vitality).Id,
   engine.Content.Affixes.Values.First(x=>!x.Multiplier&&x.Target==CombatStat.Strength).Id,
   engine.Content.Affixes.Values.First(x=>x.Multiplier&&x.Target==CombatStat.Strength).Id};
- var item=new ItemInstanceState{InstanceId=1,DefinitionId=named.Id,ItemLevel=560,Rarity=ItemRarity.Unique,Procedural=true,AffixIds=ids,SaleExp=GameNumber.FromInt64(1234)};
+ var item=new ItemInstanceState{InstanceId=1,DefinitionId=named.Id,ItemLevel=560,Rarity=ItemRarity.Godlike,Procedural=true,AffixIds=ids,SaleExp=GameNumber.FromInt64(1234)};
  s.Run.Inventory.Add(item);s.Run.EquippedItems[named.Slot]=1;s.Run.NextItemSequence=2;
  var provider=new CatalogHeroStatSnapshotProvider(engine.Content,engine.Balance);
  var baseline=engine.Restore(s).ReadEquipmentScreen(engine.Balance).Single();
@@ -263,7 +263,8 @@ foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
  onlyNamed.Account.ResetUpgrades[new ContentId("item-stats")]=0;
  Check(System.Text.Json.JsonSerializer.Serialize(provider.Resolve(onlyNamed),opts)==namedStats,"unique passive unaffected");
  var legacy=System.Text.Json.JsonSerializer.Deserialize<GameSnapshotDto>(File.ReadAllText(Path.Combine(root,"Tools/EndlessBalance/checkpoints/seed-1.json")),opts);
- Check(ResetRules.Level(engine.Restore(legacy.ToState(engine.Content,engine.Versions)).CaptureAtSafePoint().Account,"item-stats")==0,"existing pre-upgrade save retains tuning compatibility");
+ bool rejected=false;try{legacy.ToState(engine.Content,engine.Versions);}catch(IncompatibleSaveException){rejected=true;}
+ Check(rejected,"owner declined old-schema compatibility; archived fixture remains untouched");
  var prep=loaded.ReadResetPreparation(engine.Balance);var preReset=loaded.CaptureAtSafePoint();
  var reset=loaded.Execute(new ConfirmResetCommand("item-reset",preReset.Revision,prep.RunId,prep.ContextId,Array.Empty<ContentId>(),"item-next-run",51,Engine.Epoch.AddHours(1)),transition,engine.Balance,transition);
  Check(reset.Status==CommandStatus.Applied&&ResetRules.Level(loaded.CaptureAtSafePoint().Account,"item-stats")==11,"item upgrade persists across reset");

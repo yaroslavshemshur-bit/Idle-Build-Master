@@ -2479,7 +2479,7 @@
     },
     {
       "key": "r05.short.str",
-      "text": "用经验购买的力量增长"
+      "text": "力量倍增器"
     },
     {
       "key": "r05.short.amp.str",
@@ -2487,7 +2487,7 @@
     },
     {
       "key": "r05.short.vit",
-      "text": "用经验购买的活力增长"
+      "text": "活力倍增"
     },
     {
       "key": "r05.short.amp.vit",
@@ -2495,7 +2495,7 @@
     },
     {
       "key": "r05.short.agi",
-      "text": "用经验购买的敏捷增长"
+      "text": "敏捷倍数"
     },
     {
       "key": "r05.short.amp.agi",
@@ -2503,7 +2503,7 @@
     },
     {
       "key": "r05.short.dex",
-      "text": "用EXP购买的敏捷度增长"
+      "text": "敏捷乘数"
     },
     {
       "key": "r05.short.amp.dex",
@@ -2523,7 +2523,7 @@
     },
     {
       "key": "reset.upgrade.str.description",
-      "text": "增加本次运行中用经验值购买的所有力量增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.vit.name",
@@ -2531,7 +2531,7 @@
     },
     {
       "key": "reset.upgrade.vit.description",
-      "text": "增加本次运行中用经验值购买的所有活力增长。立即适用于之前和将来的购买。初始值和物品奖励不会放大。保留剩余生命值的比例。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.agi.name",
@@ -2539,7 +2539,7 @@
     },
     {
       "key": "reset.upgrade.agi.description",
-      "text": "增加本次运行中用 EXP 购买的所有敏捷增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.dex.name",
@@ -2547,7 +2547,7 @@
     },
     {
       "key": "reset.upgrade.dex.description",
-      "text": "增加本次运行中用经验值购买的所有敏捷增长。立即适用于之前和将来的购买。起始值和物品奖励不会放大。"
+      "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"
     },
     {
       "key": "reset.upgrade.choices.name",
@@ -9639,7 +9639,7 @@
     },
     {
       "key": "shop.product.rare.description",
-      "text": "稀有装备的掉落概率提高。"
+      "text": "永久将该颜色在对应步骤的条件概率翻倍：20% → 40%。整体物品掉落概率不变。"
     },
     {
       "key": "shop.product.epic.name",
@@ -9647,7 +9647,7 @@
     },
     {
       "key": "shop.product.epic.description",
-      "text": "史诗装备的掉落概率提高。"
+      "text": "永久将该颜色在对应步骤的条件概率翻倍：10% → 20%。整体物品掉落概率不变。"
     },
     {
       "key": "shop.product.legendary.name",
@@ -9655,7 +9655,7 @@
     },
     {
       "key": "shop.product.legendary.description",
-      "text": "传说装备的掉落概率提高。"
+      "text": "永久将该颜色在对应步骤的条件概率翻倍：5% → 10%。整体物品掉落概率不变。"
     },
     {
       "key": "shop.product.auto-power.name",
@@ -16758,9 +16758,9 @@
     {"key":"N03.cover.format","text":"若以满生命进入战斗，首次被命中时最多损失最大生命值的25%。"},
     {"key":"N03.unlock","text":"承受一次使你损失至少一半最大生命值的攻击并存活。"},
     {"key":"N07","text":"猎人印记"},
-    {"key":"N07.description","text":"灵巧 ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.description","text":"灵巧 ×2. 对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.4%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.dex.format","text":"灵巧 ×{magnitude}."},
-    {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.05%，无视格挡。未命中减少一层，更换目标时清空。"},
+    {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.4%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.unlock","text":"对同一目标连续命中12次普通攻击。"},
     {"key":"N59","text":"遗忘封印"},
     {"key":"N59.description","text":"灵巧 ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
@@ -16888,8 +16888,8 @@
     {"key":"N20.regen.format","text":"生命回复 ×{magnitude}. 防御结算后的伤害立即承受75%，剩余25%平均分为三份，分别在1、2、3秒后承受。延后伤害不会再次触发受击效果。"},
     {"key":"N21","text":"倒计时"},
     {"key":"N21.unlock","text":"在生命低于10%时用普通攻击击败首领。"},
-    {"key":"N21.description","text":"活力 ×5. 每场战斗一次，当生命值从至少20%降至20%以下时，获得2秒死亡保护。 期间击杀敌人会回满生命并取消延后的死亡。"},
-    {"key":"N21.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，当生命值从至少20%降至20%以下时，获得2秒死亡保护。期间击杀敌人会回满生命并取消延后的死亡。否则，已被延后的致命伤害会在保护结束时使英雄死亡。"},
+    {"key":"N21.description","text":"活力 ×5. 每场战斗一次，当生命值从至少20%降至20%以下时，获得5秒死亡保护。 期间击杀敌人会回满生命并取消延后的死亡。"},
+    {"key":"N21.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，当生命值从至少20%降至20%以下时，获得5秒死亡保护。期间击杀敌人会回满生命并取消延后的死亡。否则，已被延后的致命伤害会在保护结束时使英雄死亡。"},
     {"key":"N25","text":"快速净化"},
     {"key":"N25.unlock","text":"赢得三场战斗，每场都有一个敌方减益在英雄身上自然结束。"},
     {"key":"N25.description","text":"活力 ×1.5. 受到的临时减益持续时间减半。"},
@@ -16904,8 +16904,8 @@
     {"key":"N39.vit.format","text":"活力 ×{magnitude}. 每场战斗一次，自动消耗可用经验的10%来抵挡致命伤害，并将生命值恢复到最大值的25%。最低消耗1点经验，经验不足时不触发。"},
     {"key":"N40","text":"断刃"},
     {"key":"N40.unlock","text":"同一轮中有十次普通攻击被格挡至少90%的伤害。"},
-    {"key":"N40.description","text":"力量 ×1.5. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
-    {"key":"N40.str.format","text":"力量 ×{magnitude}. 普通攻击的伤害被格挡至少95%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.description","text":"力量 ×1.5. 普通攻击的伤害被格挡至少90%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
+    {"key":"N40.str.format","text":"力量 ×{magnitude}. 普通攻击的伤害被格挡至少90%时，造成持续3秒的流血，总计造成原始伤害的10%，无视格挡。再次施加会刷新。"},
     {"key":"N48","text":"痛苦波动"},
     {"key":"N48.unlock","text":"连续12秒保持在半血以下并获胜。"},
     {"key":"N48.description","text":"活力 ×2. 恢复 ×0.75. 英雄存活时每2秒对当前目标造成相当于自身已损失生命值5%的伤害。"},
@@ -17068,18 +17068,179 @@
     {"key":"N69.bossProgress","text":"采石场监工 {count}/1"},
     {"key": "r03.total.multiplier", "text": "总倍率"},
     {"key":"shop.product.auto-sell.name","text":"自动出售"},
-    {"key":"shop.product.auto-sell.description","text":"自动出售低于指定等级的掉落装备，包括独特装备。购买状态和等级设置在重置后保留。"},
+    {"key":"shop.product.auto-sell.description","text":"自动出售低于所选等级的普通类型物品。重置后保留设置。\n独特物品永远不会被自动出售。"},
     {"key":"shop.auto-sell.level","text":"出售低于此等级的装备"},
     {"key":"shop.auto-sell.off","text":"0：关闭"},
     {"key":"equipment.rarity.Unique","text":"独特"},
     {"key":"equipment.unique.locations","text":"所有区域"},
     {"key":"equipment.unique.source","text":"所有区域的战斗均可掉落。抽中概率与红色稀有度相同，然后从全部独特装备中等概率随机选出一件。"},
-    {"key":"shop.auto-sell.summary","text":"低于设定等级的装备 → EXP，包括独特装备。"},
+    {"key":"shop.auto-sell.summary","text":"独特物品永远不会被自动出售"},
     {"key":"shop.auto-sell.enabled","text":"已启用"},
     {"key":"shop.auto-sell.disabled","text":"已关闭"},
     {"key":"shop.auto-sell.level.hint","text":"出售低于此等级的装备\n0：关闭"},
     {"key":"shop.auto-sell.after-purchase","text":"购买后可设置等级"},
     {"key":"shop.auto-sell.locked","text":"未解锁"},
-    {"key":"shop.auto-sell.available","text":"永久解锁"}
+    {"key":"shop.auto-sell.available","text":"永久解锁"},
+    {"key": "N40.bleed.description", "text": "流血：在3秒内造成原始攻击伤害的10%，无视格挡。再次施加会刷新效果。"},
+    {"key": "stat.purchase.count", "text": "EXP购买次数"},
+    {"key": "stat.purchase.power", "text": "购买次数指数加成"},
+    {"key": "stat.purchase.result", "text": "购买贡献"},
+    {"key": "stat.starting", "text": "初始值"},
+    {"key": "stat.after.additions", "text": "加算后的总倍率"},
+    {"key": "stat.purchase.note", "text": "购买指数已计入购买成长，不包含在总倍率中。"},
+    {"key": "stat.condition.missing.hp", "text": "根据敌人已损失的生命值"},
+    {"key": "stat.condition.active", "text": "效果持续期间"},
+    {"key": "stat.replacement", "text": "将最小值替换为"},
+    {"key": "stat.formula", "text": "基础公式"},
+    {"key": "stat.derived.note", "text": "主要属性已包含其加成。以下仅列出对此衍生属性的直接影响。"},
+    {"key": "exp.sources.scope", "text": "战斗EXP倍率。物品出售不使用此倍率。离线效率和时间上限另行计算。"},
+    {"key": "exp.progress", "text": "世界进度"},
+    {"key": "exp.boost", "text": "临时EXP加成"},
+    {"key": "shop.product.unique.name", "text": "独特发现"},
+    {"key": "shop.product.unique.description", "text": "永久将掉落物品的独特类型概率翻倍：5% → 10%。颜色稀有度单独抽取。"},
+    {"key": "autosell.unique.safe", "text": "独特物品永远不会被自动出售"},
+    {"key": "reset.linear.description", "text": "在初始值、购买、固定加算和转换相加后，对包括装备在内的对应属性整体应用倍率。立即生效。"},
+    {"key": "daily.title", "text": "免费水晶"},
+    {"key": "daily.advertisement", "text": "观看广告"},
+    {"key": "daily.free", "text": "每日"},
+    {"key": "daily.claimed", "text": "已领取"},
+    {"key": "daily.checking", "text": "确认中…"},
+    {"key": "daily.claim", "text": "领取"},
+    {"key": "daily.watch", "text": "观看"},
+    {"key": "daily.check", "text": "检查"},
+    {"key": "daily.abandon", "text": "放弃"},
+    {"key": "daily.achievements", "text": "成就"},
+    {"key": "daily.pending", "text": "正在验证广告奖励"},
+    {"key": "daily.time.required", "text": "领取需要在线验证时间"},
+    {"key": "daily.unavailable", "text": "广告暂不可用"},
+    {"key": "daily.utc", "text": "UTC 00:00刷新"},
+    {"key": "W1", "text": "探索者：1.绿野"},
+    {"key": "W1.source", "text": "1.绿野"},
+    {"key": "W1.rule", "text": "赢得1.绿野的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B1", "text": "征服者：1.绿野"},
+    {"key": "B1.source", "text": "1.绿野"},
+    {"key": "B1.rule", "text": "在不同轮次中击败1.绿野的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W2", "text": "探索者：采石场"},
+    {"key": "W2.source", "text": "采石场"},
+    {"key": "W2.rule", "text": "赢得采石场的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B2", "text": "征服者：采石场"},
+    {"key": "B2.source", "text": "采石场"},
+    {"key": "B2.rule", "text": "在不同轮次中击败采石场的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W3", "text": "探索者：掠夺者通行证"},
+    {"key": "W3.source", "text": "掠夺者通行证"},
+    {"key": "W3.rule", "text": "赢得掠夺者通行证的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B3", "text": "征服者：掠夺者通行证"},
+    {"key": "B3.source", "text": "掠夺者通行证"},
+    {"key": "B3.rule", "text": "在不同轮次中击败掠夺者通行证的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W4", "text": "探索者：灰烬城堡"},
+    {"key": "W4.source", "text": "灰烬城堡"},
+    {"key": "W4.rule", "text": "赢得灰烬城堡的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B4", "text": "征服者：灰烬城堡"},
+    {"key": "B4.source", "text": "灰烬城堡"},
+    {"key": "B4.rule", "text": "在不同轮次中击败灰烬城堡的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W5", "text": "探索者：Amber Grove"},
+    {"key": "W5.source", "text": "Amber Grove"},
+    {"key": "W5.rule", "text": "赢得Amber Grove的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B5", "text": "征服者：Amber Grove"},
+    {"key": "B5.source", "text": "Amber Grove"},
+    {"key": "B5.rule", "text": "在不同轮次中击败Amber Grove的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W6", "text": "探索者：Frostvale"},
+    {"key": "W6.source", "text": "Frostvale"},
+    {"key": "W6.rule", "text": "赢得Frostvale的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B6", "text": "征服者：Frostvale"},
+    {"key": "B6.source", "text": "Frostvale"},
+    {"key": "B6.rule", "text": "在不同轮次中击败Frostvale的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W7", "text": "探索者：Sunstone Basin"},
+    {"key": "W7.source", "text": "Sunstone Basin"},
+    {"key": "W7.rule", "text": "赢得Sunstone Basin的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B7", "text": "征服者：Sunstone Basin"},
+    {"key": "B7.source", "text": "Sunstone Basin"},
+    {"key": "B7.rule", "text": "在不同轮次中击败Sunstone Basin的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "W8", "text": "探索者：Elderstone Vale"},
+    {"key": "W8.source", "text": "Elderstone Vale"},
+    {"key": "W8.rule", "text": "赢得Elderstone Vale的普通战斗。每场胜利计数一次。重复刷关和离线胜利均计入，跳过的战斗不计入。重置后保留进度。"},
+    {"key": "B8", "text": "征服者：Elderstone Vale"},
+    {"key": "B8.source", "text": "Elderstone Vale"},
+    {"key": "B8.rule", "text": "在不同轮次中击败Elderstone Vale的首领。每轮最多计数一次，不计入离线进度。"},
+    {"key": "G1", "text": "装备储备"},
+    {"key": "G1.rule", "text": "在线或离线获得新装备。穿戴、继承和重新载入已有物品不计数。"},
+    {"key": "G1.source", "text": "装备储备"},
+    {"key": "G2", "text": "遗物收藏家"},
+    {"key": "G2.rule", "text": "找到2 / 4 / 8 / 12 / 16种不同的独特物品，且累计获得3 / 8 / 20 / 40 / 70件独特物品。两项目标均须达成；重复物品仅计入总数。"},
+    {"key": "G2.source", "text": "遗物收藏家"},
+    {"key": "G3", "text": "传说装束"},
+    {"key": "G3.rule", "text": "同时穿戴四件传说或更高稀有度的装备。每个账号一次。"},
+    {"key": "G3.source", "text": "传说装束"},
+    {"key": "G4", "text": "鲜活遗物"},
+    {"key": "G4.rule", "text": "同时穿戴四件不同的独特物品。每个账号一次。"},
+    {"key": "G4.source", "text": "鲜活遗物"},
+    {"key": "P1", "text": "能力图鉴"},
+    {"key": "P1.rule", "text": "解锁15 / 30 / 50 / 65 / 79种不同能力，并在各轮次中选择5 / 15 / 30 / 45 / 60种不同能力。继承能力不算新的选择。"},
+    {"key": "P1.source", "text": "能力图鉴"},
+    {"key": "P2", "text": "实战考验"},
+    {"key": "P2.rule", "text": "在所有轮次中使用累计10 / 20 / 30 / 45 / 60种不同能力击败任意首领。胜利时持有的每种能力计数一次。"},
+    {"key": "P2.source", "text": "实战考验"},
+    {"key": "P3", "text": "全新战术"},
+    {"key": "P3.rule", "text": "使用2 / 4 / 8套不同的能力组合击败第一个首领。每套新组合须与所有已计数组合至少相差两种能力。每轮一次，顺序无关。"},
+    {"key": "P3.source", "text": "全新战术"},
+    {"key": "P4", "text": "灵活准备"},
+    {"key": "P4.rule", "text": "在一轮中为四项主要属性分别购买至少100次强化。解锁均衡。"},
+    {"key": "P4.source", "text": "灵活准备"},
+    {"key": "M1", "text": "抵挡猛攻"},
+    {"key": "M1.rule", "text": "在三名敌人都命中过你后，不死亡并在同一场战斗中击败它们。每个账号一次，不计离线。"},
+    {"key": "M1.source", "text": "抵挡猛攻"},
+    {"key": "M2", "text": "命悬一线"},
+    {"key": "M2.rule", "text": "生命值低于10%时用普通攻击完成最后一击并击败首领。每个账号一次，不计离线。"},
+    {"key": "M2.source", "text": "命悬一线"},
+    {"key": "M3", "text": "坚不可摧"},
+    {"key": "M3.rule", "text": "承受至少三倍于开战时最大生命值的实际伤害后，不死亡并击败首领。每个账号一次，不计离线。"},
+    {"key": "M3.source", "text": "坚不可摧"},
+    {"key": "M4", "text": "毫发无伤"},
+    {"key": "M4.rule", "text": "在战斗中不损失生命值，躲避首领十次攻击后击败它。每个账号一次，不计离线。"},
+    {"key": "M4.source", "text": "毫发无伤"},
+    {"key": "M5", "text": "坚守阵线"},
+    {"key": "M5.rule", "text": "存活承受20次攻击，且每次至少50%的伤害被格挡吸收，然后击败首领。每个账号一次，不计离线。"},
+    {"key": "M5.source", "text": "坚守阵线"},
+    {"key": "M6", "text": "漫长决斗"},
+    {"key": "M6.rule", "text": "实际战斗至少60秒后击败首领。倒地等待复活的时间不计入。每个账号一次，不计离线。"},
+    {"key": "M6.source", "text": "漫长决斗"},
+    {"key": "M7", "text": "逆转归来"},
+    {"key": "M7.rule", "text": "在同一场战斗中真正复活后击败首领。每个账号一次，不计离线。"},
+    {"key": "M7.source", "text": "逆转归来"},
+    {"key": "M8", "text": "精准连击"},
+    {"key": "M8.rule", "text": "连续20次普通攻击命中同一首领并击败它。未命中或死亡会重置连击。每个账号一次，不计离线。"},
+    {"key": "M8.source", "text": "精准连击"},
+    {"key": "E1", "text": "营地守卫"},
+    {"key": "E1.rule", "text": "在线或离线赢得区域1第8关的战斗。第三阶段的100胜解锁装备继承购买，不会免费赠送继承等级。"},
+    {"key": "E1.source", "text": "营地守卫"},
+    {"key": "collections.section.world", "text": "英雄旅程"},
+    {"key": "collections.section.boss", "text": "胜利编年史"},
+    {"key": "collections.section.gear", "text": "武库与遗物"},
+    {"key": "collections.section.powers", "text": "能力与组合"},
+    {"key": "collections.section.combat", "text": "战斗精通"},
+    {"key": "collections.section.legacy", "text": "特殊奖励"},
+    {"key": "collections.bonus.strength", "text": "STR"},
+    {"key": "collections.bonus.vitality", "text": "VIT"},
+    {"key": "collections.bonus.agility", "text": "AGI"},
+    {"key": "collections.bonus.dexterity", "text": "DEX"},
+    {"key": "collections.bonus.accuracy", "text": "命中精度"},
+    {"key": "collections.bonus.block", "text": "格挡"},
+    {"key": "collections.bonus.regen", "text": "恢复"},
+    {"key": "collections.bonus.evasion", "text": "躲避"},
+    {"key": "collections.bonus.maxdamage", "text": "最大伤害"},
+    {"key": "stat.frequency.note", "text": "以下攻击频率倍率在满足条件时于对数计算后应用。"},
+    {"key": "carry.ad.title", "text": "装备继承"},
+    {"key": "carry.ad.subtitle", "text": "观看广告获得+1格"},
+    {"key": "carry.ad.without.video", "text": "无需视频获得+1格"},
+    {"key": "carry.ad.received", "text": "已获得+1格"},
+    {"key": "carry.ad.pending", "text": "等待确认"},
+    {"key": "carry.ad.unavailable", "text": "广告不可用"},
+    {"key": "carry.ad.done", "text": "已获得"},
+    {"key": "carry.ad.checking", "text": "确认中"},
+    {"key": "carry.ad.disabled", "text": "不可用"},
+    {"key": "carry.ad.action", "text": "领取"},
+    {"key": "shop.finds.owned", "text": "已购买"},
+    {"key": "stat.minimum.before.replacement", "text": "能力替换前的最小伤害"},
+    {"key": "stat.maximum.floor", "text": "最大伤害不会低于最终最小伤害。"}
   ]
 }

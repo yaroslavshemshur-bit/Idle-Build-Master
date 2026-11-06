@@ -141,6 +141,24 @@ namespace IBM.Domain
                 Resolve(CombatStat.Evasion), Resolve(CombatStat.RegenPerSecond), rate);
         }
 
+        // Presentation reads this alongside Resolve; coefficients stay owned by the combat graph.
+        public string DescribeBase(CombatStat stat,GameNumber? regenBase=null)
+        {
+            string C(string key)=>(key=="regen.base"&&regenBase.HasValue?regenBase.Value:N("combat."+key)).ToBoundedDouble().ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
+            switch(stat)
+            {
+                case CombatStat.MinDamage:return C("min_damage.base")+" + {Dexterity} × "+C("min_damage.dex_factor");
+                case CombatStat.MaxDamage:return "{MinDamage} + {Strength} × "+C("max_damage.str_factor");
+                case CombatStat.MaxHp:return C("max_hp.base")+" + {Vitality} × "+C("max_hp.vit_factor");
+                case CombatStat.Block:return "{Strength} × "+C("block.str_factor")+" + {Vitality} × "+C("block.vit_factor");
+                case CombatStat.Accuracy:return C("accuracy.base")+" + {Dexterity}";
+                case CombatStat.Evasion:return C("evasion.base")+" + {Agility}";
+                case CombatStat.RegenPerSecond:return C("regen.base")+" + {Vitality} × "+C("regen.vit_factor");
+                case CombatStat.AttackSpeedRating:return C("attack_speed.base_rating")+" + {Agility} × "+C("attack_speed.agi_factor");
+                default:return "{"+stat+"}";
+            }
+        }
+        public string DescribeFrequency()=>"max(0, log₂("+N("combat.attack_speed.rating_scale")+" × max(0, {AttackSpeedRating}))) × "+_attackRateFactor.ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
         private GameNumber Baseline(CombatStat stat)
         {
             switch (stat)

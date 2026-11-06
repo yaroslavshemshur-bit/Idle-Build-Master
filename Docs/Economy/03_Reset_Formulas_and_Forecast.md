@@ -78,11 +78,12 @@ Purchases spend the existing balance, never the projected reset reward. They are
 For each stat:
 
 ```
-PurchasedGrowth_s = N_s * (1 + MultiLevel_s) * max(1,N_s)^a(AmplifierLevel_s)
-PreMultiplierStat_s = BaseStat_s + PurchasedGrowth_s + applicable flat gear terms
+PurchasedGrowth_s = N_s * max(1,N_s)^a(AmplifierLevel_s)
+PreMultiplierStat_s = BaseStat_s + PurchasedGrowth_s + applicable flat terms + resolved conversions
+FinalStat_s = PreMultiplierStat_s * (1 + MultiLevel_s) * other applicable multipliers
 ```
 
-Then use the existing stat-dependency graph, conversions and Power/Collection multipliers. The new formula only defines the purchased-growth contribution; it does not replace the graph. At N_s=0 growth is zero, avoiding 0^0 and free stats. At N_s=1 the Amplifier adds no benefit. Base stats and gear are not themselves amplified by the purchase-count exponent. MaxHP changes retain current HP percentage under the existing rule.
+Then use the existing stat-dependency graph, conversions and Power/Collection multipliers. The linear RP factor now applies once to the entire stat after additions, including equipment and conversions (owner correction A04, November 6). The purchase exponent applies only to purchased growth. Historical measurements below precede this change. At N_s=0 growth is zero, avoiding 0^0 and free stats. At N_s=1 the Amplifier adds no benefit. Base stats and gear are not themselves amplified by the purchase-count exponent. MaxHP changes retain current HP percentage under the existing rule.
 
 The exact downed formula, absent other modifiers, is:
 

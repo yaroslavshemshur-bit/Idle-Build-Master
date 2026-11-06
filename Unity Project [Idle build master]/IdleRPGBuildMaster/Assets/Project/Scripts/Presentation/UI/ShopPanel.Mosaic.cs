@@ -74,7 +74,11 @@ namespace IBM.Presentation.UI
             var tabs=DesignPlate(card,"Tabs",16,75,372,41,9,"E3D3BC");
             DesignTab(tabs.transform,"GemOffers",2,out gemsTabLabel,out gemsFace).onClick.AddListener(()=>ShowOffers(false));
             DesignTab(tabs.transform,"BundleOffers",190,out bundlesTabLabel,out bundlesFace).onClick.AddListener(()=>ShowOffers(true));
-            storeRows=Node("Offers",card);
+            storeViewport=Node("OffersViewport",card);DesignRect(storeViewport,15,131,374,644);
+            storeViewport.gameObject.AddComponent<RectMask2D>();var hit=storeViewport.gameObject.AddComponent<Image>();hit.color=Color.clear;
+            storeRows=Node("Content",storeViewport);
+            storeScroll=storeViewport.gameObject.AddComponent<ScrollRect>();storeScroll.viewport=storeViewport;storeScroll.content=storeRows;storeScroll.horizontal=false;storeScroll.movementType=ScrollRect.MovementType.Clamped;
+            var scrollbar=Node("GoldScrollbar",card);DesignRect(scrollbar,390,131,10,644);BindGoldScrollbar(storeScroll,scrollbar);
         }
 
         internal static float TreasuryScale(Rect area)=>Mathf.Min(area.width*.94f/MosaicWidth,area.height*.95f/MosaicHeight);
@@ -98,7 +102,7 @@ namespace IBM.Presentation.UI
             gemsTabLabel.color=Ink(bundles?"756052":"3B2A2B");bundlesTabLabel.color=Ink(bundles?"3B2A2B":"756052");
             // Relic cards keep their original 3x reference typography.
             float units=bundles?3:1;
-            DesignRect(storeRows,15,131,374*units,644*units);
+            DesignRect(storeRows,0,0,374*units,(bundles?644:956)*units);
             storeRows.localScale=Vector3.one/units;
         }
 
@@ -108,7 +112,7 @@ namespace IBM.Presentation.UI
             bool vault=index==CrystalOffers.Length-1;
             float w=vault?374:181,h=vault?179:216;
             float x=vault?0:index%2*193,y=vault?460:index/2*230;
-            var outer=Picture("Offer_"+offer.art,storeRows,StoreArt("mosaic_"+offer.art));
+            var outer=Picture("Offer_"+offer.art,offersRoot,StoreArt("mosaic_"+offer.art));
             DesignRect(outer.rectTransform,x,y,w,h);
             var parent=outer.transform;
             var art=Picture("Art",parent,StoreArt(offer.art));

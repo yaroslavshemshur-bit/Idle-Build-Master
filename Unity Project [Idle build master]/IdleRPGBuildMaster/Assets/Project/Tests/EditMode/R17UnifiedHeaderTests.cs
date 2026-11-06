@@ -69,8 +69,8 @@ namespace IBM.Tests.EditMode
             var r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
             r.LoginClaimed=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);Assert.That(HeaderRewardView.Done(r),Is.False);
             r.ActiveTicks=AccountRewards.RequiredTicks;Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero,"Timer reaching zero alone is not claim authority");
-            r.ActiveCompleted=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(2));
-            r.ActiveClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.True);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
+            r.ActiveCompleted=true;Assert.That(HeaderRewardView.ClaimKind(r),Is.EqualTo(3));
+            r.ActiveClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.False,"Shop advertisement does not claim activity");r.ActivityRewardClaimed=true;Assert.That(HeaderRewardView.Done(r),Is.True);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
             r=new AccountRewards{LoginEligible=true};Assert.That(HeaderRewardView.Done(r),Is.False);Assert.That(HeaderRewardView.ClaimKind(r),Is.Zero);
         }
         [TestCase(0,"15:00")][TestCase(1,"15:00")][TestCase(10000000,"14:59")][TestCase(8999999999,"00:01")][TestCase(9000000000,"00:00")]
@@ -91,8 +91,8 @@ namespace IBM.Tests.EditMode
                 var v=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var header=v.GetComponent<HeaderRewardView>();var port=new Port();header.Bind(v,p.catalog,port,()=>true);
                 header.Click();Assert.That(v.dialog.GetComponent<InformationPopup>(),Is.Not.Null);Assert.That(port.claim,Is.Zero);
                 port.rewards.LoginEligible=true;header.Click();Assert.That(port.claim,Is.Zero);
-                port.rewards.ActiveCompleted=true;header.Click();Assert.That(port.claim,Is.EqualTo(2));port.claim=0;header.Click();Assert.That(port.claim,Is.Zero);
-                port.rewards.LoginClaimed=port.rewards.ActiveClaimed=true;header.Refresh();Assert.That(header.label.gameObject.activeSelf,Is.False);Assert.That(header.icon.gameObject.activeSelf,Is.True);
+                port.rewards.ActiveCompleted=true;header.Click();Assert.That(port.claim,Is.EqualTo(3));port.claim=0;header.Click();Assert.That(port.claim,Is.Zero);
+                port.rewards.LoginClaimed=port.rewards.ActiveClaimed=port.rewards.ActivityRewardClaimed=true;header.Refresh();Assert.That(header.label.gameObject.activeSelf,Is.False);Assert.That(header.icon.gameObject.activeSelf,Is.True);
                 Assert.That(header.icon.sprite,Is.EqualTo(header.crystal));Assert.That(header.completionIcon.gameObject.activeSelf,Is.True);
                 Assert.That(header.completionIcon,Is.TypeOf<RewardCompletionCheck>());Assert.That(header.completionIcon.color.g,Is.GreaterThan(header.completionIcon.color.r));Assert.That(header.completionIcon.raycastTarget,Is.False);
                 header.Bind(v,p.catalog,port,()=>true);Assert.That(header.button.transform.GetComponentsInChildren<RewardCompletionCheck>(true).Count(i=>i.name=="CompletionCheck"),Is.EqualTo(1));

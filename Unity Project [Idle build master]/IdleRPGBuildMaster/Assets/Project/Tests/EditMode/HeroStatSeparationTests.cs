@@ -17,7 +17,7 @@ namespace IBM.Tests.EditMode
 {
     public sealed class HeroStatSeparationTests
     {
-        [Test] public void PrimaryPopupGroupsMultiplierByConditionAcrossSources()
+        [Test] public void PrimaryPopupKeepsSourcesSeparateAndExplainsExponent()
         {
             var catalog=ScriptableObject.CreateInstance<HeroScreenCatalog>();
             try
@@ -28,14 +28,18 @@ namespace IBM.Tests.EditMode
                 var modifierThree=new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,three);
                 var sources=new[]{
                     new HeroStatSource("power","P001",modifierTwo),
+                    new HeroStatSource("power","P001",modifierTwo),
                     new HeroStatSource("equipment","I001",modifierThree),
                     new HeroStatSource("power","P002",modifierTwo,condition:"primary_missing_hp")};
                 var data=new HeroScreenData();
                 Set(data,"PrimaryParameters",new[]{new PrimaryParameterData(PrimaryStatKind.Strength,two,two,sources)});
                 Set(data,"Purchases",new[]{new PurchaseData(PrimaryStatKind.Strength,GameNumber.Zero,GameNumber.Zero,GameNumber.Zero,0,false)});
-                var rows=HeroScreenPresenter.PrimaryParameterInformation(data,0,catalog).Parameters;
-                Assert.That(rows.Count(row=>row.Value=="×6"),Is.EqualTo(1));
+                var information=HeroScreenPresenter.PrimaryParameterInformation(data,0,catalog);var rows=information.Parameters;
+                Assert.That(information.Description,Does.Contain(GameLocalization.Text("stat.purchase.note")));
+                Assert.That(rows.Count(row=>row.Value=="×4"),Is.EqualTo(1));
+                Assert.That(rows.Count(row=>row.Value=="×3"),Is.EqualTo(1));
                 Assert.That(rows.Count(row=>row.Value=="×2"),Is.EqualTo(1));
+                Assert.That(rows.Count(row=>row.Value.Contains("×24")),Is.EqualTo(1));
             }
             finally { UnityEngine.Object.DestroyImmediate(catalog); }
         }

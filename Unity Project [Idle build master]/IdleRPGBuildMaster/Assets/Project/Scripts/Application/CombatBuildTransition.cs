@@ -45,7 +45,7 @@ namespace IBM.Application
             var current = _stats.Resolve(after);
             if (hero.MaxHp.CompareTo(previous.MaxHp) != 0 || current.MaxHp.CompareTo(GameNumber.Zero) <= 0)
                 throw new InvalidOperationException("Build stat provider disagrees with retained hero MaxHP.");
-            hero.Hp = CombatMath.RebaseCurrentHp(hero.Hp, hero.MaxHp, current.MaxHp);
+            hero.Hp = CombatMath.RebaseCurrentHp(hero.Hp,hero.MaxHp,current.MaxHp);
             hero.MaxHp = current.MaxHp;
             hero.RegenAnchorAt = after.Combat.Time;
             hero.RegenAnchorHp = hero.Hp;

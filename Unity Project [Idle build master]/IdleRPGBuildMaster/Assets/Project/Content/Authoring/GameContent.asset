@@ -82851,8 +82851,8 @@ MonoBehaviour:
     trigger: 1
     operation: 16
     magnitude:
-      coefficient: 5
-      exponent: -4
+      coefficient: 4
+      exponent: -3
     probability: 1
     childEffectIds: []
     statTarget: 0

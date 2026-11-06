@@ -41,7 +41,7 @@ namespace IBM.Presentation.UI
         public TMP_Text title,summary,powersHeading,equipmentBody,consequences,error,backText,actionText,helpText;
         public Button back,action,help;
         [Serializable] public sealed class EquipmentPreview
-        {public RectTransform root;public Image icon;public TMP_Text name,chance;}
+        {public RectTransform root;public Image icon;public TMP_Text name,chance;[NonSerialized] public Image selectionBox,checkmark;}
         public RectTransform rewardsRoot,unlockRewardRoot,equipmentRoot;
         public TMP_Text selectionHint,equipmentHeading,unlockReward;
         public Image actionCurrency;

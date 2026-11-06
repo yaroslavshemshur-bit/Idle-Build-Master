@@ -484,7 +484,7 @@ namespace IBM.Application
                     {
                         var scale = attack.Damage.ResolvedDamage.Multiply(GameNumber.FromInt64(100));
                         if (scale.CompareTo(attack.RolledDamage.Multiply(GameNumber.FromInt64(10))) <= 0) _combat.BlockedHits = Math.Min(10, _combat.BlockedHits + 1);
-                        if (Has("N40") && !attack.Damage.FinalHp.IsZero && scale.CompareTo(attack.RolledDamage.Multiply(GameNumber.FromInt64(5))) <= 0)
+                        if (Has("N40") && !attack.Damage.FinalHp.IsZero && scale.CompareTo(attack.RolledDamage.Multiply(GameNumber.FromInt64(10))) <= 0)
                         {
                             target.BleedPacket = attack.RolledDamage.Multiply(GameNumber.Create(1,-1)).Divide(GameNumber.FromInt64(3));
                             target.BleedTicks = 3;

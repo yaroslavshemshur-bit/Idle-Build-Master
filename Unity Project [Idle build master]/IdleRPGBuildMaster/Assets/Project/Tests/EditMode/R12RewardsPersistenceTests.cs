@@ -50,8 +50,34 @@ namespace IBM.Tests.EditMode
             var command=new RewardTimeCommand("daily",session.ReadView().Revision,Day,Day,true,Day,1);
             if(fault==SaveWriteStage.BeforePublish){Assert.Throws<IOException>(()=>session.ExecutePersisted(command,saves.SaveSnapshot,balance));Assert.That(session.ReadRewards().Balance,Is.Zero);armed=false;}
             else Assert.That(session.ExecutePersisted(command,saves.SaveSnapshot,balance).Status,Is.EqualTo(CommandStatus.Applied));
-            session.ExecutePersisted(command,saves.SaveSnapshot,balance);Assert.That(session.ReadRewards().Balance,Is.EqualTo(5));
-            Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,Is.EqualTo(5));
+            session.ExecutePersisted(command,saves.SaveSnapshot,balance);Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));
+            Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,Is.EqualTo(10));
+        }
+        [TestCase(SaveWriteStage.BeforePublish)][TestCase(SaveWriteStage.AfterPublish)]
+        public void DailyAdvertisementCommitFailureKeepsReceiptAtomic(SaveWriteStage fault)
+        {
+            bool armed=false;var store=new FileSaveStore(directory,(stage,path)=>{if(armed&&stage==fault)throw new IOException("daily ad fault");});var saves=Coordinator(store);
+            var session=new GameSession(State(),content);
+            session.ExecutePersisted(new RewardTimeCommand("clock",session.ReadView().Revision,Day,Day,true,Day),saves.SaveSnapshot,balance);
+            var state=session.CaptureAtSafePoint();
+            Assert.That(session.ExecutePersisted(new StartAdvertisementCommand("start",session.ReadView().Revision,state.Account.ProfileId,state.Run.RunId,session.ReadRewards().Period,0,"daily.crystals",utcTicks:Day),saves.SaveSnapshot,balance).Status,Is.EqualTo(CommandStatus.Applied));
+            string attempt=session.ReadAdvertisements().Attempt.Id;
+            var command=new AdvertisementCommand("resolve",session.ReadView().Revision,attempt,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess);
+            armed=true;
+            if(fault==SaveWriteStage.BeforePublish)
+            {
+                Assert.Throws<IOException>(()=>session.ExecutePersisted(command,saves.SaveSnapshot,balance));
+                Assert.That(session.ReadRewards().Balance,Is.Zero);Assert.That(session.ReadRewards().ActiveClaimed,Is.False);
+                var failed=Coordinator().RestoreOrThrow();Assert.That(failed.Account.Rewards.Balance,Is.Zero);
+                session=new GameSession(failed,content);armed=false;
+            }
+            else Assert.That(session.ExecutePersisted(command,saves.SaveSnapshot,balance).Status,Is.EqualTo(CommandStatus.Applied));
+            session.ExecutePersisted(command,saves.SaveSnapshot,balance);
+            session=new GameSession(Coordinator().RestoreOrThrow(),content);
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));Assert.That(session.ReadRewards().ActiveClaimed,Is.True);
+            armed=false;
+            session.ExecutePersisted(new AdvertisementCommand("repeat",session.ReadView().Revision,attempt,AdvertisementAction.Resolve,AdvertisementOutcome.VerifiedSuccess),saves.SaveSnapshot,balance);
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(10));
         }
         [Test]public void CollectionClaimAllOwnEffectsAndThresholdsAreAtomic()
         {
@@ -91,7 +117,7 @@ namespace IBM.Tests.EditMode
             {
                 var root=go.AddComponent<GameRoot>();R10Fixture.Set(root,"Session",session);R10Fixture.Set(root,"Balance",balance);
                 typeof(GameRoot).GetField("_saves",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(root,saves);
-                int successes=0;root.ViewChanged+=_=>{successes++;Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(5));};
+                int successes=0;root.ViewChanged+=_=>{successes++;Assert.That(root.ReadConfirmedRewards().Balance,Is.EqualTo(10));};
                 R10Fixture.TickSave(root,0);
                 armed=true;var result=root.Execute(new RewardTimeCommand("UI",session.ReadView().Revision,Day,Day,true,Day,1));
                 Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied));
@@ -99,10 +125,10 @@ namespace IBM.Tests.EditMode
                 Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.Zero);
                 R10Fixture.TickSave(root,5);
                 Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance,
-                    Is.EqualTo(fault == SaveWriteStage.AfterPublish ? 5 : 0));
+                    Is.EqualTo(fault == SaveWriteStage.AfterPublish ? 10 : 0));
                 armed = false;
                 R10Fixture.TickSave(root,10);
-                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.EqualTo(5));
+                Assert.That(Coordinator().RestoreOrThrow().Account.Rewards.Balance, Is.EqualTo(10));
             }
             finally{UnityEngine.Object.DestroyImmediate(go);}
         }

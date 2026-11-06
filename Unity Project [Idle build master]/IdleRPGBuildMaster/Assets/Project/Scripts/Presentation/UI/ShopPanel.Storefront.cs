@@ -92,6 +92,11 @@ namespace IBM.Presentation.UI
                 if (UnityEngine.Application.isPlaying) Destroy(child); else DestroyImmediate(child);
             }
             noAdsPurchase=null;noAdsRestore=null;noAdsPrice=null;noAdsDescription=null;
+            dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=null;
+            float units=bundles?3:1;
+            offersRoot=Node("Offers",storeRows);DesignRect(offersRoot,0,0,374*units,644*units);
+            if(!bundles)BuildDailyTiles(units);
+            storeScroll.StopMovement();storeScroll.verticalNormalizedPosition=1;
             if(bundles)
             {
                 for(int i=0;i<BundleOffers.Length;i++) RelicRow(i);
@@ -105,7 +110,7 @@ namespace IBM.Presentation.UI
             bool pass=index==BundleOffers.Length;
             var offer=pass?default:BundleOffers[index];
             string art=pass?"ad-shield":offer.art;
-            var frame=Picture("Offer_"+art,storeRows,Art("card_normal"),true);
+            var frame=Picture("Offer_"+art,offersRoot,Art("card_normal"),true);
             float step=1f/(BundleOffers.Length+1);
             LowerWindowLayout.Bounds(frame.rectTransform,0,1-(index+1)*step+.006f,1,1-index*step-.006f);
             var border=Picture("RarityBorder",frame.transform,Resources.Load<Sprite>("InfoPopup/panel_cream"),true);

@@ -9,7 +9,7 @@ namespace IBM.Application
     public sealed class ShopState
     {
         public int Strength, Vitality, Agility, Dexterity, Offline, Carry;
-        public int Appearance, Rare, Epic, Legendary, AutoPower, InstantReset;
+        public int Appearance, Rare, Epic, Legendary, Unique, AutoPower, InstantReset;
         public int RecallChanges;
         public int AutoSell, AutoSellBelowLevel;
         public bool NoAdsOwned {get; internal set;}
@@ -21,7 +21,7 @@ namespace IBM.Application
             switch(id){case "str":return Strength;case "vit":return Vitality;case "agi":return Agility;
                 case "dex":return Dexterity;case "offline":return Offline;case "carry":return Carry;
                 case "appearance":return Appearance; case "rare":return Rare; case "epic":return Epic;
-                case "legendary":return Legendary; case "auto-power":return AutoPower; case "instant-reset":return InstantReset;
+                case "unique":return Unique; case "legendary":return Legendary; case "auto-power":return AutoPower; case "instant-reset":return InstantReset;
                 case "auto-sell":return AutoSell;
                 default:return -1;}
         }
@@ -29,7 +29,7 @@ namespace IBM.Application
         {switch(id){case "str":Strength=n;break;case "vit":Vitality=n;break;case "agi":Agility=n;break;
             case "dex":Dexterity=n;break;case "offline":Offline=n;break;case "carry":Carry=n;break;
             case "appearance":Appearance=n;break; case "rare":Rare=n;break; case "epic":Epic=n;break;
-            case "legendary":Legendary=n;break; case "auto-power":AutoPower=n;break; case "instant-reset":InstantReset=n;break;
+            case "unique":Unique=n;break; case "legendary":Legendary=n;break; case "auto-power":AutoPower=n;break; case "instant-reset":InstantReset=n;break;
             case "auto-sell":AutoSell=n;break;
             default:throw new ArgumentException(nameof(id));}}
         public ShopState Copy()=>(ShopState)MemberwiseClone();
@@ -91,7 +91,7 @@ namespace IBM.Application
         // Called only for newly awarded loot. Discovery is credited separately, even when sold.
         static void ReceiveEquipment(GameState draft,ItemInstanceState item)
         {
-            if(draft.Account.Shop.AutoSell>0 && item.ItemLevel<draft.Account.Shop.AutoSellBelowLevel)
+            if(!CollectionRules.IsNamedItem(item.DefinitionId) && draft.Account.Shop.AutoSell>0 && item.ItemLevel<draft.Account.Shop.AutoSellBelowLevel)
                 draft.Run.Exp=draft.Run.Exp.Add(EquipmentSaleRules.Quote(item));
             else
             {

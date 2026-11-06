@@ -172,7 +172,9 @@ namespace IBM.Presentation.UI
         }
         static string Name(string id)=>NewProduct(id)?GameLocalization.Text("shop.product."+id+".name"):id=="offline"?T("Предел офлайна","Offline limit"):id=="carry"?T("Перенос экипировки","Equipment carryover"):GameLocalization.Text("r03.primary."+(id=="str"?0:id=="vit"?1:id=="agi"?2:3));
         static bool NewProduct(string id)=>id!="str"&&id!="vit"&&id!="agi"&&id!="dex"&&id!="offline"&&id!="carry";
-        static string Effect(ShopQuote q,string value)=>q.Product=="auto-sell"?GameLocalization.Text(value=="0"?"shop.auto-sell.locked":"shop.auto-sell.available"):q.Product=="offline"?value+T(" ч"," h"):q.Product=="carry"||NewProduct(q.Product)?value:"×"+value;
+        static string Effect(ShopQuote q,string value)=>IsFindProduct(q.Product)?FindChance(q.Product,value=="×2"):q.Product=="auto-sell"?GameLocalization.Text(value=="0"?"shop.auto-sell.locked":"shop.auto-sell.available"):q.Product=="offline"?value+T(" ч"," h"):q.Product=="carry"||NewProduct(q.Product)?value:"×"+value;
+        static bool IsFindProduct(string id)=>id=="rare"||id=="epic"||id=="legendary"||id=="unique";
+        static string FindChance(string id,bool doubled)=>((id=="unique"?EquipmentRarityRules.UniqueBaseChance:EquipmentRarityRules.BaseChance(id=="rare"?ItemRarity.Rare:id=="epic"?ItemRarity.Epic:ItemRarity.Legendary))*100*(doubled?2:1)).ToString("0.#",UiNumber.Culture(GameLocalization.Language))+"%";
         static bool IsRecallSwitch(ShopQuote quote)=>quote?.Product=="auto-power" && quote.Max;
         static string RecallAction(ShopQuote quote)=>quote.AutoRecallEnabled?T("Выключить","Turn off"):T("Включить","Turn on");
         static string UpgradeEffect(ShopQuote quote)
@@ -199,6 +201,7 @@ namespace IBM.Presentation.UI
         public void RefreshView(bool allowAutomatic=true)
         {
             if(window==null)return;
+            RefreshTreasuryNotification();RefreshDailyTiles();
             if(storefront!=null && storefront.gameObject.activeSelf)RefreshNoAdsOffer();
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
             // Authored instances also pass here; keep the header aligned with the navigation tab.
@@ -248,7 +251,9 @@ namespace IBM.Presentation.UI
                     confirm.interactable=quoted.Unlocked&&!quoted.Max&&shortage==0;
                 }
             }
-            var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending?attempt.Reward:ads.Offer;
+            var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending&&attempt.Placement=="offline.exp"?attempt.Reward:ads.Offer;
+            // A redeemed offer disappears only after its durable transaction commits.
+            if(offlineWindow.gameObject.activeSelf&&!ads.Pending&&ads.Offer==null)offlineWindow.gameObject.SetActive(false);
             if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();
             RenderOfflineReward(ads,offer);
         }
