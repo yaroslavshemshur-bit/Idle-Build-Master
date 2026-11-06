@@ -1,0 +1,4412 @@
+[
+  {
+    "Path": "META-INF/com/android/build/gradle/app-metadata.properties",
+    "Bytes": 56,
+    "CompressedBytes": 50
+  },
+  {
+    "Path": "classes.dex",
+    "Bytes": 7480412,
+    "CompressedBytes": 3024609
+  },
+  {
+    "Path": "classes2.dex",
+    "Bytes": 6872,
+    "CompressedBytes": 3469
+  },
+  {
+    "Path": "classes3.dex",
+    "Bytes": 218980,
+    "CompressedBytes": 60575
+  },
+  {
+    "Path": "classes4.dex",
+    "Bytes": 1228,
+    "CompressedBytes": 717
+  },
+  {
+    "Path": "lib/arm64-v8a/lib_burst_generated.so",
+    "Bytes": 663392,
+    "CompressedBytes": 197197
+  },
+  {
+    "Path": "lib/arm64-v8a/libc++_shared.so",
+    "Bytes": 1292904,
+    "CompressedBytes": 450940
+  },
+  {
+    "Path": "lib/arm64-v8a/libgame.so",
+    "Bytes": 252056,
+    "CompressedBytes": 92569
+  },
+  {
+    "Path": "lib/arm64-v8a/libmain.so",
+    "Bytes": 8720,
+    "CompressedBytes": 3451
+  },
+  {
+    "Path": "lib/arm64-v8a/libswappywrapper.so",
+    "Bytes": 227040,
+    "CompressedBytes": 87165
+  },
+  {
+    "Path": "lib/arm64-v8a/libunity.so",
+    "Bytes": 41277256,
+    "CompressedBytes": 16390351
+  },
+  {
+    "Path": "assets/bin/Data/05420afd85874a9580c50595274bba06",
+    "Bytes": 864632,
+    "CompressedBytes": 18524
+  },
+  {
+    "Path": "assets/bin/Data/0a68421943e54387abb06ed7c4ebb3c9",
+    "Bytes": 764572,
+    "CompressedBytes": 11957
+  },
+  {
+    "Path": "assets/bin/Data/0aa43f515d5f498e99c346338fb2ad41",
+    "Bytes": 180860,
+    "CompressedBytes": 40372
+  },
+  {
+    "Path": "assets/bin/Data/0e0ae9ac175e4d94a076ced331c746ef",
+    "Bytes": 4668,
+    "CompressedBytes": 2221
+  },
+  {
+    "Path": "assets/bin/Data/149b4847e1eb46679306c26f1a8aa5b6",
+    "Bytes": 268730,
+    "CompressedBytes": 135696
+  },
+  {
+    "Path": "assets/bin/Data/15b9ba72df7549aa874906d26c9f4f74",
+    "Bytes": 66300,
+    "CompressedBytes": 7633
+  },
+  {
+    "Path": "assets/bin/Data/1604157ec7d13f942c1c132237ccac6a",
+    "Bytes": 2744,
+    "CompressedBytes": 729
+  },
+  {
+    "Path": "assets/bin/Data/26f8646ac987cf6c8cbe4998e3fca15e",
+    "Bytes": 7996,
+    "CompressedBytes": 1193
+  },
+  {
+    "Path": "assets/bin/Data/2e73de9b88931ec9e48f1bac62043fc8",
+    "Bytes": 28384,
+    "CompressedBytes": 14125
+  },
+  {
+    "Path": "assets/bin/Data/34c4ded88d37073449a82aeced329615",
+    "Bytes": 206008,
+    "CompressedBytes": 8256
+  },
+  {
+    "Path": "assets/bin/Data/374ce09d0ce94dd7b44b89fb0274836d",
+    "Bytes": 962192,
+    "CompressedBytes": 236080
+  },
+  {
+    "Path": "assets/bin/Data/3a8983f671b2e1bca01a10766a3ba2e1",
+    "Bytes": 5032,
+    "CompressedBytes": 986
+  },
+  {
+    "Path": "assets/bin/Data/3c1b596edf8a4d4b9d4aaa3bd222b9a9",
+    "Bytes": 1071904,
+    "CompressedBytes": 12297
+  },
+  {
+    "Path": "assets/bin/Data/3daedf3700b340be9cae04a24eb24a53",
+    "Bytes": 652164,
+    "CompressedBytes": 61154
+  },
+  {
+    "Path": "assets/bin/Data/3f42940390114d258c31243ee0f27829",
+    "Bytes": 538360,
+    "CompressedBytes": 248327
+  },
+  {
+    "Path": "assets/bin/Data/44b616b7a100439abdb0be0f87654870",
+    "Bytes": 1020856,
+    "CompressedBytes": 39576
+  },
+  {
+    "Path": "assets/bin/Data/4554b9b5188b538fecec49296cae968f",
+    "Bytes": 13088,
+    "CompressedBytes": 1167
+  },
+  {
+    "Path": "assets/bin/Data/4d83c75d9a8dfcbe63f56c96518f987a",
+    "Bytes": 195660,
+    "CompressedBytes": 5422
+  },
+  {
+    "Path": "assets/bin/Data/533b8d14e25f8164aa07eccd4d1cae36",
+    "Bytes": 1408,
+    "CompressedBytes": 447
+  },
+  {
+    "Path": "assets/bin/Data/73d4dd31fd2345dea00a2efae5ed1a3a",
+    "Bytes": 960612,
+    "CompressedBytes": 281474
+  },
+  {
+    "Path": "assets/bin/Data/776030bcd1fb410dba1a9df7c3f7c768",
+    "Bytes": 492280,
+    "CompressedBytes": 240625
+  },
+  {
+    "Path": "assets/bin/Data/7a9362ce79304a2aa8852539063440c0",
+    "Bytes": 626300,
+    "CompressedBytes": 9977
+  },
+  {
+    "Path": "assets/bin/Data/7c25c69d4c4d4f259f8f3fe1bf946e9d",
+    "Bytes": 587508,
+    "CompressedBytes": 325021
+  },
+  {
+    "Path": "assets/bin/Data/825342abe27b4a1e98c1b0ae3c585e79",
+    "Bytes": 578296,
+    "CompressedBytes": 351980
+  },
+  {
+    "Path": "assets/bin/Data/88e8ea4af7b145b3a9e5133f9be9cd15",
+    "Bytes": 865656,
+    "CompressedBytes": 6806
+  },
+  {
+    "Path": "assets/bin/Data/8a99df0276e5460ca779c3fdc17accd3",
+    "Bytes": 582904,
+    "CompressedBytes": 329603
+  },
+  {
+    "Path": "assets/bin/Data/8fef9805abd20f0760c7b46bc61ab128",
+    "Bytes": 9448,
+    "CompressedBytes": 3153
+  },
+  {
+    "Path": "assets/bin/Data/9016babe2ce74147ac216f0b9b227d86",
+    "Bytes": 626300,
+    "CompressedBytes": 10106
+  },
+  {
+    "Path": "assets/bin/Data/92be08eb0329a7e5505d662f1a39da01",
+    "Bytes": 205248,
+    "CompressedBytes": 21560
+  },
+  {
+    "Path": "assets/bin/Data/9bd27a6845c032f281924771c635ea7b",
+    "Bytes": 7280,
+    "CompressedBytes": 2432
+  },
+  {
+    "Path": "assets/bin/Data/Managed/Resources/mscorlib.dll-resources.dat",
+    "Bytes": 337563,
+    "CompressedBytes": 132140
+  },
+  {
+    "Path": "assets/bin/Data/Resources/unity default resources",
+    "Bytes": 3775680,
+    "CompressedBytes": 943410
+  },
+  {
+    "Path": "assets/bin/Data/Resources/unity_builtin_extra",
+    "Bytes": 716932,
+    "CompressedBytes": 375973
+  },
+  {
+    "Path": "assets/bin/Data/RuntimeInitializeOnLoads.json",
+    "Bytes": 7524,
+    "CompressedBytes": 1298
+  },
+  {
+    "Path": "assets/bin/Data/ac651c996bc4f7542a58229b86f43cf3",
+    "Bytes": 83960,
+    "CompressedBytes": 4224
+  },
+  {
+    "Path": "assets/bin/Data/b4492cb68dcd465681d2a1bfff04edda",
+    "Bytes": 806904,
+    "CompressedBytes": 16359
+  },
+  {
+    "Path": "assets/bin/Data/b4853cb9d27226c497b2f85b1a83febe",
+    "Bytes": 4912,
+    "CompressedBytes": 695
+  },
+  {
+    "Path": "assets/bin/Data/ba2ceb9369764c4289f76cec1995b02e",
+    "Bytes": 626300,
+    "CompressedBytes": 10157
+  },
+  {
+    "Path": "assets/bin/Data/cc4fee28f7664c2190e6c7975f38c27c",
+    "Bytes": 880536,
+    "CompressedBytes": 18431
+  },
+  {
+    "Path": "assets/bin/Data/cd01a8f20cdc4900a319d94074784237",
+    "Bytes": 807992,
+    "CompressedBytes": 20283
+  },
+  {
+    "Path": "assets/bin/Data/d7dc68563d93c83168661b2070e4ae1f",
+    "Bytes": 328436,
+    "CompressedBytes": 25544
+  },
+  {
+    "Path": "assets/bin/Data/d82c1b31c7e74239bff1220585707d2b",
+    "Bytes": 280,
+    "CompressedBytes": 208
+  },
+  {
+    "Path": "assets/bin/Data/e2cd8730c152f1d4cae0d735642a5a0d",
+    "Bytes": 4197148,
+    "CompressedBytes": 1951545
+  },
+  {
+    "Path": "assets/bin/Data/e3265ab4bf004d28a9537516768c1c75",
+    "Bytes": 353038,
+    "CompressedBytes": 206081
+  },
+  {
+    "Path": "assets/bin/Data/e612128f1d55a30fe6882b071b36eb17",
+    "Bytes": 362020,
+    "CompressedBytes": 6106
+  },
+  {
+    "Path": "assets/bin/Data/ed34e72bdf665adb7b270d1d5e04db34",
+    "Bytes": 152496,
+    "CompressedBytes": 15118
+  },
+  {
+    "Path": "assets/bin/Data/ee77b5bf1524b1a67a817855d5e34617",
+    "Bytes": 66380,
+    "CompressedBytes": 2623
+  },
+  {
+    "Path": "assets/bin/Data/f16f0f3783e146ea893c1b9ee3b87b53",
+    "Bytes": 626304,
+    "CompressedBytes": 10174
+  },
+  {
+    "Path": "assets/bin/Data/f89a7ea24a2d4651b7b65dc99fa6c51c",
+    "Bytes": 544504,
+    "CompressedBytes": 328076
+  },
+  {
+    "Path": "assets/bin/Data/f8eecfd9c78f4ba097e3fdca375557df",
+    "Bytes": 16438082,
+    "CompressedBytes": 13670488
+  },
+  {
+    "Path": "assets/bin/Data/f948004eed754cdcb213bdb01acf7888",
+    "Bytes": 6312568,
+    "CompressedBytes": 1433425
+  },
+  {
+    "Path": "assets/bin/Data/fade42e8bc714b018fac513c043d323b",
+    "Bytes": 460,
+    "CompressedBytes": 352
+  },
+  {
+    "Path": "assets/bin/Data/ff0dd42cd55c43f891c6171666e87d53",
+    "Bytes": 796516,
+    "CompressedBytes": 80668
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.resource",
+    "Bytes": 75584,
+    "CompressedBytes": 75584
+  },
+  {
+    "Path": "AndroidManifest.xml",
+    "Bytes": 8324,
+    "CompressedBytes": 2386
+  },
+  {
+    "Path": "res/anim-v21/fragment_fast_out_extra_slow_in.xml",
+    "Bytes": 364,
+    "CompressedBytes": 218
+  },
+  {
+    "Path": "res/anim/abc_fade_in.xml",
+    "Bytes": 388,
+    "CompressedBytes": 216
+  },
+  {
+    "Path": "res/anim/abc_fade_out.xml",
+    "Bytes": 388,
+    "CompressedBytes": 218
+  },
+  {
+    "Path": "res/anim/abc_grow_fade_in_from_bottom.xml",
+    "Bytes": 852,
+    "CompressedBytes": 376
+  },
+  {
+    "Path": "res/anim/abc_popup_enter.xml",
+    "Bytes": 508,
+    "CompressedBytes": 258
+  },
+  {
+    "Path": "res/anim/abc_popup_exit.xml",
+    "Bytes": 508,
+    "CompressedBytes": 259
+  },
+  {
+    "Path": "res/anim/abc_shrink_fade_out_from_bottom.xml",
+    "Bytes": 852,
+    "CompressedBytes": 377
+  },
+  {
+    "Path": "res/anim/abc_slide_in_bottom.xml",
+    "Bytes": 396,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/anim/abc_slide_in_top.xml",
+    "Bytes": 396,
+    "CompressedBytes": 229
+  },
+  {
+    "Path": "res/anim/abc_slide_out_bottom.xml",
+    "Bytes": 396,
+    "CompressedBytes": 227
+  },
+  {
+    "Path": "res/anim/abc_slide_out_top.xml",
+    "Bytes": 396,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/anim/abc_tooltip_enter.xml",
+    "Bytes": 388,
+    "CompressedBytes": 217
+  },
+  {
+    "Path": "res/anim/abc_tooltip_exit.xml",
+    "Bytes": 388,
+    "CompressedBytes": 217
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml",
+    "Bytes": 2124,
+    "CompressedBytes": 640
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml",
+    "Bytes": 2780,
+    "CompressedBytes": 742
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_checked_icon_null_animation.xml",
+    "Bytes": 1196,
+    "CompressedBytes": 397
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml",
+    "Bytes": 2360,
+    "CompressedBytes": 660
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml",
+    "Bytes": 2520,
+    "CompressedBytes": 731
+  },
+  {
+    "Path": "res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml",
+    "Bytes": 1196,
+    "CompressedBytes": 397
+  },
+  {
+    "Path": "res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml",
+    "Bytes": 1656,
+    "CompressedBytes": 431
+  },
+  {
+    "Path": "res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml",
+    "Bytes": 1656,
+    "CompressedBytes": 433
+  },
+  {
+    "Path": "res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml",
+    "Bytes": 1028,
+    "CompressedBytes": 373
+  },
+  {
+    "Path": "res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml",
+    "Bytes": 1656,
+    "CompressedBytes": 421
+  },
+  {
+    "Path": "res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml",
+    "Bytes": 1656,
+    "CompressedBytes": 428
+  },
+  {
+    "Path": "res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml",
+    "Bytes": 1028,
+    "CompressedBytes": 380
+  },
+  {
+    "Path": "res/animator/fragment_close_enter.xml",
+    "Bytes": 1128,
+    "CompressedBytes": 395
+  },
+  {
+    "Path": "res/animator/fragment_close_exit.xml",
+    "Bytes": 1128,
+    "CompressedBytes": 395
+  },
+  {
+    "Path": "res/animator/fragment_fade_enter.xml",
+    "Bytes": 452,
+    "CompressedBytes": 265
+  },
+  {
+    "Path": "res/animator/fragment_fade_exit.xml",
+    "Bytes": 452,
+    "CompressedBytes": 265
+  },
+  {
+    "Path": "res/animator/fragment_open_enter.xml",
+    "Bytes": 1128,
+    "CompressedBytes": 388
+  },
+  {
+    "Path": "res/animator/fragment_open_exit.xml",
+    "Bytes": 1128,
+    "CompressedBytes": 392
+  },
+  {
+    "Path": "res/color-v23/abc_btn_colored_borderless_text_material.xml",
+    "Bytes": 500,
+    "CompressedBytes": 242
+  },
+  {
+    "Path": "res/color-v23/abc_btn_colored_text_material.xml",
+    "Bytes": 500,
+    "CompressedBytes": 242
+  },
+  {
+    "Path": "res/color-v23/abc_color_highlight_material.xml",
+    "Bytes": 544,
+    "CompressedBytes": 258
+  },
+  {
+    "Path": "res/color-v23/abc_tint_btn_checkable.xml",
+    "Bytes": 624,
+    "CompressedBytes": 274
+  },
+  {
+    "Path": "res/color-v23/abc_tint_default.xml",
+    "Bytes": 1120,
+    "CompressedBytes": 370
+  },
+  {
+    "Path": "res/color-v23/abc_tint_edittext.xml",
+    "Bytes": 668,
+    "CompressedBytes": 283
+  },
+  {
+    "Path": "res/color-v23/abc_tint_seek_thumb.xml",
+    "Bytes": 500,
+    "CompressedBytes": 241
+  },
+  {
+    "Path": "res/color-v23/abc_tint_spinner.xml",
+    "Bytes": 668,
+    "CompressedBytes": 283
+  },
+  {
+    "Path": "res/color-v23/abc_tint_switch_track.xml",
+    "Bytes": 664,
+    "CompressedBytes": 282
+  },
+  {
+    "Path": "res/color/abc_background_cache_hint_selector_material_dark.xml",
+    "Bytes": 468,
+    "CompressedBytes": 231
+  },
+  {
+    "Path": "res/color/abc_background_cache_hint_selector_material_light.xml",
+    "Bytes": 468,
+    "CompressedBytes": 231
+  },
+  {
+    "Path": "res/color/abc_hint_foreground_material_dark.xml",
+    "Bytes": 564,
+    "CompressedBytes": 259
+  },
+  {
+    "Path": "res/color/abc_hint_foreground_material_light.xml",
+    "Bytes": 564,
+    "CompressedBytes": 259
+  },
+  {
+    "Path": "res/color/abc_primary_text_disable_only_material_dark.xml",
+    "Bytes": 464,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/color/abc_primary_text_disable_only_material_light.xml",
+    "Bytes": 464,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/color/abc_primary_text_material_dark.xml",
+    "Bytes": 464,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/color/abc_primary_text_material_light.xml",
+    "Bytes": 464,
+    "CompressedBytes": 229
+  },
+  {
+    "Path": "res/color/abc_search_url_text.xml",
+    "Bytes": 588,
+    "CompressedBytes": 250
+  },
+  {
+    "Path": "res/color/abc_secondary_text_material_dark.xml",
+    "Bytes": 464,
+    "CompressedBytes": 227
+  },
+  {
+    "Path": "res/color/abc_secondary_text_material_light.xml",
+    "Bytes": 464,
+    "CompressedBytes": 227
+  },
+  {
+    "Path": "res/color/switch_thumb_material_dark.xml",
+    "Bytes": 464,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/color/switch_thumb_material_light.xml",
+    "Bytes": 464,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "Bytes": 272,
+    "CompressedBytes": 272
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "Bytes": 227,
+    "CompressedBytes": 227
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "Bytes": 404,
+    "CompressedBytes": 404
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "Bytes": 464,
+    "CompressedBytes": 464
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "Bytes": 563,
+    "CompressedBytes": 563
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "Bytes": 1096,
+    "CompressedBytes": 1096
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "Bytes": 1243,
+    "CompressedBytes": 1243
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "Bytes": 226,
+    "CompressedBytes": 226
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "Bytes": 171,
+    "CompressedBytes": 171
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "Bytes": 167,
+    "CompressedBytes": 167
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_focused_holo.9.png",
+    "Bytes": 244,
+    "CompressedBytes": 244
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_longpressed_holo.9.png",
+    "Bytes": 212,
+    "CompressedBytes": 212
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "Bytes": 208,
+    "CompressedBytes": 208
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_pressed_holo_light.9.png",
+    "Bytes": 208,
+    "CompressedBytes": 208
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "Bytes": 228,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "Bytes": 229,
+    "CompressedBytes": 229
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "Bytes": 738,
+    "CompressedBytes": 738
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "Bytes": 1098,
+    "CompressedBytes": 1098
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "Bytes": 201,
+    "CompressedBytes": 201
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "Bytes": 196,
+    "CompressedBytes": 196
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "Bytes": 272,
+    "CompressedBytes": 272
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "Bytes": 205,
+    "CompressedBytes": 205
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "Bytes": 196,
+    "CompressedBytes": 196
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 345,
+    "CompressedBytes": 345
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "Bytes": 484,
+    "CompressedBytes": 484
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "Bytes": 190,
+    "CompressedBytes": 190
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "Bytes": 278,
+    "CompressedBytes": 278
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "Bytes": 396,
+    "CompressedBytes": 396
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "Bytes": 262,
+    "CompressedBytes": 262
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "Bytes": 186,
+    "CompressedBytes": 186
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "Bytes": 192,
+    "CompressedBytes": 192
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "Bytes": 178,
+    "CompressedBytes": 178
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "Bytes": 178,
+    "CompressedBytes": 178
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/notification_bg_low_normal.9.png",
+    "Bytes": 212,
+    "CompressedBytes": 212
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/notification_bg_low_pressed.9.png",
+    "Bytes": 225,
+    "CompressedBytes": 225
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/notification_bg_normal.9.png",
+    "Bytes": 212,
+    "CompressedBytes": 212
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png",
+    "Bytes": 225,
+    "CompressedBytes": 225
+  },
+  {
+    "Path": "res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png",
+    "Bytes": 107,
+    "CompressedBytes": 107
+  },
+  {
+    "Path": "res/drawable-ldrtl-hdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 345,
+    "CompressedBytes": 345
+  },
+  {
+    "Path": "res/drawable-ldrtl-mdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 318,
+    "CompressedBytes": 318
+  },
+  {
+    "Path": "res/drawable-ldrtl-xhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 417,
+    "CompressedBytes": 417
+  },
+  {
+    "Path": "res/drawable-ldrtl-xxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 525,
+    "CompressedBytes": 525
+  },
+  {
+    "Path": "res/drawable-ldrtl-xxxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 437,
+    "CompressedBytes": 437
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "Bytes": 267,
+    "CompressedBytes": 267
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "Bytes": 214,
+    "CompressedBytes": 214
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "Bytes": 321,
+    "CompressedBytes": 321
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "Bytes": 324,
+    "CompressedBytes": 324
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "Bytes": 356,
+    "CompressedBytes": 356
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "Bytes": 754,
+    "CompressedBytes": 754
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "Bytes": 825,
+    "CompressedBytes": 825
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "Bytes": 216,
+    "CompressedBytes": 216
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "Bytes": 173,
+    "CompressedBytes": 173
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "Bytes": 167,
+    "CompressedBytes": 167
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_focused_holo.9.png",
+    "Bytes": 222,
+    "CompressedBytes": 222
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_longpressed_holo.9.png",
+    "Bytes": 211,
+    "CompressedBytes": 211
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "Bytes": 207,
+    "CompressedBytes": 207
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_pressed_holo_light.9.png",
+    "Bytes": 207,
+    "CompressedBytes": 207
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "Bytes": 217,
+    "CompressedBytes": 217
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "Bytes": 217,
+    "CompressedBytes": 217
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "Bytes": 541,
+    "CompressedBytes": 541
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "Bytes": 776,
+    "CompressedBytes": 776
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "Bytes": 159,
+    "CompressedBytes": 159
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "Bytes": 145,
+    "CompressedBytes": 145
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "Bytes": 197,
+    "CompressedBytes": 197
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "Bytes": 203,
+    "CompressedBytes": 203
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "Bytes": 194,
+    "CompressedBytes": 194
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 327,
+    "CompressedBytes": 327
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "Bytes": 395,
+    "CompressedBytes": 395
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "Bytes": 186,
+    "CompressedBytes": 186
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "Bytes": 203,
+    "CompressedBytes": 203
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "Bytes": 310,
+    "CompressedBytes": 310
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "Bytes": 186,
+    "CompressedBytes": 186
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "Bytes": 181,
+    "CompressedBytes": 181
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "Bytes": 178,
+    "CompressedBytes": 178
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "Bytes": 178,
+    "CompressedBytes": 178
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "Bytes": 178,
+    "CompressedBytes": 178
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/notification_bg_low_normal.9.png",
+    "Bytes": 215,
+    "CompressedBytes": 215
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/notification_bg_low_pressed.9.png",
+    "Bytes": 223,
+    "CompressedBytes": 223
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/notification_bg_normal.9.png",
+    "Bytes": 215,
+    "CompressedBytes": 215
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png",
+    "Bytes": 223,
+    "CompressedBytes": 223
+  },
+  {
+    "Path": "res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png",
+    "Bytes": 98,
+    "CompressedBytes": 98
+  },
+  {
+    "Path": "res/drawable-v21/abc_action_bar_item_background_material.xml",
+    "Bytes": 264,
+    "CompressedBytes": 152
+  },
+  {
+    "Path": "res/drawable-v21/abc_btn_colored_material.xml",
+    "Bytes": 1716,
+    "CompressedBytes": 551
+  },
+  {
+    "Path": "res/drawable-v21/abc_dialog_material_background.xml",
+    "Bytes": 716,
+    "CompressedBytes": 324
+  },
+  {
+    "Path": "res/drawable-v21/abc_edit_text_material.xml",
+    "Bytes": 1172,
+    "CompressedBytes": 463
+  },
+  {
+    "Path": "res/drawable-v21/abc_list_divider_material.xml",
+    "Bytes": 516,
+    "CompressedBytes": 246
+  },
+  {
+    "Path": "res/drawable-v21/notification_action_background.xml",
+    "Bytes": 1180,
+    "CompressedBytes": 470
+  },
+  {
+    "Path": "res/drawable-v23/abc_control_background_material.xml",
+    "Bytes": 304,
+    "CompressedBytes": 175
+  },
+  {
+    "Path": "res/drawable-watch-v20/abc_dialog_material_background.xml",
+    "Bytes": 372,
+    "CompressedBytes": 185
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "Bytes": 280,
+    "CompressedBytes": 280
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "Bytes": 281,
+    "CompressedBytes": 281
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "Bytes": 432,
+    "CompressedBytes": 432
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "Bytes": 651,
+    "CompressedBytes": 651
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "Bytes": 785,
+    "CompressedBytes": 785
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "Bytes": 1526,
+    "CompressedBytes": 1526
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "Bytes": 1731,
+    "CompressedBytes": 1731
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "Bytes": 229,
+    "CompressedBytes": 229
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "Bytes": 228,
+    "CompressedBytes": 228
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "Bytes": 167,
+    "CompressedBytes": 167
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_focused_holo.9.png",
+    "Bytes": 244,
+    "CompressedBytes": 244
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_longpressed_holo.9.png",
+    "Bytes": 214,
+    "CompressedBytes": 214
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "Bytes": 209,
+    "CompressedBytes": 209
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_pressed_holo_light.9.png",
+    "Bytes": 209,
+    "CompressedBytes": 209
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "Bytes": 236,
+    "CompressedBytes": 236
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "Bytes": 235,
+    "CompressedBytes": 235
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "Bytes": 966,
+    "CompressedBytes": 966
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "Bytes": 1544,
+    "CompressedBytes": 1544
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "Bytes": 267,
+    "CompressedBytes": 267
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "Bytes": 267,
+    "CompressedBytes": 267
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "Bytes": 391,
+    "CompressedBytes": 391
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "Bytes": 208,
+    "CompressedBytes": 208
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "Bytes": 198,
+    "CompressedBytes": 198
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 448,
+    "CompressedBytes": 448
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "Bytes": 618,
+    "CompressedBytes": 618
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "Bytes": 194,
+    "CompressedBytes": 194
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "Bytes": 335,
+    "CompressedBytes": 335
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "Bytes": 585,
+    "CompressedBytes": 585
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "Bytes": 318,
+    "CompressedBytes": 318
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "Bytes": 189,
+    "CompressedBytes": 189
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "Bytes": 187,
+    "CompressedBytes": 187
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "Bytes": 184,
+    "CompressedBytes": 184
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "Bytes": 182,
+    "CompressedBytes": 182
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/notification_bg_low_normal.9.png",
+    "Bytes": 221,
+    "CompressedBytes": 221
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png",
+    "Bytes": 252,
+    "CompressedBytes": 252
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/notification_bg_normal.9.png",
+    "Bytes": 221,
+    "CompressedBytes": 221
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png",
+    "Bytes": 247,
+    "CompressedBytes": 247
+  },
+  {
+    "Path": "res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png",
+    "Bytes": 138,
+    "CompressedBytes": 138
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "Bytes": 286,
+    "CompressedBytes": 286
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "Bytes": 307,
+    "CompressedBytes": 307
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "Bytes": 593,
+    "CompressedBytes": 593
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "Bytes": 984,
+    "CompressedBytes": 984
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "Bytes": 1208,
+    "CompressedBytes": 1208
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "Bytes": 2463,
+    "CompressedBytes": 2463
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "Bytes": 2834,
+    "CompressedBytes": 2834
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "Bytes": 237,
+    "CompressedBytes": 237
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "Bytes": 224,
+    "CompressedBytes": 224
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "Bytes": 171,
+    "CompressedBytes": 171
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_focused_holo.9.png",
+    "Bytes": 245,
+    "CompressedBytes": 245
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_longpressed_holo.9.png",
+    "Bytes": 221,
+    "CompressedBytes": 221
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "Bytes": 212,
+    "CompressedBytes": 212
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_pressed_holo_light.9.png",
+    "Bytes": 212,
+    "CompressedBytes": 212
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "Bytes": 260,
+    "CompressedBytes": 260
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "Bytes": 258,
+    "CompressedBytes": 258
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "Bytes": 1779,
+    "CompressedBytes": 1779
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "Bytes": 2305,
+    "CompressedBytes": 2305
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "Bytes": 322,
+    "CompressedBytes": 322
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "Bytes": 403,
+    "CompressedBytes": 403
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "Bytes": 595,
+    "CompressedBytes": 595
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "Bytes": 210,
+    "CompressedBytes": 210
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "Bytes": 207,
+    "CompressedBytes": 207
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 524,
+    "CompressedBytes": 524
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "Bytes": 851,
+    "CompressedBytes": 851
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "Bytes": 204,
+    "CompressedBytes": 204
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "Bytes": 420,
+    "CompressedBytes": 420
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "Bytes": 753,
+    "CompressedBytes": 753
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "Bytes": 422,
+    "CompressedBytes": 422
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "Bytes": 199,
+    "CompressedBytes": 199
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "Bytes": 200,
+    "CompressedBytes": 200
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "Bytes": 187,
+    "CompressedBytes": 187
+  },
+  {
+    "Path": "res/drawable-xxhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "Bytes": 186,
+    "CompressedBytes": 186
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "Bytes": 275,
+    "CompressedBytes": 275
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "Bytes": 476,
+    "CompressedBytes": 476
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "Bytes": 785,
+    "CompressedBytes": 785
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "Bytes": 946,
+    "CompressedBytes": 946
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "Bytes": 2505,
+    "CompressedBytes": 2505
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "Bytes": 2816,
+    "CompressedBytes": 2816
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "Bytes": 415,
+    "CompressedBytes": 415
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "Bytes": 631,
+    "CompressedBytes": 631
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "Bytes": 430,
+    "CompressedBytes": 430
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "Bytes": 813,
+    "CompressedBytes": 813
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "Bytes": 202,
+    "CompressedBytes": 202
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "Bytes": 513,
+    "CompressedBytes": 513
+  },
+  {
+    "Path": "res/drawable-xxxhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "Bytes": 513,
+    "CompressedBytes": 513
+  },
+  {
+    "Path": "res/drawable/abc_btn_borderless_material.xml",
+    "Bytes": 588,
+    "CompressedBytes": 252
+  },
+  {
+    "Path": "res/drawable/abc_btn_check_material.xml",
+    "Bytes": 464,
+    "CompressedBytes": 230
+  },
+  {
+    "Path": "res/drawable/abc_btn_check_material_anim.xml",
+    "Bytes": 816,
+    "CompressedBytes": 342
+  },
+  {
+    "Path": "res/drawable/abc_btn_default_mtrl_shape.xml",
+    "Bytes": 932,
+    "CompressedBytes": 394
+  },
+  {
+    "Path": "res/drawable/abc_btn_radio_material.xml",
+    "Bytes": 464,
+    "CompressedBytes": 231
+  },
+  {
+    "Path": "res/drawable/abc_btn_radio_material_anim.xml",
+    "Bytes": 816,
+    "CompressedBytes": 343
+  },
+  {
+    "Path": "res/drawable/abc_cab_background_internal_bg.xml",
+    "Bytes": 372,
+    "CompressedBytes": 185
+  },
+  {
+    "Path": "res/drawable/abc_cab_background_top_material.xml",
+    "Bytes": 336,
+    "CompressedBytes": 174
+  },
+  {
+    "Path": "res/drawable/abc_ic_ab_back_material.xml",
+    "Bytes": 692,
+    "CompressedBytes": 381
+  },
+  {
+    "Path": "res/drawable/abc_ic_arrow_drop_right_black_24dp.xml",
+    "Bytes": 1000,
+    "CompressedBytes": 492
+  },
+  {
+    "Path": "res/drawable/abc_ic_clear_material.xml",
+    "Bytes": 684,
+    "CompressedBytes": 359
+  },
+  {
+    "Path": "res/drawable/abc_ic_go_search_api_material.xml",
+    "Bytes": 640,
+    "CompressedBytes": 339
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml",
+    "Bytes": 756,
+    "CompressedBytes": 405
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_cut_mtrl_alpha.xml",
+    "Bytes": 1096,
+    "CompressedBytes": 554
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_overflow_material.xml",
+    "Bytes": 792,
+    "CompressedBytes": 388
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml",
+    "Bytes": 796,
+    "CompressedBytes": 435
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml",
+    "Bytes": 920,
+    "CompressedBytes": 471
+  },
+  {
+    "Path": "res/drawable/abc_ic_menu_share_mtrl_alpha.xml",
+    "Bytes": 980,
+    "CompressedBytes": 514
+  },
+  {
+    "Path": "res/drawable/abc_ic_search_api_material.xml",
+    "Bytes": 812,
+    "CompressedBytes": 451
+  },
+  {
+    "Path": "res/drawable/abc_ic_voice_search_api_material.xml",
+    "Bytes": 828,
+    "CompressedBytes": 455
+  },
+  {
+    "Path": "res/drawable/abc_item_background_holo_dark.xml",
+    "Bytes": 1012,
+    "CompressedBytes": 319
+  },
+  {
+    "Path": "res/drawable/abc_item_background_holo_light.xml",
+    "Bytes": 1012,
+    "CompressedBytes": 319
+  },
+  {
+    "Path": "res/drawable/abc_list_selector_background_transition_holo_dark.xml",
+    "Bytes": 424,
+    "CompressedBytes": 199
+  },
+  {
+    "Path": "res/drawable/abc_list_selector_background_transition_holo_light.xml",
+    "Bytes": 424,
+    "CompressedBytes": 199
+  },
+  {
+    "Path": "res/drawable/abc_list_selector_holo_dark.xml",
+    "Bytes": 1064,
+    "CompressedBytes": 338
+  },
+  {
+    "Path": "res/drawable/abc_list_selector_holo_light.xml",
+    "Bytes": 1064,
+    "CompressedBytes": 338
+  },
+  {
+    "Path": "res/drawable/abc_ratingbar_indicator_material.xml",
+    "Bytes": 124,
+    "CompressedBytes": 68
+  },
+  {
+    "Path": "res/drawable/abc_ratingbar_material.xml",
+    "Bytes": 124,
+    "CompressedBytes": 68
+  },
+  {
+    "Path": "res/drawable/abc_ratingbar_small_material.xml",
+    "Bytes": 124,
+    "CompressedBytes": 68
+  },
+  {
+    "Path": "res/drawable/abc_seekbar_thumb_material.xml",
+    "Bytes": 1100,
+    "CompressedBytes": 354
+  },
+  {
+    "Path": "res/drawable/abc_seekbar_tick_mark_material.xml",
+    "Bytes": 516,
+    "CompressedBytes": 245
+  },
+  {
+    "Path": "res/drawable/abc_seekbar_track_material.xml",
+    "Bytes": 1408,
+    "CompressedBytes": 423
+  },
+  {
+    "Path": "res/drawable/abc_spinner_textfield_background_material.xml",
+    "Bytes": 1160,
+    "CompressedBytes": 409
+  },
+  {
+    "Path": "res/drawable/abc_star_black_48dp.xml",
+    "Bytes": 640,
+    "CompressedBytes": 361
+  },
+  {
+    "Path": "res/drawable/abc_star_half_black_48dp.xml",
+    "Bytes": 600,
+    "CompressedBytes": 331
+  },
+  {
+    "Path": "res/drawable/abc_switch_thumb_material.xml",
+    "Bytes": 464,
+    "CompressedBytes": 230
+  },
+  {
+    "Path": "res/drawable/abc_tab_indicator_material.xml",
+    "Bytes": 468,
+    "CompressedBytes": 232
+  },
+  {
+    "Path": "res/drawable/abc_text_cursor_material.xml",
+    "Bytes": 516,
+    "CompressedBytes": 241
+  },
+  {
+    "Path": "res/drawable/abc_textfield_search_material.xml",
+    "Bytes": 756,
+    "CompressedBytes": 291
+  },
+  {
+    "Path": "res/drawable/abc_vector_test.xml",
+    "Bytes": 612,
+    "CompressedBytes": 333
+  },
+  {
+    "Path": "res/drawable/btn_checkbox_checked_mtrl.xml",
+    "Bytes": 2688,
+    "CompressedBytes": 841
+  },
+  {
+    "Path": "res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xml",
+    "Bytes": 688,
+    "CompressedBytes": 305
+  },
+  {
+    "Path": "res/drawable/btn_checkbox_unchecked_mtrl.xml",
+    "Bytes": 2660,
+    "CompressedBytes": 831
+  },
+  {
+    "Path": "res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xml",
+    "Bytes": 688,
+    "CompressedBytes": 302
+  },
+  {
+    "Path": "res/drawable/btn_radio_off_mtrl.xml",
+    "Bytes": 1728,
+    "CompressedBytes": 703
+  },
+  {
+    "Path": "res/drawable/btn_radio_off_to_on_mtrl_animation.xml",
+    "Bytes": 680,
+    "CompressedBytes": 302
+  },
+  {
+    "Path": "res/drawable/btn_radio_on_mtrl.xml",
+    "Bytes": 1656,
+    "CompressedBytes": 678
+  },
+  {
+    "Path": "res/drawable/btn_radio_on_to_off_mtrl_animation.xml",
+    "Bytes": 680,
+    "CompressedBytes": 301
+  },
+  {
+    "Path": "res/drawable/notification_bg.xml",
+    "Bytes": 532,
+    "CompressedBytes": 253
+  },
+  {
+    "Path": "res/drawable/notification_bg_low.xml",
+    "Bytes": 532,
+    "CompressedBytes": 253
+  },
+  {
+    "Path": "res/drawable/notification_icon_background.xml",
+    "Bytes": 372,
+    "CompressedBytes": 185
+  },
+  {
+    "Path": "res/drawable/notification_tile_bg.xml",
+    "Bytes": 304,
+    "CompressedBytes": 172
+  },
+  {
+    "Path": "res/drawable/test_level_drawable.xml",
+    "Bytes": 448,
+    "CompressedBytes": 217
+  },
+  {
+    "Path": "res/drawable/tooltip_frame_dark.xml",
+    "Bytes": 484,
+    "CompressedBytes": 224
+  },
+  {
+    "Path": "res/drawable/tooltip_frame_light.xml",
+    "Bytes": 484,
+    "CompressedBytes": 224
+  },
+  {
+    "Path": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml",
+    "Bytes": 316,
+    "CompressedBytes": 187
+  },
+  {
+    "Path": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml",
+    "Bytes": 328,
+    "CompressedBytes": 190
+  },
+  {
+    "Path": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml",
+    "Bytes": 316,
+    "CompressedBytes": 187
+  },
+  {
+    "Path": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml",
+    "Bytes": 328,
+    "CompressedBytes": 190
+  },
+  {
+    "Path": "res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml",
+    "Bytes": 320,
+    "CompressedBytes": 190
+  },
+  {
+    "Path": "res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml",
+    "Bytes": 320,
+    "CompressedBytes": 190
+  },
+  {
+    "Path": "res/interpolator/fast_out_slow_in.xml",
+    "Bytes": 400,
+    "CompressedBytes": 214
+  },
+  {
+    "Path": "res/layout-v21/notification_action.xml",
+    "Bytes": 1052,
+    "CompressedBytes": 485
+  },
+  {
+    "Path": "res/layout-v21/notification_action_tombstone.xml",
+    "Bytes": 1228,
+    "CompressedBytes": 536
+  },
+  {
+    "Path": "res/layout-v21/notification_template_custom_big.xml",
+    "Bytes": 2456,
+    "CompressedBytes": 793
+  },
+  {
+    "Path": "res/layout-v21/notification_template_icon_group.xml",
+    "Bytes": 988,
+    "CompressedBytes": 418
+  },
+  {
+    "Path": "res/layout-v26/abc_screen_toolbar.xml",
+    "Bytes": 1560,
+    "CompressedBytes": 648
+  },
+  {
+    "Path": "res/layout-watch-v20/abc_alert_dialog_button_bar_material.xml",
+    "Bytes": 1208,
+    "CompressedBytes": 470
+  },
+  {
+    "Path": "res/layout-watch-v20/abc_alert_dialog_title_material.xml",
+    "Bytes": 1352,
+    "CompressedBytes": 549
+  },
+  {
+    "Path": "res/layout/abc_action_bar_title_item.xml",
+    "Bytes": 872,
+    "CompressedBytes": 389
+  },
+  {
+    "Path": "res/layout/abc_action_bar_up_container.xml",
+    "Bytes": 440,
+    "CompressedBytes": 250
+  },
+  {
+    "Path": "res/layout/abc_action_menu_item_layout.xml",
+    "Bytes": 768,
+    "CompressedBytes": 393
+  },
+  {
+    "Path": "res/layout/abc_action_menu_layout.xml",
+    "Bytes": 576,
+    "CompressedBytes": 296
+  },
+  {
+    "Path": "res/layout/abc_action_mode_bar.xml",
+    "Bytes": 464,
+    "CompressedBytes": 269
+  },
+  {
+    "Path": "res/layout/abc_action_mode_close_item_material.xml",
+    "Bytes": 840,
+    "CompressedBytes": 430
+  },
+  {
+    "Path": "res/layout/abc_activity_chooser_view.xml",
+    "Bytes": 1684,
+    "CompressedBytes": 596
+  },
+  {
+    "Path": "res/layout/abc_activity_chooser_view_list_item.xml",
+    "Bytes": 1304,
+    "CompressedBytes": 569
+  },
+  {
+    "Path": "res/layout/abc_alert_dialog_button_bar_material.xml",
+    "Bytes": 1584,
+    "CompressedBytes": 611
+  },
+  {
+    "Path": "res/layout/abc_alert_dialog_material.xml",
+    "Bytes": 2648,
+    "CompressedBytes": 833
+  },
+  {
+    "Path": "res/layout/abc_alert_dialog_title_material.xml",
+    "Bytes": 1560,
+    "CompressedBytes": 644
+  },
+  {
+    "Path": "res/layout/abc_cascading_menu_item_layout.xml",
+    "Bytes": 1868,
+    "CompressedBytes": 714
+  },
+  {
+    "Path": "res/layout/abc_dialog_title_material.xml",
+    "Bytes": 1116,
+    "CompressedBytes": 524
+  },
+  {
+    "Path": "res/layout/abc_expanded_menu_layout.xml",
+    "Bytes": 388,
+    "CompressedBytes": 231
+  },
+  {
+    "Path": "res/layout/abc_list_menu_item_checkbox.xml",
+    "Bytes": 528,
+    "CompressedBytes": 282
+  },
+  {
+    "Path": "res/layout/abc_list_menu_item_icon.xml",
+    "Bytes": 780,
+    "CompressedBytes": 381
+  },
+  {
+    "Path": "res/layout/abc_list_menu_item_layout.xml",
+    "Bytes": 1396,
+    "CompressedBytes": 596
+  },
+  {
+    "Path": "res/layout/abc_list_menu_item_radio.xml",
+    "Bytes": 532,
+    "CompressedBytes": 288
+  },
+  {
+    "Path": "res/layout/abc_popup_menu_header_item_layout.xml",
+    "Bytes": 848,
+    "CompressedBytes": 435
+  },
+  {
+    "Path": "res/layout/abc_popup_menu_item_layout.xml",
+    "Bytes": 2072,
+    "CompressedBytes": 807
+  },
+  {
+    "Path": "res/layout/abc_screen_content_include.xml",
+    "Bytes": 548,
+    "CompressedBytes": 296
+  },
+  {
+    "Path": "res/layout/abc_screen_simple.xml",
+    "Bytes": 832,
+    "CompressedBytes": 394
+  },
+  {
+    "Path": "res/layout/abc_screen_simple_overlay_action_mode.xml",
+    "Bytes": 792,
+    "CompressedBytes": 376
+  },
+  {
+    "Path": "res/layout/abc_search_dropdown_item_icons_2line.xml",
+    "Bytes": 1916,
+    "CompressedBytes": 668
+  },
+  {
+    "Path": "res/layout/abc_search_view.xml",
+    "Bytes": 3472,
+    "CompressedBytes": 1105
+  },
+  {
+    "Path": "res/layout/abc_select_dialog_material.xml",
+    "Bytes": 1020,
+    "CompressedBytes": 536
+  },
+  {
+    "Path": "res/layout/abc_tooltip.xml",
+    "Bytes": 1056,
+    "CompressedBytes": 499
+  },
+  {
+    "Path": "res/layout/custom_dialog.xml",
+    "Bytes": 612,
+    "CompressedBytes": 309
+  },
+  {
+    "Path": "res/layout/notification_template_part_chronometer.xml",
+    "Bytes": 440,
+    "CompressedBytes": 259
+  },
+  {
+    "Path": "res/layout/notification_template_part_time.xml",
+    "Bytes": 440,
+    "CompressedBytes": 262
+  },
+  {
+    "Path": "res/layout/select_dialog_item_material.xml",
+    "Bytes": 640,
+    "CompressedBytes": 349
+  },
+  {
+    "Path": "res/layout/select_dialog_multichoice_material.xml",
+    "Bytes": 864,
+    "CompressedBytes": 445
+  },
+  {
+    "Path": "res/layout/select_dialog_singlechoice_material.xml",
+    "Bytes": 864,
+    "CompressedBytes": 445
+  },
+  {
+    "Path": "res/layout/support_simple_spinner_dropdown_item.xml",
+    "Bytes": 464,
+    "CompressedBytes": 270
+  },
+  {
+    "Path": "res/mipmap-anydpi-v26/app_icon.xml",
+    "Bytes": 448,
+    "CompressedBytes": 219
+  },
+  {
+    "Path": "res/mipmap-mdpi-v4/app_icon.png",
+    "Bytes": 1746,
+    "CompressedBytes": 1746
+  },
+  {
+    "Path": "res/mipmap-mdpi-v4/ic_launcher_background.png",
+    "Bytes": 318,
+    "CompressedBytes": 318
+  },
+  {
+    "Path": "res/mipmap-mdpi-v4/ic_launcher_foreground.png",
+    "Bytes": 4549,
+    "CompressedBytes": 4549
+  },
+  {
+    "Path": "resources.arsc",
+    "Bytes": 261556,
+    "CompressedBytes": 261556
+  },
+  {
+    "Path": "DebugProbesKt.bin",
+    "Bytes": 1719,
+    "CompressedBytes": 777
+  },
+  {
+    "Path": "META-INF/androidx.activity_activity.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.annotation_annotation-experimental.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.appcompat_appcompat-resources.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.appcompat_appcompat.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.arch.core_core-runtime.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.core_core-ktx.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.core_core.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.cursoradapter_cursoradapter.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.customview_customview.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.drawerlayout_drawerlayout.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.emoji2_emoji2-views-helper.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.emoji2_emoji2.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.fragment_fragment.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.interpolator_interpolator.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-process.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.loader_loader.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.savedstate_savedstate.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.startup_startup-runtime.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.tracing_tracing.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.vectordrawable_vectordrawable.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/androidx.viewpager_viewpager.version",
+    "Bytes": 6,
+    "CompressedBytes": 6
+  },
+  {
+    "Path": "META-INF/com.android.games.engine.build_fingerprint",
+    "Bytes": 87,
+    "CompressedBytes": 87
+  },
+  {
+    "Path": "META-INF/kotlinx_coroutines_android.version",
+    "Bytes": 5,
+    "CompressedBytes": 5
+  },
+  {
+    "Path": "META-INF/kotlinx_coroutines_core.version",
+    "Bytes": 5,
+    "CompressedBytes": 5
+  },
+  {
+    "Path": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+    "Bytes": 54,
+    "CompressedBytes": 50
+  },
+  {
+    "Path": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+    "Bytes": 52,
+    "CompressedBytes": 49
+  },
+  {
+    "Path": "kotlin/annotation/annotation.kotlin_builtins",
+    "Bytes": 926,
+    "CompressedBytes": 559
+  },
+  {
+    "Path": "kotlin/collections/collections.kotlin_builtins",
+    "Bytes": 3685,
+    "CompressedBytes": 1521
+  },
+  {
+    "Path": "kotlin/coroutines/coroutines.kotlin_builtins",
+    "Bytes": 200,
+    "CompressedBytes": 157
+  },
+  {
+    "Path": "kotlin/internal/internal.kotlin_builtins",
+    "Bytes": 939,
+    "CompressedBytes": 552
+  },
+  {
+    "Path": "kotlin/kotlin.kotlin_builtins",
+    "Bytes": 14256,
+    "CompressedBytes": 4421
+  },
+  {
+    "Path": "kotlin/ranges/ranges.kotlin_builtins",
+    "Bytes": 2301,
+    "CompressedBytes": 956
+  },
+  {
+    "Path": "kotlin/reflect/reflect.kotlin_builtins",
+    "Bytes": 2338,
+    "CompressedBytes": 1226
+  },
+  {
+    "Path": "assets/bin/Data/0bbc943a83f88fa47bc9973f8bed1024",
+    "Bytes": 52152,
+    "CompressedBytes": 3002
+  },
+  {
+    "Path": "assets/bin/Data/10816821b2f9422a959aeb5e9690584c",
+    "Bytes": 1049340,
+    "CompressedBytes": 246751
+  },
+  {
+    "Path": "assets/bin/Data/118df500600c5a442a7a32a22e2ce4f4",
+    "Bytes": 7192,
+    "CompressedBytes": 1091
+  },
+  {
+    "Path": "assets/bin/Data/15e2c1dac5030d04596d4010b493e59c",
+    "Bytes": 8472,
+    "CompressedBytes": 421
+  },
+  {
+    "Path": "assets/bin/Data/26fa857a127577d49a3fe33fa80aa65c",
+    "Bytes": 1039554,
+    "CompressedBytes": 571165
+  },
+  {
+    "Path": "assets/bin/Data/37034e117e345444c87dcfa42677c351",
+    "Bytes": 52152,
+    "CompressedBytes": 1354
+  },
+  {
+    "Path": "assets/bin/Data/529c3e4569ea772438fc49595179e53c",
+    "Bytes": 404,
+    "CompressedBytes": 303
+  },
+  {
+    "Path": "assets/bin/Data/61d85c39a651cce428b0049daebf6695",
+    "Bytes": 52152,
+    "CompressedBytes": 2498
+  },
+  {
+    "Path": "assets/bin/Data/9425ffaa849250542bffa84a2d3529f0",
+    "Bytes": 52152,
+    "CompressedBytes": 984
+  },
+  {
+    "Path": "assets/bin/Data/ScriptingAssemblies.json",
+    "Bytes": 5417,
+    "CompressedBytes": 1279
+  },
+  {
+    "Path": "assets/bin/Data/aed06152f16fa124b9224e577167e2b8",
+    "Bytes": 2812,
+    "CompressedBytes": 760
+  },
+  {
+    "Path": "assets/bin/Data/bfb42f53c4ae5ce45a60e59e312bcf5b",
+    "Bytes": 52152,
+    "CompressedBytes": 617
+  },
+  {
+    "Path": "assets/bin/Data/d0b3d6e0cef048d895bdbb7c7ffa9102",
+    "Bytes": 5196,
+    "CompressedBytes": 961
+  },
+  {
+    "Path": "assets/bin/Data/e712fb0b970bbf646821900eb21a22e5",
+    "Bytes": 9756,
+    "CompressedBytes": 1913
+  },
+  {
+    "Path": "assets/bin/Data/ec766fe4a69e91b4493b2c23f02d5dcf",
+    "Bytes": 52160,
+    "CompressedBytes": 1466
+  },
+  {
+    "Path": "assets/bin/Data/0ad1a11adf474b7ab106f6dd5205810d",
+    "Bytes": 1049340,
+    "CompressedBytes": 384891
+  },
+  {
+    "Path": "assets/bin/Data/2893bb779edb4a829d234d9fd9e8d567",
+    "Bytes": 1049332,
+    "CompressedBytes": 356282
+  },
+  {
+    "Path": "assets/bin/Data/6c5bf4b8dc784a4f95c362b788dd9c93",
+    "Bytes": 408,
+    "CompressedBytes": 211
+  },
+  {
+    "Path": "assets/bin/Data/78a52da5be4b467eafa618cf37083dcc",
+    "Bytes": 1049332,
+    "CompressedBytes": 426524
+  },
+  {
+    "Path": "assets/bin/Data/a604ab1da4d671042a0554f5cf432c5e",
+    "Bytes": 3672,
+    "CompressedBytes": 1327
+  },
+  {
+    "Path": "assets/bin/Data/a64880b31a7b47b29f4a1d03b80ddfd8",
+    "Bytes": 1049336,
+    "CompressedBytes": 526163
+  },
+  {
+    "Path": "assets/bin/Data/e3e1a61d2ef93e94d9e7705b0131cc0b",
+    "Bytes": 204,
+    "CompressedBytes": 125
+  },
+  {
+    "Path": "assets/bin/Data/f952c082cb03451daed3ee968ac6c63e",
+    "Bytes": 2600,
+    "CompressedBytes": 909
+  },
+  {
+    "Path": "lib/arm64-v8a/libil2cpp.so",
+    "Bytes": 67393752,
+    "CompressedBytes": 19668423
+  },
+  {
+    "Path": "assets/bin/Data/1f4d7d752ac08944f8f97aec86e9dd8c",
+    "Bytes": 362696,
+    "CompressedBytes": 50910
+  },
+  {
+    "Path": "assets/bin/Data/2208eb57c93c48d1ae17054c61220271",
+    "Bytes": 489076,
+    "CompressedBytes": 57997
+  },
+  {
+    "Path": "assets/bin/Data/2292c8fb61710e9478a21e2f4fe4cae9",
+    "Bytes": 3816,
+    "CompressedBytes": 1111
+  },
+  {
+    "Path": "assets/bin/Data/2e498d1c8094910479dc3e1b768306a4",
+    "Bytes": 3748,
+    "CompressedBytes": 1459
+  },
+  {
+    "Path": "assets/bin/Data/35d8b87d1f352ad4084626f80f48af8a",
+    "Bytes": 117256,
+    "CompressedBytes": 18455
+  },
+  {
+    "Path": "assets/bin/Data/3710766f483318c4ca44dbfc949db28f",
+    "Bytes": 475560,
+    "CompressedBytes": 66124
+  },
+  {
+    "Path": "assets/bin/Data/3f5b5dff67a942289a9defa416b206f3",
+    "Bytes": 816,
+    "CompressedBytes": 423
+  },
+  {
+    "Path": "assets/bin/Data/78c6e48cd88a4a069343289ae5f065f9",
+    "Bytes": 450972,
+    "CompressedBytes": 54563
+  },
+  {
+    "Path": "assets/bin/Data/79459efec17a4d00a321bdcc27bbc385",
+    "Bytes": 1848,
+    "CompressedBytes": 837
+  },
+  {
+    "Path": "assets/bin/Data/7be935e5ca396674fa2203de6cfb00f2",
+    "Bytes": 4280,
+    "CompressedBytes": 1313
+  },
+  {
+    "Path": "assets/bin/Data/7c209dea18d440e7b2916125c2f59a08",
+    "Bytes": 490232,
+    "CompressedBytes": 59954
+  },
+  {
+    "Path": "assets/bin/Data/86b1bb4372b9449cb9688159bb56ac1c",
+    "Bytes": 480784,
+    "CompressedBytes": 56208
+  },
+  {
+    "Path": "assets/bin/Data/8f586378b4e144a9851e7b34d9b748ee",
+    "Bytes": 1078876,
+    "CompressedBytes": 380017
+  },
+  {
+    "Path": "assets/bin/Data/99beaf8bdeca44489eae6e5573887130",
+    "Bytes": 473820,
+    "CompressedBytes": 57763
+  },
+  {
+    "Path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "Bytes": 12276166,
+    "CompressedBytes": 4625426
+  },
+  {
+    "Path": "assets/bin/Data/boot.config",
+    "Bytes": 378,
+    "CompressedBytes": 225
+  },
+  {
+    "Path": "assets/bin/Data/cdef01594fff4485812c62bf56c32ff3",
+    "Bytes": 485288,
+    "CompressedBytes": 56777
+  },
+  {
+    "Path": "assets/bin/Data/d4c472ed2b6900b41b0efffd8ab487a3",
+    "Bytes": 97724,
+    "CompressedBytes": 15010
+  },
+  {
+    "Path": "assets/bin/Data/e193a8f85b6f3bb4ca180c47b33c39d7",
+    "Bytes": 6328,
+    "CompressedBytes": 1614
+  },
+  {
+    "Path": "assets/bin/Data/e58e18f2db188c14fa0d53d5ffe376f5",
+    "Bytes": 1004,
+    "CompressedBytes": 435
+  },
+  {
+    "Path": "assets/bin/Data/e73a58f6e2794ae7b1b7e50b7fb811b0",
+    "Bytes": 1920,
+    "CompressedBytes": 873
+  },
+  {
+    "Path": "assets/bin/Data/f414d7ee000146d1bc48c8362cea63c6",
+    "Bytes": 483892,
+    "CompressedBytes": 57777
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers.assets.split0",
+    "Bytes": 1048576,
+    "CompressedBytes": 92045
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers.assets.split1",
+    "Bytes": 1048576,
+    "CompressedBytes": 47972
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers.assets.split2",
+    "Bytes": 1048576,
+    "CompressedBytes": 42113
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers.assets.split3",
+    "Bytes": 1048576,
+    "CompressedBytes": 467122
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers.assets.split4",
+    "Bytes": 366980,
+    "CompressedBytes": 85367
+  },
+  {
+    "Path": "assets/bin/Data/globalgamemanagers",
+    "Bytes": 204260,
+    "CompressedBytes": 87418
+  },
+  {
+    "Path": "assets/bin/Data/level0",
+    "Bytes": 675308,
+    "CompressedBytes": 103466
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split0",
+    "Bytes": 1048576,
+    "CompressedBytes": 38627
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split1",
+    "Bytes": 1048576,
+    "CompressedBytes": 32927
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split10",
+    "Bytes": 1048576,
+    "CompressedBytes": 85502
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split100",
+    "Bytes": 1048576,
+    "CompressedBytes": 348360
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split101",
+    "Bytes": 1048576,
+    "CompressedBytes": 318242
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split102",
+    "Bytes": 1048576,
+    "CompressedBytes": 246614
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split103",
+    "Bytes": 1048576,
+    "CompressedBytes": 256544
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split104",
+    "Bytes": 1048576,
+    "CompressedBytes": 249885
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split105",
+    "Bytes": 1048576,
+    "CompressedBytes": 203871
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split106",
+    "Bytes": 1048576,
+    "CompressedBytes": 457790
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split107",
+    "Bytes": 1048576,
+    "CompressedBytes": 448173
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split108",
+    "Bytes": 1048576,
+    "CompressedBytes": 105273
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split109",
+    "Bytes": 1048576,
+    "CompressedBytes": 331778
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split11",
+    "Bytes": 1048576,
+    "CompressedBytes": 25941
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split110",
+    "Bytes": 1048576,
+    "CompressedBytes": 30850
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split111",
+    "Bytes": 1048576,
+    "CompressedBytes": 32703
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split112",
+    "Bytes": 1048576,
+    "CompressedBytes": 207520
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split113",
+    "Bytes": 1048576,
+    "CompressedBytes": 164298
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split114",
+    "Bytes": 1048576,
+    "CompressedBytes": 442124
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split115",
+    "Bytes": 1048576,
+    "CompressedBytes": 496172
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split116",
+    "Bytes": 1048576,
+    "CompressedBytes": 271038
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split117",
+    "Bytes": 1048576,
+    "CompressedBytes": 200259
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split118",
+    "Bytes": 1048576,
+    "CompressedBytes": 285947
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split119",
+    "Bytes": 1048576,
+    "CompressedBytes": 280361
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split12",
+    "Bytes": 1048576,
+    "CompressedBytes": 173475
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split120",
+    "Bytes": 1048576,
+    "CompressedBytes": 492638
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split121",
+    "Bytes": 1048576,
+    "CompressedBytes": 205001
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split122",
+    "Bytes": 1048576,
+    "CompressedBytes": 565842
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split123",
+    "Bytes": 1048576,
+    "CompressedBytes": 512148
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split124",
+    "Bytes": 1048576,
+    "CompressedBytes": 114137
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split125",
+    "Bytes": 1048576,
+    "CompressedBytes": 248939
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split126",
+    "Bytes": 1048576,
+    "CompressedBytes": 328891
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split127",
+    "Bytes": 1048576,
+    "CompressedBytes": 310422
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split128",
+    "Bytes": 1048576,
+    "CompressedBytes": 302018
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split129",
+    "Bytes": 1048576,
+    "CompressedBytes": 195369
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split13",
+    "Bytes": 1048576,
+    "CompressedBytes": 259090
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split130",
+    "Bytes": 1048576,
+    "CompressedBytes": 236398
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split131",
+    "Bytes": 1048576,
+    "CompressedBytes": 136875
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split132",
+    "Bytes": 1048576,
+    "CompressedBytes": 234536
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split133",
+    "Bytes": 1048576,
+    "CompressedBytes": 350493
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split134",
+    "Bytes": 1048576,
+    "CompressedBytes": 343078
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split135",
+    "Bytes": 1048576,
+    "CompressedBytes": 347063
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split136",
+    "Bytes": 1048576,
+    "CompressedBytes": 228445
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split137",
+    "Bytes": 1048576,
+    "CompressedBytes": 286384
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split138",
+    "Bytes": 1048576,
+    "CompressedBytes": 298708
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split139",
+    "Bytes": 1048576,
+    "CompressedBytes": 361424
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split14",
+    "Bytes": 1048576,
+    "CompressedBytes": 109594
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split140",
+    "Bytes": 1048576,
+    "CompressedBytes": 171492
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split141",
+    "Bytes": 1048576,
+    "CompressedBytes": 380507
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split142",
+    "Bytes": 1048576,
+    "CompressedBytes": 388213
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split143",
+    "Bytes": 1048576,
+    "CompressedBytes": 338053
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split144",
+    "Bytes": 1048576,
+    "CompressedBytes": 117581
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split145",
+    "Bytes": 1048576,
+    "CompressedBytes": 350646
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split146",
+    "Bytes": 1048576,
+    "CompressedBytes": 213769
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split147",
+    "Bytes": 1048576,
+    "CompressedBytes": 323072
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split148",
+    "Bytes": 1048576,
+    "CompressedBytes": 330749
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split149",
+    "Bytes": 1048576,
+    "CompressedBytes": 330035
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split15",
+    "Bytes": 1048576,
+    "CompressedBytes": 367251
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split150",
+    "Bytes": 1048576,
+    "CompressedBytes": 495390
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split151",
+    "Bytes": 1048576,
+    "CompressedBytes": 542640
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split152",
+    "Bytes": 1048576,
+    "CompressedBytes": 461772
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split153",
+    "Bytes": 1048576,
+    "CompressedBytes": 376072
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split154",
+    "Bytes": 1048576,
+    "CompressedBytes": 358578
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split155",
+    "Bytes": 1048576,
+    "CompressedBytes": 331779
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split156",
+    "Bytes": 1048576,
+    "CompressedBytes": 332507
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split157",
+    "Bytes": 1048576,
+    "CompressedBytes": 332300
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split158",
+    "Bytes": 1048576,
+    "CompressedBytes": 399092
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split159",
+    "Bytes": 1048576,
+    "CompressedBytes": 486200
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split16",
+    "Bytes": 1048576,
+    "CompressedBytes": 412438
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split160",
+    "Bytes": 1048576,
+    "CompressedBytes": 465120
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split161",
+    "Bytes": 1048576,
+    "CompressedBytes": 374564
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split162",
+    "Bytes": 1048576,
+    "CompressedBytes": 234766
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split163",
+    "Bytes": 1048576,
+    "CompressedBytes": 391503
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split164",
+    "Bytes": 1048576,
+    "CompressedBytes": 328561
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split165",
+    "Bytes": 1048576,
+    "CompressedBytes": 18484
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split166",
+    "Bytes": 1048576,
+    "CompressedBytes": 15697
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split167",
+    "Bytes": 1048576,
+    "CompressedBytes": 175749
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split168",
+    "Bytes": 1048576,
+    "CompressedBytes": 291766
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split169",
+    "Bytes": 1048576,
+    "CompressedBytes": 245949
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split17",
+    "Bytes": 1048576,
+    "CompressedBytes": 202635
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split170",
+    "Bytes": 1048576,
+    "CompressedBytes": 408934
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split171",
+    "Bytes": 1048576,
+    "CompressedBytes": 271715
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split172",
+    "Bytes": 1048576,
+    "CompressedBytes": 204420
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split173",
+    "Bytes": 1048576,
+    "CompressedBytes": 33317
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split174",
+    "Bytes": 1048576,
+    "CompressedBytes": 68824
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split175",
+    "Bytes": 1048576,
+    "CompressedBytes": 191435
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split176",
+    "Bytes": 1048576,
+    "CompressedBytes": 193149
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split177",
+    "Bytes": 1048576,
+    "CompressedBytes": 273177
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split178",
+    "Bytes": 1048576,
+    "CompressedBytes": 352727
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split179",
+    "Bytes": 1048576,
+    "CompressedBytes": 207378
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split18",
+    "Bytes": 1048576,
+    "CompressedBytes": 197631
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split180",
+    "Bytes": 1048576,
+    "CompressedBytes": 435095
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split181",
+    "Bytes": 1048576,
+    "CompressedBytes": 441418
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split182",
+    "Bytes": 1048576,
+    "CompressedBytes": 221962
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split183",
+    "Bytes": 1048576,
+    "CompressedBytes": 201386
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split184",
+    "Bytes": 1048576,
+    "CompressedBytes": 85253
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split185",
+    "Bytes": 1048576,
+    "CompressedBytes": 31270
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split186",
+    "Bytes": 1048576,
+    "CompressedBytes": 222755
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split187",
+    "Bytes": 1048576,
+    "CompressedBytes": 283223
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split188",
+    "Bytes": 1048576,
+    "CompressedBytes": 405472
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split189",
+    "Bytes": 1048576,
+    "CompressedBytes": 204162
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split19",
+    "Bytes": 1048576,
+    "CompressedBytes": 149575
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split190",
+    "Bytes": 1048576,
+    "CompressedBytes": 306131
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split191",
+    "Bytes": 1048576,
+    "CompressedBytes": 144072
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split192",
+    "Bytes": 1048576,
+    "CompressedBytes": 291178
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split193",
+    "Bytes": 1048576,
+    "CompressedBytes": 483130
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split194",
+    "Bytes": 1048576,
+    "CompressedBytes": 458196
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split195",
+    "Bytes": 1048576,
+    "CompressedBytes": 112416
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split196",
+    "Bytes": 1048576,
+    "CompressedBytes": 321806
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split197",
+    "Bytes": 1048576,
+    "CompressedBytes": 434016
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split198",
+    "Bytes": 1048576,
+    "CompressedBytes": 262840
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split199",
+    "Bytes": 1048576,
+    "CompressedBytes": 491390
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split2",
+    "Bytes": 1048576,
+    "CompressedBytes": 355525
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split20",
+    "Bytes": 1048576,
+    "CompressedBytes": 433045
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split200",
+    "Bytes": 1048576,
+    "CompressedBytes": 244911
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split201",
+    "Bytes": 1048576,
+    "CompressedBytes": 408518
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split202",
+    "Bytes": 1048576,
+    "CompressedBytes": 325770
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split203",
+    "Bytes": 1048576,
+    "CompressedBytes": 170402
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split204",
+    "Bytes": 1048576,
+    "CompressedBytes": 297711
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split205",
+    "Bytes": 1048576,
+    "CompressedBytes": 366964
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split206",
+    "Bytes": 1048576,
+    "CompressedBytes": 447454
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split207",
+    "Bytes": 1048576,
+    "CompressedBytes": 289594
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split208",
+    "Bytes": 1048576,
+    "CompressedBytes": 430054
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split209",
+    "Bytes": 1048576,
+    "CompressedBytes": 238919
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split21",
+    "Bytes": 1048576,
+    "CompressedBytes": 489525
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split210",
+    "Bytes": 1048576,
+    "CompressedBytes": 315239
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split211",
+    "Bytes": 1048576,
+    "CompressedBytes": 310934
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split212",
+    "Bytes": 1048576,
+    "CompressedBytes": 320215
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split213",
+    "Bytes": 1048576,
+    "CompressedBytes": 500617
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split214",
+    "Bytes": 1048576,
+    "CompressedBytes": 488777
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split215",
+    "Bytes": 1048576,
+    "CompressedBytes": 408952
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split216",
+    "Bytes": 1048576,
+    "CompressedBytes": 351386
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split217",
+    "Bytes": 1048576,
+    "CompressedBytes": 262257
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split218",
+    "Bytes": 1048576,
+    "CompressedBytes": 343783
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split219",
+    "Bytes": 1048576,
+    "CompressedBytes": 484770
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split22",
+    "Bytes": 1048576,
+    "CompressedBytes": 274913
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split220",
+    "Bytes": 1048576,
+    "CompressedBytes": 351682
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split221",
+    "Bytes": 1048576,
+    "CompressedBytes": 285267
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split222",
+    "Bytes": 1048576,
+    "CompressedBytes": 214624
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split223",
+    "Bytes": 1048576,
+    "CompressedBytes": 313983
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split224",
+    "Bytes": 1048576,
+    "CompressedBytes": 201083
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split225",
+    "Bytes": 1048576,
+    "CompressedBytes": 488611
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split226",
+    "Bytes": 1048576,
+    "CompressedBytes": 551694
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split227",
+    "Bytes": 1048576,
+    "CompressedBytes": 132710
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split228",
+    "Bytes": 1048576,
+    "CompressedBytes": 299114
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split229",
+    "Bytes": 1048576,
+    "CompressedBytes": 145500
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split23",
+    "Bytes": 1048576,
+    "CompressedBytes": 344051
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split230",
+    "Bytes": 1048576,
+    "CompressedBytes": 172993
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split231",
+    "Bytes": 1048576,
+    "CompressedBytes": 372072
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split232",
+    "Bytes": 1048576,
+    "CompressedBytes": 405787
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split233",
+    "Bytes": 1048576,
+    "CompressedBytes": 298407
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split234",
+    "Bytes": 1048576,
+    "CompressedBytes": 259024
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split235",
+    "Bytes": 1048576,
+    "CompressedBytes": 258300
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split236",
+    "Bytes": 1048576,
+    "CompressedBytes": 435271
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split237",
+    "Bytes": 1048576,
+    "CompressedBytes": 185046
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split238",
+    "Bytes": 1048576,
+    "CompressedBytes": 249281
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split239",
+    "Bytes": 1048576,
+    "CompressedBytes": 327818
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split24",
+    "Bytes": 1048576,
+    "CompressedBytes": 268411
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split240",
+    "Bytes": 1048576,
+    "CompressedBytes": 309638
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split241",
+    "Bytes": 1048576,
+    "CompressedBytes": 146758
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split242",
+    "Bytes": 1048576,
+    "CompressedBytes": 125521
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split243",
+    "Bytes": 1048576,
+    "CompressedBytes": 318803
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split244",
+    "Bytes": 1048576,
+    "CompressedBytes": 199229
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split245",
+    "Bytes": 1048576,
+    "CompressedBytes": 152547
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split246",
+    "Bytes": 1048576,
+    "CompressedBytes": 339309
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split247",
+    "Bytes": 1048576,
+    "CompressedBytes": 253298
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split248",
+    "Bytes": 1048576,
+    "CompressedBytes": 348782
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split249",
+    "Bytes": 1048576,
+    "CompressedBytes": 374618
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split25",
+    "Bytes": 1048576,
+    "CompressedBytes": 405695
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split250",
+    "Bytes": 1048576,
+    "CompressedBytes": 98747
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split251",
+    "Bytes": 1048576,
+    "CompressedBytes": 220675
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split252",
+    "Bytes": 1048576,
+    "CompressedBytes": 43473
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split253",
+    "Bytes": 1048576,
+    "CompressedBytes": 201107
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split254",
+    "Bytes": 1048576,
+    "CompressedBytes": 256906
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split255",
+    "Bytes": 1048576,
+    "CompressedBytes": 249268
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split256",
+    "Bytes": 1048576,
+    "CompressedBytes": 91101
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split257",
+    "Bytes": 1048576,
+    "CompressedBytes": 114740
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split258",
+    "Bytes": 1048576,
+    "CompressedBytes": 448745
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split259",
+    "Bytes": 1048576,
+    "CompressedBytes": 452786
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split26",
+    "Bytes": 1048576,
+    "CompressedBytes": 292747
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split260",
+    "Bytes": 1048576,
+    "CompressedBytes": 343723
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split261",
+    "Bytes": 1048576,
+    "CompressedBytes": 305253
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split262",
+    "Bytes": 1048576,
+    "CompressedBytes": 394373
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split263",
+    "Bytes": 1048576,
+    "CompressedBytes": 372131
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split264",
+    "Bytes": 1048576,
+    "CompressedBytes": 249648
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split265",
+    "Bytes": 1048576,
+    "CompressedBytes": 354026
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split266",
+    "Bytes": 1048576,
+    "CompressedBytes": 345758
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split267",
+    "Bytes": 1048576,
+    "CompressedBytes": 451250
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split268",
+    "Bytes": 1048576,
+    "CompressedBytes": 544969
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split269",
+    "Bytes": 1048576,
+    "CompressedBytes": 424235
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split27",
+    "Bytes": 1048576,
+    "CompressedBytes": 286379
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split270",
+    "Bytes": 1048576,
+    "CompressedBytes": 213540
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split271",
+    "Bytes": 1048576,
+    "CompressedBytes": 400820
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split272",
+    "Bytes": 1048576,
+    "CompressedBytes": 250183
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split273",
+    "Bytes": 1048576,
+    "CompressedBytes": 364875
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split274",
+    "Bytes": 1048576,
+    "CompressedBytes": 286842
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split275",
+    "Bytes": 1048576,
+    "CompressedBytes": 255700
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split276",
+    "Bytes": 1048576,
+    "CompressedBytes": 154906
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split277",
+    "Bytes": 1048576,
+    "CompressedBytes": 391319
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split278",
+    "Bytes": 1048576,
+    "CompressedBytes": 437722
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split279",
+    "Bytes": 1048576,
+    "CompressedBytes": 146263
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split28",
+    "Bytes": 1048576,
+    "CompressedBytes": 452972
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split280",
+    "Bytes": 1048576,
+    "CompressedBytes": 216487
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split281",
+    "Bytes": 1048576,
+    "CompressedBytes": 286344
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split282",
+    "Bytes": 1048576,
+    "CompressedBytes": 411769
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split283",
+    "Bytes": 1048576,
+    "CompressedBytes": 402859
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split284",
+    "Bytes": 1048576,
+    "CompressedBytes": 417641
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split285",
+    "Bytes": 1048576,
+    "CompressedBytes": 330312
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split286",
+    "Bytes": 1048576,
+    "CompressedBytes": 388296
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split287",
+    "Bytes": 1048576,
+    "CompressedBytes": 91696
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split288",
+    "Bytes": 1048576,
+    "CompressedBytes": 369526
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split289",
+    "Bytes": 1048576,
+    "CompressedBytes": 693733
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split29",
+    "Bytes": 1048576,
+    "CompressedBytes": 552676
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split290",
+    "Bytes": 1048576,
+    "CompressedBytes": 386531
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split291",
+    "Bytes": 1048576,
+    "CompressedBytes": 362744
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split292",
+    "Bytes": 1048576,
+    "CompressedBytes": 361779
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split293",
+    "Bytes": 1048576,
+    "CompressedBytes": 359340
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split294",
+    "Bytes": 1048576,
+    "CompressedBytes": 351741
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split295",
+    "Bytes": 1048576,
+    "CompressedBytes": 31614
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split296",
+    "Bytes": 1048576,
+    "CompressedBytes": 32125
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split297",
+    "Bytes": 1048576,
+    "CompressedBytes": 270566
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split298",
+    "Bytes": 1048576,
+    "CompressedBytes": 173683
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split299",
+    "Bytes": 1048576,
+    "CompressedBytes": 253811
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split3",
+    "Bytes": 1048576,
+    "CompressedBytes": 281414
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split30",
+    "Bytes": 1048576,
+    "CompressedBytes": 281253
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split300",
+    "Bytes": 1048576,
+    "CompressedBytes": 439463
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split301",
+    "Bytes": 1048576,
+    "CompressedBytes": 236422
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split302",
+    "Bytes": 1048576,
+    "CompressedBytes": 409907
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split303",
+    "Bytes": 1048576,
+    "CompressedBytes": 304009
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split304",
+    "Bytes": 1048576,
+    "CompressedBytes": 418071
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split305",
+    "Bytes": 1048576,
+    "CompressedBytes": 331945
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split306",
+    "Bytes": 1048576,
+    "CompressedBytes": 490335
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split307",
+    "Bytes": 1048576,
+    "CompressedBytes": 320642
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split308",
+    "Bytes": 1048576,
+    "CompressedBytes": 314843
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split309",
+    "Bytes": 1048576,
+    "CompressedBytes": 168487
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split31",
+    "Bytes": 1048576,
+    "CompressedBytes": 182453
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split310",
+    "Bytes": 1048576,
+    "CompressedBytes": 144620
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split311",
+    "Bytes": 1048576,
+    "CompressedBytes": 244124
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split312",
+    "Bytes": 1048576,
+    "CompressedBytes": 335346
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split313",
+    "Bytes": 1048576,
+    "CompressedBytes": 302592
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split314",
+    "Bytes": 1048576,
+    "CompressedBytes": 216505
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split315",
+    "Bytes": 1048576,
+    "CompressedBytes": 458661
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split316",
+    "Bytes": 1048576,
+    "CompressedBytes": 449721
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split317",
+    "Bytes": 1048576,
+    "CompressedBytes": 197238
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split318",
+    "Bytes": 1048576,
+    "CompressedBytes": 374678
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split319",
+    "Bytes": 1048576,
+    "CompressedBytes": 134755
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split32",
+    "Bytes": 1048576,
+    "CompressedBytes": 365293
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split320",
+    "Bytes": 1048576,
+    "CompressedBytes": 428795
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split321",
+    "Bytes": 1048576,
+    "CompressedBytes": 277449
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split322",
+    "Bytes": 1048576,
+    "CompressedBytes": 364270
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split323",
+    "Bytes": 1048576,
+    "CompressedBytes": 455686
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split324",
+    "Bytes": 1048576,
+    "CompressedBytes": 341584
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split325",
+    "Bytes": 1048576,
+    "CompressedBytes": 487139
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split326",
+    "Bytes": 1048576,
+    "CompressedBytes": 526105
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split327",
+    "Bytes": 1048576,
+    "CompressedBytes": 390982
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split328",
+    "Bytes": 1048576,
+    "CompressedBytes": 160360
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split329",
+    "Bytes": 1048576,
+    "CompressedBytes": 262355
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split33",
+    "Bytes": 1048576,
+    "CompressedBytes": 363800
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split330",
+    "Bytes": 1048576,
+    "CompressedBytes": 287859
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split331",
+    "Bytes": 1048576,
+    "CompressedBytes": 312905
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split332",
+    "Bytes": 1048576,
+    "CompressedBytes": 232046
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split333",
+    "Bytes": 1048576,
+    "CompressedBytes": 238143
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split334",
+    "Bytes": 1048576,
+    "CompressedBytes": 305595
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split335",
+    "Bytes": 1048576,
+    "CompressedBytes": 427702
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split336",
+    "Bytes": 1048576,
+    "CompressedBytes": 191620
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split337",
+    "Bytes": 1048576,
+    "CompressedBytes": 272100
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split338",
+    "Bytes": 1048576,
+    "CompressedBytes": 382146
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split339",
+    "Bytes": 1048576,
+    "CompressedBytes": 225291
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split34",
+    "Bytes": 1048576,
+    "CompressedBytes": 258363
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split340",
+    "Bytes": 1048576,
+    "CompressedBytes": 46065
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split341",
+    "Bytes": 1048576,
+    "CompressedBytes": 125930
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split342",
+    "Bytes": 1048576,
+    "CompressedBytes": 451401
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split343",
+    "Bytes": 1048576,
+    "CompressedBytes": 390525
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split344",
+    "Bytes": 1048576,
+    "CompressedBytes": 164087
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split345",
+    "Bytes": 1048576,
+    "CompressedBytes": 285759
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split346",
+    "Bytes": 1048576,
+    "CompressedBytes": 410198
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split347",
+    "Bytes": 1048576,
+    "CompressedBytes": 442536
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split348",
+    "Bytes": 1048576,
+    "CompressedBytes": 533903
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split349",
+    "Bytes": 1048576,
+    "CompressedBytes": 256197
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split35",
+    "Bytes": 1048576,
+    "CompressedBytes": 217840
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split350",
+    "Bytes": 1048576,
+    "CompressedBytes": 292872
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split351",
+    "Bytes": 1048576,
+    "CompressedBytes": 277841
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split352",
+    "Bytes": 1048576,
+    "CompressedBytes": 291861
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split353",
+    "Bytes": 1048576,
+    "CompressedBytes": 423533
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split354",
+    "Bytes": 1048576,
+    "CompressedBytes": 336651
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split355",
+    "Bytes": 1048576,
+    "CompressedBytes": 321855
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split356",
+    "Bytes": 1048576,
+    "CompressedBytes": 367553
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split357",
+    "Bytes": 1048576,
+    "CompressedBytes": 170234
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split358",
+    "Bytes": 1048576,
+    "CompressedBytes": 359401
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split359",
+    "Bytes": 1048576,
+    "CompressedBytes": 322049
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split36",
+    "Bytes": 1048576,
+    "CompressedBytes": 316939
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split360",
+    "Bytes": 1048576,
+    "CompressedBytes": 274291
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split361",
+    "Bytes": 1048576,
+    "CompressedBytes": 334912
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split362",
+    "Bytes": 1048576,
+    "CompressedBytes": 148951
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split363",
+    "Bytes": 1048576,
+    "CompressedBytes": 314887
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split364",
+    "Bytes": 1048576,
+    "CompressedBytes": 487482
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split365",
+    "Bytes": 1048576,
+    "CompressedBytes": 402743
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split366",
+    "Bytes": 1048576,
+    "CompressedBytes": 251816
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split367",
+    "Bytes": 1048576,
+    "CompressedBytes": 214855
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split368",
+    "Bytes": 1048576,
+    "CompressedBytes": 261003
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split369",
+    "Bytes": 1048576,
+    "CompressedBytes": 161024
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split37",
+    "Bytes": 1048576,
+    "CompressedBytes": 457914
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split370",
+    "Bytes": 1048576,
+    "CompressedBytes": 425315
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split371",
+    "Bytes": 1048576,
+    "CompressedBytes": 399809
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split372",
+    "Bytes": 1048576,
+    "CompressedBytes": 198547
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split373",
+    "Bytes": 1048576,
+    "CompressedBytes": 451660
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split374",
+    "Bytes": 1048576,
+    "CompressedBytes": 398936
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split375",
+    "Bytes": 1048576,
+    "CompressedBytes": 270402
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split376",
+    "Bytes": 1048576,
+    "CompressedBytes": 170746
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split377",
+    "Bytes": 1048576,
+    "CompressedBytes": 288228
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split378",
+    "Bytes": 1048576,
+    "CompressedBytes": 361629
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split379",
+    "Bytes": 1048576,
+    "CompressedBytes": 503223
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split38",
+    "Bytes": 1048576,
+    "CompressedBytes": 229211
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split380",
+    "Bytes": 1048576,
+    "CompressedBytes": 609163
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split381",
+    "Bytes": 1048576,
+    "CompressedBytes": 442335
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split382",
+    "Bytes": 1048576,
+    "CompressedBytes": 385242
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split383",
+    "Bytes": 1048576,
+    "CompressedBytes": 225101
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split384",
+    "Bytes": 1048576,
+    "CompressedBytes": 142517
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split385",
+    "Bytes": 1048576,
+    "CompressedBytes": 167627
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split386",
+    "Bytes": 239828,
+    "CompressedBytes": 20143
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split39",
+    "Bytes": 1048576,
+    "CompressedBytes": 234307
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split4",
+    "Bytes": 1048576,
+    "CompressedBytes": 366118
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split40",
+    "Bytes": 1048576,
+    "CompressedBytes": 274847
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split41",
+    "Bytes": 1048576,
+    "CompressedBytes": 121625
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split42",
+    "Bytes": 1048576,
+    "CompressedBytes": 255772
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split43",
+    "Bytes": 1048576,
+    "CompressedBytes": 325027
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split44",
+    "Bytes": 1048576,
+    "CompressedBytes": 397088
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split45",
+    "Bytes": 1048576,
+    "CompressedBytes": 252720
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split46",
+    "Bytes": 1048576,
+    "CompressedBytes": 189391
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split47",
+    "Bytes": 1048576,
+    "CompressedBytes": 149214
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split48",
+    "Bytes": 1048576,
+    "CompressedBytes": 238700
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split49",
+    "Bytes": 1048576,
+    "CompressedBytes": 342150
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split5",
+    "Bytes": 1048576,
+    "CompressedBytes": 398890
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split50",
+    "Bytes": 1048576,
+    "CompressedBytes": 193219
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split51",
+    "Bytes": 1048576,
+    "CompressedBytes": 17888
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split52",
+    "Bytes": 1048576,
+    "CompressedBytes": 16602
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split53",
+    "Bytes": 1048576,
+    "CompressedBytes": 466436
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split54",
+    "Bytes": 1048576,
+    "CompressedBytes": 406905
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split55",
+    "Bytes": 1048576,
+    "CompressedBytes": 670502
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split56",
+    "Bytes": 1048576,
+    "CompressedBytes": 656715
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split57",
+    "Bytes": 1048576,
+    "CompressedBytes": 370488
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split58",
+    "Bytes": 1048576,
+    "CompressedBytes": 352644
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split59",
+    "Bytes": 1048576,
+    "CompressedBytes": 438157
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split6",
+    "Bytes": 1048576,
+    "CompressedBytes": 246744
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split60",
+    "Bytes": 1048576,
+    "CompressedBytes": 368235
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split61",
+    "Bytes": 1048576,
+    "CompressedBytes": 252236
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split62",
+    "Bytes": 1048576,
+    "CompressedBytes": 247604
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split63",
+    "Bytes": 1048576,
+    "CompressedBytes": 133119
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split64",
+    "Bytes": 1048576,
+    "CompressedBytes": 246453
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split65",
+    "Bytes": 1048576,
+    "CompressedBytes": 329476
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split66",
+    "Bytes": 1048576,
+    "CompressedBytes": 520553
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split67",
+    "Bytes": 1048576,
+    "CompressedBytes": 574316
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split68",
+    "Bytes": 1048576,
+    "CompressedBytes": 365560
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split69",
+    "Bytes": 1048576,
+    "CompressedBytes": 437301
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split7",
+    "Bytes": 1048576,
+    "CompressedBytes": 203555
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split70",
+    "Bytes": 1048576,
+    "CompressedBytes": 410938
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split71",
+    "Bytes": 1048576,
+    "CompressedBytes": 304176
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split72",
+    "Bytes": 1048576,
+    "CompressedBytes": 343320
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split73",
+    "Bytes": 1048576,
+    "CompressedBytes": 350664
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split74",
+    "Bytes": 1048576,
+    "CompressedBytes": 440895
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split75",
+    "Bytes": 1048576,
+    "CompressedBytes": 290691
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split76",
+    "Bytes": 1048576,
+    "CompressedBytes": 505254
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split77",
+    "Bytes": 1048576,
+    "CompressedBytes": 449466
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split78",
+    "Bytes": 1048576,
+    "CompressedBytes": 439459
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split79",
+    "Bytes": 1048576,
+    "CompressedBytes": 379139
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split8",
+    "Bytes": 1048576,
+    "CompressedBytes": 145190
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split80",
+    "Bytes": 1048576,
+    "CompressedBytes": 199588
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split81",
+    "Bytes": 1048576,
+    "CompressedBytes": 125257
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split82",
+    "Bytes": 1048576,
+    "CompressedBytes": 172489
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split83",
+    "Bytes": 1048576,
+    "CompressedBytes": 431238
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split84",
+    "Bytes": 1048576,
+    "CompressedBytes": 281222
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split85",
+    "Bytes": 1048576,
+    "CompressedBytes": 513360
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split86",
+    "Bytes": 1048576,
+    "CompressedBytes": 408116
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split87",
+    "Bytes": 1048576,
+    "CompressedBytes": 180665
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split88",
+    "Bytes": 1048576,
+    "CompressedBytes": 208021
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split89",
+    "Bytes": 1048576,
+    "CompressedBytes": 221315
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split9",
+    "Bytes": 1048576,
+    "CompressedBytes": 157168
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split90",
+    "Bytes": 1048576,
+    "CompressedBytes": 203335
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split91",
+    "Bytes": 1048576,
+    "CompressedBytes": 214803
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split92",
+    "Bytes": 1048576,
+    "CompressedBytes": 214089
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split93",
+    "Bytes": 1048576,
+    "CompressedBytes": 206508
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split94",
+    "Bytes": 1048576,
+    "CompressedBytes": 223828
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split95",
+    "Bytes": 1048576,
+    "CompressedBytes": 326013
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split96",
+    "Bytes": 1048576,
+    "CompressedBytes": 381655
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split97",
+    "Bytes": 1048576,
+    "CompressedBytes": 393585
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split98",
+    "Bytes": 1048576,
+    "CompressedBytes": 384066
+  },
+  {
+    "Path": "assets/bin/Data/sharedassets0.assets.split99",
+    "Bytes": 1048576,
+    "CompressedBytes": 378217
+  },
+  {
+    "Path": "assets/bin/Data/unity_app_guid",
+    "Bytes": 36,
+    "CompressedBytes": 36
+  }
+]
