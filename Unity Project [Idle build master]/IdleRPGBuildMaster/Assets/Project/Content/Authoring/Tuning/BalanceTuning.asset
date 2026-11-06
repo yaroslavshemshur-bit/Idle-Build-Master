@@ -624,7 +624,7 @@ MonoBehaviour:
     exponent: -2
   - id: power.tune.N21.grace_seconds
     kind: 0
-    coefficient: 2
+    coefficient: 5
     exponent: 0
   - id: power.tune.N39.exp_share
     kind: 0
