@@ -329,6 +329,10 @@ namespace IBM.Presentation.UI
             view.collections?.gameObject.SetActive(panel==GameplayPanel.Collections);
             // The bottom Equipment tab is the return route under the new contract.
             if(view.swapResume!=null)view.swapResume.gameObject.SetActive(false);
+            HighlightNavigation();
+        }
+        void HighlightNavigation()
+        {
             for(int i=0;i<view.tabs.Length;i++)
             {
                 var image=view.tabs[i].GetComponent<Image>();var sprite=catalog.Sprite((i==SelectedTab&&SelectedTab!=4||i==4&&SelectedTab==(int)GameplayPanel.Shop)?"owner.nav.selected":"owner.nav");
@@ -553,6 +557,8 @@ namespace IBM.Presentation.UI
         }
         private void PowerChoice()
         {
+            SelectedTab=(int)GameplayPanel.Powers;HighlightNavigation();
+            view.SetNavigationNotification((int)GameplayPanel.Powers,model.PowerOffer.Count>0);
             view.world?.gameObject.SetActive(false);HighlightWorld(false);
             view.resetFlow?.SuspendForChoice();
             CloseEquipmentInspection();
