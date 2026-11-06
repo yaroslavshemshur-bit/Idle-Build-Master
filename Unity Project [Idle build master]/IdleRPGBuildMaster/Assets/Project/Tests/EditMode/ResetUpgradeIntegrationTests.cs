@@ -34,7 +34,7 @@ namespace IBM.Tests.EditMode
             new PurchaseResetUpgradeCommand(op??Guid.NewGuid().ToString("N"),s.ReadView().Revision,s.CaptureAtSafePoint().Run.RunId,id,batch,level??ResetRules.Level(s.CaptureAtSafePoint().Account,id));
         CommandResult ExecuteSettled(GameSession s,GameCommand c,IEquipmentTransitionPolicy equipmentTransition=null,BalanceCatalog purchaseBalance=null,IPrimaryStatTransitionPolicy primaryStatTransition=null) => R103TestQuotes.Settle(s,s.Execute(c,equipmentTransition,purchaseBalance,primaryStatTransition),purchaseBalance,equipmentTransition,primaryStatTransition);
         byte[] Encode(GameSession s)=>new UnityJsonSaveCodec().Encode(s.CaptureAtSafePoint(),content);
-        [TestCase("exp",10,20)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
+        [TestCase("item-stats",10,20)] [TestCase("exp",10,20)] [TestCase("str",25,125)] [TestCase("vit",25,125)]
         [TestCase("agi",25,125)] [TestCase("dex",25,125)] [TestCase("choices",500,500000)]
         [TestCase("powers",10000,1000000000)] [TestCase("compression",250,12500)]
         [TestCase("equipment",1000,1500)] [TestCase("regen",100,1000)]
@@ -42,7 +42,7 @@ namespace IBM.Tests.EditMode
         [TestCase("amp.str",1000000,50000000)] [TestCase("amp.vit",1000000,50000000)]
         [TestCase("amp.agi",1000000,50000000)] [TestCase("amp.dex",1000000,50000000)]
         public void AuthoredPricesAndIndependentIds(string id,long first,long second)
-        {var d=ResetRules.Find(id);Assert.That(ResetRules.Price(d,0),Is.EqualTo(GameNumber.FromInt64(first)));Assert.That(ResetRules.Price(d,1),Is.EqualTo(GameNumber.FromInt64(second)));Assert.That(ResetRules.All.Select(x=>x.Id).Distinct().Count(),Is.EqualTo(16));}
+        {var d=ResetRules.Find(id);Assert.That(ResetRules.Price(d,0),Is.EqualTo(GameNumber.FromInt64(first)));Assert.That(ResetRules.Price(d,1),Is.EqualTo(GameNumber.FromInt64(second)));Assert.That(ResetRules.All.Select(x=>x.Id).Distinct().Count(),Is.EqualTo(17));}
         [Test] public void SequentialRoundedPricesPartialTenAndMaxUseOwnedBalanceOnly()
         {
             var state=State(150);var d=ResetRules.Find("exp");

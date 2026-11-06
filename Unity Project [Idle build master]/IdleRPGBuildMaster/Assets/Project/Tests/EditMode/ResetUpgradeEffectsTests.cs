@@ -95,7 +95,7 @@ namespace IBM.Tests.EditMode
         [Test] public void ResetPurchasesRejectMandatoryChoiceAndOfflineAndProjectionIsReadOnly()
         {
             var state=State();var s=new GameSession(state,content);var before=Encode(s);var data=s.ReadResetScreen();
-            Assert.That(data.Upgrades.Count,Is.EqualTo(16));Assert.That(s.ReadResetScreen(),Is.SameAs(data));Assert.That(Encode(s),Is.EqualTo(before));
+            Assert.That(data.Upgrades.Count,Is.EqualTo(17));Assert.That(s.ReadResetScreen(),Is.SameAs(data));Assert.That(Encode(s),Is.EqualTo(before));
             Set(state.Offline,"Suspended",true);s=new GameSession(state,content);
             Assert.That(s.Execute(Buy(s,"exp")).Reason,Is.EqualTo("OfflineSettlementRequired"));
             state=State();state.Run.PendingPowerOffer.Add(content.Powers.Keys.First());s=new GameSession(state,content);
