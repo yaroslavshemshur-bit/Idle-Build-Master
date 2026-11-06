@@ -26,7 +26,7 @@ namespace IBM.Application
             {
                 var affixes=new ContentId[item.affixIds.Length];
                 for(int j=0;j<affixes.Length;j++)affixes[j]=new ContentId(item.affixIds[j]);
-                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,SaleExp=item.RestoreSale(),AffixIds=affixes,Procedural=item.procedural,Rarity=(ItemRarity)item.rarity,Locked=item.locked});
+                batch.Items.Add(new ItemInstanceState{DefinitionId=new ContentId(item.definitionId),ItemLevel=item.itemLevel,SaleExp=item.RestoreSale(),AffixIds=affixes,Procedural=item.procedural,Rarity=item.rarity==(int)ItemRarity.Unique?ItemRarity.Godlike:(ItemRarity)item.rarity,Locked=item.locked});
             }
             return batch;
         }
@@ -51,7 +51,7 @@ namespace IBM.Application
     [Serializable] public sealed class ShopSaveDto
     {
         public int str,vit,agi,dex,offline,carry,frozenCap;
-        public int appearance,rare,epic,legendary,autoPower,instantReset,recallChanges,autoSell,autoSellBelowLevel;
+        public int appearance,rare,epic,legendary,unique,autoPower,instantReset,recallChanges,autoSell,autoSellBelowLevel;
         public string lastPower,bestResetCoefficient,bestResetExponent;
         public string settlements,attempts,paid;
         public string combatBoostExpiresUtcTicks;
@@ -65,7 +65,7 @@ namespace IBM.Application
         {
             var p=s.Account.Shop;var a=s.Account.Advertisements;var t=a.Attempt;
             return new ShopSaveDto{noAdsOwned=p.NoAdsOwned,str=p.Strength,vit=p.Vitality,agi=p.Agility,dex=p.Dexterity,offline=p.Offline,carry=p.Carry,
-                autoSell=p.AutoSell,autoSellBelowLevel=p.AutoSellBelowLevel,appearance=p.Appearance,rare=p.Rare,epic=p.Epic,legendary=p.Legendary,autoPower=p.AutoPower,instantReset=p.InstantReset,recallChanges=p.RecallChanges,lastPower=p.LastPower,
+                autoSell=p.AutoSell,autoSellBelowLevel=p.AutoSellBelowLevel,appearance=p.Appearance,rare=p.Rare,epic=p.Epic,legendary=p.Legendary,unique=p.Unique,autoPower=p.AutoPower,instantReset=p.InstantReset,recallChanges=p.RecallChanges,lastPower=p.LastPower,
                 bestResetCoefficient=p.BestResetReward.Coefficient.ToString(CultureInfo.InvariantCulture),bestResetExponent=S(p.BestResetReward.Exponent),
                 frozenCap=s.Offline.FrozenCapSeconds,settlements=S(a.SettlementSequence),attempts=S(a.AttemptSequence),paid=S(a.PaidSettlementSequence),
                 combatBoostExpiresUtcTicks=S(a.CombatBoostExpiresUtcTicks),
@@ -75,7 +75,7 @@ namespace IBM.Application
         public void Apply(GameState s)
         {
             s.Account.Shop=new ShopState{NoAdsOwned=noAdsOwned,Strength=str,Vitality=vit,Agility=agi,Dexterity=dex,Offline=offline,Carry=carry,
-                AutoSell=autoSell,AutoSellBelowLevel=autoSellBelowLevel,Appearance=appearance,Rare=rare,Epic=epic,Legendary=legendary,AutoPower=autoPower,InstantReset=instantReset,RecallChanges=recallChanges,LastPower=lastPower,
+                AutoSell=autoSell,AutoSellBelowLevel=autoSellBelowLevel,Appearance=appearance,Rare=rare,Epic=epic,Legendary=legendary,Unique=unique,AutoPower=autoPower,InstantReset=instantReset,RecallChanges=recallChanges,LastPower=lastPower,
                 BestResetReward=string.IsNullOrEmpty(bestResetCoefficient)&&string.IsNullOrEmpty(bestResetExponent)?s.Account.LastReset?.Reward??GameNumber.Zero:GameNumber.ParseCanonical(bestResetCoefficient,bestResetExponent)};
             s.Account.Shop.Validate();
             if(s.Account.Shop.BestResetReward.CompareTo(GameNumber.Zero)<0 || !string.IsNullOrEmpty(lastPower)&&!s.Account.UnlockedPowers.Contains(new ContentId(lastPower)))

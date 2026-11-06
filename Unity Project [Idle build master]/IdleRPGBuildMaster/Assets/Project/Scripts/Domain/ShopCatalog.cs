@@ -6,7 +6,7 @@ namespace IBM.Domain
     // Prices stay Int64 end to end; only stat effects use the existing GameNumber.
     public sealed class ShopCatalog
     {
-        public static readonly IReadOnlyList<string> Products=Array.AsReadOnly(new[]{"str","vit","agi","dex","offline","carry","appearance","rare","epic","legendary","auto-power","instant-reset","auto-sell"});
+        public static readonly IReadOnlyList<string> Products=Array.AsReadOnly(new[]{"str","vit","agi","dex","offline","carry","appearance","rare","epic","legendary","unique","auto-power","instant-reset","auto-sell"});
         public static readonly ShopCatalog Baseline=new ShopCatalog("r13.1",new long[]{50,100,200,400,800},
             new long[]{10,20,30,100,200},new long[]{200,2000},new[]{3,4,6,8,10,12},3,2);
         readonly long[] stats,offline,carry;readonly int[] hours;
@@ -30,7 +30,7 @@ namespace IBM.Domain
                 case "str": case "vit": case "agi": case "dex": case "offline": return 5;
                 case "carry": return 2;
                 case "appearance": case "instant-reset": return int.MaxValue;
-                case "rare": case "epic": case "legendary": case "auto-power": case "auto-sell": return 1;
+                case "rare": case "epic": case "legendary": case "unique": case "auto-power": case "auto-sell": return 1;
                 default: throw new ArgumentException(nameof(id));
             }
         }
@@ -42,7 +42,8 @@ namespace IBM.Domain
                 case "appearance": return 3;
                 case "rare": case "auto-power": return 100;
                 case "epic": return 400;
-                case "legendary": return 1600;
+                case "legendary": return 800;
+                case "unique": return 1600;
                 case "instant-reset": return 200;
                 case "auto-sell": return 300;
                 default: return (id=="carry"?carry:id=="offline"?offline:stats)[level];
@@ -52,7 +53,7 @@ namespace IBM.Domain
         public GameNumber StatFactor(int level){var factor=GameNumber.FromInt64(FactorNumerator).Divide(GameNumber.FromInt64(FactorDenominator));var result=GameNumber.One;for(int i=0;i<level;i++)result=result.Multiply(factor);return result;}
         public string Effect(string id,int n)
         {
-            if(id=="rare"||id=="epic"||id=="legendary")return n==0?"×1":"×2";
+            if(id=="rare"||id=="epic"||id=="legendary"||id=="unique")return n==0?"×1":"×2";
             if(id=="auto-power"||id=="auto-sell")return n==0?"0":"1";
             if(id=="appearance")return "0";
             if(id=="instant-reset")return n.ToString(CultureInfo.InvariantCulture);
