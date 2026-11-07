@@ -269,7 +269,8 @@ namespace IBM.Application
                     var priorHp=actor.Hp;
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
                     if (!actor.IsHero && !actor.ScarCap.IsZero) actor.Hp = GameNumber.Min(actor.Hp,actor.ScarCap);
-                    if (actor.PoisonUntil.CompareTo(from) > 0)
+                    // Infection reverses natural regeneration, not the recovery of a downed hero.
+                    if (actor.Life == ActorLifeState.Alive && actor.PoisonUntil.CompareTo(from) > 0)
                     {
                         var drain = rate.Multiply(GameNumber.Create(to.Microseconds - from.Microseconds, -6));
                         actor.Hp = GameNumber.Max(GameNumber.Zero, priorHp.Subtract(drain));
