@@ -1,0 +1,74 @@
+{
+  "apk": "..\\..\\Builds\\Balance-Nov07\\RebornStronger-Android-Development.apk",
+  "libraries": [
+    {
+      "library": "lib/arm64-v8a/lib_burst_generated.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libc++_shared.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libgame.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libmain.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libswappywrapper.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libunity.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    },
+    {
+      "library": "lib/arm64-v8a/libil2cpp.so",
+      "loadAlignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "elf16k": true
+    }
+  ],
+  "allElf16k": true
+}

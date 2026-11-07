@@ -1,0 +1,33 @@
+2026-11-07. Частичный обзор; остановлен владельцем: «Проверку не надо, запущу позже».
+Решение о готовности к публикации не принято. Никакая публикация не выполнялась.
+
+Баланс объединён в dev: 619bca8. Поставленные игроки — runtime4e9ac7d,
+изменения runtime при merge отсутствуют. Повторной сборки не было.
+
+Уже собранные сведения для будущего продолжения:
+- Текущий APK — Development, debuggable, Android Debug-подпись; это тестовый артефакт.
+- GameBuildWindow.Build принудительно собирает APK, выключает buildAppBundle
+  и useCustomKeystore. Методы BuildAndroid/BuildWindows содержат старый package ID;
+  ноябрьские сборки передают актуальный com.holysheep.rebornstronger отдельно.
+- В существующем APK targetSdk36, minSdk26, ARM64. AndroidNativeAudit.json:
+  все7 native-библиотек имеют LOAD alignment16384. zipalign -c -P16 -v4: exit0.
+  Это проверка существующего APK, не будущего AAB и не запуск на16KB устройстве.
+- В runtime есть тестовый рекламный провайдер только для Editor/Development;
+  реальный рекламный провайдер не найден, инициализация NoAdsBilling не подключена.
+- В настройках найден неподключённый Google Play Games адаптер;
+  поиск в Presentation не нашёл Privacy/OpenURL. Готовность политики и Play Console
+  не проверена. Используется внешний HTTPS TimeAPI.io; учесть при обзоре данных.
+- Play Mode/устройства/магазинные формы/релизный AAB в этом обзоре не проверялись.
+
+Источники для продолжения (официальные страницы просмотрены 2026-11-07):
+https://support.google.com/googleplay/android-developer/answer/11926878?hl=en
+https://support.google.com/googleplay/android-developer/answer/9859455?hl=en
+https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
+https://developer.android.com/guide/practices/page-sizes
+https://support.google.com/googleplay/android-developer/answer/9842756?hl=en
+https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
+
+Вопрос о способностях рядовых врагов 1–1/1–2:
+Это существующие authored-эффекты enemy.passive.guard/focus и enemy.cast.slow/focus
+у врагов slot010/020. Они были в dev до балансного патча. Новая случайная пара
+выдаётся только при stage.IsBossStage. Правила этих рядовых мобов не изменялись.
