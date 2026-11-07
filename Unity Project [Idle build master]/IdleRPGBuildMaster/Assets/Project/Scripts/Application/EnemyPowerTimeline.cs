@@ -30,8 +30,21 @@ namespace IBM.Application
             bool EnemyRedirect(ActorState defender)
             {
                 if(defender.IsHero)return false;
-                if(OwnerHas(defender,"P024")&&EC(defender,"mirror")>=3){defender.PowerCounters["mirror"]=0;return true;}
                 foreach(var power in EnemyPowerRules.Powers(Abilities,defender))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Operation==EffectOperation.RedirectAttack&&_random.NextUnitDouble()<effect.Probability)return true;}return false;
+            }
+            void EnemyChargedMirror(ActorState attacker,ActorState defender,DerivedStats stats,double chance,bool maximum,bool heavySwing)
+            {
+                defender.PowerCounters["mirror"]=0;
+                var bonus=_combat.HarvestCharge;_combat.HarvestCharge=GameNumber.Zero;
+                if(Has("N52"))bonus=bonus.Add(stats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*stats.AttacksPerSecond))));
+                var hit=BasicAttackResolver.ResolveHit(chance,stats,stats,attacker.Hp,stats.Block,_random,_balance,Has("P008"),maximumRoll:maximum,bonus:bonus);
+                hit=ProtectHero(attacker,hit);Attacks.Add(new CombatAttackRecord(_scheduler.Now,attacker.InstanceId,attacker.InstanceId,hit));
+                if(!hit.Damage.ActualHpLost.IsZero)RecordVital(new CombatVitalFact(attacker.InstanceId,hit.Damage.ActualHpLost,false,true));
+                attacker.Hp=hit.Damage.FinalHp;attacker.RegenAnchorAt=_scheduler.Now;attacker.RegenAnchorHp=attacker.Hp;_combat.Momentum=0;_combat.AimCharges=0;
+                _executingAttacker=0;
+                if(attacker.Hp.IsZero){attacker.Life=ActorLifeState.Downed;ResolveDowning(attacker,_scheduler);}
+                else{attacker.AttackClockRevision++;var interval=CombatMath.AttackInterval(ResolveStats(_stats,attacker,_combat));if(heavySwing)interval=new SimDuration(checked(interval.Microseconds*5/4));attacker.NextAttackAt=_scheduler.Now.Add(interval);_scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);}
+                FinishOrdinaryAttack(attacker);
             }
             void EnemyAttackPreparation(ActorState a,ActorState target,DerivedStats stats,DerivedStats targetStats,ref double chance,ref GameNumber block,ref bool maximum)
             {
@@ -93,7 +106,7 @@ namespace IBM.Application
                 if(!a.IsHero){var before=ResolveStats(_stats,a,_combat);if(OwnerHas(a,"A03"))a.PowerCounters["aim"]=attack.Hit?0:Math.Min(3,EC(a,"aim")+1);if(!attack.Hit)a.PowerCounters["hunt"]=Math.Max(0,EC(a,"hunt")-1);Transition(a,before,ResolveStats(_stats,a,_combat));return;}
                 if(target.IsHero||target.Life!=ActorLifeState.Alive)return;
                 var prior=ResolveStats(_stats,target,_combat);
-                if(attack.Hit){EnemyTriggered(target,a,EffectTrigger.OnHitTaken,attack.Damage.ResolvedDamage);target.PowerCounters["momentum"]=0;Inc(target,"mirror");
+                if(attack.Hit){EnemyTriggered(target,a,EffectTrigger.OnHitTaken,attack.Damage.ResolvedDamage);target.PowerCounters["momentum"]=0;target.PowerCounters["mirror"]=Math.Min(3,EC(target,"mirror")+1);
                     if(OwnerHas(target,"N49"))RefreshStat("N49.tempo",target,target);
                     if(OwnerHas(target,"N51")&&EC(target,"wounded")==0&&!attack.Damage.ActualHpLost.IsZero){target.PowerCounters["wounded"]=1;RefreshStat("N51.blind",target,a);}
                     if(OwnerHas(target,"N57")&&Inc(target,"acid")%3==0)RefreshStat("N57.acid",target,a);

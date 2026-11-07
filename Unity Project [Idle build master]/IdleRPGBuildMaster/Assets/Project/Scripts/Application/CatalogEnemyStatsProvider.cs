@@ -36,12 +36,15 @@ namespace IBM.Application
             if(Has("A02"))frequency*=1+.15*Count("momentum");
             if(Has("A03"))mods.Add(new StatModifier(CombatStat.Accuracy,StatModifierKind.Multiplier,GameNumber.One.Add(GameNumber.Create(Count("aim")*5,-1))));
             if(Has("N09")&&Count("stance")!=0)mods.Add(new StatModifier(Count("stance")==1?CombatStat.Block:CombatStat.Evasion,StatModifierKind.Multiplier,GameNumber.FromInt64(5)));
+            int furyCharges=0;
             if(combat!=null)foreach(var active in combat.Effects)
             {
                 if(active.OwnerActorId!=actor.InstanceId)continue;var effect=content.Effects[active.DefinitionId];if(effect.Operation!=EffectOperation.ModifyStat)continue;
+                if(effect.Id.Value=="N67.fury"){furyCharges+=active.Stacks;continue;}
                 if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
                 for(int i=0;i<active.Stacks;i++)mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,effect.Magnitude,effect.SourceStat));
             }
+            if(furyCharges>0)mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(content.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(furyCharges)))));
             return Scale(actor,new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency).ResolveDerived());
         }
         DerivedStats Scale(ActorState actor,DerivedStats stats)

@@ -457,6 +457,7 @@ namespace IBM.Application
                         }
                         else _combat.MirrorHits++;
                     }
+                    if(attacker.IsHero&&!target.IsHero&&!Has("N58")&&OwnerHas(target,"P024")&&EC(target,"mirror")>=3){EnemyChargedMirror(attacker,target,attackerStats,chance,heavySwing||heavyWeapon,heavySwing);return;}
                     var bonus = attacker.IsHero ? _combat.HarvestCharge : GameNumber.Zero;
                     if (attacker.IsHero && powers?.Owns("N52") == true)
                         bonus = bonus.Add(attackerStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2, .08 * attackerStats.AttacksPerSecond))));
