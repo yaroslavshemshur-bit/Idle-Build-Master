@@ -273,7 +273,7 @@ namespace IBM.Presentation.UI
         }
         public void OpenWorld()
         {
-            if(InputBusy())return;
+            if(InputBusy() || (guide != Guide.None && guide != Guide.Farm))return;
             if(view.world!=null&&port is IWorldScreenPort)
             {
                 if(WorldOpen)return;

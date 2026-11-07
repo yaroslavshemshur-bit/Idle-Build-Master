@@ -143,6 +143,7 @@ namespace IBM.Presentation.UI
             if (guide == next) return;
             var previous = guide;
             guide = next;
+            view.GetComponent<CombatBoostView>()?.SetTutorialActive(next != Guide.None);
             tutorialRoot.TutorialFarmRoute = next == Guide.Farm;
             UpdateTutorialPause();
             if (previous != Guide.None)
@@ -340,7 +341,6 @@ namespace IBM.Presentation.UI
                 Cover(view.worldButton);
             }
             Cover(view.autoPushButton);
-            Cover(view.panel.parent.Find("CombatBoostAction"));
         }
 
         void Reveal(RectTransform target) { if (target != null) tutorialVisible.Add(target); }

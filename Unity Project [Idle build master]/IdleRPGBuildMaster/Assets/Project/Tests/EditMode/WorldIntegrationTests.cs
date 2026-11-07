@@ -70,6 +70,38 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void OrdinaryHudButtonOpensWorldAndKeepsFiveTabsAndBattle()
         {WithUI((h,g,s)=>{var before=Encode(g.Session);h.view.worldButton.onClick.Invoke();Assert.IsTrue(h.WorldOpen);Assert.AreEqual(5,h.view.tabs.Length);Assert.IsTrue(h.view.battleViewport.gameObject.activeSelf);Assert.IsFalse(h.view.panel.gameObject.activeSelf);Assert.AreNotEqual(Color.white,h.view.worldButton.image.color);CollectionAssert.AreEqual(before,Encode(g.Session));});}
+        [Test] public void TutorialHidesCombatBoostAndOnlyFarmAllowsOpeningWorld()
+        {
+            WithUI((hero,game,saves)=>
+            {
+                Field(hero,"tutorialRoot",game);
+                var changeGuide=typeof(HeroScreenPresenter).GetMethod("ChangeGuide",BindingFlags.Instance|BindingFlags.NonPublic);
+                void Guide(string name)=>changeGuide.Invoke(hero,new[]{Enum.Parse(changeGuide.GetParameters()[0].ParameterType,name)});
+                var boost=hero.view.GetComponent<CombatBoostView>();
+                var action=hero.view.panel.parent.Find("CombatBoostAction").gameObject;
+                Assert.IsTrue(action.activeSelf);
+                foreach(var guide in new[]{"Stats","Equipment","Power","Auto","Reset","Points"})
+                {
+                    Guide(guide);
+                    Call(boost,"Refresh");
+                    boost.Open();
+                    hero.view.locationButton.onClick.Invoke();
+                    Assert.IsFalse(action.activeSelf,guide);
+                    Assert.IsFalse(boost.IsOpen,guide);
+                    Assert.IsFalse(hero.WorldOpen,guide);
+                }
+                Guide("Farm");
+                hero.view.locationButton.onClick.Invoke();
+                Assert.IsFalse(action.activeSelf);
+                Assert.IsTrue(hero.WorldOpen);
+                Assert.IsTrue(hero.view.world.stagesPage.activeSelf);
+                hero.CloseWorld();
+                Guide("None");
+                Assert.IsTrue(action.activeSelf);
+                hero.view.locationButton.onClick.Invoke();
+                Assert.IsTrue(hero.WorldOpen);
+            });
+        }
         [Test] public void CloseReturnsToPreviousEquipmentPanel()
         {WithUI((h,g,s)=>{h.ShowEquippedItems();h.OpenWorld();h.view.world.close.onClick.Invoke();Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.equipment.gameObject.activeSelf);Assert.AreEqual(1,h.SelectedTab);});}
         [Test] public void BottomTabLeavesWorldNormally()
