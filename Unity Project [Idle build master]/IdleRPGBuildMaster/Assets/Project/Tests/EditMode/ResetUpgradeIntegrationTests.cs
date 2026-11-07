@@ -58,7 +58,8 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void AllGatesArePermanentAndCollectionUnlockDoesNotGrantLevel()
         {
-            var a=new AccountState("new");Assert.That(ResetRules.All.All(d=>!ResetRules.Accessible(a,d)),Is.True);
+            var a=new AccountState("new");
+            Assert.That(ResetRules.All.Where(d=>ResetRules.Accessible(a,d)).Select(d=>d.Id),Is.EqualTo(new[]{"exp","item-stats"}));
             Set(a,"CompletedRunCount",1L);Assert.That(ResetRules.Accessible(a,ResetRules.Find("exp")),Is.True);
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("regen")),Is.False);Set(a,"HeroWasDowned",true);
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("regen")),Is.True);

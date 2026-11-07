@@ -7,6 +7,63 @@ namespace IBM.Tests.EditMode
 {
     public sealed class NovemberWorldTests
     {
+        [Test] public void RestoringAnOldDownedSnapshotReschedulesTheRemainingRecoveryWithTheFlatBonus()
+        {
+            var f=new CE12Fixture();
+            var state=f.Prepare(f.State());
+            var hero=state.Combat.Actors.Single(a=>a.IsHero);
+            hero.Life=ActorLifeState.Downed;
+            hero.Hp=hero.RegenAnchorHp=GameNumber.Zero;
+            state.Combat.PendingEvents.Clear();
+            var raw=CombatMath.DeathRegenerationPerSecond(f.Hero.Resolve(state),f.Balance);
+            long legacyDue=(long)System.Math.Ceiling(hero.MaxHp.Divide(raw).ToBoundedDouble()*1000000);
+            state.Combat.PendingEvents.Add(new ScheduledEvent(new SimTime(legacyDue),1,1,
+                ScheduledEventKind.Revive,new InstanceId(hero.InstanceId),hero.AttackClockRevision,hero.DefinitionId));
+            CE12Fixture.Set(state.Combat,"NextScheduleSequence",2UL);
+            var dto=GameSnapshotDto.FromState(state,f.Catalog.MechanicalHash);
+            dto.fixedDeathRecovery=false;
+            var loaded=f.Binding.CreateSession(dto.ToState(f.Catalog,f.Versions));
+            var restored=loaded.CaptureAtSafePoint();
+            var revive=restored.Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive);
+            double expected=hero.MaxHp.Divide(raw.Add(CE12Fixture.N(100))).ToBoundedDouble();
+            Assert.That(revive.Due.Microseconds/1000000d,Is.EqualTo(expected).Within(1e-6));
+            Assert.That(revive.Due.Microseconds,Is.LessThan(legacyDue));
+            Assert.That(f.Reload(restored).Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive).Due,Is.EqualTo(revive.Due));
+        }
+
+        [TestCase(false,false,0,2)]
+        [TestCase(true,true,0,1)]
+        [TestCase(true,false,1,0)]
+        public void FirstRunStageDropMinimumTopsUpOnlyTheLastProgressingBattle(bool earlierDrop,bool lastDrop,long completedRuns,int lastCount)
+        {
+            var f=new CE12Fixture();
+            var state=f.State();
+            var stage=state.Run.SelectedStageId;
+            state.Run.StageRequiredClears[stage]=8;
+            state.Run.StageEncounterRequirements[stage]=10;
+            CE12Fixture.Set(state.Account,"CompletedRunCount",completedRuns);
+            SessionRandomState RandomFor(bool drop)
+            {
+                for(ulong seed=1;;seed++)
+                {
+                    var random=SessionRandomState.Create(seed);
+                    if((Pcg32.Restore(random.Loot.State,random.Loot.Increment).NextUnitDouble()<.05)==drop)return random;
+                }
+            }
+            GameSession Clear(GameState before,bool drop)
+            {
+                CE12Fixture.Set(before,"Random",RandomFor(drop));
+                return f.Binding.CreateSession(f.Cleared(f.Prepare(before)));
+            }
+            var session=Clear(state,earlierDrop);
+            Assert.That(session.ResolveEncounterClear(f.Rewards).ItemsGranted.Count,Is.EqualTo(earlierDrop?1:0));
+            session=Clear(f.Reload(session.CaptureAtSafePoint()),lastDrop);
+            var result=session.ResolveEncounterClear(f.Rewards);
+            Assert.That(result.ItemsGranted.Count,Is.EqualTo(lastCount));
+            Assert.That(session.CaptureAtSafePoint().Run.CompletedStages,Does.Contain(stage));
+            Assert.That(session.ResolveEncounterClear(f.Rewards).Applied,Is.False);
+        }
+
         [TestCase(0, 2)]
         [TestCase(1, 3)]
         [TestCase(2, 3)]

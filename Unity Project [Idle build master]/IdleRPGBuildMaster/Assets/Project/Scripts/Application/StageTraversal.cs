@@ -4,6 +4,10 @@ namespace IBM.Application
 {
     public static class StageTraversal
     {
+        internal const int FirstRunItemMinimum=2;
+        internal static bool UsesFirstRunLootMinimum(ContentId stage) =>
+            stage.Value=="location-01.stage-01"||stage.Value=="location-01.stage-02"||stage.Value=="location-01.stage-03"||
+            stage.Value=="location-01.stage-04"||stage.Value=="location-01.stage-05";
         public static int Required(RunState run,StageDefinition stage,AccountState account=null)=>EndlessContent.IsStage(stage.Id)?1:stage.IsBossStage?stage.BaseRequiredEncounters:
             run.StageEncounterRequirements.TryGetValue(stage.Id,out long saved)?checked((int)saved):
             run.StageRequiredClears.ContainsKey(stage.Id)?stage.BaseRequiredEncounters:

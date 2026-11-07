@@ -76,7 +76,7 @@ The following table records selected project roles. The formula specification su
 
 | Upgrade family | Player benefit / rule | Status for our first complete loop |
 |---|---|---|
-| EXP multiplier | Improve combat and offline EXP | First reset access; ×(1 + level), next price 10 × 2^level RP |
+| EXP multiplier | Improve combat and offline EXP | Available from the start; ×(1 + level), next price 10 × 2^level RP |
 | STR / VIT / AGI / DEX purchase multipliers | Improve the amount received from the corresponding EXP purchase | Boss 1 access; ×(1+n) purchased growth, excluding initial base stats and gear |
 | Choosable Powers | Offer more candidates when selecting a new Power | Permanent build-control upgrade; keeps one granted Power per choice |
 | Portable Powers | Carry a chosen limited set of current Powers into the next run | Confirmed permanent reset upgrade; capacity is purchased progression |

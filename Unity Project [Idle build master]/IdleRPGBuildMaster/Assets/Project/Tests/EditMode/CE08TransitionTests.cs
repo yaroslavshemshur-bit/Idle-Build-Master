@@ -65,7 +65,7 @@ namespace IBM.Tests.EditMode
             if(kind=="active"){Assert.That(after.Combat.PendingEvents,Is.EqualTo(s.Combat.PendingEvents));Assert.That(hero.NextAttackAt,Is.EqualTo(beforeHero.NextAttackAt));}
             else
             {
-                Assert.That(hero.Hp,Is.EqualTo(GameNumber.Zero));var revive=after.Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive);var rate=CombatMath.DeathRegenerationPerSecond(f.Hero.Resolve(after),f.Balance).Multiply(ResetRules.DeathFactor(after.Account));
+                Assert.That(hero.Hp,Is.EqualTo(GameNumber.Zero));var revive=after.Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive);var rate=CombatMath.DeathRegenerationPerSecond(f.Hero.Resolve(after),f.Balance).Multiply(ResetRules.DeathFactor(after.Account)).Add(GameNumber.FromInt64(100));
                 var elapsed=CE08Fixture.N(revive.Due.Microseconds-after.Combat.Time.Microseconds).Divide(CE08Fixture.N(1000000));Assert.That(rate.Multiply(elapsed).CompareTo(hero.MaxHp),Is.GreaterThanOrEqualTo(0));
                 var prior=CE08Fixture.N(revive.Due.Microseconds-after.Combat.Time.Microseconds-1).Divide(CE08Fixture.N(1000000));Assert.That(rate.Multiply(prior).CompareTo(hero.MaxHp),Is.LessThan(0));
             }

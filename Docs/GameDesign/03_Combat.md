@@ -489,7 +489,7 @@ When HP reaches zero:
 2. if death still occurs, fire OnDeath;
 3. clear the hero's temporary combat-state buffs and stacks;
 4. the hero enters the downed state;
-5. the hero regenerates at Death Regeneration speed;
+5. the hero regenerates at Death Regeneration speed plus a fixed 100 HP/s, applied after the recovery multipliers in every run;
 6. when restored to full HP, the hero revives;
 7. the same encounter continues.
 

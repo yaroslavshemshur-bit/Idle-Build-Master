@@ -23,7 +23,10 @@ namespace IBM.Application
             _procedural = procedural;
         }
 
-        public EncounterRewardPlan Resolve(EncounterDefinition encounter, GameState snapshot, IRandomStream lootRandom)
+        public EncounterRewardPlan Resolve(EncounterDefinition encounter, GameState snapshot, IRandomStream lootRandom) =>
+            Resolve(encounter,snapshot,lootRandom,0);
+
+        internal EncounterRewardPlan Resolve(EncounterDefinition encounter,GameState snapshot,IRandomStream lootRandom,int minimumItems)
         {
             if (encounter == null || snapshot == null || lootRandom == null)
                 throw new ArgumentNullException("Reward encounter, state and RNG are required.");
@@ -38,33 +41,42 @@ namespace IBM.Application
                 return new EncounterRewardPlan(exp, items);
             }
             int depth = EndlessProgression.RewardDepth(encounter, snapshot);
+            RewardRollDefinition standardGear=null;
+            var saleExp=exp.Divide(GameNumber.FromInt64(encounter.EnemyIds.Count));
             foreach (var authored in profile.Rolls)
             {
                 var group = depth == 0 ? authored : new RewardRollDefinition(authored.LootTableId, authored.Chance,
                     authored.RollCount, EndlessContent.EconomyLevel(depth, _catalog.Balance), authored.Procedural, authored.RarityWeights);
-                var table = _catalog.LootTables[group.LootTableId];
+                if(group.Procedural&&standardGear==null)standardGear=group;
                 for (int i = 0; i < group.RollCount; i++)
                 {
                     if (group.Chance <= 0) continue;
                     if (group.Chance < 1 && lootRandom.NextUnitDouble() >= group.Chance) continue;
-                    var itemId = Select(table, lootRandom);
-                    ItemInstanceState item;
-                    if (group.Procedural)
-                    {
-                        if (_procedural == null)
-                            throw new NotSupportedException("Procedural reward group has no item generator.");
-                        item = _procedural is ProceduralGearGenerator gear ? gear.Generate(itemId,group,lootRandom,snapshot.Account.Shop) : _procedural.Generate(itemId,group,lootRandom);
-                        if (item == null || (item.DefinitionId != itemId && !(CollectionRules.IsNamedItem(item.DefinitionId) && _catalog.Items.ContainsKey(item.DefinitionId))) || item.ItemLevel != group.ItemLevel)
-                            throw new InvalidOperationException("Procedural item generator returned a foreign item.");
-                    }
-                    else item = new ItemInstanceState { DefinitionId = itemId, ItemLevel = group.ItemLevel };
-                    // A drop is worth one original enemy's share of this encounter's EXP,
-                    // frozen with the bonuses active at award time (also used offline).
-                    item.SaleExp = exp.Divide(GameNumber.FromInt64(encounter.EnemyIds.Count));
-                    items.Add(item);
+                    Grant(group);
                 }
             }
+            if(items.Count<minimumItems&&standardGear==null)
+                throw new InvalidOperationException("First-run stage reward requires a standard gear roll.");
+            while(items.Count<minimumItems)Grant(standardGear);
             return new EncounterRewardPlan(exp, items);
+
+            void Grant(RewardRollDefinition group)
+            {
+                var itemId=Select(_catalog.LootTables[group.LootTableId],lootRandom);
+                ItemInstanceState item;
+                if(group.Procedural)
+                {
+                    if(_procedural==null)throw new NotSupportedException("Procedural reward group has no item generator.");
+                    item=_procedural is ProceduralGearGenerator gear?gear.Generate(itemId,group,lootRandom,snapshot.Account.Shop):
+                        _procedural.Generate(itemId,group,lootRandom);
+                    if(item==null||(item.DefinitionId!=itemId&&!(CollectionRules.IsNamedItem(item.DefinitionId)&&_catalog.Items.ContainsKey(item.DefinitionId)))||item.ItemLevel!=group.ItemLevel)
+                        throw new InvalidOperationException("Procedural item generator returned a foreign item.");
+                }
+                else item=new ItemInstanceState{DefinitionId=itemId,ItemLevel=group.ItemLevel};
+                // A drop is worth one original enemy's share of the encounter's EXP at award time.
+                item.SaleExp=saleExp;
+                items.Add(item);
+            }
         }
 
         internal static GameNumber ComputeExp(EncounterDefinition encounter, GameState snapshot, ContentCatalog catalog,int? previewEndlessDepth=null)

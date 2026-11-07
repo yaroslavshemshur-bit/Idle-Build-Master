@@ -94,6 +94,7 @@ namespace IBM.Application
         public HashSet<ContentId> CompletedStages { get; }
         public List<ContentId> CompletedStageOrder { get; }
         public Dictionary<ContentId, long> StageRequiredClears { get; }
+        internal Dictionary<ContentId,long> FirstRunStageDrops { get; } = new Dictionary<ContentId,long>();
         public Dictionary<ContentId,long> StageEncounterRequirements { get; } = new Dictionary<ContentId,long>();
         public int HighestResetDepth { get; internal set; }
         public HashSet<ContentId> TriggeredMilestones { get; }
@@ -135,6 +136,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             CompletedStages = new HashSet<ContentId>(other.CompletedStages);
             CompletedStageOrder = new List<ContentId>(other.CompletedStageOrder);
             StageRequiredClears = new Dictionary<ContentId, long>(other.StageRequiredClears);
+            foreach(var pair in other.FirstRunStageDrops)FirstRunStageDrops.Add(pair.Key,pair.Value);
             foreach(var p in other.StageEncounterRequirements)StageEncounterRequirements.Add(p.Key,p.Value);
             EndlessLevel=other.EndlessLevel; EndlessCleared=other.EndlessCleared;
             HighestResetDepth=other.HighestResetDepth;
@@ -414,6 +416,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public CombatState Combat { get; internal set; }
         public long Revision { get; internal set; }
         public bool RequiresVerifiedMigration { get; set; }
+        internal bool RequiresRecoveryClockRefresh { get; set; }
         public VersionStamp Versions { get; }
         public SessionRandomState Random { get; internal set; }
         public OfflineAccountingState Offline { get; internal set; }
@@ -663,6 +666,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if(shopCatalog!=null)_state.Account.ShopCatalog=shopCatalog;
             ResetProgress.InitializeCurrentFacts(_state,_catalog);
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
+            if(state.RequiresRecoveryClockRefresh&&_catalog.Balance!=null)
+            {
+                var hero=_state.Combat.Actors.Find(a=>a.IsHero&&a.Life==ActorLifeState.Downed);
+                if(hero!=null)
+                {
+                    var revive=_state.Combat.PendingEvents.Find(e=>e.Kind==ScheduledEventKind.Revive&&e.Owner.Value==hero.InstanceId);
+                    var stats=new CatalogHeroStatSnapshotProvider(_catalog,_catalog.Balance).Resolve(_state);
+                    hero.RegenAnchorAt=_state.Combat.Time;
+                    hero.RegenAnchorHp=hero.Hp;
+                    new RelativeCombatClockAdjustment(_catalog.Balance,0,revive.PhasePriority).Apply(_state,_state,stats,stats);
+                }
+            }
         }
 
         public string CurrentProfileId => _state.Account.ProfileId;
@@ -1127,8 +1142,22 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (needsPolicy && rewardPolicy == null)
                 throw new NotSupportedException("Loot and Power reward modifiers need an installed reward policy.");
             var lootRandom = Pcg32.Restore(draft.Random.Loot.State, draft.Random.Loot.Increment);
+            var catalogRewards=rewardPolicy as CatalogEncounterRewardPolicy;
+            bool trackFirstRunDrops = catalogRewards!=null && !wasCompleted &&
+                draft.Account.CompletedRunCount==0 && StageTraversal.UsesFirstRunLootMinimum(stage.Id);
+            long earlierDrops=0;
+            int minimumDrops=0;
+            if(trackFirstRunDrops)
+            {
+                draft.Run.FirstRunStageDrops.TryGetValue(stage.Id,out earlierDrops);
+                draft.Run.StageRequiredClears.TryGetValue(stage.Id,out long previousClears);
+                if(previousClears+1==StageTraversal.Required(draft.Run,stage,draft.Account))
+                    minimumDrops=StageTraversal.FirstRunItemMinimum-(int)earlierDrops;
+            }
             var reward = needsPolicy
-                ? rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
+                ? minimumDrops>0
+                    ? catalogRewards.Resolve(encounter,draft.Copy(),lootRandom,minimumDrops)
+                    : rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
                 : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)).Multiply(CombatBoostRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
             var beforeWallet = draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
@@ -1145,6 +1174,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 ReceiveEquipment(draft,granted);
                 grantedItems.Add(granted.Copy());
             }
+            if(trackFirstRunDrops&&grantedItems.Count>0)
+                draft.Run.FirstRunStageDrops[stage.Id]=Math.Min(StageTraversal.FirstRunItemMinimum,earlierDrops+grantedItems.Count);
             draft.Random.Loot.State = lootRandom.State;
             // A clear pays only enemies that have no kill credit (for example, an
             // encounter restored from an older save). Earlier kill grants keep the
@@ -1231,6 +1262,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(_progressExpAwards)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 if (next == required)
                 {
+                    draft.Run.FirstRunStageDrops.Remove(stage.Id);
                     draft.Run.CompletedStages.Add(stage.Id);
                     draft.Run.CompletedStageOrder.Add(stage.Id);
                     stageCompleted = true;

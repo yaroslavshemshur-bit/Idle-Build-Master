@@ -32,7 +32,17 @@ namespace IBM.Tests.EditMode
         [Test] public void UnknownTargetRejectedWithoutMutation()
         {var s=new GameSession(State(),content);var before=Encode(s);Assert.AreEqual("UnknownStage",s.Execute(Farm(s,"not-authored"),purchaseBalance:balance).Reason);CollectionAssert.AreEqual(before,Encode(s));}
         [Test] public void PreviousStageMustBeCompleted()
-        {var state=State();state.Run.CompletedStages.Add(content.StartingStageId);var s=new GameSession(state,content);Assert.IsTrue(s.ReadWorldScreen().Locations[0].Stages[1].Accessible);Assert.AreEqual(CommandStatus.Applied,s.Execute(Farm(s,"location-01.stage-02"),purchaseBalance:balance).Status);}
+        {
+            var state=State();state.Run.CompletedStages.Add(content.StartingStageId);
+            var s=new GameSession(state,content);
+            Assert.AreEqual(CommandStatus.Applied,s.Execute(Farm(s),purchaseBalance:balance).Status);
+            var next=s.ReadWorldScreen().Locations[0].Stages[1];
+            Assert.IsTrue(next.Accessible&&next.EnablesAutoPush);
+            Assert.AreEqual(CommandStatus.Applied,s.Execute(Farm(s,next.Id),purchaseBalance:balance).Status);
+            Assert.IsTrue(s.ReadWorldScreen().AutoPush);
+            Assert.AreEqual(CommandStatus.Applied,s.Execute(Farm(s,content.StartingStageId.Value,current:next.Id),purchaseBalance:balance).Status);
+            Assert.IsFalse(s.ReadWorldScreen().AutoPush);
+        }
         [Test] public void StaleRunRejected()
         {var s=new GameSession(State(),content);var before=Encode(s);Assert.AreEqual("StaleWorldTarget",s.Execute(Farm(s,run:"discarded-run"),purchaseBalance:balance).Reason);CollectionAssert.AreEqual(before,Encode(s));}
         [Test] public void StaleCurrentTargetRejected()

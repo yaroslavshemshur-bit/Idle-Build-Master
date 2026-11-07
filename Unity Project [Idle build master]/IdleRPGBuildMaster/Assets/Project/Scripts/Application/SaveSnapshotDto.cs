@@ -93,6 +93,7 @@ namespace IBM.Application
         public int highestAccountResetDepth;
         public ResetReceiptDto lastReset;
         public bool hasResetReceipt;
+        public bool fixedDeathRecovery;
         public string nextItemSequence;
         public int schemaVersion, rulesVersion, numericVersion, rngVersion;
         public string[] discoveredStages, unlockedPowers, completedStages, completedStageOrder, ownedPowers, pendingPowerOffer;
@@ -104,7 +105,7 @@ namespace IBM.Application
         public string[] triggeredMilestones, pendingPowerChoiceMilestones;
         public string activePowerOfferMilestoneId;
         public string[] recentOperationIds;
-        public CountDto[] collectionCounters, purchasedStats, stageRequiredClears;
+        public CountDto[] collectionCounters, purchasedStats, stageRequiredClears, firstRunStageDrops;
         public CountDto[] collectionClaims;
         public int collectionRulesVersion;
         public string collectionTuningSignature;
@@ -210,6 +211,7 @@ namespace IBM.Application
                 resetTuningHash=state.Account.ResetTuningHash,
                 highestAccountResetDepth=state.Account.HighestResetDepth,lastReset=ReceiptDto(state.Account.LastReset),
                 hasResetReceipt=state.Account.LastReset!=null,
+                fixedDeathRecovery=!state.RequiresRecoveryClockRefresh,
                 defeatedBosses=Ids(state.Account.DefeatedBosses),heroWasDowned=state.Account.HeroWasDowned,resetUnlocked=state.Account.ResetUnlocked,
                 bossPowerRolls=state.Run.BossPowerRolls.OrderBy(x=>x.Key).Select(x=>new BossPowerRollDto{enemyId=x.Key.Value,powers=OrderedIds(x.Value)}).ToArray(),
                 stageEncounterRequirements=Counts(state.Run.StageEncounterRequirements),highestResetDepth=state.Run.HighestResetDepth,
@@ -225,6 +227,7 @@ namespace IBM.Application
                 collectionHistory=CollectionHistoryDto.From(state.Account.CollectionHistory),collectionCombat=CollectionCombatDto.From(state.Combat.Collections),
                 completedStages = Ids(state.Run.CompletedStages), completedStageOrder = OrderedIds(state.Run.CompletedStageOrder),
                 stageRequiredClears = Counts(state.Run.StageRequiredClears),
+                firstRunStageDrops = Counts(state.Run.FirstRunStageDrops),
 healedBars = N(state.Run.HealedBars), blockedStrikes = state.Run.BlockedStrikes,                 feastExpiries = state.Run.FeastExpiries.ConvertAll(x => S(x)).ToArray(), recentKills = state.Run.RecentKills.ConvertAll(x => S(x)).ToArray(), bossWeaponInstance = S(state.Run.BossWeaponInstance), bossWeaponStage = state.Run.BossWeaponStage.Value,
                 defeatedDualPassiveEnemies = Ids(state.Run.DefeatedDualPassiveEnemies),
                 triggeredMilestones = Ids(state.Run.TriggeredMilestones),
@@ -365,6 +368,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                     throw new InvalidOperationException("Unknown enemy passive achievement target: " + id);
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
+            if (firstRunStageDrops != null) Add(run.FirstRunStageDrops, firstRunStageDrops);
             if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
             if(bossPowerRolls!=null)foreach(var roll in bossPowerRolls){var id=new ContentId(roll.enemyId);var powers=ParseIds(roll.powers);EnemyPowerRules.ValidateRoll(catalog,id,powers);run.BossPowerRolls.Add(id,powers);}
             run.EndlessLevel=endlessLevel;run.EndlessCleared=endlessCleared;
@@ -490,7 +494,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             var offline = new OfflineAccountingState { AccountedThroughUtc = offlineAccountedThroughUtc,
                 Residual = offlineResidual, LastOperationId = offlineLastOperationId,
                 Suspended = offlineSuspended };
-            var state = new GameState(account, run, combat, expected, random, offline) { Revision = L(stateRevision) };
+            var state = new GameState(account, run, combat, expected, random, offline)
+            {
+                Revision=L(stateRevision),
+                RequiresRecoveryClockRefresh=!fixedDeathRecovery&&combat.Actors.Exists(a=>a.IsHero&&a.Life==ActorLifeState.Downed)
+            };
             if(schemaVersion>=5)(shop??throw new InvalidOperationException("Missing shop state.")).Apply(state);if(schemaVersion>=6)(carry??throw new InvalidOperationException("Missing carry state.")).Apply(state);
             if (recentOperationIds != null) state.RecentOperationIds.AddRange(recentOperationIds);
             Validate(state, catalog);
@@ -509,6 +517,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             EndlessProgression.Validate(state);
             foreach(var id in state.Account.SeenEnemyModels) if(!catalog.Enemies.ContainsKey(id)||EndlessContent.IsEnemy(id))throw new InvalidOperationException("Invalid encountered model.");
             if(state.Run.HighestResetDepth<0)throw new InvalidOperationException("Invalid reset depth.");
+            foreach(var pair in state.Run.FirstRunStageDrops)
+                if(state.Account.CompletedRunCount!=0||!StageTraversal.UsesFirstRunLootMinimum(pair.Key)||
+                    pair.Value<1||pair.Value>StageTraversal.FirstRunItemMinimum||
+                    !state.Run.StageRequiredClears.ContainsKey(pair.Key)||state.Run.CompletedStages.Contains(pair.Key))
+                    throw new InvalidOperationException("Invalid first-run stage drop count.");
             if(state.Account.HighestResetDepth<0)throw new InvalidOperationException("Invalid account reset depth.");
             foreach(var pair in state.Run.StageEncounterRequirements)
                 if(!catalog.Stages.TryGetValue(pair.Key,out var definition)||definition.IsBossStage||pair.Value<1||pair.Value>definition.BaseRequiredEncounters)
