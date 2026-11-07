@@ -53,7 +53,7 @@
     {"key": "END", "text": "Além do mundo"},
     {"key": "END.rule", "text": "Conclua novos níveis infinitos. Até e-300: 400 cristais e +100% de EXP. Depois, 100 cristais a cada 100 novos níveis. Repetições não concedem recompensas de coleção."},
     {"key": "collections.section.endless", "text": "Zona infinita"},
-    {"key": "endless.enemy.power", "text": "Poder inimigo"},
+    {"key": "endless.enemy.power", "text": "Habilidade inimiga"},
     {"key":"boost.title","text":"Bônus de combate"},
     {"key":"boost.damage","text":"Dano máx. ×1,5"},
     {"key":"boost.experience","text":"EXP de combate ×1,5"},
@@ -236,7 +236,7 @@
     },
     {
       "key": "participant.features",
-      "text": "Recursos de construção"
+      "text": "Habilidades e traços"
     },
     {
       "key": "participant.no.effects",
@@ -316,7 +316,7 @@
     },
     {
       "key": "powers",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "world",
@@ -372,7 +372,7 @@
     },
     {
       "key": "tab.2",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "tab.3",
@@ -512,11 +512,11 @@
     },
     {
       "key": "choose.power",
-      "text": "Escolha um poder"
+      "text": "Escolha uma habilidade"
     },
     {
       "key": "choose.info",
-      "text": "Selecione um poder e confirme."
+      "text": "Escolha uma habilidade e confirme."
     },
     {
       "key": "error",
@@ -684,7 +684,7 @@
     },
     {
       "key": "item.hobgoblin-bulwark",
-      "text": "Baluarte Hobgoblin"
+      "text": "Escudo vingador"
     },
     {
       "key": "location-01.slot-001.grunt-1",
@@ -1712,7 +1712,7 @@
     },
     {
       "key": "procedural-weapon",
-      "text": "Arma procedural"
+      "text": "Arma"
     },
     {
       "key": "equipment.item.Head",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "hobgoblin-bulwark",
-      "text": "Baluarte Hobgoblin"
+      "text": "Escudo vingador"
     },
     {
       "key": "equipment.effect.item.hobgoblin-bulwark",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "power.choice.title",
-      "text": "Escolha um novo poder!"
+      "text": "Escolha uma nova habilidade!"
     },
     {
       "key": "power.choice.level",
@@ -1860,23 +1860,23 @@
     },
     {
       "key": "power.choice.context",
-      "text": "Marco {point}. Escolha um Poder. O combate continua."
+      "text": "Marco {point}. Escolha uma habilidade. O combate continua."
     },
     {
       "key": "power.choice.build",
-      "text": "Compilação atual ({count}):"
+      "text": "Configuração atual ({count}):"
     },
     {
       "key": "power.choice.candidate",
-      "text": "Desbloqueada no PowerDex. Ainda não adquiri esta corrida."
+      "text": "Desbloqueada na biblioteca de habilidades. Você ainda não a obteve nesta partida."
     },
     {
       "key": "powers.browser.unlocked",
-      "text": "Desbloqueado"
+      "text": "Desbloqueada"
     },
     {
       "key": "powers.browser.locked",
-      "text": "Bloqueado"
+      "text": "Bloqueada"
     },
     {
       "key": "power.effect.exp",
@@ -1964,7 +1964,7 @@
     },
     {
       "key": "power.preview.stress.name",
-      "text": "Um nome muito longo para um poder redemoinho lendário"
+      "text": "Um nome muito longo para uma habilidade redemoinho lendário"
     },
     {
       "key": "power.preview.stress.description",
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "powers.browser.title",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "powers.browser.current",
@@ -1980,15 +1980,15 @@
     },
     {
       "key": "powers.browser.library",
-      "text": "PowerDex"
+      "text": "Biblioteca de habilidades"
     },
     {
       "key": "powers.browser.empty.current",
-      "text": "Ainda não há poderes nesta execução."
+      "text": "Você ainda não tem habilidades nesta partida."
     },
     {
       "key": "powers.browser.empty.library",
-      "text": "A lista de poderes está vazia."
+      "text": "A lista de habilidades está vazia."
     },
     {
       "key": "powers.browser.sample.P011.name",
@@ -2136,11 +2136,11 @@
     },
     {
       "key": "reset.flow.selected",
-      "text": "Poderes: {0} / {1} · Restantes: {2}"
+      "text": "Habilidades: {0} / {1} · Vagas: {2}"
     },
     {
       "key": "reset.flow.zero.capacity",
-      "text": "Compre poderes portáteis para carregar poderes. Não há espaços livres."
+      "text": "Compre «Manter habilidades» para desbloquear espaços onde guardá-las."
     },
     {
       "key": "reset.flow.unused",
@@ -2148,11 +2148,11 @@
     },
     {
       "key": "reset.flow.powers",
-      "text": "Poderes de corrida atuais"
+      "text": "Habilidades desta partida"
     },
     {
       "key": "reset.flow.carried",
-      "text": "Poderes transportados:"
+      "text": "Habilidades mantidas:"
     },
     {
       "key": "reset.flow.none",
@@ -2168,7 +2168,7 @@
     },
     {
       "key": "reset.flow.consequences",
-      "text": "Manter: PowerDex e desbloqueios, coleções e recompensas não reivindicadas, atualizações permanentes e saldo de pontos.\nRecomeçar: EXP e compras de estatísticas, poderes não transportados, efeitos temporários, combate e progresso de corrida. Comece no primeiro estágio do primeiro local."
+      "text": "Manter: biblioteca de habilidades e desbloqueios, coleções e recompensas não reivindicadas, atualizações permanentes e saldo de pontos.\nRecomeçar: EXP e compras de estatísticas, habilidades não mantidas, efeitos temporários, combate e progresso de corrida. Comece no primeiro estágio do primeiro local."
     },
     {
       "key": "reset.flow.pending",
@@ -2228,19 +2228,19 @@
     },
     {
       "key": "r06.no.powers",
-      "text": "Ainda não há poderes nesta corrida."
+      "text": "Você ainda não tem habilidades nesta partida."
     },
     {
       "key": "r06.free",
-      "text": "Marque os poderes que você deseja manter. Você pode deixar espaços vazios."
+      "text": "Marque as habilidades que deseja manter. Você pode deixar vagas livres."
     },
     {
       "key": "r06.full",
-      "text": "Todos os espaços estão preenchidos. Desmarque um poder para escolher outro."
+      "text": "Todas as vagas estão preenchidas. Desmarque uma habilidade para escolher outra."
     },
     {
       "key": "r06.unlock.reward",
-      "text": "Desbloqueia na Biblioteca de poderes: {0}"
+      "text": "Desbloqueia na biblioteca de habilidades: {0}"
     },
     {
       "key": "r06.chance",
@@ -2248,7 +2248,7 @@
     },
     {
       "key": "r06.warning",
-      "text": "Uma nova corrida redefine seu progresso. Poderes e itens que você não transportar serão perdidos."
+      "text": "Uma nova partida reinicia seu progresso. As habilidades e os itens deixados para trás serão perdidos."
     },
     {
       "key": "r06.action",
@@ -2256,7 +2256,7 @@
     },
     {
       "key": "r06.info",
-      "text": "Redefinir inicia imediatamente uma nova execução a partir do primeiro estágio. Você recebe os pontos exibidos e mantém os Poderes marcados. Outros poderes desta corrida, EXP acumulada e compras de estatísticas são redefinidos. Os desbloqueios da Power Library, as coleções, as atualizações permanentes e os pontos restantes são mantidos.\n\nOs itens selecionados para transferência garantida são mantidos. Outros itens equipados rolam independentemente com chance de até 80%; em 0% eles estão perdidos. Uma redefinição bem-sucedida consome o espaço de anúncio temporário mesmo com a seleção vazia; slots permanentes são mantidos. Itens encontrados que ainda aguardam decisão também serão perdidos: verifique a aba Equipamento antes de reiniciar. O combate continua enquanto você se prepara. O botão Redefinir inicia uma nova execução imediatamente, sem confirmação adicional."
+      "text": "Redefinir inicia imediatamente uma nova execução a partir do primeiro estágio. Você recebe os pontos exibidos e mantém as habilidades marcadas. Outras habilidades desta corrida, EXP acumulada e compras de estatísticas são redefinidos. Os desbloqueios da biblioteca de habilidades, as coleções, as atualizações permanentes e os pontos restantes são mantidos.\n\nOs itens selecionados para transferência garantida são mantidos. Outros itens equipados rolam independentemente com chance de até 80%; em 0% eles estão perdidos. Uma redefinição bem-sucedida consome o espaço de anúncio temporário mesmo com a seleção vazia; slots permanentes são mantidos. Itens encontrados que ainda aguardam decisão também serão perdidos: verifique a aba Equipamento antes de reiniciar. O combate continua enquanto você se prepara. O botão Redefinir inicia uma nova execução imediatamente, sem confirmação adicional."
     },
     {
       "key": "r06.reward.label",
@@ -2268,7 +2268,7 @@
     },
     {
       "key": "r06.selected.label",
-      "text": "Poderes selecionados"
+      "text": "Habilidades selecionadas"
     },
     {
       "key": "r06.gear.chance",
@@ -2280,7 +2280,7 @@
     },
     {
       "key": "reset.flow.stale",
-      "text": "Condições alteradas. Verifique sua recompensa e os poderes selecionados e pressione Redefinir novamente."
+      "text": "As condições mudaram. Confira a recompensa e as habilidades selecionadas e pressione Redefinir novamente."
     },
     {
       "key": "reset.flow.save.failure",
@@ -2304,7 +2304,7 @@
     },
     {
       "key": "reset.flow.unlocked",
-      "text": "Desbloqueado no PowerDex: {0}"
+      "text": "Desbloqueada na biblioteca de habilidades: {0}"
     },
     {
       "key": "reset.flow.new.start",
@@ -2496,11 +2496,11 @@
     },
     {
       "key": "r05.short.choices",
-      "text": "Escolha um poder"
+      "text": "Escolha uma habilidade"
     },
     {
       "key": "r05.short.powers",
-      "text": "Poderes realizados através da redefinição"
+      "text": "Habilidades mantidas ao redefinir"
     },
     {
       "key": "r05.short.compression",
@@ -2596,19 +2596,19 @@
     },
     {
       "key": "reset.upgrade.choices.name",
-      "text": "Poderes selecionáveis"
+      "text": "Opções de habilidades"
     },
     {
       "key": "reset.upgrade.choices.description",
-      "text": "Adiciona candidatos a futuras ofertas normais de poder. Você recebe um dos poderes oferecidos. As ofertas já abertas e as ofertas com um conjunto pré-determinado permanecem inalteradas."
+      "text": "Adiciona opções às futuras ofertas normais de habilidades. Você escolhe uma habilidade. Ofertas abertas e ofertas com opções fixas continuam iguais."
     },
     {
       "key": "reset.upgrade.powers.name",
-      "text": "Poderes Portáteis"
+      "text": "Manter habilidades"
     },
     {
       "key": "reset.upgrade.powers.description",
-      "text": "Permite manter mais Poderes durante a redefinição. Selecione-os na sua corrida atual durante a preparação da redefinição. Esta compra adiciona espaços e não concede novos poderes."
+      "text": "Permite manter mais habilidades ao redefinir. Escolha-as na partida atual enquanto prepara a redefinição. Esta compra acrescenta vagas."
     },
     {
       "key": "reset.upgrade.compression.name",
@@ -2640,7 +2640,7 @@
     },
     {
       "key": "reset.upgrade.overkill.description",
-      "text": "Carrega parte do dano excessivo de um golpe mortal direto para o próximo alvo vivo. O Bloqueio desse alvo reduz esse dano. O excesso de dano pode continuar na próxima batalha normal enquanto o Auto Push estiver ativado. Um Chefe ou uma escolha de Poder necessária interrompe a cadeia. O dano transportado não desencadeia efeitos de acerto normais."
+      "text": "Carrega parte do dano excessivo de um golpe mortal direto para o próximo alvo vivo. O Bloqueio desse alvo reduz esse dano. O excesso de dano pode continuar na próxima batalha normal enquanto o Auto Push estiver ativado. Um Chefe ou uma escolha de habilidade obrigatória interrompe a cadeia. O dano transportado não desencadeia efeitos de acerto normais."
     },
     {
       "key": "reset.upgrade.limit.name",
@@ -2888,7 +2888,7 @@
     },
     {
       "key": "collections.unavailable",
-      "text": "Esta recompensa não está pronta para ser resgatada. Se uma escolha de poder estiver esperando, escolha seu poder primeiro."
+      "text": "Esta recompensa ainda não está disponível. Se houver uma escolha de habilidade pendente, conclua-a primeiro."
     },
     {
       "key": "C001",
@@ -2940,11 +2940,11 @@
     },
     {
       "key": "C005",
-      "text": "Baluarte Hobgoblin"
+      "text": "Escudo vingador"
     },
     {
       "key": "C005.rule",
-      "text": "Encontre o Baluarte Hobgoblin. O bônus de Coleção permanece com você para sempre."
+      "text": "Encontre “Escudo vingador”. O bônus de Coleção permanece com você para sempre."
     },
     {
       "key": "C005.source",
@@ -2956,11 +2956,11 @@
     },
     {
       "key": "C006",
-      "text": "Sigilo da Pedreira"
+      "text": "Selo destro"
     },
     {
       "key": "C006.rule",
-      "text": "Encontre o Sigilo da Pedreira."
+      "text": "Encontre “Selo destro”."
     },
     {
       "key": "C006.source",
@@ -2972,11 +2972,11 @@
     },
     {
       "key": "C007",
-      "text": "Scout Charm"
+      "text": "Talismã ardiloso"
     },
     {
       "key": "C007.rule",
-      "text": "Encontre o Scout Charm."
+      "text": "Encontre “Talismã ardiloso”."
     },
     {
       "key": "C007.source",
@@ -2988,11 +2988,11 @@
     },
     {
       "key": "C008",
-      "text": "Warden Heart"
+      "text": "Coração curativo"
     },
     {
       "key": "C008.rule",
-      "text": "Encontre o Warden Heart. O bônus da coleção permanece com você para sempre."
+      "text": "Encontre “Coração curativo”. O bônus da coleção permanece com você para sempre."
     },
     {
       "key": "C008.source",
@@ -3268,7 +3268,7 @@
     },
     {
       "key": "world.PowerChoiceRequired",
-      "text": "Conclua primeiro a escolha de Poder"
+      "text": "Conclua primeiro a escolha obrigatória de habilidade"
     },
     {
       "key": "world.ResetConfirmationRequired",
@@ -3416,7 +3416,7 @@
     },
     {
       "key": "r03.source.power",
-      "text": "Poder"
+      "text": "Habilidade"
     },
     {
       "key": "r03.source.equipment",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "power.choice.my",
-      "text": "Meus poderes"
+      "text": "Minhas habilidades"
     },
     {
       "key": "P011",
@@ -3728,11 +3728,11 @@
     },
     {
       "key": "quarry-sigil",
-      "text": "Sigilo da Pedreira"
+      "text": "Selo destro"
     },
     {
       "key": "item.quarry-sigil",
-      "text": "Sigilo da Pedreira"
+      "text": "Selo destro"
     },
     {
       "key": "equipment.effect.I002.dex",
@@ -3744,11 +3744,11 @@
     },
     {
       "key": "scout-charm",
-      "text": "Scout Charm"
+      "text": "Talismã ardiloso"
     },
     {
       "key": "item.scout-charm",
-      "text": "Scout Charm"
+      "text": "Talismã ardiloso"
     },
     {
       "key": "equipment.effect.I003.acc",
@@ -3764,11 +3764,11 @@
     },
     {
       "key": "warden-heart",
-      "text": "Warden Heart"
+      "text": "Coração curativo"
     },
     {
       "key": "item.warden-heart",
-      "text": "Warden Heart"
+      "text": "Coração curativo"
     },
     {
       "key": "equipment.effect.I004.hp",
@@ -7472,15 +7472,15 @@
     },
     {
       "key": "P001.unlock",
-      "text": "Disponível na primeira escolha de Poder."
+      "text": "Disponível na primeira escolha de habilidade."
     },
     {
       "key": "P002.unlock",
-      "text": "Disponível na primeira escolha de Poder."
+      "text": "Disponível na primeira escolha de habilidade."
     },
     {
       "key": "P003.unlock",
-      "text": "Disponível na primeira escolha de Poder."
+      "text": "Disponível na primeira escolha de habilidade."
     },
     {
       "key": "P004.unlock",
@@ -9704,11 +9704,11 @@
     },
     {
       "key": "shop.product.auto-power.name",
-      "text": "Recuperação de poder"
+      "text": "Memória de habilidades"
     },
     {
       "key": "shop.product.auto-power.description",
-      "text": "Escolha automaticamente sua última escolha quando ela aparecer novamente."
+      "text": "Seleciona automaticamente a última habilidade escolhida quando ela aparece novamente."
     },
     {
       "key": "shop.product.instant-reset.name",
@@ -10360,11 +10360,11 @@
     },
     {
       "key": "C012",
-      "text": "Livro de poderes"
+      "text": "Livro de habilidades"
     },
     {
       "key": "C012.rule",
-      "text": "Descubra novos poderes. Cada um conta uma vez."
+      "text": "Descubra novas habilidades. Cada uma conta uma vez."
     },
     {
       "key": "C012.source",
@@ -16164,11 +16164,11 @@
     },
     {
       "key": "goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "Trompa veloz"
     },
     {
       "key": "item.goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "Trompa veloz"
     },
     {
       "key": "goblin-warhorn.description",
@@ -16180,11 +16180,11 @@
     },
     {
       "key": "C013",
-      "text": "Goblin Warhorn"
+      "text": "Trompa veloz"
     },
     {
       "key": "C013.rule",
-      "text": "Encontre Goblin Warhorn. O bônus de coleta é permanente."
+      "text": "Encontre “Trompa veloz”. O bônus de coleta é permanente."
     },
     {
       "key": "C013.source",
@@ -16196,11 +16196,11 @@
     },
     {
       "key": "quarry-mail",
-      "text": "Correio da Pedreira"
+      "text": "Malha vital"
     },
     {
       "key": "item.quarry-mail",
-      "text": "Correio da Pedreira"
+      "text": "Malha vital"
     },
     {
       "key": "quarry-mail.description",
@@ -16212,11 +16212,11 @@
     },
     {
       "key": "C014",
-      "text": "Correio da Pedreira"
+      "text": "Malha vital"
     },
     {
       "key": "C014.rule",
-      "text": "Encontrar Correio da Pedreira. O bônus de coleção é permanente."
+      "text": "Encontre “Malha vital”. O bônus de coleção é permanente."
     },
     {
       "key": "C014.source",
@@ -16228,11 +16228,11 @@
     },
     {
       "key": "raider-blade",
-      "text": "Raider Blade"
+      "text": "Lâmina dilacerante"
     },
     {
       "key": "item.raider-blade",
-      "text": "Raider Blade"
+      "text": "Lâmina dilacerante"
     },
     {
       "key": "raider-blade.description",
@@ -16244,11 +16244,11 @@
     },
     {
       "key": "C015",
-      "text": "Raider Blade"
+      "text": "Lâmina dilacerante"
     },
     {
       "key": "C015.rule",
-      "text": "Encontre Raider Blade. O bônus de coleção é permanente."
+      "text": "Encontre “Lâmina dilacerante”. O bônus de coleção é permanente."
     },
     {
       "key": "C015.source",
@@ -16260,11 +16260,11 @@
     },
     {
       "key": "citadel-greaves",
-      "text": "Citadel Greaves"
+      "text": "Botas esquivas"
     },
     {
       "key": "item.citadel-greaves",
-      "text": "Citadel Greaves"
+      "text": "Botas esquivas"
     },
     {
       "key": "citadel-greaves.description",
@@ -16276,11 +16276,11 @@
     },
     {
       "key": "C016",
-      "text": "Citadel Greaves"
+      "text": "Botas esquivas"
     },
     {
       "key": "C016.rule",
-      "text": "Encontre Citadel Greaves. O bônus de coleção é permanente."
+      "text": "Encontre “Botas esquivas”. O bônus de coleção é permanente."
     },
     {
       "key": "C016.source",
@@ -16292,11 +16292,11 @@
     },
     {
       "key": "amber-bough",
-      "text": "Amber Bough"
+      "text": "Ponta certeira"
     },
     {
       "key": "item.amber-bough",
-      "text": "Amber Bough"
+      "text": "Ponta certeira"
     },
     {
       "key": "amber-bough.description",
@@ -16308,11 +16308,11 @@
     },
     {
       "key": "C017",
-      "text": "Amber Bough"
+      "text": "Ponta certeira"
     },
     {
       "key": "C017.rule",
-      "text": "Encontre Amber Bough. O bônus de coleção é permanente."
+      "text": "Encontre “Ponta certeira”. O bônus de coleção é permanente."
     },
     {
       "key": "C017.source",
@@ -16324,11 +16324,11 @@
     },
     {
       "key": "grove-crown",
-      "text": "Grove Crown"
+      "text": "Coroa vital"
     },
     {
       "key": "item.grove-crown",
-      "text": "Grove Crown"
+      "text": "Coroa vital"
     },
     {
       "key": "grove-crown.description",
@@ -16340,11 +16340,11 @@
     },
     {
       "key": "C018",
-      "text": "Grove Crown"
+      "text": "Coroa vital"
     },
     {
       "key": "C018.rule",
-      "text": "Encontre Grove Crown. O bônus de coleção é permanente."
+      "text": "Encontre “Coroa vital”. O bônus de coleção é permanente."
     },
     {
       "key": "C018.source",
@@ -16356,11 +16356,11 @@
     },
     {
       "key": "frostguard",
-      "text": "Frostguard"
+      "text": "Guarda gélida"
     },
     {
       "key": "item.frostguard",
-      "text": "Frostguard"
+      "text": "Guarda gélida"
     },
     {
       "key": "frostguard.description",
@@ -16372,11 +16372,11 @@
     },
     {
       "key": "C019",
-      "text": "Frostguard"
+      "text": "Guarda gélida"
     },
     {
       "key": "C019.rule",
-      "text": "Encontre Frostguard. O bônus de coleção é permanente."
+      "text": "Encontre “Guarda gélida”. O bônus de coleção é permanente."
     },
     {
       "key": "C019.source",
@@ -16388,11 +16388,11 @@
     },
     {
       "key": "winterstep",
-      "text": "Winterstep"
+      "text": "Passo invernal"
     },
     {
       "key": "item.winterstep",
-      "text": "Winterstep"
+      "text": "Passo invernal"
     },
     {
       "key": "winterstep.description",
@@ -16404,11 +16404,11 @@
     },
     {
       "key": "C020",
-      "text": "Winterstep"
+      "text": "Passo invernal"
     },
     {
       "key": "C020.rule",
-      "text": "Encontre Winterstep. O bônus de coleção é permanente."
+      "text": "Encontre “Passo invernal”. O bônus de coleção é permanente."
     },
     {
       "key": "C020.source",
@@ -16420,11 +16420,11 @@
     },
     {
       "key": "sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Gume poderoso"
     },
     {
       "key": "item.sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Gume poderoso"
     },
     {
       "key": "sunstone-edge.description",
@@ -16436,11 +16436,11 @@
     },
     {
       "key": "C021",
-      "text": "Sunstone Edge"
+      "text": "Gume poderoso"
     },
     {
       "key": "C021.rule",
-      "text": "Encontre Sunstone Edge. O bônus de coleção é permanente."
+      "text": "Encontre “Gume poderoso”. O bônus de coleção é permanente."
     },
     {
       "key": "C021.source",
@@ -16452,11 +16452,11 @@
     },
     {
       "key": "solar-focus",
-      "text": "Foco Solar"
+      "text": "Olho solar"
     },
     {
       "key": "item.solar-focus",
-      "text": "Foco Solar"
+      "text": "Olho solar"
     },
     {
       "key": "solar-focus.description",
@@ -16468,11 +16468,11 @@
     },
     {
       "key": "C022",
-      "text": "Foco Solar"
+      "text": "Olho solar"
     },
     {
       "key": "C022.rule",
-      "text": "Encontre o Foco Solar. O bônus de coleção é permanente."
+      "text": "Encontre “Olho solar”. O bônus de coleção é permanente."
     },
     {
       "key": "C022.source",
@@ -16484,11 +16484,11 @@
     },
     {
       "key": "elder-root",
-      "text": "Raiz Anciã"
+      "text": "Raiz curativa"
     },
     {
       "key": "item.elder-root",
-      "text": "Raiz Anciã"
+      "text": "Raiz curativa"
     },
     {
       "key": "elder-root.description",
@@ -16500,11 +16500,11 @@
     },
     {
       "key": "C023",
-      "text": "Raiz Anciã"
+      "text": "Raiz curativa"
     },
     {
       "key": "C023.rule",
-      "text": "Encontre Raiz Anciã. O bônus de coleção é permanente."
+      "text": "Encontre “Raiz curativa”. O bônus de coleção é permanente."
     },
     {
       "key": "C023.source",
@@ -16516,11 +16516,11 @@
     },
     {
       "key": "ruin-helm",
-      "text": "Elmo da Ruína"
+      "text": "Elmo titânico"
     },
     {
       "key": "item.ruin-helm",
-      "text": "Elmo da Ruína"
+      "text": "Elmo titânico"
     },
     {
       "key": "ruin-helm.description",
@@ -16532,11 +16532,11 @@
     },
     {
       "key": "C024",
-      "text": "Elmo da Ruína"
+      "text": "Elmo titânico"
     },
     {
       "key": "C024.rule",
-      "text": "Encontre o Elmo da Ruína. O bônus de coleção é permanente."
+      "text": "Encontre “Elmo titânico”. O bônus de coleção é permanente."
     },
     {
       "key": "C024.source",
@@ -16651,7 +16651,7 @@
     {"key":"legacy. reset points","text":" pontos de reinício"},
     {"key":"legacy.Enabled","text":"Ativado"},
     {"key":"legacy.Disabled","text":"Desativado"},
-    {"key":"legacy.Remembers your Power choices","text":"Lembra os poderes escolhidos"},
+    {"key":"legacy.Remembers your Power choices","text":"Lembra as habilidades escolhidas"},
     {"key":"legacy.Colour ","text":"Cor "},
     {"key":"legacy.Items kept after Reset: ","text":"Itens mantidos após o reinício: "},
     {"key":"legacy.Claim tier 3 reward from “","text":"Receba a recompensa do nível 3 de “"},
@@ -16782,8 +16782,8 @@
     {"key":"A03.dex.format","text":"Destreza ×{magnitude}. Cada erro contra o mesmo alvo concede +50% de precisão, até três acúmulos. Acertar ou trocar de alvo remove as cargas."},
     {"key":"A03.unlock","text":"Erre três vezes seguidas contra o mesmo alvo e derrote-o nesse encontro."},
     {"key":"N31","text":"Equilíbrio"},
-    {"key":"N31.description","text":"Compara força, vitalidade, agilidade e destreza antes dos bônus de equipamento e poderes, contando os níveis comprados. Soma ao menor atributo metade do segundo menor, sem reduzir este último."},
-    {"key":"N31.balance.format","text":"Compara força, vitalidade, agilidade e destreza antes dos bônus de equipamento e poderes, contando os níveis comprados. Soma ao menor atributo metade do segundo menor, sem reduzir este último."},
+    {"key":"N31.description","text":"Compara força, vitalidade, agilidade e destreza antes dos bônus de equipamento e habilidades, contando os níveis comprados. Soma ao menor atributo metade do segundo menor, sem reduzir este último."},
+    {"key":"N31.balance.format","text":"Compara força, vitalidade, agilidade e destreza antes dos bônus de equipamento e habilidades, contando os níveis comprados. Soma ao menor atributo metade do segundo menor, sem reduzir este último."},
     {"key":"N31.unlock","text":"Compre 100 melhorias de cada um dos quatro atributos na mesma jornada."},
     {"key":"N66","text":"Amplificação de relíquias"},
     {"key":"N66.unlock","text":"Complete oito coleções de itens nomeados."},
@@ -16808,9 +16808,9 @@
     {"key":"N07.mark.format","text":"Quatro acertos normais no mesmo alvo removem mais 0,4% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
     {"key":"N07.unlock","text":"Acerte 12 ataques normais seguidos no mesmo alvo."},
     {"key":"N59","text":"Selo do esquecimento"},
-    {"key":"N59.description","text":"Destreza ×2. O quinto acerto contra um inimigo com pelo menos dois poderes passivos desativa um deles até o fim do encontro."},
-    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. O quinto acerto contra um inimigo com pelo menos dois poderes passivos desativa um deles até o fim do encontro."},
-    {"key":"N59.unlock","text":"Derrote dois inimigos diferentes com pelo menos dois poderes passivos cada na mesma jornada."},
+    {"key":"N59.description","text":"Destreza ×2. O quinto acerto contra um inimigo com pelo menos dois habilidades passivas desativa uma delas até o fim do encontro."},
+    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. O quinto acerto contra um inimigo com pelo menos dois habilidades passivas desativa uma delas até o fim do encontro."},
+    {"key":"N59.unlock","text":"Derrote dois inimigos diferentes com pelo menos duas habilidades passivas cada na mesma partida."},
     {"key":"N28","text":"Colheita sangrenta"},
     {"key":"N28.description","text":"Força ×1,5. Após uma eliminação, o próximo acerto normal ganha dano igual a 5% dos PV máximos do inimigo derrotado."},
     {"key":"N28.str.format","text":"Força ×{magnitude}. Após uma eliminação, o próximo acerto normal ganha dano igual a 5% dos PV máximos do inimigo derrotado."},
@@ -16878,8 +16878,8 @@
     {"key":"N52.agi.format","text":"Agilidade ×{magnitude}. Ataques normais ganham 8% do dano mínimo por ataque por segundo, até 120%."},
     {"key":"N53","text":"Experiência acumulada"},
     {"key":"N53.unlock","text":"Derrote um chefe com EXP suficiente para comprar 20 melhorias consecutivas do atributo mais barato."},
-    {"key":"N53.description","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e poderes."},
-    {"key":"N53.reserve.format","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e poderes. Gastar EXP reduz o bônus."},
+    {"key":"N53.description","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e habilidades."},
+    {"key":"N53.reserve.format","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e habilidades. Gastar EXP reduz o bônus."},
     {"key":"N61","text":"Fúria do retorno"},
     {"key":"N61.unlock","text":"Derrote um chefe em até 10 s após reviver no mesmo encontro."},
     {"key":"N61.description","text":"Agilidade ×2. Reviver dobra a frequência de ataque por 4 s. Reviver novamente renova o efeito."},
@@ -17099,16 +17099,16 @@
     {"key":"N68","text":"Mão hábil"},
     {"key":"N68.dex","text":"Mão hábil"},
     {"key":"N68.minimum","text":"Mão hábil"},
-    {"key":"N68.description","text":"Destreza ×2. Substitui o dano mínimo pela destreza final."},
+    {"key":"N68.description","text":"Destreza ×2. O dano mínimo é igual à destreza final. Com Golpe infalível, vale a fórmula normal."},
     {"key":"N68.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"Substitui o dano mínimo pela destreza final. Se a precisão também o substituir, usa o maior valor. O dano máximo sobe até esse mínimo se necessário."},
+    {"key":"N68.minimum.format","text":"O dano mínimo é igual à destreza final. Com Golpe infalível, vale a fórmula normal com o bônus de precisão. O dano máximo sobe até o mínimo, se necessário."},
     {"key":"N68.unlock","text":"Alcance 2.500 de DEX final."},
     {"key":"N69","text":"Golpe infalível"},
     {"key":"N69.accuracy","text":"Golpe infalível"},
     {"key":"N69.minimum","text":"Golpe infalível"},
-    {"key":"N69.description","text":"Precisão ×1,5. Substitui o dano mínimo pela precisão final."},
+    {"key":"N69.description","text":"Precisão ×1,5. Soma a precisão final ao dano mínimo base antes de aplicar seus multiplicadores."},
     {"key":"N69.accuracy.format","text":"Precisão ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Substitui o dano mínimo pela precisão final. Se a destreza também o substituir, usa o maior valor. O dano máximo sobe até esse mínimo se necessário."},
+    {"key":"N69.minimum.format","text":"Soma a precisão final ao dano mínimo base antes de aplicar seus multiplicadores. Com Mão hábil, a fórmula usa a destreza aumentada."},
     {"key":"N69.unlock","text":"Alcance 10.000 de precisão e derrote o supervisor da pedreira em qualquer ordem."},
     {"key":"N69.bossProgress","text":"Supervisor da pedreira {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
@@ -17219,14 +17219,14 @@
     {"key": "G4", "text": "Relíquias vivas"},
     {"key": "G4.rule", "text": "Equipe quatro itens únicos diferentes ao mesmo tempo. Uma vez por conta."},
     {"key": "G4.source", "text": "Relíquias vivas"},
-    {"key": "P1", "text": "Atlas de poderes"},
-    {"key": "P1.rule", "text": "Desbloqueie 15 / 30 / 50 / 65 / 79 poderes diferentes E escolha 5 / 15 / 30 / 45 / 60 poderes diferentes nas partidas. Transferir um poder não é uma nova escolha."},
-    {"key": "P1.source", "text": "Atlas de poderes"},
+    {"key": "P1", "text": "Atlas de habilidades"},
+    {"key": "P1.rule", "text": "Desbloqueie 15 / 30 / 50 / 65 / 79 habilidades diferentes E escolha 5 / 15 / 30 / 45 / 60 habilidades diferentes nas partidas. Transferir uma habilidade não é uma nova escolha."},
+    {"key": "P1.source", "text": "Atlas de habilidades"},
     {"key": "P2", "text": "Testado em campo"},
-    {"key": "P2.rule", "text": "Derrote um chefe com 10 / 20 / 30 / 45 / 60 poderes diferentes ao longo das partidas. Cada poder presente na vitória conta uma vez."},
+    {"key": "P2.rule", "text": "Derrote um chefe com 10 / 20 / 30 / 45 / 60 habilidades diferentes ao longo das partidas. Cada habilidade presente na vitória conta uma vez."},
     {"key": "P2.source", "text": "Testado em campo"},
     {"key": "P3", "text": "Nova abordagem"},
-    {"key": "P3.rule", "text": "Derrote o primeiro chefe com 2 / 4 / 8 combinações diferentes de poderes. Cada nova combinação deve diferir de todas as já contadas por pelo menos dois poderes. Uma vez por partida; a ordem não importa."},
+    {"key": "P3.rule", "text": "Derrote o primeiro chefe com 2 / 4 / 8 combinações diferentes de habilidades. Cada nova combinação deve diferir de todas as já contadas por pelo menos dois habilidades. Uma vez por partida; a ordem não importa."},
     {"key": "P3.source", "text": "Nova abordagem"},
     {"key": "P4", "text": "Preparação flexível"},
     {"key": "P4.rule", "text": "Compre pelo menos 100 melhorias de cada um dos quatro atributos principais em uma partida. Desbloqueia Equilíbrio."},
@@ -17285,7 +17285,7 @@
     {"key": "carry.ad.disabled", "text": "Indisponível"},
     {"key": "carry.ad.action", "text": "Resgatar"},
     {"key": "shop.finds.owned", "text": "Comprado"},
-    {"key": "stat.minimum.before.replacement", "text": "Dano mínimo antes da substituição por poder"},
+    {"key": "stat.minimum.before.replacement", "text": "Dano mínimo antes da substituição por uma habilidade"},
     {"key": "stat.maximum.floor", "text": "O dano máximo não pode ficar abaixo do dano mínimo final."}
   ]
 }

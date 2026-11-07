@@ -10,8 +10,8 @@ ContentId Id(string s)=>new(s);GameNumber N(long n)=>GameNumber.FromInt64(n);
 var content=engine.Content;var balance=engine.Balance;var state=engine.Create(41).CaptureAtSafePoint();
 GameState Reload(GameState s){var options=new JsonSerializerOptions{IncludeFields=true};return JsonSerializer.Deserialize<GameSnapshotDto>(JsonSerializer.Serialize(GameSnapshotDto.FromState(s,content.MechanicalHash),options),options).ToState(content,engine.Versions);}
 var previous=GameNumber.One;
-for(int tier=0;tier<=56;tier++){state.Account.ProgressExpTier=tier;var factor=ProgressExpRules.Factor(state.Account);Check(factor.CompareTo(previous)>=0&&factor.CompareTo(N(80))<=0,"monotone finite EXP curve");previous=factor;}
-Check(previous==N(80),"campaign/endless progress EXP exact x80");
+for(int tier=0;tier<=56;tier++){state.Account.ProgressExpTier=tier;var factor=ProgressExpRules.Factor(state.Account);Check(factor.CompareTo(previous)>=0&&factor.CompareTo(N(160))<=0,"monotone finite EXP curve");previous=factor;}
+Check(previous==N(160),"campaign/endless progress EXP exact x160");
 var gear=new ProceduralGearGenerator(content,balance);
 foreach(string name in new[]{"regen","accuracy","evasion","block","experience-percent"}){
  var first=gear.ResolveAffix(Id("affix."+name),1);var last=gear.ResolveAffix(Id("affix."+name),560);var endless=gear.ResolveAffix(Id("affix."+name),5600);
@@ -31,6 +31,23 @@ var weapon=Item("procedural-weapon","affix.attack-speed");state.Run.Inventory.Ad
 var flat=gear.ResolveAffix(Id("affix.attack-speed"),560).Amount.ToBoundedDouble();Check(Math.Abs(provider.Resolve(state).AttacksPerSecond-rate-flat)<1e-10,"gear attack frequency is flat after power multipliers");
 var amulet=Item("procedural-accessory","affix.experience-percent");state.Run.Inventory.Add(amulet);state.Run.EquippedItems["Accessory"]=amulet.InstanceId;Check(EquipmentAffixRules.ExpFactor(state.Run,content,state.Account)==GameNumber.Create(15,-1),"amulete EXP contributes x1.5");
 var enemyProvider=new CatalogEnemyStatsProvider(content,balance);
+var accuracyHero=engine.Create(45).CaptureAtSafePoint();
+var baseStats=provider.Resolve(accuracyHero);
+var baseDex=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Dexterity,accuracyHero.Account);
+Check(baseStats.MinDamage==N(5).Add(baseDex),"each point of Dexterity adds one minimum damage");
+accuracyHero.Run.OwnedPowers.UnionWith(new[]{Id("N68"),Id("N69"),Id("P017"),Id("N04"),Id("P022")});
+var combinedStats=provider.Resolve(accuracyHero);
+var combinedDex=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Dexterity,accuracyHero.Account);
+var combinedMinimum=N(5).Add(combinedDex).Add(combinedStats.RegenPerSecond.Multiply(N(20)))
+    .Add(combinedStats.Accuracy).Add(combinedStats.Accuracy.Multiply(GameNumber.Create(2,-1))).Multiply(GameNumber.Create(5,-1));
+Check(combinedDex==baseDex.Multiply(N(2))&&combinedStats.MinDamage==combinedMinimum,"both powers preserve Dexterity, additive conversions and minimum damage multipliers");
+var accuracyEnemy=content.Enemies.Values.First(e=>!EndlessContent.IsEnemy(e.Id)&&e.Primary.HasValue&&e.PassiveEffects.Count==0&&e.PowerIds.Count==0);
+var accuracyActor=new ActorState{InstanceId=2,DefinitionId=accuracyEnemy.Id,Life=ActorLifeState.Alive,ExtraPowers=new[]{Id("N68"),Id("N69"),Id("P022")}};
+var accuracyStats=enemyProvider.Resolve(accuracyActor);
+var enemyDex=enemyProvider.ResolvePrimary(accuracyActor,null).Value.Dexterity;
+Check(accuracyStats.MinDamage==N(5).Add(enemyDex).Add(accuracyStats.Accuracy).Multiply(GameNumber.Create(5,-1)),"enemy uses Dexterity, Accuracy and minimum damage multipliers together");
+accuracyActor.SealedPassive=Id("N69.minimum");
+Check(enemyProvider.Resolve(accuracyActor).MinDamage==enemyDex,"sealing the Accuracy conversion restores Deft Hand's replacement");
 var vitEnemy=content.Enemies.Values.First(e=>EndlessContent.IsEnemy(e.Id)&&e.PowerIds.Contains(Id("P004")));
 var actor=new ActorState{InstanceId=2,DefinitionId=vitEnemy.Id,EndlessLevel=1,Life=ActorLifeState.Alive};var actual=enemyProvider.Resolve(actor);
 Check(enemyProvider.ResolvePrimary(actor,null).Value.Vitality==vitEnemy.Primary.Value.Vitality.Multiply(N(10)),"enemy inspection reports final x10 Vitality, not authored base");

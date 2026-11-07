@@ -53,7 +53,7 @@
     {"key": "END", "text": "世界之外"},
     {"key": "END.rule", "text": "通关新的无尽关卡。到e-300可获得400水晶及+100%经验。此后每通关100个新关卡获得100水晶。重复通关不发放收藏奖励。"},
     {"key": "collections.section.endless", "text": "无尽区域"},
-    {"key": "endless.enemy.power", "text": "敌人能力"},
+    {"key": "endless.enemy.power", "text": "敌方技能"},
     {"key":"boost.title","text":"战斗加成"},
     {"key":"boost.damage","text":"最大伤害 ×1.5"},
     {"key":"boost.experience","text":"战斗经验 ×1.5"},
@@ -236,7 +236,7 @@
     },
     {
       "key": "participant.features",
-      "text": "构建功能"
+      "text": "技能与特性"
     },
     {
       "key": "participant.no.effects",
@@ -316,7 +316,7 @@
     },
     {
       "key": "powers",
-      "text": "力量"
+      "text": "技能"
     },
     {
       "key": "world",
@@ -372,7 +372,7 @@
     },
     {
       "key": "tab.2",
-      "text": "力量"
+      "text": "技能"
     },
     {
       "key": "tab.3",
@@ -512,11 +512,11 @@
     },
     {
       "key": "choose.power",
-      "text": "选择一种力量"
+      "text": "选择技能"
     },
     {
       "key": "choose.info",
-      "text": "选择一种力量，然后确认。"
+      "text": "选择一项技能，然后确认。"
     },
     {
       "key": "error",
@@ -684,7 +684,7 @@
     },
     {
       "key": "item.hobgoblin-bulwark",
-      "text": "Hobgoblin Bulwark"
+      "text": "反击盾"
     },
     {
       "key": "location-01.slot-001.grunt-1",
@@ -1712,7 +1712,7 @@
     },
     {
       "key": "procedural-weapon",
-      "text": "程序生成武器"
+      "text": "武器"
     },
     {
       "key": "equipment.item.Head",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "hobgoblin-bulwark",
-      "text": "Hobgoblin Bulwark"
+      "text": "反击盾"
     },
     {
       "key": "equipment.effect.item.hobgoblin-bulwark",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "power.choice.title",
-      "text": "Choose a New Power!"
+      "text": "选择一项新技能！"
     },
     {
       "key": "power.choice.level",
@@ -1860,15 +1860,15 @@
     },
     {
       "key": "power.choice.context",
-      "text": "达到里程碑 {point}。选择一项能力。战斗继续进行。"
+      "text": "达到里程碑 {point}。选择一项技能。战斗继续。"
     },
     {
       "key": "power.choice.build",
-      "text": "当前配装（{count}）："
+      "text": "当前配置（{count}）："
     },
     {
       "key": "power.choice.candidate",
-      "text": "已在能力图鉴中解锁，但本轮尚未获得。"
+      "text": "已在技能图鉴中解锁。本轮尚未获得。"
     },
     {
       "key": "powers.browser.unlocked",
@@ -1964,7 +1964,7 @@
     },
     {
       "key": "power.preview.stress.name",
-      "text": "传奇旋风力量的一个非常长的名字"
+      "text": "传奇旋风技能的一个非常长的名字"
     },
     {
       "key": "power.preview.stress.description",
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "powers.browser.title",
-      "text": "力量"
+      "text": "技能"
     },
     {
       "key": "powers.browser.current",
@@ -1980,15 +1980,15 @@
     },
     {
       "key": "powers.browser.library",
-      "text": "PowerDex"
+      "text": "技能图鉴"
     },
     {
       "key": "powers.browser.empty.current",
-      "text": "本次运行中尚无能量。"
+      "text": "本轮尚未获得技能。"
     },
     {
       "key": "powers.browser.empty.library",
-      "text": "能量列表为空。"
+      "text": "技能列表为空。"
     },
     {
       "key": "powers.browser.sample.P011.name",
@@ -2136,11 +2136,11 @@
     },
     {
       "key": "reset.flow.selected",
-      "text": "力量：{0} / {1} · 剩余：{2}"
+      "text": "技能：{0} / {1} · 剩余：{2}"
     },
     {
       "key": "reset.flow.zero.capacity",
-      "text": "购买便携式电源携带电源。没有空闲插槽。"
+      "text": "购买「技能继承」以解锁技能栏位。"
     },
     {
       "key": "reset.flow.unused",
@@ -2148,11 +2148,11 @@
     },
     {
       "key": "reset.flow.powers",
-      "text": "当前运行的能量"
+      "text": "本轮技能"
     },
     {
       "key": "reset.flow.carried",
-      "text": "携带的能量："
+      "text": "已继承的技能："
     },
     {
       "key": "reset.flow.none",
@@ -2168,7 +2168,7 @@
     },
     {
       "key": "reset.flow.consequences",
-      "text": "保留：PowerDex 和解锁、收藏品和无人认领的奖励、永久升级和积分平衡。\n重新开始：经验值和统计数据购买、未携带的力量、临时效果、战斗和运行进度。从第一个地点的第一阶段开始。"
+      "text": "保留：技能图鉴 和解锁、收藏品和无人认领的奖励、永久升级和积分平衡。\n重新开始：经验值和统计数据购买、未携带的技能、临时效果、战斗和运行进度。从第一个地点的第一阶段开始。"
     },
     {
       "key": "reset.flow.pending",
@@ -2228,19 +2228,19 @@
     },
     {
       "key": "r06.no.powers",
-      "text": "本次运行中还没有任何能力。"
+      "text": "本轮尚未获得技能。"
     },
     {
       "key": "r06.free",
-      "text": "检查您想要保留的能力。您可以将空格留空。"
+      "text": "勾选要保留的技能。栏位可以留空。"
     },
     {
       "key": "r06.full",
-      "text": "所有空格均已填满。取消选中某项能力即可选择另一个。"
+      "text": "栏位已满。取消勾选一个技能，即可选择其他技能。"
     },
     {
       "key": "r06.unlock.reward",
-      "text": "在能力库中解锁：{0}"
+      "text": "在技能图鉴中解锁：{0}"
     },
     {
       "key": "r06.chance",
@@ -2248,7 +2248,7 @@
     },
     {
       "key": "r06.warning",
-      "text": "新的运行会重置您的进度。您未继承的力量和物品将会丢失。"
+      "text": "新一轮将重置进度。未继承的技能和物品将丢失。"
     },
     {
       "key": "r06.action",
@@ -2256,7 +2256,7 @@
     },
     {
       "key": "r06.info",
-      "text": "重置会立即从第一阶段开始新的运行。您收到显示的分数并保留检查的权力。本次运行中的其他能力、累积的经验值和购买的统计数据都会重置。能量库解锁、收藏、永久升级和您的剩余积分都会被保留。\n\n保留选择用于保证结转的项目。其他装备物品独立滚动，几率高达 80%；当 0% 时，它们就会丢失。即使选择为空，成功重置也会消耗临时广告位；保留永久插槽。仍在等待决定的找到的物品也将丢失：在重置之前检查“设备”选项卡。当你做好准备时，战斗仍在继续。重置按钮立即开始新的运行，无需额外确认。"
+      "text": "重置会立即从第一阶段开始新的运行。您收到显示的分数并保留勾选的技能。本次运行中的其他技能、累积的经验值和购买的统计数据都会重置。技能图鉴解锁、收藏、永久升级和您的剩余积分都会被保留。\n\n保留选择用于保证结转的项目。其他装备物品独立滚动，几率高达 80%；当 0% 时，它们就会丢失。即使选择为空，成功重置也会消耗临时广告位；保留永久插槽。仍在等待决定的找到的物品也将丢失：在重置之前检查“设备”选项卡。当你做好准备时，战斗仍在继续。重置按钮立即开始新的运行，无需额外确认。"
     },
     {
       "key": "r06.reward.label",
@@ -2268,7 +2268,7 @@
     },
     {
       "key": "r06.selected.label",
-      "text": "选定的力量"
+      "text": "已选技能"
     },
     {
       "key": "r06.gear.chance",
@@ -2280,7 +2280,7 @@
     },
     {
       "key": "reset.flow.stale",
-      "text": "条件已更改。检查您的奖励和选定的力量，然后再次按“重置”。"
+      "text": "条件已变更。请确认奖励与所选技能，然后再次按下「重置」。"
     },
     {
       "key": "reset.flow.save.failure",
@@ -2304,7 +2304,7 @@
     },
     {
       "key": "reset.flow.unlocked",
-      "text": "在 PowerDex 中解锁：{0}"
+      "text": "已在技能图鉴中解锁：{0}"
     },
     {
       "key": "reset.flow.new.start",
@@ -2496,11 +2496,11 @@
     },
     {
       "key": "r05.short.choices",
-      "text": "选择一种力量"
+      "text": "选择一项技能"
     },
     {
       "key": "r05.short.powers",
-      "text": "重置时携带的力量"
+      "text": "重置时继承的技能"
     },
     {
       "key": "r05.short.compression",
@@ -2596,19 +2596,19 @@
     },
     {
       "key": "reset.upgrade.choices.name",
-      "text": "可选择的力量"
+      "text": "技能选项"
     },
     {
       "key": "reset.upgrade.choices.description",
-      "text": "将候选人添加到未来的正常力量优惠中。您收到所提供的其中一项权力。已开放的优惠和预定集的优惠保持不变。"
+      "text": "增加今后常规技能选择的候选项。你可以选择一项技能。已打开的选择与固定候选项保持原样。"
     },
     {
       "key": "reset.upgrade.powers.name",
-      "text": "便携式电源"
+      "text": "技能继承"
     },
     {
       "key": "reset.upgrade.powers.description",
-      "text": "让您通过重置保留更多电源。在重置准备期间从当前运行中选择它们。此次购买会增加空间，但不会授予新的力量。"
+      "text": "重置时可继承更多技能。请在准备重置时，从本轮的技能中选择。购买后会增加栏位。"
     },
     {
       "key": "reset.upgrade.compression.name",
@@ -2640,7 +2640,7 @@
     },
     {
       "key": "reset.upgrade.overkill.description",
-      "text": "将直接致命一击造成的部分额外伤害转移到下一个活着的目标。该目标的格挡会减少该伤害。当自动推力开启时，过多的伤害可以持续到下一场普通战斗。 Boss 或所需的力量选择会终止链条。携带伤害不会触发正常命中效果。"
+      "text": "将直接致命一击造成的部分额外伤害转移到下一个活着的目标。该目标的格挡会减少该伤害。当自动推力开启时，过多的伤害可以持续到下一场普通战斗。 Boss 或所需的技能选择会终止链条。携带伤害不会触发正常命中效果。"
     },
     {
       "key": "reset.upgrade.limit.name",
@@ -2888,7 +2888,7 @@
     },
     {
       "key": "collections.unavailable",
-      "text": "此奖励尚未准备好领取。如果正在等待力量选择，请先选择您的力量。"
+      "text": "此奖励暂不可领取。如有待选择的技能，请先完成选择。"
     },
     {
       "key": "C001",
@@ -2940,11 +2940,11 @@
     },
     {
       "key": "C005",
-      "text": "Hobgoblin Bulwark"
+      "text": "反击盾"
     },
     {
       "key": "C005.rule",
-      "text": "找到大地精壁垒。收藏奖励将永远伴随您。"
+      "text": "找到「反击盾」。收藏奖励将永远伴随您。"
     },
     {
       "key": "C005.source",
@@ -2956,11 +2956,11 @@
     },
     {
       "key": "C006",
-      "text": "采石场印记"
+      "text": "巧击印"
     },
     {
       "key": "C006.rule",
-      "text": "找到采石场印记。"
+      "text": "找到「巧击印」。"
     },
     {
       "key": "C006.source",
@@ -2972,11 +2972,11 @@
     },
     {
       "key": "C007",
-      "text": "侦察兵符咒"
+      "text": "灵狐护符"
     },
     {
       "key": "C007.rule",
-      "text": "找到侦察兵符咒。"
+      "text": "找到「灵狐护符」。"
     },
     {
       "key": "C007.source",
@@ -2988,11 +2988,11 @@
     },
     {
       "key": "C008",
-      "text": "守望者之心"
+      "text": "愈生之心"
     },
     {
       "key": "C008.rule",
-      "text": "找到守望者之心。收藏奖励将永远伴随着您。"
+      "text": "找到「愈生之心」。收藏奖励将永远伴随着您。"
     },
     {
       "key": "C008.source",
@@ -3268,7 +3268,7 @@
     },
     {
       "key": "world.PowerChoiceRequired",
-      "text": "先完成所需的力量选择"
+      "text": "请先完成必需的技能选择"
     },
     {
       "key": "world.ResetConfirmationRequired",
@@ -3416,7 +3416,7 @@
     },
     {
       "key": "r03.source.power",
-      "text": "力量"
+      "text": "技能"
     },
     {
       "key": "r03.source.equipment",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "power.choice.my",
-      "text": "我的力量"
+      "text": "我的技能"
     },
     {
       "key": "P011",
@@ -3728,11 +3728,11 @@
     },
     {
       "key": "quarry-sigil",
-      "text": "采石场印记"
+      "text": "巧击印"
     },
     {
       "key": "item.quarry-sigil",
-      "text": "采石场印记"
+      "text": "巧击印"
     },
     {
       "key": "equipment.effect.I002.dex",
@@ -3744,11 +3744,11 @@
     },
     {
       "key": "scout-charm",
-      "text": "侦察兵符咒"
+      "text": "灵狐护符"
     },
     {
       "key": "item.scout-charm",
-      "text": "侦察兵符咒"
+      "text": "灵狐护符"
     },
     {
       "key": "equipment.effect.I003.acc",
@@ -3764,11 +3764,11 @@
     },
     {
       "key": "warden-heart",
-      "text": "守望者之心"
+      "text": "愈生之心"
     },
     {
       "key": "item.warden-heart",
-      "text": "守望者之心"
+      "text": "愈生之心"
     },
     {
       "key": "equipment.effect.I004.hp",
@@ -7472,15 +7472,15 @@
     },
     {
       "key": "P001.unlock",
-      "text": "在第一个电源选择中可用。"
+      "text": "首次选择技能时可用。"
     },
     {
       "key": "P002.unlock",
-      "text": "在第一个电源选择中可用。"
+      "text": "首次选择技能时可用。"
     },
     {
       "key": "P003.unlock",
-      "text": "在第一个电源选择中可用。"
+      "text": "首次选择技能时可用。"
     },
     {
       "key": "P004.unlock",
@@ -9704,11 +9704,11 @@
     },
     {
       "key": "shop.product.auto-power.name",
-      "text": "能力回想"
+      "text": "技能记忆"
     },
     {
       "key": "shop.product.auto-power.description",
-      "text": "再次出现上次选择的能力时自动选取。"
+      "text": "上次选择的技能再次出现时，自动选取它。"
     },
     {
       "key": "shop.product.instant-reset.name",
@@ -10360,11 +10360,11 @@
     },
     {
       "key": "C012",
-      "text": "Book of powers"
+      "text": "技能之书"
     },
     {
       "key": "C012.rule",
-      "text": "发现新能力。每项能力只计一次。"
+      "text": "发现新技能。每项技能只计一次。"
     },
     {
       "key": "C012.source",
@@ -16164,11 +16164,11 @@
     },
     {
       "key": "goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "疾攻号角"
     },
     {
       "key": "item.goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "疾攻号角"
     },
     {
       "key": "goblin-warhorn.description",
@@ -16180,11 +16180,11 @@
     },
     {
       "key": "C013",
-      "text": "Goblin Warhorn"
+      "text": "疾攻号角"
     },
     {
       "key": "C013.rule",
-      "text": "找到哥布林战号角。收藏加成为永久效果。"
+      "text": "找到「疾攻号角」。收藏加成为永久效果。"
     },
     {
       "key": "C013.source",
@@ -16196,11 +16196,11 @@
     },
     {
       "key": "quarry-mail",
-      "text": "Quarry Mail"
+      "text": "生命锁甲"
     },
     {
       "key": "item.quarry-mail",
-      "text": "Quarry Mail"
+      "text": "生命锁甲"
     },
     {
       "key": "quarry-mail.description",
@@ -16212,11 +16212,11 @@
     },
     {
       "key": "C014",
-      "text": "Quarry Mail"
+      "text": "生命锁甲"
     },
     {
       "key": "C014.rule",
-      "text": "找到采石场锁甲。收藏加成为永久效果。"
+      "text": "找到「生命锁甲」。收藏加成为永久效果。"
     },
     {
       "key": "C014.source",
@@ -16228,11 +16228,11 @@
     },
     {
       "key": "raider-blade",
-      "text": "Raider Blade"
+      "text": "裂伤刃"
     },
     {
       "key": "item.raider-blade",
-      "text": "Raider Blade"
+      "text": "裂伤刃"
     },
     {
       "key": "raider-blade.description",
@@ -16244,11 +16244,11 @@
     },
     {
       "key": "C015",
-      "text": "Raider Blade"
+      "text": "裂伤刃"
     },
     {
       "key": "C015.rule",
-      "text": "找到掠夺者之刃。收藏加成为永久效果。"
+      "text": "找到「裂伤刃」。收藏加成为永久效果。"
     },
     {
       "key": "C015.source",
@@ -16260,11 +16260,11 @@
     },
     {
       "key": "citadel-greaves",
-      "text": "Citadel Greaves"
+      "text": "闪避靴"
     },
     {
       "key": "item.citadel-greaves",
-      "text": "Citadel Greaves"
+      "text": "闪避靴"
     },
     {
       "key": "citadel-greaves.description",
@@ -16276,11 +16276,11 @@
     },
     {
       "key": "C016",
-      "text": "Citadel Greaves"
+      "text": "闪避靴"
     },
     {
       "key": "C016.rule",
-      "text": "找到堡垒护胫。收藏加成为永久效果。"
+      "text": "找到「闪避靴」。收藏加成为永久效果。"
     },
     {
       "key": "C016.source",
@@ -16292,11 +16292,11 @@
     },
     {
       "key": "amber-bough",
-      "text": "Amber Bough"
+      "text": "必中锋"
     },
     {
       "key": "item.amber-bough",
-      "text": "Amber Bough"
+      "text": "必中锋"
     },
     {
       "key": "amber-bough.description",
@@ -16308,11 +16308,11 @@
     },
     {
       "key": "C017",
-      "text": "Amber Bough"
+      "text": "必中锋"
     },
     {
       "key": "C017.rule",
-      "text": "找到琥珀树枝。收藏加成为永久效果。"
+      "text": "找到「必中锋」。收藏加成为永久效果。"
     },
     {
       "key": "C017.source",
@@ -16324,11 +16324,11 @@
     },
     {
       "key": "grove-crown",
-      "text": "Grove Crown"
+      "text": "生命冠"
     },
     {
       "key": "item.grove-crown",
-      "text": "Grove Crown"
+      "text": "生命冠"
     },
     {
       "key": "grove-crown.description",
@@ -16340,11 +16340,11 @@
     },
     {
       "key": "C018",
-      "text": "Grove Crown"
+      "text": "生命冠"
     },
     {
       "key": "C018.rule",
-      "text": "找到林地王冠。收藏加成为永久效果。"
+      "text": "找到「生命冠」。收藏加成为永久效果。"
     },
     {
       "key": "C018.source",
@@ -16356,11 +16356,11 @@
     },
     {
       "key": "frostguard",
-      "text": "冰霜卫士"
+      "text": "寒霜守卫"
     },
     {
       "key": "item.frostguard",
-      "text": "冰霜卫士"
+      "text": "寒霜守卫"
     },
     {
       "key": "frostguard.description",
@@ -16372,11 +16372,11 @@
     },
     {
       "key": "C019",
-      "text": "冰霜卫士"
+      "text": "寒霜守卫"
     },
     {
       "key": "C019.rule",
-      "text": "找到冰霜卫士。收集奖励是永久性的。"
+      "text": "找到「寒霜守卫」。收集奖励是永久性的。"
     },
     {
       "key": "C019.source",
@@ -16388,11 +16388,11 @@
     },
     {
       "key": "winterstep",
-      "text": "冬步"
+      "text": "踏雪靴"
     },
     {
       "key": "item.winterstep",
-      "text": "冬步"
+      "text": "踏雪靴"
     },
     {
       "key": "winterstep.description",
@@ -16404,11 +16404,11 @@
     },
     {
       "key": "C020",
-      "text": "冬步"
+      "text": "踏雪靴"
     },
     {
       "key": "C020.rule",
-      "text": "找到冬步。收集奖励是永久性的。"
+      "text": "找到「踏雪靴」。收集奖励是永久性的。"
     },
     {
       "key": "C020.source",
@@ -16420,11 +16420,11 @@
     },
     {
       "key": "sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "巨力锋"
     },
     {
       "key": "item.sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "巨力锋"
     },
     {
       "key": "sunstone-edge.description",
@@ -16436,11 +16436,11 @@
     },
     {
       "key": "C021",
-      "text": "Sunstone Edge"
+      "text": "巨力锋"
     },
     {
       "key": "C021.rule",
-      "text": "找到 Sunstone Edge。收集奖励是永久性的。"
+      "text": "找到「巨力锋」。收集奖励是永久性的。"
     },
     {
       "key": "C021.source",
@@ -16452,11 +16452,11 @@
     },
     {
       "key": "solar-focus",
-      "text": "太阳焦点"
+      "text": "日曜之眼"
     },
     {
       "key": "item.solar-focus",
-      "text": "太阳焦点"
+      "text": "日曜之眼"
     },
     {
       "key": "solar-focus.description",
@@ -16468,11 +16468,11 @@
     },
     {
       "key": "C022",
-      "text": "太阳焦点"
+      "text": "日曜之眼"
     },
     {
       "key": "C022.rule",
-      "text": "找到太阳焦点。收集奖励是永久性的。"
+      "text": "找到「日曜之眼」。收集奖励是永久性的。"
     },
     {
       "key": "C022.source",
@@ -16484,11 +16484,11 @@
     },
     {
       "key": "elder-root",
-      "text": "长老根"
+      "text": "疗愈根"
     },
     {
       "key": "item.elder-root",
-      "text": "长老根"
+      "text": "疗愈根"
     },
     {
       "key": "elder-root.description",
@@ -16500,11 +16500,11 @@
     },
     {
       "key": "C023",
-      "text": "长老根"
+      "text": "疗愈根"
     },
     {
       "key": "C023.rule",
-      "text": "找到长老根。收集奖励是永久性的。"
+      "text": "找到「疗愈根」。收集奖励是永久性的。"
     },
     {
       "key": "C023.source",
@@ -16516,11 +16516,11 @@
     },
     {
       "key": "ruin-helm",
-      "text": "废墟头盔"
+      "text": "泰坦盔"
     },
     {
       "key": "item.ruin-helm",
-      "text": "废墟头盔"
+      "text": "泰坦盔"
     },
     {
       "key": "ruin-helm.description",
@@ -16532,11 +16532,11 @@
     },
     {
       "key": "C024",
-      "text": "废墟头盔"
+      "text": "泰坦盔"
     },
     {
       "key": "C024.rule",
-      "text": "找到废墟头盔。收集奖励是永久性的。"
+      "text": "找到「泰坦盔」。收集奖励是永久性的。"
     },
     {
       "key": "C024.source",
@@ -16651,7 +16651,7 @@
     {"key":"legacy. reset points","text":" 重置点"},
     {"key":"legacy.Enabled","text":"已开启"},
     {"key":"legacy.Disabled","text":"已关闭"},
-    {"key":"legacy.Remembers your Power choices","text":"记住你选择的能力"},
+    {"key":"legacy.Remembers your Power choices","text":"记住你选择的技能"},
     {"key":"legacy.Colour ","text":"颜色 "},
     {"key":"legacy.Items kept after Reset: ","text":"重置后保留的物品： "},
     {"key":"legacy.Claim tier 3 reward from “","text":"领取第3档奖励：『"},
@@ -16782,8 +16782,8 @@
     {"key":"A03.dex.format","text":"灵巧 ×{magnitude}. 对同一目标每未命中一次，命中提高50%，最多叠加三层。命中或更换目标时清空。"},
     {"key":"A03.unlock","text":"连续三次未命中同一目标，并在该场战斗中击败它。"},
     {"key":"N31","text":"均衡"},
-    {"key":"N31.description","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和能力加成。 最低属性增加第二低属性的一半，第二低属性不会减少。"},
-    {"key":"N31.balance.format","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和能力加成。最低属性增加第二低属性的一半，第二低属性不会减少。"},
+    {"key":"N31.description","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和技能加成。 最低属性增加第二低属性的一半，第二低属性不会减少。"},
+    {"key":"N31.balance.format","text":"比较力量、活力、敏捷和灵巧，计入已购买的等级，但不计装备和技能加成。最低属性增加第二低属性的一半，第二低属性不会减少。"},
     {"key":"N31.unlock","text":"在同一轮中为四项属性各购买100次升级。"},
     {"key":"N66","text":"遗物强化"},
     {"key":"N66.unlock","text":"完成八个具名物品收藏。"},
@@ -16808,9 +16808,9 @@
     {"key":"N07.mark.format","text":"对同一目标普通攻击命中四次，额外扣除目标最大生命值的0.4%，无视格挡。未命中减少一层，更换目标时清空。"},
     {"key":"N07.unlock","text":"对同一目标连续命中12次普通攻击。"},
     {"key":"N59","text":"遗忘封印"},
-    {"key":"N59.description","text":"灵巧 ×2. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
-    {"key":"N59.dex.format","text":"灵巧 ×{magnitude}. 第五次命中拥有至少两种被动能力的敌人时，封印其中一种，持续至战斗结束。"},
-    {"key":"N59.unlock","text":"在同一轮中击败两种不同的敌人，每种敌人都须拥有至少两种被动能力。"},
+    {"key":"N59.description","text":"灵巧 ×2. 第五次命中拥有至少两种被动技能的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.dex.format","text":"灵巧 ×{magnitude}. 第五次命中拥有至少两种被动技能的敌人时，封印其中一种，持续至战斗结束。"},
+    {"key":"N59.unlock","text":"在同一轮中击败两种不同的敌人，每种敌人均须拥有至少两项被动技能。"},
     {"key":"N28","text":"鲜血收割"},
     {"key":"N28.description","text":"力量 ×1.5. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
     {"key":"N28.str.format","text":"力量 ×{magnitude}. 击杀后，下次普通攻击命中时增加相当于被击杀目标最大生命值5%的伤害。"},
@@ -16878,8 +16878,8 @@
     {"key":"N52.agi.format","text":"敏捷 ×{magnitude}. 普通攻击每有1次每秒攻击次数就增加最小伤害的8%，最多120%。"},
     {"key":"N53","text":"未用经验"},
     {"key":"N53.unlock","text":"击败首领时保留足够经验，可连续购买20次最便宜的属性升级。"},
-    {"key":"N53.description","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。 每项最多增加该属性含已购等级、但不含装备和能力加成时数值的25%。"},
-    {"key":"N53.reserve.format","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。每项最多增加该属性含已购等级、但不含装备和能力加成时数值的25%。消耗经验会降低加成。"},
+    {"key":"N53.description","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。 每项最多增加该属性含已购等级、但不含装备和技能加成时数值的25%。"},
+    {"key":"N53.reserve.format","text":"可用经验为力量、活力、敏捷和灵巧各提供加成：2×可用经验的五次方根。每项最多增加该属性含已购等级、但不含装备和技能加成时数值的25%。消耗经验会降低加成。"},
     {"key":"N61","text":"归来之怒"},
     {"key":"N61.unlock","text":"在同一场战斗中复起后10秒内击败首领。"},
     {"key":"N61.description","text":"敏捷 ×2. 复起后攻击频率翻倍，持续4秒。再次复起刷新时间。"},
@@ -17099,16 +17099,16 @@
     {"key":"N68","text":"巧手"},
     {"key":"N68.dex","text":"巧手"},
     {"key":"N68.minimum","text":"巧手"},
-    {"key":"N68.description","text":"灵巧 ×2. 用最终灵巧替换最小伤害。"},
+    {"key":"N68.description","text":"灵巧 ×2。最小伤害等于最终灵巧。拥有「无误一击」时，使用常规最小伤害公式。"},
     {"key":"N68.dex.format","text":"灵巧 ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"用最终灵巧替换最小伤害。若命中精度也替换最小伤害，则取较高值。必要时最大伤害也会提高至该最小值。"},
+    {"key":"N68.minimum.format","text":"最小伤害等于最终灵巧。拥有「无误一击」时，使用含命中精度加成的常规公式。若最大伤害低于最小伤害，则将其提高到最小伤害。"},
     {"key":"N68.unlock","text":"最终灵巧达到2500。"},
     {"key":"N69","text":"无误一击"},
     {"key":"N69.accuracy","text":"无误一击"},
     {"key":"N69.minimum","text":"无误一击"},
-    {"key":"N69.description","text":"命中精度 ×1.5. 用最终命中精度替换最小伤害。"},
+    {"key":"N69.description","text":"命中精度 ×1.5。将最终命中精度加到基础最小伤害上，再应用最小伤害倍率。"},
     {"key":"N69.accuracy.format","text":"命中精度 ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"用最终命中精度替换最小伤害。若灵巧也替换最小伤害，则取较高值。必要时最大伤害也会提高至该最小值。"},
+    {"key":"N69.minimum.format","text":"将最终命中精度加到基础最小伤害上，再应用最小伤害倍率。拥有「巧手」时，公式计入提升后的灵巧。"},
     {"key":"N69.unlock","text":"命中达到10000并击败采石场监工，顺序不限。"},
     {"key":"N69.bossProgress","text":"采石场监工 {count}/1"},
     {"key": "r03.total.multiplier", "text": "总倍率"},
@@ -17219,14 +17219,14 @@
     {"key": "G4", "text": "鲜活遗物"},
     {"key": "G4.rule", "text": "同时穿戴四件不同的独特物品。每个账号一次。"},
     {"key": "G4.source", "text": "鲜活遗物"},
-    {"key": "P1", "text": "能力图鉴"},
-    {"key": "P1.rule", "text": "解锁15 / 30 / 50 / 65 / 79种不同能力，并在各轮次中选择5 / 15 / 30 / 45 / 60种不同能力。继承能力不算新的选择。"},
-    {"key": "P1.source", "text": "能力图鉴"},
+    {"key": "P1", "text": "技能图谱"},
+    {"key": "P1.rule", "text": "解锁15 / 30 / 50 / 65 / 79种不同技能，并在各轮次中选择5 / 15 / 30 / 45 / 60种不同技能。继承技能不算新的选择。"},
+    {"key": "P1.source", "text": "技能图谱"},
     {"key": "P2", "text": "实战考验"},
-    {"key": "P2.rule", "text": "在所有轮次中使用累计10 / 20 / 30 / 45 / 60种不同能力击败任意首领。胜利时持有的每种能力计数一次。"},
+    {"key": "P2.rule", "text": "在所有轮次中使用累计 10 / 20 / 30 / 45 / 60 种不同技能击败任意首领。胜利时持有的每种技能只计一次。"},
     {"key": "P2.source", "text": "实战考验"},
     {"key": "P3", "text": "全新战术"},
-    {"key": "P3.rule", "text": "使用2 / 4 / 8套不同的能力组合击败第一个首领。每套新组合须与所有已计数组合至少相差两种能力。每轮一次，顺序无关。"},
+    {"key": "P3.rule", "text": "使用2 / 4 / 8套不同的技能组合击败第一个首领。每套新组合须与所有已计数组合至少相差两种技能。每轮一次，顺序无关。"},
     {"key": "P3.source", "text": "全新战术"},
     {"key": "P4", "text": "灵活准备"},
     {"key": "P4.rule", "text": "在一轮中为四项主要属性分别购买至少100次强化。解锁均衡。"},
@@ -17285,7 +17285,7 @@
     {"key": "carry.ad.disabled", "text": "不可用"},
     {"key": "carry.ad.action", "text": "领取"},
     {"key": "shop.finds.owned", "text": "已购买"},
-    {"key": "stat.minimum.before.replacement", "text": "能力替换前的最小伤害"},
+    {"key": "stat.minimum.before.replacement", "text": "技能替换前的最小伤害"},
     {"key": "stat.maximum.floor", "text": "最大伤害不会低于最终最小伤害。"}
   ]
 }

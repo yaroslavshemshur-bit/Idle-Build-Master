@@ -53,7 +53,7 @@
     {"key": "END", "text": "Más allá del mundo"},
     {"key": "END.rule", "text": "Supera nuevos niveles infinitos. Hasta e-300: 400 cristales y +100% de EXP. Después, 100 cristales cada 100 niveles nuevos. Repetir no otorga recompensas de colección."},
     {"key": "collections.section.endless", "text": "Zona infinita"},
-    {"key": "endless.enemy.power", "text": "Poder enemigo"},
+    {"key": "endless.enemy.power", "text": "Habilidad enemiga"},
     {"key":"boost.title","text":"Impulso de combate"},
     {"key":"boost.damage","text":"Daño máx. ×1,5"},
     {"key":"boost.experience","text":"EXP de combate ×1,5"},
@@ -236,7 +236,7 @@
     },
     {
       "key": "participant.features",
-      "text": "Funciones de construcción"
+      "text": "Habilidades y rasgos"
     },
     {
       "key": "participant.no.effects",
@@ -316,7 +316,7 @@
     },
     {
       "key": "powers",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "world",
@@ -372,7 +372,7 @@
     },
     {
       "key": "tab.2",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "tab.3",
@@ -512,11 +512,11 @@
     },
     {
       "key": "choose.power",
-      "text": "Elige un poder"
+      "text": "Elige una habilidad"
     },
     {
       "key": "choose.info",
-      "text": "Selecciona un poder y luego confirma."
+      "text": "Elige una habilidad y confirma tu elección."
     },
     {
       "key": "error",
@@ -684,7 +684,7 @@
     },
     {
       "key": "item.hobgoblin-bulwark",
-      "text": "Baluarte de Hobgoblin"
+      "text": "Escudo vengador"
     },
     {
       "key": "location-01.slot-001.grunt-1",
@@ -1712,7 +1712,7 @@
     },
     {
       "key": "procedural-weapon",
-      "text": "Arma procedural"
+      "text": "Arma"
     },
     {
       "key": "equipment.item.Head",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "hobgoblin-bulwark",
-      "text": "Baluarte de Hobgoblin"
+      "text": "Escudo vengador"
     },
     {
       "key": "equipment.effect.item.hobgoblin-bulwark",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "power.choice.title",
-      "text": "¡Elija un nuevo poder!"
+      "text": "¡Elige una habilidad nueva!"
     },
     {
       "key": "power.choice.level",
@@ -1860,23 +1860,23 @@
     },
     {
       "key": "power.choice.context",
-      "text": "Hito {point}. Elige un poder. El combate continúa."
+      "text": "Hito {point}. Elige una habilidad. El combate continúa."
     },
     {
       "key": "power.choice.build",
-      "text": "Construcción actual ({count}):"
+      "text": "Configuración actual ({count}):"
     },
     {
       "key": "power.choice.candidate",
-      "text": "Desbloqueado en PowerDex. Aún no adquirido esta carrera."
+      "text": "Desbloqueada en la biblioteca de habilidades. Aún no la has adquirido en esta partida."
     },
     {
       "key": "powers.browser.unlocked",
-      "text": "Desbloqueado"
+      "text": "Desbloqueada"
     },
     {
       "key": "powers.browser.locked",
-      "text": "Bloqueado"
+      "text": "Bloqueada"
     },
     {
       "key": "power.effect.exp",
@@ -1964,7 +1964,7 @@
     },
     {
       "key": "power.preview.stress.name",
-      "text": "Un nombre muy largo para un poder de torbellino legendario"
+      "text": "Un nombre muy largo para una habilidad de torbellino legendario"
     },
     {
       "key": "power.preview.stress.description",
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "powers.browser.title",
-      "text": "Poderes"
+      "text": "Habilidades"
     },
     {
       "key": "powers.browser.current",
@@ -1980,15 +1980,15 @@
     },
     {
       "key": "powers.browser.library",
-      "text": "PowerDex"
+      "text": "Biblioteca de habilidades"
     },
     {
       "key": "powers.browser.empty.current",
-      "text": "No hay poderes en esta ejecución todavía."
+      "text": "Aún no tienes habilidades en esta partida."
     },
     {
       "key": "powers.browser.empty.library",
-      "text": "La lista de poderes está vacía."
+      "text": "La lista de habilidades está vacía."
     },
     {
       "key": "powers.browser.sample.P011.name",
@@ -2136,11 +2136,11 @@
     },
     {
       "key": "reset.flow.selected",
-      "text": "Poderes: {0} / {1} · Restante: {2}"
+      "text": "Habilidades: {0} / {1} · Libres: {2}"
     },
     {
       "key": "reset.flow.zero.capacity",
-      "text": "Comprar poderes portátiles para llevar Poderes. No hay espacios libres."
+      "text": "Compra «Conservar habilidades» para desbloquear espacios donde guardarlas."
     },
     {
       "key": "reset.flow.unused",
@@ -2148,11 +2148,11 @@
     },
     {
       "key": "reset.flow.powers",
-      "text": "Poderes de ejecución actual"
+      "text": "Habilidades de esta partida"
     },
     {
       "key": "reset.flow.carried",
-      "text": "Poderes llevados:"
+      "text": "Habilidades conservadas:"
     },
     {
       "key": "reset.flow.none",
@@ -2168,7 +2168,7 @@
     },
     {
       "key": "reset.flow.consequences",
-      "text": "Conservar: PowerDex y desbloqueos, colecciones y recompensas no reclamadas, mejoras permanentes y saldo de puntos.\nComenzar de nuevo: compras de EXP y estadísticas, poderes no transportados, efectos temporales, combate y progreso de carrera. Comienza en la primera etapa de la primera ubicación."
+      "text": "Conservar: biblioteca de habilidades y desbloqueos, colecciones y recompensas no reclamadas, mejoras permanentes y saldo de puntos.\nComenzar de nuevo: compras de EXP y estadísticas, habilidades no conservadas, efectos temporales, combate y progreso de carrera. Comienza en la primera etapa de la primera ubicación."
     },
     {
       "key": "reset.flow.pending",
@@ -2228,19 +2228,19 @@
     },
     {
       "key": "r06.no.powers",
-      "text": "Aún no hay poderes en esta carrera."
+      "text": "Aún no tienes habilidades en esta partida."
     },
     {
       "key": "r06.free",
-      "text": "Marca los poderes que deseas conservar. Puede dejar espacios vacíos."
+      "text": "Marca las habilidades que quieras conservar. Puedes dejar espacios libres."
     },
     {
       "key": "r06.full",
-      "text": "Todos los espacios están llenos. Desmarca un poder para elegir otro."
+      "text": "Todos los espacios están ocupados. Desmarca una habilidad para elegir otra."
     },
     {
       "key": "r06.unlock.reward",
-      "text": "Desbloqueos en la biblioteca de poderes: {0}"
+      "text": "Se desbloquea en la biblioteca de habilidades: {0}"
     },
     {
       "key": "r06.chance",
@@ -2248,7 +2248,7 @@
     },
     {
       "key": "r06.warning",
-      "text": "Una nueva carrera restablece tu progreso. Los poderes y elementos que no transfieras se perderán."
+      "text": "Una nueva partida reinicia tu progreso. Las habilidades y los objetos que dejes atrás se perderán."
     },
     {
       "key": "r06.action",
@@ -2256,7 +2256,7 @@
     },
     {
       "key": "r06.info",
-      "text": "Restablecer inicia inmediatamente una nueva ejecución desde la primera etapa. Recibes los puntos mostrados y conservas los poderes marcados. Se restablecen otros poderes de esta carrera, EXP acumulada y compras de estadísticas. Los desbloqueos de Power Library, las colecciones, las actualizaciones permanentes y los puntos restantes se conservan.\n\nLos elementos seleccionados para transferencia garantizada se conservan. Otros elementos equipados ruedan de forma independiente con una probabilidad de hasta el 80%; al 0% se pierden. Un reinicio exitoso consume el espacio publicitario temporal incluso con la selección vacía; Se mantienen espacios permanentes. Los elementos encontrados que aún esperan una decisión también se perderán: consulte la pestaña Equipo antes de reiniciar. El combate continúa mientras te preparas. El botón Restablecer inicia una nueva carrera inmediatamente, sin confirmación adicional."
+      "text": "Restablecer inicia inmediatamente una nueva ejecución desde la primera etapa. Recibes los puntos mostrados y conservas las habilidades marcadas. Se restablecen otras habilidades de esta carrera, EXP acumulada y compras de estadísticas. Los desbloqueos de biblioteca de habilidades, las colecciones, las actualizaciones permanentes y los puntos restantes se conservan.\n\nLos elementos seleccionados para transferencia garantizada se conservan. Otros elementos equipados ruedan de forma independiente con una probabilidad de hasta el 80%; al 0% se pierden. Un reinicio exitoso consume el espacio publicitario temporal incluso con la selección vacía; Se mantienen espacios permanentes. Los elementos encontrados que aún esperan una decisión también se perderán: consulte la pestaña Equipo antes de reiniciar. El combate continúa mientras te preparas. El botón Restablecer inicia una nueva carrera inmediatamente, sin confirmación adicional."
     },
     {
       "key": "r06.reward.label",
@@ -2268,7 +2268,7 @@
     },
     {
       "key": "r06.selected.label",
-      "text": "Poderes seleccionados"
+      "text": "Habilidades seleccionadas"
     },
     {
       "key": "r06.gear.chance",
@@ -2280,7 +2280,7 @@
     },
     {
       "key": "reset.flow.stale",
-      "text": "Las condiciones cambiaron. Verifica tu recompensa y los poderes seleccionados, luego presiona Restablecer nuevamente."
+      "text": "Las condiciones han cambiado. Revisa tu recompensa y las habilidades seleccionadas y pulsa Restablecer otra vez."
     },
     {
       "key": "reset.flow.save.failure",
@@ -2304,7 +2304,7 @@
     },
     {
       "key": "reset.flow.unlocked",
-      "text": "Desbloqueado en PowerDex: {0}"
+      "text": "Desbloqueada en la biblioteca de habilidades: {0}"
     },
     {
       "key": "reset.flow.new.start",
@@ -2496,11 +2496,11 @@
     },
     {
       "key": "r05.short.choices",
-      "text": "Elige un poder"
+      "text": "Elige una habilidad"
     },
     {
       "key": "r05.short.powers",
-      "text": "Poderes transferidos mediante reinicio"
+      "text": "Habilidades conservadas al reiniciar"
     },
     {
       "key": "r05.short.compression",
@@ -2596,19 +2596,19 @@
     },
     {
       "key": "reset.upgrade.choices.name",
-      "text": "Poderes seleccionables"
+      "text": "Opciones de habilidades"
     },
     {
       "key": "reset.upgrade.choices.description",
-      "text": "Agrega candidatos a futuras ofertas de poderes normales. Recibirás uno de los poderes ofrecidos. Las ofertas ya abiertas y las ofertas con un conjunto predeterminado permanecen sin cambios."
+      "text": "Añade opciones a las futuras ofertas normales de habilidades. Eliges una. Las ofertas abiertas y las de selección fija se mantienen."
     },
     {
       "key": "reset.upgrade.powers.name",
-      "text": "Poderes portátiles"
+      "text": "Conservar habilidades"
     },
     {
       "key": "reset.upgrade.powers.description",
-      "text": "Te permite conservar más poderes mediante el reinicio. Selecciónelos de su ejecución actual durante la preparación del reinicio. Esta compra agrega espacios y no otorga nuevos poderes."
+      "text": "Te permite conservar más habilidades al reiniciar. Elígelas de tu partida actual al preparar el reinicio. Esta compra añade espacios."
     },
     {
       "key": "reset.upgrade.compression.name",
@@ -2640,7 +2640,7 @@
     },
     {
       "key": "reset.upgrade.overkill.description",
-      "text": "Transfiere parte del daño excedente de un golpe mortal directo al siguiente objetivo vivo. El bloqueo de ese objetivo reduce este daño. El exceso de daño puede continuar en la siguiente batalla normal mientras Auto Push esté activado. Un Jefe o una elección de Poder requerida detiene la cadena. El daño recibido no desencadena efectos de golpe normales."
+      "text": "Transfiere parte del daño excedente de un golpe mortal directo al siguiente objetivo vivo. El bloqueo de ese objetivo reduce este daño. El exceso de daño puede continuar en la siguiente batalla normal mientras Auto Push esté activado. Un Jefe o una elección de habilidad obligatoria detiene la cadena. El daño recibido no desencadena efectos de golpe normales."
     },
     {
       "key": "reset.upgrade.limit.name",
@@ -2888,7 +2888,7 @@
     },
     {
       "key": "collections.unavailable",
-      "text": "Esta recompensa aún no se puede reclamar. Si tienes que elegir un poder, hazlo primero."
+      "text": "Esta recompensa aún no está disponible. Si tienes una elección de habilidad pendiente, complétala primero."
     },
     {
       "key": "C001",
@@ -2940,11 +2940,11 @@
     },
     {
       "key": "C005",
-      "text": "Baluarte de Hobgoblin"
+      "text": "Escudo vengador"
     },
     {
       "key": "C005.rule",
-      "text": "Encuentra el Baluarte Hobgoblin. La bonificación de colección permanece contigo para siempre."
+      "text": "Encuentra «Escudo vengador». La bonificación de colección permanece contigo para siempre."
     },
     {
       "key": "C005.source",
@@ -2956,11 +2956,11 @@
     },
     {
       "key": "C006",
-      "text": "Sello de cantera"
+      "text": "Sello diestro"
     },
     {
       "key": "C006.rule",
-      "text": "Encuentra el sello de cantera."
+      "text": "Encuentra «Sello diestro»."
     },
     {
       "key": "C006.source",
@@ -2972,11 +2972,11 @@
     },
     {
       "key": "C007",
-      "text": "Encanto de explorador"
+      "text": "Talismán zorruno"
     },
     {
       "key": "C007.rule",
-      "text": "Encuentra el amuleto de explorador."
+      "text": "Encuentra «Talismán zorruno»."
     },
     {
       "key": "C007.source",
@@ -2988,11 +2988,11 @@
     },
     {
       "key": "C008",
-      "text": "Corazón de guardián"
+      "text": "Corazón sanador"
     },
     {
       "key": "C008.rule",
-      "text": "Encuentra el corazón de guardián. La bonificación de colección permanece contigo para siempre."
+      "text": "Encuentra «Corazón sanador». La bonificación de colección permanece contigo para siempre."
     },
     {
       "key": "C008.source",
@@ -3268,7 +3268,7 @@
     },
     {
       "key": "world.PowerChoiceRequired",
-      "text": "Primero completa la elección de energía requerida"
+      "text": "Completa primero la elección de habilidad obligatoria"
     },
     {
       "key": "world.ResetConfirmationRequired",
@@ -3416,7 +3416,7 @@
     },
     {
       "key": "r03.source.power",
-      "text": "Poder"
+      "text": "Habilidad"
     },
     {
       "key": "r03.source.equipment",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "power.choice.my",
-      "text": "Mis poderes"
+      "text": "Mis habilidades"
     },
     {
       "key": "P011",
@@ -3728,11 +3728,11 @@
     },
     {
       "key": "quarry-sigil",
-      "text": "Sello de cantera"
+      "text": "Sello diestro"
     },
     {
       "key": "item.quarry-sigil",
-      "text": "Sello de cantera"
+      "text": "Sello diestro"
     },
     {
       "key": "equipment.effect.I002.dex",
@@ -3744,11 +3744,11 @@
     },
     {
       "key": "scout-charm",
-      "text": "Encanto de explorador"
+      "text": "Talismán zorruno"
     },
     {
       "key": "item.scout-charm",
-      "text": "Encanto de explorador"
+      "text": "Talismán zorruno"
     },
     {
       "key": "equipment.effect.I003.acc",
@@ -3764,11 +3764,11 @@
     },
     {
       "key": "warden-heart",
-      "text": "Corazón de guardián"
+      "text": "Corazón sanador"
     },
     {
       "key": "item.warden-heart",
-      "text": "Corazón de guardián"
+      "text": "Corazón sanador"
     },
     {
       "key": "equipment.effect.I004.hp",
@@ -7472,15 +7472,15 @@
     },
     {
       "key": "P001.unlock",
-      "text": "Disponible en la primera opción de Poder."
+      "text": "Disponible en la primera elección de habilidades."
     },
     {
       "key": "P002.unlock",
-      "text": "Disponible en la primera opción de Poder."
+      "text": "Disponible en la primera elección de habilidades."
     },
     {
       "key": "P003.unlock",
-      "text": "Disponible en la primera opción de Poder."
+      "text": "Disponible en la primera elección de habilidades."
     },
     {
       "key": "P004.unlock",
@@ -9704,11 +9704,11 @@
     },
     {
       "key": "shop.product.auto-power.name",
-      "text": "Recuperación de energía"
+      "text": "Memoria de habilidades"
     },
     {
       "key": "shop.product.auto-power.description",
-      "text": "Toma automáticamente tu última elección cuando vuelva a aparecer."
+      "text": "Elige automáticamente la última habilidad que seleccionaste cuando vuelva a aparecer."
     },
     {
       "key": "shop.product.instant-reset.name",
@@ -10360,11 +10360,11 @@
     },
     {
       "key": "C012",
-      "text": "Libro de poderes"
+      "text": "Libro de habilidades"
     },
     {
       "key": "C012.rule",
-      "text": "Descubre nuevos poderes. Cada uno cuenta una vez."
+      "text": "Descubre nuevas habilidades. Cada una cuenta una vez."
     },
     {
       "key": "C012.source",
@@ -16164,11 +16164,11 @@
     },
     {
       "key": "goblin-warhorn",
-      "text": "Cuerno de guerra goblin"
+      "text": "Cuerno veloz"
     },
     {
       "key": "item.goblin-warhorn",
-      "text": "Cuerno de guerra goblin"
+      "text": "Cuerno veloz"
     },
     {
       "key": "goblin-warhorn.description",
@@ -16180,11 +16180,11 @@
     },
     {
       "key": "C013",
-      "text": "Cuerno de guerra goblin"
+      "text": "Cuerno veloz"
     },
     {
       "key": "C013.rule",
-      "text": "Encuentra Cuerno de guerra goblin. La bonificación de colección es permanente."
+      "text": "Encuentra «Cuerno veloz». La bonificación de colección es permanente."
     },
     {
       "key": "C013.source",
@@ -16196,11 +16196,11 @@
     },
     {
       "key": "quarry-mail",
-      "text": "Quarry Mail"
+      "text": "Malla vital"
     },
     {
       "key": "item.quarry-mail",
-      "text": "Quarry Mail"
+      "text": "Malla vital"
     },
     {
       "key": "quarry-mail.description",
@@ -16212,11 +16212,11 @@
     },
     {
       "key": "C014",
-      "text": "Quarry Mail"
+      "text": "Malla vital"
     },
     {
       "key": "C014.rule",
-      "text": "Encuentra Quarry Mail. La bonificación de colección es permanente."
+      "text": "Encuentra «Malla vital». La bonificación de colección es permanente."
     },
     {
       "key": "C014.source",
@@ -16228,11 +16228,11 @@
     },
     {
       "key": "raider-blade",
-      "text": "Raider Blade"
+      "text": "Hoja desgarradora"
     },
     {
       "key": "item.raider-blade",
-      "text": "Raider Blade"
+      "text": "Hoja desgarradora"
     },
     {
       "key": "raider-blade.description",
@@ -16244,11 +16244,11 @@
     },
     {
       "key": "C015",
-      "text": "Raider Blade"
+      "text": "Hoja desgarradora"
     },
     {
       "key": "C015.rule",
-      "text": "Encuentra Raider Blade. La bonificación de colección es permanente."
+      "text": "Encuentra «Hoja desgarradora». La bonificación de colección es permanente."
     },
     {
       "key": "C015.source",
@@ -16260,11 +16260,11 @@
     },
     {
       "key": "citadel-greaves",
-      "text": "Grebas de ciudadela"
+      "text": "Botas evasivas"
     },
     {
       "key": "item.citadel-greaves",
-      "text": "Grebas de ciudadela"
+      "text": "Botas evasivas"
     },
     {
       "key": "citadel-greaves.description",
@@ -16276,11 +16276,11 @@
     },
     {
       "key": "C016",
-      "text": "Grebas de ciudadela"
+      "text": "Botas evasivas"
     },
     {
       "key": "C016.rule",
-      "text": "Encuentra Grebas de ciudadela. La bonificación de colección es permanente."
+      "text": "Encuentra «Botas evasivas». La bonificación de colección es permanente."
     },
     {
       "key": "C016.source",
@@ -16292,11 +16292,11 @@
     },
     {
       "key": "amber-bough",
-      "text": "Amber Bough"
+      "text": "Punta certera"
     },
     {
       "key": "item.amber-bough",
-      "text": "Amber Bough"
+      "text": "Punta certera"
     },
     {
       "key": "amber-bough.description",
@@ -16308,11 +16308,11 @@
     },
     {
       "key": "C017",
-      "text": "Amber Bough"
+      "text": "Punta certera"
     },
     {
       "key": "C017.rule",
-      "text": "Encuentra Amber Bough. La bonificación de colección es permanente."
+      "text": "Encuentra «Punta certera». La bonificación de colección es permanente."
     },
     {
       "key": "C017.source",
@@ -16324,11 +16324,11 @@
     },
     {
       "key": "grove-crown",
-      "text": "Grove Crown"
+      "text": "Corona vital"
     },
     {
       "key": "item.grove-crown",
-      "text": "Grove Crown"
+      "text": "Corona vital"
     },
     {
       "key": "grove-crown.description",
@@ -16340,11 +16340,11 @@
     },
     {
       "key": "C018",
-      "text": "Grove Crown"
+      "text": "Corona vital"
     },
     {
       "key": "C018.rule",
-      "text": "Encuentra Grove Crown. El bono de Colección es permanente."
+      "text": "Encuentra «Corona vital». El bono de Colección es permanente."
     },
     {
       "key": "C018.source",
@@ -16356,11 +16356,11 @@
     },
     {
       "key": "frostguard",
-      "text": "Frostguard"
+      "text": "Guardia gélida"
     },
     {
       "key": "item.frostguard",
-      "text": "Frostguard"
+      "text": "Guardia gélida"
     },
     {
       "key": "frostguard.description",
@@ -16372,11 +16372,11 @@
     },
     {
       "key": "C019",
-      "text": "Frostguard"
+      "text": "Guardia gélida"
     },
     {
       "key": "C019.rule",
-      "text": "Encuentra Frostguard. La bonificación de colección es permanente."
+      "text": "Encuentra «Guardia gélida». La bonificación de colección es permanente."
     },
     {
       "key": "C019.source",
@@ -16388,11 +16388,11 @@
     },
     {
       "key": "winterstep",
-      "text": "Winterstep"
+      "text": "Paso invernal"
     },
     {
       "key": "item.winterstep",
-      "text": "Winterstep"
+      "text": "Paso invernal"
     },
     {
       "key": "winterstep.description",
@@ -16404,11 +16404,11 @@
     },
     {
       "key": "C020",
-      "text": "Winterstep"
+      "text": "Paso invernal"
     },
     {
       "key": "C020.rule",
-      "text": "Encuentra Winterstep. La bonificación de colección es permanente."
+      "text": "Encuentra «Paso invernal». La bonificación de colección es permanente."
     },
     {
       "key": "C020.source",
@@ -16420,11 +16420,11 @@
     },
     {
       "key": "sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Filo potente"
     },
     {
       "key": "item.sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Filo potente"
     },
     {
       "key": "sunstone-edge.description",
@@ -16436,11 +16436,11 @@
     },
     {
       "key": "C021",
-      "text": "Sunstone Edge"
+      "text": "Filo potente"
     },
     {
       "key": "C021.rule",
-      "text": "Encuentra Sunstone Edge. La bonificación de colección es permanente."
+      "text": "Encuentra «Filo potente». La bonificación de colección es permanente."
     },
     {
       "key": "C021.source",
@@ -16452,11 +16452,11 @@
     },
     {
       "key": "solar-focus",
-      "text": "Enfoque solar"
+      "text": "Ojo solar"
     },
     {
       "key": "item.solar-focus",
-      "text": "Enfoque solar"
+      "text": "Ojo solar"
     },
     {
       "key": "solar-focus.description",
@@ -16468,11 +16468,11 @@
     },
     {
       "key": "C022",
-      "text": "Enfoque solar"
+      "text": "Ojo solar"
     },
     {
       "key": "C022.rule",
-      "text": "Encuentra el foco solar. La bonificación de colección es permanente."
+      "text": "Encuentra «Ojo solar». La bonificación de colección es permanente."
     },
     {
       "key": "C022.source",
@@ -16484,11 +16484,11 @@
     },
     {
       "key": "elder-root",
-      "text": "Raíz antigua"
+      "text": "Raíz sanadora"
     },
     {
       "key": "item.elder-root",
-      "text": "Raíz antigua"
+      "text": "Raíz sanadora"
     },
     {
       "key": "elder-root.description",
@@ -16500,11 +16500,11 @@
     },
     {
       "key": "C023",
-      "text": "Raíz antigua"
+      "text": "Raíz sanadora"
     },
     {
       "key": "C023.rule",
-      "text": "Encuentra raíz antigua. La bonificación de colección es permanente."
+      "text": "Encuentra «Raíz sanadora». La bonificación de colección es permanente."
     },
     {
       "key": "C023.source",
@@ -16516,11 +16516,11 @@
     },
     {
       "key": "ruin-helm",
-      "text": "Yelmo de ruina"
+      "text": "Yelmo titánico"
     },
     {
       "key": "item.ruin-helm",
-      "text": "Yelmo de ruina"
+      "text": "Yelmo titánico"
     },
     {
       "key": "ruin-helm.description",
@@ -16532,11 +16532,11 @@
     },
     {
       "key": "C024",
-      "text": "Yelmo de ruina"
+      "text": "Yelmo titánico"
     },
     {
       "key": "C024.rule",
-      "text": "Encuentra el yelmo de ruina. La bonificación de colección es permanente."
+      "text": "Encuentra «Yelmo titánico». La bonificación de colección es permanente."
     },
     {
       "key": "C024.source",
@@ -16782,8 +16782,8 @@
     {"key":"A03.dex.format","text":"Destreza ×{magnitude}. Cada fallo contra el mismo objetivo aumenta la precisión un 50%, hasta tres veces. Acertar o cambiar de objetivo elimina las cargas."},
     {"key":"A03.unlock","text":"Falla tres veces seguidas contra el mismo enemigo y derrótalo en ese encuentro."},
     {"key":"N31","text":"Equilibrio"},
-    {"key":"N31.description","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y poderes, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
-    {"key":"N31.balance.format","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y poderes, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
+    {"key":"N31.description","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y habilidades, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
+    {"key":"N31.balance.format","text":"Compara fuerza, vitalidad, agilidad y destreza antes de los bonos de equipo y habilidades, contando los niveles comprados. Suma al menor atributo la mitad del segundo menor, sin reducir este último."},
     {"key":"N31.unlock","text":"Compra 100 mejoras de cada uno de los cuatro atributos en una misma partida."},
     {"key":"N66","text":"Amplificación de reliquias"},
     {"key":"N66.unlock","text":"Completa ocho colecciones de objetos con nombre."},
@@ -16808,9 +16808,9 @@
     {"key":"N07.mark.format","text":"Cuatro impactos normales sobre un objetivo quitan un 0,4% adicional de sus PV máximos e ignoran el bloqueo. Fallar elimina una carga y cambiar de objetivo las elimina todas."},
     {"key":"N07.unlock","text":"Acierta 12 ataques normales consecutivos contra el mismo objetivo."},
     {"key":"N59","text":"Sello del olvido"},
-    {"key":"N59.description","text":"Destreza ×2. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
-    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. El quinto impacto sobre un enemigo con al menos dos poderes pasivos desactiva uno de ellos hasta el final del encuentro."},
-    {"key":"N59.unlock","text":"Derrota en una partida a dos enemigos diferentes con al menos dos poderes pasivos cada uno."},
+    {"key":"N59.description","text":"Destreza ×2. El quinto impacto sobre un enemigo con al menos dos habilidades pasivas desactiva una de ellas hasta el final del encuentro."},
+    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. El quinto impacto sobre un enemigo con al menos dos habilidades pasivas desactiva una de ellas hasta el final del encuentro."},
+    {"key":"N59.unlock","text":"Derrota en una partida a dos enemigos distintos con al menos dos habilidades pasivas cada uno."},
     {"key":"N28","text":"Cosecha sangrienta"},
     {"key":"N28.description","text":"Fuerza ×1,5. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
     {"key":"N28.str.format","text":"Fuerza ×{magnitude}. Tras una baja, el siguiente impacto normal suma el 5% de los PV máximos del enemigo derrotado al daño."},
@@ -16878,8 +16878,8 @@
     {"key":"N52.agi.format","text":"Agilidad ×{magnitude}. Los ataques normales suman un 8% del daño mínimo por cada ataque por segundo, hasta un 120%."},
     {"key":"N53","text":"Experiencia sin gastar"},
     {"key":"N53.unlock","text":"Derrota a un jefe con EXP suficiente para 20 mejoras consecutivas del atributo más barato."},
-    {"key":"N53.description","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y poderes."},
-    {"key":"N53.reserve.format","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y poderes. Gastar EXP reduce el bono."},
+    {"key":"N53.description","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y habilidades."},
+    {"key":"N53.reserve.format","text":"La EXP disponible otorga a fuerza, vitalidad, agilidad y destreza un bono de 2 × la raíz quinta de esa EXP. Cada bono tiene un límite del 25% del atributo con niveles comprados, antes de equipo y habilidades. Gastar EXP reduce el bono."},
     {"key":"N61","text":"Furia del retorno"},
     {"key":"N61.unlock","text":"Derrota a un jefe en los 10 s posteriores a revivir en ese encuentro."},
     {"key":"N61.description","text":"Agilidad ×2. Revivir duplica la frecuencia de ataque durante 4 s. Revivir de nuevo renueva el efecto."},
@@ -17099,16 +17099,16 @@
     {"key":"N68","text":"Mano hábil"},
     {"key":"N68.dex","text":"Mano hábil"},
     {"key":"N68.minimum","text":"Mano hábil"},
-    {"key":"N68.description","text":"Destreza ×2. Sustituye el daño mínimo por la destreza final."},
+    {"key":"N68.description","text":"Destreza ×2. El daño mínimo equivale a la destreza final. Con Golpe infalible se aplica la fórmula habitual."},
     {"key":"N68.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"Sustituye el daño mínimo por la destreza final. Si la precisión también lo sustituye, usa el valor mayor. El daño máximo sube hasta este mínimo si es necesario."},
+    {"key":"N68.minimum.format","text":"El daño mínimo equivale a la destreza final. Con Golpe infalible se aplica la fórmula habitual con el bono de precisión. El daño máximo sube al mínimo si es necesario."},
     {"key":"N68.unlock","text":"Alcanza 2500 de DEX final."},
     {"key":"N69","text":"Golpe infalible"},
     {"key":"N69.accuracy","text":"Golpe infalible"},
     {"key":"N69.minimum","text":"Golpe infalible"},
-    {"key":"N69.description","text":"Precisión ×1,5. Sustituye el daño mínimo por la precisión final."},
+    {"key":"N69.description","text":"Precisión ×1,5. Suma la precisión final al daño mínimo base antes de aplicar sus multiplicadores."},
     {"key":"N69.accuracy.format","text":"Precisión ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Sustituye el daño mínimo por la precisión final. Si la destreza también lo sustituye, usa el valor mayor. El daño máximo sube hasta este mínimo si es necesario."},
+    {"key":"N69.minimum.format","text":"Suma la precisión final al daño mínimo base antes de aplicar sus multiplicadores. Con Mano hábil, esta fórmula usa la destreza aumentada."},
     {"key":"N69.unlock","text":"Alcanza 10 000 de precisión y derrota al supervisor de la cantera en cualquier orden."},
     {"key":"N69.bossProgress","text":"Supervisor de la cantera {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
@@ -17219,14 +17219,14 @@
     {"key": "G4", "text": "Reliquias vivas"},
     {"key": "G4.rule", "text": "Equipa cuatro objetos únicos distintos al mismo tiempo. Una vez por cuenta."},
     {"key": "G4.source", "text": "Reliquias vivas"},
-    {"key": "P1", "text": "Atlas de poderes"},
-    {"key": "P1.rule", "text": "Desbloquea 15 / 30 / 50 / 65 / 79 poderes distintos Y elige 5 / 15 / 30 / 45 / 60 poderes distintos en tus partidas. Trasladar un poder no es una nueva elección."},
-    {"key": "P1.source", "text": "Atlas de poderes"},
+    {"key": "P1", "text": "Atlas de habilidades"},
+    {"key": "P1.rule", "text": "Desbloquea 15 / 30 / 50 / 65 / 79 habilidades distintas Y elige 5 / 15 / 30 / 45 / 60 habilidades distintas en tus partidas. Trasladar una habilidad no es una nueva elección."},
+    {"key": "P1.source", "text": "Atlas de habilidades"},
     {"key": "P2", "text": "Probado en combate"},
-    {"key": "P2.rule", "text": "Derrota a un jefe con 10 / 20 / 30 / 45 / 60 poderes distintos entre todas tus partidas. Cada poder presente al ganar cuenta una vez."},
+    {"key": "P2.rule", "text": "Derrota a cualquier jefe con 10 / 20 / 30 / 45 / 60 habilidades distintas entre todas tus partidas. Cada habilidad presente al ganar cuenta una vez."},
     {"key": "P2.source", "text": "Probado en combate"},
     {"key": "P3", "text": "Un nuevo enfoque"},
-    {"key": "P3.rule", "text": "Derrota al primer jefe con 2 / 4 / 8 combinaciones distintas de poderes. Cada combinación nueva debe diferir de todas las ya contadas en al menos dos poderes. Una vez por partida; el orden no importa."},
+    {"key": "P3.rule", "text": "Derrota al primer jefe con 2 / 4 / 8 combinaciones distintas de habilidades. Cada combinación nueva debe diferir de todas las ya contadas en al menos dos habilidades. Una vez por partida; el orden no importa."},
     {"key": "P3.source", "text": "Un nuevo enfoque"},
     {"key": "P4", "text": "Preparación flexible"},
     {"key": "P4.rule", "text": "Compra al menos 100 mejoras de cada uno de los cuatro atributos principales en una partida. Desbloquea Equilibrio."},
@@ -17285,7 +17285,7 @@
     {"key": "carry.ad.disabled", "text": "No disponible"},
     {"key": "carry.ad.action", "text": "Recoger"},
     {"key": "shop.finds.owned", "text": "Comprado"},
-    {"key": "stat.minimum.before.replacement", "text": "Daño mínimo antes de sustituirlo con un poder"},
+    {"key": "stat.minimum.before.replacement", "text": "Daño mínimo antes de la sustitución por una habilidad"},
     {"key": "stat.maximum.floor", "text": "El daño máximo no puede ser menor que el daño mínimo final."}
   ]
 }

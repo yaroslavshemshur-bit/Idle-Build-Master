@@ -13,10 +13,17 @@ namespace IBM.Tests.EditMode
         CE12Fixture f;
         static ContentId Id(string s)=>CE12Fixture.Id(s);
         [SetUp] public void Setup()=>f=new CE12Fixture();
-        static GameNumber Factor(int tier){var n=GameNumber.One;for(int t=1;t<=tier;t++)n=n.Multiply(GameNumber.Parse((100+Math.Min(t,14)).ToString(),"-2"));return n;}
+        static GameNumber Factor(int tier)
+        {
+            if(tier==56)return CE12Fixture.N(160);
+            var factor=GameNumber.One;
+            for(int t=1;t<=tier;t++)factor=factor.Multiply(ProgressExpRules.TierFactor(t));
+            return factor;
+        }
         [Test] public void LaterDepthAwardsUseFixedRateAndSavedTierRecomputesWithoutNewAwards()
         {
-            Assert.That(ProgressExpRules.TierFactor(14),Is.EqualTo(GameNumber.Create(114,-2)));
+            var growth=ProgressExpRules.TierFactor(14);
+            Assert.That(growth.CompareTo(ProgressExpRules.TierFactor(13)),Is.GreaterThan(0));
             Assert.That(ProgressExpRules.TierFactor(15),Is.EqualTo(ProgressExpRules.TierFactor(14)));
             Assert.That(ProgressExpRules.TierFactor(56),Is.EqualTo(ProgressExpRules.TierFactor(14)));
             var state=f.State();
@@ -27,7 +34,7 @@ namespace IBM.Tests.EditMode
             var restored=f.Reload(state);
             Assert.That(restored.Account.ProgressExpTier,Is.EqualTo(56));
             Assert.That(restored.Account.ResetPoints,Is.EqualTo(oldWallet));
-            Assert.That(ProgressExpRules.Factor(restored.Account).ToBoundedDouble(),Is.InRange(669.02,669.03));
+            Assert.That(ProgressExpRules.Factor(restored.Account),Is.EqualTo(CE12Fixture.N(160)));
             Assert.That(ResetRules.ExpFactor(restored.Account),Is.EqualTo(ResetRules.ExpFactor(16)));
         }
         [TestCase(1)][TestCase(3)][TestCase(10)]
@@ -87,7 +94,9 @@ namespace IBM.Tests.EditMode
         [TestCase(29)][TestCase(42)][TestCase(56)]
         public void EachApprovedTierFactorAndStrictRoundtrip(int tier)
         {
-            Assert.That(ProgressExpRules.TierFactor(tier),Is.EqualTo(GameNumber.Parse((100+Math.Min(tier,14)).ToString(),"-2")));
+            double referenceWeight=Math.Log(1+Math.Min(tier,14)/100d);
+            double totalWeight=Enumerable.Range(1,56).Sum(t=>Math.Log(1+Math.Min(t,14)/100d));
+            Assert.That(ProgressExpRules.TierFactor(tier).ToBoundedDouble(),Is.EqualTo(Math.Pow(160,referenceWeight/totalWeight)).Within(1e-12));
             var s=f.State();CE12Fixture.Set(s.Account,"ProgressExpTier",tier);var bytes=f.Encode(s);s=f.Reload(s);
             var session=f.Binding.CreateSession(s);Assert.That(f.Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));Assert.That(ProgressExpRules.Factor(s.Account),Is.EqualTo(Factor(tier)));
         }

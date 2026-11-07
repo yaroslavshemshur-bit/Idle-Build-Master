@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using IBM.Application;
 using IBM.Domain;
 using TMPro;
@@ -46,6 +47,7 @@ namespace IBM.Presentation.UI
         {
             if(catalog==null)catalog=shared;world=portraits;dismiss=onClose;
             close.onClick.RemoveAllListeners();okay.onClick.RemoveAllListeners();close.onClick.AddListener(()=>dismiss());okay.onClick.AddListener(()=>dismiss());
+            resistance.UseDetailLayout();
             ApplyFonts(gameObject);
             for(int i=0;i<statRows.Length;i++)
             {
@@ -63,6 +65,19 @@ namespace IBM.Presentation.UI
         Sprite Icon(string id)=>ActiveStatePresentation.Icon(id,catalog,powers);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
         {row.Bind(label,value,Icon(icon),index%2==0?rowLight:rowDark);}
+        CombatParticipantRow DetailCard(Transform parent,bool interactive=false)
+        {
+            var row = Instantiate(effectPrefab, parent);
+            row.UseDetailLayout(interactive);
+            ApplyFonts(row.gameObject);
+            return row;
+        }
+        string FeatureCardId(EffectDefinition feature)
+        {
+            string id = feature.Id.Value;
+            string powerId = id.Split('.')[0];
+            return powers?.Find(powerId) != null ? powerId : id;
+        }
         public void Bind(CombatParticipantPresentation data)
         {
             ArrangeWindow();
@@ -79,40 +94,51 @@ namespace IBM.Presentation.UI
             var traits=new List<string>();if(d!=null)foreach(var tag in d.Tags)if(tag=="thorns"||tag=="deflect"||tag=="stun-on-hit")traits.Add(tag);
             featuresTitle.text=T("features");bool features=d!=null&&(d.Features.Count>0||traits.Count>0);featuresTitle.gameObject.SetActive(features);featuresText.transform.parent.gameObject.SetActive(features);
             featuresText.gameObject.SetActive(false);
-            int featureCount=d?.Features.Count??0;
-            while(featureRows.Count<featureCount){var row=Instantiate(effectPrefab,featuresText.transform.parent);ApplyFonts(row.gameObject);featureRows.Add(row);}
+            var groups=d?.Features.GroupBy(FeatureCardId).ToArray();
+            int featureCount=groups?.Length??0;
+            while(featureRows.Count<featureCount)featureRows.Add(DetailCard(featuresText.transform.parent));
             for(int i=0;i<featureRows.Count;i++)
             {
                 var row=featureRows[i];row.gameObject.SetActive(i<featureCount);if(i>=featureCount)continue;
-                var f=d.Features[i];var detail=HeroScreenPresenter.EffectDescription(new EffectData(f.Id.Value,0,0,definition:f));
-                string rootId=f.Id.Value.Split('.')[0];
-                foreach(var source in d.CurrentSources)if(source.Id==f.Id.Value||(source.Id==rootId&&(source.Modifier.Target==f.StatTarget||source.Condition=="frequency"||rootId=="N47"||rootId=="N53"||rootId=="N31")))
-                    detail+="\n"+catalog.Text(source.Condition=="frequency"?"participant.speed":(int)source.Modifier.Target<4?"r03.primary."+(int)source.Modifier.Target:"r03.field."+source.Modifier.Target)+" "+
-                        (source.Modifier.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language):UiNumber.Format(source.Modifier.Amount));
-                foreach(var current in d.FeatureValues)if(current.Id==rootId)detail+="\n"+catalog.Text(current.Label)+": "+
+                var group=groups[i];
+                var descriptions=group.Select(f=>HeroScreenPresenter.EffectDescription(new EffectData(f.Id.Value,0,0,definition:f)));
+                var lines=descriptions.Distinct().ToList();
+                string rootId=group.Key.Split('.')[0];
+                foreach(var source in d.CurrentSources)
+                {
+                    if(!group.Any(f=>source.Id==f.Id.Value||(source.Id==rootId&&(source.Modifier.Target==f.StatTarget||
+                        source.Condition=="frequency"||rootId=="N47"||rootId=="N53"||rootId=="N31"))))continue;
+                    if(source.Modifier.Kind!=StatModifierKind.Multiplier&&source.Modifier.Kind!=StatModifierKind.Flat)continue;
+                    string label=catalog.Text(source.Condition=="frequency"?"participant.speed":(int)source.Modifier.Target<4?"r03.primary."+(int)source.Modifier.Target:"r03.field."+source.Modifier.Target);
+                    string value=source.Modifier.Kind==StatModifierKind.Multiplier?
+                        UiNumber.Multiplier(source.Modifier.Amount,GameLocalization.Language):UiNumber.Format(source.Modifier.Amount);
+                    string line=label+" "+value;
+                    if(!lines.Any(text=>text.TrimEnd('.','。')==line))lines.Add(line);
+                }
+                foreach(var current in d.FeatureValues)if(current.Id==rootId)lines.Add(catalog.Text(current.Label)+": "+
                     (current.Multiplier?UiNumber.Multiplier(current.Value,GameLocalization.Language):current.Percent?UiNumber.Percent(current.Value.ToBoundedDouble(),GameLocalization.Language):UiNumber.Format(current.Value))+
-                    (string.IsNullOrEmpty(current.Source)?"":" · "+catalog.Text(current.Source));
-                row.Bind(catalog.Text(f.Id.Value),detail,ActiveStatePresentation.FeatureIcon(f,catalog,powers),rowLight);
-                if(row.button!=null)row.button.interactable=false;
+                    (string.IsNullOrEmpty(current.Source)?"":" · "+catalog.Text(current.Source)));
+                var icon=powers?.Find(group.Key)?.icon;
+                if(icon==null)icon=ActiveStatePresentation.FeatureIcon(group.First(),catalog,powers);
+                row.Bind(catalog.Text(group.Key),string.Join("\n",lines),icon,rowLight);
             }
-            while(traitRows.Count<traits.Count){var row=Instantiate(effectPrefab,featuresText.transform.parent);ApplyFonts(row.gameObject);traitRows.Add(row);}
+            while(traitRows.Count<traits.Count)traitRows.Add(DetailCard(featuresText.transform.parent));
             for(int i=0;i<traitRows.Count;i++)
             {
                 var row=traitRows[i];row.gameObject.SetActive(i<traits.Count);if(i>=traits.Count)continue;
                 string id="trait."+traits[i];row.Bind(GameLocalization.Text(id),GameLocalization.Text(id+".description"),Icon(id),rowLight);
-                if(row.button!=null)row.button.interactable=false;
             }
-            var owned=d?.Powers;
+            var owned=d?.Powers.Where(id=>!groups.Any(group=>group.Key==id.Value)).ToArray();
             if(powerRoot==null)
             {
                 var go=new GameObject("EnemyPowers",typeof(RectTransform),typeof(VerticalLayoutGroup),typeof(LayoutElement));
                 powerRoot=(RectTransform)go.transform;powerRoot.SetParent(content,false);powerRoot.SetSiblingIndex(Math.Min(2,content.childCount-1));
                 var layout=go.GetComponent<VerticalLayoutGroup>();layout.childControlHeight=true;layout.childControlWidth=true;layout.childForceExpandHeight=false;layout.spacing=8;
             }
-            int powerCount=owned?.Count??0;powerRoot.gameObject.SetActive(!a.Hero&&powerCount>0);
-            while(powerRows.Count<powerCount){var row=Instantiate(rowPrefab,powerRoot);ApplyFonts(row.gameObject);powerRows.Add(row);}
+            int powerCount=owned?.Length??0;powerRoot.gameObject.SetActive(!a.Hero&&powerCount>0);
+            while(powerRows.Count<powerCount)powerRows.Add(DetailCard(powerRoot));
             for(int i=0;i<powerRows.Count;i++)
-            { var row=powerRows[i];row.gameObject.SetActive(i<powerCount);if(i<powerCount){string id=owned[i].Value;row.Bind(catalog.Text(id),GameLocalization.Text("endless.enemy.power"),powers?.IconFor(id)??Icon(id),rowLight);if(row.button!=null)row.button.interactable=false;} }
+            { var row=powerRows[i];row.gameObject.SetActive(i<powerCount);if(i<powerCount){string id=owned[i].Value;row.Bind(catalog.Text(id),GameLocalization.Text(id+".description",GameLocalization.Text("endless.enemy.power")),powers?.IconFor(id)??Icon(id),rowLight);} }
             var p=d?.Primary;
             var values=p.HasValue?new[]{p.Value.Strength,p.Value.Vitality,p.Value.Agility,p.Value.Dexterity}:null;
             var statKeys=new[]{"str","vit","agi","dex"};
@@ -169,7 +195,7 @@ namespace IBM.Presentation.UI
             noEffects.gameObject.SetActive(effects.Count==0);
             while(EffectRows.Count<effects.Count)
             {
-                int index=EffectRows.Count;var row=Instantiate(effectPrefab,effectsRoot);ApplyFonts(row.gameObject);EffectRows.Add(row);
+                int index=EffectRows.Count;var row=DetailCard(effectsRoot,interactive:true);EffectRows.Add(row);
                 row.button.onClick.AddListener(()=>{if(index<effects.Count&&!Data.Terminal)Data.InspectEffect?.Invoke(effects[index]);});
             }
             for(int i=0;i<EffectRows.Count;i++)
@@ -192,10 +218,12 @@ namespace IBM.Presentation.UI
             portraitSize.preferredHeight=portraitWidth;
             introSize.preferredHeight=Mathf.Max(portraitWidth,nameLabel.GetPreferredValues(nameLabel.text,width-portraitWidth-24,Mathf.Infinity).y+280);
             foreach(var row in statRows)row.Reflow(width);foreach(var row in comparisonRows)if(row.gameObject.activeSelf)row.Reflow(width);
-            foreach(var row in powerRows)if(row.gameObject.activeSelf)row.Reflow(width);
-            foreach(var row in featureRows)if(row.gameObject.activeSelf)row.Reflow(width);
-            foreach(var row in traitRows)if(row.gameObject.activeSelf)row.Reflow(width);
-            foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
+            foreach(var row in powerRows)if(row.gameObject.activeSelf)row.ReflowDetail(width);
+            float featureWidth=width-featuresText.transform.parent.GetComponent<VerticalLayoutGroup>().padding.horizontal;
+            foreach(var row in featureRows)if(row.gameObject.activeSelf)row.ReflowDetail(featureWidth);
+            foreach(var row in traitRows)if(row.gameObject.activeSelf)row.ReflowDetail(featureWidth);
+            foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.ReflowDetail(width);
+            if(resistanceRoot.gameObject.activeSelf)resistance.ReflowDetail(width);
             foreach(var phase in phases)phase.Reflow(width);
             // Reserve the icon slot and fit ordinary decimals as one number. Exceptional values can still wrap.
             float primaryTextWidth=Mathf.Max(48,(width-36)/4-112);

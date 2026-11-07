@@ -30,6 +30,19 @@ namespace IBM.Tests.EditMode
                 Assert.That(ru.ContainsKey(entry.id), Is.True, "Untranslated content: " + entry.id);
         }
 
+        [TestCase("ru", "Умения")][TestCase("en", "Skills")][TestCase("de", "Fähigkeiten")]
+        [TestCase("es", "Habilidades")][TestCase("fr", "Compétences")][TestCase("pt-BR", "Habilidades")]
+        [TestCase("zh-Hans", "技能")][TestCase("ja", "スキル")][TestCase("ko", "스킬")]
+        public void SkillLabelsAreDistinctFromStrengthAndOrdinaryGearUsesSlotNames(string language,string label)
+        {
+            var table=GameLocalization.ReadTable(language);
+            Assert.That(table["tab.2"],Is.EqualTo(label));
+            Assert.That(table["powers.browser.title"],Is.EqualTo(label));
+            Assert.That(table["r03.source.power"],Is.Not.EqualTo(table["r03.primary.0"]));
+            foreach(var slot in new[]{"Weapon","Head","Chest","Gloves","Boots","Accessory"})
+                Assert.That(table["procedural-"+slot.ToLowerInvariant()],Is.EqualTo(table["equipment.item."+slot]));
+        }
+
         [Test]
         public void RequestedLocalesHaveDistinctTerminologyAndLocaleNumbers()
         {

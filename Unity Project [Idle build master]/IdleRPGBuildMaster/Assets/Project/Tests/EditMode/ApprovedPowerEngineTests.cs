@@ -112,7 +112,7 @@ namespace IBM.Tests.EditMode
         }
 
         [TestCase("N68")][TestCase("N69")]
-        public void EquippingDexterityImmediatelyRecomputesTheReplacementRange(string power)
+        public void EquippingDexterityImmediatelyRecomputesTheDamageRange(string power)
         {
             var state=f.State(3,power);
             CE08Fixture.Pending(state,"procedural-weapon",1,100,"location-03");
@@ -122,7 +122,8 @@ namespace IBM.Tests.EditMode
             Assert.That(session.Execute(new ResolveEquipmentCommand("new-dex-item",state.Revision,state.Run.RunId,1,false),
                 purchaseBalance:f.Balance,equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
             var loaded=f.Reload(session.CaptureAtSafePoint());var stats=f.Hero.Resolve(loaded);
-            var source=power=="N68"?f.Hero.ResolvePrimary(loaded.Run,loaded.Combat,PrimaryStatKind.Dexterity,loaded.Account):stats.Accuracy;
+            var dex=f.Hero.ResolvePrimary(loaded.Run,loaded.Combat,PrimaryStatKind.Dexterity,loaded.Account);
+            var source=power=="N68"?dex:GameNumber.FromInt64(5).Add(dex).Add(stats.Accuracy);
             Assert.That(stats.MinDamage,Is.EqualTo(source));
             Assert.That(stats.MinDamage.CompareTo(before),Is.GreaterThan(0));
             Assert.That(session.ReadHeroScreen(f.Balance,1).Derived.MinDamage,Is.EqualTo(source));

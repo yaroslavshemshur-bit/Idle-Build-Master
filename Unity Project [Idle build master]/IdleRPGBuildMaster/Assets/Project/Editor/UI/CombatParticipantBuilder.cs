@@ -109,6 +109,7 @@ namespace IBM.Editor.UI
             BuildArtBounds();
             var row=BuildRow(false);var effect=BuildRow(true);var phase=BuildPhase();
             var root=Node("CombatParticipant",null);Fill(root);var v=root.gameObject.AddComponent<CombatParticipantView>();v.catalog=shared;v.rowPrefab=row;v.effectPrefab=effect;v.phasePrefab=phase;
+            v.powers=AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoicePresentation.asset");
             v.card=Node("Card",root);v.card.anchorMin=new Vector2(.03f,.035f);v.card.anchorMax=new Vector2(.97f,.965f);v.card.offsetMin=v.card.offsetMax=Vector2.zero;v.card.gameObject.AddComponent<InformationPopupSurface>();
             v.header=Art("Header",v.card,"header_blue_flat").rectTransform;v.header.GetComponent<Image>().raycastTarget=true;
             var info=ContentIcon("Information",v.header,Resources.Load<Sprite>("InfoPopup/icon_info"),80);info.rectTransform.anchorMin=info.rectTransform.anchorMax=new Vector2(0,.5f);info.rectTransform.pivot=new Vector2(0,.5f);info.rectTransform.anchoredPosition=new Vector2(34,0);info.rectTransform.sizeDelta=new Vector2(80,80);

@@ -81,7 +81,7 @@ They are inherited from Idle Superpowers unless explicitly marked as a project d
 ### Min Damage
 
 ```
-MinDamage = 5 + Dexterity / 2
+MinDamage = 5 + Dexterity
 ```
 
 ### Max Damage
@@ -685,7 +685,7 @@ Accuracy =
 × Accuracy multipliers
 
 MinDamage =
-5 + resolved DEX / 2
+5 + resolved DEX
 + 20% × resolved Accuracy
 
 then apply Min Damage multipliers
