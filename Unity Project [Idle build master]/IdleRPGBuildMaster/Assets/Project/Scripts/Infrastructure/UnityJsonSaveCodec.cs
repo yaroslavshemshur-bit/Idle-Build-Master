@@ -93,7 +93,20 @@ namespace IBM.Infrastructure
                 && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 8
                 && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
-            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes)dto.mechanicalHash=catalog.MechanicalHash;
+            // Deft Hand changes a passive into a timed buff, retaining the owned power and schema.
+            bool deftHandUpdate = dto.mechanicalHash == "12d96eaa2278969a1a95e2dfbc0018feae4eda1ded25a9b23b22fc7e88472ee9"
+                && catalog.MechanicalHash == "b3539afd9ae0d614ac2e0b6d70a2142b92be324e5f1a03ae6ef083085a8095f5"
+                && dto.contentVersion == expectedVersions.Content
+                && dto.schemaVersion == expectedVersions.Schema && dto.rulesVersion == expectedVersions.Rules
+                && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
+            if (deftHandUpdate && dto.actors != null)
+                foreach (var actor in dto.actors)
+                    if (actor?.sealedPassive == "N68.minimum")
+                    {
+                        actor.sealedPassive = null;
+                        actor.sealHits = 0;
+                    }
+            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||

@@ -740,6 +740,7 @@ namespace IBM.Application
                 _executingAttacker = 0;
                 if (heroBecameDowned){ResolveDowning(target, scheduler);if(!attacker.IsHero)EnemyKill(attacker,target);}
                 EnemyAfterAttack(attacker,target,attack);
+                if (!selfRedirect) UpdateDeftHand(attacker, attack.Hit);
                 FinishOrdinaryAttack(attacker);
             }
 

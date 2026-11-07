@@ -26,13 +26,10 @@ namespace IBM.Tests.EditMode
             var provider = new CatalogHeroStatSnapshotProvider(content, balance);
             var dex = provider.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
             var actual = provider.Resolve(state);
-            var expected = dex;
-            if (power == "N69" || partner == "N69")
-            {
-                expected = GameNumber.FromInt64(5).Add(dex).Add(actual.Accuracy);
-                if (partner == "P017") expected = expected.Add(actual.Accuracy.Multiply(GameNumber.Create(2,-1)));
-                if (partner == "N04") expected = expected.Add(actual.RegenPerSecond.Multiply(GameNumber.FromInt64(20)));
-            }
+            var expected = GameNumber.FromInt64(5).Add(dex);
+            if (power == "N69" || partner == "N69") expected = expected.Add(actual.Accuracy);
+            if (partner == "P017") expected = expected.Add(actual.Accuracy.Multiply(GameNumber.Create(2,-1)));
+            if (partner == "N04") expected = expected.Add(actual.RegenPerSecond.Multiply(GameNumber.FromInt64(20)));
             Assert.That(actual.MinDamage, Is.EqualTo(expected));
             Assert.That(actual.MaxDamage.CompareTo(actual.MinDamage), Is.GreaterThanOrEqualTo(0));
             Assert.That(new GameSession(state, content).ReadHeroScreen(balance, 1).Derived.MinDamage, Is.EqualTo(expected));

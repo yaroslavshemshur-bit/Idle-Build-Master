@@ -22,7 +22,7 @@ namespace IBM.Presentation.UI
             ["state.molts"]="N17",["state.feast"]="N64",["state.debt"]="N20",
             ["state.fatal"]="N21",["state.deferral"]="N21",["state.echo"]="N19",
             ["state.repay"]="N37",["state.ransom"]="N39",["state.fortify"]="N42",
-            ["state.exposed"]="N02",["N67.fury"]="N67",["N63.hero"]="N63",["N63.enemy"]="N63",
+            ["state.exposed"]="N02",["N67.fury"]="N67",["N68.focus"]="N68",["N63.hero"]="N63",["N63.enemy"]="N63",
             ["N49.tempo"]="N49",["N61.tempo"]="N61",["N51.blind"]="N51",["N57.acid"]="N57",
             ["N02.breach"]="N02",["P013.str"]="P013",["state.swing"]="A01",["state.precision"]="N60",
             ["state.cut"]="N55",["state.acid.progress"]="N57",["state.seal.progress"]="N59",

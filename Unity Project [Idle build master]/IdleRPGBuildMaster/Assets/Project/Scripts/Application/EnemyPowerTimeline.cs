@@ -158,7 +158,7 @@ namespace IBM.Application
             }
             void ObserveEnemyBuffs(ActorState source,ActorState owner,EffectInstanceState applied)
             {
-                if(!source.IsHero&&applied.DefinitionId.Value!="N67.fury")EnemyEcho(applied.DefinitionId,source,owner,GameNumber.Zero);
+                if(!source.IsHero&&applied.DefinitionId.Value!="N67.fury"&&applied.DefinitionId.Value!=DeftHandCharge)EnemyEcho(applied.DefinitionId,source,owner,GameNumber.Zero);
                 if(!OwnerHas(owner,"N16"))return;var buffs=_combat.Effects.Where(e=>e.OwnerActorId==owner.InstanceId&&Positive(e)).ToArray();if(buffs.Length<5)return;foreach(var buff in buffs)RemoveTimed(buff);var hero=_combat.Actors.Find(x=>x.IsHero);if(hero.Life==ActorLifeState.Alive)EnemyStun(owner,hero,SimDuration.FromSeconds(3));
             }
             void EnemyEcho(ContentId effect,ActorState source,ActorState target,GameNumber amount)

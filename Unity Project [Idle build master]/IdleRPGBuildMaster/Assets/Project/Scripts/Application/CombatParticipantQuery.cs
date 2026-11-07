@@ -121,7 +121,7 @@ namespace IBM.Application
                 if(_state.Run.EquippedItems.Values.Contains(item.InstanceId)&&_catalog.Items.TryGetValue(item.DefinitionId,out var definition)&&definition.Slot=="Weapon")
                 {values.Add(new FeatureValueData("N35","info.stacks",GameNumber.FromInt64(item.WeaponKills),source:item.DefinitionId.Value));values.Add(new FeatureValueData("N35","info.value",GameNumber.One.Add(GameNumber.FromInt64(item.WeaponKills).Multiply(GameNumber.Create(2,-2))),multiplier:true));}
             if(owned.Contains(new ContentId("N66")))values.Add(new FeatureValueData("N66","info.value",GameNumber.FromInt64(2),multiplier:true));
-            foreach(string id in new[]{"N68","N69"})if(owned.Contains(new ContentId(id)))values.Add(new FeatureValueData(id,"r03.field.MinDamage",heroStats.MinDamage));
+            if(owned.Contains(new ContentId("N69")))values.Add(new FeatureValueData("N69","r03.field.MinDamage",heroStats.MinDamage));
             result[hero.InstanceId].FeatureValues=values.AsReadOnly();
             var attackPolicy=new CatalogAttackModifierPolicy(_catalog,_state.Run);
             foreach(var actor in combat.Actors)

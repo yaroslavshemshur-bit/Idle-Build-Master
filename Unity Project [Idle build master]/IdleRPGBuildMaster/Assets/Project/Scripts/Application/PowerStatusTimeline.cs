@@ -8,6 +8,31 @@ namespace IBM.Application
     {
         private sealed partial class OrdinaryAttackHandler
         {
+            private const string DeftHandCharge = "N68.focus";
+
+            private void UpdateDeftHand(ActorState attacker, bool hit)
+            {
+                if (!_combat.Active || attacker.Life != ActorLifeState.Alive || !OwnerHas(attacker, "N68")) return;
+                if (hit)
+                {
+                    ApplyStat(new ContentId(DeftHandCharge), attacker, attacker);
+                    return;
+                }
+
+                EffectInstanceState nextToExpire = null;
+                foreach (var effect in _combat.Effects)
+                {
+                    if (effect.OwnerActorId != attacker.InstanceId || effect.DefinitionId.Value != DeftHandCharge) continue;
+                    int order = nextToExpire == null ? -1 : effect.ExpiresAt.CompareTo(nextToExpire.ExpiresAt);
+                    if (order < 0 || (order == 0 && effect.InstanceId < nextToExpire.InstanceId))
+                        nextToExpire = effect;
+                }
+                if (nextToExpire == null) return;
+                var before = ResolveStats(_stats, attacker, _combat);
+                RemoveTimed(nextToExpire);
+                Transition(attacker, before, ResolveStats(_stats, attacker, _combat));
+            }
+
             private void FinishOrdinaryAttack(ActorState attacker)
             {
                 if(!attacker.IsHero){FinishEnemyPowerAttack(attacker);return;}
@@ -60,7 +85,7 @@ namespace IBM.Application
             private void ObserveTimed(ActorState source, ActorState owner, EffectInstanceState applied)
             {
                 if (Abilities == null) return;
-                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury")
+                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury" && applied.DefinitionId.Value != DeftHandCharge)
                 {
                     _combat.EchoSpent = true;
                     _combat.EchoEffect = applied.DefinitionId;

@@ -55,7 +55,7 @@ namespace IBM.Application
                 // Use a group identity independent of whichever charge expires next.
                 result.Add(new EffectData(d.Id.Value,stacks,deadlines[0].Seconds,group.Key.SourceActorId,0,
                     (first.ExpiresAt.Microseconds-first.CreatedAt.Microseconds)/1000000d,Source(group.Key.SourceActorId),d,
-                    kind:d.Id.Value=="N67.fury"?ActiveStateKind.Charges:ActiveStateKind.Timed,
+                    kind:d.Id.Value=="N67.fury"||d.Id.Value=="N68.focus"?ActiveStateKind.Charges:ActiveStateKind.Timed,
                     disposition:disposition,ownerId:actor.InstanceId,sourceActorId:group.Key.SourceActorId,
                     amount:amount,deadlines:Array.AsReadOnly(deadlines)));
             }
