@@ -24,6 +24,8 @@ namespace IBM.Presentation.UI
         public int numberBudget=64;
         [Tooltip("Leave false until the official Android plugin and Play Console resources are installed.")]
         public bool googlePlayConfigured;
+        [Tooltip("Permanent HTTPS Discord community invitation. Leave empty until available.")]
+        public string discordInviteUrl = "";
         public Sprite Sprite(string id){foreach(var a in art)if(a.id==id)return a.sprite;return null;}
         public float Multiplier(string id){foreach(var a in art)if(a.id==id)return a.multiplier;return 1;}
         public AudioClip Sound(string id){foreach(var a in soundCues)if(a.id==id)return a.clip;return null;}

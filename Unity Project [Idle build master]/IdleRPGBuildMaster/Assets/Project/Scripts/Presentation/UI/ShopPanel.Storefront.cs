@@ -70,11 +70,21 @@ namespace IBM.Presentation.UI
 
         public void OpenStore()
         {
+            OpenStore(false);
+        }
+
+        public void OpenBundles()
+        {
+            OpenStore(true);
+        }
+
+        void OpenStore(bool bundles)
+        {
             if(view.resetFlow?.BlocksInput==true)return;
             CloseOverlays(); quoted = null; packages = true; walletDetails = abandonConfirmation = false;
             confirm.gameObject.SetActive(false);
             if (storefront == null) BuildStore();
-            storefront.gameObject.SetActive(true); storefront.SetAsLastSibling(); ShowOffers(false);
+            storefront.gameObject.SetActive(true); storefront.SetAsLastSibling(); ShowOffers(bundles);
         }
 
         void BuildStore()

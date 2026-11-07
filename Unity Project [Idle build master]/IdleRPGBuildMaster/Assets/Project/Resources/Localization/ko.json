@@ -1,5 +1,18 @@
 {
   "entries": [
+    {"key":"developer.recovery.required","text":"저장을 확인할 수 없어요. 게임을 다시 시작해 주세요."},
+    {"key":"developer.title","text":"개발자의 편지"},
+    {"key":"developer.discord","text":"Discord 참여"},
+    {"key":"developer.support","text":"개발자 응원하기"},
+    {"key":"developer.gift","text":"+200 크리스탈"},
+    {"key":"developer.received","text":"수령 완료"},
+    {"key":"developer.claim.failed","text":"선물을 저장하지 못했어요. 다시 시도해 주세요."},
+    {"key":"developer.discord.pending","text":"Discord 초대 링크는 나중에 추가됩니다."},
+    {"key":"developer.paragraph.0","text":"안녕하세요! 저는 Reborn Stronger를 혼자 만들고 있어요. 늘 게임을 만드는 게 꿈이었고, 드디어 도전하기로 했습니다. 발견의 기쁨과 짜릿함, 또 다른 빌드를 시도하고 싶은 마음을 전할 수 있으면 좋겠어요."},
+    {"key":"developer.paragraph.1","text":"아직 플레이 분량이 짧아서 여러분의 솔직한 감상이 정말 중요해요. 무엇이 좋았나요? 어디서 지루했나요? 무엇이 부족했나요? Discord 커뮤니티에 참여해서 알려 주세요. 게임을 개선하는 데 큰 도움이 됩니다."},
+    {"key":"developer.paragraph.2","text":"<b>다음 대규모 업데이트가 곧 찾아옵니다!</b> 새로운 시스템, 더 자유로운 빌드 구성, 개선된 밸런스를 선보일 예정이에요. 이후에는 시즌, 더 다양한 독창적인 빌드, 스토리와 온라인 기능도 계획하고 있어요."},
+    {"key":"developer.paragraph.3","text":"저를 응원하고 싶다면 상점에서 패키지를 구매해 주세요. 개발에 더 많은 시간을 쏟고 이런 계획들을 실현하는 데 도움이 됩니다."},
+    {"key":"developer.paragraph.4","text":"플레이하고 프로젝트를 도와주셔서 감사합니다! 감사의 마음을 담은 작은 선물을 받아 주세요."},
     {"key": "equipment.stat.AttackFrequency", "text": "초당 공격 횟수"},
     {"key": "equipment.stat.ExperienceMultiplier", "text": "경험치 보너스"},
     {"key": "world.no.item.drops", "text": "아이템 드롭 없음"},

@@ -1,5 +1,18 @@
 {
   "entries": [
+    {"key":"developer.recovery.required","text":"无法确认存档，请重启游戏。"},
+    {"key":"developer.title","text":"开发者的话"},
+    {"key":"developer.discord","text":"加入 Discord"},
+    {"key":"developer.support","text":"支持开发者"},
+    {"key":"developer.gift","text":"+200 水晶"},
+    {"key":"developer.received","text":"已领取"},
+    {"key":"developer.claim.failed","text":"礼物保存失败，请重试。"},
+    {"key":"developer.discord.pending","text":"Discord 邀请链接稍后添加。"},
+    {"key":"developer.paragraph.0","text":"你好！我正在独自开发 Reborn Stronger。我一直梦想着制作游戏，终于决定尝试一下。希望这款游戏能让你感受到探索的快乐、挑战的兴奋，以及再试一种构筑的冲动。"},
+    {"key":"developer.paragraph.1","text":"目前游戏流程还比较短，你的亲身体验对我非常重要。你喜欢哪些内容？哪里觉得无聊？还缺少什么？欢迎加入 Discord 社区告诉我，你的反馈会帮助我把游戏做得更好。"},
+    {"key":"developer.paragraph.2","text":"<b>下一次大型更新很快就要来了！</b> 它将带来全新机制、更灵活的构筑和更好的平衡性。之后，我还计划加入赛季、更多独特构筑、剧情和在线功能。"},
+    {"key":"developer.paragraph.3","text":"如果你愿意支持我，可以在商店购买礼包。这能帮助我投入更多时间开发游戏，逐步实现这些计划。"},
+    {"key":"developer.paragraph.4","text":"感谢你游玩并帮助这个项目！这是一份小礼物，感谢你的支持。"},
     {"key": "equipment.stat.AttackFrequency", "text": "每秒攻击次数"},
     {"key": "equipment.stat.ExperienceMultiplier", "text": "经验加成"},
     {"key": "world.no.item.drops", "text": "不掉落物品"},
