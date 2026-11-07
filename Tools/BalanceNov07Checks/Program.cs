@@ -33,6 +33,7 @@ var amulet=Item("procedural-accessory","affix.experience-percent");state.Run.Inv
 var enemyProvider=new CatalogEnemyStatsProvider(content,balance);
 var vitEnemy=content.Enemies.Values.First(e=>EndlessContent.IsEnemy(e.Id)&&e.PowerIds.Contains(Id("P004")));
 var actor=new ActorState{InstanceId=2,DefinitionId=vitEnemy.Id,EndlessLevel=1,Life=ActorLifeState.Alive};var actual=enemyProvider.Resolve(actor);
+Check(enemyProvider.ResolvePrimary(actor,null).Value.Vitality==vitEnemy.Primary.Value.Vitality.Multiply(N(10)),"enemy inspection reports final x10 Vitality, not authored base");
 var primary=vitEnemy.Primary.Value;var raw=new CombatStatResolver(primary,balance,Array.Empty<StatModifier>()).ResolveDerived();Check(actual.MaxHp.CompareTo(raw.MaxHp.Multiply(vitEnemy.HpScale).Multiply(N(9)))>0,"endless x10 Vitality is not normalized away");
 var furyActor=new ActorState{InstanceId=2,DefinitionId=content.Enemies.Values.First(e=>!EndlessContent.IsEnemy(e.Id)&&e.Primary.HasValue).Id,Life=ActorLifeState.Alive,ExtraPowers=new[]{Id("N67")}};
 var furyCombat=new CombatState();for(int i=0;i<10;i++)furyCombat.Effects.Add(new EffectInstanceState{InstanceId=(ulong)(i+1),DefinitionId=Id("N67.fury"),OwnerActorId=2,SourceActorId=2,Stacks=1,ExpiresAt=new SimTime(4000000)});

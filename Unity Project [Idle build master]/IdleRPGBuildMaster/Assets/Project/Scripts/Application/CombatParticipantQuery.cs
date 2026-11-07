@@ -80,7 +80,7 @@ namespace IBM.Application
                 else if(_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy))
                 {
                     item.Powers=EnemyPowerRules.Powers(_catalog,actor);
-                    item.Primary=enemy.Primary;item.StunDurationMultiplier=enemy.StunDurationMultiplier;item.Tags=enemy.Tags;
+                    item.Primary=enemies.ResolvePrimary(actor,combat);item.StunDurationMultiplier=enemy.StunDurationMultiplier;item.Tags=enemy.Tags;
                     var features = new List<EffectDefinition>();
                     foreach (var passive in enemy.PassiveEffects)
                         if (passive != actor.SealedPassive) features.Add(_catalog.Effects[passive]);

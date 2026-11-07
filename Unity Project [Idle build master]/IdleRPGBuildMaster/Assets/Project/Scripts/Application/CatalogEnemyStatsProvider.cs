@@ -13,6 +13,16 @@ namespace IBM.Application
         {
             var enemy=content.Enemies[actor.DefinitionId];
             if(!enemy.Primary.HasValue)return Scale(actor,new DerivedStats(enemy.MinDamage,enemy.MaxDamage,enemy.MaxHp,GameNumber.Zero,GameNumber.One,GameNumber.One,GameNumber.Zero,1000000d/enemy.AttackInterval.Microseconds));
+            return Scale(actor,Resolver(actor,combat).ResolveDerived());
+        }
+        public PrimaryAttributes? ResolvePrimary(ActorState actor,CombatState combat)
+        {
+            if(!content.Enemies[actor.DefinitionId].Primary.HasValue)return null;
+            var resolver=Resolver(actor,combat);return new PrimaryAttributes(resolver.Resolve(CombatStat.Strength),resolver.Resolve(CombatStat.Vitality),resolver.Resolve(CombatStat.Agility),resolver.Resolve(CombatStat.Dexterity));
+        }
+        CombatStatResolver Resolver(ActorState actor,CombatState combat)
+        {
+            var enemy=content.Enemies[actor.DefinitionId];
             var mods=new List<StatModifier>();double frequency=1;var powers=EnemyPowerRules.Powers(content,actor);
             bool Has(string id)=>powers.Contains(new ContentId(id));
             long Count(string key)=>actor.PowerCounters.TryGetValue(key,out var n)?n:0;
@@ -45,7 +55,7 @@ namespace IBM.Application
                 for(int i=0;i<active.Stacks;i++)mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,effect.Magnitude,effect.SourceStat));
             }
             if(furyCharges>0)mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(content.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(furyCharges)))));
-            return Scale(actor,new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency).ResolveDerived());
+            return new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency);
         }
         DerivedStats Scale(ActorState actor,DerivedStats stats)
         {

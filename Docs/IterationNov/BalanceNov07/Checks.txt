@@ -1,1 +1,1 @@
-PASS 2478 targeted assertions; 79 powers exercised on enemies. No balance campaign or device run.
+PASS 2479 targeted assertions; 79 powers exercised on enemies. No balance campaign or device run.
