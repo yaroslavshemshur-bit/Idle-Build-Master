@@ -74,13 +74,40 @@ namespace IBM.Tests.EditMode
         [TestCase("active",false)][TestCase("active",true)][TestCase("downed",false)][TestCase("downed",true)][TestCase("empty",false)][TestCase("empty",true)]
         public void SharedBuildTransitionPreservesActiveDownedAndEmptyLifecycle(string kind,bool collection)
         {
+            const string collectionId="E1";
+            const int collectionTier=1;
             var s=kind=="empty"?f.State():kind=="downed"?Downed():f.Stage8(4);
             if(kind=="active"){var h=s.Combat.Actors.Single(a=>a.IsHero);h.Hp=h.MaxHp.Divide(CE08Fixture.N(4));h.RegenAnchorHp=h.Hp;}
-            if(collection)s.Account.CollectionCounters[CE08Fixture.Id("C008")]=1;else CE08Fixture.Pending(s,"warden-heart",1,260,"location-04");
-            var session=new GameSession(s,f.Catalog);s=session.CaptureAtSafePoint();GameCommand command=collection?(GameCommand)new ClaimCollectionCommand("claim",s.Revision,"C008",1):CE08Fixture.Decide(session,1,false,"equip");
-            if(kind!="empty"){var bytes=Encode(s);Assert.That(session.Execute(command,purchaseBalance:f.Balance).Status,Is.EqualTo(CommandStatus.Rejected));Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));}
+            if(collection)
+            {
+                var track=CollectionRules.Find(collectionId);
+                Assert.That(track,Is.Not.Null);
+                Assert.That(track.RewardAt(collectionTier).Bonus,Is.EqualTo(CollectionBonus.Vitality));
+                s.Account.CollectionCounters[CE08Fixture.Id(collectionId)]=track.ThresholdAt(collectionTier);
+            }
+            else CE08Fixture.Pending(s,"warden-heart",1,260,"location-04");
+            var session=new GameSession(s,f.Catalog);s=session.CaptureAtSafePoint();
+            GameCommand command=collection
+                ? new ClaimCollectionCommand("claim",s.Revision,collectionId,collectionTier)
+                : CE08Fixture.Decide(session,1,false,"equip");
+            if(kind!="empty")
+            {
+                var bytes=Encode(s);
+                var rejected=session.Execute(command,purchaseBalance:f.Balance);
+                Assert.That(rejected.Status,Is.EqualTo(CommandStatus.Rejected));
+                Assert.That(rejected.Reason,Is.EqualTo(collection?"LiveStatPolicyRequired":"LiveEquipmentPolicyRequired"));
+                Assert.That(Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
+            }
             var result=kind=="empty"?session.Execute(command,purchaseBalance:f.Balance):session.Execute(command,equipmentTransition:f.Transition,purchaseBalance:f.Balance,primaryStatTransition:f.Transition);
-            Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied));var after=Reload(session.CaptureAtSafePoint());Assert.That(after.Combat.Active,Is.EqualTo(s.Combat.Active));Assert.That(after.Combat.Time,Is.EqualTo(s.Combat.Time));Assert.That(after.Combat.Actors.Count,Is.EqualTo(s.Combat.Actors.Count));
+            Assert.That(result.Status,Is.EqualTo(CommandStatus.Applied),result.Reason);
+            var after=Reload(session.CaptureAtSafePoint());
+            if(collection)
+            {
+                Assert.That(CollectionRules.Claimed(after.Account,collectionId),Is.EqualTo(collectionTier));
+                Assert.That(CollectionRules.FactorNumber(after.Account,CollectionBonus.Vitality),
+                    Is.GreaterThan(CollectionRules.FactorNumber(s.Account,CollectionBonus.Vitality)));
+            }
+            Assert.That(after.Combat.Active,Is.EqualTo(s.Combat.Active));Assert.That(after.Combat.Time,Is.EqualTo(s.Combat.Time));Assert.That(after.Combat.Actors.Count,Is.EqualTo(s.Combat.Actors.Count));
             Assert.That(after.Random.Combat.State,Is.EqualTo(s.Random.Combat.State));Assert.That(after.Random.Loot.State,Is.EqualTo(s.Random.Loot.State));Assert.That(after.Combat.PausedEvents,Is.EqualTo(s.Combat.PausedEvents));
             if(kind=="empty"){Assert.That(after.Combat.PendingEvents,Is.Empty);Assert.That(after.Combat.NextScheduleSequence,Is.EqualTo(s.Combat.NextScheduleSequence));return;}
             var beforeHero=s.Combat.Actors.Single(a=>a.IsHero);var hero=after.Combat.Actors.Single(a=>a.IsHero);Assert.That(hero.Life,Is.EqualTo(beforeHero.Life));Assert.That(hero.MaxHp,Is.EqualTo(f.Hero.Resolve(after).MaxHp));Assert.That(hero.Hp,Is.EqualTo(CombatMath.RebaseCurrentHp(beforeHero.Hp,beforeHero.MaxHp,hero.MaxHp)));Assert.That(hero.RegenAnchorHp,Is.EqualTo(hero.Hp));Assert.That(hero.RegenAnchorAt,Is.EqualTo(after.Combat.Time));
