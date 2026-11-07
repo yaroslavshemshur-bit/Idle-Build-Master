@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "equipment.stat.AttackFrequency", "text": "초당 공격 횟수"},
+    {"key": "equipment.stat.ExperienceMultiplier", "text": "경험치 보너스"},
     {"key": "world.no.item.drops", "text": "아이템 드롭 없음"},
     {"key": "world.exp.per.battle", "text": "전투당 경험치: {0}"},
     {"key": "trait.thorns", "text": "가시"},

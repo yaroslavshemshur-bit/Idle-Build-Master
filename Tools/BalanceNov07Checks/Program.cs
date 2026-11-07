@@ -68,4 +68,3 @@ sealed class LootRandom:IRandomStream{
  public uint NextBounded(uint bound)=>NextUInt32()%bound;
  public double NextUnitDouble()=>draws++==0?.99:.001;
 }
-

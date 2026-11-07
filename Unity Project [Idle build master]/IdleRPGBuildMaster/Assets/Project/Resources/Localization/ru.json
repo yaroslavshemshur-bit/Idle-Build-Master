@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "equipment.stat.AttackFrequency", "text": "Атак/с"},
+    {"key": "equipment.stat.ExperienceMultiplier", "text": "Бонус опыта"},
     {"key": "world.no.item.drops", "text": "Предметы не выпадают"},
     {"key": "world.exp.per.battle", "text": "Опыт за бой: {0} EXP"},
     {"key": "trait.thorns", "text": "Шипы"},

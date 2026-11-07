@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "equipment.stat.AttackFrequency", "text": "毎秒攻撃回数"},
+    {"key": "equipment.stat.ExperienceMultiplier", "text": "経験値ボーナス"},
     {"key": "world.no.item.drops", "text": "アイテムのドロップなし"},
     {"key": "world.exp.per.battle", "text": "1戦の経験値：{0}"},
     {"key": "trait.thorns", "text": "棘"},
