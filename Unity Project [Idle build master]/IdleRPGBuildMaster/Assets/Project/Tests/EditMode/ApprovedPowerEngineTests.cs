@@ -200,6 +200,33 @@ namespace IBM.Tests.EditMode
             return result;
         }
         [Test]
+        public void PoisonedHeroRecoversOnceAfterALethalHit()
+        {
+            var state = Battle();
+            var hero = state.Combat.Actors.Single(a => a.IsHero);
+            var enemy = state.Combat.Actors.First(a => !a.IsHero);
+            hero.Hp = hero.RegenAnchorHp = GameNumber.One;
+            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
+            Schedule(state, enemy.InstanceId, 0);
+            Force(state, enemy.InstanceId, true);
+
+            Step(state, 0);
+            Assert.That(state.Combat.Actors.Single(a => a.IsHero).Life, Is.EqualTo(ActorLifeState.Downed));
+            var deadline = state.Combat.PendingEvents.Single(e => e.Kind == ScheduledEventKind.Revive).Due;
+
+            Step(state, 250000);
+            Step(state, 750000);
+            Assert.That(state.Combat.PendingEvents.Single(e => e.Kind == ScheduledEventKind.Revive).Due, Is.EqualTo(deadline));
+            Assert.That(state.Combat.Actors.Single(a => a.IsHero).Hp, Is.GreaterThan(GameNumber.Zero));
+            state = f.Reload(state);
+
+            var revived = Step(state, deadline.Microseconds);
+            var lifeFact = revived.LifeFacts.Single();
+            Assert.That(lifeFact.Down, Is.False);
+            Assert.That(lifeFact.Hp, Is.EqualTo(lifeFact.MaxHp));
+        }
+
+        [Test]
         public void DeftHandStacksOnHitsAndAMissRemovesOnlyTheSoonestExpiry()
         {
             var state = Battle("N68", "N56");
