@@ -48,6 +48,11 @@ namespace IBM.Domain
 
     public interface IScheduledBoundary { bool StopRequested { get; } }
 
+    public interface IContinuousStepBoundary
+    {
+        SimTime LimitContinuousStep(SimTime from, SimTime to);
+    }
+
     // Mechanics choose phase priorities; this scheduler only guarantees stable key ordering.
     public sealed class SimulationScheduler
     {
@@ -79,20 +84,36 @@ namespace IBM.Domain
             if (target.CompareTo(Now) < 0) throw new ArgumentOutOfRangeException(nameof(target));
             if (maxEvents <= 0) throw new ArgumentOutOfRangeException(nameof(maxEvents));
             int processed = 0;
-            while (_heap.Count > 0 && _heap[0].Due.CompareTo(target) <= 0)
+            var continuousBoundary = handler as IContinuousStepBoundary;
+            var encounterBoundary = handler as IScheduledBoundary;
+            while (true)
             {
-                if (processed >= maxEvents) return new AdvanceResult(AdvanceStatus.Yielded, Now, processed, "SimulationBacklog");
-                var entry = Pop();
-                handler.AdvanceContinuous(Now, entry.Due);
-                Now = entry.Due;
-                handler.Handle(entry, this);
-                processed++;
-                if(handler is IScheduledBoundary boundary&&boundary.StopRequested)
-                    return new AdvanceResult(AdvanceStatus.Yielded,Now,processed,"EncounterBoundary");
+                bool eventDue = _heap.Count > 0 && _heap[0].Due.CompareTo(target) <= 0;
+                if (eventDue && processed >= maxEvents)
+                    return new AdvanceResult(AdvanceStatus.Yielded, Now, processed, "SimulationBacklog");
+
+                var next = eventDue ? _heap[0].Due : target;
+                if (Now.CompareTo(next) < 0)
+                {
+                    var end = continuousBoundary?.LimitContinuousStep(Now, next) ?? next;
+                    if (end.CompareTo(Now) <= 0 || end.CompareTo(next) > 0)
+                        throw new InvalidOperationException("Continuous step must advance within its time window.");
+                    var from = Now;
+                    Now = end;
+                    // Advance before dequeuing so a state transition can suspend even an event due now.
+                    handler.AdvanceContinuous(from, end);
+                }
+                else if (eventDue)
+                {
+                    handler.Handle(Pop(), this);
+                    processed++;
+                }
+                else
+                    return new AdvanceResult(AdvanceStatus.ReachedTarget, Now, processed, "");
+
+                if (encounterBoundary?.StopRequested == true)
+                    return new AdvanceResult(AdvanceStatus.Yielded, Now, processed, "EncounterBoundary");
             }
-            handler.AdvanceContinuous(Now, target);
-            Now = target;
-            return new AdvanceResult(AdvanceStatus.ReachedTarget, Now, processed, "");
         }
 
         public ScheduledEvent[] CapturePending()

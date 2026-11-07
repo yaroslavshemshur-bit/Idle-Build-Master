@@ -170,7 +170,7 @@ namespace IBM.Application
             CombatState combat) => provider is ICombatStateStatsProvider live
                 ? live.Resolve(actor, combat) : provider.Resolve(actor);
 
-        private sealed partial class OrdinaryAttackHandler : IScheduledEventHandler, IScheduledBoundary
+        private sealed partial class OrdinaryAttackHandler : IScheduledEventHandler, IScheduledBoundary, IContinuousStepBoundary
         {
             private readonly CombatState _combat;
             private readonly SimulationScheduler _scheduler;
@@ -248,6 +248,39 @@ namespace IBM.Application
                 ObserveEnemyMaxHp();
             }
 
+            public SimTime LimitContinuousStep(SimTime from, SimTime to)
+            {
+                if (!_combat.Active || HasDownedHero(_combat)) return to;
+                foreach (var actor in _combat.Actors)
+                {
+                    if (!HasActiveInfection(actor, from)) continue;
+                    if (actor.PoisonUntil.CompareTo(to) < 0) to = actor.PoisonUntil;
+
+                    var rate = ResolveStats(_stats, actor, _combat).RegenPerSecond;
+                    if (InfectionDamage(rate, actor.RegenAnchorAt, to).CompareTo(actor.RegenAnchorHp) < 0) continue;
+
+                    // Find the first whole microsecond at which this poison damage is lethal.
+                    long lower = from.Microseconds;
+                    long upper = to.Microseconds;
+                    while (upper - lower > 1)
+                    {
+                        long midpoint = lower + (upper - lower) / 2;
+                        if (InfectionDamage(rate, actor.RegenAnchorAt, new SimTime(midpoint)).CompareTo(actor.RegenAnchorHp) >= 0)
+                            upper = midpoint;
+                        else
+                            lower = midpoint;
+                    }
+                    to = new SimTime(upper);
+                }
+                return to;
+            }
+
+            private static bool HasActiveInfection(ActorState actor, SimTime time) =>
+                actor.Life == ActorLifeState.Alive && actor.PoisonUntil.CompareTo(time) > 0;
+
+            private static GameNumber InfectionDamage(GameNumber rate, SimTime from, SimTime to) =>
+                rate.Multiply(GameNumber.Create(checked(to.Microseconds - from.Microseconds), -6));
+
             public void AdvanceContinuous(SimTime from, SimTime to)
             {
                 if (!_combat.Active && !HasDownedHero(_combat)) return;
@@ -269,13 +302,27 @@ namespace IBM.Application
                     var priorHp=actor.Hp;
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
                     if (!actor.IsHero && !actor.ScarCap.IsZero) actor.Hp = GameNumber.Min(actor.Hp,actor.ScarCap);
-                    // Infection reverses natural regeneration, not the recovery of a downed hero.
-                    if (actor.Life == ActorLifeState.Alive && actor.PoisonUntil.CompareTo(from) > 0)
+                    bool poisoned = HasActiveInfection(actor, from);
+                    if (poisoned)
                     {
-                        var drain = rate.Multiply(GameNumber.Create(to.Microseconds - from.Microseconds, -6));
-                        actor.Hp = GameNumber.Max(GameNumber.Zero, priorHp.Subtract(drain));
-                        actor.RegenAnchorAt = to; actor.RegenAnchorHp = actor.Hp;
-                        if (actor.Hp.IsZero){if(actor.IsHero){actor.Life=ActorLifeState.Downed;ResolveDowning(actor,_scheduler);}else FinishEnemy(actor);}
+                        // Use the same anchor across frame slices. Start a fresh anchor when recovery changes.
+                        actor.Hp = GameNumber.Max(GameNumber.Zero,
+                            actor.RegenAnchorHp.Subtract(InfectionDamage(rate, actor.RegenAnchorAt, to)));
+                        if (actor.Hp.IsZero || actor.PoisonUntil.Equals(to))
+                        {
+                            actor.RegenAnchorAt = to;
+                            actor.RegenAnchorHp = actor.Hp;
+                        }
+                        if (actor.Hp.IsZero)
+                        {
+                            if (actor.IsHero)
+                            {
+                                actor.Life = ActorLifeState.Downed;
+                                _combat.Time = to;
+                                ResolveDowning(actor, _scheduler);
+                            }
+                            else FinishEnemy(actor);
+                        }
                     }
                     else if (actor.Life == ActorLifeState.Alive && actor.IsHero)
                     {
@@ -285,7 +332,7 @@ namespace IBM.Application
                     }
                     else if (!actor.IsHero){if(actor.Hp.CompareTo(priorHp)>0)actor.HealedAmount=actor.HealedAmount.Add(actor.Hp.Subtract(priorHp));EnemyHealing(actor,rate.Multiply(GameNumber.Create(to.Microseconds-from.Microseconds,-6)),GameNumber.Max(GameNumber.Zero,actor.Hp.Subtract(priorHp)));}
                     if(actor.Hp.CompareTo(priorHp)>0)RecordVital(new CombatVitalFact(actor.InstanceId,actor.Hp.Subtract(priorHp),true,actor.IsHero));
-                    else if(!actor.IsHero&&actor.Hp.CompareTo(priorHp)<0)RecordVital(new CombatVitalFact(actor.InstanceId,priorHp.Subtract(actor.Hp),false,false,actor.PoisonUntil.CompareTo(from)>0?CombatEventOrigin.Periodic:CombatEventOrigin.StateTransition));
+                    else if(!actor.IsHero&&actor.Hp.CompareTo(priorHp)<0)RecordVital(new CombatVitalFact(actor.InstanceId,priorHp.Subtract(actor.Hp),false,false,poisoned?CombatEventOrigin.Periodic:CombatEventOrigin.StateTransition));
                 }
                 if(wasActive&&!_combat.Active&&EncounterEndedAt<0)EncounterEndedAt=to.Microseconds;
                 _combat.Time=to;
