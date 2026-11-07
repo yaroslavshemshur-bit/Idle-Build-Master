@@ -108,7 +108,7 @@ namespace IBM.Presentation
             bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
-            return ExecuteCommand(command, externalAdvertisement);
+            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand);
         }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)

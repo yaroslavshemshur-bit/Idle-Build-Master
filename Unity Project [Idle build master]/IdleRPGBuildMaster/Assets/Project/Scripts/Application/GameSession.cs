@@ -1438,6 +1438,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition,out GameNumber confirmedTelemetryCost)
         {
             confirmedTelemetryCost=GameNumber.Zero;
+            if(command is ClaimDeveloperGiftCommand)return ClaimDeveloperGift(draft);
             if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
             if(command is ActivateNoAdsCommand noAds)

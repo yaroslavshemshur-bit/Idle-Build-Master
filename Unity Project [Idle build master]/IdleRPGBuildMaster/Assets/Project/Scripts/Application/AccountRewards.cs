@@ -17,6 +17,7 @@ namespace IBM.Application
         public long ActiveTicks, LastHttpsTicks, ActivityThroughUtcTicks;
         public bool LoginEligible, LoginClaimed, ActiveClaimed, ActiveCompleted, ActivityRewardClaimed;
         public bool Initialized = true;
+        public bool DeveloperGiftClaimed;
         public bool TreasuryNotification=>!string.IsNullOrEmpty(Period)&&(!LoginClaimed||!ActiveClaimed);
         public AccountRewards Copy() => (AccountRewards)MemberwiseClone();
         public static readonly long[] StandardThresholds = {1,5,20,50,100};

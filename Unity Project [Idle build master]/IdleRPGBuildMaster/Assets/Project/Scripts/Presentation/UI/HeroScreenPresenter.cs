@@ -64,6 +64,7 @@ namespace IBM.Presentation.UI
             RewardsPanel.Ensure(view,catalog).Bind(value as IRewardsScreenPort);
             view.GetComponent<HeaderRewardView>()?.Bind(view,catalog,value as IRewardsScreenPort,()=>!InputBusy());
             shop=ShopPanel.Ensure(view,catalog);shop.Bind(value as IShopScreenPort);
+            DeveloperPopup.Ensure(view,catalog).Bind(value as IDeveloperGiftPort,shop,()=>!InputBusy());
             CombatBoostView.Ensure(view,catalog).Bind(value,()=>!InputBusy());
             shop.collections.onClick.RemoveAllListeners();shop.collections.onClick.AddListener(()=>SelectTab((int)GameplayPanel.Collections));
             var crystalButton=view.crystals.GetComponent<Button>()??view.crystals.gameObject.AddComponent<Button>();view.crystals.raycastTarget=true;
