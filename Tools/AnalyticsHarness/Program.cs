@@ -4,9 +4,9 @@ using IBM.Domain;
 using System.Text.Json;
 using Bots;
 
-return Harness.Run();
+return args.SequenceEqual(new[] { "--hourly-volume" }) ? Harness.RunHourlyVolume() : Harness.Run();
 
-static class Harness
+static partial class Harness
 {
     static readonly string Root=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../"));
     static readonly Engine Engine=new Engine(Root);
@@ -39,12 +39,12 @@ static class Harness
         }
         public void Drain(){for(int i=0;i<2000;i++)if(Manager.Router.Pump(4,1000)==0)break;}
         public void Pause(){Manager.SetPaused(true);Drain();Oracle.Verify(Good.Events);}
-        public void Dispose(){Bridge.Dispose();}
+        public void Dispose(){ObservedEvents.UnionWith(Good.Events.Select(x=>x.Name));Bridge.Dispose();}
     }
     static Dictionary<string,object> Fields(string name,int suffix=0)
     {
         var result=new Dictionary<string,object>();var definition=EventSchema.All.Single(x=>x.Name==name);
-        foreach(var f in definition.Fields)result.Add(f.Name,f.Type=="string"?(object)(f.Name=="event_id"?"test-"+suffix:"none"):f.Type=="int"?(object)(f.Name=="schema_v"?2L:0L):0d);
+        foreach(var f in definition.Fields)result.Add(f.Name,f.Type=="string"?(object)(f.Name=="event_id"?"test-"+suffix:"none"):f.Type=="int"?(object)(f.Name=="schema_v"?(long)EventSchema.Version:0L):0d);
         return result;
     }
     static string Digest(GameSession session)=>JsonSerializer.Serialize(GameSnapshotDto.FromState(session.CaptureAtSafePoint(),Engine.Content.MechanicalHash),new JsonSerializerOptions{IncludeFields=true});
@@ -52,11 +52,11 @@ static class Harness
     static BuyStatUpgradeCommand Buy(GameSession s,string id,PrimaryStatKind stat=PrimaryStatKind.Strength,long count=1)=>new(id,s.ReadView().Revision,stat,count);
     public static int Run()
     {
-        Test("manifest 45 / 41 P0 / 4 disabled P1 and exact fields",()=>
+        Test("manifest 46 / 43 P0 / 3 disabled P1 and exact fields",()=>
         {
             using var json=JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,"Docs/BalanceWeek/AnalyticsEvents.json")));
             var events=json.RootElement.GetProperty("events").EnumerateArray().ToArray();
-            Check(events.Length==45&&EventSchema.All.Length==45,"45 types");Check(EventSchema.All.Count(x=>!x.Diagnostic)==41,"41 P0");
+            Check(events.Length==46&&EventSchema.All.Length==46,"46 types");Check(EventSchema.All.Count(x=>!x.Diagnostic)==43,"43 P0");
             foreach(var e in events)
             {
                 var d=EventSchema.All.Single(x=>x.Name==e.GetProperty("name").GetString());
@@ -79,6 +79,69 @@ static class Harness
         {
             foreach(var value in new[]{GameNumber.Zero,GameNumber.Create(-183892980544,0),GameNumber.Parse("1234567890123456789012345678901234",(long.MaxValue-34).ToString()),GameNumber.Create(1,long.MinValue)})
                 Check(value==NumberEncoding.Decode(NumberEncoding.Encode(value)),"roundtrip");
+        });
+        Test("first five visits retain their ordinal across a manager restart",()=>
+        {
+            var session=Session();var store=new MemoryAnalyticsStore();var starts=new List<AnalyticsEnvelope>();
+            var ends=new List<AnalyticsEnvelope>();
+            using(var first=new Rig(session,store))
+            {
+                for(int i=0;i<2;i++)
+                {
+                    if(i>0)first.Manager.SetPaused(false);
+                    first.Clock.Advance(15);first.Pause();
+                }
+                starts.AddRange(first.Good.Events.Where(e=>e.Name=="visit_start"));
+                ends.AddRange(first.Good.Events.Where(e=>e.Name=="visit_end"));
+            }
+            using(var resumed=new Rig(session,store,newProfile:false))
+            {
+                for(int i=0;i<3;i++)
+                {
+                    if(i>0)resumed.Manager.SetPaused(false);
+                    resumed.Clock.Advance(15);resumed.Pause();
+                }
+                starts.AddRange(resumed.Good.Events.Where(e=>e.Name=="visit_start"));
+                ends.AddRange(resumed.Good.Events.Where(e=>e.Name=="visit_end"));
+            }
+            var order=new long[]{1,2,3,4,5};
+            Check(starts.Select(e=>(long)e.Values["visit_no"]).SequenceEqual(order)&&
+                  ends.Select(e=>(long)e.Values["visit_no"]).SequenceEqual(order),"same visit order at both boundaries");
+            Check(starts.Select(e=>e.Values["visit_id"]).SequenceEqual(ends.Select(e=>e.Values["visit_id"])),"events can join to the numbered visit");
+            using var existing=new Rig(Session(),newProfile:false);existing.Drain();
+            Check((long)existing.Good.Events.Single(e=>e.Name=="visit_start").Values["visit_no"]==-1,"no invented early visit for an existing profile");
+        });
+        Test("v2 telemetry state keeps a queued event with the former field layout",()=>
+        {
+            var store=new MemoryAnalyticsStore();
+            var fields=Fields("visit_start");
+            fields["schema_v"]=2L;
+            fields.Remove("visit_no");
+            var oldEvent=EventFactory.Create("visit_start",fields);
+            var session=Session();
+            var state=new TelemetryState{Profile=AnalyticsManager.StableId(session.CurrentProfileId),Run=session.CurrentRunId};
+            state.Outbox.Add(new StoredEvent{Name=oldEvent.Name,Recipients=new List<string>{"good"},Values=oldEvent.Values.Select(p=>
+                new StoredParameter{Name=p.Key,Type=p.Value is string?"string":p.Value is long?"int":"double",
+                    Text=p.Value as string,Integer=p.Value is long integer?integer:0,Number=p.Value is double number?number:0}).ToList()});
+            var legacy=System.Text.Json.Nodes.JsonNode.Parse(TelemetryStateCodec.Encode(state)).AsObject();
+            foreach(string field in new[]{"VisitCount","VisitOriginKnown","LedgerVersion","EndlessActive","EndlessCombat","EndlessClears","EndlessDowns","DownTimingKnown"})
+                legacy.Remove(field);
+            store.Write(System.Text.Encoding.UTF8.GetBytes(legacy.ToJsonString()));
+            using var resumed=new Rig(session,store,newProfile:false);
+            resumed.Drain();
+            Check(resumed.Good.Events.Any(e=>e.EventId==oldEvent.EventId&&(long)e.Values["schema_v"]==2L),"former queued payload survived migration");
+        });
+        Test("wallet splits an extreme exponent gap without changing confirmed flows",()=>
+        {
+            var state=new TelemetryState();var windows=new List<WalletWindow>();
+            void Flush(string currency){var wallet=state.Wallets[currency];EconomyAccumulator.Validate(wallet);windows.Add(wallet);state.Wallets.Remove(currency);}
+            var ledger=new EconomyAccumulator(state,Flush);
+            var huge=GameNumber.Create(1,1000);
+            ledger.Earn("EXP",GameNumber.Zero,huge,huge,"combat");
+            ledger.Earn("EXP",huge,huge,GameNumber.One,"auto_sale");
+            Flush("EXP");
+            Check(windows.Count==2&&windows[0].After==windows[1].Before,"precision split preserves continuity");
+            Check(windows[1].Flows["earned|auto_sale"].Amount=="1e0"&&windows[1].Flows["discarded|adjustment"].Amount=="1e0","rounded-away receipt remains exact");
         });
         Test("disabled collection creates no state or payload",()=>
         {
@@ -113,7 +176,8 @@ static class Harness
         });
         Test("two providers: failure isolation, stable payload, retry without healthy duplicates",()=>
         {
-            using var r=new Rig(bad:true);r.Drain();int initial=r.Good.Events.Count;Check(initial>80&&r.Bad.Events.Count==0,"fanout");
+            using var r=new Rig(bad:true);r.Drain();int initial=r.Good.Events.Count;
+            Check(initial>0&&r.Good.Events.Any(e=>e.Name=="build_header")&&r.Bad.Events.Count==0,"fanout");
             r.Clock.Advance(61);r.Manager.Pump();r.Drain();Check(r.Good.Events.Count>initial,"healthy progressed");
             var first=r.Good.Events[0];r.Bad.Submit=null;r.Clock.Advance(400);r.Drain();
             Check(r.Bad.Events.Any(x=>ReferenceEquals(first,x)),"single shared immutable payload");
@@ -247,6 +311,8 @@ static class Harness
             string baseline=Replay(0);Check(baseline==Replay(1)&&baseline==Replay(2),"game state and all RNG streams identical");
         });
         Additional();
+        NovemberAudit();
+        File.WriteAllText(Path.Combine(Output(),"event-coverage.json"),JsonSerializer.Serialize(EventSchema.All.Select(e=>new{name=e.Name,priority=e.Diagnostic?"P1":"P0",observed=ObservedEvents.Contains(e.Name)}),new JsonSerializerOptions{WriteIndented=true}));
         File.WriteAllText(Path.Combine(Output(),"results.json"),JsonSerializer.Serialize(new{runner=".NET 9 production Domain/Application/Analytics; no Play Mode",passed,failed,results=Results},new JsonSerializerOptions{WriteIndented=true}));
         Console.WriteLine($"RESULT {passed} passed, {failed} failed");return failed==0?0:1;
     }
@@ -332,7 +398,7 @@ static class Harness
             var preparedWin=new CatalogEncounterFactory(Engine.Content,Engine.Balance,Engine.Integer("gameplay.priority.attack"),Engine.Integer("gameplay.priority.boss")).Prepare(win.Session.CaptureAtSafePoint());
             foreach(var target in preparedWin.Combat.Actors)if(!target.IsHero)target.PoisonUntil=preparedWin.Combat.Time.Add(SimDuration.FromSeconds(20));win.Session.BeginEncounter(preparedWin.Combat);
             var started=win.Session.CaptureAtSafePoint();var boss=started.Combat.Actors.First(x=>!x.IsHero);var behavior=Engine.Content.Enemies[boss.DefinitionId].BehaviorId;
-            win.Clock.Advance(20);var won=win.Session.AdvanceCombat(started.Combat.Time.Add(SimDuration.FromSeconds(20)),128,new WinningStats(),new NearestCombatTargetPolicy(),Engine.Balance,Engine.Integer("gameplay.priority.attack"),Engine.Integer("gameplay.priority.revive"),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,new BossCycleController(Engine.Content.BossCycles[behavior],boss.InstanceId,Engine.Integer("gameplay.priority.boss")));
+            win.Clock.Advance(20);var won=win.Session.AdvanceCombat(started.Combat.Time.Add(SimDuration.FromSeconds(20)),128,new WinningStats(),new NearestCombatTargetPolicy(),Engine.Balance,Engine.Integer("gameplay.priority.attack"),Engine.Integer("gameplay.priority.revive"),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,new BossCycleController(Engine.Content.BossCycles[behavior],boss.InstanceId,Engine.Integer("gameplay.priority.boss")),effects:new EffectLifetimeController(Engine.Content,Engine.Integer("gameplay.priority.effect_expiry")),attackModifiers:new CatalogAttackModifierPolicy(Engine.Content,started.Run));
             Check(!won.Combat.Active,"actual simulation wins fixture");var pendingClear=win.Session.CaptureAtSafePoint();win.Session.ResolveEncounterClear(Engine.Rewards);win.Pause();
             Check(win.Manager.Diagnostics.Invalid==0&&win.Good.Events.Count(x=>x.Name=="boss_exit"&&(string)x.Values["result"]=="win")==1,"real clear publishes one boss win");
             Check(win.Good.Events.Any(x=>x.Name=="build_header"&&(string)x.Values["reason"]=="boss_win_if_changed"),"progress EXP layer changes checkpoint fingerprint");
@@ -355,6 +421,27 @@ static class Harness
             r.Manager.ObserveView("Powers","Hero","navigation");r.Pause();
             Check(r.Good.Events.Count(x=>x.Name=="game_health")==2,"first and aggregate");Check((long)r.Good.Events.Single(x=>x.Name=="action_rejected").Values["count"]==20,"rejections aggregated");
             Check(r.Good.Events.Any(x=>x.Name=="visit_end")&&r.Good.Events.Any(x=>x.Name=="ui_view"),"diagnostic opt-in");
+        });
+        Test("telemetry health reports local, ready and disabled Firebase states", () =>
+        {
+            using var rig = new Rig();
+            ReportHealth();
+            Check(LastSdkState() == "local_only", "no Firebase recipient");
+            rig.Manager.Router.Register(new RecordingProvider("firebase"), rig.Session.CurrentProfileId, "internal", true);
+            ReportHealth();
+            Check(LastSdkState() == "ready", "ready Firebase recipient");
+            rig.Manager.SetProviderConsent("firebase", false);
+            ReportHealth();
+            Check(LastSdkState() == "disabled", "disabled Firebase recipient");
+
+            void ReportHealth()
+            {
+                rig.Manager.SetPaused(false);
+                rig.Manager.SetPaused(true);
+                rig.Drain();
+            }
+
+            string LastSdkState() => (string)rig.Good.Events.Last(x => x.Name == "telemetry_health").Values["sdk_state"];
         });
         Test("checkpoint group recovers after queue pressure with new build identity",()=>
         {

@@ -17,6 +17,7 @@ namespace IBM.Application.Telemetry
     // Values detached from the mutable simulation. No RNG or save graph is retained.
     public sealed class TelemetryFrame
     {
+        static readonly IReadOnlyDictionary<string,GameNumber> EmptyAffixValues=new ReadOnlyDictionary<string,GameNumber>(new Dictionary<string,GameNumber>());
         public readonly string Profile, Run, Stage, Encounter, OfferId, Phase;
         public readonly string OfflineThroughUtc;
         public readonly long Revision, RunNo, Diamonds, SimMicroseconds;
@@ -37,6 +38,10 @@ namespace IBM.Application.Telemetry
         public readonly double CollectionFactor;
         public readonly double ResetFactor,ProgressFactor,PowerFactor,BoostFactor,TotalFactor;
         public readonly int ProgressTier,AutoSell;
+        public readonly bool Endless;
+        public readonly int EndlessLevel,EndlessCleared,EndlessBest;
+        public readonly double GearFactor;
+        public readonly IReadOnlyDictionary<string,GameNumber> AffixValues;
         public readonly IReadOnlyList<PrimaryParameterData> Primary;
         public readonly DerivedStats Derived;
         public readonly ShopState Shop;
@@ -44,7 +49,8 @@ namespace IBM.Application.Telemetry
         public readonly IReadOnlyDictionary<string,GameNumber> ResetEffects;
         public TelemetryFrame(GameState s, ContentCatalog catalog, bool full,bool checkpoint=true)
         {
-            Profile=s.Account.ProfileId;Run=s.Run.RunId;Stage=s.Run.SelectedStageId.Value;Encounter=s.Combat.EncounterId.Value??"none";
+            Profile=s.Account.ProfileId;Run=s.Run.RunId;Stage=EndlessProgression.Current(s.Run);Encounter=s.Combat.EncounterId.Value??"none";
+            Endless=EndlessContent.IsStage(s.Run.SelectedStageId);EndlessLevel=s.Run.EndlessLevel;EndlessCleared=s.Run.EndlessCleared;EndlessBest=s.Account.EndlessBest;
             Versions=s.Versions;
             OfflineThroughUtc=s.Offline.AccountedThroughUtc;
             Revision=s.Revision;RunNo=s.Account.CompletedRunCount+1;Diamonds=s.Account.Rewards.Balance;
@@ -57,11 +63,12 @@ namespace IBM.Application.Telemetry
             Required=checked((int)StageTraversal.Required(s.Run,stage,s.Account));QueueSize=s.Run.PendingEquipment.Count;
             Active=s.Combat.Active;AutoPush=s.Run.AutoPush;TemporaryCarry=s.Run.TemporaryCarry;
             PendingEventsCount=s.Combat.PendingEvents.Count;
-            StageCompleted=s.Run.CompletedStages.Contains(s.Run.SelectedStageId);
+            StageCompleted=Endless?s.Run.EndlessLevel<=s.Run.EndlessCleared:s.Run.CompletedStages.Contains(s.Run.SelectedStageId);
             var location=catalog.Locations[stage.LocationId];int stageIndex=0;for(int i=0;i<location.StageIds.Count;i++)if(location.StageIds[i]==stage.Id)stageIndex=i;
             s.Run.StageRequiredClears.TryGetValue(stage.Id,out long clears);double fraction=Math.Min(1,(double)clears/Required);
             if(!Boss&&clears>0&&stage.EncounterIds.Count==stage.BaseRequiredEncounters)fraction=(StageTraversal.SourceIndex(stage,Required,clears-1)+1d)/stage.EncounterIds.Count;
             StageDepth=70*(Location-1)+(int)Math.Floor(1+69*Math.Min(1,(stageIndex+fraction)/location.ProgressStageCount));
+            if(Endless)StageDepth=EndlessLevel;
             Phase=s.Combat.Boss.PhaseId.Value??"none";Exp=s.Run.Exp;Rp=s.Account.ResetPoints;
             foreach(var a in s.Combat.Actors)if(a.IsHero){Downed=a.Life==ActorLifeState.Downed;HeroHp=a.Hp;HeroMax=a.MaxHp;}else{EnemyHp=EnemyHp.Add(a.Hp);EnemyMax=EnemyMax.Add(a.MaxHp);}
             Powers=Array.AsReadOnly(s.Run.OwnedPowers.Select(x=>x.Value).OrderBy(x=>x,StringComparer.Ordinal).ToArray());
@@ -73,12 +80,25 @@ namespace IBM.Application.Telemetry
             ResetLevels=new ReadOnlyDictionary<string,long>(s.Account.ResetUpgrades.ToDictionary(x=>x.Key.Value,x=>x.Value));
             ulong candidate=s.Run.PendingEquipment.Count==0?0:s.Run.PendingEquipment[0];
             Gear=Array.AsReadOnly(full?s.Run.Inventory.Where(x=>x.InstanceId==candidate||s.Run.EquippedItems.ContainsValue(x.InstanceId)).Select(x=>x.Copy()).ToArray():Array.Empty<ItemInstanceState>());
+            AffixValues=EmptyAffixValues;
+            if(full&&Gear.Any(item=>item.AffixIds.Length>0))
+            {
+                var affixes=new Dictionary<string,GameNumber>();var generator=EquipmentAffixRules.AffixResolver(catalog);
+                foreach(var item in Gear)for(int i=0;i<item.AffixIds.Length;i++)
+                {
+                    var modifier=EquipmentAffixRules.Amplify(generator.ResolveAffix(item.AffixIds[i],item.ItemLevel),s.Account);
+                    if(catalog.Items[item.DefinitionId].Slot=="Weapon"&&s.Run.OwnedPowers.Contains(new ContentId("N35")))
+                        modifier=CatalogHeroStatSnapshotProvider.ScaleWeaponBonus(modifier,item.WeaponKills);
+                    affixes.Add(item.InstanceId+"/"+i,modifier.Amount);
+                }
+                AffixValues=new ReadOnlyDictionary<string,GameNumber>(affixes);
+            }
             Slots=new ReadOnlyDictionary<string,ulong>(new Dictionary<string,ulong>(s.Run.EquippedItems));
             if(s.Run.EquippedItems.TryGetValue("Weapon",out ulong weapon))foreach(var item in s.Run.Inventory)if(item.InstanceId==weapon){WeaponKills=item.WeaponKills;break;}
             CollectionFactor=CollectionRules.Factor(s.Account,CollectionBonus.Exp);
             ResetFactor=ResetRules.ExpFactor(s.Account).ToBoundedDouble();ProgressFactor=ProgressExpRules.Factor(s.Account).ToBoundedDouble();
             double power=1;foreach(var id in s.Run.OwnedPowers)if(catalog.PowerExpModifiers.TryGetValue(id,out var modifier))power*=modifier.Multiplier.ToBoundedDouble();
-            PowerFactor=power;BoostFactor=CombatBoostRules.Factor(s.Account).ToBoundedDouble();TotalFactor=CollectionFactor*ResetFactor*ProgressFactor*PowerFactor*BoostFactor;
+            PowerFactor=power;BoostFactor=CombatBoostRules.Factor(s.Account).ToBoundedDouble();GearFactor=EquipmentAffixRules.ExpFactor(s.Run,catalog,s.Account).ToBoundedDouble();TotalFactor=CollectionFactor*ResetFactor*ProgressFactor*PowerFactor*BoostFactor*GearFactor;
             ProgressTier=s.Account.ProgressExpTier;AutoSell=s.Account.Shop.AutoSellBelowLevel;Shop=s.Account.Shop.Copy();
             Rewards=s.Account.Rewards.Copy();
             ResetEffects=new ReadOnlyDictionary<string,GameNumber>(full?s.Account.ResetTuning.Upgrades.ToDictionary(d=>d.Id,d=>ResetEffectValue.Resolve(s.Account,d,ResetRules.Level(s.Account,d.Id)).Value):new Dictionary<string,GameNumber>());

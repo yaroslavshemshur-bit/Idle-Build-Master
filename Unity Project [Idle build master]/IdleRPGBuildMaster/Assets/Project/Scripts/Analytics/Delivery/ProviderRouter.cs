@@ -67,13 +67,23 @@ namespace IBM.Analytics
         public int Bytes=>serializedBytes;
         public double OldestAge=>queue.Count==0?0:Math.Max(0,clock.MonotonicSeconds-queue[0].Created);
         public bool HasRecipients=>recipients.Any(x=>x.Enabled);
+        public bool IsReady(string id)
+        {try{return recipients.Any(x=>x.Enabled&&x.Provider.ProviderId==id&&x.Provider.State==ProviderState.Ready);}catch(Exception){return false;}}
+        internal string DescribeState(string id)
+        {
+            var recipient = recipients.Find(x => x.Provider.ProviderId == id);
+            if (recipient == null) return "local_only";
+            if (!recipient.Enabled) return "disabled";
+            try { return recipient.Provider.State.ToString().ToLowerInvariant(); }
+            catch (Exception) { return "unavailable"; }
+        }
         public ProviderRouter(IAnalyticsClock clock,AnalyticsDiagnostics diagnostics){this.clock=clock;this.diagnostics=diagnostics;}
         public void Register(IAnalyticsProvider provider,string profile,string environment,bool enabled)
         {
             if(disposed)throw new ObjectDisposedException(nameof(ProviderRouter));
             if(string.IsNullOrWhiteSpace(provider.ProviderId)||provider.ProviderId.Length>64||recipients.Any(x=>x.Provider.ProviderId==provider.ProviderId)||recipients.Count>=16)throw new ArgumentException("Provider registration");
             if(provider.Capabilities.MaxParameters<25||provider.Capabilities.MaxStringLength<100)throw new ArgumentException("Provider capabilities");
-            if(provider.Capabilities.ProductionDestination&&environment!="prod")throw new ArgumentException("Internal/bot profiles cannot route to production");
+            if(provider.Capabilities.ProductionDestination&&environment!="prod"&&environment!="dev")throw new ArgumentException("Internal/bot profiles cannot route to production");
             var r=new Recipient{Provider=provider,Enabled=enabled};recipients.Add(r);
             try{var context=new ProviderContext(profile,environment,generation,g=>!disposed&&g==generation,PostCompletion);provider.SetCollectionEnabled(enabled);provider.Initialize(in context);}
             catch(Exception){r.Errors++;r.Failures++;r.Next=clock.MonotonicSeconds+1;}

@@ -17,9 +17,20 @@ internal sealed class LocalOracle:IGameTelemetryObserver
     public readonly Dictionary<string,GameNumber> Costs=new();
     public readonly Dictionary<string,string> EndWallets=new();
     public long RawCommittedBatches,HeroAttackAttempts,BossWins,Resets;
+    public long CampaignDowns,CampaignRevives,BossDowns,BossRevives,EndlessDowns,EndlessClears;
+    public double BossRecoveryTotal,BossRecoveryMax;
+    long? lastDownSim;
     public void OnCommitted(in GameFactBatch b)
     {
         RawCommittedBatches++;HeroAttackAttempts+=b.Combat.Attempts;
+        if(b.Kind==GameFactKind.EncounterClear&&b.Before.Endless)EndlessClears++;
+        if(b.Kind==GameFactKind.CombatStep)
+        {
+            if(b.Combat.Life?.Count>0)
+                foreach(var life in b.Combat.Life)ObserveLife(b.Before,life.Down,life.SimMicroseconds);
+            else if(b.Before.Downed!=b.After.Downed)
+                ObserveLife(b.Before,b.After.Downed,b.After.SimMicroseconds);
+        }
         if(b.Kind==GameFactKind.PowerOffer)Offers.Add(b.After.Options.ToArray());
         if(b.Command is ChoosePowerCommand choice)Choices.Add(choice.PowerId.Value);
         if(b.Command is ResolveEquipmentCommand decision)GearDecisions.Add(decision.Sell?"sell":"equip");
@@ -45,6 +56,29 @@ internal sealed class LocalOracle:IGameTelemetryObserver
         EndWallets[b.After.Run+"/EXP"]=NumberEncoding.Encode(b.After.Exp);
         EndWallets[b.After.Run+"/RP"]=NumberEncoding.Encode(b.After.Rp);
         EndWallets[b.After.Run+"/diamonds"]=NumberEncoding.Encode(GameNumber.FromInt64(b.After.Diamonds));
+    }
+    void ObserveLife(TelemetryFrame frame,bool down,long sim)
+    {
+        if(frame.Endless){if(down)EndlessDowns++;return;}
+        if(down)
+        {
+            lastDownSim=sim;
+            if(frame.Boss)BossDowns++;else CampaignDowns++;
+        }
+        else
+        {
+            if(frame.Boss)
+            {
+                BossRevives++;
+                if(lastDownSim.HasValue)
+                {
+                    double recovery=Math.Max(0,(sim-lastDownSim.Value)/1_000_000d);
+                    BossRecoveryTotal+=recovery;BossRecoveryMax=Math.Max(BossRecoveryMax,recovery);
+                }
+            }
+            else CampaignRevives++;
+            lastDownSim=null;
+        }
     }
     public void Verify(IReadOnlyList<AnalyticsEnvelope> events)
     {

@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "status": "IMPLEMENTED_LOCAL_NO_EXTERNAL_SERVICES",
+  "schema_version": 3,
+  "status": "IMPLEMENTED_LOCAL_AND_FIREBASE_ADAPTER",
   "common_parameters": {
     "schema_v": {
       "type": "int",
@@ -111,12 +111,46 @@
         "clock_quality": {
           "type": "string",
           "required": true
+        },
+        "visit_no": {
+          "type": "int",
+          "required": true
         }
       },
-      "total_parameters": 17,
+      "total_parameters": 18,
       "question": "Возвраты, разрывы, отсутствие закрытия прошлой сессии",
       "collection_policy": "all_profiles_no_sampling",
-      "enabled_by_default": true
+      "enabled_by_default": true,
+      "v2_parameters": {
+        "entry": {
+          "type": "string",
+          "required": true
+        },
+        "absence_s": {
+          "type": "double",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "depth": {
+          "type": "int",
+          "required": true
+        },
+        "run_no": {
+          "type": "int",
+          "required": true
+        },
+        "prior_visit_open": {
+          "type": "int",
+          "required": true
+        },
+        "clock_quality": {
+          "type": "string",
+          "required": true
+        }
+      }
     },
     {
       "name": "activity_slice",
@@ -171,9 +205,35 @@
     },
     {
       "name": "visit_end",
-      "priority": "P1",
-      "trigger": "При наблюдаемом уходе в фон; best effort",
+      "priority": "P0",
+      "trigger": "При наблюдаемом уходе в фон или закрытии профиля в первых пяти известных визитах; позднее в диагностическом режиме",
       "parameters": {
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "duration_s": {
+          "type": "double",
+          "required": true
+        },
+        "max_depth": {
+          "type": "int",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "visit_no": {
+          "type": "int",
+          "required": true
+        }
+      },
+      "total_parameters": 15,
+      "question": "Объяснить наблюдаемые выходы; не обязательный конец сессии",
+      "collection_policy": "first_five_known_visits_or_diagnostic_opt_in",
+      "enabled_by_default": true,
+      "v2_parameters": {
         "reason": {
           "type": "string",
           "required": true
@@ -191,10 +251,7 @@
           "required": true
         }
       },
-      "total_parameters": 14,
-      "question": "Объяснить наблюдаемые выходы; не обязательный конец сессии",
-      "collection_policy": "diagnostic_opt_in",
-      "enabled_by_default": false
+      "v2_priority": "P1"
     },
     {
       "name": "tutorial_step",
@@ -571,7 +628,7 @@
     {
       "name": "hero_down",
       "priority": "P0",
-      "trigger": "Устойчивый переход Alive → Downed",
+      "trigger": "Первое падение попытки босса или падение в обычной кампании",
       "parameters": {
         "down_id": {
           "type": "string",
@@ -614,7 +671,7 @@
     {
       "name": "hero_revive",
       "priority": "P0",
-      "trigger": "Фактический переход Downed → Alive",
+      "trigger": "Первое парное восстановление попытки босса или восстановление в обычной кампании",
       "parameters": {
         "down_id": {
           "type": "string",
@@ -647,9 +704,53 @@
       "enabled_by_default": true
     },
     {
+      "name": "endless_slice",
+      "priority": "P0",
+      "trigger": "Вход или запуск в Endless, каждые 10 пройденных уровней, выход из режима и завершение активной части визита",
+      "parameters": {
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "level": {
+          "type": "int",
+          "required": true
+        },
+        "run_cleared": {
+          "type": "int",
+          "required": true
+        },
+        "account_best": {
+          "type": "int",
+          "required": true
+        },
+        "clears": {
+          "type": "int",
+          "required": true
+        },
+        "downs": {
+          "type": "int",
+          "required": true
+        },
+        "active_s": {
+          "type": "double",
+          "required": true
+        },
+        "combat_s": {
+          "type": "double",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "До какого уровня дошли и сколько времени занял отрезок Endless",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true,
+      "introduced_in": 3
+    },
+    {
       "name": "wall_slice",
       "priority": "P0",
-      "trigger": "Во время босса каждые 120 активных секунд и при фоне; для обычного застоя раз в 300 секунд. Сохраняет тренд незаконченной попытки без полного снимка",
+      "trigger": "На боссе каждые 120 активных секунд и при завершении интервала, включая все падения и восстановления; обычный застой каждые 300 секунд",
       "parameters": {
         "wall_id": {
           "type": "string",
@@ -686,12 +787,66 @@
         "attempt_id": {
           "type": "string",
           "required": true
+        },
+        "downs": {
+          "type": "int",
+          "required": true
+        },
+        "revives": {
+          "type": "int",
+          "required": true
+        },
+        "recovery_total_s": {
+          "type": "double",
+          "required": true
+        },
+        "recovery_max_s": {
+          "type": "double",
+          "required": true
         }
       },
-      "total_parameters": 19,
+      "total_parameters": 23,
       "question": "Отличить настоящую стену от медленного успешного боя",
       "collection_policy": "all_profiles_no_sampling",
-      "enabled_by_default": true
+      "enabled_by_default": true,
+      "v2_parameters": {
+        "wall_id": {
+          "type": "string",
+          "required": true
+        },
+        "stage_id": {
+          "type": "string",
+          "required": true
+        },
+        "no_progress_s": {
+          "type": "double",
+          "required": true
+        },
+        "boss_hp_trend": {
+          "type": "string",
+          "required": true
+        },
+        "min_hp_ratio": {
+          "type": "double",
+          "required": true
+        },
+        "downed_share": {
+          "type": "double",
+          "required": true
+        },
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "interval_s": {
+          "type": "double",
+          "required": true
+        },
+        "attempt_id": {
+          "type": "string",
+          "required": true
+        }
+      }
     },
     {
       "name": "build_header",
@@ -915,8 +1070,46 @@
     {
       "name": "build_meta",
       "priority": "P0",
-      "trigger": "Уровни метапрогресса в полном контрольном снимке; включая нулевые reset-уровни",
+      "trigger": "Упакованные секции полного контрольного снимка, включая нулевые значения",
       "parameters": {
+        "build_id": {
+          "type": "string",
+          "required": true
+        },
+        "kind": {
+          "type": "string",
+          "required": true
+        },
+        "chunk_index": {
+          "type": "int",
+          "required": true
+        },
+        "chunk_total": {
+          "type": "int",
+          "required": true
+        },
+        "data_1": {
+          "type": "string",
+          "required": true
+        },
+        "data_2": {
+          "type": "string",
+          "required": true
+        },
+        "data_3": {
+          "type": "string",
+          "required": true
+        },
+        "data_4": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "total_parameters": 18,
+      "question": "Полные reset/shop/collection/boost/progress уровни для равных сравнений",
+      "collection_policy": "all_profiles_no_sampling",
+      "enabled_by_default": true,
+      "v2_parameters": {
         "build_id": {
           "type": "string",
           "required": true
@@ -937,11 +1130,7 @@
           "type": "string",
           "required": true
         }
-      },
-      "total_parameters": 15,
-      "question": "Полные reset/shop/collection/boost/progress уровни для равных сравнений",
-      "collection_policy": "all_profiles_no_sampling",
-      "enabled_by_default": true
+      }
     },
     {
       "name": "power_unlock",

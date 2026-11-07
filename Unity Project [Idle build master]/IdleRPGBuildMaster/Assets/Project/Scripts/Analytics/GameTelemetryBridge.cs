@@ -29,6 +29,8 @@ namespace IBM.Analytics
                 frame=batch.After;state.Stage=frame.Stage;state.RunNo=frame.RunNo;Remember(frame);
             }
         }
+        EconomyAccumulator Economy => new EconomyAccumulator(state,FlushWallet);
+
         void ProcessCommitted(in GameFactBatch batch)
         {
             if(disposed||!collect||!started||batch.After.Profile!=frame.Profile)return;
@@ -36,28 +38,39 @@ namespace IBM.Analytics
             if(batch.Kind==GameFactKind.CombatStep)TickCombat(in batch);else Tick();
             var before=batch.Before;var after=batch.After;var command=batch.Command;
             bool reset=before.Run!=after.Run;
-            bool buildChange=command is BuyStatUpgradeCommand||command is ChoosePowerCommand||command is ResolveEquipmentCommand||command is EquipItemCommand||command is PurchaseResetUpgradeCommand||command is PurchaseShopCommand||command is ClaimCollectionCommand||command is SetAutoSellLevelCommand;
+            bool buildChange=command is BuyStatUpgradeCommand||command is ChoosePowerCommand||command is ResolveEquipmentCommand equipmentChange&&!equipmentChange.Sell||command is EquipItemCommand||command is PurchaseResetUpgradeCommand||command is PurchaseShopCommand||command is ClaimCollectionCommand||command is SetAutoSellLevelCommand||before.Shop.NoAdsOwned!=after.Shop.NoAdsOwned;
             buildChange|=before.Exp!=after.Exp&&after.Powers.Contains("N53")||before.WeaponKills!=after.WeaponKills&&after.Powers.Contains("N35")||before.ProgressTier!=after.ProgressTier||before.BoostFactor!=after.BoostFactor;
             bool statBoundary=command is ChoosePowerCommand||command is ResolveEquipmentCommand||command is EquipItemCommand||reset;
             if(statBoundary)FlushStats();
             string buildBefore=state.Build;
             if(reset)
             {
+                FlushEndless(before,"reset",true);
                 ExitBoss("reset");Checkpoint(before,"reset_commit_before_reset",false);FlushAll("reset");
+                var economy=Economy;
+                var receipt=batch.Reset;
                 // Both ledger rows belong to the old run. Never mix the new EXP wallet into it.
-                EconomyAccumulator.Add(state,"EXP",before.Exp,GameNumber.Zero,"reset_clear",true);
-                EconomyAccumulator.Add(state,"RP",before.Rp,after.Rp,"reset");
+                economy.Add("EXP",before.Exp,GameNumber.Zero,"reset_clear",true);
+                if(receipt!=null)economy.Earn("RP",before.Rp,after.Rp,receipt.Reward,"reset");
+                else economy.Add("RP",before.Rp,after.Rp,"reset");
                 ObserveDiamonds(before,after,command);Rewards(before,after,batch.OperationId,command);FlushEconomy();
-                var receipt=batch.Reset;string carried=string.Join("|",after.Carried);if(carried.Length==0)carried="none";if(carried.Length>100)carried="chunked";
+                string carried=string.Join("|",after.Carried);if(carried.Length==0)carried="none";if(carried.Length>100)carried="chunked";
                 Emit("reset_commit",Parameters.Of("reset_id",StableId(batch.OperationId),"preview_id",state.Preview??"none","next_run_id",after.Run,"run_no",before.RunNo,"depth",before.Depth,"reward",receipt?.Reward??after.Rp.Subtract(before.Rp),"rp_before",before.Rp,"rp_after",after.Rp,"exp_discarded",before.Exp,"carried_ids",carried,"kept_items",receipt?.Equipment.Count(x=>x.Kept)??0,"lost_items",receipt?.Equipment.Count(x=>!x.Kept)??before.Gear.Count,"no_progress_s",state.NoProgress,"previous_max_depth",before.Depth,"build_id",state.Build));
                 frame=after;state.ExpSpent="0e0";state.NoProgress=0;state.Build="none";state.Fingerprint=null;state.FactorFingerprint=null;state.LastCheckpointBuild=null;RunStart("reset",before.Run,before.Depth,before.TemporaryCarry);
             }
             else
             {
-                if(buildChange)ChangeBuild();
-                ObserveEconomy(in batch);
-                if(command is BuyStatUpgradeCommand buy)StatPurchase(before,after,buy,buildBefore,batch.Cost);
-                if(command is ChoosePowerCommand choice)
+                if(!before.Endless)
+                {
+                    if(buildChange)ChangeBuild();
+                    ObserveEconomy(in batch);
+                }
+                if(command is BuyStatUpgradeCommand buy)
+                {
+                    if(before.Endless)state.ExpSpent=AddNumber(state.ExpSpent,batch.Cost);
+                    else StatPurchase(before,after,buy,buildBefore,batch.Cost);
+                }
+                if(!before.Endless&&command is ChoosePowerCommand choice)
                     Emit("power_choice",Parameters.Of("offer_id",StableId(before.OfferId),"power_id",choice.PowerId.Value,"option_index",IndexOf(before.Options,choice.PowerId.Value),"decision_s",Math.Max(0,state.AccountActive-state.OfferAt),"source",choice.OperationId.StartsWith("recall.",StringComparison.Ordinal)?"recall":before.OfferSource,"depth",before.Depth,"location",before.Location,"build_before",buildBefore,"build_after",state.Build,"owned_count",after.Powers.Count,"exp_unspent",after.Exp,"exp_spent_total",state.ExpSpent));
                 if(command is PurchaseResetUpgradeCommand purchase)
                 {
@@ -66,13 +79,13 @@ namespace IBM.Analytics
                 }
                 if(command is PurchaseShopCommand shop&&after.Diamonds<before.Diamonds)
                     Emit("shop_purchase",Parameters.Of("purchase_id",StableId(batch.OperationId),"product_id",shop.Quote.Product,"count",after.Shop.Level(shop.Quote.Product)-before.Shop.Level(shop.Quote.Product),"cost",before.Diamonds-after.Diamonds,"wallet_before",before.Diamonds,"wallet_after",after.Diamonds,"level_after",after.Shop.Level(shop.Quote.Product)));
-                if(command is ResolveEquipmentCommand equipment)GearDecision(in batch,equipment.CandidateId,equipment.Sell?"sell":"equip",buildBefore);
-                if(command is EquipItemCommand equip)GearDecision(in batch,equip.ItemInstanceId,"equip",buildBefore);
-                if(batch.Kind==GameFactKind.PowerOffer){state.OfferPool=batch.OfferPool;Offer(after,false);}
+                if(!before.Endless&&command is ResolveEquipmentCommand equipment)GearDecision(in batch,equipment.CandidateId,equipment.Sell?"sell":"equip",buildBefore);
+                if(!before.Endless&&command is EquipItemCommand equip)GearDecision(in batch,equip.ItemInstanceId,"equip",buildBefore);
+                if(!after.Endless&&batch.Kind==GameFactKind.PowerOffer){state.OfferPool=batch.OfferPool;Offer(after,false);}
                 if(batch.Kind==GameFactKind.EncounterStart)
                 {
                     if(state.Boss!=null)ExitBoss("restarted");
-                    if(after.Boss)EnterBoss(after);
+                    if(after.Boss&&!before.Endless)EnterBoss(after);
                 }
                 if(batch.Kind==GameFactKind.CombatStep)
                 {
@@ -80,7 +93,13 @@ namespace IBM.Analytics
                     if(batch.Combat.Life!=null&&batch.Combat.Life.Count>0)foreach(var life in batch.Combat.Life)HeroLifecycleFact(before,life);
                     else HeroLifecycle(before,after);
                 }
-                if(batch.Kind==GameFactKind.EncounterClear)
+                if(batch.Kind==GameFactKind.EncounterClear&&before.Endless)
+                {
+                    state.EndlessClears++;
+                    if(after.EndlessCleared/10>before.EndlessCleared/10)
+                        FlushEndless(after,"milestone");
+                }
+                else if(batch.Kind==GameFactKind.EncounterClear)
                 {
                     state.Clears++;state.Skipped+=batch.Skipped;
                     if(before.Boss){if(state.Boss==null)RecoveredBossWin(before,after);else ExitBoss("win",after);}
@@ -92,21 +111,39 @@ namespace IBM.Analytics
                     }
                     if(!before.WorldComplete&&after.WorldComplete)Milestone("world_complete",after.Depth,after.Location,after.RunNo,after.Depth>before.AccountDepth);
                 }
-                if(before.Stage!=after.Stage||before.AutoPush!=after.AutoPush)
+                if(before.Endless!=after.Endless)
+                {
+                    if(after.Endless)
+                    {
+                        ExitBoss("leave_stage");FlushAll("endless_enter");
+                        FlushEndless(after,"enter",true);
+                    }
+                    else
+                    {
+                        FlushEndless(before,"leave",true);
+                        ChangeBuild();Checkpoint(after,"campaign_return_from_endless",false);
+                        if(after.Boss&&after.Active)EnterBoss(after);
+                    }
+                    state.NoProgress=state.OrdinaryWallSeconds=0;
+                    state.DownTimingKnown=false;state.DownId=null;
+                    state.Stage=after.Stage;state.Mode=after.AutoPush?"push":"farm";
+                }
+                else if(!after.Endless&&(before.Stage!=after.Stage||before.AutoPush!=after.AutoPush))
                 {
                     if(state.Boss!=null)ExitBoss("leave_stage");FlushStage();state.Stage=after.Stage;state.Mode=after.AutoPush?"push":"farm";
                     if(before.Location!=after.Location)Milestone("location_enter",after.StageDepth,after.Location,after.RunNo,batch.NewLocationAccountFirst);
                 }
-                frame=after;Factors(after);
+                frame=after;if(!after.Endless)Factors(after);
             }
-            foreach(string id in batch.Unlocked)
-                Emit("power_unlock",Parameters.Of("power_id",id,"condition_id",id,"depth",after.Depth,"location",after.Location,"source",batch.Kind.ToString()));
+            if(!after.Endless)
+                foreach(string id in batch.Unlocked)
+                    Emit("power_unlock",Parameters.Of("power_id",id,"condition_id",id,"depth",after.Depth,"location",after.Location,"source",batch.Kind.ToString()));
             Collections(before,after,batch.OperationId);
             OfflineAndAds(in batch);
-            if(!reset)Rewards(before,after,batch.OperationId,command);
+            if(!reset)Rewards(before,after,batch.OperationId,command,DailyAdGranted(in batch));
             state.RecentOperations.Add(batch.OperationId);if(state.RecentOperations.Count>1024)state.RecentOperations.RemoveAt(0);
             Remember(after);
-            if(reset||command is ClaimCollectionCommand||command is PurchaseShopCommand||command is PurchaseResetUpgradeCommand)SaveState();
+            if(reset||before.Endless!=after.Endless||command is ClaimCollectionCommand||command is PurchaseShopCommand||command is PurchaseResetUpgradeCommand)SaveState();
         }
         static int IndexOf(IReadOnlyList<string> values,string value){for(int i=0;i<values.Count;i++)if(values[i]==value)return i;return -1;}
         void Milestone(string kind,int depth,int location,long run,bool first)
@@ -152,44 +189,52 @@ namespace IBM.Analytics
         void ObserveEconomy(in GameFactBatch batch)
         {
             var before=batch.Before;var after=batch.After;var c=batch.Command;
+            var economy=Economy;
             string exp=c is BuyStatUpgradeCommand?"stat_buy":c is ResolveEquipmentCommand?"manual_sale":c is ClaimOfflineRewardCommand||c is AdvertisementCommand?"offline":batch.Kind==GameFactKind.CombatStep||batch.Kind==GameFactKind.EncounterClear?"combat":"adjustment";
-            if(c is BuyStatUpgradeCommand)EconomyAccumulator.Spend(state,"EXP",before.Exp,after.Exp,batch.Cost,"stat_buy");
+            if(c is BuyStatUpgradeCommand)economy.Spend("EXP",before.Exp,after.Exp,batch.Cost,"stat_buy");
             else if(batch.Kind==GameFactKind.EncounterClear||batch.AdsAfter.PaidSettlementSequence>batch.AdsBefore.PaidSettlementSequence)
             {
-                var sale=GameNumber.Zero;foreach(var item in batch.Items)if(!batch.RetainedItems.Contains(item.InstanceId))sale=sale.Add(EquipmentSaleRules.Quote(item.ItemLevel));
+                var sale=GameNumber.Zero;foreach(var item in batch.Items)if(!batch.RetainedItems.Contains(item.InstanceId))sale=sale.Add(EquipmentSaleRules.Quote(item));
                 // GrantOfflineReward credits EXP before receiving items; encounter clear does the reverse.
                 if(batch.Kind==GameFactKind.EncounterClear)
                 {
-                    var middle=before.Exp.Add(sale);EconomyAccumulator.Earn(state,"EXP",before.Exp,middle,sale,"auto_sale");EconomyAccumulator.Earn(state,"EXP",middle,after.Exp,batch.GrantedExp,"combat");
+                    var middle=before.Exp.Add(sale);economy.Earn("EXP",before.Exp,middle,sale,"auto_sale");economy.Earn("EXP",middle,after.Exp,batch.GrantedExp,"combat");
                 }
                 else
                 {
-                    var middle=before.Exp.Add(batch.GrantedExp);EconomyAccumulator.Earn(state,"EXP",before.Exp,middle,batch.GrantedExp,"offline");EconomyAccumulator.Earn(state,"EXP",middle,after.Exp,sale,"auto_sale");
+                    var middle=before.Exp.Add(batch.GrantedExp);economy.Earn("EXP",before.Exp,middle,batch.GrantedExp,"offline");economy.Earn("EXP",middle,after.Exp,sale,"auto_sale");
                 }
             }
             else if(batch.Kind==GameFactKind.CombatStep)
             {
-                var middle=before.Exp.Subtract(batch.Combat.Expense);EconomyAccumulator.Spend(state,"EXP",before.Exp,middle,batch.Combat.Expense,"power_life");EconomyAccumulator.Earn(state,"EXP",middle,after.Exp,batch.GrantedExp,"combat");
+                var middle=before.Exp.Subtract(batch.Combat.Expense);economy.Spend("EXP",before.Exp,middle,batch.Combat.Expense,"power_life");economy.Earn("EXP",middle,after.Exp,batch.GrantedExp,"combat");
             }
-            else EconomyAccumulator.Add(state,"EXP",before.Exp,after.Exp,exp);
-            if(c is PurchaseResetUpgradeCommand)EconomyAccumulator.Spend(state,"RP",before.Rp,after.Rp,batch.Cost,"reset_upgrade");
-            else EconomyAccumulator.Add(state,"RP",before.Rp,after.Rp,c is PurchaseShopCommand?"shop":"adjustment");
+            else if(c is ResolveEquipmentCommand decision&&decision.Sell)
+            {
+                var sold=before.Gear.FirstOrDefault(item=>item.InstanceId==decision.CandidateId);
+                if(sold==null)throw new InvalidOperationException("Missing confirmed sold item");
+                economy.Earn("EXP",before.Exp,after.Exp,EquipmentSaleRules.Quote(sold),"manual_sale");
+            }
+            else economy.Add("EXP",before.Exp,after.Exp,exp);
+            if(c is PurchaseResetUpgradeCommand)economy.Spend("RP",before.Rp,after.Rp,batch.Cost,"reset_upgrade");
+            else economy.Add("RP",before.Rp,after.Rp,c is PurchaseShopCommand?"shop":"adjustment");
             ObserveDiamonds(before,after,c);
         }
         void ObserveDiamonds(TelemetryFrame before,TelemetryFrame after,GameCommand command)
         {
+            var economy=Economy;
             long track=RewardRows(before.Rewards,after.Rewards).Sum(x=>x.Amount);
             var middle=GameNumber.FromInt64(before.Diamonds).Add(GameNumber.FromInt64(track));
-            EconomyAccumulator.Add(state,"diamonds",GameNumber.FromInt64(before.Diamonds),middle,"reward");
+            economy.Add("diamonds",GameNumber.FromInt64(before.Diamonds),middle,"reward");
             long cashback=0;
             foreach(var current in after.Collections)
             {
                 if(current.Id!="C025")continue;var previous=before.Collections.First(x=>x.Id==current.Id);var d=CollectionRules.Find(current.Id);
                 for(int tier=previous.Claimed+1;tier<=current.Claimed;tier++)cashback+=d.Rewards[tier-1].Crystals;
             }
-            if(cashback>0){var next=middle.Add(GameNumber.FromInt64(cashback));EconomyAccumulator.Add(state,"diamonds",middle,next,"cashback");middle=next;}
-            string reason=command is PurchaseShopCommand?"shop":command is ClaimCollectionCommand?"collection":command is RewardTimeCommand reward&&reward.Claim==2?"online":command is RewardTimeCommand?"daily":command is AdvertisementCommand?"ad":"adjustment";
-            EconomyAccumulator.Add(state,"diamonds",middle,GameNumber.FromInt64(after.Diamonds),reason);
+            if(cashback>0){var next=middle.Add(GameNumber.FromInt64(cashback));economy.Add("diamonds",middle,next,"cashback");middle=next;}
+            string reason=command is PurchaseShopCommand?"shop":command is ClaimCollectionCommand?"collection":command is RewardTimeCommand reward&&reward.Claim==3?"online":command is RewardTimeCommand?"daily":command is AdvertisementCommand||command is StartAdvertisementCommand?"ad":"adjustment";
+            economy.Add("diamonds",middle,GameNumber.FromInt64(after.Diamonds),reason);
         }
         void GearFound(TelemetryFrame value,ItemInstanceState item,string source,bool retained)
         {
@@ -201,7 +246,7 @@ namespace IBM.Analytics
         {
             var before=batch.Before;var after=batch.After;var item=before.Gear.FirstOrDefault(x=>x.InstanceId==instance);if(item==null){Diagnostics.Invalid++;return;}
             string slot=catalog.Items[item.DefinitionId].Slot;before.Slots.TryGetValue(slot,out ulong replaced);var old=before.Gear.FirstOrDefault(x=>x.InstanceId==replaced);
-            Emit("gear_decision",Parameters.Of("decision_id",StableId(batch.OperationId),"action",action,"item_id",item.DefinitionId.Value,"slot",slot,"rarity",(int)item.Rarity,"item_level",item.ItemLevel,"source_location",SourceLocation(item),"replaced_id",old?.DefinitionId.Value??"none","build_before",buildBefore,"build_after",state.Build,"exp_sale",action=="sell"?after.Exp.Subtract(before.Exp):GameNumber.Zero,"queue_size",after.QueueSize,"item_token",StableId(before.Profile+"/item/"+instance),"replaced_token",old==null?"none":StableId(before.Profile+"/item/"+old.InstanceId)));
+            Emit("gear_decision",Parameters.Of("decision_id",StableId(batch.OperationId),"action",action,"item_id",item.DefinitionId.Value,"slot",slot,"rarity",(int)item.Rarity,"item_level",item.ItemLevel,"source_location",SourceLocation(item),"replaced_id",old?.DefinitionId.Value??"none","build_before",buildBefore,"build_after",state.Build,"exp_sale",action=="sell"?EquipmentSaleRules.Quote(item):GameNumber.Zero,"queue_size",after.QueueSize,"item_token",StableId(before.Profile+"/item/"+instance),"replaced_token",old==null?"none":StableId(before.Profile+"/item/"+old.InstanceId)));
             if(action=="equip")EmitDraftGroup(new BuildCheckpointBuilder(catalog).Gear(after,state.Build,item,slot));
         }
         int SourceLocation(ItemInstanceState item)=>Array.IndexOf(catalog.Locations.Keys.OrderBy(x=>x.Value,StringComparer.Ordinal).ToArray(),item.SourceLocationId)+1;
@@ -212,22 +257,43 @@ namespace IBM.Analytics
         }
         void HeroLifecycle(TelemetryFrame before,TelemetryFrame after)
         {
-            if(!before.Downed&&after.Downed)
-            {
-                state.DownId=NewId()??"none";state.DownAt=state.AccountActive;state.Downs++;if(state.Boss!=null)state.Boss.Downs++;
-                Emit("hero_down",Parameters.Of("down_id",state.DownId,"attempt_id",CurrentAttemptId,"stage_id",before.Stage,"build_id",state.Build,"cause","combat","enemy_id","none","combat_s",state.Boss?.Active??state.StageCombat,"recovery_eta_s",-1d));
-            }
-            else if(before.Downed&&!after.Downed)
-                Emit("hero_revive",Parameters.Of("down_id",state.DownId??"none","source","regeneration","elapsed_s",Math.Max(0,state.AccountActive-state.DownAt),"stage_id",before.Stage,"attempt_id",CurrentAttemptId,"hp_ratio",Ratio(after.HeroHp,after.HeroMax)));
+            if(before.Downed!=after.Downed)
+                HeroLifecycleFact(before,new CombatLifeFact(after.Downed,after.SimMicroseconds,after.HeroHp,after.HeroMax,-1d));
         }
         void HeroLifecycleFact(TelemetryFrame before,CombatLifeFact fact)
         {
+            if(before.Endless)
+            {
+                if(fact.Down)state.EndlessDowns++;
+                return;
+            }
+            var boss=state.Boss;
             if(fact.Down)
             {
-                state.DownId=NewId()??"none";state.DownAt=state.AccountActive;state.DownSim=fact.SimMicroseconds;state.Downs++;if(state.Boss!=null)state.Boss.Downs++;
-                Emit("hero_down",Parameters.Of("down_id",state.DownId,"attempt_id",CurrentAttemptId,"stage_id",before.Stage,"build_id",state.Build,"cause","combat","enemy_id","none","combat_s",state.Boss?.Active??state.StageCombat,"recovery_eta_s",fact.RecoveryEta));
+                state.DownSim=fact.SimMicroseconds;
+                state.DownTimingKnown=true;
+                state.Downs++;
+                if(boss!=null)
+                {
+                    boss.WallDowns++;
+                    if(++boss.Downs>1)return;
+                }
+                state.DownId=NewId()??"none";
+                Emit("hero_down",Parameters.Of("down_id",state.DownId,"attempt_id",CurrentAttemptId,"stage_id",before.Stage,"build_id",state.Build,"cause","combat","enemy_id","none","combat_s",boss?.Active??state.StageCombat,"recovery_eta_s",fact.RecoveryEta));
             }
-            else Emit("hero_revive",Parameters.Of("down_id",state.DownId??"none","source","regeneration","elapsed_s",Math.Max(0,(fact.SimMicroseconds-state.DownSim)/1000000d),"stage_id",before.Stage,"attempt_id",CurrentAttemptId,"hp_ratio",Ratio(fact.Hp,fact.MaxHp)));
+            else
+            {
+                double elapsed=state.DownTimingKnown?Math.Max(0,(fact.SimMicroseconds-state.DownSim)/1000000d):-1d;
+                state.DownTimingKnown=false;
+                if(boss!=null)
+                {
+                    boss.WallRevives++;
+                    boss.WallRecoveryTotal+=Math.Max(0,elapsed);
+                    boss.WallRecoveryMax=Math.Max(boss.WallRecoveryMax,elapsed);
+                    if(boss.Downs!=1)return;
+                }
+                Emit("hero_revive",Parameters.Of("down_id",state.DownId??"none","source","regeneration","elapsed_s",elapsed,"stage_id",before.Stage,"attempt_id",CurrentAttemptId,"hp_ratio",Ratio(fact.Hp,fact.MaxHp)));
+            }
         }
         void Collections(TelemetryFrame before,TelemetryFrame after,string operation)
         {
@@ -236,19 +302,20 @@ namespace IBM.Analytics
                 var previous=before.Collections.First(x=>x.Id==current.Id);var definition=CollectionRules.Find(current.Id);
                 for(int tier=previous.Earned+1;tier<=current.Earned;tier++)
                 {
-                    var reward=definition.Rewards[tier-1];string key=current.Id+"/"+tier;if(state.EarnedAt.Count<256)state.EarnedAt[key]=state.AccountActive;
-                    Emit("collection_earned",Parameters.Of("collection_id",current.Id,"tier",tier,"counter",current.Counter,"target",definition.Thresholds[tier-1],"rules_v",4,"reward_kind",reward.Bonus.ToString(),"reward_value",reward.Bonus==CollectionBonus.Crystals?GameNumber.FromInt64(reward.Crystals):reward.NumberFactor));
+                    var reward=definition.RewardAt(tier);string key=current.Id+"/"+tier;if(state.EarnedAt.Count<256)state.EarnedAt[key]=state.AccountActive;
+                    if(!after.Endless||current.Id=="END")
+                        Emit("collection_earned",Parameters.Of("collection_id",current.Id,"tier",tier,"counter",current.Counter,"target",definition.ThresholdAt(tier),"rules_v",CollectionRules.Version,"reward_kind",reward.Bonus.ToString(),"reward_value",reward.Bonus==CollectionBonus.Crystals?GameNumber.FromInt64(reward.Crystals):reward.NumberFactor));
                 }
                 for(int tier=previous.Claimed+1;tier<=current.Claimed;tier++)
                 {
-                    var reward=definition.Rewards[tier-1];string key=current.Id+"/"+tier;bool known=state.EarnedAt.TryGetValue(key,out double earnedAt);
-                    Emit("collection_claim",Parameters.Of("claim_id",StableId(operation+"/"+key),"collection_id",current.Id,"tier",tier,"reward_kind",reward.Bonus.ToString(),"reward_value",reward.Bonus==CollectionBonus.Crystals?GameNumber.FromInt64(reward.Crystals):reward.NumberFactor,"rules_v",4,"wait_active_s",known?Math.Max(0,state.AccountActive-earnedAt):-1d,"total_exp_factor",after.CollectionFactor));state.EarnedAt.Remove(key);
+                    var reward=definition.RewardAt(tier);string key=current.Id+"/"+tier;bool known=state.EarnedAt.TryGetValue(key,out double earnedAt);
+                    Emit("collection_claim",Parameters.Of("claim_id",StableId(operation+"/"+key),"collection_id",current.Id,"tier",tier,"reward_kind",reward.Bonus.ToString(),"reward_value",reward.Bonus==CollectionBonus.Crystals?GameNumber.FromInt64(reward.Crystals):reward.NumberFactor,"rules_v",CollectionRules.Version,"wait_active_s",known?Math.Max(0,state.AccountActive-earnedAt):-1d,"total_exp_factor",after.CollectionFactor));state.EarnedAt.Remove(key);
                 }
-                if(DiagnosticsEnabled)
+                if(DiagnosticsEnabled&&!after.Endless)
                 {
-                    for(int tier=previous.Earned+1;tier<=Math.Min(current.Earned+1,definition.Thresholds.Count);tier++)
+                    for(int tier=previous.Earned+1;tier<=Math.Min(current.Earned+1,definition.Repeats?current.Earned+1:definition.Thresholds.Count);tier++)
                     {
-                        ProgressComponent(current.Id,tier,"main",previous.Counter,current.Counter,definition.Thresholds[tier-1]);
+                        ProgressComponent(current.Id,tier,"main",previous.Counter,current.Counter,definition.ThresholdAt(tier));
                         if(definition.SecondaryThresholds!=null)ProgressComponent(current.Id,tier,"secondary",previous.Secondary,current.Secondary,definition.SecondaryThresholds[tier-1]);
                     }
                 }
@@ -257,7 +324,7 @@ namespace IBM.Analytics
         void ProgressComponent(string collection,int tier,string component,long before,long after,long target)
         {
             foreach(int percent in new[]{25,50,75})if(before<(decimal)target*percent/100&&after>=(decimal)target*percent/100)
-                Emit("collection_progress",Parameters.Of("collection_id",collection,"tier",tier,"fraction",Math.Min(1,(double)after/target),"counter",after,"target",target,"rules_v",4,"component_id",component));
+                Emit("collection_progress",Parameters.Of("collection_id",collection,"tier",tier,"fraction",percent/100d,"counter",after,"target",target,"rules_v",CollectionRules.Version,"component_id",component));
         }
         void OfflineAndAds(in GameFactBatch batch)
         {
@@ -275,29 +342,39 @@ namespace IBM.Analytics
                 {
                     double multiplier=batch.Command is AdvertisementCommand||batch.Command is StartAdvertisementCommand?2:1;
                     Emit("offline_claim",Parameters.Of("settlement_id",StableId(o.SettlementId),"exp_granted",batch.GrantedExp,"items_granted",batch.Items.Count,"mode",multiplier==2?"double":"normal","eligible_s",(double)o.EligibleSeconds,"multiplier",multiplier));
-                    foreach(var item in batch.Items)GearFound(after,item,"offline",batch.RetainedItems.Contains(item.InstanceId));
+                    if(!after.Endless)foreach(var item in batch.Items)GearFound(after,item,"offline",batch.RetainedItems.Contains(item.InstanceId));
                 }
             }
-            if(batch.Command is StartAdvertisementCommand start&&current.Attempt!=null)
+            if(batch.Command is StartAdvertisementCommand start&&!start.WithoutVideo&&current.Attempt!=null&&current.Attempt.Id!=old.Attempt?.Id)
                 Ad(current.Attempt,"request","pending",false);
-            if(batch.Command is AdvertisementCommand ad&&current.Attempt!=null)
+            if(batch.Command is AdvertisementCommand ad&&current.Attempt!=null&&current.Attempt.State!=old.Attempt?.State)
             {
-                string phase=ad.Action==AdvertisementAction.BeginChecking?"shown":ad.Outcome==AdvertisementOutcome.VerifiedSuccess?"completed":"failed";
-                Ad(current.Attempt,phase,ad.Outcome.ToString(),false);
-                bool granted=current.PaidSettlementSequence>old.PaidSettlementSequence||after.TemporaryCarry&&!batch.Before.TemporaryCarry||after.HeroHp.CompareTo(batch.Before.HeroHp)>0||current.CombatBoostExpiresUtcTicks>old.CombatBoostExpiresUtcTicks;
+                string phase=current.Attempt.State==AdvertisementState.Checking?"checking":current.Attempt.State==AdvertisementState.Succeeded?"completed":current.Attempt.State==AdvertisementState.Abandoned?"abandoned":"failed";
+                Ad(current.Attempt,phase,current.Attempt.State.ToString(),false);
+                bool granted=current.PaidSettlementSequence>old.PaidSettlementSequence||after.TemporaryCarry&&!batch.Before.TemporaryCarry||after.HeroHp.CompareTo(batch.Before.HeroHp)>0||current.CombatBoostExpiresUtcTicks>old.CombatBoostExpiresUtcTicks||DailyAdGranted(in batch);
                 if(ad.Outcome==AdvertisementOutcome.VerifiedSuccess&&ad.Action==AdvertisementAction.Resolve&&granted)Ad(current.Attempt,"rewarded","success",true);
             }
+            if(batch.Command is StartAdvertisementCommand bypass&&bypass.WithoutVideo)
+                Emit("ad_flow",Parameters.Of("ad_attempt_id",StableId(batch.OperationId),"placement",bypass.Placement,"phase","rewarded","provider","no_ads","outcome","bypassed","reward_kind",bypass.Placement,"reward_value",bypass.Placement=="daily.crystals"?GameNumber.FromInt64(10):bypass.Placement=="offline.exp"?batch.GrantedExp:GameNumber.Zero,"error_code","none","simulated",false));
+        }
+        static bool DailyAdGranted(in GameFactBatch batch)
+        {
+            if(batch.After.Diamonds<=batch.Before.Diamonds)return false;
+            return batch.Command is StartAdvertisementCommand start&&start.WithoutVideo&&start.Placement=="daily.crystals"||
+                batch.Command is AdvertisementCommand ad&&ad.Action==AdvertisementAction.Resolve&&ad.Outcome==AdvertisementOutcome.VerifiedSuccess&&batch.AdsAfter.Attempt?.Placement=="daily.crystals";
         }
         void Ad(AdvertisementAttempt attempt,string phase,string outcome,bool rewarded)
         {
-            Emit("ad_flow",Parameters.Of("ad_attempt_id",StableId(attempt.Id),"placement",attempt.Placement,"phase",phase,"provider","unconfigured","outcome",outcome,"reward_kind",attempt.Placement,"reward_value",rewarded?attempt.Reward?.Exp??GameNumber.Zero:GameNumber.Zero,"error_code","none","simulated",environment!="prod"));
+            Emit("ad_flow",Parameters.Of("ad_attempt_id",StableId(attempt.Id),"placement",attempt.Placement,"phase",phase,"provider","unconfigured","outcome",outcome,"reward_kind",attempt.Placement,"reward_value",rewarded?(attempt.Placement=="daily.crystals"?GameNumber.FromInt64(10):attempt.Reward?.Exp.Add(attempt.Reward.Exp)??GameNumber.Zero):GameNumber.Zero,"error_code","none","simulated",environment!="prod"));
         }
-        void Rewards(TelemetryFrame before,TelemetryFrame after,string operation,GameCommand command)
+        void Rewards(TelemetryFrame before,TelemetryFrame after,string operation,GameCommand command,bool dailyAdGranted=false)
         {
             foreach(var row in RewardRows(before.Rewards,after.Rewards))
                 Emit("reward_claim",Parameters.Of("claim_id",StableId(operation+"/"+row.Track+"/"+row.Tier),"track_id",row.Track,"tier",row.Tier,"amount",row.Amount,"currency","diamonds","source","reward"));
-            if(command is RewardTimeCommand reward&&reward.Claim>0&&after.Diamonds>before.Diamonds)
+            if(command is RewardTimeCommand reward&&(reward.Claim==1||reward.Claim==3)&&after.Diamonds>before.Diamonds)
                 Emit("reward_claim",Parameters.Of("claim_id",StableId(operation),"track_id",reward.Claim==1?"daily":"online","tier",1,"amount",after.Diamonds-before.Diamonds-RewardRows(before.Rewards,after.Rewards).Sum(x=>x.Amount),"currency","diamonds","source",reward.Claim==1?"daily":"online"));
+            if(dailyAdGranted)
+                Emit("reward_claim",Parameters.Of("claim_id",StableId(operation),"track_id","daily_ad","tier",1,"amount",after.Diamonds-before.Diamonds-RewardRows(before.Rewards,after.Rewards).Sum(x=>x.Amount),"currency","diamonds","source",command is StartAdvertisementCommand bypass&&bypass.WithoutVideo?"no_ads":"ad"));
         }
         readonly struct RewardRow
         {

@@ -87,9 +87,13 @@ namespace IBM.Analytics
     public static class EventFactory
     {
         static readonly Dictionary<string,EventDefinition> schema=EventSchema.All.ToDictionary(x=>x.Name,StringComparer.Ordinal);
+        static readonly Dictionary<string,EventDefinition> legacy=EventSchema.ChangedSinceV2.ToDictionary(x=>x.Name,StringComparer.Ordinal);
         public static AnalyticsEnvelope Create(string name,IDictionary<string,object> values)
         {
             if(!schema.TryGetValue(name,out var definition)||name.Length>40)throw new ArgumentException("Unknown event: "+name);
+            if(!values.TryGetValue("schema_v",out var version)||!(version is long v)||
+                (v!=EventSchema.Version&&(v!=2||name=="endless_slice")))throw new ArgumentException("Schema version");
+            if(v==2&&legacy.TryGetValue(name,out var oldDefinition))definition=oldDefinition;
             if(values.Count>25||values.Count!=definition.Fields.Count)throw new ArgumentException("Wrong parameter count: "+name);
             foreach(var field in definition.Fields)
             {
@@ -98,7 +102,6 @@ namespace IBM.Analytics
                     field.Type=="int"?value is long:value is double d&&!double.IsNaN(d)&&!double.IsInfinity(d);
                 if(!valid)throw new ArgumentException("Invalid "+name+"."+field.Name);
             }
-            if((long)values["schema_v"]!=2)throw new ArgumentException("Schema version");
             return new AnalyticsEnvelope(name,definition.Diagnostic,values);
         }
     }

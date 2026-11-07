@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using IBM.Application;
@@ -30,9 +31,8 @@ namespace IBM.Analytics
             result.Add(new EventDraft("build_gear",Parameters.Of("build_id",build,"slot",slot,"item_id",item?.DefinitionId.Value??"none","item_token",token,"item_level",item?.ItemLevel??0,"rarity",(int)(item?.Rarity??ItemRarity.None),"affix_ids",item==null?"none":List(item.AffixIds.Select(x=>x.Value)),"named_effect",definition==null?"none":List(definition.EffectIds.Select(x=>x.Value)),"affix_count",item?.AffixIds.Length??0)));
             if(item!=null&&item.AffixIds.Length>0)
             {
-                var generator=new ProceduralGearGenerator(catalog,catalog.Balance);
                 for(int i=0;i<item.AffixIds.Length;i++)
-                    result.Add(new EventDraft("build_affix",Parameters.Of("build_id",build,"item_token",token,"affix_index",i,"affix_id",item.AffixIds[i].Value,"value",generator.ResolveAffix(item.AffixIds[i],item.ItemLevel).Amount)));
+                    result.Add(new EventDraft("build_affix",Parameters.Of("build_id",build,"item_token",token,"affix_index",i,"affix_id",item.AffixIds[i].Value,"value",frame.AffixValues[item.InstanceId+"/"+i])));
             }
             return result;
         }
@@ -40,6 +40,7 @@ namespace IBM.Analytics
         {
             if(frame.Primary.Count!=4)throw new InvalidOperationException("Checkpoint needs permanent stat projection");
             var rows=new List<EventDraft>();var chunks=new List<string>();var chunk=new List<string>();int chars=0;
+            var meta=new Dictionary<string,List<string>>(StringComparer.Ordinal);
             foreach(var id in frame.Powers)
             {
                 if(chunk.Count==20||chars+id.Length+(chunk.Count>0?1:0)>100){chunks.Add(List(chunk));chunk.Clear();chars=0;}
@@ -71,17 +72,48 @@ namespace IBM.Analytics
             foreach(var definition in ResetRules.All)
             {
                 frame.ResetLevels.TryGetValue(definition.Id,out long level);
-                rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","reset","content_id",definition.Id,"level",level,"value",GameNumber.FromInt64(level))));
+                AddMeta("reset",definition.Id,level);
             }
-            foreach(string product in new[]{"str","vit","agi","dex","offline","carry","appearance","rare","epic","legendary","auto-power","instant-reset","auto-sell"})
-            {int level=frame.Shop.Level(product);rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","shop","content_id",product,"level",level,"value",GameNumber.FromInt64(level))));}
-            rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","settings","content_id","auto_sell_level","level",frame.AutoSell,"value",GameNumber.FromInt64(frame.AutoSell))));
-            rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","progress","content_id","exp_tier","level",frame.ProgressTier,"value",GameNumber.FromInt64(frame.ProgressTier))));
-            rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","boost","content_id","combat","level",frame.BoostFactor>1?1:0,"value",ResetRules.FromDouble(frame.BoostFactor))));
-            if(frame.Powers.Contains("N35"))rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","item_input","content_id","weapon_kills","level",frame.WeaponKills,"value",GameNumber.FromInt64(frame.WeaponKills))));
-            foreach(var c in frame.Collections)rows.Add(new EventDraft("build_meta",Parameters.Of("build_id",build,"kind","collection","content_id",c.Id,"level",c.Claimed,"value",GameNumber.FromInt64(c.Claimed))));
+            foreach(string product in ShopCatalog.Products)
+                AddMeta("shop",product,frame.Shop.Level(product));
+            AddMeta("settings","auto_sell_level",frame.AutoSell);
+            AddMeta("settings","recall_enabled",frame.Shop.RecallEnabled?1:0,GameNumber.FromInt64(frame.Shop.RecallChanges));
+            AddMeta("shop","no_ads",frame.Shop.NoAdsOwned?1:0);
+            AddMeta("exp_input","gear_factor",0,ResetRules.FromDouble(frame.GearFactor));
+            AddMeta("progress","endless_cleared",frame.EndlessCleared,GameNumber.FromInt64(frame.EndlessBest));
+            AddMeta("progress","exp_tier",frame.ProgressTier);
+            AddMeta("boost","combat",frame.BoostFactor>1?1:0,ResetRules.FromDouble(frame.BoostFactor));
+            if(frame.Powers.Contains("N35"))AddMeta("item_input","weapon_kills",frame.WeaponKills);
+            foreach(var c in frame.Collections)AddMeta("collection",c.Id,c.Claimed);
+            foreach(var section in meta.OrderBy(x=>x.Key,StringComparer.Ordinal))
+            {
+                const int partsPerRow=4;
+                int count=(section.Value.Count+partsPerRow-1)/partsPerRow;
+                for(int index=0;index<count;index++)
+                {
+                    var fields=Parameters.Of("build_id",build,"kind",section.Key,"chunk_index",index,"chunk_total",count);
+                    for(int part=0;part<partsPerRow;part++)
+                    {
+                        int offset=index*partsPerRow+part;
+                        fields.Add("data_"+(part+1).ToString(CultureInfo.InvariantCulture),offset<section.Value.Count?section.Value[offset]:"none");
+                    }
+                    rows.Add(new EventDraft("build_meta",fields));
+                }
+            }
             rows.Insert(0,new EventDraft("build_header",Parameters.Of("build_id",build,"reason",reason,"power_count",frame.Powers.Count,"gear_count",6,"power_chunks",chunks.Count,"primary_rows",4,"derived_rows",8,"meta_rows",rows.Count(x=>x.Name=="build_meta"),"exp_unspent",frame.Exp,"exp_spent",spent,"reset_no",frame.RunNo-1,"affix_rows",rows.Count(x=>x.Name=="build_affix"),"factor_id",factor)));
             return rows;
+
+            void AddMeta(string kind,string id,long level,GameNumber? value=null)
+            {
+                // Escape the identifier independently of the separators. The default
+                // value equals the level, including zero, and needs no second encoding.
+                string entry=Uri.EscapeDataString(id)+"="+level.ToString(CultureInfo.InvariantCulture);
+                if(value.HasValue&&value.Value!=GameNumber.FromInt64(level))entry+=":"+NumberEncoding.Encode(value.Value);
+                if(!meta.TryGetValue(kind,out var parts)){parts=new List<string>();meta.Add(kind,parts);}
+                if(entry.Length>100)throw new InvalidOperationException("Build metadata entry exceeds the field budget");
+                if(parts.Count==0||parts[parts.Count-1].Length+1+entry.Length>100)parts.Add(entry);
+                else parts[parts.Count-1]+="|"+entry;
+            }
         }
     }
     public sealed partial class AnalyticsManager
@@ -94,13 +126,14 @@ namespace IBM.Analytics
         }
         void Factors(TelemetryFrame value,bool force=false)
         {
-            string fingerprint=string.Join("|",new[]{value.ResetFactor,value.ProgressFactor,value.CollectionFactor,value.PowerFactor,value.BoostFactor,value.TotalFactor}.Select(x=>x.ToString("R",System.Globalization.CultureInfo.InvariantCulture)));
+            string fingerprint=string.Join("|",new[]{value.ResetFactor,value.ProgressFactor,value.CollectionFactor,value.PowerFactor,value.BoostFactor,value.GearFactor,value.TotalFactor}.Select(x=>x.ToString("R",System.Globalization.CultureInfo.InvariantCulture)));
             if(!force&&state.FactorFingerprint==fingerprint)return;state.FactorFingerprint=fingerprint;state.Factor=NewId()??"none";
             value.ResetLevels.TryGetValue("exp",out long level);
             Emit("exp_factors",Parameters.Of("factor_id",state.Factor,"build_id",state.Build,"reset_factor",value.ResetFactor,"progress_factor",value.ProgressFactor,"collection_factor",value.CollectionFactor,"power_factor",value.PowerFactor,"boost_factor",value.BoostFactor,"total_factor",value.TotalFactor,"progress_tier",value.ProgressTier,"reset_level",level));
         }
         void Checkpoint(TelemetryFrame value,string reason,bool force)
         {
+            if(value.Endless)return;
             if(state.Build=="none")ChangeBuild();Factors(value,force);
             var builder=new BuildCheckpointBuilder(catalog);var rows=builder.Capture(value,state.Build,state.Factor,reason,state.ExpSpent);
             var fingerprint=new StringBuilder();

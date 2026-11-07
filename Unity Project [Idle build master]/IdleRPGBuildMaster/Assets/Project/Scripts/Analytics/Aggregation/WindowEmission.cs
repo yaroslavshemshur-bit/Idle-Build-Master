@@ -21,27 +21,44 @@ namespace IBM.Analytics
             Emit("stage_slice",Parameters.Of("slice_id",NewId()??"none","stage_id",state.Stage??frame.Stage,"location",frame.Location,"depth",frame.StageDepth,"mode",state.Mode,"clears",state.Clears,"skipped",state.Skipped,"downs",state.Downs,"active_s",state.StageSeconds,"combat_s",state.StageCombat,"first_pass",!frame.StageCompleted,"build_id",state.StageBuild,"required_clears",frame.Required));
             state.StageSeconds=state.StageCombat=0;state.Clears=state.Downs=state.Skipped=0;state.StageBuild=state.Build;
         }
+        void FlushEndless(TelemetryFrame value,string reason,bool force=false)
+        {
+            if(!value.Endless||(!force&&state.EndlessActive<=0&&state.EndlessClears==0&&state.EndlessDowns==0))return;
+            Emit("endless_slice",Parameters.Of("reason",reason,"level",value.EndlessLevel,"run_cleared",value.EndlessCleared,
+                "account_best",value.EndlessBest,"clears",state.EndlessClears,"downs",state.EndlessDowns,
+                "active_s",state.EndlessActive,"combat_s",state.EndlessCombat));
+            ClearEndlessWindow();
+        }
+        void ClearEndlessWindow()
+        {
+            state.EndlessActive=state.EndlessCombat=0;
+            state.EndlessClears=state.EndlessDowns=0;
+        }
         void FlushEconomy()
         {
             FlushStats();
             FlushDiagnostics();
-            foreach(var pair in state.Wallets)
-            {
-                EconomyAccumulator.Validate(pair.Value);var w=pair.Value;var id=NewId()??"none";var group=new List<AnalyticsEnvelope>();
-                var header=Make("wallet_slice",Parameters.Of("slice_id",id,"currency",pair.Key,"before",w.Before,"earned",w.Earned,"spent",w.Spent,"discarded",w.Discarded,"after",w.After,"source_rows",w.Flows.Keys.Count(x=>x.StartsWith("earned|",StringComparison.Ordinal)),"sink_rows",w.Flows.Keys.Count(x=>!x.StartsWith("earned|",StringComparison.Ordinal)),"interval_s",state.EconomySeconds));
-                if(header!=null)group.Add(header);
-                foreach(var flow in w.Flows)
-                {
-                    var split=flow.Key.Split('|');var row=Make("wallet_flow",Parameters.Of("slice_id",id,"currency",pair.Key,"direction",split[0],"reason",split[1],"amount",flow.Value.Amount,"count",flow.Value.Count));
-                    if(row!=null)group.Add(row);
-                }
-                if(group.Count==1+w.Flows.Count)Deliver(group);else{Diagnostics.IncompleteWindows++;Diagnostics.CheckpointPending=true;}
-            }
+            foreach(string currency in state.Wallets.Keys.ToArray())FlushWallet(currency);
             foreach(var pair in state.Gear)
             {
                 var w=pair.Value;Emit("gear_found_slice",Parameters.Of("slice_id",NewId()??"none","source",w.Source,"location",w.Location,"rarity",w.Rarity,"count",w.Count,"named_count",w.Named,"queued_count",w.Queued,"auto_sold",w.Sold));
             }
-            state.Wallets.Clear();state.Gear.Clear();state.EconomySeconds=0;
+            state.Gear.Clear();state.EconomySeconds=0;
+        }
+        void FlushWallet(string currency)
+        {
+            var w=state.Wallets[currency];
+            EconomyAccumulator.Validate(w);
+            var id=NewId()??"none";var group=new List<AnalyticsEnvelope>();
+            var header=Make("wallet_slice",Parameters.Of("slice_id",id,"currency",currency,"before",w.Before,"earned",w.Earned,"spent",w.Spent,"discarded",w.Discarded,"after",w.After,"source_rows",w.Flows.Keys.Count(x=>x.StartsWith("earned|",StringComparison.Ordinal)),"sink_rows",w.Flows.Keys.Count(x=>!x.StartsWith("earned|",StringComparison.Ordinal)),"interval_s",state.EconomySeconds-w.StartSeconds));
+            if(header!=null)group.Add(header);
+            foreach(var flow in w.Flows)
+            {
+                var split=flow.Key.Split('|');var row=Make("wallet_flow",Parameters.Of("slice_id",id,"currency",currency,"direction",split[0],"reason",split[1],"amount",flow.Value.Amount,"count",flow.Value.Count));
+                if(row!=null)group.Add(row);
+            }
+            if(group.Count==1+w.Flows.Count)Deliver(group);else{Diagnostics.IncompleteWindows++;Diagnostics.CheckpointPending=true;}
+            state.Wallets.Remove(currency);
         }
         void FlushStats()
         {
@@ -88,10 +105,11 @@ namespace IBM.Analytics
         }
         void FlushWall()
         {
-            var b=state.Boss;if(b==null||b.WallSeconds<=0)return;
+            var b=state.Boss;if(b==null||(b.WallSeconds<=0&&b.WallDowns==0&&b.WallRevives==0))return;
             double current=Ratio(NumberEncoding.Decode(b.HpEnd),NumberEncoding.Decode(b.InitialMax));
-            Emit("wall_slice",Parameters.Of("wall_id",NewId()??"none","stage_id",frame.Stage,"no_progress_s",b.Active,"boss_hp_trend",NumberEncoding.Encode(ResetRules.FromDouble(current-b.WallStartRatio)),"min_hp_ratio",b.MinRatio,"downed_share",b.WallDowned/b.WallSeconds,"build_id",b.BuildChanged?"mixed":b.Build,"interval_s",b.WallSeconds,"attempt_id",b.Attempt));
+            Emit("wall_slice",Parameters.Of("wall_id",NewId()??"none","stage_id",frame.Stage,"no_progress_s",b.Active,"boss_hp_trend",NumberEncoding.Encode(ResetRules.FromDouble(current-b.WallStartRatio)),"min_hp_ratio",b.MinRatio,"downed_share",b.WallSeconds>0?b.WallDowned/b.WallSeconds:0d,"build_id",b.BuildChanged?"mixed":b.Build,"interval_s",b.WallSeconds,"attempt_id",b.Attempt,"downs",b.WallDowns,"revives",b.WallRevives,"recovery_total_s",b.WallRecoveryTotal,"recovery_max_s",b.WallRecoveryMax));
             b.WallSeconds=b.WallDowned=0;b.WallStartRatio=current;
+            b.WallDowns=b.WallRevives=0;b.WallRecoveryTotal=b.WallRecoveryMax=0;
         }
         void ExitBoss(string result,TelemetryFrame committedCheckpoint=null)
         {
@@ -102,7 +120,7 @@ namespace IBM.Analytics
         }
         void FlushOrdinaryWall()
         {
-            Emit("wall_slice",Parameters.Of("wall_id",NewId()??"none","stage_id",frame.Stage,"no_progress_s",state.NoProgress,"boss_hp_trend","0e0","min_hp_ratio",0d,"downed_share",state.StageSeconds==0?0:Math.Min(1,state.DownedSeconds/state.StageSeconds),"build_id",state.Build,"interval_s",state.OrdinaryWallSeconds,"attempt_id","none"));
+            Emit("wall_slice",Parameters.Of("wall_id",NewId()??"none","stage_id",frame.Stage,"no_progress_s",state.NoProgress,"boss_hp_trend","0e0","min_hp_ratio",0d,"downed_share",state.StageSeconds==0?0:Math.Min(1,state.DownedSeconds/state.StageSeconds),"build_id",state.Build,"interval_s",state.OrdinaryWallSeconds,"attempt_id","none","downs",0,"revives",0,"recovery_total_s",0d,"recovery_max_s",0d));
         }
     }
 }

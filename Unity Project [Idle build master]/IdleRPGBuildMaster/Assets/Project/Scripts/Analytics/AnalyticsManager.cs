@@ -19,6 +19,7 @@ namespace IBM.Analytics
         bool faultReported;
         long backgroundFailures;
         public bool DiagnosticsEnabled {get;set;}
+        public string ConsentState {get;set;}="local_opt_in";
         public AnalyticsDiagnostics Diagnostics {get;}=new AnalyticsDiagnostics();
         public ProviderRouter Router {get;}
         public string CurrentBuildId=>state.Build;
@@ -57,15 +58,27 @@ namespace IBM.Analytics
             }
             catch(Exception){Diagnostics.StoreErrors++;Diagnostics.IncompleteWindows++;Diagnostics.CheckpointPending=true;}
             state.Profile=StableId(initial.Profile);
+            if(state.LedgerVersion==0)
+            {
+                // A v2 window already rounded its totals. Keep any ledger
+                // that still reconciles exactly and report gaps for the rest.
+                foreach(var wallet in state.Wallets.ToArray())
+                {
+                    try{EconomyAccumulator.Validate(wallet.Value);}
+                    catch(InvalidOperationException){state.Wallets.Remove(wallet.Key);Diagnostics.IncompleteWindows++;}
+                }
+                state.LedgerVersion=1;
+            }
             if(!restored){state.Run=initial.Run;state.RunNo=initial.RunNo;state.Stage=initial.Stage;state.Mode=initial.AutoPush?"push":"farm";}
             if(!state.ProfileObserved)
-            {if(newProfile)state.CreatedUtcTicks=clock.UtcNow.Ticks;Emit("profile_start",Parameters.Of("origin",newProfile?"new":"existing","run_no",initial.RunNo,"max_depth",initial.Depth,"cohort_version","local-v2","prior_active_known",newProfile,"consent_state","local_opt_in"));state.ProfileObserved=true;}
+            {if(newProfile){state.CreatedUtcTicks=clock.UtcNow.Ticks;state.VisitOriginKnown=true;}Emit("profile_start",Parameters.Of("origin",newProfile?"new":"existing","run_no",initial.RunNo,"max_depth",initial.Depth,"cohort_version","local-v3","prior_active_known",newProfile,"consent_state",ConsentState));state.ProfileObserved=true;}
             bool prior=state.VisitOpen;
             if(prior)Diagnostics.Recovered++;
             if(restored&&state.Run!=initial.Run)
             {
                 // A crash between game commit and telemetry checkpoint is a gap, never a reconstructed reward.
                 Diagnostics.IncompleteWindows++;state.Wallets.Clear();state.Stats.Clear();state.Gear.Clear();state.Boss=null;
+                ClearEndlessWindow();
                 state.Run=initial.Run;state.RunNo=initial.RunNo;state.RunActive=0;state.Build="none";state.Fingerprint=null;
             }
             if(state.Boss!=null)state.Boss.Resumes++;
@@ -78,8 +91,16 @@ namespace IBM.Analytics
             if(!restored&&newProfile)RunStart("new_profile","none",0,firstLocation:true);
             else if(!restored)Checkpoint(initial,"visit_start_recovery_after_missing_context",true);
             else Checkpoint(initial,"visit_start_recovery_after_missing_context",Diagnostics.CheckpointPending);
-            if(initial.Options.Count>0)Offer(initial,true);
-            if(initial.Boss&&initial.Active&&state.Boss==null)EnterBoss(initial);
+            if(initial.Endless)
+            {
+                FlushAll("endless_launch");
+                FlushEndless(initial,"launch",true);
+            }
+            else
+            {
+                if(initial.Options.Count>0)Offer(initial,true);
+                if(initial.Boss&&initial.Active&&state.Boss==null)EnterBoss(initial);
+            }
             Remember(initial);SaveState();
         }
         string NewId()
@@ -95,7 +116,7 @@ namespace IBM.Analytics
         Dictionary<string,object> Context(Dictionary<string,object> data,string id)
         {
             var result=new Dictionary<string,object>(data,StringComparer.Ordinal);
-            result.Add("schema_v",2L);result.Add("event_id",id);result.Add("profile_id",state.Profile??StableId(frame.Profile));
+            result.Add("schema_v",(long)EventSchema.Version);result.Add("event_id",id);result.Add("profile_id",state.Profile??StableId(frame.Profile));
             result.Add("run_id",state.Run??frame.Run);result.Add("visit_id",state.Visit??"none");result.Add("balance_id",balance);result.Add("env",environment);
             result.Add("account_active_s",state.AccountActive);result.Add("run_active_s",state.RunActive);result.Add("profile_age_s",state.CreatedUtcTicks==0||clock.UtcNow.Ticks<state.CreatedUtcTicks?-1d:(clock.UtcNow.Ticks-state.CreatedUtcTicks)/(double)TimeSpan.TicksPerSecond);
             return result;
@@ -133,7 +154,7 @@ namespace IBM.Analytics
                 {Diagnostics.StoreErrors+=background.FailureCount-backgroundFailures;backgroundFailures=background.FailureCount;}
                 if(!faultReported&&(Diagnostics.DroppedCore>0||Diagnostics.Invalid>0||Diagnostics.StoreErrors>0||Diagnostics.ArchiveErrors>0))
                 {faultReported=true;Health();}
-                if(Diagnostics.CheckpointPending&&!sequenceBlocked&&Router.Count<500)
+                if(Diagnostics.CheckpointPending&&!frame.Endless&&!sequenceBlocked&&Router.Count<500)
                 {var recovered=snapshot();ChangeBuild();Checkpoint(recovered,"visit_start_recovery_after_missing_context",true);if(recovered.Boss&&recovered.Active&&state.Boss==null)EnterBoss(recovered);}
                 if(state.SaveSeconds>=30){state.SaveSeconds=0;SaveState();}
             }
@@ -147,6 +168,15 @@ namespace IBM.Analytics
         {
             double delta=Math.Max(0,now-lastTime);lastTime=now;
             if(!foreground||frame==null)return;
+            if(frame.Endless)
+            {
+                state.AccountActive+=delta;state.RunActive+=delta;state.VisitActive+=delta;state.SaveSeconds+=delta;
+                state.EndlessActive+=delta;
+                if(!(downState??frame.Downed)&&!frame.ChoiceBlocksSimulation&&(activeState??frame.Active))
+                    state.EndlessCombat+=delta;
+                CheckVolume();
+                return;
+            }
             // Split long deltas at every window boundary instead of assigning one oversize slice.
             while(delta>0)
             {
@@ -182,8 +212,9 @@ namespace IBM.Analytics
             FlushDiagnostics();state.Symptoms.Clear();
             state.ViewedScreens.Clear();
             state.Visit=NewId()??"none";state.VisitOpen=true;state.VisitActive=0;
+            state.VisitCount++;
             double absence=!prior&&state.LastVisitEndUtcTicks>0&&clock.UtcNow.Ticks>=state.LastVisitEndUtcTicks?(clock.UtcNow.Ticks-state.LastVisitEndUtcTicks)/(double)TimeSpan.TicksPerSecond:-1d;
-            Emit("visit_start",Parameters.Of("entry",entry,"absence_s",absence,"stage_id",frame.Stage,"depth",frame.Depth,"run_no",frame.RunNo,"prior_visit_open",prior,"clock_quality",absence<0?"unknown":"local_unverified"));
+            Emit("visit_start",Parameters.Of("entry",entry,"absence_s",absence,"stage_id",frame.Stage,"depth",frame.Depth,"run_no",frame.RunNo,"prior_visit_open",prior,"clock_quality",absence<0?"unknown":"local_unverified","visit_no",VisitNumber));
             if(state.CurrentScreen!="none")ObserveView(state.CurrentScreen,"none","foreground");
         }
         public void SetPaused(bool value){paused=value;SetForeground(!paused&&focused);}
@@ -193,11 +224,17 @@ namespace IBM.Analytics
             if(disposed||!collect||foreground==value)return;Tick();foreground=value;lastTime=clock.MonotonicSeconds;
             if(!value)
             {
-                FlushAll("background");FlushWall();Health();
-                Emit("visit_end",Parameters.Of("reason","background","duration_s",state.VisitActive,"max_depth",frame.Depth,"stage_id",frame.Stage));
+                FlushAll("background");FlushWall();FlushEndless(frame,"background");Health();
+                EndVisit("background");
                 state.VisitOpen=false;state.LastVisitEndUtcTicks=clock.UtcNow.Ticks;SaveState();try{archive?.Flush();}catch(Exception){Diagnostics.ArchiveErrors++;}
             }
             else OpenVisit("foreground",false);
+        }
+        long VisitNumber=>state.VisitOriginKnown?state.VisitCount:-1;
+        void EndVisit(string reason)
+        {
+            if(DiagnosticsEnabled||(VisitNumber>=1&&VisitNumber<=5))
+                Emit("visit_end",Parameters.Of("reason",reason,"duration_s",state.VisitActive,"max_depth",frame.Depth,"stage_id",frame.Stage,"visit_no",VisitNumber));
         }
         public void SetProviderConsent(string id,bool enabled)
         {
@@ -226,7 +263,7 @@ namespace IBM.Analytics
         public string Export(string destination)
         {
             if(archive==null)throw new InvalidOperationException("Local archive not configured");SaveState();(store as IAnalyticsBackgroundStore)?.FlushPending();try{archive.Flush();}catch(Exception){Diagnostics.ArchiveErrors++;}
-            string manifest="{\"schema_v\":2,\"firebase_connected\":false,\"profile_id\":"+CanonicalJson.Quote(state.Profile??"none")+
+            string manifest="{\"schema_v\":"+EventSchema.Version+",\"firebase_connected\":"+(Router.IsReady("firebase")?"true":"false")+",\"profile_id\":"+CanonicalJson.Quote(state.Profile??"none")+
                 ",\"balance_id\":"+CanonicalJson.Quote(balance)+",\"env\":"+CanonicalJson.Quote(environment)+",\"game_schema\":"+frame.Versions.Schema+",\"game_rules\":"+frame.Versions.Rules+",\"game_numeric\":"+frame.Versions.Numeric+",\"game_rng\":"+frame.Versions.Rng+",\"game_content\":"+CanonicalJson.Quote(frame.Versions.Content)+",\"collection_rules\":"+CollectionRules.Version+
                 ",\"installation_id\":"+CanonicalJson.Quote(state.Installation)+",\"issued_sequence_through\":"+sequence+",\"reserved_sequence_through\":"+state.ReservedSequence+",\"sequence_gaps_may_include_context_ids_and_reservations\":true"+
                 ",\"dropped_core\":"+Diagnostics.DroppedCore+",\"invalid\":"+Diagnostics.Invalid+",\"incomplete_windows\":"+Diagnostics.IncompleteWindows+
@@ -245,22 +282,23 @@ namespace IBM.Analytics
             if(disposed)return;
             if(collect)
             {
-                Tick();FlushAll("dispose");FlushWall();Health();
-                if(state.VisitOpen){Emit("visit_end",Parameters.Of("reason","profile_close","duration_s",state.VisitActive,"max_depth",frame.Depth,"stage_id",frame.Stage));state.VisitOpen=false;state.LastVisitEndUtcTicks=clock.UtcNow.Ticks;}
+                Tick();FlushAll("dispose");FlushWall();FlushEndless(frame,"profile_close");
+                if(state.VisitOpen||!frame.Endless)Health();
+                if(state.VisitOpen){EndVisit("profile_close");state.VisitOpen=false;state.LastVisitEndUtcTicks=clock.UtcNow.Ticks;}
                 SaveState();try{(store as IAnalyticsBackgroundStore)?.FlushPending();}catch(Exception){Diagnostics.StoreErrors++;}
             }
             disposed=true;Router.Dispose();try{archive?.Dispose();}catch(Exception){Diagnostics.ArchiveErrors++;}
         }
         void Health()
         {
-            Emit("telemetry_health",Parameters.Of("queued",Router.Count,"dropped",Diagnostics.DroppedCore+Diagnostics.OmittedP1,"queue_age_s",Router.OldestAge,"invalid",Diagnostics.Invalid,"sdk_state","local_only","recovered_end",Diagnostics.Recovered,"emitted",Diagnostics.Emitted,"payload_bytes",Diagnostics.PayloadBytes,"omitted_p1",Diagnostics.OmittedP1,"dropped_core",Diagnostics.DroppedCore,"incomplete_windows",Diagnostics.IncompleteWindows,"checkpoint_pending",Diagnostics.CheckpointPending));
+            Emit("telemetry_health",Parameters.Of("queued",Router.Count,"dropped",Diagnostics.DroppedCore+Diagnostics.OmittedP1,"queue_age_s",Router.OldestAge,"invalid",Diagnostics.Invalid,"sdk_state",Router.DescribeState("firebase"),"recovered_end",Diagnostics.Recovered,"emitted",Diagnostics.Emitted,"payload_bytes",Diagnostics.PayloadBytes,"omitted_p1",Diagnostics.OmittedP1,"dropped_core",Diagnostics.DroppedCore,"incomplete_windows",Diagnostics.IncompleteWindows,"checkpoint_pending",Diagnostics.CheckpointPending));
         }
         void FlushAll(string reason){FlushActivity(reason);FlushStage();FlushEconomy();}
         void RunStart(string cause,string previous,int previousDepth,bool temporaryCarry=false,bool firstLocation=false)
         {
             state.Run=frame.Run;state.RunNo=frame.RunNo;state.RunActive=0;state.Stage=frame.Stage;state.Mode=frame.AutoPush?"push":"farm";
             state.NoProgress=state.OrdinaryWallSeconds=0;state.LastMilestoneActive=state.AccountActive;
-            state.DownId=null;state.DownSim=0;state.DownAt=state.AccountActive;state.Offer=null;state.OfferPool=0;state.OfferAt=state.AccountActive;state.Preview=null;state.PreviewVisit=null;
+            state.DownId=null;state.DownSim=0;state.DownTimingKnown=false;state.Offer=null;state.OfferPool=0;state.OfferAt=state.AccountActive;state.Preview=null;state.PreviewVisit=null;
             state.BossCheckpoints.Clear();Checkpoint(frame,"run_start",true);
             Emit("run_start",Parameters.Of("run_no",frame.RunNo,"cause",cause,"previous_run_id",previous,"previous_max_depth",previousDepth,"carry_count",frame.Carried.Count,"temp_carry",temporaryCarry||frame.TemporaryCarry,"build_id",state.Build));
             if(cause!="observed"||firstLocation)Milestone("location_enter",frame.StageDepth,frame.Location,frame.RunNo,firstLocation);

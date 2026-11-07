@@ -12,13 +12,17 @@ namespace IBM.Analytics
         public int Schema=2;
         public string Profile,Installation=Guid.NewGuid().ToString("N"),Run,Visit,Build="none",Factor="none",Fingerprint,LastCheckpointBuild,FactorFingerprint,ExpSpent="0e0";
         public long ReservedSequence,RunNo;
+        public long VisitCount;
+        public int LedgerVersion;
         public long LastRevision,LastSim,CreatedUtcTicks,LastVisitEndUtcTicks;
         public string LastExp,LastRp;public long LastDiamonds;
         public int OfferPool;
         public double AccountActive,RunActive,VisitActive,ActivitySeconds,CombatSeconds,DownedSeconds,ChoiceSeconds,IdleSeconds,StageSeconds,StageCombat,EconomySeconds,HealthSeconds,SaveSeconds;
         public string Stage,StageBuild="none",Mode="push";
         public long Clears,Downs,Skipped;
-        public bool VisitOpen,ProfileObserved;
+        public bool VisitOpen,ProfileObserved,VisitOriginKnown;
+        public double EndlessActive,EndlessCombat;
+        public long EndlessClears,EndlessDowns;
         public List<string> RecentOperations=new List<string>();
         public List<string> BossCheckpoints=new List<string>();
         public Dictionary<string,WalletWindow> Wallets=new Dictionary<string,WalletWindow>();
@@ -27,6 +31,7 @@ namespace IBM.Analytics
         public Dictionary<string,double> EarnedAt=new Dictionary<string,double>();
         public BossWindow Boss;
         public string DownId,Offer;
+        public bool DownTimingKnown;
         public long DownSim;
         public string Preview;
         public string PreviewVisit;
@@ -38,7 +43,7 @@ namespace IBM.Analytics
         public double OrdinaryWallSeconds;
         public Dictionary<string,DiagnosticWindow> Symptoms=new Dictionary<string,DiagnosticWindow>();
         public Dictionary<string,DiagnosticWindow> Rejections=new Dictionary<string,DiagnosticWindow>();
-        public double OfferAt,DownAt;
+        public double OfferAt;
         public List<StoredEvent> Outbox=new List<StoredEvent>();
         public List<StoredProvider> Providers=new List<StoredProvider>();
         public Dictionary<string,long> ProviderLosses=new Dictionary<string,long>();
@@ -60,6 +65,7 @@ namespace IBM.Analytics
     public sealed class WalletWindow
     {
         public string Before,After,Earned="0e0",Spent="0e0",Discarded="0e0";
+        public double StartSeconds;
         public Dictionary<string,FlowWindow> Flows=new Dictionary<string,FlowWindow>();
         public WalletWindow Copy(){var c=(WalletWindow)MemberwiseClone();c.Flows=Flows.ToDictionary(x=>x.Key,x=>x.Value.Copy());return c;}
     }
@@ -72,6 +78,8 @@ namespace IBM.Analytics
         public string Attempt,Id,Build,Phase,HpStart,HpEnd,MinMax,InitialMax,Direct="0e0",Reactive="0e0",Dot="0e0",MaxHp="0e0",Heal="0e0";
         public double StartedUtc,Active,Downed,WallSeconds,WallDowned,WallStartRatio,MinRatio=1;
         public long Downs,Resumes,Attempts,Hits,Incoming,PeakP013,PeakP020;
+        public long WallDowns,WallRevives;
+        public double WallRecoveryTotal,WallRecoveryMax;
         public bool BuildChanged,HasMechanic;
         public List<string> Phases=new List<string>();
         public BossWindow Copy(){var c=(BossWindow)MemberwiseClone();c.Phases=new List<string>(Phases);return c;}

@@ -1,59 +1,121 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Numerics;
 using IBM.Domain;
 
 namespace IBM.Analytics
 {
-    internal static class EconomyAccumulator
+    // Preserve the game's rounded balances and sum confirmed flows exactly.
+    internal sealed class EconomyAccumulator
     {
-        static GameNumber N(string text)=>NumberEncoding.Decode(text);
-        static string S(GameNumber value)=>NumberEncoding.Encode(value);
-        static string Add(string a,GameNumber b)=>S(N(a).Add(b));
-        public static void Add(TelemetryState state,string currency,GameNumber before,GameNumber after,string reason,bool discarded=false)
+        const string Zero="0e0";
+        readonly TelemetryState state;
+        readonly Action<string> flush;
+        public EconomyAccumulator(TelemetryState state,Action<string> flush){this.state=state;this.flush=flush;}
+        static string Encode(GameNumber value)=>NumberEncoding.Encode(value);
+        static string Negate(string value)=>value==Zero?Zero:value[0]=='-'?value.Substring(1):"-"+value;
+
+        static string Sum(params string[] values)
+        {
+            var terms=new SortedDictionary<long,BigInteger>();
+            foreach(var value in values)
+            {
+                if(value==Zero)continue;
+                int separator=value.IndexOf('e');
+                long exponent=long.Parse(value.Substring(separator+1),CultureInfo.InvariantCulture);
+                terms.TryGetValue(exponent,out var coefficient);
+                terms[exponent]=coefficient+BigInteger.Parse(value.Substring(0,separator),CultureInfo.InvariantCulture);
+            }
+            long origin=0;
+            BigInteger total=0;
+            foreach(var term in terms.Reverse())
+            {
+                if(term.Value.IsZero)continue;
+                if(total.IsZero){origin=term.Key;total=term.Value;continue;}
+                // Lower terms across this gap cannot cancel the high digits.
+                decimal gap=(decimal)origin-term.Key;
+                if(gap>128)return null;
+                total=total*BigInteger.Pow(10,(int)gap)+term.Value;
+                origin=term.Key;
+            }
+            if(total.IsZero)return Zero;
+            while(origin<long.MaxValue&&total%10==0){total/=10;origin++;}
+            string result=total.ToString(CultureInfo.InvariantCulture)+"e"+origin.ToString(CultureInfo.InvariantCulture);
+            return result.Length<=100?result:null;
+        }
+
+        public void Add(string currency,GameNumber before,GameNumber after,string reason,bool discarded=false)
         {
             if(before==after)return;
-            if(currency!="EXP"&&currency!="RP"&&currency!="diamonds")throw new ArgumentException("Unknown wallet");
-            if(!state.Wallets.TryGetValue(currency,out var window))
-            {window=new WalletWindow{Before=S(before),After=S(before)};state.Wallets.Add(currency,window);}
-            if(N(window.After)!=before)throw new InvalidOperationException("Wallet discontinuity");
-            var delta=after.Subtract(before);bool income=delta.Coefficient.Sign>0;
-            if(!income)delta=GameNumber.Zero.Subtract(delta);
-            string direction=income?"earned":discarded?"discarded":"spent";
-            if(income)window.Earned=Add(window.Earned,delta);else if(discarded)window.Discarded=Add(window.Discarded,delta);else window.Spent=Add(window.Spent,delta);
-            window.After=S(after);string key=direction+"|"+reason;
-            if(!window.Flows.TryGetValue(key,out var flow))
-            {if(window.Flows.Count>=32)throw new InvalidOperationException("Flow cardinality");flow=new FlowWindow();window.Flows.Add(key,flow);}
-            flow.Amount=Add(flow.Amount,delta);flow.Count++;
+            string start=Encode(before),end=Encode(after);
+            bool income=after.CompareTo(before)>0;
+            string delta=income?Sum(end,Negate(start)):Sum(start,Negate(end));
+            string sink=(discarded?"discarded":"spent")+"|"+reason;
+            if(delta!=null)Record(currency,start,end,(income?"earned|"+reason:sink,delta));
+            else Record(currency,start,end,(sink,start),("earned|"+reason,end));
+        }
+        public void Spend(string currency,GameNumber before,GameNumber after,GameNumber amount,string reason)
+            =>Confirmed(currency,before,after,amount,reason,true);
+        public void Earn(string currency,GameNumber before,GameNumber after,GameNumber amount,string reason)
+            =>Confirmed(currency,before,after,amount,reason,false);
+        void Confirmed(string currency,GameNumber before,GameNumber after,GameNumber amount,string reason,bool spending)
+        {
+            if((spending?before.Subtract(amount):before.Add(amount))!=after)
+                throw new InvalidOperationException("Confirmed wallet operation mismatch");
+            if(amount.IsZero)return;
+            string start=Encode(before),end=Encode(after),value=Encode(amount);
+            string adjustment=Sum(end,Negate(start),spending?value:Negate(value));
+            if(adjustment==null)throw new InvalidOperationException("Unrepresentable wallet rounding adjustment");
+            Record(currency,start,end,((spending?"spent|":"earned|")+reason,value),
+                (adjustment[0]=='-'?"discarded|adjustment":"earned|adjustment",adjustment.TrimStart('-')));
+        }
+        void Record(string currency,string before,string after,params (string Key,string Amount)[] changes)
+        {
+            if(state.Wallets.TryGetValue(currency,out var current))
+            {
+                if(current.After!=before)throw new InvalidOperationException("Wallet discontinuity");
+                if(TryRecord(current,after,changes))return;
+                flush(currency);
+            }
+            var window=new WalletWindow{Before=before,After=before,StartSeconds=state.EconomySeconds};
+            if(!TryRecord(window,after,changes))throw new InvalidOperationException("Wallet operation exceeds the field budget");
+            state.Wallets.Add(currency,window);
+        }
+        static bool TryRecord(WalletWindow window,string after,(string Key,string Amount)[] changes)
+        {
+            string earned=window.Earned,spent=window.Spent,discarded=window.Discarded;
+            var updated=new Dictionary<string,FlowWindow>(StringComparer.Ordinal);
+            foreach(var change in changes)
+            {
+                if(change.Amount==Zero)continue;
+                if(change.Key.StartsWith("earned|",StringComparison.Ordinal))earned=Sum(earned,change.Amount);
+                else if(change.Key.StartsWith("spent|",StringComparison.Ordinal))spent=Sum(spent,change.Amount);
+                else discarded=Sum(discarded,change.Amount);
+                if(earned==null||spent==null||discarded==null)return false;
+                if(!updated.TryGetValue(change.Key,out var flow))
+                    flow=window.Flows.TryGetValue(change.Key,out var old)?old.Copy():new FlowWindow();
+                flow.Amount=Sum(flow.Amount,change.Amount);
+                if(flow.Amount==null)return false;
+                flow.Count++;updated[change.Key]=flow;
+            }
+            if(window.Flows.Count+updated.Keys.Count(key=>!window.Flows.ContainsKey(key))>32)return false;
+            foreach(var flow in updated)window.Flows[flow.Key]=flow.Value;
+            window.Earned=earned;window.Spent=spent;window.Discarded=discarded;window.After=after;
+            return true;
         }
         public static void Validate(WalletWindow wallet)
-        {if(N(wallet.Before).Add(N(wallet.Earned)).Subtract(N(wallet.Spent)).Subtract(N(wallet.Discarded))!=N(wallet.After))throw new InvalidOperationException("Wallet invariant");}
-        public static void Spend(TelemetryState state,string currency,GameNumber before,GameNumber after,GameNumber amount,string reason)
         {
-            if(amount.IsZero)return;
-            if(before.Subtract(amount)!=after)throw new InvalidOperationException("Confirmed spend mismatch");
-            if(!state.Wallets.TryGetValue(currency,out var w)){w=new WalletWindow{Before=S(before),After=S(before)};state.Wallets.Add(currency,w);}
-            if(N(w.After)!=before)throw new InvalidOperationException("Spend discontinuity");
-            w.After=S(after);w.Spent=Add(w.Spent,amount);string key="spent|"+reason;
-            if(!w.Flows.TryGetValue(key,out var f)){f=new FlowWindow();w.Flows.Add(key,f);}f.Amount=Add(f.Amount,amount);f.Count++;
-            PrecisionAdjustment(w,NumberEncoding.RoundingAdjustment(before,amount,after,true));
-        }
-        public static void Earn(TelemetryState state,string currency,GameNumber before,GameNumber after,GameNumber amount,string reason)
-        {
-            if(amount.IsZero)return;
-            if(before.Add(amount)!=after)throw new InvalidOperationException("Confirmed income mismatch");
-            if(!state.Wallets.TryGetValue(currency,out var w)){w=new WalletWindow{Before=S(before),After=S(before)};state.Wallets.Add(currency,w);}
-            if(N(w.After)!=before)throw new InvalidOperationException("Income discontinuity");
-            w.After=S(after);w.Earned=Add(w.Earned,amount);string key="earned|"+reason;
-            if(!w.Flows.TryGetValue(key,out var f)){f=new FlowWindow();w.Flows.Add(key,f);}f.Amount=Add(f.Amount,amount);f.Count++;
-            PrecisionAdjustment(w,NumberEncoding.RoundingAdjustment(before,amount,after,false));
-        }
-        static void PrecisionAdjustment(WalletWindow w,GameNumber adjustment)
-        {
-            if(adjustment.IsZero)return;bool earned=adjustment.Coefficient.Sign>0;
-            var amount=earned?adjustment:GameNumber.Zero.Subtract(adjustment);
-            if(earned)w.Earned=Add(w.Earned,amount);else w.Discarded=Add(w.Discarded,amount);
-            string key=(earned?"earned":"discarded")+"|adjustment";
-            if(!w.Flows.TryGetValue(key,out var f)){f=new FlowWindow();w.Flows.Add(key,f);}f.Amount=Add(f.Amount,amount);f.Count++;
+            if(Sum(wallet.Before,wallet.Earned,Negate(wallet.Spent),Negate(wallet.Discarded),Negate(wallet.After))!=Zero)
+                throw new InvalidOperationException("Wallet invariant");
+            foreach(string direction in new[]{"earned","spent","discarded"})
+            {
+                string total=direction=="earned"?wallet.Earned:direction=="spent"?wallet.Spent:wallet.Discarded;
+                if(Sum(wallet.Flows.Where(x=>x.Key.StartsWith(direction+"|",StringComparison.Ordinal))
+                    .Select(x=>x.Value.Amount).Append(Negate(total)).ToArray())!=Zero)
+                    throw new InvalidOperationException("Wallet flow invariant");
+            }
         }
     }
 }

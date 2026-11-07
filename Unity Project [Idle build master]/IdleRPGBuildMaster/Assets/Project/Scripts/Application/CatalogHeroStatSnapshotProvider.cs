@@ -263,7 +263,7 @@ namespace IBM.Application
             return modifiers;
         }
 
-        private static StatModifier ScaleWeaponBonus(StatModifier modifier, long kills)
+        internal static StatModifier ScaleWeaponBonus(StatModifier modifier, long kills)
         {
             if (kills == 0) return modifier;
             var factor = GameNumber.One.Add(GameNumber.Create(kills, 0).Multiply(GameNumber.Create(2,-2)));

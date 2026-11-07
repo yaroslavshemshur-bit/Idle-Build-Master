@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using IBM.Application.Telemetry;
+using IBM.Domain;
 
 namespace IBM.Application
 {
@@ -27,7 +28,8 @@ namespace IBM.Application
                 try
                 {
                     bool full=kind!=GameFactKind.CombatStep;
-                    bool checkpoint=kind==GameFactKind.EncounterStart||before.Run.RunId!=after.Run.RunId||kind==GameFactKind.EncounterClear&&_catalog.Stages[before.Run.SelectedStageId].IsBossStage;
+                    bool returnsFromEndless=EndlessContent.IsStage(before.Run.SelectedStageId)&&!EndlessContent.IsStage(after.Run.SelectedStageId);
+                    bool checkpoint=returnsFromEndless||kind==GameFactKind.EncounterStart||before.Run.RunId!=after.Run.RunId||kind==GameFactKind.EncounterClear&&_catalog.Stages[before.Run.SelectedStageId].IsBossStage;
                     var cost=confirmedCost;
                     var enemyHp=IBM.Domain.GameNumber.Zero;foreach(var a in before.Combat.Actors)if(!a.IsHero)enemyHp=enemyHp.Add(a.Hp);
                     var observedItems=items;

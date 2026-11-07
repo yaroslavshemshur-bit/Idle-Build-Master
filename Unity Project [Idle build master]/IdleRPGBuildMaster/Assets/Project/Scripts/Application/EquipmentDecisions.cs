@@ -19,6 +19,8 @@ namespace IBM.Application
     }
     public static class EquipmentAffixRules
     {
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ContentCatalog,ProceduralGearGenerator> affixResolvers=new System.Runtime.CompilerServices.ConditionalWeakTable<ContentCatalog,ProceduralGearGenerator>();
+        internal static ProceduralGearGenerator AffixResolver(ContentCatalog catalog)=>affixResolvers.GetValue(catalog,c=>new ProceduralGearGenerator(c,c.Balance));
         // Scale the bonus, not the neutral 1 in a percentage modifier. Named effects never enter here.
         public static GameNumber Factor(int level)=>GameNumber.One.Add(GameNumber.Create(level,-1));
         public static StatModifier Amplify(StatModifier modifier,AccountState account)
@@ -30,7 +32,8 @@ namespace IBM.Application
         }
         public static GameNumber ExpFactor(RunState run,ContentCatalog catalog,AccountState account)
         {
-            var bonus=GameNumber.Zero;var gear=new ProceduralGearGenerator(catalog,catalog.Balance);
+            if(run.EquippedItems.Count==0)return GameNumber.One;
+            var bonus=GameNumber.Zero;var gear=AffixResolver(catalog);
             foreach(var equipped in run.EquippedItems.Values){var item=run.Inventory.Find(i=>i.InstanceId==equipped);if(item==null||!item.Procedural)continue;
                 foreach(var id in item.AffixIds){var affix=Amplify(gear.ResolveAffix(id,item.ItemLevel),account);if(affix.Target==CombatStat.ExperienceMultiplier)bonus=bonus.Add(affix.Amount.Subtract(GameNumber.One));}}
             return GameNumber.One.Add(bonus);
