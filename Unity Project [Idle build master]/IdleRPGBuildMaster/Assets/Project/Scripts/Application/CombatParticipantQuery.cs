@@ -101,7 +101,7 @@ namespace IBM.Application
                     }
                 }
                 var regen=actor.IsHero&&actor.Life==ActorLifeState.Downed?
-                    CombatMath.DeathRegenerationPerSecond(raw,balance).Multiply(ResetRules.DeathFactor(_state.Account)):
+                    ResetRules.DeathRecoveryRate(raw,balance,_state.Account):
                     !actor.IsHero&&paused?GameNumber.Zero:raw.RegenPerSecond;
                 item.Stats=new DerivedStats(raw.MinDamage,raw.MaxDamage,raw.MaxHp,block,raw.Accuracy,raw.Evasion,regen,raw.AttacksPerSecond);
                 result.Add(actor.InstanceId,item);

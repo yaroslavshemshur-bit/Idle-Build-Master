@@ -41,6 +41,23 @@ namespace IBM.Tests.EditMode
         static void Call(object instance,string method)=>instance.GetType().GetMethod(method,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(instance,null);
         static void Set(object instance,string property,object value)=>instance.GetType().GetProperty(property).SetValue(instance,value);
         byte[] Encode(GameSession session)=>new UnityJsonSaveCodec().Encode(session.CaptureAtSafePoint(),content);
+        [Test] public void NextChoiceShowsTheRealStageBattleIncludingCompressionAndAvailableOffer()
+        {
+            var state=State(0);
+            var data=new GameSession(state,content).ReadPowersBrowser();
+            Assert.That(data.NextChoice,Is.EqualTo((1,1,2)));
+            state.Account.ResetUpgrades[new ContentId("compression")]=9;
+            var session=new GameSession(state,content);
+            Assert.That(session.ReadPowersBrowser().NextChoice,Is.EqualTo((1,1,1)));
+            var starter=content.Locations[new ContentId("location-01")].Milestones
+                .Single(m=>m.Kind==ProgressMilestoneKind.PowerChoice&&m.Point==2);
+            state.Run.TriggeredMilestones.Add(starter.Id);
+            state.Run.PendingPowerChoiceMilestones.Add(starter.Id);
+            session=new GameSession(state,content);
+            session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(content,balance));
+            Assert.That(session.ReadPowersBrowser().ChoiceReady,Is.True);
+            Assert.That(session.ReadPowersBrowser().NextChoice,Is.Null);
+        }
         [Test] public void CurrentOwnershipAndPermanentUnlocksAreIndependentImmutableRealCatalogProjections()
         {
             var session=new GameSession(State(),content);var before=Encode(session);var data=session.ReadPowersBrowser();

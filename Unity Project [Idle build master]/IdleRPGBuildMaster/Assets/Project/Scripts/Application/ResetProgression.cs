@@ -31,8 +31,8 @@ namespace IBM.Application
     {
         public const int RulesVersion=4;
         public static readonly IReadOnlyList<ResetUpgradeDefinition> All=Array.AsReadOnly(new[] {
-            new ResetUpgradeDefinition("exp",10,2,"reset"),
-            new ResetUpgradeDefinition("item-stats",10,2,"reset"),
+            new ResetUpgradeDefinition("exp",10,2,"always"),
+            new ResetUpgradeDefinition("item-stats",10,2,"always"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
             new ResetUpgradeDefinition("agi",25,5,"boss1"), new ResetUpgradeDefinition("dex",25,5,"boss1"),
             new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
@@ -52,6 +52,7 @@ namespace IBM.Application
         {
             switch(d.Gate)
             {
+                case "always": return true;
                 case "reset": return a.CompletedRunCount>0;
                 case "downed": return a.CompletedRunCount>0&&a.HeroWasDowned;
                 case "equipment": return CollectionRules.PortableEquipUnlocked(a);
@@ -125,6 +126,8 @@ namespace IBM.Application
             return GameNumber.One.Add(GameNumber.FromInt64(level).Multiply(firstLevel.Subtract(GameNumber.One)));
         }
         public static GameNumber DeathFactor(AccountState a)=>Pow((a?.ResetTuning??ResetTuning.Baseline).Number("effect.regen"),Level(a,"regen"));
+        public static GameNumber DeathRecoveryRate(DerivedStats stats,BalanceCatalog balance,AccountState account) =>
+            CombatMath.DeathRegenerationPerSecond(stats,balance).Multiply(DeathFactor(account)).Add(GameNumber.FromInt64(100));
         public static string StatSuffix(PrimaryStatKind stat)=>new[]{"str","vit","agi","dex"}[(int)stat];
         public static GameNumber AmplifierFactor(long count,int level,ResetTuning tuning=null)=>
             count<=1?GameNumber.One:FromDouble(Math.Pow(count,AmplifierExponent(level,tuning)));
@@ -192,7 +195,7 @@ namespace IBM.Application
                 var stats=new CatalogHeroStatSnapshotProvider(_catalog,balance).Resolve(draft);
                 var remaining=stats.MaxHp;
                 foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)remaining=actor.MaxHp.Subtract(actor.Hp);
-                var rate=CombatMath.DeathRegenerationPerSecond(stats,balance).Multiply(ResetRules.DeathFactor(draft.Account));
+                var rate=ResetRules.DeathRecoveryRate(stats,balance,draft.Account);
                 if(rate.Divide(GameNumber.FromInt64(1000000)).CompareTo(remaining)>0)return "RecoveryPrecisionUnsupported";
             }
             if(live)transition.Apply(_state.Copy(),draft,"reset."+d.Id);

@@ -1,5 +1,10 @@
 {
   "entries": [
+    {"key":"world.push","text":"Advance here"},
+    {"key":"world.push.note","text":"Travel starts a new battle and turns Auto Push on"},
+    {"key":"powers.browser.choice.next","text":"Next choice\nStage {0}-{1} · battle {2}"},
+    {"key":"powers.browser.choice.ready","text":"Skill choice ready"},
+    {"key":"powers.browser.choice.none","text":"No upcoming choices"},
     {"key":"developer.recovery.required","text":"Couldn't confirm the save. Please restart the game."},
     {"key":"developer.title","text":"From the developer"},
     {"key":"developer.discord","text":"Join Discord"},

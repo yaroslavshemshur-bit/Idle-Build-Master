@@ -144,7 +144,7 @@ namespace IBM.Tests.EditMode
             Assert.That(b.Effects[0].Seconds,Is.EqualTo(.5));Assert.That(b.Participant.Boss.Paused,Is.True);
             Assert.That(b.Participant.Boss.RemainingSeconds,Is.EqualTo(b.Participant.Boss.Cycle.NormalDuration.Microseconds/1000000d-.5));
             var raw=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(state);
-            Assert.That(data.Actors.First(a=>a.Hero).Participant.Stats.RegenPerSecond,Is.EqualTo(CombatMath.DeathRegenerationPerSecond(raw,balance).Multiply(ResetRules.DeathFactor(state.Account))));
+            Assert.That(data.Actors.First(a=>a.Hero).Participant.Stats.RegenPerSecond,Is.EqualTo(CombatMath.DeathRegenerationPerSecond(raw,balance).Multiply(ResetRules.DeathFactor(state.Account)).Add(GameNumber.FromInt64(100))));
         }
         [Test] public void ExpectedBlockBypassUsesActualPolicyOutcomesWithoutRng()
         {

@@ -1,5 +1,10 @@
 {
   "entries": [
+    {"key":"world.push","text":"ここから進む"},
+    {"key":"world.push.note","text":"移動すると新しい戦闘が始まり、自動進行がオンになります"},
+    {"key":"powers.browser.choice.next","text":"次のスキル選択\nステージ {0}-{1}・戦闘 {2}"},
+    {"key":"powers.browser.choice.ready","text":"スキルを選択できます"},
+    {"key":"powers.browser.choice.none","text":"次の選択はありません"},
     {"key":"developer.recovery.required","text":"保存を確認できませんでした。ゲームを再起動してください。"},
     {"key":"developer.title","text":"開発者より"},
     {"key":"developer.discord","text":"Discordに参加"},

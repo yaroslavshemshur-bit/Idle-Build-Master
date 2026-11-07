@@ -29,7 +29,7 @@ namespace IBM.Application
                 scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Revive &&
                     e.Owner.Value == hero.InstanceId);
                 var remaining = hero.MaxHp.Subtract(hero.Hp);
-                var rate = CombatMath.DeathRegenerationPerSecond(current, _balance).Multiply(ResetRules.DeathFactor(after.Account));
+                var rate = ResetRules.DeathRecoveryRate(current,_balance,after.Account);
                 long delay = FullHpDelay(remaining, rate, scheduler.Now);
                 scheduler.Schedule(new SimTime(checked(scheduler.Now.Microseconds + delay)),
                     _revivePriority, ScheduledEventKind.Revive,

@@ -100,6 +100,8 @@ Most normal drops are procedurally generated.
 
 Display ordinary drops by their localized slot name. Unique drops have one- or two-word localized names tied to their fixed effect. Use the same name wherever the item appears, including its collection entry.
 
+In the first run, each of stages 1-1 through 1-5 awards at least two items across its progression clears. Roll normal gear on the last required fight, then award any missing items using that fight's gear profile. Count awarded items even if sold. Offline rewards and repeat farming are separate. Save the count while a stage is in progress and settle the top-up with its clear.
+
 A normal item is described by:
 
 - equipment slot;

@@ -53,7 +53,8 @@ R14: retention has 40 levels, +2 percentage points each, capped at 80%. Only sel
 
 | Upgrade | Selected permanent access requirement |
 |---|---|
-| EXP Multi, Portable Powers | First reset completed; expensive portables remain unaffordable initially |
+| EXP Multi, Item Stats | Available from the start at 10 RP for the first level of each |
+| Portable Powers | First reset completed |
 | Four stat-purchase multipliers, Choosable Powers | First Location Boss defeated at least once |
 | Death Regeneration | First reset completed and hero has been downed at least once |
 | Portable Equip | C002 tier 3, as already authored (100 Hobgoblin clears) |

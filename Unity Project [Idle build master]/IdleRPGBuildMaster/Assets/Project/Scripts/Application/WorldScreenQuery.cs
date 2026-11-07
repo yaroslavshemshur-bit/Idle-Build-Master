@@ -9,7 +9,7 @@ namespace IBM.Application
     {
         public string Id,LocationId,Reason,RequiredStageId;
         public int Number,Required; public long Clears;
-        public bool Boss,Completed,Current,Accessible;
+        public bool Boss,Completed,Current,Accessible,EnablesAutoPush;
         public IReadOnlyList<string> Enemies,KnownFinds;
         public bool UnknownFinds;
         public int? MinItemLevel,MaxItemLevel;
@@ -119,7 +119,7 @@ namespace IBM.Application
                     if(_state.Run.EndlessCleared>0)levels.Add(_state.Run.EndlessCleared);
                     for(int e=Math.Max(1,_state.Run.EndlessLevel-4);e<=Math.Min(frontier,_state.Run.EndlessLevel+5);e++)levels.Add(e);
                     var endless=new List<WorldStageData>();
-                    foreach(int e in levels)endless.Add(WithRewards(new WorldStageData{Id=EndlessProgression.Address(e),LocationId=location.Id.Value,Number=e,Required=1,Clears=e<=_state.Run.EndlessCleared?1:0,Completed=e<=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId)&&e==_state.Run.EndlessLevel,Accessible=EndlessProgression.Accessible(_state.Run),Reason=EndlessProgression.Accessible(_state.Run)?null:"StageNotAccessible",Enemies=Array.Empty<string>(),KnownFinds=Array.Empty<string>()},_catalog.Stages[EndlessContent.StageId],e));
+                    foreach(int e in levels)endless.Add(WithRewards(new WorldStageData{Id=EndlessProgression.Address(e),LocationId=location.Id.Value,Number=e,Required=1,Clears=e<=_state.Run.EndlessCleared?1:0,Completed=e<=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId)&&e==_state.Run.EndlessLevel,Accessible=EndlessProgression.Accessible(_state.Run),EnablesAutoPush=EndlessProgression.Address(e)!=EndlessProgression.Current(_state.Run)&&IsFurthestWorldStage(_state.Run,EndlessContent.StageId,e),Reason=EndlessProgression.Accessible(_state.Run)?null:"StageNotAccessible",Enemies=Array.Empty<string>(),KnownFinds=Array.Empty<string>()},_catalog.Stages[EndlessContent.StageId],e));
                     locations.Add(new WorldLocationData{Id=location.Id.Value,Number=++number,Total=frontier,Completed=_state.Run.EndlessCleared,Current=EndlessContent.IsStage(_state.Run.SelectedStageId),Accessible=EndlessProgression.Accessible(_state.Run),Stages=endless.AsReadOnly()});
                     continue;
                 }
@@ -136,6 +136,7 @@ namespace IBM.Application
                     _state.Run.StageRequiredClears.TryGetValue(id,out long clears);
                     stages.Add(WithRewards(new WorldStageData{Id=id.Value,LocationId=location.Id.Value,Number=stage.IsBossStage?ordinary+1:ordinary,
                         Boss=stage.IsBossStage,Current=id==_state.Run.SelectedStageId,Completed=_state.Run.CompletedStages.Contains(id),
+                        EnablesAutoPush=reason==null&&id!=_state.Run.SelectedStageId&&IsFurthestWorldStage(_state.Run,id),
                         Accessible=reason==null,Reason=reason,RequiredStageId=index>0?location.StageIds[index-1].Value:null,
                         Required=StageTraversal.Required(_state.Run,stage,_state.Account),Clears=clears,
                         Enemies=facts.enemies,KnownFinds=known.AsReadOnly(),UnknownFinds=unknown},stage));
@@ -165,8 +166,9 @@ namespace IBM.Application
             if(draft.Run.PendingPowerOffer.Count>0)return "PowerChoiceRequired";
             string reason=WorldStageReason(targetId);if(reason!=null)return reason;
             if(balance==null)return "BalanceRequired";
-            draft.Run.SelectedStageId=targetId;draft.Run.AutoPush=false;
+            draft.Run.AutoPush=command.ExpectedCurrentStage!=command.StageId.Value&&IsFurthestWorldStage(draft.Run,targetId,draft.Run.EndlessLevel);
             draft.Account.DiscoveredStages.Add(targetId);
+            draft.Run.SelectedStageId=targetId;
             GameNumber? retainedHp=null;
             ActorState downedHero=null;
             ScheduledEvent? recovery=null;
@@ -216,6 +218,17 @@ namespace IBM.Application
                 hero.RegenAnchorAt=draft.Combat.Time;
             }
             return null;
+        }
+
+        bool IsFurthestWorldStage(RunState run,ContentId targetId,int endlessLevel=0)
+        {
+            if(_catalog.Stages.ContainsKey(EndlessContent.StageId)&&EndlessProgression.Accessible(run))
+                return EndlessContent.IsStage(targetId)&&run.EndlessCleared<EndlessContent.MaxLevel&&endlessLevel==run.EndlessCleared+1;
+            var location=_catalog.Locations[_catalog.Stages[targetId].LocationId];
+            var nextLocation=AdjacentLocation(location.Id,true);
+            if(nextLocation!=null&&IsAccessible(run,nextLocation.StageIds[0]))return false;
+            int nextStage=IndexOf(location.StageIds,targetId)+1;
+            return nextStage==location.StageIds.Count||!IsAccessible(run,location.StageIds[nextStage]);
         }
     }
 }

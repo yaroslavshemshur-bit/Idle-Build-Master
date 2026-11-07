@@ -263,7 +263,7 @@ namespace IBM.Application
                     long elapsed = checked(to.Microseconds - actor.RegenAnchorAt.Microseconds);
                     var duration = GameNumber.FromInt64(elapsed).Divide(GameNumber.FromInt64(1000000));
                     var rate = actor.Life == ActorLifeState.Downed
-                        ? CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, actor, _combat), _balance).Multiply(ResetRules.DeathFactor(_account))
+                        ? ResetRules.DeathRecoveryRate(ResolveStats(_stats, actor, _combat),_balance,_account)
                         : ResolveStats(_stats, actor, _combat).RegenPerSecond;
                     var gain = rate.Multiply(duration);
                     var priorHp=actor.Hp;
@@ -864,7 +864,7 @@ namespace IBM.Application
                 if (actor.IsHero && actor.Life == ActorLifeState.Downed && (before.MaxHp != after.MaxHp || before.RegenPerSecond != after.RegenPerSecond))
                 {
                     _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Revive && e.Owner.Value == actor.InstanceId);
-                    var rate = CombatMath.DeathRegenerationPerSecond(after,_balance).Multiply(ResetRules.DeathFactor(_account));
+                    var rate = ResetRules.DeathRecoveryRate(after,_balance,_account);
                     var missing = actor.MaxHp.Subtract(actor.Hp);
                     long delay = missing.IsZero ? 0 : rate.Multiply(GameNumber.Create(1,-6)).CompareTo(missing)>=0 ? 1 : RecoveryTimeMicroseconds(missing,rate,_scheduler.Now);
                     _scheduler.Schedule(_scheduler.Now.Add(new SimDuration(delay)),_revivePriority,ScheduledEventKind.Revive,new InstanceId(actor.InstanceId),actor.AttackClockRevision,actor.DefinitionId);
@@ -954,7 +954,7 @@ namespace IBM.Application
                         entry.Kind == ScheduledEventKind.EffectExpire && cleared.Contains(entry.Owner.Value));
                     _combat.Effects.RemoveAll(effect => cleared.Contains(effect.InstanceId));
                 }
-                var rate = CombatMath.DeathRegenerationPerSecond(ResolveStats(_stats, hero, _combat), _balance).Multiply(ResetRules.DeathFactor(_account));
+                var rate = ResetRules.DeathRecoveryRate(ResolveStats(_stats,hero,_combat),_balance,_account);
                 long recoveryMicroseconds = RecoveryTimeMicroseconds(hero.MaxHp, rate, scheduler.Now);
                 LifeFacts.Add(new CombatLifeFact(true,scheduler.Now.Microseconds,hero.Hp,hero.MaxHp,recoveryMicroseconds/1000000d));
                 scheduler.Schedule(new SimTime(checked(scheduler.Now.Microseconds + recoveryMicroseconds)),

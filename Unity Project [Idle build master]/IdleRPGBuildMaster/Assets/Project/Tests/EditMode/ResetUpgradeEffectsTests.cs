@@ -50,7 +50,7 @@ namespace IBM.Tests.EditMode
         CatalogGameplayLoop Loop(GameSession s)=>new CatalogGameplayLoop(s,content,balance,new NearestCombatTargetPolicy(),
             new WeightedPowerOfferPolicy(content,balance),new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),
             HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,1000);
-        [Test] public void DownedPurchaseHalvesRemainingClockWithoutRevivingAndRoundTrips()
+        [Test] public void DownedPurchaseMultipliesOnlyTheBaseRecoveryAndRoundTrips()
         {
             var state=State();var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
             var hero=combat.Actors[0];hero.Life=ActorLifeState.Downed;hero.Hp=hero.MaxHp.Divide(GameNumber.FromInt64(4));
@@ -61,7 +61,8 @@ namespace IBM.Tests.EditMode
             var next=s.CaptureAtSafePoint();Assert.That(next.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Downed));
             Assert.That(next.Combat.Actors[0].Hp,Is.EqualTo(hero.Hp));var revive=next.Combat.PendingEvents.Single(e=>e.Kind==ScheduledEventKind.Revive);
             var stats=new CatalogHeroStatSnapshotProvider(content,balance).Resolve(next);
-            double seconds=hero.MaxHp.Subtract(hero.Hp).Divide(CombatMath.DeathRegenerationPerSecond(stats,balance)).ToBoundedDouble()/2;
+            var rate=CombatMath.DeathRegenerationPerSecond(stats,balance).Multiply(GameNumber.FromInt64(2)).Add(GameNumber.FromInt64(100));
+            double seconds=hero.MaxHp.Subtract(hero.Hp).Divide(rate).ToBoundedDouble();
             Assert.That(revive.Due.Microseconds/1e6,Is.EqualTo(seconds).Within(1e-6));
             var loaded=new GameSession(new UnityJsonSaveCodec().Decode(Encode(s),content,versions),content);
             var after=Loop(loaded).Advance(new SimDuration(revive.Due.Microseconds));
