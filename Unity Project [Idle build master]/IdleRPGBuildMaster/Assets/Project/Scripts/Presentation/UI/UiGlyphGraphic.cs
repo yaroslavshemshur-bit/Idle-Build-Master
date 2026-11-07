@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
-    public enum UiGlyph { Sword, Heart, Shield, Cross, Target, Wing, Boot, Chart, Lightning, Boss, Info, Chevron, Play, Sparkle }
+    public enum UiGlyph { Sword, Heart, Shield, Cross, Target, Wing, Boot, Chart, Lightning, Boss, Info, Chevron, Play }
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class UiGlyphGraphic : MaskableGraphic
     {
@@ -21,11 +21,6 @@ namespace IBM.Presentation.UI
                 case UiGlyph.Wing: Poly(vh,color,new Vector2(.08f,.35f),new Vector2(.25f,.08f),new Vector2(.51f,.15f),new Vector2(.94f,.49f),new Vector2(.45f,.40f),new Vector2(.95f,.75f),new Vector2(.37f,.57f),new Vector2(.95f,.98f),new Vector2(.2f,.65f));break;
                 case UiGlyph.Lightning: Poly(vh,new Color(.12f,.07f,.2f),new Vector2(.46f,.99f),new Vector2(.91f,.99f),new Vector2(.68f,.61f),new Vector2(.93f,.61f),new Vector2(.28f,.01f),new Vector2(.38f,.42f),new Vector2(.12f,.42f));Poly(vh,color,new Vector2(.51f,.92f),new Vector2(.78f,.92f),new Vector2(.55f,.55f),new Vector2(.76f,.55f),new Vector2(.39f,.18f),new Vector2(.47f,.49f),new Vector2(.24f,.49f));break;
                 case UiGlyph.Play: Poly(vh,color,new Vector2(.16f,.07f),new Vector2(.94f,.5f),new Vector2(.16f,.93f));break;
-                case UiGlyph.Sparkle:
-                    Poly(vh, color, new Vector2(.5f,.5f), new Vector2(.5f,0), new Vector2(.63f,.36f),
-                        new Vector2(1,.5f), new Vector2(.63f,.64f), new Vector2(.5f,1), new Vector2(.37f,.64f),
-                        new Vector2(0,.5f), new Vector2(.37f,.36f), new Vector2(.5f,0));
-                    break;
                 case UiGlyph.Chevron: Poly(vh,color,new Vector2(.08f,.73f),new Vector2(.92f,.73f),new Vector2(.5f,.22f));break;
                 case UiGlyph.Info: Ring(vh,.5f,.5f,.46f,.34f);Box(vh,.43f,.22f,.14f,.34f);Box(vh,.43f,.67f,.14f,.13f);break;
                 case UiGlyph.Target: Ring(vh,.5f,.5f,.36f,.26f);Ring(vh,.5f,.5f,.10f,0);Box(vh,.46f,0,.08f,1);Box(vh,0,.46f,1,.08f);break;
