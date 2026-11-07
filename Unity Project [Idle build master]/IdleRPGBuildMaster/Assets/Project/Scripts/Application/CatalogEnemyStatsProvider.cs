@@ -1,75 +1,69 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
-
 namespace IBM.Application
 {
-    // Enemy primary attributes are authored per encounter profile, then resolved by the same
-    // balance graph as the hero. Old synthetic content can still use its direct stat snapshot.
-    public sealed class CatalogEnemyStatsProvider : ICombatStatsProvider, ICombatStateStatsProvider
+    public sealed class CatalogEnemyStatsProvider:ICombatStatsProvider,ICombatStateStatsProvider
     {
-        private readonly ContentCatalog _content;
-        private readonly BalanceCatalog _balance;
-        private readonly Dictionary<ContentId, DerivedStats> baseline = new Dictionary<ContentId, DerivedStats>();
-
-        public CatalogEnemyStatsProvider(ContentCatalog content, BalanceCatalog balance)
+        readonly ContentCatalog content;readonly BalanceCatalog balance;
+        public CatalogEnemyStatsProvider(ContentCatalog content,BalanceCatalog balance){this.content=content;this.balance=balance;}
+        public DerivedStats Resolve(ActorState actor)=>Resolve(actor,null);
+        public DerivedStats Resolve(ActorState actor,CombatState combat)
         {
-            _content = content ?? throw new ArgumentNullException(nameof(content));
-            _balance = balance ?? throw new ArgumentNullException(nameof(balance));
+            var enemy=content.Enemies[actor.DefinitionId];
+            if(!enemy.Primary.HasValue)return Scale(actor,new DerivedStats(enemy.MinDamage,enemy.MaxDamage,enemy.MaxHp,GameNumber.Zero,GameNumber.One,GameNumber.One,GameNumber.Zero,1000000d/enemy.AttackInterval.Microseconds));
+            return Scale(actor,Resolver(actor,combat).ResolveDerived());
         }
-
-        public DerivedStats Resolve(ActorState actor, CombatState combat)
+        public PrimaryAttributes? ResolvePrimary(ActorState actor,CombatState combat)
         {
-            double frequency = 1;
-            var modifiers = new List<StatModifier>();
-            foreach (var active in combat.Effects)
-                if (active.OwnerActorId == actor.InstanceId)
-                {
-                    var effect = _content.Effects[active.DefinitionId];
-                    // Stun and other timed actions may be active on an enemy without
-                    // changing its derived stats. Their handlers own those effects.
-                    if (effect.Operation != EffectOperation.ModifyStat) continue;
-                    if (effect.Basis == EffectBasis.AttackFrequency) { frequency *= effect.Magnitude.ToBoundedDouble(); continue; }
-                    for (int i = 0; i < active.Stacks; i++) modifiers.Add(new StatModifier(effect.StatTarget,
-                        effect.StatKind, effect.Magnitude, effect.SourceStat));
-                }
-            if (frequency == 1 && modifiers.Count == 0 && string.IsNullOrEmpty(actor.SealedPassive.Value)) return Resolve(actor);
-            foreach (var passive in _content.Enemies[actor.DefinitionId].PassiveEffects)
-                if (passive != actor.SealedPassive) modifiers.Add(_content.Effects[passive].AuthoredModifier);
-            if (!_content.Enemies[actor.DefinitionId].Primary.HasValue)
-                throw new NotSupportedException("Timed enemy stats require authored primary attributes.");
-            return Scale(actor, new CombatStatResolver(_content.Enemies[actor.DefinitionId].Primary.Value, _balance, modifiers, attackRateFactor: frequency).ResolveDerived());
+            if(!content.Enemies[actor.DefinitionId].Primary.HasValue)return null;
+            var resolver=Resolver(actor,combat);return new PrimaryAttributes(resolver.Resolve(CombatStat.Strength),resolver.Resolve(CombatStat.Vitality),resolver.Resolve(CombatStat.Agility),resolver.Resolve(CombatStat.Dexterity));
         }
-
-        private DerivedStats Scale(ActorState actor, DerivedStats stats)
+        CombatStatResolver Resolver(ActorState actor,CombatState combat)
         {
-            var enemy = _content.Enemies[actor.DefinitionId];
-            stats = EndlessContent.Campaign(enemy.Id, stats, _balance);
-            if (!EndlessContent.IsEnemy(enemy.Id)) return stats;
-            if (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel) throw new InvalidOperationException("Invalid endless actor depth.");
-            int tier = (actor.EndlessLevel - 1) / 10;
-            return EndlessContent.Scale(stats, enemy.HpScale.Multiply(EndlessContent.Power(EndlessContent.Tune(_balance,"hp.step",2),tier)),
-                enemy.DamageScale.Multiply(EndlessContent.Power(EndlessContent.Tune(_balance,"damage.step",14,-1),tier)));
-        }
-
-        public DerivedStats Resolve(ActorState actor)
-        {
-            if (actor == null || actor.IsHero) throw new ArgumentException("An enemy actor is required.", nameof(actor));
-            if (!_content.Enemies.TryGetValue(actor.DefinitionId, out var enemy))
-                throw new InvalidOperationException("Unknown enemy: " + actor.DefinitionId);
-            if (enemy.Primary.HasValue)
+            var enemy=content.Enemies[actor.DefinitionId];
+            var mods=new List<StatModifier>();double frequency=1;var powers=EnemyPowerRules.Powers(content,actor);
+            bool Has(string id)=>powers.Contains(new ContentId(id));
+            long Count(string key)=>actor.PowerCounters.TryGetValue(key,out var n)?n:0;
+            var ratio=actor.MaxHp.IsZero?GameNumber.One:actor.Hp.Divide(actor.MaxHp);
+            foreach(var id in EnemyPowerRules.Passives(content,actor))
             {
-                if (!baseline.TryGetValue(enemy.Id, out var stats))
-                {
-                    var passives = new List<StatModifier>();
-                    foreach (var id in enemy.PassiveEffects) passives.Add(_content.Effects[id].AuthoredModifier);
-                    baseline[enemy.Id] = stats = new CombatStatResolver(enemy.Primary.Value, _balance, passives).ResolveDerived();
-                }
-                return Scale(actor, stats);
+                if(id==actor.SealedPassive)continue;var effect=content.Effects[id];
+                if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
+                var magnitude=effect.Magnitude;
+                if(effect.Basis==EffectBasis.PrimaryMissingHp){var hero=combat?.Actors.Find(a=>a.IsHero);var missing=hero==null?GameNumber.Zero:GameNumber.One.Subtract(hero.Hp.Divide(hero.MaxHp));magnitude=GameNumber.One.Add(magnitude.Multiply(missing));}
+                mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,magnitude,effect.SourceStat));
             }
-            return Scale(actor, new DerivedStats(enemy.MinDamage, enemy.MaxDamage, enemy.MaxHp,
-                GameNumber.Zero, GameNumber.One, GameNumber.One, GameNumber.Zero,
-                1000000d / enemy.AttackInterval.Microseconds));
+            foreach(var power in powers)foreach(var id in content.Powers[power].EffectIds)
+            {
+                var effect=content.Effects[id];if(effect.Operation!=EffectOperation.BalancePrimaries)continue;
+                var p=enemy.Primary.Value;var values=new[]{p.Strength,p.Vitality,p.Agility,p.Dexterity};var order=new[]{0,1,2,3};Array.Sort(order,(a,b)=>values[a]==values[b]?a.CompareTo(b):values[a].CompareTo(values[b]));mods.Add(new StatModifier((CombatStat)order[0],StatModifierKind.Flat,values[order[1]].Multiply(effect.Magnitude)));
+            }
+            if(Has("N32")){mods.Add(new StatModifier(CombatStat.Block,StatModifierKind.Multiplier,GameNumber.One.Add(ratio)));frequency*=2-ratio.ToBoundedDouble();}
+            if(Has("N47")){mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(ratio.Multiply(GameNumber.FromInt64(4)))));mods.Add(new StatModifier(CombatStat.Agility,StatModifierKind.Multiplier,GameNumber.One.Add(GameNumber.One.Subtract(ratio).Multiply(GameNumber.FromInt64(4)))));}
+            if(Has("N64")){int charges=actor.PowerCounters.Count(x=>x.Key.StartsWith("feast.",StringComparison.Ordinal)&&x.Value>(combat?.Time.Microseconds??0));mods.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Flat,enemy.Primary.Value.Vitality.Multiply(GameNumber.Create(15*charges,-2))));}
+            if(Has("A02"))frequency*=1+.15*Count("momentum");
+            if(Has("A03"))mods.Add(new StatModifier(CombatStat.Accuracy,StatModifierKind.Multiplier,GameNumber.One.Add(GameNumber.Create(Count("aim")*5,-1))));
+            if(Has("N09")&&Count("stance")!=0)mods.Add(new StatModifier(Count("stance")==1?CombatStat.Block:CombatStat.Evasion,StatModifierKind.Multiplier,GameNumber.FromInt64(5)));
+            int furyCharges=0;
+            if(combat!=null)foreach(var active in combat.Effects)
+            {
+                if(active.OwnerActorId!=actor.InstanceId)continue;var effect=content.Effects[active.DefinitionId];if(effect.Operation!=EffectOperation.ModifyStat)continue;
+                if(effect.Id.Value=="N67.fury"){furyCharges+=active.Stacks;continue;}
+                if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
+                for(int i=0;i<active.Stacks;i++)mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,effect.Magnitude,effect.SourceStat));
+            }
+            if(furyCharges>0)mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(content.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(furyCharges)))));
+            return new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency);
+        }
+        DerivedStats Scale(ActorState actor,DerivedStats stats)
+        {
+            var enemy=content.Enemies[actor.DefinitionId];stats=EndlessContent.Campaign(enemy.Id,stats,balance);
+            if(!EndlessContent.IsEnemy(enemy.Id))return stats;
+            if(actor.EndlessLevel<1||actor.EndlessLevel>EndlessContent.MaxLevel)throw new InvalidOperationException("Invalid endless actor depth.");
+            int tier=(actor.EndlessLevel-1)/10;
+            return EndlessContent.Scale(stats,enemy.HpScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"hp.step",2),tier)),enemy.DamageScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"damage.step",14,-1),tier)));
         }
     }
 }

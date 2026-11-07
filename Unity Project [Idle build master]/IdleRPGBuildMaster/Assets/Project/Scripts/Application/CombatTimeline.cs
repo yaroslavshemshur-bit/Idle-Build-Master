@@ -269,12 +269,12 @@ namespace IBM.Application
                     var priorHp=actor.Hp;
                     actor.Hp = GameNumber.Min(actor.MaxHp, actor.RegenAnchorHp.Add(gain));
                     if (!actor.IsHero && !actor.ScarCap.IsZero) actor.Hp = GameNumber.Min(actor.Hp,actor.ScarCap);
-                    if (!actor.IsHero && actor.PoisonUntil.CompareTo(from) > 0)
+                    if (actor.PoisonUntil.CompareTo(from) > 0)
                     {
                         var drain = rate.Multiply(GameNumber.Create(to.Microseconds - from.Microseconds, -6));
                         actor.Hp = GameNumber.Max(GameNumber.Zero, priorHp.Subtract(drain));
                         actor.RegenAnchorAt = to; actor.RegenAnchorHp = actor.Hp;
-                        if (actor.Hp.IsZero) FinishEnemy(actor);
+                        if (actor.Hp.IsZero){if(actor.IsHero){actor.Life=ActorLifeState.Downed;ResolveDowning(actor,_scheduler);}else FinishEnemy(actor);}
                     }
                     else if (actor.Life == ActorLifeState.Alive && actor.IsHero)
                     {
@@ -282,7 +282,7 @@ namespace IBM.Application
                         ObserveHealing(actor,requested,GameNumber.Max(GameNumber.Zero,actor.Hp.Subtract(priorHp)));
                         ObserveLowHealth(actor,priorHp,rate,from,to);
                     }
-                    else if (!actor.IsHero && actor.Hp.CompareTo(priorHp) > 0) actor.HealedAmount = actor.HealedAmount.Add(actor.Hp.Subtract(priorHp));
+                    else if (!actor.IsHero){if(actor.Hp.CompareTo(priorHp)>0)actor.HealedAmount=actor.HealedAmount.Add(actor.Hp.Subtract(priorHp));EnemyHealing(actor,rate.Multiply(GameNumber.Create(to.Microseconds-from.Microseconds,-6)),GameNumber.Max(GameNumber.Zero,actor.Hp.Subtract(priorHp)));}
                     if(actor.Hp.CompareTo(priorHp)>0)RecordVital(new CombatVitalFact(actor.InstanceId,actor.Hp.Subtract(priorHp),true,actor.IsHero));
                     else if(!actor.IsHero&&actor.Hp.CompareTo(priorHp)<0)RecordVital(new CombatVitalFact(actor.InstanceId,priorHp.Subtract(actor.Hp),false,false,actor.PoisonUntil.CompareTo(from)>0?CombatEventOrigin.Periodic:CombatEventOrigin.StateTransition));
                 }
@@ -299,6 +299,8 @@ namespace IBM.Application
                 var scalingHero = build != null && (build.Owns("N32") || build.Owns("N47")) ? _combat.Actors.Find(a => a.IsHero) : null;
                 var before = scalingHero == null ? default : ResolveStats(_stats, scalingHero, _combat);
                 long oldRevision = scalingHero?.AttackClockRevision ?? 0;
+                var scalingEnemies=new List<(ActorState actor,DerivedStats stats,long revision)>();
+                foreach(var actor in _combat.Actors)if(!actor.IsHero&&(OwnerHas(actor,"N32")||OwnerHas(actor,"N47")))scalingEnemies.Add((actor,ResolveStats(_stats,actor,_combat),actor.AttackClockRevision));
                 var phaseBefore=_combat.Boss.PhaseId;
                 bool wasActive=_combat.Active;
                 HandleCore(scheduled,scheduler);
@@ -309,6 +311,7 @@ namespace IBM.Application
                 if (scalingHero != null && scalingHero.Life == ActorLifeState.Alive && scalingHero.AttackClockRevision == oldRevision &&
                     scheduled.Owner.Value != scalingHero.InstanceId && _combat.Active)
                     RelativeCombatClockAdjustment.RescaleAttack(scalingHero,scheduler,before,ResolveStats(_stats,scalingHero,_combat),_attackPriority);
+                foreach(var item in scalingEnemies)if(item.actor.Life==ActorLifeState.Alive&&item.actor.AttackClockRevision==item.revision&&scheduled.Owner.Value!=item.actor.InstanceId&&_combat.Active)RelativeCombatClockAdjustment.RescaleAttack(item.actor,scheduler,item.stats,ResolveStats(_stats,item.actor,_combat),_attackPriority);
                 // Part of the enclosing draft transaction, never an external observer.
                 _observeCommitted?.Invoke(_combat,_incoming);
             }
@@ -365,8 +368,7 @@ namespace IBM.Application
                 if (target.Life != ActorLifeState.Alive ||
                     (target.IsHero == attacker.IsHero && !selfRedirect))
                     throw new InvalidOperationException("Target policy returned a dead or friendly actor.");
-                if (attacker.IsHero && EnemyTrait(target,"deflect") && !Has("N58") &&
-                    target.SilencedUntil.CompareTo(scheduler.Now) <= 0 && _random.NextUnitDouble() < .1)
+                if (attacker.IsHero && !Has("N58") && target.SilencedUntil.CompareTo(scheduler.Now) <= 0 && ((EnemyTrait(target,"deflect") && _random.NextUnitDouble() < .1)||EnemyRedirect(target)))
                 {
                     var self = ResolveStats(_stats,attacker,_combat);
                     var deflected = BasicAttackResolver.Resolve(self,self,attacker.Hp,self.Block,_random,_balance);
@@ -416,6 +418,7 @@ namespace IBM.Application
                     heavySwing = _combat.SwingAttempts == 0;
                 }
                 double chance = CombatMath.HitChance(attackerStats, targetStats, _balance);
+                if(!attacker.IsHero)EnemyAttackPreparation(attacker,target,attackerStats,targetStats,ref chance,ref block,ref heavySwing);
                 if (attacker.IsHero)
                 {
                     var cap = _balance.Require(new ContentId("combat.hit.max"), BalanceValueKind.Number).Number;
@@ -454,12 +457,13 @@ namespace IBM.Application
                         }
                         else _combat.MirrorHits++;
                     }
+                    if(attacker.IsHero&&!target.IsHero&&!Has("N58")&&OwnerHas(target,"P024")&&EC(target,"mirror")>=3){EnemyChargedMirror(attacker,target,attackerStats,chance,heavySwing||heavyWeapon,heavySwing);return;}
                     var bonus = attacker.IsHero ? _combat.HarvestCharge : GameNumber.Zero;
                     if (attacker.IsHero && powers?.Owns("N52") == true)
                         bonus = bonus.Add(attackerStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2, .08 * attackerStats.AttacksPerSecond))));
                     attack = BasicAttackResolver.ResolveHit(chance, attackerStats, targetStats, target.Hp, block,
-                        _random, _balance, attacker.IsHero && powers?.RollDamageTwice == true, maximumRoll: heavySwing || heavyWeapon,
-                        bonus: bonus);
+                        _random, _balance, attacker.IsHero ? powers?.RollDamageTwice == true : OwnerHas(attacker,"P008"), maximumRoll: heavySwing || heavyWeapon,
+                        bonus: bonus.Add(EnemyAttackBonus(attacker,attackerStats)));
                     if (attacker.IsHero) _combat.HarvestCharge = GameNumber.Zero;
                 }
                 bool hunterProc = false;
@@ -521,6 +525,7 @@ namespace IBM.Application
                     }
                 }
                 _combat.Collections.Attack(attacker,target,attack,_ordinary);
+                if(attacker.IsHero&&attack.Hit&&!target.IsHero)attack=ProtectEnemy(target,attack);
                 var hpBefore=target.Hp;
                 Attacks.Add(new CombatAttackRecord(scheduler.Now, attacker.InstanceId, target.InstanceId, attack, attacker.IsHero && attack.Hit &&
                     attack.Damage.ActualHpLost.Multiply(GameNumber.FromInt64(2)).CompareTo(target.MaxHp) >= 0));
@@ -560,6 +565,7 @@ namespace IBM.Application
                         else
                         {
                             target.Life = ActorLifeState.Dead;
+                            EnemyDeath(target,attacker);
                             if (attacker.IsHero)
                             {
                                 if (attacker.Hp.Multiply(GameNumber.FromInt64(10)).CompareTo(attacker.MaxHp) < 0) _combat.LowHealthWindow = true;
@@ -599,14 +605,7 @@ namespace IBM.Application
                         powers != null && attacker.SilencedUntil.CompareTo(scheduler.Now) <= 0)
                     {
                         TryEnemyStun(attacker,target);
-                        foreach (var move in powers.EnemyOnHit(attacker))
-                        {
-                            bool debuff = Abilities.Effects[move].Recipient == EffectRecipient.HitTarget;
-                            var owner = debuff ? target : attacker;
-                            if (_combat.Effects.Exists(e => e.DefinitionId == move && e.OwnerActorId == owner.InstanceId)) continue;
-                            ApplyStat(move, attacker, owner);
-                            if (debuff) attacker.DebuffedHero = true;
-                        }
+                        EnemyOnConnectedHit(attacker,target,attack);
                     }
                     if (attacker.IsHero && powers?.HasSeal == true && target.Life == ActorLifeState.Alive)
                     {
@@ -693,7 +692,7 @@ namespace IBM.Application
                                     throw new NotSupportedException("Unsupported hit-taken action operation.");
                             }
                             if (action.Operation == EffectOperation.DealDamage || action.Operation == EffectOperation.RepeatAttack)
-                                if (target.IsHero) ObserveActionEcho(action.EffectId,target,attacker,action.Damage);
+                                ObserveActionEcho(action.EffectId,target,attacker,action.Damage);
                             HitTakenActions.Add(action);
                         }
                     }
@@ -731,13 +730,16 @@ namespace IBM.Application
                     if (attacker.IsHero && _combat.InterceptCredit > 0)
                     { interval = new SimDuration(Math.Max(1,interval.Microseconds - _combat.InterceptCredit)); _combat.InterceptCredit = 0; }
                     if (attacker.IsHero && _combat.RepayRemaining > 0) { _combat.RepayRemaining--; interval = new SimDuration(0); }
-                    if (heavySwing) interval = new SimDuration(checked((long)Math.Ceiling(interval.Microseconds * (1 + powers.HeavySwingDelay))));
+                    if(attacker.IsHero&&OwnerHas(target,"N12")){attacker.RhythmAttempts=(attacker.RhythmAttempts+1)%3;if(attacker.RhythmAttempts==2)interval=new SimDuration(checked(2*interval.Microseconds));}
+                    if(!attacker.IsHero)interval=EnemyAttackInterval(attacker,interval,heavySwing);
+                    if (heavySwing && attacker.IsHero) interval = new SimDuration(checked((long)Math.Ceiling(interval.Microseconds * (1 + powers.HeavySwingDelay))));
                     attacker.NextAttackAt = scheduler.Now.Add(interval);
                     _scheduler.Schedule(attacker.NextAttackAt, _attackPriority, ScheduledEventKind.Attack,
                         new InstanceId(attacker.InstanceId), attacker.AttackClockRevision, attacker.DefinitionId);
                 }
                 _executingAttacker = 0;
-                if (heroBecameDowned) ResolveDowning(target, scheduler);
+                if (heroBecameDowned){ResolveDowning(target, scheduler);if(!attacker.IsHero)EnemyKill(attacker,target);}
+                EnemyAfterAttack(attacker,target,attack);
                 FinishOrdinaryAttack(attacker);
             }
 
@@ -841,7 +843,7 @@ namespace IBM.Application
 
             private void ApplyStat(ContentId effectId, ActorState source, ActorState owner)
             {
-                if (owner.Life == ActorLifeState.Dead || owner.Hp.IsZero && !owner.IsHero) return;
+                if (owner.Life == ActorLifeState.Dead || owner.Hp.IsZero && !owner.IsHero || source.SilencedUntil.CompareTo(_scheduler.Now)>0) return;
                 var before = ResolveStats(_stats, owner, _combat);
                 var applied = ApplyTimed(effectId,source,owner);
                 ObserveTimed(source,owner,applied);
@@ -880,7 +882,7 @@ namespace IBM.Application
                     throw new InvalidOperationException("Reactive damage policy returned an invalid action.");
                 Reactions.Add(reaction);
                 var damage = reaction.Damage;
-                if (attacker.IsHero && Has("N58")) damage = damage.Multiply(GameNumber.Create(25,-2));
+                if (OwnerHas(attacker,"N58")) damage = damage.Multiply(GameNumber.Create(25,-2));
                 var priorHp=attacker.Hp;
                 var proposed = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(damage));
                 if (attacker.IsHero)
@@ -888,45 +890,32 @@ namespace IBM.Application
                     var protectedHit = ProtectHero(attacker, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed, GameNumber.Min(attacker.Hp,damage), false), damage));
                     attacker.Hp = protectedHit.Damage.FinalHp;
                 }
-                else attacker.Hp = proposed;
+                else attacker.Hp = EnemyPreventDeath(attacker,proposed);
                 if (attacker.IsHero && !damage.IsZero && !attacker.Hp.IsZero) _combat.ReflectedSurvived = true;
                 if(priorHp.CompareTo(attacker.Hp)>0)RecordVital(new CombatVitalFact(attacker.InstanceId,priorHp.Subtract(attacker.Hp),false,attacker.IsHero,CombatEventOrigin.Reactive));
                 attacker.RegenAnchorAt = scheduler.Now;
                 attacker.RegenAnchorHp = attacker.Hp;
+                if (!attacker.IsHero && attacker.Hp.IsZero && attacker.Life==ActorLifeState.Alive)FinishEnemy(attacker);
                 if (attacker.IsHero && attacker.Hp.IsZero && attacker.Life == ActorLifeState.Alive)
                 { attacker.Life = ActorLifeState.Downed; ResolveDowning(attacker,scheduler); }
             }
 
-            private void ApplyCounterAttack(ActorState hero, ActorState enemy, SimulationScheduler scheduler)
+            private void ApplyCounterAttack(ActorState source,ActorState recipient,SimulationScheduler scheduler)
             {
-                if (hero.Life != ActorLifeState.Alive || enemy.Life != ActorLifeState.Alive || enemy.Hp.IsZero)
-                    return;
-                var heroStats = ResolveStats(_stats, hero, _combat);
-                var enemyStats = ResolveStats(_stats, enemy, _combat);
-                var block = _bossCycle == null ? enemyStats.Block :
-                    _bossCycle.EffectiveBlock(_combat, enemy, enemyStats.Block);
-                if (_attackModifiers != null)
-                    block = _attackModifiers.ModifyBlock(hero, enemy, block, _random);
-                var result = BasicAttackResolver.Resolve(heroStats, enemyStats, enemy.Hp,
-                    block, _random, _balance);
-                Attacks.Add(new CombatAttackRecord(scheduler.Now, hero.InstanceId, enemy.InstanceId, result));
-                if(result.Hit&&result.Damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)RecordVital(new CombatVitalFact(enemy.InstanceId,result.Damage.ActualHpLost,false,enemy.IsHero));
-                if (!result.Hit) return;
-                enemy.Hp = result.Damage.FinalHp;
-                enemy.RegenAnchorAt = scheduler.Now;
-                enemy.RegenAnchorHp = enemy.Hp;
-                if (_bossCycle != null) _bossCycle.OnSuccessfulDirectHeroHit(_combat, scheduler, enemy.InstanceId);
-                if (enemy.Hp.IsZero)
-                {
-                    enemy.Life = ActorLifeState.Dead;
-                    CreditHeroKill(hero, enemy);
-                    bool alive = false;
-                    foreach (var actor in _combat.Actors)
-                        if (!actor.IsHero && actor.Life == ActorLifeState.Alive) alive = true;
-                    if (!alive) _combat.Active = false;
-                }
-                else if (_onHitControl != null)
-                    _onHitControl.OnHeroHit(_combat, scheduler, enemy, enemyStats, _random, _attackPriority);
+                if(source.Life!=ActorLifeState.Alive||recipient.Life!=ActorLifeState.Alive||recipient.Hp.IsZero)return;
+                var sourceStats=ResolveStats(_stats,source,_combat);var targetStats=ResolveStats(_stats,recipient,_combat);
+                var block=_bossCycle==null?targetStats.Block:_bossCycle.EffectiveBlock(_combat,recipient,targetStats.Block);
+                if(_attackModifiers!=null)block=_attackModifiers.ModifyBlock(source,recipient,block,_random);
+                var result=BasicAttackResolver.Resolve(sourceStats,targetStats,recipient.Hp,block,_random,_balance);
+                if(result.Hit)result=recipient.IsHero?ProtectHero(recipient,result):ProtectEnemy(recipient,result);
+                Attacks.Add(new CombatAttackRecord(scheduler.Now,source.InstanceId,recipient.InstanceId,result));
+                if(!result.Hit)return;
+                if(!result.Damage.ActualHpLost.IsZero)RecordVital(new CombatVitalFact(recipient.InstanceId,result.Damage.ActualHpLost,false,recipient.IsHero,CombatEventOrigin.Reactive));
+                recipient.Hp=result.Damage.FinalHp;recipient.RegenAnchorAt=scheduler.Now;recipient.RegenAnchorHp=recipient.Hp;
+                if(source.IsHero&&_bossCycle!=null)_bossCycle.OnSuccessfulDirectHeroHit(_combat,scheduler,recipient.InstanceId);
+                if(recipient.Hp.IsZero){if(recipient.IsHero){recipient.Life=ActorLifeState.Downed;ResolveDowning(recipient,scheduler);EnemyKill(source,recipient);}else FinishEnemy(recipient);}
+                else if(source.IsHero)_onHitControl?.OnHeroHit(_combat,scheduler,recipient,targetStats,_random,_attackPriority);
+                else EnemyTriggered(source,recipient,EffectTrigger.OnHit,result.Damage.ResolvedDamage);
             }
 
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)
@@ -951,6 +940,7 @@ namespace IBM.Application
                 _combat.DownedAttackPolicy = _heroAttackPolicy;
                 var paused = scheduler.SuspendPending(entry =>
                 {
+                    if(entry.Kind==ScheduledEventKind.PeriodicTick&&entry.DefinitionId.Value.StartsWith("enemy.",StringComparison.Ordinal)&&entry.DefinitionId.Value!="enemy.N64"&&entry.DefinitionId.Value!="enemy.N21"&&entry.DefinitionId.Value!="enemy.N19")return true;
                     if (entry.Kind == ScheduledEventKind.BossTransition) return true;
                     return entry.Kind == ScheduledEventKind.Attack;
                 });
@@ -1005,6 +995,7 @@ namespace IBM.Application
                     }
                     else
                     {
+                        foreach(var key in new List<string>(actor.PowerAmounts.Keys))if(key.StartsWith("debt.",StringComparison.Ordinal)){var amount=actor.PowerAmounts[key];actor.PowerAmounts.Remove(key);actor.PowerAmounts["debt."+checked(long.Parse(key.Substring(5),System.Globalization.CultureInfo.InvariantCulture)+delay.Microseconds)]=amount;}
                         // An effect can rebase enemy HP while regeneration is paused.
                         actor.RegenAnchorAt = actor.RegenAnchorAt.CompareTo(_combat.DownedStartedAt) > 0
                             ? scheduler.Now

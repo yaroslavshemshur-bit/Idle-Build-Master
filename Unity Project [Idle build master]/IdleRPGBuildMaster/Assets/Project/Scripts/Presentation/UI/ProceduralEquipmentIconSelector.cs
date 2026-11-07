@@ -40,6 +40,7 @@ namespace IBM.Presentation.UI
                 case CombatStat.MaxHp:
                 case CombatStat.RegenPerSecond: family=EquipmentIconFamily.Defense;return true;
                 case CombatStat.Agility:
+                case CombatStat.AttackFrequency:
                 case CombatStat.AttackSpeedRating:
                 case CombatStat.Evasion: family=EquipmentIconFamily.AttackSpeed;return true;
                 case CombatStat.Dexterity:

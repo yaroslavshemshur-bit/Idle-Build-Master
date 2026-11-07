@@ -76,6 +76,14 @@ namespace IBM.Application
             }
             if(!actor.IsHero)
             {
+                long Counter(string key)=>actor.PowerCounters.TryGetValue(key,out var value)?value:0;
+                GameNumber Amount(string key)=>actor.PowerAmounts.TryGetValue(key,out var value)?value:GameNumber.Zero;
+                if(Counter("momentum")>0)Add("state.momentum","A02",ActiveStateKind.Charges,StateDisposition.Buff,(int)Counter("momentum"),GameNumber.One.Add(GameNumber.Create(15*Counter("momentum"),-2)),end:"hit",source:actor.InstanceId);
+                if(Counter("aim")>0)Add("state.aim","A03",ActiveStateKind.Charges,StateDisposition.Buff,(int)Counter("aim"),GameNumber.One.Add(GameNumber.Create(5*Counter("aim"),-1)),end:"aim",linked:hero,source:actor.InstanceId);
+                foreach(var pair in new[]{("state.barrier.blood","N06","blood"),("state.barrier.heal","N11","heal"),("state.barrier.guard","N42","guard")})if(!Amount(pair.Item3).IsZero)Add(pair.Item1,pair.Item2,ActiveStateKind.Barrier,StateDisposition.Buff,amount:Amount(pair.Item3),end:"absorb",source:actor.InstanceId);
+                if(Counter("deferral.until")>now)Add(Counter("deferral.fatal")>0?"state.fatal":"state.deferral","N21",ActiveStateKind.Timed,StateDisposition.Buff,due:Counter("deferral.until"),source:actor.InstanceId);
+                var repayments=actor.PowerAmounts.Where(x=>x.Key.StartsWith("debt.",StringComparison.Ordinal)).Select(x=>new StateDeadline(Left(long.Parse(x.Key.Substring(5),System.Globalization.CultureInfo.InvariantCulture)),x.Value)).ToArray();
+                if(repayments.Length>0)Add("state.debt","N20",ActiveStateKind.PreparedAction,StateDisposition.Debuff,repayments.Length,repayments.Aggregate(GameNumber.Zero,(v,d)=>v.Add(d.Amount)),end:"payments",deadlines:repayments,source:actor.InstanceId);
                 // Hero-owned counters belong to the hero; the linked target is explicit.
                 if(_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy)&&!string.IsNullOrEmpty(enemy.BehaviorId.Value)&&
                     _catalog.BossCycles.TryGetValue(enemy.BehaviorId,out var cycle))

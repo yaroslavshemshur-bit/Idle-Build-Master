@@ -39,7 +39,7 @@ namespace IBM.Application
         {
             if (combat == null || scheduler == null || target == null || random == null || target.IsHero)
                 throw new ArgumentException("Stun requires a living enemy target and combat context.");
-            if (target.Life != ActorLifeState.Alive) return;
+            if (target.Life != ActorLifeState.Alive || combat.Actors.Exists(a=>a.IsHero&&a.SilencedUntil.CompareTo(scheduler.Now)>0)) return;
             foreach (var effect in _stuns)
             {
                 if (combat.PowerCooldowns.TryGetValue(effect.Id, out var ready) &&

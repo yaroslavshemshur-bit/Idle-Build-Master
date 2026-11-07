@@ -1,0 +1,38 @@
+{
+  "branch": "feature/november07-balance",
+  "sourceCommit": "4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd",
+  "baseDev": "e3b4235",
+  "merged": false,
+  "configuration": "Development",
+  "unity": "6000.6.5f1",
+  "checks": 2479,
+  "enemyPowersExercised": 79,
+  "saveSchema": 12,
+  "saveNamespace": "saves-balance-nov07-v1",
+  "windows": {
+    "file": "RebornStronger-Windows-Development.zip",
+    "bytes": 204329127,
+    "sha256": "f113f3d508fc860acf599560a04aa3b979a5c9aa8047b469589d93faa5745dec",
+    "zipEntries": 366,
+    "zipCrc": "OK",
+    "unityDevelopmentMono": true,
+    "sourceCommit": "4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd",
+    "buildErrors": 0,
+    "buildWarnings": 7,
+    "buildSeconds": 54.398141599999995
+  },
+  "android": {
+    "file": "RebornStronger-Android-Development.apk",
+    "bytes": 200676448,
+    "sha256": "f30dcccf582bda61d81da31b4d51d61e0ee0cec3dfbd0615958bc10b494569e7",
+    "zipEntries": 834,
+    "zipCrc": "OK",
+    "sourceCommit": "4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd",
+    "buildErrors": 0,
+    "buildWarnings": 11,
+    "buildSeconds": 366.9453496
+  },
+  "androidSignature": "Verified v2 / Android Debug",
+  "playModeRun": false,
+  "deviceRun": false
+}

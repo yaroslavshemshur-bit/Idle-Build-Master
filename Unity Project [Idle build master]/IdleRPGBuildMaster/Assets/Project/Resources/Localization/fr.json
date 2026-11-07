@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "equipment.stat.AttackFrequency", "text": "Attaques/s"},
+    {"key": "equipment.stat.ExperienceMultiplier", "text": "Bonus EXP"},
     {"key": "world.no.item.drops", "text": "Aucun objet à obtenir"},
     {"key": "world.exp.per.battle", "text": "EXP par combat : {0}"},
     {"key": "trait.thorns", "text": "Épines"},

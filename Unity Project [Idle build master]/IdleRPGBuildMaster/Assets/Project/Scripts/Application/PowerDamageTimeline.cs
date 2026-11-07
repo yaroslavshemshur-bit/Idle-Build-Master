@@ -13,6 +13,7 @@ namespace IBM.Application
             public void EnsurePeriodicTicks()
             {
                 if (!_combat.Active) return;
+                EnsureEnemyPowers();
                 var hero = _combat.Actors.Find(actor => actor.IsHero);
                 if (hero == null) return;
                 foreach (long deadline in _combat.FeastExpiries)
@@ -145,6 +146,7 @@ namespace IBM.Application
             {
                 if (target.Life == ActorLifeState.Dead) return;
                 target.Life = ActorLifeState.Dead;
+                EnemyDeath(target,_combat.Actors.Find(a=>a.IsHero));
                 CreditHeroKill(_combat.Actors.Find(a => a.IsHero),target);
                 if (!_combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Alive)) _combat.Active = false;
             }
@@ -152,6 +154,7 @@ namespace IBM.Application
             private void HandlePowerTick(ScheduledEvent tick)
             {
                 if (!_combat.Active) return;
+                if(tick.DefinitionId.Value.StartsWith("enemy.",StringComparison.Ordinal)){EnemyPowerTick(tick);return;}
                 var owner = Find(tick.Owner.Value);
                 var hero = _combat.Actors.Find(a => a.IsHero);
                 switch (tick.DefinitionId.Value)

@@ -110,8 +110,8 @@ namespace IBM.Presentation.UI
                 if(source.Condition=="primary_missing_hp")label+=" · "+GameLocalization.Text("stat.condition.missing.hp");
                 if(source.Condition=="while_active")label+=" · "+GameLocalization.Text("stat.condition.active");
                 var amount=group.Aggregate(m.Kind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero,
-                    (v,x)=>m.Kind==StatModifierKind.Multiplier?v.Multiply(x.Modifier.Amount):v.Add(x.Modifier.Amount));
-                string value=m.Kind==StatModifierKind.Multiplier?UiNumber.Multiplier(amount,GameLocalization.Language):
+                    (v,x)=>m.Kind==StatModifierKind.Multiplier?(source.Condition=="additive_gear"?v.Add(x.Modifier.Amount.Subtract(GameNumber.One)):v.Multiply(x.Modifier.Amount)):v.Add(x.Modifier.Amount));
+                string value=m.Kind==StatModifierKind.Multiplier?(source.Condition=="additive_gear"?"+"+UiNumber.Format(amount.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(100)))+"%":UiNumber.Multiplier(amount,GameLocalization.Language)):
                     m.Kind==StatModifierKind.Conversion?UiNumber.Format(amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     m.Kind==StatModifierKind.ReplaceMinimum?GameLocalization.Text("stat.replacement")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     (amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(amount);
@@ -120,9 +120,10 @@ namespace IBM.Presentation.UI
         }
         static void AddTotalStatMultiplier(InformationContent content,PrimaryParameterData parameter)
         {
-            var total=GameNumber.One;
+            var total=GameNumber.One;var gearBonus=GameNumber.Zero;
             foreach(var source in parameter.Sources)
-                if(source.Modifier.Kind==StatModifierKind.Multiplier)total=total.Multiply(source.Modifier.Amount);
+                if(source.Modifier.Kind==StatModifierKind.Multiplier){if(source.Condition=="additive_gear")gearBonus=gearBonus.Add(source.Modifier.Amount.Subtract(GameNumber.One));else total=total.Multiply(source.Modifier.Amount);}
+            total=total.Multiply(GameNumber.One.Add(gearBonus));
             const string green="<color=#27843D>";
             content.Add(green+GameLocalization.Text("stat.after.additions")+"</color>",
                 green+UiNumber.Multiplier(total,GameLocalization.Language)+"</color>");

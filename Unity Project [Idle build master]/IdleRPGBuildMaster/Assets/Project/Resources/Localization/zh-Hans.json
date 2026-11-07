@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key": "equipment.stat.AttackFrequency", "text": "每秒攻击次数"},
+    {"key": "equipment.stat.ExperienceMultiplier", "text": "经验加成"},
     {"key": "world.no.item.drops", "text": "不掉落物品"},
     {"key": "world.exp.per.battle", "text": "每场战斗经验：{0}"},
     {"key": "trait.thorns", "text": "荆棘"},

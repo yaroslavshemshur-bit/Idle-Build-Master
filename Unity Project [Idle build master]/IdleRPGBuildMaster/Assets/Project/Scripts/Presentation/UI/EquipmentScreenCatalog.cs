@@ -37,7 +37,7 @@ namespace IBM.Presentation.UI
             return skins.Length>0?skins[0]:null;
         }
         public Sprite StatSprite(CombatStat stat)
-        { foreach(var entry in statIcons)if(entry.stat==stat)return entry.sprite;return null; }
+        { if(stat==CombatStat.AttackFrequency)stat=CombatStat.AttackSpeedRating;if(stat==CombatStat.ExperienceMultiplier)return shared.Sprite("exp");foreach(var entry in statIcons)if(entry.stat==stat)return entry.sprite;return null; }
         public Sprite ItemSprite(string id)
         { foreach(var entry in itemIcons)if(entry.id==id)return entry.sprite;return null; }
         public Sprite EquipmentSprite(EquippedItemData item)

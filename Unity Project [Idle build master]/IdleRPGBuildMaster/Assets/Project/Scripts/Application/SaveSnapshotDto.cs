@@ -27,9 +27,12 @@ namespace IBM.Application
           return value;
       }
     }
+    [Serializable] public sealed class PowerAmountDto {public string id;public NumberDto amount;}
+    [Serializable] public sealed class BossPowerRollDto {public string enemyId;public string[] powers;}
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
+        public PowerAmountDto[] powerAmounts;public string[] extraPowers;public CountDto[] powerCounters;public CooldownDto[] powerReady;
         public int endlessLevel;
         public string visualDefinitionId;
         public bool isHero;
@@ -69,7 +72,7 @@ namespace IBM.Application
     [Serializable] public sealed class RngDto { public string state, increment; }
     [Serializable] public sealed partial class GameSnapshotDto
     {
-        public const int CurrentSchemaVersion = 11;
+        public const int CurrentSchemaVersion = 12;
         public const int ExpansionSchemaVersion = 7;
         public ShopSaveDto shop; public CarrySaveDto carry;
         public RewardsDto rewards;
@@ -77,6 +80,7 @@ namespace IBM.Application
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public int endlessLevel = 1, endlessCleared, endlessBest;
         public string[] seenEnemyModels;
+        public BossPowerRollDto[] bossPowerRolls;
         public string completedRunCount;
         public NumberDto resetPoints;
         public NumberDto cumulativeDamageTaken;
@@ -207,6 +211,7 @@ namespace IBM.Application
                 highestAccountResetDepth=state.Account.HighestResetDepth,lastReset=ReceiptDto(state.Account.LastReset),
                 hasResetReceipt=state.Account.LastReset!=null,
                 defeatedBosses=Ids(state.Account.DefeatedBosses),heroWasDowned=state.Account.HeroWasDowned,resetUnlocked=state.Account.ResetUnlocked,
+                bossPowerRolls=state.Run.BossPowerRolls.OrderBy(x=>x.Key).Select(x=>new BossPowerRollDto{enemyId=x.Key.Value,powers=OrderedIds(x.Value)}).ToArray(),
                 stageEncounterRequirements=Counts(state.Run.StageEncounterRequirements),highestResetDepth=state.Run.HighestResetDepth,
                 recentOperationIds = state.RecentOperationIds.ToArray(),
                 stateRevision = S(state.Revision), contentVersion = state.Versions.Content, mechanicalHash = mechanicalHash,
@@ -276,7 +281,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             for (i = 0; i < dto.actors.Length; i++)
             {
                 var actor = state.Combat.Actors[i];
-                dto.actors[i] = new ActorDto { interruptedBuff = actor.InterruptedBuff, stunSpent = actor.StunSpent, markedByHero = actor.MarkedByHero, bleedPacket = N(actor.BleedPacket), healedAmount = N(actor.HealedAmount), scarCap = N(actor.ScarCap), bleedTicks = actor.BleedTicks, infectionHits = actor.InfectionHits, poisonUntil = S(actor.PoisonUntil.Microseconds), connectedHits = actor.ConnectedHits, repliesSinceHit = actor.RepliesSinceHit, rhythmAttempts = actor.RhythmAttempts, acidHits = actor.AcidHits, hitsAgainstHero = actor.HitsAgainstHero,
+                dto.actors[i] = new ActorDto { powerAmounts=actor.PowerAmounts.OrderBy(x=>x.Key,StringComparer.Ordinal).Select(x=>new PowerAmountDto{id=x.Key,amount=N(x.Value)}).ToArray(), extraPowers=OrderedIds(actor.ExtraPowers),powerCounters=actor.PowerCounters.OrderBy(x=>x.Key,StringComparer.Ordinal).Select(x=>new CountDto{id=x.Key,value=S(x.Value)}).ToArray(),powerReady=actor.PowerReady.OrderBy(x=>x.Key).Select(x=>new CooldownDto{effectId=x.Key.Value,readyAt=S(x.Value.Microseconds)}).ToArray(), interruptedBuff = actor.InterruptedBuff, stunSpent = actor.StunSpent, markedByHero = actor.MarkedByHero, bleedPacket = N(actor.BleedPacket), healedAmount = N(actor.HealedAmount), scarCap = N(actor.ScarCap), bleedTicks = actor.BleedTicks, infectionHits = actor.InfectionHits, poisonUntil = S(actor.PoisonUntil.Microseconds), connectedHits = actor.ConnectedHits, repliesSinceHit = actor.RepliesSinceHit, rhythmAttempts = actor.RhythmAttempts, acidHits = actor.AcidHits, hitsAgainstHero = actor.HitsAgainstHero,
                     endlessLevel = actor.EndlessLevel, visualDefinitionId = actor.VisualDefinitionId.Value,
                     dodgesByHero = actor.DodgesByHero, cappedAccuracy = actor.CappedAccuracy, dodgedThree = actor.DodgedThree, hitThree = actor.HitThree, wasDodged = actor.WasDodged, silencedUntil = S(actor.SilencedUntil.Microseconds), silenceApplied = actor.SilenceApplied, debuffedHero = actor.DebuffedHero, sealHits = actor.SealHits, sealedPassive = actor.SealedPassive.Value, breached = actor.Breached, missedThreeTimes = actor.MissedThreeTimes, instanceId = S(actor.InstanceId), definitionId = actor.DefinitionId.Value,
                     hpCoefficient = S(actor.Hp.Coefficient), hpExponent = S(actor.Hp.Exponent),
@@ -361,6 +366,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             Add(run.CompletedStages, completedStages); Add(run.CompletedStageOrder, completedStageOrder);
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
             if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
+            if(bossPowerRolls!=null)foreach(var roll in bossPowerRolls){var id=new ContentId(roll.enemyId);var powers=ParseIds(roll.powers);EnemyPowerRules.ValidateRoll(catalog,id,powers);run.BossPowerRolls.Add(id,powers);}
             run.EndlessLevel=endlessLevel;run.EndlessCleared=endlessCleared;
             run.HighestResetDepth=highestResetDepth;
             if (triggeredMilestones != null) Add(run.TriggeredMilestones, triggeredMilestones);
@@ -451,7 +457,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                     combat.ExpGrantedForKills = GameNumber.ParseCanonical(expGrantedForKills.coefficient, expGrantedForKills.exponent);
             }
             foreach (var actor in actors)
-                combat.Actors.Add(new ActorState { InterruptedBuff = actor.interruptedBuff, StunSpent = actor.stunSpent, MarkedByHero = actor.markedByHero, BleedPacket = actor.bleedPacket == null ? GameNumber.Zero : V(actor.bleedPacket), HealedAmount = actor.healedAmount == null ? GameNumber.Zero : V(actor.healedAmount), ScarCap = actor.scarCap == null ? GameNumber.Zero : V(actor.scarCap), BleedTicks = actor.bleedTicks, InfectionHits = actor.infectionHits, PoisonUntil = new SimTime(string.IsNullOrEmpty(actor.poisonUntil) ? 0 : L(actor.poisonUntil)), ConnectedHits = actor.connectedHits, RepliesSinceHit = actor.repliesSinceHit, RhythmAttempts = actor.rhythmAttempts, AcidHits = actor.acidHits, HitsAgainstHero = actor.hitsAgainstHero,
+                combat.Actors.Add(new ActorState { PowerAmounts=(actor.powerAmounts??Array.Empty<PowerAmountDto>()).ToDictionary(x=>x.id,x=>V(x.amount)),ExtraPowers=ParseIds(actor.extraPowers??Array.Empty<string>()),PowerCounters=(actor.powerCounters??Array.Empty<CountDto>()).ToDictionary(x=>x.id,x=>L(x.value)),PowerReady=(actor.powerReady??Array.Empty<CooldownDto>()).ToDictionary(x=>new ContentId(x.effectId),x=>new SimTime(L(x.readyAt))), InterruptedBuff = actor.interruptedBuff, StunSpent = actor.stunSpent, MarkedByHero = actor.markedByHero, BleedPacket = actor.bleedPacket == null ? GameNumber.Zero : V(actor.bleedPacket), HealedAmount = actor.healedAmount == null ? GameNumber.Zero : V(actor.healedAmount), ScarCap = actor.scarCap == null ? GameNumber.Zero : V(actor.scarCap), BleedTicks = actor.bleedTicks, InfectionHits = actor.infectionHits, PoisonUntil = new SimTime(string.IsNullOrEmpty(actor.poisonUntil) ? 0 : L(actor.poisonUntil)), ConnectedHits = actor.connectedHits, RepliesSinceHit = actor.repliesSinceHit, RhythmAttempts = actor.rhythmAttempts, AcidHits = actor.acidHits, HitsAgainstHero = actor.hitsAgainstHero,
                     EndlessLevel=actor.endlessLevel,VisualDefinitionId=Optional(actor.visualDefinitionId),
                     DodgesByHero = actor.dodgesByHero, CappedAccuracy = actor.cappedAccuracy, DodgedThree = actor.dodgedThree, HitThree = actor.hitThree, WasDodged = actor.wasDodged, SilencedUntil = new SimTime(string.IsNullOrEmpty(actor.silencedUntil) ? 0 : L(actor.silencedUntil)), SilenceApplied = actor.silenceApplied, DebuffedHero = actor.debuffedHero, SealHits = actor.sealHits, SealedPassive = Optional(actor.sealedPassive), Breached = actor.breached, MissedThreeTimes = actor.missedThreeTimes, InstanceId = U(actor.instanceId), DefinitionId = new ContentId(actor.definitionId),
                     Hp = GameNumber.ParseCanonical(actor.hpCoefficient, actor.hpExponent), MaxHp = GameNumber.ParseCanonical(actor.maxHpCoefficient, actor.maxHpExponent),
@@ -684,7 +690,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             var ids = new HashSet<ulong>();
             foreach (var effect in combat.Effects)
             {
-                bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && catalog.Enemies[source.DefinitionId].PowerIds.Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
+                bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && EnemyPowerRules.Powers(catalog,source).Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
                 bool enemyCast = source != null && !source.IsHero && Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
                 if (!enemyPower && !enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
                     !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
@@ -694,10 +700,9 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 var definition = catalog.Effects[effect.DefinitionId];
                 EffectCapabilities.Validate(definition);
                 var owner = actors[effect.OwnerActorId];
-                if (definition.Operation != EffectOperation.ModifyStat || definition.Duration.Microseconds <= 0 ||
-                    (!enemyPower && !enemyCast && !source.IsHero || enemyCast && (definition.Recipient == EffectRecipient.HitTarget) != owner.IsHero) ||
-                    !enemyPower && !enemyCast && (definition.Recipient == EffectRecipient.HitTarget || definition.Recipient == EffectRecipient.IncomingSource) == owner.IsHero || enemyPower && effect.OwnerActorId != effect.SourceActorId)
-                    throw new InvalidOperationException("Invalid expansion effect ownership/capability.");
+                bool opposing=definition.Recipient==EffectRecipient.HitTarget||definition.Recipient==EffectRecipient.IncomingSource||definition.Recipient==EffectRecipient.PrimaryEnemy;
+                bool validOwner=opposing?source.IsHero!=owner.IsHero:source.InstanceId==owner.InstanceId;
+                if(definition.Operation!=EffectOperation.ModifyStat||definition.Duration.Microseconds<=0||!validOwner||(!source.IsHero&&!enemyPower&&!enemyCast))throw new InvalidOperationException("Invalid expansion effect ownership/capability.");
                 if (combat.Active || combat.Actors.Exists(a => a.IsHero && a.Life == ActorLifeState.Downed))
                 {
                     int matches = 0;
@@ -726,7 +731,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 }
                 else if (entry.Kind == ScheduledEventKind.PeriodicTick)
                 {
-                    if (!actors.ContainsKey(entry.Owner.Value) || !state.Run.OwnedPowers.Contains(entry.DefinitionId))
+                    if (!actors.ContainsKey(entry.Owner.Value) || (entry.DefinitionId.Value.StartsWith("enemy.",StringComparison.Ordinal)?!EnemyPowerRules.Powers(catalog,actors[entry.Owner.Value]).Contains(new ContentId(entry.DefinitionId.Value.Split('.')[1])):!state.Run.OwnedPowers.Contains(entry.DefinitionId)))
                         throw new InvalidOperationException("Unowned Power tick.");
                 }
                 else if (
