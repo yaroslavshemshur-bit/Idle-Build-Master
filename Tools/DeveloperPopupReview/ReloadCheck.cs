@@ -1,0 +1,14 @@
+var hero=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.UI.HeroScreenPresenter>();
+var root=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.GameRoot>();
+var rewards=root.ReadConfirmedRewards();
+if(!rewards.DeveloperGiftClaimed||rewards.Balance!=200)throw new System.Exception("Gift persistence failed");
+hero.ShowSettings();
+hero.GetComponent<IBM.Presentation.UI.DeveloperPopup>().Open();
+var gift=hero.view.settings.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single(b=>b.name=="Gift");
+if(gift.interactable)throw new System.Exception("Claim enabled after reload");
+var support=hero.view.settings.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single(b=>b.name=="Support");
+support.onClick.Invoke();
+var shop=hero.GetComponent<IBM.Presentation.UI.ShopPanel>();
+var texts=shop.storefront.GetComponentsInChildren<TMPro.TMP_Text>().Select(t=>t.text).ToArray();
+if(!shop.storefront.gameObject.activeSelf||!texts.Any(t=>t.Contains("Набор странника")))throw new System.Exception("Support did not open bundles");
+return new {claimed=rewards.DeveloperGiftClaimed,balance=rewards.Balance,giftEnabled=gift.interactable,bundlesOpened=true};

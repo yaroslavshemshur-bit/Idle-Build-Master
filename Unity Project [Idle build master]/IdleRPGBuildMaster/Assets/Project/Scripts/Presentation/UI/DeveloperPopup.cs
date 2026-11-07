@@ -135,8 +135,7 @@ namespace IBM.Presentation.UI
             Icon(gift.transform, "CrystalStore/pouch", .035f, .08f, .22f, .92f);
             Bounds(giftText.rectTransform, .23f, .05f, .97f, .95f);
             gift.onClick.AddListener(Claim);
-            discord = MakeButton("Discord", footer, out discordText);
-            discord.image.sprite = Resources.Load<Sprite>("InfoPopup/header_blue");
+            discord = MakeButton("Discord", footer, out discordText, true);
             discord.image.color = new Color(.65f, .60f, 1);
             discordText.color = Color.white;
             Icon(discord.transform, "DeveloperPopup/discord", .04f, .15f, .16f, .85f);
@@ -178,9 +177,8 @@ namespace IBM.Presentation.UI
             var parent = (RectTransform)overlay.parent;
             float width = Mathf.Min(1200, parent.rect.width * .95f);
             float scale = width / 1206;
-            card.anchorMin = new Vector2(.5f, .10f);
-            card.anchorMax = new Vector2(.5f, .90f);
-            card.sizeDelta = new Vector2(width, 0);
+            card.anchorMin = card.anchorMax = new Vector2(.5f, .5f);
+            card.sizeDelta = new Vector2(width, parent.rect.height * .80f);
             card.anchoredPosition = Vector2.zero;
             heading.anchorMin = new Vector2(0, 1);
             heading.anchorMax = Vector2.one;
@@ -195,8 +193,8 @@ namespace IBM.Presentation.UI
             Bounds(scroll.viewport, 0, 0, 1, 1);
             scroll.viewport.offsetMin = new Vector2(38, 330) * scale;
             scroll.viewport.offsetMax = new Vector2(-38, -150) * scale;
-            content.GetComponent<VerticalLayoutGroup>().spacing = 22 * scale;
-            foreach (var paragraph in paragraphs) paragraph.fontSize = 34 * scale;
+            content.GetComponent<VerticalLayoutGroup>().spacing = 28 * scale;
+            foreach (var paragraph in paragraphs) paragraph.fontSize = 46 * scale;
             title.fontSizeMax = 60 * scale;
             title.fontSizeMin = 28 * scale;
             Bounds((RectTransform)gift.transform, .24f, .72f, .76f, .97f);
@@ -211,6 +209,8 @@ namespace IBM.Presentation.UI
             status.fontSizeMax = 26 * scale;
             status.fontSizeMin = 20 * scale;
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            float height = Mathf.Min(parent.rect.height * .80f, LayoutUtility.GetPreferredHeight(content) + 500 * scale);
+            card.sizeDelta = new Vector2(width, height);
         }
 
         public void Open()
@@ -327,12 +327,22 @@ namespace IBM.Presentation.UI
             return label;
         }
 
-        Button MakeButton(string name, Transform parent, out TMP_Text label)
+        Button MakeButton(string name, Transform parent, out TMP_Text label, bool blue = false)
         {
             var rect = Node(name, parent);
-            var image = rect.gameObject.AddComponent<Image>();
-            image.sprite = Resources.Load<Sprite>("InfoPopup/button_gold");
-            image.type = Image.Type.Sliced;
+            Image image;
+            if (blue)
+            {
+                var panel = rect.gameObject.AddComponent<UiRoundedPanel>();
+                panel.palette = UiPanelPalette.Blue;
+                image = panel;
+            }
+            else
+            {
+                image = rect.gameObject.AddComponent<Image>();
+                image.sprite = Resources.Load<Sprite>("InfoPopup/button_gold");
+                image.type = Image.Type.Sliced;
+            }
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             label = Label(rect, 38);

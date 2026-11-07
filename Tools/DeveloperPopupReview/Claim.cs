@@ -1,0 +1,15 @@
+var hero=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.UI.HeroScreenPresenter>();
+var root=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.GameRoot>();
+var before=root.ReadConfirmedRewards();
+if(before.DeveloperGiftClaimed)throw new System.Exception("Gift already received before check");
+var button=hero.view.settings.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single(b=>b.name=="Gift");
+button.onClick.Invoke();
+var after=root.ReadConfirmedRewards();
+if(!after.DeveloperGiftClaimed||after.Balance-before.Balance!=200)throw new System.Exception("Gift was not credited exactly once");
+button.onClick.Invoke();
+var repeated=root.ReadConfirmedRewards();
+if(repeated.Balance!=after.Balance)throw new System.Exception("Duplicate gift");
+hero.GetComponent<IBM.Presentation.UI.DeveloperPopup>().Close();
+hero.GetComponent<IBM.Presentation.UI.DeveloperPopup>().Open();
+UnityEngine.Canvas.ForceUpdateCanvases();
+return new {before=before.Balance,after=after.Balance,repeated=repeated.Balance,claimed=after.DeveloperGiftClaimed,interactable=button.interactable,label=button.GetComponentInChildren<TMPro.TMP_Text>().text,badges=hero.view.GetComponentsInChildren<IBM.Presentation.UI.UiRoundedPanel>(true).Where(p=>p.name=="DeveloperGiftNotification").Select(p=>p.gameObject.activeSelf).ToArray()};

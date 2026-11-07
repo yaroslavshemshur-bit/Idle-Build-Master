@@ -1,0 +1,10 @@
+var hero=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.UI.HeroScreenPresenter>();
+var root=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.GameRoot>();
+if(root?.Session==null)throw new System.Exception("Play not ready");
+IBM.Presentation.UI.GameLocalization.SetLanguage("ru");
+hero.GetComponent<IBM.Presentation.UI.ShopPanel>().CloseOverlays();
+hero.GetComponent<IBM.Presentation.UI.DeveloperPopup>().Close();
+hero.ShowSettings();
+UnityEngine.Canvas.ForceUpdateCanvases();
+hero.view.settings.Reflow();
+return new {claimed=root.ReadConfirmedRewards().DeveloperGiftClaimed,balance=root.ReadConfirmedRewards().Balance,profile=System.Environment.GetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY")};
