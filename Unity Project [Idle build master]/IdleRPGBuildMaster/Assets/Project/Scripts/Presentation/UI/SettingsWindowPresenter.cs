@@ -31,6 +31,7 @@ namespace IBM.Presentation.UI
         public RawImage avatar;
         public RectTransform accountColumn;
         public GameObject languageDialog;
+        [NonSerialized] public DeveloperPopup developerPopup;
         SettingsRuntime runtime;bool wired;float oldWidth=-1,oldHeight=-1;bool dirty=true;
         RectTransform languageList;
         ScrollRect languageScroll;
@@ -46,7 +47,7 @@ namespace IBM.Presentation.UI
             GameLocalization.Changed-=Render;GameLocalization.Changed+=Render;
             dirty=true;Render();scroll.verticalNormalizedPosition=1;
         }
-        public void Close(){Detach();languageDialog.SetActive(false);gameObject.SetActive(false);}
+        public void Close(){developerPopup?.Close();Detach();languageDialog.SetActive(false);gameObject.SetActive(false);}
         void Wire()
         {
             if(wired)return;wired=true;
@@ -186,7 +187,7 @@ namespace IBM.Presentation.UI
         void Update()
         {
             if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)
-            {if(languageDialog.activeSelf)languageDialog.SetActive(false);else Close();}
+            {if(developerPopup?.IsOpen==true)developerPopup.Close();else if(languageDialog.activeSelf)languageDialog.SetActive(false);else Close();}
         }
         void LateUpdate()
         {
@@ -215,6 +216,7 @@ namespace IBM.Presentation.UI
             foreach(var knob in toggleKnobs)knob.sizeDelta=new Vector2(64,64)*Scale;
             foreach(var slider in volumes)slider.handleRect.sizeDelta=new Vector2(64,64)*Scale;
             ReflowLanguageDialog(width,parent.rect.height);
+            developerPopup?.ReflowEntry();
             // One bounded rebuild for a resize/data update, never per actor or frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());
             foreach(var row in rows)

@@ -1,5 +1,18 @@
 {
   "entries": [
+    {"key":"developer.recovery.required","text":"Não foi possível confirmar o salvamento. Reinicie o jogo."},
+    {"key":"developer.title","text":"Do desenvolvedor"},
+    {"key":"developer.discord","text":"Entrar no Discord"},
+    {"key":"developer.support","text":"Apoiar o desenvolvedor"},
+    {"key":"developer.gift","text":"+200 cristais"},
+    {"key":"developer.received","text":"Recebido"},
+    {"key":"developer.claim.failed","text":"Não foi possível salvar o presente. Tente novamente."},
+    {"key":"developer.discord.pending","text":"O convite do Discord será adicionado depois."},
+    {"key":"developer.paragraph.0","text":"Olá! Estou criando Reborn Stronger sozinho. Sempre sonhei em fazer jogos e finalmente decidi tentar. Espero trazer a alegria das descobertas, a emoção e a vontade de testar mais uma build."},
+    {"key":"developer.paragraph.1","text":"O jogo ainda é curto, e suas impressões são muito importantes para mim. Do que você gostou? Onde ficou entediante? O que faltou? Entre na comunidade no Discord e me conte. Isso vai me ajudar a melhorar o jogo."},
+    {"key":"developer.paragraph.2","text":"<b>A próxima grande atualização está chegando!</b> Ela trará novas mecânicas, mais flexibilidade nas builds e um melhor equilíbrio. Depois, planejo temporadas, ainda mais builds únicas, uma história e recursos online."},
+    {"key":"developer.paragraph.3","text":"Se quiser me apoiar, comprar um pacote na loja me ajudará a dedicar mais tempo ao desenvolvimento e realizar esses planos."},
+    {"key":"developer.paragraph.4","text":"Obrigado por jogar e ajudar o projeto! Aqui está um pequeno presente pela sua ajuda."},
     {"key": "equipment.stat.AttackFrequency", "text": "Ataques/s"},
     {"key": "equipment.stat.ExperienceMultiplier", "text": "Bônus de EXP"},
     {"key": "world.no.item.drops", "text": "Não há itens para obter"},
