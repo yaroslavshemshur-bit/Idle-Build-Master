@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"击败敌人时有时会掉落装备。打开「{gear}」查看战利品。"},
     {"key":"tutorial.equipment.decision.title","text":"装备还是出售？"},
     {"key":"tutorial.equipment.decision.body","text":"出售物品可获得经验，装备物品可强化英雄。装备新物品会销毁该栏位的旧物品。"},
+    {"key":"tutorial.power.open.title","text":"第一个能力可供选择"},
+    {"key":"tutorial.power.open.body","text":"点击屏幕底部的「{powers}」打开选择界面。"},
     {"key":"tutorial.power.title","text":"选择第一个能力"},
     {"key":"tutorial.power.body","text":"点击「{power}」。它会使力量变为 10 倍，持续至本轮结束。这个能力在前期非常重要。"},
     {"key":"tutorial.power.confirm.title","text":"确认选择"},

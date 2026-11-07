@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"Besiegte Gegner lassen manchmal Ausrüstung fallen. Öffne {gear}, um den Fund anzusehen."},
     {"key":"tutorial.equipment.decision.title","text":"Ausrüsten oder verkaufen?"},
     {"key":"tutorial.equipment.decision.body","text":"Verkaufe den Gegenstand für EP oder rüste ihn aus. Beim Ausrüsten wird der alte Gegenstand in diesem Platz zerstört."},
+    {"key":"tutorial.power.open.title","text":"Deine erste Kraft ist verfügbar"},
+    {"key":"tutorial.power.open.body","text":"Tippe unten auf {powers}, um die Auswahl zu öffnen."},
     {"key":"tutorial.power.title","text":"Wähle deine erste Kraft"},
     {"key":"tutorial.power.body","text":"Tippe auf {power}. Deine Stärke wird bis zum Ende des Durchlaufs verzehnfacht. Das ist am Anfang besonders wichtig."},
     {"key":"tutorial.power.confirm.title","text":"Bestätige deine Wahl"},

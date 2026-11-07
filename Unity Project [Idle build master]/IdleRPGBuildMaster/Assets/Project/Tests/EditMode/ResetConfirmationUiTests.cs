@@ -54,6 +54,8 @@ namespace IBM.Tests.EditMode
             WithFlow((hero,game,store)=>{
                 var bytes=Encode(game.Session);var flow=Open(hero);flow.Reflow();flow.scroll.verticalNormalizedPosition=.4f;
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Preparation));Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(AssetDatabase.GetAssetPath(flow.back.image.sprite),
+                    Is.EqualTo("Assets/Project/Art/UI/Settings/Owner/settings_close_red_base.png"));
                 flow.Rows[0].toggle.onClick.Invoke();Assert.That(flow.Rows[0].checkmark.gameObject.activeSelf,Is.True);
                 Assert.That(flow.Selected.Count,Is.EqualTo(1));
                 flow.help.onClick.Invoke();var popup=InformationPopup.Ensure(hero.view,hero.catalog);

@@ -46,7 +46,7 @@ namespace IBM.Presentation.UI
                 Refresh();
         }
 
-        bool AllowsAutomaticPowerChoice => guide == Guide.None || guide == Guide.Power;
+        bool AllowsAutomaticPowerChoice => guide == Guide.None && (port as HeroScreenPort)?.HasPendingTutorialPower != true;
 
         void UpdateTutorial()
         {
@@ -81,7 +81,6 @@ namespace IBM.Presentation.UI
                     ChangeGuide(Guide.Auto);
                     break;
                 case Guide.Farm when model.PowerOffer.Count > 0:
-                    if (WorldOpen) CloseWorld();
                     ChangeGuide(Guide.None);
                     break;
                 case Guide.Reset when resetPreviewShown && view.resetFlow.Phase == ResetFlowPhase.Closed:
@@ -114,11 +113,7 @@ namespace IBM.Presentation.UI
                 ChangeGuide(Guide.Stats);
             }
             else if (facts.Power && view.powerChoice != null)
-            {
-                if (!choiceDialog || !view.powerChoice.gameObject.activeSelf) PowerChoice();
                 ChangeGuide(Guide.Power);
-                RevealTutorialPower();
-            }
             else if (model.PowerOffer.Count > 0) return;
             else if (facts.Equipment && view.equipmentSwap != null)
             {
@@ -234,6 +229,12 @@ namespace IBM.Presentation.UI
                     }
                     break;
                 case Guide.Power:
+                    if (!choiceDialog || !view.powerChoice.gameObject.activeSelf)
+                    {
+                        key = "power.open";
+                        Target(view.tabs[(int)GameplayPanel.Powers]);
+                        break;
+                    }
                     var card = TutorialPowerCard();
                     if (view.powerChoice.SelectedId == GameSession.TutorialPower.Value)
                     {
@@ -315,6 +316,7 @@ namespace IBM.Presentation.UI
             var title = GameLocalization.Text("tutorial." + key + ".title");
             var body = GameLocalization.Text("tutorial." + key + ".body")
                 .Replace("{gear}", GameLocalization.Text("tab.1"))
+                .Replace("{powers}", GameLocalization.Text("tab.2"))
                 .Replace("{power}", GameLocalization.Text(GameSession.TutorialPower.Value))
                 .Replace("{confirm}", GameLocalization.Text("power.choice.confirm"))
                 .Replace("{farm}", GameLocalization.Text("world.farm"))

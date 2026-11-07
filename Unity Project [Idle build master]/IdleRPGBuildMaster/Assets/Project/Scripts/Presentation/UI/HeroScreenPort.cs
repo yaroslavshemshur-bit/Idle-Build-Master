@@ -20,6 +20,7 @@ namespace IBM.Presentation.UI
     internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
+        internal bool HasPendingTutorialPower => root.Session?.ReadTutorial().Power == true;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
         public void ResetPreviewShown(ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected)=>root.NotifyResetPreview(data,selected);
         public bool OwnsNoAds=>root.OwnsNoAds;
@@ -34,7 +35,7 @@ namespace IBM.Presentation.UI
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
         public bool AdAvailable=>root.Advertisements?.Available??false;
         public string AdError=>root.Advertisements?.Error;
-        public string ReviveTarget=>root.Session?.ReviveTarget;
+        public string ReviveTarget=>root.Session?.ReviveOfferTarget;
         public bool ReviveAvailable=>ReviveTarget!=null && root.Advertisements?.Available==true &&
             !root.Advertisements.Busy && !root.ReadConfirmedAdvertisements().Pending;
         public long CrystalBalance=>ReadRewards().Balance;

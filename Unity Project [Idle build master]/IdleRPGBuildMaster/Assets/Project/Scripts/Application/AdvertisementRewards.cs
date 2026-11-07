@@ -117,8 +117,12 @@ namespace IBM.Application
     }
     public sealed partial class GameSession
     {
+        const long ReviveOfferDelayMicros = 5_000_000;
         public AdvertisementRewards ReadAdvertisements()=>_state.Account.Advertisements.Copy();
         public string ReviveTarget => DeathTarget(_state);
+        public string ReviveOfferTarget =>
+            _state.Combat.Time.Microseconds - _state.Combat.DownedStartedAt.Microseconds >= ReviveOfferDelayMicros
+                ? ReviveTarget : null;
         static string DeathTarget(GameState state)
         {
             var combat = state.Combat;

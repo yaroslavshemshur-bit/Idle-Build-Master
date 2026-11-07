@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"Los enemigos derrotados a veces dejan equipo. Abre {gear} para ver el hallazgo."},
     {"key":"tutorial.equipment.decision.title","text":"¿Equipar o vender?"},
     {"key":"tutorial.equipment.decision.body","text":"Vende el objeto por EXP o equípalo para fortalecer a tu héroe. Al equipar uno nuevo, el anterior de esa ranura se destruye."},
+    {"key":"tutorial.power.open.title","text":"Tu primer poder está disponible"},
+    {"key":"tutorial.power.open.body","text":"Toca {powers} en la parte inferior para abrir la selección."},
     {"key":"tutorial.power.title","text":"Elige tu primer poder"},
     {"key":"tutorial.power.body","text":"Toca {power}. Multiplica tu Fuerza por 10 hasta el final de la partida. Es especialmente importante al principio."},
     {"key":"tutorial.power.confirm.title","text":"Confirma tu elección"},

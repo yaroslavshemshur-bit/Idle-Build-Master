@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"Les ennemis vaincus laissent parfois de l’équipement. Ouvre {gear} pour voir ton butin."},
     {"key":"tutorial.equipment.decision.title","text":"Équiper ou vendre ?"},
     {"key":"tutorial.equipment.decision.body","text":"Vends l’objet contre de l’EXP ou équipe-le pour renforcer ton héros. Équiper un nouvel objet détruit l’ancien dans cet emplacement."},
+    {"key":"tutorial.power.open.title","text":"Ton premier pouvoir est disponible"},
+    {"key":"tutorial.power.open.body","text":"Touche {powers} en bas de l’écran pour ouvrir la sélection."},
     {"key":"tutorial.power.title","text":"Choisis ton premier pouvoir"},
     {"key":"tutorial.power.body","text":"Touche {power}. Ce pouvoir multiplie ta Force par 10 jusqu’à la fin de la partie. C’est important au début."},
     {"key":"tutorial.power.confirm.title","text":"Confirme ton choix"},

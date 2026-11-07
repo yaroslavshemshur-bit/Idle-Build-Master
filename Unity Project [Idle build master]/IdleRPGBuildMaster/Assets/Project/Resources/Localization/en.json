@@ -5973,6 +5973,8 @@
     {"key":"tutorial.equipment.body","text":"Defeated enemies sometimes drop gear. Open {gear} to see what you found."},
     {"key":"tutorial.equipment.decision.title","text":"Equip or sell?"},
     {"key":"tutorial.equipment.decision.body","text":"Sell the item for EXP or equip it to strengthen your hero. Equipping a new item destroys the old item in that slot."},
+    {"key":"tutorial.power.open.title","text":"Your first power is ready"},
+    {"key":"tutorial.power.open.body","text":"Tap {powers} at the bottom of the screen to open the selection."},
     {"key":"tutorial.power.title","text":"Choose your first power"},
     {"key":"tutorial.power.body","text":"Tap {power}. It multiplies your Strength by 10 until the end of the run. This is especially important in the early stages."},
     {"key":"tutorial.power.confirm.title","text":"Confirm your choice"},
