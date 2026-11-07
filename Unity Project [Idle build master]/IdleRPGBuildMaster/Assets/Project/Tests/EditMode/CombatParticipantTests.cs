@@ -244,5 +244,28 @@ namespace IBM.Tests.EditMode
             Assert.That(v.statRows[0].size.preferredHeight,Is.GreaterThan(100));
             Assert.That(v.GetComponentsInChildren<TMP_Text>().All(t=>t.overflowMode!=TextOverflowModes.Ellipsis&&t.overflowMode!=TextOverflowModes.Truncate),Is.True);
         }
+
+        [TestCase(true,"ru")][TestCase(false,"en")]
+        public void PowerCardsGroupEffectsAndFitDescriptionsBelowTheHeading(bool isHero,string lang)
+        {
+            GameLocalization.SetLanguage(lang);
+            var state=State(false);
+            var power=new ContentId("P017");
+            if(isHero)state.Run.OwnedPowers.Add(power);
+            else state.Combat.Actors.First(a=>!a.IsHero).ExtraPowers=new[]{power};
+            var data=Read(state);View(data);hero.ShowActorInformation(data.Actors.First(a=>a.Hero==isHero));
+            var view=Popup.ParticipantView;
+            Canvas.ForceUpdateCanvases();view.Reflow();Canvas.ForceUpdateCanvases();
+            var row=view.content.GetComponentsInChildren<CombatParticipantRow>()
+                .Single(r=>r.label.text==GameLocalization.Text(power.Value));
+            Assert.That(row.icon.sprite,Is.Not.Null);
+            Assert.That(row.label.transform.parent,Is.EqualTo(row.icon.transform.parent));
+            Assert.That(row.value.transform.parent,Is.EqualTo(row.label.transform.parent.parent));
+            Assert.That(row.value.rectTransform.rect.width,Is.GreaterThan(row.label.rectTransform.rect.width));
+            Assert.That(row.value.rectTransform.rect.height,Is.GreaterThanOrEqualTo(
+                row.value.GetPreferredValues(row.value.text,row.value.rectTransform.rect.width,Mathf.Infinity).y-.5f));
+            Assert.That(row.value.text,Does.Contain(UiNumber.Multiplier(GameNumber.FromInt64(5),lang)));
+            Assert.That(row.value.text,Does.Contain("20"));
+        }
     }
 }
