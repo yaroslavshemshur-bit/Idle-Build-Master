@@ -47,7 +47,7 @@ var accuracyStats=enemyProvider.Resolve(accuracyActor);
 var enemyDex=enemyProvider.ResolvePrimary(accuracyActor,null).Value.Dexterity;
 Check(accuracyStats.MinDamage==N(5).Add(enemyDex).Add(accuracyStats.Accuracy).Multiply(GameNumber.Create(5,-1)),"enemy uses Dexterity, Accuracy and minimum damage multipliers together");
 accuracyActor.SealedPassive=Id("N69.minimum");
-Check(enemyProvider.Resolve(accuracyActor).MinDamage==enemyDex,"sealing the Accuracy conversion restores Deft Hand's replacement");
+Check(enemyProvider.Resolve(accuracyActor).MinDamage==N(5).Add(enemyDex).Multiply(GameNumber.Create(5,-1)),"sealing the Accuracy conversion leaves the standard minimum damage formula");
 var vitEnemy=content.Enemies.Values.First(e=>EndlessContent.IsEnemy(e.Id)&&e.PowerIds.Contains(Id("P004")));
 var actor=new ActorState{InstanceId=2,DefinitionId=vitEnemy.Id,EndlessLevel=1,Life=ActorLifeState.Alive};var actual=enemyProvider.Resolve(actor);
 Check(enemyProvider.ResolvePrimary(actor,null).Value.Vitality==vitEnemy.Primary.Value.Vitality.Multiply(N(10)),"enemy inspection reports final x10 Vitality, not authored base");

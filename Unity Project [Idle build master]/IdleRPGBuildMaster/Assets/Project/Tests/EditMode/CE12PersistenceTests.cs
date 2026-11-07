@@ -40,6 +40,22 @@ namespace IBM.Tests.EditMode
             var saves=f.Binding.CreateSaves(new FileSaveStore(directory));Assert.That(saves.HasExistingProfile,Is.True);Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());Assert.That(saves.RecoveryRequired,Is.True);Assert.That(Files(),Is.EqualTo(before));
         }
         Dictionary<string,string> Files()=>Directory.GetFiles(directory).ToDictionary(Path.GetFileName,p=>Convert.ToBase64String(File.ReadAllBytes(p)));
+        [Test]
+        public void DeftHandUpdatePreservesAnActiveSaveAndTheOwnedPower()
+        {
+            var saved = f.Prepare(f.State(2, "N68"));
+            var bytes = Mutate(f.Encode(saved), dto =>
+                dto.mechanicalHash = "12d96eaa2278969a1a95e2dfbc0018feae4eda1ded25a9b23b22fc7e88472ee9");
+            var restored = f.Binding.Codec.Decode(bytes, f.Catalog, f.Versions);
+
+            Assert.That(restored.RequiresVerifiedMigration, Is.True);
+            Assert.That(restored.Combat.Active, Is.True);
+            Assert.That(restored.Combat.Time, Is.EqualTo(saved.Combat.Time));
+            Assert.That(restored.Run.OwnedPowers.Contains(Id("N68")), Is.True);
+            Assert.That(restored.Combat.Effects.Any(e => e.DefinitionId == Id("N68.focus")), Is.False);
+            Assert.That(f.Encode(restored), Is.EqualTo(f.Encode(saved)));
+        }
+
         [TestCase("missing")][TestCase("negative")]
         public void Schema7RequiresNonnegativeCumulativeDamageField(string kind)
         {

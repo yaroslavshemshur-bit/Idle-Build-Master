@@ -123,7 +123,8 @@ namespace IBM.Tests.EditMode
                 purchaseBalance:f.Balance,equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
             var loaded=f.Reload(session.CaptureAtSafePoint());var stats=f.Hero.Resolve(loaded);
             var dex=f.Hero.ResolvePrimary(loaded.Run,loaded.Combat,PrimaryStatKind.Dexterity,loaded.Account);
-            var source=power=="N68"?dex:GameNumber.FromInt64(5).Add(dex).Add(stats.Accuracy);
+            var source=N(5).Add(dex);
+            if(power=="N69")source=source.Add(stats.Accuracy);
             Assert.That(stats.MinDamage,Is.EqualTo(source));
             Assert.That(stats.MinDamage.CompareTo(before),Is.GreaterThan(0));
             Assert.That(session.ReadHeroScreen(f.Balance,1).Derived.MinDamage,Is.EqualTo(source));
@@ -198,6 +199,45 @@ namespace IBM.Tests.EditMode
             CE12Fixture.Set(state,"Combat",result.Combat);CE12Fixture.Set(state,"Random",result.Random);
             return result;
         }
+        [Test]
+        public void DeftHandStacksOnHitsAndAMissRemovesOnlyTheSoonestExpiry()
+        {
+            var state = Battle("N68", "N56");
+            var dex = f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
+            var multiplier = GameNumber.Create(11, -1);
+            var focus = Id("N68.focus");
+            long[] Deadlines() => state.Combat.Effects.Where(e => e.DefinitionId == focus)
+                .Select(e => e.ExpiresAt.Microseconds).OrderBy(t => t).ToArray();
+
+            Schedule(state, 1, 0); Force(state, 1, true);
+            Assert.That(Step(state, 0).Attacks.Single().Result.Hit, Is.True);
+            Schedule(state, 1, 200000); Force(state, 1, true);
+            Assert.That(Step(state, 200000).Attacks.Single().Result.Hit, Is.True);
+            Assert.That(Deadlines(), Is.EqualTo(new long[] { 3000000, 3200000 }));
+            Assert.That(f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account),
+                Is.EqualTo(dex.Multiply(multiplier).Multiply(multiplier)));
+
+            var enemy = state.Combat.Actors.First(a => !a.IsHero);
+            Schedule(state, enemy.InstanceId, 300000); Force(state, enemy.InstanceId, false);
+            Assert.That(Step(state, 300000).Reactions.Any(r => r.EffectId == Id("N56.dodge")), Is.True);
+            Assert.That(Deadlines(), Is.EqualTo(new long[] { 3000000, 3200000 }));
+
+            Schedule(state, 1, 400000); Force(state, 1, false);
+            Assert.That(Step(state, 400000).Attacks.Single().Result.Hit, Is.False);
+            Assert.That(Deadlines(), Is.EqualTo(new long[] { 3200000 }));
+            Assert.That(state.Combat.PendingEvents.Where(e => e.DefinitionId == focus).Select(e => e.Due.Microseconds),
+                Is.EqualTo(new long[] { 3200000 }));
+            Assert.That(f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account),
+                Is.EqualTo(dex.Multiply(multiplier)));
+
+            state.Combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
+            Step(state, 3199999);
+            Assert.That(Deadlines(), Is.EqualTo(new long[] { 3200000 }));
+            Step(state, 3200000);
+            Assert.That(Deadlines(), Is.Empty);
+            Assert.That(f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account), Is.EqualTo(dex));
+        }
+
         [Test]
         public void FuryIsPostAttackCapsByReplacingOldestAndExpiresOneChargeAtATime()
         {

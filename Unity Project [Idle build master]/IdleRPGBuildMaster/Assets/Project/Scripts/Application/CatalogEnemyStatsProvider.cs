@@ -28,10 +28,9 @@ namespace IBM.Application
             long Count(string key)=>actor.PowerCounters.TryGetValue(key,out var n)?n:0;
             var ratio=actor.MaxHp.IsZero?GameNumber.One:actor.Hp.Divide(actor.MaxHp);
             var passives=EnemyPowerRules.Passives(content,actor);
-            bool addsAccuracy=actor.SealedPassive.Value!="N69.minimum"&&passives.Contains(new ContentId("N69.minimum"));
             foreach(var id in passives)
             {
-                if(id==actor.SealedPassive||(addsAccuracy&&id.Value=="N68.minimum"))continue;
+                if(id==actor.SealedPassive)continue;
                 var effect=content.Effects[id];
                 if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
                 var magnitude=effect.Magnitude;
