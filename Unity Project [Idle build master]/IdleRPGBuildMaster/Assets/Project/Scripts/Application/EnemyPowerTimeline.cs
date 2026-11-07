@@ -90,7 +90,7 @@ namespace IBM.Application
             void EnemyAfterAttack(ActorState a,ActorState target,BasicAttackResult attack)
             {
                 if(Abilities==null)return;
-                if(!a.IsHero){var before=ResolveStats(_stats,a,_combat);a.PowerCounters["aim"]=attack.Hit?0:Math.Min(3,EC(a,"aim")+1);if(!attack.Hit)a.PowerCounters["hunt"]=Math.Max(0,EC(a,"hunt")-1);Transition(a,before,ResolveStats(_stats,a,_combat));return;}
+                if(!a.IsHero){var before=ResolveStats(_stats,a,_combat);if(OwnerHas(a,"A03"))a.PowerCounters["aim"]=attack.Hit?0:Math.Min(3,EC(a,"aim")+1);if(!attack.Hit)a.PowerCounters["hunt"]=Math.Max(0,EC(a,"hunt")-1);Transition(a,before,ResolveStats(_stats,a,_combat));return;}
                 if(target.IsHero||target.Life!=ActorLifeState.Alive)return;
                 var prior=ResolveStats(_stats,target,_combat);
                 if(attack.Hit){EnemyTriggered(target,a,EffectTrigger.OnHitTaken,attack.Damage.ResolvedDamage);target.PowerCounters["momentum"]=0;Inc(target,"mirror");
