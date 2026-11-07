@@ -28,6 +28,19 @@ namespace IBM.Presentation
                 return DisplayTicks(r.ActiveTicks,r.Period,startUtc,utc);
             }
         }
+        public long? SecondsUntilDailyReset
+        {
+            get
+            {
+                if(root==null||root.PersistenceRecoveryRequired||storageFailed)return null;
+                long mono=Mono();
+                if(mono-lastMono>5*TimeSpan.TicksPerSecond||!clock.TryUtc(mono,out long utc))return null;
+                return AccountRewards.Day(utc)==Read().Period?DailyResetSeconds(utc):0;
+            }
+        }
+        public static long DailyResetSeconds(long utcTicks) =>
+            (TimeSpan.TicksPerDay-utcTicks%TimeSpan.TicksPerDay+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;
+
         public static long DisplayTicks(long saved,string period,long from,long to)
         {
             if(to<from||AccountRewards.Day(from)!=period||AccountRewards.Day(to)!=period)return saved;

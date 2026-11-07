@@ -75,6 +75,13 @@ namespace IBM.Tests.EditMode
         }
         [TestCase(0,"15:00")][TestCase(1,"15:00")][TestCase(10000000,"14:59")][TestCase(8999999999,"00:01")][TestCase(9000000000,"00:00")]
         public void CountdownRoundsUp(long ticks,string text)=>Assert.That(HeaderRewardView.Countdown(ticks),Is.EqualTo(text));
+        [Test] public void DailyRewardResetCountdownRoundsUpAndRestartsAtUtcMidnight()
+        {
+            long midnight=new DateTime(2026,11,8,0,0,0,DateTimeKind.Utc).Ticks;
+            Assert.That(RewardsRuntime.DailyResetSeconds(midnight-1),Is.EqualTo(1));
+            Assert.That(RewardsRuntime.DailyResetSeconds(midnight),Is.EqualTo(86400));
+            Assert.That(RewardsRuntime.DailyResetSeconds(midnight+TimeSpan.TicksPerSecond),Is.EqualTo(86399));
+        }
         [Test] public void DisplayInterpolationCannotCrossDayOrAwardExtraTime()
         {
             long from=new DateTime(2026,11,1,12,0,0,DateTimeKind.Utc).Ticks;string day=AccountRewards.Day(from);

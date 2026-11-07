@@ -88,6 +88,26 @@ namespace IBM.Tests.EditMode
                 Assert.That(view.dialog.activeSelf,Is.False);Assert.That(InformationPopup.BlocksCancel,Is.True);
             }
         }
+        [Test] public void ConfirmationRunsOnlyFromTheActionButton()
+        {
+            var popup=Popup();
+            int confirmations=0;
+            void Show()=>popup.Show("reset:refund",()=>new InformationContent("Title","Body"),
+                ()=>confirmations++,"reset.refund.action");
+            Show();
+            popup.transform.Find("InformationPopup/Header/Close").GetComponent<Button>().onClick.Invoke();
+            Show();
+            popup.GetComponent<Button>().onClick.Invoke();
+            Assert.That(confirmations,Is.Zero);
+
+            Show();
+            var action=popup.transform.Find("InformationPopup/Body/Acknowledge");
+            Assert.That(action.Find("Label").GetComponent<TMP_Text>().text,Is.EqualTo(GameLocalization.Text("reset.refund.action")));
+            action.GetComponent<Button>().onClick.Invoke();
+            action.GetComponent<Button>().onClick.Invoke();
+            Assert.That(confirmations,Is.EqualTo(1));
+            Assert.That(view.dialog.activeSelf,Is.False);
+        }
         [Test] public void ApprovedHeaderUsesFullTransparentAssetAndTwentyPixelOverlap()
         {
             var popup=Popup();popup.Show("x",()=>new InformationContent("Title","Body"));

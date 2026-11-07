@@ -10,6 +10,13 @@ namespace IBM.Presentation.UI
         ResetScreenSnapshot ReadResetScreen();
         CommandResult PurchaseResetUpgrade(string runId,string id,int batch,int expectedLevel);
     }
+    public interface IResetUpgradeRefundPort:IShopScreenPort
+    {
+        long CrystalBalance {get;}
+        bool AdvertisementBusy {get;}
+        CommandResult RefundResetUpgrades(string runId);
+        void StartResetRefundAdvertisement();
+    }
     public static class ResetScreenProjection
     {
         public static ResetPanelData Build(ResetScreenSnapshot data)
@@ -24,7 +31,7 @@ namespace IBM.Presentation.UI
                     bool pending=data.PendingUpgradeId==d.Id;
                     quotes.Add(new ResetQuoteData(Format(r.DisplayNext[i]),pending?"...":
                         UiNumber.Format(r.DisplayPrices[i])+
-                        (r.PreviewCounts[i]>1?" (+"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0&&data.PendingUpgradeId==null,data.PendingUpgradeId!=null));
+                        (r.PreviewCounts[i]>1?" (+"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0&&data.PendingUpgradeId==null&&!data.RefundAdPending,data.PendingUpgradeId!=null||data.RefundAdPending));
                 }
                 string icon=IconId(d.Id);
                 rows.Add(new ResetUpgradeData(d.Id,"reset.upgrade."+d.Id+".name","reset.upgrade."+d.Id+".description",icon,r.Level,d.Cap,

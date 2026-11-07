@@ -23,7 +23,8 @@ namespace IBM.Presentation.UI
         readonly List<TMP_Text> rowNames=new List<TMP_Text>(),rowValues=new List<TMP_Text>();
         readonly List<Image> dividers=new List<Image>();
         Func<InformationContent> provider;
-        string identity,signature;
+        string identity,signature,confirmLabelKey;
+        Action confirm;
         Vector2 size;
         InformationContent data;
         CombatParticipantView participantView;
@@ -91,11 +92,12 @@ namespace IBM.Presentation.UI
             rowsRect=Art("ParametersPanel",content,"parameters_panel").rectTransform;
             sourceRect=Art("Source",content,"source_row").rectTransform;
             sourceLabel=Text("Label",sourceRect,34);sourceValue=Text("Value",sourceRect,34,true);
-            footer=(RectTransform)Button("Acknowledge",cream,"button_gold",Close).transform;
+            footer=(RectTransform)Button("Acknowledge",cream,"button_gold",ConfirmOrClose).transform;
             okay=Text("Label",footer,48,true);okay.alignment=TextAlignmentOptions.Center;Fill(okay.rectTransform);
         }
-        public void Show(string key,Func<InformationContent> read)
+        public void Show(string key,Func<InformationContent> read,Action action=null,string labelKey=null)
         {
+            confirm=action;confirmLabelKey=labelKey;
             returnProvider=null;returnIdentity=null;
             bool changed=identity!=key||provider==null;identity=key;provider=read;current=this;
             foreach(Transform child in transform)child.gameObject.SetActive(child==card||child==dimmer.transform);
@@ -108,6 +110,12 @@ namespace IBM.Presentation.UI
             var back=provider;var backKey=identity;float y=participantView!=null?participantView.content.anchoredPosition.y:0;
             Show(key,read);returnProvider=back;returnIdentity=backKey;returnPosition=y;
         }
+        void ConfirmOrClose()
+        {
+            var action=confirm;
+            Close();
+            action?.Invoke();
+        }
         public void Close()
         {
             if(provider==null)return;CancelFrame=Time.frameCount;
@@ -119,7 +127,7 @@ namespace IBM.Presentation.UI
             Clear();owner.dialogClose.onClick.Invoke();
         }
         public void OnCancel(BaseEventData e){Close();e?.Use();}
-        void Clear(){provider=null;returnProvider=null;returnIdentity=null;identity=null;signature=null;data=null;if(current==this)current=null;}
+        void Clear(){confirm=null;confirmLabelKey=null;provider=null;returnProvider=null;returnIdentity=null;identity=null;signature=null;data=null;if(current==this)current=null;}
         void OnDisable()=>Clear();
         void Update()
         {
@@ -141,7 +149,7 @@ namespace IBM.Presentation.UI
                 owner.dialogTitle.text=next.Title;owner.dialogBody.text=next.Description;return;
             }
             if(participantView!=null)participantView.gameObject.SetActive(false);card.gameObject.SetActive(true);
-            var key=GameLocalization.Language+"|"+next.Title+"|"+next.Description+"|"+next.Source+"|"+next.Icon+"|"+next.IconScale;
+            var key=GameLocalization.Language+"|"+confirmLabelKey+"|"+next.Title+"|"+next.Description+"|"+next.Source+"|"+next.Icon+"|"+next.IconScale;
             foreach(var row in next.Parameters)key+="|"+row.Key+":"+row.Value;
             var rect=((RectTransform)transform).rect;
             if(signature==key&&size==rect.size)return;signature=key;size=rect.size;
@@ -149,7 +157,7 @@ namespace IBM.Presentation.UI
             title.text=next.Title;description.text=next.Description;icon.sprite=next.Icon??Skin("icon_info");
             owner.dialogTitle.text=next.Title;owner.dialogBody.text=next.Description;
             section.text=GameLocalization.Text("info.parameters");sourceLabel.text=GameLocalization.Text("info.source");
-            sourceValue.text=next.Source??"";okay.text=GameLocalization.Text("info.okay");
+            sourceValue.text=next.Source??"";okay.text=GameLocalization.Text(confirmLabelKey??"info.okay");
             while(rowNames.Count<next.Parameters.Count)
             {rowNames.Add(Text("Name",rowsRect,34));rowValues.Add(Text("Value",rowsRect,34,true));dividers.Add(Art("Divider",rowsRect,"parameter_divider"));}
             for(int i=0;i<rowNames.Count;i++)

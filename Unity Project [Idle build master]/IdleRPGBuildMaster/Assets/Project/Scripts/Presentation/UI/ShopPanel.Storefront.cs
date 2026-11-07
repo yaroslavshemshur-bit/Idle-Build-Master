@@ -102,7 +102,7 @@ namespace IBM.Presentation.UI
                 if (UnityEngine.Application.isPlaying) Destroy(child); else DestroyImmediate(child);
             }
             noAdsPurchase=null;noAdsRestore=null;noAdsPrice=null;noAdsDescription=null;
-            dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=null;
+            dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=dailyTimer=null;
             float units=bundles?3:1;
             offersRoot=Node("Offers",storeRows);DesignRect(offersRoot,0,0,374*units,644*units);
             if(!bundles)BuildDailyTiles(units);
