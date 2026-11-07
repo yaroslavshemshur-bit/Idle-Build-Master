@@ -28,8 +28,9 @@ namespace IBM.Application
     public sealed class FarmStageCommand:GameCommand
     {
         public string RunId,ExpectedCurrentStage; public ContentId StageId;
-        public FarmStageCommand(string operation,long revision,string run,string current,ContentId stage):base(operation,revision)
-        {RunId=run;ExpectedCurrentStage=current;StageId=stage;}
+        public bool Tutorial { get; }
+        public FarmStageCommand(string operation,long revision,string run,string current,ContentId stage,bool tutorial=false):base(operation,revision)
+        {RunId=run;ExpectedCurrentStage=current;StageId=stage;Tutorial=tutorial;}
     }
     public sealed partial class GameSession
     {

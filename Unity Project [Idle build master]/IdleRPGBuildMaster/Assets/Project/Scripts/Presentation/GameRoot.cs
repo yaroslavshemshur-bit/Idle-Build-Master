@@ -29,6 +29,10 @@ namespace IBM.Presentation
         private bool departureSaved;
         public bool ResetConfirmationPaused {get;private set;}
         public void SetResetConfirmationPaused(bool value)=>ResetConfirmationPaused=value;
+        internal bool TutorialCombatPaused { get; set; }
+        internal bool TutorialFarmRoute { get; set; }
+        internal CommandResult AcknowledgeTutorial(TutorialProgress step) =>
+            Execute(new AcknowledgeTutorialCommand(Guid.NewGuid().ToString("N"), CommandRevision, step));
         public GameSession Session { get; private set; }
         public ContentCatalog Content { get; private set; }
         public BalanceCatalog Balance { get; private set; }
@@ -121,7 +125,7 @@ namespace IBM.Presentation
                 new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(Content, Balance), _clockAdjustment);
             if (_saves == null) return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable");
             CommandResult result;
-            try { result = externalTransaction
+            try { result = externalTransaction || Session.AdvancesTutorial(command)
                     ? Session.ExecutePersisted(command, SaveImmediately, Balance, transition, transition)
                     : Session.Execute(command, transition, Balance, transition); }
             catch (System.IO.IOException) { return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"SaveUnavailable"); }
@@ -204,10 +208,7 @@ namespace IBM.Presentation
         {
             EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset result requires an initialized save coordinator.");
-            var result=Session.Execute(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),
-                purchaseBalance: Balance);
-            if(result.Status==CommandStatus.Applied)ViewChanged?.Invoke(Session.ReadView());
-            return result;
+            return ExecuteCommand(new AcknowledgeResetResultCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,receiptId),false);
         }
 
         public CommandResult FarmStage(string run,string current,string stage)
@@ -218,11 +219,13 @@ namespace IBM.Presentation
             if(ResetConfirmationPaused)return Reject("ResetConfirmationRequired");
             if(_away)return Reject("OfflineSettlementRequired");
             if(_saves==null)return Reject("SaveUnavailable");
+            if(TutorialFarmRoute && stage != Content.StartingStageId.Value) return Reject("TutorialFirstStageRequired");
             CommandResult result;
             try
             {
-                result=Session.Execute(new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage)),
-                    purchaseBalance: Balance);
+                var command=new FarmStageCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,run,current,new ContentId(stage),TutorialFarmRoute);
+                result=Session.AdvancesTutorial(command) ? Session.ExecutePersisted(command,SaveImmediately,Balance) :
+                    Session.Execute(command,purchaseBalance: Balance);
             }
             catch(System.IO.IOException){return Reject("SaveUnavailable");}
             catch(UnauthorizedAccessException){return Reject("SaveUnavailable");}
@@ -277,7 +280,7 @@ namespace IBM.Presentation
             Advertisements?.Tick();
             ExpireCombatBoostIfNeeded();
             AdvancePurchaseCalculations();
-            if (_gameplay == null) return;
+            if (_gameplay == null || TutorialCombatPaused) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
             var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
@@ -387,7 +390,7 @@ namespace IBM.Presentation
             var bytes = new byte[8];
             using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
             ulong seed = BitConverter.ToUInt64(bytes, 0);
-            var account = new AccountState(Guid.NewGuid().ToString("N"));
+            var account = new AccountState(Guid.NewGuid().ToString("N")) { Tutorial = TutorialProgress.Enabled };
             account.DiscoveredStages.Add(content.StartingStageId);
             int firstOfferPoint = int.MaxValue;
             ProgressMilestone? firstOffer = null;

@@ -82,6 +82,7 @@ namespace IBM.Application
         public string[] seenEnemyModels;
         public BossPowerRollDto[] bossPowerRolls;
         public string completedRunCount;
+        public int tutorialProgress;
         public NumberDto resetPoints;
         public NumberDto cumulativeDamageTaken;
         public string progressExpTier;
@@ -205,6 +206,7 @@ namespace IBM.Application
                 shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 completedRunCount = S(state.Account.CompletedRunCount),
+                tutorialProgress = (int)state.Account.Tutorial,
                 cumulativeDamageTaken=state.Versions.Schema>=7?N(state.Account.CumulativeDamageTaken):null,
                 progressExpTier=state.Versions.Schema>=7?S(state.Account.ProgressExpTier):null,
                 resetPoints=N(state.Account.ResetPoints),resetUpgrades=Counts(state.Account.ResetUpgrades),
@@ -330,6 +332,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             if(schemaVersion>=4)account.Rewards=(rewards??throw new InvalidOperationException("Missing rewards state.")).ToState();
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
+            account.Tutorial = (TutorialProgress)tutorialProgress;
             account.ResetPoints=V(resetPoints);
             if(schemaVersion>=7)
             {
