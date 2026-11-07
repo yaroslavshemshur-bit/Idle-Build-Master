@@ -52,7 +52,7 @@ namespace IBM.Presentation
         }
         public void StartReviveAdvertisement()
         {
-            string target=Session?.ReviveTarget;
+            string target=Session?.ReviveOfferTarget;
             if(target!=null && Advertisements!=null)
                 _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,"combat.revive",target);
         }

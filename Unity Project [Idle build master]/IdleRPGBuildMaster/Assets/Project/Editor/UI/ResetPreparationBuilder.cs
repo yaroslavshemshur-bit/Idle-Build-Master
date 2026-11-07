@@ -68,7 +68,10 @@ namespace IBM.Editor.UI
             var handle=Node("Handle",track);var handleHit=Skin(handle,null);handleHit.color=Color.clear;handleHit.raycastTarget=true;
             var visual=Node("Visual",handle,19f/48,0,29f/48,1);var knob=Skin(visual,style.shared.Sprite("owner.mode"));knob.color=new Color(.27f,.49f,.77f,.9f);
             bar.handleRect=handle;bar.targetGraphic=knob;flow.scroll.verticalScrollbar=bar;flow.scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
-            flow.footer=Node("Footer",flow.card);flow.back=Button(Node("Back",flow.footer),style.shared.Sprite("owner.mode"));
+            flow.footer=Node("Footer",flow.card);
+            var backSprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/Settings/Owner/settings_close_red_base.png");
+            flow.back=Button(Node("Back",flow.footer),backSprite);
+            flow.back.image.pixelsPerUnitMultiplier=1.6f;
             flow.consequences=Label("ResetWarning",flow.footer,36,style.ink);
             flow.primaryButtonSprite=style.shared.button;
             flow.action=Button(Node("ResetAction",flow.footer),flow.primaryButtonSprite);flow.action.image.color=new Color(.58f,.26f,.85f);

@@ -23,6 +23,7 @@ namespace IBM.Presentation.UI
         Button iconButton,watch,later,abandon,close;
         Image badge,watchVideo;TMP_Text timer,title,damage,experience,duration,status,watchText,laterText,abandonText;
         bool awaiting;float nextRefresh;Vector2 previousSize;string layoutKey;
+        bool tutorialActive;
         public bool IsOpen=>overlay!=null&&overlay.gameObject.activeSelf;
         static string T(string suffix)=>GameLocalization.Text("boost."+suffix);
 
@@ -35,9 +36,15 @@ namespace IBM.Presentation.UI
         public void Bind(IHeroScreenPort source,Func<bool> canOpen)
         {
             port=source as ICombatBoostPort;ads=source as IShopScreenPort;billing=source as INoAdsStorePort;allowed=canOpen;
-            if(port==null){action.gameObject.SetActive(false);Close();return;}
+            action.gameObject.SetActive(port!=null&&!tutorialActive);
+            if(port==null){Close();return;}
             Refresh();
             if(ads.ReadAdvertisements().Attempt is AdvertisementAttempt a&&a.Pending&&a.Placement==CombatBoostRules.Placement)Open();
+        }
+        internal void SetTutorialActive(bool active)
+        {
+            tutorialActive=active;
+            action.gameObject.SetActive(port!=null&&!tutorialActive);
         }
         RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
@@ -110,14 +117,14 @@ namespace IBM.Presentation.UI
         }
         public void Open()
         {
-            if(port==null||allowed!=null&&!allowed())return;
+            if(port==null||tutorialActive||allowed!=null&&!allowed())return;
             Refresh();if(port.CombatBoostExpiresUtcTicks>port.CombatBoostUtcTicks)return;
             overlay.gameObject.SetActive(true);overlay.SetAsLastSibling();layoutKey=null;Refresh();
         }
         public void Close(){if(overlay!=null)overlay.gameObject.SetActive(false);}
         void Activate()
         {
-            if(port==null||allowed!=null&&!allowed())return;
+            if(port==null||tutorialActive||allowed!=null&&!allowed())return;
             var a=ads.ReadAdvertisements().Attempt;
             if(a!=null&&a.Pending&&a.Placement==CombatBoostRules.Placement)ads.CheckAd();
             else if(!ads.ReadAdvertisements().Pending&&!port.CombatBoostBusy&&ads.AdAvailable&&port.CombatBoostExpiresUtcTicks<=port.CombatBoostUtcTicks)
@@ -150,7 +157,7 @@ namespace IBM.Presentation.UI
             bool pending=attempt!=null&&attempt.Pending&&attempt.Placement==CombatBoostRules.Placement;
             long remaining=Math.Max(0,port.CombatBoostExpiresUtcTicks-port.CombatBoostUtcTicks);
             bool active=remaining>0;
-            action.gameObject.SetActive(true);iconButton.interactable=!active&&(allowed==null||allowed());
+            iconButton.interactable=!active&&(allowed==null||allowed());
             badge.gameObject.SetActive(billing?.OwnsNoAds!=true);
             timer.transform.parent.gameObject.SetActive(active);
             long seconds=(remaining+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;

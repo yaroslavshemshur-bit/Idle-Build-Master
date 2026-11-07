@@ -26,6 +26,29 @@ namespace IBM.Tests.EditMode
             }
             throw new InvalidOperationException("No bounded fatal fixture seed");
         }
+        [Test]
+        public void ReviveOfferWaitsFiveSecondsForEachDeathAndDisappearsOnRecovery()
+        {
+            var state=Downed();
+            var startedAt=state.Combat.DownedStartedAt.Microseconds;
+            void SetTime(long elapsed)=>CE08Fixture.Set(state.Combat,"Time",new SimTime(startedAt+elapsed));
+            SetTime(4_999_999);
+            var early=new GameSession(state,f.Catalog);
+            Assert.That(early.ReviveTarget,Is.Not.Null);
+            Assert.That(early.ReviveOfferTarget,Is.Null);
+            SetTime(5_000_000);
+            var ready=new GameSession(state,f.Catalog);
+            Assert.That(ready.ReviveOfferTarget,Is.EqualTo(early.ReviveTarget));
+
+            var hero=state.Combat.Actors.Single(actor=>actor.IsHero);
+            hero.Hp=hero.MaxHp;
+            Assert.That(new GameSession(state,f.Catalog).ReviveOfferTarget,Is.Null);
+            hero.Hp=GameNumber.Zero;
+            CE08Fixture.Set(state.Combat,"DownedStartedAt",state.Combat.Time);
+            var nextDeath=new GameSession(state,f.Catalog);
+            Assert.That(nextDeath.ReviveTarget,Is.Not.EqualTo(early.ReviveTarget));
+            Assert.That(nextDeath.ReviveOfferTarget,Is.Null);
+        }
         [TestCase(AdvertisementOutcome.VerifiedSuccess,true)]
         [TestCase(AdvertisementOutcome.Cancelled,false)]
         [TestCase(AdvertisementOutcome.Failed,false)]

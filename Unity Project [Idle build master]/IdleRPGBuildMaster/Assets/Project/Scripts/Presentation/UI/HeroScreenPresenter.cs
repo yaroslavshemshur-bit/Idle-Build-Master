@@ -273,7 +273,7 @@ namespace IBM.Presentation.UI
         }
         public void OpenWorld()
         {
-            if(InputBusy())return;
+            if(InputBusy() || (guide != Guide.None && guide != Guide.Farm))return;
             if(view.world!=null&&port is IWorldScreenPort)
             {
                 if(WorldOpen)return;
@@ -302,7 +302,16 @@ namespace IBM.Presentation.UI
             if(tab==(int)GameplayPanel.Powers)browsingChoicePowers=false;
             if(InputBusy())return;
             ReadEquipmentQueue();
-            if(tab==(int)GameplayPanel.Powers){if(model?.PowerOffer.Count>0)PowerChoice();else OpenPowersBrowser();return;}
+            if(tab==(int)GameplayPanel.Powers)
+            {
+                if(model?.PowerOffer.Count>0)
+                {
+                    PowerChoice();
+                    if(guide==Guide.Power)RevealTutorialPower();
+                }
+                else OpenPowersBrowser();
+                return;
+            }
             bool available=tab==(int)GameplayPanel.Shop&&shop!=null||tab==(int)GameplayPanel.Hero||
                 tab==(int)GameplayPanel.Equipment&&view.equipment!=null||
                 tab==(int)GameplayPanel.Reset&&view.reset!=null&&view.reset.Data!=null||
@@ -538,7 +547,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
-            if(AllowsAutomaticPowerChoice && model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey && shop?.HasOpenOverlay!=true)PowerChoice();
+            if(model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey && AllowsAutomaticPowerChoice && shop?.HasOpenOverlay!=true)PowerChoice();
             else if(model.PowerOffer.Count==0 && choiceDialog)
             {
                 choiceDialog=false;browsingChoicePowers=false;selectedPower=null;powerInfoId=null;offerKey="";SetPowerInfo(false);

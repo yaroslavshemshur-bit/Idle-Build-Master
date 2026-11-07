@@ -21,8 +21,8 @@ namespace IBM.Presentation.UI
         float openTitleSize;
         TextAlignmentOptions openTitleAlignment;
         const float LockPadding=20,LockGap=10,LockSize=32;
-        const float UpgradeIconSize = 76;
-        const float UpgradeIconInset = 16;
+        const float CompactIconSize = 72;
+        const float CompactIconInset = 12;
         bool Locked=>!string.IsNullOrEmpty(Data?.ConditionKey);
         void Awake()
         {
@@ -89,7 +89,7 @@ namespace IBM.Presentation.UI
                 var graphic=glyph.GetComponent<UiGlyphGraphic>();graphic.glyph=UiGlyph.Info;graphic.color=new Color(.25f,.5f,.85f);graphic.raycastTarget=false;
                 infoGlyph=(RectTransform)glyph.transform;
             }
-            Top(infoGlyph,94,10,22,22);
+            Top(infoGlyph,84,8,28,28);
             infoGlyph.gameObject.SetActive(!locked);
             var muted=new Color(.30f,.32f,.35f);title.color=description.color=level.color=locked?muted:catalog.ink;
             effect.color=locked?muted:catalog.ink;price.color=catalog.ink;
@@ -125,9 +125,11 @@ namespace IBM.Presentation.UI
                 Top(title.rectTransform,x+LockSize+LockGap,titleY,metrics.titleWidth,metrics.titleHeight);
                 return;
             }
+            bool compactIcon=Data?.Id=="exp"||Data?.Id=="item-stats";
             if(width<940)
             {
-                Top(icon.rectTransform,UpgradeIconInset,UpgradeIconInset,UpgradeIconSize,UpgradeIconSize);
+                if(compactIcon)Top(icon.rectTransform,CompactIconInset,16,CompactIconSize,CompactIconSize);
+                else Top(icon.rectTransform,8,10,100,94);
                 float y=12,t=Height(title,width-130);Top(title.rectTransform,116,y,width-130,t);y+=t+3;
                 t=Height(level,width-130);Top(level.rectTransform,116,y,width-130,t);y+=t+3;
                 Top(description.rectTransform,116,y,width-130,Height(description,width-130));
@@ -138,7 +140,8 @@ namespace IBM.Presentation.UI
             else
             {
                 float buyX=width-12-218,effectX=buyX-12-220,levelX=effectX-12-156;
-                Top(icon.rectTransform,UpgradeIconInset,(height-UpgradeIconSize)/2,UpgradeIconSize,UpgradeIconSize);
+                float iconWidth=compactIcon?CompactIconSize:106,iconHeight=compactIcon?CompactIconSize:100;
+                Top(icon.rectTransform,compactIcon?CompactIconInset:8,(height-iconHeight)/2,iconWidth,iconHeight);
                 Top((RectTransform)info.transform,0,0,effectX-8,height);
                 float t=Mathf.Max(Height(title,levelX-136),Height(level,156)),d=Height(description,effectX-140),y=(height-t-d-6)/2;
                 Top(title.rectTransform,128,y,levelX-136,t);Top(level.rectTransform,levelX,y,156,t);

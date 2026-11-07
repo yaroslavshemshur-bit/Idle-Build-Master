@@ -5973,6 +5973,8 @@
     {"key":"tutorial.equipment.body","text":"Иногда с убитых врагов выпадает экипировка. Открой «{gear}», чтобы посмотреть находку."},
     {"key":"tutorial.equipment.decision.title","text":"Надеть или продать?"},
     {"key":"tutorial.equipment.decision.body","text":"Ты можешь продать предмет за опыт или надеть его, чтобы усилить героя. Если наденешь новый предмет, старый в этом слоте будет уничтожен."},
+    {"key":"tutorial.power.open.title","text":"Доступно первое умение"},
+    {"key":"tutorial.power.open.body","text":"Нажми «{powers}» внизу экрана, чтобы открыть выбор."},
     {"key":"tutorial.power.title","text":"Выбери первое умение"},
     {"key":"tutorial.power.body","text":"Нажми на «{power}». Она увеличит Силу героя в 10 раз до конца забега. Это очень важно на ранних этапах."},
     {"key":"tutorial.power.confirm.title","text":"Подтверди выбор"},

@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"쓰러뜨린 적이 가끔 장비를 떨어뜨려요. ‘{gear}’에서 확인하세요."},
     {"key":"tutorial.equipment.decision.title","text":"장착할까요, 판매할까요?"},
     {"key":"tutorial.equipment.decision.body","text":"아이템을 팔아 경험치를 얻거나 장착해서 영웅을 강화하세요. 새 아이템을 장착하면 같은 칸의 이전 장비는 사라져요."},
+    {"key":"tutorial.power.open.title","text":"첫 능력을 고를 수 있어요"},
+    {"key":"tutorial.power.open.body","text":"화면 아래의 ‘{powers}’를 눌러 선택 화면을 열어요."},
     {"key":"tutorial.power.title","text":"첫 능력을 선택하세요"},
     {"key":"tutorial.power.body","text":"‘{power}’를 누르세요. 이번 도전이 끝날 때까지 힘이 10배가 돼요. 초반에 특히 중요해요."},
     {"key":"tutorial.power.confirm.title","text":"선택을 확정하세요"},

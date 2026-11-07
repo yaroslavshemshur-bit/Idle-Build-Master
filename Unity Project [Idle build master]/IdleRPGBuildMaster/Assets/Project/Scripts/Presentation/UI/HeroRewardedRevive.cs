@@ -26,9 +26,9 @@ namespace IBM.Presentation.UI
             foreach(var actor in actors.Values)if(actor.data.Hero){hero=actor;break;}
             var revivePort=port as IHeroRevivePort;
             string target=revivePort?.ReviveTarget;
-            bool down=hero!=null && hero.data.Life==ActorLifeState.Downed;
-            bool visible=down && target!=null && hero.hud.compactRoot!=null;
-            if(!visible)
+            bool recovering=revivePort!=null && hero!=null && hero.data.Life==ActorLifeState.Downed &&
+                hero.data.Hp.CompareTo(hero.data.MaxHp)<0 && hero.hud.compactRoot!=null;
+            if(!recovering)
             {
                 displayedReviveTarget=null;
                 if(reviveButton!=null)reviveButton.gameObject.SetActive(false);
@@ -72,8 +72,8 @@ namespace IBM.Presentation.UI
             var label=reviveRecovery.rectTransform;label.anchorMin=label.anchorMax=new Vector2(.5f,1);
             label.pivot=new Vector2(.5f,.5f);label.sizeDelta=new Vector2(300,38);label.anchoredPosition=new Vector2(14,34);
             reviveRecovery.text=catalog.Text("recovering");reviveRecovery.gameObject.SetActive(true);
-            reviveButton.gameObject.SetActive(true);displayedReviveTarget=target;
-            reviveButton.interactable=revivePort.ReviveAvailable && !InputBusy();
+            reviveButton.gameObject.SetActive(target!=null);displayedReviveTarget=target;
+            reviveButton.interactable=target!=null && revivePort.ReviveAvailable && !InputBusy();
             reviveArtwork.rectTransform.anchoredPosition=new Vector2(0,5*Mathf.Sin(Time.unscaledTime*Mathf.PI*2/2.4f));
         }
 

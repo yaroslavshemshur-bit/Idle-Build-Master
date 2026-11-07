@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"Inimigos derrotados às vezes deixam equipamentos. Abra {gear} para ver o item."},
     {"key":"tutorial.equipment.decision.title","text":"Equipar ou vender?"},
     {"key":"tutorial.equipment.decision.body","text":"Venda o item por EXP ou equipe-o para fortalecer o herói. Equipar um item novo destrói o item anterior do mesmo espaço."},
+    {"key":"tutorial.power.open.title","text":"Seu primeiro poder está disponível"},
+    {"key":"tutorial.power.open.body","text":"Toque em {powers} na parte de baixo da tela para abrir a seleção."},
     {"key":"tutorial.power.title","text":"Escolha seu primeiro poder"},
     {"key":"tutorial.power.body","text":"Toque em {power}. Esse poder multiplica sua Força por 10 até o fim da jornada. É especialmente importante no início."},
     {"key":"tutorial.power.confirm.title","text":"Confirme a escolha"},

@@ -17318,6 +17318,8 @@
     {"key":"tutorial.equipment.body","text":"倒した敵が装備を落とすことがある。「{gear}」を開いて確認しよう。"},
     {"key":"tutorial.equipment.decision.title","text":"装備する？ 売却する？"},
     {"key":"tutorial.equipment.decision.body","text":"売却して経験値を得るか、装備して英雄を強化しよう。新しい装備を付けると同じ部位の古い装備は失われる。"},
+    {"key":"tutorial.power.open.title","text":"最初の能力を選べるようになった"},
+    {"key":"tutorial.power.open.body","text":"画面下の「{powers}」をタップして選択画面を開こう。"},
     {"key":"tutorial.power.title","text":"最初の能力を選ぼう"},
     {"key":"tutorial.power.body","text":"「{power}」をタップしよう。このランが終わるまで筋力が10倍になる。序盤では特に重要だ。"},
     {"key":"tutorial.power.confirm.title","text":"選択を確定しよう"},
