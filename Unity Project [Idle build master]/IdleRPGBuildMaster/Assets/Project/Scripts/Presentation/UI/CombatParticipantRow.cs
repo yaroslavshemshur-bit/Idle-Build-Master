@@ -12,7 +12,7 @@ namespace IBM.Presentation.UI
         private const float DetailSpacing = 12;
         public void Bind(string name,string number,Sprite sprite,Color tint)
         {label.text=name;value.text=number;icon.sprite=sprite;icon.gameObject.SetActive(sprite!=null);background.color=tint;}
-        public void UseDetailLayout()
+        public void UseDetailLayout(bool interactive = false)
         {
             var body = new GameObject("CardBody", typeof(RectTransform), typeof(LayoutElement), typeof(VerticalLayoutGroup));
             body.transform.SetParent(transform, false);
@@ -40,8 +40,8 @@ namespace IBM.Presentation.UI
             value.alignment = TextAlignmentOptions.TopLeft;
             value.fontSize = 40;
             valueSize.preferredWidth = 0;
-            button.enabled = false;
-            background.raycastTarget = false;
+            button.enabled = interactive;
+            background.raycastTarget = interactive;
         }
         public void ReflowDetail(float width)
         {

@@ -174,7 +174,14 @@ namespace IBM.Tests.EditMode
             var state=State();var enemy=state.Combat.Actors.First(a=>!a.IsHero);state.Combat.Effects.Add(new EffectInstanceState{InstanceId=1,DefinitionId=new ContentId("P005.stun"),OwnerActorId=enemy.InstanceId,SourceActorId=1,CreatedAt=new SimTime(0),ExpiresAt=new SimTime(1000000),Stacks=1});
             var data=Read(state);View(data);hero.ShowActorInformation(data.Actors.First(a=>!a.Hero));var popup=Popup;var view=popup.ParticipantView;
             Canvas.ForceUpdateCanvases();view.RestoreScroll(450);float y=view.content.anchoredPosition.y;var rows=view.statRows.Select(r=>r.GetEntityId()).ToArray();
-            view.EffectRows[0].button.onClick.Invoke();Assert.That(popup.Data.Participant,Is.Null);Assert.That(popup.Data.Title,Is.EqualTo(hero.catalog.Text("P005.stun")));
+            var effect=view.EffectRows[0];
+            Assert.That(effect.button.isActiveAndEnabled&&effect.background.raycastTarget,Is.True);
+            Assert.That(effect.label.transform.parent,Is.EqualTo(effect.icon.transform.parent));
+            Assert.That(effect.value.transform.parent,Is.EqualTo(effect.label.transform.parent.parent));
+            Assert.That(effect.value.rectTransform.rect.width,Is.GreaterThan(effect.label.rectTransform.rect.width));
+            Assert.That(effect.value.rectTransform.rect.height,Is.GreaterThanOrEqualTo(
+                effect.value.GetPreferredValues(effect.value.text,effect.value.rectTransform.rect.width,Mathf.Infinity).y-.5f));
+            effect.button.onClick.Invoke();Assert.That(popup.Data.Participant,Is.Null);Assert.That(popup.Data.Title,Is.EqualTo(hero.catalog.Text("P005.stun")));
             popup.Close();Assert.That(popup.Data.Participant.Actor.Id,Is.EqualTo(enemy.InstanceId));Assert.That(view.content.anchoredPosition.y,Is.EqualTo(y).Within(.1));
             popup.RefreshContent();Assert.That(view.statRows.Select(r=>r.GetEntityId()),Is.EqualTo(rows));
         }

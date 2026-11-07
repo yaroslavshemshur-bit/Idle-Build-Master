@@ -47,6 +47,7 @@ namespace IBM.Presentation.UI
         {
             if(catalog==null)catalog=shared;world=portraits;dismiss=onClose;
             close.onClick.RemoveAllListeners();okay.onClick.RemoveAllListeners();close.onClick.AddListener(()=>dismiss());okay.onClick.AddListener(()=>dismiss());
+            resistance.UseDetailLayout();
             ApplyFonts(gameObject);
             for(int i=0;i<statRows.Length;i++)
             {
@@ -64,10 +65,10 @@ namespace IBM.Presentation.UI
         Sprite Icon(string id)=>ActiveStatePresentation.Icon(id,catalog,powers);
         void Row(CombatParticipantRow row,string label,string value,string icon,int index)
         {row.Bind(label,value,Icon(icon),index%2==0?rowLight:rowDark);}
-        CombatParticipantRow DetailCard(Transform parent)
+        CombatParticipantRow DetailCard(Transform parent,bool interactive=false)
         {
             var row = Instantiate(effectPrefab, parent);
-            row.UseDetailLayout();
+            row.UseDetailLayout(interactive);
             ApplyFonts(row.gameObject);
             return row;
         }
@@ -194,7 +195,7 @@ namespace IBM.Presentation.UI
             noEffects.gameObject.SetActive(effects.Count==0);
             while(EffectRows.Count<effects.Count)
             {
-                int index=EffectRows.Count;var row=Instantiate(effectPrefab,effectsRoot);ApplyFonts(row.gameObject);EffectRows.Add(row);
+                int index=EffectRows.Count;var row=DetailCard(effectsRoot,interactive:true);EffectRows.Add(row);
                 row.button.onClick.AddListener(()=>{if(index<effects.Count&&!Data.Terminal)Data.InspectEffect?.Invoke(effects[index]);});
             }
             for(int i=0;i<EffectRows.Count;i++)
@@ -221,7 +222,8 @@ namespace IBM.Presentation.UI
             float featureWidth=width-featuresText.transform.parent.GetComponent<VerticalLayoutGroup>().padding.horizontal;
             foreach(var row in featureRows)if(row.gameObject.activeSelf)row.ReflowDetail(featureWidth);
             foreach(var row in traitRows)if(row.gameObject.activeSelf)row.ReflowDetail(featureWidth);
-            foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.Reflow(width);resistance.Reflow(width);
+            foreach(var row in EffectRows)if(row.gameObject.activeSelf)row.ReflowDetail(width);
+            if(resistanceRoot.gameObject.activeSelf)resistance.ReflowDetail(width);
             foreach(var phase in phases)phase.Reflow(width);
             // Reserve the icon slot and fit ordinary decimals as one number. Exceptional values can still wrap.
             float primaryTextWidth=Mathf.Max(48,(width-36)/4-112);
