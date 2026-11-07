@@ -704,17 +704,21 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             foreach (var powerId in state.Run.OwnedPowers)
                 foreach (var effectId in catalog.Powers[powerId].EffectIds) ownedEffects.Add(effectId);
             var ids = new HashSet<ulong>();
+            var kineticOwners = new HashSet<ulong>();
             foreach (var effect in combat.Effects)
             {
                 bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && EnemyPowerRules.Powers(catalog,source).Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
                 bool enemyCast = source != null && !source.IsHero && Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
                 if (!enemyPower && !enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
                     !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
-                    effect.Stacks != 1 || effect.Revision <= 0 || effect.CreatedAt.Microseconds < 0 ||
+                    effect.Stacks < 1 || effect.Stacks > (effect.DefinitionId.Value == EffectDefinition.KineticStrikeBuff ? EffectDefinition.KineticStrikeStackLimit : 1) ||
+                    effect.Revision <= 0 || effect.CreatedAt.Microseconds < 0 ||
                     effect.CreatedAt.CompareTo(combat.Time) > 0 || effect.ExpiresAt.CompareTo(effect.CreatedAt) <= 0)
                     throw new InvalidOperationException("Invalid expansion effect identity/lifetime.");
                 var definition = catalog.Effects[effect.DefinitionId];
                 EffectCapabilities.Validate(definition);
+                if (definition.Id.Value == EffectDefinition.KineticStrikeBuff && !kineticOwners.Add(effect.OwnerActorId))
+                    throw new InvalidOperationException("Kinetic Strike requires one shared timer per actor.");
                 var owner = actors[effect.OwnerActorId];
                 bool opposing=definition.Recipient==EffectRecipient.HitTarget||definition.Recipient==EffectRecipient.IncomingSource||definition.Recipient==EffectRecipient.PrimaryEnemy;
                 bool validOwner=opposing?source.IsHero!=owner.IsHero:source.InstanceId==owner.InstanceId;

@@ -278,6 +278,76 @@ namespace IBM.Tests.EditMode
             Assert.That(lifeFact.Hp, Is.EqualTo(lifeFact.MaxHp));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void KineticStrikeStacksMissesWithOneTimerAndRestartsAfterExpiry(bool heroAttacks)
+        {
+            var state = heroAttacks ? Battle("N52") : Battle();
+            var attacker = state.Combat.Actors.First(a => a.IsHero == heroAttacks);
+            if (!heroAttacks) CE12Fixture.Set(attacker, "ExtraPowers", new[] { Id("N52") });
+            var id = attacker.InstanceId;
+            var baseMinimum = f.Stats(state).Resolve(attacker, state.Combat).MinDamage;
+            var effectId = Id(EffectDefinition.KineticStrikeBuff);
+            EffectInstanceState Buff() => state.Combat.Effects.Single(e => e.DefinitionId == effectId);
+
+            for (int i = 0; i < 17; i++)
+            {
+                long at = i * 100000;
+                Schedule(state, id, at); Force(state, id, false);
+                Assert.That(Step(state, at).Attacks.Single().Result.Hit, Is.False);
+                Assert.That(Buff().Stacks, Is.EqualTo(Math.Min(i + 1, 15)));
+                Assert.That(Buff().ExpiresAt.Microseconds, Is.EqualTo(2000000));
+                if (i == 1) state = f.Reload(state);
+            }
+
+            var live = state.Combat.Actors.Single(a => a.InstanceId == id);
+            Assert.That(f.Stats(state).Resolve(live, state.Combat).MinDamage, Is.EqualTo(baseMinimum.Multiply(GameNumber.Create(22, -1))));
+            state.Combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
+            Step(state, 2000000);
+            Assert.That(state.Combat.Effects.Any(e => e.DefinitionId == effectId), Is.False);
+            Schedule(state, id, 2000000); Force(state, id, false);
+            Step(state, 2000000);
+            Assert.That(Buff().Stacks, Is.EqualTo(1));
+            Assert.That(Buff().ExpiresAt.Microseconds, Is.EqualTo(4000000));
+        }
+
+        [Test]
+        public void KineticStrikeStartsEvenWhenACounterattackMisses()
+        {
+            var state = Battle("N52", "P006");
+            var hero = state.Combat.Actors.Single(a => a.IsHero);
+            var enemy = state.Combat.Actors.First(a => !a.IsHero);
+            var stats = f.Stats(state);
+            var heroStats = stats.Resolve(hero, state.Combat);
+            var enemyStats = stats.Resolve(enemy, state.Combat);
+            double incomingChance = CombatMath.HitChance(enemyStats, heroStats, f.Balance);
+            double counterChance = CombatMath.HitChance(heroStats, enemyStats, f.Balance);
+            var counter = f.Catalog.Effects[Id("P006.counter")];
+            SessionRandomState seed = null;
+            for (ulong i = 1; i < 10000; i++)
+            {
+                var candidate = SessionRandomState.Create(i);
+                var random = Pcg32.Restore(candidate.Combat.State, candidate.Combat.Increment);
+                if (random.NextUnitDouble() >= incomingChance) continue;
+                random.NextUInt32();
+                if (random.NextUnitDouble() < counter.Probability && random.NextUnitDouble() >= counterChance)
+                {
+                    seed = candidate;
+                    break;
+                }
+            }
+            Assert.That(seed, Is.Not.Null);
+            Schedule(state, enemy.InstanceId, 0);
+            CE12Fixture.Set(state, "Random", seed);
+            var result = Step(state, 0);
+
+            Assert.That(result.Attacks.Single(a => a.AttackerId == hero.InstanceId).Result.Hit, Is.False);
+            var buff = result.Combat.Effects.Single(e => e.DefinitionId.Value == EffectDefinition.KineticStrikeBuff);
+            Assert.That(buff.OwnerActorId, Is.EqualTo(hero.InstanceId));
+            Assert.That(buff.Stacks, Is.EqualTo(1));
+            Assert.That(buff.ExpiresAt.Microseconds, Is.EqualTo(2000000));
+        }
+
         [Test]
         public void DeftHandStacksOnHitsAndAMissRemovesOnlyTheSoonestExpiry()
         {

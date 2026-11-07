@@ -41,6 +41,20 @@ namespace IBM.Tests.EditMode
         }
         Dictionary<string,string> Files()=>Directory.GetFiles(directory).ToDictionary(Path.GetFileName,p=>Convert.ToBase64String(File.ReadAllBytes(p)));
         [Test]
+        public void KineticStrikeUpdateLoadsAnActiveSaveWithThePreviousCatalog()
+        {
+            var saved = f.Prepare(f.State(2, "N52"));
+            var bytes = Mutate(f.Encode(saved), dto =>
+                dto.mechanicalHash = "b3539afd9ae0d614ac2e0b6d70a2142b92be324e5f1a03ae6ef083085a8095f5");
+            var restored = f.Binding.Codec.Decode(bytes, f.Catalog, f.Versions);
+
+            Assert.That(restored.RequiresVerifiedMigration, Is.True);
+            Assert.That(restored.Run.OwnedPowers.Contains(Id("N52")), Is.True);
+            Assert.That(restored.Combat.Effects.Any(e => e.DefinitionId.Value == EffectDefinition.KineticStrikeBuff), Is.False);
+            Assert.That(f.Encode(restored), Is.EqualTo(f.Encode(saved)));
+        }
+
+        [Test]
         public void DeftHandUpdatePreservesAnActiveSaveAndTheOwnedPower()
         {
             var saved = f.Prepare(f.State(2, "N68"));

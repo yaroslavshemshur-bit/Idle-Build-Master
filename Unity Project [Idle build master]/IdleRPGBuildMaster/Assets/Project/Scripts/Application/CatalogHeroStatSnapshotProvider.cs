@@ -290,8 +290,11 @@ namespace IBM.Application
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
                     int start=modifiers.Count;
-                    for (int i = 0; i < active.Stacks; i++)
-                        modifiers.Add(effect.AuthoredModifier);
+                    if (effect.Id.Value == EffectDefinition.KineticStrikeBuff)
+                        modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind, effect.AdditiveMultiplier(active.Stacks)));
+                    else
+                        for (int i = 0; i < active.Stacks; i++)
+                            modifiers.Add(effect.AuthoredModifier);
                     Trace(sources,"effect",effect.Id.Value,modifiers,start,condition:"while_active");
                 }
             if (furyCharges > 0)

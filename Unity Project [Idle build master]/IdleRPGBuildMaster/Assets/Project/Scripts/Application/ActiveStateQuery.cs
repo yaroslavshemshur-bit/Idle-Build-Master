@@ -46,8 +46,10 @@ namespace IBM.Application
                 var items=group.OrderBy(e=>e.ExpiresAt.Microseconds).ThenBy(e=>e.InstanceId).ToArray();
                 var first=items[0];int stacks=items.Sum(e=>e.Stacks);
                 var amount=d.StatKind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero;
-                foreach(var e in items)for(int i=0;i<e.Stacks;i++)amount=d.StatKind==StatModifierKind.Multiplier?amount.Multiply(d.Magnitude):amount.Add(d.Magnitude);
-                if(d.Id.Value=="N67.fury")amount=GameNumber.One.Add(d.Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(stacks)));
+                if (d.Id.Value == "N67.fury" || d.Id.Value == EffectDefinition.KineticStrikeBuff)
+                    amount = d.AdditiveMultiplier(stacks);
+                else
+                    foreach(var e in items)for(int i=0;i<e.Stacks;i++)amount=d.StatKind==StatModifierKind.Multiplier?amount.Multiply(d.Magnitude):amount.Add(d.Magnitude);
                 var deadlines=items.Select(e=>new StateDeadline(Left(e.ExpiresAt.Microseconds),d.Magnitude,e.InstanceId)).ToArray();
                 var disposition=d.StatKind==StatModifierKind.Multiplier?
                     (d.Magnitude.CompareTo(GameNumber.One)<0?StateDisposition.Debuff:StateDisposition.Buff):
@@ -55,7 +57,7 @@ namespace IBM.Application
                 // Use a group identity independent of whichever charge expires next.
                 result.Add(new EffectData(d.Id.Value,stacks,deadlines[0].Seconds,group.Key.SourceActorId,0,
                     (first.ExpiresAt.Microseconds-first.CreatedAt.Microseconds)/1000000d,Source(group.Key.SourceActorId),d,
-                    kind:d.Id.Value=="N67.fury"||d.Id.Value=="N68.focus"?ActiveStateKind.Charges:ActiveStateKind.Timed,
+                    kind:d.Id.Value=="N67.fury"||d.Id.Value=="N68.focus"||d.Id.Value==EffectDefinition.KineticStrikeBuff?ActiveStateKind.Charges:ActiveStateKind.Timed,
                     disposition:disposition,ownerId:actor.InstanceId,sourceActorId:group.Key.SourceActorId,
                     amount:amount,deadlines:Array.AsReadOnly(deadlines)));
             }

@@ -114,7 +114,12 @@ namespace IBM.Domain
 
     public sealed class EffectDefinition
     {
+        public const string KineticStrikeBuff = "N52.kinetic";
+        public const int KineticStrikeStackLimit = 15;
+
         public StatModifier AuthoredModifier { get; }
+        public GameNumber AdditiveMultiplier(int stacks) =>
+            GameNumber.One.Add(Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(stacks)));
         public EffectRecipient Recipient { get; }
         public EffectBasis Basis { get; }
         public ContentId Id { get; }
