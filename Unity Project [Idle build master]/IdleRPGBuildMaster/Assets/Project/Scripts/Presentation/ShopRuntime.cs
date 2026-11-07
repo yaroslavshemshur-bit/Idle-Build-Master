@@ -45,6 +45,11 @@ namespace IBM.Presentation
             if (Session != null && Advertisements != null)
                 _ = Advertisements.Start(Session.CurrentProfileId, Session.CurrentRunId, "reset.carry");
         }
+        public void StartResetRefundAdvertisement()
+        {
+            if(Session!=null&&Advertisements!=null)
+                _=Advertisements.Start(Session.CurrentProfileId,Session.CurrentRunId,RefundResetUpgradesCommand.AdPlacement);
+        }
         public void StartReviveAdvertisement()
         {
             string target=Session?.ReviveTarget;

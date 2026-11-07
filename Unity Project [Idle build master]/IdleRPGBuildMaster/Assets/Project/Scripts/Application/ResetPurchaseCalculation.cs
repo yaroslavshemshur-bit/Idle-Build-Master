@@ -17,6 +17,7 @@ namespace IBM.Application
             if(d==null)return "UnknownResetUpgrade";
             if(_state.Run.RunId!=command.RunId||ResetRules.Level(_state.Account,d.Id)!=command.ExpectedLevel)return "StaleResetUpgrade";
             if(_state.Offline.Suspended)return "OfflineSettlementRequired";
+            if(_state.Account.Advertisements.PendingFor(RefundResetUpgradesCommand.AdPlacement))return "AdPending";
             if(!ResetRules.Accessible(_state.Account,d))return "ResetUpgradeLocked";
             if(command.Batch!=0&&command.Batch!=1&&command.Batch!=10)return "InvalidResetBatch";
             return null;

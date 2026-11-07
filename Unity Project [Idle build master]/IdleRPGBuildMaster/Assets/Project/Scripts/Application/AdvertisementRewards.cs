@@ -46,6 +46,7 @@ namespace IBM.Application
         public OfflineRewardOffer Offer;
         public AdvertisementAttempt Attempt;
         public bool Pending=>Attempt!=null&&Attempt.Pending;
+        public bool PendingFor(string placement)=>Pending&&Attempt.Placement==placement;
         public AdvertisementRewards Copy()=>new AdvertisementRewards{SettlementSequence=SettlementSequence,AttemptSequence=AttemptSequence,
             PaidSettlementSequence=PaidSettlementSequence,CombatBoostExpiresUtcTicks=CombatBoostExpiresUtcTicks,Offer=Offer?.Copy(),Attempt=Attempt?.Copy()};
         public void Validate(string profile,string run)
@@ -56,7 +57,7 @@ namespace IBM.Application
             if(Attempt!=null)
             {
                 if(Attempt.Sequence!=AttemptSequence||Attempt.Sequence<=0||Attempt.Id!=AttemptId(profile,AttemptSequence)||Attempt.ProfileId!=profile||
-                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement&&Attempt.Placement!="daily.crystals")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
+                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!=RefundResetUpgradesCommand.AdPlacement&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement&&Attempt.Placement!="daily.crystals")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
                     throw new InvalidOperationException("Invalid advertisement attempt.");
                 if(Attempt.Placement=="offline.exp")
                 {
@@ -68,7 +69,7 @@ namespace IBM.Application
                 {if(!DateTime.TryParseExact(Attempt.TargetId,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out _)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid daily target.");}
                 else if(Attempt.Placement=="combat.revive")
                 {if(string.IsNullOrEmpty(Attempt.TargetId)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid revive target.");}
-                else if(Attempt.TargetId!=Attempt.RunId||Attempt.Reward!=null)throw new InvalidOperationException("Invalid carry target.");
+                else if(Attempt.TargetId!=Attempt.RunId||Attempt.Reward!=null)throw new InvalidOperationException("Invalid run advertisement target.");
             }
         }
         void ValidateOffer(OfflineRewardOffer offer,string run)
@@ -136,7 +137,7 @@ namespace IBM.Application
             combat.PendingEvents[index]=new ScheduledEvent(combat.Time,pending.PhasePriority,pending.Sequence,pending.Kind,pending.Owner,pending.OwnerRevision,pending.DefinitionId);
             combat.PendingEvents.Sort();
         }
-        string StartAdvertisement(GameState draft,StartAdvertisementCommand c)
+        string StartAdvertisement(GameState draft,StartAdvertisementCommand c,IEquipmentTransitionPolicy transition)
         {
             var ads=draft.Account.Advertisements;var offer=ads.Offer;
             if(c.ProfileId!=draft.Account.ProfileId||c.RunId!=draft.Run.RunId)return "AdContextChanged";
@@ -145,6 +146,11 @@ namespace IBM.Application
             if(draft.Offline.Suspended)return "OfflineSettlementRequired";
             if(c.Placement=="reset.carry")
             {if(!draft.Account.ResetUnlocked)return "ResetLocked";if(c.SettlementId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";}
+            else if(c.Placement==RefundResetUpgradesCommand.AdPlacement)
+            {
+                var reason=ValidateResetRefund(draft,c.SettlementId);
+                if(reason!=null)return reason;
+            }
             else if(c.Placement=="combat.revive")
             {if(c.SettlementId==null||c.SettlementId!=DeathTarget(draft))return "AdContextChanged";}
             else if(c.Placement=="daily.crystals")
@@ -167,6 +173,7 @@ namespace IBM.Application
                 if(c.Placement=="daily.crystals")GrantDailyAdvertisement(draft,c.SettlementId);
                 else if(c.Placement=="combat.revive")RestoreDownedHero(draft);
                 else if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
+                else if(c.Placement==RefundResetUpgradesCommand.AdPlacement)return RefundResetUpgrades(draft,c.SettlementId,transition,false);
                 else if(c.Placement==CombatBoostRules.Placement)ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
                 else
                 {
@@ -218,7 +225,7 @@ namespace IBM.Application
             }
             if(beforeWallet!=null)ReconcilePowerBuild(beforeWallet,draft);
         }
-        string ApplyAdvertisement(GameState draft,AdvertisementCommand c)
+        string ApplyAdvertisement(GameState draft,AdvertisementCommand c,IEquipmentTransitionPolicy transition)
         {
             var ads=draft.Account.Advertisements;var a=ads.Attempt;
             if(a==null||a.Id!=c.AttemptId)return "AdAttemptClosed";
@@ -243,6 +250,11 @@ namespace IBM.Application
                     {if(a.TargetId==DeathTarget(draft))RestoreDownedHero(draft);}
                     else if(a.Placement=="reset.carry")
                     {if(a.TargetId!=draft.Run.RunId)return "AdContextChanged";if(draft.Run.TemporaryCarry)return "CarryAdAlreadyGranted";draft.Run.TemporaryCarry=true;}
+                    else if(a.Placement==RefundResetUpgradesCommand.AdPlacement)
+                    {
+                        var reason=RefundResetUpgrades(draft,a.TargetId,transition,false);
+                        if(reason!=null)return reason;
+                    }
                     else if(a.Placement==CombatBoostRules.Placement)
                     {
                         if(!CombatBoostRules.ValidStart(c.UtcTicks))return "InvalidBoostTime";

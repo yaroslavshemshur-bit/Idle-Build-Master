@@ -43,6 +43,70 @@ namespace IBM.Tests.EditMode
         [TestCase("amp.agi",1000000,50000000)] [TestCase("amp.dex",1000000,50000000)]
         public void AuthoredPricesAndIndependentIds(string id,long first,long second)
         {var d=ResetRules.Find(id);Assert.That(ResetRules.Price(d,0),Is.EqualTo(GameNumber.FromInt64(first)));Assert.That(ResetRules.Price(d,1),Is.EqualTo(GameNumber.FromInt64(second)));Assert.That(ResetRules.All.Select(x=>x.Id).Distinct().Count(),Is.EqualTo(17));}
+        [Test] public void CrystalRefundRestoresRoundedPricesAtomicallyAndKeepsTheRun()
+        {
+            var initial=State();
+            initial.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Vitality)]=10;
+            var combat=new CatalogEncounterFactory(content,balance,0,1).Prepare(initial).Combat;
+            combat.Actors[0].Hp=combat.Actors[0].MaxHp.Divide(GameNumber.FromInt64(2));
+            var state=new GameState(initial.Account,initial.Run,combat,versions,initial.Random,initial.Offline);
+            var session=new GameSession(state,content);
+            var transition=new CombatBuildTransition(new CatalogHeroStatSnapshotProvider(content,balance),new RelativeCombatClockAdjustment(balance,0,1));
+            Assert.That(ExecuteSettled(session,Buy(session,"equipment",10),transition).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(ExecuteSettled(session,Buy(session,"vit",10),transition).Status,Is.EqualTo(CommandStatus.Applied));
+            var before=Encode(session);
+            var command=new RefundResetUpgradesCommand("refund",session.ReadView().Revision,state.Run.RunId);
+            Assert.That(session.Execute(command).Reason,Is.EqualTo("LiveBuildPolicyRequired"));
+            Assert.Throws<System.IO.IOException>(()=>session.ExecutePersisted(command,_=>throw new System.IO.IOException(),balance,transition));
+            Assert.That(Encode(session),Is.EqualTo(before));
+            Assert.That(session.ExecutePersisted(command,_=>{},balance,transition).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.Execute(command,transition).Status,Is.EqualTo(CommandStatus.AlreadyApplied));
+            var result=session.CaptureAtSafePoint();
+            Assert.That(result.Account.ResetUpgrades,Is.Empty);
+            Assert.That(result.Account.ResetPoints,Is.EqualTo(initial.Account.ResetPoints));
+            Assert.That(result.Account.Rewards.Balance,Is.EqualTo(20));
+            Assert.That(result.Account.Rewards.CrystalsSpent,Is.EqualTo(10));
+            Assert.That(result.Run.RunId,Is.EqualTo(initial.Run.RunId));
+            Assert.That(result.Run.PurchasedStats,Is.EqualTo(initial.Run.PurchasedStats));
+            Assert.That(result.Combat.Actors[0].MaxHp,Is.EqualTo(combat.Actors[0].MaxHp));
+            Assert.That(result.Combat.Actors[0].Hp,Is.EqualTo(combat.Actors[0].Hp));
+        }
+        [Test] public void AdvertisementRefundRequiresVerifiedSuccessAndPaysOnce()
+        {
+            var session=new GameSession(State(50),content);
+            Assert.That(ExecuteSettled(session,Buy(session,"exp")).Status,Is.EqualTo(CommandStatus.Applied));
+            AdvertisementAttempt Start()
+            {
+                var s=session.CaptureAtSafePoint();
+                var ad=new StartAdvertisementCommand(Guid.NewGuid().ToString("N"),s.Revision,s.Account.ProfileId,s.Run.RunId,
+                    s.Run.RunId,s.Account.Advertisements.AttemptSequence,RefundResetUpgradesCommand.AdPlacement);
+                Assert.That(session.Execute(ad).Status,Is.EqualTo(CommandStatus.Applied));
+                return session.ReadAdvertisements().Attempt;
+            }
+            CommandResult Resolve(AdvertisementAttempt attempt,AdvertisementOutcome outcome) =>
+                session.Execute(new AdvertisementCommand(Guid.NewGuid().ToString("N"),session.ReadView().Revision,
+                    attempt.Id,AdvertisementAction.Resolve,outcome));
+            var attempt=Start();
+            Assert.That(session.ReadResetScreen().RefundAdPending,Is.True);
+            Assert.That(ExecuteSettled(session,Buy(session,"exp")).Reason,Is.EqualTo("AdPending"));
+            Assert.That(session.Execute(new RefundResetUpgradesCommand("blocked",session.ReadView().Revision,attempt.RunId)).Reason,Is.EqualTo("AdPending"));
+            Assert.That(Resolve(attempt,AdvertisementOutcome.Cancelled).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Account.ResetPoints,Is.EqualTo(GameNumber.FromInt64(40)));
+            attempt=Start();
+            session=new GameSession(new UnityJsonSaveCodec().Decode(Encode(session),content,versions),content);
+            Assert.That(Resolve(attempt,AdvertisementOutcome.VerifiedSuccess).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(Resolve(attempt,AdvertisementOutcome.VerifiedSuccess).Reason,Is.EqualTo("AdAlreadyResolved"));
+            var result=session.CaptureAtSafePoint().Account;
+            Assert.That(result.ResetUpgrades,Is.Empty);
+            Assert.That(result.ResetPoints,Is.EqualTo(GameNumber.FromInt64(50)));
+            Assert.That(result.Rewards.Balance,Is.EqualTo(30));
+            Assert.That(session.ReadResetScreen().RefundAdPending,Is.False);
+        }
+        [Test] public void RecoveryUpgradeFollowsTheFourStatMultipliers()
+        {
+            var ids=new GameSession(State(),content).ReadResetScreen().Upgrades.Select(row=>row.Definition.Id).ToList();
+            Assert.That(ids.Skip(ids.IndexOf("str")).Take(5),Is.EqualTo(new[]{"str","vit","agi","dex","regen"}));
+        }
         [Test] public void SequentialRoundedPricesPartialTenAndMaxUseOwnedBalanceOnly()
         {
             var state=State(150);var d=ResetRules.Find("exp");

@@ -70,6 +70,12 @@ This abstract contract is specified numerically in [Reset Formulas and Forecast]
 
 The screenshot set does not authorize awarding reset currency for every kill, awarding it offline, or copying daily/premium currency grants. Our offline specification remains in force.
 
+## Refunding purchased upgrades
+
+The Reset screen offers an upgrade refund for 10 crystals or a verified rewarded ad. The crystal option asks for confirmation. The refund clears all purchased RP upgrades and credits the sum of their rounded purchase prices. The current run continues with its existing gear, skills, and stage progress. Ongoing combat immediately uses the recalculated stats and recovery rate.
+
+Death Regeneration appears immediately after the four primary-stat multipliers.
+
 ## Permanent upgrade catalog
 
 The following table records selected project roles. The formula specification supplies complete unlocks/costs/effects. Unverified original-game internals do not leave these project rules undecided; runtime implementation remains separate.
