@@ -119,9 +119,9 @@ namespace IBM.Tests.EditMode
             Confirm(s,Command(s,new[]{"P001","P002","P003"}));state=s.CaptureAtSafePoint();
             var first=content.Locations.Values.SelectMany(x=>x.Milestones).First(x=>x.FixedOfferOptions.Count>0);
             state.Run.TriggeredMilestones.Add(first.Id);state.Run.PendingPowerChoiceMilestones.Add(first.Id);
-            state.Account.CollectionCounters[new ContentId("C001")]=10;s=new GameSession(state,content);
+            state.Account.CollectionCounters[new ContentId("W1")]=15;s=new GameSession(state,content);
             Assert.That(s.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(content,balance)).Generated,Is.False);
-            Assert.That(s.Execute(new ClaimCollectionCommand("claim-after-carry",s.ReadView().Revision,"C001",1),purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied),"Dormant carried starter credit must not block the game");
+            Assert.That(s.Execute(new ClaimCollectionCommand("claim-after-carry",s.ReadView().Revision,"W1",1),purchaseBalance:balance).Status,Is.EqualTo(CommandStatus.Applied),"Dormant carried starter credit must not block the game");
             state=State(0,0,3);s=new GameSession(state,content);Assert.That(Confirm(s,Command(s)).Status,Is.EqualTo(CommandStatus.Applied));Assert.That(s.CaptureAtSafePoint().Run.OwnedPowers,Is.Empty);
         }
         [Test] public void PendingDropsAreDiscardedWhileNamedEquipmentUsesSameRetentionAndCollectionRecord()

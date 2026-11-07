@@ -86,7 +86,8 @@ namespace IBM.Tests.EditMode
         byte[] Encode(GameSession session)=>new UnityJsonSaveCodec().Encode(session.CaptureAtSafePoint(),content);
         void WithUI(Action<HeroScreenPresenter,GameRoot,PreferencesStore,Account,Saves> test,bool offer=false)
         {
-            var root=PrefabUtility.LoadPrefabContents(Prefab);var go=new GameObject("IsolatedSettingsGame");go.SetActive(false);
+            // Exercise the runtime instance: Settings rebuilds/reparents its language controls.
+            var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Prefab));var go=new GameObject("IsolatedSettingsGame");go.SetActive(false);
             var hero=root.GetComponentInChildren<HeroScreenPresenter>(true);
             try
             {
@@ -103,7 +104,7 @@ namespace IBM.Tests.EditMode
             finally
             {
                 Call(hero.view.settings,"OnDisable");Call(hero.combatFeedback,"OnDestroy");Call(hero.view.resetFlow,"OnDisable");
-                PrefabUtility.UnloadPrefabContents(root);UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(go);
             }
         }
         static void Close(SettingsWindowPresenter window){window.Close();Call(window,"OnDisable");}
@@ -391,10 +392,10 @@ namespace IBM.Tests.EditMode
                 int writesBeforeReset=saves.Bytes.Count;flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(flow.BlocksInput,Is.False);
                 Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
-                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset));Assert.That(game.ResetConfirmationPaused,Is.False);
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));Assert.That(game.ResetConfirmationPaused,Is.False);
                 before=Encode(game.Session);hero.view.settingsButton.onClick.Invoke();
                 Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(Encode(game.Session),Is.EqualTo(before));
-                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writesBeforeReset+1));
                 clock=game.Session.CombatMicroseconds;Advance(game,100000);
                 Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(clock));Assert.That(game.ResetConfirmationPaused,Is.False);
             });

@@ -55,7 +55,8 @@ namespace IBM.Presentation.UI
             var dev=Instantiate(close,content.transform);dev.name="DevelopmentCheats";
             var layout=dev.GetComponent<LayoutElement>()??dev.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=90;
             var label=dev.GetComponentInChildren<TMP_Text>();label.text="DEV · Читы / Cheats";label.enableAutoSizing=true;label.fontSizeMin=22;label.fontSizeMax=38;
-            foreach(var localized in dev.GetComponentsInChildren<UiCatalogLabel>())Destroy(localized);
+            foreach(var localized in dev.GetComponentsInChildren<UiCatalogLabel>())
+                if(UnityEngine.Application.isPlaying)Destroy(localized);else DestroyImmediate(localized);
             dev.onClick.RemoveAllListeners();dev.onClick.AddListener(()=>{var game=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.GameRoot>();if(game==null)return;Close();game.OpenDevelopmentPanel();});
 #endif
             close.onClick.AddListener(Close);closeCross.onClick.AddListener(Close);
