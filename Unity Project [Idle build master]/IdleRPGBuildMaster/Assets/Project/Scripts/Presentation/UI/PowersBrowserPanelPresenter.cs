@@ -22,6 +22,7 @@ namespace IBM.Presentation.UI
         public string ContextId {get;private set;}
         public int RenderVersion {get;private set;}
         IPowersBrowserScreenPort source;
+        TMP_Text nextChoice;
         string runId;
         readonly List<PowerChoiceCardView> rows=new List<PowerChoiceCardView>();
         readonly float[] positions={1,1};
@@ -39,6 +40,16 @@ namespace IBM.Presentation.UI
             if(wired)return;wired=true;
             currentTab.onClick.AddListener(()=>SelectTab(0));libraryTab.onClick.AddListener(()=>SelectTab(1));
             close.onClick.AddListener(()=>CloseRequested?.Invoke());
+            nextChoice=Instantiate(title,transform);
+            nextChoice.name="NextSkillChoice";
+            nextChoice.alignment=TextAlignmentOptions.Center;
+            nextChoice.textWrappingMode=TextWrappingModes.Normal;
+            nextChoice.overflowMode=TextOverflowModes.Overflow;
+            nextChoice.enableAutoSizing=true;
+            nextChoice.fontSizeMin=22;
+            nextChoice.fontSizeMax=37;
+            nextChoice.margin=new Vector4(4,0,4,0);
+            nextChoice.raycastTarget=false;
         }
         void OnEnable(){GameLocalization.Changed+=Refresh;restorePosition=true;RefreshFromPort();Refresh();}
         void OnDisable(){GameLocalization.Changed-=Refresh;SavePosition();scroll.StopMovement();}
@@ -120,6 +131,13 @@ namespace IBM.Presentation.UI
             if(!dirty&&!restorePosition)SavePosition();
             restorePosition=true;
             title.text=GameLocalization.Text("powers.browser.title")+" · "+(Data?.Current.Count??0);
+            nextChoice.gameObject.SetActive(Data!=null);
+            nextChoice.color=catalog.cardStyle.ink;
+            var choice=Data?.NextChoice;
+            nextChoice.text=Data?.ChoiceReady==true?GameLocalization.Text("powers.browser.choice.ready"):
+                choice.HasValue
+                    ?string.Format(GameLocalization.Text("powers.browser.choice.next"),choice.Value.location,choice.Value.stage,choice.Value.battle)
+                    :GameLocalization.Text("powers.browser.choice.none");
             currentText.text=GameLocalization.Text("powers.browser.current");
             libraryText.text=GameLocalization.Text("powers.browser.library");
             empty.text=GameLocalization.Text(ActiveTab==0?"powers.browser.empty.current":"powers.browser.empty.library");
@@ -152,8 +170,11 @@ namespace IBM.Presentation.UI
             if(!restorePosition)SavePosition();
             dirty=false;lastSize=size;
             float p=catalog.padding,width=size.x-2*p,gap=catalog.spacing;
-            float headerHeight=LowerWindowLayout.Header(heading,title,catalog.cardStyle.shared,.88f);
+            float headingFraction=Data!=null?.50f:.88f;
+            float headerHeight=LowerWindowLayout.Header(heading,title,catalog.cardStyle.shared,headingFraction);
             Top((RectTransform)close.transform,size.x-p-80,18,80,80);
+            float choiceX=heading.anchorMax.x*size.x+8;
+            Top(nextChoice.rectTransform,choiceX,8,Mathf.Max(24,size.x-p-94-choiceX),headerHeight-16);
             Top(tabs,p,headerHeight+gap,width,catalog.tabHeight);
             float half=(width-catalog.tabSpacing)/2;
             Top((RectTransform)currentTab.transform,0,0,half,catalog.tabHeight);

@@ -5,6 +5,29 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace IBM.Presentation.UI
 {
+    internal static class RewardNotification
+    {
+        public static void Set(Transform parent,string name,bool visible,float diameter)
+        {
+            if(parent==null)return;
+            var badge=parent.Find(name) as RectTransform;
+            if(badge==null)
+            {
+                if(!visible)return;
+                badge=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();
+                badge.SetParent(parent,false);
+                badge.anchorMin=badge.anchorMax=badge.pivot=Vector2.one;
+                badge.anchoredPosition=new Vector2(-3,-3);
+                badge.sizeDelta=new Vector2(diameter,diameter);
+                var circle=badge.gameObject.AddComponent<UiRoundedPanel>();
+                circle.radius=diameter/2;
+                circle.color=new Color(.95f,.12f,.14f);
+                circle.raycastTarget=false;
+            }
+            badge.gameObject.SetActive(visible);
+        }
+    }
+
     public interface IRewardsProgressPort {long DisplayActiveTicks {get;}}
     public sealed class HeaderRewardView:MonoBehaviour
     {
@@ -58,6 +81,7 @@ namespace IBM.Presentation.UI
         public void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
+            RewardNotification.Set(button.transform,"OnlineRewardNotification",ready&&!port.RewardsBusy&&string.IsNullOrEmpty(port.RewardsError),22);
             if(!(completionIcon is RewardCompletionCheck))EnsureCompletionIcon();
             completionIcon.gameObject.SetActive(done);
             icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=ready||done?crystal:clock;

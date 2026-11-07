@@ -1,5 +1,10 @@
 {
   "entries": [
+    {"key":"world.push","text":"Avanzar desde aquí"},
+    {"key":"world.push.note","text":"El viaje inicia un nuevo combate y activa el avance automático"},
+    {"key":"powers.browser.choice.next","text":"Próxima elección\nEtapa {0}-{1} · combate {2}"},
+    {"key":"powers.browser.choice.ready","text":"Elección disponible"},
+    {"key":"powers.browser.choice.none","text":"No hay más elecciones"},
     {"key":"developer.recovery.required","text":"No se pudo confirmar el guardado. Reinicia el juego."},
     {"key":"developer.title","text":"Del desarrollador"},
     {"key":"developer.discord","text":"Unirse a Discord"},

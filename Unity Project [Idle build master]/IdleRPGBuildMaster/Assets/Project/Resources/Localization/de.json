@@ -1,5 +1,10 @@
 {
   "entries": [
+    {"key":"world.push","text":"Hier weitermachen"},
+    {"key":"world.push.note","text":"Die Reise startet einen neuen Kampf und aktiviert Auto Push"},
+    {"key":"powers.browser.choice.next","text":"Nächste Auswahl\nStufe {0}-{1} · Kampf {2}"},
+    {"key":"powers.browser.choice.ready","text":"Fähigkeitsauswahl bereit"},
+    {"key":"powers.browser.choice.none","text":"Keine weitere Auswahl"},
     {"key":"developer.recovery.required","text":"Speichern nicht bestätigt. Bitte starte das Spiel neu."},
     {"key":"developer.title","text":"Vom Entwickler"},
     {"key":"developer.discord","text":"Discord beitreten"},

@@ -52,7 +52,7 @@ namespace IBM.Presentation.UI
         {
             if(wired)return;wired=true;
             EnsureLanguageChoices();
-#if UNITY_EDITOR || (UNITY_ANDROID && DEVELOPMENT_BUILD)
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && (UNITY_ANDROID || UNITY_STANDALONE_WIN))
             var dev=Instantiate(close,content.transform);dev.name="DevelopmentCheats";
             var layout=dev.GetComponent<LayoutElement>()??dev.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=90;
             var label=dev.GetComponentInChildren<TMP_Text>();label.text="DEV · Читы / Cheats";label.enableAutoSizing=true;label.fontSizeMin=22;label.fontSizeMax=38;

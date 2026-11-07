@@ -29,7 +29,7 @@ namespace IBM.Tests.EditMode
             if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
         }
         GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
-        sealed class Port:IShopScreenPort,INoAdsStorePort
+        sealed class Port:IShopScreenPort,INoAdsStorePort,IRewardsScreenPort
         {
             public GameSession Session;public bool Fail;public int Calls;
             public Port(GameSession session){Session=session;}
@@ -40,6 +40,12 @@ namespace IBM.Tests.EditMode
             public void BuyNoAds(){}public void RestoreNoAds(){}
             public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>Available;public string AdError=>null;
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
+            public AccountRewards Rewards=new AccountRewards();
+            public AccountRewards ReadRewards()=>Rewards;
+            public string RewardsError=>null;
+            public bool RewardsBusy=>false;
+            public void ClaimDaily(int kind){}
+            public void CheckRewardTime(){}
             public CommandResult ClaimOfflineReward(long sequence)=>Session.ExecutePersisted(new ClaimOfflineRewardCommand(Guid.NewGuid().ToString(),Session.ReadView().Revision,sequence),_=>{if(Fail)throw new IOException();},R10Fixture.Balance());
         }
         [TestCase(1,"1 предмет")][TestCase(2,"2 предмета")][TestCase(5,"5 предметов")][TestCase(11,"11 предметов")]
@@ -297,6 +303,21 @@ namespace IBM.Tests.EditMode
             var free=(RectTransform)daily.Find("DailyFree");var video=(RectTransform)daily.Find("DailyAdvertisement");
             Assert.That(free.anchoredPosition.y,Is.EqualTo(video.anchoredPosition.y));
             Assert.That(video.anchoredPosition.x,Is.GreaterThan(free.anchoredPosition.x+free.rect.width));
+            port.Rewards.LoginEligible=true;
+            port.Available=true;
+            shop.RefreshView(false);
+            var freeDot=free.Find("DailyRewardNotification");
+            var videoDot=video.Find("DailyRewardNotification");
+            Assert.That(freeDot.gameObject.activeSelf&&videoDot.gameObject.activeSelf,Is.True);
+            port.Rewards.LoginClaimed=true;
+            shop.RefreshView(false);
+            Assert.That(freeDot.gameObject.activeSelf,Is.False);
+            Assert.That(videoDot.gameObject.activeSelf,Is.True);
+            foreach(var tile in new[]{free,video})
+            {
+                var icon=(RectTransform)tile.Find("Crystals");
+                Assert.That(icon.anchoredPosition.x+icon.rect.width*.5f,Is.EqualTo(tile.rect.width*.5f).Within(.01f));
+            }
             var small=(RectTransform)offers.Find("Offer_shards");
             var second=(RectTransform)offers.Find("Offer_pouch");
             var last=(RectTransform)offers.Find("Offer_coffer");

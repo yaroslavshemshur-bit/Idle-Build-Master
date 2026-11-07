@@ -1,5 +1,10 @@
 {
   "entries": [
+    {"key":"world.push","text":"从这里推进"},
+    {"key":"world.push.note","text":"前往该关卡会开始新战斗并开启自动推进"},
+    {"key":"powers.browser.choice.next","text":"下次技能选择\n第 {0}-{1} 关 · 第 {2} 战"},
+    {"key":"powers.browser.choice.ready","text":"可以选择技能"},
+    {"key":"powers.browser.choice.none","text":"没有后续技能选择"},
     {"key":"developer.recovery.required","text":"无法确认存档，请重启游戏。"},
     {"key":"developer.title","text":"开发者的话"},
     {"key":"developer.discord","text":"加入 Discord"},

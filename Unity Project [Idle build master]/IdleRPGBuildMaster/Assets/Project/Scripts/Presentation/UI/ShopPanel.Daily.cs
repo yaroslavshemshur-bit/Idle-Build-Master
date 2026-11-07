@@ -41,8 +41,9 @@ namespace IBM.Presentation.UI
                 DesignRect(tile.rectTransform,x,44,181,216);
                 DesignLabel(tile.transform,"Amount","10",5,24,171,31,"FFE4A1");
                 DesignLabel(tile.transform,"Unit",T("кристаллов","crystals"),5,46,171,13,"EBDAC8",true);
-                var art=Picture("Crystals",tile.transform,StoreArt("shards"));DesignRect(art.rectTransform,22,57,137,70);
-                if(video){var icon=Picture("Video",tile.transform,Resources.Load<Sprite>("OfflineRewardB/RewardedVideo"));DesignRect(icon.rectTransform,110,96,46,35);}
+                var art=Picture("Crystals",tile.transform,StoreArt("shards"));
+                DesignRect(art.rectTransform,(181-137)*.5f,61,137,76);
+                if(video){var icon=Picture("Video",tile.transform,Resources.Load<Sprite>("OfflineRewardB/RewardedVideo"));DesignRect(icon.rectTransform,139,105,31,26);}
                 var label=DesignLabel(tile.transform,"Name",Daily(video?"advertisement":"free"),5,151,171,19,"FFF2DC");
                 label.enableAutoSizing=true;label.fontSizeMin=13;label.fontSizeMax=19;
                 var face=DesignPlate(tile.transform,"Action",12,177,157,33,8,"FFD16B");face.raycastTarget=true;
@@ -68,26 +69,18 @@ namespace IBM.Presentation.UI
             dailyFree.interactable=!r.LoginClaimed&&!busy;
             dailyAdText.text=r.ActiveClaimed?Daily("claimed"):pending?Daily("check"):busy?Daily("checking"):OwnsNoAds?Daily("claim"):Daily("watch");
             dailyAd.interactable=!r.ActiveClaimed&&!busy&&(pending||port.AdAvailable);
+            RewardNotification.Set(dailyFree.transform.parent,"DailyRewardNotification",r.LoginEligible&&dailyFree.interactable,14);
+            RewardNotification.Set(dailyAd.transform.parent,"DailyRewardNotification",r.LoginEligible&&!pending&&dailyAd.interactable,14);
             dailyAbandon.gameObject.SetActive(pending&&ads.Attempt.Placement=="daily.crystals");dailyAbandon.interactable=pending&&ads.Attempt.CanAbandon;
             storeRows.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,dailyAbandon.gameObject.activeSelf?1002:956);
             dailyState.text=pending?Daily("pending"):!string.IsNullOrEmpty(DailyPort.RewardsError)?Daily("time.required"):!port.AdAvailable&&!r.ActiveClaimed?Daily("unavailable"):!string.IsNullOrEmpty(port.AdError)?ErrorText(port.AdError):Daily("utc");
         }
-        void TreasuryBadge(Transform parent,bool visible)
-        {
-            if(parent==null)return;
-            var found=parent.Find("TreasuryNotification");
-            if(found==null)
-            {
-                var badge=Node("TreasuryNotification",parent);badge.anchorMin=badge.anchorMax=new Vector2(1,1);badge.pivot=Vector2.one;badge.anchoredPosition=new Vector2(-3,-3);badge.sizeDelta=new Vector2(22,22);
-                var circle=badge.gameObject.AddComponent<UiRoundedPanel>();circle.radius=11;circle.color=new Color(.95f,.12f,.14f);circle.raycastTarget=false;found=badge;
-            }
-            found.gameObject.SetActive(visible);
-        }
         void RefreshTreasuryNotification()
         {
             bool visible=DailyPort?.ReadRewards().TreasuryNotification==true;
-            TreasuryBadge(chestButton?.transform,visible);TreasuryBadge(view.crystals?.transform,visible);
-            TreasuryBadge(packagesLabel?.transform.parent,visible);
+            RewardNotification.Set(chestButton?.transform,"TreasuryNotification",visible,22);
+            RewardNotification.Set(view.crystals?.transform,"TreasuryNotification",visible,22);
+            RewardNotification.Set(packagesLabel?.transform.parent,"TreasuryNotification",visible,22);
         }
     }
 }

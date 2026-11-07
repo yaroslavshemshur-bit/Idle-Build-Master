@@ -222,7 +222,8 @@ namespace IBM.Presentation.UI
             findsTitle.text=level+"\n"+string.Format(T("exp.per.battle"),exp);
             float captionHeight=enemyIcons.Where(x=>x.gameObject.activeSelf&&x.portraitSource!=null).Select(x=>x.CaptionHeight(x.GetComponent<LayoutElement>().preferredWidth)).DefaultIfEmpty(32).Max();
             var layout=detailsTitle.GetComponentInParent<LayoutElement>();if(layout!=null)layout.preferredHeight=Mathf.Max(540,(captionHeight+120)/.29f);
-            message.text=error=="StageNotAccessible"?Reason(s):error!=null?T(error):Data.MandatoryChoice?T("PowerChoiceRequired"):s.Accessible?T("farm.note"):Reason(s);
+            farmText.text=T(s.EnablesAutoPush?"push":"farm");
+            message.text=error=="StageNotAccessible"?Reason(s):error!=null?T(error):Data.MandatoryChoice?T("PowerChoiceRequired"):s.Accessible?T(s.EnablesAutoPush?"push.note":"farm.note"):Reason(s);
             farm.interactable=!busy&&!Data.MandatoryChoice&&s.Accessible;
             farm.image.sprite=catalog.Sprite(farm.interactable?"button_gold_wide":"button_disabled");
             farmGuard.Bind(Data.RunId+"|"+Data.CurrentStageId+"|"+SelectedStageId+"|"+s.Accessible+"|"+Data.MandatoryChoice);

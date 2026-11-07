@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -19,8 +20,11 @@ namespace IBM.Application
         public string ContextId {get;}
         public IReadOnlyList<PowerDescriptionData> Current {get;}
         public IReadOnlyList<PowerLibraryEntryData> Library {get;}
-        internal PowersBrowserScreenData(string runId,string context,List<PowerDescriptionData> current,List<PowerLibraryEntryData> library)
-        {RunId=runId;ContextId=context;Current=current.AsReadOnly();Library=library.AsReadOnly();}
+        public (int location,int stage,int battle)? NextChoice {get;}
+        public bool ChoiceReady {get;}
+        internal PowersBrowserScreenData(string runId,string context,List<PowerDescriptionData> current,List<PowerLibraryEntryData> library,
+            (int location,int stage,int battle)? nextChoice,bool choiceReady)
+        {RunId=runId;ContextId=context;Current=current.AsReadOnly();Library=library.AsReadOnly();NextChoice=nextChoice;ChoiceReady=choiceReady;}
     }
     public sealed partial class GameSession
     {
@@ -33,7 +37,10 @@ namespace IBM.Application
         // This is a read-only projection, not a new unlock or ownership policy.
         public PowersBrowserScreenData ReadPowersBrowser()
         {
+            bool choiceReady=_state.Run.PendingPowerOffer.Count>0;
+            var nextChoice=choiceReady?null:NextPowerChoice();
             if(cachedBrowser!=null && (_achievements == null || ReferenceEquals(browserProgressState,_state)) && cachedBrowser.RunId==_state.Run.RunId &&
+                cachedBrowser.ChoiceReady==choiceReady&&Nullable.Equals(cachedBrowser.NextChoice,nextChoice)&&
                 cachedOwnedPowers.SetEquals(_state.Run.OwnedPowers) && cachedUnlockedPowers.SetEquals(_state.Account.UnlockedPowers))
                 return cachedBrowser;
             var current=new List<PowerDescriptionData>();var library=new List<PowerLibraryEntryData>();
@@ -43,6 +50,7 @@ namespace IBM.Application
             var context=new System.Text.StringBuilder();
             Action<string> append=value=>context.Append(value.Length).Append(':').Append(value);
             append(_state.Run.RunId);append(_catalog.MechanicalHash);
+            append(choiceReady?"ready":nextChoice?.ToString()??"none");
             foreach(var id in ids)
             {
                 var power=ReadPowerDescription(id.Value);
@@ -61,7 +69,32 @@ namespace IBM.Application
             if (cachedBrowser != null && cachedBrowser.ContextId == context.ToString()) return cachedBrowser;
             cachedOwnedPowers.Clear();cachedOwnedPowers.UnionWith(_state.Run.OwnedPowers);
             cachedUnlockedPowers.Clear();cachedUnlockedPowers.UnionWith(_state.Account.UnlockedPowers);
-            return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library);
+            return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library,nextChoice,choiceReady);
+        }
+
+        (int location,int stage,int battle)? NextPowerChoice()
+        {
+            int number=0;
+            bool firstRun=_state.Account.CompletedRunCount==0;
+            foreach(var location in _catalog.Locations.Values.OrderBy(l=>l.Id))
+            {
+                number++;
+                var milestone=location.Milestones.Where(m=>m.Kind==ProgressMilestoneKind.PowerChoice&&
+                    (firstRun||!m.FirstRunOnly)&&!_state.Run.TriggeredMilestones.Contains(m.Id))
+                    .OrderBy(m=>m.Point).FirstOrDefault();
+                if(string.IsNullOrEmpty(milestone.Id.Value))continue;
+
+                long position=(long)milestone.Point*location.ProgressStageCount;
+                int index=(int)((position-1)/location.ProgressUnits);
+                var stage=_catalog.Stages[location.StageIds[index]];
+                int required=StageTraversal.Required(_state.Run,stage,_state.Account);
+                int sourceCount=stage.EncounterIds.Count==stage.BaseRequiredEncounters?stage.EncounterIds.Count:required;
+                long progressWithinStage=position-(long)index*location.ProgressUnits;
+                long sourceSlot=(progressWithinStage*sourceCount+location.ProgressUnits-1)/location.ProgressUnits;
+                int battle=(int)((sourceSlot-1)*required/sourceCount)+1;
+                return (number,index+1,battle);
+            }
+            return null;
         }
     }
 }

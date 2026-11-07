@@ -17,11 +17,16 @@ namespace IBM.Presentation.UI
         bool requestsEnabled;
         ResetPurchaseGuard guard;
         RectTransform infoGlyph;
+        TMP_Text condition;
+        float openTitleSize;
+        TextAlignmentOptions openTitleAlignment;
+        const float LockPadding=20,LockGap=10,LockSize=32;
+        bool Locked=>!string.IsNullOrEmpty(Data?.ConditionKey);
         void Awake()
         {
             guard=buy.GetComponent<ResetPurchaseGuard>()??buy.gameObject.AddComponent<ResetPurchaseGuard>();
             buy.onClick.AddListener(()=>{if(buy.interactable&&Data!=null&&guard.Consume())Purchase?.Invoke(this);});
-            info.onClick.AddListener(()=>{if(Data!=null)Inspect?.Invoke(this);});
+            info.onClick.AddListener(()=>{if(Data!=null&&!Locked)Inspect?.Invoke(this);});
         }
         public void Bind(ResetScreenCatalog style,ResetUpgradeData data,int selectedMode,bool enabled,string context=null)
         {catalog=style;Data=data;mode=selectedMode;requestsEnabled=enabled;
@@ -29,17 +34,39 @@ namespace IBM.Presentation.UI
         public void Refresh()
         {
             if(catalog==null)return;
-            bool locked=!string.IsNullOrEmpty(Data?.ConditionKey),maximum=Data?.IsMax==true;
+            if(openTitleSize<=0)
+            {
+                openTitleSize=title.fontSize;
+                openTitleAlignment=title.alignment;
+            }
+            bool locked=Locked,maximum=Data?.IsMax==true;
             title.text=GameLocalization.Text(Data?.NameKey??"empty");
+            title.fontSize=locked?34:openTitleSize;
+            title.alignment=locked?TextAlignmentOptions.Center:openTitleAlignment;
+            if(locked&&condition==null)
+            {
+                condition=Instantiate(title,transform);
+                condition.name="UnlockCondition";
+                condition.enableAutoSizing=false;
+                condition.fontSize=46;
+                condition.fontStyle=FontStyles.Bold;
+                condition.raycastTarget=false;
+            }
+            if(condition!=null)
+            {
+                condition.gameObject.SetActive(locked);
+                condition.text=locked?GameLocalization.Text(Data.ConditionKey):"";
+                condition.color=catalog.ink;
+            }
             description.text=Data==null?"":GameLocalization.Text("r05.short."+Data.Id,GameLocalization.Text(Data.DescriptionKey));
-            level.text=Data==null?"":ResetScreenProjection.Level(Data.Level,Data.Limit)+(locked?"\n"+GameLocalization.Text(Data.ConditionKey):"");
+            level.text=Data==null?"":ResetScreenProjection.Level(Data.Level,Data.Limit);
             var quote=Data?.Quotes[mode];
             effect.text=Data==null?"":maximum?Data.Current:Data.Current+"  →  <color="+(locked?"#777777":"#188532")+">"+quote.Next+"</color>";
             price.text=maximum?GameLocalization.Text("reset.max"):quote?.Price??"";
             if(Data!=null&&!locked&&!maximum&&!quote.Available&&!quote.Pending)description.text+="\n"+GameLocalization.Text("r05.insufficient");
             price.textWrappingMode=TextWrappingModes.Normal;
             price.rectTransform.anchorMin=new Vector2(maximum ? .05f : .37f,.06f);price.rectTransform.anchorMax=new Vector2(.95f,.94f);
-            background.color=locked?new Color(.78f,.77f,.75f):Color.white;
+            background.color=locked?new Color(.92f,.91f,.89f):Color.white;
             icon.sprite=locked?catalog.locked:catalog.IconFor(Data?.IconId);icon.color=Color.white;
             priceIcon.sprite=catalog.points;priceIcon.gameObject.SetActive(!locked&&!maximum);
             priceLock.sprite=catalog.locked;priceLock.gameObject.SetActive(locked&&!maximum);
@@ -47,7 +74,12 @@ namespace IBM.Presentation.UI
             buy.image.sprite=catalog.shared.Sprite(locked||maximum?"owner.mode":"owner.gold");
             buy.image.color=locked?new Color(.68f,.68f,.68f):Color.white;
             buy.interactable=Data!=null&&!locked&&!maximum&&quote.Available&&requestsEnabled;
-            info.interactable=Data!=null;
+            info.interactable=Data!=null&&!locked;
+            description.gameObject.SetActive(!locked);
+            level.gameObject.SetActive(!locked);
+            effectBack.gameObject.SetActive(!locked);
+            buy.gameObject.SetActive(!locked);
+            info.gameObject.SetActive(!locked);
             if(infoGlyph==null)infoGlyph=transform.Find("InformationGlyph") as RectTransform;
             if(infoGlyph==null)
             {
@@ -56,12 +88,24 @@ namespace IBM.Presentation.UI
                 infoGlyph=(RectTransform)glyph.transform;
             }
             Top(infoGlyph,84,8,28,28);
+            infoGlyph.gameObject.SetActive(!locked);
             var muted=new Color(.30f,.32f,.35f);title.color=description.color=level.color=locked?muted:catalog.ink;
             effect.color=locked?muted:catalog.ink;price.color=catalog.ink;
         }
         float Height(TMP_Text text,float width)=>Mathf.Max(text.fontSize+4,text.GetPreferredValues(text.text,Mathf.Max(20,width),0).y);
+        (float conditionHeight,float titleWidth,float titleHeight) LockedSize(float width)
+        {
+            float contentWidth=width-2*LockPadding;
+            float titleWidth=Mathf.Min(contentWidth-LockSize-LockGap,title.GetPreferredValues(title.text).x+5);
+            return (Height(condition,contentWidth)+6,titleWidth,Height(title,titleWidth)+4);
+        }
         public float MeasureHeight(float width)
         {
+            if(Locked)
+            {
+                var metrics=LockedSize(width);
+                return 2*LockPadding+metrics.conditionHeight+LockGap+metrics.titleHeight;
+            }
             if(width<940)
                 return Mathf.Max(catalog.rowHeight,40+Height(title,width-130)+Height(level,width-130)+Height(description,width-130)+Mathf.Max(76,Height(effect,(width-44)*.57f*.92f)/.84f+2));
             float titleWidth=width-128-12-218-12-220-12-156-8;
@@ -69,6 +113,16 @@ namespace IBM.Presentation.UI
         }
         public void Arrange(float width,float height)
         {
+            if(Locked)
+            {
+                var metrics=LockedSize(width);
+                float titleY=LockPadding+metrics.conditionHeight+LockGap;
+                float x=(width-LockSize-LockGap-metrics.titleWidth)/2;
+                Top(condition.rectTransform,LockPadding,LockPadding,width-2*LockPadding,metrics.conditionHeight);
+                Top(icon.rectTransform,x,titleY+(metrics.titleHeight-LockSize)/2,LockSize,LockSize);
+                Top(title.rectTransform,x+LockSize+LockGap,titleY,metrics.titleWidth,metrics.titleHeight);
+                return;
+            }
             if(width<940)
             {
                 Top(icon.rectTransform,8,10,100,94);

@@ -43,10 +43,7 @@ namespace IBM.Tests.EditMode
             Assert.That(Parameter(partial,"r05.price"),Is.EqualTo("150"));
             Assert.That(Parameter(partial,"r05.after.level"),Is.EqualTo(string.Format(GameLocalization.Text("r05.level"),4)));
             var locked=ResetScreenProjection.Information(snapshot,"compression",0,null);
-            Assert.That(Parameter(locked,"r05.status"),Is.EqualTo(GameLocalization.Text("r05.locked")));
-            Assert.That(Parameter(locked,"r05.unlock"),Is.EqualTo(GameLocalization.Text("reset.gate.boss2")));
-            Assert.That(Parameter(locked,"r05.preview"),Is.EqualTo("9"));
-            Assert.That(locked.Parameters.Any(p=>p.Key==GameLocalization.Text("r05.after")),Is.False);
+            Assert.That(locked,Is.Null);
             Assert.That(Encode(session),Is.EqualTo(before));
             ExecuteSettled(session,Buy(session,"exp",10));snapshot=session.ReadResetScreen();before=Encode(session);
             var poor=ResetScreenProjection.Information(snapshot,"exp",2,null);
@@ -86,6 +83,7 @@ namespace IBM.Tests.EditMode
         public void EveryFiniteUpgradeHasExactMaximumAndNoNextPurchase(string id,int cap,string effect)
         {
             var state=State();state.Account.ResetUpgrades[new ContentId(id)]=cap;
+            if(id=="limit")state.Account.ResetUpgrades[new ContentId("overkill")]=1;
             var snapshot=new GameSession(state,content).ReadResetScreen();
             foreach(int mode in new[]{0,1,2})
             {
@@ -97,7 +95,7 @@ namespace IBM.Tests.EditMode
             }
         }
         [TestCase(680,"ru")][TestCase(1128,"ru")][TestCase(680,"en")][TestCase(1128,"en")]
-        public void LockedPoorAndMaximumRowsKeepPriceAndReadableControls(int width,string language)
+        public void LockedRowsShowFullWidthConditionAndSuppressDetails(int width,string language)
         {
             WithResetHero((hero,port)=>{
                 GameLocalization.SetLanguage(language);var state=State(0);state.Account.DefeatedBosses.Clear();
@@ -106,7 +104,20 @@ namespace IBM.Tests.EditMode
                 ((RectTransform)panel.transform).sizeDelta=new Vector2(width+78,900);panel.RefreshFromPort();panel.Reflow();
                 foreach(var row in panel.Rows)
                 {
-                    Assert.That(row.buy.interactable,Is.False);Assert.That(row.info.interactable,Is.True);
+                    Assert.That(row.buy.interactable,Is.False);
+                    if(!string.IsNullOrEmpty(row.Data.ConditionKey))
+                    {
+                        var condition=row.transform.Find("UnlockCondition").GetComponent<TMP_Text>();
+                        Assert.That(condition.text,Is.EqualTo(GameLocalization.Text(row.Data.ConditionKey)));
+                        Assert.That(condition.rectTransform.rect.width,Is.GreaterThan(((RectTransform)row.transform).rect.width*.85f));
+                        Assert.That(row.effectBack.gameObject.activeSelf||row.buy.gameObject.activeSelf||row.info.gameObject.activeSelf,Is.False);
+                        condition.ForceMeshUpdate(true,true);
+                        Assert.That(condition.isTextOverflowing,Is.False,row.Data.Id);
+                        Call(row,"Awake");row.info.onClick.Invoke();
+                        Assert.That(hero.view.dialog.activeSelf,Is.False);
+                        continue;
+                    }
+                    Assert.That(row.info.interactable,Is.True);
                     Assert.That(row.price.text,Is.Not.Empty,row.Data.Id);
                     foreach(var text in new[]{row.title,row.description,row.level,row.effect,row.price})
                     {text.ForceMeshUpdate(true,true);Assert.That(text.isTextOverflowing,Is.False,row.Data.Id+" "+text.name+" "+language);}
@@ -121,6 +132,7 @@ namespace IBM.Tests.EditMode
                 panel.scroll.verticalNormalizedPosition=.37f;var before=Encode(port.session);
                 foreach(var row in panel.Rows)
                 {
+                    if(!string.IsNullOrEmpty(row.Data.ConditionKey))continue;
                     Call(row,"Awake");panel.Refresh();row.info.onClick.Invoke();
                     var popup=InformationPopup.Ensure(hero.view,hero.catalog);
                     Assert.That(popup.Data.Title,Is.EqualTo(GameLocalization.Text(row.Data.NameKey)));
@@ -173,6 +185,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(3);Canvas.ForceUpdateCanvases();var panel=hero.view.reset;panel.Refresh();panel.Reflow();
                 foreach(var row in panel.Rows)
                 {
+                    if(!string.IsNullOrEmpty(row.Data.ConditionKey))continue;
                     foreach(var text in new[]{row.title,row.description,row.level,row.effect,row.price})
                     {
                         text.ForceMeshUpdate(true,true);

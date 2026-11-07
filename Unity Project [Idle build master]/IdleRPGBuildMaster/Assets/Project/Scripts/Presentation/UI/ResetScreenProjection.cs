@@ -51,7 +51,7 @@ namespace IBM.Presentation.UI
             if(snapshot==null||mode<0||mode>2)return null;
             ResetUpgradeSnapshot row=null;
             foreach(var candidate in snapshot.Upgrades)if(candidate.Definition.Id==id){row=candidate;break;}
-            if(row==null)return null;
+            if(row==null||!row.Accessible)return null;
             var d=row.Definition;bool maximum=row.Level==d.Cap;
             var q=row.Quotes[mode];bool affordable=q.Count>0;
             var content=new InformationContent(GameLocalization.Text("reset.upgrade."+id+".name"),
@@ -69,7 +69,7 @@ namespace IBM.Presentation.UI
             }
             content.Add(GameLocalization.Text("r05.balance"),UiNumber.Format(snapshot.Balance));
             content.Add(GameLocalization.Text("r05.status"),GameLocalization.Text(maximum?"r05.maximum":!row.Accessible?"r05.locked":affordable?"r05.available":"r05.insufficient"));
-            content.Add(GameLocalization.Text("r05.unlock"),GameLocalization.Text("reset.gate."+d.Gate));
+            if(d.Gate!="always")content.Add(GameLocalization.Text("r05.unlock"),GameLocalization.Text("reset.gate."+d.Gate));
             if(id.StartsWith("amp.",StringComparison.Ordinal))
             {
                 content.Add(GameLocalization.Text("r05.purchases"),row.StatPurchases.ToString());
