@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "target": "StandaloneWindows64",
+  "sourceCommit": "175273fb3f6f68b5f060d9c450aec98f7cdf5675",
+  "packageId": "com.holysheep.rebornstronger",
+  "product": "Reborn Stronger: Idle RPG",
+  "text": "Готово: W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Builds\\Development-Nov07\\Windows\\20261107-032805-167cd9\\IdleBuildMaster.exe",
+  "outputPath": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/Development-Nov07/Windows/20261107-032805-167cd9/IdleBuildMaster.exe",
+  "totalSize": 644670241,
+  "totalErrors": 0,
+  "totalWarnings": 8,
+  "seconds": 95.665976199999989,
+  "errors": [],
+  "warnings": [
+    "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.",
+    "Assets\\Project\\Scripts\\Application\\GameSession.cs(485,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Application\\GameSession.cs(1517,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\DevelopmentTools.cs(1,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs(18,21): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs(30,21): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\UI\\SettingsWindowPresenter.cs(54,39): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Serialized file \"Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta\" contains a TrueTypeFontImporter object at version 2, below the supported minimum (4). Open and re-save the file to upgrade."
+  ]
+}

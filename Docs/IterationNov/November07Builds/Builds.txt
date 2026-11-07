@@ -1,0 +1,47 @@
+Development-сборки 7 ноября 2026 — Reborn Stronger: Idle RPG
+
+Обе сборки: dev 175273fb3f6f68b5f060d9c450aec98f7cdf5675, Unity 6000.6.5f1.
+Все изменения 7 ноября и оптимизация power icons уже включены в эту базу.
+
+Поставка — Builds/Development-Nov07/:
+- RebornStronger-Windows-Development.zip: 204308173 байта, x64 Mono Development.
+  Succeeded, 0 ошибок / 8 предупреждений, 95.666 секунды. CRC 366 файлов ZIP OK.
+  UnityPlayer.dll совпадает по SHA256 с Development Mono вариацией Editor.
+  Распаковать весь ZIP, затем запустить Launch-Development.cmd. Он использует
+  отдельный Profile рядом с EXE. Альтернативные Launch-Development-Profile-1/2/3
+  используют собственные Profile-1/2/3. Пользовательские профили в ZIP не включены.
+- RebornStronger-Android-Development.apk: 180871749 байт, ARM64 IL2CPP Development.
+  Succeeded, 0 ошибок / 11 предупреждений, 372.561 секунды. ZIP CRC 834 файлов OK.
+  apksigner verify: подпись v2 корректна (debug-подпись Unity).
+  package com.holysheep.rebornstronger, minSdk26 / targetSdk36, debuggable.
+  Название в manifest: Reborn Stronger: Idle RPG. VersionName 1.0 / VersionCode 1.
+
+Иконка:
+- Точный файл владельца, 1254x1254, SHA256:
+  f3e6b4d8a32601469bdf5a7d7873d48ce1cadbbdfc2af0aee71bcdaa5780e020.
+  Assets/Project/Art/AppIcon/RebornStronger.png; изображение не перерисовано.
+- Default и 8 размеров Windows назначены. WindowsIcon.png извлечён из готового
+  EXE в размере 256x256 и визуально сверен с присланным изображением.
+- Android: 6 плотностей adaptive icon. Рисунок помещён в background,
+  foreground полностью прозрачен (проверены все пиксели). AndroidIcon.png —
+  фон 432x432, извлечённый непосредственно из APK и визуально сверенный.
+  Manifest выбирает res/mipmap-anydpi-v26/app_icon.xml; оба слоя и ссылки
+  проверены через aapt. В этой версии Unity поддерживается только Adaptive.
+  Устаревший SetIcons(Android) сообщает 6 слотов, но не сохраняет их в settings;
+  это не использовано как доказательство поставки. В APK присутствует запасной
+  Unity legacy PNG (AndroidUnusedLegacyIcon.png), который не выбирается
+  на поддерживаемом диапазоне Android API26+. Проверен именно активный adaptive.
+
+SHA256 и размеры — Builds.json / *.PackageVerification.json.
+Полные ошибки/предупреждения — *.BuildVerification.json. Ошибок нет.
+Предупреждения: устаревающий DEVELOPMENT_BUILD, отключённый Pipeline в Player,
+старая мета LiberationSans; Android дополнительно сообщает о крупных методах TMP.
+Шрифтовые кэши и временные URP/PlayerSettings изменения билдера восстановлены.
+
+Иконка и сборочный сценарий закоммичены как 175273f. Упаковка воспроизводится
+Tools/Art/PackageNovember07.py windows|android; сборка — Tools/Art/BuildNovember07.cs
+через unity command run_script, November07Build.Run, args=["StandaloneWindows64"]
+либо ["Android"], timeout_ms 1200000, detach. BuildVerification — авторитетный итог.
+Артефакты/ZIP/APK остаются в игнорируемой Builds/, исходники/отчёт — в Git.
+Новый Windows-player и физическое Android-устройство не запускались.
+Предыдущая Unity Play-проверка: ../November07Corrections/Integration.txt.

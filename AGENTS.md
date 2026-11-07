@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Свежие Development-сборки и иконка — 2026-11-07
+
+По прямому запросу владельца установлена присланная иконка Reborn Stronger и собраны Windows x64 Mono / Android ARM64 IL2CPP из dev 175273f. Обе сборки Succeeded с 0 ошибок; ZIP CRC, Development DLL, APK v2-подпись и фактически выбранные значки проверены. Поставка — Builds/Development-Nov07/, отчёт и SHA256 — Docs/IterationNov/November07Builds/Builds.txt / Builds.json. Android package — com.holysheep.rebornstronger, minSdk26/targetSdk36. Старые сборки не удалены; новые player/device-запуски не заявлены.
+
 ## Правки 7 ноября объединены и проверены в Play Mode
 
 По прямому разрешению владельца готовые power-icon-space-optimization и november07-corrections объединены в dev через 7cf03ea/d47a35f; рабочие настройки названия/Android ID сохранены отдельным 60bae6b. Новый UI локаций показывает реальные ItemLevel/EXP, ожидающий выбор силы не блокирует RP/кристаллы/сам ресет, открытая карточка добычи закреплена. Текущий итог — Docs/IterationNov/November07Corrections/Integration.txt; игровые кадры RU/EN рядом в PlayMode/. Изолированный обычный Play-запуск подтвердил продвижение времени боя и 0 ошибок / 0 предупреждений; scoped Unity проверки и исправления устаревших fixtures отражены в отчёте. Android/device/full-suite-приёмка не заявлена.
