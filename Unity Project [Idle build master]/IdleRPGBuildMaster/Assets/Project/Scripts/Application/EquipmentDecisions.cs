@@ -107,6 +107,9 @@ namespace IBM.Application
             foreach(var actor in combat.Actors)if(actor.IsHero)return true;
             return false;
         }
+        private static bool RequiresExpBuildTransition(GameState state) =>
+            RequiresBuildTransition(state.Combat) && state.Run.OwnedPowers.Contains(new ContentId("N53"));
+
         public PendingEquipmentData ReadPendingEquipment(BalanceCatalog balance)
         {
             if(balance==null)throw new ArgumentNullException(nameof(balance));
@@ -131,8 +134,11 @@ namespace IBM.Application
             if(candidate==null)return "CandidateMissing";
             if(command.Sell)
             {
+                bool live = RequiresExpBuildTransition(draft);
+                if(live&&transition==null)return "LiveEquipmentPolicyRequired";
                 run.Exp=run.Exp.Add(EquipmentSaleRules.Quote(candidate));
                 run.Inventory.Remove(candidate);
+                if(live)transition.Apply(_state.Copy(),draft,"equipment.sale");
             }
             else
             {

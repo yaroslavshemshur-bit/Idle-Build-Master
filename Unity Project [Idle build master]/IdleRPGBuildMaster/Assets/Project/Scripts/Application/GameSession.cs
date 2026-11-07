@@ -1563,7 +1563,13 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if(grant.Amount>long.MaxValue-draft.Account.Rewards.Balance)return "InvalidAmount";
                     draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,grant.Amount);
                 }
-                else draft.Run.Exp=draft.Run.Exp.Add(GameNumber.FromInt64(grant.Amount));
+                else
+                {
+                    bool live = RequiresExpBuildTransition(draft);
+                    if(live&&equipmentTransition==null)return "LiveBuildPolicyRequired";
+                    draft.Run.Exp=draft.Run.Exp.Add(GameNumber.FromInt64(grant.Amount));
+                    if(live)equipmentTransition.Apply(_state.Copy(),draft,"development.exp");
+                }
                 return null;
             }
 #endif

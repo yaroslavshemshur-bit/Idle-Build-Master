@@ -61,6 +61,41 @@ namespace IBM.Tests.EditMode
             Assert.That(after.Run.EquippedItems["Head"],Is.EqualTo(10));Assert.That(after.Run.Inventory.Any(x=>x.InstanceId==1),Is.False);
             Assert.That(session.ReadPendingEquipment(balance).Candidate.InstanceId,Is.EqualTo(2));
         }
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ExpCreditWithReservePowerRebasesTheLiveHeroAndCanBeSaved(bool developmentGrant)
+        {
+            var state = Pending().CaptureAtSafePoint();
+            var power = new ContentId("N53");
+            state.Run.OwnedPowers.Add(power);
+            state.Account.UnlockedPowers.Add(power);
+            var combat = new CatalogEncounterFactory(content,balance,0,1).Prepare(state).Combat;
+            var hero = combat.Actors.Single(actor=>actor.IsHero);
+            var two = GameNumber.FromInt64(2);
+            hero.Hp = hero.MaxHp.Divide(two);
+            state = new GameState(state.Account,state.Run,combat,versions,state.Random,state.Offline);
+            var session = new GameSession(state,content);
+            var stats = new CatalogHeroStatSnapshotProvider(content,balance);
+            var transition = new CombatBuildTransition(stats,new RelativeCombatClockAdjustment(balance,0,1));
+            GameCommand command = developmentGrant
+                ? (GameCommand)new DevelopmentGrantCommand("credit",state.Revision,false,10)
+                : Decision(session,1,true,"credit");
+            Assert.That(session.Execute(command).Status,Is.EqualTo(CommandStatus.Rejected));
+            Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.Zero));
+
+            Assert.That(session.Execute(command,transition).Status,Is.EqualTo(CommandStatus.Applied));
+            var after = session.CaptureAtSafePoint();
+            var updatedHero = after.Combat.Actors.Single(actor=>actor.IsHero);
+            Assert.That(after.Run.Exp,Is.EqualTo(GameNumber.FromInt64(10)));
+            Assert.That(updatedHero.MaxHp,Is.EqualTo(stats.Resolve(after).MaxHp));
+            Assert.That(updatedHero.MaxHp.CompareTo(hero.MaxHp),Is.GreaterThan(0));
+            Assert.That(updatedHero.Hp,Is.EqualTo(updatedHero.MaxHp.Divide(two)));
+            Assert.That(updatedHero.RegenAnchorHp,Is.EqualTo(updatedHero.Hp));
+
+            var codec = new UnityJsonSaveCodec();
+            Assert.That(codec.Decode(codec.Encode(after,content),content,versions).Combat.Actors.Single(actor=>actor.IsHero).MaxHp,
+                Is.EqualTo(updatedHero.MaxHp));
+        }
         [Test] public void EquipRemovesOldInstanceAndQueueEntryWithoutSalePayment()
         {
             var session=Pending();var state=session.CaptureAtSafePoint();state.Run.Inventory.Add(Item(10));state.Run.NextItemSequence=11;state.Run.EquippedItems["Head"]=10;
