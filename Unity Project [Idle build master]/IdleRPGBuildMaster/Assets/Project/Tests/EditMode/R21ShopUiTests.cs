@@ -29,7 +29,7 @@ namespace IBM.Tests.EditMode
             if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
         }
         GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
-        sealed class Port:IShopScreenPort,INoAdsStorePort,IRewardsScreenPort
+        sealed class Port:IShopScreenPort,INoAdsStorePort,IRewardsScreenPort,IDailyRewardCountdownPort
         {
             public GameSession Session;public bool Fail;public int Calls;
             public Port(GameSession session){Session=session;}
@@ -42,6 +42,7 @@ namespace IBM.Tests.EditMode
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
             public AccountRewards Rewards=new AccountRewards();
             public AccountRewards ReadRewards()=>Rewards;
+            public long? SecondsUntilDailyReset {get;set;}
             public string RewardsError=>null;
             public bool RewardsBusy=>false;
             public void ClaimDaily(int kind){}
@@ -300,6 +301,14 @@ namespace IBM.Tests.EditMode
             var daily=scroll.content.Find("FreeCrystals");
             Assert.That(scroll.content.rect.height,Is.EqualTo(956));
             Assert.That(daily.Find("Achievements"),Is.Null);
+            var timer=daily.Find("DailyResetTimer").GetComponent<TMP_Text>();
+            Assert.That(timer.text,Is.EqualTo(GameLocalization.Text("daily.utc")));
+            port.SecondsUntilDailyReset=86400;
+            shop.RefreshView(false);
+            Assert.That(timer.text,Does.EndWith("24:00:00"));
+            port.SecondsUntilDailyReset=86399;
+            shop.RefreshView(false);
+            Assert.That(timer.text,Does.EndWith("23:59:59"));
             var free=(RectTransform)daily.Find("DailyFree");var video=(RectTransform)daily.Find("DailyAdvertisement");
             Assert.That(free.anchoredPosition.y,Is.EqualTo(video.anchoredPosition.y));
             Assert.That(video.anchoredPosition.x,Is.GreaterThan(free.anchoredPosition.x+free.rect.width));

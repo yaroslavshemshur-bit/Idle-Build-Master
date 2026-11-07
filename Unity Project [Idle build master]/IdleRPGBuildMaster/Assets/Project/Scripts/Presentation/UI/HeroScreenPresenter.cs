@@ -204,6 +204,8 @@ namespace IBM.Presentation.UI
                 view.reset.UpgradeInspected+=ShowResetUpgradeInformation;
                 view.reset.PurchaseRequested+=PurchaseReset;
                 view.reset.PrepareRequested+=PrepareReset;
+                view.reset.RefundConfirmationRequested+=ConfirmResetUpgradeRefund;
+                view.reset.RefundAdAbandonRequested+=()=>shop?.OpenAbandon();
             }
             if(view.resetFlow!=null)
             {
@@ -468,6 +470,15 @@ namespace IBM.Presentation.UI
             var p=model.Purchases[index];if(p.Affordable)Result(port is IStatBatchPurchasePort batches?batches.BuyBatch(p.Stat,mode):port.Buy(p.Stat,p.Count));
         }
         public event Action ResetPreparationRequested;
+        private void ConfirmResetUpgradeRefund(string runId)
+        {
+            if(!(port is IResetUpgradeRefundPort refund)||!BeginInformation())return;
+            InformationPopup.Ensure(view,catalog).Show("reset:refund",()=>new InformationContent(
+                GameLocalization.Text("reset.refund.title"),
+                string.Format(GameLocalization.Text("reset.refund.confirm"),RefundResetUpgradesCommand.CrystalPrice),
+                catalog.Sprite("crystal")),
+                ()=>Result(refund.RefundResetUpgrades(runId)),"reset.refund.action");
+        }
         private void PurchaseReset(string id,int batch)
         {
             if(!(port is IResetScreenPort reset)||InputBusy())return;

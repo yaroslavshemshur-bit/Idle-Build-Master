@@ -1,3 +1,4 @@
+using System.Globalization;
 using IBM.Application;
 using TMPro;
 using UnityEngine;
@@ -5,12 +6,13 @@ using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
+    public interface IDailyRewardCountdownPort {long? SecondsUntilDailyReset {get;}}
     public sealed partial class ShopPanel
     {
         RectTransform offersRoot,storeViewport;
         ScrollRect storeScroll;
         Button dailyFree,dailyAd,dailyAbandon;
-        TMP_Text dailyFreeText,dailyAdText,dailyState;
+        TMP_Text dailyFreeText,dailyAdText,dailyState,dailyTimer;
         static string Daily(string key)=>GameLocalization.Text("daily."+key);
         IRewardsScreenPort DailyPort=>port as IRewardsScreenPort;
 
@@ -54,7 +56,9 @@ namespace IBM.Presentation.UI
             dailyFree=Tile(false,0,out dailyFreeText);dailyAd=Tile(true,193,out dailyAdText);
             dailyFree.onClick.AddListener(()=>DailyPort?.ClaimDaily(1));
             dailyAd.onClick.AddListener(()=>{if(port.ReadAdvertisements().Pending)port.CheckAd();else DailyPort?.ClaimDaily(2);});
-            dailyState=DesignLabel(root,"Status","",0,278,374,13,"3B2A2B",true);dailyState.enableAutoSizing=true;dailyState.fontSizeMin=10;dailyState.fontSizeMax=13;
+            dailyState=DesignLabel(root,"Status","",0,274,374,12,"3B2A2B",true);dailyState.enableAutoSizing=true;dailyState.fontSizeMin=10;dailyState.fontSizeMax=12;
+            dailyTimer=DesignLabel(root,"DailyResetTimer","",0,291,374,15,"3B2A2B",true);
+            dailyTimer.enableAutoSizing=true;dailyTimer.fontSizeMin=11;dailyTimer.fontSizeMax=15;
             dailyAbandon=MakeButton("AbandonDaily",root,out var abandonText);DesignRect((RectTransform)dailyAbandon.transform,193,302,181,32);
             abandonText.text=Daily("abandon");abandonText.fontSizeMin=12;abandonText.fontSizeMax=18;
             dailyAbandon.onClick.AddListener(()=>port.AbandonAd());
@@ -73,7 +77,10 @@ namespace IBM.Presentation.UI
             RewardNotification.Set(dailyAd.transform.parent,"DailyRewardNotification",r.LoginEligible&&!pending&&dailyAd.interactable,14);
             dailyAbandon.gameObject.SetActive(pending&&ads.Attempt.Placement=="daily.crystals");dailyAbandon.interactable=pending&&ads.Attempt.CanAbandon;
             storeRows.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,dailyAbandon.gameObject.activeSelf?1002:956);
-            dailyState.text=pending?Daily("pending"):!string.IsNullOrEmpty(DailyPort.RewardsError)?Daily("time.required"):!port.AdAvailable&&!r.ActiveClaimed?Daily("unavailable"):!string.IsNullOrEmpty(port.AdError)?ErrorText(port.AdError):Daily("utc");
+            long? remaining=(port as IDailyRewardCountdownPort)?.SecondsUntilDailyReset;
+            dailyTimer.text=remaining.HasValue?string.Format(Daily("reset.in"),
+                string.Format(CultureInfo.InvariantCulture,"{0:00}:{1:00}:{2:00}",remaining.Value/3600,remaining.Value/60%60,remaining.Value%60)):Daily("utc");
+            dailyState.text=pending?Daily("pending"):!string.IsNullOrEmpty(DailyPort.RewardsError)?Daily("time.required"):!port.AdAvailable&&!r.ActiveClaimed?Daily("unavailable"):!string.IsNullOrEmpty(port.AdError)?ErrorText(port.AdError):"";
         }
         void RefreshTreasuryNotification()
         {

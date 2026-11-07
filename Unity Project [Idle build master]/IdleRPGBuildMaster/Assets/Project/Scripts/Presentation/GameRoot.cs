@@ -105,10 +105,10 @@ namespace IBM.Presentation
 
         public CommandResult Execute(GameCommand command)
         {
-            bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement) ||
+            bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement||start.Placement==RefundResetUpgradesCommand.AdPlacement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
-            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand);
+            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand);
         }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)

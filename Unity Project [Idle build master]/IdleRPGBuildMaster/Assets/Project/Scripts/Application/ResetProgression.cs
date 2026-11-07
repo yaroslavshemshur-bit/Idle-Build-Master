@@ -35,11 +35,11 @@ namespace IBM.Application
             new ResetUpgradeDefinition("item-stats",10,2,"always"),
             new ResetUpgradeDefinition("str",25,5,"boss1"), new ResetUpgradeDefinition("vit",25,5,"boss1"),
             new ResetUpgradeDefinition("agi",25,5,"boss1"), new ResetUpgradeDefinition("dex",25,5,"boss1"),
+            new ResetUpgradeDefinition("regen",100,10,"downed"),
             new ResetUpgradeDefinition("choices",500,1000,"boss1",4),
             new ResetUpgradeDefinition("powers",10000,100000,"reset"),
             new ResetUpgradeDefinition("compression",250,50,"boss2",9),
             new ResetUpgradeDefinition("equipment",GameNumber.FromInt64(1000),GameNumber.Create(15,-1),"equipment",40),
-            new ResetUpgradeDefinition("regen",100,10,"downed"),
             new ResetUpgradeDefinition("overkill",10000,10,"boss3",299),
             new ResetUpgradeDefinition("limit",100000,100,"overkill",98),
             new ResetUpgradeDefinition("amp.str",1000000,50,"boss4"),
@@ -160,6 +160,14 @@ namespace IBM.Application
         public PurchaseResetUpgradeCommand(string op,long revision,string run,string id,int batch,int level):base(op,revision)
         {RunId=run;Id=id;Batch=batch;ExpectedLevel=level;}
     }
+    public sealed class RefundResetUpgradesCommand:GameCommand
+    {
+        public const int CrystalPrice=10;
+        public const string AdPlacement="reset.refund";
+        public string RunId {get;}
+        public RefundResetUpgradesCommand(string op,long revision,string runId):base(op,revision)
+        {RunId=runId;}
+    }
     public sealed partial class GameSession
     {
         ResetScreenSnapshot resetSnapshot;
@@ -172,6 +180,53 @@ namespace IBM.Application
             resetSnapshotRevision = _state.Revision;
             return resetSnapshot;
         }
+        string ValidateResetRefund(GameState draft,string runId)
+        {
+            if(draft.Run.RunId!=runId)return "StaleResetUpgrade";
+            if(draft.Offline.Suspended)return "OfflineSettlementRequired";
+            if(HasPendingResetPurchase)return "ResetCalculationPending";
+            foreach(long level in draft.Account.ResetUpgrades.Values)
+                if(level>0)return null;
+            return "NoResetUpgrades";
+        }
+
+        string RefundResetUpgrades(GameState draft,string runId,IEquipmentTransitionPolicy transition,bool payWithCrystals)
+        {
+            var reason=ValidateResetRefund(draft,runId);
+            if(reason!=null)return reason;
+            var account=draft.Account;
+            var rewards=account.Rewards;
+            int price=RefundResetUpgradesCommand.CrystalPrice;
+            if(payWithCrystals&&account.Advertisements.PendingFor(RefundResetUpgradesCommand.AdPlacement))return "AdPending";
+            if(payWithCrystals&&rewards.Balance<price)return "InsufficientCrystals";
+            bool live=RequiresBuildTransition(draft.Combat);
+            if(live&&transition==null)return "LiveBuildPolicyRequired";
+
+            try
+            {
+                var refund=GameNumber.Zero;
+                foreach(var upgrade in account.ResetTuning.Upgrades)
+                {
+                    int level=ResetRules.Level(account,upgrade.Id);
+                    if(level==0)continue;
+                    var total=ResetRules.BeginTotal(upgrade,0,level);
+                    while(!total.IsComplete)total.Advance(256);
+                    refund=refund.Add(total.Cost);
+                }
+                account.ResetPoints=account.ResetPoints.Add(refund);
+            }
+            catch(ArithmeticException){return "PriceOutOfRange";}
+
+            if(payWithCrystals)
+            {
+                rewards.Balance=AccountRewards.Debit(rewards.Balance,price);
+                rewards.CrystalsSpent=Math.Min(rewards.CrystalsSpent,long.MaxValue-price)+price;
+            }
+            account.ResetUpgrades.Clear();
+            if(live)transition.Apply(_state.Copy(),draft,RefundResetUpgradesCommand.AdPlacement);
+            return null;
+        }
+
         string PurchaseReset(GameState draft,PurchaseResetUpgradeCommand command,IEquipmentTransitionPolicy transition,BalanceCatalog balance)
         {
             var d=draft.Account.ResetTuning.Find(command.Id);
@@ -206,7 +261,7 @@ namespace IBM.Application
     {
         public readonly string RunId,Context;
         public readonly GameNumber Balance,Reward;
-        public readonly bool CanReset;
+        public readonly bool CanReset,RefundAdPending;
         public readonly string PendingUpgradeId;
         public readonly IReadOnlyList<ResetUpgradeSnapshot> Upgrades;
         private readonly ResetTuning tuning;
@@ -216,7 +271,8 @@ namespace IBM.Application
             var account = state.Account;
             if (tuning != account.ResetTuning || RunId != state.Run.RunId ||
                 Balance != account.ResetPoints || CanReset != account.ResetUnlocked ||
-                PendingUpgradeId != pendingUpgradeId || Reward != ResetRules.Reward(state)) return false;
+                PendingUpgradeId != pendingUpgradeId || Reward != ResetRules.Reward(state) ||
+                RefundAdPending != account.Advertisements.PendingFor(RefundResetUpgradesCommand.AdPlacement)) return false;
             foreach (var row in Upgrades)
                 if (!row.Matches(account, state.Run)) return false;
             return true;
@@ -228,7 +284,8 @@ namespace IBM.Application
             PendingUpgradeId=pendingUpgradeId;
             RunId=s.Run.RunId;Balance=s.Account.ResetPoints;Reward=ResetRules.Reward(s);
             CanReset=s.Account.ResetUnlocked;var rows=new List<ResetUpgradeSnapshot>();
-            string key=RunId+":"+Balance+":"+Reward+":"+CanReset+":"+pendingUpgradeId;
+            RefundAdPending=s.Account.Advertisements.PendingFor(RefundResetUpgradesCommand.AdPlacement);
+            string key=RunId+":"+Balance+":"+Reward+":"+CanReset+":"+pendingUpgradeId+":"+RefundAdPending;
             foreach(var d in s.Account.ResetTuning.Upgrades){var r=new ResetUpgradeSnapshot(s.Account,d,s.Run);rows.Add(r);key+=":"+r.Level+":"+r.Accessible+":"+r.StatPurchases;}
             Context=key;Upgrades=rows.AsReadOnly();
         }

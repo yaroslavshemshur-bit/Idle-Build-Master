@@ -1480,15 +1480,16 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 draft.Account.Shop.NoAdsOwned=true;
                 return null;
             }
-            if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart);
+            if(command is StartAdvertisementCommand adStart)return StartAdvertisement(draft,adStart,equipmentTransition);
             if(command is ExpireCombatBoostCommand boostTime)return ExpireCombatBoost(draft,boostTime);
-            if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad);
+            if(command is AdvertisementCommand ad)return ApplyAdvertisement(draft,ad,equipmentTransition);
             if(command is ClaimOfflineRewardCommand offlineClaim)return ClaimOfflineReward(draft,offlineClaim);
             if(command is RewardTimeCommand rewardTime)return ApplyRewardTime(draft,rewardTime);
             if(command is FarmStageCommand farmStage)return FarmStage(draft,farmStage,purchaseBalance);
             if(command is ConfirmResetCommand confirmedReset)
                 return draft.Account.Advertisements.Pending?"AdPending":draft.Account.Advertisements.Offer!=null?"OfflineRewardPending":ConfirmReset(draft,confirmedReset,purchaseBalance);
             if(command is AcknowledgeResetResultCommand receipt)return AcknowledgeReset(draft,receipt);
+            if(command is RefundResetUpgradesCommand refund)return RefundResetUpgrades(draft,refund.RunId,equipmentTransition,true);
             if(command is PurchaseResetUpgradeCommand resetPurchase)return PurchaseReset(draft,resetPurchase,equipmentTransition,purchaseBalance);
             if(command is ResolveEquipmentCommand decision)return ResolveEquipment(draft,decision,equipmentTransition);
             if(command is ClaimCollectionCommand claim)return Claim(draft,claim,primaryStatTransition,purchaseBalance);

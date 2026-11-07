@@ -17,7 +17,7 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
@@ -37,6 +37,11 @@ namespace IBM.Presentation.UI
         public string ReviveTarget=>root.Session?.ReviveTarget;
         public bool ReviveAvailable=>ReviveTarget!=null && root.Advertisements?.Available==true &&
             !root.Advertisements.Busy && !root.ReadConfirmedAdvertisements().Pending;
+        public long CrystalBalance=>ReadRewards().Balance;
+        public bool AdvertisementBusy=>root.Advertisements?.Busy==true;
+        public CommandResult RefundResetUpgrades(string runId)=>
+            Execute(new RefundResetUpgradesCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,runId));
+        public void StartResetRefundAdvertisement()=>root.StartResetRefundAdvertisement();
         public void StartReviveAdvertisement()=>root.StartReviveAdvertisement();
         public long CombatBoostExpiresUtcTicks=>root.Session?.CombatBoostExpiresUtcTicks??0;
         public long CombatBoostUtcTicks=>DateTime.UtcNow.Ticks;
@@ -49,6 +54,7 @@ namespace IBM.Presentation.UI
         public AccountRewards ReadRewards()=>root.ReadConfirmedRewards();
         public CommandResult ClaimDeveloperGift()=>Execute(new ClaimDeveloperGiftCommand(Guid.NewGuid().ToString("N"),root.CommandRevision));
         public long DisplayActiveTicks=>root.Rewards==null?ReadRewards().ActiveTicks:root.Rewards.DisplayActiveTicks;
+        public long? SecondsUntilDailyReset=>root.Rewards?.SecondsUntilDailyReset;
         public string RewardsError=>root.Rewards?.Error;
         public bool RewardsBusy=>root.Rewards?.Busy??false;
         public void ClaimDaily(int kind)=>root.Rewards?.Claim(kind);
