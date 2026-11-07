@@ -35,6 +35,7 @@ namespace IBM.Presentation.UI
         Button refundCrystals,refundAd;
         Image refundCrystalIcon,refundVideoIcon;
         const float RefundHeight=136,RefundSpace=148;
+        const float RefundButtonGap=20,RefundButtonEndInset=24,RefundButtonVerticalInset=20;
         readonly List<ResetUpgradeRowView> rows=new List<ResetUpgradeRowView>();
         bool dirty=true,resetPosition;
         Vector2 lastSize;
@@ -97,8 +98,8 @@ namespace IBM.Presentation.UI
             refundBanner=plate.rectTransform;
             refundTitle=RefundLabel("Title",refundBanner,44,TextAlignmentOptions.MidlineLeft,.03f,.51f,.56f,.91f);
             refundDescription=RefundLabel("Description",refundBanner,34,TextAlignmentOptions.MidlineLeft,.03f,.09f,.56f,.51f);
-            refundCrystals=RefundButton("RefundWithCrystals",.57f,.72f,"crystal",out refundPrice,out refundCrystalIcon);
-            refundAd=RefundButton("RefundWithAd",.735f,.99f,null,out refundAdCaption,out refundVideoIcon);
+            refundCrystals=RefundButton("RefundWithCrystals",.56f,.73f,0,RefundButtonGap/2,"crystal",out refundPrice,out refundCrystalIcon);
+            refundAd=RefundButton("RefundWithAd",.73f,1,RefundButtonGap/2,RefundButtonEndInset,null,out refundAdCaption,out refundVideoIcon);
             refundVideoIcon.sprite=Resources.Load<Sprite>("OfflineRewardB/RewardedVideo");
             refundCrystals.onClick.AddListener(()=>
             {
@@ -137,10 +138,13 @@ namespace IBM.Presentation.UI
             refundCrystals.interactable=canAbandon||ready&&!pending&&actions.CrystalBalance>=RefundResetUpgradesCommand.CrystalPrice;
             refundAd.interactable=!actions.AdvertisementBusy&&(pending||ready&&!ads.Pending&&actions.AdAvailable);
         }
-        Button RefundButton(string name,float left,float right,string iconId,out TMP_Text caption,out Image icon)
+        Button RefundButton(string name,float left,float right,float leftInset,float rightInset,
+            string iconId,out TMP_Text caption,out Image icon)
         {
             var face=RefundArt(name,refundBanner,catalog.shared.Sprite("owner.gold"));
-            LowerWindowLayout.Bounds(face.rectTransform,left,.12f,right,.88f);
+            LowerWindowLayout.Bounds(face.rectTransform,left,0,right,1);
+            face.rectTransform.offsetMin=new Vector2(leftInset,RefundButtonVerticalInset);
+            face.rectTransform.offsetMax=new Vector2(-rightInset,-RefundButtonVerticalInset);
             face.raycastTarget=true;
             var button=face.gameObject.AddComponent<Button>();
             button.targetGraphic=face;
