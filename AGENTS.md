@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Баланс 7 ноября — кандидат и сборки
+
+На feature/november07-balance реализован согласованный пакет EXP x80, суммирования процентов экипировки, новых пулов аффиксов и двух фиксируемых случайных сил каждого босса. Исправлена компенсация сил бюджетом endless и показ итоговых первичных статов врага. Runtime-коммит 4e9ac7d; контракт, 2479 целевых проверок (все79 сил), ограничения проверки и сведения о Windows/Android — Docs/IterationNov/BalanceNov07/. Новый профиль saves-balance-nov07-v1 / Schema12 без миграции согласован владельцем. Feature не объединена в dev; Play Mode, физические устройства и длительный балансный прогон этим пакетом не заявлены.
+
 ## Свежие Development-сборки и иконка — 2026-11-07
 
 По прямому запросу владельца установлена присланная иконка Reborn Stronger и собраны Windows x64 Mono / Android ARM64 IL2CPP из dev 175273f. Обе сборки Succeeded с 0 ошибок; ZIP CRC, Development DLL, APK v2-подпись и фактически выбранные значки проверены. Поставка — Builds/Development-Nov07/, отчёт и SHA256 — Docs/IterationNov/November07Builds/Builds.txt / Builds.json. Android package — com.holysheep.rebornstronger, minSdk26/targetSdk36. Старые сборки не удалены; новые player/device-запуски не заявлены.

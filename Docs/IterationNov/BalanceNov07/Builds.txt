@@ -1,0 +1,36 @@
+Баланс 7 ноября — готовая поставка
+
+Ветка: feature/november07-balance, от dev e3b4235.
+Исходный runtime обеих сборок: 4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd.
+Merge и push не выполнялись. Последующий отчётный коммит не меняет runtime.
+
+Windows x64 Mono Development, Unity6000.6.5f1:
+Builds/Balance-Nov07/RebornStronger-Windows-Development.zip
+204329127 bytes; SHA256 f113f3d508fc860acf599560a04aa3b979a5c9aa8047b469589d93faa5745dec
+Succeeded, 0 ошибок / 7 предупреждений, 54.40с.
+ZIP CRC всех366 записей OK; UnityPlayer.dll соответствует Development Mono.
+Распаковать полностью и запустить Launch-Development.cmd.
+Он использует отдельную папку Profile рядом с EXE; есть ещё3 отдельных профиля.
+
+Android ARM64 IL2CPP Development, Unity6000.6.5f1:
+Builds/Balance-Nov07/RebornStronger-Android-Development.apk
+200676448 bytes; SHA256 f30dcccf582bda61d81da31b4d51d61e0ee0cec3dfbd0615958bc10b494569e7
+Succeeded, 0 ошибок / 11 предупреждений, 366.95с.
+APK CRC всех834 записей OK; apksigner verify: v2 true, Android Debug.
+Package com.holysheep.rebornstronger; minSdk26 / targetSdk36; arm64-v8a; debuggable.
+Утверждённая иконка из предыдущей поставки сохранена в настройках проекта.
+
+Сырой BuildReport и параметры упаковки сохранены рядом в *Verification.json.
+Предупреждения включают существующий RuntimePipelineConfig, устаревший
+DEVELOPMENT_BUILD, старую версию font importer и сообщения IL2CPP о крупных
+методах TMP. Полный текст не скрыт: см. платформенные BuildVerification.json.
+
+Проверки: 2479 целевых assertions; все79 сил в отдельных коротких боях врагов,
+формулы, генерация аффиксов, фиксация сил боссов, сохранение/продолжение.
+Unity recompile: 0 ошибок / 0 предупреждений.
+Подробности реализации и границы проверки: Delivery.txt, Scope.txt, Checks.txt.
+Play Mode, запуск готовых игроков и физический Android здесь не проверялись.
+Длительный баланс и все комбинации сил не проверялись.
+
+По согласованию сейвы не мигрируются: Schema12, saves-balance-nov07-v1.
+Старые файлы сохранений не удалены и не загружаются новым профилем.

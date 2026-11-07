@@ -1,0 +1,12 @@
+{
+  "file": "RebornStronger-Windows-Development.zip",
+  "bytes": 204329127,
+  "sha256": "f113f3d508fc860acf599560a04aa3b979a5c9aa8047b469589d93faa5745dec",
+  "zipEntries": 366,
+  "zipCrc": "OK",
+  "unityDevelopmentMono": true,
+  "sourceCommit": "4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd",
+  "buildErrors": 0,
+  "buildWarnings": 7,
+  "buildSeconds": 54.398141599999995
+}

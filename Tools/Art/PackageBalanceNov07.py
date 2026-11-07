@@ -22,7 +22,7 @@ if mode=='windows':
         profile='Profile'+suffix.replace('-Profile','')
         launcher=folder/('Launch-Development'+suffix+'.cmd')
         launcher.write_bytes(('@echo off\r\ncd /d "%~dp0"\r\nstart "" "%~dp0'+player.name+'" --ibm-save-directory "%~dp0'+profile+'" -logFile "%~dp0Player'+suffix+'.log"\r\n').encode('ascii'))
-    (folder/'README.txt').write_text('Reborn Stronger: Idle RPG — Windows x64 Development\nExtract the whole archive, then run Launch-Development.cmd.\nIt uses an isolated Profile folder next to the EXE.\nAlternative launchers use separate Profile-1/2/3 folders.\nSource dev: '+verification['sourceCommit']+'\n',encoding='utf-8')
+    (folder/'README.txt').write_text('Reborn Stronger: Idle RPG — Windows x64 Development\nExtract the whole archive, then run Launch-Development.cmd.\nIt uses an isolated Profile folder next to the EXE.\nAlternative launchers use separate Profile-1/2/3 folders.\nSource feature/november07-balance: '+verification['sourceCommit']+'\n',encoding='utf-8')
     artifact=output/'RebornStronger-Windows-Development.zip'
     with zipfile.ZipFile(artifact,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
         for file in sorted(folder.rglob('*')):

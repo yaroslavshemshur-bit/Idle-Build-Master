@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "target": "StandaloneWindows64",
+  "sourceCommit": "4e9ac7d93c6a05a7306ea1058bf8cbd41121c5fd",
+  "packageId": "com.holysheep.rebornstronger",
+  "product": "Reborn Stronger: Idle RPG",
+  "text": "Готово: W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Builds\\Balance-Nov07\\Windows\\20261107-054236-576da3\\IdleBuildMaster.exe",
+  "outputPath": "W:/Projects Ya/Idle Build Master/Idle-Build-Master/Builds/Balance-Nov07/Windows/20261107-054236-576da3/IdleBuildMaster.exe",
+  "totalSize": 644721533,
+  "totalErrors": 0,
+  "totalWarnings": 7,
+  "seconds": 54.398141599999995,
+  "errors": [],
+  "warnings": [
+    "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.",
+    "Assets\\Project\\Scripts\\Application\\GameSession.cs(491,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Application\\GameSession.cs(1524,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\DevelopmentTools.cs(1,30): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs(18,21): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\ShopRuntime.cs(30,21): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details.",
+    "Assets\\Project\\Scripts\\Presentation\\UI\\SettingsWindowPresenter.cs(54,39): warning UAC0009: DEVELOPMENT_BUILD preprocessor directive has been deprecated. Please use one of the managed code variant directives (such as DEBUG, UNITY_ENABLE_CHECKS or UNITY_INCLUDE_INSTRUMENTATION) if different code paths are desired for different managed code variants. Checking for development build is possible at runtime using Debug.isDebugBuild. See the Conditional Compilation manual page for more details."
+  ]
+}
