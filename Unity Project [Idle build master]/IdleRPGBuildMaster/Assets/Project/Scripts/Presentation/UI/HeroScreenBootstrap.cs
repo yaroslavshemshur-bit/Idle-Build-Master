@@ -23,6 +23,7 @@ namespace IBM.Presentation.UI
             }
             presenter.Bind(new HeroScreenPort(gameRoot));
             gameObject.AddComponent<GameplayViewPersistence>().Initialize(presenter,gameRoot);
+            presenter.BindTutorial(gameRoot);
         }
     }
 }

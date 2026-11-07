@@ -238,7 +238,7 @@ namespace IBM.Presentation.UI
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
         private void OnEnable() {GameLocalization.Changed+=LanguageChanged;EnableMotion();}
-        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();}
+        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();if(tutorialRoot!=null)ChangeGuide(Guide.None);}
         private void LanguageChanged()
         {
             // Static catalog labels update in the same event. Refresh dynamic fields
@@ -281,7 +281,7 @@ namespace IBM.Presentation.UI
                 ShowPanel((GameplayPanel)SelectedTab,worldReturnSwap);
                 view.panel.gameObject.SetActive(false);view.equipment?.gameObject.SetActive(false);view.equipmentSwap?.gameObject.SetActive(false);
                 view.powersBrowser?.gameObject.SetActive(false);view.reset?.gameObject.SetActive(false);view.resetFlow?.ShowInResetTab(false);view.collections?.gameObject.SetActive(false);
-                shop?.SetVisible(false);shop?.CloseOverlays();view.world.transform.SetAsLastSibling();view.world.gameObject.SetActive(true);view.world.OpenCurrent();HighlightWorld(true);return;
+                shop?.SetVisible(false);shop?.CloseOverlays();view.world.transform.SetAsLastSibling();view.world.gameObject.SetActive(true);view.world.OpenCurrent();OpenTutorialStages();HighlightWorld(true);return;
             }
             if(WorldRequested!=null){WorldRequested.Invoke();return;}
             Show(catalog.Text("world"),catalog.Text("world.info"));
@@ -489,7 +489,7 @@ namespace IBM.Presentation.UI
         private void PrepareReset()
         {
             if(InputBusy()||!(port is IResetScreenPort reset)||!reset.ReadResetScreen().CanReset)return;
-            if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();return;}
+            if(view.resetFlow!=null&&port is IResetPreparationScreenPort){view.resetFlow.OpenPreparation();UpdateTutorialPause();return;}
             if(ResetPreparationRequested!=null)ResetPreparationRequested.Invoke();
             else Show(catalog.Text("reset.prepare"),catalog.Text("reset.preparation.pending"));
         }
@@ -508,6 +508,7 @@ namespace IBM.Presentation.UI
             view.reset?.RefreshFromPort();
             var resetWasActive=view.resetFlow?.Active==true;view.resetFlow?.RefreshFromPort();
             if(!resetWasActive&&view.resetFlow?.Phase==ResetFlowPhase.Result&&model.PowerOffer.Count==0)ShowPanel(GameplayPanel.Reset);
+            UpdateTutorial();
             view.location.text=catalog.Text(model.LocationId);
             view.stage.text=CombatHeaderView.StageLabel(catalog.Text("stage"),model.LocationId,model.Stage);
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
@@ -531,13 +532,13 @@ namespace IBM.Presentation.UI
             {var p=model.Purchases[i];view.statValues[i].text=UiNumber.Format(p.Value);view.statGains[i].text="+"+UiNumber.Format(p.Gain);
              var pending=(port as IStatBatchPurchasePort)?.PendingStatPurchase;
              view.statPrices[i].text=pending==p.Stat?"...":UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
-             view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1;}
+             view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1&&guide!=Guide.Stats;}
             var d=model.Derived;
             var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
-            if(model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey && shop?.HasOpenOverlay!=true)PowerChoice();
+            if(AllowsAutomaticPowerChoice && model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey && shop?.HasOpenOverlay!=true)PowerChoice();
             else if(model.PowerOffer.Count==0 && choiceDialog)
             {
                 choiceDialog=false;browsingChoicePowers=false;selectedPower=null;powerInfoId=null;offerKey="";SetPowerInfo(false);
@@ -682,6 +683,7 @@ namespace IBM.Presentation.UI
         }
         private void LateUpdate()
         {
+            RenderTutorial();
             TickSlashes();
             TickFalls();
             combatFeedback?.RestoreCamera();
@@ -740,6 +742,6 @@ namespace IBM.Presentation.UI
             return RectTransformUtility.ScreenPointToWorldPointInRectangle(view.actorHudLayer,worldCamera.WorldToScreenPoint(position),uiCamera,out point);
         }
         public bool IsHeroActor(ulong id)=>actors.TryGetValue(id,out var actor)&&actor.data.Hero;
-        private void OnDestroy(){DestroyMotion();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
+        private void OnDestroy(){UnbindTutorial();DestroyMotion();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }
