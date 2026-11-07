@@ -17311,7 +17311,6 @@
     {"key": "shop.finds.owned", "text": "Comprado"},
     {"key": "stat.minimum.before.replacement", "text": "Dano mínimo antes da substituição por uma habilidade"},
     {"key": "stat.maximum.floor", "text": "O dano máximo não pode ficar abaixo do dano mínimo final."},
-    {"key":"tutorial.paused","text":"Combate pausado"},
     {"key":"tutorial.understood","text":"Entendi"},
     {"key":"tutorial.stats.title","text":"Derrote inimigos e ganhe EXP"},
     {"key":"tutorial.stats.body","text":"Gaste EXP para melhorar seus atributos. Toque em um atributo para ver seu efeito.\nRecomendamos começar pela Força."},

@@ -5966,7 +5966,6 @@
     {"key": "shop.finds.owned", "text": "Куплено"},
     {"key": "stat.minimum.before.replacement", "text": "Минимальный урон до замены умением"},
     {"key": "stat.maximum.floor", "text": "Максимальный урон не может быть ниже итогового минимального урона."},
-    {"key":"tutorial.paused","text":"Бой на паузе"},
     {"key":"tutorial.understood","text":"Понял"},
     {"key":"tutorial.stats.title","text":"Побеждай врагов и получай опыт"},
     {"key":"tutorial.stats.body","text":"Трать опыт на улучшение характеристик. Нажми на характеристику, чтобы узнать, что она даёт.\nДля начала советуем улучшить Силу."},

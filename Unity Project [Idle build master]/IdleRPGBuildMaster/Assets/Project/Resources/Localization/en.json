@@ -5966,7 +5966,6 @@
     {"key": "shop.finds.owned", "text": "Owned"},
     {"key": "stat.minimum.before.replacement", "text": "Minimum damage before skill replacement"},
     {"key": "stat.maximum.floor", "text": "Maximum damage cannot be lower than the final minimum damage."},
-    {"key":"tutorial.paused","text":"Combat paused"},
     {"key":"tutorial.understood","text":"Got it"},
     {"key":"tutorial.stats.title","text":"Defeat enemies to earn EXP"},
     {"key":"tutorial.stats.body","text":"Spend EXP to upgrade your stats. Tap a stat to see what it does.\nWe recommend starting with Strength."},

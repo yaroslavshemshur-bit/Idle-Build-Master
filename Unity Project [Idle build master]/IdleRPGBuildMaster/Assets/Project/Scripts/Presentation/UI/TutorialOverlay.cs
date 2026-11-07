@@ -11,7 +11,9 @@ namespace IBM.Presentation.UI
     internal sealed class TutorialOverlay : MonoBehaviour
     {
         TutorialShade shade;
-        RectTransform card;
+        RectTransform card, titleMark, divider;
+        Image cardBackground;
+        static readonly Color CardInk = new Color32(71, 40, 24, 255);
         TMP_Text title, body;
         Button acknowledge;
         TMP_Text acknowledgeLabel;
@@ -36,12 +38,25 @@ namespace IBM.Presentation.UI
             Stretch(overlay.shade.rectTransform);
             overlay.shade.color = new Color(0, 0, 0, .68f);
             overlay.card = Node("CoachMark", root);
-            var image = overlay.card.gameObject.AddComponent<Image>();
-            image.sprite = Resources.Load<Sprite>("InfoPopup/header_blue");
-            image.type = image.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
-            image.color = new Color(.65f, .71f, .9f);
+            overlay.cardBackground = overlay.card.gameObject.AddComponent<Image>();
+            overlay.cardBackground.sprite = view.reset?.catalog?.rewardBackground ??
+                Resources.Load<Sprite>("InfoPopup/panel_cream");
+            overlay.cardBackground.type = overlay.cardBackground.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
+            if (overlay.cardBackground.sprite == null) overlay.cardBackground.color = new Color32(250, 233, 205, 255);
+            var shadow = overlay.card.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0, 0, 0, .22f);
+            shadow.effectDistance = new Vector2(0, -5);
+            overlay.titleMark = Node("TitleMark", overlay.card);
+            var star = overlay.titleMark.gameObject.AddComponent<UiGlyphGraphic>();
+            star.glyph = UiGlyph.Sparkle;
+            star.color = new Color32(188, 111, 31, 255);
+            star.raycastTarget = false;
             overlay.title = Label("Title", overlay.card, catalog.font);
             overlay.title.fontStyle = FontStyles.Bold;
+            overlay.divider = Node("Divider", overlay.card);
+            var rule = overlay.divider.gameObject.AddComponent<Image>();
+            rule.color = new Color32(210, 157, 83, 150);
+            rule.raycastTarget = false;
             overlay.body = Label("Body", overlay.card, catalog.bodyFont ?? catalog.font);
             var action = Node("Understood", overlay.card);
             var actionImage = action.gameObject.AddComponent<Image>();
@@ -53,7 +68,6 @@ namespace IBM.Presentation.UI
             overlay.acknowledge.onClick.AddListener(() => overlay.onAcknowledge?.Invoke());
             overlay.acknowledgeLabel = Label("Label", action, catalog.font);
             overlay.acknowledgeLabel.alignment = TextAlignmentOptions.Center;
-            overlay.acknowledgeLabel.color = catalog.ink;
             Stretch(overlay.acknowledgeLabel.rectTransform);
             root.gameObject.SetActive(false);
             return overlay;
@@ -125,12 +139,14 @@ namespace IBM.Presentation.UI
             float width = lastWidth * (bottom || abovePanel ? .93f : .81f);
             float padding = 31 * scale;
             float inner = width - 2 * padding;
-            title.fontSize = 46 * scale;
+            float markSize = 38 * scale;
+            float titleInset = markSize + 14 * scale;
+            title.fontSize = 44 * scale;
             body.fontSize = 39 * scale;
             acknowledgeLabel.fontSize = 41 * scale;
-            float titleHeight = title.GetPreferredValues(title.text, inner, 0).y + 4 * scale;
+            float titleHeight = title.GetPreferredValues(title.text, inner - titleInset, 0).y + 4 * scale;
             float bodyHeight = body.GetPreferredValues(body.text, inner, 0).y + 6 * scale;
-            float gap = 10 * scale;
+            float gap = 18 * scale;
             float actionHeight = acknowledge.gameObject.activeSelf ? 107 * scale : 0;
             float height = 2 * padding + titleHeight + gap + bodyHeight + actionHeight;
             card.anchorMin = card.anchorMax = bottom ? new Vector2(.035f, .017f) :
@@ -138,12 +154,14 @@ namespace IBM.Presentation.UI
             card.pivot = bottom || abovePanel ? Vector2.zero : new Vector2(0, 1);
             card.anchoredPosition = Vector2.zero;
             card.sizeDelta = new Vector2(width, height);
-            Place(title.rectTransform, padding, padding, inner, titleHeight);
+            Place(titleMark, padding, padding + 5 * scale, markSize, markSize);
+            Place(title.rectTransform, padding + titleInset, padding, inner - titleInset, titleHeight);
+            Place(divider, padding, padding + titleHeight + 5 * scale, inner, 2 * scale);
             Place(body.rectTransform, padding, padding + titleHeight + gap, inner, bodyHeight);
             if (actionHeight > 0)
                 Place((RectTransform)acknowledge.transform, width * .49f, height - padding - 83 * scale,
                     width * .45f, 83 * scale);
-            card.GetComponent<Image>().pixelsPerUnitMultiplier = 1 / scale;
+            cardBackground.pixelsPerUnitMultiplier = 1.42f / scale;
         }
 
         static RectTransform Node(string name, Transform parent)
@@ -157,7 +175,7 @@ namespace IBM.Presentation.UI
         {
             var label = Node(name, parent).gameObject.AddComponent<TextMeshProUGUI>();
             label.font = font;
-            label.color = Color.white;
+            label.color = CardInk;
             label.alignment = TextAlignmentOptions.TopLeft;
             label.raycastTarget = false;
             return label;

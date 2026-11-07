@@ -17311,7 +17311,6 @@
     {"key": "shop.finds.owned", "text": "Acheté"},
     {"key": "stat.minimum.before.replacement", "text": "Dégâts minimums avant remplacement par une compétence"},
     {"key": "stat.maximum.floor", "text": "Les dégâts maximum ne peuvent pas être inférieurs au minimum final."},
-    {"key":"tutorial.paused","text":"Combat en pause"},
     {"key":"tutorial.understood","text":"Compris"},
     {"key":"tutorial.stats.title","text":"Bats des ennemis pour gagner de l’EXP"},
     {"key":"tutorial.stats.body","text":"Dépense ton EXP pour améliorer tes caractéristiques. Touche une caractéristique pour voir son effet.\nCommence de préférence par la Force."},

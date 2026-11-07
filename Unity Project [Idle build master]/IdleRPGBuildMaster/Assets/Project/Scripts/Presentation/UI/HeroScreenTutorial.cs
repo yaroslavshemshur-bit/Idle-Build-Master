@@ -319,8 +319,6 @@ namespace IBM.Presentation.UI
                 .Replace("{farm}", GameLocalization.Text("world.farm"))
                 .Replace("{reset}", GameLocalization.Text("tab.3"))
                 .Replace("{prepare}", GameLocalization.Text("reset.prepare"));
-            if (tutorialRoot.TutorialCombatPaused)
-                title = GameLocalization.Text("tutorial.paused") + "\n" + title;
             tutorialOverlay.Show(title, body, tutorialVisible, tutorialInput, tutorialCovered, bottom, overPanel,
                 acknowledge ? GameLocalization.Text("tutorial.understood") : null, AcknowledgePointsTutorial);
         }

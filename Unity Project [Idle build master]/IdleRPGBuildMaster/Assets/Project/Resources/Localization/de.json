@@ -17311,7 +17311,6 @@
     {"key": "shop.finds.owned", "text": "Gekauft"},
     {"key": "stat.minimum.before.replacement", "text": "Minimalschaden vor Ersetzung durch eine Fähigkeit"},
     {"key": "stat.maximum.floor", "text": "Der Maximalschaden kann nicht unter dem endgültigen Mindestschaden liegen."},
-    {"key":"tutorial.paused","text":"Kampf pausiert"},
     {"key":"tutorial.understood","text":"Verstanden"},
     {"key":"tutorial.stats.title","text":"Besiege Gegner und sammle EP"},
     {"key":"tutorial.stats.body","text":"Gib EP aus, um Attribute zu verbessern. Tippe ein Attribut an, um seine Wirkung zu sehen.\nWir empfehlen, mit Stärke zu beginnen."},

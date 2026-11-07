@@ -17311,7 +17311,6 @@
     {"key": "shop.finds.owned", "text": "購入済み"},
     {"key": "stat.minimum.before.replacement", "text": "スキルによる置き換え前の最小ダメージ"},
     {"key": "stat.maximum.floor", "text": "最大ダメージは最終的な最小ダメージを下回りません。"},
-    {"key":"tutorial.paused","text":"戦闘一時停止中"},
     {"key":"tutorial.understood","text":"わかった"},
     {"key":"tutorial.stats.title","text":"敵を倒して経験値を獲得"},
     {"key":"tutorial.stats.body","text":"経験値でステータスを強化できる。ステータスをタップすると効果が分かる。\nまずは筋力の強化がおすすめ。"},

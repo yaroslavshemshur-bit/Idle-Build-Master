@@ -17311,7 +17311,6 @@
     {"key": "shop.finds.owned", "text": "已购买"},
     {"key": "stat.minimum.before.replacement", "text": "技能替换前的最小伤害"},
     {"key": "stat.maximum.floor", "text": "最大伤害不会低于最终最小伤害。"},
-    {"key":"tutorial.paused","text":"战斗已暂停"},
     {"key":"tutorial.understood","text":"明白了"},
     {"key":"tutorial.stats.title","text":"击败敌人，获得经验"},
     {"key":"tutorial.stats.body","text":"用经验提升属性。点击属性即可查看效果。\n建议先提升力量。"},
