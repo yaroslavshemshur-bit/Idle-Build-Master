@@ -112,7 +112,7 @@ namespace IBM.Tests.EditMode
             Assert.That(killed.Combat.ExpCreditedEnemies.Count,Is.EqualTo(1));
             Assert.That(killed.Run.Exp,Is.EqualTo(fixture.Catalog.Encounters[killed.Combat.EncounterId].ExpBudget));
             var restored=fixture.Reload(killed);
-            session=new GameSession(restored,fixture.Catalog);
+            session=new GameSession(restored,fixture.Catalog,fixture.Binding.ResetTuning);
             Assert.That(session.ResolveEncounterClear(fixture.Rewards).ExpGranted,Is.EqualTo(GameNumber.Zero));
             Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(killed.Run.Exp));
         }
@@ -191,7 +191,7 @@ namespace IBM.Tests.EditMode
             Assert.That(moved.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Downed));
             Assert.That(moved.Combat.Actors[0].Hp,Is.EqualTo(hero.Hp));
             Assert.That(moved.Combat.PendingEvents.Single().Due,Is.EqualTo(due));
-            session=new GameSession(moved,fixture.Catalog);var loop=fixture.Loop(session);
+            session=new GameSession(moved,fixture.Catalog,fixture.Binding.ResetTuning);var loop=fixture.Loop(session);
             loop.Advance(SimDuration.FromSeconds(10000));
             var recovered=session.CaptureAtSafePoint();
             Assert.That(recovered.Combat.Actors[0].Life,Is.EqualTo(ActorLifeState.Alive));

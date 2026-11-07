@@ -9,6 +9,7 @@ namespace IBM.Application
     public sealed class AccountState
     {
         public string ProfileId { get; }
+        public TutorialProgress Tutorial { get; set; }
         public CollectionHistory CollectionHistory {get;internal set;}=new CollectionHistory();
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public ShopState Shop {get;internal set;}=new ShopState();
@@ -56,6 +57,7 @@ namespace IBM.Application
             CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             CompletedRunCount = other.CompletedRunCount;
+            Tutorial = other.Tutorial;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
             EndlessBest = other.EndlessBest; SeenEnemyModels.UnionWith(other.SeenEnemyModels);
             TotalHpLost = other.TotalHpLost; DoubleHitEncounters = other.DoubleHitEncounters; StunnedBosses.UnionWith(other.StunnedBosses); InterruptedEnemies.UnionWith(other.InterruptedEnemies); FirstArmoredRun=other.FirstArmoredRun; AccuracyBosses.UnionWith(other.AccuracyBosses);CleanVictories = other.CleanVictories; FirstArmoredWeapon = other.FirstArmoredWeapon; DebuffVictories=other.DebuffVictories;ProgressExpTier=other.ProgressExpTier;
@@ -879,6 +881,13 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             foreach (var option in proposed)
                 if (!allowed.Contains(option) || !unique.Add(option))
                     throw new InvalidOperationException("Offer policy returned an ineligible or duplicate Power.");
+            if (RequiresTutorialPower(draft, milestone.Id) && allowed.Contains(TutorialPower) && !unique.Contains(TutorialPower))
+            {
+                // Keep the production draw and its RNG consumption, reserving one slot for the guide.
+                var tutorialOffer = proposed.ToArray();
+                tutorialOffer[tutorialOffer.Length - 1] = TutorialPower;
+                proposed = tutorialOffer;
+            }
             draft.Run.PendingPowerOffer.AddRange(proposed);
             draft.Run.ActivePowerOfferMilestoneId = milestone.Id;
             draft.Random.Offers.State = random.State;
@@ -1449,6 +1458,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition,out var confirmedTelemetryCost);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
+            draft.Account.Tutorial |= TutorialCompletion(command);
             if (draft.Run.BossWeaponInstance != 0 &&
                 (!draft.Run.EquippedItems.TryGetValue("Weapon", out var currentWeapon) || currentWeapon != draft.Run.BossWeaponInstance))
             {
@@ -1470,6 +1480,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition,out GameNumber confirmedTelemetryCost)
         {
             confirmedTelemetryCost=GameNumber.Zero;
+            if(command is AcknowledgeTutorialCommand tutorial)return AcknowledgeTutorial(draft,tutorial);
             if(command is ClaimDeveloperGiftCommand)return ClaimDeveloperGift(draft);
             if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
@@ -1543,6 +1554,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     !draft.Run.PendingPowerChoiceMilestones.Contains(draft.Run.ActivePowerOfferMilestoneId))
                     return "NoActivePowerOffer";
                 if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
+                if (choice.PowerId != TutorialPower && ReadTutorial().Power) return "TutorialPowerRequired";
                 if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
                 draft.Account.UnlockedPowers.Add(choice.PowerId);

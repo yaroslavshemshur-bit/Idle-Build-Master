@@ -119,7 +119,7 @@ namespace IBM.Application
         private void GeneratePowerOffer()
         {
             var offer=_session.GenerateNextPowerOffer(_offers);
-            if(!offer.Generated)return;
+            if(!offer.Generated || _session.ReadTutorial().Power)return;
             var shop=_session.ReadShop();
             if(!shop.RecallEnabled || string.IsNullOrEmpty(shop.LastPower))return;
             foreach(var option in offer.Options)
