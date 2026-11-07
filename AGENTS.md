@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Правки 7 ноября объединены и проверены в Play Mode
+
+По прямому разрешению владельца готовые power-icon-space-optimization и november07-corrections объединены в dev через 7cf03ea/d47a35f; рабочие настройки названия/Android ID сохранены отдельным 60bae6b. Новый UI локаций показывает реальные ItemLevel/EXP, ожидающий выбор силы не блокирует RP/кристаллы/сам ресет, открытая карточка добычи закреплена. Текущий итог — Docs/IterationNov/November07Corrections/Integration.txt; игровые кадры RU/EN рядом в PlayMode/. Изолированный обычный Play-запуск подтвердил продвижение времени боя и 0 ошибок / 0 предупреждений; scoped Unity проверки и исправления устаревших fixtures отражены в отчёте. Android/device/full-suite-приёмка не заявлена.
+
 ## Барьер принят и Development-сборки обновлены — 2026-11-06
 
 По разрешению владельца барьер объединён в dev (e6a25b2). Бирюзовое покрытие HP справа налево показывает сумму барьеров / maxHP. Вместе со статусами и 35 иконками коллекций поставлены Windows x64 и Android ARM64 Development: Builds/Development-Status-Barrier-Nov06/. Итоги и контрольные суммы — Docs/IterationNov/BarrierOverlay/Builds.txt и Builds.json. Обе сборки Succeeded, ZIP CRC и подпись APK проверены; физический Android не проверялся.

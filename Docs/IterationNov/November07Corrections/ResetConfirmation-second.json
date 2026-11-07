@@ -1,0 +1,315 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 33.57,
+      "summary": {
+        "total": 41,
+        "passed": 40,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.BeforeFirstResetCodecUsesExplicitAbsenceMarkerForUnityEmptyNestedObjects",
+          "Status": "Passed",
+          "Duration": 0.8946707,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.CompactPreparationFitsSafeAreaAndScrollKeepsActionsAndWarningVisible(1206,2622,\"ru\",False)",
+          "Status": "Passed",
+          "Duration": 6.7022187,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.CompactPreparationFitsSafeAreaAndScrollKeepsActionsAndWarningVisible(1206,2622,\"en\",True)",
+          "Status": "Passed",
+          "Duration": 0.7809938,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.CompactPreparationFitsSafeAreaAndScrollKeepsActionsAndWarningVisible(1080,1920,\"ru\",True)",
+          "Status": "Passed",
+          "Duration": 0.8767811,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.CompactPreparationFitsSafeAreaAndScrollKeepsActionsAndWarningVisible(1080,1920,\"en\",False)",
+          "Status": "Passed",
+          "Duration": 0.7053635,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.CompressionIsSampledAtNewRunAndDuplicateSelectionIsRejectedWithinCapacity",
+          "Status": "Passed",
+          "Duration": 0.4796703,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EmptyCarrySlotsAreAllowedAndOwnedPowersStayExcludedFromFixedOffers",
+          "Status": "Passed",
+          "Duration": 0.3681448,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EmptySlotsNeverPromiseRetentionAndInformationTracksCurrentReward",
+          "Status": "Passed",
+          "Duration": 0.7840679,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentTabReturnPreservesSelectionScrollAndRefreshesEquipmentRewardAndChance",
+          "Status": "Passed",
+          "Duration": 0.8521525,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(680,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.6960435,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(1128,\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.7696932,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(680,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.7008305,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentUsesSixReadableRowsWithSeparateChanceColumnAndScrollableLastSlot(1128,\"en\")",
+          "Status": "Passed",
+          "Duration": 0.6826911,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentZeroAndGuaranteedPreserveExactInstancesWithoutNewAcquisition(False)",
+          "Status": "Passed",
+          "Duration": 0.3553764,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquipmentZeroAndGuaranteedPreserveExactInstancesWithoutNewAcquisition(True)",
+          "Status": "Passed",
+          "Duration": 0.5515235,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquippedChancesAndGuaranteedRewardsAreAccurateAndReadOnly(0,\"0%\")",
+          "Status": "Passed",
+          "Duration": 0.8177733,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquippedChancesAndGuaranteedRewardsAreAccurateAndReadOnly(1,\"2%\")",
+          "Status": "Passed",
+          "Duration": 0.753886,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.EquippedChancesAndGuaranteedRewardsAreAccurateAndReadOnly(40,\"80%\")",
+          "Status": "Passed",
+          "Duration": 0.6953294,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.FirstResetPaysOnceUnlocksP004AndPreservesPermanentState",
+          "Status": "Passed",
+          "Duration": 0.3860134,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.FreshValidationRejectsUnrenderedChangesAndInvalidSelectionIsNeverReplaced",
+          "Status": "Passed",
+          "Duration": 0.7901976,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.IntermediateRetentionIsDeterministicIndependentAndDoesNotUseNewSeed",
+          "Status": "Passed",
+          "Duration": 0.5006955,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.InvalidSelectionStaleSummaryAndClosedGateAreAtomicNoOps",
+          "Status": "Passed",
+          "Duration": 0.384332,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.LaterZeroRewardResetRemainsExplicitAndDoesNotAddPoints",
+          "Status": "Passed",
+          "Duration": 0.7610332,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.LegacyConfirmationViewRestoresAsFreshPreparationWithoutPause",
+          "Status": "Passed",
+          "Duration": 0.7354343,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.NewRunHasFreshCombatClocksValidOfflineFallbackAndWorksWithCarriedBuild",
+          "Status": "Passed",
+          "Duration": 0.4351703,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.OutstandingChoiceAllowsResetWithoutGrantingTheUnchosenPower",
+          "Status": "Passed",
+          "Duration": 0.9001122,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PendingDropsAreDiscardedWhileNamedEquipmentUsesSameRetentionAndCollectionRecord",
+          "Status": "Passed",
+          "Duration": 0.3749617,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PeriodicWriteFailureDoesNotRerollResetResult",
+          "Status": "Passed",
+          "Duration": 0.7423929,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PreparationIsReadOnlyAndHpTimeExpDoNotInvalidateConsequences",
+          "Status": "Passed",
+          "Duration": 0.4376488,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PreparationKeepsCombatNavigationAndCommandsRunningWithoutChangingTimescale",
+          "Status": "Passed",
+          "Duration": 0.6840318,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PreparationUsesConsistentTextScaleSquareChecksAndCenteredWrappingPowerRows(\"ru\")",
+          "Status": "Passed",
+          "Duration": 0.7116971,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PreparationUsesConsistentTextScaleSquareChecksAndCenteredWrappingPowerRows(\"en\")",
+          "Status": "Passed",
+          "Duration": 0.7610723,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.PublishingSaveSucceedsEvenWhenOldGenerationCannotBePruned",
+          "Status": "Passed",
+          "Duration": 0.521019,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.RealPortPreparationSelectionAndR02DoNotMutateGameOrRng",
+          "Status": "Passed",
+          "Duration": 0.7613959,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.ReceiptCopiesAreIndependentAndMalformedReceiptCannotReplaceAValidSave",
+          "Status": "Passed",
+          "Duration": 0.378028,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.SaveFailureRollsBackEverythingAndSuccessfulCodecRestoreCannotReplayOrReroll",
+          "Status": "Passed",
+          "Duration": 0.4219268,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.SingleClickPersistsOnceRefreshesPanelsAndRepeatedClickNeverRerollsResult",
+          "Status": "Passed",
+          "Duration": 0.7555182,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.StalePointerRejectsChangedRewardAndKeepsLanguageSelection",
+          "Status": "Passed",
+          "Duration": 0.8626827,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.UnchosenCreditAllowsResetAndLaterZeroRewardResetIsLegal",
+          "Status": "Passed",
+          "Duration": 0.414972,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.ResetConfirmationTests.ZeroCapacityOffersInformationAndDirectResetWithoutFreeSelection",
+          "Status": "Passed",
+          "Duration": 0.736534,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "IBM.Tests.EditMode.SettingsIntegrationTests.FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess",
+          "Status": "Failed",
+          "Duration": 1.2184467,
+          "Message": "Unhandled log message: '[Error] Setting the parent of a transform which resides in a Prefab instance is not possible (GameObject: 'Language_0').'. Use UnityEngine.TestTools.LogAssert.Expect",
+          "StackTrace": "UnityEngine.Transform:SetParent (UnityEngine.Transform,bool)\r\nIBM.Presentation.UI.SettingsWindowPresenter:EnsureLanguageChoices () (at Assets/Project/Scripts/Presentation/UI/SettingsWindowPresenter.cs:141)\r\nIBM.Presentation.UI.SettingsWindowPresenter:Wire () (at Assets/Project/Scripts/Presentation/UI/SettingsWindowPresenter.cs:53)\r\nIBM.Presentation.UI.SettingsWindowPresenter:Open (IBM.Presentation.UI.SettingsRuntime) (at Assets/Project/Scripts/Presentation/UI/SettingsWindowPresenter.cs:42)\r\nIBM.Presentation.UI.HeroScreenPresenter:ShowSettings () (at Assets/Project/Scripts/Presentation/UI/HeroScreenPresenter.cs:257)\r\nUnityEngine.Events.UnityEvent:Invoke ()\r\nIBM.Tests.EditMode.SettingsIntegrationTests:<FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess>b__41_0 (IBM.Presentation.UI.HeroScreenPresenter,IBM.Presentation.GameRoot,IBM.Tests.EditMode.SettingsIntegrationTests/PreferencesStore,IBM.Tests.EditMode.SettingsIntegrationTests/Account,IBM.Tests.EditMode.SettingsIntegrationTests/Saves) (at Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs:386)\r\nIBM.Tests.EditMode.SettingsIntegrationTests:WithUI (System.Action`5<IBM.Presentation.UI.HeroScreenPresenter, IBM.Presentation.GameRoot, IBM.Tests.EditMode.SettingsIntegrationTests/PreferencesStore, IBM.Tests.EditMode.SettingsIntegrationTests/Account, IBM.Tests.EditMode.SettingsIntegrationTests/Saves>,bool) (at Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs:101)\r\nIBM.Tests.EditMode.SettingsIntegrationTests:FinalResetConfirmationRejectsSettingsAndCancelRestoresAccess () (at Assets/Project/Tests/EditMode/SettingsIntegrationTests.cs:380)\r\nSystem.Reflection.MethodBase:Invoke (object,object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])\r\nNUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)\r\nNUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)\r\nUnityEditor.TestTools.TestRunner.Test\r\n\r\n"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

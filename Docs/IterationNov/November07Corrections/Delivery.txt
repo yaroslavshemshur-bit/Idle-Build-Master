@@ -1,3 +1,5 @@
+ОБНОВЛЕНИЕ 7 ноября: пакет объединён в dev, выполнена Unity/Play-проверка. Актуальный итог — Integration.txt.
+
 November07Corrections — передача управляющему, 2026-11-07
 
 Ветка: feature/november07-corrections; база dev b2e515b.

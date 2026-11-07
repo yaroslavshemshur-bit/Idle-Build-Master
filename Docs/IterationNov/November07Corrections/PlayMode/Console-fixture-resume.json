@@ -1,0 +1,312 @@
+{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {
+      "tail": "30",
+      "level": "error"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 2876,
+          "timestampUtc": "2026-11-07T00:15:32.8296664Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2877,
+          "timestampUtc": "2026-11-07T00:15:32.8416683Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2878,
+          "timestampUtc": "2026-11-07T00:15:32.8556716Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2879,
+          "timestampUtc": "2026-11-07T00:15:32.8716768Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2880,
+          "timestampUtc": "2026-11-07T00:15:32.8896799Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2881,
+          "timestampUtc": "2026-11-07T00:15:32.9116861Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2882,
+          "timestampUtc": "2026-11-07T00:15:32.9286906Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2883,
+          "timestampUtc": "2026-11-07T00:15:32.9446928Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2884,
+          "timestampUtc": "2026-11-07T00:15:32.9606944Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2885,
+          "timestampUtc": "2026-11-07T00:15:32.9776996Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2886,
+          "timestampUtc": "2026-11-07T00:15:32.9967034Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2887,
+          "timestampUtc": "2026-11-07T00:15:33.015436Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2888,
+          "timestampUtc": "2026-11-07T00:15:33.0334396Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2889,
+          "timestampUtc": "2026-11-07T00:15:33.0824662Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2890,
+          "timestampUtc": "2026-11-07T00:15:33.1004698Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2891,
+          "timestampUtc": "2026-11-07T00:15:33.1181804Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2892,
+          "timestampUtc": "2026-11-07T00:15:33.1396544Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2893,
+          "timestampUtc": "2026-11-07T00:15:33.154395Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2894,
+          "timestampUtc": "2026-11-07T00:15:33.1672583Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2895,
+          "timestampUtc": "2026-11-07T00:15:33.1809506Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2896,
+          "timestampUtc": "2026-11-07T00:15:33.1925234Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2897,
+          "timestampUtc": "2026-11-07T00:15:33.2072144Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2898,
+          "timestampUtc": "2026-11-07T00:15:33.2232302Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2899,
+          "timestampUtc": "2026-11-07T00:15:33.2373058Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2900,
+          "timestampUtc": "2026-11-07T00:15:33.2509451Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2901,
+          "timestampUtc": "2026-11-07T00:15:33.2653062Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2902,
+          "timestampUtc": "2026-11-07T00:15:33.2781241Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2903,
+          "timestampUtc": "2026-11-07T00:15:33.2931253Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2904,
+          "timestampUtc": "2026-11-07T00:15:33.3078263Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2905,
+          "timestampUtc": "2026-11-07T00:15:33.3246703Z",
+          "level": "error",
+          "logType": "Exception",
+          "message": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.\r\nParameter name: microseconds",
+          "stackTrace": "IBM.Domain.SimDuration..ctor (System.Int64 microseconds) (at Assets/Project/Scripts/Domain/SimTime.cs:12)\nIBM.Presentation.GameRoot.Update () (at Assets/Project/Scripts/Presentation/GameRoot.cs:283)\nUnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 2905,
+      "session": "847e9779b9b545ee85e5792f9311ea87",
+      "returned": 30,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 955,
+        "warn": 0,
+        "log": 2
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-07T00:15:33.3196697Z",
+        "ageMs": 14,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 1,
+        "consoleWarnings": 0,
+        "consoleLogs": 2,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "W:\\Projects Ya\\Idle Build Master\\Idle-Build-Master\\Unity Project [Idle build master]\\IdleRPGBuildMaster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

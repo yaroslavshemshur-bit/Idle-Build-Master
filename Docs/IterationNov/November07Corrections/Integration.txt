@@ -1,0 +1,64 @@
+November07Corrections — интеграция и Play Mode, 7 ноября 2026
+
+По прямому разрешению владельца объединены все готовые неслитые ветки:
+- feature/power-icon-space-optimization -> dev: 7cf03ea.
+- feature/november07-corrections -> dev: d47a35f.
+- 60bae6b сохраняет ранее рабочие product/company/applicationIdentifier и эскиз.
+Прежний черновик Scope.txt сохранён как Scope.preimplementation.txt; актуален Scope.txt.
+Push не выполнялся. Остальные worktree/ветки уже являлись предками dev.
+
+Unity 6000.6.5f1, открытый Editor основного checkout, Game View 540x1174.
+Изолированные профили:
+1. IBM-Editor-Nov-ce593baaf83740838f57ae850b797e74 — подготовленные состояния UI.
+2. IBM-Editor-Nov-792a3764b6a14d5692d57e0fc58705b1 — чистый обычный запуск.
+Пользовательские сохранения не использовались. Play остановлен; override каталога
+сохранений восстановлен штатным IterationTestWindow. Исходный язык возвращён.
+
+Осмотрены реальные игровые PNG в PlayMode/:
+- world-ru.png: один противник по центру на всю ширину, нет известных находок,
+  ItemLevel 7–14, текущий диапазон EXP 73,8–219, подписи не перекрываются.
+- world-late-en.png: три типа противников, перенос длинного имени, Lv.553–560,
+  EXP 1.2M–1.3M; кнопка и причина доступности помещаются.
+- rp.png: RP-покупка Strength 0 -> 1 при одном незабранном предложении силы;
+  Prepare активно. Обычный prerequisite первого босса сохранён: первый тестовый
+  профиль его не имел и корректно показывал gate; после выполнения условия покупка прошла.
+- shop.png: активная покупка за 50 кристаллов при ожидающем выборе силы;
+  Strength 0 -> 1, предложение силы осталось незабранным.
+- queue-before.png / queue-after.png: показанный предмет ID1 / Lv12 не заменился
+  после получения Lv100 и Lv110. Очередь [12,110,100,5], BindingVersion=3 сохранился.
+  Нажатие Продать разрешило именно показанный ID1 и открыло Lv110.
+- reset-prepare.png / reset-result.png: подготовка и сам ресет с одним
+  незабранным предложением; новый RunId, receipt, предложение очищено, P003
+  автоматически не выдана. Сохраняется штатный атомарный маршрут GameRoot.
+- clean.png: обычный запуск без подмены состояния; frame1163 -> 2107,
+  CombatMicroseconds19552777 -> 38833403. Console-final.json: 0errors/0warnings.
+
+Техническая проверка интеграции:
+- Unity recompile: 0 errors / 0 warnings, включая Editor и EditMode assemblies.
+- .NET результаты пакета остаются 109 новых + 669 регрессионных assertions.
+- Unity ResetConfirmation: сначала36/41, после правок40/41; оставшийся тест
+  Settings/Reset затем отдельно1/1. Сырые результаты сохранены рядом.
+  Обновлены устаревшие ожидания немедленной durable-записи ресета, фикстура
+  коллекции C001 -> W1; исправлен NUnit matcher ContentId.
+  Settings fixture теперь создаёт обычный экземпляр UI вместо prefab contents.
+  Удаление локализованной подписи в Settings учитывает EditMode через DestroyImmediate.
+- Отдельный результат изменённого маршрута подготовки: 1/1, ResetRoute-final.json. Итог последних прогонов: 42 разных целевых Unity-теста прошли.
+- Полный Unity suite, Android и устройства в эту проверку не входили.
+
+Диагностические ограничения сохранены явно:
+- ToolingErrors.json: 4 ошибки CLI/Pipeline (несовпадение названия editor status
+  со старым пакетом и отклонённый путь screenshot с '..'), не исключения игры.
+- Console-fixture-resume.json: ошибочная попытка возобновить artificial fixture
+  после подмены GameRoot.Session, сохранив старый CatalogGameplayLoop. Это ошибка
+  тестового сценария, а не обычного игрового ресета. Fixture не возобновляется;
+  независимый чистый запуск выше подтвердил живой бой и чистую консоль.
+  Никаких изменений боевых правил для подавления этой ошибки не внесено.
+
+Воспроизведение UI — Tools/IterationNov/November07PlayReview/*.cs через
+unity command eval_file --project-path <основной Unity project> --file <полный путь>.
+Порядок: Start, дождаться Editor ready, Ready, World, InspectWorld, Rp, Shop,
+ShopConfirm, Queue, Arrivals, Prepare, Reset, WorldLate, Finish, editor_stop.
+Кадры снимать между шагами через capture_game_view source=screen. Ready выставляет
+портретный Game View. Эти файлы работают только на изолированном Play-профиле;
+World отключает GameRoot.Update и заменяет состояние для детерминированного UI.
+Для финальной обычной игры начать новый Start/Ready, без World и подмен Session.
