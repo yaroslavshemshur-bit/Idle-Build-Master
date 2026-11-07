@@ -17,18 +17,22 @@ namespace IBM.Tests.EditMode
         [TestCase("N69", "N04")]
         [TestCase("N69", "N10")]
         [TestCase("N68", "N69")]
-        public void NewMinimumUsesTheFinalSourceAndClampsTheMaximum(string replacement, string partner)
+        public void MinimumDamageUsesTheActivePowerRule(string power, string partner)
         {
             var state = State();
-            state.Run.OwnedPowers.Add(new ContentId(replacement));
+            state.Run.OwnedPowers.Add(new ContentId(power));
             state.Run.OwnedPowers.Add(new ContentId(partner));
             state.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Dexterity)] = 599;
             var provider = new CatalogHeroStatSnapshotProvider(content, balance);
             var dex = provider.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
-            var accuracy = provider.Resolve(state).Accuracy;
-            var expected = replacement == "N68" ? dex : accuracy;
-            if (partner == "N69") expected = GameNumber.Max(dex, accuracy);
             var actual = provider.Resolve(state);
+            var expected = dex;
+            if (power == "N69" || partner == "N69")
+            {
+                expected = GameNumber.FromInt64(5).Add(dex).Add(actual.Accuracy);
+                if (partner == "P017") expected = expected.Add(actual.Accuracy.Multiply(GameNumber.Create(2,-1)));
+                if (partner == "N04") expected = expected.Add(actual.RegenPerSecond.Multiply(GameNumber.FromInt64(20)));
+            }
             Assert.That(actual.MinDamage, Is.EqualTo(expected));
             Assert.That(actual.MaxDamage.CompareTo(actual.MinDamage), Is.GreaterThanOrEqualTo(0));
             Assert.That(new GameSession(state, content).ReadHeroScreen(balance, 1).Derived.MinDamage, Is.EqualTo(expected));
@@ -56,19 +60,22 @@ namespace IBM.Tests.EditMode
                 Is.EqualTo(actual.Multiply(GameNumber.Create(11,-1))));
         }
 
-        [Test]
-        public void ReplacementCanLowerTheOrdinaryMinimumAndDoesNotAddEagleEyeTwice()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AccuracyAndOtherConversionsAreAddedBeforeTheMinimumDamageMultiplier(bool withDeftHand)
         {
             var state = State();
-            state.Run.OwnedPowers.UnionWith(new[]{new ContentId("P017"),new ContentId("N04"),new ContentId("N69")});
+            state.Run.OwnedPowers.UnionWith(new[]{new ContentId("P017"),new ContentId("N04"),new ContentId("N69"),new ContentId("P022")});
+            if (withDeftHand) state.Run.OwnedPowers.Add(new ContentId("N68"));
             state.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Vitality)]=100000;
             var provider = new CatalogHeroStatSnapshotProvider(content,balance);
-            var withReplacement=provider.Resolve(state);
-            state.Run.OwnedPowers.Remove(new ContentId("N69"));
-            var ordinary=provider.Resolve(state);
-            state.Run.OwnedPowers.Add(new ContentId("N69"));
-            Assert.That(withReplacement.MinDamage,Is.EqualTo(withReplacement.Accuracy));
-            Assert.That(ordinary.MinDamage.CompareTo(withReplacement.MinDamage),Is.GreaterThan(0));
+            var stats=provider.Resolve(state);
+            var dex=provider.ResolvePrimary(state.Run,state.Combat,PrimaryStatKind.Dexterity,state.Account);
+            var expected=GameNumber.FromInt64(5).Add(dex)
+                .Add(stats.RegenPerSecond.Multiply(GameNumber.FromInt64(20)))
+                .Add(stats.Accuracy).Add(stats.Accuracy.Multiply(GameNumber.Create(2,-1)))
+                .Multiply(GameNumber.Create(5,-1));
+            Assert.That(stats.MinDamage,Is.EqualTo(expected));
         }
         [Test]
         public void FuryIsEarnedByActualOrdinaryAttacksAndItsIndependentChargesExpire()

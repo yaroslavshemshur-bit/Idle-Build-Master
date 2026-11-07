@@ -55,7 +55,7 @@ namespace IBM.Editor
             var serialized = new SerializedObject(asset);
             var entries = serialized.FindProperty("parameters");
             AddNumber(entries, "combat.min_damage.base", "5", "0");
-            AddNumber(entries, "combat.min_damage.dex_factor", "5", "-1");
+            AddNumber(entries, "combat.min_damage.dex_factor", "1", "0");
             AddNumber(entries, "combat.max_damage.str_factor", "2", "0");
             AddNumber(entries, "combat.max_hp.base", "20", "0");
             AddNumber(entries, "combat.max_hp.vit_factor", "100", "0");

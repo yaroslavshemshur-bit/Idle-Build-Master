@@ -318,6 +318,9 @@ namespace IBM.Application
             {
                 var effect = _catalog.Effects[id];
                 if(combat.Actors.Exists(a=>a.IsHero&&a.SealedPassive==id))continue;
+                // Unerring Strike uses the ordinary minimum, including Dexterity and its bonuses.
+                if (id.Value == "N68.minimum" && run.OwnedPowers.Contains(new ContentId("N69")) &&
+                    !combat.Actors.Exists(a => a.IsHero && a.SealedPassive.Value == "N69.minimum")) continue;
                 if (effect.Trigger != EffectTrigger.Passive) continue;
                 if (effect.Operation == EffectOperation.ReservePrimaries)
                 {

@@ -53,7 +53,7 @@
     {"key": "END", "text": "Au-delà du monde"},
     {"key": "END.rule", "text": "Terminez de nouveaux niveaux infinis. Jusqu’à e-300 : 400 cristaux et +100% d’EXP. Ensuite, 100 cristaux tous les 100 nouveaux niveaux. Aucune récompense de collection en rejouant."},
     {"key": "collections.section.endless", "text": "Zone infinie"},
-    {"key": "endless.enemy.power", "text": "Pouvoir ennemi"},
+    {"key": "endless.enemy.power", "text": "Compétence ennemie"},
     {"key":"boost.title","text":"Bonus de combat"},
     {"key":"boost.damage","text":"Dégâts max. ×1,5"},
     {"key":"boost.experience","text":"EXP de combat ×1,5"},
@@ -236,7 +236,7 @@
     },
     {
       "key": "participant.features",
-      "text": "Fonctionnalités de construction"
+      "text": "Compétences et traits"
     },
     {
       "key": "participant.no.effects",
@@ -316,7 +316,7 @@
     },
     {
       "key": "powers",
-      "text": "Puissances"
+      "text": "Compétences"
     },
     {
       "key": "world",
@@ -372,7 +372,7 @@
     },
     {
       "key": "tab.2",
-      "text": "Puissances"
+      "text": "Compétences"
     },
     {
       "key": "tab.3",
@@ -512,11 +512,11 @@
     },
     {
       "key": "choose.power",
-      "text": "Choisir un pouvoir"
+      "text": "Choisissez une compétence"
     },
     {
       "key": "choose.info",
-      "text": "Sélectionnez un pouvoir, puis confirmez."
+      "text": "Choisissez une compétence, puis confirmez."
     },
     {
       "key": "error",
@@ -684,7 +684,7 @@
     },
     {
       "key": "item.hobgoblin-bulwark",
-      "text": "Rempart Hobgobelin"
+      "text": "Bouclier riposte"
     },
     {
       "key": "location-01.slot-001.grunt-1",
@@ -1712,7 +1712,7 @@
     },
     {
       "key": "procedural-weapon",
-      "text": "Arme procédurale"
+      "text": "Arme"
     },
     {
       "key": "equipment.item.Head",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "hobgoblin-bulwark",
-      "text": "Rempart Hobgobelin"
+      "text": "Bouclier riposte"
     },
     {
       "key": "equipment.effect.item.hobgoblin-bulwark",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "power.choice.title",
-      "text": "Choisissez un nouveau pouvoir !"
+      "text": "Choisissez une nouvelle compétence !"
     },
     {
       "key": "power.choice.level",
@@ -1860,23 +1860,23 @@
     },
     {
       "key": "power.choice.context",
-      "text": "Jalon {point}. Sélectionnez une puissance. Le combat continue."
+      "text": "Jalon {point}. Choisissez une compétence. Le combat continue."
     },
     {
       "key": "power.choice.build",
-      "text": "Build actuel ({count}) :"
+      "text": "Configuration actuelle ({count}) :"
     },
     {
       "key": "power.choice.candidate",
-      "text": "Débloqué dans PowerDex. Pas encore acquis cette exécution."
+      "text": "Débloquée dans la bibliothèque de compétences. Pas encore acquise dans cette partie."
     },
     {
       "key": "powers.browser.unlocked",
-      "text": "Débloqué"
+      "text": "Débloquée"
     },
     {
       "key": "powers.browser.locked",
-      "text": "Verrouillé"
+      "text": "Verrouillée"
     },
     {
       "key": "power.effect.exp",
@@ -1964,7 +1964,7 @@
     },
     {
       "key": "power.preview.stress.name",
-      "text": "Un nom très long pour un pouvoir tourbillonnant légendaire"
+      "text": "Un nom très long pour une compétence tourbillonnant légendaire"
     },
     {
       "key": "power.preview.stress.description",
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "powers.browser.title",
-      "text": "Puissances"
+      "text": "Compétences"
     },
     {
       "key": "powers.browser.current",
@@ -1980,15 +1980,15 @@
     },
     {
       "key": "powers.browser.library",
-      "text": "PowerDex"
+      "text": "Bibliothèque de compétences"
     },
     {
       "key": "powers.browser.empty.current",
-      "text": "Aucun pouvoir dans cette exécution pour l'instant."
+      "text": "Vous n’avez pas encore de compétence dans cette partie."
     },
     {
       "key": "powers.browser.empty.library",
-      "text": "La liste des pouvoirs est vide."
+      "text": "La liste des compétences est vide."
     },
     {
       "key": "powers.browser.sample.P011.name",
@@ -2136,11 +2136,11 @@
     },
     {
       "key": "reset.flow.selected",
-      "text": "Pouvoirs : {0} / {1} · Restant : {2}"
+      "text": "Compétences : {0} / {1} · Places libres : {2}"
     },
     {
       "key": "reset.flow.zero.capacity",
-      "text": "Acheter des pouvoirs portables à transporter Pouvoirs. Il n'y a pas d'emplacements libres."
+      "text": "Achetez « Conserver des compétences » pour débloquer des emplacements."
     },
     {
       "key": "reset.flow.unused",
@@ -2148,11 +2148,11 @@
     },
     {
       "key": "reset.flow.powers",
-      "text": "Pouvoirs d'exécution actuels"
+      "text": "Compétences de la partie"
     },
     {
       "key": "reset.flow.carried",
-      "text": "Pouvoirs portés :"
+      "text": "Compétences conservées :"
     },
     {
       "key": "reset.flow.none",
@@ -2168,7 +2168,7 @@
     },
     {
       "key": "reset.flow.consequences",
-      "text": "Conserver : PowerDex et déverrouillages, collections et récompenses non réclamées, améliorations permanentes et solde de points.\nRecommencer : achats d'EXP et de statistiques, pouvoirs non transportés, effets temporaires, progression des combats et des courses. Commencez à la première étape du premier emplacement."
+      "text": "Conserver : bibliothèque de compétences et déverrouillages, collections et récompenses non réclamées, améliorations permanentes et solde de points.\nRecommencer : achats d'EXP et de statistiques, compétences non conservées, effets temporaires, progression des combats et des courses. Commencez à la première étape du premier emplacement."
     },
     {
       "key": "reset.flow.pending",
@@ -2228,19 +2228,19 @@
     },
     {
       "key": "r06.no.powers",
-      "text": "Il n'y a pas encore de pouvoirs dans cette partie."
+      "text": "Vous n’avez pas encore de compétence dans cette partie."
     },
     {
       "key": "r06.free",
-      "text": "Cochez les pouvoirs que vous souhaitez conserver. Vous pouvez laisser des espaces vides."
+      "text": "Cochez les compétences à conserver. Vous pouvez laisser des places libres."
     },
     {
       "key": "r06.full",
-      "text": "Tous les espaces sont remplis. Décochez un pouvoir pour en choisir un autre."
+      "text": "Toutes les places sont prises. Décochez une compétence pour en choisir une autre."
     },
     {
       "key": "r06.unlock.reward",
-      "text": "Déverrouillages dans la bibliothèque de pouvoirs : {0}"
+      "text": "Se débloque dans la bibliothèque de compétences : {0}"
     },
     {
       "key": "r06.chance",
@@ -2248,7 +2248,7 @@
     },
     {
       "key": "r06.warning",
-      "text": "Une nouvelle exécution réinitialise votre progression. Les pouvoirs et les objets que vous ne conservez pas seront perdus."
+      "text": "Une nouvelle partie réinitialise votre progression. Les compétences et objets laissés de côté seront perdus."
     },
     {
       "key": "r06.action",
@@ -2256,7 +2256,7 @@
     },
     {
       "key": "r06.info",
-      "text": "La réinitialisation démarre immédiatement une nouvelle partie à partir de la première étape. Vous recevez les points affichés et conservez les Pouvoirs cochés. Les autres pouvoirs de cette course, l'EXP accumulé et les achats de statistiques sont réinitialisés. Les déverrouillages de la Power Library, les collections, les mises à niveau permanentes et vos points restants sont conservés.\n\nLes éléments sélectionnés pour un report garanti sont conservés. Les autres objets équipés roulent indépendamment avec une chance allant jusqu'à 80 % ; à 0%, ils sont perdus. Une réinitialisation réussie consomme l'espace publicitaire temporaire même avec une sélection vide ; les créneaux permanents sont conservés. Les objets trouvés toujours en attente de décision seront également perdus : vérifiez l'onglet Équipement avant de réinitialiser. Le combat continue pendant que vous vous préparez. Le bouton Réinitialiser démarre une nouvelle partie immédiatement, sans confirmation supplémentaire."
+      "text": "La réinitialisation démarre immédiatement une nouvelle partie à partir de la première étape. Vous recevez les points affichés et conservez les compétences cochées. Les autres compétences de cette course, l'EXP accumulé et les achats de statistiques sont réinitialisés. Les déverrouillages de la bibliothèque de compétences, les collections, les mises à niveau permanentes et vos points restants sont conservés.\n\nLes éléments sélectionnés pour un report garanti sont conservés. Les autres objets équipés roulent indépendamment avec une chance allant jusqu'à 80 % ; à 0%, ils sont perdus. Une réinitialisation réussie consomme l'espace publicitaire temporaire même avec une sélection vide ; les créneaux permanents sont conservés. Les objets trouvés toujours en attente de décision seront également perdus : vérifiez l'onglet Équipement avant de réinitialiser. Le combat continue pendant que vous vous préparez. Le bouton Réinitialiser démarre une nouvelle partie immédiatement, sans confirmation supplémentaire."
     },
     {
       "key": "r06.reward.label",
@@ -2268,7 +2268,7 @@
     },
     {
       "key": "r06.selected.label",
-      "text": "Pouvoirs sélectionnés"
+      "text": "Compétences sélectionnées"
     },
     {
       "key": "r06.gear.chance",
@@ -2280,7 +2280,7 @@
     },
     {
       "key": "reset.flow.stale",
-      "text": "Conditions modifiées. Vérifiez votre récompense et les pouvoirs sélectionnés, puis appuyez à nouveau sur Réinitialiser."
+      "text": "Les conditions ont changé. Vérifiez la récompense et les compétences sélectionnées, puis appuyez à nouveau sur Réinitialiser."
     },
     {
       "key": "reset.flow.save.failure",
@@ -2304,7 +2304,7 @@
     },
     {
       "key": "reset.flow.unlocked",
-      "text": "Débloqué dans PowerDex : {0}"
+      "text": "Débloquée dans la bibliothèque de compétences : {0}"
     },
     {
       "key": "reset.flow.new.start",
@@ -2496,11 +2496,11 @@
     },
     {
       "key": "r05.short.choices",
-      "text": "Choisissez un pouvoir"
+      "text": "Choisissez une compétence"
     },
     {
       "key": "r05.short.powers",
-      "text": "Pouvoirs transmis lors de la réinitialisation"
+      "text": "Compétences conservées après réinitialisation"
     },
     {
       "key": "r05.short.compression",
@@ -2596,19 +2596,19 @@
     },
     {
       "key": "reset.upgrade.choices.name",
-      "text": "Pouvoirs sélectionnables"
+      "text": "Choix des compétences"
     },
     {
       "key": "reset.upgrade.choices.description",
-      "text": "Ajoute des candidats aux futures offres de pouvoir normales. Vous recevez l'un des pouvoirs proposés. Les offres déjà ouvertes et les offres avec un ensemble prédéterminé restent inchangées."
+      "text": "Ajoute des options aux futures offres normales de compétences. Vous choisissez une compétence. Les offres ouvertes et celles à choix fixe restent identiques."
     },
     {
       "key": "reset.upgrade.powers.name",
-      "text": "Pouvoirs portables"
+      "text": "Conserver des compétences"
     },
     {
       "key": "reset.upgrade.powers.description",
-      "text": "Vous permet de conserver plus de pouvoirs grâce à la réinitialisation. Sélectionnez-les dans votre exécution en cours lors de la préparation de la réinitialisation. Cet achat ajoute des espaces et n'accorde pas de nouveaux pouvoirs."
+      "text": "Permet de conserver plus de compétences après réinitialisation. Choisissez-les dans la partie en cours lors de la préparation. Cet achat ajoute des places."
     },
     {
       "key": "reset.upgrade.compression.name",
@@ -2640,7 +2640,7 @@
     },
     {
       "key": "reset.upgrade.overkill.description",
-      "text": "Transporte une partie des dégâts excédentaires d'un coup fatal direct à la prochaine cible vivante. Le blocage de cette cible réduit ces dégâts. Les dégâts excessifs peuvent continuer lors de la prochaine bataille ordinaire lorsque la poussée automatique est activée. Un Boss ou un choix de Pouvoir requis arrête la chaîne. Les dégâts subis ne déclenchent pas les effets de frappe normaux."
+      "text": "Transporte une partie des dégâts excédentaires d'un coup fatal direct à la prochaine cible vivante. Le blocage de cette cible réduit ces dégâts. Les dégâts excessifs peuvent continuer lors de la prochaine bataille ordinaire lorsque la poussée automatique est activée. Un Boss ou un choix de compétence obligatoire arrête la chaîne. Les dégâts subis ne déclenchent pas les effets de frappe normaux."
     },
     {
       "key": "reset.upgrade.limit.name",
@@ -2888,7 +2888,7 @@
     },
     {
       "key": "collections.unavailable",
-      "text": "Cette récompense ne peut pas encore être réclamée. Si un choix de pouvoir est en attente, choisissez d’abord votre pouvoir."
+      "text": "Cette récompense est indisponible. Si un choix de compétence est en attente, terminez-le d’abord."
     },
     {
       "key": "C001",
@@ -2940,11 +2940,11 @@
     },
     {
       "key": "C005",
-      "text": "Rempart Hobgobelin"
+      "text": "Bouclier riposte"
     },
     {
       "key": "C005.rule",
-      "text": "Trouvez le rempart Hobgoblin. Le bonus de Collection reste avec vous pour toujours."
+      "text": "Trouvez « Bouclier riposte ». Le bonus de Collection reste avec vous pour toujours."
     },
     {
       "key": "C005.source",
@@ -2956,11 +2956,11 @@
     },
     {
       "key": "C006",
-      "text": "Sigil de carrière"
+      "text": "Sceau adroit"
     },
     {
       "key": "C006.rule",
-      "text": "Trouvez le sceau de carrière."
+      "text": "Trouvez « Sceau adroit »."
     },
     {
       "key": "C006.source",
@@ -2972,11 +2972,11 @@
     },
     {
       "key": "C007",
-      "text": "Charme d'éclaireur"
+      "text": "Charme rusé"
     },
     {
       "key": "C007.rule",
-      "text": "Trouvez le charme d'éclaireur."
+      "text": "Trouvez « Charme rusé »."
     },
     {
       "key": "C007.source",
@@ -2988,11 +2988,11 @@
     },
     {
       "key": "C008",
-      "text": "Cœur de gardien"
+      "text": "Cœur guérisseur"
     },
     {
       "key": "C008.rule",
-      "text": "Trouvez le cœur de gardien. Le bonus de collection reste avec vous pour toujours."
+      "text": "Trouvez « Cœur guérisseur ». Le bonus de collection reste avec vous pour toujours."
     },
     {
       "key": "C008.source",
@@ -3268,7 +3268,7 @@
     },
     {
       "key": "world.PowerChoiceRequired",
-      "text": "Terminez d’abord le choix de pouvoir requis"
+      "text": "Terminez d’abord le choix obligatoire de compétence"
     },
     {
       "key": "world.ResetConfirmationRequired",
@@ -3416,7 +3416,7 @@
     },
     {
       "key": "r03.source.power",
-      "text": "Puissance"
+      "text": "Compétence"
     },
     {
       "key": "r03.source.equipment",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "power.choice.my",
-      "text": "Mes pouvoirs"
+      "text": "Mes compétences"
     },
     {
       "key": "P011",
@@ -3728,11 +3728,11 @@
     },
     {
       "key": "quarry-sigil",
-      "text": "Sigil de carrière"
+      "text": "Sceau adroit"
     },
     {
       "key": "item.quarry-sigil",
-      "text": "Sigil de carrière"
+      "text": "Sceau adroit"
     },
     {
       "key": "equipment.effect.I002.dex",
@@ -3744,11 +3744,11 @@
     },
     {
       "key": "scout-charm",
-      "text": "Charme d'éclaireur"
+      "text": "Charme rusé"
     },
     {
       "key": "item.scout-charm",
-      "text": "Charme d'éclaireur"
+      "text": "Charme rusé"
     },
     {
       "key": "equipment.effect.I003.acc",
@@ -3764,11 +3764,11 @@
     },
     {
       "key": "warden-heart",
-      "text": "Cœur de gardien"
+      "text": "Cœur guérisseur"
     },
     {
       "key": "item.warden-heart",
-      "text": "Cœur de gardien"
+      "text": "Cœur guérisseur"
     },
     {
       "key": "equipment.effect.I004.hp",
@@ -7472,15 +7472,15 @@
     },
     {
       "key": "P001.unlock",
-      "text": "Disponible dans le premier choix de puissance."
+      "text": "Disponible lors du premier choix de compétence."
     },
     {
       "key": "P002.unlock",
-      "text": "Disponible dans le premier choix de puissance."
+      "text": "Disponible lors du premier choix de compétence."
     },
     {
       "key": "P003.unlock",
-      "text": "Disponible dans le premier choix de puissance."
+      "text": "Disponible lors du premier choix de compétence."
     },
     {
       "key": "P004.unlock",
@@ -9704,11 +9704,11 @@
     },
     {
       "key": "shop.product.auto-power.name",
-      "text": "Rappel de puissance"
+      "text": "Mémoire des compétences"
     },
     {
       "key": "shop.product.auto-power.description",
-      "text": "Prenez automatiquement votre dernier choix lorsqu'il réapparaît."
+      "text": "Sélectionne automatiquement la dernière compétence choisie si elle est proposée à nouveau."
     },
     {
       "key": "shop.product.instant-reset.name",
@@ -10360,11 +10360,11 @@
     },
     {
       "key": "C012",
-      "text": "Livre des pouvoirs"
+      "text": "Livre des compétences"
     },
     {
       "key": "C012.rule",
-      "text": "Découvrez de nouveaux pouvoirs. Chacun compte une fois."
+      "text": "Découvrez de nouvelles compétences. Chacune compte une fois."
     },
     {
       "key": "C012.source",
@@ -16164,11 +16164,11 @@
     },
     {
       "key": "goblin-warhorn",
-      "text": "Cor de Guerre Gobelin"
+      "text": "Cor vif"
     },
     {
       "key": "item.goblin-warhorn",
-      "text": "Cor de Guerre Gobelin"
+      "text": "Cor vif"
     },
     {
       "key": "goblin-warhorn.description",
@@ -16180,11 +16180,11 @@
     },
     {
       "key": "C013",
-      "text": "Cor de Guerre Gobelin"
+      "text": "Cor vif"
     },
     {
       "key": "C013.rule",
-      "text": "Trouvez Corne de Guerre Gobeline. Le bonus de collecte est permanent."
+      "text": "Trouvez « Cor vif ». Le bonus de collecte est permanent."
     },
     {
       "key": "C013.source",
@@ -16196,11 +16196,11 @@
     },
     {
       "key": "quarry-mail",
-      "text": "Courrier de carrière"
+      "text": "Maille vitale"
     },
     {
       "key": "item.quarry-mail",
-      "text": "Courrier de carrière"
+      "text": "Maille vitale"
     },
     {
       "key": "quarry-mail.description",
@@ -16212,11 +16212,11 @@
     },
     {
       "key": "C014",
-      "text": "Courrier de carrière"
+      "text": "Maille vitale"
     },
     {
       "key": "C014.rule",
-      "text": "Trouver du courrier de carrière. Le bonus de collection est permanent."
+      "text": "Trouvez « Maille vitale ». Le bonus de collection est permanent."
     },
     {
       "key": "C014.source",
@@ -16228,11 +16228,11 @@
     },
     {
       "key": "raider-blade",
-      "text": "Raider Blade"
+      "text": "Lame fendeuse"
     },
     {
       "key": "item.raider-blade",
-      "text": "Raider Blade"
+      "text": "Lame fendeuse"
     },
     {
       "key": "raider-blade.description",
@@ -16244,11 +16244,11 @@
     },
     {
       "key": "C015",
-      "text": "Raider Blade"
+      "text": "Lame fendeuse"
     },
     {
       "key": "C015.rule",
-      "text": "Trouvez Raider Blade. Le bonus de collecte est permanent."
+      "text": "Trouvez « Lame fendeuse ». Le bonus de collecte est permanent."
     },
     {
       "key": "C015.source",
@@ -16260,11 +16260,11 @@
     },
     {
       "key": "citadel-greaves",
-      "text": "Grèves de citadelle"
+      "text": "Bottes furtives"
     },
     {
       "key": "item.citadel-greaves",
-      "text": "Grèves de citadelle"
+      "text": "Bottes furtives"
     },
     {
       "key": "citadel-greaves.description",
@@ -16276,11 +16276,11 @@
     },
     {
       "key": "C016",
-      "text": "Grèves de citadelle"
+      "text": "Bottes furtives"
     },
     {
       "key": "C016.rule",
-      "text": "Trouvez des grèves de citadelle. Le bonus de collecte est permanent."
+      "text": "Trouvez « Bottes furtives ». Le bonus de collecte est permanent."
     },
     {
       "key": "C016.source",
@@ -16292,11 +16292,11 @@
     },
     {
       "key": "amber-bough",
-      "text": "Branche d'ambre"
+      "text": "Pointe sûre"
     },
     {
       "key": "item.amber-bough",
-      "text": "Branche d'ambre"
+      "text": "Pointe sûre"
     },
     {
       "key": "amber-bough.description",
@@ -16308,11 +16308,11 @@
     },
     {
       "key": "C017",
-      "text": "Branche d'ambre"
+      "text": "Pointe sûre"
     },
     {
       "key": "C017.rule",
-      "text": "Trouvez une branche d'ambre. Le bonus de collection est permanent."
+      "text": "Trouvez « Pointe sûre ». Le bonus de collection est permanent."
     },
     {
       "key": "C017.source",
@@ -16324,11 +16324,11 @@
     },
     {
       "key": "grove-crown",
-      "text": "Grove Crown"
+      "text": "Couronne vitale"
     },
     {
       "key": "item.grove-crown",
-      "text": "Grove Crown"
+      "text": "Couronne vitale"
     },
     {
       "key": "grove-crown.description",
@@ -16340,11 +16340,11 @@
     },
     {
       "key": "C018",
-      "text": "Grove Crown"
+      "text": "Couronne vitale"
     },
     {
       "key": "C018.rule",
-      "text": "Trouvez Grove Crown. Le bonus de Collection est permanent."
+      "text": "Trouvez « Couronne vitale ». Le bonus de Collection est permanent."
     },
     {
       "key": "C018.source",
@@ -16356,11 +16356,11 @@
     },
     {
       "key": "frostguard",
-      "text": "Frostguard"
+      "text": "Garde givrée"
     },
     {
       "key": "item.frostguard",
-      "text": "Frostguard"
+      "text": "Garde givrée"
     },
     {
       "key": "frostguard.description",
@@ -16372,11 +16372,11 @@
     },
     {
       "key": "C019",
-      "text": "Frostguard"
+      "text": "Garde givrée"
     },
     {
       "key": "C019.rule",
-      "text": "Trouvez Frostguard. Le bonus de collection est permanent."
+      "text": "Trouvez « Garde givrée ». Le bonus de collection est permanent."
     },
     {
       "key": "C019.source",
@@ -16388,11 +16388,11 @@
     },
     {
       "key": "winterstep",
-      "text": "Winterstep"
+      "text": "Pas hivernal"
     },
     {
       "key": "item.winterstep",
-      "text": "Winterstep"
+      "text": "Pas hivernal"
     },
     {
       "key": "winterstep.description",
@@ -16404,11 +16404,11 @@
     },
     {
       "key": "C020",
-      "text": "Winterstep"
+      "text": "Pas hivernal"
     },
     {
       "key": "C020.rule",
-      "text": "Trouvez Winterstep. Le bonus de collecte est permanent."
+      "text": "Trouvez « Pas hivernal ». Le bonus de collecte est permanent."
     },
     {
       "key": "C020.source",
@@ -16420,11 +16420,11 @@
     },
     {
       "key": "sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Tranchant puissant"
     },
     {
       "key": "item.sunstone-edge",
-      "text": "Sunstone Edge"
+      "text": "Tranchant puissant"
     },
     {
       "key": "sunstone-edge.description",
@@ -16436,11 +16436,11 @@
     },
     {
       "key": "C021",
-      "text": "Sunstone Edge"
+      "text": "Tranchant puissant"
     },
     {
       "key": "C021.rule",
-      "text": "Trouvez Sunstone Edge. Le bonus de collection est permanent."
+      "text": "Trouvez « Tranchant puissant ». Le bonus de collection est permanent."
     },
     {
       "key": "C021.source",
@@ -16452,11 +16452,11 @@
     },
     {
       "key": "solar-focus",
-      "text": "Focus solaire"
+      "text": "Œil solaire"
     },
     {
       "key": "item.solar-focus",
-      "text": "Focus solaire"
+      "text": "Œil solaire"
     },
     {
       "key": "solar-focus.description",
@@ -16468,11 +16468,11 @@
     },
     {
       "key": "C022",
-      "text": "Focus solaire"
+      "text": "Œil solaire"
     },
     {
       "key": "C022.rule",
-      "text": "Trouvez le focus solaire. Le bonus de collection est permanent."
+      "text": "Trouvez « Œil solaire ». Le bonus de collection est permanent."
     },
     {
       "key": "C022.source",
@@ -16484,11 +16484,11 @@
     },
     {
       "key": "elder-root",
-      "text": "Racine aînée"
+      "text": "Racine curative"
     },
     {
       "key": "item.elder-root",
-      "text": "Racine aînée"
+      "text": "Racine curative"
     },
     {
       "key": "elder-root.description",
@@ -16500,11 +16500,11 @@
     },
     {
       "key": "C023",
-      "text": "Racine aînée"
+      "text": "Racine curative"
     },
     {
       "key": "C023.rule",
-      "text": "Trouvez la racine aînée. Le bonus de collection est permanent."
+      "text": "Trouvez « Racine curative ». Le bonus de collection est permanent."
     },
     {
       "key": "C023.source",
@@ -16516,11 +16516,11 @@
     },
     {
       "key": "ruin-helm",
-      "text": "Ruin Helm"
+      "text": "Heaume titanique"
     },
     {
       "key": "item.ruin-helm",
-      "text": "Ruin Helm"
+      "text": "Heaume titanique"
     },
     {
       "key": "ruin-helm.description",
@@ -16532,11 +16532,11 @@
     },
     {
       "key": "C024",
-      "text": "Ruin Helm"
+      "text": "Heaume titanique"
     },
     {
       "key": "C024.rule",
-      "text": "Trouvez Ruin Helm. Le bonus de collection est permanent."
+      "text": "Trouvez « Heaume titanique ». Le bonus de collection est permanent."
     },
     {
       "key": "C024.source",
@@ -16651,7 +16651,7 @@
     {"key":"legacy. reset points","text":" points de réinitialisation"},
     {"key":"legacy.Enabled","text":"Activé"},
     {"key":"legacy.Disabled","text":"Désactivé"},
-    {"key":"legacy.Remembers your Power choices","text":"Mémorise vos choix de pouvoirs"},
+    {"key":"legacy.Remembers your Power choices","text":"Mémorise vos choix de compétences"},
     {"key":"legacy.Colour ","text":"Couleur "},
     {"key":"legacy.Items kept after Reset: ","text":"Objets conservés après réinitialisation : "},
     {"key":"legacy.Claim tier 3 reward from “","text":"Récupérez la récompense de palier 3 de «"},
@@ -16782,8 +16782,8 @@
     {"key":"A03.dex.format","text":"Dextérité ×{magnitude}. Chaque échec contre la même cible augmente la précision de 50 %, jusqu’à trois charges. Toucher ou changer de cible les supprime."},
     {"key":"A03.unlock","text":"Ratez trois fois de suite la même cible et battez-la dans ce combat."},
     {"key":"N31","text":"Équilibre"},
-    {"key":"N31.description","text":"Compare force, vitalité, agilité et dextérité, niveaux achetés compris, avant les bonus d’équipement et de pouvoirs. Ajoute la moitié du deuxième plus faible au plus faible, sans diminuer l’autre attribut."},
-    {"key":"N31.balance.format","text":"Compare force, vitalité, agilité et dextérité, niveaux achetés compris, avant les bonus d’équipement et de pouvoirs. Ajoute la moitié du deuxième plus faible au plus faible, sans diminuer l’autre attribut."},
+    {"key":"N31.description","text":"Compare force, vitalité, agilité et dextérité, niveaux achetés compris, avant les bonus d’équipement et de compétences. Ajoute la moitié du deuxième plus faible au plus faible, sans diminuer l’autre attribut."},
+    {"key":"N31.balance.format","text":"Compare force, vitalité, agilité et dextérité, niveaux achetés compris, avant les bonus d’équipement et de compétences. Ajoute la moitié du deuxième plus faible au plus faible, sans diminuer l’autre attribut."},
     {"key":"N31.unlock","text":"Achetez 100 améliorations pour chacun des quatre attributs en une partie."},
     {"key":"N66","text":"Amplification des reliques"},
     {"key":"N66.unlock","text":"Terminez huit collections d’objets nommés."},
@@ -16808,9 +16808,9 @@
     {"key":"N07.mark.format","text":"Quatre attaques normales qui touchent la même cible lui retirent en plus 0,4 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
     {"key":"N07.unlock","text":"Touchez la même cible 12 fois de suite avec des attaques normales."},
     {"key":"N59","text":"Sceau de l’oubli"},
-    {"key":"N59.description","text":"Dextérité ×2. Le cinquième coup porté à un ennemi doté d’au moins deux pouvoirs passifs en désactive un jusqu’à la fin du combat."},
-    {"key":"N59.dex.format","text":"Dextérité ×{magnitude}. Le cinquième coup porté à un ennemi doté d’au moins deux pouvoirs passifs en désactive un jusqu’à la fin du combat."},
-    {"key":"N59.unlock","text":"Battez en une partie deux ennemis différents ayant chacun au moins deux pouvoirs passifs."},
+    {"key":"N59.description","text":"Dextérité ×2. Le cinquième coup porté à un ennemi doté d’au moins deux compétences passives en désactive une jusqu’à la fin du combat."},
+    {"key":"N59.dex.format","text":"Dextérité ×{magnitude}. Le cinquième coup porté à un ennemi doté d’au moins deux compétences passives en désactive une jusqu’à la fin du combat."},
+    {"key":"N59.unlock","text":"Battez dans une partie deux ennemis différents ayant chacun au moins deux compétences passives."},
     {"key":"N28","text":"Moisson sanglante"},
     {"key":"N28.description","text":"Force ×1,5. Après une élimination, le prochain coup normal inflige en plus 5 % des PV maximum de la victime."},
     {"key":"N28.str.format","text":"Force ×{magnitude}. Après une élimination, le prochain coup normal inflige en plus 5 % des PV maximum de la victime."},
@@ -16878,8 +16878,8 @@
     {"key":"N52.agi.format","text":"Agilité ×{magnitude}. Les attaques normales gagnent 8 % des dégâts minimum par attaque par seconde, jusqu’à 120 %."},
     {"key":"N53","text":"Expérience en réserve"},
     {"key":"N53.unlock","text":"Battez un boss avec assez d’EXP pour 20 achats successifs de l’attribut le moins cher."},
-    {"key":"N53.description","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et pouvoirs."},
-    {"key":"N53.reserve.format","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et pouvoirs. Dépenser de l’EXP réduit le bonus."},
+    {"key":"N53.description","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et compétences."},
+    {"key":"N53.reserve.format","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et compétences. Dépenser de l’EXP réduit le bonus."},
     {"key":"N61","text":"Fureur du retour"},
     {"key":"N61.unlock","text":"Battez un boss dans les 10 s suivant votre retour à la vie au cours du même combat."},
     {"key":"N61.description","text":"Agilité ×2. Revenir à la vie double la fréquence d’attaque pendant 4 s. Un nouveau retour renouvelle l’effet."},
@@ -17099,16 +17099,16 @@
     {"key":"N68","text":"Main habile"},
     {"key":"N68.dex","text":"Main habile"},
     {"key":"N68.minimum","text":"Main habile"},
-    {"key":"N68.description","text":"Dextérité ×2. Remplace les dégâts minimum par la dextérité finale."},
+    {"key":"N68.description","text":"Dextérité ×2. Les dégâts minimums sont égaux à la dextérité finale. Avec Frappe infaillible, la formule habituelle s’applique."},
     {"key":"N68.dex.format","text":"Dextérité ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"Remplace les dégâts minimum par la dextérité finale. Si la précision les remplace aussi, retient la valeur la plus élevée. Les dégâts maximum sont relevés jusqu’à ce minimum si nécessaire."},
+    {"key":"N68.minimum.format","text":"Les dégâts minimums sont égaux à la dextérité finale. Avec Frappe infaillible, la formule habituelle inclut le bonus de précision. Les dégâts maximums sont relevés au minimum si nécessaire."},
     {"key":"N68.unlock","text":"Atteignez 2 500 de DEX finale."},
     {"key":"N69","text":"Frappe infaillible"},
     {"key":"N69.accuracy","text":"Frappe infaillible"},
     {"key":"N69.minimum","text":"Frappe infaillible"},
-    {"key":"N69.description","text":"Précision ×1,5. Remplace les dégâts minimum par la précision finale."},
+    {"key":"N69.description","text":"Précision ×1,5. Ajoute la précision finale aux dégâts minimums de base avant d’appliquer leurs multiplicateurs."},
     {"key":"N69.accuracy.format","text":"Précision ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Remplace les dégâts minimum par la précision finale. Si la dextérité les remplace aussi, retient la valeur la plus élevée. Les dégâts maximum sont relevés jusqu’à ce minimum si nécessaire."},
+    {"key":"N69.minimum.format","text":"Ajoute la précision finale aux dégâts minimums de base avant d’appliquer leurs multiplicateurs. Avec Main habile, la formule utilise la dextérité renforcée."},
     {"key":"N69.unlock","text":"Atteignez 10 000 en précision et battez le contremaître de la carrière, dans n’importe quel ordre."},
     {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicateur total"},
@@ -17219,14 +17219,14 @@
     {"key": "G4", "text": "Reliques vivantes"},
     {"key": "G4.rule", "text": "Équipez simultanément quatre objets uniques différents. Une fois par compte."},
     {"key": "G4.source", "text": "Reliques vivantes"},
-    {"key": "P1", "text": "Atlas des pouvoirs"},
-    {"key": "P1.rule", "text": "Débloquez 15 / 30 / 50 / 65 / 79 pouvoirs différents ET choisissez 5 / 15 / 30 / 45 / 60 pouvoirs différents au fil des parties. Emporter un pouvoir ne compte pas comme un nouveau choix."},
-    {"key": "P1.source", "text": "Atlas des pouvoirs"},
+    {"key": "P1", "text": "Atlas des compétences"},
+    {"key": "P1.rule", "text": "Débloquez 15 / 30 / 50 / 65 / 79 compétences différentes ET choisissez 5 / 15 / 30 / 45 / 60 compétences différentes au fil des parties. Emporter une compétence ne compte pas comme un nouveau choix."},
+    {"key": "P1.source", "text": "Atlas des compétences"},
     {"key": "P2", "text": "Épreuve du terrain"},
-    {"key": "P2.rule", "text": "Battez un boss avec 10 / 20 / 30 / 45 / 60 pouvoirs différents au fil des parties. Chaque pouvoir présent lors de la victoire compte une fois."},
+    {"key": "P2.rule", "text": "Battez un boss avec 10 / 20 / 30 / 45 / 60 compétences différentes au fil des parties. Chaque compétence présente lors de la victoire compte une fois."},
     {"key": "P2.source", "text": "Épreuve du terrain"},
     {"key": "P3", "text": "Nouvelle approche"},
-    {"key": "P3.rule", "text": "Battez le premier boss avec 2 / 4 / 8 combinaisons de pouvoirs différentes. Chaque nouvelle combinaison doit différer de toutes celles déjà comptées d’au moins deux pouvoirs. Une fois par partie ; l’ordre ne compte pas."},
+    {"key": "P3.rule", "text": "Battez le premier boss avec 2 / 4 / 8 combinaisons de compétences différentes. Chaque nouvelle combinaison doit différer de toutes celles déjà comptées d’au moins deux compétences. Une fois par partie ; l’ordre ne compte pas."},
     {"key": "P3.source", "text": "Nouvelle approche"},
     {"key": "P4", "text": "Préparation polyvalente"},
     {"key": "P4.rule", "text": "Achetez au moins 100 améliorations de chacun des quatre attributs principaux dans une partie. Débloque Équilibre."},
@@ -17285,7 +17285,7 @@
     {"key": "carry.ad.disabled", "text": "Indisponible"},
     {"key": "carry.ad.action", "text": "Récupérer"},
     {"key": "shop.finds.owned", "text": "Acheté"},
-    {"key": "stat.minimum.before.replacement", "text": "Dégâts minimum avant remplacement par un pouvoir"},
+    {"key": "stat.minimum.before.replacement", "text": "Dégâts minimums avant remplacement par une compétence"},
     {"key": "stat.maximum.floor", "text": "Les dégâts maximum ne peuvent pas être inférieurs au minimum final."}
   ]
 }

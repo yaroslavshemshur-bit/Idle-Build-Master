@@ -27,9 +27,12 @@ namespace IBM.Application
             bool Has(string id)=>powers.Contains(new ContentId(id));
             long Count(string key)=>actor.PowerCounters.TryGetValue(key,out var n)?n:0;
             var ratio=actor.MaxHp.IsZero?GameNumber.One:actor.Hp.Divide(actor.MaxHp);
-            foreach(var id in EnemyPowerRules.Passives(content,actor))
+            var passives=EnemyPowerRules.Passives(content,actor);
+            bool addsAccuracy=actor.SealedPassive.Value!="N69.minimum"&&passives.Contains(new ContentId("N69.minimum"));
+            foreach(var id in passives)
             {
-                if(id==actor.SealedPassive)continue;var effect=content.Effects[id];
+                if(id==actor.SealedPassive||(addsAccuracy&&id.Value=="N68.minimum"))continue;
+                var effect=content.Effects[id];
                 if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
                 var magnitude=effect.Magnitude;
                 if(effect.Basis==EffectBasis.PrimaryMissingHp){var hero=combat?.Actors.Find(a=>a.IsHero);var missing=hero==null?GameNumber.Zero:GameNumber.One.Subtract(hero.Hp.Divide(hero.MaxHp));magnitude=GameNumber.One.Add(magnitude.Multiply(missing));}

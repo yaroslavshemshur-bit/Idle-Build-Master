@@ -53,7 +53,7 @@
     {"key": "END", "text": "Jenseits der Welt"},
     {"key": "END.rule", "text": "Schließe neue Endlos-Stufen ab. Bis e-300: 400 Kristalle und +100% EP. Danach 100 Kristalle je 100 neue Stufen. Wiederholungen geben keine Sammlungsbelohnung."},
     {"key": "collections.section.endless", "text": "Endlose Zone"},
-    {"key": "endless.enemy.power", "text": "Gegnerkraft"},
+    {"key": "endless.enemy.power", "text": "Gegnerische Fähigkeit"},
     {"key":"boost.title","text":"Kampfbonus"},
     {"key":"boost.damage","text":"Max. Schaden ×1,5"},
     {"key":"boost.experience","text":"Kampf-EP ×1,5"},
@@ -236,7 +236,7 @@
     },
     {
       "key": "participant.features",
-      "text": "Build-Eigenschaften"
+      "text": "Fähigkeiten und Merkmale"
     },
     {
       "key": "participant.no.effects",
@@ -316,7 +316,7 @@
     },
     {
       "key": "powers",
-      "text": "Kräfte"
+      "text": "Fähigkeiten"
     },
     {
       "key": "world",
@@ -372,7 +372,7 @@
     },
     {
       "key": "tab.2",
-      "text": "Kräfte"
+      "text": "Fähigkeiten"
     },
     {
       "key": "tab.3",
@@ -512,11 +512,11 @@
     },
     {
       "key": "choose.power",
-      "text": "Wählen Sie eine Kraft"
+      "text": "Wähle eine Fähigkeit"
     },
     {
       "key": "choose.info",
-      "text": "Wählen Sie eine Kraft aus und bestätigen Sie."
+      "text": "Wähle eine Fähigkeit und bestätige deine Auswahl."
     },
     {
       "key": "error",
@@ -684,7 +684,7 @@
     },
     {
       "key": "item.hobgoblin-bulwark",
-      "text": "Hobgoblin-Bollwerk"
+      "text": "Konterschild"
     },
     {
       "key": "location-01.slot-001.grunt-1",
@@ -1712,7 +1712,7 @@
     },
     {
       "key": "procedural-weapon",
-      "text": "Prozedurale Waffe"
+      "text": "Waffe"
     },
     {
       "key": "equipment.item.Head",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "hobgoblin-bulwark",
-      "text": "Hobgoblin-Bollwerk"
+      "text": "Konterschild"
     },
     {
       "key": "equipment.effect.item.hobgoblin-bulwark",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "power.choice.title",
-      "text": "Wähle eine neue Kraft!"
+      "text": "Wähle eine neue Fähigkeit!"
     },
     {
       "key": "power.choice.level",
@@ -1860,7 +1860,7 @@
     },
     {
       "key": "power.choice.context",
-      "text": "Meilenstein {point}. Wähle eine Kraft. Der Kampf läuft weiter."
+      "text": "Meilenstein {point}. Wähle eine Fähigkeit. Der Kampf läuft weiter."
     },
     {
       "key": "power.choice.build",
@@ -1868,7 +1868,7 @@
     },
     {
       "key": "power.choice.candidate",
-      "text": "In PowerDex freigeschaltet. Dieser Lauf wurde noch nicht erworben."
+      "text": "In der Fähigkeitenbibliothek freigeschaltet. In diesem Durchlauf noch nicht erworben."
     },
     {
       "key": "powers.browser.unlocked",
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "powers.browser.title",
-      "text": "Kräfte"
+      "text": "Fähigkeiten"
     },
     {
       "key": "powers.browser.current",
@@ -1980,15 +1980,15 @@
     },
     {
       "key": "powers.browser.library",
-      "text": "PowerDex"
+      "text": "Fähigkeitenbibliothek"
     },
     {
       "key": "powers.browser.empty.current",
-      "text": "Noch keine Kräfte in diesem Lauf."
+      "text": "In diesem Durchlauf hast du noch keine Fähigkeiten."
     },
     {
       "key": "powers.browser.empty.library",
-      "text": "Die Kräfteliste ist leer."
+      "text": "Die Fähigkeitenliste ist leer."
     },
     {
       "key": "powers.browser.sample.P011.name",
@@ -2136,11 +2136,11 @@
     },
     {
       "key": "reset.flow.selected",
-      "text": "Kräfte: {0} / {1} · Verbleibend: {2}"
+      "text": "Fähigkeiten: {0} / {1} · Frei: {2}"
     },
     {
       "key": "reset.flow.zero.capacity",
-      "text": "Kaufe tragbare Kräfte, um Kräfte zu tragen. Es gibt keine freien Slots."
+      "text": "Kaufe „Fähigkeiten mitnehmen“, um Plätze für Fähigkeiten freizuschalten."
     },
     {
       "key": "reset.flow.unused",
@@ -2148,11 +2148,11 @@
     },
     {
       "key": "reset.flow.powers",
-      "text": "Aktuelle Laufkräfte"
+      "text": "Fähigkeiten dieses Durchlaufs"
     },
     {
       "key": "reset.flow.carried",
-      "text": "Getragene Kräfte:"
+      "text": "Mitgenommene Fähigkeiten:"
     },
     {
       "key": "reset.flow.none",
@@ -2168,7 +2168,7 @@
     },
     {
       "key": "reset.flow.consequences",
-      "text": "Behalten: PowerDex und Freischaltungen, Sammlungen und nicht beanspruchte Belohnungen, permanente Upgrades und Punktestand.\nNeu beginnen: EXP- und Statuskäufe, nicht getragene Kräfte, temporäre Effekte, Kampf- und Lauffortschritt. Beginnen Sie mit der ersten Stufe des ersten Standorts."
+      "text": "Behalten: Fähigkeitenbibliothek und Freischaltungen, Sammlungen und nicht beanspruchte Belohnungen, permanente Upgrades und Punktestand.\nNeu beginnen: EXP- und Statuskäufe, nicht getragene Fähigkeiten, temporäre Effekte, Kampf- und Lauffortschritt. Beginnen Sie mit der ersten Stufe des ersten Standorts."
     },
     {
       "key": "reset.flow.pending",
@@ -2228,19 +2228,19 @@
     },
     {
       "key": "r06.no.powers",
-      "text": "In diesem Lauf gibt es noch keine Kräfte."
+      "text": "In diesem Durchlauf hast du noch keine Fähigkeiten."
     },
     {
       "key": "r06.free",
-      "text": "Überprüfen Sie die Kräfte, die Sie behalten möchten. Sie können die Felder leer lassen."
+      "text": "Markiere die Fähigkeiten, die du behalten möchtest. Plätze dürfen frei bleiben."
     },
     {
       "key": "r06.full",
-      "text": "Alle Felder sind gefüllt. Deaktivieren Sie eine Kraft, um eine andere auszuwählen."
+      "text": "Alle Plätze sind belegt. Entferne eine Markierung, um eine andere Fähigkeit zu wählen."
     },
     {
       "key": "r06.unlock.reward",
-      "text": "Wird in der Kraftbibliothek freigeschaltet: {0}"
+      "text": "Wird in der Fähigkeitenbibliothek freigeschaltet: {0}"
     },
     {
       "key": "r06.chance",
@@ -2248,7 +2248,7 @@
     },
     {
       "key": "r06.warning",
-      "text": "Ein neuer Lauf setzt Ihren Fortschritt zurück. Kräfte und Gegenstände, die Sie nicht übertragen, gehen verloren."
+      "text": "Ein neuer Durchlauf setzt deinen Fortschritt zurück. Zurückgelassene Fähigkeiten und Gegenstände gehen verloren."
     },
     {
       "key": "r06.action",
@@ -2256,7 +2256,7 @@
     },
     {
       "key": "r06.info",
-      "text": "Zurücksetzen startet sofort einen neuen Lauf ab der ersten Stufe. Du erhältst die angezeigten Punkte und behältst die angekreuzten Kräfte. Andere Kräfte aus diesem Lauf, angesammelte EXP und Statuskäufe werden zurückgesetzt. Freigeschaltete Power-Bibliotheken, Sammlungen, permanente Upgrades und Ihre verbleibenden Punkte bleiben erhalten.\n\nGegenstände, die für eine garantierte Übertragung ausgewählt wurden, bleiben erhalten. Andere ausgerüstete Gegenstände würfeln unabhängig voneinander mit einer Chance von bis zu 80 %; bei 0 % gehen sie verloren. Ein erfolgreicher Reset belegt den temporären Anzeigenplatz auch bei leerer Auswahl; Permanente Slots bleiben erhalten. Gefundene Gegenstände, die noch auf eine Entscheidung warten, gehen ebenfalls verloren: Überprüfen Sie vor dem Zurücksetzen die Registerkarte „Ausrüstung“. Der Kampf geht weiter, während Sie sich vorbereiten. Die Schaltfläche „Zurücksetzen“ startet sofort und ohne zusätzliche Bestätigung einen neuen Lauf."
+      "text": "Zurücksetzen startet sofort einen neuen Lauf ab der ersten Stufe. Du erhältst die angezeigten Punkte und behältst die angekreuzten Fähigkeiten. Andere Fähigkeiten aus diesem Lauf, angesammelte EXP und Statuskäufe werden zurückgesetzt. Freigeschaltete Fähigkeitenbibliothek, Sammlungen, permanente Upgrades und Ihre verbleibenden Punkte bleiben erhalten.\n\nGegenstände, die für eine garantierte Übertragung ausgewählt wurden, bleiben erhalten. Andere ausgerüstete Gegenstände würfeln unabhängig voneinander mit einer Chance von bis zu 80 %; bei 0 % gehen sie verloren. Ein erfolgreicher Reset belegt den temporären Anzeigenplatz auch bei leerer Auswahl; Permanente Slots bleiben erhalten. Gefundene Gegenstände, die noch auf eine Entscheidung warten, gehen ebenfalls verloren: Überprüfen Sie vor dem Zurücksetzen die Registerkarte „Ausrüstung“. Der Kampf geht weiter, während Sie sich vorbereiten. Die Schaltfläche „Zurücksetzen“ startet sofort und ohne zusätzliche Bestätigung einen neuen Lauf."
     },
     {
       "key": "r06.reward.label",
@@ -2268,7 +2268,7 @@
     },
     {
       "key": "r06.selected.label",
-      "text": "Ausgewählte Kräfte"
+      "text": "Ausgewählte Fähigkeiten"
     },
     {
       "key": "r06.gear.chance",
@@ -2280,7 +2280,7 @@
     },
     {
       "key": "reset.flow.stale",
-      "text": "Bedingungen geändert. Überprüfen Sie Ihre Belohnung und die ausgewählten Kräfte und drücken Sie dann erneut auf „Zurücksetzen“."
+      "text": "Die Bedingungen haben sich geändert. Prüfe die Belohnung und die gewählten Fähigkeiten und drücke erneut auf „Zurücksetzen“."
     },
     {
       "key": "reset.flow.save.failure",
@@ -2304,7 +2304,7 @@
     },
     {
       "key": "reset.flow.unlocked",
-      "text": "In PowerDex freigeschaltet: {0}"
+      "text": "In der Fähigkeitenbibliothek freigeschaltet: {0}"
     },
     {
       "key": "reset.flow.new.start",
@@ -2496,11 +2496,11 @@
     },
     {
       "key": "r05.short.choices",
-      "text": "Wähle eine Kraft"
+      "text": "Wähle eine Fähigkeit"
     },
     {
       "key": "r05.short.powers",
-      "text": "Kräfte werden durch das Zurücksetzen übertragen"
+      "text": "Beim Zurücksetzen mitgenommene Fähigkeiten"
     },
     {
       "key": "r05.short.compression",
@@ -2596,19 +2596,19 @@
     },
     {
       "key": "reset.upgrade.choices.name",
-      "text": "Auswählbare Kräfte"
+      "text": "Fähigkeitsauswahl"
     },
     {
       "key": "reset.upgrade.choices.description",
-      "text": "Fügt Kandidaten zu zukünftigen normalen Machtangeboten hinzu. Du erhältst eine der angebotenen Kräfte. Bereits geöffnete Angebote und Angebote mit einem vorgegebenen Set bleiben unverändert."
+      "text": "Erweitert künftige reguläre Fähigkeitsangebote. Du wählst eine Fähigkeit. Geöffnete Angebote und solche mit fester Auswahl bleiben unverändert."
     },
     {
       "key": "reset.upgrade.powers.name",
-      "text": "Tragbare Kräfte"
+      "text": "Fähigkeiten mitnehmen"
     },
     {
       "key": "reset.upgrade.powers.description",
-      "text": "Ermöglicht Ihnen, durch Zurücksetzen mehr Kräfte zu behalten. Wählen Sie sie während der Reset-Vorbereitung aus Ihrem aktuellen Lauf aus. Dieser Kauf fügt Felder hinzu und gewährt keine neuen Kräfte."
+      "text": "Erlaubt dir, beim Zurücksetzen mehr Fähigkeiten mitzunehmen. Wähle sie bei der Vorbereitung aus deinem aktuellen Durchlauf aus. Der Kauf fügt Plätze hinzu."
     },
     {
       "key": "reset.upgrade.compression.name",
@@ -2640,7 +2640,7 @@
     },
     {
       "key": "reset.upgrade.overkill.description",
-      "text": "Überträgt einen Teil des überschüssigen Schadens eines direkten Todesstoßes auf das nächste lebende Ziel. Der Block dieses Ziels verringert diesen Schaden. Überschüssiger Schaden kann im nächsten normalen Kampf anhalten, während Auto Push aktiviert ist. Ein Boss oder eine erforderliche Machtauswahl stoppt die Kette. Getragener Schaden löst keine normalen Treffereffekte aus."
+      "text": "Überträgt einen Teil des überschüssigen Schadens eines direkten Todesstoßes auf das nächste lebende Ziel. Der Block dieses Ziels verringert diesen Schaden. Überschüssiger Schaden kann im nächsten normalen Kampf anhalten, während Auto Push aktiviert ist. Ein Boss oder eine erforderliche Fähigkeitsauswahl stoppt die Kette. Getragener Schaden löst keine normalen Treffereffekte aus."
     },
     {
       "key": "reset.upgrade.limit.name",
@@ -2888,7 +2888,7 @@
     },
     {
       "key": "collections.unavailable",
-      "text": "Diese Belohnung kann nicht beansprucht werden. Wenn eine Machtauswahl auf dich wartet, wähle zuerst deine Kraft."
+      "text": "Diese Belohnung ist noch nicht verfügbar. Schließe zuerst eine ausstehende Fähigkeitsauswahl ab."
     },
     {
       "key": "C001",
@@ -2940,11 +2940,11 @@
     },
     {
       "key": "C005",
-      "text": "Hobgoblin-Bollwerk"
+      "text": "Konterschild"
     },
     {
       "key": "C005.rule",
-      "text": "Finden Sie das Hobgoblin-Bollwerk. Der Sammlungsbonus bleibt für immer bei dir."
+      "text": "Finde „Konterschild“. Der Sammlungsbonus bleibt für immer bei dir."
     },
     {
       "key": "C005.source",
@@ -2956,11 +2956,11 @@
     },
     {
       "key": "C006",
-      "text": "Siegel des Steinbruchs"
+      "text": "Geschickssiegel"
     },
     {
       "key": "C006.rule",
-      "text": "Finden Sie das Siegel des Steinbruchs."
+      "text": "Finde „Geschickssiegel“."
     },
     {
       "key": "C006.source",
@@ -2972,11 +2972,11 @@
     },
     {
       "key": "C007",
-      "text": "Späher-Amulett"
+      "text": "Fuchsamulett"
     },
     {
       "key": "C007.rule",
-      "text": "Finden Sie das Späher-Amulett."
+      "text": "Finde „Fuchsamulett“."
     },
     {
       "key": "C007.source",
@@ -2988,11 +2988,11 @@
     },
     {
       "key": "C008",
-      "text": "Herz des Wächters"
+      "text": "Heilherz"
     },
     {
       "key": "C008.rule",
-      "text": "Finde das Herz des Wächters. Der Sammlungsbonus bleibt für immer bei dir."
+      "text": "Finde „Heilherz“. Der Sammlungsbonus bleibt für immer bei dir."
     },
     {
       "key": "C008.source",
@@ -3268,7 +3268,7 @@
     },
     {
       "key": "world.PowerChoiceRequired",
-      "text": "Vervollständigen Sie zuerst die erforderliche Energieauswahl."
+      "text": "Schließe zuerst die erforderliche Fähigkeitsauswahl ab"
     },
     {
       "key": "world.ResetConfirmationRequired",
@@ -3416,7 +3416,7 @@
     },
     {
       "key": "r03.source.power",
-      "text": "Kraft"
+      "text": "Fähigkeit"
     },
     {
       "key": "r03.source.equipment",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "power.choice.my",
-      "text": "Meine Kräfte"
+      "text": "Meine Fähigkeiten"
     },
     {
       "key": "P011",
@@ -3728,11 +3728,11 @@
     },
     {
       "key": "quarry-sigil",
-      "text": "Siegel des Steinbruchs"
+      "text": "Geschickssiegel"
     },
     {
       "key": "item.quarry-sigil",
-      "text": "Siegel des Steinbruchs"
+      "text": "Geschickssiegel"
     },
     {
       "key": "equipment.effect.I002.dex",
@@ -3744,11 +3744,11 @@
     },
     {
       "key": "scout-charm",
-      "text": "Späher-Amulett"
+      "text": "Fuchsamulett"
     },
     {
       "key": "item.scout-charm",
-      "text": "Späher-Amulett"
+      "text": "Fuchsamulett"
     },
     {
       "key": "equipment.effect.I003.acc",
@@ -3764,11 +3764,11 @@
     },
     {
       "key": "warden-heart",
-      "text": "Herz des Wächters"
+      "text": "Heilherz"
     },
     {
       "key": "item.warden-heart",
-      "text": "Herz des Wächters"
+      "text": "Heilherz"
     },
     {
       "key": "equipment.effect.I004.hp",
@@ -7472,15 +7472,15 @@
     },
     {
       "key": "P001.unlock",
-      "text": "Verfügbar in der ersten Energieauswahl."
+      "text": "Bei der ersten Fähigkeitsauswahl verfügbar."
     },
     {
       "key": "P002.unlock",
-      "text": "Verfügbar in der ersten Energieauswahl."
+      "text": "Bei der ersten Fähigkeitsauswahl verfügbar."
     },
     {
       "key": "P003.unlock",
-      "text": "Verfügbar in der ersten Energieauswahl."
+      "text": "Bei der ersten Fähigkeitsauswahl verfügbar."
     },
     {
       "key": "P004.unlock",
@@ -9704,11 +9704,11 @@
     },
     {
       "key": "shop.product.auto-power.name",
-      "text": "Power-Rückruf"
+      "text": "Fähigkeitsgedächtnis"
     },
     {
       "key": "shop.product.auto-power.description",
-      "text": "Übernimm automatisch deine letzte Wahl, wenn sie wieder erscheint."
+      "text": "Wählt automatisch deine zuletzt gewählte Fähigkeit, wenn sie erneut angeboten wird."
     },
     {
       "key": "shop.product.instant-reset.name",
@@ -10360,11 +10360,11 @@
     },
     {
       "key": "C012",
-      "text": "Buch der Mächte"
+      "text": "Buch der Fähigkeiten"
     },
     {
       "key": "C012.rule",
-      "text": "Entdecke neue Kräfte. Jeder zählt einmal."
+      "text": "Entdecke neue Fähigkeiten. Jede zählt einmal."
     },
     {
       "key": "C012.source",
@@ -16164,11 +16164,11 @@
     },
     {
       "key": "goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "Tempo-Horn"
     },
     {
       "key": "item.goblin-warhorn",
-      "text": "Goblin Warhorn"
+      "text": "Tempo-Horn"
     },
     {
       "key": "goblin-warhorn.description",
@@ -16180,11 +16180,11 @@
     },
     {
       "key": "C013",
-      "text": "Goblin Warhorn"
+      "text": "Tempo-Horn"
     },
     {
       "key": "C013.rule",
-      "text": "Finde Goblin Warhorn. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Tempo-Horn“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C013.source",
@@ -16196,11 +16196,11 @@
     },
     {
       "key": "quarry-mail",
-      "text": "Steinbruch-Panzer"
+      "text": "Lebenspanzer"
     },
     {
       "key": "item.quarry-mail",
-      "text": "Steinbruch-Panzer"
+      "text": "Lebenspanzer"
     },
     {
       "key": "quarry-mail.description",
@@ -16212,11 +16212,11 @@
     },
     {
       "key": "C014",
-      "text": "Steinbruch-Panzer"
+      "text": "Lebenspanzer"
     },
     {
       "key": "C014.rule",
-      "text": "Finde Steinbruch-Panzer. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Lebenspanzer“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C014.source",
@@ -16228,11 +16228,11 @@
     },
     {
       "key": "raider-blade",
-      "text": "Raider Blade"
+      "text": "Spaltklinge"
     },
     {
       "key": "item.raider-blade",
-      "text": "Raider Blade"
+      "text": "Spaltklinge"
     },
     {
       "key": "raider-blade.description",
@@ -16244,11 +16244,11 @@
     },
     {
       "key": "C015",
-      "text": "Raider Blade"
+      "text": "Spaltklinge"
     },
     {
       "key": "C015.rule",
-      "text": "Finde Raider Blade. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Spaltklinge“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C015.source",
@@ -16260,11 +16260,11 @@
     },
     {
       "key": "citadel-greaves",
-      "text": "Beinschienen der Zitadelle"
+      "text": "Ausweichstiefel"
     },
     {
       "key": "item.citadel-greaves",
-      "text": "Beinschienen der Zitadelle"
+      "text": "Ausweichstiefel"
     },
     {
       "key": "citadel-greaves.description",
@@ -16276,11 +16276,11 @@
     },
     {
       "key": "C016",
-      "text": "Beinschienen der Zitadelle"
+      "text": "Ausweichstiefel"
     },
     {
       "key": "C016.rule",
-      "text": "Finde Beinschienen der Zitadelle. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Ausweichstiefel“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C016.source",
@@ -16292,11 +16292,11 @@
     },
     {
       "key": "amber-bough",
-      "text": "Amber Bough"
+      "text": "Zielspitze"
     },
     {
       "key": "item.amber-bough",
-      "text": "Amber Bough"
+      "text": "Zielspitze"
     },
     {
       "key": "amber-bough.description",
@@ -16308,11 +16308,11 @@
     },
     {
       "key": "C017",
-      "text": "Amber Bough"
+      "text": "Zielspitze"
     },
     {
       "key": "C017.rule",
-      "text": "Finde Amber Bough. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Zielspitze“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C017.source",
@@ -16324,11 +16324,11 @@
     },
     {
       "key": "grove-crown",
-      "text": "Hain-Krone"
+      "text": "Lebenskrone"
     },
     {
       "key": "item.grove-crown",
-      "text": "Hain-Krone"
+      "text": "Lebenskrone"
     },
     {
       "key": "grove-crown.description",
@@ -16340,11 +16340,11 @@
     },
     {
       "key": "C018",
-      "text": "Hain-Krone"
+      "text": "Lebenskrone"
     },
     {
       "key": "C018.rule",
-      "text": "Finde Grove-Krone. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Lebenskrone“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C018.source",
@@ -16356,11 +16356,11 @@
     },
     {
       "key": "frostguard",
-      "text": "Frostwächter"
+      "text": "Frostwacht"
     },
     {
       "key": "item.frostguard",
-      "text": "Frostwächter"
+      "text": "Frostwacht"
     },
     {
       "key": "frostguard.description",
@@ -16372,11 +16372,11 @@
     },
     {
       "key": "C019",
-      "text": "Frostwächter"
+      "text": "Frostwacht"
     },
     {
       "key": "C019.rule",
-      "text": "Finde Frostwächter. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Frostwacht“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C019.source",
@@ -16408,7 +16408,7 @@
     },
     {
       "key": "C020.rule",
-      "text": "Finde Winterschritt. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Winterschritt“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C020.source",
@@ -16420,11 +16420,11 @@
     },
     {
       "key": "sunstone-edge",
-      "text": "Sonnensteinkante"
+      "text": "Machtklinge"
     },
     {
       "key": "item.sunstone-edge",
-      "text": "Sonnensteinkante"
+      "text": "Machtklinge"
     },
     {
       "key": "sunstone-edge.description",
@@ -16436,11 +16436,11 @@
     },
     {
       "key": "C021",
-      "text": "Sonnensteinkante"
+      "text": "Machtklinge"
     },
     {
       "key": "C021.rule",
-      "text": "Finde Sonnensteinkante. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Machtklinge“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C021.source",
@@ -16452,11 +16452,11 @@
     },
     {
       "key": "solar-focus",
-      "text": "Solar Focus"
+      "text": "Sonnenauge"
     },
     {
       "key": "item.solar-focus",
-      "text": "Solar Focus"
+      "text": "Sonnenauge"
     },
     {
       "key": "solar-focus.description",
@@ -16468,11 +16468,11 @@
     },
     {
       "key": "C022",
-      "text": "Solar Focus"
+      "text": "Sonnenauge"
     },
     {
       "key": "C022.rule",
-      "text": "Finde Solar Focus. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Sonnenauge“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C022.source",
@@ -16484,11 +16484,11 @@
     },
     {
       "key": "elder-root",
-      "text": "Ältestenwurzel"
+      "text": "Heilwurzel"
     },
     {
       "key": "item.elder-root",
-      "text": "Ältestenwurzel"
+      "text": "Heilwurzel"
     },
     {
       "key": "elder-root.description",
@@ -16500,11 +16500,11 @@
     },
     {
       "key": "C023",
-      "text": "Ältestenwurzel"
+      "text": "Heilwurzel"
     },
     {
       "key": "C023.rule",
-      "text": "Finde die Ältestenwurzel. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Heilwurzel“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C023.source",
@@ -16516,11 +16516,11 @@
     },
     {
       "key": "ruin-helm",
-      "text": "Ruinenhelm"
+      "text": "Titanenhelm"
     },
     {
       "key": "item.ruin-helm",
-      "text": "Ruinenhelm"
+      "text": "Titanenhelm"
     },
     {
       "key": "ruin-helm.description",
@@ -16532,11 +16532,11 @@
     },
     {
       "key": "C024",
-      "text": "Ruinenhelm"
+      "text": "Titanenhelm"
     },
     {
       "key": "C024.rule",
-      "text": "Finde Ruinenhelm. Der Sammlungsbonus ist dauerhaft."
+      "text": "Finde „Titanenhelm“. Der Sammlungsbonus ist dauerhaft."
     },
     {
       "key": "C024.source",
@@ -16651,7 +16651,7 @@
     {"key":"legacy. reset points","text":" Resetpunkte"},
     {"key":"legacy.Enabled","text":"Ein"},
     {"key":"legacy.Disabled","text":"Aus"},
-    {"key":"legacy.Remembers your Power choices","text":"Merkt sich deine Kraftauswahl"},
+    {"key":"legacy.Remembers your Power choices","text":"Merkt sich deine Fähigkeitsauswahl"},
     {"key":"legacy.Colour ","text":"Farbe "},
     {"key":"legacy.Items kept after Reset: ","text":"Nach dem Reset behalten: "},
     {"key":"legacy.Claim tier 3 reward from “","text":"Hole die Belohnung für Stufe 3 aus „"},
@@ -16782,8 +16782,8 @@
     {"key":"A03.dex.format","text":"Geschick ×{magnitude}. Jeder Fehlschlag gegen dasselbe Ziel gewährt +50% Genauigkeit, bis zu dreimal. Ein Treffer oder Zielwechsel entfernt alle Ladungen."},
     {"key":"A03.unlock","text":"Verfehle dasselbe Ziel dreimal in Folge und besiege es in diesem Kampf."},
     {"key":"N31","text":"Gleichgewicht"},
-    {"key":"N31.description","text":"Vergleicht Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einschließlich gekaufter Stufen, aber vor Ausrüstungs- und Kraftboni. Addiert die Hälfte des zweitniedrigsten Werts zum niedrigsten, ohne den anderen Wert zu senken."},
-    {"key":"N31.balance.format","text":"Vergleicht Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einschließlich gekaufter Stufen, aber vor Ausrüstungs- und Kraftboni. Addiert die Hälfte des zweitniedrigsten Werts zum niedrigsten, ohne den anderen Wert zu senken."},
+    {"key":"N31.description","text":"Vergleicht Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einschließlich gekaufter Stufen, aber vor Ausrüstungs- und Fähigkeitsboni. Addiert die Hälfte des zweitniedrigsten Werts zum niedrigsten, ohne den anderen Wert zu senken."},
+    {"key":"N31.balance.format","text":"Vergleicht Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einschließlich gekaufter Stufen, aber vor Ausrüstungs- und Fähigkeitsboni. Addiert die Hälfte des zweitniedrigsten Werts zum niedrigsten, ohne den anderen Wert zu senken."},
     {"key":"N31.unlock","text":"Kaufe in einem Durchlauf je 100 Verbesserungen für alle vier Attribute."},
     {"key":"N66","text":"Reliktverstärkung"},
     {"key":"N66.unlock","text":"Schließe acht Sammlungen benannter Gegenstände ab."},
@@ -16808,9 +16808,9 @@
     {"key":"N07.mark.format","text":"Vier normale Treffer gegen dasselbe Ziel entziehen ihm zusätzlich 0,4% seiner maximalen LP und umgehen Block. Ein Fehlschlag entfernt eine Ladung, ein Zielwechsel alle."},
     {"key":"N07.unlock","text":"Triff dasselbe Ziel zwölfmal in Folge mit normalen Angriffen."},
     {"key":"N59","text":"Siegel des Vergessens"},
-    {"key":"N59.description","text":"Geschicklichkeit ×2. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Kräften unterdrückt eine davon bis zum Kampfende."},
-    {"key":"N59.dex.format","text":"Geschicklichkeit ×{magnitude}. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Kräften unterdrückt eine davon bis zum Kampfende."},
-    {"key":"N59.unlock","text":"Besiege in einem Durchlauf zwei verschiedene Gegner mit jeweils mindestens zwei passiven Kräften."},
+    {"key":"N59.description","text":"Geschicklichkeit ×2. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Fähigkeiten unterdrückt eine davon bis zum Kampfende."},
+    {"key":"N59.dex.format","text":"Geschicklichkeit ×{magnitude}. Der fünfte Treffer gegen einen Gegner mit mindestens zwei passiven Fähigkeiten unterdrückt eine davon bis zum Kampfende."},
+    {"key":"N59.unlock","text":"Besiege in einem Durchlauf zwei verschiedene Gegner mit jeweils mindestens zwei passiven Fähigkeiten."},
     {"key":"N28","text":"Bluternte"},
     {"key":"N28.description","text":"Stärke ×1,5. Nach einem tödlichen Treffer verursacht der nächste normale Treffer zusätzlichen Schaden in Höhe von 5% der maximalen LP des besiegten Gegners."},
     {"key":"N28.str.format","text":"Stärke ×{magnitude}. Nach einem tödlichen Treffer verursacht der nächste normale Treffer zusätzlichen Schaden in Höhe von 5% der maximalen LP des besiegten Gegners."},
@@ -16878,8 +16878,8 @@
     {"key":"N52.agi.format","text":"Beweglichkeit ×{magnitude}. Normale Angriffe erhalten pro Angriff pro Sekunde 8% des Minimalschadens zusätzlich, höchstens 120%."},
     {"key":"N53","text":"Ungenutzte Erfahrung"},
     {"key":"N53.unlock","text":"Besiege einen Boss mit genug EP für 20 aufeinanderfolgende Käufe des günstigsten Attributs."},
-    {"key":"N53.description","text":"Freie EXP gewähren Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einen Bonus von 2 × der fünften Wurzel dieser EXP. Jeweilige Grenze: 25% des Attributs mit gekauften Stufen, vor Ausrüstungs- und Kraftboni."},
-    {"key":"N53.reserve.format","text":"Freie EXP gewähren Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einen Bonus von 2 × der fünften Wurzel dieser EXP. Jeweilige Grenze: 25% des Attributs mit gekauften Stufen, vor Ausrüstungs- und Kraftboni. EXP-Ausgaben senken den Bonus."},
+    {"key":"N53.description","text":"Freie EXP gewähren Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einen Bonus von 2 × der fünften Wurzel dieser EXP. Jeweilige Grenze: 25% des Attributs mit gekauften Stufen, vor Ausrüstungs- und Fähigkeitsboni."},
+    {"key":"N53.reserve.format","text":"Freie EXP gewähren Stärke, Vitalität, Beweglichkeit und Geschicklichkeit einen Bonus von 2 × der fünften Wurzel dieser EXP. Jeweilige Grenze: 25% des Attributs mit gekauften Stufen, vor Ausrüstungs- und Fähigkeitsboni. EXP-Ausgaben senken den Bonus."},
     {"key":"N61","text":"Rückkehrender Zorn"},
     {"key":"N61.unlock","text":"Besiege einen Boss innerhalb von 10 s nach der Wiederbelebung im selben Kampf."},
     {"key":"N61.description","text":"Beweglichkeit ×2. Wiederbelebung verdoppelt die Angriffsfrequenz für 4 s und erneuert die Dauer bei Wiederholung."},
@@ -17099,16 +17099,16 @@
     {"key":"N68","text":"Geschickte Hand"},
     {"key":"N68.dex","text":"Geschickte Hand"},
     {"key":"N68.minimum","text":"Geschickte Hand"},
-    {"key":"N68.description","text":"Geschicklichkeit ×2. Ersetzt den Minimalschaden durch die endgültige Geschicklichkeit."},
+    {"key":"N68.description","text":"Geschicklichkeit ×2. Der Minimalschaden entspricht der endgültigen Geschicklichkeit. Mit Zielsicherem Schlag gilt die normale Formel."},
     {"key":"N68.dex.format","text":"Geschicklichkeit ×{magnitude}."},
-    {"key":"N68.minimum.format","text":"Ersetzt den Minimalschaden durch die endgültige Geschicklichkeit. Ersetzt auch Genauigkeit den Minimalschaden, gilt der höhere Wert. Der Maximalschaden steigt bei Bedarf auf diesen Mindestwert."},
+    {"key":"N68.minimum.format","text":"Der Minimalschaden entspricht der endgültigen Geschicklichkeit. Mit Zielsicherem Schlag gilt die normale Formel samt Genauigkeitsbonus. Der Maximalschaden steigt bei Bedarf auf den Mindestwert."},
     {"key":"N68.unlock","text":"Erreiche einen endgültigen DEX-Wert von 2.500."},
     {"key":"N69","text":"Zielsicherer Schlag"},
     {"key":"N69.accuracy","text":"Zielsicherer Schlag"},
     {"key":"N69.minimum","text":"Zielsicherer Schlag"},
-    {"key":"N69.description","text":"Genauigkeit ×1,5. Ersetzt den Minimalschaden durch die endgültige Genauigkeit."},
+    {"key":"N69.description","text":"Genauigkeit ×1,5. Addiert die endgültige Genauigkeit zum Basis-Minimalschaden, bevor dessen Multiplikatoren wirken."},
     {"key":"N69.accuracy.format","text":"Genauigkeit ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Ersetzt den Minimalschaden durch die endgültige Genauigkeit. Ersetzt auch Geschicklichkeit den Minimalschaden, gilt der höhere Wert. Der Maximalschaden steigt bei Bedarf auf diesen Mindestwert."},
+    {"key":"N69.minimum.format","text":"Addiert die endgültige Genauigkeit zum Basis-Minimalschaden, bevor dessen Multiplikatoren wirken. Mit Geschickter Hand fließt die erhöhte Geschicklichkeit in diese Formel ein."},
     {"key":"N69.unlock","text":"Erreiche 10.000 Genauigkeit und besiege den Steinbruchaufseher, in beliebiger Reihenfolge."},
     {"key":"N69.bossProgress","text":"Steinbruchaufseher {count}/1"},
     {"key": "r03.total.multiplier", "text": "Gesamtmultiplikator"},
@@ -17219,14 +17219,14 @@
     {"key": "G4", "text": "Lebende Relikte"},
     {"key": "G4.rule", "text": "Trage gleichzeitig vier verschiedene einzigartige Gegenstände. Einmal pro Konto."},
     {"key": "G4.source", "text": "Lebende Relikte"},
-    {"key": "P1", "text": "Kräfteatlas"},
-    {"key": "P1.rule", "text": "Schalte 15 / 30 / 50 / 65 / 79 verschiedene Kräfte frei UND wähle in deinen Durchläufen 5 / 15 / 30 / 45 / 60 verschiedene Kräfte. Mitnehmen zählt nicht als neue Wahl."},
-    {"key": "P1.source", "text": "Kräfteatlas"},
+    {"key": "P1", "text": "Fähigkeitenatlas"},
+    {"key": "P1.rule", "text": "Schalte 15 / 30 / 50 / 65 / 79 verschiedene Fähigkeiten frei UND wähle in deinen Durchläufen 5 / 15 / 30 / 45 / 60 verschiedene Fähigkeiten. Mitnehmen zählt nicht als neue Wahl."},
+    {"key": "P1.source", "text": "Fähigkeitenatlas"},
     {"key": "P2", "text": "Kampferprobt"},
-    {"key": "P2.rule", "text": "Besiege einen Boss mit insgesamt 10 / 20 / 30 / 45 / 60 verschiedenen Kräften über alle Durchläufe. Jede beim Sieg vorhandene Kraft zählt einmal."},
+    {"key": "P2.rule", "text": "Besiege einen Boss mit insgesamt 10 / 20 / 30 / 45 / 60 verschiedenen Fähigkeiten über alle Durchläufe. Jede beim Sieg vorhandene Fähigkeit zählt einmal."},
     {"key": "P2.source", "text": "Kampferprobt"},
     {"key": "P3", "text": "Neue Taktik"},
-    {"key": "P3.rule", "text": "Besiege den ersten Boss mit 2 / 4 / 8 verschiedenen Kraftkombinationen. Jede neue Kombination muss sich von jeder zuvor gezählten um mindestens zwei Kräfte unterscheiden. Einmal pro Durchlauf; die Reihenfolge spielt keine Rolle."},
+    {"key": "P3.rule", "text": "Besiege den ersten Boss mit 2 / 4 / 8 verschiedenen Fähigkeitskombinationen. Jede neue Kombination muss sich von jeder zuvor gezählten um mindestens zwei Fähigkeiten unterscheiden. Einmal pro Durchlauf; die Reihenfolge spielt keine Rolle."},
     {"key": "P3.source", "text": "Neue Taktik"},
     {"key": "P4", "text": "Vielseitige Vorbereitung"},
     {"key": "P4.rule", "text": "Kaufe in einem Durchlauf mindestens 100 Verbesserungen für jeden der vier Hauptwerte. Schaltet Gleichgewicht frei."},
@@ -17285,7 +17285,7 @@
     {"key": "carry.ad.disabled", "text": "Nicht verfügbar"},
     {"key": "carry.ad.action", "text": "Abholen"},
     {"key": "shop.finds.owned", "text": "Gekauft"},
-    {"key": "stat.minimum.before.replacement", "text": "Mindestschaden vor Ersetzung durch eine Kraft"},
+    {"key": "stat.minimum.before.replacement", "text": "Minimalschaden vor Ersetzung durch eine Fähigkeit"},
     {"key": "stat.maximum.floor", "text": "Der Maximalschaden kann nicht unter dem endgültigen Mindestschaden liegen."}
   ]
 }

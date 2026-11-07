@@ -98,6 +98,8 @@ Progression should come from the items themselves and later from retention acros
 
 Most normal drops are procedurally generated.
 
+Display ordinary drops by their localized slot name. Unique drops have one- or two-word localized names tied to their fixed effect. Use the same name wherever the item appears, including its collection entry.
+
 A normal item is described by:
 
 - equipment slot;

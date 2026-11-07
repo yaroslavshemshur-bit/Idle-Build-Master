@@ -83756,7 +83756,7 @@ MonoBehaviour:
     probability: 1
     childEffectIds: []
     statTarget: 4
-    statKind: 3
+    statKind: 2
     sourceStat: 8
     durationSeconds: 0
     cooldownSeconds: 0
