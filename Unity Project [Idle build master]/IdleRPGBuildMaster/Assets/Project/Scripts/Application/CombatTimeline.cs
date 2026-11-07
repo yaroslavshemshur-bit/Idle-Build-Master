@@ -451,6 +451,12 @@ namespace IBM.Application
                     RefreshStat("N63.hero", attacker, attacker);
                     RefreshStat("N63.enemy", attacker, target);
                 }
+                if (!attacker.IsHero && OwnerHas(attacker, "N63") && EC(attacker, "duel") == 0)
+                {
+                    attacker.PowerCounters["duel"] = 1;
+                    RefreshStat("N63.hero", attacker, attacker);
+                    RefreshStat("N63.enemy", attacker, target);
+                }
                 var attackerStats = ResolveStats(_stats, attacker, _combat);
                 var targetStats = ResolveStats(_stats, target, _combat);
                 var block = _bossCycle == null ? targetStats.Block :
@@ -466,7 +472,7 @@ namespace IBM.Application
                     heavySwing = _combat.SwingAttempts == 0;
                 }
                 double chance = CombatMath.HitChance(attackerStats, targetStats, _balance);
-                if(!attacker.IsHero)EnemyAttackPreparation(attacker,target,attackerStats,targetStats,ref chance,ref block,ref heavySwing);
+                if(!attacker.IsHero)EnemyAttackPreparation(attacker,attackerStats,targetStats,ref chance,ref block,ref heavySwing);
                 if (attacker.IsHero)
                 {
                     var cap = _balance.Require(new ContentId("combat.hit.max"), BalanceValueKind.Number).Number;
@@ -507,11 +513,9 @@ namespace IBM.Application
                     }
                     if(attacker.IsHero&&!target.IsHero&&!Has("N58")&&OwnerHas(target,"P024")&&EC(target,"mirror")>=3){EnemyChargedMirror(attacker,target,attackerStats,chance,heavySwing||heavyWeapon,heavySwing);return;}
                     var bonus = attacker.IsHero ? _combat.HarvestCharge : GameNumber.Zero;
-                    if (attacker.IsHero && powers?.Owns("N52") == true)
-                        bonus = bonus.Add(attackerStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2, .08 * attackerStats.AttacksPerSecond))));
                     attack = BasicAttackResolver.ResolveHit(chance, attackerStats, targetStats, target.Hp, block,
                         _random, _balance, attacker.IsHero ? powers?.RollDamageTwice == true : OwnerHas(attacker,"P008"), maximumRoll: heavySwing || heavyWeapon,
-                        bonus: bonus.Add(EnemyAttackBonus(attacker,attackerStats)));
+                        bonus: bonus.Add(EnemyAttackBonus(attacker)));
                     if (attacker.IsHero) _combat.HarvestCharge = GameNumber.Zero;
                 }
                 bool hunterProc = false;
@@ -958,13 +962,18 @@ namespace IBM.Application
                 var result=BasicAttackResolver.Resolve(sourceStats,targetStats,recipient.Hp,block,_random,_balance);
                 if(result.Hit)result=recipient.IsHero?ProtectHero(recipient,result):ProtectEnemy(recipient,result);
                 Attacks.Add(new CombatAttackRecord(scheduler.Now,source.InstanceId,recipient.InstanceId,result));
-                if(!result.Hit)return;
+                if (!result.Hit)
+                {
+                    StackKineticStrike(source);
+                    return;
+                }
                 if(!result.Damage.ActualHpLost.IsZero)RecordVital(new CombatVitalFact(recipient.InstanceId,result.Damage.ActualHpLost,false,recipient.IsHero,CombatEventOrigin.Reactive));
                 recipient.Hp=result.Damage.FinalHp;recipient.RegenAnchorAt=scheduler.Now;recipient.RegenAnchorHp=recipient.Hp;
                 if(source.IsHero&&_bossCycle!=null)_bossCycle.OnSuccessfulDirectHeroHit(_combat,scheduler,recipient.InstanceId);
                 if(recipient.Hp.IsZero){if(recipient.IsHero){recipient.Life=ActorLifeState.Downed;ResolveDowning(recipient,scheduler);EnemyKill(source,recipient);}else FinishEnemy(recipient);}
                 else if(source.IsHero)_onHitControl?.OnHeroHit(_combat,scheduler,recipient,targetStats,_random,_attackPriority);
                 else EnemyTriggered(source,recipient,EffectTrigger.OnHit,result.Damage.ResolvedDamage);
+                StackKineticStrike(source);
             }
 
             private void EnterDowned(ActorState hero, SimulationScheduler scheduler)

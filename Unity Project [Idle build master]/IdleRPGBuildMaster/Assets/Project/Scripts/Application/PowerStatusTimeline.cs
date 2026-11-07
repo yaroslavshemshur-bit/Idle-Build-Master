@@ -33,8 +33,28 @@ namespace IBM.Application
                 Transition(attacker, before, ResolveStats(_stats, attacker, _combat));
             }
 
+            private void StackKineticStrike(ActorState attacker)
+            {
+                if (!_combat.Active || attacker.Life != ActorLifeState.Alive ||
+                    attacker.SilencedUntil.CompareTo(_scheduler.Now) > 0 || !OwnerHas(attacker, "N52")) return;
+
+                var id = new ContentId(EffectDefinition.KineticStrikeBuff);
+                var buff = _combat.Effects.Find(e => e.OwnerActorId == attacker.InstanceId && e.DefinitionId == id);
+                if (buff == null || buff.ExpiresAt.CompareTo(_scheduler.Now) <= 0)
+                {
+                    if (buff != null) RemoveTimed(buff);
+                    ApplyStat(id, attacker, attacker);
+                }
+                else if (buff.Stacks < EffectDefinition.KineticStrikeStackLimit)
+                {
+                    buff.Stacks++;
+                    _observeCommitted?.Invoke(_combat, GameNumber.Zero);
+                }
+            }
+
             private void FinishOrdinaryAttack(ActorState attacker)
             {
+                StackKineticStrike(attacker);
                 if(!attacker.IsHero){FinishEnemyPowerAttack(attacker);return;}
                 if (attacker.Life != ActorLifeState.Alive) return;
                 if (!_combat.FuryLifeBroken) _combat.FuryEligibleAttacks = Math.Min(20,_combat.FuryEligibleAttacks+1);
@@ -85,7 +105,8 @@ namespace IBM.Application
             private void ObserveTimed(ActorState source, ActorState owner, EffectInstanceState applied)
             {
                 if (Abilities == null) return;
-                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury" && applied.DefinitionId.Value != DeftHandCharge)
+                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury" &&
+                    applied.DefinitionId.Value != DeftHandCharge && applied.DefinitionId.Value != EffectDefinition.KineticStrikeBuff)
                 {
                     _combat.EchoSpent = true;
                     _combat.EchoEffect = applied.DefinitionId;

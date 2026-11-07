@@ -108,7 +108,13 @@ namespace IBM.Application
             }
             if(hero==null)return result;
             var values=new List<FeatureValueData>();var heroStats=result[hero.InstanceId].Stats;var owned=_state.Run.OwnedPowers;
-            if(owned.Contains(new ContentId("N52")))values.Add(new FeatureValueData("N52","participant.damage",heroStats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*heroStats.AttacksPerSecond)))));
+            var kinetic = combat.Effects.Find(e => e.OwnerActorId == hero.InstanceId &&
+                e.DefinitionId.Value == EffectDefinition.KineticStrikeBuff && e.ExpiresAt.CompareTo(combat.Time) > 0);
+            if (kinetic != null)
+            {
+                var bonus = _catalog.Effects[kinetic.DefinitionId].AdditiveMultiplier(kinetic.Stacks).Subtract(GameNumber.One);
+                values.Add(new FeatureValueData("N52", "info.value", bonus, percent: true));
+            }
             if(owned.Contains(new ContentId("N44"))&&target!=null)
             {
                 var evasion=result[target.InstanceId].Stats.Evasion;var cap=balance.Require(new ContentId("combat.hit.max"),BalanceValueKind.Number).Number;

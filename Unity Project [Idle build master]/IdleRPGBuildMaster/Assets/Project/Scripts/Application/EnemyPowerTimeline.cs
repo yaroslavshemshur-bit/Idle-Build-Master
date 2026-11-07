@@ -36,7 +36,6 @@ namespace IBM.Application
             {
                 defender.PowerCounters["mirror"]=0;
                 var bonus=_combat.HarvestCharge;_combat.HarvestCharge=GameNumber.Zero;
-                if(Has("N52"))bonus=bonus.Add(stats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*stats.AttacksPerSecond))));
                 var hit=BasicAttackResolver.ResolveHit(chance,stats,stats,attacker.Hp,stats.Block,_random,_balance,Has("P008"),maximumRoll:maximum,bonus:bonus);
                 hit=ProtectHero(attacker,hit);Attacks.Add(new CombatAttackRecord(_scheduler.Now,attacker.InstanceId,attacker.InstanceId,hit));
                 if(!hit.Damage.ActualHpLost.IsZero)RecordVital(new CombatVitalFact(attacker.InstanceId,hit.Damage.ActualHpLost,false,true));
@@ -46,7 +45,7 @@ namespace IBM.Application
                 else{attacker.AttackClockRevision++;var interval=CombatMath.AttackInterval(ResolveStats(_stats,attacker,_combat));if(heavySwing)interval=new SimDuration(checked(interval.Microseconds*5/4));attacker.NextAttackAt=_scheduler.Now.Add(interval);_scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);}
                 FinishOrdinaryAttack(attacker);
             }
-            void EnemyAttackPreparation(ActorState a,ActorState target,DerivedStats stats,DerivedStats targetStats,ref double chance,ref GameNumber block,ref bool maximum)
+            void EnemyAttackPreparation(ActorState a,DerivedStats stats,DerivedStats targetStats,ref double chance,ref GameNumber block,ref bool maximum)
             {
                 if(OwnerHas(a,"A01"))maximum=Inc(a,"swing")%3==0;
                 if(OwnerHas(a,"N15")&&EC(a,"heavy")!=0){maximum=true;block=block.Multiply(GameNumber.Create(5,-1));}
@@ -54,13 +53,8 @@ namespace IBM.Application
                 int excess=stats.Accuracy.CompareRatioTo(targetStats.Evasion,cap);
                 if(OwnerHas(a,"N60")&&Inc(a,"precision")%4==0&&excess>0)chance=Math.Min(1,stats.Accuracy.Divide(targetStats.Evasion).ToBoundedDouble());
                 if(OwnerHas(a,"N44")&&excess>0){var limit=GameNumber.Create(6,-1);var slope=Tune("N44.penetration_slope");var bypass=stats.Accuracy.CompareRatioTo(targetStats.Evasion,cap.Add(limit.Divide(slope)))>=0?limit:stats.Accuracy.Divide(targetStats.Evasion).Subtract(cap).Multiply(slope);block=block.Multiply(GameNumber.One.Subtract(bypass));}
-                if(OwnerHas(a,"N63")&&EC(a,"duel")==0){a.PowerCounters["duel"]=1;RefreshStat("N63.hero",a,a);RefreshStat("N63.enemy",a,target);}
             }
-            GameNumber EnemyAttackBonus(ActorState a,DerivedStats stats)
-            {
-                if(a.IsHero)return GameNumber.Zero;
-                return EA(a,"harvest").Add(OwnerHas(a,"N52")?stats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*stats.AttacksPerSecond))):GameNumber.Zero);
-            }
+            GameNumber EnemyAttackBonus(ActorState a) => a.IsHero ? GameNumber.Zero : EA(a, "harvest");
             SimDuration EnemyAttackInterval(ActorState a,SimDuration interval,bool heavy)
             {
                 long result=interval.Microseconds;
@@ -158,7 +152,8 @@ namespace IBM.Application
             }
             void ObserveEnemyBuffs(ActorState source,ActorState owner,EffectInstanceState applied)
             {
-                if(!source.IsHero&&applied.DefinitionId.Value!="N67.fury"&&applied.DefinitionId.Value!=DeftHandCharge)EnemyEcho(applied.DefinitionId,source,owner,GameNumber.Zero);
+                if(!source.IsHero&&applied.DefinitionId.Value!="N67.fury"&&
+                    applied.DefinitionId.Value!=DeftHandCharge&&applied.DefinitionId.Value!=EffectDefinition.KineticStrikeBuff)EnemyEcho(applied.DefinitionId,source,owner,GameNumber.Zero);
                 if(!OwnerHas(owner,"N16"))return;var buffs=_combat.Effects.Where(e=>e.OwnerActorId==owner.InstanceId&&Positive(e)).ToArray();if(buffs.Length<5)return;foreach(var buff in buffs)RemoveTimed(buff);var hero=_combat.Actors.Find(x=>x.IsHero);if(hero.Life==ActorLifeState.Alive)EnemyStun(owner,hero,SimDuration.FromSeconds(3));
             }
             void EnemyEcho(ContentId effect,ActorState source,ActorState target,GameNumber amount)

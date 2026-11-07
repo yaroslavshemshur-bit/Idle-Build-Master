@@ -54,7 +54,10 @@ namespace IBM.Application
                 if(active.OwnerActorId!=actor.InstanceId)continue;var effect=content.Effects[active.DefinitionId];if(effect.Operation!=EffectOperation.ModifyStat)continue;
                 if(effect.Id.Value=="N67.fury"){furyCharges+=active.Stacks;continue;}
                 if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
-                for(int i=0;i<active.Stacks;i++)mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,effect.Magnitude,effect.SourceStat));
+                if (effect.Id.Value == EffectDefinition.KineticStrikeBuff)
+                    mods.Add(new StatModifier(effect.StatTarget, effect.StatKind, effect.AdditiveMultiplier(active.Stacks)));
+                else
+                    for (int i = 0; i < active.Stacks; i++) mods.Add(effect.AuthoredModifier);
             }
             if(furyCharges>0)mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(content.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(furyCharges)))));
             return new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency);

@@ -83235,6 +83235,21 @@ MonoBehaviour:
     sourceStat: 0
     durationSeconds: 0
     cooldownSeconds: 0
+  - id: N52.kinetic
+    recipient: 1
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 108
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 2
+    cooldownSeconds: 0
   - id: N53.reserve
     recipient: 1
     basis: 0
@@ -83858,6 +83873,7 @@ MonoBehaviour:
   - id: N52
     effectIds:
     - N52.agi
+    - N52.kinetic
   - id: N53
     effectIds:
     - N53.reserve
