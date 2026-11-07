@@ -106,6 +106,7 @@ namespace IBM.Application
         // Acquisition order is durable; the newest pending ID is offered first.
         public List<ulong> PendingEquipment { get; }
         public ulong NextItemSequence { get; set; } = 1;
+        public Dictionary<ContentId,ContentId[]> BossPowerRolls {get;}=new Dictionary<ContentId,ContentId[]>();
         public HashSet<ulong> CarrySelection {get;}=new HashSet<ulong>(); public bool TemporaryCarry {get;internal set;} public Dictionary<string, ulong> EquippedItems { get; }
         public RunState(string runId, ContentId firstStage)
         {
@@ -142,6 +143,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             OwnedPowers = new HashSet<ContentId>(other.OwnedPowers);
             PendingPowerOffer = new List<ContentId>(other.PendingPowerOffer);
             ActivePowerOfferMilestoneId = other.ActivePowerOfferMilestoneId;
+            foreach(var roll in other.BossPowerRolls)BossPowerRolls.Add(roll.Key,(ContentId[])roll.Value.Clone());
             Inventory = new List<ItemInstanceState>(other.Inventory.Count);
             PendingEquipment = new List<ulong>(other.PendingEquipment);
             NextItemSequence = other.NextItemSequence;
@@ -324,7 +326,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public bool MarkedByHero {get; internal set;}
         public bool Breached { get; internal set; }
         public bool MissedThreeTimes { get; internal set; }
-        public ActorState Copy() => (ActorState)MemberwiseClone();
+        public ContentId[] ExtraPowers {get;set;}=Array.Empty<ContentId>();
+        public Dictionary<string,GameNumber> PowerAmounts {get;set;}=new Dictionary<string,GameNumber>();
+        public Dictionary<string,long> PowerCounters {get;set;}=new Dictionary<string,long>();
+        public Dictionary<ContentId,SimTime> PowerReady {get;set;}=new Dictionary<ContentId,SimTime>();
+        public ActorState Copy(){var copy=(ActorState)MemberwiseClone();copy.ExtraPowers=(ContentId[])ExtraPowers.Clone();copy.PowerAmounts=new Dictionary<string,GameNumber>(PowerAmounts);copy.PowerCounters=new Dictionary<string,long>(PowerCounters);copy.PowerReady=new Dictionary<ContentId,SimTime>(PowerReady);return copy;}
     }
     public sealed class EffectInstanceState
     {
@@ -1380,6 +1386,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (carry && effects == null)
                 throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
             if (generationRandom != null) draft.Random.Combat = generationRandom.Copy();
+            EnemyPowerRules.Record(_catalog,draft.Run,prepared);
             draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
             foreach (var actor in prepared.Actors) if (!actor.IsHero && !EndlessContent.IsEnemy(actor.DefinitionId)) draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
 

@@ -188,6 +188,7 @@ namespace IBM.Application
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             int Priority(string key)=>checked((int)balance.Require(new ContentId(key),BalanceValueKind.Integer).Number.ToBoundedDouble());
             var prepared=new CatalogEncounterFactory(_catalog,balance,Priority("gameplay.priority.attack"),Priority("gameplay.priority.boss")).Prepare(draft);
+            EnemyPowerRules.Record(_catalog,draft.Run,prepared.Combat);
             draft.Combat=prepared.Combat;draft.Random.Combat=prepared.GenerationRandom.Copy();
             foreach(var actor in draft.Combat.Actors)if(!actor.IsHero&&!EndlessContent.IsEnemy(actor.DefinitionId))draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
             if(downedHero!=null)

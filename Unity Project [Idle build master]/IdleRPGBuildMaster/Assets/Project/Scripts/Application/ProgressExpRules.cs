@@ -14,7 +14,7 @@ namespace IBM.Application
             var factors = new GameNumber[TierCount + 1];
             factors[0] = GameNumber.One;
             for (int tier = 1; tier < factors.Length; tier++)
-                factors[tier] = factors[tier - 1].Multiply(TierFactor(tier));
+                factors[tier] = tier==TierCount?GameNumber.FromInt64(80):factors[tier - 1].Multiply(TierFactor(tier));
             return factors;
         }
 
@@ -22,7 +22,8 @@ namespace IBM.Application
         {
             if(tier<1||tier>TierCount)throw new ArgumentOutOfRangeException(nameof(tier));
             // Later depth awards keep rewarding progress without raising the growth rate.
-            return GameNumber.FromInt64(100+Math.Min(tier,14)).Divide(GameNumber.FromInt64(100));
+            double previousFinal=1;for(int i=1;i<=TierCount;i++)previousFinal*=1+Math.Min(i,14)/100d;
+            return ResetRules.FromDouble(Math.Pow(1+Math.Min(tier,14)/100d,Math.Log(80)/Math.Log(previousFinal)));
         }
         public static void Validate(AccountState account)
         {

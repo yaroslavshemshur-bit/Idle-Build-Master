@@ -96630,29 +96630,33 @@ MonoBehaviour:
   - id: affix.regen
     target: 11
     magnitudePerPower:
-      coefficient: 150000
+      coefficient: 250000
       exponent: -6
     primary: 0
+    multiplier: 1
   - id: affix.accuracy
     target: 8
     magnitudePerPower:
-      coefficient: 1500000
+      coefficient: 250000
       exponent: -6
     primary: 0
+    multiplier: 1
   - id: affix.evasion
     target: 9
     magnitudePerPower:
-      coefficient: 1500000
+      coefficient: 250000
       exponent: -6
     primary: 0
+    multiplier: 1
   - id: affix.block
     target: 7
     magnitudePerPower:
-      coefficient: 750000
+      coefficient: 250000
       exponent: -6
     primary: 0
+    multiplier: 1
   - id: affix.attack-speed
-    target: 10
+    target: 12
     magnitudePerPower:
       coefficient: 15000
       exponent: -6
@@ -96684,5 +96688,12 @@ MonoBehaviour:
       coefficient: 480000
       exponent: -6
     primary: 1
+    multiplier: 1
+  - id: affix.experience-percent
+    target: 13
+    magnitudePerPower:
+      coefficient: 500000
+      exponent: -6
+    primary: 0
     multiplier: 1
   affixRepeatPolicy: 2

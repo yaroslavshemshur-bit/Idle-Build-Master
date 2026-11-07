@@ -7,7 +7,7 @@ namespace IBM.Domain
     {
         Strength, Vitality, Agility, Dexterity,
         MinDamage, MaxDamage, MaxHp, Block, Accuracy, Evasion,
-        AttackSpeedRating, RegenPerSecond
+        AttackSpeedRating, RegenPerSecond, AttackFrequency, ExperienceMultiplier
     }
 
     public enum StatModifierKind { Flat, Multiplier, Conversion, ReplaceMinimum }
@@ -37,7 +37,7 @@ namespace IBM.Domain
             public readonly List<(GameNumber factor, GameNumber value)> Steps = new List<(GameNumber, GameNumber)>();
         }
 
-        private readonly Chain[] chains = new Chain[(int)CombatStat.RegenPerSecond + 1];
+        private readonly Chain[] chains = new Chain[(int)CombatStat.ExperienceMultiplier + 1];
 
         internal GameNumber Apply(CombatStat stat, GameNumber input, List<StatModifier> modifiers)
         {
@@ -118,7 +118,7 @@ namespace IBM.Domain
         {
             var rating = GameNumber.Max(GameNumber.Zero, Resolve(CombatStat.AttackSpeedRating));
             double rate = rating.IsZero ? 0d : N("combat.attack_speed.rating_scale").Multiply(rating).Log2();
-            rate = Math.Max(0d, rate) * _attackRateFactor;
+            rate = Math.Max(0d, rate) * _attackRateFactor + Resolve(CombatStat.AttackFrequency).ToBoundedDouble();
             if (double.IsNaN(rate) || double.IsInfinity(rate)) throw new InvalidOperationException("Attack speed cannot be represented.");
             // The ordinary maximum still depends on the ordinary minimum (including its conversions).
             // Replace the bounds only after both ordinary values and the final source stats are available.
@@ -158,7 +158,7 @@ namespace IBM.Domain
                 default:return "{"+stat+"}";
             }
         }
-        public string DescribeFrequency()=>"max(0, log₂("+N("combat.attack_speed.rating_scale")+" × max(0, {AttackSpeedRating}))) × "+_attackRateFactor.ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
+        public string DescribeFrequency()=>"max(0, log₂("+N("combat.attack_speed.rating_scale")+" × max(0, {AttackSpeedRating}))) × "+_attackRateFactor.ToString("0.####",System.Globalization.CultureInfo.InvariantCulture)+" + "+Resolve(CombatStat.AttackFrequency).ToString();
         private GameNumber Baseline(CombatStat stat)
         {
             switch (stat)
@@ -183,6 +183,8 @@ namespace IBM.Domain
                 case CombatStat.AttackSpeedRating:
                     return N("combat.attack_speed.base_rating")
                         .Add(Resolve(CombatStat.Agility).Multiply(N("combat.attack_speed.agi_factor")));
+                case CombatStat.AttackFrequency: return GameNumber.Zero;
+                case CombatStat.ExperienceMultiplier: return GameNumber.One;
                 case CombatStat.RegenPerSecond:
                     return N("combat.regen.base").Add(Resolve(CombatStat.Vitality).Multiply(N("combat.regen.vit_factor")));
                 default: throw new ArgumentOutOfRangeException(nameof(stat));

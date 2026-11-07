@@ -74,7 +74,7 @@ namespace IBM.Domain
                         var passives = powerIds.SelectMany(p => source.Powers[p].EffectIds)
                             .Where(e => source.Effects[e].Trigger == EffectTrigger.Passive && source.Effects[e].Operation == EffectOperation.ModifyStat).ToArray();
                         var primary = boss.Primary.Value;
-                        var stats = new CombatStatResolver(primary, source.Balance, passives.Select(p => source.Effects[p].AuthoredModifier)).ResolveDerived();
+                        var stats = new CombatStatResolver(primary, source.Balance, Array.Empty<StatModifier>()).ResolveDerived();
                         var share = GameNumber.One.Divide(GameNumber.FromInt64(count));
                         var hp = reference.MaxHp.Multiply(Tune(source.Balance, "entry.hp", 15, -1)).Multiply(share).Divide(stats.MaxHp);
                         // Same attack-rate baseline per template; direct damage normalized after passive powers.

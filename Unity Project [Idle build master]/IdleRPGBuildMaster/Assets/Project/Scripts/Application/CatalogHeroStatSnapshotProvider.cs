@@ -81,7 +81,8 @@ namespace IBM.Application
             CombatStatResolver cached = null;
             return combat =>
             {
-                if (!targetDependent)
+                bool sealedPassive=combat.Actors.Exists(a=>a.IsHero&&!string.IsNullOrEmpty(a.SealedPassive.Value));
+                if (!targetDependent&&!sealedPassive)
                 {
                     // Expiry timestamps and instance IDs do not affect stat values.
                     // Keep every ordered definition and stack count, including duplicates.
@@ -102,7 +103,7 @@ namespace IBM.Application
                     if (cached != null) return cached;
                 }
                 cached = null;
-                var modifiers = targetDependent ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
+                var modifiers = targetDependent||sealedPassive ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null);
                 AppendCombatBoost(modifiers,account);
                 return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
@@ -229,6 +230,7 @@ namespace IBM.Application
             var itemIds = new List<ulong>(run.EquippedItems.Values);
             itemIds.Sort();
             ProceduralGearGenerator gear = null;
+            var gearPercent=new Dictionary<CombatStat,GameNumber>();
             foreach (var id in itemIds)
             {
                 ItemInstanceState item = null;
@@ -251,10 +253,13 @@ namespace IBM.Application
                         start=modifiers.Count;
                         var affix = EquipmentAffixRules.Amplify(gear.ResolveAffix(affixId, item.ItemLevel),account);
                         modifiers.Add(ScaleWeaponBonus(affix, definition.Slot == "Weapon" && run.OwnedPowers.Contains(new ContentId("N35")) ? item.WeaponKills : 0));
-                        Trace(sources,"equipment",definition.Id.Value,modifiers,start,instanceId:id);
+                        Trace(sources,"equipment",definition.Id.Value,modifiers,start,affix.Kind==StatModifierKind.Multiplier?new List<string>{"additive_gear"}:null,instanceId:id);
+                        var added=modifiers[modifiers.Count-1];
+                        if(added.Kind==StatModifierKind.Multiplier){gearPercent.TryGetValue(added.Target,out var bonus);gearPercent[added.Target]=bonus.Add(added.Amount.Subtract(GameNumber.One));modifiers.RemoveAt(modifiers.Count-1);}
                     }
                 }
             }
+            foreach(var bonus in gearPercent)modifiers.Add(new StatModifier(bonus.Key,StatModifierKind.Multiplier,GameNumber.One.Add(bonus.Value)));
             return modifiers;
         }
 
@@ -312,6 +317,7 @@ namespace IBM.Application
             foreach (var id in effectIds)
             {
                 var effect = _catalog.Effects[id];
+                if(combat.Actors.Exists(a=>a.IsHero&&a.SealedPassive==id))continue;
                 if (effect.Trigger != EffectTrigger.Passive) continue;
                 if (effect.Operation == EffectOperation.ReservePrimaries)
                 {

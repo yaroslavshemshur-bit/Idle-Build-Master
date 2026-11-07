@@ -28,6 +28,13 @@ namespace IBM.Application
             return new StatModifier(modifier.Target,modifier.Kind,
                 origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)),modifier.Source);
         }
+        public static GameNumber ExpFactor(RunState run,ContentCatalog catalog,AccountState account)
+        {
+            var bonus=GameNumber.Zero;var gear=new ProceduralGearGenerator(catalog,catalog.Balance);
+            foreach(var equipped in run.EquippedItems.Values){var item=run.Inventory.Find(i=>i.InstanceId==equipped);if(item==null||!item.Procedural)continue;
+                foreach(var id in item.AffixIds){var affix=Amplify(gear.ResolveAffix(id,item.ItemLevel),account);if(affix.Target==CombatStat.ExperienceMultiplier)bonus=bonus.Add(affix.Amount.Subtract(GameNumber.One));}}
+            return GameNumber.One.Add(bonus);
+        }
         public static int Count(ItemRarity rarity)
         {int n=(int)rarity;if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(rarity));return (n+1)/2;}
     }

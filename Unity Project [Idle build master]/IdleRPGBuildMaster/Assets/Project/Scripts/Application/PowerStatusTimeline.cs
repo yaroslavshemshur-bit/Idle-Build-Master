@@ -10,7 +10,8 @@ namespace IBM.Application
         {
             private void FinishOrdinaryAttack(ActorState attacker)
             {
-                if (!attacker.IsHero || attacker.Life != ActorLifeState.Alive) return;
+                if(!attacker.IsHero){FinishEnemyPowerAttack(attacker);return;}
+                if (attacker.Life != ActorLifeState.Alive) return;
                 if (!_combat.FuryLifeBroken) _combat.FuryEligibleAttacks = Math.Min(20,_combat.FuryEligibleAttacks+1);
                 if (!_combat.Active || !Has("N67")) return;
                 EffectInstanceState oldest = null;
@@ -43,10 +44,10 @@ namespace IBM.Application
                 if (Abilities == null){var result=_effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId);ObserveTelemetryStackPeaks();return result;}
                 var definition = Abilities.Effects[id];
                 long duration = definition.Duration.Microseconds;
-                if (owner.IsHero && source.IsHero && Has("N54") &&
+                if (owner.InstanceId==source.InstanceId && OwnerHas(source,"N54") &&
                     (definition.StatKind != StatModifierKind.Multiplier || definition.Magnitude.CompareTo(GameNumber.One) > 0))
                     duration = checked(duration * 3 / 2);
-                if (owner.IsHero && !source.IsHero && Has("N25")) duration /= 2;
+                if (owner.IsHero!=source.IsHero && OwnerHas(owner,"N25")) duration /= 2;
                 var applied=_effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId,new SimDuration(duration));ObserveTelemetryStackPeaks();return applied;
             }
 
@@ -66,7 +67,7 @@ namespace IBM.Application
                     _combat.EchoTarget = owner.InstanceId;
                     ScheduleTick("N19",source,_scheduler.Now.Add(SimDuration.FromSeconds(2)));
                 }
-                if (owner.IsHero) ObserveBuffStack(owner);
+                if (owner.IsHero) ObserveBuffStack(owner);else ObserveEnemyBuffs(source,owner,applied);
             }
 
             private void ObserveBuffStack(ActorState owner)
@@ -105,6 +106,7 @@ namespace IBM.Application
 
             private void ObserveActionEcho(ContentId effect, ActorState hero, ActorState target, GameNumber damage)
             {
+                if(!hero.IsHero){EnemyEcho(effect,hero,target,damage);return;}
                 if (!Has("N19") || _combat.EchoSpent) return;
                 _combat.EchoSpent = true; _combat.EchoEffect = effect; _combat.EchoTarget = target.InstanceId; _combat.EchoDamage = damage;
                 ScheduleTick("N19",hero,_scheduler.Now.Add(SimDuration.FromSeconds(2)));
@@ -182,6 +184,7 @@ namespace IBM.Application
             {
                 var until = _scheduler.Now.Add(duration);
                 if (actor.StunnedUntil.CompareTo(until) >= 0) return;
+                if(!actor.IsHero&&OwnerHas(actor,"N37")&&EC(actor,"stun.repaid")==0&&actor.NextAttackAt.CompareTo(until)<=0){actor.PowerCounters["stun.repaid"]=1;long step=CombatMath.AttackInterval(ResolveStats(_stats,actor,_combat)).Microseconds;actor.PowerCounters["repay"]=1+(until.Microseconds-Math.Max(_scheduler.Now.Microseconds,actor.NextAttackAt.Microseconds))/step;EnemyTick(actor,"N37",until);}
                 actor.StunnedUntil = until;
                 _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack && e.Owner.Value == actor.InstanceId);
                 actor.AttackClockRevision++;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -22,6 +23,7 @@ namespace IBM.Application
         private readonly HashSet<ContentId> _owned;
         public ContentCatalog Content => _content;
         public bool Owns(string id) => _owned.Contains(new ContentId(id));
+        public IReadOnlyList<ContentId> HeroPassiveEffects(){var result=new List<ContentId>();foreach(var p in _owned)foreach(var id in _content.Powers[p].EffectIds){var effect=_content.Effects[id];if(effect.Trigger==EffectTrigger.Passive&&effect.Operation==EffectOperation.ModifyStat)result.Add(id);}result.Sort();return result;}
         public bool HasStance {get;}
         public bool HasRhythm {get;}
         public bool HasExcessPierce {get;}
@@ -31,12 +33,12 @@ namespace IBM.Application
         public bool HasSilence { get; }
         public bool HasGuardBarrier { get; }
         public bool HasHarvest { get; }
-        public IReadOnlyList<ContentId> EnemyOnHit(ActorState enemy) => _content.Enemies.TryGetValue(enemy.DefinitionId,out var definition) ? definition.OnHitEffects : Array.Empty<ContentId>();
+        public IReadOnlyList<ContentId> EnemyOnHit(ActorState enemy) => EnemyPowerRules.HitEffects(_content,enemy);
         public bool HasSeal { get; }
         public void ObserveSealHit(ActorState target)
         {
             if (!HasSeal || target.SealHits >= 5) return;
-            var passives = _content.Enemies[target.DefinitionId].PassiveEffects;
+            var passives = EnemyPowerRules.Passives(_content,target);
             if (passives.Count < 2) return;
             if (++target.SealHits == 5) target.SealedPassive = passives[0];
         }
@@ -104,6 +106,7 @@ namespace IBM.Application
         public ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random)
         {
             if (attacker == null || random == null) throw new ArgumentNullException();
+            if(!attacker.IsHero&&EnemyPowerRules.Powers(_content,attacker).Contains(new ContentId("N58")))return selectedTargetId;
             if (!attacker.IsHero)
                 foreach (var effect in _redirect)
                     if (Proc(effect, random, .95d)) return attacker.InstanceId;
@@ -116,7 +119,7 @@ namespace IBM.Application
             if (attacker == null || target == null || random == null) throw new ArgumentNullException();
             if (!attacker.IsHero && target.IsHero)
             {
-                foreach (var powerId in _content.Enemies[attacker.DefinitionId].PowerIds)
+                foreach (var powerId in EnemyPowerRules.Powers(_content,attacker))
                     foreach (var id in _content.Powers[powerId].EffectIds)
                     { var effect = _content.Effects[id]; if (effect.Operation == EffectOperation.IgnoreBlock && Proc(effect, random)) effectiveBlock = ApplyBypass(effectiveBlock,effect); }
                 return effectiveBlock;

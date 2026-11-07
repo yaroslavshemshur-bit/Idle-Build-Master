@@ -1,0 +1,186 @@
+using System;
+using System.Linq;
+using IBM.Domain;
+namespace IBM.Application
+{
+    public static partial class CombatTimeline
+    {
+        private sealed partial class OrdinaryAttackHandler
+        {
+            bool OwnerHas(ActorState owner,string id)=>owner.IsHero?Has(id):Abilities!=null&&(owner.ExtraPowers.Contains(new ContentId(id))||Abilities.Enemies[owner.DefinitionId].PowerIds.Contains(new ContentId(id)));
+            long EC(ActorState a,string key)=>a.PowerCounters.TryGetValue(key,out var n)?n:0;
+            long Inc(ActorState a,string key)=>a.PowerCounters[key]=EC(a,key)+1;
+            GameNumber EA(ActorState a,string key)=>a.PowerAmounts.TryGetValue(key,out var n)?n:GameNumber.Zero;
+            bool Ready(ActorState a,ContentId id,SimDuration cooldown)
+            {
+                if(a.PowerReady.TryGetValue(id,out var until)&&until.CompareTo(_scheduler.Now)>0)return false;
+                if(cooldown.Microseconds>0)a.PowerReady[id]=_scheduler.Now.Add(cooldown);return true;
+            }
+            void EnemyTick(ActorState a,string power,SimTime due)=>ScheduleTick("enemy."+power,a,due);
+            void EnsureEnemyPowers()
+            {
+                if(Abilities==null||_combat.Actors.Exists(a=>a.IsHero&&a.Life!=ActorLifeState.Alive))return;
+                foreach(var a in _combat.Actors.Where(x=>!x.IsHero&&x.Life==ActorLifeState.Alive))
+                {
+                    if(EC(a,"started")==0){a.PowerCounters["started"]=1;
+                        if(OwnerHas(a,"P006")||OwnerHas(a,"P010")){_scheduler.SuspendPending(e=>e.Kind==ScheduledEventKind.Attack&&e.Owner.Value==a.InstanceId);a.AttackClockRevision++;a.NextAttackAt=_scheduler.Now;_scheduler.Schedule(a.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(a.InstanceId),a.AttackClockRevision,a.DefinitionId);}}
+                    foreach(var p in new[]{"N06","N48"})if(OwnerHas(a,p)&&!_combat.PendingEvents.Exists(e=>e.Kind==ScheduledEventKind.PeriodicTick&&e.DefinitionId.Value=="enemy."+p&&e.Owner.Value==a.InstanceId))EnemyTick(a,p,_scheduler.Now.Add(SimDuration.FromSeconds(p=="N06"?1:2)));
+                }
+            }
+            bool EnemyRedirect(ActorState defender)
+            {
+                if(defender.IsHero)return false;
+                if(OwnerHas(defender,"P024")&&EC(defender,"mirror")>=3){defender.PowerCounters["mirror"]=0;return true;}
+                foreach(var power in EnemyPowerRules.Powers(Abilities,defender))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Operation==EffectOperation.RedirectAttack&&_random.NextUnitDouble()<effect.Probability)return true;}return false;
+            }
+            void EnemyAttackPreparation(ActorState a,ActorState target,DerivedStats stats,DerivedStats targetStats,ref double chance,ref GameNumber block,ref bool maximum)
+            {
+                if(OwnerHas(a,"A01"))maximum=Inc(a,"swing")%3==0;
+                if(OwnerHas(a,"N15")&&EC(a,"heavy")!=0){maximum=true;block=block.Multiply(GameNumber.Create(5,-1));}
+                var cap=_balance.Require(new ContentId("combat.hit.max"),BalanceValueKind.Number).Number;
+                int excess=stats.Accuracy.CompareRatioTo(targetStats.Evasion,cap);
+                if(OwnerHas(a,"N60")&&Inc(a,"precision")%4==0&&excess>0)chance=Math.Min(1,stats.Accuracy.Divide(targetStats.Evasion).ToBoundedDouble());
+                if(OwnerHas(a,"N44")&&excess>0){var limit=GameNumber.Create(6,-1);var slope=Tune("N44.penetration_slope");var bypass=stats.Accuracy.CompareRatioTo(targetStats.Evasion,cap.Add(limit.Divide(slope)))>=0?limit:stats.Accuracy.Divide(targetStats.Evasion).Subtract(cap).Multiply(slope);block=block.Multiply(GameNumber.One.Subtract(bypass));}
+                if(OwnerHas(a,"N63")&&EC(a,"duel")==0){a.PowerCounters["duel"]=1;RefreshStat("N63.hero",a,a);RefreshStat("N63.enemy",a,target);}
+            }
+            GameNumber EnemyAttackBonus(ActorState a,DerivedStats stats)
+            {
+                if(a.IsHero)return GameNumber.Zero;
+                return EA(a,"harvest").Add(OwnerHas(a,"N52")?stats.MinDamage.Multiply(ResetRules.FromDouble(Math.Min(1.2,.08*stats.AttacksPerSecond))):GameNumber.Zero);
+            }
+            SimDuration EnemyAttackInterval(ActorState a,SimDuration interval,bool heavy)
+            {
+                long result=interval.Microseconds;
+                if(OwnerHas(a,"N15")&&EC(a,"heavy")==0)result=result*3/4;
+                if(heavy&&OwnerHas(a,"A01"))result=checked(result*5/4);
+                if(EC(a,"repay")>0){a.PowerCounters["repay"]=EC(a,"repay")-1;return new SimDuration(0);}
+                result-=Math.Min(result-1,EC(a,"intercept"));a.PowerCounters["intercept"]=0;return new SimDuration(Math.Max(1,result));
+            }
+            void EnemyTriggered(ActorState source,ActorState target,EffectTrigger trigger,GameNumber damage)
+            {
+                if(Abilities==null||source.SilencedUntil.CompareTo(_scheduler.Now)>0)return;
+                var ids=trigger==EffectTrigger.OnHit?EnemyPowerRules.HitEffects(Abilities,source):EnemyPowerRules.Powers(Abilities,source).SelectMany(p=>Abilities.Powers[p].EffectIds).Where(id=>Abilities.Effects[id].Trigger==trigger).Distinct().ToArray();
+                foreach(var id in ids)
+                {
+                    var effect=Abilities.Effects[id];
+                    if(trigger==EffectTrigger.OnHitTaken&&effect.Operation!=EffectOperation.ModifyStat)continue;
+                    if(effect.Operation!=EffectOperation.ModifyStat&&effect.Operation!=EffectOperation.ApplyStatus&&effect.Operation!=EffectOperation.Heal)continue;
+                    if(effect.Probability<1&&_random.NextUnitDouble()>=effect.Probability)continue;
+                    if(!Ready(source,id,effect.Cooldown))continue;
+                    var owner=effect.Recipient==EffectRecipient.HitTarget||effect.Recipient==EffectRecipient.IncomingSource?target:source;
+                    switch(effect.Operation){
+                        case EffectOperation.ModifyStat:if(effect.Duration.Microseconds>0){ApplyStat(id,source,owner);if(owner.IsHero)source.DebuffedHero=true;}break;
+                        case EffectOperation.ApplyStatus:EnemyStun(source,target,effect.Duration);EnemyEcho(id,source,target,GameNumber.Zero);break;
+                        case EffectOperation.Heal:EnemyHeal(source,damage.Multiply(effect.Magnitude));break;
+                    }
+                }
+            }
+            void EnemyOnConnectedHit(ActorState a,ActorState target,BasicAttackResult attack)
+            {
+                EnemyTriggered(a,target,EffectTrigger.OnHit,attack.Damage.ResolvedDamage);a.PowerAmounts["harvest"]=GameNumber.Zero;
+                if(OwnerHas(a,"N02")&&EC(a,"breach."+target.InstanceId)==0){a.PowerCounters["breach."+target.InstanceId]=1;ApplyStat(new ContentId("N02.breach"),a,target);}
+                if(OwnerHas(a,"N15"))a.PowerCounters["heavy"]=EC(a,"heavy")==0?1:0;
+                if(OwnerHas(a,"N30")&&EC(a,"silence."+target.InstanceId)==0){a.PowerCounters["silence."+target.InstanceId]=1;target.SilencedUntil=_scheduler.Now.Add(SimDuration.FromSeconds(4));}
+                if(OwnerHas(a,"N55")&&Inc(a,"cuts")%3==0)CutEnemyBuff(target);
+                if(OwnerHas(a,"N62")&&Inc(a,"infection."+target.InstanceId)%5==0){target.PoisonUntil=_scheduler.Now.Add(SimDuration.FromSeconds(1));}
+                if(OwnerHas(a,"N59")&&Inc(a,"seal."+target.InstanceId)==5){var passives=(_attackModifiers as CatalogAttackModifierPolicy).HeroPassiveEffects();if(passives.Count>=2){var before=ResolveStats(_stats,target,_combat);target.SealedPassive=passives[0];Transition(target,before,ResolveStats(_stats,target,_combat));}}
+                if(OwnerHas(a,"N07")){if(Inc(a,"hunt")==4){a.PowerCounters["hunt"]=0;EnemyPacket(a,target,target.MaxHp.Multiply(GameNumber.Create(4,-3)),true);}}
+                if(OwnerHas(a,"N40")&&!attack.RolledDamage.IsZero&&attack.Damage.ResolvedDamage.CompareTo(attack.RolledDamage.Multiply(GameNumber.Create(1,-1)))<=0){a.PowerAmounts["bleed"]=attack.RolledDamage.Multiply(GameNumber.Create(1,-1)).Divide(GameNumber.FromInt64(3));a.PowerCounters["bleed.left"]=3;ReplaceTick("enemy.N40",a,_scheduler.Now.Add(SimDuration.FromSeconds(1)));}
+            }
+            void EnemyAfterAttack(ActorState a,ActorState target,BasicAttackResult attack)
+            {
+                if(Abilities==null)return;
+                if(!a.IsHero){var before=ResolveStats(_stats,a,_combat);a.PowerCounters["aim"]=attack.Hit?0:Math.Min(3,EC(a,"aim")+1);if(!attack.Hit)a.PowerCounters["hunt"]=Math.Max(0,EC(a,"hunt")-1);Transition(a,before,ResolveStats(_stats,a,_combat));return;}
+                if(target.IsHero||target.Life!=ActorLifeState.Alive)return;
+                var prior=ResolveStats(_stats,target,_combat);
+                if(attack.Hit){EnemyTriggered(target,a,EffectTrigger.OnHitTaken,attack.Damage.ResolvedDamage);target.PowerCounters["momentum"]=0;Inc(target,"mirror");
+                    if(OwnerHas(target,"N49"))RefreshStat("N49.tempo",target,target);
+                    if(OwnerHas(target,"N51")&&EC(target,"wounded")==0&&!attack.Damage.ActualHpLost.IsZero){target.PowerCounters["wounded"]=1;RefreshStat("N51.blind",target,a);}
+                    if(OwnerHas(target,"N57")&&Inc(target,"acid")%3==0)RefreshStat("N57.acid",target,a);
+                    if(OwnerHas(target,"N09"))target.PowerCounters["stance"]=2;
+                }else{
+                    if(OwnerHas(target,"N09"))target.PowerCounters["stance"]=1;
+                    if(OwnerHas(target,"N56")&&Ready(target,new ContentId("N56.dodge"),SimDuration.FromSeconds(1)))EnemyPacket(target,a,prior.MinDamage.Multiply(GameNumber.Create(15,-1)));
+                }
+                Transition(target,prior,ResolveStats(_stats,target,_combat));
+            }
+            void FinishEnemyPowerAttack(ActorState a)
+            {
+                if(Abilities==null||a.Life!=ActorLifeState.Alive)return;
+                var before=ResolveStats(_stats,a,_combat);
+                if(OwnerHas(a,"A02"))a.PowerCounters["momentum"]=Math.Min(3,EC(a,"momentum")+1);
+                if(OwnerHas(a,"N67")){var buffs=_combat.Effects.Where(e=>e.OwnerActorId==a.InstanceId&&e.DefinitionId.Value=="N67.fury").OrderBy(e=>e.InstanceId).ToArray();if(buffs.Length>=10)RemoveTimed(buffs[0]);ApplyStat(new ContentId("N67.fury"),a,a);}
+                Transition(a,before,ResolveStats(_stats,a,_combat));
+            }
+            BasicAttackResult ProtectEnemy(ActorState a,BasicAttackResult attack)
+            {
+                var damage=attack.Damage.ResolvedDamage;
+                if(OwnerHas(a,"N03")&&EC(a,"cover")==0){a.PowerCounters["cover"]=1;damage=GameNumber.Min(damage,a.MaxHp.Multiply(GameNumber.Create(25,-2)));}
+                foreach(var key in new[]{"blood","heal","guard"}){var barrier=EA(a,key);a.PowerAmounts[key]=Absorb(ref damage,barrier);}
+                if(OwnerHas(a,"N42")){var converted=damage.Multiply(GameNumber.Create(1,-1));damage=damage.Subtract(converted);a.PowerAmounts["guard"]=EA(a,"guard").Add(converted);}
+                if(OwnerHas(a,"N20")&&!damage.IsZero){var debt=damage.Multiply(GameNumber.Create(25,-2));var third=debt.Divide(GameNumber.FromInt64(3));damage=damage.Subtract(debt);for(int i=1;i<=3;i++){var due=_scheduler.Now.Add(SimDuration.FromSeconds(i));string key="debt."+due.Microseconds;if(!a.PowerAmounts.ContainsKey(key))EnemyTick(a,"N20",due);a.PowerAmounts[key]=EA(a,key).Add(i==3?debt.Subtract(third.Add(third)):third);}}
+                var proposed=GameNumber.Max(GameNumber.Zero,a.Hp.Subtract(damage));
+                var hp=EnemyPreventDeath(a,proposed);
+                return new BasicAttackResult(true,attack.HitChance,new DamageResolution(attack.Damage.ResolvedDamage,proposed,hp,GameNumber.Max(GameNumber.Zero,a.Hp.Subtract(hp)),proposed.IsZero&&!hp.IsZero),attack.RolledDamage);
+            }
+            GameNumber EnemyPreventDeath(ActorState a,GameNumber proposed)
+            {
+                var cutoff=a.MaxHp.Multiply(GameNumber.Create(2,-1));
+                if(OwnerHas(a,"N21")&&EC(a,"deferral.used")==0&&a.Hp.CompareTo(cutoff)>=0&&proposed.CompareTo(cutoff)<0){a.PowerCounters["deferral.used"]=1;var due=_scheduler.Now.Add(SimDuration.FromSeconds(5));a.PowerCounters["deferral.until"]=due.Microseconds;EnemyTick(a,"N21",due);}
+                if(EC(a,"deferral.until")>_scheduler.Now.Microseconds&&proposed.IsZero){a.PowerCounters["deferral.fatal"]=1;return GameNumber.Min(a.Hp,GameNumber.One);}return proposed;
+            }
+            void EnemyHealing(ActorState a,GameNumber requested,GameNumber actual){if(OwnerHas(a,"N11"))a.PowerAmounts["heal"]=GameNumber.Min(a.MaxHp.Multiply(GameNumber.Create(1,-1)),EA(a,"heal").Add(GameNumber.Max(GameNumber.Zero,requested.Subtract(actual))));}
+            void EnemyHeal(ActorState a,GameNumber requested){var previous=a.Hp;a.Hp=GameNumber.Min(a.MaxHp,a.Hp.Add(requested));a.RegenAnchorHp=a.Hp;a.RegenAnchorAt=_scheduler.Now;EnemyHealing(a,requested,a.Hp.Subtract(previous));}
+            void EnemyPacket(ActorState source,ActorState target,GameNumber packet,bool ignoreBlock=false)
+            {
+                if(target.Life!=ActorLifeState.Alive)return;var damage=ignoreBlock?packet:Mitigate(source,target,packet,false);var previous=target.Hp;var proposed=GameNumber.Max(GameNumber.Zero,previous.Subtract(damage));
+                if(target.IsHero){var hit=ProtectHero(target,new BasicAttackResult(true,1,new DamageResolution(damage,proposed,proposed,GameNumber.Min(previous,damage),false),packet));target.Hp=hit.Damage.FinalHp;}else target.Hp=EnemyPreventDeath(target,proposed);
+                target.RegenAnchorHp=target.Hp;target.RegenAnchorAt=_scheduler.Now;if(previous.CompareTo(target.Hp)>0)RecordVital(new CombatVitalFact(target.InstanceId,previous.Subtract(target.Hp),false,target.IsHero,CombatEventOrigin.Periodic));
+                if(target.Hp.IsZero){if(target.IsHero){target.Life=ActorLifeState.Downed;ResolveDowning(target,_scheduler);EnemyKill(source,target);}else FinishEnemy(target);}
+            }
+            void EnemyStun(ActorState source,ActorState target,SimDuration duration)
+            {
+                long remaining=Math.Max(0,target.NextAttackAt.Microseconds-_scheduler.Now.Microseconds);StunActor(target,duration);
+                if(OwnerHas(source,"N08"))source.PowerCounters["intercept"]=remaining/2;
+            }
+            void ObserveEnemyBuffs(ActorState source,ActorState owner,EffectInstanceState applied)
+            {
+                if(!source.IsHero&&applied.DefinitionId.Value!="N67.fury")EnemyEcho(applied.DefinitionId,source,owner,GameNumber.Zero);
+                if(!OwnerHas(owner,"N16"))return;var buffs=_combat.Effects.Where(e=>e.OwnerActorId==owner.InstanceId&&Positive(e)).ToArray();if(buffs.Length<5)return;foreach(var buff in buffs)RemoveTimed(buff);var hero=_combat.Actors.Find(x=>x.IsHero);if(hero.Life==ActorLifeState.Alive)EnemyStun(owner,hero,SimDuration.FromSeconds(3));
+            }
+            void EnemyEcho(ContentId effect,ActorState source,ActorState target,GameNumber amount)
+            {
+                if(source.IsHero||!OwnerHas(source,"N19")||EC(source,"echo.used")!=0)return;source.PowerCounters["echo.used"]=1;source.PowerCounters["echo."+effect.Value]=1;source.PowerCounters["echo.target"]=(long)target.InstanceId;source.PowerAmounts["echo"]=amount;EnemyTick(source,"N19",_scheduler.Now.Add(SimDuration.FromSeconds(2)));
+            }
+            void EnemyKill(ActorState a,ActorState victim)
+            {
+                if(a.IsHero)return;
+                if(OwnerHas(a,"N21")&&EC(a,"deferral.until")>_scheduler.Now.Microseconds){a.PowerCounters["deferral.until"]=0;a.PowerCounters["deferral.fatal"]=0;EnemyHeal(a,a.MaxHp);}
+                if(OwnerHas(a,"N28"))a.PowerAmounts["harvest"]=victim.MaxHp.Multiply(GameNumber.Create(5,-2));
+                if(OwnerHas(a,"N64")){var keys=a.PowerCounters.Keys.Where(k=>k.StartsWith("feast.",StringComparison.Ordinal)&&a.PowerCounters[k]>_scheduler.Now.Microseconds).ToArray();if(keys.Length==5)a.PowerCounters.Remove(keys.OrderBy(k=>a.PowerCounters[k]).First());a.PowerCounters["feast."+_scheduler.Now.Microseconds]=_scheduler.Now.Add(SimDuration.FromSeconds(30)).Microseconds;EnemyTick(a,"N64",_scheduler.Now.Add(SimDuration.FromSeconds(30)));}
+            }
+            void EnemyDeath(ActorState a,ActorState attacker)
+            {
+                if(a.IsHero||Abilities==null||attacker==null)return;
+                foreach(var fury in _combat.Effects.Where(e=>e.OwnerActorId==a.InstanceId&&e.DefinitionId.Value=="N67.fury").ToArray())RemoveTimed(fury);
+                a.PowerCounters["momentum"]=0;a.PowerCounters["aim"]=0;a.PowerAmounts["blood"]=a.PowerAmounts["heal"]=a.PowerAmounts["guard"]=GameNumber.Zero;
+                if(OwnerHas(a,"N13"))attacker.ScarCap=attacker.MaxHp.Subtract(attacker.MaxHp.Subtract(attacker.Hp).Multiply(GameNumber.Create(5,-1)));
+                foreach(var power in EnemyPowerRules.Powers(Abilities,a))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Trigger==EffectTrigger.OnDeath&&effect.Operation==EffectOperation.DealDamage)EnemyPacket(a,attacker,ResolveStats(_stats,a,_combat).MaxDamage.Multiply(effect.Magnitude));}
+            }
+            void EnemyPowerTick(ScheduledEvent tick)
+            {
+                var a=Find(tick.Owner.Value);var hero=_combat.Actors.Find(x=>x.IsHero);if(a.Life!=ActorLifeState.Alive)return;
+                switch(tick.DefinitionId.Value){
+                case "enemy.N06":var cost=a.Hp.Multiply(GameNumber.Create(5,-2));a.Hp=a.Hp.Subtract(cost);a.RegenAnchorHp=a.Hp;a.RegenAnchorAt=_scheduler.Now;a.PowerAmounts["blood"]=GameNumber.Min(a.MaxHp.Multiply(GameNumber.Create(25,-2)),EA(a,"blood").Add(a.MaxHp.Multiply(GameNumber.Create(5,-2))));EnemyTick(a,"N06",tick.Due.Add(SimDuration.FromSeconds(1)));break;
+                case "enemy.N48":EnemyPacket(a,hero,a.MaxHp.Subtract(a.Hp).Multiply(GameNumber.Create(5,-2)));EnemyTick(a,"N48",tick.Due.Add(SimDuration.FromSeconds(2)));break;
+                case "enemy.N20":string key="debt."+tick.Due.Microseconds;var debt=EA(a,key);a.PowerAmounts.Remove(key);EnemyPacket(a,a,debt,true);break;
+                case "enemy.N21":a.PowerCounters["deferral.until"]=0;if(EC(a,"deferral.fatal")!=0){a.Hp=GameNumber.Zero;FinishEnemy(a);}break;
+                case "enemy.N40":if(EC(a,"bleed.left")>0){a.PowerCounters["bleed.left"]=EC(a,"bleed.left")-1;EnemyPacket(a,hero,EA(a,"bleed"),true);if(EC(a,"bleed.left")>0)EnemyTick(a,"N40",tick.Due.Add(SimDuration.FromSeconds(1)));}break;
+                case "enemy.N19":var saved=a.PowerCounters.Keys.FirstOrDefault(k=>k.StartsWith("echo.",StringComparison.Ordinal)&&k!="echo.used"&&k!="echo.target");if(saved!=null){var id=new ContentId(saved.Substring(5));var target=_combat.Actors.Find(x=>x.InstanceId==(ulong)EC(a,"echo.target"));var effect=Abilities.Effects[id];if(effect.Operation==EffectOperation.ModifyStat)ApplyStat(id,a,target);else if(effect.Operation==EffectOperation.ApplyStatus)EnemyStun(a,target,effect.Duration);else if(effect.Operation==EffectOperation.RepeatAttack)ApplyCounterAttack(a,target,_scheduler);else EnemyPacket(a,target,EA(a,"echo"));}break;
+                case "enemy.N37":a.AttackClockRevision++;a.NextAttackAt=_scheduler.Now;_scheduler.SuspendPending(x=>x.Kind==ScheduledEventKind.Attack&&x.Owner.Value==a.InstanceId);_scheduler.Schedule(a.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(a.InstanceId),a.AttackClockRevision,a.DefinitionId);break;
+                case "enemy.N64":foreach(var k in a.PowerCounters.Keys.Where(k=>k.StartsWith("feast.",StringComparison.Ordinal)&&a.PowerCounters[k]<=_scheduler.Now.Microseconds).ToArray())a.PowerCounters.Remove(k);Transition(a,ResolveStats(_stats,a,_combat),ResolveStats(_stats,a,_combat));break;
+                }
+            }
+        }
+    }
+}

@@ -99,8 +99,8 @@ namespace IBM.Application
             if (attacker.InstanceId == defender.InstanceId || attacker.IsHero == defender.IsHero) return Array.Empty<HitTakenAction>();
             if (!defender.IsHero)
             {
-                if (!_enemyPolicies.TryGetValue(defender.DefinitionId, out var policy))
-                { var run = new RunState("enemy-policy", EndlessContent.StageId); run.OwnedPowers.UnionWith(_catalog.Enemies[defender.DefinitionId].PowerIds); policy = new CatalogHitTakenActionPolicy(_catalog, run); _enemyPolicies.Add(defender.DefinitionId, policy); }
+                if (!_enemyPolicies.TryGetValue(defender.DefinitionId, out var policy) || defender.ExtraPowers.Length>0)
+                { var run = new RunState("enemy-policy", EndlessContent.StageId); run.OwnedPowers.UnionWith(EnemyPowerRules.Powers(_catalog,defender)); policy = new CatalogHitTakenActionPolicy(_catalog, run); _enemyPolicies[defender.DefinitionId]=policy; }
                 return policy.ResolveOwned(attacker, defender, directDamage, random);
             }
             return ResolveOwned(attacker, defender, directDamage, random);

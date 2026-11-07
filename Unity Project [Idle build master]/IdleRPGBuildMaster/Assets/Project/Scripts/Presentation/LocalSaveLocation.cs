@@ -24,7 +24,7 @@ namespace IBM.Presentation
             }
 #endif
             // November correction package: owner declined old-save compatibility; retain prior directories.
-            return Path.Combine(persistentDataPath, "saves-november06-v1");
+            return Path.Combine(persistentDataPath, "saves-balance-nov07-v1");
         }
 
         public static string ValidateOverride(string value)

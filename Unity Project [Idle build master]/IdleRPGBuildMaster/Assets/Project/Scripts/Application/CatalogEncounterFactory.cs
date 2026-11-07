@@ -65,6 +65,10 @@ namespace IBM.Application
                 var actor = new ActorState { InstanceId = actorId, DefinitionId = definition.Id,
                     Life = ActorLifeState.Alive, IsHero = false, DistanceFromHero = definition.DistanceFromHero };
                 if (EndlessContent.IsStage(stage.Id)) { actor.EndlessLevel = state.Run.EndlessLevel; actor.VisualDefinitionId = EndlessProgression.Model(state, _content, definition, generation); }
+                if(stage.IsBossStage){
+                    if(state.Run.BossPowerRolls.TryGetValue(definition.Id,out var fixedRoll))actor.ExtraPowers=(ContentId[])fixedRoll.Clone();
+                    else actor.ExtraPowers=EnemyPowerRules.Roll(_content,definition,generation);
+                }
                 actor.MaxHp = enemies.Resolve(actor).MaxHp;
                 actor.Hp = actor.MaxHp;
                 actors.Add(actor);

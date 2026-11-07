@@ -59,12 +59,13 @@ namespace IBM.Application
             int count=EquipmentAffixRules.Count((ItemRarity)rarity);
             var affixes = new ContentId[count];
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
-            var pool = new List<ContentId>(_all);
+            string slot=_catalog.Items[itemDefinitionId].Slot;
+            var pool = _all.FindAll(id=>Allowed(id,slot));
             if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.Remove(affixes[0]);
             // One percent affix at most. Its chance rises with rarity, while the
             // flat pool remains available for every remaining affix position.
             uint chance=(uint)Math.Max(5,(Math.Min(rarity,6)-1)*15);
-            var multiplierPool=count==1?_primaryMultipliers:_multipliers;
+            var multiplierPool=(count==1?_primaryMultipliers:_multipliers).FindAll(id=>Allowed(id,slot));
             bool multiplier = multiplierPool.Count>0 && lootRandom.NextBounded(100)<chance;
             if(multiplier && count==1)
                 affixes[0]=multiplierPool[(int)lootRandom.NextBounded((uint)multiplierPool.Count)];
@@ -72,7 +73,7 @@ namespace IBM.Application
             {
                 if (multiplier && i == 1)
                 {
-                    affixes[i] = _multipliers[(int)lootRandom.NextBounded((uint)_multipliers.Count)];
+                    affixes[i] = multiplierPool[(int)lootRandom.NextBounded((uint)multiplierPool.Count)];
                     continue;
                 }
                 if (pool.Count == 0) throw new InvalidOperationException("Affix pool is exhausted.");
@@ -84,6 +85,15 @@ namespace IBM.Application
                 Procedural = true, Rarity = (ItemRarity)rarity, AffixIds = affixes };
         }
 
+        public bool Allowed(ContentId id,string slot)
+        {
+            var stat=_catalog.Affixes[id].Target;
+            if(stat==CombatStat.MinDamage||stat==CombatStat.MaxDamage)return false;
+            if(stat==CombatStat.AttackFrequency||stat==CombatStat.AttackSpeedRating)return slot=="Weapon"||slot=="Gloves"||slot=="Accessory";
+            if(stat==CombatStat.ExperienceMultiplier)return slot=="Accessory";
+            if(stat==CombatStat.Block||stat==CombatStat.Accuracy||stat==CombatStat.Evasion||stat==CombatStat.RegenPerSecond)return slot!="Weapon"&&slot!="Gloves";
+            return true;
+        }
         public GameNumber AffixPower(int itemLevel)
         {
             if (itemLevel <= 0) throw new ArgumentOutOfRangeException(nameof(itemLevel));
@@ -109,6 +119,8 @@ namespace IBM.Application
                 // Continue the same slope for endless gear; level is durable on the
                 // item, so equip, sale, carryover and reload do not depend on current depth.
                 int level = itemLevel;
+                bool bounded=affix.Target==CombatStat.Block||affix.Target==CombatStat.Accuracy||affix.Target==CombatStat.Evasion||affix.Target==CombatStat.RegenPerSecond||affix.Target==CombatStat.ExperienceMultiplier;
+                if(bounded){long cap=(long)Math.Round(affix.MagnitudePerPower.ToBoundedDouble()*10000);long bp=100+(long)Math.Round((cap-100)*(Math.Min(level,560)-1)/559d,MidpointRounding.AwayFromZero);return new StatModifier(affix.Target,StatModifierKind.Multiplier,GameNumber.Create(10000+bp,-4));}
                 long maxBasisPoints = (long)Math.Round(affix.MagnitudePerPower.ToBoundedDouble() * 10000);
                 long bonus = 200 + (long)Math.Round(maxBasisPoints * (level - 1) / 559d,
                     MidpointRounding.AwayFromZero);
