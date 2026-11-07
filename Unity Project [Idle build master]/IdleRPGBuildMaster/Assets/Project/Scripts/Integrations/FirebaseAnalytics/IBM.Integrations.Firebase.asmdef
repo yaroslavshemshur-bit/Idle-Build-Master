@@ -1,0 +1,9 @@
+{
+  "name": "IBM.Integrations.Firebase",
+  "rootNamespace": "IBM.Integrations.Firebase",
+  "references": ["IBM.Analytics"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Firebase.App.dll", "Firebase.Analytics.dll", "Firebase.Crashlytics.dll", "Firebase.TaskExtension.dll"],
+  "defineConstraints": ["IBM_FIREBASE"],
+  "autoReferenced": false
+}

@@ -12,32 +12,61 @@ namespace IBM.Presentation
         [SerializeField] bool localAnalyticsOptIn;
         AnalyticsHost analyticsHost;
         public AnalyticsManager Analytics=>analyticsHost?.Manager;
-        string AnalyticsDirectory=>Path.Combine(LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath),"analytics",AnalyticsManager.StableId(Session.CurrentProfileId));
+        static bool FirebaseAnalyticsAllowed
+        {
+            get
+            {
+#if IBM_FIREBASE && UNITY_ANDROID && !UNITY_EDITOR
+                return !UnityEngine.Application.isBatchMode;
+#else
+                return false;
+#endif
+            }
+        }
+        static string AnalyticsEnvironment=>FirebaseAnalyticsAllowed?(Debug.isDebugBuild?"dev":"prod"):"internal";
+        string AnalyticsDirectory
+        {
+            get
+            {
+                string root=Path.Combine(LocalSaveLocation.Resolve(UnityEngine.Application.persistentDataPath),"analytics");
+                if(FirebaseAnalyticsAllowed)root=Path.Combine(root,AnalyticsEnvironment);
+                return Path.Combine(root,AnalyticsManager.StableId(Session.CurrentProfileId));
+            }
+        }
         void InitializeAnalytics(bool restoring)
         {
-            if(!localAnalyticsOptIn){Session.SetTelemetryObserver(NullObserver.Instance);return;}
+            if(!localAnalyticsOptIn&&!FirebaseAnalyticsAllowed){Session.SetTelemetryObserver(NullObserver.Instance);return;}
+            AnalyticsManager manager=null;
             try
             {
                 analyticsHost=GetComponent<AnalyticsHost>()??gameObject.AddComponent<AnalyticsHost>();
-                var manager=new AnalyticsManager(new SystemAnalyticsClock(),new FileAnalyticsStateStore(AnalyticsDirectory),Content,
-                    AnalyticsManager.StableId(Session.ReadTelemetryBalanceKey()),"internal",()=>Session.ReadTelemetryFrame(),new JsonlAnalyticsArchive(AnalyticsDirectory,true));
-                // Explicit provider registry is empty. No Firebase, external collection or networking.
+                manager=new AnalyticsManager(new SystemAnalyticsClock(),new FileAnalyticsStateStore(AnalyticsDirectory),Content,
+                    AnalyticsManager.StableId(Session.ReadTelemetryBalanceKey()),AnalyticsEnvironment,()=>Session.ReadTelemetryFrame(),
+                    localAnalyticsOptIn?new JsonlAnalyticsArchive(AnalyticsDirectory,true):null);
+#if IBM_FIREBASE
+                if(FirebaseAnalyticsAllowed)
+                {
+                    manager.ConsentState="owner_default_on";
+                    manager.Router.Register(new IBM.Integrations.Firebase.FirebaseAnalyticsProvider(new IBM.Integrations.Firebase.FirebaseUnitySdk()),
+                        AnalyticsManager.StableId(Session.CurrentProfileId),AnalyticsEnvironment,true);
+                }
+#endif
                 analyticsHost.Initialize(Session,manager,!restoring);
             }
-            catch(Exception error){Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);Session.SetTelemetryObserver(NullObserver.Instance);}
+            catch(Exception error){manager?.Dispose();Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);Session.SetTelemetryObserver(NullObserver.Instance);}
         }
         public void SetLocalAnalyticsRecording(bool enabled)
         {
             if(localAnalyticsOptIn==enabled&&(!enabled||Analytics!=null))return;
             analyticsHost?.Shutdown();localAnalyticsOptIn=enabled;
             if(Session==null)return;
-            if(enabled)InitializeAnalytics(true);else Session.SetTelemetryObserver(NullObserver.Instance);
+            InitializeAnalytics(true);
         }
         public string ExportLocalAnalytics(string destination)
-        {if(Analytics==null)throw new InvalidOperationException("Enable voluntary local recording first");return Analytics.Export(destination);}
+        {if(Analytics==null||!localAnalyticsOptIn)throw new InvalidOperationException("Enable voluntary local recording first");return Analytics.Export(destination);}
         public void DeleteLocalAnalyticsArchive()
         {
-            if(Analytics!=null){Analytics.DeleteLocalArchive();return;}
+            if(Analytics!=null&&localAnalyticsOptIn){Analytics.DeleteLocalArchive();return;}
             if(Session!=null)using(var archive=new JsonlAnalyticsArchive(AnalyticsDirectory,false))archive.Delete();
         }
         public void NotifyResetPreview(IBM.Application.ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected=null)

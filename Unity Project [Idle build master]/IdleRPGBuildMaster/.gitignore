@@ -1,0 +1,30 @@
+# Per-project Firebase client configuration and its generated resources.
+/Assets/google-services.json
+/Assets/google-services.json.meta
+/Assets/StreamingAssets/google-services-desktop.json
+/Assets/StreamingAssets/google-services-desktop.json.meta
+/Assets/StreamingAssets.meta
+/Assets/Resources.meta
+/Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
+/Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml.meta
+/Assets/Plugins/Android/FirebaseCrashlytics.androidlib/res/values/crashlytics_build_id.xml
+/Assets/Plugins/Android/FirebaseCrashlytics.androidlib/res/values/crashlytics_build_id.xml.meta
+
+# External Dependency Manager recreates these from the pinned Firebase SDK.
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+/ProjectSettings/AndroidResolverDependencies.xml
+
+# Optional SDK files for platforms outside the Android / Windows delivery.
+/Assets/Firebase/Plugins/x86_64/*.bundle
+/Assets/Firebase/Plugins/x86_64/*.bundle.meta
+/Assets/Firebase/Plugins/x86_64/*.so
+/Assets/Firebase/Plugins/x86_64/*.so.meta
+/Assets/Firebase/Plugins/iOS/
+/Assets/Firebase/Plugins/iOS.meta
+/Assets/Plugins/iOS/Firebase/
+/Assets/Plugins/iOS/Firebase.meta
+/Assets/Plugins/iOS.meta
+/Assets/Plugins/tvOS/Firebase/
+/Assets/Plugins/tvOS/Firebase.meta
+/Assets/Plugins/tvOS.meta

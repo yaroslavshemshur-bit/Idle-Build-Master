@@ -2,7 +2,7 @@
 import hashlib,json,sys,zipfile,shutil
 from pathlib import Path
 repo=Path(__file__).resolve().parents[2]
-output=repo/'Builds/Development-Nov07'
+output=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else repo/'Builds/Development-Nov07'
 def sha(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 def record(path,**extra):return dict(file=path.name,bytes=path.stat().st_size,sha256=sha(path),**extra)

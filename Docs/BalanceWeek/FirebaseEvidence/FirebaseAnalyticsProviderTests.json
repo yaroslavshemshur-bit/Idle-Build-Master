@@ -1,0 +1,75 @@
+﻿{
+    "filter":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests",
+    "includeExplicit":  false,
+    "utc":  "2026-11-07T03:08:50.9757809Z",
+    "result":  {
+                   "status":  "completed",
+                   "duration":  0.45,
+                   "summary":  {
+                                   "total":  8,
+                                   "passed":  8,
+                                   "failed":  0,
+                                   "skipped":  0,
+                                   "inconclusive":  0
+                               },
+                   "results":  [
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.DisableDuringInitializationDoesNotEnableLateCallback",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0239877,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.EditorInitializationNeverTouchesNativeSdk",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0013697,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.EveryCanonicalEventRetainsAllFieldsAndTypes",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0697408,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.FailedInitNeverSubmitsAndThrowingSdkRetriesSameEnvelope",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0072512,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.InternalAndBotEnvironmentsCannotRegisterFirebase(\"internal\")",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0039858,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.InternalAndBotEnvironmentsCannotRegisterFirebase(\"bot\")",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0002451,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.ShutdownBeforeAsyncCompletionNeverEnablesSdk",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0004342,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   },
+                                   {
+                                       "FullName":  "IBM.Tests.EditMode.FirebaseAnalyticsProviderTests.WithdrawalDropsPendingAndResetsSdkWithoutSending",
+                                       "Status":  "Passed",
+                                       "Duration":  0.0028391,
+                                       "Message":  null,
+                                       "StackTrace":  null
+                                   }
+                               ]
+               },
+    "mode":  "EditMode"
+}

@@ -16,7 +16,7 @@ namespace IBM.Editor
         public const string Scene = "Assets/Scenes/HeroScreen.unity";
         public const string Catalog = "Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset";
         [SerializeField] private string outputRoot = "Builds";
-        [SerializeField] private string androidId = "com.yagames.idlebuildmaster";
+        [SerializeField] private string androidId = "com.holysheep.rebornstronger";
         [SerializeField] private bool development;
         private string lastResult = "";
 
@@ -73,8 +73,8 @@ namespace IBM.Editor
         }
 
         // Also callable from Unity -executeMethod or the connected Editor CLI.
-        public static void BuildWindows() => Debug.Log(Build(BuildTarget.StandaloneWindows64, "Builds", "com.yagames.idlebuildmaster", false));
-        public static void BuildAndroid() => Debug.Log(Build(BuildTarget.Android, "Builds", "com.yagames.idlebuildmaster", false));
+        public static void BuildWindows() => Debug.Log(Build(BuildTarget.StandaloneWindows64, "Builds", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), false));
+        public static void BuildAndroid() => Debug.Log(Build(BuildTarget.Android, "Builds", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), false));
 
         public static string Build(BuildTarget target, string output, string packageId, bool developmentBuild)
         {

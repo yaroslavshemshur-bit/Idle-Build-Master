@@ -1,6 +1,6 @@
 {
   "name": "IBM.Presentation",
   "rootNamespace": "IBM.Presentation",
-  "references": ["IBM.Domain", "IBM.Application", "IBM.Analytics", "IBM.Authoring", "IBM.Infrastructure", "Unity.ugui", "Unity.TextMeshPro", "Unity.InputSystem"],
+  "references": ["IBM.Domain", "IBM.Application", "IBM.Analytics", "IBM.Authoring", "IBM.Infrastructure", "IBM.Integrations.Firebase", "Unity.ugui", "Unity.TextMeshPro", "Unity.InputSystem"],
   "autoReferenced": true
 }
