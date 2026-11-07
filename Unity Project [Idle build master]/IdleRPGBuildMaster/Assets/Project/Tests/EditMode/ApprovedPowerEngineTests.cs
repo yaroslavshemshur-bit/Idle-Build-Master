@@ -200,6 +200,58 @@ namespace IBM.Tests.EditMode
             return result;
         }
         [Test]
+        public void LethalInfectionPausesAnAttackDueAtTheSameTimeAndRevivesAtFullHp()
+        {
+            var state = Battle();
+            var hero = state.Combat.Actors.Single(a => a.IsHero);
+            var enemy = state.Combat.Actors.First(a => !a.IsHero);
+            var rate = f.Hero.Resolve(state).RegenPerSecond;
+            var lethalAt = new SimTime(250000);
+            hero.Hp = hero.RegenAnchorHp = rate.Multiply(GameNumber.Create(25, -2));
+            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
+            Schedule(state, enemy.InstanceId, lethalAt.Microseconds);
+
+            Step(state, lethalAt.Microseconds - 1);
+            Assert.That(state.Combat.Actors.Single(a => a.IsHero).Hp, Is.GreaterThan(GameNumber.Zero));
+            state = f.Reload(state);
+
+            var downed = Step(state, lethalAt.Microseconds + 100000);
+            Assert.That(downed.Attacks, Is.Empty);
+            Assert.That(downed.LifeFacts.Single().SimMicroseconds, Is.EqualTo(lethalAt.Microseconds));
+            Assert.That(state.Combat.DownedStartedAt, Is.EqualTo(lethalAt));
+            Assert.That(state.Combat.Actors.Single(a => a.IsHero).RegenAnchorAt, Is.EqualTo(lethalAt));
+            Assert.That(state.Combat.PausedEvents.Single(e => e.Kind == ScheduledEventKind.Attack).Due, Is.EqualTo(lethalAt));
+
+            var reviveAt = state.Combat.PendingEvents.Single(e => e.Kind == ScheduledEventKind.Revive).Due;
+            state = f.Reload(state);
+            var revived = Step(state, reviveAt.Microseconds).LifeFacts.Single();
+            Assert.That(revived.Down, Is.False);
+            Assert.That(revived.SimMicroseconds, Is.EqualTo(reviveAt.Microseconds));
+            Assert.That(revived.Hp, Is.EqualTo(revived.MaxHp));
+        }
+
+        [Test]
+        public void InfectionExpiryUsesOnlyThePoisonedTimeAcrossFrameSlices()
+        {
+            var whole = Battle();
+            var hero = whole.Combat.Actors.Single(a => a.IsHero);
+            var initialHp = hero.MaxHp.Multiply(GameNumber.Create(5, -1));
+            hero.Hp = hero.RegenAnchorHp = initialHp;
+            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
+            whole.Combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
+            var split = f.Reload(whole);
+
+            Step(whole, 2000000);
+            Step(split, 250000);
+            split = f.Reload(split);
+            Step(split, 1000000);
+            Step(split, 2000000);
+
+            Assert.That(whole.Combat.Actors.Single(a => a.IsHero).Hp, Is.EqualTo(initialHp));
+            Assert.That(split.Combat.Actors.Single(a => a.IsHero).Hp, Is.EqualTo(initialHp));
+        }
+
+        [Test]
         public void PoisonedHeroRecoversOnceAfterALethalHit()
         {
             var state = Battle();
