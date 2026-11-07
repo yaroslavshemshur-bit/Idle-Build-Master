@@ -113,6 +113,19 @@ namespace IBM.Tests.EditMode
                 var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(panel.scroll.viewport,panel.Rows[panel.Rows.Count-1].transform);
                 Assert.That(bounds.min.y,Is.EqualTo(panel.scroll.viewport.rect.yMin).Within(1));Assert.That(panel.prepare.transform.parent,Is.Not.SameAs(panel.scroll.content));
                 Assert.That(panel.Rows.All(x=>x.icon.sprite!=null&&x.priceIcon.sprite!=null),Is.True);Assert.That(port.commands,Is.Zero);
+                var unlocked=panel.Rows.Where(row=>string.IsNullOrEmpty(row.Data.ConditionKey)).ToArray();
+                var compactSize=new Vector2(72,72);
+                Assert.That(unlocked.Where(row=>row.icon.rectTransform.rect.size==compactSize).Select(row=>row.Data.Id),
+                    Is.EquivalentTo(new[]{"exp","item-stats"}));
+                var regular=unlocked.Where(row=>row.Data.Id!="exp"&&row.Data.Id!="item-stats").ToArray();
+                Assert.That(regular,Is.Not.Empty);
+                foreach(var row in regular)
+                {
+                    bool narrow=((RectTransform)row.transform).rect.width<940;
+                    Assert.That(row.icon.rectTransform.rect.size,Is.EqualTo(narrow?new Vector2(100,94):new Vector2(106,100)),row.Data.Id);
+                }
+                foreach(var row in unlocked)
+                    Assert.That(((RectTransform)row.transform.Find("InformationGlyph")).rect.size,Is.EqualTo(new Vector2(28,28)),row.Data.Id);
             });
         }
         [Test] public void AuthoredTuningIsIndependentIdempotentValidatedAndChangesRealPriceAndEffect()
