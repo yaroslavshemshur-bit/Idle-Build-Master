@@ -452,6 +452,7 @@ namespace IBM.Analytics
             if((gained&TutorialProgress.Power)!=0)Complete("power","choose_power");
             if((gained&TutorialProgress.FarmStarted)!=0)Complete("farm.confirm","start_farm");
             if((gained&TutorialProgress.Farm)!=0)Complete("farm","enable_auto");
+            if((gained&TutorialProgress.StrengthShop)!=0&&command is PurchaseShopCommand)Complete("strength_shop","buy_strength");
             if((gained&TutorialProgress.Reset)!=0)Complete("reset",command is ConfirmResetCommand?"confirm_reset":"back_from_preview");
             if((gained&TutorialProgress.PointsReady)!=0)FirstTutorialEvent("points","ready","continue_after_reset",-1d);
             if((gained&TutorialProgress.Points)!=0)Complete("points","acknowledge");

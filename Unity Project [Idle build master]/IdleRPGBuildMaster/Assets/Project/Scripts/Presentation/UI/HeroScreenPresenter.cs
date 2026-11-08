@@ -333,6 +333,7 @@ namespace IBM.Presentation.UI
                 view.collections.transform.SetAsLastSibling();
             }
             SelectedTab=(int)panel;shop?.SetVisible(panel==GameplayPanel.Shop);
+            if(panel==GameplayPanel.Shop&&guide==Guide.StrengthShop)shop?.RevealStrengthUpgrade();
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
             view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);
             view.equipment?.gameObject.SetActive(panel==GameplayPanel.Equipment&&!candidate);
@@ -523,7 +524,7 @@ namespace IBM.Presentation.UI
             if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=(view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"×":catalog.Text("exp.multiplier")+" ×")+UiNumber.Format(model.ExpMultiplier);
-            if(shop!=null){shop.RefreshView(!InputBusy());if(InputBusy())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Улучшения","Upgrades");}
+            if(shop!=null){shop.RefreshView(guide!=Guide.StrengthShop&&!InputBusy());if(InputBusy())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Улучшения","Upgrades");}
             view.crystals.text=(port as IRewardsScreenPort)?.ReadRewards().Balance.ToString(CultureInfo.InvariantCulture)??"0";
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);

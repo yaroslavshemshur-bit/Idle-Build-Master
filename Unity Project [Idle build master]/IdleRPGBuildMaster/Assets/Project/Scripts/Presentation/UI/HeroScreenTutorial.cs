@@ -7,7 +7,7 @@ namespace IBM.Presentation.UI
 {
     public sealed partial class HeroScreenPresenter
     {
-        enum Guide { None, Stats, Equipment, Power, Farm, Auto, Reset, Points }
+        enum Guide { None, Stats, Equipment, Power, Farm, Auto, Reset, Points, StrengthShop }
 
         GameRoot tutorialRoot;
         TutorialOverlay tutorialOverlay;
@@ -42,7 +42,7 @@ namespace IBM.Presentation.UI
         {
             if (!isActiveAndEnabled || tutorialRoot == null || guide != Guide.None) return;
             var facts = tutorialRoot.Session.ReadTutorial();
-            if (facts.Stats || facts.Equipment || facts.Power || facts.Farm || facts.Reset || facts.Points)
+            if (facts.Stats || facts.Equipment || facts.Power || facts.Farm || facts.Reset || facts.Points || facts.StrengthShop)
                 Refresh();
         }
 
@@ -71,6 +71,7 @@ namespace IBM.Presentation.UI
                 case Guide.Power when facts.Has(TutorialProgress.Power):
                 case Guide.Auto when facts.Has(TutorialProgress.Farm):
                 case Guide.Points when facts.Has(TutorialProgress.Points):
+                case Guide.StrengthShop when facts.Has(TutorialProgress.StrengthShop):
                     ChangeGuide(Guide.None);
                     break;
                 case Guide.Farm when facts.ResumeFarm:
@@ -95,7 +96,12 @@ namespace IBM.Presentation.UI
             if (view.dialog.activeSelf || settingsOpen || shop?.HasOpenOverlay == true ||
                 view.resetFlow?.Phase == ResetFlowPhase.Result) return;
 
-            if (facts.ResumeFarm)
+            if (facts.StrengthShop && shop != null)
+            {
+                ChangeGuide(Guide.StrengthShop);
+                if (shop.window.gameObject.activeSelf) shop.RevealStrengthUpgrade();
+            }
+            else if (facts.ResumeFarm)
             {
                 ShowPanel(GameplayPanel.Hero);
                 ChangeGuide(Guide.Auto);
@@ -275,6 +281,26 @@ namespace IBM.Presentation.UI
                     key = "farm.auto";
                     Target(view.autoPushButton);
                     break;
+                case Guide.StrengthShop:
+                    if (shop.IsStrengthConfirmationOpen)
+                    {
+                        key = "strength_shop.confirm";
+                        Reveal((RectTransform)shop.confirm.transform.parent);
+                        Allow(shop.confirm);
+                    }
+                    else if (shop.window.gameObject.activeSelf)
+                    {
+                        key = "strength_shop.buy";
+                        Reveal((RectTransform)shop.walletButton.transform);
+                        Reveal((RectTransform)shop.StrengthUpgradeButton.transform.parent);
+                        Allow(shop.StrengthUpgradeButton);
+                    }
+                    else
+                    {
+                        key = "strength_shop";
+                        Target(view.tabs[4]);
+                    }
+                    break;
                 case Guide.Reset:
                     if (view.resetFlow.Phase == ResetFlowPhase.Preparation)
                     {
@@ -314,6 +340,8 @@ namespace IBM.Presentation.UI
             var title = GameLocalization.Text("tutorial." + key + ".title");
             var body = GameLocalization.Text("tutorial." + key + ".body")
                 .Replace("{gear}", GameLocalization.Text("tab.1"))
+                .Replace("{upgrades}", ShopPanel.T("Улучшения", "Upgrades"))
+                .Replace("{strength}", GameLocalization.Text("r03.primary.0"))
                 .Replace("{powers}", GameLocalization.Text("tab.2"))
                 .Replace("{power}", GameLocalization.Text(GameSession.TutorialPower.Value))
                 .Replace("{confirm}", GameLocalization.Text("power.choice.confirm"))
