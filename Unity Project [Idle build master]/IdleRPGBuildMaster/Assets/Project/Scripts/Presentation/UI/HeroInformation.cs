@@ -66,6 +66,12 @@ namespace IBM.Presentation.UI
                         content.Add(GameLocalization.Text("stat.minimum.before.replacement"),UiNumber.Format(model.OrdinaryMinDamage));
                         if(model.MinimumReplaced)content.Description+="\n\n"+GameLocalization.Text("stat.maximum.floor");
                     }
+                    if(index==7)
+                    {
+                        string language=GameLocalization.Language;
+                        formula=formula.Replace("{AttackSpeedRatingScale}",UiNumber.Format(model.AttackSpeedRatingScale,NumberProfile.Detail,language))
+                            .Replace("{AttackFrequency}",UiNumber.Format(model.FlatAttackFrequency,NumberProfile.Detail,language));
+                    }
                     for(int primary=0;primary<4;primary++)
                         if(formula.Contains("{"+((CombatStat)primary)+"}"))
                             content.Add(catalog.Text("r03.primary."+primary),UiNumber.Format(model.PrimaryParameters[primary].Value));

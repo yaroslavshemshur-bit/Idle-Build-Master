@@ -46,8 +46,6 @@ namespace IBM.Presentation.UI
                 Refresh();
         }
 
-        bool AllowsAutomaticPowerChoice => guide == Guide.None && (port as HeroScreenPort)?.HasPendingTutorialPower != true;
-
         void UpdateTutorial()
         {
             if (tutorialRoot == null || model == null) return;

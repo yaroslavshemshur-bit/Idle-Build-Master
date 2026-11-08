@@ -30,6 +30,8 @@ namespace IBM.Application
         public IReadOnlyList<HeroStatSource> StatSources { get; internal set; }
         public IReadOnlyList<HeroStatSource> ExpSources { get; internal set; }
         public IReadOnlyList<string> DerivedFormulas { get; internal set; }
+        public GameNumber AttackSpeedRatingScale { get; internal set; }
+        public GameNumber FlatAttackFrequency { get; internal set; }
         public GameNumber OrdinaryMinDamage { get; internal set; }
         public bool MinimumReplaced { get; internal set; }
         public IReadOnlyList<PurchaseData> Purchases { get; internal set; }
@@ -161,9 +163,10 @@ namespace IBM.Application
             var actors=new List<ActorData>();
             var primaryData = screenHeroStats.ReadPrimaryParameters(run, combat, _state.Account, out var resolver,out var statSources);
             var derived = resolver.ResolveDerived();
+            var frequencyFormula=resolver.DescribeFrequency(out var ratingScale,out var flatFrequency);
             var derivedFormulas=new List<string>();
             foreach(var stat in new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating})
-                derivedFormulas.Add(resolver.DescribeBase(stat,balance.Contains(new ContentId("combat.hero.regen.base"))?balance.Require(new ContentId("combat.hero.regen.base"),BalanceValueKind.Number).Number:(GameNumber?)null)+(stat==CombatStat.AttackSpeedRating?"\n"+resolver.DescribeFrequency():""));
+                derivedFormulas.Add(resolver.DescribeBase(stat,balance.Contains(new ContentId("combat.hero.regen.base"))?balance.Require(new ContentId("combat.hero.regen.base"),BalanceValueKind.Number).Number:(GameNumber?)null)+(stat==CombatStat.AttackSpeedRating?"\n"+frequencyFormula:""));
             var inspections = includeParticipants ? ReadCombatParticipants(balance, target) : null;
             if(inspections!=null)foreach(var a in combat.Actors)if(a.IsHero)inspections[a.InstanceId].CurrentSources=statSources.AsReadOnly();
             foreach(var actor in combat.Actors)
@@ -208,6 +211,7 @@ namespace IBM.Application
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
                 PrimaryParameters=primaryData,StatSources=statSources,ExpSources=expSources,DerivedFormulas=derivedFormulas,
+                AttackSpeedRatingScale=ratingScale,FlatAttackFrequency=flatFrequency,
                 OrdinaryMinDamage=resolver.Resolve(CombatStat.MinDamage),MinimumReplaced=statSources.Exists(x=>x.Modifier.Kind==StatModifierKind.ReplaceMinimum),
                 Purchases=purchases.AsReadOnly(), Actors=actors.AsReadOnly(), OwnedPowers=powers.AsReadOnly(), PowerOffer=offers.AsReadOnly(),
                 IsBoss=stage.IsBossStage, BossPhase=phase, BossBreak=combat.Boss.Counter, BossBreakRequired=breakRequired, BossSeconds=bossSeconds };

@@ -124,12 +124,11 @@ namespace IBM.Presentation.UI
             view.collections?.SetFilter(Mathf.Clamp(state.collectionFilter,0,2));
             view.powersBrowser?.RestoreView(state.powers);
             powersReturnTab=state.powersReturnTab>=0&&state.powersReturnTab<5?state.powersReturnTab:0;powersReturnSwap=state.powersReturnSwap;
-            if(state.powerContext==offerKey&&model.PowerOffer.Contains(state.selectedPower))selectedPower=state.selectedPower;
             Refresh();Canvas.ForceUpdateCanvases();
-            if(state.choiceVisible&&state.powerContext==offerKey&&model.PowerOffer.Count>0)
+            if(state.choiceVisible&&state.powerContext==model.PowerOfferContext&&model.PowerOffer.Count>0)
             {
                 PowerChoice();
-                view.powerChoice.SelectId(selectedPower);
+                view.powerChoice.SelectId(model.PowerOffer.Contains(state.selectedPower)?state.selectedPower:null);
                 view.powerChoice.Reflow();
                 view.powerChoice.scroll.verticalNormalizedPosition=Position(state.powerScroll);
                 view.powerChoice.ownedScroll.verticalNormalizedPosition=Position(state.powerBuildScroll);
@@ -547,7 +546,7 @@ namespace IBM.Presentation.UI
             for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
-            if(model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey && AllowsAutomaticPowerChoice && shop?.HasOpenOverlay!=true)PowerChoice();
+            if(choiceDialog && !browsingChoicePowers && model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey)PowerChoice();
             else if(model.PowerOffer.Count==0 && choiceDialog)
             {
                 choiceDialog=false;browsingChoicePowers=false;selectedPower=null;powerInfoId=null;offerKey="";SetPowerInfo(false);

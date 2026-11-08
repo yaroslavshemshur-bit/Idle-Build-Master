@@ -366,13 +366,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(f.VibrationCount,Is.EqualTo(1));Assert.That(f.ShakeCount,Is.EqualTo(1));
             });
         }
-        [Test] public void PendingChoiceAllowsSettingsAndCombat()
+        [Test, Category("PowerChoiceStage05")] public void PendingChoiceAllowsSettingsAndCombat()
         {
             WithUI((hero,game,store,account,saves)=>
             {
                 hero.ShowSettings();hero.view.settings.languageOpen.onClick.Invoke();Set(game,"Session",new GameSession(State(true),content));game.ConfigureGameplay(new WeightedPowerOfferPolicy(content,balance));Call(hero,"Refresh");
-                Assert.That(hero.view.settings.gameObject.activeSelf,Is.False);Assert.That(hero.view.settings.IsLanguageOpen,Is.False);Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.True);
-                hero.view.settingsButton.onClick.Invoke();Call(hero,"Refresh");Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);
+                Assert.That(hero.view.settings.gameObject.activeSelf,Is.True);Assert.That(hero.view.settings.IsLanguageOpen,Is.True);Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.False);
+                Assert.That(hero.view.navigationBadges[(int)GameplayPanel.Powers].activeSelf,Is.True);
                 long before=game.Session.CombatMicroseconds;Advance(game,100000);Assert.That(game.Session.CombatMicroseconds,Is.GreaterThan(before));Assert.That(game.ResetConfirmationPaused,Is.False);
             });
         }

@@ -206,7 +206,7 @@ namespace IBM.Tests.EditMode
             Assert.That(session.CaptureAtSafePoint().Account.ResetPoints, Is.EqualTo(GameNumber.FromInt64(10)));
         }
 
-        [Test] public void CompressedClearPaysFinalProfileOnceCrossesMilestonesAndPersistsRequirement()
+        [Test, Category("PowerChoiceStage05")] public void CompressedClearPaysFinalProfileOnceCrossesMilestonesAndPersistsRequirement()
         {
             var state=State(0);var location=content.Locations.Values.First();var stage=content.Stages[location.StageIds[7]];
             state=new GameState(state.Account,new RunState("compressed-run",stage.Id),new CombatState(),versions,state.Random,state.Offline);
@@ -220,7 +220,7 @@ namespace IBM.Tests.EditMode
             var clear=s.ResolveEncounterClear(policy);Assert.That(clear.StageCompleted,Is.True);Assert.That(clear.ExpGranted,Is.EqualTo(expected));
             state=s.CaptureAtSafePoint();Assert.That(state.Run.StageRequiredClears[stage.Id],Is.EqualTo(1));Assert.That(CollectionRules.Counter(state.Account,"W1"),Is.EqualTo(1));
             Assert.That(state.Account.ResetUnlocked,Is.True);Assert.That(state.Run.HighestResetDepth,Is.EqualTo(56));
-            Assert.That(state.Run.PendingPowerChoiceMilestones.Contains(new ContentId("location-01.normal-choice")),Is.True);
+            Assert.That(state.Run.PendingPowerChoiceMilestones.Contains(new ContentId("location-01.normal-choice")),Is.False);
             Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P008")),Is.True);
             var loaded=new UnityJsonSaveCodec().Decode(Encode(s),content,versions);Assert.That(loaded.Run.StageEncounterRequirements[stage.Id],Is.EqualTo(1));
             Assert.That(s.ResolveEncounterClear(policy).Applied,Is.False);

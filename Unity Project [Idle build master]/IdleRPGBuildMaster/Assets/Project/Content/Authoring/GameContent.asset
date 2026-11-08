@@ -53,6 +53,12 @@ MonoBehaviour:
       rewardId: P005
       firstRunOnly: 0
       fixedOfferOptionIds: []
+    - id: location-01.normal-choice
+      point: 40
+      kind: 1
+      rewardId: 
+      firstRunOnly: 0
+      fixedOfferOptionIds: []
     - id: location-01.ghost-step-unlock
       point: 43
       kind: 0
@@ -75,12 +81,6 @@ MonoBehaviour:
       point: 72
       kind: 0
       rewardId: P008
-      firstRunOnly: 0
-      fixedOfferOptionIds: []
-    - id: location-01.normal-choice
-      point: 73
-      kind: 1
-      rewardId: 
       firstRunOnly: 0
       fixedOfferOptionIds: []
     - id: location-01.battle-insight-unlock

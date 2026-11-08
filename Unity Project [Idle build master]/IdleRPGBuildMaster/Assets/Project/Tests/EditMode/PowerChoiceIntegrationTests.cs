@@ -47,13 +47,50 @@ namespace IBM.Tests.EditMode
         byte[] Encode(GameSession session)=>new UnityJsonSaveCodec().Encode(session.CaptureAtSafePoint(),content);
         ChoosePowerCommand Command(GameSession session,string id,string operation="choice",string context=null)=>
             new ChoosePowerCommand(operation,session.ReadView().Revision,new ContentId(id),context??session.ReadHeroScreen(balance,1).PowerOfferContext);
+        [Test, Category("PowerChoiceStage05")] public void NormalOfferIsAvailableBeforeTheFirstAttackOfStageFive()
+        {
+            var state=State();
+            state.Run.TriggeredMilestones.Clear();
+            state.Run.PendingPowerChoiceMilestones.Clear();
+            state.Run.PendingPowerOffer.Clear();
+            Set(state.Run,"ActivePowerOfferMilestoneId",default(ContentId));
+            state.Account.UnlockedPowers.Clear();
+            state.Account.UnlockedPowers.UnionWith(new[]{"P001","P002","P003","P005"}.Select(id=>new ContentId(id)));
+            state.Run.OwnedPowers.Add(new ContentId("P001"));
+            var stageFour=new ContentId("location-01.stage-04");
+            var stageFive=new ContentId("location-01.stage-05");
+            Set(state.Run,"SelectedStageId",stageFour);
+            Set(state.Run,"AutoPush",true);
+            state.Run.StageRequiredClears[stageFour]=9;
+            var session=new GameSession(state,content);
+            var encounter=new CatalogEncounterFactory(content,balance,0,2).Prepare(session.CaptureAtSafePoint());
+            session.BeginEncounter(encounter.Combat);
+            state=session.CaptureAtSafePoint();
+            Assert.That(state.Run.PendingPowerChoiceMilestones,Is.Empty);
+            foreach(var actor in state.Combat.Actors.Where(a=>!a.IsHero))
+            {
+                actor.Life=ActorLifeState.Dead;
+                actor.Hp=GameNumber.Zero;
+            }
+            Set(state.Combat,"Active",false);
+            session=new GameSession(state,content);
+            var loop=new CatalogGameplayLoop(session,content,balance,new NearestCombatTargetPolicy(),new WeightedPowerOfferPolicy(content,balance),
+                new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,10000);
+            var firstTick=loop.Advance(SimDuration.FromSeconds(.001));
+            state=session.CaptureAtSafePoint();
+            Assert.That(state.Run.SelectedStageId,Is.EqualTo(stageFive));
+            Assert.That(state.Combat.EncounterId,Is.EqualTo(content.Stages[stageFive].EncounterIds[0]));
+            Assert.That(firstTick.Attacks,Is.Empty);
+            Assert.That(state.Run.ActivePowerOfferMilestoneId,Is.EqualTo(new ContentId("location-01.normal-choice")));
+            Assert.That(state.Run.PendingPowerOffer,Is.Not.Empty);
+        }
         [TestCase(1)][TestCase(2)][TestCase(3)][TestCase(4)][TestCase(5)][TestCase(6)][TestCase(7)]
         public void SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(int count)
         {
             var session=new GameSession(State(count),content);var before=Encode(session);
             var data=session.ReadHeroScreen(balance,1);
             Assert.That(data.PowerCandidates.Select(x=>x.Id),Is.EqualTo(data.PowerOffer));Assert.That(data.PowerCandidates.Count,Is.EqualTo(count));
-            Assert.That(data.PowerOfferPoint,Is.EqualTo(73));
+            Assert.That(data.PowerOfferPoint,Is.EqualTo(40));
             var codec=new UnityJsonSaveCodec();var loaded=new GameSession(codec.Decode(before,content,versions),content);
             Assert.That(loaded.ReadHeroScreen(balance,1).PowerOfferContext,Is.EqualTo(data.PowerOfferContext));
             Assert.That(loaded.ReadHeroScreen(balance,1).PowerOffer,Is.EqualTo(data.PowerOffer));Assert.That(Encode(session),Is.EqualTo(before));
@@ -378,11 +415,17 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
-        [Test] public void DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation()
+        [Test, Category("PowerChoiceStage05")] public void DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation()
         {
             WithHero((hero,port)=>
             {
-                var panel=hero.view.powerChoice;Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(hero.view.dialog.activeSelf,Is.False);
+                var panel=hero.view.powerChoice;
+                var dot=hero.view.navigationBadges[(int)GameplayPanel.Powers];
+                Assert.That(dot.activeSelf,Is.True);
+                Assert.That(panel.gameObject.activeSelf,Is.False);
+                Assert.That(hero.view.panel.gameObject.activeSelf,Is.True);
+                Assert.That(hero.view.dialog.activeSelf,Is.False);
+                hero.SelectTab((int)GameplayPanel.Powers);
                 panel.cards[1].button.onClick.Invoke();string id=panel.SelectedId;
                 hero.view.tabs[0].onClick.Invoke();Call(hero,"Refresh");Assert.That(panel.gameObject.activeSelf,Is.False);
                 hero.view.tabs[2].onClick.Invoke();
@@ -394,13 +437,15 @@ namespace IBM.Tests.EditMode
                 panel.confirm.onClick.Invoke();panel.confirm.onClick.Invoke();
                 Assert.That(port.calls,Is.EqualTo(1));Assert.That(port.saves,Is.EqualTo(1));Assert.That(port.Read(1).OwnedPowers,Is.EqualTo(new[]{id}));
                 Assert.That(panel.gameObject.activeSelf,Is.False);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.True);
+                Assert.That(dot.activeSelf,Is.False);
                 Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Powers));
             });
         }
-        [Test] public void InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer()
+        [Test, Category("PowerChoiceStage05")] public void InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer()
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[1].button.onClick.Invoke();string id=panel.SelectedId;
                 panel.Reflow();panel.scroll.verticalNormalizedPosition=.35f;panel.cards[0].info.onClick.Invoke();
                 Assert.That(hero.view.dialog.activeSelf,Is.True);Assert.That(hero.view.dialogConfirm.gameObject.activeSelf,Is.False);
@@ -417,10 +462,11 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.SelectedId,Is.Null);Assert.That(hero.view.dialog.activeSelf,Is.False);Assert.That(port.calls,Is.Zero);
             });
         }
-        [Test] public void PointerRebindAndFreshReadRejectStaleConfirmationAndAllowFailureRetry()
+        [Test, Category("PowerChoiceStage05")] public void PointerRebindAndFreshReadRejectStaleConfirmationAndAllowFailureRetry()
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[0].button.onClick.Invoke();
                 var guard=panel.confirm.GetComponent<PowerChoiceInputGuard>();guard.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});
                 panel.SelectId("P002");panel.confirm.onClick.Invoke();Assert.That(port.calls,Is.Zero);
@@ -434,6 +480,7 @@ namespace IBM.Tests.EditMode
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[0].button.onClick.Invoke();panel.Reflow();
                 string id=panel.SelectedId;int version=panel.InputVersion;
                 var session=new GameSession(State(),content);
