@@ -146,10 +146,25 @@ namespace IBM.Tests.EditMode
             Assert.That(state.Run.PurchasedStats,Is.Empty);var parameters=stats.ReadPrimaryParameters(state.Run,state.Combat,state.Account);Assert.That(parameters.Count,Is.EqualTo(4));
         }
         [TestCase("ru")][TestCase("en")]
-        public void EditableShopHasSixRowsAndNoAvailableProductionAd(string language)
+        public void EditableShopShowsStrengthConfirmationAndNoAvailableProductionAd(string language)
         {
             string old=GameLocalization.Language;var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
-            try{GameLocalization.SetLanguage(language);var view=root.GetComponentInChildren<HeroScreenView>(true);var p=root.GetComponentInChildren<HeroScreenPresenter>(true);var shop=ShopPanel.Ensure(view,p.catalog);shop.Bind(new Port(Session()));Assert.That(shop.buyButtons.Length,Is.EqualTo(ShopCatalog.Products.Count));shop.OpenPurchase("str");Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirmLabel.text,Does.Contain("50"));Assert.That(shop.confirm.transform.parent.Find("PurchaseDetails/Wallet/Balance").GetComponent<TMPro.TMP_Text>().text,Is.EqualTo("10000"));Assert.That(shop.ad.interactable,Is.False);Assert.That(shop.collections,Is.Not.Null);}
+            try
+            {
+                GameLocalization.SetLanguage(language);
+                var view=root.GetComponentInChildren<HeroScreenView>(true);
+                var p=root.GetComponentInChildren<HeroScreenPresenter>(true);
+                var shop=ShopPanel.Ensure(view,p.catalog);
+                shop.Bind(new Port(Session()));
+                Assert.That(shop.buyButtons.Length,Is.EqualTo(ShopCatalog.Products.Count));
+                shop.OpenPurchase("str");
+                Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);
+                Assert.That(shop.confirmLabel.text,Does.Contain("50"));
+                var balanceText=shop.confirm.transform.parent.Find("CompactPurchaseDetails/Wallet/Balance").GetComponent<TMPro.TMP_Text>();
+                Assert.That(balanceText.text,Is.EqualTo(string.Format(GameLocalization.Text("shop.compact.confirm.remaining"),"9950")));
+                Assert.That(shop.ad.interactable,Is.False);
+                Assert.That(shop.collections,Is.Not.Null);
+            }
             finally{GameLocalization.SetLanguage(old);UnityEngine.Object.DestroyImmediate(root);}
         }
         sealed class Port:IShopScreenPort
