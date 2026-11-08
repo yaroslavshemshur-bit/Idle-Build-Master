@@ -167,7 +167,13 @@ namespace IBM.Domain
                 default:return "{"+stat+"}";
             }
         }
-        public string DescribeFrequency()=>"max(0, log₂("+N("combat.attack_speed.rating_scale")+" × max(0, {AttackSpeedRating}))) × "+_attackRateFactor.ToString("0.####",System.Globalization.CultureInfo.InvariantCulture)+" + "+Resolve(CombatStat.AttackFrequency).ToString();
+        public string DescribeFrequency(out GameNumber ratingScale,out GameNumber flatFrequency)
+        {
+            ratingScale=N("combat.attack_speed.rating_scale");
+            flatFrequency=Resolve(CombatStat.AttackFrequency);
+            return "max(0, log₂({AttackSpeedRatingScale} × max(0, {AttackSpeedRating}))) × "+
+                _attackRateFactor.ToString("0.####",System.Globalization.CultureInfo.InvariantCulture)+" + {AttackFrequency}";
+        }
         private GameNumber Baseline(CombatStat stat)
         {
             switch (stat)

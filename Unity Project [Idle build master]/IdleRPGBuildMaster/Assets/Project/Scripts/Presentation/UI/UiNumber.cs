@@ -7,6 +7,9 @@ namespace IBM.Presentation.UI
     public enum NumberProfile { Compact, Participant, Detail }
     public static class UiNumber
     {
+        const int MinPlainOrder = -6;
+        const int MaxPlainOrder = 14;
+
         public static CultureInfo Culture(string language)
         {
             switch (GameLocalization.Normalize(language))
@@ -29,13 +32,20 @@ namespace IBM.Presentation.UI
             if(profile==NumberProfile.Detail)
             {
                 if(n.IsZero)return "0";
-                string digits=BigInteger.Abs(n.Coefficient).ToString(CultureInfo.InvariantCulture);
+                var coefficient=BigInteger.Abs(n.Coefficient);
+                string digits=coefficient.ToString(CultureInfo.InvariantCulture);
                 decimal order=(decimal)n.Exponent+digits.Length-1;
-                return (n.Coefficient.Sign<0?"-":"")+digits[0]+(digits.Length>1?Separator(language)+digits.Substring(1):"")+"e"+order.ToString("0",CultureInfo.InvariantCulture);
+                string sign=n.Coefficient.Sign<0?"-":"";
+                if(order>=MinPlainOrder && order<=MaxPlainOrder)
+                    return sign+(n.Exponent<0
+                        ? Fixed(coefficient,(int)-n.Exponent,language)
+                        : digits+new string('0',(int)n.Exponent));
+                return sign+Fixed(coefficient,digits.Length-1,language)+Exponent(order);
             }
             return Compact(n,1,2,language);
         }
         static string Separator(string language)=>Culture(language).NumberFormat.NumberDecimalSeparator;
+        static string Exponent(decimal order)=>"e"+order.ToString("0",CultureInfo.InvariantCulture);
         static BigInteger Round(BigInteger c,decimal remove)
         {
             if(remove<=0)return c*BigInteger.Pow(10,checked((int)-remove));
@@ -56,20 +66,22 @@ namespace IBM.Presentation.UI
             if(n.IsZero)return "0";
             var c=BigInteger.Abs(n.Coefficient);decimal order=(decimal)n.Exponent+c.ToString(CultureInfo.InvariantCulture).Length-1;
             string sign=n.Coefficient.Sign<0?"-":"";
-            int group=order>=0&&order<15?(int)(order/3):0;
-            if(order>=-3&&order<15)
+            if(order>=MinPlainOrder && order < -places)
             {
+                int fractionalPlaces=Math.Max(places,significant-1-(int)order);
+                return sign+Fixed(Round(c,-(decimal)n.Exponent-fractionalPlaces),fractionalPlaces,language);
+            }
+            if(order >= -places && order<=MaxPlainOrder)
+            {
+                int group=order<0?0:(int)(order/3);
                 var rounded=Round(c,group*3-places-(decimal)n.Exponent);
-                if(!rounded.IsZero)
-                {
-                    if(rounded>=BigInteger.Pow(10,places)*1000)
+                if(rounded>=BigInteger.Pow(10,places)*1000)
                     {group++;rounded=Round(c,group*3-places-(decimal)n.Exponent);}
-                    if(group<=4)return sign+Fixed(rounded,places,language)+new[]{"","K","M","B","T"}[group];
-                }
+                if(group<=4)return sign+Fixed(rounded,places,language)+new[]{"","K","M","B","T"}[group];
             }
             var mantissa=Round(c,order-significant+1-n.Exponent);
             if(mantissa>=BigInteger.Pow(10,significant)){mantissa/=10;order++;}
-            return sign+Fixed(mantissa,significant-1,language)+"e"+order.ToString("0",CultureInfo.InvariantCulture);
+            return sign+Fixed(mantissa,significant-1,language)+Exponent(order);
         }
         public static string Range(GameNumber a,GameNumber b,NumberProfile profile,string language)=>Format(a,profile,language)+"–"+Format(b,profile,language);
         public static string Percent(double ratio,string language)=> (Math.Max(0,Math.Min(1,ratio))*100).ToString("0.#",Culture(language))+"%";

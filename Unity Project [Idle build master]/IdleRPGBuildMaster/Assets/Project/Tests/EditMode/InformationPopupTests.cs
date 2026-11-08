@@ -32,6 +32,45 @@ namespace IBM.Tests.EditMode
         InformationPopup Popup()=>InformationPopup.Ensure(view,hero.catalog);
         static void Set(object o,string name,object value)=>o.GetType().GetProperty(name).SetValue(o,value);
         static void Model(HeroScreenPresenter h,HeroScreenData data)=>typeof(HeroScreenPresenter).GetField("model",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(h,data);
+        [Test, Category("R105FormattingTests")] public void WeaponCardAndInspectionDisplayFractionalAttacksPerSecond()
+        {
+            GameLocalization.SetLanguage("ru");
+            var gear=AssetDatabase.LoadAssetAtPath<EquipmentScreenCatalog>("Assets/Project/Content/Authoring/Presentation/EquipmentScreenCatalog.asset");
+            var prefab=PrefabUtility.LoadPrefabContents("Assets/Project/Prefabs/UI/EquipmentScreen/EquipmentCard.prefab");
+            try
+            {
+                var card=prefab.GetComponent<EquipmentCardView>();
+                var item=new EquippedItemData("Weapon","procedural-weapon",1,17,ItemRarity.Legendary,true,
+                    new[]{new EquipmentStatData(CombatStat.AttackFrequency,GameNumber.Create(45,-3))},Array.Empty<string>());
+                card.Bind(gear,gear.slots.Single(x=>x.id=="Weapon"),item);
+                Assert.That(card.statValues[0].text,Is.EqualTo("+0,045"));
+                Popup().Show("weapon",card.Information);
+                Assert.That(Popup().Data.Parameters.Last().Value,Is.EqualTo("+0,045"));
+            }
+            finally{PrefabUtility.UnloadPrefabContents(prefab);}
+        }
+        [Test, Category("R105FormattingTests")] public void AttackSpeedFormulaLocalizesItsCoefficients()
+        {
+            GameLocalization.SetLanguage("ru");
+            var balance=AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>("Assets/Project/Content/Authoring/Tuning/BalanceTuning.asset").Compile();
+            var primary=new PrimaryAttributes(GameNumber.One,GameNumber.One,GameNumber.One,GameNumber.One);
+            var bonus=new StatModifier(CombatStat.AttackFrequency,StatModifierKind.Flat,GameNumber.Create(45,-3));
+            var resolver=new CombatStatResolver(primary,balance,new[]{bonus});
+            var formulas=new string[8];
+            formulas[7]=resolver.DescribeFrequency(out var scale,out var frequency);
+            var data=new HeroScreenData();
+            Set(data,"DerivedFormulas",formulas);
+            Set(data,"AttackSpeedRatingScale",scale);
+            Set(data,"FlatAttackFrequency",frequency);
+            Set(data,"StatSources",Array.Empty<HeroStatSource>());
+            Model(hero,data);
+
+            hero.ShowStatInformation(7,true);
+
+            var formula=Popup().Data.Parameters.Single(x=>x.Key==GameLocalization.Text("stat.formula")).Value;
+            Assert.That(formula,Does.Contain("log₂(2 ×"));
+            Assert.That(formula,Does.EndWith("+ 0,045"));
+        }
         [TestCase(1206,2622,"ru",false)][TestCase(1080,1920,"en",false)]
         [TestCase(1206,2622,"en",true)][TestCase(1080,1920,"ru",true)]
         public void LongContentFitsSafeAreaAndLeavesCloseControlsOutsideScroll(int width,int height,string lang,bool inset)
