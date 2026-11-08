@@ -93,16 +93,21 @@ namespace IBM.Infrastructure
                 && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 8
                 && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
-            // Both power updates keep ownership and the save schema. Accept only the exact catalog transitions.
+            // Power and early balance updates retain saved content IDs. Accept only the exact catalog transitions.
             const string deftHandCatalog = "b3539afd9ae0d614ac2e0b6d70a2142b92be324e5f1a03ae6ef083085a8095f5";
             const string kineticCatalog = "4dfc30ca506f1b5b6bc14a26dad0913c2a71d91f62f95c00b2ff566a12597564";
+            const string earlyBalanceWithoutAgility = "252aac296ef70421ab4d100eab0176c6125e0f316cf247230a281f0d6d9e55a1";
+            const string earlyBalanceCatalog = "01719d85cabea28944171e2de5d91fc54c33cd2426e6d7ed0f1c03977087c836";
             bool sameVersions = dto.contentVersion == expectedVersions.Content
                 && dto.schemaVersion == expectedVersions.Schema && dto.rulesVersion == expectedVersions.Rules
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
             bool deftHandUpdate = sameVersions
                 && dto.mechanicalHash == "12d96eaa2278969a1a95e2dfbc0018feae4eda1ded25a9b23b22fc7e88472ee9"
-                && (catalog.MechanicalHash == deftHandCatalog || catalog.MechanicalHash == kineticCatalog);
-            bool kineticUpdate = sameVersions && dto.mechanicalHash == deftHandCatalog && catalog.MechanicalHash == kineticCatalog;
+                && (catalog.MechanicalHash == deftHandCatalog || catalog.MechanicalHash == kineticCatalog || catalog.MechanicalHash == earlyBalanceCatalog);
+            bool kineticUpdate = sameVersions && dto.mechanicalHash == deftHandCatalog
+                && (catalog.MechanicalHash == kineticCatalog || catalog.MechanicalHash == earlyBalanceCatalog);
+            bool earlyBalanceUpdate = sameVersions && catalog.MechanicalHash == earlyBalanceCatalog
+                && (dto.mechanicalHash == kineticCatalog || dto.mechanicalHash == earlyBalanceWithoutAgility);
             if (deftHandUpdate && dto.actors != null)
                 foreach (var actor in dto.actors)
                     if (actor?.sealedPassive == "N68.minimum")
@@ -110,7 +115,7 @@ namespace IBM.Infrastructure
                         actor.sealedPassive = null;
                         actor.sealHits = 0;
                     }
-            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate)dto.mechanicalHash=catalog.MechanicalHash;
+            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||

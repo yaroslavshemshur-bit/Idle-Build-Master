@@ -82963,7 +82963,7 @@ MonoBehaviour:
     statTarget: 10
     statKind: 1
     sourceStat: 0
-    durationSeconds: 3
+    durationSeconds: 2
     cooldownSeconds: 0
   - id: enemy.cast.focus
     recipient: 5
@@ -83683,7 +83683,7 @@ MonoBehaviour:
     statTarget: 8
     statKind: 1
     sourceStat: 0
-    durationSeconds: 30
+    durationSeconds: 3
     cooldownSeconds: 0
   - id: N67.str
     recipient: 1

@@ -8,6 +8,8 @@ var repo=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../
 void Check(bool value,string message){if(!value)throw new Exception(message);checks++;}
 ContentId Id(string s)=>new(s);GameNumber N(long n)=>GameNumber.FromInt64(n);
 var content=engine.Content;var balance=engine.Balance;var state=engine.Create(41).CaptureAtSafePoint();
+Check(content.Effects[Id("enemy.cast.slow")].Duration.Microseconds==2000000,"each slow stack lasts two seconds");
+Check(content.Effects[Id("enemy.cast.weaken")].Duration.Microseconds==3000000,"each accuracy penalty stack lasts three seconds");
 GameState Reload(GameState s){var options=new JsonSerializerOptions{IncludeFields=true};return JsonSerializer.Deserialize<GameSnapshotDto>(JsonSerializer.Serialize(GameSnapshotDto.FromState(s,content.MechanicalHash),options),options).ToState(content,engine.Versions);}
 var previous=GameNumber.One;
 for(int tier=0;tier<=56;tier++){state.Account.ProgressExpTier=tier;var factor=ProgressExpRules.Factor(state.Account);Check(factor.CompareTo(previous)>=0&&factor.CompareTo(N(160))<=0,"monotone finite EXP curve");previous=factor;}
@@ -34,11 +36,18 @@ var enemyProvider=new CatalogEnemyStatsProvider(content,balance);
 var accuracyHero=engine.Create(45).CaptureAtSafePoint();
 var baseStats=provider.Resolve(accuracyHero);
 var baseDex=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Dexterity,accuracyHero.Account);
-Check(baseStats.MinDamage==N(5).Add(baseDex),"each point of Dexterity adds one minimum damage");
+var baseAgility=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Agility,accuracyHero.Account);
+Check(baseStats.MinDamage==N(20).Add(baseDex).Add(baseAgility.Multiply(GameNumber.Create(1,-1))),
+    "hero minimum starts at 20 plus Dexterity plus 10% of Agility");
+accuracyHero.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Agility)]=10;
+var trainedAgility=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Agility,accuracyHero.Account);
+Check(provider.Resolve(accuracyHero).MinDamage.Subtract(baseStats.MinDamage)==trainedAgility.Subtract(baseAgility).Multiply(GameNumber.Create(1,-1)),
+    "Agility purchases add 10% of the resolved Agility gain to hero minimum damage");
 accuracyHero.Run.OwnedPowers.UnionWith(new[]{Id("N68"),Id("N69"),Id("P017"),Id("N04"),Id("P022")});
 var combinedStats=provider.Resolve(accuracyHero);
 var combinedDex=provider.ResolvePrimary(accuracyHero.Run,accuracyHero.Combat,PrimaryStatKind.Dexterity,accuracyHero.Account);
-var combinedMinimum=N(5).Add(combinedDex).Add(combinedStats.RegenPerSecond.Multiply(N(20)))
+var combinedMinimum=N(20).Add(combinedDex).Add(trainedAgility.Multiply(GameNumber.Create(1,-1)))
+    .Add(combinedStats.RegenPerSecond.Multiply(N(20)))
     .Add(combinedStats.Accuracy).Add(combinedStats.Accuracy.Multiply(GameNumber.Create(2,-1))).Multiply(GameNumber.Create(5,-1));
 Check(combinedDex==baseDex.Multiply(N(2))&&combinedStats.MinDamage==combinedMinimum,"both powers preserve Dexterity, additive conversions and minimum damage multipliers");
 var accuracyEnemy=content.Enemies.Values.First(e=>!EndlessContent.IsEnemy(e.Id)&&e.Primary.HasValue&&e.PassiveEffects.Count==0&&e.PowerIds.Count==0);
@@ -65,7 +74,8 @@ foreach(var power in content.Powers.Keys.OrderBy(x=>x))try{
  state=engine.Create(100+(ulong)tested).CaptureAtSafePoint();state.Run.PurchasedStats[PrimaryStatProgression.Id(PrimaryStatKind.Vitality)]=100;
  var combat=factory.Prepare(state).Combat;var foe=combat.Actors.First(a=>!a.IsHero);foe.ExtraPowers=new[]{power};foe.MaxHp=enemyProvider.Resolve(foe).MaxHp;foe.Hp=foe.MaxHp;
  var stats=new CatalogCombatStatsProvider(state.Run,content,balance,enemyProvider,state.Account);combat.PendingEvents.Clear();combat=CombatTimeline.StartOrdinaryAttacks(combat,stats,0);
- var result=CombatTimeline.Advance(combat,state.Random,new SimTime(5000000),200,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,effects:new EffectLifetimeController(content,3),attackModifiers:new CatalogAttackModifierPolicy(content,state.Run),hitTakenActions:new CatalogHitTakenActionPolicy(content,state.Run),onHitControl:new CatalogOnHitStunPolicy(content,state.Run),account:state.Account,ordinaryEncounter:true);
+ // Inspect Fury before the stronger early hero can end the encounter and clear its charges.
+ var result=CombatTimeline.Advance(combat,state.Random,new SimTime(power.Value=="N67"?1500000:5000000),200,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,effects:new EffectLifetimeController(content,3),attackModifiers:new CatalogAttackModifierPolicy(content,state.Run),hitTakenActions:new CatalogHitTakenActionPolicy(content,state.Run),onHitControl:new CatalogOnHitStunPolicy(content,state.Run),account:state.Account,ordinaryEncounter:true);
  Check(result.Combat.Actors.All(a=>a.Hp.CompareTo(GameNumber.Zero)>=0&&a.Hp.CompareTo(a.MaxHp)<=0),"valid enemy-power vitals: "+power);
  var roundtrip=Reload(new GameState(state.Account,state.Run,result.Combat,state.Versions,result.Random,state.Offline));
  Check(roundtrip.Combat.Actors.Single(a=>!a.IsHero).ExtraPowers.SequenceEqual(new[]{power}),"enemy powers survive active-combat roundtrip: "+power);

@@ -32,7 +32,7 @@ For clarity, an "ordinary battle" may internally be represented by an Encounter 
 
 | Event | Permanent result |
 |---|---|
-| Location 1 progress 72 | Reset action becomes available; current-run D must reach 50 for a nonzero payout |
+| Stage 1–7 complete | Reset action becomes available before the first encounter of 1–8. Projected Reset Points grow from 1 after the first clear of 1–2 to 10 here. |
 | First reset | P004 enters PowerDex; EXP Multi and Portable Powers become purchasable |
 | First reset + any recorded downed state | Death Regeneration becomes purchasable |
 | Boss 1 first account clear | Four stat-purchase multipliers and Choosable Powers become purchasable |

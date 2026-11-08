@@ -77,7 +77,9 @@ namespace IBM.Application
             if (Accessible(state.Run)) return ResetRules.RoundInteger(GameNumber.FromInt64(1200000000)
                 .Multiply(EndlessContent.Power(EndlessContent.Tune(state.Account.ResetTuning.BalanceSource, "reward.step", 135, -2), state.Run.EndlessCleared / 10)), false);
             int depth = state.Run.HighestResetDepth;
-            if (depth < 50) return GameNumber.Zero;
+            if (depth < 50)
+                return ResetRules.RoundInteger(GameNumber.FromInt64(ResetProgress.EarlyRewardPoints(state.Run))
+                    .Multiply(CollectionRules.FactorNumber(state.Account, CollectionBonus.Reset)), false);
             if (depth <= 280) return ResetRules.RoundInteger(GameNumber.FromInt64(10).Multiply(ResetRules.FromDouble(Math.Pow(10, (depth - 50) % 50 / 50d))).Multiply(GameNumber.Create(1, (depth - 50) / 50)).Multiply(CollectionRules.FactorNumber(state.Account, CollectionBonus.Reset)), false);
             int[] boundaries = {280,350,420,490,560};
             double[] amounts = {Math.Pow(10,5.6),3000000,20000000,150000000,900000000};

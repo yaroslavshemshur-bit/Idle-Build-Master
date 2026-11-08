@@ -123,7 +123,8 @@ namespace IBM.Tests.EditMode
                 purchaseBalance:f.Balance,equipmentTransition:f.Transition).Status,Is.EqualTo(CommandStatus.Applied));
             var loaded=f.Reload(session.CaptureAtSafePoint());var stats=f.Hero.Resolve(loaded);
             var dex=f.Hero.ResolvePrimary(loaded.Run,loaded.Combat,PrimaryStatKind.Dexterity,loaded.Account);
-            var source=N(5).Add(dex);
+            var agility=f.Hero.ResolvePrimary(loaded.Run,loaded.Combat,PrimaryStatKind.Agility,loaded.Account);
+            var source=N(20).Add(dex).Add(agility.Multiply(GameNumber.Create(1,-1)));
             if(power=="N69")source=source.Add(stats.Accuracy);
             Assert.That(stats.MinDamage,Is.EqualTo(source));
             Assert.That(stats.MinDamage.CompareTo(before),Is.GreaterThan(0));

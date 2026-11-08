@@ -125,9 +125,13 @@ namespace IBM.Tests.EditMode
             var a=new AccountState("new");
             Assert.That(ResetRules.All.Where(d=>ResetRules.Accessible(a,d)).Select(d=>d.Id),Is.EqualTo(new[]{"exp","item-stats"}));
             Set(a,"CompletedRunCount",1L);Assert.That(ResetRules.Accessible(a,ResetRules.Find("exp")),Is.True);
-            Assert.That(ResetRules.Accessible(a,ResetRules.Find("regen")),Is.False);Set(a,"HeroWasDowned",true);
-            Assert.That(ResetRules.Accessible(a,ResetRules.Find("regen")),Is.True);
-            for(int i=1;i<=4;i++)a.DefeatedBosses.Add(new ContentId("location-0"+i+".boss"));
+            Set(a,"HeroWasDowned",true);
+            foreach (string id in new[] { "powers", "regen" })
+                Assert.That(ResetRules.Accessible(a, ResetRules.Find(id)), Is.False, id);
+            a.DefeatedBosses.Add(new ContentId("location-01.boss"));
+            foreach (string id in new[] { "powers", "regen" })
+                Assert.That(ResetRules.Accessible(a, ResetRules.Find(id)), Is.True, id);
+            for(int i=2;i<=4;i++)a.DefeatedBosses.Add(new ContentId("location-0"+i+".boss"));
             foreach(string id in new[]{"str","vit","agi","dex","choices","compression","overkill","amp.str","amp.vit","amp.agi","amp.dex"})Assert.That(ResetRules.Accessible(a,ResetRules.Find(id)),Is.True,id);
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.False);a.ResetUpgrades[new ContentId("overkill")]=1;
             Assert.That(ResetRules.Accessible(a,ResetRules.Find("limit")),Is.True);
