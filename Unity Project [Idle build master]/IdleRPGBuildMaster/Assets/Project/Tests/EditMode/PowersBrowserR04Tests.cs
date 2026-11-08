@@ -35,7 +35,7 @@ namespace IBM.Tests.EditMode
                 finally{UnityEngine.Object.DestroyImmediate(presentation);}
             },owned);
         }
-        [Test] public void R04OnlyAvailableOffersLightPowersAndChoicesAndResetRefreshWithoutReopening()
+        [Test, Category("PowerChoiceStage05")] public void R04OnlyAvailableOffersLightPowersAndChoicesAndResetRefreshWithoutReopening()
         {
             WithHero((hero,port)=>
             {
@@ -55,6 +55,8 @@ namespace IBM.Tests.EditMode
                 for(int i=0;i<2;i++)
                 {
                     port.session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(content,balance));Call(hero,"Refresh");
+                    Assert.That(view.powerChoice.gameObject.activeSelf,Is.False);
+                    hero.SelectTab((int)GameplayPanel.Powers);
                     Assert.That(dot.activeSelf,Is.True);Assert.That(view.powerChoice.gameObject.activeSelf,Is.True);
                     view.powerChoice.cards[0].button.onClick.Invoke();view.powerChoice.confirm.onClick.Invoke();
                     Assert.That(dot.activeSelf,Is.EqualTo(port.Read(1).PowerOffer.Count>0));

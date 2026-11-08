@@ -415,11 +415,17 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
-        [Test] public void DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation()
+        [Test, Category("PowerChoiceStage05")] public void DeferredOfferPreservesSelectionAndUsesOnlySeparateConfirmation()
         {
             WithHero((hero,port)=>
             {
-                var panel=hero.view.powerChoice;Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(hero.view.dialog.activeSelf,Is.False);
+                var panel=hero.view.powerChoice;
+                var dot=hero.view.navigationBadges[(int)GameplayPanel.Powers];
+                Assert.That(dot.activeSelf,Is.True);
+                Assert.That(panel.gameObject.activeSelf,Is.False);
+                Assert.That(hero.view.panel.gameObject.activeSelf,Is.True);
+                Assert.That(hero.view.dialog.activeSelf,Is.False);
+                hero.SelectTab((int)GameplayPanel.Powers);
                 panel.cards[1].button.onClick.Invoke();string id=panel.SelectedId;
                 hero.view.tabs[0].onClick.Invoke();Call(hero,"Refresh");Assert.That(panel.gameObject.activeSelf,Is.False);
                 hero.view.tabs[2].onClick.Invoke();
@@ -431,13 +437,15 @@ namespace IBM.Tests.EditMode
                 panel.confirm.onClick.Invoke();panel.confirm.onClick.Invoke();
                 Assert.That(port.calls,Is.EqualTo(1));Assert.That(port.saves,Is.EqualTo(1));Assert.That(port.Read(1).OwnedPowers,Is.EqualTo(new[]{id}));
                 Assert.That(panel.gameObject.activeSelf,Is.False);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.True);
+                Assert.That(dot.activeSelf,Is.False);
                 Assert.That(hero.SelectedTab,Is.EqualTo((int)GameplayPanel.Powers));
             });
         }
-        [Test] public void InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer()
+        [Test, Category("PowerChoiceStage05")] public void InfoReturnsToSameSelectionAndViewStateRestoresOnlyMatchingOffer()
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[1].button.onClick.Invoke();string id=panel.SelectedId;
                 panel.Reflow();panel.scroll.verticalNormalizedPosition=.35f;panel.cards[0].info.onClick.Invoke();
                 Assert.That(hero.view.dialog.activeSelf,Is.True);Assert.That(hero.view.dialogConfirm.gameObject.activeSelf,Is.False);
@@ -454,10 +462,11 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.SelectedId,Is.Null);Assert.That(hero.view.dialog.activeSelf,Is.False);Assert.That(port.calls,Is.Zero);
             });
         }
-        [Test] public void PointerRebindAndFreshReadRejectStaleConfirmationAndAllowFailureRetry()
+        [Test, Category("PowerChoiceStage05")] public void PointerRebindAndFreshReadRejectStaleConfirmationAndAllowFailureRetry()
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[0].button.onClick.Invoke();
                 var guard=panel.confirm.GetComponent<PowerChoiceInputGuard>();guard.OnPointerDown(new PointerEventData(null){button=PointerEventData.InputButton.Left});
                 panel.SelectId("P002");panel.confirm.onClick.Invoke();Assert.That(port.calls,Is.Zero);
@@ -471,6 +480,7 @@ namespace IBM.Tests.EditMode
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[0].button.onClick.Invoke();panel.Reflow();
                 string id=panel.SelectedId;int version=panel.InputVersion;
                 var session=new GameSession(State(),content);

@@ -62,6 +62,7 @@ namespace IBM.Tests.EditMode
             WithHero((hero, port) =>
             {
                 var view = hero.view;
+                hero.SelectTab((int)GameplayPanel.Powers);
                 Assert.That(view.powerChoice.gameObject.activeSelf, Is.True);
                 LowerWindowLayout.Apply(view);
                 var background = view.panel.GetComponent<Image>();
@@ -99,6 +100,7 @@ namespace IBM.Tests.EditMode
             WithHero((hero,port)=>
             {
                 var state=port.session.CaptureAtSafePoint();state.Run.OwnedPowers.Add(new ContentId("P010"));port.session=new GameSession(state,content);hero.Bind(port);
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var choice=hero.view.powerChoice;choice.cards[1].button.onClick.Invoke();var selected=choice.SelectedId;
                 choice.Reflow();choice.scroll.verticalNormalizedPosition=.4f;float position=choice.scroll.verticalNormalizedPosition;
                 choice.myPowers.onClick.Invoke();var browser=hero.view.powersBrowser;
@@ -122,14 +124,17 @@ namespace IBM.Tests.EditMode
                 Assert.That(browser.Data.Current.Count,Is.EqualTo(2));
             });
         }
-        [Test] public void R19NewOfferInterruptsMyPowersAndClearsOldSelection()
+        [Test, Category("PowerChoiceStage05")] public void R19NewOfferKeepsMyPowersOpenAndClearsOldSelectionOnReturn()
         {
             WithHero((hero,port)=>
             {
+                hero.SelectTab((int)GameplayPanel.Powers);
                 var panel=hero.view.powerChoice;panel.cards[0].button.onClick.Invoke();panel.myPowers.onClick.Invoke();
                 Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.True);
                 var state=port.session.CaptureAtSafePoint();state.Run.PendingPowerOffer.Clear();state.Run.PendingPowerOffer.Add(new ContentId("P004"));
                 port.session=new GameSession(state,content);Call(hero,"Refresh");
+                Assert.That(panel.gameObject.activeSelf,Is.False);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.True);
+                hero.view.powersBrowser.close.onClick.Invoke();
                 Assert.That(panel.gameObject.activeSelf,Is.True);Assert.That(hero.view.powersBrowser.gameObject.activeSelf,Is.False);
                 Assert.That(panel.SelectedId,Is.Null);Assert.That(panel.confirm.interactable,Is.False);Assert.That(hero.view.navigationBadges[2].activeSelf,Is.True);
                 panel.myPowers.onClick.Invoke();port.session.Execute(new StartNewRunCommand("r19-reset",port.session.ReadView().Revision,"r19-new-run",77,DateTime.UtcNow));Call(hero,"Refresh");

@@ -20,7 +20,6 @@ namespace IBM.Presentation.UI
     internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
     {
         private readonly GameRoot root;
-        internal bool HasPendingTutorialPower => root.Session?.ReadTutorial().Power == true;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
         public void ResetPreviewShown(ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected)=>root.NotifyResetPreview(data,selected);
         public bool OwnsNoAds=>root.OwnsNoAds;

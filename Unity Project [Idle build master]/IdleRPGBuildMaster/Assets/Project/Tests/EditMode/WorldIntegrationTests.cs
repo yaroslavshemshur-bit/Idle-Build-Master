@@ -146,8 +146,29 @@ namespace IBM.Tests.EditMode
         {WithUI((h,g,s)=>{h.OpenWorld();h.view.world.OpenSource(content.StartingStageId.Value);R10Fixture.TickSave(g,0);h.view.world.Farm();s.Fail=true;R10Fixture.TickSave(g,5);Assert.IsEmpty(s.Bytes);s.Fail=false;R10Fixture.TickSave(g,9.99);Assert.IsEmpty(s.Bytes);R10Fixture.TickSave(g,10);CollectionAssert.AreEqual(Encode(g.Session),s.Bytes.Single());});}
         [Test] public void OldPointerCannotFarmNewlySelectedStage()
         {WithUI((h,g,s)=>{h.OpenWorld();var w=h.view.world;w.OpenSource(content.StartingStageId.Value);w.farmGuard.OnPointerDown(new PointerEventData(null));w.SelectStage("location-01.stage-02");w.farm.onClick.Invoke();Assert.IsEmpty(s.Bytes);Assert.IsTrue(g.Session.CaptureAtSafePoint().Run.AutoPush);Assert.AreEqual(WorldScreenPresenter.T("StaleWorldTarget"),w.message.text);});}
-        [Test] public void PendingChoiceAllowsWorldBrowsingAndReturn()
-        {WithUI((h,g,s)=>{h.OpenWorld();var state=State();state.Account.UnlockedPowers.UnionWith(content.Powers.Keys);var milestone=new ContentId("location-01.normal-choice");state.Run.PendingPowerChoiceMilestones.Add(milestone);state.Run.TriggeredMilestones.Add(milestone);Set(state.Run,"ActivePowerOfferMilestoneId",milestone);state.Run.PendingPowerOffer.AddRange(content.Powers.Keys.OrderBy(x=>x).Take(3));Set(g,"Session",new GameSession(state,content));Call(h,"Refresh");Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.powerChoice.gameObject.activeSelf);h.OpenWorld();Call(h,"Refresh");Assert.IsTrue(h.WorldOpen);h.SelectTab((int)GameplayPanel.Powers);Assert.IsTrue(h.view.powerChoice.gameObject.activeSelf);Assert.AreEqual("PowerChoiceRequired",g.FarmStage(state.Run.RunId,state.Run.SelectedStageId.Value,state.Run.SelectedStageId.Value).Reason);});}
+        [Test, Category("PowerChoiceStage05")] public void PendingChoiceAllowsWorldBrowsingAndReturn()
+        {
+            WithUI((h,g,s)=>
+            {
+                h.OpenWorld();
+                var state=State();
+                state.Account.UnlockedPowers.UnionWith(content.Powers.Keys);
+                var milestone=new ContentId("location-01.normal-choice");
+                state.Run.PendingPowerChoiceMilestones.Add(milestone);
+                state.Run.TriggeredMilestones.Add(milestone);
+                Set(state.Run,"ActivePowerOfferMilestoneId",milestone);
+                state.Run.PendingPowerOffer.AddRange(content.Powers.Keys.OrderBy(x=>x).Take(3));
+                Set(g,"Session",new GameSession(state,content));
+                Call(h,"Refresh");
+                Assert.IsTrue(h.WorldOpen);
+                Assert.IsFalse(h.view.powerChoice.gameObject.activeSelf);
+                Assert.IsTrue(h.view.navigationBadges[(int)GameplayPanel.Powers].activeSelf);
+                h.SelectTab((int)GameplayPanel.Powers);
+                Assert.IsFalse(h.WorldOpen);
+                Assert.IsTrue(h.view.powerChoice.gameObject.activeSelf);
+                Assert.AreEqual("PowerChoiceRequired",g.FarmStage(state.Run.RunId,state.Run.SelectedStageId.Value,state.Run.SelectedStageId.Value).Reason);
+            });
+        }
         [Test] public void ResetPreparationAllowsWorldBrowsingWithoutPauseOrMutation()
         {WithUI((h,g,s)=>{Assert.IsTrue(h.view.resetFlow.OpenPreparation());var before=Encode(g.Session);h.OpenWorld();Assert.IsTrue(h.WorldOpen);Assert.IsFalse(g.ResetConfirmationPaused);CollectionAssert.AreEqual(before,Encode(g.Session));});}
         [Test] public void CollectionSourceOpensStageWithoutFarming()
