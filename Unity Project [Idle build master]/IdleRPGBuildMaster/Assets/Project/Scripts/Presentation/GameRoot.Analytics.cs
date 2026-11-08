@@ -71,6 +71,10 @@ namespace IBM.Presentation
         }
         public void NotifyResetPreview(IBM.Application.ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected=null)
         {try{Analytics?.ObserveResetPreview(data,selected);}catch(Exception error){Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);}}
+        internal void NotifyTutorialCard(string card)
+        {try{Analytics?.ObserveTutorialCard(card);}catch(Exception error){Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);}}
+        internal void NotifyEarlyPowerChoiceOpened(string offerId)
+        {try{Analytics?.ObserveEarlyPowerChoiceOpened(offerId);}catch(Exception error){Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);}}
         void ReportAnalyticsGameHealth(string signature,string kind,string saveStatus)
         {try{Analytics?.ObserveGameHealth(signature,kind,saveStatus);}catch(Exception error){Debug.LogWarning("[IBM.Analytics] "+error.GetType().Name);}}
         [ContextMenu("Analytics/Enable voluntary local JSONL")]

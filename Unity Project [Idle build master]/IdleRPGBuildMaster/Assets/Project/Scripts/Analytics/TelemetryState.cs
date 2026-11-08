@@ -38,12 +38,14 @@ namespace IBM.Analytics
         public List<string> ViewedScreens=new List<string>();
         public string CurrentScreen="none";
         public List<string> TutorialPhases=new List<string>();
+        public Dictionary<string,double> TutorialStartedAt=new Dictionary<string,double>();
         public double LastMilestoneActive;
         public double NoProgress;
         public double OrdinaryWallSeconds;
         public Dictionary<string,DiagnosticWindow> Symptoms=new Dictionary<string,DiagnosticWindow>();
         public Dictionary<string,DiagnosticWindow> Rejections=new Dictionary<string,DiagnosticWindow>();
         public double OfferAt;
+        public bool OfferTimeKnown;
         public List<StoredEvent> Outbox=new List<StoredEvent>();
         public List<StoredProvider> Providers=new List<StoredProvider>();
         public Dictionary<string,long> ProviderLosses=new Dictionary<string,long>();
@@ -56,6 +58,7 @@ namespace IBM.Analytics
             var copy=(TelemetryState)MemberwiseClone();
             copy.RecentOperations=new List<string>(RecentOperations);copy.BossCheckpoints=new List<string>(BossCheckpoints);
             copy.ViewedScreens=new List<string>(ViewedScreens);copy.TutorialPhases=new List<string>(TutorialPhases);
+            copy.TutorialStartedAt=new Dictionary<string,double>(TutorialStartedAt);
             copy.Wallets=Wallets.ToDictionary(x=>x.Key,x=>x.Value.Copy());copy.Stats=Stats.ToDictionary(x=>x.Key,x=>x.Value.Copy());copy.Gear=Gear.ToDictionary(x=>x.Key,x=>x.Value.Copy());
             copy.EarnedAt=new Dictionary<string,double>(EarnedAt);copy.Boss=Boss?.Copy();
             copy.Symptoms=Symptoms.ToDictionary(x=>x.Key,x=>x.Value.Copy());copy.Rejections=Rejections.ToDictionary(x=>x.Key,x=>x.Value.Copy());
@@ -117,6 +120,7 @@ namespace IBM.Analytics
             using(var stream=new MemoryStream(bytes))
             {
                 var result=(TelemetryState)new DataContractJsonSerializer(typeof(TelemetryState)).ReadObject(stream);
+                if(result.TutorialStartedAt==null)result.TutorialStartedAt=new Dictionary<string,double>();
                 if(result.Schema!=2||result.Outbox.Count>2000||result.RecentOperations.Count>1024||result.Wallets.Count>3||result.Stats.Count>4||result.Gear.Count>64||result.ReservedSequence<0||string.IsNullOrEmpty(result.Installation))throw new InvalidDataException("Telemetry bounds");
                 return result;
             }

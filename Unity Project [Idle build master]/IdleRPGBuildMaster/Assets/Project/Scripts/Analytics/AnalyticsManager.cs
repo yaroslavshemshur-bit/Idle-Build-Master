@@ -235,6 +235,8 @@ namespace IBM.Analytics
         {
             if(DiagnosticsEnabled||(VisitNumber>=1&&VisitNumber<=5))
                 Emit("visit_end",Parameters.Of("reason",reason,"duration_s",state.VisitActive,"max_depth",frame.Depth,"stage_id",frame.Stage,"visit_no",VisitNumber));
+            if(state.VisitCount<=5&&tutorialCard!=null&&tutorialCardVisit==state.Visit)
+                TutorialEvent(tutorialCard,"visit_end",reason,TutorialElapsed(tutorialCard));
         }
         public void SetProviderConsent(string id,bool enabled)
         {

@@ -38,6 +38,8 @@ namespace IBM.Analytics
             if(batch.Kind==GameFactKind.CombatStep)TickCombat(in batch);else Tick();
             var before=batch.Before;var after=batch.After;var command=batch.Command;
             bool reset=before.Run!=after.Run;
+            bool tutorialChanged=before.Tutorial!=after.Tutorial;
+            if(tutorialChanged)ObserveTutorialProgress(after.Tutorial&~before.Tutorial,command);
             bool buildChange=command is BuyStatUpgradeCommand||command is ChoosePowerCommand||command is ResolveEquipmentCommand equipmentChange&&!equipmentChange.Sell||command is EquipItemCommand||command is PurchaseResetUpgradeCommand||command is PurchaseShopCommand||command is ClaimCollectionCommand||command is SetAutoSellLevelCommand||before.Shop.NoAdsOwned!=after.Shop.NoAdsOwned;
             buildChange|=before.Exp!=after.Exp&&after.Powers.Contains("N53")||before.WeaponKills!=after.WeaponKills&&after.Powers.Contains("N35")||before.ProgressTier!=after.ProgressTier||before.BoostFactor!=after.BoostFactor;
             bool statBoundary=command is ChoosePowerCommand||command is ResolveEquipmentCommand||command is EquipItemCommand||reset;
@@ -143,7 +145,7 @@ namespace IBM.Analytics
             if(!reset)Rewards(before,after,batch.OperationId,command,DailyAdGranted(in batch));
             state.RecentOperations.Add(batch.OperationId);if(state.RecentOperations.Count>1024)state.RecentOperations.RemoveAt(0);
             Remember(after);
-            if(reset||before.Endless!=after.Endless||command is ClaimCollectionCommand||command is PurchaseShopCommand||command is PurchaseResetUpgradeCommand)SaveState();
+            if(reset||tutorialChanged||before.Endless!=after.Endless||command is ClaimCollectionCommand||command is PurchaseShopCommand||command is PurchaseResetUpgradeCommand)SaveState();
         }
         static int IndexOf(IReadOnlyList<string> values,string value){for(int i=0;i<values.Count;i++)if(values[i]==value)return i;return -1;}
         void Milestone(string kind,int depth,int location,long run,bool first)
@@ -175,7 +177,7 @@ namespace IBM.Analytics
         void Offer(TelemetryFrame value,bool recovery)
         {
             if(value.OfferId==state.Offer)return;
-            state.Offer=value.OfferId;state.OfferAt=state.AccountActive;
+            state.Offer=value.OfferId;state.OfferAt=state.AccountActive;state.OfferTimeKnown=!recovery;
             Emit("power_offer",Parameters.Of("offer_id",StableId(value.OfferId),"source",value.OfferSource,"options",BuildCheckpointBuilder.List(value.Options),"options_count",value.Options.Count,"depth",value.StageDepth,"location",value.Location,"build_id",state.Build,"pool_size",recovery?-1:state.OfferPool,"generated_active_s",recovery?-1d:state.AccountActive));
         }
         void StatPurchase(TelemetryFrame before,TelemetryFrame after,BuyStatUpgradeCommand command,string buildBefore,GameNumber cost)
@@ -398,11 +400,67 @@ namespace IBM.Analytics
             string identity=StableId(preview.ContextId+"|"+carried);if(state.Preview==identity&&state.PreviewVisit==state.Visit)return;Tick();state.Preview=identity;state.PreviewVisit=state.Visit;
             Emit("reset_preview",Parameters.Of("preview_id",state.Preview,"depth",frame.Depth,"quote",preview.Reward,"run_no",frame.RunNo,"build_id",state.Build,"carried_ids",carried.Length==0?"none":carried.Length>100?"chunked":carried,"carry_capacity",preview.Capacity,"no_progress_s",state.NoProgress));
         }
-        public void ObserveTutorial(string step,string phase,string action,double elapsed)
+        string tutorialCard,tutorialCardVisit;
+
+        static string TutorialFamily(string card)
         {
-            if(!collect||disposed)return;string key=step+"/"+phase;if(state.TutorialPhases.Contains(key))return;
-            if(state.TutorialPhases.Count>=256){Diagnostics.IncompleteWindows++;return;}state.TutorialPhases.Add(key);
+            int separator=card.IndexOf('.');
+            return separator<0?card:card.Substring(0,separator);
+        }
+        double TutorialElapsed(string card) => state.TutorialStartedAt.TryGetValue(TutorialFamily(card),out double start)
+            ?Math.Max(0,state.AccountActive-start):-1d;
+        void TutorialEvent(string step,string phase,string action,double elapsed)
+        {
             Emit("tutorial_step",Parameters.Of("step_id",step,"phase",phase,"elapsed_s",elapsed,"action",action));
+        }
+        bool FirstTutorialEvent(string step,string phase,string action,double elapsed)
+        {
+            string key="cards/"+step+"/"+phase;
+            if(state.TutorialPhases.Contains(key))return false;
+            if(state.TutorialPhases.Count>=256){Diagnostics.IncompleteWindows++;return false;}
+            state.TutorialPhases.Add(key);
+            TutorialEvent(step,phase,action,elapsed);
+            return true;
+        }
+        public void ObserveTutorialCard(string card)
+        {
+            if(!collect||disposed||!started)return;
+            if(card==null){tutorialCard=null;return;}
+            if(!foreground||!state.VisitOpen||(frame.Tutorial&TutorialProgress.Enabled)==0||
+                tutorialCard==card&&tutorialCardVisit==state.Visit)return;
+            Tick();
+            bool firstCardThisVisit=tutorialCardVisit!=state.Visit;
+            tutorialCard=card;tutorialCardVisit=state.Visit;
+            string family=TutorialFamily(card);
+            if(!state.TutorialStartedAt.ContainsKey(family))state.TutorialStartedAt.Add(family,state.AccountActive);
+            double elapsed=TutorialElapsed(card);
+            if(FirstTutorialEvent(card,"shown","card_visible",elapsed))SaveState();
+            else if(firstCardThisVisit&&state.VisitCount<=5)TutorialEvent(card,"resumed","card_visible",elapsed);
+        }
+        public void ObserveEarlyPowerChoiceOpened(string offerId)
+        {
+            if(!collect||disposed||!started||!foreground||!state.VisitOpen||
+                frame.RunNo!=1||frame.OfferSource!="location-01.normal-choice"||frame.OfferId!=offerId)return;
+            Tick();
+            double elapsed=state.Offer==offerId&&state.OfferTimeKnown?Math.Max(0,state.AccountActive-state.OfferAt):-1d;
+            if(FirstTutorialEvent("power.normal_first","opened","open_panel",elapsed))SaveState();
+        }
+        void ObserveTutorialProgress(TutorialProgress gained,GameCommand command)
+        {
+            if((gained&TutorialProgress.Stats)!=0)Complete("stats","buy_stat");
+            if((gained&TutorialProgress.Equipment)!=0)Complete("equipment",command is ResolveEquipmentCommand gear&&gear.Sell?"sell":"equip");
+            if((gained&TutorialProgress.Power)!=0)Complete("power","choose_power");
+            if((gained&TutorialProgress.FarmStarted)!=0)Complete("farm.confirm","start_farm");
+            if((gained&TutorialProgress.Farm)!=0)Complete("farm","enable_auto");
+            if((gained&TutorialProgress.Reset)!=0)Complete("reset",command is ConfirmResetCommand?"confirm_reset":"back_from_preview");
+            if((gained&TutorialProgress.PointsReady)!=0)FirstTutorialEvent("points","ready","continue_after_reset",-1d);
+            if((gained&TutorialProgress.Points)!=0)Complete("points","acknowledge");
+
+            void Complete(string step,string action)
+            {
+                FirstTutorialEvent(step,"completed",action,TutorialElapsed(step));
+                if(tutorialCard!=null&&TutorialFamily(tutorialCard)==TutorialFamily(step))tutorialCard=null;
+            }
         }
         public void ObserveView(string screen,string previous,string entry)
         {if(!collect||disposed)return;bool initial=state.CurrentScreen=="none";state.CurrentScreen=screen;if(!DiagnosticsEnabled||state.ViewedScreens.Contains(screen))return;if(state.ViewedScreens.Count>=32){Diagnostics.OmittedP1++;return;}state.ViewedScreens.Add(screen);Emit("ui_view",Parameters.Of("screen",screen,"previous_screen",initial?"none":previous,"entry",initial?"initial":entry));}
