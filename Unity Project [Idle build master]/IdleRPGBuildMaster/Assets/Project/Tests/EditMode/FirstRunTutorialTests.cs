@@ -87,6 +87,63 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void FarmGrantsCrystalsOnceAndOnlyTheStrengthPurchaseCompletesTheLesson()
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            state.Account.Tutorial = TutorialProgress.Enabled | TutorialProgress.FarmStarted;
+            state.Account.Rewards.Balance = 10;
+            Set(state.Run, "AutoPush", false);
+            var session = fixture.Binding.CreateSession(state);
+            var auto = new SetAutoPushCommand("resume", session.ReadView().Revision, true);
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.AdvancesTutorial(auto), Is.True);
+            Assert.Throws<IOException>(() => session.ExecutePersisted(auto, _ => throw new IOException(), fixture.Balance));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(10));
+
+            Assert.That(session.Execute(auto).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.Execute(auto).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
+            Assert.That(session.Execute(new SetAutoPushCommand("enable-again", session.ReadView().Revision, true)).Status,
+                Is.EqualTo(CommandStatus.Applied));
+            session = fixture.Binding.CreateSession(fixture.Reload(session.CaptureAtSafePoint()));
+            var strength = session.QuoteShop("str");
+            Assert.That(strength.Balance, Is.EqualTo(60));
+            Assert.That(strength.Price, Is.EqualTo(50));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.True);
+
+            var other = new PurchaseShopCommand("offline", session.ReadView().Revision, session.QuoteShop("offline"));
+            Assert.That(session.Execute(other).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.True);
+            var purchase = new PurchaseShopCommand("strength", session.ReadView().Revision, session.QuoteShop("str"));
+            Assert.Throws<IOException>(() => session.ExecutePersisted(purchase, _ => throw new IOException(), fixture.Balance));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.True);
+            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(50));
+            Assert.That(session.Execute(purchase).Status, Is.EqualTo(CommandStatus.Applied));
+            session = fixture.Binding.CreateSession(fixture.Reload(session.CaptureAtSafePoint()));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.ReadTutorial().Has(TutorialProgress.StrengthShop), Is.True);
+            Assert.That(session.ReadShop().Strength, Is.EqualTo(1));
+            Assert.That(session.QuoteShop("str").Balance, Is.Zero);
+        }
+
+        [TestCase(false, 1, 50)]
+        [TestCase(true, 0, 0)]
+        public void ShopLessonHandlesEarlyBuyersAndDoesNotRewardPreviouslyCompletedFarm(bool farmDone, int strengthLevel, int reward)
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            state.Account.Tutorial = TutorialProgress.Enabled | TutorialProgress.FarmStarted;
+            if (farmDone) state.Account.Tutorial |= TutorialProgress.Farm;
+            state.Account.Shop.Strength = strengthLevel;
+            var session = fixture.Binding.CreateSession(state);
+            Assert.That(session.Execute(new SetAutoPushCommand("resume", session.ReadView().Revision, true)).Status,
+                Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(reward));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+        }
+
+        [Test]
         public void FirstResetPointsWaitForReceiptAndAcknowledgementNeverSpendsThem()
         {
             var fixture = new CE12Fixture();
