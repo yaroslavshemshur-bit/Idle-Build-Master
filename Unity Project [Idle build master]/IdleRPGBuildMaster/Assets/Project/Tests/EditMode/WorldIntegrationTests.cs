@@ -132,6 +132,55 @@ namespace IBM.Tests.EditMode
                 Assert.IsTrue(hero.WorldOpen);
             });
         }
+        [Test] public void FinishingFarmGuidesOnlyTheStrengthPurchaseThroughTheShop()
+        {
+            WithUI((hero,game,saves)=>
+            {
+                var state=State();
+                state.Account.Tutorial=TutorialProgress.Enabled|TutorialProgress.FarmStarted;
+                Set(state.Account,"ResetUnlocked",false);
+                Set(state.Run,"AutoPush",false);
+                Set(game,"Session",new GameSession(state,content));
+                var access=BindingFlags.Instance|BindingFlags.NonPublic;
+                typeof(HeroScreenPresenter).GetMethod("BindTutorial",access).Invoke(hero,new object[]{game});
+                var allowed=(List<RectTransform>)typeof(HeroScreenPresenter).GetField("tutorialInput",access).GetValue(hero);
+                var visible=(List<RectTransform>)typeof(HeroScreenPresenter).GetField("tutorialVisible",access).GetValue(hero);
+                void CheckStep(UnityEngine.UI.Button button,params RectTransform[] revealed)
+                {
+                    Call(hero,"RenderTutorial");
+                    Assert.That(allowed,Is.EqualTo(new[]{(RectTransform)button.transform}));
+                    Assert.That(visible,Is.EquivalentTo(revealed));
+                }
+
+                CheckStep(hero.view.autoPushButton,(RectTransform)hero.view.autoPushButton.transform);
+                hero.view.autoPushButton.onClick.Invoke();
+                Assert.That(game.Session.QuoteShop("str").Balance,Is.EqualTo(50));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(1));
+                CheckStep(hero.view.tabs[4],(RectTransform)hero.view.tabs[4].transform);
+                hero.view.tabs[4].onClick.Invoke();
+                var shop=hero.view.GetComponent<ShopPanel>();
+                Assert.IsTrue(shop.window.gameObject.activeSelf);
+                var strength=shop.buyButtons.Single(button=>button.name=="Buy_str");
+                var viewport=strength.GetComponentInParent<UnityEngine.UI.ScrollRect>().viewport;
+                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,strength.transform);
+                Assert.That(bounds.min.y,Is.GreaterThanOrEqualTo(viewport.rect.yMin-1));
+                Assert.That(bounds.max.y,Is.LessThanOrEqualTo(viewport.rect.yMax+1));
+                CheckStep(strength,(RectTransform)shop.walletButton.transform,(RectTransform)strength.transform.parent);
+                strength.onClick.Invoke();
+                Assert.IsTrue(shop.confirmation.gameObject.activeSelf);
+                var backdrop=shop.confirmation.Find("CanvasDimmer").gameObject;
+                Assert.IsFalse(backdrop.activeSelf);
+                CheckStep(shop.confirm,(RectTransform)shop.confirm.transform.parent);
+                shop.confirm.onClick.Invoke();
+                Call(hero,"Refresh");
+                Assert.That(game.Session.ReadShop().Strength,Is.EqualTo(1));
+                Assert.That(game.Session.QuoteShop("str").Balance,Is.Zero);
+                Assert.IsFalse(game.Session.ReadTutorial().StrengthShop);
+                Assert.IsFalse(hero.view.transform.Find("FirstRunTutorial").gameObject.activeSelf);
+                Assert.IsTrue(backdrop.activeSelf);
+                Assert.That(saves.Bytes.Count,Is.EqualTo(2));
+            });
+        }
         [Test] public void CloseReturnsToPreviousEquipmentPanel()
         {WithUI((h,g,s)=>{h.ShowEquippedItems();h.OpenWorld();h.view.world.close.onClick.Invoke();Assert.IsFalse(h.WorldOpen);Assert.IsTrue(h.view.equipment.gameObject.activeSelf);Assert.AreEqual(1,h.SelectedTab);});}
         [Test] public void BottomTabLeavesWorldNormally()

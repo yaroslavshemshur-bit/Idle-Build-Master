@@ -8,13 +8,14 @@ namespace IBM.Application
     public enum TutorialProgress
     {
         None = 0, Enabled = 1, Stats = 2, Equipment = 4, Power = 8,
-        FarmStarted = 16, Farm = 32, Reset = 64, PointsReady = 128, Points = 256
+        FarmStarted = 16, Farm = 32, Reset = 64, PointsReady = 128, Points = 256,
+        StrengthShopReady = 512, StrengthShop = 1024
     }
 
     public readonly struct TutorialFacts
     {
         public readonly TutorialProgress Progress;
-        public readonly bool Stats, Equipment, Power, Farm, ResumeFarm, Reset, Points;
+        public readonly bool Stats, Equipment, Power, Farm, ResumeFarm, Reset, Points, StrengthShop;
 
         internal TutorialFacts(GameState state, ContentId firstStage)
         {
@@ -36,6 +37,7 @@ namespace IBM.Application
                 fight.Actors.Any(a => a.IsHero && a.Life == ActorLifeState.Alive) &&
                 fight.Time.Microseconds - fight.Collections.StartedAt - fight.Collections.DownedMicros > 10_000_000;
             ResumeFarm = first && Done(TutorialProgress.FarmStarted) && !Done(TutorialProgress.Farm) && !run.AutoPush;
+            StrengthShop = Done(TutorialProgress.StrengthShopReady) && !Done(TutorialProgress.StrengthShop);
             Reset = first && !Done(TutorialProgress.Reset) && account.ResetUnlocked;
             Points = Done(TutorialProgress.PointsReady) && !Done(TutorialProgress.Points);
         }
@@ -53,6 +55,7 @@ namespace IBM.Application
     public sealed partial class GameSession
     {
         public static readonly ContentId TutorialPower = new ContentId("P001");
+        const long TutorialCrystalReward = 50;
         internal static bool RequiresTutorialPower(GameState state, ContentId milestone) =>
             state.Account.CompletedRunCount == 0 && milestone.Value == "location-01.starter-choice" &&
             (state.Account.Tutorial & (TutorialProgress.Enabled | TutorialProgress.Power)) == TutorialProgress.Enabled;
@@ -68,6 +71,9 @@ namespace IBM.Application
                 return TutorialProgress.PointsReady & ~progress;
             if (command is AcknowledgeTutorialCommand acknowledgement)
                 return acknowledgement.Step & ~progress;
+            if (command is PurchaseShopCommand purchase && purchase.Quote.Product == "str" &&
+                (progress & TutorialProgress.StrengthShopReady) != 0)
+                return TutorialProgress.StrengthShop & ~progress;
             if (account.CompletedRunCount != 0) return TutorialProgress.None;
             var completed = TutorialProgress.None;
             if (command is BuyStatUpgradeCommand) completed = TutorialProgress.Stats;
@@ -77,13 +83,25 @@ namespace IBM.Application
             else if (command is FarmStageCommand farm && farm.Tutorial && farm.StageId == _catalog.StartingStageId &&
                 run.AutoPush && run.CompletedStages.Contains(farm.StageId) && (progress & TutorialProgress.Farm) == 0)
                 completed = TutorialProgress.FarmStarted;
-            else if (command is SetAutoPushCommand auto && auto.Enabled && (progress & TutorialProgress.FarmStarted) != 0)
-                completed = TutorialProgress.Farm;
+            else if (command is SetAutoPushCommand auto && auto.Enabled &&
+                (progress & (TutorialProgress.FarmStarted | TutorialProgress.Farm)) == TutorialProgress.FarmStarted)
+            {
+                completed = TutorialProgress.Farm | TutorialProgress.StrengthShopReady;
+                if (account.Shop.Strength > 0) completed |= TutorialProgress.StrengthShop;
+            }
             else if (command is ConfirmResetCommand) completed = TutorialProgress.Reset;
             return completed & ~progress;
         }
 
         public bool AdvancesTutorial(GameCommand command) => TutorialCompletion(command) != TutorialProgress.None;
+
+        private void ApplyTutorialProgress(GameState draft, GameCommand command)
+        {
+            var completed = TutorialCompletion(command);
+            if ((completed & TutorialProgress.StrengthShopReady) != 0)
+                draft.Account.Rewards.Balance = AccountRewards.Credit(draft.Account.Rewards.Balance, TutorialCrystalReward);
+            draft.Account.Tutorial |= completed;
+        }
 
         private string AcknowledgeTutorial(GameState draft, AcknowledgeTutorialCommand command)
         {

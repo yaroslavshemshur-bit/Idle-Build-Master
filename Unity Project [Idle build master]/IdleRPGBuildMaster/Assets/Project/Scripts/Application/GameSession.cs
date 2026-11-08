@@ -1458,7 +1458,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             var draft = _state.Copy();
             string reason = Apply(draft, command, equipmentTransition, purchaseBalance, primaryStatTransition,out var confirmedTelemetryCost);
             if (reason != null) return new CommandResult(CommandStatus.Rejected, _state.Revision, reason);
-            draft.Account.Tutorial |= TutorialCompletion(command);
+            ApplyTutorialProgress(draft, command);
             if (draft.Run.BossWeaponInstance != 0 &&
                 (!draft.Run.EquippedItems.TryGetValue("Weapon", out var currentWeapon) || currentWeapon != draft.Run.BossWeaponInstance))
             {

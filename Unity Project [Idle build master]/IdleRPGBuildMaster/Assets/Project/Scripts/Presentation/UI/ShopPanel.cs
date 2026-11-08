@@ -131,6 +131,28 @@ namespace IBM.Presentation.UI
         }
         public bool HasOpenOverlay => view!=null&&view.GetComponent<CombatBoostView>()?.IsOpen==true || (storefront!=null&&storefront.gameObject.activeSelf)
             || (confirmation!=null&&confirmation.gameObject.activeSelf) || (offlineWindow!=null&&offlineWindow.gameObject.activeSelf);
+        internal Button StrengthUpgradeButton => buyButtons[0];
+        internal bool IsStrengthConfirmationOpen => confirmation.gameObject.activeSelf && quoted?.Product=="str";
+
+        internal void SetConfirmationBackdropVisible(bool visible)
+        {
+            var backdrop=confirmation.Find("CanvasDimmer");
+            if(backdrop!=null)backdrop.gameObject.SetActive(visible);
+        }
+
+        internal void RevealStrengthUpgrade()
+        {
+            ReflowContent();
+            Canvas.ForceUpdateCanvases();
+            var scroll=shopContent.parent.GetComponent<ScrollRect>();
+            var card=(RectTransform)StrengthUpgradeButton.transform.parent;
+            float overflow=shopContent.rect.height-scroll.viewport.rect.height;
+            if(overflow<=0)return;
+            float top=shopContent.InverseTransformPoint(card.TransformPoint(new Vector2(0,card.rect.yMax))).y;
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition=1-Mathf.Clamp01((shopContent.rect.yMax-top)/overflow);
+        }
+
         public void CloseOverlays(){if(storefront!=null)storefront.gameObject.SetActive(false);confirmation.gameObject.SetActive(false);offlineWindow.gameObject.SetActive(false);}
         public void OpenAbandon(){walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;error=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);}
         public void OpenOffline(){offlineWindow.gameObject.SetActive(true);offlineWindow.SetAsLastSibling();RefreshView(false);}
