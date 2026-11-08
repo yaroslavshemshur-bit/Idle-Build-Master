@@ -70,7 +70,8 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void OrdinaryHudButtonOpensWorldAndKeepsFiveTabsAndBattle()
         {WithUI((h,g,s)=>{var before=Encode(g.Session);h.view.worldButton.onClick.Invoke();Assert.IsTrue(h.WorldOpen);Assert.AreEqual(5,h.view.tabs.Length);Assert.IsTrue(h.view.battleViewport.gameObject.activeSelf);Assert.IsFalse(h.view.panel.gameObject.activeSelf);Assert.AreNotEqual(Color.white,h.view.worldButton.image.color);CollectionAssert.AreEqual(before,Encode(g.Session));});}
-        [Test] public void StarterPowerTutorialKeepsTheCurrentPanelUntilPowersIsPressed()
+        [TestCase(false)][TestCase(true)]
+        public void StarterPowerTutorialKeepsTheCurrentPanelUntilPowersIsPressed(bool alreadyOpen)
         {
             WithUI((hero,game,saves)=>
             {
@@ -86,13 +87,20 @@ namespace IBM.Tests.EditMode
                 Set(game,"Session",new GameSession(state,content));
                 Call(hero,"Refresh");
                 Assert.IsFalse(hero.view.powerChoice.gameObject.activeSelf,"The pending offer may already be present at load");
+                if(alreadyOpen)hero.view.tabs[(int)GameplayPanel.Powers].onClick.Invoke();
+                else
+                {
+                    hero.view.derivedInfo[0].onClick.Invoke();
+                    Assert.IsTrue(hero.view.dialog.activeSelf);
+                }
                 typeof(HeroScreenPresenter).GetMethod("BindTutorial",BindingFlags.Instance|BindingFlags.NonPublic)
                     .Invoke(hero,new object[]{game});
+                Assert.IsFalse(hero.view.dialog.activeSelf);
                 Call(hero,"RenderTutorial");
                 var heading=hero.view.transform.Find("FirstRunTutorial/CoachMark/Title").GetComponent<TMPro.TMP_Text>();
                 Assert.That(heading.text,Is.EqualTo(GameLocalization.Text("tutorial.power.open.title")));
-                Assert.IsTrue(hero.view.equipment.gameObject.activeSelf);
-                Assert.IsFalse(hero.view.powerChoice.gameObject.activeSelf);
+                Assert.That(hero.view.equipment.gameObject.activeSelf,Is.EqualTo(!alreadyOpen));
+                Assert.That(hero.view.powerChoice.gameObject.activeSelf,Is.EqualTo(alreadyOpen));
                 hero.view.tabs[(int)GameplayPanel.Powers].onClick.Invoke();
                 Call(hero,"RenderTutorial");
                 Assert.IsTrue(hero.view.powerChoice.gameObject.activeSelf);
@@ -110,6 +118,8 @@ namespace IBM.Tests.EditMode
                 var boost=hero.view.GetComponent<CombatBoostView>();
                 var action=hero.view.panel.parent.Find("CombatBoostAction").gameObject;
                 Assert.IsTrue(action.activeSelf);
+                boost.Open();
+                Assert.IsTrue(boost.IsOpen);
                 foreach(var guide in new[]{"Stats","Equipment","Power","Auto","Reset","Points"})
                 {
                     Guide(guide);
@@ -120,7 +130,11 @@ namespace IBM.Tests.EditMode
                     Assert.IsFalse(boost.IsOpen,guide);
                     Assert.IsFalse(hero.WorldOpen,guide);
                 }
+                Guide("None");
+                hero.view.locationButton.onClick.Invoke();
+                Assert.IsTrue(hero.WorldOpen);
                 Guide("Farm");
+                Assert.IsFalse(hero.WorldOpen);
                 hero.view.locationButton.onClick.Invoke();
                 Assert.IsFalse(action.activeSelf);
                 Assert.IsTrue(hero.WorldOpen);
@@ -132,7 +146,7 @@ namespace IBM.Tests.EditMode
                 Assert.IsTrue(hero.WorldOpen);
             });
         }
-        [Test] public void FinishingFarmGuidesOnlyTheStrengthPurchaseThroughTheShop()
+        [Test] public void FifthWinClosesTheShopModalAndGuidesOnlyTheStrengthPurchase()
         {
             WithUI((hero,game,saves)=>
             {
@@ -140,6 +154,20 @@ namespace IBM.Tests.EditMode
                 state.Account.Tutorial=TutorialProgress.Enabled|TutorialProgress.FarmStarted;
                 Set(state.Account,"ResetUnlocked",false);
                 Set(state.Run,"AutoPush",false);
+                var fourth=new ContentId("location-01.stage-04");
+                Set(state.Run,"SelectedStageId",fourth);
+                state.Account.DiscoveredStages.Add(fourth);
+                foreach(var stage in content.Locations[new ContentId("location-01")].StageIds.Take(3))
+                {
+                    int required=content.Stages[stage].BaseRequiredEncounters;
+                    state.Run.StageRequiredClears[stage]=required;
+                    state.Run.StageEncounterRequirements[stage]=required;
+                    state.Run.CompletedStages.Add(stage);
+                    state.Run.CompletedStageOrder.Add(stage);
+                    state.Account.DiscoveredStages.Add(stage);
+                }
+                state.Run.StageRequiredClears[fourth]=4;
+                state.Run.StageEncounterRequirements[fourth]=content.Stages[fourth].BaseRequiredEncounters;
                 Set(game,"Session",new GameSession(state,content));
                 var access=BindingFlags.Instance|BindingFlags.NonPublic;
                 typeof(HeroScreenPresenter).GetMethod("BindTutorial",access).Invoke(hero,new object[]{game});
@@ -154,12 +182,27 @@ namespace IBM.Tests.EditMode
 
                 CheckStep(hero.view.autoPushButton,(RectTransform)hero.view.autoPushButton.transform);
                 hero.view.autoPushButton.onClick.Invoke();
-                Assert.That(game.Session.QuoteShop("str").Balance,Is.EqualTo(50));
+                Assert.That(game.Session.QuoteShop("str").Balance,Is.Zero);
                 Assert.That(saves.Bytes.Count,Is.EqualTo(1));
-                CheckStep(hero.view.tabs[4],(RectTransform)hero.view.tabs[4].transform);
                 hero.view.tabs[4].onClick.Invoke();
                 var shop=hero.view.GetComponent<ShopPanel>();
                 Assert.IsTrue(shop.window.gameObject.activeSelf);
+                shop.OpenWallet();
+                Assert.IsTrue(shop.HasOpenOverlay);
+                var prepared=new CatalogEncounterFactory(content,balance,0,3).Prepare(game.Session.CaptureAtSafePoint());
+                game.Session.BeginEncounter(prepared.Combat);
+                var cleared=game.Session.CaptureAtSafePoint();
+                foreach(var enemy in cleared.Combat.Actors.Where(actor=>!actor.IsHero))
+                {enemy.Hp=GameNumber.Zero;enemy.RegenAnchorHp=GameNumber.Zero;enemy.Life=ActorLifeState.Dead;}
+                Set(cleared.Combat,"Active",false);
+                Set(game,"Session",new GameSession(cleared,content));
+                var rewards=new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance));
+                Assert.IsTrue(game.Session.ResolveEncounterClear(rewards).Applied);
+                Call(hero,"Refresh");
+                Assert.IsFalse(shop.HasOpenOverlay);
+                Assert.That(game.Session.QuoteShop("str").Balance,Is.EqualTo(50));
+                CheckStep(hero.view.tabs[4],(RectTransform)hero.view.tabs[4].transform);
+                hero.view.tabs[4].onClick.Invoke();
                 var strength=shop.buyButtons.Single(button=>button.name=="Buy_str");
                 var viewport=strength.GetComponentInParent<UnityEngine.UI.ScrollRect>().viewport;
                 var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,strength.transform);

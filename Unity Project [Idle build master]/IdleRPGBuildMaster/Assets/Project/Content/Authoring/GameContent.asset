@@ -65,12 +65,6 @@ MonoBehaviour:
       rewardId: P006
       firstRunOnly: 0
       fixedOfferOptionIds: []
-    - id: location-01.special-choice
-      point: 44
-      kind: 1
-      rewardId: 
-      firstRunOnly: 1
-      fixedOfferOptionIds: []
     - id: location-01.flame-ward-unlock
       point: 57
       kind: 0

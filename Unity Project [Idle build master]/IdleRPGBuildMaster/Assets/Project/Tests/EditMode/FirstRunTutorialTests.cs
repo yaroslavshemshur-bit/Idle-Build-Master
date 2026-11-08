@@ -61,36 +61,29 @@ namespace IBM.Tests.EditMode
                 Is.EqualTo(TutorialProgress.Enabled | TutorialProgress.Power));
         }
 
-        [Test]
-        public void FarmCountsOneEncounterAndExcludesDownedTime()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FarmStartsOnlyAfterTheFirstWinOnStageFour(bool autoPush)
         {
             var fixture = new CE12Fixture();
-            var state = fixture.State();
-            state.Account.Tutorial = TutorialProgress.Enabled;
-            var first = fixture.Catalog.StartingStageId;
-            var second = Id("location-01.stage-02");
-            state.Run.CompletedStages.Add(first);
-            state.Run.CompletedStageOrder.Add(first);
-            state.Run.StageRequiredClears[first] = 10;
-            Set(state.Run, "SelectedStageId", second);
-            state.Account.DiscoveredStages.Add(second);
+            var state = StateOnStageFour(fixture, 0);
+            Set(state.Run, "AutoPush", autoPush);
             fixture.Prepare(state);
-            state.Combat.Collections.StartedAt = 25_000_000;
-            state.Combat.Collections.DownedMicros = 3_000_000;
-            Set(state.Combat, "Time", new SimTime(38_000_000));
-            Assert.That(new GameSession(state, fixture.Catalog).ReadTutorial().Farm, Is.False);
-            Set(state.Combat, "Time", new SimTime(38_000_001));
-            Assert.That(new GameSession(state, fixture.Catalog).ReadTutorial().Farm, Is.True);
-            state.Combat.Collections.StartedAt = 38_000_001;
-            state.Combat.Collections.DownedMicros = 0;
-            Assert.That(new GameSession(state, fixture.Catalog).ReadTutorial().Farm, Is.False);
+            Set(state.Combat, "Time", new SimTime(20_000_000));
+            Assert.That(fixture.Binding.CreateSession(state).ReadTutorial().Farm, Is.False);
+            var session = fixture.Binding.CreateSession(fixture.Cleared(state));
+            Assert.That(session.ReadTutorial().Farm, Is.False);
+            Assert.That(session.ResolveEncounterClear(fixture.Rewards).Applied, Is.True);
+            Assert.That(session.ReadTutorial().Farm, Is.True);
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.ReadRewards().Balance, Is.Zero);
         }
 
         [Test]
-        public void FarmGrantsCrystalsOnceAndOnlyTheStrengthPurchaseCompletesTheLesson()
+        public void FifthWinGrantsCrystalsOnceAndOnlyTheStrengthPurchaseCompletesTheLesson()
         {
             var fixture = new CE12Fixture();
-            var state = fixture.State();
+            var state = StateOnStageFour(fixture, 4);
             state.Account.Tutorial = TutorialProgress.Enabled | TutorialProgress.FarmStarted;
             state.Account.Rewards.Balance = 10;
             Set(state.Run, "AutoPush", false);
@@ -106,6 +99,11 @@ namespace IBM.Tests.EditMode
             Assert.That(session.Execute(auto).Status, Is.EqualTo(CommandStatus.AlreadyApplied));
             Assert.That(session.Execute(new SetAutoPushCommand("enable-again", session.ReadView().Revision, true)).Status,
                 Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(10));
+            session = fixture.Binding.CreateSession(fixture.Cleared(fixture.Prepare(session.CaptureAtSafePoint())));
+            Assert.That(session.ResolveEncounterClear(fixture.Rewards).Applied, Is.True);
+            Assert.That(session.ResolveEncounterClear(fixture.Rewards).Applied, Is.False);
             session = fixture.Binding.CreateSession(fixture.Reload(session.CaptureAtSafePoint()));
             var strength = session.QuoteShop("str");
             Assert.That(strength.Balance, Is.EqualTo(60));
@@ -116,10 +114,11 @@ namespace IBM.Tests.EditMode
             Assert.That(session.Execute(other).Status, Is.EqualTo(CommandStatus.Applied));
             Assert.That(session.ReadTutorial().StrengthShop, Is.True);
             var purchase = new PurchaseShopCommand("strength", session.ReadView().Revision, session.QuoteShop("str"));
-            Assert.Throws<IOException>(() => session.ExecutePersisted(purchase, _ => throw new IOException(), fixture.Balance));
+            Assert.Throws<IOException>(() => session.ExecutePersisted(purchase, _ => throw new IOException(),
+                fixture.Balance, fixture.Transition));
             Assert.That(session.ReadTutorial().StrengthShop, Is.True);
             Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(50));
-            Assert.That(session.Execute(purchase).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.Execute(purchase, fixture.Transition).Status, Is.EqualTo(CommandStatus.Applied));
             session = fixture.Binding.CreateSession(fixture.Reload(session.CaptureAtSafePoint()));
             Assert.That(session.ReadTutorial().StrengthShop, Is.False);
             Assert.That(session.ReadTutorial().Has(TutorialProgress.StrengthShop), Is.True);
@@ -127,20 +126,58 @@ namespace IBM.Tests.EditMode
             Assert.That(session.QuoteShop("str").Balance, Is.Zero);
         }
 
-        [TestCase(false, 1, 50)]
-        [TestCase(true, 0, 0)]
-        public void ShopLessonHandlesEarlyBuyersAndDoesNotRewardPreviouslyCompletedFarm(bool farmDone, int strengthLevel, int reward)
+        [TestCase(1)]
+        [TestCase(5)]
+        public void FifthWinCreditsEarlyBuyersWithoutOpeningTheShopLesson(int strengthLevel)
         {
             var fixture = new CE12Fixture();
-            var state = fixture.State();
-            state.Account.Tutorial = TutorialProgress.Enabled | TutorialProgress.FarmStarted;
-            if (farmDone) state.Account.Tutorial |= TutorialProgress.Farm;
+            var state = StateOnStageFour(fixture, 4);
+            state.Account.Tutorial |= TutorialProgress.Farm;
             state.Account.Shop.Strength = strengthLevel;
-            var session = fixture.Binding.CreateSession(state);
-            Assert.That(session.Execute(new SetAutoPushCommand("resume", session.ReadView().Revision, true)).Status,
-                Is.EqualTo(CommandStatus.Applied));
-            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(reward));
+            var session = fixture.Binding.CreateSession(fixture.Cleared(fixture.Prepare(state)));
+            Assert.That(session.ResolveEncounterClear(fixture.Rewards).Applied, Is.True);
+            Assert.That(session.QuoteShop("str").Balance, Is.EqualTo(50));
             Assert.That(session.ReadTutorial().StrengthShop, Is.False);
+            Assert.That(session.ReadTutorial().Has(TutorialProgress.StrengthShop), Is.True);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FirstLocationGrantsExactlyTheStarterAndNormalPowerChoices(bool firstRun)
+        {
+            var fixture = new CE12Fixture();
+            var location = fixture.Catalog.Locations[Id("location-01")];
+            var choices = Enumerable.Range(0, location.ProgressStageCount)
+                .SelectMany(index =>
+                {
+                    int slots = fixture.Catalog.Stages[location.StageIds[index]].EncounterIds.Count;
+                    return LocationProgression.CrossedSourceSlots(location, index, slots, 0, slots, firstRun);
+                })
+                .Where(milestone => milestone.Kind == ProgressMilestoneKind.PowerChoice)
+                .Select(milestone => milestone.Id);
+            Assert.That(choices, Is.EqualTo(new[]{Id("location-01.starter-choice"), Id("location-01.normal-choice")}));
+        }
+
+        static GameState StateOnStageFour(CE12Fixture fixture, long clears)
+        {
+            var state = fixture.State();
+            state.Account.Tutorial = TutorialProgress.Enabled;
+            var stages = fixture.Catalog.Locations[Id("location-01")].StageIds;
+            foreach (var stage in stages.Take(3))
+            {
+                int required = fixture.Catalog.Stages[stage].BaseRequiredEncounters;
+                state.Run.StageRequiredClears[stage] = required;
+                state.Run.StageEncounterRequirements[stage] = required;
+                state.Run.CompletedStages.Add(stage);
+                state.Run.CompletedStageOrder.Add(stage);
+                state.Account.DiscoveredStages.Add(stage);
+            }
+            var fourth = stages[3];
+            Set(state.Run, "SelectedStageId", fourth);
+            state.Account.DiscoveredStages.Add(fourth);
+            state.Run.StageEncounterRequirements[fourth] = fixture.Catalog.Stages[fourth].BaseRequiredEncounters;
+            if (clears > 0) state.Run.StageRequiredClears[fourth] = clears;
+            return state;
         }
 
         [Test]

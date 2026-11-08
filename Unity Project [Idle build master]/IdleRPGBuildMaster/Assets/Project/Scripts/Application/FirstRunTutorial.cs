@@ -31,11 +31,8 @@ namespace IBM.Application
             Equipment = first && !Done(TutorialProgress.Equipment) && run.PendingEquipment.Count > 0;
             Power = GameSession.RequiresTutorialPower(state, run.ActivePowerOfferMilestoneId) &&
                 run.PendingPowerOffer.Contains(GameSession.TutorialPower);
-            Farm = first && !Done(TutorialProgress.Farm) && run.AutoPush &&
-                run.SelectedStageId != firstStage && run.CompletedStages.Contains(firstStage) &&
-                run.PendingPowerOffer.Count == 0 && fight.Active &&
-                fight.Actors.Any(a => a.IsHero && a.Life == ActorLifeState.Alive) &&
-                fight.Time.Microseconds - fight.Collections.StartedAt - fight.Collections.DownedMicros > 10_000_000;
+            Farm = first && !Done(TutorialProgress.Farm) && run.PendingPowerOffer.Count == 0 &&
+                run.CompletedStages.Contains(firstStage) && GameSession.HasTutorialStageWins(run, 1);
             ResumeFarm = first && Done(TutorialProgress.FarmStarted) && !Done(TutorialProgress.Farm) && !run.AutoPush;
             StrengthShop = Done(TutorialProgress.StrengthShopReady) && !Done(TutorialProgress.StrengthShop);
             Reset = first && !Done(TutorialProgress.Reset) && account.ResetUnlocked;
@@ -55,7 +52,22 @@ namespace IBM.Application
     public sealed partial class GameSession
     {
         public static readonly ContentId TutorialPower = new ContentId("P001");
+        static readonly ContentId TutorialRouteStage = new ContentId("location-01.stage-04");
         const long TutorialCrystalReward = 50;
+        internal static bool HasTutorialStageWins(RunState run, int wins) =>
+            run.StageRequiredClears.TryGetValue(TutorialRouteStage, out long clears) && clears >= wins;
+
+        private static void UnlockStrengthShopTutorial(GameState state, ContentId stage, long wins)
+        {
+            var account = state.Account;
+            if (stage != TutorialRouteStage || wins != 5 || account.CompletedRunCount != 0 ||
+                (account.Tutorial & (TutorialProgress.Enabled | TutorialProgress.StrengthShopReady)) != TutorialProgress.Enabled)
+                return;
+            account.Rewards.Balance = AccountRewards.Credit(account.Rewards.Balance, TutorialCrystalReward);
+            account.Tutorial |= TutorialProgress.StrengthShopReady;
+            if (account.Shop.Strength > 0) account.Tutorial |= TutorialProgress.StrengthShop;
+        }
+
         internal static bool RequiresTutorialPower(GameState state, ContentId milestone) =>
             state.Account.CompletedRunCount == 0 && milestone.Value == "location-01.starter-choice" &&
             (state.Account.Tutorial & (TutorialProgress.Enabled | TutorialProgress.Power)) == TutorialProgress.Enabled;
@@ -81,27 +93,19 @@ namespace IBM.Application
             else if (command is ChoosePowerCommand choice && choice.PowerId == TutorialPower)
                 completed = TutorialProgress.Power;
             else if (command is FarmStageCommand farm && farm.Tutorial && farm.StageId == _catalog.StartingStageId &&
-                run.AutoPush && run.CompletedStages.Contains(farm.StageId) && (progress & TutorialProgress.Farm) == 0)
+                run.CompletedStages.Contains(farm.StageId) && (progress & TutorialProgress.Farm) == 0)
                 completed = TutorialProgress.FarmStarted;
             else if (command is SetAutoPushCommand auto && auto.Enabled &&
                 (progress & (TutorialProgress.FarmStarted | TutorialProgress.Farm)) == TutorialProgress.FarmStarted)
-            {
-                completed = TutorialProgress.Farm | TutorialProgress.StrengthShopReady;
-                if (account.Shop.Strength > 0) completed |= TutorialProgress.StrengthShop;
-            }
+                completed = TutorialProgress.Farm;
             else if (command is ConfirmResetCommand) completed = TutorialProgress.Reset;
             return completed & ~progress;
         }
 
         public bool AdvancesTutorial(GameCommand command) => TutorialCompletion(command) != TutorialProgress.None;
 
-        private void ApplyTutorialProgress(GameState draft, GameCommand command)
-        {
-            var completed = TutorialCompletion(command);
-            if ((completed & TutorialProgress.StrengthShopReady) != 0)
-                draft.Account.Rewards.Balance = AccountRewards.Credit(draft.Account.Rewards.Balance, TutorialCrystalReward);
-            draft.Account.Tutorial |= completed;
-        }
+        private void ApplyTutorialProgress(GameState draft, GameCommand command) =>
+            draft.Account.Tutorial |= TutorialCompletion(command);
 
         private string AcknowledgeTutorial(GameState draft, AcknowledgeTutorialCommand command)
         {

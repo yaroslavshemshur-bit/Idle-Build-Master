@@ -1246,6 +1246,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (next > required)
                     throw new InvalidOperationException("Stage progress exceeds the authored requirement.");
                 draft.Run.StageRequiredClears[stage.Id] = next;
+                UnlockStrengthShopTutorial(draft, stage.Id, next);
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (index < 0) throw new InvalidOperationException("Stage is absent from its Location order.");

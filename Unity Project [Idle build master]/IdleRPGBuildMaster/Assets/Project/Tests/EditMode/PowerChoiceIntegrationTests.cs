@@ -346,7 +346,7 @@ namespace IBM.Tests.EditMode
         [Test] public void OldRunMilestoneOrCandidateSetCannotChooseOverlappingPower()
         {
             string context=new GameSession(State(),content).ReadHeroScreen(balance,1).PowerOfferContext;
-            foreach(var state in new[]{State(runId:"new-run"),State(milestone:"location-01.special-choice"),State(7)})
+            foreach(var state in new[]{State(runId:"new-run"),State(milestone:"location-02.choice-depth-101"),State(7)})
             {
                 var session=new GameSession(state,content);var before=Encode(session);
                 Assert.That(session.Execute(Command(session,"P001",context:context)).Reason,Is.EqualTo("StalePowerOffer"));Assert.That(Encode(session),Is.EqualTo(before));
