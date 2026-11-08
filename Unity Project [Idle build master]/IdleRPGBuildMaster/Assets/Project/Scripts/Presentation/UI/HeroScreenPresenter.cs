@@ -713,9 +713,8 @@ namespace IBM.Presentation.UI
                 Vector2 foot=CombatComposition.Foot(rect,a.slot,boss,out float maxHeight,combatSlots.InitialEnemyCount);
                 var sprite=a.visual.body.sprite;if(sprite==null)continue;
                 var visible=catalog.VisibleBounds(sprite);
-                bool wedge=combatSlots.InitialEnemyCount<=3;
-                float pixelsPerUnit=Mathf.Min(rect.width*(boss?.38f:!a.data.Hero&&wedge?.2125f:.17f)/visible.width,maxHeight/visible.height);
-                pixelsPerUnit*=a.data.Hero?1.5f:.9f;
+                float pixelsPerUnit=CombatComposition.BodyPixelsPerUnit(rect.width,visible,maxHeight,a.data.Hero,boss,
+                    combatSlots.InitialEnemyCount,catalog.ActorWidthMultiplier(sprite));
                 float bodyHeight=visible.height*pixelsPerUnit;
                 var origin=foot-new Vector2(visible.center.x,visible.yMin)*pixelsPerUnit;
                 var pos=worldCamera.ScreenToWorldPoint(new Vector3(origin.x,origin.y,-worldCamera.transform.position.z));pos.z=0;

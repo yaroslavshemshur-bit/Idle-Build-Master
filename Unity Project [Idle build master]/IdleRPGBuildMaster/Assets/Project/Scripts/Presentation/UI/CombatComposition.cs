@@ -6,6 +6,13 @@ namespace IBM.Presentation.UI
     {
         // All inputs and outputs are screen pixels. Y in the specification grows downward.
         public static bool UpperRow(int slot,int initialCount)=>initialCount<=3?slot==1:slot>=0&&slot%2==1;
+        public static float BodyPixelsPerUnit(float screenWidth, Rect visible, float maxHeight, bool hero, bool boss,
+            int enemyCount, float widthMultiplier)
+        {
+            float widthFraction = boss ? .38f : !hero && enemyCount <= 3 ? .2125f : .17f;
+            return Mathf.Min(screenWidth * widthFraction * widthMultiplier / visible.width, maxHeight / visible.height)
+                * (hero ? 1.5f : .9f);
+        }
         public static Vector2 Foot(Rect safe,int slot,bool boss,out float maxHeight,int initialCount=6)
         {
             float s=safe.width/1206f,g=8*safe.width/360f,c=58*s;

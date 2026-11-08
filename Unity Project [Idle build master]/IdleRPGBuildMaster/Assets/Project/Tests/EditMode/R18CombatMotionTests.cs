@@ -167,8 +167,27 @@ namespace IBM.Tests.EditMode
             Assert.That(pulse.Sample(1.09f,settings.returnCurve),Is.Zero);
             for(int i=1;i<100;i++){pulse.Trigger(1+i*.02f,settings.duration);Assert.That(pulse.Sample(1+i*.02f,settings.returnCurve),Is.InRange(0,1));}
         }
+        [TestCase(450,975)][TestCase(1080,1920)][TestCase(1206,2340)]
+        [Category("HobgoblinSize")]
+        public void StageEightHobgoblinIsAtLeastAsTallAsStageSevenGoblin(int width,int height)
+        {
+            var catalog=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(Catalog);
+            var safe=new Rect(0,0,width,height);
+            float BodyHeight(string id,int count)
+            {
+                var sprite=catalog.Sprite(id);
+                var visible=catalog.VisibleBounds(sprite);
+                CombatComposition.Foot(safe,0,false,out float maxHeight,count);
+                return visible.height*CombatComposition.BodyPixelsPerUnit(width,visible,maxHeight,false,false,count,
+                    catalog.ActorWidthMultiplier(sprite));
+            }
+            Assert.That(BodyHeight("location-01.slot-071.hobgoblin-1",1),
+                Is.GreaterThanOrEqualTo(BodyHeight("location-01.slot-070.runt-1",3)-.001f));
+        }
+
         [TestCase(1206,2622,180,102)][TestCase(1080,1920,72,48)]
         [TestCase(1206,2622,0,0)][TestCase(1080,1920,144,96)]
+        [Category("HobgoblinSize")]
         public void CurrentScaledFormationMotionClearsBodiesHudAndAuto(int w,int h,int top,int bottom)
         {
             var c=AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(Catalog);
@@ -186,8 +205,8 @@ namespace IBM.Tests.EditMode
                     bool hero=slot<0,isBoss=!hero && enemy==boss;
                     var visible=c.VisibleBounds(hero?c.Sprite("hero"):enemy);
                     var foot=CombatComposition.Foot(safe,slot,isBoss,out float maxHeight,count);
-                    bool wedge=count<=3;
-                    float ppu=Mathf.Min(w*(isBoss?.38f:!hero&&wedge?.2125f:.17f)/visible.width,maxHeight/visible.height)*(hero?1.5f:.9f);
+                    float widthMultiplier=!hero&&count==1?c.ActorWidthMultiplier(enemy):1f;
+                    float ppu=CombatComposition.BodyPixelsPerUnit(w,visible,maxHeight,hero,isBoss,count,widthMultiplier);
                     var envelope=new Rect(foot,Vector2.zero);
                     for(int step=0;step<=40;step++)
                     {
