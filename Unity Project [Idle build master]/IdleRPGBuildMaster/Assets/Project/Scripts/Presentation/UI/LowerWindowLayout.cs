@@ -200,6 +200,8 @@ namespace IBM.Presentation.UI
                 Window((RectTransform)view.equipmentSwap.transform, background);
                 Header(view.equipmentSwap.heading, view.equipmentSwap.title, shared);
             }
+            if (view.powerChoice != null)
+                Window((RectTransform)view.powerChoice.transform, background);
             if (view.powersBrowser != null)
             {
                 Window((RectTransform)view.powersBrowser.transform, background);
