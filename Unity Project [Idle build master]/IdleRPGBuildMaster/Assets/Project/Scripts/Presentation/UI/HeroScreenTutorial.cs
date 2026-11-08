@@ -12,7 +12,7 @@ namespace IBM.Presentation.UI
         GameRoot tutorialRoot;
         TutorialOverlay tutorialOverlay;
         Guide guide;
-        bool farmWaiting, resetPreviewShown;
+        bool guideScreenOpened, resetPreviewShown;
         string tutorialRun;
         readonly List<RectTransform> tutorialVisible = new List<RectTransform>();
         readonly List<RectTransform> tutorialInput = new List<RectTransform>();
@@ -59,7 +59,6 @@ namespace IBM.Presentation.UI
             if (tutorialRun != model.RunId)
             {
                 tutorialRun = model.RunId;
-                farmWaiting = false;
                 resetPreviewShown = false;
                 ChangeGuide(Guide.None);
             }
@@ -75,11 +74,10 @@ namespace IBM.Presentation.UI
                     ChangeGuide(Guide.None);
                     break;
                 case Guide.Farm when facts.ResumeFarm:
-                    farmWaiting = false;
-                    if (WorldOpen) CloseWorld();
                     ChangeGuide(Guide.Auto);
                     break;
                 case Guide.Farm when model.PowerOffer.Count > 0:
+                    if (WorldOpen) CloseWorld();
                     ChangeGuide(Guide.None);
                     break;
                 case Guide.Reset when resetPreviewShown && view.resetFlow.Phase == ResetFlowPhase.Closed:
@@ -93,43 +91,32 @@ namespace IBM.Presentation.UI
                 UpdateTutorialPause();
                 return;
             }
-            if (view.dialog.activeSelf || settingsOpen || shop?.HasOpenOverlay == true ||
-                view.resetFlow?.Phase == ResetFlowPhase.Result) return;
+            if (InputBusy() || view.resetFlow?.Phase == ResetFlowPhase.Result) return;
 
             if (facts.StrengthShop && shop != null)
-            {
                 ChangeGuide(Guide.StrengthShop);
-                if (shop.window.gameObject.activeSelf) shop.RevealStrengthUpgrade();
-            }
             else if (facts.ResumeFarm)
             {
-                ShowPanel(GameplayPanel.Hero);
                 ChangeGuide(Guide.Auto);
+                ShowPanel(GameplayPanel.Hero);
             }
             else if (facts.Stats && view.purchases != null &&
                 (mode == 1 ? model : tutorialRoot.Session.ReadHeroHud(tutorialRoot.Balance, 1)).Purchases.Any(p => p.Affordable))
             {
                 mode = 1;
                 model = tutorialRoot.Session.ReadHeroHud(tutorialRoot.Balance, mode);
+                ChangeGuide(Guide.Stats);
                 ShowPanel(GameplayPanel.Hero);
                 var scroll = view.panel.GetComponentInChildren<UnityEngine.UI.ScrollRect>(true);
                 if (scroll != null) scroll.verticalNormalizedPosition = 1;
-                ChangeGuide(Guide.Stats);
             }
             else if (facts.Power && view.powerChoice != null)
                 ChangeGuide(Guide.Power);
             else if (model.PowerOffer.Count > 0) return;
             else if (facts.Equipment && view.equipmentSwap != null)
-            {
-                if (WorldOpen) CloseWorld();
                 ChangeGuide(Guide.Equipment);
-            }
-            else if ((facts.Farm || farmWaiting && model.AutoPush) && view.world != null)
-            {
-                farmWaiting = true;
-                if (WorldOpen) CloseWorld();
+            else if (facts.Farm && view.world != null)
                 ChangeGuide(Guide.Farm);
-            }
             else if (facts.Reset && view.resetFlow != null && view.reset?.Snapshot?.CanReset == true)
                 ChangeGuide(Guide.Reset);
             else if (facts.Points && view.reset != null)
@@ -140,9 +127,11 @@ namespace IBM.Presentation.UI
         void ChangeGuide(Guide next)
         {
             if (guide == next) return;
+            if (next != Guide.None) CloseTutorialObstructions();
             if (guide == Guide.StrengthShop || next == Guide.StrengthShop)
                 shop?.SetConfirmationBackdropVisible(next != Guide.StrengthShop);
             guide = next;
+            guideScreenOpened = false;
             view.GetComponent<CombatBoostView>()?.SetTutorialActive(next != Guide.None);
             tutorialRoot.TutorialFarmRoute = next == Guide.Farm;
             UpdateTutorialPause();
@@ -150,6 +139,37 @@ namespace IBM.Presentation.UI
             {
                 tutorialOverlay?.Hide();
                 tutorialRoot.NotifyTutorialCard(null);
+            }
+        }
+
+        void CloseTutorialObstructions()
+        {
+            if (view.resetFlow?.Phase == ResetFlowPhase.Preparation || view.resetFlow?.Phase == ResetFlowPhase.Confirmation)
+                view.resetFlow.Back();
+            if (WorldOpen) CloseWorld();
+            CloseEquipmentInspection();
+            powerInfoId = null;
+            SetPowerInfo(false);
+            view.dialog.SetActive(false);
+            settingsOpen = false;
+            if (view.settings?.gameObject.activeSelf == true) view.settings.Close();
+            shop?.CloseOverlays();
+            view.GetComponent<CombatBoostView>()?.Close();
+            view.GetComponent<DeveloperPopup>()?.Close();
+            view.GetComponent<RewardsPanel>()?.Close();
+        }
+
+        void OpenTutorialScreenFromTab(GameplayPanel panel)
+        {
+            switch (guide)
+            {
+                case Guide.Equipment when panel == GameplayPanel.Equipment:
+                case Guide.Power when panel == GameplayPanel.Powers:
+                case Guide.StrengthShop when panel == GameplayPanel.Shop:
+                case Guide.Reset when panel == GameplayPanel.Reset:
+                case Guide.Points when panel == GameplayPanel.Reset:
+                    guideScreenOpened = true;
+                    break;
             }
         }
 
@@ -218,7 +238,7 @@ namespace IBM.Presentation.UI
                     break;
                 case Guide.Equipment:
                     RevealArena();
-                    if (view.equipmentSwap.gameObject.activeSelf)
+                    if (guideScreenOpened && view.equipmentSwap.gameObject.activeSelf)
                     {
                         key = "equipment.decision";
                         Reveal((RectTransform)view.equipmentSwap.transform);
@@ -235,7 +255,7 @@ namespace IBM.Presentation.UI
                     }
                     break;
                 case Guide.Power:
-                    if (!choiceDialog || !view.powerChoice.gameObject.activeSelf)
+                    if (!guideScreenOpened || !choiceDialog || !view.powerChoice.gameObject.activeSelf)
                     {
                         key = "power.open";
                         Target(view.tabs[(int)GameplayPanel.Powers]);
@@ -284,13 +304,13 @@ namespace IBM.Presentation.UI
                     Target(view.autoPushButton);
                     break;
                 case Guide.StrengthShop:
-                    if (shop.IsStrengthConfirmationOpen)
+                    if (guideScreenOpened && shop.IsStrengthConfirmationOpen)
                     {
                         key = "strength_shop.confirm";
                         Reveal((RectTransform)shop.confirm.transform.parent);
                         Allow(shop.confirm);
                     }
-                    else if (shop.window.gameObject.activeSelf)
+                    else if (guideScreenOpened && shop.window.gameObject.activeSelf)
                     {
                         key = "strength_shop.buy";
                         Reveal((RectTransform)shop.walletButton.transform);
@@ -304,14 +324,14 @@ namespace IBM.Presentation.UI
                     }
                     break;
                 case Guide.Reset:
-                    if (view.resetFlow.Phase == ResetFlowPhase.Preparation)
+                    if (guideScreenOpened && view.resetFlow.Phase == ResetFlowPhase.Preparation)
                     {
                         key = "reset.preview";
                         overPanel = true;
                         Reveal(view.resetFlow.card);
                         tutorialInput.Add(view.resetFlow.card);
                     }
-                    else if (SelectedTab == (int)GameplayPanel.Reset)
+                    else if (guideScreenOpened && SelectedTab == (int)GameplayPanel.Reset)
                     {
                         key = "reset.prepare";
                         Reveal(view.reset.footer);
@@ -325,7 +345,7 @@ namespace IBM.Presentation.UI
                     }
                     break;
                 case Guide.Points:
-                    if (SelectedTab == (int)GameplayPanel.Reset)
+                    if (guideScreenOpened && SelectedTab == (int)GameplayPanel.Reset)
                     {
                         key = "points.spend";
                         acknowledge = true;

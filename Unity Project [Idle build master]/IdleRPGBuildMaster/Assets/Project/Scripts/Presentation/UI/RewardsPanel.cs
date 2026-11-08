@@ -29,6 +29,7 @@ namespace IBM.Presentation.UI
         {var p=view.GetComponent<RewardsPanel>();if(p==null){p=view.gameObject.AddComponent<RewardsPanel>();p.Build(view,catalog);}return p;}
         public void Bind(IRewardsScreenPort source){port=source;}
         public void Open()=>view.GetComponent<ShopPanel>()?.OpenStore();
+        internal void Close(){if(overlay!=null)overlay.gameObject.SetActive(false);}
         void Build(HeroScreenView owner,HeroScreenCatalog skin)
         {
             view=owner;catalog=skin;
@@ -41,7 +42,7 @@ namespace IBM.Presentation.UI
             card=Node("RewardsCard",overlay);card.anchorMin=new Vector2(.05f,.15f);card.anchorMax=new Vector2(.95f,.85f);card.offsetMin=card.offsetMax=Vector2.zero;
             var bg=card.gameObject.AddComponent<Image>();bg.sprite=Resources.Load<Sprite>("InfoPopup/panel_cream");bg.type=Image.Type.Sliced;
             heading=Text(card,48);Place(heading.rectTransform,35,25,750,75);
-            var close=Button(card,"button_close",()=>overlay.gameObject.SetActive(false),out var closeText);closeText.text="";
+            var close=Button(card,"button_close",Close,out var closeText);closeText.text="";
             var cr=(RectTransform)close.transform;cr.anchorMin=cr.anchorMax=new Vector2(1,1);cr.pivot=new Vector2(1,1);cr.anchoredPosition=new Vector2(-25,-25);cr.sizeDelta=new Vector2(70,70);
             var daily=Button(card,"button_gold",()=>{overlay.gameObject.SetActive(false);view.GetComponent<ShopPanel>()?.OpenStore();},out dailyLabel);Place((RectTransform)daily.transform,35,115,440,80);
             var viewport=Node("RewardsViewport",card);viewport.anchorMin=new Vector2(0,0);viewport.anchorMax=new Vector2(1,1);viewport.offsetMin=new Vector2(35,350);viewport.offsetMax=new Vector2(-35,-220);

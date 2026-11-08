@@ -168,7 +168,16 @@ namespace IBM.Presentation.UI
             view.autoPushButton.onClick.AddListener(()=> { if(port!=null&&!InputBusy()&&model!=null)Result(port.AutoPush(!model.AutoPush)); });
             for(int i=0;i<3;i++){int m=new[]{1,10,0}[i];view.modes[i].onClick.AddListener(()=>{if(!InputBusy()){mode=m;Refresh();}});}
             for(int i=0;i<4;i++){int index=i;view.purchases[i].Purchase+=()=>Buy(index);view.statInfo[i].onClick.AddListener(()=>ShowStatInformation(index,false));}
-            for(int i=0;i<5;i++){int tab=i;view.tabs[i].onClick.AddListener(()=>SelectTab(tab==4?(int)GameplayPanel.Shop:tab));}
+            for(int i=0;i<5;i++)
+            {
+                var panel=(GameplayPanel)(i==4?(int)GameplayPanel.Shop:i);
+                view.tabs[i].onClick.AddListener(()=>
+                {
+                    if(InputBusy())return;
+                    OpenTutorialScreenFromTab(panel);
+                    SelectTab((int)panel);
+                });
+            }
             if(view.equipment!=null)
             {
                 view.equipment.Inspect+=(title,body)=>ShowDialog(title,body,true);
@@ -333,7 +342,7 @@ namespace IBM.Presentation.UI
                 view.collections.transform.SetAsLastSibling();
             }
             SelectedTab=(int)panel;shop?.SetVisible(panel==GameplayPanel.Shop);
-            if(panel==GameplayPanel.Shop&&guide==Guide.StrengthShop)shop?.RevealStrengthUpgrade();
+            if(panel==GameplayPanel.Shop&&guide==Guide.StrengthShop&&guideScreenOpened)shop?.RevealStrengthUpgrade();
             view.dialog.SetActive(false);settingsOpen=false;view.settings?.Close();
             view.panel.gameObject.SetActive(panel==GameplayPanel.Hero);
             view.equipment?.gameObject.SetActive(panel==GameplayPanel.Equipment&&!candidate);
@@ -524,7 +533,7 @@ namespace IBM.Presentation.UI
             if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
             view.multiplier.text=(view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"×":catalog.Text("exp.multiplier")+" ×")+UiNumber.Format(model.ExpMultiplier);
-            if(shop!=null){shop.RefreshView(guide!=Guide.StrengthShop&&!InputBusy());if(InputBusy())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Улучшения","Upgrades");}
+            if(shop!=null){shop.RefreshView(guide==Guide.None&&!InputBusy());if(InputBusy())shop.CloseOverlays();var labels=view.tabs[4].GetComponentsInChildren<TMP_Text>(true);foreach(var label in labels)label.text=ShopPanel.T("Улучшения","Upgrades");}
             view.crystals.text=(port as IRewardsScreenPort)?.ReadRewards().Balance.ToString(CultureInfo.InvariantCulture)??"0";
             // R04: ownership belongs in the browser heading; only an actionable offer lights Powers.
             view.powerCount.transform.parent.gameObject.SetActive(false);view.powerNew.SetActive(false);
