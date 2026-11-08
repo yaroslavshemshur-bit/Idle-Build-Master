@@ -47,13 +47,50 @@ namespace IBM.Tests.EditMode
         byte[] Encode(GameSession session)=>new UnityJsonSaveCodec().Encode(session.CaptureAtSafePoint(),content);
         ChoosePowerCommand Command(GameSession session,string id,string operation="choice",string context=null)=>
             new ChoosePowerCommand(operation,session.ReadView().Revision,new ContentId(id),context??session.ReadHeroScreen(balance,1).PowerOfferContext);
+        [Test, Category("PowerChoiceStage05")] public void NormalOfferIsAvailableBeforeTheFirstAttackOfStageFive()
+        {
+            var state=State();
+            state.Run.TriggeredMilestones.Clear();
+            state.Run.PendingPowerChoiceMilestones.Clear();
+            state.Run.PendingPowerOffer.Clear();
+            Set(state.Run,"ActivePowerOfferMilestoneId",default(ContentId));
+            state.Account.UnlockedPowers.Clear();
+            state.Account.UnlockedPowers.UnionWith(new[]{"P001","P002","P003","P005"}.Select(id=>new ContentId(id)));
+            state.Run.OwnedPowers.Add(new ContentId("P001"));
+            var stageFour=new ContentId("location-01.stage-04");
+            var stageFive=new ContentId("location-01.stage-05");
+            Set(state.Run,"SelectedStageId",stageFour);
+            Set(state.Run,"AutoPush",true);
+            state.Run.StageRequiredClears[stageFour]=9;
+            var session=new GameSession(state,content);
+            var encounter=new CatalogEncounterFactory(content,balance,0,2).Prepare(session.CaptureAtSafePoint());
+            session.BeginEncounter(encounter.Combat);
+            state=session.CaptureAtSafePoint();
+            Assert.That(state.Run.PendingPowerChoiceMilestones,Is.Empty);
+            foreach(var actor in state.Combat.Actors.Where(a=>!a.IsHero))
+            {
+                actor.Life=ActorLifeState.Dead;
+                actor.Hp=GameNumber.Zero;
+            }
+            Set(state.Combat,"Active",false);
+            session=new GameSession(state,content);
+            var loop=new CatalogGameplayLoop(session,content,balance,new NearestCombatTargetPolicy(),new WeightedPowerOfferPolicy(content,balance),
+                new CatalogEncounterRewardPolicy(content,new ProceduralGearGenerator(content,balance)),HeroDownedAttackClockPolicy.AttackImmediatelyOnRevive,0,1,2,3,10000);
+            var firstTick=loop.Advance(SimDuration.FromSeconds(.001));
+            state=session.CaptureAtSafePoint();
+            Assert.That(state.Run.SelectedStageId,Is.EqualTo(stageFive));
+            Assert.That(state.Combat.EncounterId,Is.EqualTo(content.Stages[stageFive].EncounterIds[0]));
+            Assert.That(firstTick.Attacks,Is.Empty);
+            Assert.That(state.Run.ActivePowerOfferMilestoneId,Is.EqualTo(new ContentId("location-01.normal-choice")));
+            Assert.That(state.Run.PendingPowerOffer,Is.Not.Empty);
+        }
         [TestCase(1)][TestCase(2)][TestCase(3)][TestCase(4)][TestCase(5)][TestCase(6)][TestCase(7)]
         public void SavedOfferProjectsOneToSevenRealCandidatesWithoutMutation(int count)
         {
             var session=new GameSession(State(count),content);var before=Encode(session);
             var data=session.ReadHeroScreen(balance,1);
             Assert.That(data.PowerCandidates.Select(x=>x.Id),Is.EqualTo(data.PowerOffer));Assert.That(data.PowerCandidates.Count,Is.EqualTo(count));
-            Assert.That(data.PowerOfferPoint,Is.EqualTo(73));
+            Assert.That(data.PowerOfferPoint,Is.EqualTo(40));
             var codec=new UnityJsonSaveCodec();var loaded=new GameSession(codec.Decode(before,content,versions),content);
             Assert.That(loaded.ReadHeroScreen(balance,1).PowerOfferContext,Is.EqualTo(data.PowerOfferContext));
             Assert.That(loaded.ReadHeroScreen(balance,1).PowerOffer,Is.EqualTo(data.PowerOffer));Assert.That(Encode(session),Is.EqualTo(before));
