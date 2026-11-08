@@ -140,6 +140,8 @@ namespace IBM.Presentation.UI
         void ChangeGuide(Guide next)
         {
             if (guide == next) return;
+            if (guide == Guide.StrengthShop || next == Guide.StrengthShop)
+                shop?.SetConfirmationBackdropVisible(next != Guide.StrengthShop);
             guide = next;
             view.GetComponent<CombatBoostView>()?.SetTutorialActive(next != Guide.None);
             tutorialRoot.TutorialFarmRoute = next == Guide.Farm;

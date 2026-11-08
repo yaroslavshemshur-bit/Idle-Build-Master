@@ -134,6 +134,12 @@ namespace IBM.Presentation.UI
         internal Button StrengthUpgradeButton => buyButtons[0];
         internal bool IsStrengthConfirmationOpen => confirmation.gameObject.activeSelf && quoted?.Product=="str";
 
+        internal void SetConfirmationBackdropVisible(bool visible)
+        {
+            var backdrop=confirmation.Find("CanvasDimmer");
+            if(backdrop!=null)backdrop.gameObject.SetActive(visible);
+        }
+
         internal void RevealStrengthUpgrade()
         {
             ReflowContent();

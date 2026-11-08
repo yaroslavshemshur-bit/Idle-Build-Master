@@ -168,6 +168,8 @@ namespace IBM.Tests.EditMode
                 CheckStep(strength,(RectTransform)shop.walletButton.transform,(RectTransform)strength.transform.parent);
                 strength.onClick.Invoke();
                 Assert.IsTrue(shop.confirmation.gameObject.activeSelf);
+                var backdrop=shop.confirmation.Find("CanvasDimmer").gameObject;
+                Assert.IsFalse(backdrop.activeSelf);
                 CheckStep(shop.confirm,(RectTransform)shop.confirm.transform.parent);
                 shop.confirm.onClick.Invoke();
                 Call(hero,"Refresh");
@@ -175,6 +177,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(game.Session.QuoteShop("str").Balance,Is.Zero);
                 Assert.IsFalse(game.Session.ReadTutorial().StrengthShop);
                 Assert.IsFalse(hero.view.transform.Find("FirstRunTutorial").gameObject.activeSelf);
+                Assert.IsTrue(backdrop.activeSelf);
                 Assert.That(saves.Bytes.Count,Is.EqualTo(2));
             });
         }
