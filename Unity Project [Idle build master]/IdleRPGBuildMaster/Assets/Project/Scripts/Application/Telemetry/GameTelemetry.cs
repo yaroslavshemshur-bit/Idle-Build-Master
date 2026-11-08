@@ -22,6 +22,7 @@ namespace IBM.Application.Telemetry
         public readonly string OfflineThroughUtc;
         public readonly long Revision, RunNo, Diamonds, SimMicroseconds;
         public readonly long WeaponKills;
+        public readonly TutorialProgress Tutorial;
         public readonly VersionStamp Versions;
         public readonly int Depth, Location, Required, QueueSize,StageDepth,AccountDepth;
         public readonly int PendingEventsCount;
@@ -54,6 +55,7 @@ namespace IBM.Application.Telemetry
             Versions=s.Versions;
             OfflineThroughUtc=s.Offline.AccountedThroughUtc;
             Revision=s.Revision;RunNo=s.Account.CompletedRunCount+1;Diamonds=s.Account.Rewards.Balance;
+            Tutorial=s.Account.Tutorial;
             SimMicroseconds=s.Combat.Time.Microseconds;Depth=s.Run.HighestResetDepth;
             var stage=catalog.Stages[s.Run.SelectedStageId];Boss=stage.IsBossStage;
             WorldComplete=catalog.Stages.Values.Where(x=>x.IsBossStage).All(x=>s.Run.CompletedStages.Contains(x.Id));

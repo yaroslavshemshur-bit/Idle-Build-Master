@@ -312,6 +312,7 @@ static partial class Harness
         });
         Additional();
         NovemberAudit();
+        TutorialAudit();
         File.WriteAllText(Path.Combine(Output(),"event-coverage.json"),JsonSerializer.Serialize(EventSchema.All.Select(e=>new{name=e.Name,priority=e.Diagnostic?"P1":"P0",observed=ObservedEvents.Contains(e.Name)}),new JsonSerializerOptions{WriteIndented=true}));
         File.WriteAllText(Path.Combine(Output(),"results.json"),JsonSerializer.Serialize(new{runner=".NET 9 production Domain/Application/Analytics; no Play Mode",passed,failed,results=Results},new JsonSerializerOptions{WriteIndented=true}));
         Console.WriteLine($"RESULT {passed} passed, {failed} failed");return failed==0?0:1;
@@ -416,7 +417,7 @@ static partial class Harness
         });
         Test("diagnostic ports: tutorial, P1 opt-in, bounded repeated symptoms",()=>
         {
-            using var r=new Rig();r.Manager.ObserveTutorial("first_stat","shown","none",0);r.Manager.ObserveView("Powers","Hero","navigation");r.Drain();Check(r.Good.Events.Any(x=>x.Name=="tutorial_step")&&!r.Good.Events.Any(x=>x.Name=="ui_view"),"P0/P1 policy");
+            using var r=new Rig(Session(s=>s.Account.Tutorial=TutorialProgress.Enabled));r.Manager.ObserveTutorialCard("stats");r.Manager.ObserveView("Powers","Hero","navigation");r.Drain();Check(r.Good.Events.Any(x=>x.Name=="tutorial_step")&&!r.Good.Events.Any(x=>x.Name=="ui_view"),"P0/P1 policy");
             r.Manager.DiagnosticsEnabled=true;for(int i=0;i<20;i++){r.Manager.ObserveGameHealth("stuck","scheduler","ok");r.Manager.ObserveRejected("Buy","InsufficientExp","hero");}
             r.Manager.ObserveView("Powers","Hero","navigation");r.Pause();
             Check(r.Good.Events.Count(x=>x.Name=="game_health")==2,"first and aggregate");Check((long)r.Good.Events.Single(x=>x.Name=="action_rejected").Values["count"]==20,"rejections aggregated");

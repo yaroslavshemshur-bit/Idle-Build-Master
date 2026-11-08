@@ -17,7 +17,7 @@
 
 До и после — `Tools/AnalyticsHarness/artifacts/hourly-volume-before.json` и `hourly-volume.json`. Стенд сохраняет отдельный JSONL каждого прогона. `analyze_export.py` проверяет версии, лимиты, точное равенство баланса и потоков и комплектность снимков. Замер не включает Android и сетевую доставку.
 
-Решение владельца 2026-11-06: telemetry-state сохранять раз в **30 активных секунд**; `tutorial_step` оставить готовым проверенным портом, поскольку системы обучения в текущем runtime нет. Новое обучение не добавлено. Это уточнение заменяет прежние 10 секунд в §7 Analytics.md.
+Telemetry-state сохраняется раз в **30 активных секунд**. После добавления туториала `tutorial_step` получает фактические показы и подтверждённые завершения. [Точки сбора](Analytics.md#туториал-и-первые-визиты).
 
 ## Реализованная карта источников
 
@@ -35,7 +35,8 @@
 | offline_offer, offline_claim | SettleOfflineReturn / подтверждённый claim | offer отдельно от фактической выдачи | settlement, cap, EXP, предметы |
 | collection_earned, collection_claim, collection_progress | условия до/после принятого draft / ClaimCollectionCommand | earned отдельно от claim, Claim All по ступеням | rules, tier, reward, ожидание |
 | reward_claim, ad_flow | RewardTimeCommand / рекламные команды и callbacks | только результат операции, rewarded после начисления | track, attempt, phase, amount, simulated |
-| tutorial_step, reset_preview, ui_view | явные уведомления владельца соответствующего UI | фактический показ/переход, никогда не экономический факт | step/phase, quote/context, screen |
+| tutorial_step | показ карточки и панели выбора в UI, изменение флагов обучения в подтверждённой команде, граница визита | фактический показ, завершение или прерывание | шаг, фаза, действие, активное время |
+| reset_preview, ui_view | явные уведомления владельца соответствующего UI | фактический показ/переход | quote/context, screen |
 | action_rejected, game_health | граница команды / техническая диагностика | отказ или технический симптом | сигнатура, причина, повторы |
 
 P1 (visit_end, ui_view, collection_progress, action_rejected) по умолчанию выключены. Остальные 41 типа P0 не семплируются.

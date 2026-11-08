@@ -134,16 +134,15 @@ namespace IBM.Presentation.UI
         void ChangeGuide(Guide next)
         {
             if (guide == next) return;
-            var previous = guide;
             guide = next;
             view.GetComponent<CombatBoostView>()?.SetTutorialActive(next != Guide.None);
             tutorialRoot.TutorialFarmRoute = next == Guide.Farm;
             UpdateTutorialPause();
-            if (previous != Guide.None)
-                tutorialRoot.Analytics?.ObserveTutorial(previous.ToString().ToLowerInvariant(), "closed", "", 0);
-            if (next != Guide.None)
-                tutorialRoot.Analytics?.ObserveTutorial(next.ToString().ToLowerInvariant(), "shown", "", 0);
-            else tutorialOverlay?.Hide();
+            if (next == Guide.None)
+            {
+                tutorialOverlay?.Hide();
+                tutorialRoot.NotifyTutorialCard(null);
+            }
         }
 
         void UpdateTutorialPause()
@@ -192,6 +191,7 @@ namespace IBM.Presentation.UI
             if (guide == Guide.None || view.dialog.activeSelf)
             {
                 tutorialOverlay.Hide();
+                tutorialRoot.NotifyTutorialCard(null);
                 return;
             }
             tutorialVisible.Clear();
@@ -322,6 +322,7 @@ namespace IBM.Presentation.UI
                 .Replace("{prepare}", GameLocalization.Text("reset.prepare"));
             tutorialOverlay.Show(title, body, tutorialVisible, tutorialInput, tutorialCovered, bottom, overPanel,
                 acknowledge ? GameLocalization.Text("tutorial.understood") : null, AcknowledgePointsTutorial);
+            if (tutorialOverlay.gameObject.activeInHierarchy) tutorialRoot.NotifyTutorialCard(key);
         }
 
         void RevealArena()

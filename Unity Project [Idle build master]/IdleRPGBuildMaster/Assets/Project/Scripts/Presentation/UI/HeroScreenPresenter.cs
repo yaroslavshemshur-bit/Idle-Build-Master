@@ -612,6 +612,8 @@ namespace IBM.Presentation.UI
             view.reset?.gameObject.SetActive(false);view.collections?.gameObject.SetActive(false);
             view.powerChoice.gameObject.SetActive(!browsingChoicePowers);
             if(powerInfoId==null){SetPowerInfo(false);view.dialog.SetActive(false);}else RenderPowerInfo();
+            if(view.powerChoice.gameObject.activeInHierarchy&&!view.dialog.activeSelf)
+                tutorialRoot?.NotifyEarlyPowerChoiceOpened(model.PowerOfferContext);
         }
         private void ShowPowerInfo(string id)
         {
