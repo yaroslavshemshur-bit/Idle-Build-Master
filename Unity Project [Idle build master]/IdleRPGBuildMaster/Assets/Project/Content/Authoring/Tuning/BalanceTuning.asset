@@ -138,6 +138,14 @@ MonoBehaviour:
     kind: 0
     coefficient: 5
     exponent: 0
+  - id: combat.hero.min_damage.base
+    kind: 0
+    coefficient: 20
+    exponent: 0
+  - id: combat.hero.min_damage.agi_factor
+    kind: 0
+    coefficient: 1
+    exponent: -1
   - id: combat.min_damage.dex_factor
     kind: 0
     coefficient: 1

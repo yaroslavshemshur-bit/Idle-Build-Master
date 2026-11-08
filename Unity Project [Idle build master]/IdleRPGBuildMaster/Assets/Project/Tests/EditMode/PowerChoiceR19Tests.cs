@@ -56,6 +56,26 @@ namespace IBM.Tests.EditMode
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
+        [Test]
+        public void PowerChoiceUsesTheSameJoinedAutoBackgroundAsHero()
+        {
+            WithHero((hero, port) =>
+            {
+                var view = hero.view;
+                Assert.That(view.powerChoice.gameObject.activeSelf, Is.True);
+                LowerWindowLayout.Apply(view);
+                var background = view.panel.GetComponent<Image>();
+                var choice = (RectTransform)view.powerChoice.transform;
+
+                Assert.That(background.overrideSprite.name, Is.EqualTo(IntegratedPanelMesh.SpriteName));
+                Assert.That(choice.GetComponent<Image>().overrideSprite, Is.SameAs(background.overrideSprite));
+                Assert.That(choice.GetComponent<IntegratedPanelMesh>(), Is.Not.Null);
+                Assert.That(choice.anchorMin, Is.EqualTo(view.panel.anchorMin));
+                Assert.That(choice.anchorMax, Is.EqualTo(view.panel.anchorMax));
+                Assert.That(view.autoPushButton.transform.GetSiblingIndex(), Is.GreaterThan(choice.GetSiblingIndex()));
+            });
+        }
+
         [Test] public void R19ExtremeNameOverflowsRightWithoutGrowingPlateOrCrossingLevelWithItsBackground()
         {
             var root=PrefabUtility.LoadPrefabContents("Assets/Project/Prefabs/UI/PowerChoice/PowerChoicePanel.prefab");

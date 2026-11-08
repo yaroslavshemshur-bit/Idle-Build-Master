@@ -26,7 +26,8 @@ namespace IBM.Tests.EditMode
             var provider = new CatalogHeroStatSnapshotProvider(content, balance);
             var dex = provider.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
             var actual = provider.Resolve(state);
-            var expected = GameNumber.FromInt64(5).Add(dex);
+            var agility = provider.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Agility, state.Account);
+            var expected = GameNumber.FromInt64(20).Add(dex).Add(agility.Multiply(GameNumber.Create(1,-1)));
             if (power == "N69" || partner == "N69") expected = expected.Add(actual.Accuracy);
             if (partner == "P017") expected = expected.Add(actual.Accuracy.Multiply(GameNumber.Create(2,-1)));
             if (partner == "N04") expected = expected.Add(actual.RegenPerSecond.Multiply(GameNumber.FromInt64(20)));
@@ -68,7 +69,8 @@ namespace IBM.Tests.EditMode
             var provider = new CatalogHeroStatSnapshotProvider(content,balance);
             var stats=provider.Resolve(state);
             var dex=provider.ResolvePrimary(state.Run,state.Combat,PrimaryStatKind.Dexterity,state.Account);
-            var expected=GameNumber.FromInt64(5).Add(dex)
+            var agility=provider.ResolvePrimary(state.Run,state.Combat,PrimaryStatKind.Agility,state.Account);
+            var expected=GameNumber.FromInt64(20).Add(dex).Add(agility.Multiply(GameNumber.Create(1,-1)))
                 .Add(stats.RegenPerSecond.Multiply(GameNumber.FromInt64(20)))
                 .Add(stats.Accuracy).Add(stats.Accuracy.Multiply(GameNumber.Create(2,-1)))
                 .Multiply(GameNumber.Create(5,-1));

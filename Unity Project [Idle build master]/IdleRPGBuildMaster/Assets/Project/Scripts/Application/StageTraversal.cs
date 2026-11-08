@@ -17,6 +17,33 @@ namespace IBM.Application
     }
     internal static class ResetProgress
     {
+        private const int EarlyFightsPerStage = 10;
+        private static readonly ContentId[] EarlyRewardStages =
+        {
+            new ContentId("location-01.stage-02"), new ContentId("location-01.stage-03"),
+            new ContentId("location-01.stage-04"), new ContentId("location-01.stage-05"),
+            new ContentId("location-01.stage-06"), new ContentId("location-01.stage-07")
+        };
+
+        internal static int EarlyRewardPoints(RunState run)
+        {
+            // Use the furthest credited fight. A compressed stage maps to its original fight positions.
+            for (int i = EarlyRewardStages.Length - 1; i >= 0; i--)
+            {
+                var stage = EarlyRewardStages[i];
+                if (run.CompletedStages.Contains(stage))
+                    return EarlyRewardAtFight((i + 1) * EarlyFightsPerStage);
+                if (!run.StageRequiredClears.TryGetValue(stage, out long clears) || clears <= 0) continue;
+
+                long required = run.StageEncounterRequirements.TryGetValue(stage, out long saved) ? saved : EarlyFightsPerStage;
+                int position = checked((int)((clears * EarlyFightsPerStage + required - 1) / required));
+                return EarlyRewardAtFight(i * EarlyFightsPerStage + position);
+            }
+            return 0;
+        }
+
+        private static int EarlyRewardAtFight(int fight) =>
+            1 + 9 * (fight - 1) / (EarlyRewardStages.Length * EarlyFightsPerStage - 1);
         internal static void InitializeCurrentFacts(GameState s,ContentCatalog catalog)
         {
             if(s.Account.CompletedRunCount>0)s.Account.ResetUnlocked=true;
@@ -43,7 +70,7 @@ namespace IBM.Application
             int depth=70*(locationIndex-1)+(int)Math.Floor(1+69*Math.Min(100,progress)/100);
             s.Run.HighestResetDepth=Math.Max(s.Run.HighestResetDepth,depth);
             s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
-            if(locationIndex==1&&progress>=72)s.Account.ResetUnlocked=true;
+            if(locationIndex==1&&progress>=70)s.Account.ResetUnlocked=true;
         }
     }
 }

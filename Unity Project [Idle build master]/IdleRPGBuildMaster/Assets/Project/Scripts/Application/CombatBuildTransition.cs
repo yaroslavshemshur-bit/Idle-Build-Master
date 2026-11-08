@@ -66,7 +66,7 @@ namespace IBM.Application
             if (state.Run.OwnedPowers.Count != 0 || state.Run.EquippedItems.Count != 0 ||
                 state.Combat.Effects.Count != 0 || state.Account.CollectionClaims.Count != 0 ||state.Account.ResetUpgrades.Count!=0)
                 throw new NotSupportedException("A full stat snapshot provider is required for Power, gear or timed modifiers.");
-            return CombatMath.Baseline(PrimaryStatProgression.Resolve(state.Run, _balance), _balance);
+            return new CombatStatResolver(PrimaryStatProgression.Resolve(state.Run, _balance), _balance, null, hero: true).ResolveDerived();
         }
     }
 }

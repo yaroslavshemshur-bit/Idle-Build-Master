@@ -25,7 +25,7 @@ The current [Reset Formulas and Forecast](../Economy/03_Reset_Formulas_and_Forec
 - No session timer, forced run ending or obligation to reset is introduced.
 - A player can keep farming a weak run for useful permanent progress.
 - The first reset should follow enough exposure to EXP spending, Powers, gear, farming and a meaningful wall to explain the trade-off.
-- The first unlock is at Location-1 progress 72 (D=50); validate weak-build access when tuning pacing. The reference's story levels are not automatically our Location/Stage indices.
+- The first reset opens immediately after the last encounter of stage 1–7, before any clear on 1–8. The projected reward starts at 1 point after the first encounter of 1–2 and reaches 10 at the unlock. The wallet receives points when the player resets.
 - The first reset permanently unlocks the Super Vitality-equivalent Power under the existing Power rules; unlocking a Power is separate from receiving it in a run.
 
 ## What persists and what resets
@@ -176,7 +176,7 @@ The owner separately requests a later item system: items obtained from other mec
 
 ## Unlock dependencies and scope
 
-Reference Challenges both unlock upgrades and improve reset-currency multipliers. Our Challenges are deferred. The selected access table uses the first four Boss clears, first reset/downed record and C002. All four Bosses are authored. No included upgrade requires an unimplemented Challenge.
+Reference Challenges both unlock upgrades and improve reset-currency multipliers. Our Challenges are deferred. The selected access table uses the first four Boss clears and the equipment collection gate. All four Bosses are authored. No included upgrade requires an unimplemented Challenge.
 
 The following are not introduced here: Mastery, Slayer/Hunting, Blood, Universe Reset, Seasons, rerolls/banishes, premium bonuses or paid respec. The visible Reset Upgrades button only proves such an action exists in the reference; its refund rules and inclusion here are unapproved.
 

@@ -40,12 +40,13 @@ namespace IBM.Tests.EditMode
             var saves=f.Binding.CreateSaves(new FileSaveStore(directory));Assert.That(saves.HasExistingProfile,Is.True);Assert.Throws<IncompatibleSaveException>(()=>saves.RestoreOrThrow());Assert.That(saves.RecoveryRequired,Is.True);Assert.That(Files(),Is.EqualTo(before));
         }
         Dictionary<string,string> Files()=>Directory.GetFiles(directory).ToDictionary(Path.GetFileName,p=>Convert.ToBase64String(File.ReadAllBytes(p)));
-        [Test]
-        public void KineticStrikeUpdateLoadsAnActiveSaveWithThePreviousCatalog()
+        [TestCase("b3539afd9ae0d614ac2e0b6d70a2142b92be324e5f1a03ae6ef083085a8095f5", TestName = "EarlyBalanceLoadsDeftHandCatalog")]
+        [TestCase("4dfc30ca506f1b5b6bc14a26dad0913c2a71d91f62f95c00b2ff566a12597564", TestName = "EarlyBalanceLoadsKineticCatalog")]
+        [TestCase("252aac296ef70421ab4d100eab0176c6125e0f316cf247230a281f0d6d9e55a1", TestName = "EarlyBalanceLoadsCatalogBeforeAgilityDamage")]
+        public void EarlyBalanceLoadsAnActiveSaveWithAnEarlierCatalog(string previousHash)
         {
             var saved = f.Prepare(f.State(2, "N52"));
-            var bytes = Mutate(f.Encode(saved), dto =>
-                dto.mechanicalHash = "b3539afd9ae0d614ac2e0b6d70a2142b92be324e5f1a03ae6ef083085a8095f5");
+            var bytes = Mutate(f.Encode(saved), dto => dto.mechanicalHash = previousHash);
             var restored = f.Binding.Codec.Decode(bytes, f.Catalog, f.Versions);
 
             Assert.That(restored.RequiresVerifiedMigration, Is.True);

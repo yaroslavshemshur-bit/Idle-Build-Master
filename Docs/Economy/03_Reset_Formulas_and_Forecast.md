@@ -15,14 +15,15 @@ Reference price ratios and upgrade families were checked against the community [
 - `D` = highest credited depth in this run; `D_account` is the separate lifetime record. Do not reward an uncompleted selected destination.
 - `C_boss` = persistent multiplier from the authored Boss Collection. Base value 1.
 
-Keep the initial payout:
+Let F be the furthest credited fight from 1–2 through 1–7 (0–60).
 
 ```
-Reward(D) = 0                                         if D < 50
-Reward(D) = floor(10 * 10^((D-50)/50) * C_boss)        otherwise
+Reward = 0                                            if D < 50 and F = 0
+Reward = floor((1 + floor(9 * (F - 1) / 59)) * C_boss) if D < 50 and F > 0
+Reward = floor(10 * 10^((D-50)/50) * C_boss)           for the regular depth curve
 ```
 
-Reset first becomes available at Location-1 progress 72 (D=50), then stays accessible. Early access is our selected gate, not a reference story transcription. Later resets below 50 grant zero points. Equal depth/modifiers grant equal points on different completed runs; kills, offline clears and resets themselves do not manufacture extra points.
+Reset first becomes available after 1–7 is complete and stays accessible. The projected reward starts at 1 point after the first clear of 1–2. The remaining nine points are distributed across the 59 fights through the end of 1–7, so each increase is one point after six or seven fights. Completing 1–7 raises it to 10 points before the first fight of 1–8. At depth 50 and above the regular curve applies. The wallet receives the projected reward when the player resets.
 
 Keep first-Location `D=floor(1+69*P/100)`. The selected small-world calibration uses `D=70*(locationIndex-1)+floor(1+69*P/100)`. Its Bosses sit at 70,140,210,280 and must be cleared to enter the next Location. Record D only after credited progress, not merely entering a Location. [Locations 2–4](../Content/Locations_02_04.md) now supply authored continuation data; this does not claim Unity asset implementation. Higher extrapolated depths in the historical forecast remain outside the authored world.
 
@@ -54,9 +55,9 @@ R14: retention has 40 levels, +2 percentage points each, capped at 80%. Only sel
 | Upgrade | Selected permanent access requirement |
 |---|---|
 | EXP Multi, Item Stats | Available from the start at 10 RP for the first level of each |
-| Portable Powers | First reset completed |
+| Portable Powers | First Boss defeated |
 | Four stat-purchase multipliers, Choosable Powers | First Location Boss defeated at least once |
-| Death Regeneration | First reset completed and hero has been downed at least once |
+| Death Regeneration | First Boss defeated |
 | Portable Equip | C002 tier 3, as already authored (100 Hobgoblin clears) |
 | Stage Compression | Second Location Boss defeated at least once |
 | Overkill | Third Location Boss defeated at least once |

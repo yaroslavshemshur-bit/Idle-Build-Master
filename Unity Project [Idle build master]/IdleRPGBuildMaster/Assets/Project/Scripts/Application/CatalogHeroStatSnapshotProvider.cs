@@ -68,7 +68,7 @@ namespace IBM.Application
             AppendActive(modifiers, combat, sources);
             AppendCombatBoost(modifiers,account,sources);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
-            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat,sources));
+            return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat,sources), hero: true);
         }
 
         // The timeline owns immutable copies of the run and account for one advance.
@@ -106,7 +106,7 @@ namespace IBM.Application
                 var modifiers = targetDependent||sealedPassive ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null);
                 AppendCombatBoost(modifiers,account);
-                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat));
+                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat), hero: true);
             };
         }
 

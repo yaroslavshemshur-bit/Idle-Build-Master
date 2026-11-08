@@ -75,16 +75,23 @@ namespace IBM.Domain
         private readonly double _attackRateFactor;
         private readonly PrimaryAttributes _primary;
         private readonly BalanceCatalog _balance;
+        private readonly string _minDamageBaseKey;
+        private readonly GameNumber _minDamageAgilityFactor;
         private readonly List<StatModifier> _modifiers;
         private readonly Dictionary<CombatStat, GameNumber> _resolved = new Dictionary<CombatStat, GameNumber>();
         private readonly HashSet<CombatStat> _visiting = new HashSet<CombatStat>();
 
-        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers, StatMultiplierCache multipliers = null, double attackRateFactor = 1)
+        public CombatStatResolver(PrimaryAttributes primary, BalanceCatalog balance, IEnumerable<StatModifier> modifiers, StatMultiplierCache multipliers = null, double attackRateFactor = 1, bool hero = false)
         {
             _attackRateFactor = attackRateFactor;
             _multipliers = multipliers;
             _primary = primary;
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
+            _minDamageBaseKey = hero && balance.Contains(new ContentId("combat.hero.min_damage.base"))
+                ? "hero.min_damage.base" : "min_damage.base";
+            const string agilityFactorKey = "combat.hero.min_damage.agi_factor";
+            if (hero && balance.Contains(new ContentId(agilityFactorKey)))
+                _minDamageAgilityFactor = N(agilityFactorKey);
             _modifiers = modifiers == null ? new List<StatModifier>() : new List<StatModifier>(modifiers);
         }
 
@@ -147,7 +154,9 @@ namespace IBM.Domain
             string C(string key)=>(key=="regen.base"&&regenBase.HasValue?regenBase.Value:N("combat."+key)).ToBoundedDouble().ToString("0.####",System.Globalization.CultureInfo.InvariantCulture);
             switch(stat)
             {
-                case CombatStat.MinDamage:return C("min_damage.base")+" + {Dexterity} × "+C("min_damage.dex_factor");
+                case CombatStat.MinDamage:
+                    return C(_minDamageBaseKey) + " + {Dexterity} × " + C("min_damage.dex_factor") +
+                        (_minDamageAgilityFactor.IsZero ? "" : " + {Agility} × " + C("hero.min_damage.agi_factor"));
                 case CombatStat.MaxDamage:return "{MinDamage} + {Strength} × "+C("max_damage.str_factor");
                 case CombatStat.MaxHp:return C("max_hp.base")+" + {Vitality} × "+C("max_hp.vit_factor");
                 case CombatStat.Block:return "{Strength} × "+C("block.str_factor")+" + {Vitality} × "+C("block.vit_factor");
@@ -168,7 +177,10 @@ namespace IBM.Domain
                 case CombatStat.Agility: return _primary.Agility;
                 case CombatStat.Dexterity: return _primary.Dexterity;
                 case CombatStat.MinDamage:
-                    return N("combat.min_damage.base").Add(Resolve(CombatStat.Dexterity).Multiply(N("combat.min_damage.dex_factor")));
+                    var minimum = N("combat." + _minDamageBaseKey)
+                        .Add(Resolve(CombatStat.Dexterity).Multiply(N("combat.min_damage.dex_factor")));
+                    return _minDamageAgilityFactor.IsZero ? minimum :
+                        minimum.Add(Resolve(CombatStat.Agility).Multiply(_minDamageAgilityFactor));
                 case CombatStat.MaxDamage:
                     return Resolve(CombatStat.MinDamage).Add(Resolve(CombatStat.Strength).Multiply(N("combat.max_damage.str_factor")));
                 case CombatStat.MaxHp:

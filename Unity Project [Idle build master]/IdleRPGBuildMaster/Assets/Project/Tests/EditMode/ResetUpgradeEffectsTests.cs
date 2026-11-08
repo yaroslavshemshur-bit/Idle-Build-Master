@@ -161,6 +161,51 @@ namespace IBM.Tests.EditMode
             state=State(0);Set(state.Run,"SelectedStageId",content.Locations.Values.First().StageIds[7]);
             Assert.That(new GameSession(state,content).ReadResetScreen().Reward.IsZero,Is.True);
         }
+        [TestCase("02", 0, 0, 1, false, TestName = "FirstClearOfStageTwoProjectsOneResetPoint")]
+        [TestCase("02", 7, 1, 2, false, TestName = "EighthClearOfStageTwoProjectsTwoResetPoints")]
+        [TestCase("07", 9, 9, 10, true, TestName = "StageSevenClearUnlocksAndPaysTenResetPoints")]
+        public void EarlyResetRewardTracksClearsAndUnlocksAtTheStartOfStageEight(
+            string stageNumber, int priorClears, int previousReward, int newReward, bool opensReset)
+        {
+            var state = State(0);
+            Set(state.Account, "ResetUnlocked", false);
+            Set(state.Account, "CompletedRunCount", 0L);
+            state.Account.DefeatedBosses.Clear();
+            var stage = content.Stages[new ContentId("location-01.stage-" + stageNumber)];
+            Set(state.Run, "SelectedStageId", stage.Id);
+            Set(state.Run, "AutoPush", true);
+            if (priorClears > 0) state.Run.StageRequiredClears[stage.Id] = priorClears;
+            var session = new GameSession(state, content);
+            Assert.That(session.ReadResetScreen().CanReset, Is.False);
+            Assert.That(session.ReadResetScreen().Reward, Is.EqualTo(GameNumber.FromInt64(previousReward)));
+
+            session.BeginEncounter(new CatalogEncounterFactory(content, balance, 0, 1).Prepare(session.CaptureAtSafePoint()).Combat);
+            state = session.CaptureAtSafePoint();
+            foreach (var actor in state.Combat.Actors.Where(a => !a.IsHero))
+            {
+                actor.Life = ActorLifeState.Dead;
+                actor.Hp = GameNumber.Zero;
+            }
+            Set(state.Combat, "Active", false);
+            session = new GameSession(state, content);
+            var policy = new CatalogEncounterRewardPolicy(content, new ProceduralGearGenerator(content, balance));
+            Assert.That(session.ResolveEncounterClear(policy).StageCompleted, Is.EqualTo(opensReset));
+
+            state = session.CaptureAtSafePoint();
+            Assert.That(session.ReadResetScreen().CanReset, Is.EqualTo(opensReset));
+            Assert.That(session.ReadResetScreen().Reward, Is.EqualTo(GameNumber.FromInt64(newReward)));
+            Assert.That(state.Account.ResetPoints, Is.EqualTo(GameNumber.Zero));
+            if (!opensReset) return;
+
+            Assert.That(state.Run.SelectedStageId, Is.EqualTo(new ContentId("location-01.stage-08")));
+            Assert.That(state.Run.StageRequiredClears.ContainsKey(state.Run.SelectedStageId), Is.False);
+            var preparation = session.ReadResetPreparation(balance);
+            var command = new ConfirmResetCommand("first-reset", session.ReadView().Revision, state.Run.RunId,
+                preparation.ContextId, Array.Empty<ContentId>(), "next-run", 55, new DateTime(2026, 11, 8, 0, 0, 0, DateTimeKind.Utc));
+            Assert.That(session.Execute(command, purchaseBalance: balance).Status, Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.CaptureAtSafePoint().Account.ResetPoints, Is.EqualTo(GameNumber.FromInt64(10)));
+        }
+
         [Test] public void CompressedClearPaysFinalProfileOnceCrossesMilestonesAndPersistsRequirement()
         {
             var state=State(0);var location=content.Locations.Values.First();var stage=content.Stages[location.StageIds[7]];
