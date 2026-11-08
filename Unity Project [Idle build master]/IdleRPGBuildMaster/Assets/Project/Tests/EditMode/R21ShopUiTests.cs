@@ -13,7 +13,7 @@ namespace IBM.Tests.EditMode
 {
     public sealed class R21ShopUiTests
     {
-        string PurchaseText(string path)=>shop.confirm.transform.parent.Find("PurchaseDetails/"+path).GetComponent<TMP_Text>().text;
+        string PurchaseText(string path)=>shop.confirm.transform.parent.Find("CompactPurchaseDetails/"+path).GetComponent<TMP_Text>().text;
         GameObject root;ShopPanel shop;HeroScreenView view;HeroScreenCatalog catalog;string language;
         bool preferenceExisted;string preference;ContentCatalog content;BalanceCatalog balance;
         [SetUp]public void Setup()
@@ -205,7 +205,7 @@ namespace IBM.Tests.EditMode
             Assert.That(r.anchorMin.y,Is.GreaterThan(0));Assert.That(r.anchorMax.y,Is.LessThan(1));
             Assert.That(shop.productNames[5].text,Is.EqualTo(ShopPanel.T("Перенос экипировки","Equipment carryover")));
             Assert.That(shop.effects[5].text,Does.Contain(ShopPanel.T("Вещей после ресета:","Items kept after Reset:")));
-            Assert.That(shop.statuses[5].text,Does.Contain(GameLocalization.Text("C002")));Assert.That(shop.buyButtons[5].interactable,Is.False);
+            Assert.That(shop.statuses[5].text,Does.Contain(GameLocalization.Text("E1")));Assert.That(shop.buyButtons[5].interactable,Is.False);
             Assert.That(shop.confirmation.GetComponent<Image>().raycastTarget,Is.True);
             foreach(var text in shop.window.GetComponentsInChildren<TMP_Text>(true))Assert.That(text.raycastTarget,Is.EqualTo(text.name=="AutoSellHint"),text.name);
             shop.window.GetComponentsInChildren<TMP_Text>(true).Single(text=>text.name=="AutoSellHint").GetComponent<Button>().onClick.Invoke();
@@ -225,16 +225,56 @@ namespace IBM.Tests.EditMode
             GameLocalization.SetLanguage(locale);shop=ShopPanel.Ensure(view,catalog);var port=new Port(new GameSession(State(long.MaxValue),content));shop.Bind(port);
             Assert.That(shop.balance.text,Is.EqualTo(UiNumber.Format(GameNumber.FromInt64(long.MaxValue))));
             shop.walletButton.onClick.Invoke();Assert.That(shop.confirmationText.text,Does.Contain(long.MaxValue.ToString()));Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
-            shop.OpenPurchase("str");Assert.That(PurchaseText("Wallet/Balance"),Is.EqualTo(long.MaxValue.ToString()));
+            shop.OpenPurchase("str");
+            Assert.That(PurchaseText("Wallet/Balance"),Is.EqualTo(string.Format(GameLocalization.Text("shop.compact.confirm.remaining"),ShopPanel.Exact(long.MaxValue-50))));
             Assert.That(shop.confirmLabel.text,Does.Contain("50"));
             port.Fail=true;shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.Zero);Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);
             Assert.That(PurchaseText("Status"),Does.Contain(ShopPanel.ErrorText("SaveUnavailable")));
             port.Fail=false;shop.confirm.onClick.Invoke();shop.confirm.onClick.Invoke();Assert.That(port.Session.QuoteShop("str").Level,Is.EqualTo(1));
             Assert.That(port.Session.QuoteShop("str").Balance,Is.EqualTo(long.MaxValue-50));
             var poor=new Port(new GameSession(State(49),content));shop.Bind(poor);shop.OpenPurchase("str");Assert.That(shop.confirm.interactable,Is.False);
+            Assert.That(PurchaseText("Wallet/Balance"),Is.EqualTo(string.Format(GameLocalization.Text("shop.compact.confirm.balance"),"49")));
             Assert.That(PurchaseText("Status"),Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             Assert.That(shop.statuses[0].text,Does.Contain(ShopPanel.T("Не хватает: 1","Missing: 1")));
             var max=State(49);max.Account.Shop.Strength=5;shop.Bind(new Port(new GameSession(max,content)));Assert.That(shop.buyButtons[0].interactable,Is.False);Assert.That(shop.statuses[0].text,Is.EqualTo(ShopPanel.T("Максимум","Maximum")));
+        }
+        [TestCase("ru")][TestCase("en")]
+        public void CompactUpgradeConfirmationShowsQuotedEffectsAndRestoresStandardLayout(string locale)
+        {
+            GameLocalization.SetLanguage(locale);
+            shop=ShopPanel.Ensure(view,catalog);
+            var state=State(1000000);
+            var guardian=new ContentId("E1");
+            state.Account.CollectionCounters[guardian]=100;
+            state.Account.CollectionClaims[guardian]=3;
+            state.Account.Rewards.CollectionTiers=3;
+            state.Account.Rewards.PaidCollections=3;
+            var port=new Port(new GameSession(state,content));
+            shop.Bind(port);
+            var card=(RectTransform)shop.confirm.transform.parent;
+            var cancel=card.Find("Cancel").GetComponent<Button>();
+            foreach(string id in new[]{"str","vit","agi","dex","offline","carry","rare","epic","legendary","unique"})
+            {
+                var quote=port.QuoteShop(id);
+                shop.OpenPurchase(id);
+                var details=card.Find("CompactPurchaseDetails");
+                Assert.That(details.gameObject.activeSelf,Is.True,id);
+                Assert.That(details.Find("Socket/Product").GetComponent<Image>().sprite,Is.Not.Null,id);
+                Assert.That(PurchaseText("Title"),Does.Not.StartWith("shop."),id);
+                Assert.That(PurchaseText("Effect/Multiplier"),Does.Contain("→"),id);
+                Assert.That(PurchaseText("Wallet/Balance"),Does.Contain(ShopPanel.Exact(quote.Balance-quote.Price)),id);
+                Assert.That(shop.confirm.interactable,Is.True,id);
+                if(id=="str")Assert.That(PurchaseText("Effect/Multiplier"),Does.Contain(locale=="ru"?"×1,5":"×1.5"));
+                if(id=="offline")Assert.That(PurchaseText("Effect/Multiplier"),Does.Contain(locale=="ru"?" ч":" h"));
+                if(id=="carry")Assert.That(PurchaseText("Effect/Multiplier"),Does.StartWith("0 →"));
+                if(id=="rare"||id=="epic"||id=="legendary"||id=="unique")Assert.That(PurchaseText("Effect/Multiplier"),Does.Contain("%"));
+                cancel.onClick.Invoke();
+                Assert.That(shop.confirmation.gameObject.activeSelf,Is.False,id);
+            }
+            Assert.That(port.Calls,Is.Zero);
+            shop.OpenWallet();
+            Assert.That(card.Find("CompactPurchaseDetails").gameObject.activeSelf,Is.False);
+            Assert.That(card.anchorMax.y-card.anchorMin.y,Is.EqualTo(.44f).Within(.001f));
         }
         [TestCase("ru")][TestCase("en")]
         public void DisabledDyeAndRecallAreAbsentWithoutLeavingRowsOrPurchaseOverlays(string locale)

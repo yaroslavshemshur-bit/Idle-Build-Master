@@ -211,7 +211,7 @@ namespace IBM.Presentation.UI
         static string LockedHint(string id)=>id=="instant-reset"?GameLocalization.Text("shop.product.instant-reset.locked"):ErrorText("ShopLocked");
         public static string ErrorText(string e)
         {
-            switch(e){case null:case "":return "";case "ShopLocked":return T("Получите награду 3-й ступени коллекции «","Claim tier 3 reward from “")+GameLocalization.Text("C002")+T("»","”");
+            switch(e){case null:case "":return "";case "ShopLocked":return T("Получите награду 3-й ступени коллекции «","Claim tier 3 reward from “")+GameLocalization.Text("E1")+T("»","”");
                 case "ShopMax":return T("Максимум","Maximum");case "StaleShopQuote":return T("Предложение изменилось. Подтвердите новые условия.","Offer changed. Confirm the new terms.");
                 case "InsufficientCrystals":return T("Недостаточно кристаллов","Not enough crystals");case "AdUnavailable":return "";
                 case "RecoveryRequired":return T("Перезапустите игру для восстановления сохранения.","Restart to recover the saved state.");
@@ -250,9 +250,13 @@ namespace IBM.Presentation.UI
             if(confirmation.gameObject.activeSelf)
             {
                 bool purchase=quoted!=null&&!walletDetails&&!packages&&!abandonConfirmation&&!IsRecallSwitch(quoted);
+                bool compactPurchase=purchase&&IsCompactPurchaseProduct(quoted.Product);
+                confirmationHeading.transform.parent.gameObject.SetActive(!compactPurchase);
                 confirmationHeading.fontSizeMax=purchase?60:44;
                 confirmationText.transform.parent.gameObject.SetActive(!purchase);
-                if(purchaseBody!=null)purchaseBody.gameObject.SetActive(purchase);
+                if(purchaseBody!=null)purchaseBody.gameObject.SetActive(purchase&&!compactPurchase);
+                if(compactPurchaseBody!=null)compactPurchaseBody.gameObject.SetActive(compactPurchase);
+                if(!compactPurchase)SetCompactPurchaseLayout(false,false);
                 confirm.gameObject.SetActive(!walletDetails&&!packages);
                 if(walletDetails){confirmationText.text=T("Кристаллы\nБаланс: ","Crystals\nBalance: ")+Exact(port.QuoteShop("str")?.Balance??0);confirm.interactable=false;}
                 else if(abandonConfirmation){confirmationText.text=T("Отказаться от этой награды? Забрать её позже не получится.","Give up this reward? You won’t be able to claim it later.")+"\n"+ErrorText(error);confirm.interactable=port.ReadAdvertisements().Attempt?.CanAbandon==true;}
@@ -269,7 +273,8 @@ namespace IBM.Presentation.UI
                     long shortage=quoted.Price>current?quoted.Price-current:0;
                     packShortcut.gameObject.SetActive(shortage>0);
                     confirmationHeading.text=Name(quoted.Product);
-                    RenderPurchase(current,shortage);
+                    if(compactPurchase)RenderCompactPurchase(current,shortage);
+                    else RenderPurchase(current,shortage);
                     confirm.interactable=quoted.Unlocked&&!quoted.Max&&shortage==0;
                 }
             }

@@ -25,6 +25,10 @@ namespace IBM.Presentation.UI
         Image purchaseIcon;
         TMP_Text purchaseLevel,purchaseDescription,purchaseBalance,purchaseStatus;
         TMP_Text beforeCaption,beforeAmount,afterCaption,afterAmount;
+        RectTransform compactPurchaseBody,compactEffect,compactWallet;
+        Image compactPurchaseIcon;
+        TMP_Text compactPurchaseTitle,compactPurchaseLevel,compactPurchaseEffect,compactPurchaseCaption,compactPurchaseBalance,compactPurchaseStatus;
+        bool compactPurchaseLayout;
 
         TMP_Text PurchaseLabel(Transform parent,string name,int size,float x,float y,float right,float top)
         {
@@ -91,11 +95,107 @@ namespace IBM.Presentation.UI
             afterCaption.transform.parent.gameObject.SetActive(!reward&&!quoted.Max);
             afterCaption.text=T("После покупки","After purchase");
             afterAmount.text=Effect(quoted,quoted.After);
-            purchaseStatus.text=!string.IsNullOrEmpty(error)?ErrorText(error):quoted.Max?ErrorText("ShopMax")
-                :!quoted.Unlocked?LockedHint(quoted.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):"";
+            purchaseStatus.text=PurchaseStatus(shortage);
             LowerWindowLayout.Bounds(purchaseDescription.rectTransform,.245f,purchaseStatus.text.Length>0?.55f:.43f,.965f,.79f);
             confirmLabel.text=quoted.Max?T("Максимум","Maximum"):T("Купить за ","Buy for ")+Exact(quoted.Price);
         }
+        string PurchaseStatus(long shortage)=>!string.IsNullOrEmpty(error)?ErrorText(error):quoted.Max?ErrorText("ShopMax")
+            :!quoted.Unlocked?LockedHint(quoted.Product):shortage>0?T("Не хватает: ","Missing: ")+Exact(shortage):"";
+
+        static bool IsStatProduct(string product)=>product=="str"||product=="vit"||product=="agi"||product=="dex";
+        static bool IsCompactPurchaseProduct(string product)=>
+            IsStatProduct(product)||product=="offline"||product=="carry"||IsFindProduct(product);
+
+        void BuildCompactPurchaseBody()
+        {
+            compactPurchaseBody=Node("CompactPurchaseDetails",confirm.transform.parent);
+            Fill(compactPurchaseBody);
+            compactPurchaseBody.SetAsFirstSibling();
+            var socket=Picture("Socket",compactPurchaseBody,Art("icon_socket"),true);
+            LowerWindowLayout.Bounds(socket.rectTransform,.07f,.71f,.25f,.93f);
+            compactPurchaseIcon=Picture("Product",socket.transform,null);
+            LowerWindowLayout.Bounds(compactPurchaseIcon.rectTransform,.11f,.08f,.89f,.92f);
+            compactPurchaseTitle=PurchaseLabel(compactPurchaseBody,"Title",62,.29f,.81f,.94f,.95f);
+            compactPurchaseTitle.color=new Color32(64,30,14,255);
+            DisplayTypography.Apply(compactPurchaseTitle,false);
+            compactPurchaseLevel=PurchaseLabel(compactPurchaseBody,"Level",38,.29f,.715f,.94f,.81f);
+
+            compactEffect=Picture("Effect",compactPurchaseBody,Art("icon_socket"),true).rectTransform;
+            compactPurchaseEffect=PurchaseLabel(compactEffect,"Multiplier",77,.04f,.34f,.96f,.95f);
+            compactPurchaseEffect.alignment=TextAlignmentOptions.Center;
+            DisplayTypography.Apply(compactPurchaseEffect,false);
+            compactPurchaseCaption=PurchaseLabel(compactEffect,"Caption",36,.045f,.035f,.955f,.35f);
+            compactPurchaseCaption.alignment=TextAlignmentOptions.Center;
+
+            compactWallet=Node("Wallet",compactPurchaseBody);
+            var crystal=Picture("Crystal",compactWallet,catalog.Sprite("crystal"));
+            LowerWindowLayout.Bounds(crystal.rectTransform,.015f,.05f,.095f,.95f);
+            compactPurchaseBalance=PurchaseLabel(compactWallet,"Balance",36,.115f,0,.99f,1);
+            compactPurchaseStatus=PurchaseLabel(compactPurchaseBody,"Status",32,.07f,.24f,.93f,.32f);
+            compactPurchaseStatus.color=new Color32(141,43,30,255);
+            compactPurchaseStatus.alignment=TextAlignmentOptions.Center;
+        }
+
+        void SetCompactPurchaseLayout(bool compact,bool needsCrystals)
+        {
+            if(!compact&&!compactPurchaseLayout)return;
+            var card=(RectTransform)confirm.transform.parent;
+            var cancel=(RectTransform)ButtonAt(cancelLabel).transform;
+            if(compact!=compactPurchaseLayout)
+            {
+                var skin=card.GetComponent<Image>();
+                skin.overrideSprite=compact?Resources.Load<Sprite>("Tutorial/parchment"):null;
+                confirmLabel.enableAutoSizing=compact;
+                confirmLabel.fontSizeMin=24;
+                confirmLabel.fontSizeMax=46;
+                confirmLabel.fontSize=compact?46:34;
+                compactPurchaseLayout=compact;
+            }
+            if(compact)
+            {
+                LowerWindowLayout.Bounds(card,.08f,needsCrystals?.345f:.365f,.92f,needsCrystals?.685f:.65f);
+                LowerWindowLayout.Bounds((RectTransform)confirm.transform,.055f,.065f,.575f,.23f);
+                LowerWindowLayout.Bounds(cancel,.605f,.065f,.945f,.23f);
+                LowerWindowLayout.Bounds((RectTransform)packShortcut.transform,.18f,.245f,.82f,.36f);
+            }
+            else
+            {
+                LowerWindowLayout.Bounds(card,.055f,.29f,.945f,.73f);
+                LowerWindowLayout.Bounds((RectTransform)confirm.transform,.06f,.08f,.49f,.23f);
+                LowerWindowLayout.Bounds(cancel,.51f,.08f,.94f,.23f);
+                LowerWindowLayout.Bounds((RectTransform)packShortcut.transform,.18f,.25f,.82f,.36f);
+            }
+        }
+
+        void RenderCompactPurchase(long current,long shortage)
+        {
+            if(compactPurchaseBody==null)BuildCompactPurchaseBody();
+            compactPurchaseBody.gameObject.SetActive(true);
+            bool needsCrystals=shortage>0;
+            SetCompactPurchaseLayout(true,needsCrystals);
+            LowerWindowLayout.Bounds(compactEffect,.065f,needsCrystals?.505f:.43f,.935f,.69f);
+            LowerWindowLayout.Bounds(compactWallet,.085f,needsCrystals?.435f:.33f,.925f,needsCrystals?.503f:.42f);
+            LowerWindowLayout.Bounds(compactPurchaseStatus.rectTransform,.07f,needsCrystals?.365f:.24f,.93f,needsCrystals?.435f:.33f);
+            string product=quoted.Product;
+            bool finds=IsFindProduct(product),stat=IsStatProduct(product);
+            compactPurchaseIcon.sprite=ProductIcon(product);
+            compactPurchaseTitle.text=GameLocalization.Text("shop.compact.confirm."+(finds?"finds":product));
+            compactPurchaseLevel.text=finds?Name(product):quoted.Max?T("Максимум","Maximum"):
+                string.Format(GameLocalization.Text("shop.compact.confirm.level"),quoted.Level,quoted.Level+1);
+            string separator=UiNumber.Culture(GameLocalization.Language).NumberFormat.NumberDecimalSeparator;
+            string Preview(string value)=>Effect(quoted,stat?value.Replace(".",separator):value);
+            string before=Preview(quoted.Before);
+            compactPurchaseEffect.text=quoted.Max?before:before+" → <color=#146C32>"+Preview(quoted.After)+"</color>";
+            string caption=stat?"multiplier":finds?"chance":product+".effect";
+            compactPurchaseCaption.text=GameLocalization.Text("shop.compact.confirm."+caption);
+            bool canBuy=quoted.Unlocked&&!quoted.Max&&!needsCrystals;
+            string balanceKey=canBuy?"shop.compact.confirm.remaining":"shop.compact.confirm.balance";
+            compactPurchaseBalance.text=string.Format(GameLocalization.Text(balanceKey),Exact(canBuy?current-quoted.Price:current));
+            compactPurchaseStatus.text=PurchaseStatus(shortage);
+            confirmLabel.text=quoted.Max?T("Максимум","Maximum"):T("Купить за ","Buy for ")+Exact(quoted.Price);
+            cancelLabel.text=GameLocalization.Text("shop.compact.confirm.cancel");
+        }
+
         public static string Exact(long value)=>value.ToString(CultureInfo.InvariantCulture);
         public static string Wallet(long value)=>UiNumber.Format(IBM.Domain.GameNumber.FromInt64(value));
         public void OpenWallet()
@@ -107,7 +207,7 @@ namespace IBM.Presentation.UI
         {
             foreach(var rect in new[]{window,confirmation,offlineWindow,storefront})
                 if(rect!=null){rect.gameObject.SetActive(false);if(UnityEngine.Application.isPlaying)Destroy(rect.gameObject);else DestroyImmediate(rect.gameObject);}
-            priceIcons=null;confirmCrystal=null;storefront=null;purchaseBody=null;Build();visualVersion=CurrentVisualVersion;Wire();
+            priceIcons=null;confirmCrystal=null;storefront=null;purchaseBody=null;compactPurchaseBody=null;compactPurchaseLayout=false;Build();visualVersion=CurrentVisualVersion;Wire();
         }
         Image Picture(string name,Transform parent,Sprite sprite,bool sliced=false)
         {
