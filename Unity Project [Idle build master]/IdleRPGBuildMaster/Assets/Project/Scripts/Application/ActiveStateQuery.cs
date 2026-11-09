@@ -48,10 +48,15 @@ namespace IBM.Application
                 var amount=d.StatKind==StatModifierKind.Multiplier?GameNumber.One:GameNumber.Zero;
                 if (d.Id.Value == "N67.fury" || d.Id.Value == EffectDefinition.KineticStrikeBuff)
                     amount = d.AdditiveMultiplier(stacks);
+                else if (d.Id.Value == EffectDefinition.DeftHandBuff)
+                {
+                    stacks = Math.Min(stacks, EffectDefinition.DeftHandStackLimit);
+                    amount = d.AdditiveMultiplier(stacks);
+                }
                 else
                     foreach(var e in items)for(int i=0;i<e.Stacks;i++)amount=d.StatKind==StatModifierKind.Multiplier?amount.Multiply(d.Magnitude):amount.Add(d.Magnitude);
                 var deadlines=items.Select(e=>new StateDeadline(Left(e.ExpiresAt.Microseconds),d.Magnitude,e.InstanceId)).ToArray();
-                var disposition=d.StatKind==StatModifierKind.Multiplier?
+                var disposition=d.Basis==EffectBasis.IncomingDamage?StateDisposition.Debuff:d.StatKind==StatModifierKind.Multiplier?
                     (d.Magnitude.CompareTo(GameNumber.One)<0?StateDisposition.Debuff:StateDisposition.Buff):
                     (d.Magnitude.CompareTo(GameNumber.Zero)<0?StateDisposition.Debuff:StateDisposition.Buff);
                 // Use a group identity independent of whichever charge expires next.
@@ -65,7 +70,8 @@ namespace IBM.Application
             long stunUntil=Math.Max(actor.StunnedUntil.Microseconds,authoredStun?.ExpiresAt.Microseconds??0);
             if(stunUntil>now)Add("state.stun","P005.stun",ActiveStateKind.Timed,StateDisposition.Debuff,due:stunUntil,source:authoredStun?.SourceActorId??ulong.MaxValue);
             if(actor.SilencedUntil.Microseconds>now)Add("state.silence","N30",ActiveStateKind.Timed,StateDisposition.Debuff,due:actor.SilencedUntil.Microseconds);
-            if(actor.PoisonUntil.Microseconds>now)Add("state.infection","N62",ActiveStateKind.Timed,StateDisposition.Debuff,due:actor.PoisonUntil.Microseconds);
+            if(actor.PowerCounters.TryGetValue(MoltWard.Counter,out var wards) && wards > 0)
+                Add("state.molts","N17",ActiveStateKind.Charges,StateDisposition.Buff,count:(int)wards,source:actor.InstanceId);
             if(!actor.ScarCap.IsZero)Add("state.scar","N13",ActiveStateKind.UntilCondition,StateDisposition.Debuff,amount:GameNumber.Min(actor.MaxHp,actor.ScarCap));
             if(!string.IsNullOrEmpty(actor.SealedPassive.Value))Add("state.seal","N59",ActiveStateKind.UntilCondition,StateDisposition.Debuff,detail:actor.SealedPassive.Value);
             var events=c.PendingEvents.Concat(c.PausedEvents).Where(e=>e.Owner.Value==actor.InstanceId&&e.Kind==ScheduledEventKind.PeriodicTick).ToArray();
@@ -76,6 +82,10 @@ namespace IBM.Application
                     actor.BleedTicks,actor.BleedPacket,tick.Due.Microseconds+(actor.BleedTicks-1)*1000000L,
                     deadlines:Array.AsReadOnly(Enumerable.Range(0,actor.BleedTicks).Select(i=>new StateDeadline(Left(tick.Due.Microseconds+i*1000000L),actor.BleedPacket)).ToArray()));
             }
+            var cover = ReviewPowers.CoverAmount(actor,c.Time);
+            if (!cover.IsZero) Add("state.cover","N03",ActiveStateKind.Barrier,StateDisposition.Buff,amount:cover,due:actor.PowerCounters[ReviewPowers.CoverUntil],end:"absorbed",source:actor.InstanceId);
+            if (actor.PowerCounters.TryGetValue(ReviewPowers.ReserveBreath, out long breath) && breath > 0)
+                Add("state.repay","N37",ActiveStateKind.PreparedAction,count:(int)breath,amount:GameNumber.FromInt64(5),end:"action",source:actor.InstanceId);
             if(!actor.IsHero)
             {
                 long Counter(string key)=>actor.PowerCounters.TryGetValue(key,out var value)?value:0;
@@ -99,17 +109,16 @@ namespace IBM.Application
                 return Sort(result);
             }
             ulong targetId=target?.InstanceId??0;
-            foreach(var progress in new[]{("state.swing","A01",c.SwingAttempts,3,0UL),("state.precision","N60",c.PrecisionAttempts,4,0UL),
+            foreach(var progress in new[]{("state.swing","A01",c.SwingAttempts,3,0UL),("state.precision","N60",c.PrecisionAttempts,2,0UL),
                 ("state.cut","N55",c.BuffCuts,3,targetId)})
                 if(Has(progress.Item2)&&progress.Item3>0)
                     Add(progress.Item1,progress.Item2,ActiveStateKind.PreparedAction,count:progress.Item3,amount:GameNumber.FromInt64(progress.Item4),end:"action",linked:progress.Item5);
             foreach(var recipient in c.Actors.Where(a=>!a.IsHero&&a.Life==ActorLifeState.Alive))
                 foreach(var progress in new[]{("state.acid.progress","N57",recipient.AcidHits,3),("state.seal.progress","N59",recipient.SealHits,5),
-                    ("state.infection.progress","N62",recipient.InfectionHits,5),("state.rhythm","N12",recipient.RhythmAttempts,3)})
+                    ("state.rhythm","N12",recipient.RhythmAttempts,2)})
                     if(Has(progress.Item2)&&progress.Item3>0&&(progress.Item2!="N59"||string.IsNullOrEmpty(recipient.SealedPassive.Value)))
                         Add(progress.Item1+"."+recipient.InstanceId,progress.Item2,ActiveStateKind.PreparedAction,count:progress.Item3,
                             amount:GameNumber.FromInt64(progress.Item4),end:"action",linked:recipient.InstanceId,icon:progress.Item1);
-            if(c.InterceptCredit>0)Add("state.intercept","N08",ActiveStateKind.PreparedAction,amount:GameNumber.Create(c.InterceptCredit,-6),end:"action");
             if(c.DodgeStrikeReady.Microseconds>now)Add("state.dodge.cooldown","N56",ActiveStateKind.PreparedAction,due:c.DodgeStrikeReady.Microseconds,end:"cooldown");
             foreach(var cooldown in c.PowerCooldowns)
                 if(cooldown.Value.Microseconds>now)Add("state.cooldown."+cooldown.Key.Value,cooldown.Key.Value.Split('.')[0],ActiveStateKind.PreparedAction,
@@ -119,14 +128,30 @@ namespace IBM.Application
             if(c.AimCharges>0&&c.AimTarget==targetId&&targetId!=0)Add("state.aim","A03",ActiveStateKind.Charges,StateDisposition.Buff,c.AimCharges,
                 GameNumber.One.Add(balance.Require(new ContentId("power.aim.step.A03"),BalanceValueKind.Number).Number.Multiply(GameNumber.FromInt64(c.AimCharges))),end:"aim",linked:c.AimTarget);
             if(c.MirrorHits>0)Add("state.mirror","P024",ActiveStateKind.Charges,count:c.MirrorHits,end:"mirror");
-            if(c.CoverReady&&Has("N03"))Add("state.cover","N03",ActiveStateKind.UntilCondition,StateDisposition.Buff,end:"hit");
             if(c.HunterCharges>0&&targetId!=0&&c.AimTarget==targetId)Add("state.hunter","N07",ActiveStateKind.PreparedAction,count:c.HunterCharges,amount:GameNumber.FromInt64(4),end:"target",linked:c.AimTarget);
             if(c.Stance!=0)Add(c.Stance==1?"state.stance.block":"state.stance.evasion","N09",ActiveStateKind.UntilCondition,StateDisposition.Buff,amount:GameNumber.FromInt64(5),end:"stance");
             foreach(var pair in new[]{("state.barrier.blood","N06",c.BloodBarrier),("state.barrier.heal","N11",c.HealBarrier),("state.barrier.guard","N42",c.GuardBarrier)})
                 if(!pair.Item3.IsZero)Add(pair.Item1,pair.Item2,ActiveStateKind.Barrier,StateDisposition.Buff,amount:pair.Item3,end:"absorbed");
-            if(!c.HarvestCharge.IsZero)Add("state.harvest","N28",ActiveStateKind.PreparedAction,StateDisposition.Buff,amount:c.HarvestCharge,end:"next.hit");
+            var agile = HeroBarrierPool.AgileAmount(actor);
+            if (!agile.IsZero) Add(HeroBarrierPool.Agile, "N86", ActiveStateKind.Barrier, StateDisposition.Buff, amount: agile, end: "absorbed", icon: "N86");
+            long streak = ReviewPowers.Counter(actor, ReviewPowers.AgileStreak);
+            if (Has("N86") && streak > 0)
+                Add(ReviewPowers.AgileStreak, "N86", ActiveStateKind.Charges, StateDisposition.Buff, count: (int)streak, end: "hit", icon: "N86");
+            if (ReviewPowers.AfterLowStart(c, actor))
+                Add(ReviewPowers.LowStartReady, "N85", ActiveStateKind.UntilCondition, StateDisposition.Buff, amount: GameNumber.FromInt64(2), icon: "N85");
+            if (ReviewPowers.HasRhythm(c, actor))
+                Add(ReviewPowers.RhythmActive, "N87", ActiveStateKind.UntilCondition, StateDisposition.Buff, amount: GameNumber.Create(12, -1), end: "hp_loss", icon: "N87");
+            var plate = ReviewPowers.PlateAmount(actor, c.Time);
+            if (!plate.IsZero) Add("N72.plate", "N72", ActiveStateKind.Barrier, StateDisposition.Buff, amount: plate, due: actor.PowerCounters[ReviewPowers.PlateUntil], end: "absorbed");
+            if (actor.PowerCounters.TryGetValue(ReviewPowers.Inspiration, out long inspired) && inspired == 1)
+                Add(ReviewPowers.Inspiration, "N76", ActiveStateKind.UntilCondition, StateDisposition.Buff, amount: GameNumber.FromInt64(2), end: "hit");
+            if (actor.PowerCounters.ContainsKey(ReviewPowers.LostHealth))
+                Add(ReviewPowers.LostHealth, "N84", ActiveStateKind.UntilCondition, StateDisposition.Debuff, amount: GameNumber.Create(2,-1));
+            if(actor.PowerCounters.TryGetValue("harvest.until",out var harvestUntil) &&
+                actor.PowerAmounts.TryGetValue("harvest",out var harvest))
+                Add("state.harvest","N28",ActiveStateKind.Timed,StateDisposition.Buff,amount:harvest,due:harvestUntil);
             if(Has("N15"))Add(c.HeavyPhase?"state.weapon.heavy":"state.weapon.light","N15",ActiveStateKind.PreparedAction,end:"next.hit",linked:c.HeavyTarget);
-            if(c.Molts>0)Add("state.molts","N17",ActiveStateKind.Charges,StateDisposition.Debuff,c.Molts,
+            if(c.Molts>0 && wards == 0)Add("state.molts","N17",ActiveStateKind.Charges,StateDisposition.Debuff,c.Molts,
                 GameNumber.One.Subtract(Tune("N17.hp_loss").Multiply(GameNumber.FromInt64(c.Molts))));
             var feast=c.FeastExpiries.Where(t=>t>now).OrderBy(t=>t).Select(t=>new StateDeadline(Left(t))).ToArray();
             if(feast.Length>0)Add("state.feast","N64",ActiveStateKind.Charges,StateDisposition.Buff,feast.Length,
@@ -136,13 +161,12 @@ namespace IBM.Application
                 debt.Aggregate(GameNumber.Zero,(v,t)=>v.Add(t.Amount)),due:c.DebtTicks.First(t=>t.Key>now).Key,end:"payments",deadlines:Array.AsReadOnly(debt));
             if(c.DeferralUntil.Microseconds>now)Add(c.DeferredFatal?"state.fatal":"state.deferral","N21",ActiveStateKind.Timed,
                 c.DeferredFatal?StateDisposition.Debuff:StateDisposition.Buff,due:c.DeferralUntil.Microseconds);
-            foreach(var power in new[]{"N19","N37"})
-            {
-                if(power=="N37"&&c.RepayRemaining<=0)continue;
-                var ticks=events.Where(e=>e.DefinitionId.Value==power&&e.Due.Microseconds>=now).OrderBy(e=>e.Due.Microseconds).ToArray();
-                if(ticks.Length>0)Add(power=="N19"?"state.echo":"state.repay",power,ActiveStateKind.PreparedAction,
-                    count:power=="N37"?c.RepayRemaining:1,due:ticks[0].Due.Microseconds,end:"action",linked:power=="N19"?c.EchoTarget:0,detail:power=="N19"?c.EchoEffect.Value:null);
-            }
+            var echoes=c.PendingEvents.Where(e=>e.Kind==ScheduledEventKind.PeriodicTick&&
+                e.DefinitionId.Value.StartsWith("N19.",StringComparison.Ordinal)&&e.Due.Microseconds>now)
+                .OrderBy(e=>e.Due.Microseconds).ToArray();
+            if(echoes.Length>0)Add("state.echo","N19",ActiveStateKind.PreparedAction,count:echoes.Length,
+                due:echoes[0].Due.Microseconds,end:"action",linked:echoes[0].Owner.Value,
+                deadlines:echoes.Select(e=>new StateDeadline(Left(e.Due.Microseconds),instanceId:e.Sequence)).ToArray());
             if(Has("N39")&&!c.BoughtLife)
             {
                 var price=GameNumber.Max(Tune("N39.minimum"),c.HarvestWallet.Multiply(Tune("N39.exp_share")));

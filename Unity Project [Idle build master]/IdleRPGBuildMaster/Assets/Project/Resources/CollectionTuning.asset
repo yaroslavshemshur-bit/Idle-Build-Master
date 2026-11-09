@@ -536,7 +536,7 @@ MonoBehaviour:
       bonus: 4
       percent: 0
       crystals: 20
-    - threshold: 79
+    - threshold: 78
       secondaryThreshold: 60
       bonus: 0
       percent: 12

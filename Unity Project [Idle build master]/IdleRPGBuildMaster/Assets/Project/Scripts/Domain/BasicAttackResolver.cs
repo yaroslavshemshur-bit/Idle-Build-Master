@@ -18,24 +18,28 @@ namespace IBM.Domain
     {
         public static BasicAttackResult Resolve(DerivedStats attacker, DerivedStats target, GameNumber targetHp,
             GameNumber effectiveBlock, IRandomStream random, BalanceCatalog balance,
-            Func<DamageResolution, GameNumber?> fatalPrevention = null)
+            Func<DamageResolution, GameNumber?> fatalPrevention = null,
+            Func<GameNumber, GameNumber, (GameNumber damage, GameNumber block)> adjustRoll = null)
         {
             if (random == null) throw new ArgumentNullException(nameof(random));
             double chance = CombatMath.HitChance(attacker, target, balance);
             if (random.NextUnitDouble() >= chance)
                 return new BasicAttackResult(false, chance, default);
-            return ResolveHit(chance, attacker, target, targetHp, effectiveBlock, random, balance, false, fatalPrevention);
+            return ResolveHit(chance, attacker, target, targetHp, effectiveBlock, random, balance, false, fatalPrevention, adjustRoll:adjustRoll);
         }
 
         public static BasicAttackResult ResolveHit(double chance, DerivedStats attacker, DerivedStats target,
             GameNumber targetHp, GameNumber effectiveBlock, IRandomStream random, BalanceCatalog balance,
-            bool rollTwice, Func<DamageResolution, GameNumber?> fatalPrevention = null, bool maximumRoll = false, GameNumber bonus = default)
+            bool rollTwice, Func<DamageResolution, GameNumber?> fatalPrevention = null, bool maximumRoll = false, GameNumber bonus = default,
+            Func<GameNumber, GameNumber, (GameNumber damage, GameNumber block)> adjustRoll = null)
         {
             var roll = maximumRoll ? attacker.MaxDamage : CombatMath.RollDamage(attacker, random);
             if (rollTwice && !maximumRoll) roll = GameNumber.Max(roll, CombatMath.RollDamage(attacker, random));
-            var damage = CombatMath.ResolveDamage(roll.Add(bonus), effectiveBlock,
+            var outgoing = roll.Add(bonus);
+            if (adjustRoll != null) (outgoing, effectiveBlock) = adjustRoll(roll, effectiveBlock);
+            var damage = CombatMath.ResolveDamage(outgoing, effectiveBlock,
                 targetHp, target.MaxHp, balance, fatalPrevention);
-            return new BasicAttackResult(true, chance, damage, roll.Add(bonus));
+            return new BasicAttackResult(true, chance, damage, outgoing);
         }
     }
 }

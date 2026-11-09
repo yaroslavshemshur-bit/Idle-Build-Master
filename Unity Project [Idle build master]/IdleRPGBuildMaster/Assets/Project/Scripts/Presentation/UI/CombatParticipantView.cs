@@ -162,7 +162,7 @@ namespace IBM.Presentation.UI
                 Row(comparisonRows[1],T("enemy.hit"),Percent(c.EnemyHitChance),"derived.icon.Sword",1);
                 Row(comparisonRows[2],T("block.ordinary"),Percent(c.OrdinaryReduction),"derived.icon.Shield",2);
                 bool bypass=Math.Abs(c.OrdinaryReduction-c.EffectiveReduction)>1e-8;
-                comparisonRows[3].gameObject.SetActive(bypass);
+                comparisonRows[3].gameObject.SetActive(!a.Hero||bypass);
                 Row(comparisonRows[3],T("block.effective"),Percent(c.EffectiveReduction),"derived.icon.Shield",3);
             }
             bool boss=d?.Boss!=null;bossRoot.gameObject.SetActive(boss);bossTitle.gameObject.SetActive(boss);cycleRoot.gameObject.SetActive(boss);cycleTitle.gameObject.SetActive(boss);

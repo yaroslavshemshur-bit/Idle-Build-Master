@@ -176,28 +176,25 @@ namespace IBM.Tests.EditMode
         [TestCase("location-01.slot-010.grunt-1", 1)]
         [TestCase("location-01.slot-020.grunt-1", 2)]
         [TestCase("location-02.slot-010.armored-1", 2)]
-        public void SealSuppressesExactlyOneActualEnemyPassiveOnTheFifthHit(string definition, int count)
+        public void SealSuppressesExactlyOneAssignedEnemyPowerOnTheFifthHit(string definition, int count)
         {
             var run = State().Run;
             run.OwnedPowers.Add(new ContentId("N59"));
             var id = new ContentId(definition);
-            var actor = new ActorState {InstanceId = 2, DefinitionId = id, Life = ActorLifeState.Alive};
-            var enemy = content.Enemies[id];
-            Assert.That(enemy.PassiveEffects.Count, Is.EqualTo(count));
+            var actor = new ActorState {InstanceId = 2, DefinitionId = id, Life = ActorLifeState.Alive,
+                ExtraPowers = new[]{new ContentId("P004"),new ContentId("N48")}.Take(count).ToArray()};
+            var powers = EnemyPowerRules.Powers(content, actor);
+            Assert.That(powers.Count, Is.EqualTo(count));
             Assert.That(content.Encounters.Values.Any(e => e.EnemyIds.Contains(id)), Is.True);
             var policy = new CatalogAttackModifierPolicy(content, run);
-            var provider = new CatalogEnemyStatsProvider(content,balance);
-            var combat = new CombatState();
-            var before = provider.Resolve(actor,combat);
             for (int i = 0; i < 4; i++) policy.ObserveSealHit(actor);
             Assert.That(string.IsNullOrEmpty(actor.SealedPassive.Value), Is.True);
             policy.ObserveSealHit(actor);
             if (count < 2) Assert.That(string.IsNullOrEmpty(actor.SealedPassive.Value), Is.True);
             else
             {
-                Assert.That(actor.SealedPassive, Is.EqualTo(enemy.PassiveEffects[0]));
-                var after = provider.Resolve(actor,combat);
-                Assert.That(after.Accuracy.CompareTo(before.Accuracy) < 0 || after.Block.CompareTo(before.Block) < 0, Is.True);
+                Assert.That(actor.SealedPassive, Is.EqualTo(powers[0]));
+                Assert.That(EnemyPowerRules.ActivePowers(content, actor), Is.EqualTo(powers.Skip(1)));
                 policy.ObserveSealHit(actor);
                 Assert.That(actor.SealHits, Is.EqualTo(5));
             }
@@ -259,7 +256,6 @@ namespace IBM.Tests.EditMode
         [TestCase("N54")]
         [TestCase("N55")]
         [TestCase("N58")]
-        [TestCase("N62")]
         [TestCase("N64")]
         [TestCase("N32")]
         [TestCase("N35")]

@@ -182,11 +182,11 @@
     },
     {
       "key": "participant.block.ordinary",
-      "text": "Blocage ennemi : réduction normale des dégâts"
+      "text": "Absorption de base du blocage"
     },
     {
       "key": "participant.block.effective",
-      "text": "Contre vous : réduction moyenne avec contournement"
+      "text": "Absorption du blocage avec vos effets"
     },
     {
       "key": "participant.boss.features",
@@ -622,7 +622,7 @@
     },
     {
       "key": "P005.description",
-      "text": "Chaque attaque a 50% de chances d’ignorer 50% du blocage de la cible. En touchant la cible, 20% de chances de l’étourdir pendant 1 s."
+      "text": "Chaque attaque a 50 % de chances de ignorer 13 % de l’absorption finale du blocage de la cible. En touchant la cible, 20% de chances de l’étourdir pendant 1 s. Recharge de l’étourdissement : 2 s."
     },
     {
       "key": "P006.description",
@@ -630,7 +630,7 @@
     },
     {
       "key": "P007.description",
-      "text": "Rendez 20 % des dégâts du coup à l'attaquant. Ignore 20% du blocage de la cible lors des attaques."
+      "text": "Rendez 20 % des dégâts du coup à l'attaquant. Les attaques ignorent 5 % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P008.description",
@@ -642,7 +642,7 @@
     },
     {
       "key": "P010.description",
-      "text": "Effectue une attaque supplémentaire au début de chaque combat. Chaque attaque reçue a 10% de chances d’être déviée vers son auteur."
+      "text": "Effectue une attaque supplémentaire au début de chaque combat. Chaque attaque reçue a 10% de chances d’être déviée vers son auteur. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P001.strength",
@@ -1918,7 +1918,7 @@
     },
     {
       "key": "P005.block-bypass.format",
-      "text": "Chaque attaque a {chance}% de chances d’ignorer {percent}% du blocage de la cible."
+      "text": "Chaque attaque a {chance} % de chances de ignorer {percent} % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P005.stun.format",
@@ -1938,7 +1938,7 @@
     },
     {
       "key": "P007.block-bypass.format",
-      "text": "Ignore {percent}% du blocage de la cible lors des attaques."
+      "text": "Les attaques ignorent {percent} % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P008.max-damage.format",
@@ -1950,7 +1950,7 @@
     },
     {
       "key": "P010.self-attack.format",
-      "text": "Chaque attaque reçue a {chance}% de chances d’être déviée vers son auteur."
+      "text": "Chaque attaque reçue a {chance}% de chances d’être déviée vers son auteur. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P010.initiative.format",
@@ -2014,7 +2014,7 @@
     },
     {
       "key": "powers.browser.sample.P011.description",
-      "text": "50 % de chances d'ignorer 70 % du blocage ennemi."
+      "text": "Chaque attaque a 50 % de chances de ignorer 18 % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "powers.browser.sample.P012.name",
@@ -2022,7 +2022,7 @@
     },
     {
       "key": "powers.browser.sample.P012.description",
-      "text": "30 % de chances qu'un attaquant se frappe. Multiplicateur d'EXP ×10."
+      "text": "30 % de chances qu'un attaquant se frappe. Multiplicateur d'EXP ×10. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "powers.browser.sample.P013.name",
@@ -2078,7 +2078,7 @@
     },
     {
       "key": "powers.browser.sample.P019.description",
-      "text": "Recevoir un coup a 50 % de chances de renvoyer la moitié de ses dégâts à l'attaquant."
+      "text": "Quand vous êtes touché, vous avez 50% de chances de renvoyer tous les dégâts après vos défenses sous forme de dégâts bruts."
     },
     {
       "key": "powers.browser.sample.P020.name",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
+      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -2126,7 +2126,7 @@
     },
     {
       "key": "powers.browser.sample.P025.description",
-      "text": "Renvoie la moitié des dégâts reçus, ignore 50 % du blocage et inflige des dégâts en cas de mort. Régénération ×0,2."
+      "text": "Ignorez 13 % de l’absorption finale du blocage de la cible, renvoyez tous les dégâts après vos défenses sous forme de dégâts bruts et frappez l’ennemi le plus proche à votre mort. Régénération ×0,2."
     },
     {
       "key": "reset.points",
@@ -3490,11 +3490,11 @@
     },
     {
       "key": "P011.description",
-      "text": "Chaque attaque a 50% de chances d’ignorer 70% du blocage de la cible."
+      "text": "Chaque attaque a 50 % de chances de ignorer 18 % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P011.bypass.format",
-      "text": "Chaque attaque a {chance}% de chances d’ignorer {percent}% du blocage de la cible."
+      "text": "Chaque attaque a {chance} % de chances de ignorer {percent} % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P012",
@@ -3502,11 +3502,11 @@
     },
     {
       "key": "P012.description",
-      "text": "Chaque attaque reçue a 30% de chances d’être déviée vers son auteur. EXP gagné ×10."
+      "text": "Chaque attaque reçue a 30% de chances d’être déviée vers son auteur. EXP gagné ×10. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P012.redirect.format",
-      "text": "Chaque attaque reçue a {chance}% de chances d’être déviée vers son auteur."
+      "text": "Chaque attaque reçue a {chance}% de chances d’être déviée vers son auteur. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P013",
@@ -3554,7 +3554,7 @@
     },
     {
       "key": "P016.description",
-      "text": "Agilité ×3. Les coups peuvent temporairement diviser par deux l’indice de vitesse d’attaque et l’esquive de la cible ; chaque effet a sa propre chance."
+      "text": "Agilité ×3. Les coups peuvent temporairement diviser par deux l’indice de vitesse d’attaque et l’esquive de la cible ; chaque effet a sa propre chance. Chaque effet a 20 % de chances."
     },
     {
       "key": "P016.agi.format",
@@ -3618,11 +3618,11 @@
     },
     {
       "key": "P019.description",
-      "text": "Lorsque vous êtes touché, vous pouvez refléter la moitié des dégâts."
+      "text": "Quand vous êtes touché, vous avez 50% de chances de renvoyer tous les dégâts après vos défenses sous forme de dégâts bruts."
     },
     {
       "key": "P019.reflect.format",
-      "text": "À chaque coup reçu, {chance}% de chances de renvoyer {percent}% des dégâts après votre défense, même s’ils dépassent vos PV restants. La défense de l’attaquant réduit ensuite les dégâts renvoyés."
+      "text": "Quand vous êtes touché, vous avez {chance}% de chances de renvoyer {percent}% des dégâts après vos défenses sous forme de dégâts bruts, y compris au-delà de vos PV restants."
     },
     {
       "key": "P020",
@@ -3666,7 +3666,7 @@
     },
     {
       "key": "P022.description",
-      "text": "Vitalité ×5. Régénération ×10. Dégâts minimum ×0,5. Dégâts maximum ×0,5."
+      "text": "Vitalité ×5. Régénération ×20. Dégâts minimum ×0,5. Dégâts maximum ×0,5."
     },
     {
       "key": "P022.vit.format",
@@ -3710,7 +3710,7 @@
     },
     {
       "key": "P024.description",
-      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
+      "text": "Esquive ×5. Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P024.ev.format",
@@ -3718,7 +3718,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge."
+      "text": "Après trois coups reçus, la prochaine attaque qui touche est déviée vers un autre ennemi vivant ou vers son auteur s’il est seul. Une attaque manquée conserve la charge. Les dégâts redirigés ignorent le blocage et l’esquive."
     },
     {
       "key": "P025",
@@ -3726,7 +3726,7 @@
     },
     {
       "key": "P025.description",
-      "text": "Ignore la moitié du blocage adverse, renvoie la moitié des dégâts des coups reçus et frappe l’ennemi le plus proche à votre mort. Régénération ×0,2."
+      "text": "Ignorez 13 % de l’absorption finale du blocage de la cible, renvoyez tous les dégâts après vos défenses sous forme de dégâts bruts et frappez l’ennemi le plus proche à votre mort. Régénération ×0,2."
     },
     {
       "key": "P025.regen.format",
@@ -3734,11 +3734,11 @@
     },
     {
       "key": "P025.reflect.format",
-      "text": "À chaque coup reçu, renvoie {percent}% des dégâts après votre défense, y compris ceux dépassant vos PV restants. La défense de l’attaquant réduit les dégâts renvoyés."
+      "text": "Quand vous êtes touché, renvoyez {percent}% des dégâts après vos défenses sous forme de dégâts bruts, y compris au-delà de vos PV restants."
     },
     {
       "key": "P025.bypass.format",
-      "text": "Ignore {percent}% du blocage de la cible lors des attaques."
+      "text": "Les attaques ignorent {percent} % de l’absorption finale du blocage de la cible."
     },
     {
       "key": "P025.death.format",
@@ -16770,7 +16770,7 @@
     {"key": "reset.result.continue", "text": "Continuer à jouer"},
     {"key":"N01","text":"Coup de bouclier"},
     {"key":"N01.unlock","text":"Atteignez 2 500 en blocage."},
-    {"key":"N01.description","text":"Blocage ×1,5 · Dégâts max. + 1,5 × Blocage · Esquive ×0,5"},
+    {"key":"N01.description","text":"Blocage ×1,5. Dégâts max. + 3 × Blocage Esquive ×0,5."},
     {"key":"N01.block.format","text":"Blocage ×{magnitude}."},
     {"key":"N01.max.format","text":"Dégâts max. + {magnitude} × Blocage"},
     {"key":"N01.ev.format","text":"Esquive ×{magnitude}."},
@@ -16787,9 +16787,11 @@
     {"key":"P008.min.format","text":"Dégâts minimum ×{magnitude}."},
     {"key":"P008.roll.format","text":"Chaque attaque normale effectue deux jets de dégâts et garde le plus élevé."},
     {"key":"A01","text":"Coup ample"},
-    {"key":"A01.description","text":"Force ×2. Chaque troisième attaque normale inflige les dégâts maximum. La préparation de l’attaque suivante dure 25% plus longtemps."},
+    {"key":"A01.description","text":"Force ×2. Score de vitesse d’attaque ×0,5. Chaque troisième attaque normale inflige les dégâts maximums."},
     {"key":"A01.str.format","text":"Force ×{magnitude}."},
-    {"key":"A01.swing.format","text":"Chaque troisième attaque normale inflige les dégâts maximum. La préparation de l’attaque suivante dure {percent}% plus longtemps."},
+    {"key":"A01.swing.format","text":"Chaque troisième attaque normale inflige les dégâts maximums."},
+    {"key":"A01.speed","text":"Coup ample"},
+    {"key":"A01.speed.format","text":"Score de vitesse d’attaque ×{magnitude}."},
     {"key":"A01.unlock","text":"Retirez au moins la moitié des PV maximum d’un ennemi ordinaire en une attaque normale."},
     {"key":"A02","text":"Inertie"},
     {"key":"A02.description","text":"Agilité ×2. Chaque attaque normale augmente la fréquence des attaques de 15 %, jusqu’à trois charges. Un coup reçu les supprime."},
@@ -16811,14 +16813,14 @@
     {"key":"N66.agi.format","text":"Agilité ×{magnitude}."},
     {"key":"N66.dex.format","text":"Dextérité ×{magnitude}."},
     {"key":"N02","text":"Brèche"},
-    {"key":"N02.description","text":"Force ×2. Le premier coup porté à chaque cible réduit son blocage de 40 % pendant 4 s."},
+    {"key":"N02.description","text":"Force ×2. Après la première touche sur chaque cible, les attaques ignorent 10 % de l’absorption finale de son blocage pendant 4 s."},
     {"key":"N02.str.format","text":"Force ×{magnitude}."},
-    {"key":"N02.breach.format","text":"Le premier coup porté à chaque cible réduit son blocage de 40 % pendant 4 s."},
+    {"key":"N02.breach.format","text":"Après la première touche sur chaque cible, les attaques ignorent 10 % de l’absorption finale de son blocage pendant 4 s."},
     {"key":"N02.unlock","text":"Battez le premier boss."},
     {"key":"N03","text":"Abri"},
-    {"key":"N03.description","text":"Vitalité ×2. Si le héros commence le combat avec tous ses PV, le premier coup reçu retire au plus 25 % de ses PV maximum."},
+    {"key":"N03.description","text":"Vitalité ×2. Si les PV sont au maximum au début du combat, le héros reçoit une barrière de 25 % des PV max pendant 3 s."},
     {"key":"N03.vit.format","text":"Vitalité ×{magnitude}."},
-    {"key":"N03.cover.format","text":"Si le héros commence le combat avec tous ses PV, le premier coup reçu retire au plus 25 % de ses PV maximum."},
+    {"key":"N03.cover.format","text":"Si les PV sont au maximum au début du combat, le héros reçoit une barrière de 25 % des PV max pendant 3 s."},
     {"key":"N03.unlock","text":"Survivez à un coup qui retire au moins la moitié de vos PV maximum."},
     {"key":"N07","text":"Marque du chasseur"},
     {"key":"N07.description","text":"Dextérité ×2. Quatre attaques normales qui touchent la même cible lui retirent en plus 0,4 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
@@ -16826,20 +16828,20 @@
     {"key":"N07.mark.format","text":"Quatre attaques normales qui touchent la même cible lui retirent en plus 0,4 % de ses PV maximum en ignorant le blocage. Un échec retire une charge. Changer de cible les retire toutes."},
     {"key":"N07.unlock","text":"Touchez la même cible 12 fois de suite avec des attaques normales."},
     {"key":"N59","text":"Sceau de l’oubli"},
-    {"key":"N59.description","text":"Dextérité ×2. Le cinquième coup porté à un ennemi doté d’au moins deux compétences passives en désactive une jusqu’à la fin du combat."},
-    {"key":"N59.dex.format","text":"Dextérité ×{magnitude}. Le cinquième coup porté à un ennemi doté d’au moins deux compétences passives en désactive une jusqu’à la fin du combat."},
+    {"key":"N59.description","text":"Dextérité ×2. Le cinquième coup sur un ennemi doté d’au moins deux pouvoirs en désactive un jusqu’à la fin du combat. Les pouvoirs actifs et passifs comptent."},
+    {"key":"N59.dex.format","text":"Dextérité ×{magnitude}. Le cinquième coup sur un ennemi doté d’au moins deux pouvoirs en désactive un jusqu’à la fin du combat. Les pouvoirs actifs et passifs comptent."},
     {"key":"N59.unlock","text":"Battez dans une partie deux ennemis différents ayant chacun au moins deux compétences passives."},
     {"key":"N28","text":"Moisson sanglante"},
-    {"key":"N28.description","text":"Force ×1,5. Après une élimination, le prochain coup normal inflige en plus 5 % des PV maximum de la victime."},
-    {"key":"N28.str.format","text":"Force ×{magnitude}. Après une élimination, le prochain coup normal inflige en plus 5 % des PV maximum de la victime."},
+    {"key":"N28.description","text":"Force ×1,5. Une élimination ajoute aux attaques normales 5% des PV max de l’ennemi vaincu pendant 5 s. La suivante renouvelle la durée et conserve le bonus le plus élevé."},
+    {"key":"N28.str.format","text":"Force ×{magnitude}. Une élimination ajoute aux attaques normales 5% des PV max de l’ennemi vaincu pendant 5 s. La suivante renouvelle la durée et conserve le bonus le plus élevé."},
     {"key":"N28.unlock","text":"Éliminez 5 ennemis en une partie en ayant moins de la moitié de vos PV."},
     {"key":"N30","text":"Silence"},
-    {"key":"N30.description","text":"Dextérité ×2. Le premier coup empêche la cible d’infliger de nouveaux malus au héros ou de s’accorder des bonus pendant 4 s."},
-    {"key":"N30.dex.format","text":"Dextérité ×{magnitude}. Le premier coup empêche la cible d’infliger de nouveaux malus au héros ou de s’accorder des bonus pendant 4 s."},
+    {"key":"N30.description","text":"Dextérité ×2. Le premier coup empêche la cible d’infliger de nouveaux malus au héros ou de s’accorder des bonus pendant 10 s."},
+    {"key":"N30.dex.format","text":"Dextérité ×{magnitude}. Le premier coup empêche la cible d’infliger de nouveaux malus au héros ou de s’accorder des bonus pendant 10 s."},
     {"key":"N30.unlock","text":"Gagnez 10 combats contre un ennemi ayant affaibli le héros."},
     {"key":"N42","text":"Garde fermée"},
-    {"key":"N42.description","text":"Blocage ×1,5. Après absorption par la barrière, 10 % des dégâts restants deviennent une barrière contre les prochains coups."},
-    {"key":"N42.block.format","text":"Blocage ×{magnitude}. Après absorption par la barrière, 10 % des dégâts restants deviennent une barrière contre les prochains coups."},
+    {"key":"N42.description","text":"Blocage ×2. Après un coup reçu, gagnez une barrière de 10% des dégâts après blocage, calculés avant l’absorption par les barrières."},
+    {"key":"N42.block.format","text":"Blocage ×{magnitude}. Après un coup reçu, gagnez une barrière de 10% des dégâts après blocage, calculés avant l’absorption par les barrières."},
     {"key":"N42.unlock","text":"Gagnez un combat pendant qu’un ennemi ralentit vos attaques."},
     {"key":"N09","text":"Changement de posture"},
     {"key":"N09.unlock","text":"Équipez quatre objets légendaires ou divins dans des emplacements différents."},
@@ -16847,81 +16849,85 @@
     {"key":"N09.stance.format","text":"Une esquive confère blocage ×5. Un coup réduit par le blocage confère esquive ×5. Chaque posture remplace la précédente."},
     {"key":"N12","text":"Rythme brisé"},
     {"key":"N12.unlock","text":"Esquivez trois attaques normales consécutives du même boss."},
-    {"key":"N12.description","text":"Esquive ×1,5. Chaque ennemi met deux fois plus longtemps à préparer une attaque normale sur trois."},
-    {"key":"N12.ev.format","text":"Esquive ×{magnitude}. Chaque ennemi met deux fois plus longtemps à préparer une attaque normale sur trois."},
+    {"key":"N12.description","text":"Esquive ×1,5. Chaque ennemi met deux fois plus de temps à préparer une attaque normale sur deux."},
+    {"key":"N12.ev.format","text":"Esquive ×{magnitude}. Chaque ennemi met deux fois plus de temps à préparer une attaque normale sur deux."},
     {"key":"N44","text":"Transpercement"},
     {"key":"N44.unlock","text":"Atteignez le plafond de touche contre deux boss différents."},
-    {"key":"N44.description","text":"Précision ×1,5. La précision dépassant le plafond de touche confère jusqu’à 60 % de pénétration du blocage."},
-    {"key":"N44.acc.format","text":"Précision ×{magnitude}. La précision dépassant le plafond de touche confère jusqu’à 60 % de pénétration du blocage."},
+    {"key":"N44.description","text":"Précision ×1,5. La précision au-delà du plafond ignore jusqu’à 15 % de l’absorption finale du blocage."},
+    {"key":"N44.acc.format","text":"Précision ×{magnitude}. La précision au-delà du plafond ignore jusqu’à 15 % de l’absorption finale du blocage."},
     {"key":"N56","text":"Tourbillon"},
     {"key":"N56.unlock","text":"Esquivez chacun des trois ennemis d’un même combat."},
-    {"key":"N56.description","text":"Esquive ×2. Une esquive frappe l’attaquant à hauteur de 150 % des dégâts minimum. Une fois par seconde."},
+    {"key":"N56.description","text":"Esquive ×2. À l’esquive, frappez l’attaquant pour 150% des dégâts minimums. Jusqu’à 5 fois par seconde."},
     {"key":"N56.ev.format","text":"Esquive ×{magnitude}."},
-    {"key":"N56.dodge.format","text":"Une esquive frappe l’attaquant à hauteur de 150 % des dégâts minimum. Une fois par seconde."},
+    {"key":"N56.dodge.format","text":"À l’esquive, frappez l’attaquant pour 150% des dégâts minimums. Jusqu’à 5 fois par seconde."},
     {"key":"N57","text":"Carapace acide"},
     {"key":"N57.unlock","text":"Battez un boss après avoir survécu à trois de ses coups consécutifs sans esquiver."},
-    {"key":"N57.description","text":"Blocage ×2. Après trois coups portés par le même ennemi, son blocage tombe à 20 % pendant 2 s. Le compteur reprend à la fin de l’effet."},
+    {"key":"N57.description","text":"Blocage ×2. Après trois touches du même ennemi, 20 % de l’absorption finale de son blocage sont ignorés pendant 2 s. L’effet ne se cumule pas. Le compteur repart à zéro à la fin de l’effet."},
     {"key":"N57.block.format","text":"Blocage ×{magnitude}."},
-    {"key":"N57.acid.format","text":"Après trois coups portés par le même ennemi, son blocage tombe à 20 % pendant 2 s. Le compteur reprend à la fin de l’effet."},
+    {"key":"N57.acid.format","text":"Après trois touches du même ennemi, 20 % de l’absorption finale de son blocage sont ignorés pendant 2 s. L’effet ne se cumule pas. Le compteur repart à zéro à la fin de l’effet."},
     {"key":"N60","text":"Tir infaillible"},
     {"key":"N60.unlock","text":"Atteignez le plafond de touche contre trois boss différents."},
-    {"key":"N60.description","text":"Précision ×3. Avec un excès de précision, le plafond de touche passe à 100 % une attaque normale sur quatre."},
-    {"key":"N60.acc.format","text":"Précision ×{magnitude}. Avec un excès de précision, le plafond de touche passe à 100 % une attaque normale sur quatre."},
+    {"key":"N60.description","text":"Précision ×3. Avec un excès de précision, le plafond de toucher d’une attaque normale sur deux passe à 99%."},
+    {"key":"N60.acc.format","text":"Précision ×{magnitude}. Avec un excès de précision, le plafond de toucher d’une attaque normale sur deux passe à 99%."},
     {"key":"N32","text":"Armure lourde"},
     {"key":"N32.unlock","text":"Équipez quatre objets accordant de la défense ou de la vitalité."},
-    {"key":"N32.description","text":"Blocage ×1,5. À PV pleins, le blocage double. Quand les PV baissent, le blocage supplémentaire devient de la fréquence d’attaque, jusqu’à ×2."},
-    {"key":"N32.block.format","text":"Blocage ×{magnitude}. À PV pleins, le blocage double. Quand les PV baissent, le blocage supplémentaire devient de la fréquence d’attaque, jusqu’à ×2."},
+    {"key":"N32.description","text":"Blocage ×1,5. À PV pleins, le blocage double. Quand les PV baissent, le blocage supplémentaire devient de la fréquence d’attaque, jusqu’à ×1,2."},
+    {"key":"N32.block.format","text":"Blocage ×{magnitude}. À PV pleins, le blocage double. Quand les PV baissent, le blocage supplémentaire devient de la fréquence d’attaque, jusqu’à ×1,2."},
     {"key":"N35","text":"Serment de l’armurier"},
     {"key":"N35.unlock","text":"Battez deux boss différents sans changer d’arme."},
-    {"key":"N35.description","text":"Dégâts maximum ×1,5. Chaque élimination ajoute 2% aux bonus de l’arme équipée à ce moment, propriété unique comprise. Le bonus reste lié à cette arme et ne se transfère pas lors d’un changement."},
-    {"key":"N35.max.format","text":"Dégâts maximum ×{magnitude}. Chaque élimination ajoute 2% aux bonus de l’arme équipée à ce moment, propriété unique comprise. Le bonus reste lié à cette arme et ne se transfère pas lors d’un changement."},
+    {"key":"N35.description","text":"Dégâts maximum ×1,5. Chaque élimination ajoute 2% aux bonus de l’arme équipée à ce moment, propriété unique comprise. Le bonus reste lié à cette arme et ne se transfère pas lors d’un changement. Le bonus est plafonné à +1000% par arme (500 éliminations)."},
+    {"key":"N35.max.format","text":"Dégâts maximum ×{magnitude}. Chaque élimination ajoute 2% aux bonus de l’arme équipée à ce moment, propriété unique comprise. Le bonus reste lié à cette arme et ne se transfère pas lors d’un changement. Le bonus est plafonné à +1000% par arme (500 éliminations)."},
     {"key":"N47","text":"Deux cœurs"},
     {"key":"N47.unlock","text":"Perdez au total 100 000 PV en combat au fil des parties."},
     {"key":"N47.description","text":"Vitalité ×1,5. À PV pleins, force ×5. En perdant des PV, le bonus passe à l’agilité, jusqu’à ×5."},
     {"key":"N47.vit.format","text":"Vitalité ×{magnitude}. À PV pleins, force ×5. En perdant des PV, le bonus passe à l’agilité, jusqu’à ×5."},
     {"key":"N49","text":"Corps fluide"},
     {"key":"N49.unlock","text":"Dans 20 combats, touchez deux fois un ennemi après son coup et avant son prochain coup réussi."},
-    {"key":"N49.description","text":"Esquive ×2. Blocage ×1,5. Un coup reçu double la fréquence d’attaque pendant 1 s. Les coups suivants renouvellent l’effet."},
+    {"key":"N49.description","text":"Esquive ×2. Blocage ×1,5. Un coup reçu multiplie la fréquence d’attaque par 1,2 pendant 1 s. Un nouveau coup renouvelle la durée."},
     {"key":"N49.ev.format","text":"Esquive ×{magnitude}."},
     {"key":"N49.block.format","text":"Blocage ×{magnitude}."},
-    {"key":"N49.tempo.format","text":"Un coup reçu double la fréquence d’attaque pendant 1 s. Les coups suivants renouvellent l’effet."},
+    {"key":"N49.tempo.format","text":"Un coup reçu multiplie la fréquence d’attaque par 1,2 pendant 1 s. Un nouveau coup renouvelle la durée."},
     {"key":"N51","text":"Éclair aveuglant"},
     {"key":"N51.unlock","text":"Survivez aux coups de trois ennemis différents en un combat."},
-    {"key":"N51.description","text":"Dextérité ×2. La première blessure du combat réduit la précision de tous les ennemis vivants à 30 % pendant 2 s."},
+    {"key":"N51.description","text":"Dextérité ×2. La première blessure du combat réduit la précision de tous les ennemis vivants à 10 % pendant 4 s."},
     {"key":"N51.dex.format","text":"Dextérité ×{magnitude}."},
-    {"key":"N51.blind.format","text":"La première blessure du combat réduit la précision de tous les ennemis vivants à 30 % pendant 2 s."},
+    {"key":"N51.blind.format","text":"La première blessure du combat réduit la précision de tous les ennemis vivants à 10 % pendant 4 s."},
     {"key":"N52","text":"Frappe cinétique"},
     {"key":"N52.unlock","text":"Atteignez 8 attaques effectives par seconde."},
-    {"key":"N52.description","text":"Agilité ×2. La première attaque donne +8% de dégâts minimum pendant 2 s. Les attaques normales et les contre-attaques, même ratées, ajoutent chacune +8% jusqu’à +120%. Le délai reste fixe et le bonus disparaît à son terme."},
+    {"key":"N52.description","text":"Dextérité ×2. Agilité ×2. La première attaque donne +8% de dégâts minimum pendant 2 s. Les attaques normales et les contre-attaques, même ratées, ajoutent chacune +8% jusqu’à +200%. Le délai reste fixe et le bonus disparaît à son terme."},
     {"key":"N52.agi.format","text":"Agilité ×{magnitude}."},
+    {"key":"N52.dex","text":"Frappe cinétique"},
+    {"key":"N52.dex.format","text":"Dextérité ×{magnitude}."},
     {"key":"N52.kinetic","text":"Frappe cinétique"},
-    {"key":"N52.kinetic.format","text":"La première attaque donne +8% de dégâts minimum pendant 2 s. Les attaques normales et les contre-attaques, même ratées, ajoutent chacune +8% jusqu’à +120%. Le délai reste fixe et le bonus disparaît à son terme."},
+    {"key":"N52.kinetic.format","text":"La première attaque donne +8% de dégâts minimum pendant 2 s. Les attaques normales et les contre-attaques, même ratées, ajoutent chacune +8% jusqu’à +200%. Le délai reste fixe et le bonus disparaît à son terme."},
     {"key":"N53","text":"Expérience en réserve"},
     {"key":"N53.unlock","text":"Battez un boss avec assez d’EXP pour 20 achats successifs de l’attribut le moins cher."},
-    {"key":"N53.description","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et compétences."},
-    {"key":"N53.reserve.format","text":"L’EXP disponible accorde à force, vitalité, agilité et dextérité un bonus de 2 × la racine cinquième de cette EXP. Chaque bonus est plafonné à 25% de l’attribut, achats compris, avant équipement et compétences. Dépenser de l’EXP réduit le bonus."},
+    {"key":"N53.description","text":"L’EXP disponible augmente progressivement la force, la vitalité, l’agilité et la dextérité jusqu’à ×1,5. Dépenser de l’EXP réduit le bonus."},
+    {"key":"N53.reserve.format","text":"L’EXP disponible augmente progressivement la force, la vitalité, l’agilité et la dextérité jusqu’à ×1,5. Dépenser de l’EXP réduit le bonus."},
     {"key":"N61","text":"Fureur du retour"},
     {"key":"N61.unlock","text":"Battez un boss dans les 10 s suivant votre retour à la vie au cours du même combat."},
-    {"key":"N61.description","text":"Agilité ×2. Revenir à la vie double la fréquence d’attaque pendant 4 s. Un nouveau retour renouvelle l’effet."},
+    {"key":"N61.description","text":"Agilité ×2. Le réveil multiplie la fréquence d’attaque par 1,5 pendant 4 s. Un nouveau réveil renouvelle la durée, qui persiste entre les combats."},
     {"key":"N61.agi.format","text":"Agilité ×{magnitude}"},
-    {"key":"N61.tempo.format","text":"Revenir à la vie double la fréquence d’attaque pendant 4 s. Un nouveau retour renouvelle l’effet."},
+    {"key":"N61.tempo.format","text":"Le réveil multiplie la fréquence d’attaque par 1,5 pendant 4 s. Un nouveau réveil renouvelle la durée, qui persiste entre les combats."},
     {"key":"N63","text":"Duel accéléré"},
     {"key":"N63.unlock","text":"Survivez à 10 coups d’un boss et battez-le dans ce combat."},
-    {"key":"N63.description","text":"Vitalité ×2. La première attaque double la fréquence d’attaque du héros et de sa cible pendant 4 s."},
+    {"key":"N63.description","text":"Vitalité ×2. La première attaque multiplie par 1,5 la fréquence d’attaque du héros et de sa cible pendant 4 s."},
     {"key":"N63.vit.format","text":"Vitalité ×{magnitude}."},
     {"key":"N63.hero.format","text":"Votre première attaque normale de chaque combat multiplie votre fréquence d’attaque par {magnitude} pendant {duration} s, même si elle manque."},
     {"key":"N63.enemy.format","text":"Cette attaque multiplie aussi la fréquence d’attaque de la cible par {magnitude} pendant {duration} s."},
     {"key":"N06","text":"Transfusion"},
     {"key":"N06.unlock","text":"Battez un boss avec moins de 25 % de vos PV."},
-    {"key":"N06.description","text":"Chaque seconde, perd 5% des PV actuels et ajoute une barrière valant 5% des PV maximum. Elle peut contenir jusqu’à 25% des PV maximum à la fois et disparaît à la fin du combat. Les PV sont dépensés même si elle est pleine."},
-    {"key":"N06.pump.format","text":"Chaque seconde, perd 5% des PV actuels et ajoute une barrière valant 5% des PV maximum. Elle peut contenir jusqu’à 25% des PV maximum à la fois et disparaît à la fin du combat. Les PV sont dépensés même si elle est pleine."},
+    {"key":"N06.description","text":"Chaque seconde, perdez 5% de vos PV actuels et gagnez une barrière de 2% des PV max. Elle est plafonnée à 50% des PV max et persiste entre les combats jusqu’à épuisement ou à la chute du héros."},
+    {"key":"N06.pump.format","text":"Chaque seconde, perdez 5% de vos PV actuels et gagnez une barrière de 2% des PV max. Elle est plafonnée à 50% des PV max et persiste entre les combats jusqu’à épuisement ou à la chute du héros."},
     {"key":"N08","text":"Interception"},
     {"key":"N08.unlock","text":"Étourdissez trois boss différents."},
-    {"key":"N08.description","text":"Force ×1,5. Étourdir un ennemi avance votre prochaine attaque normale de la moitié du temps de préparation qui lui restait."},
-    {"key":"N08.str.format","text":"Force ×{magnitude}. Étourdir un ennemi avance votre prochaine attaque normale de la moitié du temps de préparation qui lui restait."},
+    {"key":"N08.description","text":"STR ×1,5. Une cible que vous étourdissez subit 25 % de dégâts supplémentaires de toute source pendant 3 s. Un nouvel étourdissement renouvelle la durée."},
+    {"key":"N08.str.format","text":"STR ×{magnitude}."},
+    {"key":"N08.vulnerable","text":"Interception"},
+    {"key":"N08.vulnerable.format","text":"Une cible que vous étourdissez subit 25 % de dégâts supplémentaires de toute source pendant 3 s. Un nouvel étourdissement renouvelle la durée."},
     {"key":"N11","text":"Caillot"},
     {"key":"N11.unlock","text":"Cumulez en un combat des soins excédentaires équivalents à vos PV maximum de départ."},
-    {"key":"N11.description","text":"Régénération ×1,5. Les soins excédentaires forment une barrière plafonnée à 10 % des PV maximum."},
+    {"key":"N11.description","text":"Régénération ×2. Les soins excédentaires forment une barrière plafonnée à 10 % des PV maximum."},
     {"key":"N11.regen.format","text":"Régénération ×{magnitude}. Les soins excédentaires forment une barrière plafonnée à 10 % des PV maximum."},
     {"key":"N13","text":"Cicatrice incurable"},
     {"key":"N13.unlock","text":"Battez un boss après être revenu à la vie dans le même combat."},
@@ -16929,40 +16935,40 @@
     {"key":"N13.vit.format","text":"Vitalité ×{magnitude}. À votre mort, la moitié des PV manquants de la cible devient impossible à soigner jusqu’à la fin du combat."},
     {"key":"N15","text":"Changement d’arme"},
     {"key":"N15.unlock","text":"Battez un boss cuirassé avec deux armes nommées différentes dans deux parties distinctes."},
-    {"key":"N15.description","text":"Agilité ×1,5. Le coup léger se prépare 25 % plus vite et marque la cible s’il touche. Le coup lourd suivant inflige les dégâts maximum et ignore la moitié du blocage de la cible marquée."},
-    {"key":"N15.agi.format","text":"Agilité ×{magnitude}. Le coup léger se prépare 25 % plus vite et marque la cible s’il touche. Le coup lourd suivant inflige les dégâts maximum et ignore la moitié du blocage de la cible marquée."},
+    {"key":"N15.description","text":"AGI ×1,5. L’attaque légère se prépare 25 % plus vite et marque en touchant. L’attaque lourde inflige les dégâts maximums et ignore 13 % de l’absorption finale du blocage de la cible marquée."},
+    {"key":"N15.agi.format","text":"AGI ×{magnitude}. L’attaque légère se prépare 25 % plus vite et marque en touchant. L’attaque lourde inflige les dégâts maximums et ignore 13 % de l’absorption finale du blocage de la cible marquée."},
     {"key":"N16","text":"Surcharge"},
     {"key":"N16.unlock","text":"Maintenez simultanément trois types de bonus temporaires différents."},
-    {"key":"N16.description","text":"Force ×2. Dès que cinq bonus temporaires de caractéristiques sont actifs, les consomme tous et étourdit tous les ennemis vivants pendant 3 s."},
-    {"key":"N16.str.format","text":"Force ×{magnitude}. Dès que cinq bonus temporaires de caractéristiques sont actifs, les consomme tous et étourdit tous les ennemis vivants pendant 3 s."},
+    {"key":"N16.description","text":"Force ×2. À cinq améliorations temporaires, consommez-les et étourdissez tous les ennemis vivants pendant 3 s."},
+    {"key":"N16.str.format","text":"Force ×{magnitude}. À cinq améliorations temporaires, consommez-les et étourdissez tous les ennemis vivants pendant 3 s."},
     {"key":"N17","text":"Mue"},
     {"key":"N17.unlock","text":"Revenez à la vie sous un malus ennemi et gagnez le combat."},
-    {"key":"N17.description","text":"Vitalité ×2. Revenir à la vie retire un malus ennemi et réduit les PV maximum de 10 % de leur valeur initiale jusqu’à la fin du combat. Deux fois au maximum."},
-    {"key":"N17.vit.format","text":"Vitalité ×{magnitude}. Revenir à la vie retire un malus ennemi et réduit les PV maximum de 10 % de leur valeur initiale jusqu’à la fin du combat. Deux fois au maximum."},
+    {"key":"N17.description","text":"Vitalité ×2. Toutes les 5 s, gagnez une charge qui annule la prochaine altération. Jusqu’à 3 charges persistent entre les combats jusqu’à utilisation ou à la chute du héros."},
+    {"key":"N17.vit.format","text":"Vitalité ×{magnitude}. Toutes les 5 s, gagnez une charge qui annule la prochaine altération. Jusqu’à 3 charges persistent entre les combats jusqu’à utilisation ou à la chute du héros."},
     {"key":"N18","text":"Relais"},
     {"key":"N18.unlock","text":"Battez deux ennemis en un combat avec au moins trois malus sur chacun à sa mort."},
     {"key":"N18.description","text":"Dextérité ×1,5. À la mort d’une cible que vous avez touchée, ses malus passent à la cible suivante avec leur durée restante."},
     {"key":"N18.dex.format","text":"Dextérité ×{magnitude}. À la mort d’une cible que vous avez touchée, ses malus passent à la cible suivante avec leur durée restante."},
     {"key":"N19","text":"Écho technique"},
     {"key":"N19.unlock","text":"Terminez trois collections d’objets nommés."},
-    {"key":"N19.description","text":"Précision ×1,5. Une fois par combat, répète après 2 s le premier effet temporaire de caractéristiques, étourdissement, contre-attaque ou renvoi de dégâts déclenché."},
-    {"key":"N19.acc.format","text":"Précision ×{magnitude}. Une fois par combat, répète après 2 s le premier effet temporaire de caractéristiques, étourdissement, contre-attaque ou renvoi de dégâts déclenché. Le héros et le bénéficiaire ou la cible doivent encore vivre. Exclut les charges de fureur obtenues en attaquant et de vitalité obtenues en éliminant."},
+    {"key":"N19.description","text":"Précision ×1,5. Une altération appliquée à un ennemi est réappliquée après 2 s. La répétition ne déclenche aucun autre écho."},
+    {"key":"N19.acc.format","text":"Précision ×{magnitude}. Une altération appliquée à un ennemi est réappliquée après 2 s. La répétition ne déclenche aucun autre écho."},
     {"key":"N20","text":"Pacte de sang"},
     {"key":"N20.unlock","text":"Récupérez en combat un total de dix barres de PV en une partie."},
     {"key":"N20.description","text":"Régénération ×2. Subit immédiatement 75% des dégâts après défense, puis les 25% restants en trois parts égales après 1, 2 et 3 s. Les dégâts différés ne déclenchent pas à nouveau les réactions aux coups reçus."},
     {"key":"N20.regen.format","text":"Régénération ×{magnitude}. Subit immédiatement 75% des dégâts après défense, puis les 25% restants en trois parts égales après 1, 2 et 3 s. Les dégâts différés ne déclenchent pas à nouveau les réactions aux coups reçus."},
     {"key":"N21","text":"Compte à rebours"},
     {"key":"N21.unlock","text":"Battez un boss par une attaque normale avec moins de 10 % de vos PV."},
-    {"key":"N21.description","text":"Vitalité ×5. Une fois par combat, passer d’au moins 20% de PV à moins de 20% empêche de mourir pendant 5 s. Une élimination dans ce délai restaure tous les PV et annule la mort différée."},
-    {"key":"N21.vit.format","text":"Vitalité ×{magnitude}. Une fois par combat, passer d’au moins 20% de PV à moins de 20% empêche de mourir pendant 5 s. Une élimination dans ce délai restaure tous les PV et annule la mort différée. Sinon, un coup mortel différé vous tue à la fin du délai."},
+    {"key":"N21.description","text":"Vitalité ×5. Une fois par combat, passer d’au moins 20% de PV à moins de 20% empêche de mourir pendant 3 s. Une élimination dans ce délai restaure tous les PV et annule la mort différée."},
+    {"key":"N21.vit.format","text":"Vitalité ×{magnitude}. Une fois par combat, passer d’au moins 20% de PV à moins de 20% empêche de mourir pendant 3 s. Une élimination dans ce délai restaure tous les PV et annule la mort différée. Sinon, un coup mortel différé vous tue à la fin du délai."},
     {"key":"N25","text":"Purification rapide"},
     {"key":"N25.unlock","text":"Gagnez trois combats pendant lesquels un malus ennemi expire sur le héros."},
     {"key":"N25.description","text":"Vitalité ×1,5. Les malus temporaires reçus durent deux fois moins longtemps."},
     {"key":"N25.vit.format","text":"Vitalité ×{magnitude}. Les malus temporaires reçus durent deux fois moins longtemps."},
     {"key":"N37","text":"Réserve de souffle"},
     {"key":"N37.unlock","text":"Gagnez un combat où le héros a été étourdi."},
-    {"key":"N37.description","text":"Régénération ×2. À la fin du premier étourdissement, exécutez aussitôt les attaques normales manquées pendant son effet."},
-    {"key":"N37.regen.format","text":"Régénération ×{magnitude}. À la fin du premier étourdissement, exécutez aussitôt les attaques normales manquées pendant son effet."},
+    {"key":"N37.description","text":"Régénération ×2. Après cinq touches ennemies, la prochaine attaque normale inflige un bonus égal à 50 % des dégâts minimums. Un raté consomme la charge."},
+    {"key":"N37.regen.format","text":"Régénération ×{magnitude}. Après cinq touches ennemies, la prochaine attaque normale inflige un bonus égal à 50 % des dégâts minimums. Un raté consomme la charge."},
     {"key":"N39","text":"Rançon"},
     {"key":"N39.unlock","text":"Battez un boss avec assez d’EXP pour 100 achats successifs de l’attribut le moins cher."},
     {"key":"N39.description","text":"Vitalité ×1,5. Une fois par combat, empêche les dégâts mortels et ramène les PV à 25% du maximum en dépensant automatiquement 10% de l’EXP disponible, au minimum 1 EXP. Nécessite assez d’EXP pour payer."},
@@ -16973,12 +16979,12 @@
     {"key":"N40.str.format","text":"Force ×{magnitude}. Si le blocage absorbe au moins 90 % d’un coup normal, un saignement inflige 10 % des dégâts initiaux en 3 s sans blocage. Une nouvelle application renouvelle le saignement."},
     {"key":"N48","text":"Onde de douleur"},
     {"key":"N48.unlock","text":"Restez 12 s consécutives sous la moitié de vos PV et gagnez le combat."},
-    {"key":"N48.description","text":"Vitalité ×2. Régénération ×0,75. Toutes les 2 s, frappez la cible actuelle à hauteur de 5 % des PV manquants du héros vivant."},
+    {"key":"N48.description","text":"Vitalité ×2. Régénération ×0,75. Tant que le héros vit, la cible actuelle subit toutes les 0,5 s des dégâts égaux à 2 % des PV manquants du héros."},
     {"key":"N48.vit.format","text":"Vitalité ×{magnitude}."},
-    {"key":"N48.regen.format","text":"Régénération ×{magnitude}. Toutes les 2 s, frappez la cible actuelle à hauteur de 5 % des PV manquants du héros vivant."},
+    {"key":"N48.regen.format","text":"Régénération ×{magnitude}. Tant que le héros vit, la cible actuelle subit toutes les 0,5 s des dégâts égaux à 2 % des PV manquants du héros."},
     {"key":"N54","text":"Arrière-goût persistant"},
     {"key":"N54.unlock","text":"Maintenez trois bonus temporaires différents simultanément contre un boss."},
-    {"key":"N54.description","text":"Dextérité ×1,5. Les nouveaux bonus temporaires du héros durent 50 % plus longtemps."},
+    {"key":"N54.description","text":"Dextérité ×2. Les nouveaux bonus temporaires du héros durent 50 % plus longtemps."},
     {"key":"N54.dex.format","text":"Dextérité ×{magnitude}. Les nouveaux bonus temporaires du héros durent 50 % plus longtemps."},
     {"key":"N55","text":"Entaille magique"},
     {"key":"N55.unlock","text":"Interrompez par étourdissement les attaques de deux ennemis différents sous un bonus temporaire."},
@@ -16988,10 +16994,6 @@
     {"key":"N58.unlock","text":"Survivez au renvoi de votre propre attaque normale et gagnez le combat."},
     {"key":"N58.description","text":"Précision ×2. La déviation ennemie ne peut pas retourner vos attaques normales contre vous. Les dégâts d’épines déclenchés par ces attaques sont réduits de 75%."},
     {"key":"N58.acc.format","text":"Précision ×{magnitude}. La déviation ennemie ne peut pas retourner vos attaques normales contre vous. Les dégâts d’épines déclenchés par ces attaques sont réduits de 75%."},
-    {"key":"N62","text":"Soins empoisonnés"},
-    {"key":"N62.unlock","text":"Battez un ennemi qui a régénéré au moins 10 % de ses PV maximum pendant le combat."},
-    {"key":"N62.description","text":"Dextérité ×2. Chaque cinquième coup normal réussi sur un même ennemi transforme sa régénération naturelle de PV en dégâts pendant 1 s. Les coups sont comptés séparément pour chaque ennemi."},
-    {"key":"N62.dex.format","text":"Dextérité ×{magnitude}. Chaque cinquième coup normal réussi sur un même ennemi transforme sa régénération naturelle de PV en dégâts pendant 1 s. Les coups sont comptés séparément pour chaque ennemi."},
     {"key":"N64","text":"Festin de victoire"},
     {"key":"N64.unlock","text":"Battez dix ennemis consécutifs en 30 secondes actives."},
     {"key":"N64.description","text":"Vitalité ×1,5. Chaque élimination accorde +15 % de vitalité de base pendant 30 s. Jusqu’à cinq charges expirent indépendamment et persistent entre les combats."},
@@ -17016,7 +17018,6 @@
     {"key":"N54.dex","text":"Arrière-goût persistant"},
     {"key":"N55.acc","text":"Entaille magique"},
     {"key":"N58.acc","text":"Esprit clair"},
-    {"key":"N62.dex","text":"Soins empoisonnés"},
     {"key":"N64.vit","text":"Festin de victoire"},
     {"key":"N32.block","text":"Armure lourde"},
     {"key":"N35.max","text":"Serment de l’armurier"},
@@ -17113,23 +17114,130 @@
     {"key":"N67.str","text":"Fureur guerrière"},
     {"key":"N67.fury","text":"Fureur guerrière"},
     {"key":"N67.str.format","text":"Force ×{magnitude}."},
-    {"key":"N67.fury.format","text":"Après chaque attaque normale, réussie ou manquée, gagnez +10 % de Force pendant 4 s. Jusqu’à dix charges expirent indépendamment. La mort ou la fin du combat les supprime."},
-    {"key":"N67.description","text":"Force ×1,5. Après chaque attaque normale, réussie ou manquée, gagnez +10 % de Force pendant 4 s. Jusqu’à dix charges expirent indépendamment. La mort ou la fin du combat les supprime."},
+    {"key":"N67.fury.format","text":"Une attaque normale, même ratée, donne une charge de +10% de force pendant 4 s. Jusqu’à 10 charges aux durées indépendantes, conservées entre les combats et perdues à la chute."},
+    {"key":"N67.description","text":"Force ×1,5. Une attaque normale, même ratée, donne une charge de +10% de force pendant 4 s. Jusqu’à 10 charges aux durées indépendantes, conservées entre les combats et perdues à la chute."},
     {"key":"N67.unlock","text":"Portez 20 attaques normales en un combat sans mourir."},
     {"key":"N68","text":"Main habile"},
     {"key":"N68.dex","text":"Main habile"},
     {"key":"N68.focus","text":"Main habile"},
-    {"key":"N68.description","text":"Dextérité ×2. Chaque attaque normale qui touche accorde une charge : dextérité ×1,1 pendant 3 s. Les charges expirent séparément. Un échec retire la charge qui expire en premier."},
+    {"key":"N68.description","text":"Dextérité ×2. Un coup normal réussi donne une charge de +10% de dextérité pendant 3 s. Les charges s’additionnent jusqu’à +500% et expirent séparément. Un échec retire la charge qui expire le plus tôt."},
     {"key":"N68.dex.format","text":"Dextérité ×{magnitude}."},
-    {"key":"N68.focus.format","text":"Chaque attaque normale qui touche accorde une charge : dextérité ×{magnitude} pendant 3 s. Les charges expirent séparément. Un échec retire la charge qui expire en premier."},
+    {"key":"N68.focus.format","text":"Un coup normal réussi donne une charge de +10% de dextérité pendant 3 s. Les charges s’additionnent jusqu’à +500% et expirent séparément. Un échec retire la charge qui expire le plus tôt."},
     {"key":"N68.unlock","text":"Atteignez 2 500 de DEX finale."},
     {"key":"N69","text":"Frappe infaillible"},
     {"key":"N69.accuracy","text":"Frappe infaillible"},
     {"key":"N69.minimum","text":"Frappe infaillible"},
     {"key":"N69.description","text":"Précision ×1,5. Ajoute la précision finale aux dégâts minimums de base avant d’appliquer leurs multiplicateurs."},
     {"key":"N69.accuracy.format","text":"Précision ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Ajoute la précision finale aux dégâts minimums de base avant d’appliquer leurs multiplicateurs. Avec Main habile, la formule utilise la dextérité renforcée."},
+    {"key":"N69.minimum.format","text":"Ajoute la précision finale aux dégâts minimums de base avant d’appliquer leurs multiplicateurs."},
     {"key":"N69.unlock","text":"Atteignez 10 000 en précision et battez le contremaître de la carrière, dans n’importe quel ordre."},
+    {"key":"N70","text":"Tranchant vif"},
+    {"key":"N70.description","text":"AGI ×1,5. Une touche normale dans le quart inférieur de la plage ignore 9 % de l’absorption finale du blocage. Si les bornes sont égales, l’effet ne se déclenche pas."},
+    {"key":"N70.detail","text":"AGI ×1,5. Une touche normale dans le quart inférieur de la plage ignore 9 % de l’absorption finale du blocage. Si les bornes sont égales, l’effet ne se déclenche pas."},
+    {"key":"N70.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N70.agi","text":"Tranchant vif"},
+    {"key":"N70.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N71","text":"Acier brûlant"},
+    {"key":"N71.description","text":"Vitalité et dextérité ×2. Chaque seconde passée en vie en combat donne une charge de +2 % de dégâts minimums. La mort ou un changement de combat efface les charges."},
+    {"key":"N71.detail","text":"Vitalité et dextérité ×2. Chaque seconde passée en vie en combat donne une charge de +2 % de dégâts minimums. La mort ou un changement de combat efface les charges."},
+    {"key":"N71.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N71.vit","text":"Acier brûlant"},
+    {"key":"N71.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N71.dex","text":"Acier brûlant"},
+    {"key":"N71.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N72","text":"Plaque de rechange"},
+    {"key":"N72.description","text":"Vitalité ×2. Au début du combat, le héros reçoit une barrière de 15 % de ses PV max pendant 5 s. Tant qu’elle tient, ses dégâts maximums ×2."},
+    {"key":"N72.detail","text":"Vitalité ×2. Au début du combat, le héros reçoit une barrière de 15 % de ses PV max pendant 5 s. Tant qu’elle tient, ses dégâts maximums ×2."},
+    {"key":"N72.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N72.vit","text":"Plaque de rechange"},
+    {"key":"N72.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N73","text":"Rempart antipoison"},
+    {"key":"N73.description","text":"Vitalité ×5 et agilité ×0,5. Tant qu’une barrière tient, les dégâts ennemis reçus diminuent de 50 % avant l’absorption."},
+    {"key":"N73.detail","text":"Vitalité ×5 et agilité ×0,5. Tant qu’une barrière tient, les dégâts ennemis reçus diminuent de 50 % avant l’absorption."},
+    {"key":"N73.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N73.vit","text":"Rempart antipoison"},
+    {"key":"N73.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N73.agi","text":"Rempart antipoison"},
+    {"key":"N73.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N74","text":"Piste nette"},
+    {"key":"N74.description","text":"Précision ×2. Trois touches normales de suite donnent +35 % d’esquive pendant 3 s. Un raté normal remet le compteur à zéro. Aucune touche ne compte pendant le bonus."},
+    {"key":"N74.detail","text":"Précision ×2. Trois touches normales de suite donnent +35 % d’esquive pendant 3 s. Un raté normal remet le compteur à zéro. Aucune touche ne compte pendant le bonus."},
+    {"key":"N74.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N74.accuracy","text":"Piste nette"},
+    {"key":"N74.accuracy.format","text":"Précision ×{magnitude}"},
+    {"key":"N74.evasion","text":"Piste nette"},
+    {"key":"N74.evasion.format","text":"Évasion ×{magnitude}"},
+    {"key":"N75","text":"Chasse à l’ombre"},
+    {"key":"N75.description","text":"Une touche normale inflige le double de dégâts avant le blocage si l’esquive de la cible dépasse la précision du héros au moment de l’impact."},
+    {"key":"N75.detail","text":"Une touche normale inflige le double de dégâts avant le blocage si l’esquive de la cible dépasse la précision du héros au moment de l’impact."},
+    {"key":"N75.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N76","text":"Pouls régulier"},
+    {"key":"N76.description","text":"Si le héros ne perd aucun PV pendant les 3 premières secondes, ses quatre attributs principaux ×2 jusqu’à la première perte de PV ou la fin du combat."},
+    {"key":"N76.detail","text":"Si le héros ne perd aucun PV pendant les 3 premières secondes, ses quatre attributs principaux ×2 jusqu’à la première perte de PV ou la fin du combat."},
+    {"key":"N76.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N77","text":"Cicatrices endurcies"},
+    {"key":"N77.description","text":"Sous 30 % de PV, la régénération ×10 pendant 5 s. La mort annule l’effet. Le temps restant se conserve d’un combat à l’autre."},
+    {"key":"N77.detail","text":"Sous 30 % de PV, la régénération ×10 pendant 5 s. La mort annule l’effet. Le temps restant se conserve d’un combat à l’autre."},
+    {"key":"N77.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N77.regen","text":"Cicatrices endurcies"},
+    {"key":"N77.regen.format","text":"Régénération ×{magnitude}"},
+    {"key":"N78","text":"Changement de rythme"},
+    {"key":"N78.description","text":"Le premier ralentissement ennemi agit pleinement. À sa fin ou s’il est dissipé, la fréquence d’attaque augmente de 35 % pendant 3 s."},
+    {"key":"N78.detail","text":"Le premier ralentissement ennemi agit pleinement. À sa fin ou s’il est dissipé, la fréquence d’attaque augmente de 35 % pendant 3 s."},
+    {"key":"N78.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N78.rhythm","text":"Changement de rythme"},
+    {"key":"N78.rhythm.format","text":"Fréquence d’attaque ×{magnitude}"},
+    {"key":"N79","text":"Plaie scellée"},
+    {"key":"N79.description","text":"Force ×2. Après qu’un ennemi a récupéré au total 10 % de ses PV max, la prochaine touche normale réduit ses soins reçus de 90 % jusqu’à la fin du combat. Une fois par cible."},
+    {"key":"N79.detail","text":"Force ×2. Après qu’un ennemi a récupéré au total 10 % de ses PV max, la prochaine touche normale réduit ses soins reçus de 90 % jusqu’à la fin du combat. Une fois par cible."},
+    {"key":"N79.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N79.str","text":"Plaie scellée"},
+    {"key":"N79.str.format","text":"STR ×{magnitude}"},
+    {"key":"N80","text":"Bonus de panoplie ?"},
+    {"key":"N80.description","text":"Avec au moins six objets équipés, chaque attribut principal ayant un affixe ordinaire sur tous ces objets ×3. Si trois attributs correspondent, ils passent tous à ×5."},
+    {"key":"N80.detail","text":"Avec au moins six objets équipés, chaque attribut principal ayant un affixe ordinaire sur tous ces objets ×3. Si trois attributs correspondent, ils passent tous à ×5."},
+    {"key":"N80.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N81","text":"Papi, mets ton pantalon"},
+    {"key":"N81.description","text":"Avec moins de deux objets équipés, agilité et dextérité ×3."},
+    {"key":"N81.detail","text":"Avec moins de deux objets équipés, agilité et dextérité ×3."},
+    {"key":"N81.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N82","text":"Contrat express"},
+    {"key":"N82.description","text":"Une victoire en 2 s maximum sans mourir donne ×1,8 EXP et double la chance de butin de ce combat."},
+    {"key":"N82.detail","text":"Une victoire en 2 s maximum sans mourir donne ×1,8 EXP et double la chance de butin de ce combat."},
+    {"key":"N82.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N83","text":"Second souffle"},
+    {"key":"N83.description","text":"Dextérité ×2. Lorsqu’un boss passe pour la première fois sous 50 % de PV, le héros vivant gagne +20 % de fréquence d’attaque et de régénération pendant 5 s."},
+    {"key":"N83.detail","text":"Dextérité ×2. Lorsqu’un boss passe pour la première fois sous 50 % de PV, le héros vivant gagne +20 % de fréquence d’attaque et de régénération pendant 5 s."},
+    {"key":"N83.unlock","text":"Débloquez le mode Infini."},
+    {"key":"N83.dex","text":"Second souffle"},
+    {"key":"N83.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N83.frequency","text":"Second souffle"},
+    {"key":"N83.frequency.format","text":"Fréquence d’attaque ×{magnitude}"},
+    {"key":"N83.regen","text":"Second souffle"},
+    {"key":"N83.regen.format","text":"Régénération ×{magnitude}"},
+    {"key":"N84","text":"Santé perdue"},
+    {"key":"N84.description","text":"Vitalité ×20. Sous 80 % de PV, la vitalité passe à ×0,2 jusqu’à la fin du combat ou à la mort."},
+    {"key":"N84.detail","text":"Vitalité ×20. Sous 80 % de PV, la vitalité passe à ×0,2 jusqu’à la fin du combat ou à la mort."},
+    {"key":"N85","text":"Départ accroupi"},
+    {"key":"N85.description","text":"Agilité ×3. Votre fréquence d’attaque est multipliée par 0,5 pendant les 3 premières secondes de chaque combat. Ensuite, Force ×2 jusqu’à la fin du combat."},
+    {"key":"N85.detail","text":"Agilité ×3. Votre fréquence d’attaque est multipliée par 0,5 pendant les 3 premières secondes de chaque combat. Ensuite, Force ×2 jusqu’à la fin du combat."},
+    {"key":"N85.unlock","text":"Atteignez 10 attaques par seconde."},
+    {"key":"N85.agi","text":"Départ accroupi"},
+    {"key":"N85.agi.format","text":"Agilité ×{magnitude}."},
+    {"key":"N86","text":"Défense agile"},
+    {"key":"N86.description","text":"Agilité ×2. Après 20 esquives consécutives, gagnez une barrière égale à 10 % de vos PV max. Ce pouvoir peut accumuler une barrière allant jusqu’à 50 % de vos PV max. Un coup reçu réinitialise la série."},
+    {"key":"N86.detail","text":"Agilité ×2. Après 20 esquives consécutives, gagnez une barrière égale à 10 % de vos PV max. Ce pouvoir peut accumuler une barrière allant jusqu’à 50 % de vos PV max. Un coup reçu réinitialise la série."},
+    {"key":"N86.unlock","text":"Esquivez 40 attaques de suite. La série se conserve entre les combats."},
+    {"key":"N86.agi","text":"Défense agile"},
+    {"key":"N86.agi.format","text":"Agilité ×{magnitude}."},
+    {"key":"N87","text":"Rythme insaisissable"},
+    {"key":"N87.description","text":"Agilité ×2. Après 3 s de combat sans perdre de PV, votre fréquence d’attaque augmente de 20 %. Toute perte de PV annule le bonus et relance le décompte."},
+    {"key":"N87.detail","text":"Agilité ×2. Après 3 s de combat sans perdre de PV, votre fréquence d’attaque augmente de 20 %. Toute perte de PV annule le bonus et relance le décompte."},
+    {"key":"N87.unlock","text":"Passez 10 s en combat sans perdre de PV. Le décompte se conserve entre les combats."},
+    {"key":"N87.agi","text":"Rythme insaisissable"},
+    {"key":"N87.agi.format","text":"Agilité ×{magnitude}."},
+    {"key":"state.end.hp_loss","text":"Jusqu’à perdre des PV"},
+    {"key":"N84.unlock","text":"Débloquez le mode Infini."},
     {"key":"N69.bossProgress","text":"Contremaître de la carrière {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicateur total"},
     {"key":"shop.product.auto-sell.name","text":"Vente automatique"},

@@ -51,6 +51,7 @@ namespace IBM.Application
                     enemy.StunDurationMultiplier, MidpointRounding.AwayFromZero));
                 if (duration <= 0) continue;
                 combat.PowerCooldowns[effect.Id] = scheduler.Now.Add(effect.Cooldown);
+                if (MoltWard.Consume(target)) continue;
                 var stunnedUntil = new SimTime(checked(scheduler.Now.Microseconds + duration));
                 if (target.StunnedUntil.CompareTo(stunnedUntil) < 0) target.StunnedUntil = stunnedUntil;
                 scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack &&

@@ -61,25 +61,31 @@ namespace IBM.Application
             affixes[0] = _primary[(int)lootRandom.NextBounded((uint)_primary.Count)];
             string slot=_catalog.Items[itemDefinitionId].Slot;
             var pool = _all.FindAll(id=>Allowed(id,slot));
-            if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.Remove(affixes[0]);
-            // One percent affix at most. Its chance rises with rarity, while the
-            // flat pool remains available for every remaining affix position.
-            uint chance=(uint)Math.Max(5,(Math.Min(rarity,6)-1)*15);
-            var multiplierPool=(count==1?_primaryMultipliers:_multipliers).FindAll(id=>Allowed(id,slot));
-            bool multiplier = multiplierPool.Count>0 && lootRandom.NextBounded(100)<chance;
-            if(multiplier && count==1)
-                affixes[0]=multiplierPool[(int)lootRandom.NextBounded((uint)multiplierPool.Count)];
+            bool withoutReplacement = _catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement;
+            if (withoutReplacement) pool.Remove(affixes[0]);
+            var primaryMultiplierPool = _primaryMultipliers.FindAll(id => Allowed(id, slot));
+            var multiplierPool = count == 1 ? primaryMultiplierPool : _multipliers.FindAll(id => Allowed(id, slot));
+            int multiplierSlots = multiplierPool.Count == 0 ? 0 : count;
+            if (primaryMultiplierPool.Count == 0) multiplierSlots = Math.Min(multiplierSlots, count - 1);
+            if (withoutReplacement) multiplierSlots = Math.Min(multiplierSlots, multiplierPool.Count);
+
+            uint chance = (uint)Math.Max(5, (rarity - 1) * 15);
+            int multiplierCount = 0;
+            // Each successful roll unlocks the next roll. A larger integer range keeps fractional chances exact.
+            while (multiplierCount < multiplierSlots && lootRandom.NextBounded(100u * (uint)(multiplierCount + 1)) < chance)
+                multiplierCount++;
+            if (multiplierCount == count)
+            {
+                affixes[0] = primaryMultiplierPool[(int)lootRandom.NextBounded((uint)primaryMultiplierPool.Count)];
+                if (withoutReplacement) multiplierPool.Remove(affixes[0]);
+            }
             for (int i = 1; i < count; i++)
             {
-                if (multiplier && i == 1)
-                {
-                    affixes[i] = multiplierPool[(int)lootRandom.NextBounded((uint)multiplierPool.Count)];
-                    continue;
-                }
-                if (pool.Count == 0) throw new InvalidOperationException("Affix pool is exhausted.");
-                int index = (int)lootRandom.NextBounded((uint)pool.Count);
-                affixes[i] = pool[index];
-                if (_catalog.AffixRepeatPolicy == AffixRepeatPolicy.WithoutReplacement) pool.RemoveAt(index);
+                var affixPool = i <= multiplierCount ? multiplierPool : pool;
+                if (affixPool.Count == 0) throw new InvalidOperationException("Affix pool is exhausted.");
+                int index = (int)lootRandom.NextBounded((uint)affixPool.Count);
+                affixes[i] = affixPool[index];
+                if (withoutReplacement) affixPool.RemoveAt(index);
             }
             return new ItemInstanceState { DefinitionId = itemDefinitionId, ItemLevel = roll.ItemLevel,
                 Procedural = true, Rarity = (ItemRarity)rarity, AffixIds = affixes };

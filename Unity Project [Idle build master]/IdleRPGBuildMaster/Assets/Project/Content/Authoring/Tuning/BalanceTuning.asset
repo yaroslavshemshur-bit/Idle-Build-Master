@@ -602,10 +602,6 @@ MonoBehaviour:
     kind: 0
     coefficient: 1
     exponent: 0
-  - id: power.offer.weight.N62
-    kind: 0
-    coefficient: 1
-    exponent: 0
   - id: power.offer.weight.N64
     kind: 0
     coefficient: 1
@@ -632,7 +628,7 @@ MonoBehaviour:
     exponent: -2
   - id: power.tune.N21.grace_seconds
     kind: 0
-    coefficient: 5
+    coefficient: 3
     exponent: 0
   - id: power.tune.N39.exp_share
     kind: 0
@@ -644,12 +640,12 @@ MonoBehaviour:
     exponent: 0
   - id: power.tune.N44.penetration_slope
     kind: 0
-    coefficient: 1
-    exponent: 0
+    coefficient: 25
+    exponent: -2
   - id: power.tune.N32.frequency
     kind: 0
-    coefficient: 1
-    exponent: 0
+    coefficient: 2
+    exponent: -1
   - id: power.tune.P020.frequency
     kind: 0
     coefficient: 1
@@ -663,6 +659,78 @@ MonoBehaviour:
     coefficient: 1
     exponent: 0
   - id: power.offer.weight.N68
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N70
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N71
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N72
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N73
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N74
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N75
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N76
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N77
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N78
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N79
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N80
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N81
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N82
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N83
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N84
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N85
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N86
+    kind: 0
+    coefficient: 1
+    exponent: 0
+  - id: power.offer.weight.N87
     kind: 0
     coefficient: 1
     exponent: 0

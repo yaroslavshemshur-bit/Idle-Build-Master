@@ -80,7 +80,14 @@ namespace IBM.Application
                 }
             }
             var combat = new CombatState(encounterId, state.Combat.Time, actors) {
-                Collections=new CollectionCombatRecord {StartedAt=state.Combat.Time.Microseconds}, StartHp = heroStats.MaxHp, CoverReady = heroHp == heroStats.MaxHp && state.Run.OwnedPowers.Contains(new ContentId("N03")) };
+                Collections=new CollectionCombatRecord {StartedAt=state.Combat.Time.Microseconds}, StartHp = heroStats.MaxHp };
+            if (state.Run.OwnedPowers.Contains(new ContentId("N03"))) ReviewPowers.StartCover(combat.Actors[0],combat.Time);
+            if (state.Run.OwnedPowers.Contains(new ContentId("N72")))
+            {
+                var hero = combat.Actors[0];
+                hero.PowerAmounts[ReviewPowers.Plate] = hero.MaxHp.Multiply(GameNumber.Create(15, -2));
+                hero.PowerCounters[ReviewPowers.PlateUntil] = combat.Time.Add(SimDuration.FromSeconds(5)).Microseconds;
+            }
             combat.FeastExpiries.AddRange(state.Run.FeastExpiries);
             var stats = new CatalogCombatStatsProvider(state.Run, _content, _balance, enemies,state.Account);
             combat = CombatTimeline.StartOrdinaryAttacks(combat, stats, _attackPriority);

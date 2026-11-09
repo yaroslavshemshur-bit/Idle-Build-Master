@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,6 +14,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.TestTools;
 
 namespace IBM.Tests.EditMode
 {
@@ -53,9 +55,9 @@ namespace IBM.Tests.EditMode
             }
             finally{UnityEngine.Object.DestroyImmediate(texture);}
         }
-        GameState State(bool boss=true,bool powers=false)
+        GameState State(bool boss=true,bool powers=false,string stageId=null)
         {
-            var stage=boss?content.Stages.Values.First(s=>s.IsBossStage).Id:content.StartingStageId;
+            var stage=stageId!=null?new ContentId(stageId):boss?content.Stages.Values.First(s=>s.IsBossStage).Id:content.StartingStageId;
             var run=new RunState("r20-run",stage);if(powers)foreach(var p in content.Powers.Values.Where(p=>p.EffectIds.Any(id=>content.Effects[id].Operation==EffectOperation.IgnoreBlock)))run.OwnedPowers.Add(p.Id);
             var account=new AccountState("r20-account");account.DiscoveredStages.Add(stage);
             var state=new GameState(account,run,new CombatState(),versions,SessionRandomState.Create(19),new OfflineAccountingState());
@@ -117,6 +119,62 @@ namespace IBM.Tests.EditMode
             Assert.That(h.Participant.Comparison.OpponentId,Is.EqualTo(target.Id));
             Assert.That(Encode(session),Is.EqualTo(before));
         }
+        [TestCase("location-01.stage-01", 1)]
+        [TestCase("location-04.stage-01", 211)]
+        [TestCase("location-08.stage-01", 491)]
+        public void PopupScalesOnlyHeroBlockAndKeepsEnemyPiercing(string stageId, int level)
+        {
+            var state = State(stageId: stageId);
+            state.Run.OwnedPowers.Add(new ContentId("P007"));
+            var model = Read(state);
+            var target = model.Actors.First(actor => actor.Target).Participant;
+            var heroData = model.Actors.First(actor => actor.Hero).Participant;
+            double heroBlock = heroData.Stats.Block.ToBoundedDouble();
+            double enemyBlock = target.Stats.Block.ToBoundedDouble();
+            double enemyAbsorption = Math.Min(0.95, enemyBlock / (enemyBlock + 100));
+            Assert.That(target.Comparison.HeroBlockReduction,
+                Is.EqualTo(Math.Min(0.95, heroBlock / (heroBlock + 400 + 42.5 * level))).Within(1e-10));
+            Assert.That(target.Comparison.OrdinaryReduction, Is.EqualTo(enemyAbsorption).Within(1e-10));
+            Assert.That(target.Comparison.EffectiveReduction, Is.EqualTo(enemyAbsorption * 0.95).Within(1e-10));
+        }
+
+        [Test]
+        public void CombatUsesLevelForHeroButKeepsLegacyEnemyMitigation()
+        {
+            var state = State(stageId: "location-04.stage-01");
+            var actors = new[] { state.Combat.Actors.First(actor => actor.IsHero), state.Combat.Actors.First(actor => !actor.IsHero) };
+            var hp = GameNumber.FromInt64(1000000);
+            foreach (var actor in actors) actor.Hp = actor.MaxHp = hp;
+            var stats = new FixedBlockStats(hp);
+            var targets = new NearestCombatTargetPolicy();
+            var combat = CombatTimeline.StartOrdinaryAttacks(new CombatState(state.Combat.EncounterId, new SimTime(0), actors), stats, 0);
+            var result = CombatTimeline.Advance(combat, state.Random, new SimTime(4000000), 100, stats,
+                targets, balance, 0, 1, HeroDownedAttackClockPolicy.PauseRemaining,
+                attackModifiers: new CatalogAttackModifierPolicy(content, state.Run));
+            var outgoing = result.Attacks.First(attack => attack.AttackerId == actors[0].InstanceId && attack.Result.Hit);
+            var incoming = result.Attacks.First(attack => attack.AttackerId == actors[1].InstanceId && attack.Result.Hit);
+            Assert.That(outgoing.Result.Damage.ResolvedDamage.ToBoundedDouble(), Is.EqualTo(200).Within(1e-8));
+            Assert.That(incoming.Result.Damage.ResolvedDamage.ToBoundedDouble(),
+                Is.EqualTo(1000 * 9367.5 / (400 + 9367.5)).Within(1e-8));
+
+            OverkillDamage.Apply(combat, GameNumber.FromInt64(1000), stats, targets, balance, 1, catalog: content);
+            Assert.That(combat.Actors.First(actor => !actor.IsHero).Hp, Is.EqualTo(GameNumber.FromInt64(999800)));
+        }
+
+        private sealed class FixedBlockStats : ICombatStatsProvider
+        {
+            private readonly DerivedStats _stats;
+
+            public FixedBlockStats(GameNumber hp)
+            {
+                var damage = GameNumber.FromInt64(1000);
+                _stats = new DerivedStats(damage, damage, hp, GameNumber.FromInt64(400),
+                    GameNumber.FromInt64(1000), GameNumber.One, GameNumber.Zero, 1);
+            }
+
+            public DerivedStats Resolve(ActorState actor) => _stats;
+        }
+
         [Test] public void BossCycleNumbersAndTransitionsFollowAuthoredMechanics()
         {
             var state=State();var boss=state.Combat.Actors.First(a=>!a.IsHero);var c=content.BossCycles[content.Enemies[boss.DefinitionId].BehaviorId];
@@ -162,6 +220,91 @@ namespace IBM.Tests.EditMode
         }
         sealed class FixedRandom:IRandomStream
         {readonly double value;public FixedRandom(double v){value=v;}public uint NextUInt32()=>0;public uint NextBounded(uint bound)=>0;public double NextUnitDouble()=>value;}
+        [Test]
+        public void NewAgilityCardsHaveDistinctPackedSpritesAndAllLocalizedFields()
+        {
+            var atlas = AssetDatabase.LoadAssetAtPath<UnityEngine.U2D.SpriteAtlas>("Assets/Project/Art/UI/Atlases/PowerIcons.spriteatlas");
+            UnityEditor.U2D.SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget);
+            var powerChoice = AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>("Assets/Project/Content/Authoring/Presentation/PowerChoicePresentation.asset");
+            var browser = AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>("Assets/Project/Content/Authoring/Presentation/PowersBrowserPresentation.asset");
+            var sprites = new HashSet<Sprite>();
+            foreach (var id in new[] { "N85", "N86", "N87" })
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/ContentExpansion/power_" + id + ".png");
+                Assert.That(sprite, Is.Not.Null);
+                Assert.That(sprites.Add(sprite), Is.True);
+                Assert.That(atlas.CanBindTo(sprite), Is.True, id);
+                foreach (var presentation in new[] { powerChoice, browser })
+                {
+                    var cardIcon = presentation.Find(id)?.icon;
+                    Assert.That(cardIcon, Is.Not.Null, id);
+                    Assert.That(AssetDatabase.GetAssetPath(cardIcon), Is.EqualTo(AssetDatabase.GetAssetPath(sprite)), id);
+                    Assert.That(atlas.CanBindTo(cardIcon), Is.True, id);
+                }
+                foreach (var locale in GameLocalization.SupportedLanguages)
+                {
+                    GameLocalization.SetLanguage(locale);
+                    foreach (var suffix in new[] { "", ".description", ".detail", ".unlock", ".agi.format" })
+                        Assert.That(GameLocalization.Text(id + suffix, ""), Is.Not.Empty, locale + " " + id + suffix);
+                }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator HeroBarrierRendersRightToLeftAndClearsInPlayMode()
+        {
+            yield return new EnterPlayMode();
+            Assert.That(UnityEngine.Application.isPlaying, Is.True);
+            var fixture = new CE12Fixture();
+            var state = fixture.Prepare(fixture.State(1, "N03", "N72"));
+            var heroActor = state.Combat.Actors.Single(actor => actor.IsHero);
+            heroActor.Hp = heroActor.MaxHp.Multiply(GameNumber.Create(6, -1));
+            CE12Fixture.Set(state.Combat, "GuardBarrier", heroActor.MaxHp.Multiply(GameNumber.Create(1, -1)));
+            root = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/UI/HeroScreen/UiRoot.prefab"));
+            var presenter = root.GetComponentInChildren<HeroScreenPresenter>(true);
+            presenter.enabled = false;
+            presenter.combatFeedback = null;
+            presenter.worldRoot = root.transform;
+            var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var modelField = typeof(HeroScreenPresenter).GetField("model", flags);
+            var sync = typeof(HeroScreenPresenter).GetMethod("SyncActors", flags);
+
+            void Render()
+            {
+                modelField.SetValue(presenter, new GameSession(state, fixture.Catalog).ReadHeroHud(fixture.Balance, 1));
+                sync.Invoke(presenter, null);
+                Canvas.ForceUpdateCanvases();
+            }
+
+            Render();
+            yield return null;
+            var hud = presenter.view.actorHudLayer.GetComponentsInChildren<ActorHudView>().First();
+            var track = (RectTransform)hud.health.transform.parent.parent;
+            var overlay = track.Find("BarrierOverlay").GetComponent<Image>();
+            Assert.That(hud.health.fillAmount, Is.EqualTo(.6f).Within(.001f));
+            Assert.That(overlay.enabled, Is.True);
+            Assert.That(overlay.raycastTarget, Is.False);
+            Assert.That(overlay.rectTransform.pivot.x, Is.EqualTo(1));
+            Assert.That(overlay.color.g, Is.GreaterThan(overlay.color.r));
+            float fillWidth = hud.health.rectTransform.rect.width;
+            Assert.That(fillWidth, Is.GreaterThan(0));
+            Assert.That(overlay.rectTransform.rect.width, Is.EqualTo(fillWidth * .5f).Within(.02f));
+            var overlayRight = overlay.rectTransform.TransformPoint(overlay.rectTransform.rect.xMax, 0, 0).x;
+            var fillRight = hud.health.rectTransform.TransformPoint(hud.health.rectTransform.rect.xMax, 0, 0).x;
+            Assert.That(overlayRight, Is.EqualTo(fillRight).Within(.02f));
+
+            CE12Fixture.Set(state.Combat, "GuardBarrier", heroActor.MaxHp.Multiply(GameNumber.Create(15, -1)));
+            Render();
+            Assert.That(overlay.rectTransform.rect.width, Is.EqualTo(fillWidth).Within(.02f));
+            heroActor.PowerAmounts.Clear();
+            CE12Fixture.Set(state.Combat, "GuardBarrier", GameNumber.Zero);
+            Render();
+            Assert.That(overlay.enabled, Is.False);
+            UnityEngine.Object.Destroy(root);
+            root = null;
+            yield return new ExitPlayMode();
+        }
+
         [Test] public void NewFightWithSameIdsCannotReplaceSelectedParticipant()
         {
             var first=Read(State());var second=Read(State());Assert.That(first.EncounterId,Is.EqualTo(second.EncounterId));Assert.That(first.EncounterToken,Is.Not.SameAs(second.EncounterToken));

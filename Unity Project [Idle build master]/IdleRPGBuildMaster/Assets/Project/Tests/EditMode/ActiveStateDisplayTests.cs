@@ -75,10 +75,14 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void SeparateBarriersDebtAndDeferralExposeTheirRealAmounts()
         {
-            Set(state.Combat,"BloodBarrier",N(70));Set(state.Combat,"HealBarrier",N(40));Set(state.Combat,"GuardBarrier",N(10));
+            var blood = Hero.MaxHp.Multiply(GameNumber.Create(5, -1));
+            var heal = Hero.MaxHp.Multiply(GameNumber.Create(1, -1));
+            Set(state.Combat,"BloodBarrier",blood);Set(state.Combat,"HealBarrier",heal);Set(state.Combat,"GuardBarrier",Hero.MaxHp);
             state.Combat.DebtTicks.Add(1000000,N(12));state.Combat.DebtTicks.Add(2000000,N(8));Set(state.Combat,"DeferralUntil",new SimTime(5000000));Set(state.Combat,"DeferredFatal",true);
-            Assert.That(Get("state.barrier.blood").Amount,Is.EqualTo(N(70)));Assert.That(Get("state.barrier.heal").Amount,Is.EqualTo(N(40)));
-            Assert.That(Get("state.barrier.guard").Amount,Is.EqualTo(N(10)));Assert.That(Get("state.barrier.blood").RemainingSeconds,Is.Null);
+            Assert.That(Get("state.barrier.blood").Amount,Is.EqualTo(blood));Assert.That(Get("state.barrier.heal").Amount,Is.EqualTo(heal));
+            Assert.That(Get("state.barrier.guard").Amount,Is.EqualTo(Hero.MaxHp.Subtract(blood).Subtract(heal)));
+            Assert.That(Read().Actors.Single(actor=>actor.Hero).Barrier,Is.EqualTo(Hero.MaxHp));
+            Assert.That(Get("state.barrier.blood").RemainingSeconds,Is.Null);
             Assert.That(Get("state.debt").Amount,Is.EqualTo(N(20)));Assert.That(Get("state.debt").Deadlines.Count,Is.EqualTo(2));Assert.That(Get("state.fatal").Seconds,Is.EqualTo(5));
             Set(state.Combat,"BloodBarrier",N(20));Assert.That(Get("state.barrier.blood").Amount,Is.EqualTo(N(20)));
         }
@@ -91,10 +95,10 @@ namespace IBM.Tests.EditMode
         [Test] public void RuntimeControlAndConditionalStatesHaveNoDuplicatesOrFalseTimers()
         {
             Enemy.StunnedUntil=new SimTime(2000000);Hero.StunnedUntil=new SimTime(1000000);Timed("P005.stun",owner:Enemy.InstanceId);
-            Set(Enemy,"SilencedUntil",new SimTime(3000000));Set(Enemy,"PoisonUntil",new SimTime(4000000));Set(Enemy,"ScarCap",N(400));Set(Enemy,"SealedPassive",Id("enemy.passive.guard"));
-            Set(state.Combat,"Stance",1);Set(state.Combat,"CoverReady",true);state.Run.OwnedPowers.Add(Id("N03"));
+            Set(Enemy,"SilencedUntil",new SimTime(3000000));Set(Enemy,"ScarCap",N(400));Set(Enemy,"SealedPassive",Id("enemy.passive.guard"));
+            Set(state.Combat,"Stance",1);Hero.PowerCounters["N03.until"]=3000000;Hero.PowerAmounts["N03.barrier"]=N(25);state.Run.OwnedPowers.Add(Id("N03"));
             var all=Read().Actors.SelectMany(a=>a.Effects).ToArray();Assert.That(all.Count(e=>e.Id=="state.stun"),Is.EqualTo(2));
-            foreach(var id in new[]{"state.silence","state.infection","state.scar","state.seal","state.cover","state.stance.block"})Assert.That(all.Any(e=>e.Id==id),Is.True,id);
+            foreach(var id in new[]{"state.silence","state.scar","state.seal","state.cover","state.stance.block"})Assert.That(all.Any(e=>e.Id==id),Is.True,id);
             Assert.That(Get("state.scar").RemainingSeconds,Is.Null);Assert.That(all.Any(e=>e.Id=="state.stance.evasion"),Is.False);
         }
         [Test] public void EnemyClocksFreezeAtDowningAndProjectionCannotMutateSimulation()
@@ -109,13 +113,13 @@ namespace IBM.Tests.EditMode
         {
             foreach(var id in ActiveStatePresentation.Icons.Keys)Assert.That(ActiveStatePresentation.Icon(id,ui,powers),Is.Not.Null,id);
             foreach(var lang in GameLocalization.SupportedLanguages){var table=GameLocalization.ReadTable(lang);foreach(var key in new[]{"state.kind.Charges","state.end.absorbed","state.fortify","state.exposed"})Assert.That(table.ContainsKey(key),Is.True,lang+":"+key);}
-            Assert.That(content.Effects.Count,Is.EqualTo(151));Assert.That(content.Powers.Count,Is.EqualTo(79));
+            foreach (var id in new[]{"N85","N86","N87"}) Assert.That(content.Powers.ContainsKey(Id(id)),Is.True,id);
         }
-        [TestCase("CoverReady","state.cover")][TestCase("HunterCharges","state.hunter")]
+        [TestCase("HunterCharges","state.hunter")]
         [TestCase("MirrorHits","state.mirror")][TestCase("HeavyPhase","state.weapon.heavy")]
-        [TestCase("Molts","state.molts")][TestCase("HarvestCharge","state.harvest")]
+        [TestCase("Molts","state.molts")]
         [TestCase("SwingAttempts","state.swing")][TestCase("PrecisionAttempts","state.precision")]
-        [TestCase("BuffCuts","state.cut")][TestCase("RepayRemaining","state.repay")]
+        [TestCase("BuffCuts","state.cut")]
         public void RuntimeFieldsAppearOnlyWhenActuallyActive(string field,string id)
         {
             foreach(string power in new[]{"N03","N07","N15","A01","N60","N55"})state.Run.OwnedPowers.Add(Id(power));
@@ -123,13 +127,18 @@ namespace IBM.Tests.EditMode
                 property.PropertyType==typeof(GameNumber)?(object)N(25):(object)2;
             Set(state.Combat,field,value);
             if(field=="HunterCharges")Set(state.Combat,"AimTarget",Enemy.InstanceId);
-            if(field=="RepayRemaining"){
-                var q=SimulationScheduler.Restore(state.Combat.Time,state.Combat.NextScheduleSequence,state.Combat.PendingEvents);
-                q.Schedule(new SimTime(1000000),0,ScheduledEventKind.PeriodicTick,new InstanceId(Hero.InstanceId),1,Id("N37"));state.Combat.PendingEvents.Clear();state.Combat.PendingEvents.AddRange(q.CapturePending());}
             var e=Get(id);Assert.That(e.Stacks,Is.GreaterThan(0));Assert.That(ActiveStatePresentation.Icon(e.IconId,ui,powers),Is.Not.Null);
             Set(state.Combat,field,Activator.CreateInstance(property.PropertyType));
             if(field=="RepayRemaining")state.Combat.PendingEvents.Clear();
             Assert.That(HeroEffects().Any(x=>x.Id==id),Is.False);
+        }
+        [Test] public void HarvestUsesItsTimedOwnerState()
+        {
+            Hero.PowerCounters["harvest.until"]=5000000;
+            Hero.PowerAmounts["harvest"]=N(25);
+            Assert.That(Get("state.harvest").Amount,Is.EqualTo(N(25)));
+            Set(state.Combat,"Time",new SimTime(5000000));
+            Assert.That(HeroEffects().Any(effect=>effect.Id=="state.harvest"),Is.False);
         }
         [Test] public void HunterDoesNotRelabelOldChargesAfterTheTargetDies()
         {
@@ -139,12 +148,12 @@ namespace IBM.Tests.EditMode
         }
         [Test] public void PerEnemyPreparationKeepsAllRecipientsAndNeverCreatesEnemyOwnedHeroCharges()
         {
-            state.Run.OwnedPowers.Add(Id("N62"));Set(Enemy,"InfectionHits",2);
-            var second=Enemy.Copy();second.InstanceId=99;second.DistanceFromHero=9;Set(second,"InfectionHits",4);state.Combat.Actors.Add(second);
-            var data=Read();var progress=data.Actors.Single(a=>a.Hero).Effects.Where(e=>e.IconId=="state.infection.progress").ToArray();
+            state.Run.OwnedPowers.Add(Id("N57"));Set(Enemy,"AcidHits",1);
+            var second=Enemy.Copy();second.InstanceId=99;second.DistanceFromHero=9;Set(second,"AcidHits",2);state.Combat.Actors.Add(second);
+            var data=Read();var progress=data.Actors.Single(a=>a.Hero).Effects.Where(e=>e.IconId=="state.acid.progress").ToArray();
             Assert.That(progress.Length,Is.EqualTo(2));Assert.That(progress.Select(e=>e.TargetId),Is.EquivalentTo(new[]{Enemy.InstanceId,99UL}));
-            Assert.That(progress.Select(e=>e.Stacks),Is.EquivalentTo(new[]{2,4}));Assert.That(progress.Select(e=>e.Id).Distinct().Count(),Is.EqualTo(2));
-            Assert.That(data.Actors.Where(a=>!a.Hero).SelectMany(a=>a.Effects).Any(e=>e.IconId=="state.infection.progress"),Is.False);
+            Assert.That(progress.Select(e=>e.Stacks),Is.EquivalentTo(new[]{1,2}));Assert.That(progress.Select(e=>e.Id).Distinct().Count(),Is.EqualTo(2));
+            Assert.That(data.Actors.Where(a=>!a.Hero).SelectMany(a=>a.Effects).Any(e=>e.IconId=="state.acid.progress"),Is.False);
         }
         [Test] public void NumbersDoNotRoundMomentumAndPainIntoDifferentBonuses()
         {

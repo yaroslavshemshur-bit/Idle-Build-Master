@@ -182,11 +182,11 @@
     },
     {
       "key": "participant.block.ordinary",
-      "text": "Bloqueio do inimigo: redução de dano normal"
+      "text": "Absorção base do bloqueio"
     },
     {
       "key": "participant.block.effective",
-      "text": "Contra você: redução média com ignorar"
+      "text": "Absorção do bloqueio com seus efeitos"
     },
     {
       "key": "participant.boss.features",
@@ -622,7 +622,7 @@
     },
     {
       "key": "P005.description",
-      "text": "Cada ataque tem 50% de chance de ignorar 50% do bloqueio do alvo. Ao acertar, 20% de chance de atordoar o alvo por 1 s."
+      "text": "Cada ataque tem 50% de chance de ignorar 13% da absorção final do bloqueio do alvo. Ao acertar, 20% de chance de atordoar o alvo por 1 s. Recarga do atordoamento: 2 s."
     },
     {
       "key": "P006.description",
@@ -630,7 +630,7 @@
     },
     {
       "key": "P007.description",
-      "text": "Retorne 20% do dano de acerto ao atacante. Ao atacar, ignora 20% do bloqueio do alvo."
+      "text": "Retorne 20% do dano de acerto ao atacante. Os ataques ignoram 5% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P008.description",
@@ -642,7 +642,7 @@
     },
     {
       "key": "P010.description",
-      "text": "Realiza um ataque adicional no início de cada combate. Cada ataque recebido tem 10% de chance de ser redirecionado contra o próprio atacante."
+      "text": "Realiza um ataque adicional no início de cada combate. Cada ataque recebido tem 10% de chance de ser redirecionado contra o próprio atacante. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P001.strength",
@@ -1918,7 +1918,7 @@
     },
     {
       "key": "P005.block-bypass.format",
-      "text": "Cada ataque tem {chance}% de chance de ignorar {percent}% do bloqueio do alvo."
+      "text": "Cada ataque tem {chance}% de chance de ignorar {percent}% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P005.stun.format",
@@ -1938,7 +1938,7 @@
     },
     {
       "key": "P007.block-bypass.format",
-      "text": "Ao atacar, ignora {percent}% do bloqueio do alvo."
+      "text": "Os ataques ignoram {percent}% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P008.max-damage.format",
@@ -1950,7 +1950,7 @@
     },
     {
       "key": "P010.self-attack.format",
-      "text": "Cada ataque recebido tem {chance}% de chance de ser redirecionado contra o próprio atacante."
+      "text": "Cada ataque recebido tem {chance}% de chance de ser redirecionado contra o próprio atacante. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P010.initiative.format",
@@ -2014,7 +2014,7 @@
     },
     {
       "key": "powers.browser.sample.P011.description",
-      "text": "50% de chance de ignorar 70% do bloqueio inimigo."
+      "text": "Cada ataque tem 50% de chance de ignorar 18% da absorção final do bloqueio do alvo."
     },
     {
       "key": "powers.browser.sample.P012.name",
@@ -2022,7 +2022,7 @@
     },
     {
       "key": "powers.browser.sample.P012.description",
-      "text": "30% de chance de um atacante atingir a si mesmo. Multiplicador de EXP ×10."
+      "text": "30% de chance de um atacante atingir a si mesmo. Multiplicador de EXP ×10. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "powers.browser.sample.P013.name",
@@ -2078,7 +2078,7 @@
     },
     {
       "key": "powers.browser.sample.P019.description",
-      "text": "Receber um golpe tem 50% de chance de devolver metade do dano ao atacante."
+      "text": "Ao receber um golpe, há 50% de chance de refletir todo o dano após suas defesas como dano verdadeiro."
     },
     {
       "key": "powers.browser.sample.P020.name",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "powers.browser.sample.P024.description",
-      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
+      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "powers.browser.sample.P025.name",
@@ -2126,7 +2126,7 @@
     },
     {
       "key": "powers.browser.sample.P025.description",
-      "text": "Retorna metade do dano recebido, ignora 50% do bloqueio e causa dano ao morrer. Regeneração ×0,2."
+      "text": "Ignore 13% da absorção final do bloqueio do alvo, reflita todo o dano após suas defesas como dano verdadeiro e ataque o inimigo mais próximo ao morrer. Regeneração ×0,2."
     },
     {
       "key": "reset.points",
@@ -3490,11 +3490,11 @@
     },
     {
       "key": "P011.description",
-      "text": "Cada ataque tem 50% de chance de ignorar 70% do bloqueio do alvo."
+      "text": "Cada ataque tem 50% de chance de ignorar 18% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P011.bypass.format",
-      "text": "Cada ataque tem {chance}% de chance de ignorar {percent}% do bloqueio do alvo."
+      "text": "Cada ataque tem {chance}% de chance de ignorar {percent}% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P012",
@@ -3502,11 +3502,11 @@
     },
     {
       "key": "P012.description",
-      "text": "Cada ataque recebido tem 30% de chance de ser redirecionado contra o próprio atacante. EXP recebido ×10."
+      "text": "Cada ataque recebido tem 30% de chance de ser redirecionado contra o próprio atacante. EXP recebido ×10. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P012.redirect.format",
-      "text": "Cada ataque recebido tem {chance}% de chance de ser redirecionado contra o próprio atacante."
+      "text": "Cada ataque recebido tem {chance}% de chance de ser redirecionado contra o próprio atacante. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P013",
@@ -3554,7 +3554,7 @@
     },
     {
       "key": "P016.description",
-      "text": "Agilidade ×3. Acertos podem reduzir temporariamente pela metade o índice de velocidade de ataque e a esquiva do alvo; cada efeito tem sua própria chance."
+      "text": "Agilidade ×3. Acertos podem reduzir temporariamente pela metade o índice de velocidade de ataque e a esquiva do alvo; cada efeito tem sua própria chance. Cada efeito tem 20% de chance."
     },
     {
       "key": "P016.agi.format",
@@ -3618,11 +3618,11 @@
     },
     {
       "key": "P019.description",
-      "text": "Quando atingido, você pode refletir metade do dano."
+      "text": "Ao receber um golpe, há 50% de chance de refletir todo o dano após suas defesas como dano verdadeiro."
     },
     {
       "key": "P019.reflect.format",
-      "text": "Ao ser atingido, {chance}% de chance de refletir {percent}% do dano após sua defesa, mesmo que ultrapasse os PV restantes. A defesa do atacante reduz o dano refletido."
+      "text": "Ao receber um golpe, há {chance}% de chance de refletir {percent}% do dano após suas defesas como dano verdadeiro, incluindo o excedente à vida restante."
     },
     {
       "key": "P020",
@@ -3666,7 +3666,7 @@
     },
     {
       "key": "P022.description",
-      "text": "Vitalidade ×5. Regeneração ×10. Dano mínimo ×0,5. Dano máximo ×0,5."
+      "text": "Vitalidade ×5. Regeneração ×20. Dano mínimo ×0,5. Dano máximo ×0,5."
     },
     {
       "key": "P022.vit.format",
@@ -3710,7 +3710,7 @@
     },
     {
       "key": "P024.description",
-      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
+      "text": "Esquiva ×5. Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P024.ev.format",
@@ -3718,7 +3718,7 @@
     },
     {
       "key": "P024.redirect.format",
-      "text": "Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga."
+      "text": "Após três acertos contra o herói, o próximo acerto é desviado para outro inimigo vivo ou para o atacante se estiver sozinho. Um erro preserva a carga. O dano redirecionado ignora bloqueio e esquiva."
     },
     {
       "key": "P025",
@@ -3726,7 +3726,7 @@
     },
     {
       "key": "P025.description",
-      "text": "Ignora metade do bloqueio do alvo, reflete metade do dano de acertos recebidos e atinge o inimigo mais próximo ao morrer. Regeneração ×0,2."
+      "text": "Ignore 13% da absorção final do bloqueio do alvo, reflita todo o dano após suas defesas como dano verdadeiro e ataque o inimigo mais próximo ao morrer. Regeneração ×0,2."
     },
     {
       "key": "P025.regen.format",
@@ -3734,11 +3734,11 @@
     },
     {
       "key": "P025.reflect.format",
-      "text": "Ao ser atingido, reflete {percent}% do dano após sua defesa, inclusive o que exceda os PV restantes. A defesa do atacante reduz o dano refletido."
+      "text": "Ao receber um golpe, reflita {percent}% do dano após suas defesas como dano verdadeiro, incluindo o excedente à vida restante."
     },
     {
       "key": "P025.bypass.format",
-      "text": "Ao atacar, ignora {percent}% do bloqueio do alvo."
+      "text": "Os ataques ignoram {percent}% da absorção final do bloqueio do alvo."
     },
     {
       "key": "P025.death.format",
@@ -16770,7 +16770,7 @@
     {"key": "reset.result.continue", "text": "Continuar jogando"},
     {"key":"N01","text":"Golpe de escudo"},
     {"key":"N01.unlock","text":"Alcance 2.500 de bloqueio."},
-    {"key":"N01.description","text":"Bloqueio ×1,5 · Dano máximo + 1,5 × Bloqueio · Esquiva ×0,5"},
+    {"key":"N01.description","text":"Bloqueio ×1,5. Dano máximo + 3 × Bloqueio Esquiva ×0,5."},
     {"key":"N01.block.format","text":"Bloqueio ×{magnitude}."},
     {"key":"N01.max.format","text":"Dano máximo + {magnitude} × Bloqueio"},
     {"key":"N01.ev.format","text":"Esquiva ×{magnitude}."},
@@ -16787,9 +16787,11 @@
     {"key":"P008.min.format","text":"Dano mínimo ×{magnitude}."},
     {"key":"P008.roll.format","text":"Cada ataque normal sorteia o dano duas vezes e usa o maior valor."},
     {"key":"A01","text":"Golpe amplo"},
-    {"key":"A01.description","text":"Força ×2. Cada terceiro ataque normal causa dano máximo. O próximo ataque leva 25% mais tempo para ficar pronto."},
+    {"key":"A01.description","text":"Força ×2. Índice de velocidade de ataque ×0,5. Cada terceiro ataque normal causa o dano máximo."},
     {"key":"A01.str.format","text":"Força ×{magnitude}."},
-    {"key":"A01.swing.format","text":"Cada terceiro ataque normal causa dano máximo. O próximo ataque leva {percent}% mais tempo para ficar pronto."},
+    {"key":"A01.swing.format","text":"Cada terceiro ataque normal causa o dano máximo."},
+    {"key":"A01.speed","text":"Golpe amplo"},
+    {"key":"A01.speed.format","text":"Índice de velocidade de ataque ×{magnitude}."},
     {"key":"A01.unlock","text":"Remova pelo menos metade dos PV máximos de um inimigo comum com um ataque normal."},
     {"key":"A02","text":"Inércia"},
     {"key":"A02.description","text":"Agilidade ×2. Cada ataque normal aumenta a frequência de ataque em 15%, até três acúmulos. Sofrer um acerto remove as cargas."},
@@ -16811,14 +16813,14 @@
     {"key":"N66.agi.format","text":"Agilidade ×{magnitude}."},
     {"key":"N66.dex.format","text":"Destreza ×{magnitude}."},
     {"key":"N02","text":"Brecha"},
-    {"key":"N02.description","text":"Força ×2. O primeiro acerto em cada alvo reduz o bloqueio dele em 40% por 4 s."},
+    {"key":"N02.description","text":"Força ×2. Após o primeiro acerto em cada alvo, os ataques ignoram 10% da absorção final do bloqueio dele por 4 s."},
     {"key":"N02.str.format","text":"Força ×{magnitude}."},
-    {"key":"N02.breach.format","text":"O primeiro acerto em cada alvo reduz o bloqueio dele em 40% por 4 s."},
+    {"key":"N02.breach.format","text":"Após o primeiro acerto em cada alvo, os ataques ignoram 10% da absorção final do bloqueio dele por 4 s."},
     {"key":"N02.unlock","text":"Derrote o primeiro chefe."},
     {"key":"N03","text":"Abrigo"},
-    {"key":"N03.description","text":"Vitalidade ×2. Se começar o encontro com PV cheios, o primeiro acerto recebido remove no máximo 25% dos PV máximos."},
+    {"key":"N03.description","text":"Vitalidade ×2. Ao iniciar um combate com PV cheios, ganhe uma barreira de 25% dos PV máximos por 3 s."},
     {"key":"N03.vit.format","text":"Vitalidade ×{magnitude}."},
-    {"key":"N03.cover.format","text":"Se começar o encontro com PV cheios, o primeiro acerto recebido remove no máximo 25% dos PV máximos."},
+    {"key":"N03.cover.format","text":"Ao iniciar um combate com PV cheios, ganhe uma barreira de 25% dos PV máximos por 3 s."},
     {"key":"N03.unlock","text":"Sobreviva a um acerto que remova pelo menos metade dos PV máximos."},
     {"key":"N07","text":"Marca do caçador"},
     {"key":"N07.description","text":"Destreza ×2. Quatro acertos normais no mesmo alvo removem mais 0,4% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
@@ -16826,20 +16828,20 @@
     {"key":"N07.mark.format","text":"Quatro acertos normais no mesmo alvo removem mais 0,4% dos PV máximos dele, ignorando o bloqueio. Errar remove uma carga e trocar de alvo remove todas."},
     {"key":"N07.unlock","text":"Acerte 12 ataques normais seguidos no mesmo alvo."},
     {"key":"N59","text":"Selo do esquecimento"},
-    {"key":"N59.description","text":"Destreza ×2. O quinto acerto contra um inimigo com pelo menos dois habilidades passivas desativa uma delas até o fim do encontro."},
-    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. O quinto acerto contra um inimigo com pelo menos dois habilidades passivas desativa uma delas até o fim do encontro."},
+    {"key":"N59.description","text":"Destreza ×2. O quinto acerto em um inimigo com dois ou mais poderes desativa um até o fim do combate. Poderes ativos e passivos contam."},
+    {"key":"N59.dex.format","text":"Destreza ×{magnitude}. O quinto acerto em um inimigo com dois ou mais poderes desativa um até o fim do combate. Poderes ativos e passivos contam."},
     {"key":"N59.unlock","text":"Derrote dois inimigos diferentes com pelo menos duas habilidades passivas cada na mesma partida."},
     {"key":"N28","text":"Colheita sangrenta"},
-    {"key":"N28.description","text":"Força ×1,5. Após uma eliminação, o próximo acerto normal ganha dano igual a 5% dos PV máximos do inimigo derrotado."},
-    {"key":"N28.str.format","text":"Força ×{magnitude}. Após uma eliminação, o próximo acerto normal ganha dano igual a 5% dos PV máximos do inimigo derrotado."},
+    {"key":"N28.description","text":"Força ×1,5. Um abate dá aos ataques normais dano adicional de 5% da vida máxima do inimigo abatido por 5 s. Outro abate renova a duração e mantém o maior bônus."},
+    {"key":"N28.str.format","text":"Força ×{magnitude}. Um abate dá aos ataques normais dano adicional de 5% da vida máxima do inimigo abatido por 5 s. Outro abate renova a duração e mantém o maior bônus."},
     {"key":"N28.unlock","text":"Elimine 5 inimigos em uma jornada com menos da metade dos PV."},
     {"key":"N30","text":"Silêncio"},
-    {"key":"N30.description","text":"Destreza ×2. O primeiro acerto em cada alvo impede que ele aplique novas penalidades ao herói ou bônus a si mesmo por 4 s."},
-    {"key":"N30.dex.format","text":"Destreza ×{magnitude}. O primeiro acerto em cada alvo impede que ele aplique novas penalidades ao herói ou bônus a si mesmo por 4 s."},
+    {"key":"N30.description","text":"Destreza ×2. O primeiro acerto em cada alvo impede que ele aplique novas penalidades ao herói ou bônus a si mesmo por 10 s."},
+    {"key":"N30.dex.format","text":"Destreza ×{magnitude}. O primeiro acerto em cada alvo impede que ele aplique novas penalidades ao herói ou bônus a si mesmo por 10 s."},
     {"key":"N30.unlock","text":"Vença 10 encontros contra um inimigo que tenha enfraquecido o herói."},
     {"key":"N42","text":"Guarda fechada"},
-    {"key":"N42.description","text":"Bloqueio ×1,5. Após a absorção pela barreira, 10% do dano restante vira barreira contra os próximos acertos."},
-    {"key":"N42.block.format","text":"Bloqueio ×{magnitude}. Após a absorção pela barreira, 10% do dano restante vira barreira contra os próximos acertos."},
+    {"key":"N42.description","text":"Bloqueio ×2. Após um acerto recebido, ganhe uma barreira de 10% do dano após o bloqueio, calculado antes da absorção por barreiras."},
+    {"key":"N42.block.format","text":"Bloqueio ×{magnitude}. Após um acerto recebido, ganhe uma barreira de 10% do dano após o bloqueio, calculado antes da absorção por barreiras."},
     {"key":"N42.unlock","text":"Vença um encontro enquanto a velocidade de ataque do herói estiver reduzida por um inimigo."},
     {"key":"N09","text":"Mudança de postura"},
     {"key":"N09.unlock","text":"Equipe quatro itens lendários ou divinos em espaços diferentes."},
@@ -16847,81 +16849,85 @@
     {"key":"N09.stance.format","text":"Esquivar concede bloqueio ×5. Um acerto reduzido pelo bloqueio concede esquiva ×5. A nova postura substitui a anterior."},
     {"key":"N12","text":"Ritmo quebrado"},
     {"key":"N12.unlock","text":"Esquive de três ataques normais seguidos do mesmo chefe."},
-    {"key":"N12.description","text":"Esquiva ×1,5. Cada inimigo leva o dobro do tempo para preparar cada terceiro ataque normal."},
-    {"key":"N12.ev.format","text":"Esquiva ×{magnitude}. Cada inimigo leva o dobro do tempo para preparar cada terceiro ataque normal."},
+    {"key":"N12.description","text":"Esquiva ×1,5. Cada inimigo leva o dobro do tempo para preparar cada segundo ataque normal."},
+    {"key":"N12.ev.format","text":"Esquiva ×{magnitude}. Cada inimigo leva o dobro do tempo para preparar cada segundo ataque normal."},
     {"key":"N44","text":"Perfuração"},
     {"key":"N44.unlock","text":"Atinja o limite de acerto contra dois chefes diferentes."},
-    {"key":"N44.description","text":"Precisão ×1,5. A precisão acima do limite de acerto concede até 60% de penetração de bloqueio."},
-    {"key":"N44.acc.format","text":"Precisão ×{magnitude}. A precisão acima do limite de acerto concede até 60% de penetração de bloqueio."},
+    {"key":"N44.description","text":"Precisão ×1,5. Precisão acima do limite de acerto ignora até 15% da absorção final do bloqueio."},
+    {"key":"N44.acc.format","text":"Precisão ×{magnitude}. Precisão acima do limite de acerto ignora até 15% da absorção final do bloqueio."},
     {"key":"N56","text":"Redemoinho"},
     {"key":"N56.unlock","text":"Esquive de cada um de três inimigos no mesmo encontro."},
-    {"key":"N56.description","text":"Esquiva ×2. Ao esquivar, atinja o atacante com 150% do dano mínimo. Uma vez por segundo."},
+    {"key":"N56.description","text":"Esquiva ×2. Ao esquivar, ataque o agressor com 150% do dano mínimo. Até 5 vezes por segundo."},
     {"key":"N56.ev.format","text":"Esquiva ×{magnitude}."},
-    {"key":"N56.dodge.format","text":"Ao esquivar, atinja o atacante com 150% do dano mínimo. Uma vez por segundo."},
+    {"key":"N56.dodge.format","text":"Ao esquivar, ataque o agressor com 150% do dano mínimo. Até 5 vezes por segundo."},
     {"key":"N57","text":"Carapaça ácida"},
     {"key":"N57.unlock","text":"Derrote um chefe após sobreviver a três acertos seguidos dele sem esquivar."},
-    {"key":"N57.description","text":"Bloqueio ×2. Após três acertos do mesmo inimigo, o bloqueio dele cai para 20% por 2 s. A contagem recomeça quando o efeito termina."},
+    {"key":"N57.description","text":"Bloqueio ×2. Após três acertos do mesmo inimigo, 20% da absorção final do bloqueio dele são ignorados por 2 s. O efeito não acumula. A contagem reinicia ao fim do efeito."},
     {"key":"N57.block.format","text":"Bloqueio ×{magnitude}."},
-    {"key":"N57.acid.format","text":"Após três acertos do mesmo inimigo, o bloqueio dele cai para 20% por 2 s. A contagem recomeça quando o efeito termina."},
+    {"key":"N57.acid.format","text":"Após três acertos do mesmo inimigo, 20% da absorção final do bloqueio dele são ignorados por 2 s. O efeito não acumula. A contagem reinicia ao fim do efeito."},
     {"key":"N60","text":"Tiro certeiro"},
     {"key":"N60.unlock","text":"Atinja o limite de acerto contra três chefes diferentes."},
-    {"key":"N60.description","text":"Precisão ×3. Com excesso de precisão, o limite de acerto de cada quarto ataque normal sobe para 100%."},
-    {"key":"N60.acc.format","text":"Precisão ×{magnitude}. Com excesso de precisão, o limite de acerto de cada quarto ataque normal sobe para 100%."},
+    {"key":"N60.description","text":"Precisão ×3. Com precisão excedente, o limite de acerto de cada segundo ataque normal sobe para 99%."},
+    {"key":"N60.acc.format","text":"Precisão ×{magnitude}. Com precisão excedente, o limite de acerto de cada segundo ataque normal sobe para 99%."},
     {"key":"N32","text":"Armadura pesada"},
     {"key":"N32.unlock","text":"Equipe quatro itens com bônus de defesa ou vitalidade."},
-    {"key":"N32.description","text":"Bloqueio ×1,5. Com PV cheios, o bloqueio dobra. Ao perder PV, o bloqueio extra se converte em frequência de ataque, até ×2."},
-    {"key":"N32.block.format","text":"Bloqueio ×{magnitude}. Com PV cheios, o bloqueio dobra. Ao perder PV, o bloqueio extra se converte em frequência de ataque, até ×2."},
+    {"key":"N32.description","text":"Bloqueio ×1,5. Com PV cheios, o bloqueio dobra. Ao perder PV, o bloqueio extra se converte em frequência de ataque, até ×1,2."},
+    {"key":"N32.block.format","text":"Bloqueio ×{magnitude}. Com PV cheios, o bloqueio dobra. Ao perder PV, o bloqueio extra se converte em frequência de ataque, até ×1,2."},
     {"key":"N35","text":"Juramento do armeiro"},
     {"key":"N35.unlock","text":"Derrote dois chefes diferentes sem trocar a arma equipada."},
-    {"key":"N35.description","text":"Dano máximo ×1,5. Cada eliminação adiciona 2% aos bônus da arma equipada naquele momento, incluindo sua propriedade exclusiva. O bônus fica nessa arma e não é transferido ao trocar de arma."},
-    {"key":"N35.max.format","text":"Dano máximo ×{magnitude}. Cada eliminação adiciona 2% aos bônus da arma equipada naquele momento, incluindo sua propriedade exclusiva. O bônus fica nessa arma e não é transferido ao trocar de arma."},
+    {"key":"N35.description","text":"Dano máximo ×1,5. Cada eliminação adiciona 2% aos bônus da arma equipada naquele momento, incluindo sua propriedade exclusiva. O bônus fica nessa arma e não é transferido ao trocar de arma. O bônus máximo por arma é de +1000% (500 abates)."},
+    {"key":"N35.max.format","text":"Dano máximo ×{magnitude}. Cada eliminação adiciona 2% aos bônus da arma equipada naquele momento, incluindo sua propriedade exclusiva. O bônus fica nessa arma e não é transferido ao trocar de arma. O bônus máximo por arma é de +1000% (500 abates)."},
     {"key":"N47","text":"Dois corações"},
     {"key":"N47.unlock","text":"Perca um total de 100.000 PV em combate ao longo das jornadas."},
     {"key":"N47.description","text":"Vitalidade ×1,5. PV cheios concedem força ×5. Ao perder PV, o bônus passa para agilidade, até ×5."},
     {"key":"N47.vit.format","text":"Vitalidade ×{magnitude}. PV cheios concedem força ×5. Ao perder PV, o bônus passa para agilidade, até ×5."},
     {"key":"N49","text":"Corpo fluido"},
     {"key":"N49.unlock","text":"Em 20 encontros, após ser atingido, acerte o atacante duas vezes antes do próximo acerto dele."},
-    {"key":"N49.description","text":"Esquiva ×2. Bloqueio ×1,5. Receber um acerto dobra a frequência de ataque por 1 s. Novos acertos renovam o efeito."},
+    {"key":"N49.description","text":"Esquiva ×2. Bloqueio ×1,5. Receber um golpe multiplica a frequência de ataque por 1,2 por 1 s. Outro golpe renova a duração."},
     {"key":"N49.ev.format","text":"Esquiva ×{magnitude}."},
     {"key":"N49.block.format","text":"Bloqueio ×{magnitude}."},
-    {"key":"N49.tempo.format","text":"Receber um acerto dobra a frequência de ataque por 1 s. Novos acertos renovam o efeito."},
+    {"key":"N49.tempo.format","text":"Receber um golpe multiplica a frequência de ataque por 1,2 por 1 s. Outro golpe renova a duração."},
     {"key":"N51","text":"Clarão cegante"},
     {"key":"N51.unlock","text":"Sobreviva a acertos de três inimigos diferentes no mesmo encontro."},
-    {"key":"N51.description","text":"Destreza ×2. O primeiro ferimento no encontro reduz a precisão de todos os inimigos vivos para 30% por 2 s."},
+    {"key":"N51.description","text":"Destreza ×2. O primeiro ferimento no encontro reduz a precisão de todos os inimigos vivos para 10% por 4 s."},
     {"key":"N51.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N51.blind.format","text":"O primeiro ferimento no encontro reduz a precisão de todos os inimigos vivos para 30% por 2 s."},
+    {"key":"N51.blind.format","text":"O primeiro ferimento no encontro reduz a precisão de todos os inimigos vivos para 10% por 4 s."},
     {"key":"N52","text":"Golpe cinético"},
     {"key":"N52.unlock","text":"Alcance 8 ataques reais por segundo."},
-    {"key":"N52.description","text":"Agilidade ×2. O primeiro ataque concede +8% de dano mínimo por 2 s. Ataques básicos e contra-ataques, mesmo se errarem, somam +8% cada, até +120%. O tempo não é renovado e o bônus é zerado quando termina."},
+    {"key":"N52.description","text":"Destreza ×2. Agilidade ×2. O primeiro ataque concede +8% de dano mínimo por 2 s. Ataques básicos e contra-ataques, mesmo se errarem, somam +8% cada, até +200%. O tempo não é renovado e o bônus é zerado quando termina."},
     {"key":"N52.agi.format","text":"Agilidade ×{magnitude}."},
+    {"key":"N52.dex","text":"Golpe cinético"},
+    {"key":"N52.dex.format","text":"Destreza ×{magnitude}."},
     {"key":"N52.kinetic","text":"Golpe cinético"},
-    {"key":"N52.kinetic.format","text":"O primeiro ataque concede +8% de dano mínimo por 2 s. Ataques básicos e contra-ataques, mesmo se errarem, somam +8% cada, até +120%. O tempo não é renovado e o bônus é zerado quando termina."},
+    {"key":"N52.kinetic.format","text":"O primeiro ataque concede +8% de dano mínimo por 2 s. Ataques básicos e contra-ataques, mesmo se errarem, somam +8% cada, até +200%. O tempo não é renovado e o bônus é zerado quando termina."},
     {"key":"N53","text":"Experiência acumulada"},
     {"key":"N53.unlock","text":"Derrote um chefe com EXP suficiente para comprar 20 melhorias consecutivas do atributo mais barato."},
-    {"key":"N53.description","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e habilidades."},
-    {"key":"N53.reserve.format","text":"A EXP disponível concede a força, vitalidade, agilidade e destreza um bônus de 2 × a raiz quinta dessa EXP. Cada bônus tem limite de 25% do atributo com níveis comprados, antes de equipamento e habilidades. Gastar EXP reduz o bônus."},
+    {"key":"N53.description","text":"A EXP disponível aumenta gradualmente a força, a vitalidade, a agilidade e a destreza até ×1,5. Gastar EXP reduz o bônus."},
+    {"key":"N53.reserve.format","text":"A EXP disponível aumenta gradualmente a força, a vitalidade, a agilidade e a destreza até ×1,5. Gastar EXP reduz o bônus."},
     {"key":"N61","text":"Fúria do retorno"},
     {"key":"N61.unlock","text":"Derrote um chefe em até 10 s após reviver no mesmo encontro."},
-    {"key":"N61.description","text":"Agilidade ×2. Reviver dobra a frequência de ataque por 4 s. Reviver novamente renova o efeito."},
+    {"key":"N61.description","text":"Agilidade ×2. Reviver multiplica a frequência de ataque por 1,5 por 4 s. Reviver novamente renova o tempo, que é mantido entre combates."},
     {"key":"N61.agi.format","text":"Agilidade ×{magnitude}"},
-    {"key":"N61.tempo.format","text":"Reviver dobra a frequência de ataque por 4 s. Reviver novamente renova o efeito."},
+    {"key":"N61.tempo.format","text":"Reviver multiplica a frequência de ataque por 1,5 por 4 s. Reviver novamente renova o tempo, que é mantido entre combates."},
     {"key":"N63","text":"Duelo acelerado"},
     {"key":"N63.unlock","text":"Sobreviva a 10 acertos de um chefe e derrote-o no mesmo encontro."},
-    {"key":"N63.description","text":"Vitalidade ×2. O primeiro ataque dobra a frequência de ataque do herói e do alvo por 4 s."},
+    {"key":"N63.description","text":"Vitalidade ×2. O primeiro ataque multiplica por 1,5 a frequência de ataque do herói e do alvo por 4 s."},
     {"key":"N63.vit.format","text":"Vitalidade ×{magnitude}."},
     {"key":"N63.hero.format","text":"Seu primeiro ataque normal de cada combate multiplica sua frequência de ataque por {magnitude} durante {duration} s, mesmo se errar."},
     {"key":"N63.enemy.format","text":"Esse ataque também multiplica a frequência de ataque do alvo por {magnitude} durante {duration} s."},
     {"key":"N06","text":"Transfusão"},
     {"key":"N06.unlock","text":"Derrote um chefe com menos de 25% dos PV."},
-    {"key":"N06.description","text":"A cada segundo, perde 5% dos PV atuais e adiciona uma barreira de 5% dos PV máximos. Ela armazena até 25% dos PV máximos por vez e desaparece ao fim do combate. Os PV são gastos mesmo com a barreira cheia."},
-    {"key":"N06.pump.format","text":"A cada segundo, perde 5% dos PV atuais e adiciona uma barreira de 5% dos PV máximos. Ela armazena até 25% dos PV máximos por vez e desaparece ao fim do combate. Os PV são gastos mesmo com a barreira cheia."},
+    {"key":"N06.description","text":"A cada segundo, perca 5% da vida atual e ganhe uma barreira de 2% da vida máxima. O limite é 50% da vida máxima. Ela persiste entre combates até ser absorvida ou o herói cair."},
+    {"key":"N06.pump.format","text":"A cada segundo, perca 5% da vida atual e ganhe uma barreira de 2% da vida máxima. O limite é 50% da vida máxima. Ela persiste entre combates até ser absorvida ou o herói cair."},
     {"key":"N08","text":"Interceptação"},
     {"key":"N08.unlock","text":"Atordoe três chefes diferentes."},
-    {"key":"N08.description","text":"Força ×1,5. Atordoar um inimigo adianta seu próximo ataque normal pela metade do tempo que faltava para o ataque dele."},
-    {"key":"N08.str.format","text":"Força ×{magnitude}. Atordoar um inimigo adianta seu próximo ataque normal pela metade do tempo que faltava para o ataque dele."},
+    {"key":"N08.description","text":"STR ×1,5. Ao atordoar um alvo, ele recebe 25% a mais de todo tipo de dano por 3 s. Outro atordoamento renova a duração."},
+    {"key":"N08.str.format","text":"STR ×{magnitude}."},
+    {"key":"N08.vulnerable","text":"Interceptação"},
+    {"key":"N08.vulnerable.format","text":"Ao atordoar um alvo, ele recebe 25% a mais de todo tipo de dano por 3 s. Outro atordoamento renova a duração."},
     {"key":"N11","text":"Coágulo"},
     {"key":"N11.unlock","text":"Acumule cura excedente equivalente aos seus PV máximos iniciais em um encontro."},
-    {"key":"N11.description","text":"Regeneração ×1,5. A cura excedente vira uma barreira de até 10% dos PV máximos."},
+    {"key":"N11.description","text":"Regeneração ×2. A cura excedente vira uma barreira de até 10% dos PV máximos."},
     {"key":"N11.regen.format","text":"Regeneração ×{magnitude}. A cura excedente vira uma barreira de até 10% dos PV máximos."},
     {"key":"N13","text":"Cicatriz incurável"},
     {"key":"N13.unlock","text":"Derrote um chefe depois de reviver no mesmo encontro."},
@@ -16929,40 +16935,40 @@
     {"key":"N13.vit.format","text":"Vitalidade ×{magnitude}. Ao morrer, metade dos PV que faltam ao alvo atual não pode mais ser curada até o fim do encontro."},
     {"key":"N15","text":"Troca de arma"},
     {"key":"N15.unlock","text":"Derrote um chefe blindado usando duas armas nomeadas diferentes em jornadas distintas."},
-    {"key":"N15.description","text":"Agilidade ×1,5. O ataque leve leva 25% menos tempo para preparar e marca ao acertar. O próximo acerto é pesado, causa dano máximo e ignora metade do bloqueio do alvo marcado."},
-    {"key":"N15.agi.format","text":"Agilidade ×{magnitude}. O ataque leve leva 25% menos tempo para preparar e marca ao acertar. O próximo acerto é pesado, causa dano máximo e ignora metade do bloqueio do alvo marcado."},
+    {"key":"N15.description","text":"AGI ×1,5. O ataque leve é preparado 25% mais rápido e marca ao acertar. O ataque pesado causa dano máximo e ignora 13% da absorção final do bloqueio do alvo marcado."},
+    {"key":"N15.agi.format","text":"AGI ×{magnitude}. O ataque leve é preparado 25% mais rápido e marca ao acertar. O ataque pesado causa dano máximo e ignora 13% da absorção final do bloqueio do alvo marcado."},
     {"key":"N16","text":"Sobrecarga"},
     {"key":"N16.unlock","text":"Mantenha três tipos diferentes de bônus temporários ao mesmo tempo."},
-    {"key":"N16.description","text":"Força ×2. Ao acumular cinco bônus temporários de atributos, consome todos esses bônus e atordoa todos os inimigos vivos por 3 s."},
-    {"key":"N16.str.format","text":"Força ×{magnitude}. Ao acumular cinco bônus temporários de atributos, consome todos esses bônus e atordoa todos os inimigos vivos por 3 s."},
+    {"key":"N16.description","text":"Força ×2. Ao acumular cinco bônus temporários, consuma-os e atordoe todos os inimigos vivos por 3 s."},
+    {"key":"N16.str.format","text":"Força ×{magnitude}. Ao acumular cinco bônus temporários, consuma-os e atordoe todos os inimigos vivos por 3 s."},
     {"key":"N17","text":"Muda"},
     {"key":"N17.unlock","text":"Reviva sob uma penalidade inimiga e vença o encontro."},
-    {"key":"N17.description","text":"Vitalidade ×2. Reviver remove uma penalidade inimiga e reduz os PV máximos em 10% do valor inicial até o fim do encontro. Até duas vezes."},
-    {"key":"N17.vit.format","text":"Vitalidade ×{magnitude}. Reviver remove uma penalidade inimiga e reduz os PV máximos em 10% do valor inicial até o fim do encontro. Até duas vezes."},
+    {"key":"N17.description","text":"Vitalidade ×2. A cada 5 s, ganhe uma carga que anula a próxima penalidade. Até 3 cargas persistem entre combates até serem gastas ou o herói cair."},
+    {"key":"N17.vit.format","text":"Vitalidade ×{magnitude}. A cada 5 s, ganhe uma carga que anula a próxima penalidade. Até 3 cargas persistem entre combates até serem gastas ou o herói cair."},
     {"key":"N18","text":"Revezamento"},
     {"key":"N18.unlock","text":"Derrote dois inimigos no mesmo encontro com pelo menos três penalidades em cada um ao morrer."},
     {"key":"N18.description","text":"Destreza ×1,5. Quando um inimigo que você atingiu morre, as penalidades dele passam ao próximo alvo pelo tempo restante."},
     {"key":"N18.dex.format","text":"Destreza ×{magnitude}. Quando um inimigo que você atingiu morre, as penalidades dele passam ao próximo alvo pelo tempo restante."},
     {"key":"N19","text":"Eco de técnica"},
     {"key":"N19.unlock","text":"Complete três coleções de itens nomeados."},
-    {"key":"N19.description","text":"Precisão ×1,5. Uma vez por combate, repete após 2 s o primeiro efeito temporário de atributos, atordoamento, contra-ataque ou reflexão de dano ativado."},
-    {"key":"N19.acc.format","text":"Precisão ×{magnitude}. Uma vez por combate, repete após 2 s o primeiro efeito temporário de atributos, atordoamento, contra-ataque ou reflexão de dano ativado. Herói e destinatário precisam estar vivos. Não repete cargas de fúria por ataques nem de vitalidade por eliminações."},
+    {"key":"N19.description","text":"Precisão ×1,5. Uma penalidade aplicada ao inimigo é reaplicada após 2 s. A repetição não gera outro eco."},
+    {"key":"N19.acc.format","text":"Precisão ×{magnitude}. Uma penalidade aplicada ao inimigo é reaplicada após 2 s. A repetição não gera outro eco."},
     {"key":"N20","text":"Pacto de sangue"},
     {"key":"N20.unlock","text":"Recupere dez barras de PV em combate na mesma jornada."},
     {"key":"N20.description","text":"Regeneração ×2. Recebe 75% do dano após a defesa imediatamente e os 25% restantes em três parcelas iguais após 1, 2 e 3 s. O dano adiado não ativa novamente reações a acertos."},
     {"key":"N20.regen.format","text":"Regeneração ×{magnitude}. Recebe 75% do dano após a defesa imediatamente e os 25% restantes em três parcelas iguais após 1, 2 e 3 s. O dano adiado não ativa novamente reações a acertos."},
     {"key":"N21","text":"Contagem regressiva"},
     {"key":"N21.unlock","text":"Derrote um chefe com ataque normal enquanto estiver abaixo de 10% dos PV."},
-    {"key":"N21.description","text":"Vitalidade ×5. Uma vez por combate, ao cair de pelo menos 20% dos PV para menos de 20%, impede a morte por 5 s. Eliminar um inimigo nesse prazo restaura todos os PV e cancela a morte adiada."},
-    {"key":"N21.vit.format","text":"Vitalidade ×{magnitude}. Uma vez por combate, ao cair de pelo menos 20% dos PV para menos de 20%, impede a morte por 5 s. Eliminar um inimigo nesse prazo restaura todos os PV e cancela a morte adiada. Caso contrário, um golpe fatal adiado mata o herói ao fim do prazo."},
+    {"key":"N21.description","text":"Vitalidade ×5. Uma vez por combate, ao cair de pelo menos 20% dos PV para menos de 20%, impede a morte por 3 s. Eliminar um inimigo nesse prazo restaura todos os PV e cancela a morte adiada."},
+    {"key":"N21.vit.format","text":"Vitalidade ×{magnitude}. Uma vez por combate, ao cair de pelo menos 20% dos PV para menos de 20%, impede a morte por 3 s. Eliminar um inimigo nesse prazo restaura todos os PV e cancela a morte adiada. Caso contrário, um golpe fatal adiado mata o herói ao fim do prazo."},
     {"key":"N25","text":"Purificação rápida"},
     {"key":"N25.unlock","text":"Vença três encontros nos quais uma penalidade inimiga sobre o herói tenha expirado."},
     {"key":"N25.description","text":"Vitalidade ×1,5. Penalidades temporárias recebidas duram metade do tempo."},
     {"key":"N25.vit.format","text":"Vitalidade ×{magnitude}. Penalidades temporárias recebidas duram metade do tempo."},
     {"key":"N37","text":"Reserva de fôlego"},
     {"key":"N37.unlock","text":"Vença um encontro após o herói ser atordoado."},
-    {"key":"N37.description","text":"Regeneração ×2. Ao sair do primeiro atordoamento, execute imediatamente os ataques normais perdidos."},
-    {"key":"N37.regen.format","text":"Regeneração ×{magnitude}. Ao sair do primeiro atordoamento, execute imediatamente os ataques normais perdidos."},
+    {"key":"N37.description","text":"Regeneração ×2. Após cinco acertos inimigos, o próximo ataque normal causa dano extra de 50% do dano mínimo. Errar consome a carga."},
+    {"key":"N37.regen.format","text":"Regeneração ×{magnitude}. Após cinco acertos inimigos, o próximo ataque normal causa dano extra de 50% do dano mínimo. Errar consome a carga."},
     {"key":"N39","text":"Resgate"},
     {"key":"N39.unlock","text":"Derrote um chefe com EXP para 100 compras consecutivas do atributo mais barato."},
     {"key":"N39.description","text":"Vitalidade ×1,5. Uma vez por combate, impede dano fatal e deixa os PV em 25% do máximo gastando automaticamente 10% da EXP disponível, no mínimo 1 EXP. É preciso ter EXP suficiente para pagar."},
@@ -16973,12 +16979,12 @@
     {"key":"N40.str.format","text":"Força ×{magnitude}. Se o bloqueio absorver pelo menos 90% de um golpe normal, o sangramento causa 10% do dano original em 3 s e ignora bloqueio. Reaplicar renova o efeito."},
     {"key":"N48","text":"Onda de dor"},
     {"key":"N48.unlock","text":"Passe 12 s seguidos abaixo de metade dos PV e vença o encontro."},
-    {"key":"N48.description","text":"Vitalidade ×2. Regeneração ×0,75. A cada 2 s, atinge o alvo atual em 5% dos PV que faltam ao herói vivo."},
+    {"key":"N48.description","text":"Vitalidade ×2. Regeneração ×0,75. Enquanto o herói estiver vivo, o alvo atual recebe dano igual a 2% dos PV faltantes do herói a cada 0,5 s."},
     {"key":"N48.vit.format","text":"Vitalidade ×{magnitude}."},
-    {"key":"N48.regen.format","text":"Regeneração ×{magnitude}. A cada 2 s, atinge o alvo atual em 5% dos PV que faltam ao herói vivo."},
+    {"key":"N48.regen.format","text":"Regeneração ×{magnitude}. Enquanto o herói estiver vivo, o alvo atual recebe dano igual a 2% dos PV faltantes do herói a cada 0,5 s."},
     {"key":"N54","text":"Sabor duradouro"},
     {"key":"N54.unlock","text":"Mantenha três bônus temporários diferentes ao mesmo tempo contra um chefe."},
-    {"key":"N54.description","text":"Destreza ×1,5. Novos bônus temporários do herói duram 50% mais."},
+    {"key":"N54.description","text":"Destreza ×2. Novos bônus temporários do herói duram 50% mais."},
     {"key":"N54.dex.format","text":"Destreza ×{magnitude}. Novos bônus temporários do herói duram 50% mais."},
     {"key":"N55","text":"Corte de feitiços"},
     {"key":"N55.unlock","text":"Interrompa com atordoamento os ataques de dois inimigos diferentes enquanto eles tiverem um bônus temporário."},
@@ -16988,10 +16994,6 @@
     {"key":"N58.unlock","text":"Sobreviva ao reflexo do próprio ataque normal e vença o encontro."},
     {"key":"N58.description","text":"Precisão ×2. O desvio inimigo não pode voltar seus ataques normais contra você. O dano de espinhos provocado por esses ataques é reduzido em 75%."},
     {"key":"N58.acc.format","text":"Precisão ×{magnitude}. O desvio inimigo não pode voltar seus ataques normais contra você. O dano de espinhos provocado por esses ataques é reduzido em 75%."},
-    {"key":"N62","text":"Cura envenenada"},
-    {"key":"N62.unlock","text":"Derrote um inimigo que regenerou pelo menos 10% dos PV máximos no encontro."},
-    {"key":"N62.description","text":"Destreza ×2. Cada quinto acerto normal no mesmo inimigo transforma a regeneração natural de PV dele em dano por 1 s. Cada inimigo tem seu próprio contador."},
-    {"key":"N62.dex.format","text":"Destreza ×{magnitude}. Cada quinto acerto normal no mesmo inimigo transforma a regeneração natural de PV dele em dano por 1 s. Cada inimigo tem seu próprio contador."},
     {"key":"N64","text":"Banquete da vitória"},
     {"key":"N64.unlock","text":"Elimine dez inimigos seguidos em 30 segundos ativos."},
     {"key":"N64.description","text":"Vitalidade ×1,5. Cada eliminação concede +15% de vitalidade base por 30 s. Até cinco cargas com prazos independentes persistem entre encontros."},
@@ -17016,7 +17018,6 @@
     {"key":"N54.dex","text":"Sabor duradouro"},
     {"key":"N55.acc","text":"Corte de feitiços"},
     {"key":"N58.acc","text":"Mente clara"},
-    {"key":"N62.dex","text":"Cura envenenada"},
     {"key":"N64.vit","text":"Banquete da vitória"},
     {"key":"N32.block","text":"Armadura pesada"},
     {"key":"N35.max","text":"Juramento do armeiro"},
@@ -17113,23 +17114,130 @@
     {"key":"N67.str","text":"Fúria de batalha"},
     {"key":"N67.fury","text":"Fúria de batalha"},
     {"key":"N67.str.format","text":"Força ×{magnitude}."},
-    {"key":"N67.fury.format","text":"Após cada ataque normal, acertando ou errando, ganhe +10% de Força por 4 s. Até dez cargas com prazos independentes. Morrer ou terminar o encontro remove as cargas."},
-    {"key":"N67.description","text":"Força ×1,5. Após cada ataque normal, acertando ou errando, ganhe +10% de Força por 4 s. Até dez cargas com prazos independentes. Morrer ou terminar o encontro remove as cargas."},
+    {"key":"N67.fury.format","text":"Um ataque normal, acertando ou errando, dá uma carga de +10% de força por 4 s. Até 10 cargas expiram separadamente. Persistem entre combates e são removidas ao cair."},
+    {"key":"N67.description","text":"Força ×1,5. Um ataque normal, acertando ou errando, dá uma carga de +10% de força por 4 s. Até 10 cargas expiram separadamente. Persistem entre combates e são removidas ao cair."},
     {"key":"N67.unlock","text":"Faça 20 ataques normais no mesmo encontro sem morrer."},
     {"key":"N68","text":"Mão hábil"},
     {"key":"N68.dex","text":"Mão hábil"},
     {"key":"N68.focus","text":"Mão hábil"},
-    {"key":"N68.description","text":"Destreza ×2. Cada ataque básico que acerta concede uma carga: destreza ×1,1 por 3 s. As cargas expiram separadamente. Um erro remove a carga com menos tempo restante."},
+    {"key":"N68.description","text":"Destreza ×2. Um acerto normal dá uma carga de +10% de destreza por 3 s. Os bônus somam até +500% e expiram separadamente. Um erro remove a carga prestes a expirar."},
     {"key":"N68.dex.format","text":"Destreza ×{magnitude}."},
-    {"key":"N68.focus.format","text":"Cada ataque básico que acerta concede uma carga: destreza ×{magnitude} por 3 s. As cargas expiram separadamente. Um erro remove a carga com menos tempo restante."},
+    {"key":"N68.focus.format","text":"Um acerto normal dá uma carga de +10% de destreza por 3 s. Os bônus somam até +500% e expiram separadamente. Um erro remove a carga prestes a expirar."},
     {"key":"N68.unlock","text":"Alcance 2.500 de DEX final."},
     {"key":"N69","text":"Golpe infalível"},
     {"key":"N69.accuracy","text":"Golpe infalível"},
     {"key":"N69.minimum","text":"Golpe infalível"},
     {"key":"N69.description","text":"Precisão ×1,5. Soma a precisão final ao dano mínimo base antes de aplicar seus multiplicadores."},
     {"key":"N69.accuracy.format","text":"Precisão ×{magnitude}."},
-    {"key":"N69.minimum.format","text":"Soma a precisão final ao dano mínimo base antes de aplicar seus multiplicadores. Com Mão hábil, a fórmula usa a destreza aumentada."},
+    {"key":"N69.minimum.format","text":"Soma a precisão final ao dano mínimo base antes de aplicar seus multiplicadores."},
     {"key":"N69.unlock","text":"Alcance 10.000 de precisão e derrote o supervisor da pedreira em qualquer ordem."},
+    {"key":"N70","text":"Fio afiado"},
+    {"key":"N70.description","text":"AGI ×1,5. Um acerto normal no quarto inferior da faixa ignora 9% da absorção final do bloqueio. Com limites iguais, o efeito não é ativado."},
+    {"key":"N70.detail","text":"AGI ×1,5. Um acerto normal no quarto inferior da faixa ignora 9% da absorção final do bloqueio. Com limites iguais, o efeito não é ativado."},
+    {"key":"N70.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N70.agi","text":"Fio afiado"},
+    {"key":"N70.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N71","text":"Aço em brasa"},
+    {"key":"N71.description","text":"Vitalidade e destreza ×2. Cada segundo vivo em combate dá uma carga de +2% de dano mínimo. Morrer ou trocar de combate remove as cargas."},
+    {"key":"N71.detail","text":"Vitalidade e destreza ×2. Cada segundo vivo em combate dá uma carga de +2% de dano mínimo. Morrer ou trocar de combate remove as cargas."},
+    {"key":"N71.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N71.vit","text":"Aço em brasa"},
+    {"key":"N71.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N71.dex","text":"Aço em brasa"},
+    {"key":"N71.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N72","text":"Placa reserva"},
+    {"key":"N72.description","text":"Vitalidade ×2. No início do combate, o herói recebe uma barreira de 15% dos PV máximos por 5 s. Enquanto ela durar, o dano máximo ×2."},
+    {"key":"N72.detail","text":"Vitalidade ×2. No início do combate, o herói recebe uma barreira de 15% dos PV máximos por 5 s. Enquanto ela durar, o dano máximo ×2."},
+    {"key":"N72.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N72.vit","text":"Placa reserva"},
+    {"key":"N72.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N73","text":"Proteção contra veneno"},
+    {"key":"N73.description","text":"Vitalidade ×5 e agilidade ×0,5. Com uma barreira ativa, o dano recebido de inimigos é reduzido em 50% antes da absorção."},
+    {"key":"N73.detail","text":"Vitalidade ×5 e agilidade ×0,5. Com uma barreira ativa, o dano recebido de inimigos é reduzido em 50% antes da absorção."},
+    {"key":"N73.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N73.vit","text":"Proteção contra veneno"},
+    {"key":"N73.vit.format","text":"VIT ×{magnitude}"},
+    {"key":"N73.agi","text":"Proteção contra veneno"},
+    {"key":"N73.agi.format","text":"AGI ×{magnitude}"},
+    {"key":"N74","text":"Rastro limpo"},
+    {"key":"N74.description","text":"Precisão ×2. Três acertos normais seguidos dão +35% de esquiva por 3 s. Um erro normal zera a sequência. Acertos não contam durante o bônus."},
+    {"key":"N74.detail","text":"Precisão ×2. Três acertos normais seguidos dão +35% de esquiva por 3 s. Um erro normal zera a sequência. Acertos não contam durante o bônus."},
+    {"key":"N74.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N74.accuracy","text":"Rastro limpo"},
+    {"key":"N74.accuracy.format","text":"Precisão ×{magnitude}"},
+    {"key":"N74.evasion","text":"Rastro limpo"},
+    {"key":"N74.evasion.format","text":"Evasão ×{magnitude}"},
+    {"key":"N75","text":"Caça às sombras"},
+    {"key":"N75.description","text":"Acertos normais causam o dobro de dano antes do bloqueio se a esquiva do alvo for maior que a precisão do herói no momento do acerto."},
+    {"key":"N75.detail","text":"Acertos normais causam o dobro de dano antes do bloqueio se a esquiva do alvo for maior que a precisão do herói no momento do acerto."},
+    {"key":"N75.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N76","text":"Pulso firme"},
+    {"key":"N76.description","text":"Se o herói não perder PV nos primeiros 3 s, os quatro atributos principais ×2 até a primeira perda de PV ou o fim do combate."},
+    {"key":"N76.detail","text":"Se o herói não perder PV nos primeiros 3 s, os quatro atributos principais ×2 até a primeira perda de PV ou o fim do combate."},
+    {"key":"N76.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N77","text":"Cicatrizes calejadas"},
+    {"key":"N77.description","text":"Ao cair abaixo de 30% dos PV, a regeneração ×10 por 5 s. A morte remove o efeito. Trocar de combate mantém o tempo restante."},
+    {"key":"N77.detail","text":"Ao cair abaixo de 30% dos PV, a regeneração ×10 por 5 s. A morte remove o efeito. Trocar de combate mantém o tempo restante."},
+    {"key":"N77.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N77.regen","text":"Cicatrizes calejadas"},
+    {"key":"N77.regen.format","text":"Regeneração ×{magnitude}"},
+    {"key":"N78","text":"Mudança de ritmo"},
+    {"key":"N78.description","text":"A primeira lentidão inimiga tem efeito total. Quando ela termina ou é removida, a frequência de ataque aumenta 35% por 3 s."},
+    {"key":"N78.detail","text":"A primeira lentidão inimiga tem efeito total. Quando ela termina ou é removida, a frequência de ataque aumenta 35% por 3 s."},
+    {"key":"N78.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N78.rhythm","text":"Mudança de ritmo"},
+    {"key":"N78.rhythm.format","text":"Frequência de ataque ×{magnitude}"},
+    {"key":"N79","text":"Ferida selada"},
+    {"key":"N79.description","text":"Força ×2. Depois que um inimigo recuperar 10% dos PV máximos no total, o próximo acerto normal reduz em 90% a cura recebida até o fim do combate. Uma vez por alvo."},
+    {"key":"N79.detail","text":"Força ×2. Depois que um inimigo recuperar 10% dos PV máximos no total, o próximo acerto normal reduz em 90% a cura recebida até o fim do combate. Uma vez por alvo."},
+    {"key":"N79.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N79.str","text":"Ferida selada"},
+    {"key":"N79.str.format","text":"STR ×{magnitude}"},
+    {"key":"N80","text":"Bônus de conjunto?"},
+    {"key":"N80.description","text":"Com pelo menos seis itens equipados, cada atributo principal com um afixo comum em todos eles ×3. Se três atributos coincidirem, os três ×5."},
+    {"key":"N80.detail","text":"Com pelo menos seis itens equipados, cada atributo principal com um afixo comum em todos eles ×3. Se três atributos coincidirem, os três ×5."},
+    {"key":"N80.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N81","text":"Vovô, vista as calças"},
+    {"key":"N81.description","text":"Com menos de dois itens equipados, agilidade e destreza ×3."},
+    {"key":"N81.detail","text":"Com menos de dois itens equipados, agilidade e destreza ×3."},
+    {"key":"N81.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N82","text":"Contrato de velocidade"},
+    {"key":"N82.description","text":"Vencer em até 2 s sem morrer dá EXP ×1,8 e dobra a chance de obter um item nesse combate."},
+    {"key":"N82.detail","text":"Vencer em até 2 s sem morrer dá EXP ×1,8 e dobra a chance de obter um item nesse combate."},
+    {"key":"N82.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N83","text":"Segundo fôlego"},
+    {"key":"N83.description","text":"Destreza ×2. Quando um chefe cai abaixo de 50% dos PV pela primeira vez, o herói vivo ganha +20% de frequência de ataque e regeneração por 5 s."},
+    {"key":"N83.detail","text":"Destreza ×2. Quando um chefe cai abaixo de 50% dos PV pela primeira vez, o herói vivo ganha +20% de frequência de ataque e regeneração por 5 s."},
+    {"key":"N83.unlock","text":"Desbloqueie o modo Infinito."},
+    {"key":"N83.dex","text":"Segundo fôlego"},
+    {"key":"N83.dex.format","text":"DEX ×{magnitude}"},
+    {"key":"N83.frequency","text":"Segundo fôlego"},
+    {"key":"N83.frequency.format","text":"Frequência de ataque ×{magnitude}"},
+    {"key":"N83.regen","text":"Segundo fôlego"},
+    {"key":"N83.regen.format","text":"Regeneração ×{magnitude}"},
+    {"key":"N84","text":"Saúde perdida"},
+    {"key":"N84.description","text":"Vitalidade ×20. Ao cair abaixo de 80% dos PV, a vitalidade passa a ×0,2 até o fim do combate ou a morte."},
+    {"key":"N84.detail","text":"Vitalidade ×20. Ao cair abaixo de 80% dos PV, a vitalidade passa a ×0,2 até o fim do combate ou a morte."},
+    {"key":"N85","text":"Largada baixa"},
+    {"key":"N85.description","text":"Agilidade ×3. Sua frequência de ataque é ×0,5 nos primeiros 3 s de cada combate. Depois disso, Força ×2 até o fim do combate."},
+    {"key":"N85.detail","text":"Agilidade ×3. Sua frequência de ataque é ×0,5 nos primeiros 3 s de cada combate. Depois disso, Força ×2 até o fim do combate."},
+    {"key":"N85.unlock","text":"Alcance 10 ataques por segundo."},
+    {"key":"N85.agi","text":"Largada baixa"},
+    {"key":"N85.agi.format","text":"Agilidade ×{magnitude}."},
+    {"key":"N86","text":"Defesa ágil"},
+    {"key":"N86.description","text":"Agilidade ×2. Após 20 esquivas consecutivas, ganhe uma barreira equivalente a 10% dos seus PV máximos. Esse poder pode acumular uma barreira de até 50% dos seus PV máximos. Um acerto recebido reinicia a sequência."},
+    {"key":"N86.detail","text":"Agilidade ×2. Após 20 esquivas consecutivas, ganhe uma barreira equivalente a 10% dos seus PV máximos. Esse poder pode acumular uma barreira de até 50% dos seus PV máximos. Um acerto recebido reinicia a sequência."},
+    {"key":"N86.unlock","text":"Esquive de 40 ataques seguidos. A sequência é mantida entre combates."},
+    {"key":"N86.agi","text":"Defesa ágil"},
+    {"key":"N86.agi.format","text":"Agilidade ×{magnitude}."},
+    {"key":"N87","text":"Ritmo esquivo"},
+    {"key":"N87.description","text":"Agilidade ×2. Após 3 s em combate sem perder PV, sua frequência de ataque aumenta 20%. Perder PV remove o bônus e reinicia a contagem."},
+    {"key":"N87.detail","text":"Agilidade ×2. Após 3 s em combate sem perder PV, sua frequência de ataque aumenta 20%. Perder PV remove o bônus e reinicia a contagem."},
+    {"key":"N87.unlock","text":"Passe 10 s em combate sem perder PV. A contagem é mantida entre combates."},
+    {"key":"N87.agi","text":"Ritmo esquivo"},
+    {"key":"N87.agi.format","text":"Agilidade ×{magnitude}."},
+    {"key":"state.end.hp_loss","text":"Até perder PV"},
+    {"key":"N84.unlock","text":"Desbloqueie o modo Infinito."},
     {"key":"N69.bossProgress","text":"Supervisor da pedreira {count}/1"},
     {"key": "r03.total.multiplier", "text": "Multiplicador total"},
     {"key":"shop.product.auto-sell.name","text":"Venda automática"},

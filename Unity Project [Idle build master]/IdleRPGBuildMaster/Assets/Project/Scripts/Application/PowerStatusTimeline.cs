@@ -4,33 +4,48 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
+    internal static class MoltWard
+    {
+        internal const string Counter = "molt.wards";
+
+        internal static bool Consume(ActorState actor)
+        {
+            if (!actor.PowerCounters.TryGetValue(Counter, out var count) || count <= 0) return false;
+            actor.PowerCounters[Counter] = count - 1;
+            return true;
+        }
+    }
+
     public static partial class CombatTimeline
     {
         private sealed partial class OrdinaryAttackHandler
         {
-            private const string DeftHandCharge = "N68.focus";
+            private const string DeftHandCharge = EffectDefinition.DeftHandBuff;
 
             private void UpdateDeftHand(ActorState attacker, bool hit)
             {
                 if (!_combat.Active || attacker.Life != ActorLifeState.Alive || !OwnerHas(attacker, "N68")) return;
-                if (hit)
-                {
-                    ApplyStat(new ContentId(DeftHandCharge), attacker, attacker);
-                    return;
-                }
-
                 EffectInstanceState nextToExpire = null;
+                int charges = 0;
                 foreach (var effect in _combat.Effects)
                 {
                     if (effect.OwnerActorId != attacker.InstanceId || effect.DefinitionId.Value != DeftHandCharge) continue;
+                    charges += effect.Stacks;
                     int order = nextToExpire == null ? -1 : effect.ExpiresAt.CompareTo(nextToExpire.ExpiresAt);
                     if (order < 0 || (order == 0 && effect.InstanceId < nextToExpire.InstanceId))
                         nextToExpire = effect;
+                }
+                if (hit && charges < EffectDefinition.DeftHandStackLimit)
+                {
+                    ApplyStat(new ContentId(DeftHandCharge), attacker, attacker);
+                    return;
                 }
                 if (nextToExpire == null) return;
                 var before = ResolveStats(_stats, attacker, _combat);
                 RemoveTimed(nextToExpire);
                 Transition(attacker, before, ResolveStats(_stats, attacker, _combat));
+                if (hit && charges <= EffectDefinition.DeftHandStackLimit)
+                    ApplyStat(new ContentId(DeftHandCharge), attacker, attacker);
             }
 
             private void StackKineticStrike(ActorState attacker)
@@ -58,30 +73,39 @@ namespace IBM.Application
                 if(!attacker.IsHero){FinishEnemyPowerAttack(attacker);return;}
                 if (attacker.Life != ActorLifeState.Alive) return;
                 if (!_combat.FuryLifeBroken) _combat.FuryEligibleAttacks = Math.Min(20,_combat.FuryEligibleAttacks+1);
-                if (!_combat.Active || !Has("N67")) return;
+                if (!Has("N67")) return;
                 EffectInstanceState oldest = null;
                 int count = 0;
                 foreach (var active in _combat.Effects)
                 {
-                    if (active.DefinitionId.Value != "N67.fury") continue;
+                    if (active.OwnerActorId != attacker.InstanceId || active.DefinitionId.Value != EffectDefinition.BattleFuryBuff) continue;
                     count++;
                     if (oldest == null || active.InstanceId < oldest.InstanceId) oldest = active;
                 }
                 if (count == 10) RemoveTimed(oldest);
-                ApplyStat(new ContentId("N67.fury"),attacker,attacker);
+                ApplyStat(new ContentId(EffectDefinition.BattleFuryBuff),attacker,attacker);
             }
 
             private ContentCatalog Abilities => (_attackModifiers as CatalogAttackModifierPolicy)?.Content;
             private bool EnemyTrait(ActorState actor,string tag) => !actor.IsHero && Abilities != null &&
                 Abilities.Enemies.TryGetValue(actor.DefinitionId,out var enemy) && GameSession.EnemyHasTag(enemy,tag);
 
-            private bool Positive(EffectInstanceState active)
+            private bool Positive(EffectInstanceState active) => Positive(Abilities?.Effects[active.DefinitionId]);
+
+            private static bool Positive(EffectDefinition definition)
             {
-                if (Abilities == null) return false;
-                var definition = Abilities.Effects[active.DefinitionId];
-                return definition.Operation == EffectOperation.ModifyStat &&
+                return definition != null && definition.Operation == EffectOperation.ModifyStat && definition.Basis != EffectBasis.IncomingDamage &&
                     (definition.StatKind == StatModifierKind.Multiplier ? definition.Magnitude.CompareTo(GameNumber.One) > 0 :
                      definition.Magnitude.CompareTo(GameNumber.Zero) > 0);
+            }
+
+            private bool WardBlocks(ActorState source, ActorState target, ContentId effect) =>
+                source.IsHero != target.IsHero && Abilities != null && !Positive(Abilities.Effects[effect]) && MoltWard.Consume(target);
+
+            private void AddMoltWard(ActorState actor, ScheduledEvent tick)
+            {
+                actor.PowerCounters[MoltWard.Counter] = Math.Min(3, EC(actor, MoltWard.Counter) + 1);
+                ScheduleTick(actor.IsHero ? "N17" : "enemy.N17", actor, tick.Due.Add(SimDuration.FromSeconds(5)));
             }
 
             private EffectInstanceState ApplyTimed(ContentId id, ActorState source, ActorState owner)
@@ -105,18 +129,11 @@ namespace IBM.Application
             private void ObserveTimed(ActorState source, ActorState owner, EffectInstanceState applied)
             {
                 if (Abilities == null) return;
-                if (source.IsHero && Has("N19") && !_combat.EchoSpent && applied.DefinitionId.Value != "N64.charge" && applied.DefinitionId.Value != "N67.fury" &&
-                    applied.DefinitionId.Value != DeftHandCharge && applied.DefinitionId.Value != EffectDefinition.KineticStrikeBuff)
-                {
-                    _combat.EchoSpent = true;
-                    _combat.EchoEffect = applied.DefinitionId;
-                    _combat.EchoTarget = owner.InstanceId;
-                    ScheduleTick("N19",source,_scheduler.Now.Add(SimDuration.FromSeconds(2)));
-                }
-                if (owner.IsHero) ObserveBuffStack(owner);else ObserveEnemyBuffs(source,owner,applied);
+                if (!Positive(applied)) ScheduleDebuffEcho(source,owner,applied.DefinitionId.Value);
+                if (owner.IsHero) ObserveBuffStack(owner);else ObserveEnemyBuffs(owner);
             }
 
-            private void ObserveBuffStack(ActorState owner)
+            private bool ObserveBuffStack(ActorState owner)
             {
                 var buffs = _combat.Effects.FindAll(e => e.OwnerActorId == owner.InstanceId && Positive(e));
                 if (buffs.Count + _combat.FeastExpiries.Count >= 3)
@@ -130,39 +147,93 @@ namespace IBM.Application
                     if (_combat.FeastExpiries.Count > 0) kinds.Add((CombatStat.Vitality,EffectBasis.Authored));
                     if (kinds.Count >= 3) _combat.BuffTrio = true;
                 }
-                if (buffs.Count + _combat.FeastExpiries.Count < 5 || !Has("N16")) return;
+                int harvest = HarvestBonus(owner).IsZero ? 0 : 1;
+                if (buffs.Count + _combat.FeastExpiries.Count + harvest < 5 || !Has("N16")) return false;
                 _combat.FeastExpiries.Clear();
+                owner.PowerCounters.Remove("harvest.until");
+                owner.PowerAmounts.Remove("harvest");
                 foreach (var buff in buffs) RemoveTimed(buff);
                 foreach (var actor in _combat.Actors)
                     if (!actor.IsHero && actor.Life == ActorLifeState.Alive)
-                        StunActor(actor,SimDuration.FromSeconds(3));
+                        StunActor(actor,SimDuration.FromSeconds(3),source:owner);
+                return true;
             }
 
-            private void ReplayEcho(ActorState hero)
+            private bool replayingDebuff;
+
+            private void ScheduleDebuffEcho(ActorState source, ActorState target, string effect, GameNumber amount = default)
             {
-                if (hero.Life != ActorLifeState.Alive || string.IsNullOrEmpty(_combat.EchoEffect.Value)) return;
-                var recipient = _combat.Actors.Find(a => a.InstanceId == _combat.EchoTarget && a.Life == ActorLifeState.Alive);
-                if (recipient == null) return;
-                var effect = Abilities.Effects[_combat.EchoEffect];
-                if (effect.Operation == EffectOperation.ApplyStatus) StunActor(recipient,effect.Duration);
-                else if (effect.Operation == EffectOperation.ModifyStat) ApplyStat(effect.Id,hero,recipient);
-                else if (effect.Operation == EffectOperation.RepeatAttack) ApplyCounterAttack(hero,recipient,_scheduler);
-                else if (effect.Operation == EffectOperation.DealDamage) ApplyPacket(effect.Id,hero,recipient,_combat.EchoDamage);
+                if (replayingDebuff || source.IsHero == target.IsHero || !OwnerHas(source,"N19") ||
+                    target.Life != ActorLifeState.Alive || target.Hp.IsZero) return;
+                var owner = source.IsHero ? target : source;
+                var tick = _scheduler.Schedule(_scheduler.Now.Add(SimDuration.FromSeconds(2)),_attackPriority,
+                    ScheduledEventKind.PeriodicTick,new InstanceId(owner.InstanceId),1,
+                    new ContentId((source.IsHero ? "N19." : "enemy.N19.") + effect));
+                if (!amount.IsZero) owner.PowerAmounts["echo.packet." + tick.Sequence] = amount;
             }
 
-            private void ObserveActionEcho(ContentId effect, ActorState hero, ActorState target, GameNumber damage)
+            private void ReplayDebuff(ActorState source, ActorState target, string effect, ScheduledEvent tick)
             {
-                if(!hero.IsHero){EnemyEcho(effect,hero,target,damage);return;}
-                if (!Has("N19") || _combat.EchoSpent) return;
-                _combat.EchoSpent = true; _combat.EchoEffect = effect; _combat.EchoTarget = target.InstanceId; _combat.EchoDamage = damage;
-                ScheduleTick("N19",hero,_scheduler.Now.Add(SimDuration.FromSeconds(2)));
+                var owner = source.IsHero ? target : source;
+                var key = "echo.packet." + tick.Sequence;
+                var packet = EA(owner,key);
+                owner.PowerAmounts.Remove(key);
+                if (source.Life != ActorLifeState.Alive || target.Life != ActorLifeState.Alive ||
+                    !OwnerHas(source,"N19") || source.SilencedUntil.CompareTo(_scheduler.Now)>0) return;
+                replayingDebuff = true;
+                try
+                {
+                    if (effect == "silence") ApplySilence(source,target);
+                    else if (effect == "bleed") ApplyBleed(source,target,packet);
+                    else if (Abilities.Effects.TryGetValue(new ContentId(effect),out var definition))
+                    {
+                        if (definition.Basis == EffectBasis.IncomingDamage) RefreshStat(effect,source,target);
+                        else if (definition.Operation == EffectOperation.ModifyStat && !Positive(definition)) ApplyStat(definition.Id,source,target);
+                        else if (definition.Operation == EffectOperation.ApplyStatus)
+                        {
+                            var duration = definition.Duration;
+                            if (!target.IsHero)
+                                duration = new SimDuration(checked((long)Math.Round(duration.Microseconds *
+                                    Abilities.Enemies[target.DefinitionId].StunDurationMultiplier,MidpointRounding.AwayFromZero)));
+                            StunActor(target,duration,source:source);
+                        }
+                    }
+                }
+                finally { replayingDebuff = false; }
+            }
+
+            private void ApplySilence(ActorState source, ActorState target)
+            {
+                if (MoltWard.Consume(target)) return;
+                target.SilencedUntil = _scheduler.Now.Add(SimDuration.FromSeconds(10));
+                ScheduleDebuffEcho(source,target,"silence");
+            }
+
+            private void ApplyBleed(ActorState source, ActorState target, GameNumber packet)
+            {
+                if (packet.IsZero || MoltWard.Consume(target)) return;
+                var due = _scheduler.Now.Add(SimDuration.FromSeconds(1));
+                if (source.IsHero)
+                {
+                    target.BleedPacket = packet;
+                    target.BleedTicks = 3;
+                    ReplaceTick("N40",target,due);
+                }
+                else
+                {
+                    source.PowerAmounts["bleed"] = packet;
+                    source.PowerCounters["bleed.left"] = 3;
+                    ReplaceTick("enemy.N40",source,due);
+                }
+                ScheduleDebuffEcho(source,target,"bleed",packet);
             }
 
             private void CutEnemyBuff(ActorState target)
             {
                 EffectInstanceState longest = null;
                 foreach (var effect in _combat.Effects)
-                    if (effect.OwnerActorId == target.InstanceId && Positive(effect) && (longest == null ||
+                    if (effect.OwnerActorId == target.InstanceId &&
+                        effect.DefinitionId.Value != EffectDefinition.ReturningFuryBuff && Positive(effect) && (longest == null ||
                         effect.ExpiresAt.CompareTo(longest.ExpiresAt) > 0 || effect.ExpiresAt.Equals(longest.ExpiresAt) && effect.InstanceId < longest.InstanceId))
                         longest = effect;
                 if (longest == null) return;
@@ -185,20 +256,27 @@ namespace IBM.Application
                 var debuffs = _combat.Effects.FindAll(e => e.OwnerActorId == enemy.InstanceId && e.SourceActorId == hero.InstanceId &&
                     !Positive(e) && e.ExpiresAt.CompareTo(_scheduler.Now) > 0);
                 int statusCount = debuffs.Count + (enemy.StunnedUntil.CompareTo(_scheduler.Now)>0 ? 1 : 0) +
-                    (enemy.SilencedUntil.CompareTo(_scheduler.Now)>0 ? 1 : 0) + (enemy.BleedTicks>0 ? 1 : 0) +
-                    (enemy.PoisonUntil.CompareTo(_scheduler.Now)>0 ? 1 : 0);
+                    (enemy.SilencedUntil.CompareTo(_scheduler.Now)>0 ? 1 : 0) + (enemy.BleedTicks>0 ? 1 : 0);
                 if (statusCount >= 3) _combat.MarkedDeaths = Math.Min(2,_combat.MarkedDeaths + 1);
                 if (!enemy.MarkedByHero || !Has("N18") || statusCount == 0 || !_combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Alive)) return;
                 var next = Find(_targets.ChooseTarget(hero,_combat.Actors));
                 var before = ResolveStats(_stats,next,_combat);
-                foreach (var debuff in debuffs) debuff.OwnerActorId = next.InstanceId;
-                if (enemy.SilencedUntil.CompareTo(next.SilencedUntil)>0) next.SilencedUntil = enemy.SilencedUntil;
-                if (enemy.StunnedUntil.CompareTo(_scheduler.Now)>0) StunActor(next,new SimDuration(enemy.StunnedUntil.Microseconds-_scheduler.Now.Microseconds));
-                if (enemy.PoisonUntil.CompareTo(_scheduler.Now)>0 && enemy.PoisonUntil.CompareTo(next.PoisonUntil)>0)
+                foreach (var debuff in debuffs)
                 {
-                    next.PoisonUntil = enemy.PoisonUntil; next.RegenAnchorHp = next.Hp; next.RegenAnchorAt = _scheduler.Now;
-                    ReplaceTick("N62",next,next.PoisonUntil);
+                    if (debuff.DefinitionId.Value == EffectDefinition.AcidShellDebuff ||
+                        Abilities.Effects[debuff.DefinitionId].Basis == EffectBasis.IncomingDamage)
+                    {
+                        var existing = _combat.Effects.Find(e => e.OwnerActorId == next.InstanceId && e.DefinitionId == debuff.DefinitionId);
+                        if (existing != null)
+                        {
+                            if (existing.ExpiresAt.CompareTo(debuff.ExpiresAt) >= 0) { RemoveTimed(debuff); continue; }
+                            RemoveTimed(existing);
+                        }
+                    }
+                    debuff.OwnerActorId = next.InstanceId;
                 }
+                if (enemy.SilencedUntil.CompareTo(next.SilencedUntil)>0) next.SilencedUntil = enemy.SilencedUntil;
+                if (enemy.StunnedUntil.CompareTo(_scheduler.Now)>0) StunActor(next,new SimDuration(enemy.StunnedUntil.Microseconds-_scheduler.Now.Microseconds),source:hero);
                 if (enemy.BleedTicks>0)
                 {
                     foreach (var pending in _scheduler.CapturePending())
@@ -215,23 +293,23 @@ namespace IBM.Application
 
             private void ObserveStun(ActorState hero,ActorState enemy,DerivedStats enemyStats)
             {
-                var until = enemy.StunnedUntil;
+                long oldRevision = enemy.AttackClockRevision;
                 long remaining = Math.Max(0,enemy.NextAttackAt.Microseconds-_scheduler.Now.Microseconds);
                 _onHitControl.OnHeroHit(_combat,_scheduler,enemy,enemyStats,_random,_attackPriority);
-                if (enemy.StunnedUntil.CompareTo(until) <= 0) return;
+                if (enemy.AttackClockRevision == oldRevision) return;
                 _combat.StunnedBoss = true;
                 if (remaining > 0 && _combat.Effects.Exists(e => e.OwnerActorId == enemy.InstanceId && Positive(e))) enemy.InterruptedBuff = true;
-                if (Has("N08")) _combat.InterceptCredit = checked((long)Math.Round(remaining*Tune("N08.intercept").ToBoundedDouble()));
-                if (Has("N19") && !_combat.EchoSpent && Abilities.Effects.ContainsKey(new ContentId("P005.stun")))
-                    ObserveActionEcho(new ContentId("P005.stun"),hero,enemy,GameNumber.Zero);
+                if (Has("N08")) RefreshStat("N08.vulnerable",hero,enemy);
+                ScheduleDebuffEcho(hero,enemy,"P005.stun");
             }
 
-            private void StunActor(ActorState actor,SimDuration duration)
+            private void StunActor(ActorState actor,SimDuration duration, bool wardChecked = false, ActorState source = null)
             {
                 var until = _scheduler.Now.Add(duration);
                 if (actor.StunnedUntil.CompareTo(until) >= 0) return;
-                if(!actor.IsHero&&OwnerHas(actor,"N37")&&EC(actor,"stun.repaid")==0&&actor.NextAttackAt.CompareTo(until)<=0){actor.PowerCounters["stun.repaid"]=1;long step=CombatMath.AttackInterval(ResolveStats(_stats,actor,_combat)).Microseconds;actor.PowerCounters["repay"]=1+(until.Microseconds-Math.Max(_scheduler.Now.Microseconds,actor.NextAttackAt.Microseconds))/step;EnemyTick(actor,"N37",until);}
+                if (!wardChecked && MoltWard.Consume(actor)) return;
                 actor.StunnedUntil = until;
+                if (source != null && OwnerHas(source,"N08")) RefreshStat("N08.vulnerable",source,actor);
                 _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack && e.Owner.Value == actor.InstanceId);
                 actor.AttackClockRevision++;
                 actor.NextAttackAt = until.Add(CombatMath.AttackInterval(ResolveStats(_stats,actor,_combat)));
@@ -241,28 +319,18 @@ namespace IBM.Application
             private void TryEnemyStun(ActorState source,ActorState hero)
             {
                 if (source.StunSpent || !EnemyTrait(source,"stun-on-hit")) return;
-                source.StunSpent = true; _combat.HeroStunned = true;
-                var duration = SimDuration.FromSeconds(1);
-                var until = _scheduler.Now.Add(duration);
-                if (Has("N37") && !_combat.RetaliationSpent && hero.NextAttackAt.CompareTo(until) <= 0)
-                {
-                    _combat.RetaliationSpent = true;
-                    long interval = CombatMath.AttackInterval(ResolveStats(_stats,hero,_combat)).Microseconds;
-                    _combat.RepayRemaining = checked((int)(1 + (until.Microseconds - Math.Max(hero.NextAttackAt.Microseconds,_scheduler.Now.Microseconds)) / interval));
-                    ReplaceTick("N37",hero,until);
-                }
-                StunActor(hero,duration);
+                source.StunSpent = true;
+                if (MoltWard.Consume(hero)) return;
+                _combat.HeroStunned = true;
+                StunActor(hero,SimDuration.FromSeconds(1),wardChecked:true,source:source);
             }
 
             private void OnRealRevival(ActorState hero)
             {
                 var hostile = _combat.Effects.Find(e => e.OwnerActorId == hero.InstanceId && e.SourceActorId != hero.InstanceId && !Positive(e));
                 if (hostile != null) _combat.RevivedWeakened = true;
-                if (!Has("N17") || _combat.Molts >= 2) return;
-                var before = ResolveStats(_stats,hero,_combat);
-                _combat.Molts++;
-                if (hostile != null) RemoveTimed(hostile);
-                Transition(hero,before,ResolveStats(_stats,hero,_combat));
+                if (Has("N17"))
+                    ReplaceTick("N17",hero,_scheduler.Now.Add(SimDuration.FromSeconds(5)));
             }
 
             private void ApplyEnemyMirror(ActorState hero,ActorState enemy,DamageResolution hit)
@@ -271,7 +339,11 @@ namespace IBM.Application
                 var ratio = Has("N58") ? GameNumber.Create(25,-3) : GameNumber.Create(1,-1);
                 var damage = Mitigate(enemy,hero,hit.ResolvedDamage.Multiply(ratio),false);
                 var previous = hero.Hp;
-                hero.Hp = PreventDeath(hero,GameNumber.Max(GameNumber.Zero,hero.Hp.Subtract(damage)));
+                var proposed = GameNumber.Max(GameNumber.Zero, hero.Hp.Subtract(damage));
+                hero.Hp = HasAnyBarrier(hero) && (Has("N72") || Has("N73"))
+                    ? ProtectHero(hero, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed,
+                        GameNumber.Min(previous, damage), false), damage)).Damage.FinalHp
+                    : PreventDeath(hero, proposed);
                 hero.RegenAnchorAt = _scheduler.Now; hero.RegenAnchorHp = hero.Hp;
                 if (previous.CompareTo(hero.Hp) > 0)
                     RecordVital(new CombatVitalFact(hero.InstanceId,previous.Subtract(hero.Hp),false,true,CombatEventOrigin.Reactive));

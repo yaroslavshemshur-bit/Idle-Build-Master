@@ -110,12 +110,17 @@ namespace IBM.Domain
     public enum EffectTrigger { Passive, OnAttack, OnHit, OnMiss, OnCrit, OnKill, OnDamageDealt, OnIncomingAttack, OnHitTaken, OnBlock, OnEvade, OnDamageTaken, OnDeath, OnRevive, OnEncounterStart, OnEnemyDeath, OnEncounterWin, CombatCondition }
 
     public enum EffectRecipient { Legacy, Hero, HitTarget, IncomingSource, PrimaryEnemy, Caster }
-    public enum EffectBasis { Authored, PrimaryMissingHp, ResolvedDamage, RecipientMitigatedDamage, MaxDamage, AttackFrequency }
+    public enum EffectBasis { Authored, PrimaryMissingHp, ResolvedDamage, RecipientMitigatedDamage, MaxDamage, AttackFrequency, BlockAbsorption, IncomingDamage }
 
     public sealed class EffectDefinition
     {
         public const string KineticStrikeBuff = "N52.kinetic";
-        public const int KineticStrikeStackLimit = 15;
+        public const string ReturningFuryBuff = "N61.tempo";
+        public const string AcidShellDebuff = "N57.acid";
+        public const string DeftHandBuff = "N68.focus";
+        public const string BattleFuryBuff = "N67.fury";
+        public const int DeftHandStackLimit = 50;
+        public const int KineticStrikeStackLimit = 25;
 
         public StatModifier AuthoredModifier { get; }
         public GameNumber AdditiveMultiplier(int stacks) =>

@@ -20,14 +20,22 @@ namespace IBM.Tests.EditMode
 
         private sealed class Rolls : IRandomStream
         {
-            private readonly double rarity;
+            private readonly ItemRarity rarity;
             private readonly Queue<uint> picks;
-            public Rolls(double rarity, params uint[] picks)
+            private int unitDraw;
+            public readonly List<uint> Bounds = new List<uint>();
+            public Rolls(ItemRarity rarity, params uint[] picks)
             { this.rarity = rarity; this.picks = new Queue<uint>(picks); }
-            public double NextUnitDouble() => rarity;
+            public double NextUnitDouble()
+            {
+                int draw = unitDraw++;
+                // Skip uniqueness, then accept only the requested color in the rare-to-common cascade.
+                return draw == (int)ItemRarity.Godlike - (int)rarity + 1 ? 0d : .99d;
+            }
             public uint NextUInt32() => throw new InvalidOperationException("Unexpected raw draw.");
             public uint NextBounded(uint bound)
             {
+                Bounds.Add(bound);
                 uint pick = picks.Dequeue();
                 if (pick >= bound) throw new InvalidOperationException("Invalid test draw.");
                 return pick;
@@ -44,7 +52,7 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
-        public void PercentageAffixesUseTheReachableEightLocationRangeAndCap()
+        public void PrimaryPercentageAffixesContinueGrowingBeyondTheCampaign()
         {
             var production = Production();
             var top = production.Content.RewardProfiles[Id("location-08.encounter-100")].Rolls[0];
@@ -55,29 +63,88 @@ namespace IBM.Tests.EditMode
                 var id = Id("affix." + name + "-percent");
                 Assert.That(generator.ResolveAffix(id, 1).Amount, Is.EqualTo(GameNumber.Parse("102", "-2")));
                 Assert.That(generator.ResolveAffix(id, 560).Amount, Is.EqualTo(GameNumber.Parse("15", "-1")));
-                Assert.That(generator.ResolveAffix(id, 1000).Amount, Is.EqualTo(GameNumber.Parse("15", "-1")));
+                Assert.That(generator.ResolveAffix(id, 1000).Amount, Is.EqualTo(GameNumber.Parse("18778", "-4")));
                 Assert.That(generator.ResolveAffix(id, 280).Amount.CompareTo(GameNumber.One), Is.GreaterThan(0));
                 Assert.That(generator.ResolveAffix(id, 280).Kind, Is.EqualTo(StatModifierKind.Multiplier));
             }
         }
 
-        [TestCase(.25, 1, 5)]
-        [TestCase(.75, 2, 15)]
-        [TestCase(.90, 3, 30)]
-        [TestCase(.97, 4, 45)]
-        [TestCase(.995, 5, 60)]
-        [TestCase(.9995, 6, 75)]
-        public void MultiplierChanceIncreasesWithRarityAndHasExactBoundary(double draw, int rarity, int chance)
+        [TestCase(ItemRarity.Common, 5)]
+        [TestCase(ItemRarity.Uncommon, 15)]
+        [TestCase(ItemRarity.Rare, 30)]
+        [TestCase(ItemRarity.Epic, 45)]
+        [TestCase(ItemRarity.Legendary, 60)]
+        [TestCase(ItemRarity.Godlike, 75)]
+        public void MultiplierChanceIncreasesWithRarityAndHasExactBoundary(ItemRarity rarity, int chance)
         {
             var production = Production();
             var generator = new ProceduralGearGenerator(production.Content, production.Balance);
             var roll = production.Content.RewardProfiles[Id("location-08.encounter-100")].Rolls[0];
-            var passed = generator.Generate(Id("procedural-weapon"), roll, new Rolls(draw, 0, (uint)(chance - 1), 0, 0));
-            Assert.That((int)passed.Rarity, Is.EqualTo(rarity));
+            int slots = EquipmentAffixRules.Count(rarity);
+            var firstOnly = slots == 1
+                ? new Rolls(rarity, 0, (uint)(chance - 1), 0)
+                : new Rolls(rarity, 0, (uint)(chance - 1), (uint)chance, 0, 0);
+            var passed = generator.Generate(Id("procedural-weapon"), roll, firstOnly);
+            Assert.That(passed.Rarity, Is.EqualTo(rarity));
             Assert.That(passed.AffixIds.Count(id => production.Content.Affixes[id].Multiplier), Is.EqualTo(1));
-            var failed = generator.Generate(Id("procedural-weapon"), roll, new Rolls(draw, 0, (uint)chance, 0, 0));
+            var firstFailed = new Rolls(rarity, 0, (uint)chance, 0, 0);
+            var failed = generator.Generate(Id("procedural-weapon"), roll, firstFailed);
             Assert.That(failed.AffixIds.Count(id => production.Content.Affixes[id].Multiplier), Is.Zero);
-            Assert.That(failed.AffixIds.Length, Is.EqualTo(EquipmentAffixRules.Count((ItemRarity)rarity)));
+            Assert.That(failed.AffixIds.Length, Is.EqualTo(slots));
+            Assert.That(firstFailed.Bounds.Where(bound => bound >= 100), Is.EqualTo(new uint[] { 100 }));
+        }
+
+        [TestCase(ItemRarity.Rare, 30)]
+        [TestCase(ItemRarity.Epic, 45)]
+        [TestCase(ItemRarity.Legendary, 60)]
+        [TestCase(ItemRarity.Godlike, 75)]
+        public void FurtherPercentageAffixesHaveExactConditionalChances(ItemRarity rarity, int chance)
+        {
+            var production = Production();
+            var generator = new ProceduralGearGenerator(production.Content, production.Balance);
+            var roll = production.Content.RewardProfiles[Id("location-08.encounter-100")].Rolls[0];
+            int slots = EquipmentAffixRules.Count(rarity);
+            var threshold = (uint)chance;
+            var secondPass = slots == 2
+                ? new Rolls(rarity, 0, 0, threshold - 1, 0, 0)
+                : new Rolls(rarity, 0, 0, threshold - 1, threshold, 0, 0);
+            var two = generator.Generate(Id("procedural-weapon"), roll, secondPass);
+            Assert.That(two.AffixIds.Count(id => production.Content.Affixes[id].Multiplier), Is.EqualTo(2));
+            Assert.That(secondPass.Bounds.Where(bound => bound >= 100),
+                Is.EqualTo(slots == 2 ? new uint[] { 100, 200 } : new uint[] { 100, 200, 300 }));
+            var secondFail = new Rolls(rarity, 0, 0, threshold, 0, 0);
+            var one = generator.Generate(Id("procedural-weapon"), roll, secondFail);
+            Assert.That(one.AffixIds.Count(id => production.Content.Affixes[id].Multiplier), Is.EqualTo(1));
+            Assert.That(secondFail.Bounds.Where(bound => bound >= 100), Is.EqualTo(new uint[] { 100, 200 }));
+            if (slots == 3)
+            {
+                var three = generator.Generate(Id("procedural-weapon"), roll, new Rolls(rarity, 0, 0, 0, threshold - 1, 0, 0, 0));
+                Assert.That(three.AffixIds.All(id => production.Content.Affixes[id].Multiplier), Is.True);
+                Assert.That(three.AffixIds.All(id => generator.Allowed(id, "Weapon")), Is.True);
+                Assert.That(production.Content.Affixes[three.AffixIds[0]].Primary, Is.True);
+            }
+        }
+
+        [Test]
+        public void ThreePercentageAffixesSurviveSaveAndAddTheirBonuses()
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            var generator = new ProceduralGearGenerator(fixture.Catalog, fixture.Balance);
+            var roll = fixture.Catalog.RewardProfiles[Id("location-08.encounter-100")].Rolls[0];
+            var weapon = generator.Generate(Id("procedural-weapon"), roll, new Rolls(ItemRarity.Legendary, 0, 0, 0, 0, 0, 0, 0));
+            weapon.InstanceId = 1;
+            weapon.SourceLocationId = Id("location-08");
+            state.Run.Inventory.Add(weapon);
+            state.Run.EquippedItems["Weapon"] = weapon.InstanceId;
+            CE12Fixture.Set(state.Run, "NextItemSequence", 2UL);
+            var loaded = fixture.Reload(state);
+            Assert.That(loaded.Run.Inventory.Single().AffixIds, Is.EqualTo(weapon.AffixIds));
+            Assert.That(weapon.AffixIds, Is.EqualTo(Enumerable.Repeat(Id("affix.agility-percent"), 3)));
+            var withoutWeapon = fixture.State();
+            var agility = fixture.Hero.ResolvePrimary(withoutWeapon.Run, withoutWeapon.Combat, PrimaryStatKind.Agility, withoutWeapon.Account);
+            Assert.That(fixture.Hero.ResolvePrimary(loaded.Run, loaded.Combat, PrimaryStatKind.Agility, loaded.Account),
+                Is.EqualTo(agility.Multiply(GameNumber.Create(25, -1))));
         }
 
         [Test]

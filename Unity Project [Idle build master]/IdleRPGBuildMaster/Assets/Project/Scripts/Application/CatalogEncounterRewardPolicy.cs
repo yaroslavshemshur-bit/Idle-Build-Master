@@ -33,6 +33,8 @@ namespace IBM.Application
             if (!_catalog.Encounters.ContainsKey(encounter.Id))
                 throw new InvalidOperationException("Reward encounter is absent from the active catalog.");
             var exp = ComputeExp(encounter,snapshot,_catalog);
+            bool fastVictory = ReviewPowers.FastVictory(snapshot);
+            if (fastVictory) exp = exp.Multiply(GameNumber.Create(18, -1));
             var items = new List<ItemInstanceState>();
             if (!_catalog.RewardProfiles.TryGetValue(encounter.Id, out var profile))
             {
@@ -50,8 +52,9 @@ namespace IBM.Application
                 if(group.Procedural&&standardGear==null)standardGear=group;
                 for (int i = 0; i < group.RollCount; i++)
                 {
-                    if (group.Chance <= 0) continue;
-                    if (group.Chance < 1 && lootRandom.NextUnitDouble() >= group.Chance) continue;
+                    double chance = fastVictory ? Math.Min(1d, group.Chance * 2d) : group.Chance;
+                    if (chance <= 0) continue;
+                    if (chance < 1 && lootRandom.NextUnitDouble() >= chance) continue;
                     Grant(group);
                 }
             }

@@ -200,66 +200,142 @@ namespace IBM.Tests.EditMode
             CE12Fixture.Set(state,"Combat",result.Combat);CE12Fixture.Set(state,"Random",result.Random);
             return result;
         }
+
         [Test]
-        public void LethalInfectionPausesAnAttackDueAtTheSameTimeAndRevivesAtFullHp()
+        public void LowStartChangesFrequencyAndStrengthAtExactlyThreeSeconds()
+        {
+            var state = Battle("N85");
+            var heroId = state.Combat.Actors.Single(actor => actor.IsHero).InstanceId;
+            Schedule(state, heroId, 7000000);
+            Step(state, 2999999);
+            var before = f.Hero.Resolve(state).AttacksPerSecond;
+            var strength = f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Strength, state.Account);
+            Step(state, 3000000);
+            Assert.That(f.Hero.Resolve(state).AttacksPerSecond, Is.EqualTo(before * 2).Within(1e-8));
+            Assert.That(f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Strength, state.Account), Is.EqualTo(strength.Multiply(N(2))));
+            Assert.That(state.Combat.Actors.Single(actor => actor.IsHero).NextAttackAt.Microseconds, Is.LessThan(7000000));
+        }
+
+        [Test]
+        public void AgileDefenseCarriesStreakAndRespectsBothBarrierCaps()
+        {
+            var state = Battle("N86");
+            var hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            var hp = hero.MaxHp;
+            hero.PowerCounters["N86.streak"] = 19;
+            hero.PowerAmounts["N86.barrier"] = hp.Multiply(GameNumber.Create(49, -2));
+            var previous = f.Cleared(state).Combat;
+            var next = new CatalogEncounterFactory(f.Catalog, f.Balance, 0, 3).Prepare(state).Combat;
+            CE12Fixture.Set(state, "Combat", new EffectLifetimeController(f.Catalog, 2).CarryHeroEffects(previous, next, state.Run, state.Account));
+            var enemy = state.Combat.Actors.First(actor => !actor.IsHero).InstanceId;
+            CE12Fixture.Set(state.Combat, "GuardBarrier", hp.Multiply(GameNumber.Create(5, -1)));
+            Schedule(state, enemy, state.Combat.Time.Microseconds);
+            Force(state, enemy, false);
+            Step(state, state.Combat.Time.Microseconds);
+            hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            Assert.That(hero.PowerCounters["N86.streak"], Is.Zero);
+            Assert.That(hero.PowerAmounts["N86.barrier"], Is.EqualTo(hp.Multiply(GameNumber.Create(5, -1))));
+            var session = f.Binding.CreateSession(state);
+            Assert.That(session.ReadHeroHud(f.Balance, 1).Actors.Single(actor => actor.Hero).Barrier, Is.EqualTo(hp));
+            hero.PowerCounters["N86.streak"] = 19;
+            Schedule(state, enemy, state.Combat.Time.Microseconds);
+            Force(state, enemy, true);
+            Step(state, state.Combat.Time.Microseconds);
+            hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            Assert.That(hero.Hp, Is.EqualTo(hp));
+            Assert.That(hero.PowerCounters["N86.streak"], Is.Zero);
+        }
+
+        [Test]
+        public void ElusiveRhythmResetsOnHpLossAndRearmsAfterThreeSeconds()
+        {
+            var state = Battle("N87");
+            var heroId = state.Combat.Actors.Single(actor => actor.IsHero).InstanceId;
+            var enemy = state.Combat.Actors.First(actor => !actor.IsHero).InstanceId;
+            Schedule(state, heroId, 8000000);
+            Step(state, 2999999);
+            var rate = f.Hero.Resolve(state).AttacksPerSecond;
+            Step(state, 3000000);
+            Assert.That(f.Hero.Resolve(state).AttacksPerSecond, Is.EqualTo(rate * 1.2).Within(1e-8));
+            Schedule(state, enemy, 3000001);
+            Force(state, enemy, true);
+            Step(state, 3000001);
+            Assert.That(f.Hero.Resolve(state).AttacksPerSecond, Is.EqualTo(rate).Within(1e-8));
+            Schedule(state, heroId, 8000000);
+            Step(state, 6000000);
+            Assert.That(f.Hero.Resolve(state).AttacksPerSecond, Is.EqualTo(rate).Within(1e-8));
+            Step(state, 6000001);
+            Assert.That(f.Hero.Resolve(state).AttacksPerSecond, Is.EqualTo(rate * 1.2).Within(1e-8));
+        }
+
+        [Test]
+        public void AgilityUnlocksUseAttackFrequencyAndCarriedBattleProgress()
         {
             var state = Battle();
-            var hero = state.Combat.Actors.Single(a => a.IsHero);
-            var enemy = state.Combat.Actors.First(a => !a.IsHero);
-            var rate = f.Hero.Resolve(state).RegenPerSecond;
-            var lethalAt = new SimTime(250000);
-            hero.Hp = hero.RegenAnchorHp = rate.Multiply(GameNumber.Create(25, -2));
-            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
-            Schedule(state, enemy.InstanceId, lethalAt.Microseconds);
-
-            Step(state, lethalAt.Microseconds - 1);
-            Assert.That(state.Combat.Actors.Single(a => a.IsHero).Hp, Is.GreaterThan(GameNumber.Zero));
-            state = f.Reload(state);
-
-            var downed = Step(state, lethalAt.Microseconds + 100000);
-            Assert.That(downed.Attacks, Is.Empty);
-            Assert.That(downed.LifeFacts.Single().SimMicroseconds, Is.EqualTo(lethalAt.Microseconds));
-            Assert.That(state.Combat.DownedStartedAt, Is.EqualTo(lethalAt));
-            Assert.That(state.Combat.Actors.Single(a => a.IsHero).RegenAnchorAt, Is.EqualTo(lethalAt));
-            Assert.That(state.Combat.PausedEvents.Single(e => e.Kind == ScheduledEventKind.Attack).Due, Is.EqualTo(lethalAt));
-
-            var reviveAt = state.Combat.PendingEvents.Single(e => e.Kind == ScheduledEventKind.Revive).Due;
-            state = f.Reload(state);
-            var revived = Step(state, reviveAt.Microseconds).LifeFacts.Single();
-            Assert.That(revived.Down, Is.False);
-            Assert.That(revived.SimMicroseconds, Is.EqualTo(reviveAt.Microseconds));
-            Assert.That(revived.Hp, Is.EqualTo(revived.MaxHp));
+            var hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            hero.PowerCounters["N86.streak"] = 39;
+            hero.PowerCounters["N87.quiet"] = 9900000;
+            var previous = f.Cleared(state).Combat;
+            var next = new CatalogEncounterFactory(f.Catalog, f.Balance, 0, 3).Prepare(state).Combat;
+            CE12Fixture.Set(state, "Combat", new EffectLifetimeController(f.Catalog, 2).CarryHeroEffects(previous, next, state.Run, state.Account));
+            var enemy = state.Combat.Actors.First(actor => !actor.IsHero).InstanceId;
+            Schedule(state, enemy, 100000);
+            Force(state, enemy, false);
+            var session = f.Binding.CreateSession(state);
+            f.Loop(session).Advance(new SimDuration(100000));
+            var earned = f.Reload(session.CaptureAtSafePoint());
+            Assert.That(earned.Account.UnlockedPowers.Contains(Id("N86")), Is.True);
+            Assert.That(earned.Account.UnlockedPowers.Contains(Id("N87")), Is.True);
+            Assert.That(earned.Run.OwnedPowers.Contains(Id("N86")), Is.False);
+            var fast = f.State(3);
+            CE06Fixture.Primary(fast, PrimaryStatKind.Agility, 100000);
+            Assert.That(f.Hero.Resolve(fast).AttacksPerSecond, Is.GreaterThanOrEqualTo(10));
+            Assert.That(new StatAchievementUnlockPolicy(f.Catalog, f.Balance, true).NewlyEligible(fast), Does.Contain(Id("N85")));
         }
 
-        [Test]
-        public void InfectionExpiryUsesOnlyThePoisonedTimeAcrossFrameSlices()
+        [TestCase("P019")]
+        [TestCase("P025")]
+        public void ProductionReflectionReturnsFullResolvedDamageWithoutEnemyBlock(string power)
         {
-            var whole = Battle();
-            var hero = whole.Combat.Actors.Single(a => a.IsHero);
-            var initialHp = hero.MaxHp.Multiply(GameNumber.Create(5, -1));
-            hero.Hp = hero.RegenAnchorHp = initialHp;
-            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
-            whole.Combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
-            var split = f.Reload(whole);
-
-            Step(whole, 2000000);
-            Step(split, 250000);
-            split = f.Reload(split);
-            Step(split, 1000000);
-            Step(split, 2000000);
-
-            Assert.That(whole.Combat.Actors.Single(a => a.IsHero).Hp, Is.EqualTo(initialHp));
-            Assert.That(split.Combat.Actors.Single(a => a.IsHero).Hp, Is.EqualTo(initialHp));
+            var state = Battle(power);
+            var hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            var enemy = state.Combat.Actors.First(actor => !actor.IsHero);
+            var stats = f.Stats(state);
+            double hitChance = CombatMath.HitChance(stats.Resolve(enemy,state.Combat),
+                stats.Resolve(hero,state.Combat),f.Balance);
+            var effect = f.Catalog.Effects[Id(power + ".reflect")];
+            SessionRandomState chosen = null;
+            for (ulong seed = 1; seed < 10000; seed++)
+            {
+                var candidate = SessionRandomState.Create(seed);
+                var random = Pcg32.Restore(candidate.Combat.State,candidate.Combat.Increment);
+                if (random.NextUnitDouble() >= hitChance) continue;
+                random.NextUInt32();
+                if (effect.Probability < 1 && random.NextUnitDouble() >= effect.Probability) continue;
+                chosen = candidate;
+                break;
+            }
+            Assert.That(chosen,Is.Not.Null);
+            var originalHp = enemy.Hp;
+            Schedule(state,enemy.InstanceId,0);
+            CE12Fixture.Set(state,"Random",chosen);
+            var result = Step(state,0);
+            var incoming = result.Attacks.Single().Result.Damage.ResolvedDamage;
+            Assert.That(incoming,Is.GreaterThan(GameNumber.Zero));
+            var reflected = result.Reactions.Single(reaction => reaction.EffectId == effect.Id);
+            Assert.That(reflected.Damage,Is.EqualTo(incoming));
+            Assert.That(result.Combat.Actors.Single(actor => actor.InstanceId == enemy.InstanceId).Hp,
+                Is.EqualTo(GameNumber.Max(GameNumber.Zero,originalHp.Subtract(incoming))));
+            Assert.That(CombatMath.ApplyBlock(incoming,stats.Resolve(enemy,state.Combat).Block,f.Balance),
+                Is.LessThan(incoming));
         }
-
         [Test]
-        public void PoisonedHeroRecoversOnceAfterALethalHit()
+        public void HeroRecoversOnceAfterALethalHit()
         {
             var state = Battle();
             var hero = state.Combat.Actors.Single(a => a.IsHero);
             var enemy = state.Combat.Actors.First(a => !a.IsHero);
             hero.Hp = hero.RegenAnchorHp = GameNumber.One;
-            CE12Fixture.Set(hero, "PoisonUntil", new SimTime(1000000));
             Schedule(state, enemy.InstanceId, 0);
             Force(state, enemy.InstanceId, true);
 
@@ -291,18 +367,18 @@ namespace IBM.Tests.EditMode
             var effectId = Id(EffectDefinition.KineticStrikeBuff);
             EffectInstanceState Buff() => state.Combat.Effects.Single(e => e.DefinitionId == effectId);
 
-            for (int i = 0; i < 17; i++)
+            for (int i = 0; i < 27; i++)
             {
-                long at = i * 100000;
+                long at = i * 50000;
                 Schedule(state, id, at); Force(state, id, false);
                 Assert.That(Step(state, at).Attacks.Single().Result.Hit, Is.False);
-                Assert.That(Buff().Stacks, Is.EqualTo(Math.Min(i + 1, 15)));
+                Assert.That(Buff().Stacks, Is.EqualTo(Math.Min(i + 1, 25)));
                 Assert.That(Buff().ExpiresAt.Microseconds, Is.EqualTo(2000000));
                 if (i == 1) state = f.Reload(state);
             }
 
             var live = state.Combat.Actors.Single(a => a.InstanceId == id);
-            Assert.That(f.Stats(state).Resolve(live, state.Combat).MinDamage, Is.EqualTo(baseMinimum.Multiply(GameNumber.Create(22, -1))));
+            Assert.That(f.Stats(state).Resolve(live, state.Combat).MinDamage, Is.EqualTo(baseMinimum.Multiply(N(3))));
             state.Combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
             Step(state, 2000000);
             Assert.That(state.Combat.Effects.Any(e => e.DefinitionId == effectId), Is.False);
@@ -365,7 +441,7 @@ namespace IBM.Tests.EditMode
             Assert.That(Step(state, 200000).Attacks.Single().Result.Hit, Is.True);
             Assert.That(Deadlines(), Is.EqualTo(new long[] { 3000000, 3200000 }));
             Assert.That(f.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account),
-                Is.EqualTo(dex.Multiply(multiplier).Multiply(multiplier)));
+                Is.EqualTo(dex.Multiply(GameNumber.Create(12, -1))));
 
             var enemy = state.Combat.Actors.First(a => !a.IsHero);
             Schedule(state, enemy.InstanceId, 300000); Force(state, enemy.InstanceId, false);
@@ -415,7 +491,7 @@ namespace IBM.Tests.EditMode
             Assert.That(state.Combat.Effects.Count(e=>e.DefinitionId==Id("N67.fury")),Is.EqualTo(9));
         }
         [TestCase(true)][TestCase(false)]
-        public void FuryClearsOnDeathAndOnEncounterCompletion(bool death)
+        public void FuryClearsOnDeathAndCarriesBetweenEncounters(bool death)
         {
             var state=Battle("N67");
             Schedule(state,1,0);Force(state,1,false);Step(state,0);
@@ -428,7 +504,7 @@ namespace IBM.Tests.EditMode
             ulong attacker=death?2UL:1UL;
             Schedule(state,attacker,1);Force(state,attacker,true);Step(state,1);
             if(!death)Assert.That(state.Combat.Actors.Single(a=>a.InstanceId==target.InstanceId).Life,Is.EqualTo(ActorLifeState.Dead));
-            Assert.That(state.Combat.Effects.Any(e=>e.DefinitionId==Id("N67.fury")),Is.False);
+            Assert.That(state.Combat.Effects.Any(e=>e.DefinitionId==Id("N67.fury")),Is.EqualTo(!death));
             if(death)
             {
                 Assert.That(target.IsHero,Is.True);
@@ -436,7 +512,18 @@ namespace IBM.Tests.EditMode
                 Assert.That(state.Combat.FuryLifeBroken,Is.True);
                 Assert.That(state.Combat.FuryEligibleAttacks,Is.Zero);
             }
-            else Assert.That(state.Combat.Active,Is.False);
+            else
+            {
+                Assert.That(state.Combat.Active,Is.False);
+                var deadlines = state.Combat.Effects.Where(e=>e.DefinitionId==Id("N67.fury"))
+                    .Select(e=>e.ExpiresAt).ToArray();
+                CE12Fixture.Set(state.Combat,"EncounterRewardClaimed",true);
+                var session = new GameSession(state,f.Catalog);
+                var prepared = new CatalogEncounterFactory(f.Catalog,f.Balance,0,3).Prepare(state);
+                session.BeginEncounter(prepared.Combat,new EffectLifetimeController(f.Catalog,2),prepared.GenerationRandom);
+                Assert.That(session.CaptureAtSafePoint().Combat.Effects.Where(e=>e.DefinitionId==Id("N67.fury"))
+                    .Select(e=>e.ExpiresAt),Is.EqualTo(deadlines));
+            }
         }
         [Test]
         public void TwentyOrdinaryAttemptsUnlockFuryWithoutOwningItAndPersistTheFact()

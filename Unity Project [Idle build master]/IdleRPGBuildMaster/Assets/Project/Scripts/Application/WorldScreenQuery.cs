@@ -185,7 +185,8 @@ namespace IBM.Application
                 foreach(var entry in draft.Combat.PendingEvents)
                     if(entry.Kind==ScheduledEventKind.Revive&&entry.Owner.Value==downedHero.InstanceId)
                     {recovery=entry;break;}
-            draft.Combat=new CombatState{Time=draft.Combat.Time};
+            var previousCombat=draft.Combat;
+            draft.Combat=new CombatState{Time=previousCombat.Time};
             var stage=_catalog.Stages[targetId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
@@ -209,14 +210,24 @@ namespace IBM.Application
                 draft.Combat.PendingEvents.Add(new ScheduledEvent(oldRecovery.Due,oldRecovery.PhasePriority,1,
                     oldRecovery.Kind,oldRecovery.Owner,oldRecovery.OwnerRevision,oldRecovery.DefinitionId));
                 draft.Combat.NextScheduleSequence=2;
-                return null;
             }
-            if(retainedHp.HasValue)
+            else if(retainedHp.HasValue)
             {
                 var hero=draft.Combat.Actors[0];
-                hero.Hp=GameNumber.Min(retainedHp.Value,hero.MaxHp);
+                var previousHero = previousCombat.Actors.Find(actor => actor.IsHero);
+                bool lostHealth = previousHero.PowerCounters.ContainsKey(ReviewPowers.LostHealth);
+                bool inspired = previousHero.PowerCounters.TryGetValue(ReviewPowers.Inspiration, out long value) && value == 1;
+                hero.Hp = lostHealth || inspired
+                    ? CombatMath.RebaseCurrentHp(retainedHp.Value, previousHero.MaxHp, hero.MaxHp)
+                    : GameNumber.Min(retainedHp.Value, hero.MaxHp);
+                if (hero.Hp != hero.MaxHp) hero.PowerAmounts.Remove(ReviewPowers.Cover);
                 hero.RegenAnchorHp=hero.Hp;
                 hero.RegenAnchorAt=draft.Combat.Time;
+            }
+            if(EffectLifetimeController.HasPersistentHeroState(previousCombat))
+            {
+                var effects=new EffectLifetimeController(_catalog,Priority("gameplay.priority.effect_expiry"));
+                draft.Combat=effects.CarryHeroEffects(previousCombat,draft.Combat,draft.Run,draft.Account,onlyPersistent:true);
             }
             return null;
         }
