@@ -1,6 +1,11 @@
 using Bots;
 using IBM.Application;
 using IBM.Domain;
+AppDomain.CurrentDomain.UnhandledException += (_, failure) =>
+{
+ Console.Error.WriteLine(failure.ExceptionObject);
+ Environment.Exit(1);
+};
 var root=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../"));
 var engine=new Engine(root);
 int checks=0;
@@ -22,6 +27,18 @@ GameState Ready(int depth=1){
  return s;
 }
 var factory=new CatalogEncounterFactory(engine.Content,engine.Balance,engine.Integer("gameplay.priority.attack"),engine.Integer("gameplay.priority.boss"));
+PreparedCatalogEncounter PrepareWithPower(GameState state,string power)
+{
+ var passiveIds=new[]{"P001","P002","P003","P004","P009","P015"};
+ for(ulong seed=1;seed<=4000;seed++)
+ {
+  state.Random=SessionRandomState.Create(seed);
+  var prepared=factory.Prepare(state);
+  var powers=prepared.Combat.Actors[1].ExtraPowers.Select(id=>id.Value).ToArray();
+  if(powers.Contains(power)&&powers.Any(passiveIds.Contains))return prepared;
+ }
+ throw new Exception("Could not roll "+power);
+}
 Check(engine.Content.Locations.Count==9,"ninth location");
 Check(engine.Content.Stages[EndlessContent.StageId].EncounterIds.Count==15,"bounded templates");
 foreach(var d in new[]{280,350,420,490,560}){
@@ -31,13 +48,26 @@ foreach(var d in new[]{280,350,420,490,560}){
  Check(ResetRules.Reward(s)==GameNumber.FromInt64(expected),"RP checkpoint "+d);
 }
 Check(ResetRules.Reward(Ready())==GameNumber.FromInt64(1200000000),"boss8 quote");
-foreach(int level in new[]{1,10,11,20,21,30,31,300,400,1000,EndlessContent.MaxLevel}){
+foreach(int level in new[]{1,10,11,20,21,30,31,49,50,51,100,199,200,300,400,499,500,501,550,1000,EndlessContent.MaxLevel}){
  var s=Ready(level);var prepared=factory.Prepare(s);
- Check(prepared.Combat.Actors.Count<= (level<=10?2:level<=30?3:4),"composition depth "+level);
+ bool boss=level%50==0;
+ var enemies=prepared.Combat.Actors.Skip(1).ToArray();
+ Check(boss?enemies.Length==1:enemies.Length<=(level<=10?1:level<=30?2:3),"composition depth "+level);
+ int minimum=(level<200?2:level<500?3:4)+(boss?1:0);
+ foreach(var enemy in enemies){
+  Check(EndlessProgression.IsBoss(enemy)==boss,"boss marker "+level);
+  Check(enemy.ExtraPowers.Length>=minimum&&enemy.ExtraPowers.Length<=minimum+(level>=500?3:0),"power count "+level);
+  Check(enemy.ExtraPowers.Distinct().Count()==enemy.ExtraPowers.Length&&
+   enemy.ExtraPowers.All(p=>!ReviewPowers.IsHeroOnly(p)),"distinct enemy powers "+level);
+  Check(EnemyPowerRules.Powers(engine.Content,enemy).SequenceEqual(enemy.ExtraPowers.OrderBy(id=>id)),
+   "no authored powers inherited "+level);
+ }
  var session=engine.Restore(s);session.BeginEncounter(prepared.Combat,generationRandom:prepared.GenerationRandom);
  var active=session.CaptureAtSafePoint();
+ Check(active.Run.BossPowerRolls.Count==0,"Endless rolls are per encounter "+level);
  var restored=GameSnapshotDto.FromState(active,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
  Check(restored.Combat.Actors.Skip(1).Select(a=>(a.DefinitionId,a.VisualDefinitionId,a.EndlessLevel,a.Hp)).SequenceEqual(active.Combat.Actors.Skip(1).Select(a=>(a.DefinitionId,a.VisualDefinitionId,a.EndlessLevel,a.Hp))),"active save "+level);
+ Check(restored.Combat.Actors.Skip(1).Zip(enemies,(a,b)=>a.ExtraPowers.SequenceEqual(b.ExtraPowers)).All(x=>x),"saved powers "+level);
  Check(engine.Restore(restored).ReadWorldScreen().Locations.Last().Stages.Count<=12,"bounded world rows");
  foreach(var a in active.Combat.Actors.Where(a=>!a.IsHero)){a.Life=ActorLifeState.Dead;a.Hp=GameNumber.Zero;}
  active.Combat.Active=false;active.Combat.PendingEvents.Clear();
@@ -47,6 +77,41 @@ foreach(int level in new[]{1,10,11,20,21,30,31,300,400,1000,EndlessContent.MaxLe
  Check(after.Run.HighestResetDepth==560&&after.Run.PendingPowerChoiceMilestones.Count==0,"no new powers/depth");
  Check(!session.ResolveEncounterClear(engine.Rewards).Applied,"duplicate clear");
  GameSnapshotDto.FromState(after,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);checks++;
+}
+{
+ Check(EndlessProgression.RollPowerCount(499,new ScriptedRolls())==3,"no bonuses before 500");
+ Check(EndlessProgression.RollPowerCount(501,new ScriptedRolls(50))==4,"fifth power misses at 50");
+ Check(EndlessProgression.RollPowerCount(501,new ScriptedRolls(49,30))==5,"sixth power misses at 30");
+ Check(EndlessProgression.RollPowerCount(501,new ScriptedRolls(49,29,10))==6,"seventh power misses at 10");
+ Check(EndlessProgression.RollPowerCount(501,new ScriptedRolls(49,29,9))==7,"all three bonuses succeed");
+ Check(EndlessProgression.RollPowerCount(500,new ScriptedRolls(49,29,9))==8,"boss bonus is independent of bonus rolls");
+ var state=Ready(50);
+ state.Account.SeenEnemyModels.Clear();
+ var prepared=factory.Prepare(state);
+ var boss=prepared.Combat.Actors.Single(a=>!a.IsHero);
+ Check(engine.Content.Enemies.ContainsKey(boss.VisualDefinitionId)&&!EndlessContent.IsEnemy(boss.VisualDefinitionId),
+  "appearance comes from the campaign even with no discovery history");
+ state.Combat=prepared.Combat;
+ GameSnapshotDto.FromState(state,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
+ var normal=boss.Copy();normal.EndlessLevel=49; // Same ten-floor stat band.
+ var provider=new CatalogEnemyStatsProvider(engine.Content,engine.Balance);
+ var b=provider.Resolve(boss);var n=provider.Resolve(normal);var two=GameNumber.FromInt64(2);
+ Check(b.MinDamage==n.MinDamage.Multiply(two)&&b.MaxDamage==n.MaxDamage.Multiply(two)&&b.MaxHp==n.MaxHp.Multiply(two)&&
+  b.Block==n.Block.Multiply(two)&&b.Accuracy==n.Accuracy.Multiply(two)&&b.Evasion==n.Evasion.Multiply(two)&&
+  b.RegenPerSecond==n.RegenPerSecond.Multiply(two)&&b.AttacksPerSecond==2*n.AttacksPerSecond,"all boss combat stats double");
+ var bp=provider.ResolvePrimary(boss,null).Value;var np=provider.ResolvePrimary(normal,null).Value;
+ Check(bp.Strength==np.Strength.Multiply(two)&&bp.Vitality==np.Vitality.Multiply(two)&&
+  bp.Agility==np.Agility.Multiply(two)&&bp.Dexterity==np.Dexterity.Multiply(two),"all boss primaries double");
+ var legacy=state.Copy();
+ var oldEnemy=legacy.Combat.Actors.Single(a=>!a.IsHero);
+ oldEnemy.ExtraPowers=Array.Empty<ContentId>();
+ oldEnemy.MaxHp=oldEnemy.Hp=oldEnemy.RegenAnchorHp=provider.Resolve(oldEnemy).MaxHp;
+ legacy.Account.SeenEnemyModels.Add(oldEnemy.VisualDefinitionId);
+ var oldSnapshot=GameSnapshotDto.FromState(legacy,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
+ var loadedEnemy=oldSnapshot.Combat.Actors.Single(a=>!a.IsHero);
+ Check(!EndlessProgression.IsBoss(loadedEnemy)&&
+  EnemyPowerRules.Powers(engine.Content,loadedEnemy).SequenceEqual(engine.Content.Enemies[loadedEnemy.DefinitionId].PowerIds.OrderBy(id=>id)),
+  "existing active battle retains its original enemy powers and stats");
 }
 var track=CollectionRules.Find("END");
 Check(track.Rewards.Sum(x=>x.Crystals)==400,"400 fixed crystals");
@@ -62,12 +127,7 @@ foreach(var best in new[]{0,1,299,300,301,399,400,499,500,550,1000}){
 
 // Same authored powers in both directions; timed enemy buffs survive serialization.
 foreach(var family in new[]{0,2}){
- var state=Ready();PreparedCatalogEncounter prepared=null;
- for(ulong seed=1;seed<1000;seed++){
-  state.Random=SessionRandomState.Create(seed);var candidate=factory.Prepare(state);
-  if(candidate.Combat.EncounterId.Value=="endless.encounter.1."+family){prepared=candidate;break;}
- }
- Check(prepared!=null,"family generated");
+ var state=Ready();var prepared=PrepareWithPower(state,family==0?"P007":"P013");
  state.Combat=prepared.Combat;var hero=state.Combat.Actors[0];var enemy=state.Combat.Actors[1];
  var damage=new DamageResolution(GameNumber.FromInt64(1000),enemy.Hp,enemy.Hp,GameNumber.FromInt64(1000),false);
  var actions=new CatalogHitTakenActionPolicy(engine.Content,state.Run).Resolve(hero,enemy,damage,Pcg32.Restore(state.Random.Combat.State,state.Random.Combat.Increment));
@@ -135,11 +195,7 @@ foreach(var family in new[]{0,2}){
 
 // One scheduled action per fixture verifies the actual dispatcher, not a progression bot.
 foreach(int family in new[]{0,2}){
- var s=Ready();PreparedCatalogEncounter prepared=null;
- for(ulong seed=1;seed<1000;seed++){
-  s.Random=SessionRandomState.Create(seed);var candidate=factory.Prepare(s);
-  if(candidate.Combat.EncounterId.Value=="endless.encounter.1."+family){prepared=candidate;break;}
- }
+ var s=Ready();var prepared=PrepareWithPower(s,family==0?"P007":"P013");
  s.Combat=prepared.Combat;
  var hero=s.Combat.Actors[0];var scheduler=SimulationScheduler.Restore(s.Combat.Time,s.Combat.NextScheduleSequence,s.Combat.PendingEvents);
  scheduler.SuspendPending(e=>e.Kind==ScheduledEventKind.Attack&&e.Owner.Value==hero.InstanceId);
@@ -161,7 +217,7 @@ foreach(int family in new[]{0,2}){
 // Economy: depth bands, real reward generator, stored prices and both sale routes.
 var gear=new ProceduralGearGenerator(engine.Content,engine.Balance);
 var flat=engine.Content.Affixes.Values.First(x=>!x.Multiplier);
-var percent=engine.Content.Affixes.Values.First(x=>x.Multiplier);
+var percent=engine.Content.Affixes.Values.First(x=>x.Multiplier&&x.Target==CombatStat.Strength);
 var campaign=engine.Content.Encounters[new ContentId("location-08.encounter-100")];
 Check(CatalogEncounterRewardPolicy.ComputeExp(campaign,Fresh(),engine.Content)==campaign.ExpBudget,"campaign EXP unchanged");
 foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
@@ -263,10 +319,21 @@ foreach(int depth in new[]{1,10,11,20,21,100,300,1000,EndlessContent.MaxLevel}){
  onlyNamed.Account.ResetUpgrades[new ContentId("item-stats")]=0;
  Check(System.Text.Json.JsonSerializer.Serialize(provider.Resolve(onlyNamed),opts)==namedStats,"unique passive unaffected");
  var legacy=System.Text.Json.JsonSerializer.Deserialize<GameSnapshotDto>(File.ReadAllText(Path.Combine(root,"Tools/EndlessBalance/checkpoints/seed-1.json")),opts);
- bool rejected=false;try{legacy.ToState(engine.Content,engine.Versions);}catch(IncompatibleSaveException){rejected=true;}
+ bool rejected=false;
+ try{legacy.ToState(engine.Content,engine.Versions);}
+ catch(InvalidOperationException error) when(error.Message=="Save requires explicit schema/content/rules compatibility handling."){rejected=true;}
  Check(rejected,"owner declined old-schema compatibility; archived fixture remains untouched");
  var prep=loaded.ReadResetPreparation(engine.Balance);var preReset=loaded.CaptureAtSafePoint();
  var reset=loaded.Execute(new ConfirmResetCommand("item-reset",preReset.Revision,prep.RunId,prep.ContextId,Array.Empty<ContentId>(),"item-next-run",51,Engine.Epoch.AddHours(1)),transition,engine.Balance,transition);
  Check(reset.Status==CommandStatus.Applied&&ResetRules.Level(loaded.CaptureAtSafePoint().Account,"item-stats")==11,"item upgrade persists across reset");
 }
 Console.WriteLine($"PASS {checks} technical checks; no bot balance run.");
+
+sealed class ScriptedRolls(params uint[] values) : IRandomStream
+{
+ private int index;
+ public uint NextBounded(uint exclusiveUpperBound) =>
+  index<values.Length&&values[index]<exclusiveUpperBound?values[index++]:throw new InvalidOperationException("Unexpected random roll");
+ public uint NextUInt32() => throw new InvalidOperationException("Unexpected random roll");
+ public double NextUnitDouble() => throw new InvalidOperationException("Unexpected random roll");
+}

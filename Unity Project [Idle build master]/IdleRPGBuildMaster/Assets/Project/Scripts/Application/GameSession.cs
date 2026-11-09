@@ -1003,7 +1003,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             var seal = new ContentId("N59");
             if (_catalog.Powers.ContainsKey(seal) && !draft.Account.UnlockedPowers.Contains(seal))
                 foreach (var actor in draft.Combat.Actors)
-                    if (!actor.IsHero && actor.Life == ActorLifeState.Dead && _catalog.Enemies[actor.DefinitionId].PassiveEffects.Count >= 2)
+                    if (!actor.IsHero && actor.Life == ActorLifeState.Dead &&
+                        EnemyPowerRules.AuthoredPassives(_catalog.Enemies[actor.DefinitionId], actor).Count >= 2)
                     {
                         draft.Run.DefeatedDualPassiveEnemies.Add(actor.DefinitionId);
                         if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }

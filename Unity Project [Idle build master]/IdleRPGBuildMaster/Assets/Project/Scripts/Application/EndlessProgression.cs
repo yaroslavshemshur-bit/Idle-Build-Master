@@ -28,29 +28,32 @@ namespace IBM.Application
         public static string Current(RunState run) => EndlessContent.IsStage(run.SelectedStageId)?Address(run.EndlessLevel):run.SelectedStageId.Value;
         public static bool Unlocked(AccountState account) => account.DefeatedBosses.Contains(EndlessContent.GateId);
         public static bool Accessible(RunState run) => run.CompletedStages.Contains(EndlessContent.GateId);
+        public static bool IsBossFloor(int level) => level > 0 && level % 50 == 0;
+        // Older active battles have no rolled powers and finish with their original definitions.
+        public static bool HasRolledPowers(ActorState actor) =>
+            EndlessContent.IsEnemy(actor.DefinitionId) && actor.ExtraPowers.Length > 0;
+        public static bool IsBoss(ActorState actor) => HasRolledPowers(actor) && IsBossFloor(actor.EndlessLevel);
+
+        internal static int GuaranteedPowers(int level) =>
+            (level < 200 ? 2 : level < 500 ? 3 : 4) + (IsBossFloor(level) ? 1 : 0);
+
+        internal static int RollPowerCount(int level, IRandomStream random)
+        {
+            int count = GuaranteedPowers(level);
+            if (level < 500 || random.NextBounded(100) >= 50) return count;
+            if (random.NextBounded(100) >= 30) return count + 1;
+            return random.NextBounded(100) < 10 ? count + 3 : count + 2;
+        }
+
         public static ContentId Encounter(GameState state, ContentCatalog catalog, IRandomStream random)
         {
             int level = state.Run.EndlessLevel;
             if (level < 1 || level > EndlessContent.MaxLevel) throw new InvalidOperationException("Invalid endless level.");
-            int maximum = level <= 10 ? 1 : level <= 30 ? 2 : 3;
+            int maximum = level <= 10 || IsBossFloor(level) ? 1 : level <= 30 ? 2 : 3;
             var candidates = catalog.Stages[EndlessContent.StageId].EncounterIds
-                .Where(id => catalog.Encounters[id].EnemyIds.Count <= maximum &&
-                    catalog.Encounters[id].EnemyIds.All(enemyId => Models(state, catalog, catalog.Enemies[enemyId]).Any()))
+                .Where(id => catalog.Encounters[id].EnemyIds.Count <= maximum)
                 .ToArray();
-            if (candidates.Length == 0) throw new InvalidOperationException("Endless requires encountered campaign models.");
             return candidates[(int)random.NextBounded((uint)candidates.Length)];
-        }
-        public static ContentId Model(GameState state, ContentCatalog catalog, EnemyDefinition enemy, IRandomStream random)
-        {
-            var models = Models(state, catalog, enemy).ToArray();
-            if (models.Length == 0) throw new InvalidOperationException("No encountered model for endless role: " + enemy.Tags[0]);
-            return models[(int)random.NextBounded((uint)models.Length)];
-        }
-        static System.Collections.Generic.IEnumerable<ContentId> Models(GameState state, ContentCatalog catalog, EnemyDefinition enemy)
-        {
-            string role = enemy.Tags[0];
-            return state.Account.SeenEnemyModels.Where(id => catalog.Enemies.TryGetValue(id, out var e) &&
-                !EndlessContent.IsEnemy(id) && (e.Id.Value.Contains("." + role + "-") || e.Tags.Contains(role))).OrderBy(id => id);
         }
         public static void Credit(GameState state)
         {

@@ -7,7 +7,7 @@ namespace IBM.Application
     {
         private sealed partial class OrdinaryAttackHandler
         {
-            bool OwnerHas(ActorState owner,string id)=>owner.IsHero?Has(id):Abilities!=null&&owner.SealedPassive.Value!=id&&(owner.ExtraPowers.Contains(new ContentId(id))||Abilities.Enemies[owner.DefinitionId].PowerIds.Contains(new ContentId(id)));
+            bool OwnerHas(ActorState owner,string id)=>owner.IsHero?Has(id):Abilities!=null&&EnemyPowerRules.HasActivePower(Abilities,owner,new ContentId(id));
             long EC(ActorState a,string key)=>a.PowerCounters.TryGetValue(key,out var n)?n:0;
             long Inc(ActorState a,string key)=>a.PowerCounters[key]=EC(a,key)+1;
             GameNumber EA(ActorState a,string key)=>a.PowerAmounts.TryGetValue(key,out var n)?n:GameNumber.Zero;

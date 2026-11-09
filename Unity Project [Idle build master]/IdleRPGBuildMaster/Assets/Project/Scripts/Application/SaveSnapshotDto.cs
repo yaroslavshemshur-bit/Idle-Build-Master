@@ -704,7 +704,20 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 if (actor.InstanceId == 0 || actor.InstanceId >= combat.NextActorSequence ||
                     !Enum.IsDefined(typeof(ActorLifeState), actor.Life) || actor.MaxHp.CompareTo(GameNumber.Zero) <= 0)
                     throw new InvalidOperationException("Invalid expansion actor/allocator.");
-                if (EndlessContent.IsEnemy(actor.DefinitionId) && (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel || !state.Account.SeenEnemyModels.Contains(actor.VisualDefinitionId))) throw new InvalidOperationException("Invalid endless actor.");
+                if (EndlessContent.IsEnemy(actor.DefinitionId))
+                {
+                    if (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel ||
+                        !catalog.Enemies.ContainsKey(actor.VisualDefinitionId) || EndlessContent.IsEnemy(actor.VisualDefinitionId))
+                        throw new InvalidOperationException("Invalid endless actor.");
+                    if (EndlessProgression.HasRolledPowers(actor))
+                    {
+                        EnemyPowerRules.ValidateEndlessRoll(catalog, actor);
+                        if (EndlessProgression.IsBoss(actor) && combat.Actors.Count != 2)
+                            throw new InvalidOperationException("An Endless boss must be the only enemy.");
+                    }
+                    else if (!state.Account.SeenEnemyModels.Contains(actor.VisualDefinitionId))
+                        throw new InvalidOperationException("Invalid legacy endless actor.");
+                }
                 actors.Add(actor.InstanceId, actor);
                 if (actor.MaxHp != stats.Resolve(actor, combat).MaxHp)
                     throw new InvalidOperationException("Expansion actor MaxHP disagrees with reconstructed effects/build.");
@@ -719,7 +732,8 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             foreach (var effect in combat.Effects)
             {
                 bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && EnemyPowerRules.Powers(catalog,source).Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
-                bool enemyCast = source != null && !source.IsHero && Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
+                bool enemyCast = source != null && !source.IsHero &&
+                    Contains(EnemyPowerRules.AuthoredHitEffects(catalog.Enemies[source.DefinitionId], source), effect.DefinitionId);
                 if (!enemyPower && !enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
                     !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
                     effect.Stacks < 1 || effect.Stacks > (effect.DefinitionId.Value == EffectDefinition.KineticStrikeBuff ? EffectDefinition.KineticStrikeStackLimit : 1) ||
