@@ -35,7 +35,6 @@ namespace IBM.Presentation.UI
             var mask = Node("BlackMask", root).gameObject;
             mask.AddComponent<CanvasRenderer>();
             overlay.shade = mask.AddComponent<TutorialShade>();
-            Stretch(overlay.shade.rectTransform);
             overlay.shade.color = new Color(0, 0, 0, .68f);
             overlay.card = Node("CoachMark", root);
             overlay.cardBackground = overlay.card.gameObject.AddComponent<Image>();
@@ -79,6 +78,7 @@ namespace IBM.Presentation.UI
             if (!gameObject.activeSelf) gameObject.SetActive(true);
             if (transform.GetSiblingIndex() != transform.parent.childCount - 1)
                 transform.SetAsLastSibling();
+            CanvasDimmer.Fit(shade.rectTransform);
             shade.Targets(revealed, allowed, covered);
             bool hasConfirmation = !string.IsNullOrEmpty(confirmation);
             acknowledge.gameObject.SetActive(hasConfirmation);
@@ -106,6 +106,7 @@ namespace IBM.Presentation.UI
         {
             var bounds = ((RectTransform)transform).rect;
             if (bounds.width != lastWidth || bounds.height != lastHeight) LayoutCard();
+            CanvasDimmer.Fit(shade.rectTransform);
             shade.RefreshGeometry();
             LockNavigation();
         }

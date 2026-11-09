@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using IBM.Application;
 using IBM.Domain;
 using IBM.Presentation.UI;
@@ -362,10 +363,23 @@ namespace IBM.Tests.EditMode
             shop.RefreshView(false);
             Assert.That(freeDot.gameObject.activeSelf,Is.False);
             Assert.That(videoDot.gameObject.activeSelf,Is.True);
+            Canvas.ForceUpdateCanvases();
             foreach(var tile in new[]{free,video})
             {
-                var icon=(RectTransform)tile.Find("Crystals");
-                Assert.That(icon.anchoredPosition.x+icon.rect.width*.5f,Is.EqualTo(tile.rect.width*.5f).Within(.01f));
+                var icon=tile.Find("Crystals").GetComponent<Image>();
+                using(var mesh=new VertexHelper())
+                {
+                    typeof(Image).GetMethod("OnPopulateMesh",BindingFlags.Instance|BindingFlags.NonPublic,
+                        null,new[]{typeof(VertexHelper)},null).Invoke(icon,new object[]{mesh});
+                    var vertices=new System.Collections.Generic.List<UIVertex>();
+                    mesh.GetUIVertexStream(vertices);
+                    Assert.That(vertices,Is.Not.Empty);
+                    var rect=icon.rectTransform;
+                    var imageToTile=Matrix4x4.TRS(rect.localPosition,rect.localRotation,rect.localScale);
+                    var x=vertices.Select(vertex=>imageToTile.MultiplyPoint3x4(vertex.position).x).ToArray();
+                    Assert.That(x.Max()-x.Min(),Is.GreaterThan(0),tile.name);
+                    Assert.That((x.Min()+x.Max())*.5f,Is.EqualTo(tile.rect.center.x).Within(.01f),tile.name);
+                }
             }
             var small=(RectTransform)offers.Find("Offer_shards");
             var second=(RectTransform)offers.Find("Offer_pouch");

@@ -44,7 +44,9 @@ namespace IBM.Presentation.UI
                 DesignLabel(tile.transform,"Amount","10",5,24,171,31,"FFE4A1");
                 DesignLabel(tile.transform,"Unit",T("кристаллов","crystals"),5,46,171,13,"EBDAC8",true);
                 var art=Picture("Crystals",tile.transform,StoreArt("shards"));
-                DesignRect(art.rectTransform,(181-137)*.5f,61,137,76);
+                const float artHeight=76;
+                float artWidth=art.sprite==null?artHeight:artHeight*art.sprite.rect.width/art.sprite.rect.height;
+                DesignRect(art.rectTransform,(181-artWidth)*.5f,61,artWidth,artHeight);
                 if(video){var icon=Picture("Video",tile.transform,Resources.Load<Sprite>("OfflineRewardB/RewardedVideo"));DesignRect(icon.rectTransform,139,105,31,26);}
                 var label=DesignLabel(tile.transform,"Name",Daily(video?"advertisement":"free"),5,151,171,19,"FFF2DC");
                 label.enableAutoSizing=true;label.fontSizeMin=13;label.fontSizeMax=19;

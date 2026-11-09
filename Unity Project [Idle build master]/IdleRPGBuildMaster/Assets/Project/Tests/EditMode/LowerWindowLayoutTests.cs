@@ -31,6 +31,42 @@ namespace IBM.Tests.EditMode
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
 
+        [Test]
+        public void TutorialShadeFillsCanvasWhileTutorialContentStaysInSafeArea()
+        {
+            WithView(1080,2340,true,view =>
+            {
+                const BindingFlags methods=BindingFlags.Static|BindingFlags.Instance|BindingFlags.NonPublic;
+                var canvas=(RectTransform)view.GetComponentInParent<Canvas>().rootCanvas.transform;
+                var safe=(RectTransform)view.transform.parent;
+                LowerWindowLayout.Bounds(safe,.06f,.04f,.97f,.91f);
+                var type=typeof(HeroScreenView).Assembly.GetType("IBM.Presentation.UI.TutorialOverlay",true);
+                var catalog=view.GetComponentInParent<HeroScreenPresenter>().catalog;
+                var overlay=(Component)type.GetMethod("Create",methods).Invoke(null,new object[]{view,catalog});
+                type.GetMethod("Show",methods).Invoke(overlay,new object[]{"Guide","Continue",
+                    null,null,null,false,false,null,null});
+                var mask=(RectTransform)overlay.transform.Find("BlackMask");
+
+                AssertBounds(mask,canvas);
+                AssertBounds((RectTransform)overlay.transform,safe);
+
+                canvas.sizeDelta=new Vector2(1280,2400);
+                LowerWindowLayout.Bounds(safe,.03f,.08f,.94f,.98f);
+                type.GetMethod("LateUpdate",methods).Invoke(overlay,null);
+                AssertBounds(mask,canvas);
+                AssertBounds((RectTransform)overlay.transform,safe);
+            });
+
+            void AssertBounds(RectTransform actual,RectTransform expected)
+            {
+                var a=new Vector3[4];
+                var b=new Vector3[4];
+                actual.GetWorldCorners(a);
+                expected.GetWorldCorners(b);
+                for(int i=0;i<a.Length;i++)Assert.That(Vector3.Distance(a[i],b[i]),Is.LessThan(.01f),actual.name);
+            }
+        }
+
         static RectTransform[] Windows(HeroScreenView v) => new[]
         {
             v.panel, (RectTransform)v.equipment.transform, (RectTransform)v.equipmentSwap.transform,
