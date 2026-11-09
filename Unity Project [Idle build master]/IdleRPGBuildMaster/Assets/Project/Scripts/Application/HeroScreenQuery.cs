@@ -209,8 +209,7 @@ namespace IBM.Application
                 break;
             }
             var candidates=new List<PowerDescriptionData>();foreach(var id in offers)candidates.Add(ReadPowerDescription(id));
-            int offerPoint=0;foreach(var loc in _catalog.Locations.Values)foreach(var milestone in loc.Milestones)
-                if(milestone.Id==run.ActivePowerOfferMilestoneId)offerPoint=milestone.Point;
+            int offerPoint=ResolveMilestone(run.ActivePowerOfferMilestoneId)?.Point??0;
             return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,

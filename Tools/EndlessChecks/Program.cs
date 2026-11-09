@@ -74,9 +74,55 @@ foreach(int level in new[]{1,10,11,20,21,30,31,49,50,51,100,199,200,300,400,499,
  session=engine.Restore(active);var before=session.CaptureAtSafePoint();session.ResolveEncounterClear(engine.Rewards);
  var after=session.CaptureAtSafePoint();
  Check(after.Run.EndlessCleared==level&&after.Account.EndlessBest==level,"clear credit");
- Check(after.Run.HighestResetDepth==560&&after.Run.PendingPowerChoiceMilestones.Count==0,"no new powers/depth");
+ Check(after.Run.HighestResetDepth==560&&after.Run.PendingPowerChoiceMilestones.Count==(level==500?1:0),
+  "only e-500 grants a choice; campaign depth is unchanged");
  Check(!session.ResolveEncounterClear(engine.Rewards).Applied,"duplicate clear");
  GameSnapshotDto.FromState(after,engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);checks++;
+}
+{
+ var choice=EndlessProgression.PowerChoice;
+ GameSession ReadyToClear(GameState state)
+ {
+  state.Combat=factory.Prepare(state).Combat;
+  foreach(var enemy in state.Combat.Actors.Where(a=>!a.IsHero)){enemy.Hp=GameNumber.Zero;enemy.Life=ActorLifeState.Dead;}
+  state.Combat.Active=false;state.Combat.PendingEvents.Clear();
+  return engine.Restore(state);
+ }
+ GameState Reload(GameSession session) =>
+  GameSnapshotDto.FromState(session.CaptureAtSafePoint(),engine.Content.MechanicalHash).ToState(engine.Content,engine.Versions);
+
+ var state=Ready(500);
+ state.Run.AutoPush=true;
+ state.Account.UnlockedPowers.Add(new ContentId("P004"));
+ var session=ReadyToClear(state);
+ var clear=session.ResolveEncounterClear(engine.Rewards);
+ var queued=Reload(session);
+ Check(clear.Milestones.Single().Id==choice.Id&&queued.Run.EndlessLevel==501&&
+  queued.Run.PendingPowerChoiceMilestones.SequenceEqual(new[]{choice.Id}),"winning e-500 queues one saved choice before Auto Push");
+ Check(!session.ResolveEncounterClear(engine.Rewards).Applied,"same clear cannot grant a second choice");
+ session=engine.Restore(queued);
+ var offer=session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(engine.Content,engine.Balance));
+ var offered=Reload(session);
+ Check(offer.Generated&&offer.MilestoneId==choice.Id&&offer.Options.SequenceEqual(offered.Run.PendingPowerOffer),
+  "ordinary offer generates and survives save");
+ session=engine.Restore(offered);
+ Check(session.ReadHeroScreen(engine.Balance,1).PowerOfferPoint==500,"choice projection identifies floor 500");
+ var chosen=session.Execute(new ChoosePowerCommand("endless-500-choice",offered.Revision,offer.Options[0]),engine.Transition());
+ var claimed=Reload(session);
+ Check(chosen.Status==CommandStatus.Applied&&claimed.Run.OwnedPowers.SetEquals(new[]{offer.Options[0]})&&
+  claimed.Run.PendingPowerChoiceMilestones.Count==0,"choosing grants exactly one power");
+ claimed.Run.AutoPush=false;
+ claimed.Run.EndlessLevel=500;
+ session=ReadyToClear(claimed);
+ Check(session.ResolveEncounterClear(engine.Rewards).Milestones.Count==0&&
+  session.CaptureAtSafePoint().Run.PendingPowerChoiceMilestones.Count==0,"farming e-500 cannot repeat the choice");
+
+ var anotherRun=Ready(500);
+ anotherRun.Account.EndlessBest=500;
+ anotherRun.Account.CompletedRunCount=1;
+ session=ReadyToClear(anotherRun);
+ Check(session.ResolveEncounterClear(engine.Rewards).Milestones.Single().Id==choice.Id,
+  "a prior account record does not consume the next run's choice");
 }
 {
  Check(EndlessProgression.RollPowerCount(499,new ScriptedRolls())==3,"no bonuses before 500");

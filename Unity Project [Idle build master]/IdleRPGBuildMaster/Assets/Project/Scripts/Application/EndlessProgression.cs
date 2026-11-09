@@ -6,6 +6,10 @@ namespace IBM.Application
 {
     public static class EndlessProgression
     {
+        // Depth-based milestone; keep the existing catalog stamp for saves already in progress.
+        internal static readonly ProgressMilestone PowerChoice = new ProgressMilestone(
+            new ContentId("location-09.endless-500-choice"), 500, ProgressMilestoneKind.PowerChoice, default, false);
+
         // Prefer the saved encounter depth, never the new AutoPush frontier.
         public static int RewardDepth(EncounterDefinition encounter, GameState state)
         {
