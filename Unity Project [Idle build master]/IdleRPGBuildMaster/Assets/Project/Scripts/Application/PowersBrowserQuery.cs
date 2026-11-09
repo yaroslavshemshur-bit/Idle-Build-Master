@@ -54,7 +54,7 @@ namespace IBM.Application
             foreach(var id in ids)
             {
                 var power=ReadPowerDescription(id.Value);
-                bool owned=_state.Run.OwnedPowers.Contains(id),unlocked=_state.Account.UnlockedPowers.Contains(id);
+                bool owned=_state.Run.OwnedPowers.Contains(id),unlocked=owned || _state.Account.UnlockedPowers.Contains(id) && ReviewPowers.CanOffer(_state.Account, id);
                 if(owned)current.Add(power);
                 if (progress != null && progress.TryGetValue(id, out var metric))
                 {

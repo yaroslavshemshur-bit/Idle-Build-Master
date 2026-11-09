@@ -98,6 +98,8 @@ namespace IBM.Infrastructure
             const string kineticCatalog = "4dfc30ca506f1b5b6bc14a26dad0913c2a71d91f62f95c00b2ff566a12597564";
             const string earlyBalanceWithoutAgility = "252aac296ef70421ab4d100eab0176c6125e0f316cf247230a281f0d6d9e55a1";
             const string earlyBalanceCatalog = "01719d85cabea28944171e2de5d91fc54c33cd2426e6d7ed0f1c03977087c836";
+            const string beforePowerReview = "11c64efce20b3a688d99e9e9041391e29685258462a50cfb53f1908d9c397c09";
+            const string powerReviewCatalog = "3348bd326b1e1b99bb8435fe5615b91e0ef650959731b2c80cd072192b438e2d";
             bool sameVersions = dto.contentVersion == expectedVersions.Content
                 && dto.schemaVersion == expectedVersions.Schema && dto.rulesVersion == expectedVersions.Rules
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
@@ -108,6 +110,11 @@ namespace IBM.Infrastructure
                 && (catalog.MechanicalHash == kineticCatalog || catalog.MechanicalHash == earlyBalanceCatalog);
             bool earlyBalanceUpdate = sameVersions && catalog.MechanicalHash == earlyBalanceCatalog
                 && (dto.mechanicalHash == kineticCatalog || dto.mechanicalHash == earlyBalanceWithoutAgility);
+            bool powerReviewUpdate = sameVersions && catalog.MechanicalHash == powerReviewCatalog
+                && dto.mechanicalHash == beforePowerReview;
+            bool agilityPowersUpdate = sameVersions
+                && dto.mechanicalHash == "0aaea3d4adba3f012c030bca7e59ff3191566feca07d806d0d096133491fb98b"
+                && catalog.MechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
             if (deftHandUpdate && dto.actors != null)
                 foreach (var actor in dto.actors)
                     if (actor?.sealedPassive == "N68.minimum")
@@ -115,7 +122,7 @@ namespace IBM.Infrastructure
                         actor.sealedPassive = null;
                         actor.sealHits = 0;
                     }
-            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate)dto.mechanicalHash=catalog.MechanicalHash;
+            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate||powerReviewUpdate||agilityPowersUpdate)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||

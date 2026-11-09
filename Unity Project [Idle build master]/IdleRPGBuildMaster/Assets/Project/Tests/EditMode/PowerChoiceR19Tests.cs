@@ -27,7 +27,7 @@ namespace IBM.Tests.EditMode
                 var panel=root.GetComponent<PowerChoicePanelPresenter>();
                 foreach(var id in content.Powers.Keys)
                 {
-                    var state=State(1);state.Run.PendingPowerOffer.Clear();state.Run.PendingPowerOffer.Add(id);
+                    var state=State(1);state.Account.DefeatedBosses.Add(EndlessContent.GateId);state.Run.PendingPowerOffer.Clear();state.Run.PendingPowerOffer.Add(id);
                     panel.BindOffer(new GameSession(state,content).ReadHeroScreen(balance,1));panel.Reflow();Canvas.ForceUpdateCanvases();
                     var card=panel.cards[0];card.title.ForceMeshUpdate(true,true);
                     Assert.That(card.title.textWrappingMode,Is.EqualTo(TextWrappingModes.NoWrap));

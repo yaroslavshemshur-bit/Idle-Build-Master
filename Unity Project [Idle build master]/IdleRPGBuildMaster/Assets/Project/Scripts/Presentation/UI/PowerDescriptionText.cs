@@ -10,6 +10,8 @@ namespace IBM.Presentation.UI
         // Sentences describe real effect operations; every numeric token comes from content.
         public static string Format(PowerDescriptionData power)
         {
+            string authored = GameLocalization.Text(power.Id + ".detail", "");
+            if (authored.Length != 0) return authored;
             var lines=new List<string>();
             foreach(var effect in power.Effects)
             {

@@ -81551,12 +81551,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P005.block-bypass
     recipient: 0
-    basis: 0
+    basis: 6
     trigger: 1
     operation: 6
     magnitude:
-      coefficient: 500000
-      exponent: -6
+      coefficient: 13
+      exponent: -2
     probability: 0.5
     childEffectIds: []
     statTarget: 0
@@ -81578,7 +81578,7 @@ MonoBehaviour:
     statKind: 0
     sourceStat: 0
     durationSeconds: 1
-    cooldownSeconds: 1
+    cooldownSeconds: 2
   - id: P006.counter
     recipient: 0
     basis: 0
@@ -81626,12 +81626,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P007.block-bypass
     recipient: 0
-    basis: 0
+    basis: 6
     trigger: 1
     operation: 6
     magnitude:
-      coefficient: 200000
-      exponent: -6
+      coefficient: 5
+      exponent: -2
     probability: 1
     childEffectIds: []
     statTarget: 0
@@ -81746,12 +81746,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P011.bypass
     recipient: 2
-    basis: 0
+    basis: 6
     trigger: 1
     operation: 6
     magnitude:
-      coefficient: 7
-      exponent: -1
+      coefficient: 18
+      exponent: -2
     probability: 0.5
     childEffectIds: []
     statTarget: 0
@@ -81857,7 +81857,7 @@ MonoBehaviour:
     magnitude:
       coefficient: 5
       exponent: -1
-    probability: 0.1
+    probability: 0.2
     childEffectIds: []
     statTarget: 10
     statKind: 1
@@ -81872,7 +81872,7 @@ MonoBehaviour:
     magnitude:
       coefficient: 5
       exponent: -1
-    probability: 0.1
+    probability: 0.2
     childEffectIds: []
     statTarget: 9
     statKind: 1
@@ -81986,12 +81986,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P019.reflect
     recipient: 3
-    basis: 3
+    basis: 2
     trigger: 8
     operation: 1
     magnitude:
-      coefficient: 5
-      exponent: -1
+      coefficient: 1
+      exponent: 0
     probability: 0.5
     childEffectIds: []
     statTarget: 0
@@ -82095,7 +82095,7 @@ MonoBehaviour:
     trigger: 0
     operation: 0
     magnitude:
-      coefficient: 10
+      coefficient: 20
       exponent: 0
     probability: 1
     childEffectIds: []
@@ -82226,12 +82226,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P025.reflect
     recipient: 3
-    basis: 3
+    basis: 2
     trigger: 8
     operation: 1
     magnitude:
-      coefficient: 5
-      exponent: -1
+      coefficient: 1
+      exponent: 0
     probability: 1
     childEffectIds: []
     statTarget: 0
@@ -82241,12 +82241,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: P025.bypass
     recipient: 2
-    basis: 0
+    basis: 6
     trigger: 1
     operation: 6
     magnitude:
-      coefficient: 5
-      exponent: -1
+      coefficient: 13
+      exponent: -2
     probability: 1
     childEffectIds: []
     statTarget: 0
@@ -82545,8 +82545,8 @@ MonoBehaviour:
     trigger: 0
     operation: 0
     magnitude:
-      coefficient: 15
-      exponent: -1
+      coefficient: 300
+      exponent: -2
     probability: 1
     childEffectIds: []
     statTarget: 5
@@ -82640,6 +82640,21 @@ MonoBehaviour:
     probability: 1
     childEffectIds: []
     statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: A01.speed
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
     statKind: 1
     sourceStat: 0
     durationSeconds: 0
@@ -82781,12 +82796,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: N02.breach
     recipient: 2
-    basis: 0
+    basis: 6
     trigger: 2
     operation: 0
     magnitude:
-      coefficient: 6
-      exponent: -1
+      coefficient: 90
+      exponent: -2
     probability: 1
     childEffectIds: []
     statTarget: 7
@@ -82935,8 +82950,8 @@ MonoBehaviour:
     trigger: 0
     operation: 0
     magnitude:
-      coefficient: 15
-      exponent: -1
+      coefficient: 2
+      exponent: 0
     probability: 1
     childEffectIds: []
     statTarget: 7
@@ -83048,7 +83063,7 @@ MonoBehaviour:
     statKind: 1
     sourceStat: 0
     durationSeconds: 0
-    cooldownSeconds: 1
+    cooldownSeconds: 0.2
   - id: N57.block
     recipient: 1
     basis: 0
@@ -83066,12 +83081,12 @@ MonoBehaviour:
     cooldownSeconds: 0
   - id: N57.acid
     recipient: 2
-    basis: 0
+    basis: 6
     trigger: 2
     operation: 0
     magnitude:
-      coefficient: 2
-      exponent: -1
+      coefficient: 80
+      exponent: -2
     probability: 1
     childEffectIds: []
     statTarget: 7
@@ -83175,8 +83190,8 @@ MonoBehaviour:
     trigger: 17
     operation: 0
     magnitude:
-      coefficient: 2
-      exponent: 0
+      coefficient: 12
+      exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 10
@@ -83205,14 +83220,14 @@ MonoBehaviour:
     trigger: 17
     operation: 0
     magnitude:
-      coefficient: 3
+      coefficient: 1
       exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 8
     statKind: 1
     sourceStat: 0
-    durationSeconds: 2
+    durationSeconds: 4
     cooldownSeconds: 0
   - id: N52.agi
     recipient: 1
@@ -83225,6 +83240,21 @@ MonoBehaviour:
     probability: 1
     childEffectIds: []
     statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N52.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
     statKind: 1
     sourceStat: 0
     durationSeconds: 0
@@ -83250,8 +83280,8 @@ MonoBehaviour:
     trigger: 0
     operation: 18
     magnitude:
-      coefficient: 2
-      exponent: 0
+      coefficient: 15
+      exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 0
@@ -83280,8 +83310,8 @@ MonoBehaviour:
     trigger: 17
     operation: 0
     magnitude:
-      coefficient: 2
-      exponent: 0
+      coefficient: 15
+      exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 10
@@ -83310,8 +83340,8 @@ MonoBehaviour:
     trigger: 17
     operation: 0
     magnitude:
-      coefficient: 2
-      exponent: 0
+      coefficient: 15
+      exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 10
@@ -83325,8 +83355,8 @@ MonoBehaviour:
     trigger: 17
     operation: 0
     magnitude:
-      coefficient: 2
-      exponent: 0
+      coefficient: 15
+      exponent: -1
     probability: 1
     childEffectIds: []
     statTarget: 10
@@ -83370,8 +83400,8 @@ MonoBehaviour:
     trigger: 0
     operation: 0
     magnitude:
-      coefficient: 15
-      exponent: -1
+      coefficient: 2
+      exponent: 0
     probability: 1
     childEffectIds: []
     statTarget: 11
@@ -83595,8 +83625,8 @@ MonoBehaviour:
     trigger: 0
     operation: 0
     magnitude:
-      coefficient: 15
-      exponent: -1
+      coefficient: 2
+      exponent: 0
     probability: 1
     childEffectIds: []
     statTarget: 3
@@ -83630,21 +83660,6 @@ MonoBehaviour:
     probability: 1
     childEffectIds: []
     statTarget: 8
-    statKind: 1
-    sourceStat: 0
-    durationSeconds: 0
-    cooldownSeconds: 0
-  - id: N62.dex
-    recipient: 1
-    basis: 0
-    trigger: 0
-    operation: 0
-    magnitude:
-      coefficient: 2
-      exponent: 0
-    probability: 1
-    childEffectIds: []
-    statTarget: 3
     statKind: 1
     sourceStat: 0
     durationSeconds: 0
@@ -83769,7 +83784,330 @@ MonoBehaviour:
     sourceStat: 8
     durationSeconds: 0
     cooldownSeconds: 0
+  - id: N70.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 15
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N71.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N71.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N72.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N73.vit
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 1
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N73.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N74.accuracy
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 8
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N74.evasion
+    recipient: 1
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 135
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 9
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: N77.regen
+    recipient: 1
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 1
+      exponent: 1
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: N78.rhythm
+    recipient: 1
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 135
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: N79.str
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N83.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N83.frequency
+    recipient: 1
+    basis: 5
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 12
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 10
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: N83.regen
+    recipient: 1
+    basis: 0
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 12
+      exponent: -1
+    probability: 1
+    childEffectIds: []
+    statTarget: 11
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 5
+    cooldownSeconds: 0
+  - id: N08.vulnerable
+    recipient: 2
+    basis: 7
+    trigger: 17
+    operation: 0
+    magnitude:
+      coefficient: 125
+      exponent: -2
+    probability: 1
+    childEffectIds: []
+    statTarget: 0
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 3
+    cooldownSeconds: 0
+  - id: N85.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 3
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N86.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: N87.agi
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 2
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 2
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
   powers:
+  - id: N70
+    effectIds:
+    - N70.agi
+  - id: N71
+    effectIds:
+    - N71.vit
+    - N71.dex
+  - id: N72
+    effectIds:
+    - N72.vit
+  - id: N73
+    effectIds:
+    - N73.vit
+    - N73.agi
+  - id: N74
+    effectIds:
+    - N74.accuracy
+    - N74.evasion
+  - id: N75
+    effectIds: []
+  - id: N76
+    effectIds: []
+  - id: N77
+    effectIds:
+    - N77.regen
+  - id: N78
+    effectIds:
+    - N78.rhythm
+  - id: N79
+    effectIds:
+    - N79.str
+  - id: N80
+    effectIds: []
+  - id: N81
+    effectIds: []
+  - id: N82
+    effectIds: []
+  - id: N83
+    effectIds:
+    - N83.dex
+    - N83.frequency
+    - N83.regen
+  - id: N84
+    effectIds: []
+  - id: N85
+    effectIds:
+    - N85.agi
+  - id: N86
+    effectIds:
+    - N86.agi
+  - id: N87
+    effectIds:
+    - N87.agi
   - id: N67
     effectIds:
     - N67.str
@@ -83788,6 +84126,7 @@ MonoBehaviour:
   - id: N08
     effectIds:
     - N08.str
+    - N08.vulnerable
   - id: N11
     effectIds:
     - N11.regen
@@ -83840,9 +84179,6 @@ MonoBehaviour:
   - id: N58
     effectIds:
     - N58.acc
-  - id: N62
-    effectIds:
-    - N62.dex
   - id: N64
     effectIds:
     - N64.vit
@@ -83868,6 +84204,7 @@ MonoBehaviour:
     effectIds:
     - N52.agi
     - N52.kinetic
+    - N52.dex
   - id: N53
     effectIds:
     - N53.reserve
@@ -83943,6 +84280,7 @@ MonoBehaviour:
     effectIds:
     - A01.str
     - A01.swing
+    - A01.speed
   - id: N01
     effectIds:
     - N01.block

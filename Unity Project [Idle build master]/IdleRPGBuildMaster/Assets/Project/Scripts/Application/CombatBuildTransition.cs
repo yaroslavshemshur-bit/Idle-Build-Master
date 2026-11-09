@@ -47,6 +47,7 @@ namespace IBM.Application
                 throw new InvalidOperationException("Build stat provider disagrees with retained hero MaxHP.");
             hero.Hp = CombatMath.RebaseCurrentHp(hero.Hp,hero.MaxHp,current.MaxHp);
             hero.MaxHp = current.MaxHp;
+            if (previous.MaxHp != current.MaxHp) HeroBarrierPool.Clamp(after.Combat, hero, after.Combat.Time);
             hero.RegenAnchorAt = after.Combat.Time;
             hero.RegenAnchorHp = hero.Hp;
             _clocks.Apply(before, after, previous, current);

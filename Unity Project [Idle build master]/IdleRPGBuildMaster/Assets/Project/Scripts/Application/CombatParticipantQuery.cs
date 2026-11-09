@@ -117,29 +117,55 @@ namespace IBM.Application
             }
             if(owned.Contains(new ContentId("N44"))&&target!=null)
             {
-                var evasion=result[target.InstanceId].Stats.Evasion;var cap=balance.Require(new ContentId("combat.hit.max"),BalanceValueKind.Number).Number;
-                var limit=GameNumber.Create(6,-1);var slope=balance.Require(new ContentId("power.tune.N44.penetration_slope"),BalanceValueKind.Number).Number;
-                var bypass=heroStats.Accuracy.CompareRatioTo(evasion,cap)<=0?GameNumber.Zero:
-                    heroStats.Accuracy.CompareRatioTo(evasion,cap.Add(limit.Divide(slope)))>=0?limit:heroStats.Accuracy.Divide(evasion).Subtract(cap).Multiply(slope);
+                var bypass=CatalogAttackModifierPolicy.ExcessPierce(heroStats.Accuracy,result[target.InstanceId].Stats.Evasion,balance);
                 values.Add(new FeatureValueData("N44","info.value",bypass,percent:true));
             }
             if(owned.Contains(new ContentId("N35")))foreach(var item in _state.Run.Inventory)
                 if(_state.Run.EquippedItems.Values.Contains(item.InstanceId)&&_catalog.Items.TryGetValue(item.DefinitionId,out var definition)&&definition.Slot=="Weapon")
-                {values.Add(new FeatureValueData("N35","info.stacks",GameNumber.FromInt64(item.WeaponKills),source:item.DefinitionId.Value));values.Add(new FeatureValueData("N35","info.value",GameNumber.One.Add(GameNumber.FromInt64(item.WeaponKills).Multiply(GameNumber.Create(2,-2))),multiplier:true));}
+                {
+                    var stacks = Math.Min(item.WeaponKills, CatalogHeroStatSnapshotProvider.WeaponKillCap);
+                    values.Add(new FeatureValueData("N35", "info.stacks", GameNumber.FromInt64(stacks), source: item.DefinitionId.Value));
+                    values.Add(new FeatureValueData("N35", "info.value", CatalogHeroStatSnapshotProvider.WeaponBonusFactor(stacks), multiplier: true));
+                }
+            if(owned.Contains(new ContentId("N53")))values.Add(new FeatureValueData("N53","info.value",heroes.ReserveMultiplier(_state.Run),multiplier:true));
             if(owned.Contains(new ContentId("N66")))values.Add(new FeatureValueData("N66","info.value",GameNumber.FromInt64(2),multiplier:true));
             if(owned.Contains(new ContentId("N69")))values.Add(new FeatureValueData("N69","r03.field.MinDamage",heroStats.MinDamage));
             result[hero.InstanceId].FeatureValues=values.AsReadOnly();
             var attackPolicy=new CatalogAttackModifierPolicy(_catalog,_state.Run);
+            var heroBlockRatingScale = CombatTimeline.HeroBlockRatingScale(_catalog, combat, balance);
+            var heroBlock = CatalogAttackModifierPolicy.TimedBlock(_catalog, combat, hero, heroStats.Block.Multiply(heroBlockRatingScale), balance);
+            bool heavyWeapon = attackPolicy.Owns("N15") && combat.HeavyPhase;
+            bool heavySwing = attackPolicy.HasHeavySwing && combat.SwingAttempts == 2;
+            bool canRollKeenEdge = attackPolicy.Owns("N70") && !heavyWeapon && !heavySwing
+                && heroStats.MinDamage.CompareTo(heroStats.MaxDamage) < 0;
             foreach(var actor in combat.Actors)
             {
                 var enemy=actor.IsHero?target:actor;
                 if(enemy==null||enemy.Life!=ActorLifeState.Alive||!combat.Active)continue;
                 var stats=result[enemy.InstanceId].Stats;var hs=result[hero.InstanceId].Stats;
+                var excessPierce = attackPolicy.HasExcessPierce
+                    ? CatalogAttackModifierPolicy.ExcessPierce(hs.Accuracy, stats.Evasion, balance)
+                    : GameNumber.Zero;
+                var effectiveReduction = attackPolicy.PreviewReduction(stats.Block, balance, EffectiveBlock);
+                if (canRollKeenEdge)
+                {
+                    // The higher of two rolls is in the bottom quarter only when both rolls are there.
+                    double keenEdgeChance = attackPolicy.RollDamageTwice ? 0.0625 : 0.25;
+                    effectiveReduction *= 1 - keenEdgeChance * CatalogAttackModifierPolicy.KeenEdgePierce.ToBoundedDouble();
+                }
                 result[actor.InstanceId].Comparison=new CombatComparisonData{OpponentId=actor.IsHero?enemy.InstanceId:hero.InstanceId,
                     OpponentDefinitionId=actor.IsHero?enemy.DefinitionId.Value:"hero",HeroHitChance=CombatMath.HitChance(hs,stats,balance),
-                    HeroBlockReduction=CombatMath.PreviewBlockReduction(hs.Block,balance),
+                    HeroBlockReduction=CombatMath.PreviewBlockReduction(heroBlock,balance),
                     EnemyHitChance=CombatMath.HitChance(stats,hs,balance),OrdinaryReduction=CombatMath.PreviewBlockReduction(stats.Block,balance),
-                    EffectiveReduction=attackPolicy.PreviewReduction(stats.Block,balance)};
+                    EffectiveReduction=effectiveReduction};
+
+                GameNumber EffectiveBlock(GameNumber rating)
+                {
+                    rating = CatalogAttackModifierPolicy.TimedBlock(_catalog, combat, enemy, rating, balance);
+                    if (heavyWeapon && combat.HeavyTarget == enemy.InstanceId)
+                        rating = CombatMath.PierceBlock(rating, CatalogAttackModifierPolicy.HeavyPierce, balance);
+                    return CombatMath.PierceBlock(rating, excessPierce, balance);
+                }
             }
             return result;
         }

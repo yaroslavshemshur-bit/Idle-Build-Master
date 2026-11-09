@@ -34,6 +34,7 @@ namespace IBM.Tests.EditMode
         GameState State(int owned=1,bool unlockAll=false,string runId="browser-run")
         {
             var account=new AccountState("browser-test");account.DiscoveredStages.Add(content.StartingStageId);
+            if (unlockAll) account.DefeatedBosses.Add(EndlessContent.GateId);
             account.UnlockedPowers.UnionWith(unlockAll?content.Powers.Keys:Enumerable.Range(1,3).Select(i=>new ContentId("P"+i.ToString("000"))));
             var run=new RunState(runId,content.StartingStageId);run.OwnedPowers.UnionWith(Enumerable.Range(1,owned).Select(i=>new ContentId("P"+i.ToString("000"))));
             return new GameState(account,run,new CombatState(),versions,SessionRandomState.Create(55),new OfflineAccountingState());
@@ -63,7 +64,8 @@ namespace IBM.Tests.EditMode
             var session=new GameSession(State(),content);var before=Encode(session);var data=session.ReadPowersBrowser();
             Assert.That(data.Current.Select(x=>x.Id),Is.EqualTo(new[]{"P001"}));
             Assert.That(data.Library.Select(x=>x.Power.Id),Is.EqualTo(content.Powers.Keys.OrderBy(x=>x).Select(x=>x.Value)));
-            Assert.That(data.Library.Where(x=>x.Unlocked).Select(x=>x.Power.Id),Is.EqualTo(new[]{"P001","P002","P003"}));
+            Assert.That(data.Library.Where(x=>x.Unlocked).Select(x=>x.Power.Id),
+                Is.EquivalentTo(new[]{"P001","P002","P003"}));
             Assert.That(data.Library.Single(x=>x.Power.Id=="P010").Unlocked,Is.False);
             Assert.Throws<NotSupportedException>(()=>((IList<PowerDescriptionData>)data.Current).Clear());
             Assert.Throws<NotSupportedException>(()=>((IList<PowerLibraryEntryData>)data.Library).Clear());
@@ -180,7 +182,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(panel.scroll.verticalScrollbarVisibility,Is.EqualTo(UnityEngine.UI.ScrollRect.ScrollbarVisibility.Permanent));
                 Assert.That(panel.scroll.verticalScrollbar.gameObject.activeSelf,Is.True);
                 panel.SelectTab(1);panel.Reflow();
-                Assert.That(panel.VisibleCount,Is.EqualTo(79));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("P010.unlock")));
+                Assert.That(panel.VisibleCount,Is.EqualTo(content.Powers.Count));Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").description.text,Does.Contain(GameLocalization.Text("P010.unlock")));
                 Assert.That(panel.Rows.Single(x=>x.Data?.Id=="P010").Data.Power.Effects,Is.Not.Empty);Assert.That(port.commands,Is.Zero);
             },0);
         }

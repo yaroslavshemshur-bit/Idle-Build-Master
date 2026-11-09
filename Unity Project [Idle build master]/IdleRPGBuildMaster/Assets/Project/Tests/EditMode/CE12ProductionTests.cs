@@ -20,7 +20,7 @@ namespace IBM.Tests.EditMode
             Assert.That(AssetDatabase.GetAssetPath(f.Asset),Is.EqualTo(CE12PublicationTests.AssetPath));
             Assert.That(f.Catalog.Locations.Count,Is.EqualTo(8));Assert.That(f.Catalog.Stages.Count,Is.EqualTo(88));Assert.That(f.Catalog.Stages.Values.Count(s=>s.IsBossStage),Is.EqualTo(8));
             Assert.That(f.Catalog.Encounters.Count,Is.EqualTo(808));Assert.That(f.Catalog.RewardProfiles.Count,Is.EqualTo(808));Assert.That(f.Catalog.BossCycles.Count,Is.EqualTo(8));
-            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo("P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 A01 A02 A03 N01 N02 N03 N04 N06 N07 N08 N09 N10 N11 N12 N13 N15 N16 N17 N18 N19 N20 N21 N25 N28 N30 N31 N32 N35 N37 N39 N40 N42 N44 N47 N48 N49 N51 N52 N53 N54 N55 N56 N57 N58 N59 N60 N61 N62 N63 N64 N66 N67 N68 N69".Split(' ')));
+            Assert.That(f.Catalog.Powers.Keys.Select(x=>x.Value),Is.EquivalentTo("P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 A01 A02 A03 N01 N02 N03 N04 N06 N07 N08 N09 N10 N11 N12 N13 N15 N16 N17 N18 N19 N20 N21 N25 N28 N30 N31 N32 N35 N37 N39 N40 N42 N44 N47 N48 N49 N51 N52 N53 N54 N55 N56 N57 N58 N59 N60 N61 N63 N64 N66 N67 N68 N69".Split(' ')));
             Assert.That(f.Catalog.Items.Keys.Count(x=>!x.Value.StartsWith("procedural-",StringComparison.Ordinal)),Is.EqualTo(16));
             Assert.That(f.Catalog.Effects.Count,Is.EqualTo(f.Asset.effects.Length));Assert.That(f.Catalog.Enemies.Values.All(e=>e.Primary.HasValue),Is.True,"All production enemies support primary debuffs");
             Assert.That(f.Versions,Is.EqualTo(new VersionStamp(GameSnapshotDto.CurrentSchemaVersion,4,2,1,"content-expansion-v1")));Assert.That(f.Asset.schemaVersion,Is.EqualTo(1));Assert.That(CollectionRules.Version,Is.EqualTo(3));
@@ -171,14 +171,17 @@ namespace IBM.Tests.EditMode
                 foreach(var b in p.balanceParameters)Assert.That(f.Balance.Require(Id(b.id),CE05Fixture.EnumValue<BalanceValueKind>(b.kind)).Number,Is.EqualTo(GameNumber.Parse(b.coefficient,b.exponent)));
             }
         }
-        [TestCase("P005","P005.block-bypass")][TestCase("P007","P007.block-bypass")]
-        public void ProductionBypassActuallyReducesEnemyBlock(string power,string effect)
+        [TestCase("P005","P005.block-bypass",.13)][TestCase("P007","P007.block-bypass",.05)]
+        [TestCase("P011","P011.bypass",.18)][TestCase("P025","P025.bypass",.13)]
+        public void ProductionBypassActuallyReducesEnemyBlock(string power,string effect,double fraction)
         {
             Assert.That(f.Asset.effects.Single(e=>e.id==effect).operation,Is.EqualTo(EffectOperation.IgnoreBlock));
-            var s=f.Prepare(f.State(1,power));var rng=Pcg32.Restore(1,3);var before=rng.State;var block=CE12Fixture.N(100);
+            var s=f.Prepare(f.State(1,power));var rng=Pcg32.Restore(1,3);var before=rng.State;var block=CE12Fixture.N(100000);
             var after=new CatalogAttackModifierPolicy(f.Catalog,s.Run).ModifyBlock(s.Combat.Actors[0],s.Combat.Actors[1],block,rng);
             var expectedRng=Pcg32.Restore(before,3);if(f.Catalog.Effects[Id(effect)].Probability<1)Assert.That(expectedRng.NextUnitDouble(),Is.LessThan(f.Catalog.Effects[Id(effect)].Probability));
-            Assert.That(after,Is.EqualTo(block.Multiply(GameNumber.One.Subtract(f.Catalog.Effects[Id(effect)].Magnitude))));Assert.That(after.CompareTo(block),Is.LessThan(0));Assert.That(rng.State,Is.EqualTo(expectedRng.State));
+            Assert.That(f.Catalog.Effects[Id(effect)].Basis,Is.EqualTo(EffectBasis.BlockAbsorption));
+            Assert.That(CombatMath.PreviewBlockReduction(after,f.Balance),Is.EqualTo(.95*(1-fraction)).Within(1e-10));
+            Assert.That(rng.State,Is.EqualTo(expectedRng.State));
         }
         [Test] public void ProductionP009AccuracyFiveFeedsP017ConversionWithoutBlockMultiplier()
         {

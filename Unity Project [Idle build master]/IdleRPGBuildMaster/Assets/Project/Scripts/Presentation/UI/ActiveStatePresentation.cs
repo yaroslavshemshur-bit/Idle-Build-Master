@@ -12,7 +12,7 @@ namespace IBM.Presentation.UI
         // Explicit semantic aliases. Power icons never go through PowerPresentation's fallback.
         public static readonly IReadOnlyDictionary<string,string> Icons=new Dictionary<string,string>
         {
-            ["state.stun"]="P005.stun",["state.silence"]="N30",["state.infection"]="N62",
+            ["state.stun"]="P005.stun",["state.silence"]="N30",
             ["state.scar"]="N13",["state.seal"]="N59",["state.bleed"]="N40",
             ["state.momentum"]="A02",["state.aim"]="A03",["state.mirror"]="P024",
             ["state.cover"]="N03",["state.hunter"]="N07",["state.stance.block"]="derived.icon.Shield",
@@ -22,11 +22,11 @@ namespace IBM.Presentation.UI
             ["state.molts"]="N17",["state.feast"]="N64",["state.debt"]="N20",
             ["state.fatal"]="N21",["state.deferral"]="N21",["state.echo"]="N19",
             ["state.repay"]="N37",["state.ransom"]="N39",["state.fortify"]="N42",
-            ["state.exposed"]="N02",["N67.fury"]="N67",["N68.focus"]="N68",[EffectDefinition.KineticStrikeBuff]="N52",["N63.hero"]="N63",["N63.enemy"]="N63",
+            ["N08.vulnerable"]="N08",["state.exposed"]="N02",["N67.fury"]="N67",["N68.focus"]="N68",[EffectDefinition.KineticStrikeBuff]="N52",["N63.hero"]="N63",["N63.enemy"]="N63",
             ["N49.tempo"]="N49",["N61.tempo"]="N61",["N51.blind"]="N51",["N57.acid"]="N57",
             ["N02.breach"]="N02",["P013.str"]="P013",["state.swing"]="A01",["state.precision"]="N60",
             ["state.cut"]="N55",["state.acid.progress"]="N57",["state.seal.progress"]="N59",
-            ["state.infection.progress"]="N62",["state.rhythm"]="N12",["state.intercept"]="N08",["state.dodge.cooldown"]="N56",
+            ["state.rhythm"]="N12",["state.intercept"]="N08",["state.dodge.cooldown"]="N56",
             ["trait.thorns"]="P007",["trait.deflect"]="P010",["trait.stun-on-hit"]="P005.stun"
         };
         public static Sprite Icon(string id,HeroScreenCatalog catalog,PowerPresentationCatalog powers)
@@ -69,9 +69,9 @@ namespace IBM.Presentation.UI
         public static string Summary(EffectData e)
         {
             var parts=new List<string>{T("state.kind."+e.Kind),T("state.disposition."+e.Disposition)};
-            bool progress=e.Id=="state.swing"||e.Id=="state.precision"||e.Id=="state.cut"||e.Id=="state.hunter"||
+            bool progress=e.Id=="state.swing"||e.Id=="state.precision"||e.Id=="state.cut"||e.Id=="state.hunter"||e.Id=="state.repay"||
                 e.Id.StartsWith("state.acid.progress.",StringComparison.Ordinal)||e.Id.StartsWith("state.seal.progress.",StringComparison.Ordinal)||
-                e.Id.StartsWith("state.infection.progress.",StringComparison.Ordinal)||e.Id.StartsWith("state.rhythm.",StringComparison.Ordinal);
+                e.Id.StartsWith("state.rhythm.",StringComparison.Ordinal);
             if(e.Id=="state.mirror"&&e.Stacks>=3)parts.Add(T("state.ready"));
             if(e.Kind==ActiveStateKind.Charges)parts[0]+=" "+e.Stacks;
             else if(e.Stacks>1||progress)parts.Add(

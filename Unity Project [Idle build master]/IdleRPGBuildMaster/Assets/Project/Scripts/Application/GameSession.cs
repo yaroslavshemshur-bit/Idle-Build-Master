@@ -320,11 +320,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public bool HitThree {get; internal set;}
         public bool WasDodged {get; internal set;}
         public GameNumber BleedPacket {get; internal set;}
-        public GameNumber HealedAmount {get; internal set;}
         public GameNumber ScarCap {get; internal set;}
         public int BleedTicks {get; internal set;}
-        public int InfectionHits {get; internal set;}
-        public SimTime PoisonUntil {get; internal set;}
         public bool InterruptedBuff {get; internal set;}
         public bool StunSpent {get; internal set;}
         public bool MarkedByHero {get; internal set;}
@@ -667,6 +664,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             _state.Account.Advertisements.Validate(_state.Account.ProfileId,_state.Run.RunId);
             if(shopCatalog!=null)_state.Account.ShopCatalog=shopCatalog;
             ResetProgress.InitializeCurrentFacts(_state,_catalog);
+            ReviewPowers.ReconcileUnlocks(_state, _catalog);
+            var barrierOwner = _state.Combat.Actors.Find(actor => actor.IsHero);
+            if (barrierOwner != null) HeroBarrierPool.Clamp(_state.Combat, barrierOwner, _state.Combat.Time);
             if (!_catalog.Stages.ContainsKey(_state.Run.SelectedStageId)) throw new ArgumentException("Initial stage is absent from catalog.", nameof(state));
             if(state.RequiresRecoveryClockRefresh&&_catalog.Balance!=null)
             {
@@ -969,6 +969,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             result.PresentationSequence = ++combatPresentationSequence;
             draft.Combat = result.Combat;
             draft.Random = result.Random;
+            var reviewHero = draft.Combat.Actors.Find(actor => actor.IsHero);
+            if (ReviewPowers.Counter(reviewHero, ReviewPowers.AgileEarned) != 0)
+                draft.Account.UnlockedPowers.Add(new ContentId("N86"));
+            if (ReviewPowers.Counter(reviewHero, ReviewPowers.RhythmEarned) != 0)
+                draft.Account.UnlockedPowers.Add(new ContentId("N87"));
             if (draft.Combat.SurvivedHeavyHit && _catalog.Powers.ContainsKey(new ContentId("N03")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N03"));
             if (draft.Combat.BestHitStreak == 12 && _catalog.Powers.ContainsKey(new ContentId("N07")))
@@ -991,8 +996,6 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 draft.Account.UnlockedPowers.Add(new ContentId("N20"));
             if (draft.Run.BlockedStrikes >= 10 && _catalog.Powers.ContainsKey(new ContentId("N40")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N40"));
-            if (_catalog.Powers.ContainsKey(new ContentId("N62")) && draft.Combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Dead &&
-                a.HealedAmount.Multiply(GameNumber.FromInt64(10)).CompareTo(a.MaxHp) >= 0)) draft.Account.UnlockedPowers.Add(new ContentId("N62"));
             draft.Run.HarvestCharge = draft.Combat.HarvestCharge;
             draft.Run.LowHealthKills = draft.Combat.LowHealthKills;
             if (draft.Run.LowHealthKills >= 5 && _catalog.Powers.ContainsKey(new ContentId("N28")))
@@ -1067,8 +1070,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 {
                     var budget = CatalogEncounterRewardPolicy.ComputeExp(encounter, draft, _catalog);
                     bool allKillsInThisStep = draft.Combat.ExpCreditedEnemies.Count == 0;
-                    bool weaponPower = draft.Run.OwnedPowers.Contains(new ContentId("N35")) && draft.Run.EquippedItems.ContainsKey("Weapon");
-                    var priorBuild = (weaponPower || draft.Run.OwnedPowers.Contains(new ContentId("N53"))) &&
+                    var oathWeapon = draft.Run.OwnedPowers.Contains(new ContentId("N35")) &&
+                        draft.Run.EquippedItems.TryGetValue("Weapon", out var weaponId)
+                            ? FindItem(draft.Run, weaponId) : null;
+                    var priorBuild = ((oathWeapon != null && oathWeapon.WeaponKills < CatalogHeroStatSnapshotProvider.WeaponKillCap) ||
+                        draft.Run.OwnedPowers.Contains(new ContentId("N53"))) &&
                         draft.Combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Dead && !draft.Combat.ExpCreditedEnemies.Contains(a.InstanceId))
                             ? draft.Copy() : null;
                     var stepAward = GameNumber.Zero;
@@ -1083,11 +1089,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                                 grantedEarlier == expectedEarlier
                                 ? budget.Subtract(grantedEarlier)
                                 : KillShare(budget, count, creditedBefore);
-                            if (weaponPower)
-                            {
-                                var weapon = draft.Run.Inventory.Find(item => item.InstanceId == draft.Run.EquippedItems["Weapon"]);
-                                weapon.WeaponKills = checked(weapon.WeaponKills + 1);
-                            }
+                            if (oathWeapon != null && oathWeapon.WeaponKills < CatalogHeroStatSnapshotProvider.WeaponKillCap)
+                                oathWeapon.WeaponKills++;
                             stepAward = stepAward.Add(award);
                             draft.Revision = checked(draft.Revision + 1);
                         }
@@ -1191,11 +1194,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             // multiplier that was active when each enemy died.
             int enemyCount = 0;
             foreach (var actor in draft.Combat.Actors) if (!actor.IsHero) enemyCount++;
-            var finalExp = GameNumber.Zero;
+            var baseClearExp = catalogRewards != null && ReviewPowers.FastVictory(draft)
+                ? CatalogEncounterRewardPolicy.ComputeExp(encounter, draft, _catalog) : reward.ExpGranted;
+            // Tempo is settled at victory after the individual enemies have already paid their base EXP.
+            var finalExp = reward.ExpGranted.Subtract(baseClearExp);
             bool noEarlierCredits = draft.Combat.ExpCreditedEnemies.Count == 0;
             foreach (var actor in draft.Combat.Actors)
                 if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
-                    finalExp = finalExp.Add(KillShare(reward.ExpGranted, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
+                    finalExp = finalExp.Add(KillShare(baseClearExp, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
             if (noEarlierCredits) finalExp = reward.ExpGranted;
             draft.Run.Exp = draft.Run.Exp.Add(finalExp);
             if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
@@ -1232,6 +1238,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
                 draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
+                if (stage.Id == EndlessContent.GateId) ReviewPowers.UnlockAfterEndless(draft.Account, _catalog);
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
                 ResetProgress.Credit(draft,_catalog,stage,1,1);
@@ -1417,7 +1424,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (expectedEnemies[i] != actualEnemies[i])
                     throw new InvalidOperationException("Prepared encounter enemy differs from content.");
             var draft = _state.Copy();
-            bool carry = false;
+            bool carry = EffectLifetimeController.HasPersistentHeroState(_state.Combat);
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);
             foreach (var effect in _state.Combat.Effects)
@@ -1429,7 +1436,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 throw new NotSupportedException("A timed-effect controller is required to carry hero buffs.");
             if (generationRandom != null) draft.Random.Combat = generationRandom.Copy();
             EnemyPowerRules.Record(_catalog,draft.Run,prepared);
-            draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared) : prepared.Copy();
+            draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared, draft.Run, draft.Account) : prepared.Copy();
             foreach (var actor in prepared.Actors) if (!actor.IsHero && !EndlessContent.IsEnemy(actor.DefinitionId)) draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
 
             foreach (var cooldown in _state.Combat.PowerCooldowns)
@@ -1554,7 +1561,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (draft.Run.PendingPowerChoiceMilestones.Count == 0 || draft.Run.PendingPowerOffer.Count == 0 ||
                     !draft.Run.PendingPowerChoiceMilestones.Contains(draft.Run.ActivePowerOfferMilestoneId))
                     return "NoActivePowerOffer";
-                if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId)) return "PowerNotOffered";
+                if (!draft.Run.PendingPowerOffer.Contains(choice.PowerId) || !ReviewPowers.CanOffer(draft.Account, choice.PowerId)) return "PowerNotOffered";
                 if (choice.PowerId != TutorialPower && ReadTutorial().Power) return "TutorialPowerRequired";
                 if(RequiresBuildTransition(draft.Combat)&&equipmentTransition==null)return "LiveBuildPolicyRequired";
                 if (!draft.Run.OwnedPowers.Add(choice.PowerId)) return "PowerAlreadyOwned";
@@ -1669,14 +1676,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             {
                 foreach (var id in milestone.FixedOfferOptions)
                     if ((_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice" || state.Account.UnlockedPowers.Contains(id)) &&
-                        !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+                        ReviewPowers.CanOffer(state.Account, id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
                 if (_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice")
                     foreach (var id in new[] { new ContentId("P013"), new ContentId("P015") })
                         if (_catalog.Powers.ContainsKey(id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
             }
             else
                 foreach (var id in state.Account.UnlockedPowers)
-                    if (!state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+                    if (ReviewPowers.CanOffer(state.Account, id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
             if(milestone.FixedOfferOptions.Count==0&&policy is WeightedPowerOfferPolicy weighted)
                 eligible.RemoveAll(id=>!weighted.HasPositiveWeight(id));
             eligible.Sort();

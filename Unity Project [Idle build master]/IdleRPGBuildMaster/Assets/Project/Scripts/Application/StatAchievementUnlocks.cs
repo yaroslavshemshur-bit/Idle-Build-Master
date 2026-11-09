@@ -228,16 +228,18 @@ namespace IBM.Application
             Count("N40",state.Run.BlockedStrikes,10);
             Count("N48",(combat.SurvivedBelowHalf?12000000:combat.BelowHalfTime)/1000000,12);
             resolver ??= _stats.CreateResolver(state);
-            Metric("N52",ResetRules.FromDouble(resolver.ResolveDerived().AttacksPerSecond),GameNumber.FromInt64(8));
+            var speed = ResetRules.FromDouble(resolver.ResolveDerived().AttacksPerSecond);
+            Metric("N52",speed,GameNumber.FromInt64(8));
+            Metric("N85",speed,GameNumber.FromInt64(10));
+            var hero = combat.Actors.Find(actor => actor.IsHero);
+            Count("N86",ReviewPowers.Counter(hero,ReviewPowers.AgileStreak),40);
+            Metric("N87",GameNumber.Create(ReviewPowers.Counter(hero,ReviewPowers.QuietMicros),-6),GameNumber.FromInt64(10));
             Count("N53",affordable,20);
             Count("N54",Catalog.Stages[state.Run.SelectedStageId].IsBossStage?buffTypes.Count:0,3);
             Count("N55",state.Account.InterruptedEnemies.Count,2);
             Count("N57",combat.Actors.Exists(a=>a.HitThree)?3:MaxActor(a=>a.HitsAgainstHero),3);
             Count("N58",combat.ReflectedSurvived?1:0,1);
             Count("N61",combat.Revived && combat.Time.Microseconds-combat.LastRevive.Microseconds<=10000000?1:0,1);
-            var healedShare=GameNumber.Zero;
-            foreach(var actor in combat.Actors) if(!actor.IsHero) healedShare=GameNumber.Max(healedShare,actor.HealedAmount.Divide(actor.MaxHp));
-            Metric("N62",healedShare.Multiply(hundred),GameNumber.FromInt64(10));
             Count("N63",MaxActor(a=>a.ConnectedHits),10);
             Count("N64",state.Run.RecentKills.FindAll(t=>combat.Time.Microseconds-t<=30000000).Count,10);
             foreach (var id in Catalog.Powers.Keys)
@@ -279,11 +281,12 @@ namespace IBM.Application
                 committed.Account.DefeatedBosses.Contains(new ContentId("location-02.boss")) &&
                 (committed.Account.UnlockedPowers.Contains(accuracyGate) || result.Contains(accuracyGate)))
                 result.Add(strike);
-            var kinetic = new ContentId("N52");
-            if (Catalog.Powers.ContainsKey(kinetic) && !committed.Account.UnlockedPowers.Contains(kinetic))
+            foreach (var requirement in new[] { ("N52", 8), ("N85", 10) })
             {
+                var id = new ContentId(requirement.Item1);
+                if (!Catalog.Powers.ContainsKey(id) || committed.Account.UnlockedPowers.Contains(id)) continue;
                 resolver ??= combatStats == null ? _stats.CreateResolver(committed) : combatStats(committed.Combat);
-                if (resolver.ResolveDerived().AttacksPerSecond >= 8) result.Add(kinetic);
+                if (resolver.ResolveDerived().AttacksPerSecond >= requirement.Item2) result.Add(id);
             }
             var radiation=new ContentId("P025");
             if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&

@@ -10,6 +10,22 @@ namespace IBM.Application
             private GameNumber Tune(string key) => _balance.Require(new ContentId("power.tune." + key),BalanceValueKind.Number).Number;
             private bool Has(string power) => (_attackModifiers as CatalogAttackModifierPolicy)?.Owns(power) == true;
 
+            private GameNumber HarvestBonus(ActorState actor) =>
+                EC(actor, "harvest.until") > _scheduler.Now.Microseconds ? EA(actor, "harvest") : GameNumber.Zero;
+
+            private void RefreshHarvest(ActorState actor, ActorState victim)
+            {
+                if (!OwnerHas(actor, "N28") || actor.Life != ActorLifeState.Alive) return;
+                actor.PowerAmounts["harvest"] = GameNumber.Max(HarvestBonus(actor), victim.MaxHp.Multiply(GameNumber.Create(5, -2)));
+                actor.PowerCounters["harvest.until"] = _scheduler.Now.Add(SimDuration.FromSeconds(5)).Microseconds;
+                if (actor.IsHero)
+                {
+                    var before = Has("N16") ? ResolveStats(_stats, actor, _combat) : default;
+                    if (ObserveBuffStack(actor)) Transition(actor, before, ResolveStats(_stats, actor, _combat));
+                }
+                else ObserveEnemyBuffs(actor);
+            }
+
             public void EnsurePeriodicTicks()
             {
                 if (!_combat.Active) return;
@@ -19,15 +35,19 @@ namespace IBM.Application
                 foreach (long deadline in _combat.FeastExpiries)
                     if (!_combat.PendingEvents.Exists(e => e.Kind == ScheduledEventKind.PeriodicTick && e.DefinitionId.Value == "N64" && e.Due.Microseconds == deadline))
                         ScheduleTick("N64",hero,new SimTime(Math.Max(deadline,_scheduler.Now.Microseconds)));
-                foreach (var power in new[] {"N06","N48"})
+                HeroBarrierPool.Clamp(_combat, hero, _scheduler.Now);
+                EnsureReviewedTicks(hero);
+                foreach (var power in new[] {"N06","N48","N17"})
                 {
-                    if (!Has(power) || _combat.PendingEvents.Exists(e => e.Kind == ScheduledEventKind.PeriodicTick && e.DefinitionId.Value == power)) continue;
-                    ScheduleTick(power,hero,_scheduler.Now.Add(SimDuration.FromSeconds(power == "N06" ? 1 : 2)));
+                    if (!Has(power) || power == "N17" && hero.Life != ActorLifeState.Alive ||
+                        _combat.PendingEvents.Exists(e => e.Kind == ScheduledEventKind.PeriodicTick && e.DefinitionId.Value == power)) continue;
+                    ScheduleTick(power,hero,_scheduler.Now.Add(SimDuration.FromSeconds(power == "N06" ? 1 : power == "N48" ? .5 : 5)));
                 }
             }
 
             private void ScheduleTick(string power, ActorState actor, SimTime due) =>
-                _scheduler.Schedule(due, _attackPriority, ScheduledEventKind.PeriodicTick, new InstanceId(actor.InstanceId), 1, new ContentId(power));
+                _scheduler.Schedule(due, (power is "N85" or "N87") && _attackPriority > int.MinValue ? _attackPriority - 1 : _attackPriority,
+                    ScheduledEventKind.PeriodicTick, new InstanceId(actor.InstanceId), 1, new ContentId(power));
 
             private void ReplaceTick(string power, ActorState actor, SimTime due)
             {
@@ -42,22 +62,23 @@ namespace IBM.Application
                 return barrier.Subtract(absorbed);
             }
 
-            private BasicAttackResult ProtectHero(ActorState hero, BasicAttackResult attack)
+            private BasicAttackResult ProtectHero(ActorState hero, BasicAttackResult attack, bool fromEnemy = true)
             {
                 var damage = attack.Damage.ResolvedDamage;
-                if (_combat.CoverReady && Has("N03"))
-                {
-                    _combat.CoverReady = false;
-                    damage = GameNumber.Min(damage,hero.MaxHp.Multiply(GameNumber.Create(25,-2)));
-                }
+                if (fromEnemy && Has("N73") && HasAnyBarrier(hero)) damage = damage.Multiply(GameNumber.Create(5, -1));
+                damage = ReviewPowers.AbsorbCover(hero,_scheduler.Now,damage);
                 _combat.BloodBarrier = Absorb(ref damage,_combat.BloodBarrier);
                 _combat.HealBarrier = Absorb(ref damage,_combat.HealBarrier);
                 _combat.GuardBarrier = Absorb(ref damage,_combat.GuardBarrier);
+                var plate = ReviewPowers.PlateAmount(hero, _scheduler.Now);
+                if (!plate.IsZero) hero.PowerAmounts[ReviewPowers.Plate] = Absorb(ref damage, plate);
+                var agile = HeroBarrierPool.AgileAmount(hero);
+                if (!agile.IsZero) hero.PowerAmounts[HeroBarrierPool.Agile] = Absorb(ref damage, agile);
                 if (Has("N42"))
                 {
-                    var converted = damage.Multiply(GameNumber.Create(1,-1));
-                    damage = damage.Subtract(converted);
-                    _combat.GuardBarrier = _combat.GuardBarrier.Add(converted);
+                    var converted = attack.Damage.ResolvedDamage.Multiply(GameNumber.Create(1,-1));
+
+                    _combat.GuardBarrier = HeroBarrierPool.Grant(_combat, hero, _scheduler.Now, _combat.GuardBarrier, converted, hero.MaxHp);
                 }
                 if (Has("N20") && !damage.IsZero)
                 {
@@ -115,7 +136,8 @@ namespace IBM.Application
                 var excess = GameNumber.Max(GameNumber.Zero,requested.Subtract(actual));
                 _combat.Overheal = GameNumber.Min(_combat.StartHp,_combat.Overheal.Add(excess));
                 if (Has("N11"))
-                    _combat.HealBarrier = GameNumber.Min(hero.MaxHp.Multiply(GameNumber.Create(1,-1)),_combat.HealBarrier.Add(excess));
+                    _combat.HealBarrier = HeroBarrierPool.Grant(_combat, hero, _scheduler.Now, _combat.HealBarrier,
+                        excess, hero.MaxHp.Multiply(GameNumber.Create(1, -1)));
             }
 
             private void ApplyHealing(ActorState hero,GameNumber requested)
@@ -157,6 +179,12 @@ namespace IBM.Application
                 if(tick.DefinitionId.Value.StartsWith("enemy.",StringComparison.Ordinal)){EnemyPowerTick(tick);return;}
                 var owner = Find(tick.Owner.Value);
                 var hero = _combat.Actors.Find(a => a.IsHero);
+                if (tick.DefinitionId.Value.StartsWith("N19.",StringComparison.Ordinal))
+                {
+                    ReplayDebuff(hero,owner,tick.DefinitionId.Value.Substring(4),tick);
+                    return;
+                }
+                if (HandleReviewedTick(tick, hero)) return;
                 switch (tick.DefinitionId.Value)
                 {
                     case "N06":
@@ -165,8 +193,8 @@ namespace IBM.Application
                             var cost = hero.Hp.Multiply(GameNumber.Create(5,-2));
                             hero.Hp = hero.Hp.Subtract(cost);
                             hero.RegenAnchorHp = hero.Hp; hero.RegenAnchorAt = tick.Due;
-                            _combat.BloodBarrier = GameNumber.Min(hero.MaxHp.Multiply(GameNumber.Create(25,-2)),
-                                _combat.BloodBarrier.Add(hero.MaxHp.Multiply(GameNumber.Create(5,-2))));
+                            _combat.BloodBarrier = HeroBarrierPool.Grant(_combat, hero, tick.Due, _combat.BloodBarrier,
+                                hero.MaxHp.Multiply(GameNumber.Create(2, -2)), hero.MaxHp.Multiply(GameNumber.Create(5, -1)));
                             RecordVital(new CombatVitalFact(hero.InstanceId,cost,false,true,CombatEventOrigin.StateTransition));
                         }
                         ScheduleTick("N06",hero,tick.Due.Add(SimDuration.FromSeconds(1)));
@@ -175,9 +203,9 @@ namespace IBM.Application
                         if (hero.Life == ActorLifeState.Alive)
                         {
                             var target = Find(_targets.ChooseTarget(hero,_combat.Actors));
-                            ApplyPacket(tick.DefinitionId,hero,target,hero.MaxHp.Subtract(hero.Hp).Multiply(GameNumber.Create(5,-2)),origin:CombatEventOrigin.Periodic);
+                            ApplyPacket(tick.DefinitionId,hero,target,hero.MaxHp.Subtract(hero.Hp).Multiply(GameNumber.Create(2,-2)),origin:CombatEventOrigin.Periodic);
                         }
-                        if (_combat.Active) ScheduleTick("N48",hero,tick.Due.Add(SimDuration.FromSeconds(2)));
+                        if (_combat.Active) ScheduleTick("N48",hero,tick.Due.Add(SimDuration.FromSeconds(.5)));
                         break;
                     case "N20":
                         if (!_combat.DebtTicks.TryGetValue(tick.Due.Microseconds,out var debt)) break;
@@ -205,21 +233,15 @@ namespace IBM.Application
                         ApplyPacket(tick.DefinitionId,hero,owner,owner.BleedPacket,true,CombatEventOrigin.Periodic);
                         if (--owner.BleedTicks > 0 && owner.Life == ActorLifeState.Alive) ScheduleTick("N40",owner,tick.Due.Add(SimDuration.FromSeconds(1)));
                         break;
-                    case "N19": ReplayEcho(hero); break;
-                    case "N37":
-                        if (hero.Life != ActorLifeState.Alive || _combat.RepayRemaining == 0) break;
-                        _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack && e.Owner.Value == hero.InstanceId);
-                        hero.AttackClockRevision++; hero.NextAttackAt = tick.Due;
-                        _combat.RepayRemaining--;
-                        _scheduler.Schedule(tick.Due,_attackPriority,ScheduledEventKind.Attack,new InstanceId(hero.InstanceId),hero.AttackClockRevision,hero.DefinitionId);
+                    case "N19": break; // Retired one-shot echo in an older snapshot.
+                    case "N17":
+                        if (hero.Life == ActorLifeState.Alive) AddMoltWard(hero,tick);
                         break;
+                    case "N37": break; // Old queued retaliation events can expire safely.
                     case "N64":
                         var beforeFeast = ResolveStats(_stats,hero,_combat);
                         if (_combat.FeastExpiries.RemoveAll(t => t <= tick.Due.Microseconds) > 0)
                             Transition(hero,beforeFeast,ResolveStats(_stats,hero,_combat));
-                        break;
-                    case "N62":
-                        owner.RegenAnchorHp = owner.Hp; owner.RegenAnchorAt = tick.Due;
                         break;
                     default: throw new NotSupportedException("Unsupported Power tick: " + tick.DefinitionId);
                 }

@@ -106,14 +106,14 @@ namespace IBM.Application
         public readonly ulong Id;
         public readonly string DefinitionId;
         public readonly bool Hero, Target;
-        public readonly GameNumber Hp, MaxHp;
+        public readonly GameNumber Hp, MaxHp, Barrier;
         public readonly ActorLifeState Life;
         public readonly float Readiness;
         public readonly IReadOnlyList<EffectData> Effects;
         public readonly CombatParticipantData Participant;
-        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null)
+        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null,GameNumber barrier=default)
         { Id=actor.InstanceId; DefinitionId=string.IsNullOrEmpty(actor.VisualDefinitionId.Value)?actor.DefinitionId.Value:actor.VisualDefinitionId.Value; Hero=actor.IsHero; Target=target;
-          Hp=actor.Hp; MaxHp=actor.MaxHp; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); Participant=participant; }
+          Hp=actor.Hp; MaxHp=actor.MaxHp; Barrier=barrier; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); Participant=participant; }
     }
     public sealed partial class GameSession
     {
@@ -175,7 +175,14 @@ namespace IBM.Application
                 double rate=actor.IsHero?derived.AttacksPerSecond:screenEnemyStats.Resolve(actor,combat).AttacksPerSecond;
                 double remaining=Math.Max(0,(actor.NextAttackAt.Microseconds-InspectionClock(combat,actor.IsHero))/1000000d);
                 float ready=actor.Life==ActorLifeState.Alive?(float)Math.Max(0,Math.Min(1,1-remaining*rate)):0;
-                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId]));
+                var barrier = GameNumber.Zero;
+                if (actor.Life == ActorLifeState.Alive)
+                {
+                    if (actor.IsHero) barrier = HeroBarrierPool.Total(combat, actor, combat.Time);
+                    else foreach (var effect in effects)
+                        if (effect.Kind == ActiveStateKind.Barrier) barrier = barrier.Add(effect.Amount);
+                }
+                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId],barrier));
             }
             var expSources=new List<HeroStatSource>();
             void ExpSource(string category,string id,GameNumber factor){if(factor!=GameNumber.One)expSources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,factor)));}

@@ -8,7 +8,7 @@ namespace IBM.Application
     public static class OverkillDamage
     {
         public static GameNumber Apply(CombatState combat,GameNumber packet,ICombatStatsProvider stats,
-            ICombatTargetPolicy targets,BalanceCatalog balance,double alpha,List<CombatVitalFact> vitals=null)
+            ICombatTargetPolicy targets,BalanceCatalog balance,double alpha,List<CombatVitalFact> vitals=null,ContentCatalog catalog=null)
         {
             ActorState hero=null;foreach(var a in combat.Actors)if(a.IsHero)hero=a;
             if(hero==null||hero.Life!=ActorLifeState.Alive)return GameNumber.Zero;
@@ -20,12 +20,17 @@ namespace IBM.Application
                 foreach(var a in combat.Actors)if(a.InstanceId==id)target=a;
                 if(target==null||target.IsHero||target.Life!=ActorLifeState.Alive)throw new InvalidOperationException("Invalid Overkill target.");
                 var derived=stats is ICombatStateStatsProvider live?live.Resolve(target,combat):stats.Resolve(target);
-                var damage=CombatMath.ResolveDamage(packet,derived.Block,target.Hp,target.MaxHp,balance);
-                var hp=target.Hp;target.Hp=damage.FinalHp;target.RegenAnchorAt=combat.Time;target.RegenAnchorHp=target.Hp;
-                if(damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)vitals?.Add(new CombatVitalFact(id,damage.ActualHpLost,false,false,CombatEventOrigin.Overkill));
+                var block=CatalogAttackModifierPolicy.TimedBlock(catalog,combat,target,derived.Block,balance);
+                var incoming=CatalogAttackModifierPolicy.AmplifyIncoming(catalog,combat,target,packet);
+                var damage=CombatMath.ResolveDamage(incoming,block,target.Hp,target.MaxHp,balance);
+                var hp=target.Hp;
+                var remaining=ReviewPowers.AbsorbCover(target,combat.Time,damage.ResolvedDamage);
+                var lost=GameNumber.Min(hp,remaining);
+                target.Hp=hp.Subtract(lost);target.RegenAnchorAt=combat.Time;target.RegenAnchorHp=target.Hp;
+                if(!lost.IsZero)vitals?.Add(new CombatVitalFact(id,lost,false,false,CombatEventOrigin.Overkill));
                 if(!target.Hp.IsZero)return GameNumber.Zero;
                 target.Life=ActorLifeState.Dead;
-                packet=GameNumber.Max(GameNumber.Zero,damage.ResolvedDamage.Subtract(hp)).Multiply(ResetRules.FromDouble(alpha));
+                packet=GameNumber.Max(GameNumber.Zero,remaining.Subtract(hp)).Multiply(ResetRules.FromDouble(alpha));
             }
             bool living=false;foreach(var a in combat.Actors)if(!a.IsHero&&a.Life==ActorLifeState.Alive)living=true;
             combat.Active=living;return GameNumber.Zero;
@@ -46,7 +51,9 @@ namespace IBM.Application
         {
             var draft=_state.Copy();
             var stats=new CatalogCombatStatsProvider(draft.Run,_catalog,balance,new CatalogEnemyStatsProvider(_catalog,balance),draft.Account);
-            var remaining=OverkillDamage.Apply(draft.Combat,packet,stats,targets,balance,ResetRules.OverkillFraction(draft.Account),vitals);
+            var remaining=OverkillDamage.Apply(draft.Combat,packet,stats,targets,balance,ResetRules.OverkillFraction(draft.Account),vitals,_catalog);
+            if (!draft.Combat.Active && draft.Run.OwnedPowers.Contains(new ContentId("N82")))
+                ReviewPowers.MarkVictory(draft.Combat, draft.Combat.Time);
             ObserveDraft(draft);
             _state=draft;return remaining;
         }

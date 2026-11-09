@@ -23,7 +23,7 @@ namespace IBM.Application
         CombatStatResolver Resolver(ActorState actor,CombatState combat)
         {
             var enemy=content.Enemies[actor.DefinitionId];
-            var mods=new List<StatModifier>();double frequency=1;var powers=EnemyPowerRules.Powers(content,actor);
+            var mods=new List<StatModifier>();double frequency=1;var powers=EnemyPowerRules.ActivePowers(content,actor);
             bool Has(string id)=>powers.Contains(new ContentId(id));
             long Count(string key)=>actor.PowerCounters.TryGetValue(key,out var n)?n:0;
             var ratio=actor.MaxHp.IsZero?GameNumber.One:actor.Hp.Divide(actor.MaxHp);
@@ -42,17 +42,19 @@ namespace IBM.Application
                 var effect=content.Effects[id];if(effect.Operation!=EffectOperation.BalancePrimaries)continue;
                 var p=enemy.Primary.Value;var values=new[]{p.Strength,p.Vitality,p.Agility,p.Dexterity};var order=new[]{0,1,2,3};Array.Sort(order,(a,b)=>values[a]==values[b]?a.CompareTo(b):values[a].CompareTo(values[b]));mods.Add(new StatModifier((CombatStat)order[0],StatModifierKind.Flat,values[order[1]].Multiply(effect.Magnitude)));
             }
-            if(Has("N32")){mods.Add(new StatModifier(CombatStat.Block,StatModifierKind.Multiplier,GameNumber.One.Add(ratio)));frequency*=2-ratio.ToBoundedDouble();}
+            if(Has("N32")){mods.Add(new StatModifier(CombatStat.Block,StatModifierKind.Multiplier,GameNumber.One.Add(ratio)));frequency*=1+(1-ratio.ToBoundedDouble())*balance.Require(new ContentId("power.tune.N32.frequency"),BalanceValueKind.Number).Number.ToBoundedDouble();}
             if(Has("N47")){mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(ratio.Multiply(GameNumber.FromInt64(4)))));mods.Add(new StatModifier(CombatStat.Agility,StatModifierKind.Multiplier,GameNumber.One.Add(GameNumber.One.Subtract(ratio).Multiply(GameNumber.FromInt64(4)))));}
             if(Has("N64")){int charges=actor.PowerCounters.Count(x=>x.Key.StartsWith("feast.",StringComparison.Ordinal)&&x.Value>(combat?.Time.Microseconds??0));mods.Add(new StatModifier(CombatStat.Vitality,StatModifierKind.Flat,enemy.Primary.Value.Vitality.Multiply(GameNumber.Create(15*charges,-2))));}
             if(Has("A02"))frequency*=1+.15*Count("momentum");
             if(Has("A03"))mods.Add(new StatModifier(CombatStat.Accuracy,StatModifierKind.Multiplier,GameNumber.One.Add(GameNumber.Create(Count("aim")*5,-1))));
             if(Has("N09")&&Count("stance")!=0)mods.Add(new StatModifier(Count("stance")==1?CombatStat.Block:CombatStat.Evasion,StatModifierKind.Multiplier,GameNumber.FromInt64(5)));
-            int furyCharges=0;
+            int furyCharges=0, deftHandCharges=0;
             if(combat!=null)foreach(var active in combat.Effects)
             {
                 if(active.OwnerActorId!=actor.InstanceId)continue;var effect=content.Effects[active.DefinitionId];if(effect.Operation!=EffectOperation.ModifyStat)continue;
+                if(effect.Basis is EffectBasis.BlockAbsorption or EffectBasis.IncomingDamage)continue;
                 if(effect.Id.Value=="N67.fury"){furyCharges+=active.Stacks;continue;}
+                if(effect.Id.Value==EffectDefinition.DeftHandBuff){deftHandCharges+=active.Stacks;continue;}
                 if(effect.Basis==EffectBasis.AttackFrequency){frequency*=effect.Magnitude.ToBoundedDouble();continue;}
                 if (effect.Id.Value == EffectDefinition.KineticStrikeBuff)
                     mods.Add(new StatModifier(effect.StatTarget, effect.StatKind, effect.AdditiveMultiplier(active.Stacks)));
@@ -60,6 +62,12 @@ namespace IBM.Application
                     for (int i = 0; i < active.Stacks; i++) mods.Add(effect.AuthoredModifier);
             }
             if(furyCharges>0)mods.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,GameNumber.One.Add(content.Effects[new ContentId("N67.fury")].Magnitude.Subtract(GameNumber.One).Multiply(GameNumber.FromInt64(furyCharges)))));
+            if(deftHandCharges>0)
+            {
+                var effect=content.Effects[new ContentId(EffectDefinition.DeftHandBuff)];
+                mods.Add(new StatModifier(effect.StatTarget,effect.StatKind,
+                    effect.AdditiveMultiplier(Math.Min(deftHandCharges,EffectDefinition.DeftHandStackLimit))));
+            }
             return new CombatStatResolver(enemy.Primary.Value,balance,mods,attackRateFactor:frequency);
         }
         DerivedStats Scale(ActorState actor,DerivedStats stats)

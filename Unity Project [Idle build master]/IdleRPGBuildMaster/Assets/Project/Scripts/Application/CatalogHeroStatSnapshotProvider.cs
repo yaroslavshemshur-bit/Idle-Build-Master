@@ -118,6 +118,11 @@ namespace IBM.Application
                 rate*=factor;
                 if(sources!=null&&factor!=1)sources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.AttackSpeedRating,StatModifierKind.Multiplier,ResetRules.FromDouble(factor)),condition:"frequency"));
             }
+            var hero = combat.Actors.Find(actor => actor.IsHero);
+            if (combat.Active && run.OwnedPowers.Contains(new ContentId("N85")) && !ReviewPowers.AfterLowStart(combat, hero))
+                Factor("power", "N85", .5);
+            if (run.OwnedPowers.Contains(new ContentId("N87")) && ReviewPowers.HasRhythm(combat, hero))
+                Factor("power", "N87", 1.2);
             if(combat.Momentum>0)Factor("power","A02",1+combat.Momentum*_balance.Require(new ContentId("power.momentum.step.A02"),BalanceValueKind.Number).Number.ToBoundedDouble());
             foreach(var active in combat.Effects)
                 if(IsHeroOwned(combat,active.OwnerActorId)&&_catalog.Effects[active.DefinitionId].Basis==EffectBasis.AttackFrequency)
@@ -134,13 +139,23 @@ namespace IBM.Application
             return hero == null || hero.MaxHp.IsZero ? GameNumber.One : hero.Hp.Divide(hero.MaxHp);
         }
 
-        private static GameNumber FifthRootBonus(GameNumber exp)
+        internal GameNumber ReserveMultiplier(RunState run)
         {
-            if (exp.IsZero) return GameNumber.Zero;
-            long quotient = exp.Exponent / 5;
-            int remainder = (int)(exp.Exponent % 5);
-            var root = ResetRules.FromDouble(2 * Math.Pow((double)exp.Coefficient * Math.Pow(10, remainder), .2));
-            return GameNumber.Create(root.Coefficient, checked(root.Exponent + quotient));
+            if (run.Exp.IsZero) return GameNumber.One;
+            const int purchasesAtCap = 500;
+            var threshold = GameNumber.Zero;
+            for (int i = 0; i < 4; i++)
+            {
+                var stat = (PrimaryStatKind)i;
+                run.PurchasedStats.TryGetValue(PrimaryStatProgression.Id(stat), out long owned);
+                if (owned > long.MaxValue - purchasesAtCap) continue;
+                var cost = StatPurchaseQuote.TotalCost(stat, owned, purchasesAtCap, _balance);
+                threshold = threshold.IsZero ? cost : GameNumber.Min(threshold, cost);
+            }
+            if (threshold.IsZero) return GameNumber.One;
+            var cap = _catalog.Effects[new ContentId("N53.reserve")].Magnitude;
+            if (run.Exp.CompareTo(threshold) >= 0) return cap;
+            return GameNumber.One.Add(run.Exp.Divide(threshold).Multiply(cap.Subtract(GameNumber.One)));
         }
 
         private List<StatModifier> BuildModifiers(RunState run, CombatState combat, AccountState account,
@@ -176,6 +191,9 @@ namespace IBM.Application
                 if (!_catalog.Powers.TryGetValue(powerId, out var power))
                     throw new InvalidOperationException("Unknown owned Power: " + powerId);
                 int start=modifiers.Count;
+                AddReviewModifiers(powerId, run, combat, modifiers, ref targetDependent);
+                Trace(sources,"power",powerId.Value,modifiers,start);
+                start = modifiers.Count;
                 if (powerId.Value == "N64")
                 {
                     targetDependent = true;
@@ -263,10 +281,74 @@ namespace IBM.Application
             return modifiers;
         }
 
+        private void AddReviewModifiers(ContentId power, RunState run, CombatState combat,
+            List<StatModifier> modifiers, ref bool live)
+        {
+            void Multiply(CombatStat stat, GameNumber factor) =>
+                modifiers.Add(new StatModifier(stat, StatModifierKind.Multiplier, factor));
+
+            switch (power.Value)
+            {
+                case "N85":
+                case "N87":
+                case "N71":
+                case "N72":
+                case "N76":
+                case "N84":
+                    live = true;
+                    var hero = combat.Actors.Find(actor => actor.IsHero);
+                    long Counter(string key) => hero != null && hero.PowerCounters.TryGetValue(key, out var value) ? value : 0;
+                    long stacks = Counter(ReviewPowers.HotSteel);
+                    if (power.Value == "N71" && stacks > 0)
+                        Multiply(CombatStat.MinDamage, GameNumber.One.Add(GameNumber.Create(2,-2).Multiply(GameNumber.FromInt64(stacks))));
+                    if (power.Value == "N72" && hero != null && !ReviewPowers.PlateAmount(hero, combat.Time).IsZero)
+                        Multiply(CombatStat.MaxDamage, GameNumber.FromInt64(2));
+                    if (power.Value == "N76" && Counter(ReviewPowers.Inspiration) != 0)
+                        for (int i = 0; i < 4; i++) Multiply((CombatStat)i, GameNumber.FromInt64(2));
+                    if (power.Value == "N85" && ReviewPowers.AfterLowStart(combat, hero))
+                        Multiply(CombatStat.Strength, GameNumber.FromInt64(2));
+                    if (power.Value == "N84")
+                        Multiply(CombatStat.Vitality, Counter(ReviewPowers.LostHealth) != 0 ? GameNumber.Create(2, -1) : GameNumber.FromInt64(20));
+                    break;
+                case "N80":
+                    if (run.EquippedItems.Count < 6) break;
+                    int shared = 15;
+                    foreach (var item in run.Inventory)
+                    {
+                        if (!run.EquippedItems.ContainsValue(item.InstanceId)) continue;
+                        int traits = 0;
+                        if (item.Procedural)
+                            foreach (var id in item.AffixIds)
+                            {
+                                int stat = (int)_catalog.Affixes[id].Target;
+                                if (stat < 4) traits |= 1 << stat;
+                            }
+                        shared &= traits;
+                        if (shared == 0) break;
+                    }
+                    int count = 0;
+                    for (int i = 0; i < 4; i++) count += (shared >> i) & 1;
+                    var setFactor = GameNumber.FromInt64(count >= 3 ? 5 : 3);
+                    for (int i = 0; i < 4; i++)
+                        if ((shared & (1 << i)) != 0) Multiply((CombatStat)i, setFactor);
+                    break;
+                case "N81":
+                    if (run.EquippedItems.Count >= 2) break;
+                    Multiply(CombatStat.Agility, GameNumber.FromInt64(3));
+                    Multiply(CombatStat.Dexterity, GameNumber.FromInt64(3));
+                    break;
+            }
+        }
+
+        internal const int WeaponKillCap = 500;
+
+        internal static GameNumber WeaponBonusFactor(long kills) =>
+            GameNumber.One.Add(GameNumber.FromInt64(Math.Min(kills, WeaponKillCap)).Multiply(GameNumber.Create(2, -2)));
+
         internal static StatModifier ScaleWeaponBonus(StatModifier modifier, long kills)
         {
             if (kills == 0) return modifier;
-            var factor = GameNumber.One.Add(GameNumber.Create(kills, 0).Multiply(GameNumber.Create(2,-2)));
+            var factor = WeaponBonusFactor(kills);
             var origin = modifier.Kind == StatModifierKind.Multiplier ? GameNumber.One : GameNumber.Zero;
             return new StatModifier(modifier.Target, modifier.Kind, origin.Add(modifier.Amount.Subtract(origin).Multiply(factor)), modifier.Source);
         }
@@ -280,13 +362,14 @@ namespace IBM.Application
 
         private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources)
         {
-            int furyCharges = 0;
+            int furyCharges = 0, deftHandCharges = 0;
             foreach (var active in combat.Effects)
                 if (IsHeroOwned(combat, active.OwnerActorId))
                 {
                     var effect = _catalog.Effects[active.DefinitionId];
                     if (effect.Id.Value == "N67.fury") { furyCharges += active.Stacks; continue; }
-                    if (effect.Basis == EffectBasis.AttackFrequency) continue;
+                    if (effect.Id.Value == EffectDefinition.DeftHandBuff) { deftHandCharges += active.Stacks; continue; }
+                    if (effect.Basis is EffectBasis.AttackFrequency or EffectBasis.BlockAbsorption or EffectBasis.IncomingDamage) continue;
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
                     int start=modifiers.Count;
@@ -303,6 +386,13 @@ namespace IBM.Application
                 var multiplier = GameNumber.One.Add(gain.Multiply(GameNumber.FromInt64(furyCharges)));
                 modifiers.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,multiplier));
                 Trace(sources,"effect","N67.fury",modifiers,modifiers.Count-1,condition:"while_active");
+            }
+            if (deftHandCharges > 0)
+            {
+                var effect = _catalog.Effects[new ContentId(EffectDefinition.DeftHandBuff)];
+                modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind,
+                    effect.AdditiveMultiplier(Math.Min(deftHandCharges, EffectDefinition.DeftHandStackLimit))));
+                Trace(sources,"effect",EffectDefinition.DeftHandBuff,modifiers,modifiers.Count-1,condition:"while_active");
             }
         }
 
@@ -324,12 +414,10 @@ namespace IBM.Application
                 if (effect.Trigger != EffectTrigger.Passive) continue;
                 if (effect.Operation == EffectOperation.ReservePrimaries)
                 {
-                    var values = PrimaryStatProgression.Resolve(run, _balance, account);
-                    var raw = FifthRootBonus(run.Exp);
-                    int index = 0;
-                    foreach (var value in new[] {values.Strength, values.Vitality, values.Agility, values.Dexterity})
+                    var multiplier = ReserveMultiplier(run);
+                    for (int index = 0; index < 4; index++)
                     {
-                        modifiers.Add(new StatModifier((CombatStat)index++, StatModifierKind.Flat, GameNumber.Min(raw, value.Multiply(GameNumber.Create(25,-2)))));
+                        modifiers.Add(new StatModifier((CombatStat)index, StatModifierKind.Multiplier, multiplier));
                         conditions.Add("always");
                     }
                     continue;

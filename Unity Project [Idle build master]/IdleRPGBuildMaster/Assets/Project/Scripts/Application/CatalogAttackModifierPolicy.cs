@@ -12,7 +12,7 @@ namespace IBM.Application
             GameNumber effectiveBlock, IRandomStream random);
     }
 
-    // Power ID, then effect order. Independent bypass successes multiply remaining Block;
+    // Power ID, then effect order. Independent bypass successes multiply the remaining absorption;
     // the first successful redirect wins. RNG draws stop after a successful redirect.
     public sealed class CatalogAttackModifierPolicy : ICombatAttackModifierPolicy
     {
@@ -32,23 +32,22 @@ namespace IBM.Application
         public bool HasPrecision {get;}
         public bool HasSilence { get; }
         public bool HasGuardBarrier { get; }
-        public bool HasHarvest { get; }
         public IReadOnlyList<ContentId> EnemyOnHit(ActorState enemy) => EnemyPowerRules.HitEffects(_content,enemy);
         public bool HasSeal { get; }
         public void ObserveSealHit(ActorState target)
         {
             if (!HasSeal || target.SealHits >= 5) return;
-            var passives = EnemyPowerRules.Passives(_content,target);
-            if (passives.Count < 2) return;
-            if (++target.SealHits == 5) target.SealedPassive = passives[0];
+            var powers = EnemyPowerRules.Powers(_content,target);
+            if (powers.Count < 2) return;
+            if (++target.SealHits == 5 && !MoltWard.Consume(target)) target.SealedPassive = powers[0];
+            if (target.SealHits == 5 && string.IsNullOrEmpty(target.SealedPassive.Value)) target.SealHits = 0;
         }
 
         public EffectDefinition Breach { get; }
-        public GameNumber CoverLimit { get; }
         public GameNumber HunterFraction { get; }
         public bool HasMomentum { get; }
         public bool HasAim { get; }
-        public double HeavySwingDelay { get; }
+        public bool HasHeavySwing { get; }
         public bool RollDamageTwice { get; }
         public int MirrorHitThreshold { get; }
 
@@ -65,7 +64,6 @@ namespace IBM.Application
             HasPrecision = run.OwnedPowers.Contains(new ContentId("N60"));
             HasSilence = run.OwnedPowers.Contains(new ContentId("N30"));
             HasGuardBarrier = run.OwnedPowers.Contains(new ContentId("N42"));
-            HasHarvest = run.OwnedPowers.Contains(new ContentId("N28"));
             HasSeal = run.OwnedPowers.Contains(new ContentId("N59"));
             var ids = new List<ContentId>(run.OwnedPowers);
             ids.Sort();
@@ -79,9 +77,8 @@ namespace IBM.Application
                 {
                     var effect = catalog.Effects[effectId];
                     if (effectId.Value == "N02.breach") Breach = effect;
-                    if (effect.Operation == EffectOperation.Cover) CoverLimit = effect.Magnitude;
                     if (effect.Operation == EffectOperation.HunterMark) HunterFraction = effect.Magnitude;
-                    if (effect.Operation == EffectOperation.HeavySwing) HeavySwingDelay = effect.Magnitude.ToBoundedDouble();
+                    if (effect.Operation == EffectOperation.HeavySwing) HasHeavySwing = true;
                     if (effect.Operation == EffectOperation.RollDamageTwice) RollDamageTwice = true;
                     if (effect.Operation == EffectOperation.ChargedRedirect)
                         MirrorHitThreshold = checked((int)effect.Magnitude.ToBoundedDouble());
@@ -106,7 +103,7 @@ namespace IBM.Application
         public ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random)
         {
             if (attacker == null || random == null) throw new ArgumentNullException();
-            if(!attacker.IsHero&&EnemyPowerRules.Powers(_content,attacker).Contains(new ContentId("N58")))return selectedTargetId;
+            if(!attacker.IsHero&&EnemyPowerRules.ActivePowers(_content,attacker).Contains(new ContentId("N58")))return selectedTargetId;
             if (!attacker.IsHero)
                 foreach (var effect in _redirect)
                     if (Proc(effect, random, .95d)) return attacker.InstanceId;
@@ -117,34 +114,97 @@ namespace IBM.Application
             GameNumber effectiveBlock, IRandomStream random)
         {
             if (attacker == null || target == null || random == null) throw new ArgumentNullException();
+            var rating = effectiveBlock;
+            var remaining = GameNumber.One;
             if (!attacker.IsHero && target.IsHero)
             {
-                foreach (var powerId in EnemyPowerRules.Powers(_content,attacker))
+                foreach (var powerId in EnemyPowerRules.ActivePowers(_content,attacker))
                     foreach (var id in _content.Powers[powerId].EffectIds)
-                    { var effect = _content.Effects[id]; if (effect.Operation == EffectOperation.IgnoreBlock && Proc(effect, random)) effectiveBlock = ApplyBypass(effectiveBlock,effect); }
-                return effectiveBlock;
+                    {
+                        var effect = _content.Effects[id];
+                        if (effect.Operation == EffectOperation.IgnoreBlock && Proc(effect, random))
+                            ApplyBypass(effect, ref rating, ref remaining);
+                    }
             }
-            if (!attacker.IsHero || target.IsHero) return effectiveBlock;
-            foreach (var effect in _ignoreBlock)
-                if (Proc(effect, random))
-                    effectiveBlock = ApplyBypass(effectiveBlock,effect);
-            return effectiveBlock;
+            else if (attacker.IsHero && !target.IsHero)
+                foreach (var effect in _ignoreBlock)
+                    if (Proc(effect, random)) ApplyBypass(effect, ref rating, ref remaining);
+            return CombatMath.PierceBlock(rating, GameNumber.One.Subtract(remaining), _content.Balance);
         }
 
-        static GameNumber ApplyBypass(GameNumber block,EffectDefinition effect)=>block.Multiply(GameNumber.One.Subtract(effect.Magnitude));
+        private static void ApplyBypass(EffectDefinition effect, ref GameNumber block, ref GameNumber remaining)
+        {
+            var factor = GameNumber.One.Subtract(effect.Magnitude);
+            if (effect.Basis == EffectBasis.BlockAbsorption) remaining = remaining.Multiply(factor);
+            else block = block.Multiply(factor);
+        }
+
+        internal static GameNumber HeavyPierce => GameNumber.Create(13, -2);
+        internal static GameNumber KeenEdgePierce => GameNumber.Create(9, -2);
+        internal static GameNumber ExcessPierce(GameNumber accuracy, GameNumber evasion, BalanceCatalog balance)
+        {
+            var cap = balance.Require(new ContentId("combat.hit.max"), BalanceValueKind.Number).Number;
+            if (accuracy.CompareRatioTo(evasion, cap) <= 0) return GameNumber.Zero;
+            var limit = GameNumber.Create(15, -2);
+            var slope = balance.Require(new ContentId("power.tune.N44.penetration_slope"), BalanceValueKind.Number).Number;
+            return accuracy.CompareRatioTo(evasion, cap.Add(limit.Divide(slope))) >= 0 ? limit :
+                accuracy.Divide(evasion).Subtract(cap).Multiply(slope);
+        }
+
+        internal static GameNumber TimedBlock(ContentCatalog catalog, CombatState combat, ActorState actor, GameNumber block, BalanceCatalog balance)
+        {
+            if (catalog == null || block.IsZero) return block;
+            bool acidApplied = false;
+            foreach (var active in combat.Effects)
+            {
+                if (active.OwnerActorId != actor.InstanceId || active.ExpiresAt.CompareTo(combat.Time) <= 0) continue;
+                var effect = catalog.Effects[active.DefinitionId];
+                if (effect.Basis != EffectBasis.BlockAbsorption) continue;
+                int stacks = active.Stacks;
+                if (active.DefinitionId.Value == EffectDefinition.AcidShellDebuff)
+                {
+                    if (acidApplied || stacks == 0) continue;
+                    acidApplied = true;
+                    stacks = 1;
+                }
+                for (int i = 0; i < stacks; i++)
+                    block = CombatMath.PierceBlock(block, GameNumber.One.Subtract(effect.Magnitude), balance);
+            }
+            return block;
+        }
+
+        internal static GameNumber AmplifyIncoming(ContentCatalog catalog, CombatState combat, ActorState actor, GameNumber damage)
+        {
+            if (catalog == null || damage.IsZero) return damage;
+            foreach (var active in combat.Effects)
+            {
+                if (active.OwnerActorId != actor.InstanceId || active.ExpiresAt.CompareTo(combat.Time) <= 0) continue;
+                var effect = catalog.Effects[active.DefinitionId];
+                if (effect.Basis != EffectBasis.IncomingDamage) continue;
+                for (int i = 0; i < active.Stacks; i++) damage = damage.Multiply(effect.Magnitude);
+            }
+            return damage;
+        }
 
         // Exact expectation over independent proc outcomes; never draw or advance gameplay RNG.
         // Average the actual damage reduction, not the Block rating (the mitigation curve is nonlinear).
-        public double PreviewReduction(GameNumber block,BalanceCatalog balance)
+        public double PreviewReduction(GameNumber block,BalanceCatalog balance, Func<GameNumber,GameNumber> applyTimed = null)
         {
-            return Expected(0,block,balance);
+            return Expected(0,block,GameNumber.One,balance,applyTimed);
         }
-        double Expected(int index,GameNumber block,BalanceCatalog balance)
+
+        private double Expected(int index, GameNumber block, GameNumber remaining, BalanceCatalog balance, Func<GameNumber,GameNumber> applyTimed)
         {
-            if(index==_ignoreBlock.Count)return CombatMath.PreviewBlockReduction(block,balance);
-            var effect=_ignoreBlock[index];double p=effect.Probability;
-            double miss=p<1?(1-p)*Expected(index+1,block,balance):0;
-            return miss+(p>0?p*Expected(index+1,ApplyBypass(block,effect),balance):0);
+            if (index == _ignoreBlock.Count)
+            {
+                var adjusted = CombatMath.PierceBlock(block,GameNumber.One.Subtract(remaining),balance);
+                return CombatMath.PreviewBlockReduction(applyTimed == null ? adjusted : applyTimed(adjusted),balance);
+            }
+            var effect = _ignoreBlock[index];
+            double probability = effect.Probability;
+            double miss = probability < 1 ? (1-probability)*Expected(index+1,block,remaining,balance,applyTimed) : 0;
+            ApplyBypass(effect,ref block,ref remaining);
+            return miss + (probability > 0 ? probability*Expected(index+1,block,remaining,balance,applyTimed) : 0);
         }
 
         private static bool Proc(EffectDefinition effect, IRandomStream random, double cap=1d) =>

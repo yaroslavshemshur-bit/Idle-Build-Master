@@ -119,6 +119,20 @@ namespace IBM.Domain
                 damage.Multiply(reference.Divide(effectiveBlock.Add(reference))));
         }
 
+        // Map a relative reduction of capped absorption back to the rating consumed by existing damage paths.
+        public static GameNumber PierceBlock(GameNumber block, GameNumber fraction, BalanceCatalog balance)
+        {
+            if (block.Coefficient.Sign < 0 || fraction.Coefficient.Sign < 0 || fraction.CompareTo(GameNumber.One) > 0)
+                throw new ArgumentOutOfRangeException(nameof(fraction));
+            if (block.IsZero || fraction.IsZero) return block;
+            var reference = N(balance, "combat.block.reference");
+            var absorbed = block.CompareTo(reference.Multiply(GameNumber.FromInt64(19))) >= 0
+                ? GameNumber.Create(95, -2)
+                : block.Divide(block.Add(reference));
+            absorbed = absorbed.Multiply(GameNumber.One.Subtract(fraction));
+            return reference.Multiply(absorbed.Divide(GameNumber.One.Subtract(absorbed)));
+        }
+
         public static GameNumber RebaseCurrentHp(GameNumber currentHp, GameNumber oldMaxHp, GameNumber newMaxHp)
         {
             if (oldMaxHp.CompareTo(GameNumber.Zero) <= 0 || newMaxHp.CompareTo(GameNumber.Zero) < 0 ||
