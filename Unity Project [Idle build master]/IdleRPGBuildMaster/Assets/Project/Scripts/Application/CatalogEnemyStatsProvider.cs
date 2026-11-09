@@ -18,7 +18,13 @@ namespace IBM.Application
         public PrimaryAttributes? ResolvePrimary(ActorState actor,CombatState combat)
         {
             if(!content.Enemies[actor.DefinitionId].Primary.HasValue)return null;
-            var resolver=Resolver(actor,combat);return new PrimaryAttributes(resolver.Resolve(CombatStat.Strength),resolver.Resolve(CombatStat.Vitality),resolver.Resolve(CombatStat.Agility),resolver.Resolve(CombatStat.Dexterity));
+            var resolver = Resolver(actor, combat);
+            var factor = EndlessProgression.IsBoss(actor) ? GameNumber.FromInt64(2) : GameNumber.One;
+            return new PrimaryAttributes(
+                resolver.Resolve(CombatStat.Strength).Multiply(factor),
+                resolver.Resolve(CombatStat.Vitality).Multiply(factor),
+                resolver.Resolve(CombatStat.Agility).Multiply(factor),
+                resolver.Resolve(CombatStat.Dexterity).Multiply(factor));
         }
         CombatStatResolver Resolver(ActorState actor,CombatState combat)
         {
@@ -76,7 +82,14 @@ namespace IBM.Application
             if(!EndlessContent.IsEnemy(enemy.Id))return stats;
             if(actor.EndlessLevel<1||actor.EndlessLevel>EndlessContent.MaxLevel)throw new InvalidOperationException("Invalid endless actor depth.");
             int tier=(actor.EndlessLevel-1)/10;
-            return EndlessContent.Scale(stats,enemy.HpScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"hp.step",2),tier)),enemy.DamageScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"damage.step",14,-1),tier)));
+            var scaled = EndlessContent.Scale(stats,enemy.HpScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"hp.step",2),tier)),enemy.DamageScale.Multiply(EndlessContent.Power(EndlessContent.Tune(balance,"damage.step",14,-1),tier)));
+            if (!EndlessProgression.IsBoss(actor)) return scaled;
+
+            var factor = GameNumber.FromInt64(2);
+            return new DerivedStats(
+                scaled.MinDamage.Multiply(factor), scaled.MaxDamage.Multiply(factor), scaled.MaxHp.Multiply(factor),
+                scaled.Block.Multiply(factor), scaled.Accuracy.Multiply(factor), scaled.Evasion.Multiply(factor),
+                scaled.RegenPerSecond.Multiply(factor), scaled.AttacksPerSecond * 2);
         }
     }
 }

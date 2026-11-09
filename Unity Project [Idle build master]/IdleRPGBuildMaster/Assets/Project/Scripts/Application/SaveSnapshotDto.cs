@@ -548,16 +548,19 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                     throw new InvalidOperationException("Invalid completed Stage order.");
             if (orderedCompleted.Count != state.Run.CompletedStages.Count)
                 throw new InvalidOperationException("Completed Stage order is incomplete.");
-            var milestoneKinds = new Dictionary<ContentId, ProgressMilestoneKind>();
+            var milestones = new Dictionary<ContentId, ProgressMilestone>();
             foreach (var location in catalog.Locations.Values)
                 foreach (var milestone in location.Milestones)
-                    if (!milestoneKinds.TryAdd(milestone.Id, milestone.Kind))
+                    if (!milestones.TryAdd(milestone.Id, milestone))
                         throw new InvalidOperationException("Duplicate milestone identity across Locations.");
+            var endlessChoice = EndlessProgression.PowerChoice;
+            if (catalog.Stages.ContainsKey(EndlessContent.StageId) && state.Run.EndlessCleared >= endlessChoice.Point)
+                milestones.Add(endlessChoice.Id, endlessChoice);
             foreach (var triggered in state.Run.TriggeredMilestones)
-                if (!milestoneKinds.ContainsKey(triggered)) throw new InvalidOperationException("Unknown triggered milestone: " + triggered);
+                if (!milestones.ContainsKey(triggered)) throw new InvalidOperationException("Unknown triggered milestone: " + triggered);
             foreach (var pending in state.Run.PendingPowerChoiceMilestones)
-                if (!state.Run.TriggeredMilestones.Contains(pending) || !milestoneKinds.TryGetValue(pending, out var kind) ||
-                    kind != ProgressMilestoneKind.PowerChoice)
+                if (!state.Run.TriggeredMilestones.Contains(pending) || !milestones.TryGetValue(pending, out var milestone) ||
+                    milestone.Kind != ProgressMilestoneKind.PowerChoice)
                     throw new InvalidOperationException("Invalid pending Power-choice milestone: " + pending);
             if (new HashSet<ContentId>(state.Run.PendingPowerChoiceMilestones).Count != state.Run.PendingPowerChoiceMilestones.Count)
                 throw new InvalidOperationException("Duplicate pending Power-choice milestone.");
@@ -598,18 +601,15 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 if (state.Run.PendingPowerChoiceMilestones.Count == 0 ||
                     !state.Run.PendingPowerChoiceMilestones.Contains(state.Run.ActivePowerOfferMilestoneId))
                     throw new InvalidOperationException("Power offer does not match first pending choice.");
-                ProgressMilestone? source = null;
-                foreach (var location in catalog.Locations.Values)
-                    foreach (var milestone in location.Milestones)
-                        if (milestone.Id == state.Run.ActivePowerOfferMilestoneId) source = milestone;
-                if (!source.HasValue) throw new InvalidOperationException("Power offer source is unknown.");
+                if (!milestones.TryGetValue(state.Run.ActivePowerOfferMilestoneId, out var source))
+                    throw new InvalidOperationException("Power offer source is unknown.");
                 var uniqueOptions = new HashSet<ContentId>();
                 foreach (var option in state.Run.PendingPowerOffer)
                     if (!uniqueOptions.Add(option) || !catalog.Powers.ContainsKey(option) ||
-                         (source.Value.Id.Value != "location-01.starter-choice" && !state.Account.UnlockedPowers.Contains(option)) ||
+                         (source.Id.Value != "location-01.starter-choice" && !state.Account.UnlockedPowers.Contains(option)) ||
                          !ReviewPowers.CanOffer(state.Account, option) || state.Run.OwnedPowers.Contains(option) ||
-                         (source.Value.FixedOfferOptions.Count != 0 && !Contains(source.Value.FixedOfferOptions, option) &&
-                             !(source.Value.Id.Value == "location-01.starter-choice" &&
+                         (source.FixedOfferOptions.Count != 0 && !Contains(source.FixedOfferOptions, option) &&
+                             !(source.Id.Value == "location-01.starter-choice" &&
                                (option.Value == "P013" || option.Value == "P015"))))
                         throw new InvalidOperationException("Invalid saved Power offer option: " + option);
             }
@@ -704,7 +704,20 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 if (actor.InstanceId == 0 || actor.InstanceId >= combat.NextActorSequence ||
                     !Enum.IsDefined(typeof(ActorLifeState), actor.Life) || actor.MaxHp.CompareTo(GameNumber.Zero) <= 0)
                     throw new InvalidOperationException("Invalid expansion actor/allocator.");
-                if (EndlessContent.IsEnemy(actor.DefinitionId) && (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel || !state.Account.SeenEnemyModels.Contains(actor.VisualDefinitionId))) throw new InvalidOperationException("Invalid endless actor.");
+                if (EndlessContent.IsEnemy(actor.DefinitionId))
+                {
+                    if (actor.EndlessLevel < 1 || actor.EndlessLevel > EndlessContent.MaxLevel ||
+                        !catalog.Enemies.ContainsKey(actor.VisualDefinitionId) || EndlessContent.IsEnemy(actor.VisualDefinitionId))
+                        throw new InvalidOperationException("Invalid endless actor.");
+                    if (EndlessProgression.HasRolledPowers(actor))
+                    {
+                        EnemyPowerRules.ValidateEndlessRoll(catalog, actor);
+                        if (EndlessProgression.IsBoss(actor) && combat.Actors.Count != 2)
+                            throw new InvalidOperationException("An Endless boss must be the only enemy.");
+                    }
+                    else if (!state.Account.SeenEnemyModels.Contains(actor.VisualDefinitionId))
+                        throw new InvalidOperationException("Invalid legacy endless actor.");
+                }
                 actors.Add(actor.InstanceId, actor);
                 if (actor.MaxHp != stats.Resolve(actor, combat).MaxHp)
                     throw new InvalidOperationException("Expansion actor MaxHP disagrees with reconstructed effects/build.");
@@ -719,7 +732,8 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             foreach (var effect in combat.Effects)
             {
                 bool enemyPower = actors.TryGetValue(effect.SourceActorId, out var source) && !source.IsHero && EnemyPowerRules.Powers(catalog,source).Any(p => catalog.Powers[p].EffectIds.Contains(effect.DefinitionId));
-                bool enemyCast = source != null && !source.IsHero && Contains(catalog.Enemies[source.DefinitionId].OnHitEffects, effect.DefinitionId);
+                bool enemyCast = source != null && !source.IsHero &&
+                    Contains(EnemyPowerRules.AuthoredHitEffects(catalog.Enemies[source.DefinitionId], source), effect.DefinitionId);
                 if (!enemyPower && !enemyCast && !ownedEffects.Contains(effect.DefinitionId) || effect.InstanceId == 0 || !ids.Add(effect.InstanceId) || effect.InstanceId >= combat.NextEffectSequence ||
                     !actors.ContainsKey(effect.SourceActorId) || !actors.ContainsKey(effect.OwnerActorId) ||
                     effect.Stacks < 1 || effect.Stacks > (effect.DefinitionId.Value == EffectDefinition.KineticStrikeBuff ? EffectDefinition.KineticStrikeStackLimit : 1) ||

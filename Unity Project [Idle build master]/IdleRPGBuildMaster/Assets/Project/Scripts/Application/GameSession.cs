@@ -1003,7 +1003,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             var seal = new ContentId("N59");
             if (_catalog.Powers.ContainsKey(seal) && !draft.Account.UnlockedPowers.Contains(seal))
                 foreach (var actor in draft.Combat.Actors)
-                    if (!actor.IsHero && actor.Life == ActorLifeState.Dead && _catalog.Enemies[actor.DefinitionId].PassiveEffects.Count >= 2)
+                    if (!actor.IsHero && actor.Life == ActorLifeState.Dead &&
+                        EnemyPowerRules.AuthoredPassives(_catalog.Enemies[actor.DefinitionId], actor).Count >= 2)
                     {
                         draft.Run.DefeatedDualPassiveEnemies.Add(actor.DefinitionId);
                         if (draft.Run.DefeatedDualPassiveEnemies.Count == 2) { draft.Account.UnlockedPowers.Add(seal); break; }
@@ -1210,7 +1211,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             CollectionRules.Victory(draft,stage);
             var milestones = new List<ProgressMilestone>();
             bool stageCompleted = false;
-            if (EndlessContent.IsStage(stage.Id)) { EndlessProgression.Credit(draft); stageCompleted = true; }
+            if (EndlessContent.IsStage(stage.Id))
+            {
+                var choice = EndlessProgression.PowerChoice;
+                if (EndlessProgression.RewardDepth(encounter, draft) == choice.Point &&
+                    draft.Run.TriggeredMilestones.Add(choice.Id))
+                {
+                    draft.Run.PendingPowerChoiceMilestones.Add(choice.Id);
+                    milestones.Add(choice);
+                }
+                EndlessProgression.Credit(draft);
+                stageCompleted = true;
+            }
             else if (stage.IsBossStage)
             {
                 if (_catalog.Powers.ContainsKey(new ContentId("N35")) && draft.Run.EquippedItems.TryGetValue("Weapon", out var weaponInstance))
@@ -1661,12 +1673,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             }
         }
 
-        private ProgressMilestone FindMilestone(ContentId id)
+        private ProgressMilestone FindMilestone(ContentId id) =>
+            ResolveMilestone(id) ?? throw new InvalidOperationException("Unknown Power-choice milestone: " + id);
+
+        private ProgressMilestone? ResolveMilestone(ContentId id)
         {
+            if (string.IsNullOrEmpty(id.Value)) return null;
+            if (id == EndlessProgression.PowerChoice.Id && _catalog.Stages.ContainsKey(EndlessContent.StageId))
+                return EndlessProgression.PowerChoice;
             foreach (var location in _catalog.Locations.Values)
                 foreach (var milestone in location.Milestones)
                     if (milestone.Id == id) return milestone;
-            throw new InvalidOperationException("Unknown Power-choice milestone: " + id);
+            return null;
         }
 
         private List<ContentId> EligiblePowers(GameState state, ProgressMilestone milestone,IPowerOfferPolicy policy=null)

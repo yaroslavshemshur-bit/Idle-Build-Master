@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -20,6 +21,7 @@ namespace IBM.Application
         private readonly BalanceCatalog _balance;
         private readonly int _attackPriority;
         private readonly int _bossPriority;
+        private readonly ContentId[] _endlessModels;
 
         public CatalogEncounterFactory(ContentCatalog content, BalanceCatalog balance,
             int attackPriority, int bossPriority)
@@ -28,6 +30,7 @@ namespace IBM.Application
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
             _attackPriority = attackPriority;
             _bossPriority = bossPriority;
+            _endlessModels = _content.Enemies.Keys.Where(id => !EndlessContent.IsEnemy(id)).OrderBy(id => id).ToArray();
         }
 
         public PreparedCatalogEncounter Prepare(GameState state)
@@ -64,7 +67,12 @@ namespace IBM.Application
                 ulong actorId = checked((ulong)i + 2);
                 var actor = new ActorState { InstanceId = actorId, DefinitionId = definition.Id,
                     Life = ActorLifeState.Alive, IsHero = false, DistanceFromHero = definition.DistanceFromHero };
-                if (EndlessContent.IsStage(stage.Id)) { actor.EndlessLevel = state.Run.EndlessLevel; actor.VisualDefinitionId = EndlessProgression.Model(state, _content, definition, generation); }
+                if (EndlessContent.IsStage(stage.Id))
+                {
+                    actor.EndlessLevel = state.Run.EndlessLevel;
+                    actor.VisualDefinitionId = _endlessModels[(int)generation.NextBounded((uint)_endlessModels.Length)];
+                    actor.ExtraPowers = EnemyPowerRules.RollEndless(_content, actor.EndlessLevel, generation);
+                }
                 if(stage.IsBossStage){
                     if(state.Run.BossPowerRolls.TryGetValue(definition.Id,out var fixedRoll))actor.ExtraPowers=(ContentId[])fixedRoll.Clone();
                     else actor.ExtraPowers=EnemyPowerRules.Roll(_content,definition,generation);

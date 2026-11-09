@@ -80,11 +80,12 @@ namespace IBM.Application
                 else if(_catalog.Enemies.TryGetValue(actor.DefinitionId,out var enemy))
                 {
                     item.Powers=EnemyPowerRules.Powers(_catalog,actor);
-                    item.Primary=enemies.ResolvePrimary(actor,combat);item.StunDurationMultiplier=enemy.StunDurationMultiplier;item.Tags=enemy.Tags;
+                    item.Primary=enemies.ResolvePrimary(actor,combat);item.StunDurationMultiplier=enemy.StunDurationMultiplier;
+                    item.Tags=EndlessProgression.HasRolledPowers(actor) ? Array.Empty<string>() : enemy.Tags;
                     var features = new List<EffectDefinition>();
-                    foreach (var passive in enemy.PassiveEffects)
+                    foreach (var passive in EnemyPowerRules.AuthoredPassives(enemy,actor))
                         if (passive != actor.SealedPassive) features.Add(_catalog.Effects[passive]);
-                    foreach (var cast in enemy.OnHitEffects) features.Add(_catalog.Effects[cast]);
+                    foreach (var cast in EnemyPowerRules.AuthoredHitEffects(enemy,actor)) features.Add(_catalog.Effects[cast]);
                     var featureIds = new HashSet<ContentId>(); foreach (var feature in features) featureIds.Add(feature.Id);
                     foreach (var power in item.Powers)
                         foreach (var id in _catalog.Powers[power].EffectIds)

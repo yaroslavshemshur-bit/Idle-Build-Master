@@ -670,6 +670,7 @@ namespace IBM.Presentation.UI
                 a.visual.body.sprite=catalog.Sprite(icon);
                 a.hud.title.text=data.Hero?catalog.Text("hero"):catalog.Text(data.DefinitionId);
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
+                if(data.EndlessBoss)a.hud.title.text=catalog.Text("boss")+" · "+a.hud.title.text;
                 a.hud.hp.text=UiNumber.Format(data.Hp)+" / "+UiNumber.Format(data.MaxHp);
                 SlicedBarFill.Ensure(a.hud.health);SlicedBarFill.Ensure(a.hud.readiness);
                 a.hud.health.fillAmount=UiNumber.Ratio(data.Hp,data.MaxHp);a.hud.readiness.fillAmount=data.Readiness;a.hud.target.SetActive(data.Target);

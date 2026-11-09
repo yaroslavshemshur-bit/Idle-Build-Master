@@ -57,7 +57,7 @@ namespace IBM.Domain
             var boss = source.Enemies[bossEncounter.EnemyIds[0]];
             var bossModifiers = boss.PassiveEffects.Select(id => source.Effects[id].AuthoredModifier).ToArray();
             var reference = Campaign(boss.Id, new CombatStatResolver(boss.Primary.Value, source.Balance, bossModifiers).ResolveDerived(), source.Balance);
-            // Curated, fully supported whole powers. Future additions must support every effect.
+            // Keep these definitions for existing snapshots. New battles roll all powers on the actor.
             string[][] powers = { new[] { "P004", "P007" }, new[] { "P002", "P009" }, new[] { "P001", "P013" }, new[] { "P003", "P011" }, new[] { "P015", "P004" } };
             string[] roles = { "armored", "fast", "grunt", "scout", "elite-armored" };
             var ids = new List<ContentId>();
