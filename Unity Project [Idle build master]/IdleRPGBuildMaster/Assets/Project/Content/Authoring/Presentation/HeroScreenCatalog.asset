@@ -9425,6 +9425,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 9faf959a0bd655119ccf308aec91090a, type: 3}
   - locationId: location-08
     sprite: {fileID: 21300000, guid: 33b2dcf4070756838ee7cbc4681b10d3, type: 3}
+  - locationId: location-09
+    sprite: {fileID: 21300000, guid: 0a96ca9e40cb4c87a53de62d2367a194, type: 3}
   bodyFont: {fileID: 11400000, guid: cbeded4bc028e1943b34ea9efbcdff48, type: 2}
   panel: {fileID: 5001757994501424965, guid: 0ce11f5431e98024389436400c84154f, type: 3}
   button: {fileID: -5136904655973528643, guid: 2bad54cd154f8024ea2ff88676e8771e, type: 3}

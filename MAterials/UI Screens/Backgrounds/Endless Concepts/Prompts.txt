@@ -1,0 +1,17 @@
+Generated with built-in ImageGen. Each prompt combines the common brief with one theme.
+
+Common brief
+
+Use case: stylized-concept. Generate a single square opaque 1:1 background-only environment illustration, an art direction preview for the Endless Zone battle screen of a 2D chibi fantasy RPG. Match a clean mobile cartoon style with chunky simple silhouettes, broad flat color masses, 2–3 matte shades per object, soft colored edges, stylized overlapping planes, almost no texture. Eye-level landscape camera seen slightly from above so the actors have a continuous level ground plane. Keep the bottom 41% (below y=59%) entirely empty, flat clear low-contrast medium-light dusty stone ground with at most five broad soft flat color patches; gameplay characters and bars will occupy it. Put all gates, magic, set dressing and glitches behind that line, readable toward the middle of the frame for a narrow centered portrait crop. Concentrate lilac/violet glitches around gates, visibly shaped as horizontal slices displaced sideways and a few simple rectangular pixels. Rich background composition through simple layered forms. Background contrast subordinate to black-outlined chibi actors. No characters, silhouettes of people, UI, frames, text, watermarks, photographic rendering, painterly grain, dense detail, thin intricate linework, neon bloom, or beams across the arena.
+
+01-Ruins-of-the-Rift.png
+
+Theme: Ruins of the Rift. An ancient ruined stone amphitheater outdoors at cool lavender dusk. A semicircle of six chunky weathered round stone arches, with one larger main violet portal slightly left of center and smaller portals in the receding arc. In the different portal interiors, show minimal flat glimpses of disparate worlds such as distant cyan peaks, a muted warm desert and a green grove. Behind the semicircle, a couple of distant broken tower silhouettes sliced by a violet reality shift. Ground is pale warm slate with a hint of mauve. Stone architecture and violet gates dominate, readable and welcoming, softened colors.
+
+02-Hanging-Gates.png
+
+Theme: Hanging Gates. An open sky realm with seven distinct hovering rock islands and simple upright gateway silhouettes staggered at different heights in the upper part of the square. Gates shaped like small freestanding fantasy stone rings. Strong silhouette in a misty teal and cyan sky, atmospheric layer separation, each portal a softly glowing plum oval. The edges of the floating islands split into offset rectangular lilac layers, with a few detached chunky pixels. Lowest island safely above the far edge of the continuous open light blue-slate arena that fills the foreground. Airy and magical, no walls, the battle arena is solid and continuous.
+
+03-Temple-of-Mirror-Worlds.png
+
+Theme: Temple of Mirror Worlds. A mysterious fantasy temple built in a Matrix-inspired simulated world, with repeated chunky square stone gateway frames receding in strong central perspective and several secondary violet portals on either side. Pale graphite-blue and muted deep emerald temple blocks with clear soft lavender magic. A few columns repeat as spatially offset ghost copies in precise stepped horizontal slices, purple bars crossing the distant air, sparse abstract glyph-like blocks without any legible lettering. Use simple flat matte facets. Distinct cool geometric forms and an open uninterrupted dusty blue-gray stone foreground for the battle.
