@@ -63,12 +63,18 @@ namespace IBM.Tests.EditMode
             var row=snapshot.Upgrades.Single(r=>r.Definition.Id=="amp.str");
             Assert.That(row.DisplayCurrent.Kind,Is.EqualTo(ResetEffectKind.Multiplier));
             Assert.That(row.StatPurchases,Is.EqualTo(purchases));
+            var info=ResetScreenProjection.Information(snapshot,"amp.str",0,null);
+            var projected=ResetScreenProjection.Build(snapshot).Upgrades.Single(r=>r.Id=="amp.str");
+            var culture=UiNumber.Culture(GameLocalization.Language);
+            Assert.That(Parameter(info,"stat.purchase.power"),Is.EqualTo("a="+0.0198.ToString(culture)));
+            Assert.That(projected.Current,Is.EqualTo(Parameter(info,"r05.current")));
             if(purchases>1)
             {
                 var baseGrowth=GameNumber.FromInt64(purchases);
                 Assert.That(baseGrowth.Multiply(row.DisplayCurrent.Value),Is.EqualTo(ResetRules.Growth(purchases,stat,state.Account)));
                 var next=State();next.Account.ResetUpgrades[new ContentId("amp.str")]=2+row.PreviewCounts[0];
                 Assert.That(baseGrowth.Multiply(row.DisplayNext[0].Value),Is.EqualTo(ResetRules.Growth(purchases,stat,next.Account)));
+                Assert.That(projected.Current,Is.Not.EqualTo(projected.Quotes[0].Next));
             }
             else Assert.That(row.DisplayCurrent.Value,Is.EqualTo(GameNumber.One));
             Assert.That(Encode(session),Is.EqualTo(before));

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reborn Stronger · Четвёртый раунд ревью</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--bg:#14171e;--card:#222832;--field:#191e27;--line:#404b5a;--text:#f6f1e9;--dim:#bcc6d5;--gold:#f4ce85;--mint:#9ce1cd}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg)}
+header,main,.bar>div{width:min(1090px,calc(100% - 2rem));margin:auto}
+header{padding:2.5rem 0 1.6rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5.5vw,3.45rem);line-height:1.1;letter-spacing:-.04em;margin:.32rem 0 .65rem}
+.brand{color:var(--gold);font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+.hint,.context{color:var(--dim);font-size:.92rem}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);border-block:1px solid var(--line)}
+.bar>div,nav,.controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.bar>div{justify-content:space-between;padding:.6rem 0}
+button,nav a{color:var(--text);font:inherit;font-size:.92rem;font-weight:650;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.38rem .65rem;cursor:pointer}
+button:hover,nav a:hover{border-color:var(--gold)}
+button.primary{background:var(--gold);color:#261e15;border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+section{scroll-margin-top:8rem;margin:1.5rem 0 2.6rem}
+section>p{margin:.3rem 0 .8rem}
+.controls{margin-bottom:.8rem}
+.controls input{flex:1 1 14rem;max-width:25rem}
+.grid{display:grid;gap:.7rem}
+article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;scroll-margin-top:8rem}
+article[data-decided="true"]{border-left:3px solid var(--mint);padding-left:calc(1rem - 2px)}
+.identity{display:flex;gap:.7rem;align-items:flex-start}
+.icon{flex:none;width:56px;height:56px;object-fit:contain;border:1px solid var(--line);border-radius:9px;background:var(--field)}
+.symbol{display:grid;place-items:center;font-size:1.65rem;color:var(--gold)}
+.tag{font:650 .79rem ui-monospace,monospace;color:var(--gold);margin-right:.45rem}
+.category{font-size:.79rem;color:var(--dim)}
+h3{font-size:1.16rem;line-height:1.26;margin:.22rem 0 .38rem}
+.copy p+p,.copy details{margin-top:.58rem}
+.proposal{border-left:2px solid var(--gold);padding-left:.65rem;white-space:pre-line}
+details summary{color:var(--gold);cursor:pointer;font-size:.9rem}
+.power{display:flex;align-items:flex-start;gap:.5rem;margin-top:.6rem;font-size:.87rem;color:var(--dim)}
+.power .icon{width:38px;height:38px}
+.power strong{color:var(--text)}
+.review{display:grid;gap:.45rem}
+label{display:block;font-size:.86rem;color:var(--dim)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:.45rem .56rem}
+.review select,textarea{display:block;width:100%;margin-top:.18rem}
+textarea{min-height:3.8rem;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+#export{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#output{min-height:12rem;font: .86rem/1.5 ui-monospace,monospace}
+#feedback{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:700px){article{grid-template-columns:1fr}section,article{scroll-margin-top:11rem}header{padding-top:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">Reborn Stronger · 9 ноября 2026</p>
+  <h1>Четвёртый раунд ревью умений</h1>
+  <p class="hint">Согласуйте условия открытия 15 новых перков и замену эффекта «Лечебного резерва». 34 отложенные идеи остаются в предыдущем раунде.</p>
+</header>
+<div class="bar"><div>
+  <nav aria-label="Разделы"><a href="#changes">Условия открытия</a><a href="#ideas">На доработку</a><a href="#export">К ответу ↓</a></nav>
+  <span id="progress" class="hint" role="status"></span>
+</div></div>
+<main>
+  <noscript>Включите JavaScript, чтобы заполнять карточки и выгружать ответы.</noscript>
+  <section id="changes">
+    <h2>Условия открытия новых перков</h2>
+    <p id="changeSummary" class="hint"></p>
+    <div class="controls">
+      <input id="changesSearch" type="search" aria-label="Поиск по условиям открытия" placeholder="Поиск по умению, ID или механике">
+      <label><input id="changesPending" type="checkbox"> Только без решения</label>
+    </div>
+    <div id="changesList" class="grid"></div>
+    <p id="changesEmpty" class="hint" hidden>Карточки по этому фильтру не найдены.</p>
+  </section>
+  <section id="ideas">
+    <h2 id="ideaHeading"></h2>
+    <p class="hint">Карточки, для которых нужен новый вариант механики.</p>
+    <div class="controls">
+      <input id="ideasSearch" type="search" aria-label="Поиск по новым идеям" placeholder="Поиск по идеям">
+      <label><input id="ideasPending" type="checkbox"> Только без решения</label>
+    </div>
+    <div id="ideasList" class="grid"></div>
+    <p id="ideasEmpty" class="hint" hidden>Карточки по этому фильтру не найдены.</p>
+  </section>
+  <section id="export">
+    <h2>Ответ для обработки</h2>
+    <p class="hint">JSON включает все карточки, их ID, выбранные решения, комментарии и правки. По незаполненным решениям передаётся статус «Ожидает решения».</p>
+    <div class="controls">
+      <button id="assemble" class="primary" type="button">Собрать ответ</button>
+      <button id="copy" type="button">Скопировать JSON</button>
+      <button id="download" type="button">Скачать JSON</button>
+    </div>
+    <p id="feedback" role="status" hidden></p>
+    <textarea id="output" aria-label="Ответ в JSON" spellcheck="false" readonly hidden></textarea>
+  </section>
+</main>
+<script id="reviewData" type="application/json">
+{"changes":[{"id":"N70","ideaId":"IDEA-02","name":"Острый край","category":"Условие открытия","context":"Ловкость ×1,5. Если бросок обычного удара попал в нижнюю четверть диапазона урона, удар игнорирует 35% блока цели. При равных границах эффект не срабатывает.","description":"Нанести 20 обычных попаданий с броском в нижней четверти диапазона урона за один забег.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N71","ideaId":"IDEA-06","name":"Горячая сталь","category":"Условие открытия","context":"Живучесть и сноровка ×2. Каждую секунду жизни в бою герой получает заряд, который прибавляет 2% к минимальному урону. Смерть и смена боя снимают все заряды.","description":"Победить врага в бою, в котором герой прожил не меньше 30 секунд подряд.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N72","ideaId":"IDEA-10","name":"Запасная пластина","category":"Условие открытия","context":"Живучесть ×2. В начале боя герой получает барьер на 15% максимального HP на 5 с. Пока этот барьер держится, максимальный урон героя ×2.","description":"Победить в 10 боях, закончив каждый с ненулевым барьером.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N73","ideaId":"IDEA-15","name":"Заслон от яда","category":"Условие открытия","context":"Живучесть ×5, ловкость ×0,5. Пока действует любой барьер, входящий вражеский урон уменьшается на 50% перед поглощением барьером.","description":"Полностью поглотить барьером 25 вражеских попаданий за один забег.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N74","ideaId":"IDEA-20","name":"Чистый след","category":"Условие открытия","context":"Меткость ×2. После трёх обычных попаданий подряд герой получает +35% уклонения на 3 с. Обычный промах сбрасывает счёт. Во время эффекта новый счёт не ведётся.","description":"Нанести 12 обычных попаданий подряд в одном бою.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N75","ideaId":"IDEA-24","name":"Охота за тенью","category":"Условие открытия","context":"Обычные попадания по цели, чьё уклонение выше меткости героя, наносят вдвое больше урона до блока. Характеристики сравниваются в момент попадания.","description":"Победить 10 врагов, у которых в момент решающего обычного попадания уклонение было выше меткости героя.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N76","ideaId":"IDEA-27","name":"Ровный пульс","category":"Условие открытия","context":"Если герой не потерял HP за первые 3 с боя, все четыре основные характеристики ×2 до первой потери HP или окончания боя.","description":"Выиграть 10 боёв, в каждом из которых первые 3 секунды прошли без потери HP.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N77","ideaId":"IDEA-28","name":"Закалённые шрамы","category":"Условие открытия","context":"При падении ниже 30% HP регенерация ×10 на 5 с. Смерть снимает эффект. Смена боя сохраняет оставшееся время.","description":"Пять раз опуститься ниже 30% HP и затем восстановить не меньше 60% HP в том же бою без гибели.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N78","ideaId":"IDEA-33","name":"Смена ритма","category":"Условие открытия","context":"Первое вражеское замедление за бой действует в полном объёме. Когда оно заканчивается или снимается досрочно, частота атак героя повышается на 35% на 3 с.","description":"Победить 10 врагов в боях, в которых закончилось хотя бы одно вражеское замедление.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N79","ideaId":"IDEA-35","name":"Запечатанная рана","category":"Условие открытия","context":"Сила ×2. После того как враг восстановит суммарно 10% максимального HP за бой, следующее обычное попадание героя уменьшит всё получаемое этой целью лечение на 90% до конца боя. Один раз на цель.","description":"Победить 10 врагов, восстановивших за свой бой не меньше 10% максимального HP.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N80","ideaId":"IDEA-42","name":"Сет бонус?","category":"Условие открытия","context":"Если надето хотя бы шесть предметов, каждая первичная характеристика с обычным аффиксом на каждом из них получает ×3. Если таких характеристик три, каждая получает ×5.","description":"Одновременно надеть хотя бы шесть предметов, на каждом из которых есть обычный аффикс одной и той же первичной характеристики.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N81","ideaId":"IDEA-43","name":"Дед, одень штаны","category":"Условие открытия","context":"Если надето меньше двух предметов, ловкость и сноровка ×3.","description":"Победить 10 врагов, проведя каждый бой целиком с нулём или одним надетым предметом.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N82","ideaId":"IDEA-46","name":"Темповый контракт","category":"Условие открытия","context":"Победа за 2 с или быстрее без гибели героя даёт ×1,8 EXP и удваивает шанс выпадения предмета в этом бою.","description":"Выиграть 10 боёв за 2 секунды или быстрее без гибели.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N83","ideaId":"IDEA-50","name":"Второе дыхание","category":"Условие открытия","context":"Сноровка ×2. Когда HP босса впервые падает ниже 50%, живой герой получает +20% к частоте атак и регенерации на 5 с.","description":"Победить трёх разных боссов без гибели героя в решающих боях.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"},{"id":"N84","ideaId":"NEW-HP","name":"Утерянное здоровье","category":"Условие открытия","context":"Живучесть ×20. Когда HP героя падает ниже 80%, живучесть становится ×0,2 до конца боя или смерти.","description":"Пять раз победить в бою, в котором HP героя опускалось ниже 20%, без гибели героя.","options":[["approved","Утвердить условие"],["revise","Изменить условие"]],"kind":"unlock"}],"catalogRevision":"acc4115","powers":{},"initialAnswers":{},"ideas":[{"category":"Живучесть и лечение","description":"Вы отметили, что прибавка к блоку бесполезна при потолке 95%. Чем заменить бонус после восстановления 15% максимального HP?","name":"Лечебный резерв","context":"При естественном лечении суммарно на 15% максимального HP за бой герой получает +25% блока на 5 с. Учитывается только реально восстановленное HP. Один раз за бой.","id":"IDEA-25","options":[["revise","Предложить новый эффект"],["rejected","Убрать идею"]]}],"reviewId":"power-review-2026-11-09-round-4","previousReviewId":"power-review-2026-11-09-round-3"}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("reviewData").textContent);
+const key = "reborn-stronger.power-review.nov09.round4.v1";
+const answers = Object.assign(Object.create(null), data.initialAnswers);
+let canSave = true;
+try { Object.assign(answers, JSON.parse(localStorage.getItem(key) || "{}")); } catch { canSave = false; }
+const panels = { changes: data.changes, ideas: data.ideas };
+const commonOptions = [["revise", "На доработку"], ["deferred", "Отложить"]];
+const ideaOptions = [["approved", "Утвердить"], ["rejected", "Отклонить"], ...commonOptions];
+const answer = id => answers[id] || {};
+const decision = id => answer(id).decision || "pending";
+const decided = rows => rows.filter(row => decision(row.id) !== "pending").length;
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function progress() {
+  byId("progress").textContent = `Условия ${decided(data.changes)}/${data.changes.length} · Идеи ${decided(data.ideas)}/${data.ideas.length} · ${canSave ? "Черновик в браузере" : "Сохраните JSON"}`;
+}
+function filter(panel) {
+  const query = byId(panel + "Search").value.trim().toLocaleLowerCase("ru");
+  const pending = byId(panel + "Pending").checked;
+  let visible = 0;
+  for (const row of panels[panel]) {
+    const card = byId(row.id);
+    card.hidden = !card.dataset.search.includes(query) || pending && decision(row.id) !== "pending";
+    if (!card.hidden) visible++;
+  }
+  byId(panel + "Empty").hidden = visible > 0;
+}
+function update(row, panel, card, field, value) {
+  (answers[row.id] ??= {})[field] = value;
+  try { localStorage.setItem(key, JSON.stringify(answers)); canSave = true; } catch { canSave = false; }
+  card.dataset.decided = String(decision(row.id) !== "pending");
+  byId("output").hidden = byId("feedback").hidden = true;
+  progress();
+  if (field === "decision") filter(panel);
+}
+function addField(form, row, panel, card, field, labelText, placeholder) {
+  const label = element("label", labelText);
+  const area = element("textarea");
+  area.placeholder = placeholder;
+  area.value = answer(row.id)[field] || "";
+  area.setAttribute("aria-label", labelText + " · " + row.id);
+  area.addEventListener("input", () => update(row, panel, card, field, area.value));
+  label.append(area);
+  form.append(label);
+}
+function icon(power) {
+  const img = element("img", "", "icon");
+  img.src = power.icon;
+  img.alt = "";
+  img.loading = "lazy";
+  return img;
+}
+function renderCard(row, panel) {
+  const card = element("article");
+  card.id = row.id;
+  card.dataset.decided = String(decision(row.id) !== "pending");
+  const powers = (row.powerIds || []).map(id => data.powers[id]);
+  card.dataset.search = [row.id, row.category, row.name, row.context, row.description,
+    ...powers.map(power => power.id + " " + power.name + " " + power.description)]
+    .filter(Boolean).join(" ").toLocaleLowerCase("ru");
+  const identity = element("div", "", "identity");
+  if (powers.length) identity.append(icon(powers[0]));
+  else { const mark = element("span", ({"N84":"♥","N74":"◎","N80":"◇","N72":"⬡","N73":"⛨","N70":"⚔","N71":"▲","N81":"♧","N82":"◷","N83":"✦","N78":"♫","N79":"✚","N77":"♥","N76":"◈","N75":"◉","IDEA-25":"✚"})[row.id] || "◆", "icon symbol"); mark.setAttribute("aria-hidden", "true"); identity.append(mark); }
+  const copy = element("div", "", "copy");
+  copy.append(element("span", row.id, "tag"), element("span", row.category, "category"), element("h3", row.name));
+  if (row.context) copy.append(element("p", row.context, "context"));
+  copy.append(element("p", row.description, row.context ? "proposal" : ""));
+  if (powers.length) {
+    const details = element("details");
+    details.append(element("summary", "Текущие умения · " + row.powerIds.join(", ")));
+    for (const power of powers) {
+      const line = element("div", "", "power");
+      const body = element("div");
+      body.append(element("strong", power.id + " · " + power.name), element("div", power.description));
+      line.append(icon(power), body);
+      details.append(line);
+    }
+    copy.append(details);
+  }
+  identity.append(copy);
+  const form = element("div", "", "review");
+  const label = element("label", "Решение");
+  const select = element("select");
+  select.setAttribute("aria-label", "Решение · " + row.id);
+  const options = row.options ? [...row.options, ["deferred", "Отложить"]] : ideaOptions;
+  for (const [value, text] of [["pending", "Ожидает решения"], ...options]) {
+    const option = element("option", text);
+    option.value = value;
+    select.append(option);
+  }
+  select.value = decision(row.id);
+  select.addEventListener("change", () => update(row, panel, card, "decision", select.value));
+  label.append(select);
+  form.append(label);
+  addField(form, row, panel, card, "comment", "Комментарий", "Почему выбрали этот вариант");
+  addField(form, row, panel, card, "revision", "Правки", "Уточните правило или числа");
+  card.append(identity, form);
+  return card;
+}
+function render(panel) {
+  const cards = document.createDocumentFragment();
+  for (const row of panels[panel]) cards.append(renderCard(row, panel));
+  byId(panel + "List").append(cards);
+  byId(panel + "Search").addEventListener("input", () => filter(panel));
+  byId(panel + "Pending").addEventListener("change", () => filter(panel));
+  filter(panel);
+}
+function payload(row) {
+  const { options, ...proposal } = row;
+  const selected = decision(row.id);
+  const choices = options ? [...options, ["deferred", "Отложить"]] : ideaOptions;
+  return { ...proposal, decision: selected, decisionLabel: choices.find(([value]) => value === selected)?.[1] || "Ожидает решения",
+    comment: answer(row.id).comment?.trim() || "", revision: answer(row.id).revision?.trim() || "" };
+}
+function report(message) {
+  byId("feedback").textContent = message;
+  byId("feedback").hidden = false;
+}
+function assemble() {
+  const output = byId("output");
+  output.value = JSON.stringify({
+    schemaVersion: 2, game: "Reborn Stronger", reviewId: data.reviewId, previousReviewId: data.previousReviewId, catalogRevision: data.catalogRevision,
+    existingPowerDecisions: data.changes.map(payload), proposedPowers: data.ideas.map(payload)
+  }, null, 2);
+  output.hidden = false;
+  report(`Ответ собран · ${decided(data.changes)} решений по условиям открытия · ${decided(data.ideas)} решений по идеям`);
+  return output;
+}
+byId("assemble").addEventListener("click", assemble);
+byId("copy").addEventListener("click", async () => {
+  const output = assemble();
+  try {
+    await navigator.clipboard.writeText(output.value);
+    report("Ответ скопирован.");
+    return;
+  } catch {
+    output.focus();
+    output.select();
+  }
+  let copied = false;
+  try { copied = Boolean(document.execCommand?.("copy")); } catch {}
+  report(copied ? "Ответ скопирован." : "Ответ выделен. Нажмите Ctrl+C или ⌘C.");
+});
+byId("download").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([assemble().value], { type: "application/json" }));
+  const link = element("a");
+  link.href = url;
+  link.download = "reborn-stronger-power-review-nov09-round4.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  report("JSON подготовлен для скачивания.");
+});
+byId("changeSummary").textContent = `${data.changes.length} решений по ${Object.keys(data.powers).length} игровым умениям. Комментарии и правки из предыдущего раунда уже в полях карточек.`;
+byId("ideaHeading").textContent = "Идеи на доработку";
+render("changes");
+render("ideas");
+progress();
+</script>
+</body>
+</html>

@@ -29,13 +29,13 @@ namespace IBM.Presentation.UI
                 {
                     var q=r.Quotes[i];
                     bool pending=data.PendingUpgradeId==d.Id;
-                    quotes.Add(new ResetQuoteData(Format(r.DisplayNext[i]),pending?"...":
+                    quotes.Add(new ResetQuoteData(FormatUpgradeEffect(r, r.DisplayNext[i]),pending?"...":
                         UiNumber.Format(r.DisplayPrices[i])+
                         (r.PreviewCounts[i]>1?" (+"+r.PreviewCounts[i]+")":""),r.Accessible&&q.Count>0&&data.PendingUpgradeId==null&&!data.RefundAdPending,data.PendingUpgradeId!=null||data.RefundAdPending));
                 }
                 string icon=IconId(d.Id);
                 rows.Add(new ResetUpgradeData(d.Id,"reset.upgrade."+d.Id+".name","reset.upgrade."+d.Id+".description",icon,r.Level,d.Cap,
-                    Format(r.DisplayCurrent),quotes,r.Accessible?null:"reset.gate."+d.Gate,r.Level==d.Cap));
+                    FormatUpgradeEffect(r, r.DisplayCurrent),quotes,r.Accessible?null:"reset.gate."+d.Gate,r.Level==d.Cap));
             }
             return new ResetPanelData(UiNumber.Format(data.Balance),UiNumber.Format(data.Reward),rows,data.CanReset);
         }
@@ -45,9 +45,15 @@ namespace IBM.Presentation.UI
             {
                 case ResetEffectKind.Multiplier:return "×"+UiNumber.Format(effect.Value);
                 case ResetEffectKind.Percent:return effect.Value.Multiply(GameNumber.FromInt64(100)).ToBoundedDouble().ToString("0.#",UiNumber.Culture(GameLocalization.Language))+"%";
-                case ResetEffectKind.Exponent:return "a="+effect.Value.ToBoundedDouble().ToString("0.#",UiNumber.Culture(GameLocalization.Language));
+                case ResetEffectKind.Exponent:return "a="+effect.Value.ToBoundedDouble().ToString("0.####",UiNumber.Culture(GameLocalization.Language));
                 default:return UiNumber.Format(effect.Value);
             }
+        }
+        private static string FormatUpgradeEffect(ResetUpgradeSnapshot row, ResetEffectValue effect)
+        {
+            if (row.Current.Kind == ResetEffectKind.Exponent)
+                return "×" + effect.Value.ToBoundedDouble().ToString("0.####", UiNumber.Culture(GameLocalization.Language));
+            return Format(effect);
         }
         public static string Level(int level,int limit)=>limit==int.MaxValue?
             string.Format(GameLocalization.Text("r05.level"),level):string.Format(GameLocalization.Text("reset.level"),level,limit);
@@ -65,11 +71,11 @@ namespace IBM.Presentation.UI
                 GameLocalization.Text("reset.upgrade."+id+".description"),catalog?.IconFor(IconId(id)));
             content.Add(GameLocalization.Text("r05.level.label"),Level(row.Level,d.Cap));
             content.Add(GameLocalization.Text("r05.effect"),GameLocalization.Text("r05.short."+id));
-            content.Add(GameLocalization.Text("r05.current"),Format(row.DisplayCurrent));
+            content.Add(GameLocalization.Text("r05.current"),FormatUpgradeEffect(row, row.DisplayCurrent));
             if(!maximum)
             {
                 content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after.level":"r05.preview.level"),Level(row.Level+row.PreviewCounts[mode],d.Cap));
-                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after":"r05.preview"),Format(row.DisplayNext[mode]));
+                content.Add(GameLocalization.Text(affordable&&row.Accessible?"r05.after":"r05.preview"),FormatUpgradeEffect(row, row.DisplayNext[mode]));
                 content.Add(GameLocalization.Text("r05.batch"),row.PreviewCounts[mode].ToString());
                 content.Add(GameLocalization.Text("r05.price"),snapshot.PendingUpgradeId==id?"...":
                     UiNumber.Format(row.DisplayPrices[mode]));
@@ -79,6 +85,7 @@ namespace IBM.Presentation.UI
             if(d.Gate!="always")content.Add(GameLocalization.Text("r05.unlock"),GameLocalization.Text("reset.gate."+d.Gate));
             if(id.StartsWith("amp.",StringComparison.Ordinal))
             {
+                content.Add(GameLocalization.Text("stat.purchase.power"),Format(row.Current));
                 content.Add(GameLocalization.Text("r05.purchases"),row.StatPurchases.ToString());
                 if(row.StatPurchases<=1)content.Description+="\n\n"+GameLocalization.Text("r05.amplifier.empty");
             }
