@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Collections.Generic;
+using System.Text;
 using IBM.Application;
 using IBM.Authoring;
 using IBM.Domain;
@@ -24,6 +25,9 @@ namespace IBM.Presentation
         private ICombatClockAdjustment _clockAdjustment;
         private RealTimeResidue _frameResidue = new RealTimeResidue();
         private long _pendingMicroseconds;
+        private const double CombatDiagnosticInterval = 15;
+        private double _nextCombatRecoveryLog;
+        private double _nextCombatErrorLog;
         private bool _away;
         private bool _paused;
         private bool departureSaved;
@@ -283,10 +287,61 @@ namespace IBM.Presentation
             if (_gameplay == null || TutorialCombatPaused) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
-            var result = _gameplay.Advance(new SimDuration(_pendingMicroseconds));
+            CombatTimelineResult result;
+            try { result = _gameplay.Advance(new SimDuration(_pendingMicroseconds)); }
+            catch (Exception error)
+            {
+                if (ShouldLogCombatIssue(ref _nextCombatErrorLog))
+                {
+                    LogCombatIssue("advance-failed");
+                    Debug.LogException(error, this);
+                }
+                return;
+            }
             _pendingMicroseconds = result == null ? 0 : checked(_pendingMicroseconds -
                 (result.Combat.Time.Microseconds - before));
+            if (result?.DeferredAttackDuringRecovery is ScheduledEvent deferred &&
+                ShouldLogCombatIssue(ref _nextCombatRecoveryLog))
+                LogCombatIssue("attack-paused-during-recovery", deferred);
             PresentCombat(result);
+        }
+
+        private static bool ShouldLogCombatIssue(ref double nextLog)
+        {
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (now < nextLog) return false;
+            nextLog = now + CombatDiagnosticInterval;
+            return true;
+        }
+
+        private void LogCombatIssue(string issue, ScheduledEvent? deferred = null)
+        {
+            var state = Session.CaptureAtSafePoint();
+            var combat = state.Combat;
+            var log = new StringBuilder("[IBM.Combat] ").Append(issue)
+                .Append(" stage=").Append(EndlessProgression.Current(state.Run))
+                .Append(" encounter=").Append(combat.EncounterId.Value)
+                .Append(" simUs=").Append(combat.Time.Microseconds)
+                .Append(" active=").Append(combat.Active)
+                .Append(" pending=").Append(combat.PendingEvents.Count)
+                .Append(" paused=").Append(combat.PausedEvents.Count);
+            if (deferred is ScheduledEvent attack)
+                log.Append(" deferredActor=").Append(attack.Owner.Value)
+                    .Append(" attackDueUs=").Append(attack.Due.Microseconds)
+                    .Append(" attackRevision=").Append(attack.OwnerRevision);
+            foreach (var entry in combat.PendingEvents)
+                if (entry.Kind == ScheduledEventKind.Revive)
+                    log.Append(" reviveDueUs=").Append(entry.Due.Microseconds);
+            foreach (var actor in combat.Actors)
+            {
+                var powers = actor.IsHero ? (IEnumerable<ContentId>)state.Run.OwnedPowers : EnemyPowerRules.Powers(Content, actor);
+                log.Append(" | actor=").Append(actor.InstanceId).Append('/').Append(actor.DefinitionId.Value)
+                    .Append(" life=").Append(actor.Life)
+                    .Append(" hp=").Append(actor.Hp).Append('/').Append(actor.MaxHp)
+                    .Append(" depth=").Append(actor.EndlessLevel)
+                    .Append(" powers=").AppendJoin(",", powers);
+            }
+            Debug.LogFormat(LogType.Warning, LogOption.NoStacktrace, this, "{0}", log.ToString());
         }
 
         private void PresentCombat(CombatTimelineResult result)

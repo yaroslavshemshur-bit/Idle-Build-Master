@@ -56,6 +56,7 @@ namespace IBM.Application
         public IReadOnlyList<CombatVitalFact> Vitals { get; }
         public GameNumber OverkillPacket { get; internal set; }
         public bool HeroWasDowned { get; internal set; }
+        public ScheduledEvent? DeferredAttackDuringRecovery { get; internal set; }
         public IReadOnlyList<CombatLifeFact> LifeFacts {get;internal set;}=Array.Empty<CombatLifeFact>();
         public IReadOnlyList<string> SeenPhases {get;internal set;}=Array.Empty<string>();
         public long PeakP013 {get;internal set;}public long PeakP020 {get;internal set;}
@@ -145,6 +146,8 @@ namespace IBM.Application
                 attackPriority, revivePriority, heroAttackPolicy, bossCycle, effects, attackModifiers,
                 reactions, timedHitEffects, hitTakenActions, onHitControl,account,ordinaryEncounter,observeCommitted);
             draft.IsResolving = true;
+            if (HasDownedHero(draft) && draft.PendingEvents.Exists(entry => entry.Kind == ScheduledEventKind.Attack))
+                handler.PauseLiveAttacks(scheduler);
             handler.EnsurePeriodicTicks();
             var advance = scheduler.AdvanceTo(targetTime, maxEvents, handler);
             draft.IsResolving = false;
@@ -156,7 +159,8 @@ namespace IBM.Application
             randomDraft.Combat.State = random.State;
             return new CombatTimelineResult(draft, randomDraft, advance,
                 handler.Attacks.ToArray(), handler.Reactions.ToArray(), handler.HitTakenActions.ToArray(),handler.Vitals.ToArray())
-                {OverkillPacket=handler.OverkillPacket,HeroWasDowned=handler.HeroWasDowned,LifeFacts=handler.LifeFacts.ToArray(),SeenPhases=handler.SeenPhases.ToArray(),PeakP013=handler.PeakP013,PeakP020=handler.PeakP020,EncounterEndedAt=handler.EncounterEndedAt,MinimumEnemyMaxHp=handler.MinimumEnemyMaxHp};
+                {OverkillPacket=handler.OverkillPacket,HeroWasDowned=handler.HeroWasDowned,LifeFacts=handler.LifeFacts.ToArray(),SeenPhases=handler.SeenPhases.ToArray(),PeakP013=handler.PeakP013,PeakP020=handler.PeakP020,EncounterEndedAt=handler.EncounterEndedAt,MinimumEnemyMaxHp=handler.MinimumEnemyMaxHp,
+                    DeferredAttackDuringRecovery=handler.DeferredAttackDuringRecovery};
         }
 
         // Normalize the hero's mitigation rating to the existing block curve. Enemy
@@ -227,6 +231,7 @@ namespace IBM.Application
             public readonly List<HitTakenAction> HitTakenActions = new List<HitTakenAction>();
             public readonly List<CombatVitalFact> Vitals = new List<CombatVitalFact>();
             public readonly List<CombatLifeFact> LifeFacts=new List<CombatLifeFact>();
+            public ScheduledEvent? DeferredAttackDuringRecovery { get; private set; }
             public readonly List<string> SeenPhases=new List<string>();
             public long PeakP013,PeakP020;
             public long EncounterEndedAt=-1;
@@ -334,7 +339,12 @@ namespace IBM.Application
                 if (scalingHero != null && scalingHero.Life == ActorLifeState.Alive && scalingHero.AttackClockRevision == oldRevision &&
                     scheduled.Owner.Value != scalingHero.InstanceId && _combat.Active)
                     RelativeCombatClockAdjustment.RescaleAttack(scalingHero,scheduler,before,ResolveStats(_stats,scalingHero,_combat),_attackPriority);
-                foreach(var item in scalingEnemies)if(item.actor.Life==ActorLifeState.Alive&&item.actor.AttackClockRevision==item.revision&&scheduled.Owner.Value!=item.actor.InstanceId&&_combat.Active)RelativeCombatClockAdjustment.RescaleAttack(item.actor,scheduler,item.stats,ResolveStats(_stats,item.actor,_combat),_attackPriority);
+                if (_combat.Active && !HasDownedHero(_combat))
+                    foreach (var item in scalingEnemies)
+                        if (item.actor.Life == ActorLifeState.Alive && item.actor.AttackClockRevision == item.revision &&
+                            scheduled.Owner.Value != item.actor.InstanceId)
+                            RelativeCombatClockAdjustment.RescaleAttack(item.actor, scheduler, item.stats,
+                                ResolveStats(_stats, item.actor, _combat), _attackPriority);
                 // Part of the enclosing draft transaction, never an external observer.
                 _observeCommitted?.Invoke(_combat,_incoming);
             }
@@ -382,6 +392,11 @@ namespace IBM.Application
                     throw new NotSupportedException("The ordinary-attack slice does not handle " + scheduled.Kind + ".");
                 var attacker = Find(scheduled.Owner.Value);
                 if (attacker.Life != ActorLifeState.Alive || attacker.AttackClockRevision != scheduled.OwnerRevision) return;
+                if (HasDownedHero(_combat))
+                {
+                    PauseAttack(scheduled);
+                    return;
+                }
                 _executingAttacker = attacker.InstanceId;
                 bool reserveBreath = ConsumeBreath(attacker);
                 ulong targetId = _targets.ChooseTarget(attacker, _combat.Actors);
@@ -786,6 +801,24 @@ namespace IBM.Application
                 FinishOrdinaryAttack(attacker);
             }
 
+            public void PauseLiveAttacks(SimulationScheduler scheduler)
+            {
+                foreach (var entry in scheduler.SuspendPending(entry => entry.Kind == ScheduledEventKind.Attack))
+                {
+                    var actor = Find(entry.Owner.Value);
+                    if (actor.Life == ActorLifeState.Alive && actor.AttackClockRevision == entry.OwnerRevision)
+                        PauseAttack(entry);
+                }
+            }
+
+            private void PauseAttack(ScheduledEvent entry)
+            {
+                // A rescheduled clock supersedes the older paused attack for the same actor.
+                _combat.PausedEvents.RemoveAll(paused => paused.Kind == ScheduledEventKind.Attack && paused.Owner.Equals(entry.Owner));
+                _combat.PausedEvents.Add(entry);
+                DeferredAttackDuringRecovery ??= entry;
+            }
+
             private void ResolveDowning(ActorState target, SimulationScheduler scheduler)
             {
                 if (_hitTakenActions is ICommittedCombatEffectPolicy death)
@@ -1053,6 +1086,7 @@ namespace IBM.Application
                     LifeFacts.Add(new CombatLifeFact(false,scheduler.Now.Microseconds,hero.Hp,hero.MaxHp));
                     return;
                 }
+                PauseLiveAttacks(scheduler);
                 var delay = new SimDuration(checked(scheduler.Now.Microseconds - _combat.DownedStartedAt.Microseconds));
                 _combat.Collections.DownedMicros=checked(_combat.Collections.DownedMicros+delay.Microseconds);
                 var resume = new List<ScheduledEvent>();
