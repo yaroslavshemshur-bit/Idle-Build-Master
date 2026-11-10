@@ -3,6 +3,7 @@
     {"key":"world.push","text":"여기서 진행"},
     {"key":"world.push.note","text":"이동하면 새 전투가 시작되고 자동 진행이 켜집니다"},
     {"key":"powers.browser.choice.next","text":"다음 스킬 선택\n스테이지 {0}-{1} · 전투 {2}"},
+    {"key":"powers.browser.choice.endless","text":"다음 스킬 선택\ne-{0} 클리어"},
     {"key":"powers.browser.choice.ready","text":"스킬 선택 가능"},
     {"key":"powers.browser.choice.none","text":"예정된 선택 없음"},
     {"key":"developer.recovery.required","text":"저장을 확인할 수 없어요. 게임을 다시 시작해 주세요."},

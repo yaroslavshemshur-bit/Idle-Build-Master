@@ -25,17 +25,18 @@ namespace IBM.Presentation.UI
         public IReadOnlyList<PowerChoiceCardData> Current { get; }
         public IReadOnlyList<PowerChoiceCardData> Library { get; }
         public (int location,int stage,int battle)? NextChoice {get;}
+        public int? NextEndlessChoice {get;}
         public bool ChoiceReady {get;}
         public PowersBrowserData(IReadOnlyList<PowerChoiceCardData> current,IReadOnlyList<PowerChoiceCardData> library,
-            (int location,int stage,int battle)? nextChoice=null,bool choiceReady=false)
-        {Current=Copy(current);Library=Copy(library);NextChoice=nextChoice;ChoiceReady=choiceReady;}
+            (int location,int stage,int battle)? nextChoice=null,bool choiceReady=false,int? nextEndlessChoice=null)
+        {Current=Copy(current);Library=Copy(library);NextChoice=nextChoice;NextEndlessChoice=nextEndlessChoice;ChoiceReady=choiceReady;}
         public static PowersBrowserData Project(IBM.Application.PowersBrowserScreenData model,PowerPresentationCatalog presentation)
         {
             presentation.Validate();
             var current=new List<PowerChoiceCardData>();var library=new List<PowerChoiceCardData>();
             foreach(var power in model.Current)current.Add(presentation.Project(power));
             foreach(var entry in model.Library)library.Add(presentation.Project(entry.Power,entry.Unlocked?"powers.browser.unlocked":"powers.browser.locked",entry.Progress,entry.OverseerDefeated));
-            return new PowersBrowserData(current,library,model.NextChoice,model.ChoiceReady);
+            return new PowersBrowserData(current,library,model.NextChoice,model.ChoiceReady,model.NextEndlessChoice);
         }
         static IReadOnlyList<PowerChoiceCardData> Copy(IReadOnlyList<PowerChoiceCardData> input)
         {

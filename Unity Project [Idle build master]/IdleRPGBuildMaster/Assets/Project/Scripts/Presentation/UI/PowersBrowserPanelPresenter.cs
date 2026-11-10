@@ -134,10 +134,12 @@ namespace IBM.Presentation.UI
             nextChoice.gameObject.SetActive(Data!=null);
             nextChoice.color=catalog.cardStyle.ink;
             var choice=Data?.NextChoice;
-            nextChoice.text=Data?.ChoiceReady==true?GameLocalization.Text("powers.browser.choice.ready"):
-                choice.HasValue
-                    ?string.Format(GameLocalization.Text("powers.browser.choice.next"),choice.Value.location,choice.Value.stage,choice.Value.battle)
-                    :GameLocalization.Text("powers.browser.choice.none");
+            if(Data?.ChoiceReady==true)nextChoice.text=GameLocalization.Text("powers.browser.choice.ready");
+            else if(choice is { } campaign)
+                nextChoice.text=string.Format(GameLocalization.Text("powers.browser.choice.next"),campaign.location,campaign.stage,campaign.battle);
+            else if(Data?.NextEndlessChoice is int floor)
+                nextChoice.text=string.Format(GameLocalization.Text("powers.browser.choice.endless"),floor);
+            else nextChoice.text=GameLocalization.Text("powers.browser.choice.none");
             currentText.text=GameLocalization.Text("powers.browser.current");
             libraryText.text=GameLocalization.Text("powers.browser.library");
             empty.text=GameLocalization.Text(ActiveTab==0?"powers.browser.empty.current":"powers.browser.empty.library");

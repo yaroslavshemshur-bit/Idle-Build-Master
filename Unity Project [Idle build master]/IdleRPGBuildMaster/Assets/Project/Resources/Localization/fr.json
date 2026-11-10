@@ -3,6 +3,7 @@
     {"key":"world.push","text":"Progresser ici"},
     {"key":"world.push.note","text":"Le déplacement lance un nouveau combat et active la progression automatique"},
     {"key":"powers.browser.choice.next","text":"Prochain choix\nÉtape {0}-{1} · combat {2}"},
+    {"key":"powers.browser.choice.endless","text":"Prochain choix\nTerminer e-{0}"},
     {"key":"powers.browser.choice.ready","text":"Choix de compétence disponible"},
     {"key":"powers.browser.choice.none","text":"Aucun autre choix prévu"},
     {"key":"developer.recovery.required","text":"Sauvegarde non confirmée. Redémarre le jeu."},
