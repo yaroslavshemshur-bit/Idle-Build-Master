@@ -59,6 +59,40 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ReadPowersBrowser().ChoiceReady,Is.True);
             Assert.That(session.ReadPowersBrowser().NextChoice,Is.Null);
         }
+        [Test]
+        public void EndlessChoiceHintShowsFloorUntilTheOfferIsReadyThenClearsAfterChoosing()
+        {
+            WithPanel((panel, port) =>
+            {
+                GameLocalization.SetLanguage("ru");
+                var state = State(0, true);
+                state.Run.CompletedStages.Add(EndlessContent.GateId);
+                state.Run.CompletedStageOrder.Add(EndlessContent.GateId);
+                state.Account.DiscoveredStages.Add(EndlessContent.StageId);
+                Set(state.Run, "SelectedStageId", EndlessContent.StageId);
+                port.session = new GameSession(state, content);
+                panel.RefreshFromPort();
+                var hint = panel.transform.Find("NextSkillChoice").GetComponent<TMPro.TMP_Text>();
+                Assert.That(port.session.ReadPowersBrowser().NextEndlessChoice, Is.EqualTo(500));
+                Assert.That(hint.text, Is.EqualTo("Следующий выбор\nПобеда на e-500"));
+
+                var milestone = new ContentId("location-09.endless-500-choice");
+                state.Run.TriggeredMilestones.Add(milestone);
+                state.Run.PendingPowerChoiceMilestones.Add(milestone);
+                Set(state.Run, "EndlessCleared", 500);
+                Set(state.Account, "EndlessBest", 500);
+                port.session = new GameSession(state, content);
+                var offer = port.session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(content, balance));
+                panel.RefreshFromPort();
+                Assert.That(hint.text, Is.EqualTo("Выбор умения доступен"));
+                Assert.That(port.session.ReadPowersBrowser().NextEndlessChoice, Is.Null);
+
+                var result = port.session.Execute(new ChoosePowerCommand("choose-endless", offer.Revision, offer.Options[0]));
+                Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied));
+                panel.RefreshFromPort();
+                Assert.That(hint.text, Is.EqualTo("Новых выборов нет"));
+            }, owned: 0);
+        }
         [Test] public void CurrentOwnershipAndPermanentUnlocksAreIndependentImmutableRealCatalogProjections()
         {
             var session=new GameSession(State(),content);var before=Encode(session);var data=session.ReadPowersBrowser();

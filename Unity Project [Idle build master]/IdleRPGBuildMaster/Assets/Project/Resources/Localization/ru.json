@@ -3,6 +3,7 @@
     {"key":"world.push","text":"Продвигаться отсюда"},
     {"key":"world.push.note","text":"Переход начнёт новый бой и включит Auto Push"},
     {"key":"powers.browser.choice.next","text":"Следующий выбор\nЭтап {0}-{1} · бой {2}"},
+    {"key":"powers.browser.choice.endless","text":"Следующий выбор\nПобеда на e-{0}"},
     {"key":"powers.browser.choice.ready","text":"Выбор умения доступен"},
     {"key":"powers.browser.choice.none","text":"Новых выборов нет"},
     {"key":"developer.recovery.required","text":"Не удалось подтвердить сохранение. Перезапусти игру."},

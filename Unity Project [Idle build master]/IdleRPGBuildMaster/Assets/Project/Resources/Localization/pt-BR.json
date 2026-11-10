@@ -3,6 +3,7 @@
     {"key":"world.push","text":"Avançar daqui"},
     {"key":"world.push.note","text":"A viagem inicia um novo combate e ativa o avanço automático"},
     {"key":"powers.browser.choice.next","text":"Próxima escolha\nEtapa {0}-{1} · combate {2}"},
+    {"key":"powers.browser.choice.endless","text":"Próxima escolha\nConclua e-{0}"},
     {"key":"powers.browser.choice.ready","text":"Escolha de habilidade disponível"},
     {"key":"powers.browser.choice.none","text":"Não há mais escolhas"},
     {"key":"developer.recovery.required","text":"Não foi possível confirmar o salvamento. Reinicie o jogo."},

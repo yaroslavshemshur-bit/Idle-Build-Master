@@ -102,7 +102,7 @@ namespace IBM.Application
             }
             state=_session.CaptureAtSafePoint();
             return new CombatTimelineResult(state.Combat,state.Random,result.Advance,result.Attacks,result.Reactions,result.HitTakenActions,vitals.AsReadOnly())
-                {HeroWasDowned=result.HeroWasDowned};
+                {HeroWasDowned=result.HeroWasDowned,DeferredAttackDuringRecovery=result.DeferredAttackDuringRecovery};
         }
 
         private BossCycleController FindBoss(CombatState combat)

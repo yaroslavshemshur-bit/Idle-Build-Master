@@ -163,6 +163,22 @@ namespace IBM.Tests.EditMode
             CE06Fixture.Primary(state,PrimaryStatKind.Agility,100);
             return f.Prepare(state);
         }
+
+        GameState EndlessRecoveryBattle()
+        {
+            var state = f.State(9);
+            state.Account.DiscoveredStages.Remove(state.Run.SelectedStageId);
+            CE12Fixture.Set(state.Run, "SelectedStageId", EndlessContent.StageId);
+            state.Account.DiscoveredStages.Add(EndlessContent.StageId);
+            CE06Fixture.Primary(state, PrimaryStatKind.Vitality, 1000000000);
+            f.Prepare(state);
+            var enemy = state.Combat.Actors.Single(actor => !actor.IsHero);
+            CE12Fixture.Set(enemy, "ExtraPowers", new[] { Id("N32"), Id("N49") });
+            enemy.MaxHp = enemy.Hp = enemy.RegenAnchorHp = f.Stats(state).Resolve(enemy, state.Combat).MaxHp;
+            var hero = state.Combat.Actors.Single(actor => actor.IsHero);
+            hero.Hp = hero.RegenAnchorHp = GameNumber.One;
+            return state;
+        }
         void Schedule(GameState state,ulong actorId,long at)
         {
             state.Combat.PendingEvents.RemoveAll(e=>e.Kind==ScheduledEventKind.Attack);
@@ -353,6 +369,65 @@ namespace IBM.Tests.EditMode
             var lifeFact = revived.LifeFacts.Single();
             Assert.That(lifeFact.Down, Is.False);
             Assert.That(lifeFact.Hp, Is.EqualTo(lifeFact.MaxHp));
+        }
+
+        [Test]
+        public void EndlessEnemyBuffExpiryKeepsAttackPausedUntilHeroRevives()
+        {
+            var state = EndlessRecoveryBattle();
+            ulong enemyId = state.Combat.Actors.Single(actor => !actor.IsHero).InstanceId;
+            var effects = new EffectLifetimeController(f.Catalog, 2);
+            CE12Fixture.Set(state, "Combat", effects.Apply(state.Combat, Id("N49.tempo"), enemyId, enemyId));
+            Schedule(state, enemyId, 0);
+            Force(state, enemyId, true);
+            Step(state, 0);
+            var paused = state.Combat.PausedEvents.Single(entry => entry.Kind == ScheduledEventKind.Attack);
+            var reviveAt = state.Combat.PendingEvents.Single(entry => entry.Kind == ScheduledEventKind.Revive).Due;
+            var expiryAt = state.Combat.Effects.Single(effect => effect.DefinitionId == Id("N49.tempo")).ExpiresAt;
+            Assert.That(expiryAt.CompareTo(reviveAt), Is.LessThan(0));
+
+            Step(state, expiryAt.Microseconds);
+            Assert.That(state.Combat.PendingEvents.Any(entry => entry.Kind == ScheduledEventKind.Attack), Is.False);
+            Assert.That(state.Combat.PausedEvents.Single(entry => entry.Kind == ScheduledEventKind.Attack).Sequence, Is.EqualTo(paused.Sequence));
+            Assert.That(state.Combat.Effects.Any(effect => effect.DefinitionId == Id("N49.tempo")), Is.False);
+            Step(state, reviveAt.Microseconds);
+            Assert.That(state.Combat.Actors.Single(actor => actor.IsHero).Life, Is.EqualTo(ActorLifeState.Alive));
+            Assert.That(state.Combat.PendingEvents.Count(entry => entry.Kind == ScheduledEventKind.Attack), Is.EqualTo(1));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void LoadedEndlessBattleRepairsLeakedAttackAndResumesItOnce(bool dueBeforeRevive)
+        {
+            var state = EndlessRecoveryBattle();
+            ulong enemyId = state.Combat.Actors.Single(actor => !actor.IsHero).InstanceId;
+            Schedule(state, enemyId, 0);
+            Force(state, enemyId, true);
+            Step(state, 0);
+            var reviveAt = state.Combat.PendingEvents.Single(entry => entry.Kind == ScheduledEventKind.Revive).Due;
+            var old = state.Combat.PausedEvents.Single(entry => entry.Kind == ScheduledEventKind.Attack);
+            var enemy = state.Combat.Actors.Single(actor => !actor.IsHero);
+            enemy.NextAttackAt = new SimTime(dueBeforeRevive ? 1 : reviveAt.Microseconds + 1);
+            enemy.AttackClockRevision++;
+            var scheduler = SimulationScheduler.Restore(state.Combat.Time, state.Combat.NextScheduleSequence, state.Combat.PendingEvents);
+            var leaked = scheduler.Schedule(enemy.NextAttackAt, 0, ScheduledEventKind.Attack,
+                new InstanceId(enemyId), enemy.AttackClockRevision, enemy.DefinitionId);
+            state.Combat.PendingEvents.Clear();
+            state.Combat.PendingEvents.AddRange(scheduler.CapturePending());
+            CE12Fixture.Set(state.Combat, "NextScheduleSequence", scheduler.NextSequence);
+            state = f.Binding.Codec.Decode(f.Encode(state), f.Catalog, f.Versions);
+
+            var paused = Step(state, reviveAt.Microseconds - 1);
+            Assert.That(paused.Attacks, Is.Empty);
+            Assert.That(paused.DeferredAttackDuringRecovery?.Sequence, Is.EqualTo(leaked.Sequence));
+            Assert.That(state.Combat.PausedEvents.Any(entry => entry.Sequence == old.Sequence), Is.False);
+            Assert.That(state.Combat.PendingEvents.Any(entry => entry.Kind == ScheduledEventKind.Attack), Is.False);
+            state = f.Reload(state);
+            Step(state, reviveAt.Microseconds);
+            var resumed = state.Combat.PendingEvents.Single(entry => entry.Kind == ScheduledEventKind.Attack);
+            Assert.That(resumed.Sequence, Is.EqualTo(leaked.Sequence));
+            Assert.That(resumed.Due.Microseconds, Is.EqualTo(leaked.Due.Microseconds + reviveAt.Microseconds));
+            Assert.That(Step(state, resumed.Due.Microseconds).Attacks.Count, Is.EqualTo(1));
         }
 
         [TestCase(true)]

@@ -21,10 +21,11 @@ namespace IBM.Application
         public IReadOnlyList<PowerDescriptionData> Current {get;}
         public IReadOnlyList<PowerLibraryEntryData> Library {get;}
         public (int location,int stage,int battle)? NextChoice {get;}
+        public int? NextEndlessChoice {get;}
         public bool ChoiceReady {get;}
         internal PowersBrowserScreenData(string runId,string context,List<PowerDescriptionData> current,List<PowerLibraryEntryData> library,
-            (int location,int stage,int battle)? nextChoice,bool choiceReady)
-        {RunId=runId;ContextId=context;Current=current.AsReadOnly();Library=library.AsReadOnly();NextChoice=nextChoice;ChoiceReady=choiceReady;}
+            (int location,int stage,int battle)? nextChoice,int? nextEndlessChoice,bool choiceReady)
+        {RunId=runId;ContextId=context;Current=current.AsReadOnly();Library=library.AsReadOnly();NextChoice=nextChoice;NextEndlessChoice=nextEndlessChoice;ChoiceReady=choiceReady;}
     }
     public sealed partial class GameSession
     {
@@ -38,9 +39,14 @@ namespace IBM.Application
         public PowersBrowserScreenData ReadPowersBrowser()
         {
             bool choiceReady=_state.Run.PendingPowerOffer.Count>0;
-            var nextChoice=choiceReady?null:NextPowerChoice();
+            var nextChoice=choiceReady||EndlessContent.IsStage(_state.Run.SelectedStageId)?null:NextPowerChoice();
+            var endlessChoice=EndlessProgression.PowerChoice;
+            int? nextEndlessChoice=!choiceReady && !nextChoice.HasValue && EndlessProgression.Accessible(_state.Run) &&
+                _catalog.Stages.ContainsKey(EndlessContent.StageId) && !_state.Run.TriggeredMilestones.Contains(endlessChoice.Id)
+                ? endlessChoice.Point : (int?)null;
             if(cachedBrowser!=null && (_achievements == null || ReferenceEquals(browserProgressState,_state)) && cachedBrowser.RunId==_state.Run.RunId &&
                 cachedBrowser.ChoiceReady==choiceReady&&Nullable.Equals(cachedBrowser.NextChoice,nextChoice)&&
+                cachedBrowser.NextEndlessChoice==nextEndlessChoice&&
                 cachedOwnedPowers.SetEquals(_state.Run.OwnedPowers) && cachedUnlockedPowers.SetEquals(_state.Account.UnlockedPowers))
                 return cachedBrowser;
             var current=new List<PowerDescriptionData>();var library=new List<PowerLibraryEntryData>();
@@ -50,7 +56,7 @@ namespace IBM.Application
             var context=new System.Text.StringBuilder();
             Action<string> append=value=>context.Append(value.Length).Append(':').Append(value);
             append(_state.Run.RunId);append(_catalog.MechanicalHash);
-            append(choiceReady?"ready":nextChoice?.ToString()??"none");
+            append(choiceReady?"ready":nextChoice?.ToString()??(nextEndlessChoice.HasValue?"e-"+nextEndlessChoice.Value:"none"));
             foreach(var id in ids)
             {
                 var power=ReadPowerDescription(id.Value);
@@ -69,7 +75,7 @@ namespace IBM.Application
             if (cachedBrowser != null && cachedBrowser.ContextId == context.ToString()) return cachedBrowser;
             cachedOwnedPowers.Clear();cachedOwnedPowers.UnionWith(_state.Run.OwnedPowers);
             cachedUnlockedPowers.Clear();cachedUnlockedPowers.UnionWith(_state.Account.UnlockedPowers);
-            return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library,nextChoice,choiceReady);
+            return cachedBrowser=new PowersBrowserScreenData(_state.Run.RunId,context.ToString(),current,library,nextChoice,nextEndlessChoice,choiceReady);
         }
 
         (int location,int stage,int battle)? NextPowerChoice()
