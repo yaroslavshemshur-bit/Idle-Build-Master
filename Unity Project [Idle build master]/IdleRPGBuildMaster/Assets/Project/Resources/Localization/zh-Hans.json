@@ -1,5 +1,17 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"已购礼包"},
+    {"key":"shop.bundle.retry","text":"重试"},
+    {"key": "settings.hardreset.title", "text": "完全重置进度"},
+    {"key": "settings.hardreset.prompt", "text": "要从头开始游戏吗？"},
+    {"key": "settings.hardreset.warning", "text": "进度、物品和用水晶购买的内容将被删除。此操作无法撤销。"},
+    {"key": "settings.hardreset.refund", "text": "将返还已购买的水晶：{0}"},
+    {"key": "settings.hardreset.zero", "text": "没有可返还的已购水晶。"},
+    {"key": "settings.hardreset.policy", "text": "用真钱购买的内容会保留。\n免费水晶不会返还。"},
+    {"key": "settings.hardreset.cancel", "text": "取消"},
+    {"key": "settings.hardreset.confirm", "text": "重置进度"},
+    {"key": "settings.hardreset.changed", "text": "返还数量已变化，请查看后再次确认。"},
+    {"key": "settings.hardreset.failed", "text": "无法重置进度，请重试。"},
     {"key":"world.push","text":"从这里推进"},
     {"key":"world.push.note","text":"前往该关卡会开始新战斗并开启自动推进"},
     {"key":"powers.browser.choice.next","text":"下次技能选择\n第 {0}-{1} 关 · 第 {2} 战"},
@@ -3651,7 +3663,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "命中时有{chance}%概率使目标的活力乘以{magnitude}，持续{duration}秒。各层倍率相乘，剩余生命值的百分比保持不变。"
+      "text": "命中时有{chance}%概率使目标的活力乘以{magnitude}，持续{duration}秒。各层倍率相乘。当前生命值仅在超过新的生命上限时降低。"
     },
     {
       "key": "P021",

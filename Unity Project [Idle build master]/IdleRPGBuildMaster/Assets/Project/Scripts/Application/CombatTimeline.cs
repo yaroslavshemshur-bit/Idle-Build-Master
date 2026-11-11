@@ -941,10 +941,10 @@ namespace IBM.Application
 
             private void Transition(ActorState actor, DerivedStats before, DerivedStats after)
             {
-                var hpBefore=actor.Hp;
                 if (actor.MaxHp != after.MaxHp)
-                    actor.Hp = CombatMath.RebaseCurrentHp(actor.Hp, actor.MaxHp, after.MaxHp);
-                if(!actor.IsHero&&actor.Hp!=hpBefore)RecordVital(new CombatVitalFact(actor.InstanceId,actor.Hp.CompareTo(hpBefore)<0?hpBefore.Subtract(actor.Hp):actor.Hp.Subtract(hpBefore),actor.Hp.CompareTo(hpBefore)>0,false,CombatEventOrigin.StateTransition));
+                    actor.Hp = actor.IsHero
+                        ? CombatMath.RebaseCurrentHp(actor.Hp, actor.MaxHp, after.MaxHp)
+                        : GameNumber.Min(actor.Hp, after.MaxHp);
                 actor.MaxHp = after.MaxHp;
                 if (actor.IsHero && before.MaxHp != after.MaxHp) HeroBarrierPool.Clamp(_combat, actor, _scheduler.Now);
                 if(!actor.IsHero&&before.MaxHp!=after.MaxHp)ObserveEnemyMaxHp();

@@ -1,5 +1,17 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Paquetes comprados"},
+    {"key":"shop.bundle.retry","text":"Reintentar"},
+    {"key": "settings.hardreset.title", "text": "Reinicio total del progreso"},
+    {"key": "settings.hardreset.prompt", "text": "¿Empezar el juego de nuevo?"},
+    {"key": "settings.hardreset.warning", "text": "Se borrarán el progreso, los objetos y las compras hechas con cristales. No se puede deshacer."},
+    {"key": "settings.hardreset.refund", "text": "Cristales comprados que se devolverán: {0}"},
+    {"key": "settings.hardreset.zero", "text": "No hay cristales comprados que devolver."},
+    {"key": "settings.hardreset.policy", "text": "Se conservan las compras con dinero real.\nNo se devuelven los cristales gratis."},
+    {"key": "settings.hardreset.cancel", "text": "Cancelar"},
+    {"key": "settings.hardreset.confirm", "text": "Reiniciar progreso"},
+    {"key": "settings.hardreset.changed", "text": "Cambió la cantidad a devolver. Revísala y confirma de nuevo."},
+    {"key": "settings.hardreset.failed", "text": "No se pudo reiniciar el progreso. Inténtalo de nuevo."},
     {"key":"world.push","text":"Avanzar desde aquí"},
     {"key":"world.push.note","text":"El viaje inicia un nuevo combate y activa el avance automático"},
     {"key":"powers.browser.choice.next","text":"Próxima elección\nEtapa {0}-{1} · combate {2}"},
@@ -3651,7 +3663,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "Al acertar, {chance}% de probabilidad de multiplicar la vitalidad del objetivo por {magnitude} durante {duration} s. Los efectos se acumulan multiplicándose y mantienen el porcentaje de PV restante."
+      "text": "Al acertar, {chance}% de probabilidad de multiplicar la vitalidad del objetivo por {magnitude} durante {duration} s. Los efectos se acumulan multiplicándose. Los PV actuales solo bajan si superan el nuevo máximo."
     },
     {
       "key": "P021",

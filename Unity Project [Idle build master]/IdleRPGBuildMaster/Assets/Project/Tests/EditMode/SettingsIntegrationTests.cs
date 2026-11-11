@@ -159,6 +159,36 @@ namespace IBM.Tests.EditMode
             });
         }
 
+        [Test] public void HardResetRequiresConfirmationAndShowsExactLocalizedRefund()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                GameLocalization.SetLanguage("ru");
+                Assert.That(game.CreditVerifiedCrystalPurchase(new VerifiedCrystalPurchase(game.Session.CurrentProfileId,"test:pack",1234)).Status,Is.EqualTo(CommandStatus.Applied));
+                var priorRun=game.Session.CurrentRunId;
+                int writes=saves.Bytes.Count;
+                hero.view.settingsButton.onClick.Invoke();
+                var window=hero.view.settings;
+                var entry=window.content.transform.Find("HardResetEntry").GetComponent<UnityEngine.UI.Button>();
+                var overlay=window.transform.Find("HardResetConfirmation");
+                Assert.That(entry.gameObject.activeInHierarchy,Is.True);
+                entry.onClick.Invoke();
+                Assert.That(overlay.gameObject.activeInHierarchy,Is.True);
+                var amount=overlay.Find("Card/Refund/ReturnAmount").GetComponent<TMP_Text>();
+                Assert.That(amount.text,Does.Contain(1234L.ToString("N0",UiNumber.Culture("ru"))));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writes));
+                overlay.Find("Card/Cancel").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                Assert.That(overlay.gameObject.activeSelf,Is.False);
+                Assert.That(game.Session.CurrentRunId,Is.EqualTo(priorRun));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writes));
+                entry.onClick.Invoke();
+                overlay.Find("Card/Confirm").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                Assert.That(window.gameObject.activeSelf,Is.False);
+                Assert.That(game.Session.CurrentRunId,Is.Not.EqualTo(priorRun));
+                Assert.That(saves.Bytes.Count,Is.EqualTo(writes+1));
+            });
+        }
+
         [Test] public void R18RealEventsDeduplicateAndPresentationCannotMutateSimulationOrRng()
         {
             WithUI((hero,game,store,account,saves)=>
@@ -524,7 +554,7 @@ namespace IBM.Tests.EditMode
                 hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();var flow=hero.view.resetFlow;Call(flow,"OnEnable");flow.action.onClick.Invoke();
                 Assert.That(flow.Phase,Is.EqualTo(ResetFlowPhase.Result));Assert.That(game.Session.CaptureAtSafePoint().Run.RunId,Is.Not.EqualTo("settings-run"));
                 Assert.That(store.Json,Is.EqualTo(saved));Assert.That(((ICollection)Get(Get(hero.combatFeedback,"numbers"),"pending")).Count,Is.Zero);
-                Assert.That(((IList)Get(hero.combatFeedback,"queue")).Count,Is.Zero);Assert.That(saves.Bytes,Is.Empty);
+                Assert.That(((IList)Get(hero.combatFeedback,"queue")).Count,Is.Zero);Assert.That(saves.Bytes,Has.Count.EqualTo(1));
                 hero.ShowSettings();Assert.That(hero.view.settings.volumes[0].value,Is.EqualTo(17));Assert.That(hero.view.settings.volumes[1].value,Is.EqualTo(29));
             });
         }

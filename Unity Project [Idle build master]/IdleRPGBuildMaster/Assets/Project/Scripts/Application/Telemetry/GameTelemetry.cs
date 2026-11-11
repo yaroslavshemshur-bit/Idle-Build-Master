@@ -100,7 +100,7 @@ namespace IBM.Application.Telemetry
             CollectionFactor=CollectionRules.Factor(s.Account,CollectionBonus.Exp);
             ResetFactor=ResetRules.ExpFactor(s.Account).ToBoundedDouble();ProgressFactor=ProgressExpRules.Factor(s.Account).ToBoundedDouble();
             double power=1;foreach(var id in s.Run.OwnedPowers)if(catalog.PowerExpModifiers.TryGetValue(id,out var modifier))power*=modifier.Multiplier.ToBoundedDouble();
-            PowerFactor=power;BoostFactor=CombatBoostRules.Factor(s.Account).ToBoundedDouble();GearFactor=EquipmentAffixRules.ExpFactor(s.Run,catalog,s.Account).ToBoundedDouble();TotalFactor=CollectionFactor*ResetFactor*ProgressFactor*PowerFactor*BoostFactor*GearFactor;
+            PowerFactor=power;BoostFactor=CombatBoostRules.Factor(s.Account).ToBoundedDouble();GearFactor=EquipmentAffixRules.ExpFactor(s.Run,catalog,s.Account).ToBoundedDouble();TotalFactor=CollectionFactor*ResetFactor*ProgressFactor*PowerFactor*BoostFactor*GearFactor*s.Account.Shop.BundleMultiplier.ToBoundedDouble();
             ProgressTier=s.Account.ProgressExpTier;AutoSell=s.Account.Shop.AutoSellBelowLevel;Shop=s.Account.Shop.Copy();
             Rewards=s.Account.Rewards.Copy();
             ResetEffects=new ReadOnlyDictionary<string,GameNumber>(full?s.Account.ResetTuning.Upgrades.ToDictionary(d=>d.Id,d=>ResetEffectValue.Resolve(s.Account,d,ResetRules.Level(s.Account,d.Id)).Value):new Dictionary<string,GameNumber>());

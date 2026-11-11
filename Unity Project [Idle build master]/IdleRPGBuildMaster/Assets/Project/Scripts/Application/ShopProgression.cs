@@ -13,6 +13,34 @@ namespace IBM.Application
         public int RecallChanges;
         public int AutoSell, AutoSellBelowLevel;
         public bool NoAdsOwned {get; internal set;}
+        // Copy on write: normal combat snapshots can share the immutable receipt set.
+        Dictionary<string,PaidCrystalReceipt> paidCrystalPurchases=new Dictionary<string,PaidCrystalReceipt>(StringComparer.Ordinal);
+        HashSet<string> ownedBundles=new HashSet<string>(StringComparer.Ordinal);
+        internal IReadOnlyDictionary<string,PaidCrystalReceipt> PaidCrystalPurchases=>paidCrystalPurchases;
+        public long PaidCrystals {get;private set;}
+        public GameNumber BundleMultiplier {get;private set;}=GameNumber.One;
+        public bool OwnsBundle(string productId)=>ownedBundles.Contains(productId);
+
+        internal void AddPaidCrystalPurchase(VerifiedCrystalPurchase purchase)
+        {
+            paidCrystalPurchases=new Dictionary<string,PaidCrystalReceipt>(paidCrystalPurchases,StringComparer.Ordinal)
+            {
+                {purchase.TransactionId,new PaidCrystalReceipt(purchase.Quantity,purchase.BundleProductId)}
+            };
+            PaidCrystals=checked(PaidCrystals+purchase.Quantity);
+            if(purchase.BundleProductId==null)return;
+            ownedBundles=new HashSet<string>(ownedBundles,StringComparer.Ordinal){purchase.BundleProductId};
+            BundleMultiplier=BundleMultiplier.Multiply(StoreBundle.Find(purchase.BundleProductId).Multiplier);
+        }
+        internal void RestorePaidCrystalPurchases(Dictionary<string,PaidCrystalReceipt> receipts,long total,HashSet<string> bundles)
+        {
+            paidCrystalPurchases=receipts;
+            PaidCrystals=total;
+            ownedBundles=bundles;
+            BundleMultiplier=GameNumber.One;
+            foreach(var bundle in StoreBundle.All)
+                if(OwnsBundle(bundle.ProductId))BundleMultiplier=BundleMultiplier.Multiply(bundle.Multiplier);
+        }
         public bool RecallEnabled=>AutoPower>0 && (RecallChanges&1)==0;
         public string LastPower;
         public GameNumber BestResetReward;
@@ -33,6 +61,14 @@ namespace IBM.Application
             case "auto-sell":AutoSell=n;break;
             default:throw new ArgumentException(nameof(id));}}
         public ShopState Copy()=>(ShopState)MemberwiseClone();
+        internal ShopState KeepRealMoneyPurchases()=>new ShopState
+        {
+            NoAdsOwned=NoAdsOwned,
+            paidCrystalPurchases=paidCrystalPurchases,
+            PaidCrystals=PaidCrystals,
+            ownedBundles=ownedBundles,
+            BundleMultiplier=BundleMultiplier
+        };
         public void Validate()
         {if(AutoSellBelowLevel<0||AutoSell==0&&AutoSellBelowLevel!=0)throw new InvalidOperationException("Invalid auto-sale setting.");
             if(RecallChanges<0||AutoPower==0&&RecallChanges!=0)throw new InvalidOperationException("Invalid recall setting.");
@@ -101,6 +137,7 @@ namespace IBM.Application
         }
         public ShopQuote QuoteShop(string product)=>new ShopQuote(_state,_state.Account.ShopCatalog,product);
         public ShopState ReadShop()=>_state.Account.Shop.Copy();
+        public bool OwnsBundle(string productId)=>_state.Account.Shop.OwnsBundle(productId);
         string PurchaseShop(GameState draft,PurchaseShopCommand command,IEquipmentTransitionPolicy transition)
         {
             var q=command.Quote;var catalog=draft.Account.ShopCatalog;
