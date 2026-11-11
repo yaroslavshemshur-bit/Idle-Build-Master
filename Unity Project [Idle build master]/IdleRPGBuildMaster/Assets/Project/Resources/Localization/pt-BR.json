@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Pacotes comprados"},
+    {"key":"shop.bundle.retry","text":"Tentar de novo"},
     {"key": "settings.hardreset.title", "text": "Redefinição total do progresso"},
     {"key": "settings.hardreset.prompt", "text": "Começar o jogo de novo?"},
     {"key": "settings.hardreset.warning", "text": "O progresso, os itens e as compras feitas com cristais serão apagados. Não é possível desfazer."},

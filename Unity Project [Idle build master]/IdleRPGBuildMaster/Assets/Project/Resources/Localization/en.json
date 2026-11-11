@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Purchased bundles"},
+    {"key":"shop.bundle.retry","text":"Retry"},
     {"key": "settings.hardreset.title", "text": "Full Progress Reset"},
     {"key": "settings.hardreset.prompt", "text": "Start the game over?"},
     {"key": "settings.hardreset.warning", "text": "Progress, items, and purchases made with crystals will be erased. This cannot be undone."},

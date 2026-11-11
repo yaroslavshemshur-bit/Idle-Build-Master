@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Paquetes comprados"},
+    {"key":"shop.bundle.retry","text":"Reintentar"},
     {"key": "settings.hardreset.title", "text": "Reinicio total del progreso"},
     {"key": "settings.hardreset.prompt", "text": "¿Empezar el juego de nuevo?"},
     {"key": "settings.hardreset.warning", "text": "Se borrarán el progreso, los objetos y las compras hechas con cristales. No se puede deshacer."},

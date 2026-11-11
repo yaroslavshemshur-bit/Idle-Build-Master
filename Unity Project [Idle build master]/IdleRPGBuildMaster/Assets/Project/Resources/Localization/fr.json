@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Packs achetés"},
+    {"key":"shop.bundle.retry","text":"Réessayer"},
     {"key": "settings.hardreset.title", "text": "Réinitialisation complète de la progression"},
     {"key": "settings.hardreset.prompt", "text": "Recommencer le jeu ?"},
     {"key": "settings.hardreset.warning", "text": "La progression, les objets et les achats effectués avec des cristaux seront supprimés. Cette action est irréversible."},

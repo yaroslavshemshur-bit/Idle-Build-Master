@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"已购礼包"},
+    {"key":"shop.bundle.retry","text":"重试"},
     {"key": "settings.hardreset.title", "text": "完全重置进度"},
     {"key": "settings.hardreset.prompt", "text": "要从头开始游戏吗？"},
     {"key": "settings.hardreset.warning", "text": "进度、物品和用水晶购买的内容将被删除。此操作无法撤销。"},

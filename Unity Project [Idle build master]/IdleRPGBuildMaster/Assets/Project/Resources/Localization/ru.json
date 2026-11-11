@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Купленные наборы"},
+    {"key":"shop.bundle.retry","text":"Повторить"},
     {"key": "settings.hardreset.title", "text": "Полный сброс прогресса"},
     {"key": "settings.hardreset.prompt", "text": "Начать игру заново?"},
     {"key": "settings.hardreset.warning", "text": "Прогресс, предметы и покупки за кристаллы будут удалены. Сброс нельзя отменить."},

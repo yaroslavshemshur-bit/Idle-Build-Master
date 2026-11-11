@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"구매한 패키지"},
+    {"key":"shop.bundle.retry","text":"다시 시도"},
     {"key": "settings.hardreset.title", "text": "진행 상황 완전 초기화"},
     {"key": "settings.hardreset.prompt", "text": "게임을 처음부터 다시 시작할까요?"},
     {"key": "settings.hardreset.warning", "text": "진행 상황, 아이템, 크리스탈로 구매한 항목이 삭제됩니다. 이 작업은 되돌릴 수 없습니다."},

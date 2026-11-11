@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"key":"r03.source.bundle","text":"Gekaufte Pakete"},
+    {"key":"shop.bundle.retry","text":"Erneut versuchen"},
     {"key": "settings.hardreset.title", "text": "Spielfortschritt vollständig zurücksetzen"},
     {"key": "settings.hardreset.prompt", "text": "Spiel von vorn beginnen?"},
     {"key": "settings.hardreset.warning", "text": "Fortschritt, Gegenstände und mit Kristallen getätigte Käufe werden gelöscht. Das lässt sich nicht rückgängig machen."},

@@ -1,9 +1,19 @@
+using System;
+using IBM.Application;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
+    public interface IBundleStorePort
+    {
+        bool OwnsBundle(string productId);
+        bool CanBuyBundle(string productId);
+        string BundleCheckoutError {get;}
+        System.Threading.Tasks.Task BuyBundle(string productId);
+    }
+
     public sealed partial class ShopPanel
     {
         struct Offer
@@ -25,11 +35,11 @@ namespace IBM.Presentation.UI
             new Offer("chest", "Сундук гильдии", "Guild chest", 6500, 50, "+1 500 в подарок", "Includes 1,500 bonus gems"),
             new Offer("coffer", "Королевская казна", "Royal treasury", 15000, 100, "+5 000 в подарок", "Includes 5,000 bonus gems")
         };
-        static readonly Offer[] BundleOffers =
+        static readonly (string art,string ru,string en,int dollars)[] BundleOffers =
         {
-            new Offer("pouch", "Набор странника", "Wayfarer’s pack", 500, 10, "Сила ×1,5 · Опыт ×1,5", "Strength ×1.5 · EXP ×1.5"),
-            new Offer("chest", "Набор героя", "Hero’s pack", 1000, 20, "Сила ×2 · Опыт ×2", "Strength ×2 · EXP ×2"),
-            new Offer("coffer", "Набор легенды", "Legend’s pack", 2000, 40, "Сила ×3 · Опыт ×3", "Strength ×3 · EXP ×3")
+            ("pouch", "Набор странника", "Wayfarer’s pack", 10),
+            ("chest", "Набор героя", "Hero’s pack", 20),
+            ("coffer", "Набор легенды", "Legend’s pack", 40)
         };
         static readonly Color[] RelicFields = {
             new Color32(40,91,125,255), new Color32(97,63,117,255),
@@ -41,6 +51,9 @@ namespace IBM.Presentation.UI
         };
         public RectTransform storefront;
         Button chestButton,noAdsPurchase,noAdsRestore;
+        readonly Button[] bundleButtons=new Button[BundleOffers.Length];
+        readonly TMP_Text[] bundlePrices=new TMP_Text[BundleOffers.Length];
+        int lastBundleCheckout=-1;
         TMP_Text noAdsPrice,noAdsDescription;
         TMP_Text storeHeading, gemsTabLabel, bundlesTabLabel;
         RectTransform storeRows;
@@ -102,6 +115,9 @@ namespace IBM.Presentation.UI
                 if (UnityEngine.Application.isPlaying) Destroy(child); else DestroyImmediate(child);
             }
             noAdsPurchase=null;noAdsRestore=null;noAdsPrice=null;noAdsDescription=null;
+            Array.Clear(bundleButtons,0,bundleButtons.Length);
+            Array.Clear(bundlePrices,0,bundlePrices.Length);
+            lastBundleCheckout=-1;
             dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=dailyTimer=null;
             float units=bundles?3:1;
             offersRoot=Node("Offers",storeRows);DesignRect(offersRoot,0,0,374*units,644*units);
@@ -141,10 +157,11 @@ namespace IBM.Presentation.UI
             }
             else
             {
-                string amount=offer.crystals.ToString("N0",System.Globalization.CultureInfo.InvariantCulture).Replace(',', ' ');
+                var bundle=StoreBundle.All[index];
+                string amount=bundle.Crystals.ToString("N0",UiNumber.Culture(GameLocalization.Language));
                 StoreText(field.transform,amount,63,.295f,.26f,.51f,.55f,new Color32(255,219,138,255),true);
                 StoreText(field.transform,T("кристаллов","crystals"),33,.515f,.27f,.91f,.51f,Color.white,false);
-                string multiplier=index==0?T("1,5","1.5"):index==1?"2":"3";
+                string multiplier=UiNumber.Format(bundle.Multiplier);
                 RelicBadge(field.transform,T("Сила ×","STR ×")+multiplier,.295f,.495f);
                 RelicBadge(field.transform,T("Опыт ×","EXP ×")+multiplier,.505f,.705f);
             }
@@ -163,6 +180,43 @@ namespace IBM.Presentation.UI
                 restoreLabel.text=T("Восстановить","Restore");restoreLabel.fontSize=28;
                 noAdsRestore.onClick.AddListener(RestoreNoAds);
                 RefreshNoAdsOffer();
+            }
+            else
+            {
+                var button=price.gameObject.AddComponent<Button>();
+                price.raycastTarget=true;
+                button.targetGraphic=price;
+                button.onClick.AddListener(()=>PurchaseBundle(index));
+                bundleButtons[index]=button;
+                bundlePrices[index]=caption;
+                RefreshBundleOffers();
+            }
+        }
+
+        async void PurchaseBundle(int index)
+        {
+            if(!(port is IBundleStorePort store))return;
+            lastBundleCheckout=index;
+            var purchase=store.BuyBundle(StoreBundle.All[index].ProductId);
+            RefreshBundleOffers();
+            await purchase;
+            if(this!=null)RefreshBundleOffers();
+        }
+
+        void RefreshBundleOffers()
+        {
+            var store=port as IBundleStorePort;
+            for(int i=0;i<bundleButtons.Length;i++)
+            {
+                if(bundleButtons[i]==null)continue;
+                string product=StoreBundle.All[i].ProductId;
+                bool owned=store?.OwnsBundle(product)==true;
+                bundleButtons[i].interactable=store?.CanBuyBundle(product)==true;
+                string price="$"+BundleOffers[i].dollars;
+                if(owned)price=GameLocalization.Text("shop.finds.owned");
+                else if(i==lastBundleCheckout&&!string.IsNullOrEmpty(store?.BundleCheckoutError))
+                    price=GameLocalization.Text("shop.bundle.retry");
+                bundlePrices[i].text=price;
             }
         }
 
