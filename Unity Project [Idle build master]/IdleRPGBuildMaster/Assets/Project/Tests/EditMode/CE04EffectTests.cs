@@ -192,14 +192,14 @@ namespace IBM.Tests.EditMode
                     break;
                 }}Assert.That(matched,Is.True);
         }
-        [Test] public void P020RebasesCommittedHpAndRestoresIndependentExpiries()
+        [Test] public void P020ClampsCommittedHpToTheReducedMaximum()
         {
             Prepare("P020");
             var hit=Find(r=>r.Combat.Effects.Count==1);
             var target=hit.Combat.Actors[1];
             var old=combat.Actors[1];
             var final=hit.Attacks[0].Result.Damage.FinalHp;
-            Assert.That(target.Hp,Is.EqualTo(CombatMath.RebaseCurrentHp(final,old.MaxHp,target.MaxHp)));
+            Assert.That(target.Hp,Is.EqualTo(GameNumber.Min(final,target.MaxHp)));
             Assert.That(target.MaxHp.CompareTo(old.MaxHp),Is.LessThan(0));
             RoundtripAndContinue(hit);
         }
@@ -230,8 +230,8 @@ namespace IBM.Tests.EditMode
             var restored=codec.Decode(bytes,catalog,state.Versions);
             Assert.That(codec.Encode(restored,catalog),Is.EqualTo(bytes));
             var life=new EffectLifetimeController(catalog,2);
-            var a=CombatTimeline.Advance(hit.Combat,hit.Random,new SimTime(6000000),100,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.PauseRemaining,effects:life,hitTakenActions:new CatalogHitTakenActionPolicy(catalog,run));
-            var b=CombatTimeline.Advance(restored.Combat,restored.Random,new SimTime(6000000),100,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.PauseRemaining,effects:life,hitTakenActions:new CatalogHitTakenActionPolicy(catalog,run));
+            var a=CombatTimeline.Advance(hit.Combat,hit.Random,new SimTime(6000000),100,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.PauseRemaining,effects:life,attackModifiers:new CatalogAttackModifierPolicy(catalog,run),hitTakenActions:new CatalogHitTakenActionPolicy(catalog,run));
+            var b=CombatTimeline.Advance(restored.Combat,restored.Random,new SimTime(6000000),100,stats,new NearestCombatTargetPolicy(),balance,0,1,HeroDownedAttackClockPolicy.PauseRemaining,effects:life,attackModifiers:new CatalogAttackModifierPolicy(catalog,run),hitTakenActions:new CatalogHitTakenActionPolicy(catalog,run));
             Assert.That(a.Random.Combat.State,Is.EqualTo(b.Random.Combat.State));
             Assert.That(codec.Encode(State(a.Combat,a.Random),catalog),Is.EqualTo(codec.Encode(State(b.Combat,b.Random),catalog)));
             Assert.That(a.Advance.Status,Is.Not.EqualTo(AdvanceStatus.Faulted));

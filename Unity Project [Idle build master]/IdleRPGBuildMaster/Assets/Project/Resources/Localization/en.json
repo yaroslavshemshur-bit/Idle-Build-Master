@@ -2036,7 +2036,7 @@
     {"key": "P020.description", "text": "Accuracy ×3. Vitality ×0.5. On hit, 50% chance to multiply the target’s Vitality by 0.75 for 3 s."},
     {"key": "P020.acc.format", "text": "Accuracy ×{magnitude}."},
     {"key": "P020.vit.format", "text": "Vitality ×{magnitude}."},
-    {"key": "P020.debuff.format", "text": "On hit, {chance}% chance to multiply the target’s Vitality by {magnitude} for {duration} s. Effects stack multiplicatively; the target keeps the same percentage of HP."},
+    {"key": "P020.debuff.format", "text": "On hit, {chance}% chance to multiply the target’s Vitality by {magnitude} for {duration} s. Effects stack multiplicatively. Current HP only drops if it exceeds the new maximum."},
     {"key": "P021", "text": "Calm Guard"},
     {"key": "P021.description", "text": "Vitality ×2. When hit, 50% chance to multiply the attacker’s Attack Speed rating by 0.5 for 1 s."},
     {"key": "P021.vit.format", "text": "Vitality ×{magnitude}."},

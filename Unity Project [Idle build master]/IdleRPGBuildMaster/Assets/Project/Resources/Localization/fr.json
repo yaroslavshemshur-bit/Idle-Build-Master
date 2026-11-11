@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "En touchant la cible, {chance}% de chances de multiplier sa vitalité par {magnitude} pendant {duration} s. Les effets se multiplient entre eux ; le pourcentage de PV restants est conservé."
+      "text": "En touchant la cible, {chance}% de chances de multiplier sa vitalité par {magnitude} pendant {duration} s. Les effets se multiplient entre eux. Les PV actuels ne diminuent que s’ils dépassent le nouveau maximum."
     },
     {
       "key": "P021",

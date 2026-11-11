@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "Ao acertar, {chance}% de chance de multiplicar a vitalidade do alvo por {magnitude} durante {duration} s. Os efeitos se acumulam multiplicativamente, preservando a porcentagem de PV restantes."
+      "text": "Ao acertar, {chance}% de chance de multiplicar a vitalidade do alvo por {magnitude} durante {duration} s. Os efeitos se acumulam multiplicativamente. Os PV atuais só diminuem se ultrapassarem o novo máximo."
     },
     {
       "key": "P021",

@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "Bei einem Treffer: {chance}% Chance, die Vitalität des Ziels für {duration} s mit {magnitude} zu multiplizieren. Effekte werden miteinander multipliziert; der verbleibende LP-Prozentsatz bleibt gleich."
+      "text": "Bei einem Treffer: {chance}% Chance, die Vitalität des Ziels für {duration} s mit {magnitude} zu multiplizieren. Effekte werden miteinander multipliziert. Die aktuellen LP sinken nur, wenn sie das neue Maximum überschreiten."
     },
     {
       "key": "P021",

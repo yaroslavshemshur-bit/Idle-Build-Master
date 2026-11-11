@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "명중 시 {chance}% 확률로 대상의 활력을 {duration}초간 {magnitude}배로 만듭니다. 각 배율은 서로 곱해지며 남은 HP 비율은 유지됩니다."
+      "text": "명중 시 {chance}% 확률로 대상의 활력을 {duration}초간 {magnitude}배로 만듭니다. 각 배율은 서로 곱해집니다. 현재 HP는 새 최대 HP를 초과할 때만 감소합니다."
     },
     {
       "key": "P021",

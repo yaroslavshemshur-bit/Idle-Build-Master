@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "命中时有{chance}%概率使目标的活力乘以{magnitude}，持续{duration}秒。各层倍率相乘，剩余生命值的百分比保持不变。"
+      "text": "命中时有{chance}%概率使目标的活力乘以{magnitude}，持续{duration}秒。各层倍率相乘。当前生命值仅在超过新的生命上限时降低。"
     },
     {
       "key": "P021",

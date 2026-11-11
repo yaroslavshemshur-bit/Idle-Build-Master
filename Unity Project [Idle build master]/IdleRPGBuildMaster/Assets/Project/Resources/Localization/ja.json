@@ -3651,7 +3651,7 @@
     },
     {
       "key": "P020.debuff.format",
-      "text": "命中時、{chance}%の確率で対象の活力を{duration}秒間{magnitude}倍にする。各倍率は乗算され、残りHPの割合は維持される。"
+      "text": "命中時、{chance}%の確率で対象の活力を{duration}秒間{magnitude}倍にする。各倍率は乗算される。現在HPは新しい最大HPを超えている場合にのみ減少する。"
     },
     {
       "key": "P021",

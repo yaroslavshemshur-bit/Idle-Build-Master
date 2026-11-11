@@ -38,18 +38,26 @@ namespace IBM.Tests.EditMode
             var state=f.State();var before=f.Hero.Resolve(state);state.Account.UnlockedPowers.Add(Id(id));
             Assert.That(f.Hero.Resolve(state).MaxDamage,Is.EqualTo(before.MaxDamage));Assert.That(state.Run.OwnedPowers,Is.Empty);
         }
-        [Test] public void P020KeepsAbsoluteHpWithoutHealingFactAndRestoresOnExpiry()
+        [TestCase(false)][TestCase(true)]
+        public void P020KeepsAbsoluteHpWithoutHealingFactAndRestoresOnExpiry(bool wounded)
         {
             var state=f.Battle("P020");CE07Fixture.Primary(state,PrimaryStatKind.Vitality,10000);state=f.BattleFrom(state);
+            if(wounded)
+            {
+                var enemy=state.Combat.Actors[1];
+                enemy.Hp=enemy.RegenAnchorHp=enemy.MaxHp.Divide(N(2));
+            }
             state=f.Seeded(state,1,r=>r.Combat.Effects.Count==1);var old=state.Combat.Actors[1];var r=f.Advance(state,state.Combat.Time,1);var target=r.Combat.Actors[1];
-            Assert.That(target.Hp,Is.EqualTo(CombatMath.RebaseCurrentHp(r.Attacks[0].Result.Damage.FinalHp,old.MaxHp,target.MaxHp)));
+            var hpAfterHit=r.Attacks[0].Result.Damage.FinalHp;
+            Assert.That(hpAfterHit.CompareTo(target.MaxHp),wounded?Is.LessThan(0):Is.GreaterThan(0));
+            Assert.That(target.Hp,Is.EqualTo(wounded?hpAfterHit:target.MaxHp));
             Assert.That(target.MaxHp.CompareTo(old.MaxHp),Is.LessThan(0));Assert.That(r.Vitals.Count,Is.EqualTo(1));Assert.That(r.Vitals[0].Healing,Is.False);
             var loaded=Reload(f.WithCombat(state,r));f.Schedule(loaded.Combat,new SimTime(100000000));
             var expired=f.Advance(loaded,new SimTime(3000000));Assert.That(expired.Combat.Effects,Is.Empty);Assert.That(expired.Combat.Actors[1].MaxHp,Is.EqualTo(old.MaxHp));
             // Regen is continuous between actions; expiry itself adds no healing event.
             var continuous=GameNumber.Min(target.MaxHp,target.Hp.Add(f.Stats(loaded).Resolve(target,loaded.Combat).RegenPerSecond.Multiply(N(3))));
-            Assert.That(expired.Combat.Actors[1].Hp,Is.EqualTo(CombatMath.RebaseCurrentHp(continuous,target.MaxHp,old.MaxHp)));
-            Assert.That(expired.Vitals.Where(v=>v.ActorId==2).Select(v=>v.Amount).ToArray(),Is.Empty);
+            Assert.That(expired.Combat.Actors[1].Hp,Is.EqualTo(continuous));
+            Assert.That(expired.Vitals.Where(v=>v.ActorId==2&&v.Origin==CombatEventOrigin.StateTransition),Is.Empty);
             Assert.That(expired.Combat.Actors[1].Hp.CompareTo(old.MaxHp),Is.LessThan(0));Reload(f.WithCombat(loaded,expired));
         }
         [Test] public void P020StacksHaveSeparateSavedThreeSecondExpiries()
