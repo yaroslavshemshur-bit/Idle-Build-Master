@@ -19,7 +19,10 @@ namespace IBM.Application
         bool video,request;
         public string Error {get;private set;}
         public bool Available=>ownsNoAds() || provider.Available;
+        public bool AvailableFor(string placement)=>ownsNoAds() || provider.Available &&
+            (!(provider is IPlacementAdvertisementProvider scoped) || scoped.SupportsPlacement(placement));
         public bool Busy=>video||request;
+        public bool ShowingReviveVideo=>video&&read().Attempt?.Placement=="combat.revive";
         public AdvertisementRuntime(Func<AdvertisementRewards> read,Func<GameCommand,CommandResult> execute,Func<long> revision,
             Func<double> seconds,Action<bool> showing,IAdvertisementProvider provider=null,Func<bool> ownsNoAds=null,Func<long> utcTicks=null)
         {this.read=read;this.execute=execute;this.revision=revision;this.seconds=seconds;this.showing=showing;this.provider=provider??new UnavailableAdvertisementProvider();this.ownsNoAds=ownsNoAds??(()=>false);this.utcTicks=utcTicks??(()=>0);}
@@ -42,7 +45,7 @@ namespace IBM.Application
         }
         public async Task Start(string profile,string run,string placement="offline.exp",string target=null,long confirmedUtcTicks=0)
         {
-            if(!Available){Error="AdUnavailable";return;}
+            if(!AvailableFor(placement)){Error="AdUnavailable";return;}
             var a=read();if(a.Pending||Busy){Error="AdPending";return;}
             if(placement=="offline.exp"&&a.Offer==null){Error="OfflineOfferExpired";return;}
             bool withoutVideo=ownsNoAds();

@@ -6,6 +6,13 @@ using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
+    public interface IAdPrivacyOptionsPort
+    {
+        bool AdPrivacyOptionsRequired {get;}
+        bool AdPrivacyOptionsBusy {get;}
+        void ShowAdPrivacyOptions();
+    }
+
     public sealed class SettingsWindowPresenter:MonoBehaviour
     {
         [Serializable] public struct FontBinding{public TMP_Text text;public int role;}
@@ -33,14 +40,21 @@ namespace IBM.Presentation.UI
         public GameObject languageDialog;
         [NonSerialized] public DeveloperPopup developerPopup;
         SettingsRuntime runtime;bool wired;float oldWidth=-1,oldHeight=-1;bool dirty=true;
+        const string PrivacyPolicyUrl = "https://sites.google.com/view/reborn-stronger-privacy-policy";
+        IAdPrivacyOptionsPort privacyOptions;
+        LayoutElement privacyPolicyRow;
+        TMP_Text privacyPolicyLabel;
+        Button privacyButton;
+        TMP_Text privacyLabel;
+        LayoutElement privacyLayout;
         RectTransform languageList;
         ScrollRect languageScroll;
         public bool IsLanguageOpen=>languageDialog.activeSelf;
         public float Scale{get;private set;}=1;
-        public void Open(SettingsRuntime services)
+        public void Open(SettingsRuntime services,IAdPrivacyOptionsPort privacy=null)
         {
             Detach();
-            runtime=services;runtime.Initialize();Wire();transform.SetAsLastSibling();
+            runtime=services;privacyOptions=privacy;runtime.Initialize();Wire();transform.SetAsLastSibling();
             gameObject.SetActive(true);languageDialog.SetActive(false);
             runtime.Preferences.Changed-=Render;runtime.Preferences.Changed+=Render;
             runtime.Account.Changed-=Render;runtime.Account.Changed+=Render;
@@ -52,6 +66,15 @@ namespace IBM.Presentation.UI
         {
             if(wired)return;wired=true;
             EnsureLanguageChoices();
+            privacyButton=Instantiate(close,content.transform);
+            privacyButton.name="AdPrivacyOptions";
+            privacyButton.gameObject.SetActive(false);
+            privacyButton.onClick.RemoveAllListeners();
+            privacyButton.onClick.AddListener(()=>privacyOptions?.ShowAdPrivacyOptions());
+            privacyLayout=privacyButton.GetComponent<LayoutElement>()??privacyButton.gameObject.AddComponent<LayoutElement>();
+            privacyLabel=privacyButton.GetComponentInChildren<TMP_Text>(true);
+            foreach(var localized in privacyButton.GetComponentsInChildren<UiCatalogLabel>(true))
+                localized.enabled=false;
 #if UNITY_EDITOR || (DEVELOPMENT_BUILD && (UNITY_ANDROID || UNITY_STANDALONE_WIN))
             var dev=Instantiate(close,content.transform);dev.name="DevelopmentCheats";
             var layout=dev.GetComponent<LayoutElement>()??dev.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=90;
@@ -60,6 +83,7 @@ namespace IBM.Presentation.UI
                 if(UnityEngine.Application.isPlaying)Destroy(localized);else DestroyImmediate(localized);
             dev.onClick.RemoveAllListeners();dev.onClick.AddListener(()=>{var game=UnityEngine.Object.FindAnyObjectByType<IBM.Presentation.GameRoot>();if(game==null)return;Close();game.OpenDevelopmentPanel();});
 #endif
+            CreatePrivacyPolicyLink();
             close.onClick.AddListener(Close);closeCross.onClick.AddListener(Close);
             languageOpen.onClick.AddListener(()=>{languageDialog.SetActive(true);Render();});
             languageClose.onClick.AddListener(()=>languageDialog.SetActive(false));
@@ -69,6 +93,33 @@ namespace IBM.Presentation.UI
             for(int i=0;i<toggles.Length;i++){int index=i;toggles[i].onValueChanged.AddListener(value=>runtime.Preferences.Update(s=>{if(index==0)s.vibration=value;else if(index==1)s.shake=value;else s.reduceFlashes=value;}));}
             for(int i=0;i<numberChoices.Length;i++){bool reduced=i==1;numberChoices[i].onClick.AddListener(()=>runtime.Preferences.Update(s=>s.reducedNumbers=reduced));}
         }
+        void CreatePrivacyPolicyLink()
+        {
+            var row = new GameObject("PrivacyPolicyLink", typeof(RectTransform), typeof(Image),
+                typeof(Button), typeof(LayoutElement));
+            row.transform.SetParent(content.transform, false);
+            row.GetComponent<Image>().color = Color.clear;
+            privacyPolicyRow = row.GetComponent<LayoutElement>();
+
+            var caption = new GameObject("Caption", typeof(RectTransform), typeof(TextMeshProUGUI));
+            caption.transform.SetParent(row.transform, false);
+            privacyPolicyLabel = caption.GetComponent<TMP_Text>();
+            var rect = privacyPolicyLabel.rectTransform;
+            rect.anchorMin = new Vector2(.04f, 0);
+            rect.anchorMax = new Vector2(.96f, 1);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            privacyPolicyLabel.font = version.font;
+            privacyPolicyLabel.alignment = TextAlignmentOptions.Center;
+            privacyPolicyLabel.fontStyle = FontStyles.Underline;
+            privacyPolicyLabel.color = new Color32(57, 91, 125, 255);
+            privacyPolicyLabel.raycastTarget = false;
+            privacyPolicyLabel.enableAutoSizing = true;
+
+            var link = row.GetComponent<Button>();
+            link.targetGraphic = privacyPolicyLabel;
+            link.onClick.AddListener(() => UnityEngine.Application.OpenURL(PrivacyPolicyUrl));
+        }
+
         public void Render()
         {
             if(runtime==null)return;
@@ -106,6 +157,9 @@ namespace IBM.Presentation.UI
             connect.gameObject.SetActive(!connected);connect.interactable=!busy&&state!=AccountConnectionState.NotConfigured&&state!=AccountConnectionState.Unsupported;
             connectText.text=T(state==AccountConnectionState.Error?"account.retry":"account.connect");
             version.text=string.Format(T("version"),UnityEngine.Application.version);
+            privacyPolicyLabel.text=T("privacy.policy");
+            privacyLabel.text=T("ad.privacy");
+            RefreshPrivacyButton();
             runtime.audioManager.Apply();dirty=true;
         }
         public static string T(string key)=>GameLocalization.Text("settings."+key);
@@ -184,8 +238,21 @@ namespace IBM.Presentation.UI
                 flag.rectTransform.sizeDelta=new Vector2(64,64/aspect)*Scale;
             }
         }
+        void RefreshPrivacyButton()
+        {
+            if(privacyButton==null)return;
+            bool visible=privacyOptions?.AdPrivacyOptionsRequired==true;
+            if(privacyButton.gameObject.activeSelf!=visible)
+            {
+                privacyButton.gameObject.SetActive(visible);
+                dirty=true;
+            }
+            privacyButton.interactable=visible && !privacyOptions.AdPrivacyOptionsBusy;
+        }
+
         void Update()
         {
+            RefreshPrivacyButton();
             if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)
             {if(developerPopup?.IsOpen==true)developerPopup.Close();else if(languageDialog.activeSelf)languageDialog.SetActive(false);else Close();}
         }
@@ -216,6 +283,19 @@ namespace IBM.Presentation.UI
             foreach(var knob in toggleKnobs)knob.sizeDelta=new Vector2(64,64)*Scale;
             foreach(var slider in volumes)slider.handleRect.sizeDelta=new Vector2(64,64)*Scale;
             ReflowLanguageDialog(width,parent.rect.height);
+            if(privacyLayout!=null)
+            {
+                privacyLayout.preferredHeight=catalog.rowHeight*Scale;
+                privacyLabel.enableAutoSizing=true;
+                privacyLabel.fontSizeMax=catalog.bodySize*Scale;
+                privacyLabel.fontSizeMin=22*Scale;
+            }
+            if(privacyPolicyRow!=null)
+            {
+                privacyPolicyRow.preferredHeight=140*Scale;
+                privacyPolicyLabel.fontSizeMin=24*Scale;
+                privacyPolicyLabel.fontSizeMax=catalog.smallSize*Scale;
+            }
             developerPopup?.ReflowEntry();
             // One bounded rebuild for a resize/data update, never per actor or frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());

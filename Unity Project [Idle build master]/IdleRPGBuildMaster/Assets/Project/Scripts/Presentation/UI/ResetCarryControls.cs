@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace IBM.Presentation.UI
 {
     public interface ICarryScreenPort:IShopScreenPort
-    {CommandResult SelectCarry(string run,ulong item,bool selected);void StartCarryAd();}
+    {bool CarryAdAvailable {get;} CommandResult SelectCarry(string run,ulong item,bool selected);void StartCarryAd();}
     public sealed partial class ResetPreparationPresenter
     {
         public RectTransform carryControls;public TMP_Text carryStatus;public Button carryBuy,carryAd,carryCheck,carryAbandon;
@@ -67,10 +67,10 @@ namespace IBM.Presentation.UI
             Caption(carryBuy,"Купить постоянное место","Buy permanent slot");carryBuy.interactable=quote!=null&&!quote.Max;
             bool noAds=(p as INoAdsStorePort)?.OwnsNoAds==true;
             carryAdTitle.text=CarryText("title");
-            carryAdSubtitle.text=CarryText(Data.TemporaryCarry?"received":ads.Pending?"pending":!p.AdAvailable?"unavailable":noAds?"without.video":"subtitle");
-            var adCaption=carryAd.GetComponentInChildren<TMP_Text>(true);adCaption.text=CarryText(Data.TemporaryCarry?"done":ads.Pending?"checking":!p.AdAvailable?"disabled":"action");
+            carryAdSubtitle.text=CarryText(Data.TemporaryCarry?"received":ads.Pending?"pending":!p.CarryAdAvailable?"unavailable":noAds?"without.video":"subtitle");
+            var adCaption=carryAd.GetComponentInChildren<TMP_Text>(true);adCaption.text=CarryText(Data.TemporaryCarry?"done":ads.Pending?"checking":!p.CarryAdAvailable?"disabled":"action");
             adCaption.color=catalog.ink;adCaption.enableAutoSizing=true;adCaption.fontSizeMin=20;adCaption.fontSizeMax=32;
-            carryAd.gameObject.SetActive(true);carryAd.interactable=p.AdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
+            carryAd.gameObject.SetActive(true);carryAd.interactable=p.CarryAdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
             carryAdCard.color=carryAd.interactable?Color.white:new Color(.86f,.85f,.83f);
             carryVideo.sprite=noAds?catalog.shared.Sprite("shop.icon_carry"):Resources.Load<Sprite>("OfflineRewardB/RewardedVideo");
             carryCheck.gameObject.SetActive(ads.Pending);carryAbandon.gameObject.SetActive(ads.Pending);

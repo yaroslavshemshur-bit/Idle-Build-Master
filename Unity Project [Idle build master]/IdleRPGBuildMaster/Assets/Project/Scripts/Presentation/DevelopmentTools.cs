@@ -46,8 +46,6 @@ namespace IBM.Presentation
             catch(UnauthorizedAccessException){developmentLog=null;}
         }
 
-        void OnDestroy()=>UnityEngine.Application.logMessageReceived-=RecordDevelopmentEvent;
-
         void OnGUI()
         {
             if(Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.F8)

@@ -109,6 +109,10 @@ namespace IBM.Application
         System.Threading.Tasks.Task<AdvertisementOutcome> Show(AdvertisementAttempt attempt);
         System.Threading.Tasks.Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt attempt);
     }
+    public interface IPlacementAdvertisementProvider : IAdvertisementProvider
+    {
+        bool SupportsPlacement(string placement);
+    }
     public sealed class UnavailableAdvertisementProvider:IAdvertisementProvider
     {
         public bool Available=>false;

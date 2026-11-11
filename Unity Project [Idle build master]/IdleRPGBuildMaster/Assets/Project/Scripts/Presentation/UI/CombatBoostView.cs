@@ -12,6 +12,7 @@ namespace IBM.Presentation.UI
         long CombatBoostExpiresUtcTicks {get;}
         long CombatBoostUtcTicks {get;}
         bool CombatBoostBusy {get;}
+        bool CombatBoostAdAvailable {get;}
         void StartCombatBoostAdvertisement();
     }
 
@@ -127,7 +128,7 @@ namespace IBM.Presentation.UI
             if(port==null||tutorialActive||allowed!=null&&!allowed())return;
             var a=ads.ReadAdvertisements().Attempt;
             if(a!=null&&a.Pending&&a.Placement==CombatBoostRules.Placement)ads.CheckAd();
-            else if(!ads.ReadAdvertisements().Pending&&!port.CombatBoostBusy&&ads.AdAvailable&&port.CombatBoostExpiresUtcTicks<=port.CombatBoostUtcTicks)
+            else if(!ads.ReadAdvertisements().Pending&&!port.CombatBoostBusy&&port.CombatBoostAdAvailable&&port.CombatBoostExpiresUtcTicks<=port.CombatBoostUtcTicks)
             {awaiting=true;watch.interactable=false;port.StartCombatBoostAdvertisement();}
             Refresh();
         }
@@ -170,9 +171,9 @@ namespace IBM.Presentation.UI
             watchText.text=T(pending?"check":noAds?"activate":"watch");laterText.text=T("later");abandonText.text=T("abandon");
             watchVideo.gameObject.SetActive(!pending&&!noAds);
             LowerWindowLayout.Bounds(watchText.rectTransform,!pending&&!noAds ? .27f : .05f,.06f,.95f,.94f);
-            watch.interactable=!active&&!port.CombatBoostBusy&&(pending||!state.Pending&&ads.AdAvailable);
+            watch.interactable=!active&&!port.CombatBoostBusy&&(pending||!state.Pending&&port.CombatBoostAdAvailable);
             abandon.gameObject.SetActive(pending&&attempt.CanAbandon);abandon.interactable=!port.CombatBoostBusy;
-            string message=pending?T("checking"):active?T("active"):!ads.AdAvailable?T("unavailable"):
+            string message=pending?T("checking"):active?T("active"):!port.CombatBoostAdAvailable?T("unavailable"):
                 attempt?.Placement==CombatBoostRules.Placement&&attempt.State==AdvertisementState.Cancelled?T("cancelled"):
                 attempt?.Placement==CombatBoostRules.Placement&&attempt.State==AdvertisementState.Failed?T("failed"):
                 !string.IsNullOrEmpty(ads.AdError)?T("retry"):state.Pending?T("other.pending"):"";

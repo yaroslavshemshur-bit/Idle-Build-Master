@@ -136,7 +136,7 @@ namespace IBM.Presentation.UI
             refundCrystalIcon.gameObject.SetActive(!canAbandon);
             LowerWindowLayout.Bounds(refundPrice.rectTransform,canAbandon?.04f:.44f,.07f,.96f,.93f);
             refundCrystals.interactable=canAbandon||ready&&!pending&&actions.CrystalBalance>=RefundResetUpgradesCommand.CrystalPrice;
-            refundAd.interactable=!actions.AdvertisementBusy&&(pending||ready&&!ads.Pending&&actions.AdAvailable);
+            refundAd.interactable=!actions.AdvertisementBusy&&(pending||ready&&!ads.Pending&&actions.RefundAdAvailable);
         }
         Button RefundButton(string name,float left,float right,float leftInset,float rightInset,
             string iconId,out TMP_Text caption,out Image icon)

@@ -21,6 +21,49 @@ namespace IBM.Tests.EditMode
         CommandResult Resolve(string id,AdvertisementOutcome outcome)=>session.Execute(new AdvertisementCommand(Guid.NewGuid().ToString(),session.ReadView().Revision,id,AdvertisementAction.Resolve,outcome));
         sealed class Provider:IAdvertisementProvider
         {public bool Available=>true;public int Shows;public AdvertisementOutcome Result=AdvertisementOutcome.Unknown;public TaskCompletionSource<AdvertisementOutcome> Pending;public Task<AdvertisementOutcome> Show(AdvertisementAttempt a){Shows++;return Pending?.Task??Task.FromResult(Result);}public Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt a)=>Task.FromResult(Result);}
+        [TestCase("daily.crystals", "1099146942")]
+        [TestCase("combat.revive", "4945078521")]
+        [TestCase(RefundResetUpgradesCommand.AdPlacement, "2985129591")]
+        [TestCase("offline.exp", "6978159584")]
+        [TestCase(CombatBoostRules.Placement, "3213194451")]
+        [TestCase("reset.carry", null)]
+        public void AndroidPlacementUsesItsAssignedPublishedUnit(string placement, string unitSuffix)
+        {
+            var provider = typeof(IBM.Presentation.GameRoot).Assembly.GetType("IBM.Presentation.AdMobAdvertisementProvider", true);
+            var unitFor = provider.GetMethod("PublishedUnitFor",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(unitFor.Invoke(null, new object[] { placement }),
+                Is.EqualTo(unitSuffix == null ? null : "ca-app-pub-4359333827926299/" + unitSuffix));
+        }
+
+        sealed class ScopedProvider : IPlacementAdvertisementProvider
+        {
+            public bool Available => true;
+            public int Shows;
+            public bool SupportsPlacement(string placement) => placement == "offline.exp" || placement == "daily.crystals";
+            public Task<AdvertisementOutcome> Show(AdvertisementAttempt attempt)
+            {
+                Shows++;
+                return Task.FromResult(AdvertisementOutcome.Cancelled);
+            }
+            public Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt attempt) => Task.FromResult(AdvertisementOutcome.Unknown);
+        }
+
+        [Test] public async Task ScopedProviderRejectsOtherPlacementsBeforeSavingAnAttempt()
+        {
+            var scoped = new ScopedProvider();
+            var runtime = Runtime(scoped);
+            Assert.That(runtime.AvailableFor("daily.crystals"), Is.True);
+            await runtime.Start(Profile, session.CaptureAtSafePoint().Run.RunId, "reset.carry");
+            Assert.That(runtime.Error, Is.EqualTo("AdUnavailable"));
+            Assert.That(writes, Is.Zero);
+            Assert.That(scoped.Shows, Is.Zero);
+            await Start(runtime);
+            Assert.That(scoped.Shows, Is.EqualTo(1));
+            Assert.That(session.ReadAdvertisements().PaidSettlementSequence, Is.Zero);
+            Assert.That(session.ReadAdvertisements().Offer, Is.Not.Null);
+        }
+
         sealed class BillingProvider:INoAdsBillingProvider
         {
             public bool Available=>true;

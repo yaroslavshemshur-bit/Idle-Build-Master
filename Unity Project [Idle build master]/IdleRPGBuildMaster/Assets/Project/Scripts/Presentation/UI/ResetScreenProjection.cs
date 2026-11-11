@@ -14,6 +14,7 @@ namespace IBM.Presentation.UI
     {
         long CrystalBalance {get;}
         bool AdvertisementBusy {get;}
+        bool RefundAdAvailable {get;}
         CommandResult RefundResetUpgrades(string runId);
         void StartResetRefundAdvertisement();
     }

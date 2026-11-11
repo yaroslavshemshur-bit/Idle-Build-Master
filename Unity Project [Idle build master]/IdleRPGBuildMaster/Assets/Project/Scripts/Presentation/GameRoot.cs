@@ -281,10 +281,11 @@ namespace IBM.Presentation
             if (Session == null || _away || PersistenceRecoveryRequired) return;
             Save();
             if (ResetConfirmationPaused) return;
+            adMob?.Tick();
             Advertisements?.Tick();
             ExpireCombatBoostIfNeeded();
             AdvancePurchaseCalculations();
-            if (_gameplay == null || TutorialCombatPaused) return;
+            if (_gameplay == null || TutorialCombatPaused || Advertisements?.ShowingReviveVideo == true) return;
             _pendingMicroseconds = checked(_pendingMicroseconds + _frameResidue.ConsumeSeconds(Time.deltaTime));
             long before = Session.CombatMicroseconds;
             CombatTimelineResult result;
@@ -405,6 +406,14 @@ namespace IBM.Presentation
         private void OnDisable()
         {
             FinishAutosave();
+        }
+
+        private void OnDestroy()
+        {
+            adMob?.Dispose();
+#if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
+            UnityEngine.Application.logMessageReceived -= RecordDevelopmentEvent;
+#endif
         }
 
         private void OnApplicationQuit()

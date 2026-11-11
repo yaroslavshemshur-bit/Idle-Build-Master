@@ -17,12 +17,15 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort
+    internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
     {
         private readonly GameRoot root;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
         public void ResetPreviewShown(ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected)=>root.NotifyResetPreview(data,selected);
         public bool OwnsNoAds=>root.OwnsNoAds;
+        public bool AdPrivacyOptionsRequired=>root.AdPrivacyOptionsRequired;
+        public bool AdPrivacyOptionsBusy=>root.AdPrivacyOptionsBusy;
+        public void ShowAdPrivacyOptions()=>root.ShowAdPrivacyOptions();
         public bool CanBuyNoAds=>root.Billing?.CanPurchase==true;
         public bool CanRestoreNoAds=>root.Billing?.CanRestore==true;
         public string NoAdsError=>root.Billing?.Error;
@@ -32,10 +35,14 @@ namespace IBM.Presentation.UI
         public ShopQuote QuoteShop(string id)=>root.ReadConfirmedShopQuote(id);
         public CommandResult BuyShop(ShopQuote quote)=>root.BuyShop(quote);
         public AdvertisementRewards ReadAdvertisements()=>root.ReadConfirmedAdvertisements();
-        public bool AdAvailable=>root.Advertisements?.Available??false;
+        public bool AdAvailable=>AdAvailableFor("offline.exp");
+        public bool CarryAdAvailable=>AdAvailableFor("reset.carry");
+        public bool RefundAdAvailable=>AdAvailableFor(RefundResetUpgradesCommand.AdPlacement);
+        public bool CombatBoostAdAvailable=>AdAvailableFor(CombatBoostRules.Placement);
+        bool AdAvailableFor(string placement)=>root.Advertisements?.AvailableFor(placement)==true;
         public string AdError=>root.Advertisements?.Error;
         public string ReviveTarget=>root.Session?.ReviveOfferTarget;
-        public bool ReviveAvailable=>ReviveTarget!=null && root.Advertisements?.Available==true &&
+        public bool ReviveAvailable=>ReviveTarget!=null && AdAvailableFor("combat.revive") &&
             !root.Advertisements.Busy && !root.ReadConfirmedAdvertisements().Pending;
         public long CrystalBalance=>ReadRewards().Balance;
         public bool AdvertisementBusy=>root.Advertisements?.Busy==true;

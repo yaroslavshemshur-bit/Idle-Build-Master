@@ -3110,6 +3110,14 @@
       "text": "プロファイルがありません接続済み"
     },
     {
+      "key": "settings.privacy.policy",
+      "text": "プライバシーポリシー"
+    },
+    {
+      "key": "settings.ad.privacy",
+      "text": "広告のプライバシー設定"
+    },
+    {
       "key": "settings.account.connecting",
       "text": "接続中…"
     },

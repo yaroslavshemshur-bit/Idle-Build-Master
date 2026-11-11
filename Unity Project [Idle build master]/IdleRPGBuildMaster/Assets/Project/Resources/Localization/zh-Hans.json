@@ -3110,6 +3110,14 @@
       "text": "个人资料未已连接"
     },
     {
+      "key": "settings.privacy.policy",
+      "text": "隐私政策"
+    },
+    {
+      "key": "settings.ad.privacy",
+      "text": "广告隐私设置"
+    },
+    {
       "key": "settings.account.connecting",
       "text": "正在连接..."
     },
