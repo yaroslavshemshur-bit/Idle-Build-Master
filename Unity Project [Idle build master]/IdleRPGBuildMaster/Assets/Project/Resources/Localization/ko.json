@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "진행 상황 완전 초기화"},
+    {"key": "settings.hardreset.prompt", "text": "게임을 처음부터 다시 시작할까요?"},
+    {"key": "settings.hardreset.warning", "text": "진행 상황, 아이템, 크리스탈로 구매한 항목이 삭제됩니다. 이 작업은 되돌릴 수 없습니다."},
+    {"key": "settings.hardreset.refund", "text": "반환될 구매 크리스탈: {0}개"},
+    {"key": "settings.hardreset.zero", "text": "반환할 구매 크리스탈이 없습니다."},
+    {"key": "settings.hardreset.policy", "text": "현금으로 구매한 항목은 유지됩니다.\n무료 크리스탈은 반환되지 않습니다."},
+    {"key": "settings.hardreset.cancel", "text": "취소"},
+    {"key": "settings.hardreset.confirm", "text": "진행 상황 초기화"},
+    {"key": "settings.hardreset.changed", "text": "반환 수량이 변경되었습니다. 확인한 뒤 다시 확정해 주세요."},
+    {"key": "settings.hardreset.failed", "text": "진행 상황을 초기화하지 못했습니다. 다시 시도해 주세요."},
     {"key":"world.push","text":"여기서 진행"},
     {"key":"world.push.note","text":"이동하면 새 전투가 시작되고 자동 진행이 켜집니다"},
     {"key":"powers.browser.choice.next","text":"다음 스킬 선택\n스테이지 {0}-{1} · 전투 {2}"},

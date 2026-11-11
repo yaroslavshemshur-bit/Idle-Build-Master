@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "Réinitialisation complète de la progression"},
+    {"key": "settings.hardreset.prompt", "text": "Recommencer le jeu ?"},
+    {"key": "settings.hardreset.warning", "text": "La progression, les objets et les achats effectués avec des cristaux seront supprimés. Cette action est irréversible."},
+    {"key": "settings.hardreset.refund", "text": "Cristaux achetés qui seront rendus : {0}"},
+    {"key": "settings.hardreset.zero", "text": "Aucun cristal acheté à rendre."},
+    {"key": "settings.hardreset.policy", "text": "Les achats en argent réel sont conservés.\nLes cristaux gratuits ne sont pas rendus."},
+    {"key": "settings.hardreset.cancel", "text": "Annuler"},
+    {"key": "settings.hardreset.confirm", "text": "Réinitialiser"},
+    {"key": "settings.hardreset.changed", "text": "Le nombre de cristaux à rendre a changé. Vérifiez-le et confirmez à nouveau."},
+    {"key": "settings.hardreset.failed", "text": "Impossible de réinitialiser la progression. Réessayez."},
     {"key":"world.push","text":"Progresser ici"},
     {"key":"world.push.note","text":"Le déplacement lance un nouveau combat et active la progression automatique"},
     {"key":"powers.browser.choice.next","text":"Prochain choix\nÉtape {0}-{1} · combat {2}"},

@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "進行状況を完全にリセット"},
+    {"key": "settings.hardreset.prompt", "text": "ゲームを最初からやり直しますか？"},
+    {"key": "settings.hardreset.warning", "text": "進行状況、アイテム、クリスタルで購入したものが削除されます。この操作は取り消せません。"},
+    {"key": "settings.hardreset.refund", "text": "返還される購入済みクリスタル：{0}"},
+    {"key": "settings.hardreset.zero", "text": "返還対象の購入済みクリスタルはありません。"},
+    {"key": "settings.hardreset.policy", "text": "現金で購入したものは保持されます。\n無料クリスタルは返還されません。"},
+    {"key": "settings.hardreset.cancel", "text": "キャンセル"},
+    {"key": "settings.hardreset.confirm", "text": "進行状況をリセット"},
+    {"key": "settings.hardreset.changed", "text": "返還数が変わりました。確認してからもう一度確定してください。"},
+    {"key": "settings.hardreset.failed", "text": "リセットできませんでした。もう一度お試しください。"},
     {"key":"world.push","text":"ここから進む"},
     {"key":"world.push.note","text":"移動すると新しい戦闘が始まり、自動進行がオンになります"},
     {"key":"powers.browser.choice.next","text":"次のスキル選択\nステージ {0}-{1}・戦闘 {2}"},

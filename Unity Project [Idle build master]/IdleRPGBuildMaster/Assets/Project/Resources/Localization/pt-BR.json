@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "Redefinição total do progresso"},
+    {"key": "settings.hardreset.prompt", "text": "Começar o jogo de novo?"},
+    {"key": "settings.hardreset.warning", "text": "O progresso, os itens e as compras feitas com cristais serão apagados. Não é possível desfazer."},
+    {"key": "settings.hardreset.refund", "text": "Cristais comprados a devolver: {0}"},
+    {"key": "settings.hardreset.zero", "text": "Não há cristais comprados a devolver."},
+    {"key": "settings.hardreset.policy", "text": "Compras com dinheiro real são mantidas.\nCristais grátis não serão devolvidos."},
+    {"key": "settings.hardreset.cancel", "text": "Cancelar"},
+    {"key": "settings.hardreset.confirm", "text": "Redefinir progresso"},
+    {"key": "settings.hardreset.changed", "text": "A quantidade a devolver mudou. Confira e confirme novamente."},
+    {"key": "settings.hardreset.failed", "text": "Não foi possível redefinir o progresso. Tente novamente."},
     {"key":"world.push","text":"Avançar daqui"},
     {"key":"world.push.note","text":"A viagem inicia um novo combate e ativa o avanço automático"},
     {"key":"powers.browser.choice.next","text":"Próxima escolha\nEtapa {0}-{1} · combate {2}"},

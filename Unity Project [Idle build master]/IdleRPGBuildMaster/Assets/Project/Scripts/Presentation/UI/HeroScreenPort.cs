@@ -17,12 +17,14 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
+    internal sealed class HeroScreenPort : IHardResetPort,IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
     {
         private readonly GameRoot root;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
         public void ResetPreviewShown(ResetPreparationData data,System.Collections.Generic.IReadOnlyList<string> selected)=>root.NotifyResetPreview(data,selected);
         public bool OwnsNoAds=>root.OwnsNoAds;
+        public HardResetQuote QuoteHardReset()=>root.QuoteHardReset();
+        public CommandResult ConfirmHardReset(HardResetQuote quote)=>root.ConfirmHardReset(quote);
         public bool AdPrivacyOptionsRequired=>root.AdPrivacyOptionsRequired;
         public bool AdPrivacyOptionsBusy=>root.AdPrivacyOptionsBusy;
         public void ShowAdPrivacyOptions()=>root.ShowAdPrivacyOptions();

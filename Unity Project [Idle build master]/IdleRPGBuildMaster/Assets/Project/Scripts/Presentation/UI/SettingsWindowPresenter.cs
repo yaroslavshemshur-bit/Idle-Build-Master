@@ -13,7 +13,7 @@ namespace IBM.Presentation.UI
         void ShowAdPrivacyOptions();
     }
 
-    public sealed class SettingsWindowPresenter:MonoBehaviour
+    public sealed partial class SettingsWindowPresenter:MonoBehaviour
     {
         [Serializable] public struct FontBinding{public TMP_Text text;public int role;}
         [Serializable] public struct Section{public VerticalLayoutGroup group;public LayoutElement heading;}
@@ -51,17 +51,18 @@ namespace IBM.Presentation.UI
         ScrollRect languageScroll;
         public bool IsLanguageOpen=>languageDialog.activeSelf;
         public float Scale{get;private set;}=1;
-        public void Open(SettingsRuntime services,IAdPrivacyOptionsPort privacy=null)
+        public void Open(SettingsRuntime services,IAdPrivacyOptionsPort privacy=null,IHardResetPort reset=null,Action afterReset=null)
         {
             Detach();
-            runtime=services;privacyOptions=privacy;runtime.Initialize();Wire();transform.SetAsLastSibling();
+            runtime=services;privacyOptions=privacy;hardResetPort=reset;afterHardReset=afterReset;
+            runtime.Initialize();Wire();transform.SetAsLastSibling();
             gameObject.SetActive(true);languageDialog.SetActive(false);
             runtime.Preferences.Changed-=Render;runtime.Preferences.Changed+=Render;
             runtime.Account.Changed-=Render;runtime.Account.Changed+=Render;
             GameLocalization.Changed-=Render;GameLocalization.Changed+=Render;
             dirty=true;Render();scroll.verticalNormalizedPosition=1;
         }
-        public void Close(){developerPopup?.Close();Detach();languageDialog.SetActive(false);gameObject.SetActive(false);}
+        public void Close(){CloseHardReset();developerPopup?.Close();Detach();languageDialog.SetActive(false);gameObject.SetActive(false);}
         void Wire()
         {
             if(wired)return;wired=true;
@@ -75,6 +76,7 @@ namespace IBM.Presentation.UI
             privacyLabel=privacyButton.GetComponentInChildren<TMP_Text>(true);
             foreach(var localized in privacyButton.GetComponentsInChildren<UiCatalogLabel>(true))
                 localized.enabled=false;
+            BuildHardReset();
 #if UNITY_EDITOR || (DEVELOPMENT_BUILD && (UNITY_ANDROID || UNITY_STANDALONE_WIN))
             var dev=Instantiate(close,content.transform);dev.name="DevelopmentCheats";
             var layout=dev.GetComponent<LayoutElement>()??dev.gameObject.AddComponent<LayoutElement>();layout.preferredHeight=90;
@@ -160,6 +162,7 @@ namespace IBM.Presentation.UI
             privacyPolicyLabel.text=T("privacy.policy");
             privacyLabel.text=T("ad.privacy");
             RefreshPrivacyButton();
+            RenderHardReset();
             runtime.audioManager.Apply();dirty=true;
         }
         public static string T(string key)=>GameLocalization.Text("settings."+key);
@@ -254,7 +257,7 @@ namespace IBM.Presentation.UI
         {
             RefreshPrivacyButton();
             if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)
-            {if(developerPopup?.IsOpen==true)developerPopup.Close();else if(languageDialog.activeSelf)languageDialog.SetActive(false);else Close();}
+            {if(hardResetOverlay!=null&&hardResetOverlay.gameObject.activeSelf)CloseHardReset();else if(developerPopup?.IsOpen==true)developerPopup.Close();else if(languageDialog.activeSelf)languageDialog.SetActive(false);else Close();}
         }
         void LateUpdate()
         {
@@ -297,6 +300,7 @@ namespace IBM.Presentation.UI
                 privacyPolicyLabel.fontSizeMax=catalog.smallSize*Scale;
             }
             developerPopup?.ReflowEntry();
+            ReflowHardReset(width,parent.rect.height);
             // One bounded rebuild for a resize/data update, never per actor or frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(content.GetComponent<RectTransform>());
             foreach(var row in rows)

@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "Full Progress Reset"},
+    {"key": "settings.hardreset.prompt", "text": "Start the game over?"},
+    {"key": "settings.hardreset.warning", "text": "Progress, items, and purchases made with crystals will be erased. This cannot be undone."},
+    {"key": "settings.hardreset.refund", "text": "Purchased crystals to be returned: {0}"},
+    {"key": "settings.hardreset.zero", "text": "No purchased crystals to return."},
+    {"key": "settings.hardreset.policy", "text": "Real-money purchases are kept.\nFree crystals won’t be returned."},
+    {"key": "settings.hardreset.cancel", "text": "Cancel"},
+    {"key": "settings.hardreset.confirm", "text": "Reset Progress"},
+    {"key": "settings.hardreset.changed", "text": "The return amount changed. Review it and confirm again."},
+    {"key": "settings.hardreset.failed", "text": "Could not reset progress. Please try again."},
     {"key":"world.push","text":"Advance here"},
     {"key":"world.push.note","text":"Travel starts a new battle and turns Auto Push on"},
     {"key":"powers.browser.choice.next","text":"Next choice\nStage {0}-{1} · battle {2}"},

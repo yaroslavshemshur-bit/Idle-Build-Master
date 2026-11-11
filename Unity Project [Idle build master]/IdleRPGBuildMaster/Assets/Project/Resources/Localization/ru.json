@@ -1,5 +1,15 @@
 {
   "entries": [
+    {"key": "settings.hardreset.title", "text": "Полный сброс прогресса"},
+    {"key": "settings.hardreset.prompt", "text": "Начать игру заново?"},
+    {"key": "settings.hardreset.warning", "text": "Прогресс, предметы и покупки за кристаллы будут удалены. Сброс нельзя отменить."},
+    {"key": "settings.hardreset.refund", "text": "Купленные кристаллы к возврату: {0}"},
+    {"key": "settings.hardreset.zero", "text": "Купленных кристаллов для возврата нет."},
+    {"key": "settings.hardreset.policy", "text": "Покупки за деньги сохранятся.\nБесплатные кристаллы не возвращаются."},
+    {"key": "settings.hardreset.cancel", "text": "Отмена"},
+    {"key": "settings.hardreset.confirm", "text": "Сбросить прогресс"},
+    {"key": "settings.hardreset.changed", "text": "Сумма возврата изменилась. Проверьте её и подтвердите снова."},
+    {"key": "settings.hardreset.failed", "text": "Не удалось сбросить прогресс. Попробуйте ещё раз."},
     {"key":"world.push","text":"Продвигаться отсюда"},
     {"key":"world.push.note","text":"Переход начнёт новый бой и включит Auto Push"},
     {"key":"powers.browser.choice.next","text":"Следующий выбор\nЭтап {0}-{1} · бой {2}"},
