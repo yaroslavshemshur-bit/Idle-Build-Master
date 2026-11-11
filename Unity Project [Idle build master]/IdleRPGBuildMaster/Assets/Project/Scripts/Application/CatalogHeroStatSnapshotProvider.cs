@@ -171,6 +171,11 @@ namespace IBM.Application
                         _balance.Require(new ContentId("combat.regen.base"),BalanceValueKind.Number).Number)));
 
             if(account!=null)for(int i=0;i<4;i++){int start=modifiers.Count;string id=ShopCatalog.Products[i];modifiers.Add(new StatModifier((CombatStat)i,StatModifierKind.Multiplier,account.ShopCatalog.StatFactor(account.Shop.Level(id))));Trace(sources,"shop",id,modifiers,start);}
+            if(account!=null&&account.Shop.BundleMultiplier!=GameNumber.One)
+            {
+                modifiers.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,account.Shop.BundleMultiplier));
+                Trace(sources,"bundle","",modifiers,modifiers.Count-1);
+            }
             foreach(var bonus in new[]{CollectionBonus.Strength,CollectionBonus.Vitality,CollectionBonus.Agility,CollectionBonus.Dexterity,CollectionBonus.Accuracy,CollectionBonus.Block,CollectionBonus.Regen,CollectionBonus.Evasion,CollectionBonus.MaxDamage})
             {
                 var stat=bonus==CollectionBonus.Regen?CombatStat.RegenPerSecond:(CombatStat)Enum.Parse(typeof(CombatStat),bonus.ToString());

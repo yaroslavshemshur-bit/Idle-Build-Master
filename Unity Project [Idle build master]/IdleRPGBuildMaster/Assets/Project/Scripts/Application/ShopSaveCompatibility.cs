@@ -50,7 +50,7 @@ namespace IBM.Application
     }
     [Serializable] public sealed class PaidCrystalPurchaseDto
     {
-        public string transaction,quantity;
+        public string transaction,quantity,bundleProductId;
     }
     [Serializable] public sealed class ShopSaveDto
     {
@@ -71,7 +71,11 @@ namespace IBM.Application
             var p=s.Account.Shop;var a=s.Account.Advertisements;var t=a.Attempt;
             var transactions=new System.Collections.Generic.List<string>(p.PaidCrystalPurchases.Keys);
             transactions.Sort(StringComparer.Ordinal);
-            var purchases=transactions.ConvertAll(id=>new PaidCrystalPurchaseDto{transaction=id,quantity=S(p.PaidCrystalPurchases[id])});
+            var purchases=transactions.ConvertAll(id=>
+            {
+                var receipt=p.PaidCrystalPurchases[id];
+                return new PaidCrystalPurchaseDto{transaction=id,quantity=S(receipt.Quantity),bundleProductId=receipt.BundleProductId};
+            });
             return new ShopSaveDto{noAdsOwned=p.NoAdsOwned,str=p.Strength,vit=p.Vitality,agi=p.Agility,dex=p.Dexterity,offline=p.Offline,carry=p.Carry,
                 paidCrystalPurchases=purchases.ToArray(),
                 autoSell=p.AutoSell,autoSellBelowLevel=p.AutoSellBelowLevel,appearance=p.Appearance,rare=p.Rare,epic=p.Epic,legendary=p.Legendary,unique=p.Unique,autoPower=p.AutoPower,instantReset=p.InstantReset,recallChanges=p.RecallChanges,lastPower=p.LastPower,
@@ -88,16 +92,20 @@ namespace IBM.Application
                 BestResetReward=string.IsNullOrEmpty(bestResetCoefficient)&&string.IsNullOrEmpty(bestResetExponent)?s.Account.LastReset?.Reward??GameNumber.Zero:GameNumber.ParseCanonical(bestResetCoefficient,bestResetExponent)};
             s.Account.Shop.Validate();
             long totalPaid=0;
-            var receipts=new System.Collections.Generic.Dictionary<string,long>(StringComparer.Ordinal);
+            var receipts=new System.Collections.Generic.Dictionary<string,PaidCrystalReceipt>(StringComparer.Ordinal);
+            var bundles=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             if(paidCrystalPurchases!=null)foreach(var entry in paidCrystalPurchases)
             {
                 if(entry==null||!VerifiedCrystalPurchase.ValidTransaction(entry.transaction)||!long.TryParse(entry.quantity,NumberStyles.None,CultureInfo.InvariantCulture,out long quantity)||quantity<=0||
                     receipts.ContainsKey(entry.transaction)||quantity>long.MaxValue-totalPaid)
                     throw new InvalidOperationException("Invalid paid crystal purchase.");
-                receipts.Add(entry.transaction,quantity);
+                string product=string.IsNullOrEmpty(entry.bundleProductId)?null:entry.bundleProductId;
+                if(product!=null&&(StoreBundle.Find(product)==null||!bundles.Add(product)))
+                    throw new InvalidOperationException("Invalid bundle purchase.");
+                receipts.Add(entry.transaction,new PaidCrystalReceipt(quantity,product));
                 totalPaid+=quantity;
             }
-            s.Account.Shop.RestorePaidCrystalPurchases(receipts,totalPaid);
+            s.Account.Shop.RestorePaidCrystalPurchases(receipts,totalPaid,bundles);
             if(s.Account.Shop.BestResetReward.CompareTo(GameNumber.Zero)<0 || !string.IsNullOrEmpty(lastPower)&&!s.Account.UnlockedPowers.Contains(new ContentId(lastPower)))
                 throw new InvalidOperationException("Invalid shop progress.");
             if(frozenCap<=0)throw new InvalidOperationException("Invalid frozen offline cap.");

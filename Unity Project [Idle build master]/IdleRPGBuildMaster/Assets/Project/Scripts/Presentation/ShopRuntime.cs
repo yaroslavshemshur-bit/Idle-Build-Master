@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using IBM.Application;
 namespace IBM.Presentation
 {
@@ -11,6 +12,50 @@ namespace IBM.Presentation
         {
             Billing=provider==null?null:new NoAdsBilling(provider,()=>Session?.CurrentProfileId,
                 ()=>OwnsNoAds,()=>CommandRevision,c => ExecuteCommand(c, true));
+        }
+        IBundleBillingProvider bundleBilling;
+        VerifiedCrystalPurchase pendingBundle;
+        bool bundleCheckoutBusy;
+        public bool OwnsBundle(string productId)=>Session?.OwnsBundle(productId)==true;
+        public string BundleCheckoutError {get;private set;}
+
+        public void InitializeBundleBilling(IBundleBillingProvider provider)=>bundleBilling=provider;
+
+        public bool CanBuyBundle(string productId)
+        {
+            if(Session==null||bundleCheckoutBusy||OwnsBundle(productId)||StoreBundle.Find(productId)==null)
+                return false;
+            if(pendingBundle!=null)
+                return pendingBundle.ProfileId==Session.CurrentProfileId&&pendingBundle.BundleProductId==productId;
+            return bundleBilling?.Available==true;
+        }
+
+        public async Task BuyBundle(string productId)
+        {
+            if(!CanBuyBundle(productId))return;
+            string profile=Session.CurrentProfileId;
+            bundleCheckoutBusy=true;
+            BundleCheckoutError=null;
+            try
+            {
+                var receipt=pendingBundle??await bundleBilling.PurchaseOrRestore(profile,productId);
+                if(receipt==null)return;
+                if(receipt.ProfileId!=profile||receipt.BundleProductId!=productId||Session?.CurrentProfileId!=profile)
+                {
+                    BundleCheckoutError="PurchaseMismatch";
+                    return;
+                }
+                pendingBundle=receipt;
+                var result=CreditVerifiedCrystalPurchase(receipt);
+                if(result.Status==CommandStatus.Applied||OwnsBundle(productId))
+                    pendingBundle=null;
+                else BundleCheckoutError=result.Reason;
+            }
+            catch(Exception)
+            {
+                BundleCheckoutError=pendingBundle==null?"PurchaseRetry":"SaveUnavailable";
+            }
+            finally{bundleCheckoutBusy=false;}
         }
         public AdvertisementRuntime Advertisements {get;private set;}
         AdMobAdvertisementProvider adMob;

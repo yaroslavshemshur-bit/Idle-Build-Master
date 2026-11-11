@@ -195,6 +195,9 @@ namespace IBM.Application
             powers.Sort(StringComparer.Ordinal);
             multiplier=multiplier.Multiply(ResetRules.ExpFactor(_state.Account));
             multiplier=multiplier.Multiply(ProgressExpRules.Factor(_state.Account));
+            var bundleExp=_state.Account.Shop.BundleMultiplier;
+            multiplier=multiplier.Multiply(bundleExp);
+            ExpSource("bundle","",bundleExp);
             var equipmentExp=EquipmentAffixRules.ExpFactor(run,_catalog,_state.Account);multiplier=multiplier.Multiply(equipmentExp);ExpSource("equipment","equipment.stat.ExperienceMultiplier",equipmentExp);
             multiplier=multiplier.Multiply(CombatBoostRules.Factor(_state.Account));
             foreach(var id in run.PendingPowerOffer) offers.Add(id.Value);

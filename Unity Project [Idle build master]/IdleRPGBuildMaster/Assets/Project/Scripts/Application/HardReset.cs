@@ -10,11 +10,22 @@ namespace IBM.Application
         public string ProfileId {get;}
         public string TransactionId {get;}
         public long Quantity {get;}
+        public string BundleProductId {get;}
         public VerifiedCrystalPurchase(string profileId,string transactionId,long quantity)
+            :this(profileId,transactionId,quantity,null) {}
+
+        public static VerifiedCrystalPurchase ForBundle(string profileId,string transactionId,string productId)
+        {
+            var bundle=StoreBundle.Find(productId)??throw new ArgumentException("Unknown bundle.",nameof(productId));
+            return new VerifiedCrystalPurchase(profileId,transactionId,bundle.Crystals,bundle.ProductId);
+        }
+
+        private VerifiedCrystalPurchase(string profileId,string transactionId,long quantity,string bundleProductId)
         {
             if(string.IsNullOrWhiteSpace(profileId)||!ValidTransaction(transactionId)||quantity<=0)
                 throw new ArgumentException("Invalid verified crystal purchase.");
             ProfileId=profileId;TransactionId=transactionId;Quantity=quantity;
+            BundleProductId=bundleProductId;
         }
         internal static bool ValidTransaction(string id)=>!string.IsNullOrWhiteSpace(id)&&id.Length<=512;
     }
@@ -39,13 +50,16 @@ namespace IBM.Application
         {
             if(purchase.ProfileId!=draft.Account.ProfileId)return "PurchaseMismatch";
             var shop=draft.Account.Shop;
-            if(shop.PaidCrystalPurchases.TryGetValue(purchase.TransactionId,out long quantity))
-                return quantity==purchase.Quantity?"PurchaseAlreadyCredited":"PurchaseMismatch";
+            if(shop.PaidCrystalPurchases.TryGetValue(purchase.TransactionId,out var receipt))
+                return receipt.Quantity==purchase.Quantity&&receipt.BundleProductId==purchase.BundleProductId
+                    ?"PurchaseAlreadyCredited":"PurchaseMismatch";
+            if(purchase.BundleProductId!=null&&shop.OwnsBundle(purchase.BundleProductId))
+                return "BundleAlreadyOwned";
             var rewards=draft.Account.Rewards;
             if(purchase.Quantity>long.MaxValue-shop.PaidCrystals||purchase.Quantity>long.MaxValue-rewards.Balance)
                 return "PurchaseOutOfRange";
             rewards.Balance=AccountRewards.Credit(rewards.Balance,purchase.Quantity);
-            shop.AddPaidCrystalPurchase(purchase.TransactionId,purchase.Quantity);
+            shop.AddPaidCrystalPurchase(purchase);
             return null;
         }
 

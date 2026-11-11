@@ -83,5 +83,40 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ReadRewards().Balance,Is.EqualTo(175));
             Assert.That(session.QuoteHardReset().PaidCrystals,Is.EqualTo(100));
         }
+
+        [Test] public void AllThreeBundleBonusesAndPaidCrystalsSurviveResetAndReload()
+        {
+            var state=fixture.State();
+            var session=fixture.Binding.CreateSession(state);
+            var baseline=session.CaptureAtSafePoint();
+            var encounter=fixture.Catalog.Encounters[fixture.Catalog.Stages[baseline.Run.SelectedStageId].EncounterIds[0]];
+            GameNumber Strength(GameState s)=>fixture.Hero.ResolvePrimary(s.Run,s.Combat,PrimaryStatKind.Strength,s.Account);
+            GameNumber Exp(GameState s)=>fixture.Rewards.Resolve(encounter,s,new Pcg32(1,2)).ExpGranted;
+            var expected=GameNumber.FromInt64(9);
+            foreach(var bundle in StoreBundle.All)
+            {
+                var purchase=VerifiedCrystalPurchase.ForBundle(session.CurrentProfileId,bundle.ProductId+"-tx",bundle.ProductId);
+                Assert.That(session.ExecutePersisted(new CreditVerifiedCrystalPurchaseCommand(session.ReadView().Revision,purchase),
+                    s=>fixture.Reload(s),fixture.Balance).Status,Is.EqualTo(CommandStatus.Applied));
+                Assert.That(session.Execute(new CreditVerifiedCrystalPurchaseCommand(session.ReadView().Revision,purchase)).Reason,
+                    Is.EqualTo("PurchaseAlreadyCredited"));
+            }
+            var bought=session.CaptureAtSafePoint();
+            Assert.That(Strength(bought),Is.EqualTo(Strength(baseline).Multiply(expected)));
+            Assert.That(Exp(bought),Is.EqualTo(Exp(baseline).Multiply(expected)));
+            var otherTransaction=VerifiedCrystalPurchase.ForBundle(session.CurrentProfileId,"different",StoreBundle.All[0].ProductId);
+            Assert.That(session.Execute(new CreditVerifiedCrystalPurchaseCommand(session.ReadView().Revision,otherTransaction)).Reason,Is.EqualTo("BundleAlreadyOwned"));
+            var shop=new PurchaseShopCommand("spend-bundle-crystals",session.ReadView().Revision,session.QuoteShop("rare"));
+            Assert.That(session.Execute(shop).Status,Is.EqualTo(CommandStatus.Applied));
+            Assert.That(session.ReadRewards().Balance,Is.EqualTo(3400));
+            Assert.That(session.QuoteHardReset().PaidCrystals,Is.EqualTo(3500));
+            GameState reloaded=null;
+            Assert.That(session.HardReset(session.QuoteHardReset(),88,Now,s=>reloaded=fixture.Reload(s)).Status,Is.EqualTo(CommandStatus.Applied));
+            var restarted=fixture.Binding.CreateSession(reloaded);
+            Assert.That(restarted.ReadRewards().Balance,Is.EqualTo(3500));
+            foreach(var bundle in StoreBundle.All)Assert.That(restarted.OwnsBundle(bundle.ProductId),Is.True);
+            Assert.That(Strength(reloaded),Is.EqualTo(Strength(baseline).Multiply(expected)));
+            Assert.That(Exp(reloaded),Is.EqualTo(Exp(baseline).Multiply(expected)));
+        }
     }
 }
