@@ -13,6 +13,17 @@ namespace IBM.Application
         public int RecallChanges;
         public int AutoSell, AutoSellBelowLevel;
         public bool NoAdsOwned {get; internal set;}
+        // Copy on write: normal combat snapshots can share the immutable receipt set.
+        Dictionary<string,long> paidCrystalPurchases=new Dictionary<string,long>(StringComparer.Ordinal);
+        internal IReadOnlyDictionary<string,long> PaidCrystalPurchases=>paidCrystalPurchases;
+        public long PaidCrystals {get;private set;}
+        internal void AddPaidCrystalPurchase(string id,long quantity)
+        {
+            var replacement=new Dictionary<string,long>(paidCrystalPurchases,StringComparer.Ordinal){{id,quantity}};
+            RestorePaidCrystalPurchases(replacement,checked(PaidCrystals+quantity));
+        }
+        internal void RestorePaidCrystalPurchases(Dictionary<string,long> receipts,long total)
+        {paidCrystalPurchases=receipts;PaidCrystals=total;}
         public bool RecallEnabled=>AutoPower>0 && (RecallChanges&1)==0;
         public string LastPower;
         public GameNumber BestResetReward;
@@ -33,6 +44,12 @@ namespace IBM.Application
             case "auto-sell":AutoSell=n;break;
             default:throw new ArgumentException(nameof(id));}}
         public ShopState Copy()=>(ShopState)MemberwiseClone();
+        internal ShopState KeepRealMoneyPurchases()=>new ShopState
+        {
+            NoAdsOwned=NoAdsOwned,
+            paidCrystalPurchases=paidCrystalPurchases,
+            PaidCrystals=PaidCrystals
+        };
         public void Validate()
         {if(AutoSellBelowLevel<0||AutoSell==0&&AutoSellBelowLevel!=0)throw new InvalidOperationException("Invalid auto-sale setting.");
             if(RecallChanges<0||AutoPower==0&&RecallChanges!=0)throw new InvalidOperationException("Invalid recall setting.");

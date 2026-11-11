@@ -1504,6 +1504,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if(command is ClaimDeveloperGiftCommand)return ClaimDeveloperGift(draft);
             if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);
+            if(command is CreditVerifiedCrystalPurchaseCommand crystals)
+                return ApplyVerifiedCrystalPurchase(draft,crystals.Purchase);
             if(command is ActivateNoAdsCommand noAds)
             {
                 if(noAds.Entitlement.ProfileId!=draft.Account.ProfileId || noAds.Entitlement.ProductId!=NoAdsBilling.ProductId)return "PurchaseMismatch";

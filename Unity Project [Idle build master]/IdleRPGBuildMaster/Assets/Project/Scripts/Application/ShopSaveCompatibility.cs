@@ -48,6 +48,10 @@ namespace IBM.Application
             return offer;
         }
     }
+    [Serializable] public sealed class PaidCrystalPurchaseDto
+    {
+        public string transaction,quantity;
+    }
     [Serializable] public sealed class ShopSaveDto
     {
         public int str,vit,agi,dex,offline,carry,frozenCap;
@@ -57,6 +61,7 @@ namespace IBM.Application
         public string combatBoostExpiresUtcTicks;
         public bool hasOffer,hasAttempt,canAbandon,noAdsOwned;
         public OfflineOfferDto offer,reward;
+        public PaidCrystalPurchaseDto[] paidCrystalPurchases;
         public string attemptId,profile,placement,run,target;
         public int state;
         static string S(long n)=>n.ToString(CultureInfo.InvariantCulture);
@@ -64,7 +69,11 @@ namespace IBM.Application
         public static ShopSaveDto From(GameState s)
         {
             var p=s.Account.Shop;var a=s.Account.Advertisements;var t=a.Attempt;
+            var transactions=new System.Collections.Generic.List<string>(p.PaidCrystalPurchases.Keys);
+            transactions.Sort(StringComparer.Ordinal);
+            var purchases=transactions.ConvertAll(id=>new PaidCrystalPurchaseDto{transaction=id,quantity=S(p.PaidCrystalPurchases[id])});
             return new ShopSaveDto{noAdsOwned=p.NoAdsOwned,str=p.Strength,vit=p.Vitality,agi=p.Agility,dex=p.Dexterity,offline=p.Offline,carry=p.Carry,
+                paidCrystalPurchases=purchases.ToArray(),
                 autoSell=p.AutoSell,autoSellBelowLevel=p.AutoSellBelowLevel,appearance=p.Appearance,rare=p.Rare,epic=p.Epic,legendary=p.Legendary,unique=p.Unique,autoPower=p.AutoPower,instantReset=p.InstantReset,recallChanges=p.RecallChanges,lastPower=p.LastPower,
                 bestResetCoefficient=p.BestResetReward.Coefficient.ToString(CultureInfo.InvariantCulture),bestResetExponent=S(p.BestResetReward.Exponent),
                 frozenCap=s.Offline.FrozenCapSeconds,settlements=S(a.SettlementSequence),attempts=S(a.AttemptSequence),paid=S(a.PaidSettlementSequence),
@@ -78,6 +87,17 @@ namespace IBM.Application
                 AutoSell=autoSell,AutoSellBelowLevel=autoSellBelowLevel,Appearance=appearance,Rare=rare,Epic=epic,Legendary=legendary,Unique=unique,AutoPower=autoPower,InstantReset=instantReset,RecallChanges=recallChanges,LastPower=lastPower,
                 BestResetReward=string.IsNullOrEmpty(bestResetCoefficient)&&string.IsNullOrEmpty(bestResetExponent)?s.Account.LastReset?.Reward??GameNumber.Zero:GameNumber.ParseCanonical(bestResetCoefficient,bestResetExponent)};
             s.Account.Shop.Validate();
+            long totalPaid=0;
+            var receipts=new System.Collections.Generic.Dictionary<string,long>(StringComparer.Ordinal);
+            if(paidCrystalPurchases!=null)foreach(var entry in paidCrystalPurchases)
+            {
+                if(entry==null||!VerifiedCrystalPurchase.ValidTransaction(entry.transaction)||!long.TryParse(entry.quantity,NumberStyles.None,CultureInfo.InvariantCulture,out long quantity)||quantity<=0||
+                    receipts.ContainsKey(entry.transaction)||quantity>long.MaxValue-totalPaid)
+                    throw new InvalidOperationException("Invalid paid crystal purchase.");
+                receipts.Add(entry.transaction,quantity);
+                totalPaid+=quantity;
+            }
+            s.Account.Shop.RestorePaidCrystalPurchases(receipts,totalPaid);
             if(s.Account.Shop.BestResetReward.CompareTo(GameNumber.Zero)<0 || !string.IsNullOrEmpty(lastPower)&&!s.Account.UnlockedPowers.Contains(new ContentId(lastPower)))
                 throw new InvalidOperationException("Invalid shop progress.");
             if(frozenCap<=0)throw new InvalidOperationException("Invalid frozen offline cap.");

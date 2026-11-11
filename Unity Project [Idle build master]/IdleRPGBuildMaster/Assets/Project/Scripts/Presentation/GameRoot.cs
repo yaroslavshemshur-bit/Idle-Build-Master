@@ -116,7 +116,7 @@ namespace IBM.Presentation
             bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement||start.Placement==RefundResetUpgradesCommand.AdPlacement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
-            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand);
+            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand || command is CreditVerifiedCrystalPurchaseCommand);
         }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)
@@ -449,30 +449,39 @@ namespace IBM.Presentation
             ViewChanged?.Invoke(Session.ReadView());
         }
 
-        private static GameState NewGame(ContentCatalog content, VersionStamp versions)
+        public HardResetQuote QuoteHardReset()=>Session?.QuoteHardReset();
+
+        public CommandResult CreditVerifiedCrystalPurchase(VerifiedCrystalPurchase purchase) =>
+            ExecuteCommand(new CreditVerifiedCrystalPurchaseCommand(CommandRevision,purchase),true);
+
+        public CommandResult ConfirmHardReset(HardResetQuote quote)
         {
-            var bytes = new byte[8];
-            using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
-            ulong seed = BitConverter.ToUInt64(bytes, 0);
-            var account = new AccountState(Guid.NewGuid().ToString("N")) { Tutorial = TutorialProgress.Enabled };
-            account.DiscoveredStages.Add(content.StartingStageId);
-            int firstOfferPoint = int.MaxValue;
-            ProgressMilestone? firstOffer = null;
-            foreach (var location in content.Locations.Values)
-                foreach (var milestone in location.Milestones)
-                    if (milestone.Kind == ProgressMilestoneKind.PowerChoice &&
-                        milestone.FixedOfferOptions.Count != 0 && milestone.Point < firstOfferPoint)
-                    { firstOfferPoint = milestone.Point; firstOffer = milestone; }
-            if (firstOffer.HasValue)
-                foreach (var power in firstOffer.Value.FixedOfferOptions)
-                    if (power.Value == "P001" || power.Value == "P002" || power.Value == "P003")
-                        account.UnlockedPowers.Add(power);
-            return new GameState(account,
-                new RunState(Guid.NewGuid().ToString("N"), content.StartingStageId), new CombatState(), versions,
-                SessionRandomState.Create(seed), new OfflineAccountingState
-                {
-                    AccountedThroughUtc = DateTime.UtcNow.ToString("O")
-                });
+            if(Session==null||_saves==null||_away||PersistenceRecoveryRequired)
+                return new CommandResult(CommandStatus.Rejected,Session?.ReadView().Revision??0,"HardResetUnavailable");
+            CommandResult result;
+            try{result=Session.HardReset(quote,FreshSeed(),DateTime.UtcNow,SaveImmediately);}
+            catch(Exception error) when(error is IOException||error is UnauthorizedAccessException||error is SaveRecoveryRequiredException)
+            {return new CommandResult(CommandStatus.Rejected,CommandRevision,"SaveUnavailable");}
+            if(result.Status==CommandStatus.Applied)
+            {
+                pendingStatCalculation=null;
+                _pendingMicroseconds=0;
+                _frameResidue=new RealTimeResidue();
+                LastOfflineSettlement=default;
+                ResetConfirmationPaused=TutorialCombatPaused=TutorialFarmRoute=false;
+                ViewChanged?.Invoke(Session.ReadView());
+            }
+            return result;
+        }
+
+        private static GameState NewGame(ContentCatalog content,VersionStamp versions)=>
+            GameSession.CreateFreshState(content,versions,Guid.NewGuid().ToString("N"),FreshSeed(),DateTime.UtcNow);
+
+        private static ulong FreshSeed()
+        {
+            var bytes=new byte[8];
+            using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
+            return BitConverter.ToUInt64(bytes,0);
         }
     }
 }
