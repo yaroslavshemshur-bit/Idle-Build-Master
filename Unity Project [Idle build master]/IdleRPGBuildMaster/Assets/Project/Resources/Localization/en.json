@@ -1901,6 +1901,8 @@
     {"key": "settings.account.service", "text": "Google Play Games"},
     {"key": "settings.account.checking", "text": "Checking connection…"},
     {"key": "settings.account.disconnected", "text": "Profile not connected"},
+    {"key": "settings.privacy.policy", "text": "Privacy Policy"},
+    {"key": "settings.ad.privacy", "text": "Ad privacy choices"},
     {"key": "settings.account.connecting", "text": "Connecting…"},
     {"key": "settings.account.connected", "text": "Connected"},
     {"key": "settings.account.error", "text": "Could not connect"},

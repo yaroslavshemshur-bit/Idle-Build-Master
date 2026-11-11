@@ -3110,6 +3110,14 @@
       "text": "프로필 없음 연결됨"
     },
     {
+      "key": "settings.privacy.policy",
+      "text": "개인정보 처리방침"
+    },
+    {
+      "key": "settings.ad.privacy",
+      "text": "광고 개인정보 보호 설정"
+    },
+    {
       "key": "settings.account.connecting",
       "text": "연결 중…"
     },

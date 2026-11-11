@@ -1901,6 +1901,8 @@
     {"key": "settings.account.service", "text": "Google Play Games"},
     {"key": "settings.account.checking", "text": "Проверка подключения…"},
     {"key": "settings.account.disconnected", "text": "Профиль не подключён"},
+    {"key": "settings.privacy.policy", "text": "Политика конфиденциальности"},
+    {"key": "settings.ad.privacy", "text": "Конфиденциальность рекламы"},
     {"key": "settings.account.connecting", "text": "Подключение…"},
     {"key": "settings.account.connected", "text": "Подключено"},
     {"key": "settings.account.error", "text": "Не удалось подключиться"},

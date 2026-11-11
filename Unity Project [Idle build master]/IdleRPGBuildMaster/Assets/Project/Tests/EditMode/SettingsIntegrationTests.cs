@@ -43,6 +43,13 @@ namespace IBM.Tests.EditMode
             {State=state;Profile=name==null?null:new AccountProfile(name,avatar);Changed?.Invoke();}
             public void Dispose(){Disposals++;Changed=null;}
         }
+        sealed class PrivacyOptions : IAdPrivacyOptionsPort
+        {
+            public bool AdPrivacyOptionsRequired { get; set; }
+            public bool AdPrivacyOptionsBusy { get; set; }
+            public int Requests;
+            public void ShowAdPrivacyOptions() => Requests++;
+        }
         sealed class FeedbackPort:ICombatFeedbackPort
         {
             public event Action<CombatTimelineResult> CombatAdvanced;
@@ -122,6 +129,36 @@ namespace IBM.Tests.EditMode
             if(terminal)Set(result.Combat,"Active",false);
             return result;
         }
+        [Test] public void AdPrivacyEntryFollowsUmpRequirement()
+        {
+            WithUI((hero, game, store, account, saves) =>
+            {
+                var settings = hero.view.settings;
+                var privacy = new PrivacyOptions();
+                settings.Open(hero.settingsRuntime, privacy);
+                var button = settings.content.transform.Find("AdPrivacyOptions").GetComponent<UnityEngine.UI.Button>();
+                Assert.That(button.gameObject.activeSelf, Is.False);
+                var policy = settings.content.transform.Find("PrivacyPolicyLink");
+                Assert.That(policy.GetComponent<UnityEngine.UI.Button>().IsInteractable(), Is.True);
+                Assert.That(policy.GetComponent<UnityEngine.UI.Image>().raycastTarget, Is.True);
+                Assert.That(policy.GetSiblingIndex(), Is.EqualTo(settings.content.transform.childCount - 1));
+                var policyLabel = policy.GetComponentInChildren<TMP_Text>();
+                Assert.That(policyLabel.fontStyle.HasFlag(FontStyles.Underline), Is.True);
+                Assert.That(policyLabel.text, Is.EqualTo(SettingsWindowPresenter.T("privacy.policy")));
+
+                privacy.AdPrivacyOptionsRequired = true;
+                Call(settings, "RefreshPrivacyButton");
+                Assert.That(button.gameObject.activeSelf && button.interactable, Is.True);
+                button.onClick.Invoke();
+                Assert.That(privacy.Requests, Is.EqualTo(1));
+
+                privacy.AdPrivacyOptionsBusy = true;
+                Call(settings, "RefreshPrivacyButton");
+                Assert.That(button.interactable, Is.False);
+                Close(settings);
+            });
+        }
+
         [Test] public void R18RealEventsDeduplicateAndPresentationCannotMutateSimulationOrRng()
         {
             WithUI((hero,game,store,account,saves)=>

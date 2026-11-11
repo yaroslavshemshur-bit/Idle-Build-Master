@@ -265,7 +265,7 @@ namespace IBM.Presentation.UI
         {
             if(InputBusy())return;
             CloseEquipmentInspection();
-            if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime);return;}
+            if(view.settings!=null){view.dialog.SetActive(false);view.settings.Open(settingsRuntime,port as IAdPrivacyOptionsPort);return;}
             Show(catalog.Text("settings"),catalog.Text("language.choose"));settingsOpen=true;
             foreach(var code in GameLocalization.SupportedLanguages)
             {

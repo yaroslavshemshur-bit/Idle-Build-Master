@@ -16,6 +16,7 @@ namespace IBM.Analytics
         readonly ContentCatalog catalog;readonly string balance,environment;readonly Func<TelemetryFrame> snapshot;
         TelemetryState state=new TelemetryState();TelemetryFrame frame;
         long sequence;double lastTime;bool started,disposed,foreground=true,paused,focused=true,collect,sequenceBlocked;
+        readonly Func<string,bool> adMobTestPlacement;
         bool faultReported;
         long backgroundFailures;
         public bool DiagnosticsEnabled {get;set;}
@@ -28,10 +29,11 @@ namespace IBM.Analytics
         public bool ArchiveWarning=>archive?.Bytes>=25165824;
         public bool ArchiveFull=>archive?.Full??false;
         public AnalyticsManager(IAnalyticsClock clock,IAnalyticsStateStore store,ContentCatalog catalog,string balanceId,string environment,
-            Func<TelemetryFrame> snapshot,IAnalyticsArchive archive=null)
+            Func<TelemetryFrame> snapshot,IAnalyticsArchive archive=null,Func<string,bool> adMobTestPlacement=null)
         {
             this.clock=clock??throw new ArgumentNullException(nameof(clock));this.store=store??throw new ArgumentNullException(nameof(store));
             this.catalog=catalog??throw new ArgumentNullException(nameof(catalog));balance=balanceId;this.environment=environment;this.snapshot=snapshot;this.archive=archive;
+            this.adMobTestPlacement=adMobTestPlacement;
             Router=new ProviderRouter(clock,Diagnostics);lastTime=clock.MonotonicSeconds;
         }
         public static string StableId(string value)

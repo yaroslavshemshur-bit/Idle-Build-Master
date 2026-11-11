@@ -13,6 +13,18 @@ namespace IBM.Presentation
                 ()=>OwnsNoAds,()=>CommandRevision,c => ExecuteCommand(c, true));
         }
         public AdvertisementRuntime Advertisements {get;private set;}
+        AdMobAdvertisementProvider adMob;
+        static bool IsAdMobTestPlacement(string placement)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            return AdMobAdvertisementProvider.PublishedUnitFor(placement) != null;
+#else
+            return false;
+#endif
+        }
+        public bool AdPrivacyOptionsRequired => adMob?.PrivacyOptionsRequired == true;
+        public bool AdPrivacyOptionsBusy => adMob?.PrivacyOptionsBusy == true;
+        public void ShowAdPrivacyOptions() => adMob?.ShowPrivacyOptions();
         public ShopQuote ReadConfirmedShopQuote(string product)=>Session?.QuoteShop(product);
         public AdvertisementRewards ReadConfirmedAdvertisements()=>Session?.ReadAdvertisements()??new AdvertisementRewards();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -27,7 +39,10 @@ namespace IBM.Presentation
 #endif
         public void InitializeAdvertisements(IAdvertisementProvider provider=null)
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (provider == null)
+                provider = adMob = new AdMobAdvertisementProvider();
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD
             provider ??= new DevelopmentAdvertisementProvider();
 #endif
             Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>CommandRevision,

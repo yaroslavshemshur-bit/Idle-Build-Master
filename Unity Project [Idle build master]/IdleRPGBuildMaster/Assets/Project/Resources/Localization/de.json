@@ -3110,6 +3110,14 @@
       "text": "Profil nicht verbunden"
     },
     {
+      "key": "settings.privacy.policy",
+      "text": "Datenschutzerklärung"
+    },
+    {
+      "key": "settings.ad.privacy",
+      "text": "Datenschutz für Werbung"
+    },
+    {
       "key": "settings.account.connecting",
       "text": "Verbinden…"
     },
