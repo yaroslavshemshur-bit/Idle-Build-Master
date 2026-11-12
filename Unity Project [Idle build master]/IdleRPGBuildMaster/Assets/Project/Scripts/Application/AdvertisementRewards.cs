@@ -88,7 +88,7 @@ namespace IBM.Application
         public StartAdvertisementCommand(string op,long revision,string profile,string run,string settlement,long sequence,string placement="offline.exp",bool withoutVideo=false,long utcTicks=0):base(op,revision)
         {ProfileId=profile;RunId=run;SettlementId=settlement;ExpectedAttemptSequence=sequence;Placement=placement;WithoutVideo=withoutVideo;UtcTicks=utcTicks;}
     }
-    public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon }
+    public enum AdvertisementAction { BeginChecking, EnableAbandon, Resolve, Abandon, AbandonStale }
     public sealed class ClaimOfflineRewardCommand:GameCommand
     {
         public readonly long OfferSequence;
@@ -247,6 +247,10 @@ namespace IBM.Application
                     a.CanAbandon=true;return null;
                 case AdvertisementAction.Abandon:
                     if(!a.CanAbandon)return "AdChecking";
+                    a.State=AdvertisementState.Abandoned;break;
+                case AdvertisementAction.AbandonStale:
+                    // A revive attempt outlives its death once the hero stands again: nothing is left to reward.
+                    if(a.Placement!="combat.revive"||a.TargetId==DeathTarget(draft))return "AdStillRelevant";
                     a.State=AdvertisementState.Abandoned;break;
                 case AdvertisementAction.Resolve:
                     if(c.Outcome==AdvertisementOutcome.Unknown){a.State=AdvertisementState.Checking;return null;}

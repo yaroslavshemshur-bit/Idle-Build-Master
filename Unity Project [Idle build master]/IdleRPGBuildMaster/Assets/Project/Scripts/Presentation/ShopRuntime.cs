@@ -91,7 +91,7 @@ namespace IBM.Presentation
             provider ??= new DevelopmentAdvertisementProvider();
 #endif
             Advertisements=new AdvertisementRuntime(ReadConfirmedAdvertisements,Execute,()=>CommandRevision,
-                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds,()=>DateTime.UtcNow.Ticks);
+                ()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,active=>Rewards?.SetAdvertisementActive(active),provider,()=>OwnsNoAds,()=>DateTime.UtcNow.Ticks,()=>Session?.ReviveTarget);
             if(ReadConfirmedAdvertisements().Pending)_=Advertisements.Reconcile();
         }
         public CommandResult SetAutoSellLevel(int level)=>Execute(new SetAutoSellLevelCommand(Guid.NewGuid().ToString("N"),CommandRevision,level));
