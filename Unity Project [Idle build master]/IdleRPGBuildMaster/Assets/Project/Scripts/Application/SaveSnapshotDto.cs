@@ -608,9 +608,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                     if (!uniqueOptions.Add(option) || !catalog.Powers.ContainsKey(option) ||
                          (source.Id.Value != "location-01.starter-choice" && !state.Account.UnlockedPowers.Contains(option)) ||
                          !ReviewPowers.CanOffer(state.Account, option) || state.Run.OwnedPowers.Contains(option) ||
+                         (option.Value == "P101" && !state.Account.UnlockedPowers.Contains(option)) ||
                          (source.FixedOfferOptions.Count != 0 && !Contains(source.FixedOfferOptions, option) &&
                              !(source.Id.Value == "location-01.starter-choice" &&
-                               (option.Value == "P013" || option.Value == "P015"))))
+                               (option.Value == "P013" || option.Value == "P015" || option.Value == "P101" ||
+                                (option.Value == "N81" && state.Account.UnlockedPowers.Contains(option))))))
                         throw new InvalidOperationException("Invalid saved Power offer option: " + option);
             }
             if (state.RecentOperationIds.Count > 1024 || new HashSet<string>(state.RecentOperationIds, StringComparer.Ordinal).Count != state.RecentOperationIds.Count)

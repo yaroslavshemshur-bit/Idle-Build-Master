@@ -246,6 +246,10 @@ MonoBehaviour:
     kind: 0
     coefficient: 1
     exponent: 0
+  - id: power.offer.weight.P101
+    kind: 0
+    coefficient: 1
+    exponent: 0
   - id: power.achievement.stat.P015
     kind: 1
     coefficient: 2

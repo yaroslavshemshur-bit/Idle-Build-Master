@@ -1698,8 +1698,16 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     if ((_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice" || state.Account.UnlockedPowers.Contains(id)) &&
                         ReviewPowers.CanOffer(state.Account, id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
                 if (_expandedStarterPool && milestone.Id.Value == "location-01.starter-choice")
-                    foreach (var id in new[] { new ContentId("P013"), new ContentId("P015") })
-                        if (_catalog.Powers.ContainsKey(id) && !state.Run.OwnedPowers.Contains(id)) eligible.Add(id);
+                {
+                    var p015 = new ContentId("P015");
+                    if (_catalog.Powers.ContainsKey(p015) && !state.Run.OwnedPowers.Contains(p015)) eligible.Add(p015);
+                    var p101 = new ContentId("P101");
+                    if (state.Account.UnlockedPowers.Contains(p101) && _catalog.Powers.ContainsKey(p101) &&
+                        !state.Run.OwnedPowers.Contains(p101)) eligible.Add(p101);
+                    var n81 = new ContentId("N81");
+                    if (state.Account.UnlockedPowers.Contains(n81) && ReviewPowers.CanOffer(state.Account, n81) &&
+                        !state.Run.OwnedPowers.Contains(n81)) eligible.Add(n81);
+                }
             }
             else
                 foreach (var id in state.Account.UnlockedPowers)
