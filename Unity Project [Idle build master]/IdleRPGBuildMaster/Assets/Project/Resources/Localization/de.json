@@ -3569,6 +3569,10 @@
       "key": "P015.max.format",
       "text": "Maximalschaden ×{magnitude}."
     },
+    {"key": "P101", "text": "Volltreffer"},
+    {"key": "P101.description", "text": "Geschick ×5. Minimalschaden ×5."},
+    {"key": "P101.dex.format", "text": "Geschick ×{magnitude}."},
+    {"key": "P101.min.format", "text": "Minimalschaden ×{magnitude}."},
     {
       "key": "P016",
       "text": "Spinneninstinkt"
@@ -7569,6 +7573,7 @@
       "key": "P015.unlock",
       "text": "Beweglichkeits-Erfolg II – 10.000 vollständig gelöst. Beweglichkeit"
     },
+    {"key": "P101.unlock", "text": "Schließe 3 Resets ab."},
     {
       "key": "P016.unlock",
       "text": "Agilitäts-Erfolg I – 1000 vollständig gelöst Beweglichkeit"
@@ -17219,8 +17224,8 @@
     {"key":"N80.detail","text":"Ab sechs ausgerüsteten Gegenständen erhält jedes Hauptattribut ×3, das auf allen als gewöhnlicher Affix vorkommt. Bei drei Übereinstimmungen erhalten alle drei ×5."},
     {"key":"N80.unlock","text":"Schalte den Endlosmodus frei."},
     {"key":"N81","text":"Opa, zieh dir eine Hose an"},
-    {"key":"N81.description","text":"Mit weniger als zwei ausgerüsteten Gegenständen erhalten Beweglichkeit und Geschick ×3."},
-    {"key":"N81.detail","text":"Mit weniger als zwei ausgerüsteten Gegenständen erhalten Beweglichkeit und Geschick ×3."},
+    {"key":"N81.description","text":"Bei mindestens 2 freien Ausrüstungsplätzen erhalten Beweglichkeit und Geschick ×3."},
+    {"key":"N81.detail","text":"Bei mindestens 2 freien Ausrüstungsplätzen erhalten Beweglichkeit und Geschick ×3."},
     {"key":"N81.unlock","text":"Schalte den Endlosmodus frei."},
     {"key":"N82","text":"Tempokontrakt"},
     {"key":"N82.description","text":"Ein Sieg in höchstens 2 s ohne Tod bringt in diesem Kampf ×1,8 EP und die doppelte Chance auf einen Gegenstand."},

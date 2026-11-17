@@ -2,11 +2,131 @@ using IBM.Application;
 using IBM.Domain;
 using NUnit.Framework;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
+using IBM.Authoring;
+using IBM.Infrastructure;
+using IBM.Presentation.UI;
+using UnityEditor;
+using UnityEngine;
 
 namespace IBM.Tests.EditMode
 {
     public sealed class NovemberWorldTests
     {
+        private sealed class CaptureStarterPool : IPowerOfferPolicy
+        {
+            public IReadOnlyList<ContentId> Eligible;
+            public IReadOnlyList<ContentId> CreateOffer(ProgressMilestone milestone, IReadOnlyList<ContentId> eligiblePowers, IRandomStream random)
+            {
+                Eligible = eligiblePowers.ToArray();
+                return eligiblePowers.Take(3).ToArray();
+            }
+        }
+
+        [Test] public void StarterPoolAddsNewPowersOnlyAfterTheirUnlocks()
+        {
+            var fixture = new CE12Fixture();
+            foreach (var resets in new long[] { 2, 3 })
+            {
+                var state = fixture.State();
+                CE12Fixture.Set(state.Account, "CompletedRunCount", resets);
+                var milestone = new ContentId("location-01.starter-choice");
+                state.Run.TriggeredMilestones.Add(milestone);
+                state.Run.PendingPowerChoiceMilestones.Add(milestone);
+                var policy = new CaptureStarterPool();
+                fixture.Binding.CreateSession(state).GenerateNextPowerOffer(policy);
+                Assert.That(policy.Eligible.Select(x => x.Value), Does.Not.Contain("P013"));
+                Assert.That(policy.Eligible.Select(x => x.Value).Contains("P101"), Is.EqualTo(resets == 3));
+                Assert.That(policy.Eligible.Select(x => x.Value), Does.Not.Contain("N81"));
+            }
+            var endless = fixture.State();
+            endless.Account.DefeatedBosses.Add(new ContentId("location-08.boss"));
+            endless.Account.UnlockedPowers.Add(new ContentId("N81"));
+            var starter = new ContentId("location-01.starter-choice");
+            endless.Run.TriggeredMilestones.Add(starter);
+            endless.Run.PendingPowerChoiceMilestones.Add(starter);
+            var captured = new CaptureStarterPool();
+            fixture.Binding.CreateSession(endless).GenerateNextPowerOffer(captured);
+            Assert.That(captured.Eligible.Select(x => x.Value), Does.Contain("N81"));
+        }
+
+        [Test] public void CatalogHashReportForSaveTransition()
+        {
+            var fixture = new CE12Fixture();
+            var priorContent = Object.Instantiate(fixture.Asset);
+            priorContent.effects = priorContent.effects.Where(x => x.id != "P101.dex" && x.id != "P101.min").ToArray();
+            priorContent.powers = priorContent.powers.Where(x => x.id != "P101").ToArray();
+            var priorBalance = Object.Instantiate(AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath));
+            var field = typeof(BalanceTuningAsset).GetField("parameters", BindingFlags.Instance | BindingFlags.NonPublic);
+            var parameters = (List<BalanceParameter>)field.GetValue(priorBalance);
+            parameters.RemoveAll(x => x.id == "power.offer.weight.P101");
+            var priorCatalog = priorContent.Compile(new HashSet<EffectOperation>((EffectOperation[])System.Enum.GetValues(typeof(EffectOperation))), priorBalance.Compile());
+            TestContext.Out.WriteLine("PRIOR_CATALOG_HASH=" + priorCatalog.MechanicalHash);
+            TestContext.Out.WriteLine("NEW_CATALOG_HASH=" + fixture.Catalog.MechanicalHash);
+            Assert.That(priorCatalog.MechanicalHash, Is.EqualTo("dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a"));
+            Assert.That(fixture.Catalog.MechanicalHash, Is.EqualTo("ae045582171e29d8dbe6adf55749bf1b772f2b590490871e78c7a1596250e6db"));
+            var previousState = fixture.State();
+            var firstChoice = new ContentId("location-01.starter-choice");
+            previousState.Run.TriggeredMilestones.Add(firstChoice);
+            previousState.Run.PendingPowerChoiceMilestones.Add(firstChoice);
+            previousState.Run.PendingPowerOffer.Add(new ContentId("P013"));
+            CE12Fixture.Set(previousState.Run, "ActivePowerOfferMilestoneId", firstChoice);
+            var saved = new UnityJsonSaveCodec(expectedResetTuningHash: fixture.Binding.ResetTuning.Hash).Encode(previousState, priorCatalog);
+            var migrated = fixture.Binding.Codec.Decode(saved, fixture.Catalog, fixture.Versions);
+            Assert.That(migrated.RequiresVerifiedMigration, Is.True);
+            Assert.That(migrated.Run.PendingPowerOffer, Is.EqualTo(new[] { new ContentId("P013") }));
+            var resaved = fixture.Binding.Codec.Encode(migrated, fixture.Catalog);
+            Assert.That(fixture.Binding.Codec.Decode(resaved, fixture.Catalog, fixture.Versions).RequiresVerifiedMigration, Is.False);
+            Object.DestroyImmediate(priorContent);
+            Object.DestroyImmediate(priorBalance);
+        }
+
+        [TestCase(0, true)]
+        [TestCase(2, true)]
+        [TestCase(4, true)]
+        [TestCase(5, false)]
+        [TestCase(6, false)]
+        public void GrandfatherPantsRequiresTwoEmptyEquipmentSlots(int equipped, bool active)
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            var slots = new[] { "Weapon", "Head", "Chest", "Gloves", "Boots", "Accessory" };
+            var definitions = new[] { "procedural-weapon", "procedural-head", "procedural-chest", "procedural-gloves", "procedural-boots", "procedural-accessory" };
+            for (int i = 0; i < equipped; i++)
+            {
+                state.Run.Inventory.Add(new ItemInstanceState { InstanceId = (ulong)(i + 1), DefinitionId = new ContentId(definitions[i]),
+                    ItemLevel = 1, Procedural = true, Rarity = ItemRarity.Common, AffixIds = System.Array.Empty<ContentId>(), SourceLocationId = new ContentId("location-01") });
+                state.Run.EquippedItems[slots[i]] = (ulong)(i + 1);
+            }
+            var baseline = fixture.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
+            state.Run.OwnedPowers.Add(new ContentId("N81"));
+            var actual = fixture.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
+            Assert.That(actual, Is.EqualTo(baseline.Multiply(GameNumber.FromInt64(active ? 3 : 1))));
+        }
+
+        [Test] public void BullseyeMultipliesDexterityAndFinalMinimumDamage()
+        {
+            var fixture = new CE12Fixture();
+            var state = fixture.State();
+            var dexterity = fixture.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account);
+            var minimum = fixture.Hero.Resolve(state).MinDamage;
+            state.Run.OwnedPowers.Add(new ContentId("P101"));
+            Assert.That(fixture.Hero.ResolvePrimary(state.Run, state.Combat, PrimaryStatKind.Dexterity, state.Account),
+                Is.EqualTo(dexterity.Multiply(GameNumber.FromInt64(5))));
+            Assert.That(fixture.Hero.Resolve(state).MinDamage,
+                Is.EqualTo(minimum.Add(dexterity.Multiply(GameNumber.FromInt64(4))).Multiply(GameNumber.FromInt64(5))));
+        }
+
+        [Test] public void BullseyeUsesOneIconInChoiceAndPowersBrowser()
+        {
+            const string root = "Assets/Project/Content/Authoring/Presentation/";
+            var choice = AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>(root + "PowerChoicePresentation.asset");
+            var browser = AssetDatabase.LoadAssetAtPath<PowerPresentationCatalog>(root + "PowersBrowserPresentation.asset");
+            var icon = choice.Find("P101").icon;
+            Assert.That(icon, Is.Not.Null);
+            Assert.That(browser.Find("P101").icon, Is.SameAs(icon));
+        }
         [Test] public void RestoringAnOldDownedSnapshotReschedulesTheRemainingRecoveryWithTheFlatBonus()
         {
             var f=new CE12Fixture();
@@ -116,7 +236,7 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ResolveEncounterClear(fixture.Rewards).ExpGranted,Is.EqualTo(GameNumber.Zero));
             Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(killed.Run.Exp));
         }
-        [Test] public void ProductionStarterOfferSamplesThreeOfFiveWithoutEarlyUnlocks()
+        [Test] public void ProductionStarterOfferSamplesThreeOfFourWithoutEarlyUnlocks()
         {
             var fixture=new CE12Fixture();var state=fixture.State();
             var milestone=new ContentId("location-01.starter-choice");
@@ -125,7 +245,7 @@ namespace IBM.Tests.EditMode
             var session=fixture.Binding.CreateSession(state);
             var offer=session.GenerateNextPowerOffer(new WeightedPowerOfferPolicy(fixture.Catalog,fixture.Balance));
             Assert.That(offer.Options.Count,Is.EqualTo(3));
-            Assert.That(offer.Options.All(id=>new[]{"P001","P002","P003","P013","P015"}.Contains(id.Value)),Is.True);
+            Assert.That(offer.Options.All(id=>new[]{"P001","P002","P003","P015"}.Contains(id.Value)),Is.True);
             Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P013")),Is.False);
             Assert.That(state.Account.UnlockedPowers.Contains(new ContentId("P015")),Is.False);
             fixture.Reload(session.CaptureAtSafePoint());

@@ -3569,6 +3569,10 @@
       "key": "P015.max.format",
       "text": "Daño máximo ×{magnitude}."
     },
+    {"key": "P101", "text": "Diana"},
+    {"key": "P101.description", "text": "Destreza ×5. Daño mínimo ×5."},
+    {"key": "P101.dex.format", "text": "Destreza ×{magnitude}."},
+    {"key": "P101.min.format", "text": "Daño mínimo ×{magnitude}."},
     {
       "key": "P016",
       "text": "Instinto Araña"
@@ -7569,6 +7573,7 @@
       "key": "P015.unlock",
       "text": "Logro de Agilidad II: 10000 completamente resuelto Agilidad"
     },
+    {"key": "P101.unlock", "text": "Completa 3 reinicios."},
     {
       "key": "P016.unlock",
       "text": "Logro de Agilidad I: 1000 completamente resuelto Agilidad"
@@ -17219,8 +17224,8 @@
     {"key":"N80.detail","text":"Con al menos seis objetos equipados, cada atributo principal con un afijo normal en todos ellos ×3. Si coinciden tres, los tres ×5."},
     {"key":"N80.unlock","text":"Desbloquea el modo Infinito."},
     {"key":"N81","text":"Abuelo, ponte los pantalones"},
-    {"key":"N81.description","text":"Con menos de dos objetos equipados, agilidad y destreza ×3."},
-    {"key":"N81.detail","text":"Con menos de dos objetos equipados, agilidad y destreza ×3."},
+    {"key":"N81.description","text":"Con al menos 2 espacios de equipo vacíos, agilidad y destreza ×3."},
+    {"key":"N81.detail","text":"Con al menos 2 espacios de equipo vacíos, agilidad y destreza ×3."},
     {"key":"N81.unlock","text":"Desbloquea el modo Infinito."},
     {"key":"N82","text":"Contrato de velocidad"},
     {"key":"N82.description","text":"Ganar en 2 s o menos sin morir otorga EXP ×1,8 y duplica la probabilidad de botín de ese combate."},
