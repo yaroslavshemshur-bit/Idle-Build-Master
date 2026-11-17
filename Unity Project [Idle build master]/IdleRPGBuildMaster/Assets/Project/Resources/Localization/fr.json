@@ -3569,6 +3569,10 @@
       "key": "P015.max.format",
       "text": "Dégâts maximum ×{magnitude}."
     },
+    {"key": "P101", "text": "Dans le mille"},
+    {"key": "P101.description", "text": "Dextérité ×5. Dégâts min. ×5."},
+    {"key": "P101.dex.format", "text": "Dextérité ×{magnitude}."},
+    {"key": "P101.min.format", "text": "Dégâts min. ×{magnitude}."},
     {
       "key": "P016",
       "text": "Instinct d'araignée"
@@ -7569,6 +7573,7 @@
       "key": "P015.unlock",
       "text": "Haut d'agilité II — 10 000 entièrement résolu Agilité"
     },
+    {"key": "P101.unlock", "text": "Effectuez 3 réinitialisations."},
     {
       "key": "P016.unlock",
       "text": "Haut d'agilité I — 1000 entièrement résolu Agilité"
@@ -17219,8 +17224,8 @@
     {"key":"N80.detail","text":"Avec au moins six objets équipés, chaque attribut principal ayant un affixe ordinaire sur tous ces objets ×3. Si trois attributs correspondent, ils passent tous à ×5."},
     {"key":"N80.unlock","text":"Débloquez le mode Infini."},
     {"key":"N81","text":"Papi, mets ton pantalon"},
-    {"key":"N81.description","text":"Avec moins de deux objets équipés, agilité et dextérité ×3."},
-    {"key":"N81.detail","text":"Avec moins de deux objets équipés, agilité et dextérité ×3."},
+    {"key":"N81.description","text":"Avec au moins 2 emplacements d’équipement vides, agilité et dextérité ×3."},
+    {"key":"N81.detail","text":"Avec au moins 2 emplacements d’équipement vides, agilité et dextérité ×3."},
     {"key":"N81.unlock","text":"Débloquez le mode Infini."},
     {"key":"N82","text":"Contrat express"},
     {"key":"N82.description","text":"Une victoire en 2 s maximum sans mourir donne ×1,8 EXP et double la chance de butin de ce combat."},

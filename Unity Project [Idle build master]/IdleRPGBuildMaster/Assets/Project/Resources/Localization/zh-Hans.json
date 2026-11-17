@@ -3569,6 +3569,10 @@
       "key": "P015.max.format",
       "text": "最大伤害 ×{magnitude}."
     },
+    {"key": "P101", "text": "正中靶心"},
+    {"key": "P101.description", "text": "灵巧×5。最小伤害×5。"},
+    {"key": "P101.dex.format", "text": "灵巧×{magnitude}。"},
+    {"key": "P101.min.format", "text": "最小伤害×{magnitude}。"},
     {
       "key": "P016",
       "text": "蜘蛛本能"
@@ -7569,6 +7573,7 @@
       "key": "P015.unlock",
       "text": "敏捷成就 II — 10000 完全解析敏捷"
     },
+    {"key": "P101.unlock", "text": "完成3次重置。"},
     {
       "key": "P016.unlock",
       "text": "敏捷成就 I — 1000 完全解析敏捷"
@@ -17219,8 +17224,8 @@
     {"key":"N80.detail","text":"装备至少6件物品时，每项出现在所有装备普通词缀中的基础属性×3。若有3项共同属性，则每项×5。"},
     {"key":"N80.unlock","text":"解锁无尽模式。"},
     {"key":"N81","text":"爷爷，穿上裤子"},
-    {"key":"N81.description","text":"装备少于2件物品时，敏捷和灵巧×3。"},
-    {"key":"N81.detail","text":"装备少于2件物品时，敏捷和灵巧×3。"},
+    {"key":"N81.description","text":"至少有2个装备栏空着时，敏捷和灵巧×3。"},
+    {"key":"N81.detail","text":"至少有2个装备栏空着时，敏捷和灵巧×3。"},
     {"key":"N81.unlock","text":"解锁无尽模式。"},
     {"key":"N82","text":"速战契约"},
     {"key":"N82.description","text":"未死亡且在2秒内获胜时，该场战斗的经验×1.8，物品掉落概率×2。"},

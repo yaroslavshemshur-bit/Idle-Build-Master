@@ -3569,6 +3569,10 @@
       "key": "P015.max.format",
       "text": "Dano máximo ×{magnitude}."
     },
+    {"key": "P101", "text": "Na mosca"},
+    {"key": "P101.description", "text": "Destreza ×5. Dano mínimo ×5."},
+    {"key": "P101.dex.format", "text": "Destreza ×{magnitude}."},
+    {"key": "P101.min.format", "text": "Dano mínimo ×{magnitude}."},
     {
       "key": "P016",
       "text": "Instinto de Aranha"
@@ -7569,6 +7573,7 @@
       "key": "P015.unlock",
       "text": "Conquista de Agilidade II — 10000 de Agilidade totalmente apurados"
     },
+    {"key": "P101.unlock", "text": "Conclua 3 reinícios."},
     {
       "key": "P016.unlock",
       "text": "Conquista de Agilidade I — 1000 de Agilidade totalmente apurados"
@@ -17219,8 +17224,8 @@
     {"key":"N80.detail","text":"Com pelo menos seis itens equipados, cada atributo principal com um afixo comum em todos eles ×3. Se três atributos coincidirem, os três ×5."},
     {"key":"N80.unlock","text":"Desbloqueie o modo Infinito."},
     {"key":"N81","text":"Vovô, vista as calças"},
-    {"key":"N81.description","text":"Com menos de dois itens equipados, agilidade e destreza ×3."},
-    {"key":"N81.detail","text":"Com menos de dois itens equipados, agilidade e destreza ×3."},
+    {"key":"N81.description","text":"Com pelo menos 2 espaços de equipamento vazios, agilidade e destreza ×3."},
+    {"key":"N81.detail","text":"Com pelo menos 2 espaços de equipamento vazios, agilidade e destreza ×3."},
     {"key":"N81.unlock","text":"Desbloqueie o modo Infinito."},
     {"key":"N82","text":"Contrato de velocidade"},
     {"key":"N82.description","text":"Vencer em até 2 s sem morrer dá EXP ×1,8 e dobra a chance de obter um item nesse combate."},

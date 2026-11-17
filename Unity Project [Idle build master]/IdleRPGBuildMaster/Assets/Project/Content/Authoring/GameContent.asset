@@ -81834,6 +81834,36 @@ MonoBehaviour:
     sourceStat: 0
     durationSeconds: 0
     cooldownSeconds: 0
+  - id: P101.dex
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 3
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
+  - id: P101.min
+    recipient: 1
+    basis: 0
+    trigger: 0
+    operation: 0
+    magnitude:
+      coefficient: 5
+      exponent: 0
+    probability: 1
+    childEffectIds: []
+    statTarget: 4
+    statKind: 1
+    sourceStat: 0
+    durationSeconds: 0
+    cooldownSeconds: 0
   - id: P016.agi
     recipient: 1
     basis: 0
@@ -84346,6 +84376,10 @@ MonoBehaviour:
     effectIds:
     - P015.agi
     - P015.max
+  - id: P101
+    effectIds:
+    - P101.dex
+    - P101.min
   - id: P016
     effectIds:
     - P016.agi

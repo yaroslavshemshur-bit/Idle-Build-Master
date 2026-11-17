@@ -115,6 +115,10 @@ namespace IBM.Infrastructure
             bool agilityPowersUpdate = sameVersions
                 && dto.mechanicalHash == "0aaea3d4adba3f012c030bca7e59ff3191566feca07d806d0d096133491fb98b"
                 && catalog.MechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
+            // 0.1.7 catalog -> P101 addition. Every existing ID and saved field is retained.
+            bool bullseyeUpdate = sameVersions
+                && dto.mechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a"
+                && catalog.MechanicalHash == "ae045582171e29d8dbe6adf55749bf1b772f2b590490871e78c7a1596250e6db";
             if (deftHandUpdate && dto.actors != null)
                 foreach (var actor in dto.actors)
                     if (actor?.sealedPassive == "N68.minimum")
@@ -122,7 +126,7 @@ namespace IBM.Infrastructure
                         actor.sealedPassive = null;
                         actor.sealHits = 0;
                     }
-            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate||powerReviewUpdate||agilityPowersUpdate)dto.mechanicalHash=catalog.MechanicalHash;
+            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate||powerReviewUpdate||agilityPowersUpdate||bullseyeUpdate)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||
