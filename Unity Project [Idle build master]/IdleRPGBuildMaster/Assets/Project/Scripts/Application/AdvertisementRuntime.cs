@@ -15,7 +15,7 @@ namespace IBM.Application
         readonly Func<long> utcTicks;
         readonly Func<string> reviveTarget;
         // Unverified checking is dropped by itself so a lost provider answer cannot block resets and other ads.
-        const double AutoAbandonSeconds=180;
+        const double AutoAbandonSeconds=60;
         long queuedUtcTicks;
         string timerAttempt,queuedAttempt;double checkStarted;
         AdvertisementOutcome? queuedResult;
@@ -97,8 +97,13 @@ namespace IBM.Application
                 Send(a.Id,AdvertisementAction.AbandonStale)){timerAttempt=null;return;}
             if(a.State!=AdvertisementState.Checking)return;
             if(timerAttempt!=a.Id){timerAttempt=a.Id;checkStarted=seconds();}
-            if(!a.CanAbandon&&seconds()-checkStarted>=30)Send(a.Id,AdvertisementAction.EnableAbandon);
-            else if(a.CanAbandon&&seconds()-checkStarted>=AutoAbandonSeconds&&Send(a.Id,AdvertisementAction.Abandon))timerAttempt=null;
+            double elapsed=seconds()-checkStarted;
+            if(elapsed>=AutoAbandonSeconds)
+            {
+                if(!a.CanAbandon&&!Send(a.Id,AdvertisementAction.EnableAbandon))return;
+                if(Send(a.Id,AdvertisementAction.Abandon))timerAttempt=null;
+            }
+            else if(!a.CanAbandon&&elapsed>=30)Send(a.Id,AdvertisementAction.EnableAbandon);
         }
         public void Abandon()
         {
@@ -106,6 +111,5 @@ namespace IBM.Application
             var a=read().Attempt;if(a==null||!a.Pending)return;
             Send(a.Id,AdvertisementAction.Abandon);
         }
-        public void LostContinuity(){timerAttempt=null;}
     }
 }

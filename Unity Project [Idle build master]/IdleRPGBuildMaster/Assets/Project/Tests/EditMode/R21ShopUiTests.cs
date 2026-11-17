@@ -316,8 +316,11 @@ namespace IBM.Tests.EditMode
             string id=port.Session.ReadAdvertisements().Attempt.Id;
             port.Session.Execute(new AdvertisementCommand("r21-check",port.Session.ReadView().Revision,id,AdvertisementAction.BeginChecking));
             port.Session.Execute(new AdvertisementCommand("r21-enable",port.Session.ReadView().Revision,id,AdvertisementAction.EnableAbandon));
-            shop.RefreshView(false);Assert.That(shop.check.interactable&&shop.abandon.interactable,Is.True);
-            shop.abandon.onClick.Invoke();Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirm.interactable,Is.True);
+            shop.RefreshView(false);Assert.That(shop.check.gameObject.activeSelf||shop.abandon.gameObject.activeSelf,Is.False);
+            Assert.That(shop.closeLabel.GetComponentInParent<Button>().interactable,Is.True);
+            shop.closeLabel.GetComponentInParent<Button>().onClick.Invoke();
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            shop.RefreshView(true);Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
             shop.packagesLabel.GetComponentInParent<Button>(true).onClick.Invoke();Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
             Assert.That(shop.storefront.gameObject.activeSelf,Is.True);Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(text=>text.text=="$5"),Is.True);shop.Confirm();
             Assert.That(port.Session.ReadAdvertisements().Pending,Is.True);Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));

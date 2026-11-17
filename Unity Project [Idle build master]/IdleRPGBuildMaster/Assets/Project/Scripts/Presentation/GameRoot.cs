@@ -280,9 +280,9 @@ namespace IBM.Presentation
             if (autosaveWrite?.IsCompleted == true) FinishAutosave();
             if (Session == null || _away || PersistenceRecoveryRequired) return;
             Save();
+            Advertisements?.Tick();
             if (ResetConfirmationPaused) return;
             adMob?.Tick();
-            Advertisements?.Tick();
             ExpireCombatBoostIfNeeded();
             AdvancePurchaseCalculations();
             if (_gameplay == null || TutorialCombatPaused || Advertisements?.ShowingReviveVideo == true) return;
@@ -396,7 +396,7 @@ namespace IBM.Presentation
         private void OnApplicationPause(bool paused)
         {
             Rewards?.SetApplicationPaused(paused);
-            _paused = paused;Advertisements?.LostContinuity();
+            _paused = paused;
             SynchronizeOfflineLifecycle();
         }
 
