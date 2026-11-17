@@ -1,0 +1,61 @@
+{
+  "method": "Deterministic pixel filters; no generative image editing",
+  "recipe": {
+    "toneCurveStrength": 0.075,
+    "saturation": 1.035,
+    "unsharpAmount": 0.12,
+    "unsharpGaussianKernel": "1 2 1 / 2 4 2 / 1 2 1, sum 16",
+    "unsharpMaximumChannelDelta": 2,
+    "geometry": "Unchanged",
+    "dimensions": "1080x1920",
+    "newEndpointClippingPrevented": true
+  },
+  "originalsPreserved": true,
+  "verification": [
+    {
+      "file": "01-combat.png",
+      "width": 1080,
+      "height": 1920,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 2171952,
+      "meanAbsoluteChannelChange": 3.428,
+      "maximumChannelChange": 12.0,
+      "originalSha256": "5FB4412C333752C8770079E243E05861C723073345D0A834162A5FE1EF82AFED",
+      "outputSha256": "F23A61BDEB293B6DE2F8B8F9252CA5211BE4EA0228FB76E6D6C76BB9CBE80BD0"
+    },
+    {
+      "file": "02-powers.png",
+      "width": 1080,
+      "height": 1920,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 2233000,
+      "meanAbsoluteChannelChange": 3.362,
+      "maximumChannelChange": 12.0,
+      "originalSha256": "12ADA472C212ABC0FB39404754EBDB301A5C844E30229E8B27EFD623665E4291",
+      "outputSha256": "B81C8B3597733F91E9CF9DD7C121FC2DF420CF794496B5869DBD99B933DE97BA"
+    },
+    {
+      "file": "03-equipment.png",
+      "width": 1080,
+      "height": 1920,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 2200102,
+      "meanAbsoluteChannelChange": 3.3,
+      "maximumChannelChange": 12.0,
+      "originalSha256": "96DE4411B1E9B44E52CFF001D4E2960E103732F22DB661E5B4A55542243E1664",
+      "outputSha256": "F3B88B8693FB58F4B02D2662F525502ADA330B9AAAF1E2B3F361D527CD220894"
+    },
+    {
+      "file": "04-rebirth.png",
+      "width": 1080,
+      "height": 1920,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 2334628,
+      "meanAbsoluteChannelChange": 3.389,
+      "maximumChannelChange": 12.0,
+      "originalSha256": "FDC01AA33575E91C7B3518479BB7148FA0C679256E289E7806C7F9E0FA03E58F",
+      "outputSha256": "E714FA3B9B71EA6624DD481BC1DF9FD6981F70A553D98D4B07F8C3F8C5B3D35E"
+    }
+  ],
+  "zip": "Reborn-Stronger-Google-Play-Final.zip"
+}
