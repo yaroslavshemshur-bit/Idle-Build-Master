@@ -84,7 +84,7 @@ namespace IBM.Presentation
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
             ExpireCombatBoostIfNeeded();
-            Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();
+            Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();InitializeGooglePlayBilling();
             DontDestroyOnLoad(gameObject);
             ViewChanged?.Invoke(Session.ReadView());
         }
@@ -281,6 +281,7 @@ namespace IBM.Presentation
             if (Session == null || _away || PersistenceRecoveryRequired) return;
             Save();
             Advertisements?.Tick();
+            googlePlayBilling?.Tick();
             if (ResetConfirmationPaused) return;
             adMob?.Tick();
             ExpireCombatBoostIfNeeded();
@@ -411,6 +412,7 @@ namespace IBM.Presentation
         private void OnDestroy()
         {
             adMob?.Dispose();
+            googlePlayBilling?.Dispose();
 #if UNITY_EDITOR || DEBUG || DEVELOPMENT_BUILD
             UnityEngine.Application.logMessageReceived -= RecordDevelopmentEvent;
 #endif

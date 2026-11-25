@@ -144,7 +144,25 @@ namespace IBM.Presentation.UI
             var price=DesignPlate(parent,"Price",vault?276:(w-pw)/2,vault?122:177,pw,33,8,"7E4B27");
             DesignPlate(price.transform,"Lip",1,1,pw-2,29,7,"F7B64A");
             DesignPlate(price.transform,"Gold",2,1,pw-4,26,6,"FFD16B");
-            DesignLabel(price.transform,"Amount","$"+offer.dollars,0,15,pw,22,"402D2B");
+            crystalPrices[index]=DesignLabel(price.transform,"Amount","…",0,15,pw,22,"402D2B");
+            var button=price.gameObject.AddComponent<Button>();
+            price.raycastTarget=true;
+            button.targetGraphic=price;
+            button.onClick.AddListener(() => (port as IRealMoneyStorePort)?.BuyCrystalPack(offer.product.ProductId));
+            crystalButtons[index]=button;
+            RefreshCrystalOffers();
+        }
+
+        void RefreshCrystalOffers()
+        {
+            var store=port as IRealMoneyStorePort;
+            for(int i=0;i<crystalButtons.Length;i++)
+            {
+                if(crystalButtons[i]==null)continue;
+                string id=CrystalOffers[i].product.ProductId;
+                crystalButtons[i].interactable=store?.CanBuyCrystalPack(id)==true;
+                crystalPrices[i].text=store?.RealMoneyPrice(id) ?? "…";
+            }
         }
     }
 }

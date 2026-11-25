@@ -6,6 +6,28 @@ namespace IBM.Presentation
 {
     public sealed partial class GameRoot
     {
+        GooglePlayBilling googlePlayBilling;
+        void InitializeGooglePlayBilling()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            googlePlayBilling = new GooglePlayBilling(this);
+            InitializeNoAdsBilling(googlePlayBilling);
+            InitializeBundleBilling(googlePlayBilling);
+            googlePlayBilling.Start();
+#endif
+        }
+        public bool CanBuyCrystalPack(string productId) =>
+            Session != null && StoreCrystalPack.Find(productId) != null && googlePlayBilling?.CanBuy(productId) == true;
+        public void BuyCrystalPack(string productId)
+        {
+            if (CanBuyCrystalPack(productId)) googlePlayBilling.BuyCrystals(productId);
+        }
+        public string RealMoneyPrice(string productId) => googlePlayBilling?.Price(productId);
+        public bool NoAdsProductAvailable => googlePlayBilling == null || googlePlayBilling.CanBuy(NoAdsBilling.ProductId);
+        internal void NotifyRealMoneyStoreChanged()
+        {
+            if (Session != null) ViewChanged?.Invoke(Session.ReadView());
+        }
         public bool OwnsNoAds=>Session?.OwnsNoAds==true;
         public NoAdsBilling Billing {get;private set;}
         public void InitializeNoAdsBilling(INoAdsBillingProvider provider)
@@ -27,7 +49,8 @@ namespace IBM.Presentation
                 return false;
             if(pendingBundle!=null)
                 return pendingBundle.ProfileId==Session.CurrentProfileId&&pendingBundle.BundleProductId==productId;
-            return bundleBilling?.Available==true;
+            return bundleBilling?.Available==true &&
+                (googlePlayBilling == null || googlePlayBilling.CanBuy(productId));
         }
 
         public async Task BuyBundle(string productId)
