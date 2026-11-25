@@ -230,7 +230,7 @@ namespace IBM.Presentation.UI
         {
             if(window==null)return;
             RefreshTreasuryNotification();RefreshDailyTiles();
-            if(storefront!=null && storefront.gameObject.activeSelf){RefreshNoAdsOffer();RefreshBundleOffers();}
+            if(storefront!=null && storefront.gameObject.activeSelf){RefreshNoAdsOffer();RefreshBundleOffers();RefreshCrystalOffers();}
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
             // Authored instances also pass here; keep the header aligned with the navigation tab.
             var shopIcon=heading.Find("ShopIcon")?.GetComponent<Image>();

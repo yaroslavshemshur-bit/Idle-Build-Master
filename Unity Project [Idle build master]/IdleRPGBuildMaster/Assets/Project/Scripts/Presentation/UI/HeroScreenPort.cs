@@ -27,12 +27,15 @@ namespace IBM.Presentation.UI
         public bool CanBuyBundle(string productId)=>root.CanBuyBundle(productId);
         public string BundleCheckoutError=>root.BundleCheckoutError;
         public System.Threading.Tasks.Task BuyBundle(string productId)=>root.BuyBundle(productId);
+        public bool CanBuyCrystalPack(string productId)=>root.CanBuyCrystalPack(productId);
+        public void BuyCrystalPack(string productId)=>root.BuyCrystalPack(productId);
+        public string RealMoneyPrice(string productId)=>root.RealMoneyPrice(productId);
         public HardResetQuote QuoteHardReset()=>root.QuoteHardReset();
         public CommandResult ConfirmHardReset(HardResetQuote quote)=>root.ConfirmHardReset(quote);
         public bool AdPrivacyOptionsRequired=>root.AdPrivacyOptionsRequired;
         public bool AdPrivacyOptionsBusy=>root.AdPrivacyOptionsBusy;
         public void ShowAdPrivacyOptions()=>root.ShowAdPrivacyOptions();
-        public bool CanBuyNoAds=>root.Billing?.CanPurchase==true;
+        public bool CanBuyNoAds=>root.Billing?.CanPurchase==true && root.NoAdsProductAvailable;
         public bool CanRestoreNoAds=>root.Billing?.CanRestore==true;
         public string NoAdsError=>root.Billing?.Error;
         public void BuyNoAds(){if(CanBuyNoAds)_=root.Billing.Request(false);}

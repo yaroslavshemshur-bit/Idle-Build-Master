@@ -58,15 +58,29 @@ namespace IBM.Application
                 if(result==null)
                     result=restore?await provider.Restore(requestedProfile,ProductId):await provider.Purchase(requestedProfile,ProductId);
                 if(result==null)return;
-                if(result.ProductId!=ProductId || result.ProfileId!=requestedProfile || profile()!=requestedProfile)
-                {Error="PurchaseMismatch";return;}
-                unsaved=result;
-                var command=execute(new ActivateNoAdsCommand(revision(),result));
-                if(command.Status==CommandStatus.Applied || owned())unsaved=null;
-                else Error=command.Reason;
+                CreditVerified(result);
             }
             catch(Exception){Error=unsaved==null?"PurchaseRetry":"SaveUnavailable";}
             finally{busy=false;}
+        }
+
+        // The store can deliver an order after checkout was closed or on the next launch.
+        // The entitlement is persisted before the store adapter acknowledges that order.
+        public bool CreditVerified(VerifiedStoreEntitlement result)
+        {
+            if(result==null || result.ProductId!=ProductId || result.ProfileId!=profile())
+            {Error="PurchaseMismatch";return false;}
+            if(owned())return true;
+            unsaved=result;
+            try
+            {
+                var command=execute(new ActivateNoAdsCommand(revision(),result));
+                if(command.Status==CommandStatus.Applied || owned())
+                {unsaved=null;Error=null;return true;}
+                Error=command.Reason;
+            }
+            catch(Exception){Error="SaveUnavailable";}
+            return false;
         }
     }
 }

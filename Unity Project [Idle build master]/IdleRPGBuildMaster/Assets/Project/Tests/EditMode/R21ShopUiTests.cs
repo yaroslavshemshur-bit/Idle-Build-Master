@@ -30,7 +30,7 @@ namespace IBM.Tests.EditMode
             if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
         }
         GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
-        sealed class Port:IShopScreenPort,INoAdsStorePort,IRewardsScreenPort,IDailyRewardCountdownPort
+        sealed class Port:IShopScreenPort,INoAdsStorePort,IRealMoneyStorePort,IRewardsScreenPort,IDailyRewardCountdownPort
         {
             public GameSession Session;public bool Fail;public int Calls;
             public Port(GameSession session){Session=session;}
@@ -39,6 +39,15 @@ namespace IBM.Tests.EditMode
             public bool Available,NoAds;
             public bool OwnsNoAds=>NoAds;public bool CanBuyNoAds=>false;public bool CanRestoreNoAds=>false;public string NoAdsError=>null;
             public void BuyNoAds(){}public void RestoreNoAds(){}
+            public bool CanBuyCrystalPack(string productId)=>false;
+            public void BuyCrystalPack(string productId){}
+            public string RealMoneyPrice(string productId)=>productId switch
+            {
+                "crystals_500"=>"$5", "crystals_1100"=>"$10", "crystals_2250"=>"$20",
+                "crystals_6500"=>"$50", "crystals_15000"=>"$100",
+                "bundle_wayfarer"=>"$10", "bundle_hero"=>"$20", "bundle_legend"=>"$40",
+                "no_ads_lifetime"=>"$20", _=>null
+            };
             public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>Available;public string AdError=>null;
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
             public AccountRewards Rewards=new AccountRewards();
