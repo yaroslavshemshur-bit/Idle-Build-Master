@@ -195,6 +195,7 @@ namespace IBM.Application
             var accuracyThreshold = GameNumber.FromInt64(10000);
             Metric("N69",state.Account.UnlockedPowers.Contains(new ContentId("N10")) ? accuracyThreshold : resolver.Resolve(CombatStat.Accuracy),accuracyThreshold);
             Count("P004",state.Account.CompletedRunCount,1);
+            Count("P101",state.Account.CompletedRunCount,3);
             Metric("A01",combat.LargestHeroHitShare.Multiply(hundred),GameNumber.FromInt64(50));
             Metric("N03",combat.LargestSurvivedHitShare.Multiply(hundred),GameNumber.FromInt64(50));
             Count("N08",state.Account.StunnedBosses.Count,3);
@@ -291,6 +292,9 @@ namespace IBM.Application
             var radiation=new ContentId("P025");
             if(IncludesCe07 && !committed.Account.UnlockedPowers.Contains(radiation) &&
                 committed.Account.CumulativeDamageTaken.CompareTo(GameNumber.FromInt64(10000))>=0)result.Add(radiation);
+            var bullseye = new ContentId("P101");
+            if (Catalog.Powers.ContainsKey(bullseye) && !committed.Account.UnlockedPowers.Contains(bullseye) &&
+                committed.Account.CompletedRunCount >= 3) result.Add(bullseye);
             if (!actionBoundary) ObserveBuildGates(committed, (id, value, threshold) => { if (value >= threshold) result.Add(id); });
             return result.AsReadOnly();
         }

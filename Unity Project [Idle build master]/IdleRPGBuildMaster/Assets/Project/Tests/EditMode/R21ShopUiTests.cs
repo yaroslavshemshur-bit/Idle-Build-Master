@@ -30,7 +30,7 @@ namespace IBM.Tests.EditMode
             if(preferenceExisted)PlayerPrefs.SetString(GameLocalization.PreferenceKey,preference);else PlayerPrefs.DeleteKey(GameLocalization.PreferenceKey);
         }
         GameState State(long wallet){var state=R10Fixture.State(content,GameNumber.FromInt64(100));state.Account.Rewards.Balance=wallet;return state;}
-        sealed class Port:IShopScreenPort,INoAdsStorePort,IRewardsScreenPort,IDailyRewardCountdownPort
+        sealed class Port:IShopScreenPort,INoAdsStorePort,IRealMoneyStorePort,IRewardsScreenPort,IDailyRewardCountdownPort
         {
             public GameSession Session;public bool Fail;public int Calls;
             public Port(GameSession session){Session=session;}
@@ -39,6 +39,15 @@ namespace IBM.Tests.EditMode
             public bool Available,NoAds;
             public bool OwnsNoAds=>NoAds;public bool CanBuyNoAds=>false;public bool CanRestoreNoAds=>false;public string NoAdsError=>null;
             public void BuyNoAds(){}public void RestoreNoAds(){}
+            public bool CanBuyCrystalPack(string productId)=>false;
+            public void BuyCrystalPack(string productId){}
+            public string RealMoneyPrice(string productId)=>productId switch
+            {
+                "crystals_500"=>"$5", "crystals_1100"=>"$10", "crystals_2250"=>"$20",
+                "crystals_6500"=>"$50", "crystals_15000"=>"$100",
+                "bundle_wayfarer"=>"$10", "bundle_hero"=>"$20", "bundle_legend"=>"$40",
+                "no_ads_lifetime"=>"$20", _=>null
+            };
             public AdvertisementRewards ReadAdvertisements()=>Session.ReadAdvertisements();public bool AdAvailable=>Available;public string AdError=>null;
             public void StartOfflineAd(){}public void CheckAd(){}public void AbandonAd(){}
             public AccountRewards Rewards=new AccountRewards();
@@ -316,8 +325,11 @@ namespace IBM.Tests.EditMode
             string id=port.Session.ReadAdvertisements().Attempt.Id;
             port.Session.Execute(new AdvertisementCommand("r21-check",port.Session.ReadView().Revision,id,AdvertisementAction.BeginChecking));
             port.Session.Execute(new AdvertisementCommand("r21-enable",port.Session.ReadView().Revision,id,AdvertisementAction.EnableAbandon));
-            shop.RefreshView(false);Assert.That(shop.check.interactable&&shop.abandon.interactable,Is.True);
-            shop.abandon.onClick.Invoke();Assert.That(shop.confirmation.gameObject.activeSelf,Is.True);Assert.That(shop.confirm.interactable,Is.True);
+            shop.RefreshView(false);Assert.That(shop.check.gameObject.activeSelf||shop.abandon.gameObject.activeSelf,Is.False);
+            Assert.That(shop.closeLabel.GetComponentInParent<Button>().interactable,Is.True);
+            shop.closeLabel.GetComponentInParent<Button>().onClick.Invoke();
+            Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
+            shop.RefreshView(true);Assert.That(shop.offlineWindow.gameObject.activeSelf,Is.False);
             shop.packagesLabel.GetComponentInParent<Button>(true).onClick.Invoke();Assert.That(shop.confirm.gameObject.activeSelf,Is.False);
             Assert.That(shop.storefront.gameObject.activeSelf,Is.True);Assert.That(shop.storefront.GetComponentsInChildren<TMP_Text>().Any(text=>text.text=="$5"),Is.True);shop.Confirm();
             Assert.That(port.Session.ReadAdvertisements().Pending,Is.True);Assert.That(port.Session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));

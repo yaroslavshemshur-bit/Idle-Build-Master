@@ -194,6 +194,20 @@ namespace IBM.Tests.EditMode
         {
             provider.Pending=new TaskCompletionSource<AdvertisementOutcome>();var r=Runtime(provider);var task=Start(r);now=100;r.Tick();Assert.That(session.ReadAdvertisements().Attempt.CanAbandon,Is.False);provider.Pending.SetResult(AdvertisementOutcome.Unknown);await task;now=129;r.Tick();Assert.That(session.ReadAdvertisements().Attempt.CanAbandon,Is.False);now=130;r.Tick();Assert.That(session.ReadAdvertisements().Attempt.CanAbandon,Is.True);
         }
+        [Test]public async Task UnknownAdvertisementAutomaticallyEndsAtSixtySeconds()
+        {
+            var r=Runtime(provider);await Start(r);var id=session.ReadAdvertisements().Attempt.Id;
+            now=59;r.Tick();Assert.That(session.ReadAdvertisements().Pending,Is.True);
+            now=60;r.Tick();Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Abandoned));
+            Assert.That(session.ReadAdvertisements().Offer,Is.Not.Null);
+            Assert.That(Resolve(id,AdvertisementOutcome.VerifiedSuccess).Reason,Is.EqualTo("AdAlreadyResolved"));
+        }
+        [Test]public async Task SkippedFramesStillEndUnknownAdvertisementOnFirstTickAfterDeadline()
+        {
+            var r=Runtime(provider);await Start(r);
+            now=61;r.Tick();
+            Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Abandoned));
+        }
         [Test]public async Task KnownSuccessRetriesSaveAndWinsOverAbandonment()
         {
             provider.Pending=new TaskCompletionSource<AdvertisementOutcome>();var r=Runtime(provider);var task=Start(r);fail=true;provider.Pending.SetResult(AdvertisementOutcome.VerifiedSuccess);await task;now=50;r.Abandon();Assert.That(session.ReadAdvertisements().Pending,Is.True);Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(100)));fail=false;r.Abandon();Assert.That(session.ReadAdvertisements().Attempt.State,Is.EqualTo(AdvertisementState.Succeeded));Assert.That(session.CaptureAtSafePoint().Run.Exp,Is.EqualTo(GameNumber.FromInt64(180)));

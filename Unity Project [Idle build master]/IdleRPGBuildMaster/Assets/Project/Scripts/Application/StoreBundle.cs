@@ -5,6 +5,34 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
+    public sealed class StoreCrystalPack
+    {
+        public static IReadOnlyList<StoreCrystalPack> All { get; } = Array.AsReadOnly(new[]
+        {
+            new StoreCrystalPack("crystals_500", 500),
+            new StoreCrystalPack("crystals_1100", 1100),
+            new StoreCrystalPack("crystals_2250", 2250),
+            new StoreCrystalPack("crystals_6500", 6500),
+            new StoreCrystalPack("crystals_15000", 15000)
+        });
+
+        public string ProductId { get; }
+        public long Crystals { get; }
+
+        private StoreCrystalPack(string productId, long crystals)
+        {
+            ProductId = productId;
+            Crystals = crystals;
+        }
+
+        public static StoreCrystalPack Find(string productId)
+        {
+            foreach (var pack in All)
+                if (pack.ProductId == productId) return pack;
+            return null;
+        }
+    }
+
     public sealed class StoreBundle
     {
         public static IReadOnlyList<StoreBundle> All { get; } = Array.AsReadOnly(new[]

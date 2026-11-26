@@ -96,13 +96,12 @@ namespace IBM.Presentation.UI
             adLabel.text=OfflineText("double");
             LowerWindowLayout.Bounds(adLabel.rectTransform,OwnsNoAds?.05f:.28f,.05f,.95f,.95f);
             var claim=ButtonAt(closeLabel);
-            claim.gameObject.SetActive(!pending);
+            claim.gameObject.SetActive(true);
             LowerWindowLayout.Bounds((RectTransform)claim.transform,doubleAvailable?.055f:.22f,.08f,doubleAvailable?.39f:.78f,.21f);
             LowerWindowLayout.Bounds((RectTransform)ad.transform,.415f,.08f,.945f,.21f);
-            check.gameObject.SetActive(pending);abandon.gameObject.SetActive(pending);
-            checkLabel.text=T("Повторить проверку","Check again");check.interactable=pending&&ads.Attempt.CanAbandon;
-            abandonLabel.text=T("Отказаться","Abandon");abandon.interactable=pending&&ads.Attempt.CanAbandon;
-            closeLabel.text=offer!=null?T("Забрать","Claim"):T("Закрыть","Close");claim.interactable=!pending;
+            check.gameObject.SetActive(false);abandon.gameObject.SetActive(false);
+            check.interactable=false;abandon.interactable=false;
+            closeLabel.text=pending||offer==null?T("Закрыть","Close"):T("Забрать","Claim");claim.interactable=true;
         }
     }
 }

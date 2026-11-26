@@ -6,12 +6,18 @@ using UnityEngine.UI;
 
 namespace IBM.Presentation.UI
 {
-    public interface IBundleStorePort
+    public interface IBundleStorePort : IRealMoneyStorePort
     {
         bool OwnsBundle(string productId);
         bool CanBuyBundle(string productId);
         string BundleCheckoutError {get;}
         System.Threading.Tasks.Task BuyBundle(string productId);
+    }
+    public interface IRealMoneyStorePort
+    {
+        bool CanBuyCrystalPack(string productId);
+        void BuyCrystalPack(string productId);
+        string RealMoneyPrice(string productId);
     }
 
     public sealed partial class ShopPanel
@@ -19,21 +25,23 @@ namespace IBM.Presentation.UI
         struct Offer
         {
             public readonly string art, ru, en, ruDetail, enDetail;
-            public readonly int crystals, dollars;
-            public Offer(string art, string ru, string en, int crystals, int dollars, string ruDetail, string enDetail)
+            public readonly StoreCrystalPack product;
+            public readonly int dollars;
+            public long crystals => product.Crystals;
+            public Offer(string art, string ru, string en, StoreCrystalPack product, int dollars, string ruDetail, string enDetail)
             {
-                this.art = art; this.ru = ru; this.en = en; this.crystals = crystals; this.dollars = dollars;
+                this.art = art; this.ru = ru; this.en = en; this.product = product; this.dollars = dollars;
                 this.ruDetail = ruDetail; this.enDetail = enDetail;
             }
         }
 
         static readonly Offer[] CrystalOffers =
         {
-            new Offer("shards", "Горсть самоцветов", "Handful of gems", 500, 5, "", ""),
-            new Offer("pouch", "Кошель старателя", "Prospector’s purse", 1100, 10, "+100 в подарок", "Includes 100 bonus gems"),
-            new Offer("sack", "Мешок самоцветов", "Gem satchel", 2250, 20, "+250 в подарок", "Includes 250 bonus gems"),
-            new Offer("chest", "Сундук гильдии", "Guild chest", 6500, 50, "+1 500 в подарок", "Includes 1,500 bonus gems"),
-            new Offer("coffer", "Королевская казна", "Royal treasury", 15000, 100, "+5 000 в подарок", "Includes 5,000 bonus gems")
+            new Offer("shards", "Горсть самоцветов", "Handful of gems", StoreCrystalPack.All[0], 5, "", ""),
+            new Offer("pouch", "Кошель старателя", "Prospector’s purse", StoreCrystalPack.All[1], 10, "+100 в подарок", "Includes 100 bonus gems"),
+            new Offer("sack", "Мешок самоцветов", "Gem satchel", StoreCrystalPack.All[2], 20, "+250 в подарок", "Includes 250 bonus gems"),
+            new Offer("chest", "Сундук гильдии", "Guild chest", StoreCrystalPack.All[3], 50, "+1 500 в подарок", "Includes 1,500 bonus gems"),
+            new Offer("coffer", "Королевская казна", "Royal treasury", StoreCrystalPack.All[4], 100, "+5 000 в подарок", "Includes 5,000 bonus gems")
         };
         static readonly (string art,string ru,string en,int dollars)[] BundleOffers =
         {
@@ -53,6 +61,8 @@ namespace IBM.Presentation.UI
         Button chestButton,noAdsPurchase,noAdsRestore;
         readonly Button[] bundleButtons=new Button[BundleOffers.Length];
         readonly TMP_Text[] bundlePrices=new TMP_Text[BundleOffers.Length];
+        readonly Button[] crystalButtons=new Button[CrystalOffers.Length];
+        readonly TMP_Text[] crystalPrices=new TMP_Text[CrystalOffers.Length];
         int lastBundleCheckout=-1;
         TMP_Text noAdsPrice,noAdsDescription;
         TMP_Text storeHeading, gemsTabLabel, bundlesTabLabel;
@@ -117,6 +127,8 @@ namespace IBM.Presentation.UI
             noAdsPurchase=null;noAdsRestore=null;noAdsPrice=null;noAdsDescription=null;
             Array.Clear(bundleButtons,0,bundleButtons.Length);
             Array.Clear(bundlePrices,0,bundlePrices.Length);
+            Array.Clear(crystalButtons,0,crystalButtons.Length);
+            Array.Clear(crystalPrices,0,crystalPrices.Length);
             lastBundleCheckout=-1;
             dailyFree=dailyAd=dailyAbandon=null;dailyFreeText=dailyAdText=dailyState=dailyTimer=null;
             float units=bundles?3:1;
@@ -212,7 +224,7 @@ namespace IBM.Presentation.UI
                 string product=StoreBundle.All[i].ProductId;
                 bool owned=store?.OwnsBundle(product)==true;
                 bundleButtons[i].interactable=store?.CanBuyBundle(product)==true;
-                string price="$"+BundleOffers[i].dollars;
+                string price=(port as IRealMoneyStorePort)?.RealMoneyPrice(product) ?? "…";
                 if(owned)price=GameLocalization.Text("shop.finds.owned");
                 else if(i==lastBundleCheckout&&!string.IsNullOrEmpty(store?.BundleCheckoutError))
                     price=GameLocalization.Text("shop.bundle.retry");
@@ -225,7 +237,8 @@ namespace IBM.Presentation.UI
             if(noAdsPurchase==null || noAdsPrice==null || noAdsRestore==null)return;
             noAdsPurchase.interactable=CanBuyNoAds && !OwnsNoAds;
             noAdsDescription.text=string.IsNullOrEmpty(NoAdsStatus)?T("Получайте награды без роликов","Claim rewards without videos"):NoAdsStatus;
-            noAdsPrice.text=OwnsNoAds?T("Куплено","Owned"):"$20";
+            noAdsPrice.text=OwnsNoAds?T("Куплено","Owned"):
+                (port as IRealMoneyStorePort)?.RealMoneyPrice(NoAdsBilling.ProductId) ?? "…";
             noAdsRestore.gameObject.SetActive(CanRestoreNoAds && !OwnsNoAds);
         }
 

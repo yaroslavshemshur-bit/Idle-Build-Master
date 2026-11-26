@@ -103,13 +103,11 @@ namespace IBM.Presentation.UI
             refundVideoIcon.sprite=Resources.Load<Sprite>("OfflineRewardB/RewardedVideo");
             refundCrystals.onClick.AddListener(()=>
             {
-                if(RefundPort.ReadAdvertisements().PendingFor(RefundResetUpgradesCommand.AdPlacement))RefundAdAbandonRequested?.Invoke();
-                else RefundConfirmationRequested?.Invoke(Snapshot.RunId);
+                RefundConfirmationRequested?.Invoke(Snapshot.RunId);
             });
             refundAd.onClick.AddListener(()=>
             {
-                if(RefundPort.ReadAdvertisements().PendingFor(RefundResetUpgradesCommand.AdPlacement))RefundPort.CheckAd();
-                else RefundPort.StartResetRefundAdvertisement();
+                RefundPort.StartResetRefundAdvertisement();
             });
         }
         void RefreshRefundBanner()
@@ -126,17 +124,16 @@ namespace IBM.Presentation.UI
             if(!refundBanner.gameObject.activeSelf){refundBanner.gameObject.SetActive(true);dirty=true;}
             var ads=actions.ReadAdvertisements();
             bool pending=ads.PendingFor(RefundResetUpgradesCommand.AdPlacement);
-            bool canAbandon=pending&&ads.Attempt.CanAbandon;
             bool ready=Snapshot.PendingUpgradeId==null&&Snapshot.Upgrades.Any(upgrade=>upgrade.Level>0);
             refundTitle.text=GameLocalization.Text("reset.refund.title");
             refundDescription.text=GameLocalization.Text(pending?"daily.pending":"reset.refund.summary");
-            refundPrice.text=canAbandon?GameLocalization.Text("daily.abandon"):RefundResetUpgradesCommand.CrystalPrice.ToString();
-            refundAdCaption.text=GameLocalization.Text(pending?"daily.check":
+            refundPrice.text=RefundResetUpgradesCommand.CrystalPrice.ToString();
+            refundAdCaption.text=GameLocalization.Text(pending?"daily.pending":
                 (actions as INoAdsStorePort)?.OwnsNoAds==true?"daily.claim":"reset.refund.ad");
-            refundCrystalIcon.gameObject.SetActive(!canAbandon);
-            LowerWindowLayout.Bounds(refundPrice.rectTransform,canAbandon?.04f:.44f,.07f,.96f,.93f);
-            refundCrystals.interactable=canAbandon||ready&&!pending&&actions.CrystalBalance>=RefundResetUpgradesCommand.CrystalPrice;
-            refundAd.interactable=!actions.AdvertisementBusy&&(pending||ready&&!ads.Pending&&actions.RefundAdAvailable);
+            refundCrystalIcon.gameObject.SetActive(true);
+            LowerWindowLayout.Bounds(refundPrice.rectTransform,.44f,.07f,.96f,.93f);
+            refundCrystals.interactable=ready&&!ads.Pending&&actions.CrystalBalance>=RefundResetUpgradesCommand.CrystalPrice;
+            refundAd.interactable=!actions.AdvertisementBusy&&ready&&!ads.Pending&&actions.RefundAdAvailable;
         }
         Button RefundButton(string name,float left,float right,float leftInset,float rightInset,
             string iconId,out TMP_Text caption,out Image icon)

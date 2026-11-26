@@ -73,9 +73,8 @@ namespace IBM.Presentation.UI
             carryAd.gameObject.SetActive(true);carryAd.interactable=p.CarryAdAvailable&&!ads.Pending&&!Data.TemporaryCarry;
             carryAdCard.color=carryAd.interactable?Color.white:new Color(.86f,.85f,.83f);
             carryVideo.sprite=noAds?catalog.shared.Sprite("shop.icon_carry"):Resources.Load<Sprite>("OfflineRewardB/RewardedVideo");
-            carryCheck.gameObject.SetActive(ads.Pending);carryAbandon.gameObject.SetActive(ads.Pending);
-            Caption(carryCheck,"Повторить проверку","Check again");carryCheck.interactable=ads.Pending&&ads.Attempt.CanAbandon;
-            Caption(carryAbandon,"Отказаться от награды","Abandon reward");carryAbandon.interactable=ads.Pending&&ads.Attempt.CanAbandon;
+            carryCheck.gameObject.SetActive(false);carryAbandon.gameObject.SetActive(false);
+            carryCheck.interactable=false;carryAbandon.interactable=false;
             carryBuy.image.sprite=catalog.shared.Sprite("owner.gold");carryBuy.image.color=Color.white;
             carryBuy.GetComponentInChildren<TMP_Text>(true).color=catalog.ink;
             float width=Mathf.Max(200,scroll.content.rect.width-28);

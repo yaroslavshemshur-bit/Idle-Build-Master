@@ -338,7 +338,7 @@ namespace IBM.Application
                         if ((shared & (1 << i)) != 0) Multiply((CombatStat)i, setFactor);
                     break;
                 case "N81":
-                    if (run.EquippedItems.Count >= 2) break;
+                    if (run.EquippedItems.Count > 4) break;
                     Multiply(CombatStat.Agility, GameNumber.FromInt64(3));
                     Multiply(CombatStat.Dexterity, GameNumber.FromInt64(3));
                     break;

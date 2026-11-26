@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-11",
+  "app": "Reborn Stronger",
+  "version": "0.1.7",
+  "head": "d876c0a85a0f49c26240ba4be3aa46cc03bc65b1",
+  "files": [
+    {
+      "file": "01-combat.png",
+      "order": 1,
+      "width": 1080,
+      "height": 1920,
+      "format": "RGB PNG, 24-bit, opaque",
+      "source": "Unity Game View, source=screen; includes actual overlay UI"
+    },
+    {
+      "file": "02-powers.png",
+      "order": 2,
+      "width": 1080,
+      "height": 1920,
+      "format": "RGB PNG, 24-bit, opaque",
+      "source": "Unity Game View, source=screen; includes actual overlay UI"
+    },
+    {
+      "file": "03-equipment.png",
+      "order": 3,
+      "width": 1080,
+      "height": 1920,
+      "format": "RGB PNG, 24-bit, opaque",
+      "source": "Unity Game View, source=screen; includes actual overlay UI"
+    },
+    {
+      "file": "04-rebirth.png",
+      "order": 4,
+      "width": 1080,
+      "height": 1920,
+      "format": "RGB PNG, 24-bit, opaque",
+      "source": "Unity Game View, source=screen; includes actual overlay UI"
+    }
+  ],
+  "capture": "Actual current game in Unity Editor Play Mode, English, isolated explicitly prepared demonstration profile. Generated gear uses current catalog and legal affixes. GameRoot update frozen for consistent photography. No AI-generated gameplay, no added promotional overlay, no UI retouching.",
+  "profile": "Builds/StoreCapture-Nov11/20261111-192212",
+  "restored": {
+    "editorPlayMode": false,
+    "saveDirectoryOverride": null,
+    "gameViewSizeIndex": 20,
+    "language": "en"
+  },
+  "selectedFeatureGraphic": "../feature-graphic-selected-1024x500.png",
+  "originalFeatureVariant": "../FeatureGraphic-Nov11/02-storm-action-1024x500.png",
+  "delivery": {
+    "zip": "Reborn-Stronger-Google-Play-Screenshots.zip",
+    "preview": "preview.jpg"
+  },
+  "sourceScripts": [
+    "Sources/Prepare.cs",
+    "Sources/FreezeFrame.cs",
+    "Sources/Restore.cs"
+  ],
+  "limitations": "Editor captures, not physical Android device captures. Existing working-tree changes predated this task. No Android build or Git commit."
+}

@@ -57,7 +57,7 @@ namespace IBM.Presentation.UI
             }
             dailyFree=Tile(false,0,out dailyFreeText);dailyAd=Tile(true,193,out dailyAdText);
             dailyFree.onClick.AddListener(()=>DailyPort?.ClaimDaily(1));
-            dailyAd.onClick.AddListener(()=>{if(port.ReadAdvertisements().Pending)port.CheckAd();else DailyPort?.ClaimDaily(2);});
+            dailyAd.onClick.AddListener(()=>DailyPort?.ClaimDaily(2));
             dailyState=DesignLabel(root,"Status","",0,274,374,12,"3B2A2B",true);dailyState.enableAutoSizing=true;dailyState.fontSizeMin=10;dailyState.fontSizeMax=12;
             dailyTimer=DesignLabel(root,"DailyResetTimer","",0,291,374,15,"3B2A2B",true);
             dailyTimer.enableAutoSizing=true;dailyTimer.fontSizeMin=11;dailyTimer.fontSizeMax=15;
@@ -73,11 +73,11 @@ namespace IBM.Presentation.UI
             bool pending=ads.Pending,busy=DailyPort.RewardsBusy;
             dailyFreeText.text=r.LoginClaimed?Daily("claimed"):busy?Daily("checking"):Daily("claim");
             dailyFree.interactable=!r.LoginClaimed&&!busy;
-            dailyAdText.text=r.ActiveClaimed?Daily("claimed"):pending?Daily("check"):busy?Daily("checking"):OwnsNoAds?Daily("claim"):Daily("watch");
-            dailyAd.interactable=!r.ActiveClaimed&&!busy&&(pending||port.AdAvailable);
+            dailyAdText.text=r.ActiveClaimed?Daily("claimed"):pending||busy?Daily("checking"):OwnsNoAds?Daily("claim"):Daily("watch");
+            dailyAd.interactable=!r.ActiveClaimed&&!busy&&!pending&&port.AdAvailable;
             RewardNotification.Set(dailyFree.transform.parent,"DailyRewardNotification",r.LoginEligible&&dailyFree.interactable,14);
             RewardNotification.Set(dailyAd.transform.parent,"DailyRewardNotification",r.LoginEligible&&!pending&&dailyAd.interactable,14);
-            dailyAbandon.gameObject.SetActive(pending&&ads.Attempt.Placement=="daily.crystals");dailyAbandon.interactable=pending&&ads.Attempt.CanAbandon;
+            dailyAbandon.gameObject.SetActive(false);dailyAbandon.interactable=false;
             storeRows.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,dailyAbandon.gameObject.activeSelf?1002:956);
             long? remaining=(port as IDailyRewardCountdownPort)?.SecondsUntilDailyReset;
             dailyTimer.text=remaining.HasValue?string.Format(Daily("reset.in"),

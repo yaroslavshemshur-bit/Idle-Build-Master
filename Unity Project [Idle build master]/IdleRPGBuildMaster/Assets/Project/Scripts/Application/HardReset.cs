@@ -27,7 +27,7 @@ namespace IBM.Application
             ProfileId=profileId;TransactionId=transactionId;Quantity=quantity;
             BundleProductId=bundleProductId;
         }
-        internal static bool ValidTransaction(string id)=>!string.IsNullOrWhiteSpace(id)&&id.Length<=512;
+        internal static bool ValidTransaction(string id)=>!string.IsNullOrWhiteSpace(id)&&id.Length<=2048;
     }
 
     public sealed class CreditVerifiedCrystalPurchaseCommand:GameCommand

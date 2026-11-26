@@ -1,0 +1,21 @@
+﻿file,screen,source,source_modified_local
+01_combat_power_choice.png,Бой и выбор силы,Docs/IterationNov/November07Corrections/PlayMode/clean.png,2026-11-07 03:17
+02_hero.png,Герой и характеристики,Docs/IterationNov/November06Evidence/PlayMode/hero.png,2026-11-06 16:59
+03_equipment.png,Экипировка; более старый кадр,Docs/UI/Verification/Screenshots/Equipment-RU-1206.png,2026-11-02 15:18
+04_new_item.png,Сравнение нового предмета; более старый кадр,Docs/UI/Verification/Screenshots/Equipment-Swap-RU-1206.png,2026-11-02 15:18
+05_powers.png,Силы,Docs/IterationNov/November06Evidence/PlayMode/powers.png,2026-11-06 16:59
+06_reset_upgrades.png,Улучшения за очки ресета,Docs/IterationNov/November07Corrections/PlayMode/rp.png,2026-11-07 03:12
+07_reset_prepare.png,Подготовка ресета,Docs/IterationNov/November07Corrections/PlayMode/reset-prepare.png,2026-11-07 03:14
+08_reset_result.png,Результат ресета,Docs/IterationNov/November07Corrections/PlayMode/reset-result.png,2026-11-07 03:14
+09_world.png,Мир и этапы,Docs/IterationNov/November07Corrections/PlayMode/world-ru.png,2026-11-07 03:11
+10_world_late_en.png,"Поздняя локация, EN",Docs/IterationNov/November07Corrections/PlayMode/world-late-en.png,2026-11-07 03:14
+11_collections.png,Коллекции,Docs/IterationNov/StatusCollectionAcceptance/PlayMode/collections.png,2026-11-06 20:12
+12_collection_detail.png,Детали коллекции,Docs/IterationNov/November06Evidence/PlayMode/collection-detail-fixed.png,2026-11-06 16:59
+13_finds.png,Находки,Docs/IterationNov/November06Evidence/PlayMode/finds.png,2026-11-06 16:59
+14_treasury.png,Сокровищница,Docs/IterationNov/November06Evidence/PlayMode/treasury-final.png,2026-11-06 16:59
+15_crystals_shop.png,Магазин за кристаллы,Docs/IterationNov/November07Corrections/PlayMode/shop.png,2026-11-07 03:12
+16_activity.png,Награда за активность,Docs/IterationNov/November06Evidence/PlayMode/activity.png,2026-11-06 16:59
+17_offline.png,Офлайн награда,Docs/IterationNov/November06Evidence/PlayMode/offline.png,2026-11-06 16:59
+18_settings.png,Настройки с кнопкой разработчика,Docs/IterationNov/DeveloperPopupEvidence/settings-after.png,2026-11-07 18:05
+19_status_effects.png,Статусы в боевом HUD,Docs/IterationNov/StatusCollectionAcceptance/PlayMode/hud-ru.png,2026-11-06 20:12
+20_barrier.png,Боевой барьер,Docs/IterationNov/BarrierOverlay/Gameplay.png,2026-11-06 20:17

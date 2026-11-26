@@ -41,7 +41,8 @@ namespace IBM.Presentation.UI
         public Button[] buyButtons;public TMP_Text[] rowLabels;
         public HeroScreenCatalog catalog;
         HeroScreenView view;IShopScreenPort port;ShopQuote quoted;
-        bool abandonConfirmation,packages,walletDetails;string error;
+        bool abandonConfirmation,packages,walletDetails,offlineAdAwaiting;string error;
+        long dismissedOfflineOfferSequence;
         public static string T(string ru,string en)=>GameLocalization.LegacyText(ru,en);
         static RectTransform Node(string name,Transform parent)
         {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
@@ -110,7 +111,7 @@ namespace IBM.Presentation.UI
             confirm.onClick.RemoveAllListeners();confirm.onClick.AddListener(Confirm);
             packShortcut.onClick.RemoveAllListeners();packShortcut.onClick.AddListener(OpenStore);
             ButtonAt(cancelLabel).onClick.RemoveAllListeners();ButtonAt(cancelLabel).onClick.AddListener(()=>confirmation.gameObject.SetActive(false));
-            ad.onClick.RemoveAllListeners();ad.onClick.AddListener(()=>port?.StartOfflineAd());
+            ad.onClick.RemoveAllListeners();ad.onClick.AddListener(()=>{offlineAdAwaiting=true;port?.StartOfflineAd();});
             check.onClick.RemoveAllListeners();check.onClick.AddListener(()=>port?.CheckAd());
             abandon.onClick.RemoveAllListeners();abandon.onClick.AddListener(()=>{walletDetails=false;abandonConfirmation=true;packages=false;quoted=null;confirmation.gameObject.SetActive(true);confirmation.SetAsLastSibling();RefreshView(false);});
             ButtonAt(closeLabel).onClick.RemoveAllListeners();ButtonAt(closeLabel).onClick.AddListener(CloseOffline);
@@ -159,7 +160,12 @@ namespace IBM.Presentation.UI
         void CloseOffline()
         {
             var ads=port?.ReadAdvertisements();
-            if(ads?.Pending==true)return;
+            if(ads?.Pending==true)
+            {
+                dismissedOfflineOfferSequence=ads.Offer?.Sequence??0;
+                offlineWindow.gameObject.SetActive(false);
+                return;
+            }
             if(ads?.Offer!=null)
             {
                 try
@@ -224,7 +230,7 @@ namespace IBM.Presentation.UI
         {
             if(window==null)return;
             RefreshTreasuryNotification();RefreshDailyTiles();
-            if(storefront!=null && storefront.gameObject.activeSelf){RefreshNoAdsOffer();RefreshBundleOffers();}
+            if(storefront!=null && storefront.gameObject.activeSelf){RefreshNoAdsOffer();RefreshBundleOffers();RefreshCrystalOffers();}
             title.text=T("Улучшения","Upgrades");LowerWindowLayout.Header(heading,title,catalog,.52f);
             // Authored instances also pass here; keep the header aligned with the navigation tab.
             var shopIcon=heading.Find("ShopIcon")?.GetComponent<Image>();
@@ -279,9 +285,15 @@ namespace IBM.Presentation.UI
                 }
             }
             var ads=port.ReadAdvertisements();var attempt=ads.Attempt;var offer=ads.Pending&&attempt.Placement=="offline.exp"?attempt.Reward:ads.Offer;
+            if(offlineAdAwaiting&&attempt!=null&&attempt.Placement=="offline.exp"&&attempt.State!=AdvertisementState.Showing)
+            {
+                offlineAdAwaiting=false;
+                dismissedOfflineOfferSequence=ads.Offer?.Sequence??0;
+                offlineWindow.gameObject.SetActive(false);
+            }
             // A redeemed offer disappears only after its durable transaction commits.
             if(offlineWindow.gameObject.activeSelf&&!ads.Pending&&ads.Offer==null)offlineWindow.gameObject.SetActive(false);
-            if(allowAutomatic&&!HasOpenOverlay&&ads.Offer!=null)OpenOffline();
+            if(allowAutomatic&&!HasOpenOverlay&&!ads.Pending&&ads.Offer!=null&&ads.Offer.Sequence!=dismissedOfflineOfferSequence)OpenOffline();
             RenderOfflineReward(ads,offer);
         }
         void LateUpdate(){if(window!=null&&window.gameObject.activeSelf)ReflowContent();if(storefront!=null&&storefront.gameObject.activeSelf)FitTreasury();}

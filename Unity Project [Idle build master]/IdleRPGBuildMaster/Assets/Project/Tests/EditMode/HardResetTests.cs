@@ -118,5 +118,28 @@ namespace IBM.Tests.EditMode
             Assert.That(Strength(reloaded),Is.EqualTo(Strength(baseline).Multiply(expected)));
             Assert.That(Exp(reloaded),Is.EqualTo(Exp(baseline).Multiply(expected)));
         }
+
+        [Test] public void EveryGooglePlayCrystalPackCanRepeatButAReplayedTokenCannotCreditAgain()
+        {
+            var session=fixture.Binding.CreateSession(fixture.State());
+            long expected=0;
+            Assert.That(StoreCrystalPack.All.Count,Is.EqualTo(5));
+            foreach(var pack in StoreCrystalPack.All)
+            {
+                Assert.That(StoreCrystalPack.Find(pack.ProductId),Is.SameAs(pack));
+                for(int purchaseNumber=0;purchaseNumber<2;purchaseNumber++)
+                {
+                    string token="GooglePlay:"+pack.ProductId+":"+purchaseNumber;
+                    var purchase=new VerifiedCrystalPurchase(session.CurrentProfileId,token,pack.Crystals);
+                    var command=new CreditVerifiedCrystalPurchaseCommand(session.ReadView().Revision,purchase);
+                    Assert.That(session.ExecutePersisted(command,s=>fixture.Reload(s),fixture.Balance).Status,Is.EqualTo(CommandStatus.Applied));
+                    expected+=pack.Crystals;
+                    Assert.That(session.Execute(new CreditVerifiedCrystalPurchaseCommand(session.ReadView().Revision,purchase)).Reason,
+                        Is.EqualTo("PurchaseAlreadyCredited"));
+                    Assert.That(session.ReadRewards().Balance,Is.EqualTo(expected));
+                }
+            }
+            Assert.That(session.QuoteHardReset().PaidCrystals,Is.EqualTo(expected));
+        }
     }
 }

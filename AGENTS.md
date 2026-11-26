@@ -1,5 +1,9 @@
 # Engineering instructions
 
+## Production save baseline (2026-11-11)
+
+The `release` branch marks commit `d876c0a` (game version 0.1.7) as the current store baseline. All changes after that baseline must preserve its local saves, using a tested compatibility path or explicit migration when schema, rules, content, or mechanical hashes change. Keep the exact old and new catalog hashes and a restore/resave regression test for catalog transitions. See `Docs/Technical/ReleaseBaseline.md`.
+
 ## Баланс 7 ноября объединён в dev
 
 По прямому запросу владельца feature/november07-balance объединена в dev merge-коммитом619bca8. Runtime совпадает с поставленными Windows/Android из4e9ac7d; повторная сборка после merge не выполнялась. Проверка готовности к Google Play остановлена владельцем до завершения; частичные сведения — Docs/IterationNov/BalanceNov07/GooglePlayReview.txt. Публикация, push и новая Play/device-приёмка не выполнялись. Следующая запись о feature без merge — история предыдущей передачи.

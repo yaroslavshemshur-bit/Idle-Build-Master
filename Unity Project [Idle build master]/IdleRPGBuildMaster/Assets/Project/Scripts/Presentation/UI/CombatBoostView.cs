@@ -40,7 +40,6 @@ namespace IBM.Presentation.UI
             action.gameObject.SetActive(port!=null&&!tutorialActive);
             if(port==null){Close();return;}
             Refresh();
-            if(ads.ReadAdvertisements().Attempt is AdvertisementAttempt a&&a.Pending&&a.Placement==CombatBoostRules.Placement)Open();
         }
         internal void SetTutorialActive(bool active)
         {
@@ -164,15 +163,16 @@ namespace IBM.Presentation.UI
             long seconds=(remaining+TimeSpan.TicksPerSecond-1)/TimeSpan.TicksPerSecond;
             timer.text=(seconds/60).ToString("00")+":"+(seconds%60).ToString("00");
             if(pending)awaiting=true;
-            if(active&&awaiting){awaiting=false;Close();}
+            if(awaiting&&!port.CombatBoostBusy){awaiting=false;Close();}
             if(!IsOpen)return;
             title.text=T("title");damage.text=T("damage");experience.text=T("experience");duration.text=T("duration");
             bool noAds=billing?.OwnsNoAds==true;
             watchText.text=T(pending?"check":noAds?"activate":"watch");laterText.text=T("later");abandonText.text=T("abandon");
             watchVideo.gameObject.SetActive(!pending&&!noAds);
             LowerWindowLayout.Bounds(watchText.rectTransform,!pending&&!noAds ? .27f : .05f,.06f,.95f,.94f);
-            watch.interactable=!active&&!port.CombatBoostBusy&&(pending||!state.Pending&&port.CombatBoostAdAvailable);
-            abandon.gameObject.SetActive(pending&&attempt.CanAbandon);abandon.interactable=!port.CombatBoostBusy;
+            watch.gameObject.SetActive(!pending);
+            watch.interactable=!active&&!port.CombatBoostBusy&&!state.Pending&&port.CombatBoostAdAvailable;
+            abandon.gameObject.SetActive(false);abandon.interactable=false;
             string message=pending?T("checking"):active?T("active"):!port.CombatBoostAdAvailable?T("unavailable"):
                 attempt?.Placement==CombatBoostRules.Placement&&attempt.State==AdvertisementState.Cancelled?T("cancelled"):
                 attempt?.Placement==CombatBoostRules.Placement&&attempt.State==AdvertisementState.Failed?T("failed"):
