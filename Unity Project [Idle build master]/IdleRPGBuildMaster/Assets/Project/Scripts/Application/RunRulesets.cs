@@ -42,6 +42,19 @@ namespace IBM.Application
     {
         private readonly Dictionary<string, RunRulesetDefinition> definitions = new Dictionary<string, RunRulesetDefinition>(StringComparer.Ordinal);
         public RunRulesetDefinition Standard { get; }
+        public IReadOnlyList<RunRulesetDefinition> All
+        {
+            get
+            {
+                var all=new List<RunRulesetDefinition>(definitions.Values);
+                all.Sort((a,b)=>
+                {
+                    int order=StringComparer.Ordinal.Compare(a.Id,b.Id);
+                    return order!=0?order:StringComparer.Ordinal.Compare(a.Revision,b.Revision);
+                });
+                return all.AsReadOnly();
+            }
+        }
         public RunRulesetCatalog(ContentCatalog content, IEnumerable<RunRulesetDefinition> additional = null)
         {
             if (content == null) throw new ArgumentNullException(nameof(content));
@@ -68,5 +81,44 @@ namespace IBM.Application
         private static string Key(string id, string revision) => id + "\n" + revision;
         public bool TryResolve(string id, string revision, out RunRulesetDefinition definition) =>
             definitions.TryGetValue(Key(id, revision), out definition);
+    }
+
+    public sealed class RunOptionView
+    {
+        public string RulesetId { get; }
+        public string Revision { get; }
+        public string SeasonId { get; }
+        public bool Available { get; }
+        public string Reason { get; }
+        internal RunOptionView(RunRulesetDefinition definition,bool available,string reason)
+        {RulesetId=definition.Id;Revision=definition.Revision;SeasonId=definition.SeasonId;Available=available;Reason=reason;}
+    }
+
+    public sealed partial class GameSession
+    {
+        public IReadOnlyList<RunOptionView> ReadRunOptions()
+        {
+            DateTime? confirmed=null;
+            bool timeRequested=false;
+            var options=new List<RunOptionView>();
+            foreach(var definition in _runRulesets.All)
+            {
+                string reason=null;
+                if(definition.SeasonId!=null)
+                {
+                    if(_state.Account.CompletedRunCount==0)reason="FirstResetRequired";
+                    else
+                    {
+                        if(!timeRequested){confirmed=_confirmedUtc?.Invoke();timeRequested=true;}
+                        if(!confirmed.HasValue||confirmed.Value.Kind!=DateTimeKind.Utc)reason="ConfirmedTimeUnavailable";
+                        else if(!definition.EntryOpenAt(confirmed.Value))reason="EntryClosed";
+                        else if(_state.Account.Seasons.TryGetValue(definition.SeasonId,out var season) &&
+                            season.RulesetRevision!=definition.Revision)reason="SeasonRevisionConflict";
+                    }
+                }
+                options.Add(new RunOptionView(definition,reason==null,reason));
+            }
+            return options.AsReadOnly();
+        }
     }
 }

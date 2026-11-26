@@ -142,12 +142,14 @@ namespace IBM.Application
             if(draft.Account.CompletedRunCount==long.MaxValue)return "RunCountLimit";
             if(command.ContextId!=ReadResetPreparation(balance).ContextId)return "StaleResetSummary";
             if(!_runRulesets.TryResolve(command.NextRulesetId,command.NextRulesetRevision,out var destination))return "UnknownRunRuleset";
+            DateTime startedAtUtc=command.StartedAtUtc;
             if(destination.SeasonId!=null)
             {
                 if(draft.Account.CompletedRunCount==0)return "EventRequiresFirstReset";
                 var confirmed=_confirmedUtc?.Invoke();
                 if(!confirmed.HasValue || confirmed.Value.Kind!=DateTimeKind.Utc)return "EventTimeUnavailable";
                 if(!destination.EntryOpenAt(confirmed.Value))return "EventEntryClosed";
+                startedAtUtc=confirmed.Value;
                 if(draft.Account.Seasons.TryGetValue(destination.SeasonId,out var existingSeason) &&
                     existingSeason.RulesetRevision!=destination.Revision)return "SeasonRevisionConflict";
             }
@@ -192,7 +194,7 @@ namespace IBM.Application
             draft.Run=next;draft.Combat=new CombatState();draft.Random=SessionRandomState.Create(command.NewSeed);
             next.StageEncounterRequirements[destination.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[destination.StartingStageId],draft.Account);
             draft.Account.Advertisements.Offer=null;
-            draft.Offline=new OfflineAccountingState{AccountedThroughUtc=command.StartedAtUtc.ToString("O",CultureInfo.InvariantCulture)};
+            draft.Offline=new OfflineAccountingState{AccountedThroughUtc=startedAtUtc.ToString("O",CultureInfo.InvariantCulture)};
             return null;
         }
         string AcknowledgeReset(GameState draft,AcknowledgeResetResultCommand command)
